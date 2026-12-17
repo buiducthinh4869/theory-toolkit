@@ -1,0 +1,82 @@
+[
+  {
+    "id": "weierstrass",
+    "tier": 1,
+    "title": "Định lý Weierstrass",
+    "prereqs": [],
+    "ready": false
+  },
+  {
+    "id": "hemicontinuity",
+    "tier": 1,
+    "title": "Correspondence: uhc và lhc",
+    "prereqs": [],
+    "ready": false
+  },
+  {
+    "id": "berge-maximum",
+    "tier": 2,
+    "title": "Định lý maximum của Berge",
+    "prereqs": [
+      "weierstrass",
+      "hemicontinuity"
+    ],
+    "hook": "Giá gạo tăng một chút. Cầu gạo của một hộ gia đình có nhảy đột ngột không?",
+    "ready": true
+  },
+  {
+    "id": "envelope",
+    "tier": 2,
+    "title": "Envelope theorem",
+    "prereqs": [],
+    "ready": false
+  },
+  {
+    "id": "kkt-cq",
+    "tier": 2,
+    "title": "KKT và constraint qualification",
+    "prereqs": [],
+    "ready": false
+  },
+  {
+    "id": "topkis",
+    "tier": 3,
+    "title": "Định lý Topkis",
+    "prereqs": [],
+    "ready": false
+  },
+  {
+    "id": "brouwer-kakutani",
+    "tier": 4,
+    "title": "Brouwer và Kakutani",
+    "prereqs": [
+      "berge-maximum"
+    ],
+    "ready": false
+  },
+  {
+    "id": "contraction-vfi",
+    "tier": 5,
+    "title": "Contraction mapping và value function iteration",
+    "prereqs": [
+      "berge-maximum"
+    ],
+    "ready": false
+  },
+  {
+    "id": "ramsey-phase",
+    "tier": 5,
+    "title": "Sơ đồ pha Ramsey",
+    "prereqs": [],
+    "ready": false
+  },
+  {
+    "id": "myerson-ironing",
+    "tier": 7,
+    "title": "Virtual value và ironing",
+    "prereqs": [
+      "envelope"
+    ],
+    "ready": false
+  }
+]
