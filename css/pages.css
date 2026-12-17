@@ -1,0 +1,34 @@
+/* roadmap, reading, sources */
+.meta { font: 400 15px/1.5 var(--sans); color: var(--ink-2); }
+.road, .checks, .plan, .chapters { list-style: none; }
+.road li + li { margin-top: 22px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 22px; font: 400 15px/1.5 var(--sans); }
+.chips > * { display: inline-flex; align-items: center; min-height: var(--tap); }
+.todo { color: var(--ink-2); }
+.road h3 a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.go a { display: inline-flex; align-items: center; min-height: var(--tap); font: 500 15px/1.4 var(--sans); }
+
+.checks li { padding: 12px 0; border-top: 1px solid var(--line); }
+.checks { margin-top: 12px; }
+.checks label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 8px 0; min-height: var(--tap); cursor: pointer; }
+.checks input { width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--ink); }
+.checks .go { margin-left: 42px; }
+
+progress { display: block; width: min(100%, 30rem); height: 12px; margin: 22px 0 8px; appearance: none; -webkit-appearance: none; background: var(--sheet); border: 1px solid var(--ink-2); }
+progress::-webkit-progress-bar { background: var(--sheet); }
+progress::-webkit-progress-value { background: var(--ink); }
+progress::-moz-progress-bar { background: var(--ink); }
+.plan li { display: grid; grid-template-columns: 6rem 5.5rem minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.plan .mode { font: 500 15px/1.7 var(--sans); }
+.reading-section { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+.reading-section > :not(.reading-viz) { max-width: 72ch; }
+.reading-section > button { margin-top: 24px; }
+.reading-viz { margin-top: 24px; }
+.question { font: 600 clamp(21px, 2.6vw, 27px)/1.35 var(--serif); margin: 10px 0 20px; }
+.result { padding: 4px 0 4px 18px; border-left: 1px solid var(--ink-2); }
+.reading-section h3 { margin: 26px 0 8px; }
+.stop ol { padding-left: 1.3em; }
+.stop li + li { margin-top: 6px; }
+.chapters { margin-top: 10px; }
+.chapters li { padding: 5px 0; }
+@media (max-width: 600px) { .plan li { grid-template-columns: auto minmax(0, 1fr); } .plan li > :last-child { grid-column: 1 / -1; } }

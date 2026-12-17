@@ -11,6 +11,7 @@
 #map { list-style: none; position: relative; }
 .tier { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 8px 44px; align-items: center; padding: 22px 0; border-top: 1px solid var(--line); }
 .tier h2 { font: 500 16px/1.4 var(--sans); }
+.tier-name p { margin-top: 4px; font: 400 13px/1.5 var(--sans); color: var(--ink-2); }
 .nodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 26px; padding-right: 36px; }
 .none { font: 400 14px/1.4 var(--sans); color: var(--ink-2); }
 
@@ -29,7 +30,7 @@ a.node:hover { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 @media (max-width: 700px) {
   .tier { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
-  .tier h2, .nodes { margin-left: 34px; }
+  .tier-name, .nodes { margin-left: 34px; }
   .nodes { grid-template-columns: minmax(0, 1fr); padding: 0; }
 }
 @media (min-width: 701px) and (max-width: 960px) { .tier { grid-template-columns: 8.5rem minmax(0, 1fr); } .nodes { gap: 14px 16px; } }

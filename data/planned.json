@@ -1,11 +1,5 @@
 [
-  { "id": "weierstrass", "tier": 1, "title": "Định lý Weierstrass", "prereqs": [] },
-  { "id": "hemicontinuity", "tier": 1, "title": "Correspondence: uhc và lhc", "prereqs": [] },
-  { "id": "envelope", "tier": 2, "title": "Envelope theorem", "prereqs": [] },
-  { "id": "kkt-cq", "tier": 2, "title": "KKT và constraint qualification", "prereqs": [] },
-  { "id": "topkis", "tier": 3, "title": "Định lý Topkis", "prereqs": [] },
-  { "id": "brouwer-kakutani", "tier": 4, "title": "Brouwer và Kakutani", "prereqs": ["berge-maximum"] },
-  { "id": "contraction-vfi", "tier": 5, "title": "Contraction mapping và value function iteration", "prereqs": ["berge-maximum"] },
-  { "id": "ramsey-phase", "tier": 5, "title": "Sơ đồ pha Ramsey", "prereqs": [] },
-  { "id": "myerson-ironing", "tier": 7, "title": "Virtual value và ironing", "prereqs": ["envelope"] }
+  {"id": "weierstrass", "tier": 1, "title": "Định lý Weierstrass", "prereqs": []},
+  {"id": "implicit-function", "tier": 2, "title": "Định lý hàm ẩn", "prereqs": []},
+  {"id": "dmp", "tier": 8, "title": "Mô hình tìm việc DMP", "prereqs": []}
 ]

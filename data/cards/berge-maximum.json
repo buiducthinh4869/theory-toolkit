@@ -1,94 +1,62 @@
 {
   "id": "berge-maximum",
   "tier": 2,
-  "title": "Định lý maximum của Berge",
-  "hook": "Giá gạo tăng một chút. Cầu gạo của một hộ gia đình có nhảy đột ngột không?",
+  "title": "Berge Maximum Theorem",
+  "hook": "Giá thay đổi một chút, lựa chọn tối ưu của hộ gia đình có nhảy đột ngột không?",
   "viz": "berge-maximum",
-  "intuition": "Hộ gia đình chọn điều tốt nhất trong tập mua được. Giá đổi thì tập đó đổi.\n\nNếu tập mua được biến dạng liên tục, mức thỏa dụng tối đa $V$ không thể nhảy. Riêng cầu thì cần cẩn thận hơn: Berge chỉ bảo đảm cầu không bung ra những lựa chọn mới ở xa. Cầu là hàm liên tục khi nghiệm tối ưu là duy nhất.",
-  "statement": "Cho $\\Theta\\subseteq\\mathbb{R}^m$, $X\\subseteq\\mathbb{R}^l$, hàm $f:X\\times\\Theta\\to\\mathbb{R}$ và correspondence $C:\\Theta\\rightrightarrows X$. Giả sử:\n\n(i) $f$ liên tục trên $X\\times\\Theta$;\n\n(ii) $C(\\theta)$ khác rỗng và compact với mọi $\\theta\\in\\Theta$;\n\n(iii) $C$ liên tục, nghĩa là vừa upper hemicontinuous (uhc) vừa lower hemicontinuous (lhc) tại mọi $\\theta\\in\\Theta$.\n\nĐặt\n\n$$V(\\theta)=\\max_{x\\in C(\\theta)} f(x,\\theta),\\qquad C^*(\\theta)=\\{x\\in C(\\theta): f(x,\\theta)=V(\\theta)\\}.$$\n\nKhi đó:\n\n(a) $V$ xác định và liên tục trên $\\Theta$;\n\n(b) $C^*(\\theta)$ khác rỗng và compact với mọi $\\theta$, và $C^*$ là uhc.\n\n**Định nghĩa dùng ở đây.** $C$ là uhc tại $\\theta$ nếu với mọi tập mở $O\\supseteq C(\\theta)$, có lân cận $N$ của $\\theta$ sao cho $C(\\theta')\\subseteq O$ với mọi $\\theta'\\in N$. $C$ là lhc tại $\\theta$ nếu với mọi tập mở $O$ có $O\\cap C(\\theta)\\neq\\varnothing$, có lân cận $N$ của $\\theta$ sao cho $O\\cap C(\\theta')\\neq\\varnothing$ với mọi $\\theta'\\in N$.\n\n**Hệ quả.** Nếu thêm rằng $C^*(\\theta)$ chỉ có một phần tử với mọi $\\theta$, thì $C^*$ là một hàm liên tục.\n\n**Lưu ý logic.** (i)–(iii) là điều kiện đủ, không phải điều kiện cần.",
-  "source": "Stokey, Lucas và Prescott (1989), Theorem 3.6. Sundaram (1996), chương 9 (số định lý: cần đối chiếu). Mas-Colell, Whinston và Green (1995), Mathematical Appendix, mục M.K (cần đối chiếu). Bản gốc: Berge (1959), Espaces topologiques (số chương: cần đối chiếu).",
+  "intuition": "Khi bài toán tối ưu thay đổi liên tục theo tham số, giá trị tối ưu thay đổi liên tục, và tập nghiệm không nhảy đột ngột ra xa.",
+  "statement": "Cho $f: X\\times\\Theta\\to\\mathbb{R}$ liên tục và $C:\\Theta\\rightrightarrows X$ khác rỗng, giá trị compact, liên tục (vừa uhc vừa lhc). Khi đó $V(\\theta)=\\max_{x\\in C(\\theta)} f(x,\\theta)$ liên tục, và $C^*(\\theta)=\\arg\\max_{x\\in C(\\theta)} f(x,\\theta)$ khác rỗng, giá trị compact, uhc.",
+  "source": "Sundaram, ch. 9 (cần đối chiếu); Stokey, Lucas & Prescott, Theorem 3.6 (cần đối chiếu)",
   "conditions": [
     {
-      "viz_key": "lhc",
-      "cond": "$C$ là lhc",
-      "role": "Mọi lựa chọn khả thi tại $\\theta$ vẫn có lựa chọn khả thi ở gần khi $\\theta$ đổi chút ít. Nhờ vậy $V$ không tụt đột ngột khi rời $\\theta$ (phần lower semicontinuous của $V$).",
-      "counterexample": "$f(x,\\theta)=x$; $C(\\theta)=[0,1]$ khi $\\theta\\le 0$ và $C(\\theta)=\\{0\\}$ khi $\\theta>0$. Điểm $x=1$ khả thi tại $\\theta=0$ rồi biến mất. $V$ nhảy từ $1$ xuống $0$.",
-      "weaker": "Để $V$ là lower semicontinuous, chỉ cần $f$ lower semicontinuous và $C$ lhc. Khi chỉ bỏ lhc và giữ các điều kiện khác, $V$ vẫn upper semicontinuous."
+      "cond": "f liên tục",
+      "role": "Đảm bảo max tồn tại và V không nhảy",
+      "counterexample": "$X=[0,1]$, $f(x)=x$ với $x<1$, $f(1)=0$: không có max",
+      "weaker": ""
     },
     {
-      "viz_key": "uhc",
-      "cond": "$C$ là uhc",
-      "role": "Tập khả thi không bung ra các điểm mới ở xa khi $\\theta$ đổi chút ít. Nhờ vậy $V$ không vọt lên khi rời $\\theta$ (phần upper semicontinuous của $V$).",
-      "counterexample": "$f(x,\\theta)=x$; $C(\\theta)=\\{0\\}$ khi $\\theta\\le 0$ và $C(\\theta)=[0,1]$ khi $\\theta>0$. Điểm $x=1$ xuất hiện đột ngột ngay sau $\\theta=0$. $V$ nhảy từ $0$ lên $1$.",
-      "weaker": "Để $V$ là upper semicontinuous, chỉ cần $f$ upper semicontinuous và $C$ uhc với giá trị khác rỗng, compact. Khi chỉ bỏ uhc và giữ các điều kiện khác, $V$ vẫn lower semicontinuous."
+      "cond": "C giá trị compact",
+      "role": "Weierstrass cho max tồn tại",
+      "counterexample": "$C(\\theta)=(0,1)$, $f=x$: không có max",
+      "weaker": ""
     },
     {
-      "viz_key": "compact",
-      "cond": "$C(\\theta)$ khác rỗng và compact",
-      "role": "Cùng với $f$ liên tục, điều kiện này cho định lý Weierstrass: giá trị lớn nhất đạt được. Nó cũng cho phép trích dãy con hội tụ trong chứng minh.",
-      "counterexample": "$f(x,\\theta)=x$; $C(\\theta)=(0,1)$ với mọi $\\theta$. Dãy $x_n=n/(n+1)$ cho $f(x_n)\\to 1$, nhưng không điểm khả thi nào đạt $1$. $C^*(\\theta)=\\varnothing$.",
-      "weaker": "Riêng sự tồn tại nghiệm tại một $\\theta$: với $f(\\cdot,\\theta)$ liên tục, chỉ cần có $\\alpha$ sao cho $\\{x\\in C(\\theta): f(x,\\theta)\\ge\\alpha\\}$ khác rỗng và compact. Điều này chưa đủ cho $V$ liên tục."
+      "cond": "C lhc",
+      "role": "Ngăn V nhảy xuống khi tập ràng buộc co lại đột ngột",
+      "counterexample": "$C(\\theta)=[0,1]$ khi $\\theta\\le 0$, $\\{0\\}$ khi $\\theta>0$; $f=x$: V từ 1 nhảy xuống 0",
+      "weaker": ""
     },
     {
-      "viz_key": "fcont",
-      "cond": "$f$ liên tục trên $X\\times\\Theta$",
-      "role": "Giá trị mục tiêu tại giới hạn bằng giới hạn của các giá trị. Thiếu nó, một dãy lựa chọn ngày càng tốt có thể hội tụ về một lựa chọn tồi.",
-      "counterexample": "$X=[0,1]$, $C(\\theta)=[0,1]$ với mọi $\\theta$; $f(x,\\theta)=x$ khi $x<1$ và $f(1,\\theta)=0$. Cận trên đúng là $1$ nhưng không đạt được. $C^*(\\theta)=\\varnothing$.",
-      "weaker": "Riêng sự tồn tại nghiệm tại một $\\theta$: chỉ cần $f(\\cdot,\\theta)$ upper semicontinuous trên $C(\\theta)$ khác rỗng và compact. Phản ví dụ bên trên vi phạm đúng tính chất này tại $x=1$."
+      "cond": "C uhc",
+      "role": "Ngăn V nhảy lên khi tập ràng buộc nở ra đột ngột",
+      "counterexample": "$C(\\theta)=\\{0\\}$ khi $\\theta\\le 0$, $[0,1]$ khi $\\theta>0$; $f=x$: V từ 0 nhảy lên 1",
+      "weaker": ""
     }
   ],
-  "proof_sketch": "**Bước 1, nghiệm tồn tại.** Cố định $\\theta$. $f(\\cdot,\\theta)$ liên tục trên $C(\\theta)$ khác rỗng và compact, nên Weierstrass cho $C^*(\\theta)\\neq\\varnothing$. $C^*(\\theta)$ là tập con đóng của $C(\\theta)$, nên compact.\n\n**Bước 2, giới hạn của nghiệm là nghiệm.** Lấy $\\theta_n\\to\\theta$ và $x_n\\in C^*(\\theta_n)$. Do $C$ uhc và $C(\\theta)$ compact, có dãy con $x_{n_k}\\to x\\in C(\\theta)$. Lấy $z\\in C(\\theta)$ bất kỳ. Do $C$ lhc, có $z_{n_k}\\in C(\\theta_{n_k})$ với $z_{n_k}\\to z$. Vì $x_{n_k}$ tối ưu, $f(x_{n_k},\\theta_{n_k})\\ge f(z_{n_k},\\theta_{n_k})$. Cho $k\\to\\infty$ và dùng $f$ liên tục: $f(x,\\theta)\\ge f(z,\\theta)$. Vậy $x\\in C^*(\\theta)$.\n\n**Bước 3, $C^*$ là uhc.** Bước 2 nói: mọi dãy nghiệm $x_n\\in C^*(\\theta_n)$ với $\\theta_n\\to\\theta$ có dãy con hội tụ về một điểm của $C^*(\\theta)$. Điều này suy ra $C^*$ uhc tại $\\theta$.\n\n**Bước 4, $V$ liên tục.** Lấy $\\theta_n\\to\\theta$. Từ mọi dãy con của $V(\\theta_n)$, Bước 2 trích được dãy con tiếp theo với $V(\\theta_{n_k})=f(x_{n_k},\\theta_{n_k})\\to f(x,\\theta)=V(\\theta)$. Vậy cả dãy $V(\\theta_n)\\to V(\\theta)$.",
+  "proof_sketch": "Dùng đặc trưng dãy của uhc và lhc. lhc cho V nửa liên tục dưới; uhc cùng compact cho V nửa liên tục trên.",
   "econ_use": [
     {
-      "ref": "Arrow và Debreu (1954), Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3)",
-      "where": "Tồn tại cân bằng cạnh tranh cần tập lựa chọn của mỗi hộ biến đổi liên tục theo giá. Giả định về tài sản ban đầu dương giữ cho tập ngân sách là lhc. Bài tập 3 cho thấy điều gì hỏng khi thu nhập bằng không. (Số mục trong bài: cần đối chiếu.)"
-    },
-    {
-      "ref": "Debreu (1952), A Social Equilibrium Existence Theorem, PNAS 38(10)",
-      "where": "Hàm giá trị của từng người chơi liên tục, nên best-response correspondence có đồ thị đóng. Đây là đầu vào cho định lý điểm bất động. (Số mục trong bài: cần đối chiếu.)"
-    },
-    {
-      "ref": "Stokey, Lucas và Prescott (1989), chương 4",
-      "where": "Với hàm lợi ích một kỳ bị chặn và liên tục, và tập khả thi compact, khác rỗng, biến đổi liên tục, toán tử Bellman đưa hàm liên tục bị chặn thành hàm liên tục bị chặn. Nhờ vậy contraction mapping áp dụng được trên không gian này."
+      "ref": "Stokey, Lucas & Prescott (1989), ch. 4",
+      "where": "Chứng minh value function liên tục và policy correspondence uhc trong quy hoạch động"
     }
   ],
   "pitfalls": [
-    "**Nhầm $V$ liên tục với cầu liên tục.** Berge cho $C^*$ uhc, không cho $C^*$ lhc. Với hai hàng hóa thay thế hoàn hảo, cầu nhảy khi giá tương đối đi qua $1$, còn $V$ vẫn liên tục (bài tập 2).",
-    "**Đọc điều kiện đủ thành điều kiện cần.** Nếu $f$ là hằng số thì $V$ liên tục dù $C$ khác rỗng có nhảy thế nào. Phản ví dụ chỉ cho thấy không thể xóa một điều kiện khỏi định lý, không cho thấy kết luận luôn hỏng khi thiếu điều kiện đó.",
-    "**Trộn các định nghĩa uhc.** Định nghĩa bằng dãy (có dãy con hội tụ về một điểm trong $C(\\theta)$) tương đương với định nghĩa bằng tập mở khi $C$ có giá trị compact. Với $C(\\theta)=(0,1)$ không đổi, $C$ là uhc theo tập mở nhưng không thỏa định nghĩa bằng dãy. Thẻ này dùng tập mở để tách riêng uhc và compact.",
-    "**Suy ra $V$ khả vi.** Berge chỉ nói về tính liên tục. Đạo hàm của $V$ là việc của envelope theorem."
+    "Quên rằng khi có giá bằng 0, tập ngân sách không còn compact và có thể không uhc; còn lhc hỏng khi thu nhập bằng 0",
+    "Kết luận C* là hàm liên tục khi chưa có f tựa lõm chặt và C lồi"
   ],
-  "prereqs": ["weierstrass", "hemicontinuity"],
+  "prereqs": [
+    "weierstrass"
+  ],
   "exercises": [
     {
       "level": 1,
-      "prompt": "Một hộ có thu nhập $m>0$ cố định và hàm thỏa dụng $u:\\mathbb{R}^2_+\\to\\mathbb{R}$ liên tục. Giá $p=(p_1,p_2)$ nằm trong $P=[a,b]^2$ với $0<a<b$. Tập ngân sách là $B(p)=\\{x\\in\\mathbb{R}^2_+: p\\cdot x\\le m\\}$. Kiểm tra từng điều kiện của Berge. Kết luận gì về $V(p)$ và về cầu?",
+      "prompt": "Chứng minh tập ngân sách $B(p,w)=\\{x\\ge 0: p\\cdot x\\le w\\}$ liên tục theo $(p,w)$ khi $p\\gg 0$, $w>0$.",
       "hints": [
-        "Kiểm tra compact trước. Điều kiện $p_i\\ge a>0$ chặn $x_i$ bởi số nào?",
-        "Với uhc: lấy $p_n\\to p$ và $x_n\\in B(p_n)$. Mọi $x_n$ nằm trong cùng một tập compact. Giới hạn của dãy con có thỏa ngân sách không?",
-        "Với lhc: cho $x\\in B(p)$ và $p_n\\to p$. Thử co $x$ lại: $x_n=\\lambda_n x$ với $\\lambda_n=\\min\\{1,\\,m/(p_n\\cdot x)\\}$ khi $x\\neq 0$."
+        "Kiểm tra compact trước",
+        "uhc: dùng đặc trưng dãy và tính đóng",
+        "lhc: với x trong B, dựng dãy co x về phía 0 một chút"
       ],
-      "solution": "**Khác rỗng, compact.** $0\\in B(p)$. Tập này đóng, và $0\\le x_i\\le m/a$, nên compact.\n\n**uhc.** Mọi $B(p)$ nằm trong $[0,m/a]^2$. Nếu $p_n\\to p$ và $x_n\\in B(p_n)$, có dãy con $x_{n_k}\\to x$. Lấy giới hạn của $p_{n_k}\\cdot x_{n_k}\\le m$ được $p\\cdot x\\le m$, nên $x\\in B(p)$.\n\n**lhc.** Cho $x\\in B(p)$. Nếu $x=0$, lấy $x_n=0$. Nếu $x\\ne 0$, đặt $\\lambda_n=\\min\\{1,m/(p_n\\cdot x)\\}$ và $x_n=\\lambda_n x\\in B(p_n)$. Vì $p_n\\cdot x\\to p\\cdot x\\le m$, nên $\\lambda_n\\to 1$ và $x_n\\to x$.\n\n**Kết luận.** $V$ liên tục trên $P$. Cầu khác rỗng, compact và uhc. Cầu là hàm liên tục nếu nghiệm duy nhất, chẳng hạn khi $u$ strictly quasiconcave."
-    },
-    {
-      "level": 2,
-      "prompt": "Cho $u(x_1,x_2)=x_1+x_2$, thu nhập $1$, giá $p_2=1$ và $p_1=\\theta\\in[1/2,2]$. Tính $V(\\theta)$ và $C^*(\\theta)$. Cầu có nhảy không? Điều này có mâu thuẫn với Berge không?",
-      "hints": [
-        "Hai hàng hóa thay thế hoàn hảo. Hộ mua loại nào cho nhiều đơn vị hơn trên một đồng?",
-        "Xét riêng $\\theta<1$, $\\theta=1$ và $\\theta>1$. Tại $\\theta=1$ có bao nhiêu nghiệm?",
-        "Berge hứa $V$ liên tục và $C^*$ uhc. Định lý có hứa $C^*$ lhc không?"
-      ],
-      "solution": "$V(\\theta)=\\max\\{1/\\theta,\\,1\\}$, liên tục trên $[1/2,2]$.\n\nNếu $\\theta<1$: $C^*(\\theta)=\\{(1/\\theta,0)\\}$. Nếu $\\theta>1$: $C^*(\\theta)=\\{(0,1)\\}$. Nếu $\\theta=1$: $C^*(1)=\\{x\\ge 0: x_1+x_2=1\\}$, cả một đoạn thẳng.\n\nCầu hàng hóa 1 rơi từ gần $1$ xuống $0$ khi $\\theta$ vượt qua $1$. Không có mâu thuẫn. $C^*$ vẫn uhc tại $\\theta=1$, vì các giới hạn $(1,0)$ và $(0,1)$ đều thuộc $C^*(1)$. $C^*$ không lhc tại $\\theta=1$: điểm $(1/2,1/2)$ không là giới hạn của nghiệm nào khi $\\theta\\to1$, $\\theta\\neq 1$. Berge không hứa lhc. $V$ có điểm gãy tại $\\theta=1$, nên $V$ liên tục nhưng không khả vi ở đó."
-    },
-    {
-      "level": 3,
-      "prompt": "Một hộ có sẵn $1$ đơn vị hàng hóa 1 và $0$ đơn vị hàng hóa 2. Giá là $(\\theta,1)$ với $\\theta\\in[0,1]$. Tập lựa chọn là $C(\\theta)=\\{x\\in[0,2]^2: \\theta x_1+x_2\\le\\theta\\}$, và $u(x)=x_1$. Tính $V$. Điều kiện nào của Berge hỏng tại $\\theta=0$?",
-      "hints": [
-        "Viết $C(0)$. Ràng buộc còn chặn $x_1$ không?",
-        "Viết $C(\\theta)$ khi $\\theta>0$: chia ràng buộc cho $\\theta$. Giá trị lớn nhất của $x_1$ là bao nhiêu?",
-        "Đồ thị của $C$ đóng và nằm trong một tập compact, nên $C$ uhc. Vậy còn lại điều kiện nào? Xét điểm $(2,0)\\in C(0)$."
-      ],
-      "solution": "Tại $\\theta=0$: $x_2=0$ và $x_1\\in[0,2]$ tùy ý, nên $V(0)=2$. Khi $\\theta>0$: $x_1+x_2/\\theta\\le1$, nên $V(\\theta)=1$. $V$ nhảy từ $2$ xuống $1$ ngay khi $\\theta$ dương.\n\n$u$ liên tục. $C(\\theta)$ khác rỗng, compact. $C$ uhc vì đồ thị đóng và $C(\\theta)\\subseteq[0,2]^2$. Điều kiện hỏng là lhc: $(2,0)\\in C(0)$, nhưng mọi $x\\in C(\\theta)$ với $\\theta>0$ có $x_1\\le1$.\n\n**Ý nghĩa kinh tế.** Tại $\\theta=0$ thu nhập bằng $0$, đúng bằng mức chi tiêu tối thiểu. Hộ không có điểm khả thi nào rẻ hơn hẳn thu nhập. Giả định tài sản ban đầu dương loại trường hợp này."
+      "solution": ""
     }
   ]
 }

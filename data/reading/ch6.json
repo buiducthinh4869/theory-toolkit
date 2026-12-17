@@ -1,0 +1,69 @@
+{
+  "ch": 6,
+  "title": "MẪU: Dynamic Programming and Optimal Growth",
+  "tiers": [
+    5
+  ],
+  "reading_plan": [
+    {
+      "section": "MẪU 6.A",
+      "mode": "kỹ",
+      "why": "MẪU. Dòng này thử giao diện cho mức đọc kỹ."
+    },
+    {
+      "section": "MẪU 6.B",
+      "mode": "lướt",
+      "why": "MẪU. Dòng này thử giao diện cho mức đọc lướt."
+    }
+  ],
+  "sections": [
+    {
+      "section": "MẪU 6.A",
+      "question": "MẪU. Vì sao lặp toán tử Bellman lại dẫn về một hàm giá trị duy nhất?",
+      "key_results": [
+        {
+          "text_latex": "MẪU. Nếu $T$ là contraction với hệ số $\\beta\\in(0,1)$ trên một không gian metric đầy đủ, khác rỗng, thì $T$ có đúng một điểm bất động.",
+          "card_id": "contraction-vfi"
+        }
+      ],
+      "viz": "contraction-vfi",
+      "checks": [
+        "MẪU. Nói bằng lời vai trò của $\\beta<1$.",
+        "MẪU. Nếu không gian không đầy đủ thì bước nào hỏng?"
+      ],
+      "pitfalls": [
+        "MẪU. Nhầm khoảng cách giữa hai bước lặp với sai số thật."
+      ]
+    },
+    {
+      "section": "MẪU 6.B",
+      "question": "MẪU. Hàm giá trị có liên tục theo trạng thái không?",
+      "key_results": [
+        {
+          "text_latex": "MẪU. Mục tiêu liên tục, tập lựa chọn khác rỗng, compact và liên tục theo trạng thái thì giá trị tối đa liên tục.",
+          "card_id": "berge-maximum"
+        }
+      ],
+      "viz": "",
+      "checks": [
+        "MẪU. Nêu các điều kiện vừa dùng.",
+        "MẪU. Điều kiện nào ngăn giá trị nhảy xuống?"
+      ],
+      "pitfalls": [
+        "MẪU. Kết luận policy là hàm liên tục khi nghiệm chưa duy nhất."
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "title": "MẪU, khí hậu: Golosov, Hassler, Krusell và Tsyvinski (2014), Econometrica",
+      "url": "",
+      "why": "MẪU. Quy hoạch động với nhiên liệu hóa thạch."
+    },
+    {
+      "title": "MẪU, lao động: McCall (1970), QJE",
+      "url": "",
+      "why": "MẪU. Bài toán tìm việc viết bằng phương trình Bellman."
+    }
+  ]
+}

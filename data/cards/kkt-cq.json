@@ -1,0 +1,86 @@
+{
+  "id": "kkt-cq",
+  "tier": 2,
+  "title": "KKT và constraint qualification",
+  "hook": "Nới ngân sách thêm một đồng đáng giá bao nhiêu? Khi nào con số đó không tồn tại?",
+  "intuition": "Nhân tử $\\lambda$ là giá của ràng buộc. Nó cho biết mục tiêu tăng bao nhiêu khi ràng buộc được nới một chút.\n\nKKT viết rằng lực kéo của mục tiêu được cân bằng bởi lực đẩy của các ràng buộc chặt. Nếu hình dạng tập khả thi quá nhọn tại nghiệm, các gradient ràng buộc không mô tả đúng hướng đi được, và không có mức giá nào cân bằng nổi.",
+  "statement": "Xét bài toán $\\max f(x)$ với $g_i(x)\\ge0$, $i=1,\\dots,m$. Các hàm $f,g_i:U\\to\\mathbb{R}$ khả vi liên tục trên tập mở $U\\subseteq\\mathbb{R}^n$. Gọi $x^*$ là một cực đại địa phương, và $I(x^*)=\\{i:g_i(x^*)=0\\}$ là tập các ràng buộc chặt (active).\n\nGiả sử constraint qualification LICQ đúng tại $x^*$: các véctơ $\\nabla g_i(x^*)$, $i\\in I(x^*)$, độc lập tuyến tính.\n\nKhi đó tồn tại duy nhất $\\lambda\\in\\mathbb{R}^m$ sao cho\n\n$$\\nabla f(x^*)+\\sum_{i=1}^m\\lambda_i\\nabla g_i(x^*)=0,\\qquad \\lambda_i\\ge0,\\qquad \\lambda_i g_i(x^*)=0\\ \\ \\forall i.$$\n\n**Đây là điều kiện cần.** Một điểm thỏa KKT chưa chắc tối ưu.\n\n**Điều kiện đủ.** Nếu $U$ lồi, $f$ lõm, mọi $g_i$ lõm, và $x^*$ khả thi thỏa KKT, thì $x^*$ là cực đại toàn cục. Chiều này không cần constraint qualification.",
+  "source": "Kuhn và Tucker (1951), Nonlinear Programming. Sundaram (1996), chương 6 (số định lý: cần đối chiếu). Mas-Colell, Whinston và Green (1995), Mathematical Appendix, mục M.K (cần đối chiếu).",
+  "conditions": [
+    {
+      "viz_key": "cq",
+      "cond": "Constraint qualification (ở đây là LICQ)",
+      "role": "Bảo đảm các gradient ràng buộc mô tả đúng những hướng có thể đi trong tập khả thi gần $x^*$.",
+      "counterexample": "$\\max x$ với $(1-x)^3-y\\ge0$ và $y\\ge0$. Nghiệm là $(1,0)$. Tại đó $\\nabla g_1=(0,-1)$ và $\\nabla g_2=(0,1)$ ngược hướng nhau, còn $\\nabla f=(1,0)$. Không có $\\lambda$ nào thỏa phương trình.",
+      "weaker": "LICQ có thể thay bằng MFCQ: có hướng $d$ với $\\nabla g_i(x^*)\\cdot d>0$ với mọi $i\\in I(x^*)$. Nếu các $g_i$ lõm, chỉ cần Slater: có điểm $\\bar x$ với $g_i(\\bar x)>0$ với mọi $i$. Nếu mọi ràng buộc affine thì không cần gì thêm. Với các điều kiện yếu hơn này, $\\lambda$ tồn tại nhưng có thể không duy nhất."
+    },
+    {
+      "viz_key": "diff",
+      "cond": "$f$ và $g_i$ khả vi liên tục",
+      "role": "Phương trình KKT viết bằng gradient. Không có gradient thì không có phương trình.",
+      "counterexample": "$\\max\\,-|x-\\tfrac12|-y$ với $1-x-y\\ge0$, $y\\ge0$. Nghiệm là $(\\tfrac12,0)$, đúng chỗ mục tiêu gãy theo $x$. $\\nabla f$ không tồn tại ở đó.",
+      "weaker": "Với $f$ và $g_i$ lõm, có thể thay gradient bằng supergradient và vẫn có định lý tương tự dưới Slater."
+    },
+    {
+      "cond": "$x^*$ là cực đại địa phương",
+      "role": "KKT mô tả nghiệm, không mô tả điểm khả thi bất kỳ.",
+      "counterexample": "$\\max x$ với $1-x\\ge0$. Điểm $x=0$ khả thi và thỏa LICQ một cách hiển nhiên vì không có ràng buộc chặt. KKT đòi $1=0$, nên $x=0$ không có nhân tử.",
+      "weaker": "Không bỏ được. Cực đại địa phương là đủ, không cần toàn cục."
+    }
+  ],
+  "proof_sketch": "**Bước 1, hướng khả thi.** Lấy $d$ với $\\nabla g_i(x^*)\\cdot d\\ge0$ với mọi $i\\in I(x^*)$. Nhờ LICQ, implicit function theorem cho một đường cong $x(t)$ khả thi với $x(0)=x^*$ và $x'(0)=d$.\n\n**Bước 2, dùng tính tối ưu.** Vì $f(x(t))\\le f(x^*)$ với $t>0$ nhỏ, ta có $\\nabla f(x^*)\\cdot d\\le0$.\n\n**Bước 3, Farkas.** Vậy mọi $d$ có $\\nabla g_i(x^*)\\cdot d\\ge0$ với mọi $i\\in I(x^*)$ đều có $-\\nabla f(x^*)\\cdot d\\ge0$. Bổ đề Farkas cho $\\lambda_i\\ge0$ với $-\\nabla f(x^*)=\\sum_{i\\in I(x^*)}\\lambda_i\\nabla g_i(x^*)$. Đặt $\\lambda_i=0$ với ràng buộc không chặt.\n\n**Bước 4, duy nhất.** Các gradient độc lập tuyến tính nên hệ số là duy nhất.\n\nConstraint qualification chỉ dùng ở Bước 1. Trong ví dụ Kuhn–Tucker, $d=(1,0)$ thỏa điều kiện tuyến tính hóa, nhưng không có đường cong khả thi nào đi ra theo hướng đó.",
+  "econ_use": [
+    {
+      "ref": "Mas-Colell, Whinston và Green (1995), chương 3",
+      "where": "Bài toán của người tiêu dùng: $\\lambda$ là lợi ích biên của thu nhập. Với giá và thu nhập dương, ràng buộc affine nên constraint qualification tự thỏa."
+    },
+    {
+      "ref": "Kinh tế khí hậu: trần phát thải",
+      "where": "Khi tổng phát thải bị chặn, nhân tử của ràng buộc là giá bóng của một tấn carbon. Trong thị trường giấy phép cạnh tranh, giá giấy phép đóng vai trò này."
+    },
+    {
+      "ref": "Mô hình có ràng buộc vay",
+      "where": "Nhân tử của ràng buộc vay tạo ra chênh lệch trong phương trình Euler. Nó dương đúng khi hộ muốn vay thêm mà không được."
+    }
+  ],
+  "pitfalls": [
+    "**Tìm nghiệm bằng cách giải KKT rồi dừng.** Nếu constraint qualification hỏng ở đâu đó, nghiệm có thể nằm ngoài danh sách điểm KKT. Phải xét riêng các điểm vi phạm constraint qualification.",
+    "**Đọc KKT như điều kiện đủ.** Với $\\max x^2$ trên $[-1,1]$, $x=0$ thỏa KKT với $\\lambda=0$ nhưng là cực tiểu.",
+    "**Nhầm dấu.** $\\lambda\\ge0$ đi với dạng $\\max$, $g\\ge0$ và dấu cộng trước $\\lambda$. Đổi một trong ba thì dấu đổi theo.",
+    "**Nghĩ constraint qualification là tính chất của tập khả thi.** Nó phụ thuộc cách viết ràng buộc. Cùng một tập $\\{x\\le1\\}$, viết $1-x\\ge0$ thì ổn, viết $(1-x)^3\\ge0$ thì gradient bằng $0$ tại $x=1$."
+  ],
+  "prereqs": [],
+  "exercises": [
+    {
+      "level": 1,
+      "prompt": "Giải $\\max\\ln x_1+\\ln x_2$ với $m-p_1x_1-p_2x_2\\ge0$, $p_i>0$, $m>0$. Tìm $\\lambda$ và so với $V'(m)$.",
+      "hints": [
+        "Mục tiêu tăng theo cả hai biến. Ràng buộc có chặt không?",
+        "Từ $1/x_i=\\lambda p_i$, tính tổng chi tiêu theo $\\lambda$.",
+        "Thay nghiệm vào mục tiêu để có $V(m)$."
+      ],
+      "solution": "$1/x_i=\\lambda p_i$ nên $p_ix_i=1/\\lambda$. Tổng chi tiêu $2/\\lambda=m$, vậy $\\lambda=2/m$ và $x_i=m/(2p_i)$. $V(m)=2\\ln m-\\ln(4p_1p_2)$, nên $V'(m)=2/m=\\lambda$. Mục tiêu lõm và ràng buộc affine, nên KKT cũng là điều kiện đủ."
+    },
+    {
+      "level": 2,
+      "prompt": "Trong ví dụ Kuhn–Tucker, nới ràng buộc thứ nhất thành $(1-x)^3-y\\ge-b$ với $b\\ge0$. Tính giá trị tối ưu $V(b)$ và độ dốc của nó tại $b=0$. Kết quả nói gì về \"giá\" của ràng buộc?",
+      "hints": [
+        "Muốn $x$ lớn nhất thì nên chọn $y$ bằng bao nhiêu?",
+        "Giải $(1-x)^3=-b$.",
+        "Lấy giới hạn của $(V(b)-V(0))/b$ khi $b\\downarrow0$."
+      ],
+      "solution": "Chọn $y=0$. Khi đó $(1-x)^3\\ge-b$ cho $x\\le1+b^{1/3}$, nên $V(b)=1+b^{1/3}$.\n\n$(V(b)-V(0))/b=b^{-2/3}\\to\\infty$. Giá trị biên của việc nới ràng buộc là vô hạn. Không có $\\lambda$ hữu hạn nào diễn tả được nó, khớp với việc nhân tử KKT không tồn tại. Trong mô phỏng, $\\lambda=1/s$ cũng tăng vô hạn khi $s\\to0$."
+    },
+    {
+      "level": 3,
+      "prompt": "Xét $\\max x$ với $1-x-y\\ge0$, $y\\ge0$, $2-2x-y\\ge0$. Tại $(1,0)$, LICQ có đúng không? MFCQ có đúng không? Tìm mọi bộ nhân tử.",
+      "hints": [
+        "Có bao nhiêu ràng buộc chặt, trong không gian mấy chiều?",
+        "Thử hướng $d=(-2,1)$.",
+        "Giải hệ $\\lambda_1+2\\lambda_3=1$, $\\lambda_2=\\lambda_1+\\lambda_3$ với $\\lambda\\ge0$."
+      ],
+      "solution": "Ba gradient $(-1,-1)$, $(0,1)$, $(-2,-1)$ trong $\\mathbb{R}^2$ không thể độc lập tuyến tính. LICQ hỏng.\n\nVới $d=(-2,1)$, ba tích vô hướng là $1$, $1$, $3$, đều dương. MFCQ đúng.\n\nNhân tử: $\\lambda_3=t$, $\\lambda_1=1-2t$, $\\lambda_2=1-t$ với $t\\in[0,\\tfrac12]$. Nhân tử tồn tại, không duy nhất, và tập nhân tử bị chặn. LICQ là điều kiện đủ để có nhân tử, không phải điều kiện cần."
+    }
+  ],
+  "viz": "kkt-cq"
+}

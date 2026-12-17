@@ -17,7 +17,7 @@ async function runSync() {
   catch (e) { say(`Chưa đồng bộ được (${e.message}). Tiến độ vẫn lưu trên máy này và sẽ gửi lại lần sau.`); }
 }
 
-const ready = list => list.filter(c => c.ready);
+const ready = index => index.cards.filter(c => c.ready);
 let done = 0;
 
 async function ask(queue, index) {
@@ -25,7 +25,7 @@ async function ask(queue, index) {
   const [id, ...rest] = queue;
   const card = await loadCard(id);
   const qs = questions(card), q = qs[Math.floor(Math.random() * qs.length)];
-  const rec = all()[id];
+  const rec = all()[`card/${id}`];
   const show = h('button', { type: 'button', cls: 'solid' }, 'Xem đáp án');
   const answer = h('div', { cls: 'answer' });
   box.replaceChildren(
@@ -46,7 +46,7 @@ async function ask(queue, index) {
 }
 
 function finish(index) {
-  const recs = all(), upcoming = ready(index).map(c => recs[c.id]?.next_due).filter(Boolean).sort()[0];
+  const recs = all(), upcoming = ready(index).map(c => recs[`card/${c.id}`]?.next_due).filter(Boolean).sort()[0];
   box.replaceChildren(h('h1', { cls: 'hook' }, done ? `Xong. Đã ôn ${done} thẻ.` : 'Hôm nay không có thẻ nào đến hạn.'),
     h('p', { cls: 'meta' }, upcoming ? `Thẻ tiếp theo đến hạn ngày ${vnDate(upcoming)}.` : ''),
     h('div', { cls: 'rate' }, h('button', { type: 'button', onclick: () => ask(ready(index).map(c => c.id), index).catch(fail) }, 'Ôn thêm tất cả thẻ')));
@@ -64,7 +64,7 @@ form.addEventListener('submit', e => {
   const index = await loadIndex();
   await runSync();
   const recs = all(), t = today();
-  const due = ready(index).map(c => c.id).filter(id => isDue(recs[id], t));
-  due.sort((a, b) => (recs[a]?.next_due || '9999').localeCompare(recs[b]?.next_due || '9999'));   // quá hạn trước, thẻ mới sau
+  const due = ready(index).map(c => c.id).filter(id => isDue(recs[`card/${id}`], t));
+  due.sort((a, b) => (recs[`card/${a}`]?.next_due || '9999').localeCompare(recs[`card/${b}`]?.next_due || '9999'));   // quá hạn trước, thẻ mới sau
   await ask(due, index);
 })().catch(fail);

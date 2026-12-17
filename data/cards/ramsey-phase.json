@@ -1,0 +1,92 @@
+{
+  "id": "ramsey-phase",
+  "tier": 5,
+  "title": "Sơ đồ pha Ramsey",
+  "hook": "Một nước nghèo vốn nên tiêu dùng bao nhiêu ngay hôm nay? Vì sao chỉ có đúng một câu trả lời?",
+  "intuition": "Phương trình Euler chỉ nói tiêu dùng thay đổi thế nào theo thời gian. Nó không nói nên bắt đầu từ mức nào.\n\nBắt đầu quá cao thì vốn cạn. Bắt đầu quá thấp thì tích lũy mãi mà không hưởng. Chỉ một mức ở giữa đưa nền kinh tế lên saddle path và về trạng thái dừng.",
+  "statement": "Bài toán của social planner, không có tăng dân số và tiến bộ kỹ thuật:\n\n$$\\max\\int_0^\\infty e^{-\\rho t}u(c(t))\\,dt\\quad\\text{s.t.}\\quad\\dot k=f(k)-\\delta k-c,\\ \\ k(0)=k_0>0,\\ \\ k,c\\ge0.$$\n\nMô phỏng dùng $f(k)=k^\\alpha$ và $u(c)=\\frac{c^{1-\\sigma}-1}{1-\\sigma}$, với $0<\\alpha<1$ và $\\rho,\\delta,\\sigma>0$ ($u=\\ln c$ khi $\\sigma=1$).\n\n**Điều kiện đủ.** Giả sử $u$ và $f$ tăng ngặt, lõm ngặt, khả vi liên tục cấp hai. Nếu đường đi $(k,c)$ với $k,c>0$ thỏa\n\n$$\\dot k=f(k)-\\delta k-c,\\qquad \\frac{\\dot c}{c}=\\frac{f'(k)-\\delta-\\rho}{\\sigma(c)},\\quad \\sigma(c)=-\\frac{u''(c)c}{u'(c)},$$\n\nvà điều kiện transversality\n\n$$\\lim_{t\\to\\infty}e^{-\\rho t}u'(c(t))k(t)=0,$$\n\nthì nó tối ưu trong số các đường đi khả thi có giá trị mục tiêu xác định, và là nghiệm duy nhất.\n\n**Trạng thái dừng và saddle path.** Với $f$ thỏa điều kiện Inada, có đúng một trạng thái dừng dương: $f'(k^*)=\\delta+\\rho$, $c^*=f(k^*)-\\delta k^*$. Hệ tuyến tính hóa tại đó có định thức $\\frac{c^*f''(k^*)}{\\sigma(c^*)}<0$, nên có một trị riêng âm và một trị riêng dương. Với mỗi $k_0>0$ có đúng một $c(0)$ đặt nền kinh tế lên saddle path hội tụ về $(k^*,c^*)$.",
+  "source": "Acemoglu (draft v1.1, 2007), chương 7 (optimal control) và chương 8 (mô hình tăng trưởng tân cổ điển) (số định lý: cần đối chiếu). Barro và Sala-i-Martin (2004), chương 2. Bài gốc: Ramsey (1928), Cass (1965), Koopmans (1965).",
+  "conditions": [
+    {
+      "viz_key": "feasible",
+      "cond": "Khả thi: $k(t)\\ge0$ với mọi $t$",
+      "role": "Loại các đường tiêu dùng quá nhiều, vay từ một tương lai không tồn tại.",
+      "counterexample": "Chọn $c(0)$ cao hơn saddle path. Euler vẫn đúng, nhưng vốn về $0$ sau một thời gian hữu hạn. Khi $k=0$, sản lượng bằng $0$, nên $c$ phải rơi về $0$ và phương trình Euler bị phá.",
+      "weaker": "Trong nền kinh tế phi tập trung, vai trò này thuộc về điều kiện no-Ponzi trên tài sản của hộ gia đình."
+    },
+    {
+      "viz_key": "tvc",
+      "cond": "Transversality",
+      "role": "Loại các đường tích lũy quá mức. Vốn còn lại ở vô cùng không được có giá trị hiện tại dương.",
+      "counterexample": "Chọn $c(0)$ thấp hơn saddle path. Vốn tiến về $\\bar k=\\delta^{-1/(1-\\alpha)}$ và $c\\to0$. $e^{-\\rho t}u'(c)k$ tăng với tốc độ giới hạn $\\delta(1-\\alpha)>0$, nên không về $0$.",
+      "weaker": "Với đường đi có $k$ bị chặn, chỉ cần $e^{-\\rho t}u'(c)\\to0$."
+    },
+    {
+      "cond": "Phương trình Euler",
+      "role": "Loại các đường đi có thể cải thiện bằng cách dời một ít tiêu dùng giữa hai thời điểm gần nhau.",
+      "counterexample": "Giữ $c=f(k_0)-\\delta k_0$ mãi mãi với $k_0<k^*$. Đường này khả thi, $k$ không đổi và transversality đúng. Nhưng $f'(k_0)>\\delta+\\rho$: tiết kiệm thêm lúc đầu rồi tiêu dùng nhiều hơn về sau làm tăng phúc lợi.",
+      "weaker": "Khi $c\\ge0$ hoặc ràng buộc khác bị chặt, Euler trở thành bất đẳng thức."
+    },
+    {
+      "cond": "$u$ và $f$ lõm",
+      "role": "Biến điều kiện bậc nhất cùng transversality thành điều kiện đủ.",
+      "counterexample": "Nếu $f$ lồi rồi mới lõm (lợi suất tăng ở vốn thấp), có thể có nhiều đường đi cùng thỏa Euler và transversality từ một $k_0$, trong đó chỉ một số tối ưu. Skiba (1978) cho thấy có thể xuất hiện một ngưỡng vốn.",
+      "weaker": "Chỉ cần maximized Hamiltonian lõm theo $k$ (điều kiện Arrow)."
+    }
+  ],
+  "proof_sketch": "**Tính đủ.** Gọi $(\\hat k,\\hat c)$ là đường đi thỏa các điều kiện, $(k,c)$ là một đường khả thi bất kỳ, và $\\mu(t)=e^{-\\rho t}u'(\\hat c(t))$. Euler viết lại thành $\\dot\\mu=-(f'(\\hat k)-\\delta)\\mu$.\n\n**Bước 1.** $u$ lõm nên $e^{-\\rho t}[u(\\hat c)-u(c)]\\ge\\mu(\\hat c-c)$.\n\n**Bước 2.** Thay $c$ từ phương trình vốn và dùng $f$ lõm:\n\n$$\\hat c-c\\ \\ge\\ (f'(\\hat k)-\\delta)(\\hat k-k)-(\\dot{\\hat k}-\\dot k).$$\n\n**Bước 3.** Vế phải nhân với $\\mu$ chính là $-\\frac{d}{dt}[\\mu(\\hat k-k)]$. Lấy tích phân từ $0$ đến $T$, với $\\hat k(0)=k(0)$:\n\n$$\\int_0^Te^{-\\rho t}[u(\\hat c)-u(c)]dt\\ \\ge\\ -\\mu(T)(\\hat k(T)-k(T))\\ \\ge\\ -\\mu(T)\\hat k(T).$$\n\nDấu cuối dùng $k(T)\\ge0$ và $\\mu>0$. Cho $T\\to\\infty$: transversality làm vế phải về $0$. Lõm ngặt cho tính duy nhất.\n\n**Saddle path.** Định thức âm tại trạng thái dừng cho một hướng ổn định. Đi ngược thời gian dọc hướng đó vẽ được saddle path trên toàn miền $k>0$. Mô phỏng dùng đúng cách này.",
+  "econ_use": [
+    {
+      "ref": "Nordhaus, mô hình DICE",
+      "where": "Phần kinh tế của DICE là mô hình Ramsey có thêm khí hậu. Lãi suất dài hạn và $\\rho$ quyết định phần lớn mức chiết khấu thiệt hại tương lai."
+    },
+    {
+      "ref": "Golosov, Hassler, Krusell và Tsyvinski (2014), Optimal Taxes on Fossil Fuel in General Equilibrium, Econometrica 82(1)",
+      "where": "Mô hình Ramsey với năng lượng hóa thạch. Với lợi ích log và khấu hao toàn phần, tỷ lệ tiết kiệm không đổi và thuế carbon tối ưu có công thức đơn giản theo sản lượng."
+    },
+    {
+      "ref": "Cass (1965), Review of Economic Studies 32(3); Koopmans (1965)",
+      "where": "Phân tích tăng trưởng tối ưu bằng saddle path và transversality."
+    }
+  ],
+  "pitfalls": [
+    "**Nghĩ rằng Euler là đủ.** Mọi đường cong trong sơ đồ pha đều thỏa Euler. Chỉ một đường tối ưu từ mỗi $k_0$.",
+    "**Coi saddle path là bất ổn nên vô lý.** $c$ là biến nhảy được. Planner chọn $c(0)$ để đứng đúng trên saddle path. Một trị riêng âm cho một biến trạng thái là đúng số lượng cần.",
+    "**Nhầm với golden rule.** $k^*$ thỏa $f'(k)=\\delta+\\rho$, nhỏ hơn mức golden rule $f'(k)=\\delta$. Đường đi vi phạm transversality vượt qua cả golden rule.",
+    "**Đọc transversality như điều kiện cần trong mọi bài toán.** Ở đây nó nằm trong bộ điều kiện đủ. Tính cần của nó đòi thêm giả định và có phản ví dụ khi không chiết khấu."
+  ],
+  "prereqs": [],
+  "exercises": [
+    {
+      "level": 1,
+      "prompt": "Với $f(k)=k^\\alpha$, tính $k^*$ và $c^*$. $\\rho$ tăng thì mỗi đại lượng thay đổi thế nào?",
+      "hints": [
+        "Cho $\\dot c=0$ để tìm $k^*$.",
+        "$c^*=f(k^*)-\\delta k^*$. Lấy đạo hàm theo $k^*$.",
+        "Tại $k^*$, $f'(k^*)-\\delta$ bằng bao nhiêu?"
+      ],
+      "solution": "$\\alpha k^{*\\alpha-1}=\\delta+\\rho$ nên $k^*=\\left(\\frac\\alpha{\\delta+\\rho}\\right)^{1/(1-\\alpha)}$, giảm theo $\\rho$. $dc^*/dk^*=f'(k^*)-\\delta=\\rho>0$, nên $c^*$ cũng giảm. Người thiếu kiên nhẫn hơn có vốn và tiêu dùng dài hạn thấp hơn."
+    },
+    {
+      "level": 2,
+      "prompt": "Trên đường đi có $c(0)$ quá thấp, $k\\to\\bar k$ với $f(\\bar k)=\\delta\\bar k$ và $c\\to0$. Với $f=k^\\alpha$ và lợi ích CRRA, tính tốc độ tăng giới hạn của $e^{-\\rho t}u'(c)k$.",
+      "hints": [
+        "Tính $f'(\\bar k)$ theo $\\alpha$ và $\\delta$.",
+        "$u'(c)=c^{-\\sigma}$, nên tốc độ tăng của $u'(c)$ là $-\\sigma\\dot c/c$.",
+        "Cộng ba phần: $-\\rho$, $-\\sigma\\dot c/c$, và tốc độ tăng của $k$."
+      ],
+      "solution": "$\\bar k^{\\alpha-1}=\\delta$ nên $f'(\\bar k)=\\alpha\\delta$. Euler cho $\\sigma\\dot c/c\\to\\alpha\\delta-\\delta-\\rho$. $k$ hội tụ nên tốc độ tăng của nó về $0$. Tổng: $-\\rho-(\\alpha\\delta-\\delta-\\rho)=\\delta(1-\\alpha)>0$. Biểu thức tăng vô hạn, nên transversality bị phá với mọi $\\rho$ và $\\sigma$."
+    },
+    {
+      "level": 3,
+      "prompt": "Khi $\\sigma=\\alpha$, saddle path có nghiệm đóng. Chứng minh $c=bk$ với một hằng số $b$, và tìm $b$.",
+      "hints": [
+        "Nếu $c=bk$ thì $\\dot c/c=\\dot k/k$.",
+        "Viết cả hai tốc độ theo $k^{\\alpha-1}$.",
+        "Với $\\sigma=\\alpha$, hệ số của $k^{\\alpha-1}$ ở hai vế bằng nhau."
+      ],
+      "solution": "$\\dot k/k=k^{\\alpha-1}-\\delta-b$. $\\dot c/c=\\frac{\\alpha k^{\\alpha-1}-\\delta-\\rho}{\\alpha}=k^{\\alpha-1}-\\frac{\\delta+\\rho}\\alpha$.\n\nHai vế bằng nhau khi $b=\\frac{\\delta+\\rho}\\alpha-\\delta=\\frac{\\rho+\\delta(1-\\alpha)}\\alpha>0$.\n\nTại trạng thái dừng, $c^*/k^*=k^{*\\alpha-1}-\\delta=\\frac{\\delta+\\rho}\\alpha-\\delta=b$, nên đường thẳng này đi qua $(k^*,c^*)$ và là saddle path. Test của trang dùng kết quả này để kiểm tra phép shooting."
+    }
+  ],
+  "viz": "ramsey-phase"
+}

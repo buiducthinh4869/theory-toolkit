@@ -1,0 +1,93 @@
+{
+  "id": "contraction-vfi",
+  "tier": 5,
+  "title": "Contraction mapping và value function iteration",
+  "hook": "Một gia đình phải chọn tiết kiệm cho mọi năm về sau. Làm sao giải bài toán vô hạn kỳ bằng một phép tính lặp đi lặp lại?",
+  "intuition": "Phương trình Bellman đổi bài toán vô hạn kỳ thành một câu hỏi: giá trị hôm nay bằng lợi ích hôm nay cộng giá trị ngày mai đã chiết khấu. Giá trị $V$ xuất hiện ở cả hai vế, nên $V$ là một điểm bất động.\n\nVì tương lai bị chiết khấu, mọi sai lầm trong phỏng đoán về $V$ co lại theo hệ số $\\beta$ sau mỗi lần tính. Lặp đủ lâu thì phỏng đoán nào cũng dẫn về cùng một $V$.",
+  "statement": "**Contraction mapping theorem (Banach).** Cho $(S,\\rho)$ là không gian metric đầy đủ, khác rỗng, và $T:S\\to S$ thỏa $\\rho(Tx,Ty)\\le\\beta\\rho(x,y)$ với mọi $x,y\\in S$, với một $\\beta\\in(0,1)$. Khi đó:\n\n(a) $T$ có đúng một điểm bất động $v\\in S$;\n\n(b) với mọi $v_0\\in S$ và mọi $n$, $\\rho(T^nv_0,v)\\le\\beta^n\\rho(v_0,v)$.\n\n**Điều kiện đủ của Blackwell.** Cho $X\\subseteq\\mathbb{R}^l$, $B(X)$ là không gian các hàm bị chặn $f:X\\to\\mathbb{R}$ với sup norm. Toán tử $T:B(X)\\to B(X)$ là contraction với hệ số $\\beta$ nếu:\n\n(i) đơn điệu: $f\\le g$ tại mọi điểm kéo theo $Tf\\le Tg$;\n\n(ii) discounting: có $\\beta\\in(0,1)$ sao cho $T(f+a)\\le Tf+\\beta a$ với mọi $f\\in B(X)$ và mọi hằng số $a\\ge0$.\n\n**Áp dụng vào mô hình tăng trưởng.** $u(c)=\\ln c$, $k'=k^\\alpha-c$, $0<\\alpha<1$, $0<\\beta<1$:\n\n$$(Tv)(k)=\\max_{k'}\\ \\ln(k^\\alpha-k')+\\beta v(k').$$\n\nTrên toàn bộ $k>0$, $\\ln$ không bị chặn, nên Blackwell không dùng trực tiếp được. Mô phỏng giới hạn $k,k'$ vào một đoạn $[\\underline k,\\bar k]$ với $0<\\underline k<\\underline k^\\alpha$. Khi đó $Tv$ bị chặn nếu $v$ bị chặn, và (i), (ii) đúng. Đoạn được chọn đủ rộng để chứa policy tối ưu\n\n$$k'=\\alpha\\beta k^\\alpha.$$",
+  "source": "Stokey, Lucas và Prescott (1989), Theorem 3.2 (contraction mapping) và Theorem 3.3 (Blackwell) (số định lý: cần đối chiếu). Acemoglu (draft v1.1, 2007), chương 6 (số định lý: cần đối chiếu).",
+  "conditions": [
+    {
+      "viz_key": "discount",
+      "cond": "Discounting với $\\beta<1$",
+      "role": "Làm sai số co lại sau mỗi bước lặp.",
+      "counterexample": "Đặt $\\beta\\ge1$ trong mô hình tăng trưởng. Với $\\beta>1$, mỗi bước cộng thêm lợi ích một kỳ mà không giảm nhẹ. $V_n$ trôi đi và $\\|V_n-V_{n-1}\\|$ không về $0$. Với $\\beta=1$, $T$ chỉ còn là nonexpansive, và $V_n$ cũng không hội tụ ở đây.",
+      "weaker": "Chỉ cần một lũy thừa $T^N$ là contraction thì $T$ vẫn có đúng một điểm bất động. Còn điều kiện $\\rho(Tx,Ty)<\\rho(x,y)$ với $x\\ne y$ thì chưa đủ: $Tx=x+1/x$ trên $[1,\\infty)$ không có điểm bất động."
+    },
+    {
+      "cond": "$T$ đơn điệu",
+      "role": "Cùng với discounting, nó cho phép chặn $Tf-Tg$ bởi $\\beta\\|f-g\\|$.",
+      "counterexample": "$X=\\{1,2\\}$ và $(Tf)(1)=2f(1)-2f(2)$, $(Tf)(2)=0$. $T(f+a)=Tf$, nên discounting đúng. $T$ không đơn điệu vì giảm theo $f(2)$. Xuất phát từ $f=(1,0)$, dãy lặp là $(2,0),(4,0),(8,0),\\dots$ và phân kỳ.",
+      "weaker": "Blackwell chỉ là điều kiện đủ. Có thể kiểm tra trực tiếp bất đẳng thức contraction."
+    },
+    {
+      "cond": "Không gian đầy đủ",
+      "role": "Dãy lặp là dãy Cauchy. Không gian đầy đủ bảo đảm giới hạn của nó còn nằm trong không gian.",
+      "counterexample": "$S=(0,1]$, $Tx=x/2$. Contraction với hệ số $\\tfrac12$, nhưng giới hạn $0\\notin S$ và không có điểm bất động.",
+      "weaker": "Nếu $S$ không đầy đủ nhưng $T$ đưa một tập con đầy đủ khác rỗng vào chính nó, áp dụng định lý trên tập con đó."
+    },
+    {
+      "cond": "$T$ đưa không gian vào chính nó",
+      "role": "Phải được phép áp dụng $T$ vô hạn lần. Với Bellman, cần $Tv$ bị chặn khi $v$ bị chặn.",
+      "counterexample": "$S=[0,1]$, $Tx=\\tfrac12x+1$. Hệ số co là $\\tfrac12$, nhưng $T(1)=\\tfrac32\\notin S$. Nghiệm của $Tx=x$ là $2\\notin S$.",
+      "weaker": "Với lợi ích không bị chặn, có thể dùng weighted sup norm, hoặc giới hạn trạng thái vào một tập compact chứa đường đi tối ưu."
+    }
+  ],
+  "proof_sketch": "**Bước 1, dãy Cauchy.** Đặt $v_n=T^nv_0$. Áp dụng contraction liên tiếp: $\\rho(v_{n+1},v_n)\\le\\beta^n\\rho(v_1,v_0)$. Cộng theo bất đẳng thức tam giác: với $m>n$,\n\n$$\\rho(v_m,v_n)\\le\\frac{\\beta^n}{1-\\beta}\\rho(v_1,v_0).$$\n\n**Bước 2, giới hạn là điểm bất động.** Không gian đầy đủ nên $v_n\\to v\\in S$. $T$ liên tục (vì là contraction), nên $Tv=\\lim Tv_n=\\lim v_{n+1}=v$.\n\n**Bước 3, duy nhất.** Nếu $Tv=v$ và $T\\hat v=\\hat v$ thì $\\rho(v,\\hat v)\\le\\beta\\rho(v,\\hat v)$, nên $\\rho(v,\\hat v)=0$.\n\n**Blackwell.** Với $f,g\\in B(X)$, $f\\le g+\\|f-g\\|$. Đơn điệu rồi discounting: $Tf\\le T(g+\\|f-g\\|)\\le Tg+\\beta\\|f-g\\|$. Đổi vai $f$ và $g$, rồi lấy sup: $\\|Tf-Tg\\|\\le\\beta\\|f-g\\|$.\n\n**Toán tử Bellman.** $v$ lớn hơn thì max lớn hơn, nên đơn điệu. Cộng hằng số $a$ vào $v$ làm vế phải tăng đúng $\\beta a$, nên discounting đúng.",
+  "econ_use": [
+    {
+      "ref": "Stokey, Lucas và Prescott (1989), chương 4",
+      "where": "Contraction trên không gian hàm liên tục bị chặn cho sự tồn tại và duy nhất của hàm giá trị. Áp dụng tiếp trên tập con các hàm lõm hoặc đơn điệu để suy ra tính chất của $V$."
+    },
+    {
+      "ref": "McCall (1970), Economics of Information and Job Search, QJE 84(1)",
+      "where": "Kinh tế lao động: người tìm việc so nhận lương $w$ với chờ thêm. Phương trình Bellman là contraction và cho reservation wage duy nhất (bài tập 3)."
+    },
+    {
+      "ref": "Cai và Lontzek (2019), The Social Cost of Carbon with Economic and Climate Risks, JPE 127(6)",
+      "where": "Kinh tế khí hậu: giải quy hoạch động nhiều trạng thái với rủi ro khí hậu. Phương pháp số dựa trên phép lặp Bellman. (Chi tiết thuật toán: cần đối chiếu.)"
+    }
+  ],
+  "pitfalls": [
+    "**Dừng vì hai bước liên tiếp gần nhau.** $\\|V_n-V_{n-1}\\|<\\varepsilon$ chỉ cho $\\|V_n-V\\|\\le\\frac{\\beta}{1-\\beta}\\varepsilon$. Với $\\beta=0{,}99$, sai số thật có thể gấp $99$ lần.",
+    "**Coi $\\beta$ là tốc độ chính xác.** $\\beta$ là chặn trên của tỷ số. Những bước đầu có thể co nhanh hơn.",
+    "**Bỏ qua tính bị chặn.** $\\ln c$ không bị chặn trên $k>0$. Phải giới hạn miền, hoặc kiểm tra nghiệm đóng trực tiếp.",
+    "**Quên kiểm tra điểm bất động là giá trị thật.** Định lý nói phương trình Bellman có nghiệm duy nhất trong không gian đã chọn. Việc nghiệm đó bằng giá trị của bài toán vô hạn kỳ cần thêm principle of optimality."
+  ],
+  "prereqs": [
+    "berge-maximum"
+  ],
+  "exercises": [
+    {
+      "level": 1,
+      "prompt": "Một trái phiếu trả $1$ đồng mỗi kỳ, bắt đầu từ kỳ này. Hệ số chiết khấu $\\beta\\in(0,1)$. Viết giá trị $v$ thành điểm bất động của một ánh xạ trên $\\mathbb{R}$. Xuất phát từ $v_0=0$, tính $v_n$ và sai số.",
+      "hints": [
+        "Giá trị hôm nay bằng khoản trả hôm nay cộng giá trị ngày mai đã chiết khấu.",
+        "$Tv=1+\\beta v$. Hệ số co là bao nhiêu?",
+        "Cộng cấp số nhân."
+      ],
+      "solution": "$Tv=1+\\beta v$ là contraction hệ số $\\beta$ trên $\\mathbb{R}$. Điểm bất động là $v=\\frac1{1-\\beta}$. $v_n=\\frac{1-\\beta^n}{1-\\beta}$, nên sai số là $\\frac{\\beta^n}{1-\\beta}=\\beta^n|v_0-v|$, đúng bằng chặn trong định lý."
+    },
+    {
+      "level": 2,
+      "prompt": "Với $u=\\ln c$ và $k'=k^\\alpha-c$, đoán $V(k)=A+B\\ln k$. Tìm $B$ và policy.",
+      "hints": [
+        "Thay phỏng đoán vào vế phải và lấy điều kiện bậc nhất theo $k'$.",
+        "Được $k'=\\frac{\\beta B}{1+\\beta B}k^\\alpha$. Thay lại.",
+        "So hệ số của $\\ln k$ ở hai vế."
+      ],
+      "solution": "Điều kiện bậc nhất: $\\frac1{k^\\alpha-k'}=\\frac{\\beta B}{k'}$, nên $k'=\\frac{\\beta B}{1+\\beta B}k^\\alpha$.\n\nHệ số của $\\ln k$: $B=\\alpha+\\alpha\\beta B$, vậy $B=\\frac{\\alpha}{1-\\alpha\\beta}$. Khi đó $\\beta B/(1+\\beta B)=\\alpha\\beta$ và $k'=\\alpha\\beta k^\\alpha$.\n\nSo hằng số: $A=\\frac1{1-\\beta}\\left[\\ln(1-\\alpha\\beta)+\\frac{\\alpha\\beta}{1-\\alpha\\beta}\\ln(\\alpha\\beta)\\right]$."
+    },
+    {
+      "level": 3,
+      "prompt": "Mô hình McCall: mỗi kỳ một người thất nghiệp nhận đề nghị lương $w\\in[0,\\bar w]$, độc lập theo phân phối $F$. Nhận thì làm mãi với lương $w$. Từ chối thì nhận trợ cấp $b\\ge0$ và chờ kỳ sau. Viết toán tử Bellman, kiểm tra Blackwell, và mô tả policy.",
+      "hints": [
+        "Giá trị của việc nhận là $w/(1-\\beta)$.",
+        "$(Tv)(w)=\\max\\{w/(1-\\beta),\\ b+\\beta\\int v\\,dF\\}$.",
+        "Vế từ chối không phụ thuộc $w$. Vế nhận tăng theo $w$."
+      ],
+      "solution": "$(Tv)(w)=\\max\\left\\{\\frac w{1-\\beta},\\ b+\\beta\\int_0^{\\bar w}v(x)\\,dF(x)\\right\\}$ trên không gian các hàm liên tục bị chặn trên $[0,\\bar w]$, một không gian đầy đủ.\n\nĐơn điệu: $v$ lớn hơn thì tích phân lớn hơn. Discounting: cộng $a\\ge0$ vào $v$ làm vế từ chối tăng $\\beta a$, nên max tăng nhiều nhất $\\beta a$. Vậy $T$ là contraction hệ số $\\beta$ và có $v$ duy nhất.\n\nVế từ chối là một hằng số, vế nhận tăng ngặt theo $w$. Nếu hai vế cắt nhau trong $[0,\\bar w]$, có reservation wage $w^*$ với $\\frac{w^*}{1-\\beta}=b+\\beta\\int v\\,dF$: nhận khi $w\\ge w^*$, từ chối khi $w<w^*$."
+    }
+  ],
+  "viz": "contraction-vfi"
+}

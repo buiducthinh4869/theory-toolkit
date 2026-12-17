@@ -1,4 +1,5 @@
-import { loadCard, loadIndex, validId, TIERS } from './core/cards.js';
+import { loadCard, loadIndex, TIERS } from './core/cards.js';
+import { mountViz } from './core/viz.js';
 import { h, inline, rich } from './core/render.js';
 import { initTheme } from './core/theme.js';
 
@@ -25,17 +26,18 @@ function conditionRow(c, getViz) {
     btn.textContent = ok ? 'Phá điều kiện này' : 'Khôi phục điều kiện';
   };
   btn.addEventListener('click', () => {
-    getViz()?.setCondition(c.viz_key, !holds);
+    getViz()?.setCondition(self.key, !holds);
     document.getElementById('viz').scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
   // Không có mô phỏng, hoặc thẻ không khai viz_key: ẩn nút và trạng thái.
   state.hidden = btn.hidden = true;
-  return { key: c.viz_key, row, sync, enable() { state.hidden = btn.hidden = false; sync(true); } };
+  const self = { key: c.viz_key, cond: c.cond, row, sync, enable() { state.hidden = btn.hidden = false; sync(true); } };
+  return self;
 }
 
 async function main() {
   const id = new URLSearchParams(location.search).get('id') ?? document.body.dataset.id;
-  const [card, index] = await Promise.all([loadCard(id), loadIndex().catch(() => [])]);   // index chỉ để lấy tên prereq
+  const [card, index] = await Promise.all([loadCard(id), loadIndex().catch(() => ({ cards: [] }))]);   // index chỉ để lấy tên prereq
   document.title = card.title;
 
   let viz = null;
@@ -46,6 +48,7 @@ async function main() {
     h('header', { cls: 'opening' },
       h('h1', {}, `${card.title}. Tầng ${card.tier}: ${TIERS[card.tier] ?? ''}`),
       card.hook && h('p', { cls: 'hook' }, ...inline(card.hook)),
+      h('p', { cls: 'byline' }, 'Gia sư AI hướng dẫn'),
       card.intuition && rich(card.intuition, 'intuition')),
     card.viz && vizBox,
     part('statement', 'Phát biểu chính xác', false, rich(card.statement), h('p', { cls: 'source' }, `Nguồn: ${card.source}`)),
@@ -57,7 +60,7 @@ async function main() {
       h('ul', { cls: 'pitfalls' }, ...card.pitfalls.map(p => h('li', {}, rich(p))))),
     card.prereqs?.length && part('prereqs', 'Cần biết trước', false,
       h('ul', { cls: 'uses' }, ...card.prereqs.map(p => {
-        const c = index.find(x => x.id === p);
+        const c = index.cards.find(x => x.id === p);
         return h('li', {}, c?.ready ? h('a', { href: `card.html?id=${encodeURIComponent(p)}` }, c.title) : `${c?.title ?? p} (chưa có thẻ)`);
       }))),
     card.exercises?.length && part('exercises', 'Bài tập', false, ...card.exercises.map((e, i) =>
@@ -66,17 +69,13 @@ async function main() {
   ];
   root.replaceChildren(...kids.filter(Boolean));
 
-  if (card.viz && validId(card.viz)) {
-    try {
-      const mod = await import(`./viz/${card.viz}.js`);
-      viz = mod.mount(vizBox, {
-        onConditionChange: states => rows.forEach(r => r.key in states && r.sync(states[r.key])),
-      });
-      rows.forEach(r => r.key && r.enable());
-    } catch (e) {
-      console.error(e);
-      vizBox.replaceChildren(h('p', {}, 'Mô phỏng không tải được. Phần còn lại của thẻ vẫn dùng bình thường.'));
-    }
+  if (card.viz) {
+    const got = await mountViz(card.viz, vizBox, {
+      onConditionChange: states => rows.forEach(r => r.key in states && r.sync(states[r.key])),
+    });
+    if (!got) return;
+    viz = got.viz;
+    for (const r of rows) { r.key ??= got.mod.conditionKey?.(r.cond); if (got.mod.CONDITIONS.includes(r.key)) r.enable(); }
   }
 }
 

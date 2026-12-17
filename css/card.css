@@ -7,7 +7,9 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) var(--
   letter-spacing: -.012em;
   max-width: 21em; margin-top: 10px; text-wrap: balance;
 }
-.intuition { max-width: 66ch; margin-top: 18px; }
+.byline { margin-top: 18px; font: 500 14px/1.4 var(--sans); color: var(--ink-2); }
+.intuition { max-width: 66ch; margin-top: 14px; }
+.byline + .intuition { margin-top: 6px; }
 
 #viz { margin-top: 30px; }
 

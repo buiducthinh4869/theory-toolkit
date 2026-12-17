@@ -10,8 +10,8 @@ export function exerciseView(ex, number, { best = 0, onHint } = {}) {
 
   const sync = () => {
     btn.textContent = used < hints.length ? `Mở gợi ý ${used + 1}` : 'Mở lời giải';
-    btn.hidden = solved;
-    count.textContent = `Đã dùng ${used}/${hints.length} gợi ý${solved ? ', đã xem lời giải' : ''}${best > used ? `. Lần trước dùng ${best}` : ''}`;
+    btn.hidden = solved || (used === hints.length && !ex.solution);
+    count.textContent = `Đã dùng ${used}/${hints.length} gợi ý${solved ? ', đã xem lời giải' : used === hints.length && !ex.solution ? '. Thẻ này chưa có lời giải' : ''}${best > used ? `. Lần trước dùng ${best}` : ''}`;
   };
   btn.addEventListener('click', () => {
     if (used < hints.length) {

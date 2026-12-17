@@ -1,28 +1,20 @@
 // Tiến độ: localStorage là bản chạy ngay, Google Sheet là bản lâu dài (nếu người dùng đã cài).
 import { get, set } from './store.js';
-import { blank, dayString, grade, mergeRecords, ISO } from './leitner.js';
-import { validId } from './cards.js';
+import { blank, dayString, grade, keyOf, mergeRecords, upgrade, valid } from './leitner.js';
 
 const now = () => new Date().toISOString();
 export const today = () => dayString(new Date());
-
-const good = r => r && validId(r.card_id) && Number.isInteger(r.box) && r.box >= 0 && r.box <= 5
-  && Number.isInteger(r.hints_used) && typeof r.updated_at === 'string'
-  && [r.last_review, r.next_due].every(d => d === '' || ISO.test(d));
 let memory = null;                                     // dùng khi localStorage bị chặn
 
-export function all() {
-  const raw = get('progress') ?? memory ?? {};
-  return Object.fromEntries(Object.values(raw).filter(good).map(r => [r.card_id, r]));
-}
+const byKey = list => Object.fromEntries(list.map(upgrade).filter(valid).map(r => [keyOf(r), r]));
+export const all = () => byKey(Object.values(get('progress') ?? memory ?? {}));
 function save(records) { memory = records; set('progress', records); }
-export const record = id => all()[id] ?? blank(id);
+const put = r => { save({ ...all(), [keyOf(r)]: r }); return r; };
+export const record = (id, type = 'card') => all()[`${type}/${id}`] ?? blank(id, type);
 
-export function rate(id, remembered) {
-  const r = grade(record(id), remembered, today(), now());
-  save({ ...all(), [id]: r });
-  return r;
-}
+export const rate = (id, remembered) => put(grade(record(id), remembered, today(), now()));
+export const isDone = (type, id) => record(id, type).read_status === 'done';
+export const setDone = (type, id, done) => put({ ...record(id, type), read_status: done ? 'done' : '', updated_at: now() });
 
 // Số gợi ý nhiều nhất từng dùng ở mỗi bài. hints_used là tổng của thẻ.
 export const hintsOf = id => get(`hints:${id}`, {});
@@ -32,7 +24,7 @@ export function noteHints(id, exercise, used) {
   h[exercise] = used;
   set(`hints:${id}`, h);
   const total = Object.values(h).reduce((a, b) => a + b, 0), r = record(id);
-  if (total > r.hints_used) save({ ...all(), [id]: { ...r, hints_used: total, updated_at: now() } });
+  if (total > r.hints_used) put({ ...r, hints_used: total, updated_at: now() });
 }
 
 /* Đồng bộ. Địa chỉ và khóa chỉ nằm trong trình duyệt này, không nằm trong repo. */
@@ -55,6 +47,6 @@ export async function sync() {
   });
   const data = await res.json();
   if (!data.ok) throw new Error(data.error || 'Google Sheet từ chối');
-  save(mergeRecords(all(), Object.fromEntries(data.rows.filter(good).map(r => [r.card_id, r]))));
+  save(mergeRecords(all(), byKey(data.rows)));
   return 'ok';
 }

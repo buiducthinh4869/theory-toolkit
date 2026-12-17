@@ -1,0 +1,96 @@
+{
+  "id": "brouwer-kakutani",
+  "tier": 4,
+  "title": "Brouwer và Kakutani",
+  "hook": "Giá cả thị trường phụ thuộc lẫn nhau. Có chắc tồn tại một bộ giá mà ở đó mọi người cùng hài lòng với lựa chọn của mình không?",
+  "intuition": "Cân bằng là một điểm không còn bị đẩy đi. Nếu quy tắc điều chỉnh biến trạng thái $x$ thành $f(x)$, cân bằng là $x=f(x)$.\n\nBrouwer nói: trên một miền gọn, đặc và không thủng, một phép biến đổi liên tục luôn để lại ít nhất một điểm đứng yên. Kakutani mở rộng điều đó cho trường hợp mỗi người có nhiều phản ứng tốt nhất.",
+  "statement": "**Brouwer.** Cho $K\\subseteq\\mathbb{R}^n$ khác rỗng, compact và lồi. Nếu $f:K\\to K$ liên tục thì tồn tại $x^*\\in K$ với $f(x^*)=x^*$.\n\n**Kakutani.** Cho $K\\subseteq\\mathbb{R}^n$ khác rỗng, compact và lồi. Cho correspondence $F:K\\rightrightarrows K$ sao cho:\n\n(i) $F(x)$ khác rỗng và lồi với mọi $x\\in K$;\n\n(ii) $F$ có đồ thị đóng: nếu $x_n\\to x$, $y_n\\to y$ và $y_n\\in F(x_n)$ với mọi $n$, thì $y\\in F(x)$.\n\nKhi đó tồn tại $x^*\\in K$ với $x^*\\in F(x^*)$.\n\n**Liên hệ.** Với $F$ đơn trị $F(x)=\\{f(x)\\}$ và $K$ compact, đồ thị đóng tương đương với $f$ liên tục. Vậy Kakutani chứa Brouwer.\n\n**Áp dụng.** Trong trò chơi hữu hạn, đặt $K$ là tích các tập chiến lược trộn và $F$ là tích các best response. Điểm bất động của $F$ là cân bằng Nash.\n\nCác định lý chỉ cho sự tồn tại. Chúng không nói cân bằng duy nhất, ổn định, hay cách tính.",
+  "source": "Kakutani (1941), A Generalization of Brouwer's Fixed Point Theorem, Duke Mathematical Journal 8(3). Mas-Colell, Whinston và Green (1995), Mathematical Appendix, mục M.I (cần đối chiếu). Nash (1950), Equilibrium Points in n-Person Games, PNAS 36(1).",
+  "conditions": [
+    {
+      "viz_key": "cont",
+      "cond": "$f$ liên tục, hoặc $F$ có đồ thị đóng",
+      "role": "Không cho đồ thị nhảy qua đường 45° mà không chạm nó.",
+      "counterexample": "$K=[0,1]$, $f(x)=1$ khi $x\\le\\tfrac12$ và $f(x)=0$ khi $x>\\tfrac12$. Nửa trái có $f(x)>x$, nửa phải có $f(x)<x$. Không có điểm bất động.",
+      "weaker": "Trong $\\mathbb{R}$, nếu $f:[0,1]\\to[0,1]$ không giảm thì điểm bất động tồn tại dù $f$ có nhảy (Tarski)."
+    },
+    {
+      "viz_key": "compact",
+      "cond": "$K$ compact",
+      "role": "Chặn không cho điểm bất động trôi ra ngoài miền.",
+      "counterexample": "$K=[0,1)$, $f(x)=(1+x)/2$. $f$ liên tục và đi từ $K$ vào $K$. Phương trình $f(x)=x$ chỉ có nghiệm $x=1\\notin K$.",
+      "weaker": "Nếu $K$ đóng, lồi và $f(K)$ nằm trong một tập con compact của $K$, kết luận vẫn đúng (Schauder)."
+    },
+    {
+      "viz_key": "domain",
+      "cond": "$K$ lồi",
+      "role": "Miền không được rời rạc hay có lỗ để phép biến đổi quay quanh.",
+      "counterexample": "Matching pennies chỉ với chiến lược thuần: $K=\\{0,1\\}^2$. Mỗi best response có đúng một phần tử, nên giá trị lồi. Đồ thị đóng. Nhưng không tổ hợp nào là cân bằng.",
+      "weaker": "Với Brouwer, chỉ cần $K$ đồng phôi với một tập compact lồi khác rỗng. Tính lồi không phải bản chất, nhưng miền có lỗ như hình vành khăn thì hỏng."
+    },
+    {
+      "viz_key": "values",
+      "cond": "$F(x)$ lồi (và khác rỗng)",
+      "role": "Khi một người bàng quan, mọi cách trộn giữa các phản ứng tốt nhất cũng phải là phản ứng tốt nhất. Nhờ vậy đồ thị của $F$ không có khe.",
+      "counterexample": "Giữ $K=[0,1]^2$, nhưng khi bàng quan người chơi chỉ được chọn $0$ hoặc $1$. Khi đó giá trị tại $\\tfrac12$ là $\\{0,1\\}$, không lồi. Đồ thị vẫn đóng, và không có điểm bất động.",
+      "weaker": "Trong trò chơi, quasiconcavity của lợi ích theo hành động của chính mình là đủ để best response có giá trị lồi. Có thể thay giá trị lồi bằng giá trị contractible (Eilenberg–Montgomery)."
+    }
+  ],
+  "proof_sketch": "**Brouwer trong một chiều.** Đặt $g(x)=f(x)-x$ trên $[0,1]$. $g(0)\\ge0$ và $g(1)\\le0$. Intermediate value theorem cho $x^*$ với $g(x^*)=0$.\n\n**Brouwer tổng quát.** Chia simplex thành các simplex nhỏ và gán nhãn mỗi đỉnh theo một tọa độ không tăng dưới $f$. Bổ đề Sperner cho một simplex nhỏ mang đủ nhãn. Cho lưới mịn dần. Compactness cho một điểm giới hạn, và tính liên tục biến nó thành điểm bất động. Một tập compact lồi bất kỳ đồng phôi với một simplex.\n\n**Từ Brouwer sang Kakutani.** Với mỗi lưới có độ mịn $1/n$, chọn một phần tử của $F$ tại từng đỉnh rồi nội suy tuyến tính. Hàm nội suy $f_n$ liên tục, nên có $x_n=f_n(x_n)$ theo Brouwer. $x_n$ là trung bình có trọng số của các điểm $y_n^j\\in F(v_n^j)$ với $v_n^j$ là các đỉnh gần $x_n$.\n\nLấy dãy con hội tụ: $x_n\\to x^*$, $v_n^j\\to x^*$, $y_n^j\\to y^j$, và các trọng số cũng hội tụ. Đồ thị đóng cho $y^j\\in F(x^*)$. $x^*$ là trung bình có trọng số của các $y^j$, nên giá trị lồi cho $x^*\\in F(x^*)$.",
+  "econ_use": [
+    {
+      "ref": "Nash (1950), Equilibrium Points in n-Person Games, PNAS 36(1)",
+      "where": "Áp dụng Kakutani cho tích các best response để chứng minh trò chơi hữu hạn luôn có cân bằng trong chiến lược trộn."
+    },
+    {
+      "ref": "Arrow và Debreu (1954), Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3)",
+      "where": "Tồn tại giá cân bằng trong nền kinh tế cạnh tranh, qua một trò chơi suy rộng có thêm người chọn giá. (Số mục: cần đối chiếu.)"
+    },
+    {
+      "ref": "Mô hình không gian và thương mại",
+      "where": "Tiền lương cân bằng giữa các vùng thường được viết thành điểm bất động của một ánh xạ dư cầu. Brouwer cho sự tồn tại, còn tính duy nhất cần lập luận khác."
+    }
+  ],
+  "pitfalls": [
+    "**Gọi sai điều kiện bị phá.** Cấm chiến lược trộn làm hỏng tính lồi của miền, không phải tính lồi của giá trị. Với đối thủ chơi thuần, best response trong matching pennies chỉ có một phần tử, và tập một phần tử luôn lồi.",
+    "**Coi cân bằng là duy nhất.** Hình trái của mô phỏng có thể có ba, bốn hay năm điểm bất động. Định lý chỉ hứa ít nhất một.",
+    "**Nhầm với contraction.** Brouwer không cho thuật toán. Lặp $x_{n+1}=f(x_n)$ có thể chạy vòng mãi.",
+    "**Quên kiểm tra $F(K)\\subseteq K$.** Ánh xạ đi ra ngoài miền thì định lý không áp dụng. Trong mô hình cân bằng, bước này thường là chỗ khó nhất."
+  ],
+  "prereqs": [
+    "berge-maximum"
+  ],
+  "exercises": [
+    {
+      "level": 1,
+      "prompt": "Cho $f:[0,1]\\to[0,1]$ không giảm, có thể có bước nhảy. Chứng minh $f$ có điểm bất động.",
+      "hints": [
+        "Xét $A=\\{x:f(x)\\ge x\\}$. Tập này có rỗng không?",
+        "Đặt $s=\\sup A$. So sánh $f(s)$ với mọi $x\\in A$.",
+        "Từ $f(s)\\ge s$, áp dụng $f$ lần nữa."
+      ],
+      "solution": "$0\\in A$. Đặt $s=\\sup A$. Với mọi $x\\in A$, $x\\le s$ nên $x\\le f(x)\\le f(s)$. Vậy $f(s)\\ge s$.\n\nÁp dụng $f$: $f(f(s))\\ge f(s)$, nên $f(s)\\in A$ và $f(s)\\le s$. Vậy $f(s)=s$.\n\nTính liên tục là điều kiện đủ trong Brouwer, không phải điều kiện cần để điểm bất động tồn tại."
+    },
+    {
+      "level": 2,
+      "prompt": "Matching pennies, nhưng người 1 nhận $a>0$ khi cả hai ra ngửa (thay vì $1$). Các lợi ích khác giữ nguyên: người 1 nhận $1$ khi cả hai sấp, $-1$ khi khác nhau; người 2 nhận $-1$ khi giống nhau, $1$ khi khác nhau. Tìm cân bằng. Ai đổi chiến lược khi $a$ tăng?",
+      "hints": [
+        "Cân bằng trộn làm đối phương bàng quan.",
+        "Người 1 bàng quan khi $aq-(1-q)=-q+(1-q)$.",
+        "Lợi ích của người 2 có phụ thuộc $a$ không?"
+      ],
+      "solution": "Người 1 bàng quan khi $(a+1)q-1=1-2q$, tức $q=\\frac{2}{a+3}$. Người 2 bàng quan khi $p=\\tfrac12$. Khi $a$ tăng, người 1 vẫn trộn $\\tfrac12$, còn người 2 ra ngửa ít hơn. Thay đổi lợi ích của một người làm đổi chiến lược của người kia. Với $a=1$ ta có lại $(\\tfrac12,\\tfrac12)$."
+    },
+    {
+      "level": 3,
+      "prompt": "Cho $K$ là đường tròn đơn vị trong $\\mathbb{R}^2$ và $f$ là phép quay góc $90°$. Điều kiện nào của Brouwer hỏng? Nếu $K$ là cả hình tròn đặc thì sao?",
+      "hints": [
+        "Kiểm tra lần lượt: khác rỗng, compact, liên tục, lồi.",
+        "Đoạn thẳng nối hai điểm trên đường tròn có nằm trên đường tròn không?",
+        "Tâm hình tròn đi đâu dưới phép quay?"
+      ],
+      "solution": "Đường tròn khác rỗng và compact, phép quay liên tục và đi từ $K$ vào $K$. Chỉ có tính lồi hỏng, và không điểm nào đứng yên. Với hình tròn đặc, $K$ lồi và tâm là điểm bất động, đúng như Brouwer hứa."
+    }
+  ],
+  "viz": "brouwer-kakutani"
+}

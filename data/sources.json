@@ -1,0 +1,187 @@
+[
+  {
+    "id": "acemoglu-2007",
+    "title": "Introduction to Modern Economic Growth, draft v1.1",
+    "author": "Daron Acemoglu",
+    "year": 2007,
+    "url": "https://www.theigc.org/wp-content/uploads/2016/06/acemoglu-2007.pdf",
+    "type": "giáo trình (bản thảo)",
+    "chapters": [
+      {
+        "ch": "6",
+        "title": "Dynamic Programming and Optimal Growth",
+        "tiers": [
+          5
+        ]
+      },
+      {
+        "ch": "7",
+        "title": "Review of the Theory of Optimal Control",
+        "tiers": [
+          5
+        ]
+      },
+      {
+        "ch": "8",
+        "title": "The Neoclassical Growth Model",
+        "tiers": [
+          5
+        ]
+      },
+      {
+        "ch": "16",
+        "title": "Stochastic Dynamic Programming",
+        "tiers": [
+          6
+        ]
+      },
+      {
+        "ch": "17",
+        "title": "Neoclassical Growth Under Uncertainty",
+        "tiers": [
+          6
+        ]
+      },
+      {
+        "ch": "29",
+        "title": "Review of Basic Set Theory",
+        "tiers": [
+          1
+        ]
+      },
+      {
+        "ch": "30",
+        "title": "Functions of Several Variables",
+        "tiers": [
+          2
+        ]
+      },
+      {
+        "ch": "31",
+        "title": "Review of Ordinary Differential Equations",
+        "tiers": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sundaram",
+    "title": "A First Course in Optimization Theory",
+    "author": "Rangarajan K. Sundaram",
+    "year": 1996,
+    "url": "",
+    "type": "sách",
+    "chapters": [
+      {
+        "ch": "",
+        "title": "Toàn bộ",
+        "tiers": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "milgrom-shannon-1994",
+    "title": "Monotone Comparative Statics, Econometrica",
+    "author": "Paul Milgrom, Chris Shannon",
+    "year": 1994,
+    "url": "",
+    "type": "bài báo",
+    "chapters": [
+      {
+        "ch": "",
+        "title": "Toàn bộ",
+        "tiers": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mwg",
+    "title": "Microeconomic Theory",
+    "author": "Andreu Mas-Colell, Michael D. Whinston, Jerry R. Green",
+    "year": 1995,
+    "url": "",
+    "type": "sách",
+    "chapters": [
+      {
+        "ch": "",
+        "title": "Toàn bộ",
+        "tiers": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slp",
+    "title": "Recursive Methods in Economic Dynamics",
+    "author": "Nancy L. Stokey, Robert E. Lucas, Edward C. Prescott",
+    "year": 1989,
+    "url": "",
+    "type": "sách",
+    "chapters": [
+      {
+        "ch": "",
+        "title": "Toàn bộ",
+        "tiers": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "borgers",
+    "title": "An Introduction to the Theory of Mechanism Design",
+    "author": "Tilman Börgers",
+    "year": 2015,
+    "url": "",
+    "type": "sách",
+    "chapters": [
+      {
+        "ch": "",
+        "title": "Toàn bộ",
+        "tiers": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pissarides",
+    "title": "Equilibrium Unemployment Theory",
+    "author": "Christopher A. Pissarides",
+    "year": 2000,
+    "url": "",
+    "type": "sách",
+    "chapters": [
+      {
+        "ch": "",
+        "title": "Toàn bộ",
+        "tiers": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quantecon",
+    "title": "QuantEcon (code)",
+    "author": "QuantEcon",
+    "year": null,
+    "url": "https://quantecon.org/",
+    "type": "trang web",
+    "chapters": [
+      {
+        "ch": "",
+        "title": "Toàn bộ",
+        "tiers": [
+          5
+        ]
+      }
+    ]
+  }
+]

@@ -1,82 +1,105 @@
-[
-  {
-    "id": "weierstrass",
-    "tier": 1,
-    "title": "Định lý Weierstrass",
-    "prereqs": [],
-    "ready": false
-  },
-  {
-    "id": "hemicontinuity",
-    "tier": 1,
-    "title": "Correspondence: uhc và lhc",
-    "prereqs": [],
-    "ready": false
-  },
-  {
-    "id": "berge-maximum",
-    "tier": 2,
-    "title": "Định lý maximum của Berge",
-    "prereqs": [
-      "weierstrass",
-      "hemicontinuity"
-    ],
-    "hook": "Giá gạo tăng một chút. Cầu gạo của một hộ gia đình có nhảy đột ngột không?",
-    "ready": true
-  },
-  {
-    "id": "envelope",
-    "tier": 2,
-    "title": "Envelope theorem",
-    "prereqs": [],
-    "ready": false
-  },
-  {
-    "id": "kkt-cq",
-    "tier": 2,
-    "title": "KKT và constraint qualification",
-    "prereqs": [],
-    "ready": false
-  },
-  {
-    "id": "topkis",
-    "tier": 3,
-    "title": "Định lý Topkis",
-    "prereqs": [],
-    "ready": false
-  },
-  {
-    "id": "brouwer-kakutani",
-    "tier": 4,
-    "title": "Brouwer và Kakutani",
-    "prereqs": [
-      "berge-maximum"
-    ],
-    "ready": false
-  },
-  {
-    "id": "contraction-vfi",
-    "tier": 5,
-    "title": "Contraction mapping và value function iteration",
-    "prereqs": [
-      "berge-maximum"
-    ],
-    "ready": false
-  },
-  {
-    "id": "ramsey-phase",
-    "tier": 5,
-    "title": "Sơ đồ pha Ramsey",
-    "prereqs": [],
-    "ready": false
-  },
-  {
-    "id": "myerson-ironing",
-    "tier": 7,
-    "title": "Virtual value và ironing",
-    "prereqs": [
-      "envelope"
-    ],
-    "ready": false
-  }
-]
+{
+  "cards": [
+    {
+      "id": "weierstrass",
+      "tier": 1,
+      "title": "Định lý Weierstrass",
+      "prereqs": [],
+      "ready": false
+    },
+    {
+      "id": "berge-maximum",
+      "tier": 2,
+      "title": "Berge Maximum Theorem",
+      "prereqs": [
+        "weierstrass"
+      ],
+      "hook": "Giá thay đổi một chút, lựa chọn tối ưu của hộ gia đình có nhảy đột ngột không?",
+      "ready": true
+    },
+    {
+      "id": "envelope",
+      "tier": 2,
+      "title": "Envelope theorem",
+      "prereqs": [
+        "berge-maximum"
+      ],
+      "hook": "Giá cà phê tăng một chút. Lợi nhuận của trang trại tăng bao nhiêu, khi trang trại được tự chỉnh sản lượng?",
+      "ready": true
+    },
+    {
+      "id": "kkt-cq",
+      "tier": 2,
+      "title": "KKT và constraint qualification",
+      "prereqs": [],
+      "hook": "Nới ngân sách thêm một đồng đáng giá bao nhiêu? Khi nào con số đó không tồn tại?",
+      "ready": true
+    },
+    {
+      "id": "implicit-function",
+      "tier": 2,
+      "title": "Định lý hàm ẩn",
+      "prereqs": [],
+      "ready": false
+    },
+    {
+      "id": "topkis",
+      "tier": 3,
+      "title": "Định lý Topkis",
+      "prereqs": [],
+      "hook": "Công nghệ mới giúp lao động có kỹ năng làm ra nhiều hơn. Doanh nghiệp có chắc sẽ thuê nhiều hơn không, nếu ta không biết hàm chi phí có lồi hay không?",
+      "ready": true
+    },
+    {
+      "id": "brouwer-kakutani",
+      "tier": 4,
+      "title": "Brouwer và Kakutani",
+      "prereqs": [
+        "berge-maximum"
+      ],
+      "hook": "Giá cả thị trường phụ thuộc lẫn nhau. Có chắc tồn tại một bộ giá mà ở đó mọi người cùng hài lòng với lựa chọn của mình không?",
+      "ready": true
+    },
+    {
+      "id": "contraction-vfi",
+      "tier": 5,
+      "title": "Contraction mapping và value function iteration",
+      "prereqs": [
+        "berge-maximum"
+      ],
+      "hook": "Một gia đình phải chọn tiết kiệm cho mọi năm về sau. Làm sao giải bài toán vô hạn kỳ bằng một phép tính lặp đi lặp lại?",
+      "ready": true
+    },
+    {
+      "id": "ramsey-phase",
+      "tier": 5,
+      "title": "Sơ đồ pha Ramsey",
+      "prereqs": [],
+      "hook": "Một nước nghèo vốn nên tiêu dùng bao nhiêu ngay hôm nay? Vì sao chỉ có đúng một câu trả lời?",
+      "ready": true
+    },
+    {
+      "id": "myerson-ironing",
+      "tier": 7,
+      "title": "Virtual value và ironing",
+      "prereqs": [
+        "envelope"
+      ],
+      "hook": "Nhà nước đấu giá một mỏ cát. Có nên đặt giá sàn cao đến mức đôi khi không bán được không?",
+      "ready": true
+    },
+    {
+      "id": "dmp",
+      "tier": 8,
+      "title": "Mô hình tìm việc DMP",
+      "prereqs": [],
+      "ready": false
+    }
+  ],
+  "reading": [
+    {
+      "ch": 6,
+      "title": "MẪU: Dynamic Programming and Optimal Growth"
+    }
+  ]
+}

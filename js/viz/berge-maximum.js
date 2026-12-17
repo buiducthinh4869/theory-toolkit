@@ -15,6 +15,8 @@ export const CASES = {
   fcont:   { f: x => (x < 1 ? x : 0), C: () => seg(0, 1) },
 };
 export const CONDITIONS = ['lhc', 'uhc', 'compact', 'fcont'];
+// Thẻ không khai viz_key thì nối theo chữ trong cond.
+export const conditionKey = cond => (/lhc/.test(cond) ? 'lhc' : /uhc/.test(cond) ? 'uhc' : /compact/.test(cond) ? 'compact' : /liên tục/.test(cond) ? 'fcont' : undefined);
 
 // Nghiệm giải tích. f tăng trên [0,1) ở mọi trường hợp, nên sup luôn là hi.
 export function solve(name, t) {
@@ -253,7 +255,7 @@ export function mount(container, { onConditionChange } = {}) {
 
   function draw() {
     const c = CASES[name].C(t), s = solve(name, t);
-    const set = c.open ? '(0, 1)' : c.hi > c.lo ? `[0, ${short(c.hi)}]` : '{0}';
+    const set = c.open ? '(0; 1)' : c.hi > c.lo ? `[0; ${short(c.hi)}]` : '{0}';
     label.text(usesN() ? `n = ${n}` : `θ = ${num(t)}`);
     slider.property('value', usesN() ? n : t);
     read.text(usesN() ? `C(θ) = ${set}. xₙ = n/(n+1) = ${num(sequence(n))}.` : `C(θ) = ${set}. V(θ) = ${short(s.sup)}, đạt tại x = ${short(s.argmax)}.`);

@@ -1,7 +1,7 @@
 // Chạy từ thư mục gốc của repo: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CASES, CONDITIONS, conclusions, price, sequence, solve } from '../js/viz/berge-maximum.js';
+import { CASES, CONDITIONS, conclusions, conditionKey, price, sequence, solve } from '../js/viz/berge-maximum.js';
 
 const near = (a, b, tol = 1e-3) => assert.ok(Math.abs(a - b) <= tol, `${a} khác ${b}`);
 const contains = (c, x) => (c.open ? x > c.lo && x < c.hi : x >= c.lo && x <= c.hi);
@@ -84,28 +84,20 @@ test('kết luận hiển thị khớp với tính số', () => {
   }
 });
 
-/* Đáp số bài tập trong thẻ */
-const gridMax = (u, ok, hi, N = 400) => {
-  let best = -Infinity;
-  for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) {
-    const x = [hi * i / N, hi * j / N];
-    if (ok(x)) best = Math.max(best, u(x));
-  }
-  return best;
-};
-test('bài tập 1: phép co λ_n x nằm trong B(p_n) và tiến về x', () => {
-  const p = [1, 2], x = [1, 1], m = 3;                       // x nằm đúng trên đường ngân sách
-  for (const e of [0.1, 0.01, 0.001]) {
-    const pn = p.map(v => v + e), cost = pn[0] * x[0] + pn[1] * x[1], lam = Math.min(1, m / cost);
-    assert.ok(lam * cost <= m + 1e-12); assert.ok(1 - lam <= e);
-  }
+test('nút phá nối đúng với điều kiện trong thẻ', async () => {
+  const { readFileSync } = await import('node:fs');
+  const card = JSON.parse(readFileSync(new URL('../data/cards/berge-maximum.json', import.meta.url)));
+  assert.deepEqual(card.conditions.map(c => conditionKey(c.cond)), ['fcont', 'compact', 'lhc', 'uhc']);
 });
-test('bài tập 2: V = max(1/θ, 1)', () => {
-  for (const t of [0.5, 0.8, 1, 1.25, 2])
-    near(gridMax(x => x[0] + x[1], x => t * x[0] + x[1] <= 1 + 1e-12, 2), Math.max(1 / t, 1), 0.011);
-});
-test('bài tập 3: V(0) = 2, V(θ) = 1 khi θ > 0', () => {
-  const V = t => gridMax(x => x[0], x => t * x[0] + x[1] <= t + 1e-12, 2);
-  assert.equal(V(0), 2);
-  for (const t of [0.001, 0.1, 1]) near(V(t), 1, 0.006);
+test('bài tập: tập ngân sách liên tục khi p ≫ 0, w > 0; giá bằng 0 làm hỏng uhc, thu nhập bằng 0 làm hỏng lhc', () => {
+  // phép co λx nằm trong B(p_n) và tiến về x
+  const p = [1, 2], x = [1, 1], w = 3;
+  for (const e of [0.1, 0.01, 0.001]) { const cost = (p[0] + e) * x[0] + (p[1] + e) * x[1], l = Math.min(1, w / cost); assert.ok(l * cost <= w + 1e-12 && 1 - l <= e); }
+  // giá p₁ = 0, w = 1: lhc vẫn đúng, vì co điểm (5, 1) về 0 một chút là đủ khi p₁ = 1/n
+  for (const n of [10, 1e3, 1e6]) { const c = 5 / n + 1, l = Math.min(1, 1 / c); assert.ok(l * c <= 1 + 1e-12 && 1 - l <= 5 / n); }
+  // giá (1, 0), w = 1: B không bị chặn theo x₂
+  // uhc theo tập mở hỏng: O = {x₁ < 1 + 1/(1 + x₂)} chứa B(1, 0), nhưng p = (1 − e, 0) cho x₁ = 1/(1 − e) với x₂ lớn tùy ý, nằm ngoài O
+  for (const e of [0.1, 1e-3]) { const x1 = 1 / (1 - e), x2 = 2 / e; assert.ok((1 - e) * x1 <= 1 + 1e-12); assert.ok(x1 >= 1 + 1 / (1 + x2)); }
+  // w = 0: B = {px ≤ 0}. p = 0 cho mọi x ≥ 0, p > 0 chỉ cho {0}: điểm x = 1 không được tiếp cận.
+  const hi = (q, m) => (q > 0 ? m / q : Infinity); assert.equal(hi(0, 0), Infinity); assert.equal(hi(1e-9, 0), 0);
 });

@@ -1,0 +1,93 @@
+{
+  "id": "myerson-ironing",
+  "tier": 7,
+  "title": "Virtual value và ironing",
+  "hook": "Nhà nước đấu giá một mỏ cát. Có nên đặt giá sàn cao đến mức đôi khi không bán được không?",
+  "intuition": "Bán cho một người mua có giá trị $v$ cũng buộc người bán giảm giá cho mọi người có giá trị cao hơn. Virtual value là $v$ trừ đi khoản nhượng bộ đó. Nó đóng vai trò doanh thu biên.\n\nNgười bán muốn bán cho người có doanh thu biên cao nhất, và giữ lại món hàng nếu mọi doanh thu biên đều âm. Khi doanh thu biên không tăng theo $v$, quy tắc này khiến người trả cao có cơ hội thắng thấp hơn. Ironing sửa điều đó bằng cách đối xử như nhau với cả một nhóm.",
+  "statement": "Người bán có một món hàng không chia được, giá trị giữ lại bằng $0$. Có $n$ người mua trung lập với rủi ro. Giá trị $v_i$ là thông tin riêng, độc lập giữa các người mua, với phân phối $F_i$ có mật độ $f_i$ liên tục và dương trên $[a_i,b_i]$. Đặt virtual value\n\n$$\\varphi_i(v)=v-\\frac{1-F_i(v)}{f_i(v)}.$$\n\n**Doanh thu bằng virtual surplus.** Trong mọi cơ chế incentive compatible (Bayes), với $x_i(v)$ là xác suất người $i$ nhận hàng và $U_i(a_i)$ là thỏa dụng kỳ vọng của loại thấp nhất,\n\n$$E[\\text{doanh thu}]=E\\Big[\\sum_i\\varphi_i(v_i)x_i(v)\\Big]-\\sum_iU_i(a_i).$$\n\nMột quy tắc phân bổ thực hiện được khi và chỉ khi xác suất thắng kỳ vọng $X_i(v_i)=E_{v_{-i}}[x_i(v)]$ không giảm theo $v_i$.\n\n**Trường hợp regular.** Nếu mọi $\\varphi_i$ không giảm, cơ chế tối ưu giao hàng cho người có $\\varphi_i(v_i)$ cao nhất, miễn là giá trị đó không âm, và giữ lại hàng nếu mọi $\\varphi_i(v_i)<0$.\n\n**Trường hợp tổng quát, ironing.** Với $q\\in[0,1]$ đặt\n\n$$h_i(q)=\\varphi_i(F_i^{-1}(q)),\\quad H_i(q)=\\int_0^qh_i(r)\\,dr,\\quad\\bar\\varphi_i(v)=G_i'(F_i(v)).$$\n\nỞ đây $G_i$ là bao lồi của $H_i$, tức hàm lồi lớn nhất không vượt quá $H_i$, và $G_i'$ là đạo hàm phải ở chỗ $G_i$ không khả vi. $\\bar\\varphi_i$ không giảm. Cơ chế tối ưu giao hàng cho người có $\\bar\\varphi_i(v_i)$ cao nhất nếu nó không âm, với quy tắc phá hòa không phụ thuộc $v$ trong từng đoạn gộp.\n\n**Ví dụ đều $[0,1]$.** $\\varphi(v)=2v-1$, reserve price là $\\tfrac12$.",
+  "source": "Myerson (1981), Optimal Auction Design, Mathematics of Operations Research 6(1) (số mục và bổ đề: cần đối chiếu). Börgers (2015), An Introduction to the Theory of Mechanism Design, chương 2 và 3 (cần đối chiếu).",
+  "conditions": [
+    {
+      "viz_key": "regular",
+      "cond": "Regular: $\\varphi$ không giảm",
+      "role": "Cho phép bán trực tiếp theo $\\varphi$ mà vẫn giữ xác suất thắng không giảm theo $v$.",
+      "counterexample": "Hỗn hợp hai đỉnh. Giữa hai đỉnh, $f$ nhỏ nên $(1-F)/f$ lớn và $\\varphi$ tụt xuống. Bán theo $\\varphi$ làm người có giá trị trong vùng đó thắng ít hơn người có giá trị thấp hơn, nên họ khai thấp.",
+      "weaker": "Không cần cho sự tồn tại của cơ chế tối ưu: ironing xử lý mọi trường hợp. Điều kiện đủ hay dùng là hazard rate $f/(1-F)$ không giảm. Chiều ngược lại không đúng."
+    },
+    {
+      "cond": "Mật độ $f$ dương trên $[a,b]$",
+      "role": "Để $\\varphi$ xác định và $F^{-1}$ liên tục.",
+      "counterexample": "$v$ phân phối đều trên $[0,1]\\cup[2,3]$. Trên $(1,2)$, $f=0$ và $\\varphi$ không xác định.",
+      "weaker": "Làm việc trong quantile space với hàm doanh thu $R(q)=v(q)\\cdot P(\\text{mua})$ và bao lõm của nó. Cách này không cần mật độ, kể cả khi phân phối rời rạc."
+    },
+    {
+      "cond": "Các giá trị độc lập",
+      "role": "Thông tin của người này không cho biết gì về người kia.",
+      "counterexample": "Khi các giá trị tương quan, Crémer và McLean (1988) cho thấy, dưới một điều kiện hạng trên niềm tin, người bán có thể thu hết thặng dư. Công thức virtual value không còn cho doanh thu tối ưu.",
+      "weaker": "Không có bản nới đơn giản. Bài toán có tương quan cần kỹ thuật khác."
+    },
+    {
+      "cond": "Người mua trung lập với rủi ro và không bị giới hạn ngân sách",
+      "role": "Thỏa dụng tuyến tính theo tiền, nên chỉ khoản trả kỳ vọng quan trọng.",
+      "counterexample": "Với người mua ngại rủi ro và phân phối đối xứng, đấu giá kín giá thứ nhất cho doanh thu cao hơn đấu giá giá thứ hai với cùng reserve price. Revenue equivalence hỏng, nên chỉ biết quy tắc phân bổ là chưa đủ để biết doanh thu.",
+      "weaker": "Người bán ngại rủi ro hay không thì công thức doanh thu kỳ vọng vẫn đúng, nhưng mục tiêu của người bán đổi."
+    }
+  ],
+  "proof_sketch": "**Bước 1, envelope.** Đặt $U_i(v_i)$ là thỏa dụng của loại $v_i$ khi khai thật. Incentive compatibility cho $U_i(v_i)=\\max_{z}\\,v_iX_i(z)-P_i(z)$. Envelope theorem dạng tích phân:\n\n$$U_i(v_i)=U_i(a_i)+\\int_{a_i}^{v_i}X_i(s)\\,ds,$$\n\nvà $X_i$ không giảm.\n\n**Bước 2, doanh thu.** Khoản trả là $P_i(v_i)=v_iX_i(v_i)-U_i(v_i)$. Lấy kỳ vọng và đổi thứ tự tích phân:\n\n$$E[P_i]=\\int\\Big(v-\\frac{1-F_i(v)}{f_i(v)}\\Big)X_i(v)f_i(v)\\,dv-U_i(a_i).$$\n\nNgười bán đặt $U_i(a_i)=0$.\n\n**Bước 3, regular.** Bỏ qua ràng buộc đơn điệu, tối đa hóa từng điểm: chọn $\\varphi_i$ cao nhất nếu không âm. Nếu $\\varphi_i$ không giảm, $X_i$ không giảm, nên nghiệm này thực hiện được.\n\n**Bước 4, ironing.** Với $X$ không giảm, tích phân từng phần theo $q$ (dùng $H(0)=G(0)$, $H(1)=G(1)$):\n\n$$\\int_0^1h(q)X(q)\\,dq=\\int_0^1G'(q)X(q)\\,dq-\\int_0^1[H(q)-G(q)]\\,dX(q).$$\n\nSố hạng cuối không dương vì $H\\ge G$ và $X$ không giảm. Vậy doanh thu không vượt quá giá trị tính theo $\\bar\\varphi$. Quy tắc bán theo $\\bar\\varphi$ đạt chặn này: $X$ không đổi trên đoạn gộp, đúng nơi $H>G$.\n\n**Dạng đóng của $H$.** Vì $\\frac{d}{dv}[-v(1-F(v))]=\\varphi(v)f(v)$, khi $a=0$ ta có $H(q)=-v(1-F(v))$ với $q=F(v)$. $H$ là doanh thu của giá niêm yết, đổi dấu. Reserve price là điểm thấp nhất của $H$.",
+  "econ_use": [
+    {
+      "ref": "Bulow và Roberts (1989), The Simple Economics of Optimal Auctions, JPE 97(5)",
+      "where": "Đọc virtual value như doanh thu biên của một nhà độc quyền phân biệt giá giữa các thị trường. Ironing là san phẳng đường doanh thu biên."
+    },
+    {
+      "ref": "Mussa và Rosen (1978), Monopoly and Product Quality, JET 18(2)",
+      "where": "Nhà độc quyền bán sản phẩm theo chất lượng. Khi doanh thu biên không đơn điệu, nhiều loại khách được gộp vào cùng một chất lượng."
+    },
+    {
+      "ref": "Đấu giá giấy phép phát thải và tài nguyên",
+      "where": "Giá sàn trong đấu giá giấy phép có cùng cơ chế với reserve price. Mục tiêu của nhà nước thường gồm cả phúc lợi, nên mức tối ưu khác với Myerson."
+    }
+  ],
+  "pitfalls": [
+    "**Nghĩ reserve price phụ thuộc số người mua.** Với các người mua đối xứng và regular, $r$ giải $\\varphi(r)=0$, không có $n$ trong đó.",
+    "**Nhầm hiệu quả với tối đa doanh thu.** Reserve price dương làm mất những giao dịch có lợi. Khi người mua không đối xứng, cơ chế tối ưu có thể không bán cho người có giá trị cao nhất.",
+    "**Ironing trên trục $v$.** Bao lồi phải lấy trong quantile space. San phẳng $\\varphi$ theo $v$ mà không có trọng số $f$ cho mức gộp sai.",
+    "**Coi hai đỉnh là chắc chắn không regular.** Trong mô phỏng, khi tỷ trọng hai đỉnh còn nhỏ, $\\varphi$ vẫn không giảm. Chỉ khi vùng giữa đủ thưa thì $\\varphi$ mới tụt."
+  ],
+  "prereqs": [
+    "envelope"
+  ],
+  "exercises": [
+    {
+      "level": 1,
+      "prompt": "Một người mua, $v$ đều trên $[0,1]$. Tìm giá niêm yết tối ưu, doanh thu, và so với nghiệm của $\\varphi(r)=0$. Làm lại với $v$ đều trên $[1,2]$.",
+      "hints": [
+        "Doanh thu tại giá $p$ là $p\\cdot P(v\\ge p)$.",
+        "Với $[0,1]$: tối đa hóa $p(1-p)$.",
+        "Với $[1,2]$, $\\varphi(v)=2v-2$. Dấu của nó trên $[1,2]$ là gì?"
+      ],
+      "solution": "$[0,1]$: $p=\\tfrac12$, doanh thu $\\tfrac14$. $\\varphi(v)=2v-1$ bằng $0$ tại $\\tfrac12$, khớp. $[1,2]$: $\\varphi(v)=v-(2-v)=2v-2\\ge0$ trên cả miền. Bán cho mọi loại với giá $1$, doanh thu $1$. Không loại ai khi giá trị thấp nhất đã đủ cao."
+    },
+    {
+      "level": 2,
+      "prompt": "Hai người mua, giá trị độc lập và đều trên $[0,1]$. So doanh thu của đấu giá giá thứ hai không có reserve với đấu giá có reserve $\\tfrac12$.",
+      "hints": [
+        "Không reserve: doanh thu là kỳ vọng của giá trị thấp hơn.",
+        "Có reserve: dùng công thức $E[\\max\\{\\varphi(v_{(1)}),0\\}]$ với $v_{(1)}$ là giá trị cao hơn.",
+        "Mật độ của $v_{(1)}$ là $2v$."
+      ],
+      "solution": "Không reserve: $E[\\min\\{v_1,v_2\\}]=\\tfrac13$. Có reserve $\\tfrac12$: $\\int_{1/2}^1(2v-1)2v\\,dv=\\left[\\tfrac43v^3-v^2\\right]_{1/2}^1=\\tfrac13+\\tfrac1{12}=\\tfrac5{12}$. Reserve tăng doanh thu thêm $\\tfrac1{12}$, dù với xác suất $\\tfrac14$ món hàng không bán được."
+    },
+    {
+      "level": 3,
+      "prompt": "Mật độ $f=\\tfrac32$ trên $[0,\\tfrac12]$ và $f=\\tfrac12$ trên $(\\tfrac12,1]$. Tính $\\varphi$, chỉ ra nó không đơn điệu, rồi tìm đoạn gộp và mức $\\bar\\varphi$ trên đó.",
+      "hints": [
+        "Tính $F$ trên từng nửa. Tại $v=\\tfrac12$, hai giới hạn của $\\varphi$ là bao nhiêu?",
+        "$H(q)=-v(1-F(v))$. Viết theo $q$ ở hai phía của $q=\\tfrac34$.",
+        "Tìm đường thẳng tiếp xúc cả hai nhánh. Gọi độ dốc là $s$, được $6s^2-6s+1=0$."
+      ],
+      "solution": "Trên $[0,\\tfrac12]$: $F=\\tfrac32v$, $\\varphi=2v-\\tfrac23$. Trên $(\\tfrac12,1]$: $1-F=\\tfrac12(1-v)$, $\\varphi=2v-1$. Tại $\\tfrac12$, $\\varphi$ rơi từ $\\tfrac13$ xuống $0$.\n\nTheo $q$: $h=\\frac{4q-2}3$ khi $q\\le\\tfrac34$ và $h=4q-3$ khi $q>\\tfrac34$. Tiếp tuyến chung có độ dốc $s$ chạm tại $q_1=\\frac{3s+2}4$ và $q_2=\\frac{s+3}4$. Điều kiện $H(q_2)-H(q_1)=s(q_2-q_1)$ cho $6s^2-6s+1=0$. Nghiệm nằm trong $[0,\\tfrac13]$ là\n\n$$s=\\frac{3-\\sqrt3}6\\approx0{,}211.$$\n\nĐoạn gộp là $[v_1,v_2]$ với $v_1=\\frac{s+2/3}2\\approx0{,}439$ và $v_2=\\frac{1+s}2\\approx0{,}606$. Vì $s>0$, các loại trong đoạn này vẫn được bán. Reserve price là $\\tfrac13$."
+    }
+  ],
+  "viz": "myerson-ironing"
+}

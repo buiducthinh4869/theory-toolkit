@@ -3,7 +3,7 @@
  * Dán file này vào Apps Script của một Google Sheet RIÊNG (Tiện ích mở rộng > Apps Script).
  * Không có ID sheet hay khóa nào trong mã. Khóa do setup() sinh và nằm trong Script Properties.
  */
-var COLS = ['card_id', 'box', 'last_review', 'next_due', 'hints_used', 'updated_at'];
+var COLS = ['item_type', 'item_id', 'box', 'last_review', 'next_due', 'hints_used', 'read_status', 'updated_at'];
 var TAB = 'progress';
 var MAX_ROWS = 500;
 
@@ -27,25 +27,30 @@ function sheet_() {
 function cleanRow_(r) {
   if (!r || typeof r !== 'object') return null;
   var date = /^(\d{4}-\d{2}-\d{2})?$/;
-  var ok = typeof r.card_id === 'string' && r.card_id.length <= 80 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.card_id) &&
+  var ok = ['card', 'section', 'criterion'].indexOf(r.item_type) !== -1 &&
+    typeof r.item_id === 'string' && r.item_id.length <= 80 && /^[a-z0-9]+([.-][a-z0-9]+)*$/.test(r.item_id) &&
+    (r.read_status === '' || r.read_status === 'done') &&
     Number.isInteger(r.box) && r.box >= 0 && r.box <= 5 &&
     typeof r.last_review === 'string' && date.test(r.last_review) &&
     typeof r.next_due === 'string' && date.test(r.next_due) &&
     Number.isInteger(r.hints_used) && r.hints_used >= 0 && r.hints_used <= 1000 &&
     typeof r.updated_at === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(r.updated_at);
   if (!ok) return null;
-  return { card_id: r.card_id, box: r.box, last_review: r.last_review, next_due: r.next_due, hints_used: r.hints_used, updated_at: r.updated_at };
+  var out = {};
+  COLS.forEach(function (c) { out[c] = r[c]; });
+  return out;
 }
 
 function fromCells_(c) {
-  return cleanRow_({ card_id: c[0], box: Number(c[1]), last_review: c[2], next_due: c[3], hints_used: Number(c[4]), updated_at: c[5] });
+  return cleanRow_({ item_type: c[0], item_id: c[1], box: Number(c[2]), last_review: c[3], next_due: c[4], hints_used: Number(c[5]), read_status: c[6], updated_at: c[7] });
 }
 
-/** Mỗi thẻ giữ bản có updated_at mới nhất. */
+/** Mỗi mục giữ bản có updated_at mới nhất. */
 function merge_(stored, incoming) {
   var by = {};
   stored.concat(incoming).forEach(function (r) {
-    if (!by[r.card_id] || r.updated_at > by[r.card_id].updated_at) by[r.card_id] = r;
+    var k = r.item_type + '/' + r.item_id;
+    if (!by[k] || r.updated_at > by[k].updated_at) by[k] = r;
   });
   return Object.keys(by).sort().map(function (k) { return by[k]; });
 }
@@ -73,12 +78,10 @@ function doPost(e) {
     var sh = sheet_(), n = sh.getLastRow() - 1;
     var stored = n > 0 ? sh.getRange(2, 1, n, COLS.length).getDisplayValues().map(fromCells_).filter(Boolean) : [];
     var rows = merge_(stored, incoming);
-    if (rows.length > MAX_ROWS) return reply_({ ok: false, error: 'Quá nhiều thẻ' });
+    if (rows.length > MAX_ROWS) return reply_({ ok: false, error: 'Quá nhiều mục' });
     if (incoming.length) {
-      if (rows.length) {
-        sh.getRange(2, 1, rows.length, COLS.length)
-          .setValues(rows.map(function (r) { return COLS.map(function (c) { return String(r[c]); }); }));
-      }
+      sh.getRange(2, 1, rows.length, COLS.length)
+        .setValues(rows.map(function (r) { return COLS.map(function (c) { return String(r[c]); }); }));
     }
     return reply_({ ok: true, rows: rows });
   } finally { lock.releaseLock(); }

@@ -50,3 +50,24 @@
   .viz-control { gap: 10px; }
   .viz-control label { min-width: 4.9em; }
 }
+
+/* Phần thêm cho js/core/vizkit.js */
+.viz-conds[style] { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.viz-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 32px; }
+.viz-sliders .viz-control { grid-template-columns: auto minmax(0, 1fr); }
+.viz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.viz-actions:empty { display: none; }
+.viz-plots h4:not(:first-child) { margin-top: 10px; }
+.viz svg .main.red, .viz svg .faint.red { stroke: var(--broken); }
+.viz svg .thick { stroke-width: 5; }
+.viz svg .head { fill: var(--ink); stroke: none; }
+.viz svg .head.faint { fill: var(--ink-2); }
+.viz svg .head.red { fill: var(--broken); }
+.viz svg .sign { font: 500 15px var(--sans); fill: var(--ink-2); }
+.viz svg .sign.red { fill: var(--broken); }
+@media (max-width: 720px) {
+  .viz-conds[style] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .viz-conds[style] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.viz svg .thin2 { stroke-width: 2.4; }
+.viz svg .mini { fill: var(--ink-2); stroke: none; }

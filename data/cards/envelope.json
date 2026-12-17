@@ -1,0 +1,99 @@
+{
+  "id": "envelope",
+  "tier": 2,
+  "title": "Envelope theorem",
+  "hook": "Giá cà phê tăng một chút. Lợi nhuận của trang trại tăng bao nhiêu, khi trang trại được tự chỉnh sản lượng?",
+  "intuition": "Giá tăng có hai tác động. Tác động trực tiếp: mỗi đơn vị đang bán thu thêm tiền. Tác động gián tiếp: trang trại đổi sản lượng.\n\nTại điểm tối ưu, đổi sản lượng một chút không làm lợi nhuận thay đổi ở bậc một. Vì vậy chỉ còn tác động trực tiếp. Lợi nhuận tăng đúng bằng sản lượng hiện tại nhân với mức tăng giá.",
+  "statement": "Cho $X\\subseteq\\mathbb{R}^l$ khác rỗng và compact, $\\Theta\\subseteq\\mathbb{R}$ là một khoảng mở, $f:X\\times\\Theta\\to\\mathbb{R}$ liên tục, và đạo hàm riêng $f_\\theta$ tồn tại và liên tục trên $X\\times\\Theta$. Đặt\n\n$$V(\\theta)=\\max_{x\\in X} f(x,\\theta),\\qquad X^*(\\theta)=\\arg\\max_{x\\in X} f(x,\\theta).$$\n\nKhi đó với mọi $\\theta\\in\\Theta$:\n\n(a) $V$ có đạo hàm hai phía, với\n\n$$V'(\\theta^+)=\\max_{x\\in X^*(\\theta)} f_\\theta(x,\\theta),\\qquad V'(\\theta^-)=\\min_{x\\in X^*(\\theta)} f_\\theta(x,\\theta).$$\n\n(b) $V$ khả vi tại $\\theta$ khi và chỉ khi $f_\\theta(\\cdot,\\theta)$ nhận cùng một giá trị trên $X^*(\\theta)$. Khi đó $V'(\\theta)=f_\\theta(x^*,\\theta)$ với mọi $x^*\\in X^*(\\theta)$. Riêng khi $X^*(\\theta)=\\{x^*(\\theta)\\}$, ta có\n\n$$V'(\\theta)=f_\\theta(x^*(\\theta),\\theta).$$\n\n**Không cần** $X$ lồi, $f$ lõm theo $x$, hay nghiệm nằm trong phần trong của $X$.\n\n**Khi tập lựa chọn phụ thuộc $\\theta$.** Công thức phải dùng Lagrangian. Nếu ràng buộc là $g(x,\\theta)\\ge 0$, $V$ khả vi tại $\\theta$, và các điều kiện chính quy cho nhân tử được thỏa, thì $V'(\\theta)=f_\\theta(x^*,\\theta)+\\lambda g_\\theta(x^*,\\theta)$.",
+  "source": "Milgrom và Segal (2002), Envelope Theorems for Arbitrary Choice Sets, Econometrica 70(2) (số định lý và hệ quả: cần đối chiếu). Mas-Colell, Whinston và Green (1995), Mathematical Appendix, mục M.L (cần đối chiếu). Phần (a) còn gọi là định lý Danskin.",
+  "conditions": [
+    {
+      "viz_key": "unique",
+      "cond": "Nghiệm duy nhất tại $\\theta$",
+      "role": "Nếu có hai nghiệm với $f_\\theta$ khác nhau, khi $\\theta$ tăng nghiệm này thắng, khi $\\theta$ giảm nghiệm kia thắng. Hai độ dốc một phía khác nhau.",
+      "counterexample": "$X=\\{0,2\\}$, $f=\\theta x-x^2/2$. $V(\\theta)=\\max\\{0,\\,2\\theta-2\\}$. Tại $\\theta=1$ cả hai lựa chọn tối ưu. Đạo hàm trái bằng $0$, đạo hàm phải bằng $2$.",
+      "weaker": "Chỉ cần $f_\\theta(\\cdot,\\theta)$ bằng nhau trên mọi nghiệm. Phần (a) không cần điều kiện này."
+    },
+    {
+      "viz_key": "fixedset",
+      "cond": "Tập lựa chọn $X$ không phụ thuộc $\\theta$",
+      "role": "Giữ nguyên $x^*$ khi $\\theta$ đổi phải luôn khả thi. Đó là chỗ chứng minh so sánh $V(\\theta')$ với $f(x^*,\\theta')$.",
+      "counterexample": "$f=\\theta x-x^2/2$ với $0\\le x\\le\\theta/2$. Nghiệm là $x^*=\\theta/2$, $V=3\\theta^2/8$. $V$ khả vi với $V'=3\\theta/4$, nhưng $f_\\theta(x^*,\\theta)=\\theta/2$.",
+      "weaker": "Cho phép $X(\\theta)$ đổi nếu dùng Lagrangian. Ở ví dụ này $\\lambda=\\theta-x^*=\\theta/2$, và $f_\\theta+\\lambda\\cdot\\tfrac12=3\\theta/4$."
+    },
+    {
+      "viz_key": "smooth",
+      "cond": "$f_\\theta$ tồn tại và liên tục",
+      "role": "$V$ thừa hưởng độ trơn theo $\\theta$ từ $f$. Mục tiêu gãy theo $\\theta$ thì $V$ có thể gãy theo.",
+      "counterexample": "$f=\\theta x-x^2/2-|\\theta-1|$ trên $X=[0,3]$. $V=\\theta^2/2-|\\theta-1|$ với $0\\le\\theta\\le 3$. Tại $\\theta=1$, đạo hàm trái bằng $2$, đạo hàm phải bằng $0$.",
+      "weaker": "Dạng tích phân $V(\\theta)=V(\\theta_0)+\\int_{\\theta_0}^{\\theta}f_\\theta(x^*(s),s)\\,ds$ đúng khi $f(x,\\cdot)$ absolutely continuous với mọi $x$ và $|f_\\theta(x,s)|\\le b(s)$ với $b$ khả tích, kèm giả thiết nghiệm tồn tại."
+    },
+    {
+      "cond": "$X$ compact và $f$ liên tục",
+      "role": "Bảo đảm nghiệm tồn tại và dãy nghiệm có giới hạn là nghiệm (định lý Berge).",
+      "counterexample": "$X=(0,1)$, $f(x,\\theta)=x$. Không có nghiệm, nên công thức không có $x^*$ để thay vào.",
+      "weaker": "Nếu đã biết nghiệm $x^*$ tồn tại và $V$ khả vi tại $\\theta$, thì $V'(\\theta)=f_\\theta(x^*,\\theta)$ đúng với tập $X$ bất kỳ, miễn là $f_\\theta(x^*,\\theta)$ tồn tại."
+    }
+  ],
+  "proof_sketch": "**Bước 1, chặn dưới.** Lấy $x^*\\in X^*(\\theta)$ và $\\theta'>\\theta$. Vì $x^*$ vẫn khả thi, $V(\\theta')\\ge f(x^*,\\theta')$. Trừ đi $V(\\theta)=f(x^*,\\theta)$, chia cho $\\theta'-\\theta$ và cho $\\theta'\\downarrow\\theta$: độ dốc phải của $V$ ít nhất bằng $f_\\theta(x^*,\\theta)$. Điều này đúng với mọi $x^*$, nên cũng đúng với giá trị lớn nhất.\n\n**Bước 2, chặn trên.** Lấy $\\theta_n\\downarrow\\theta$ và $x_n\\in X^*(\\theta_n)$. Theo Berge, có dãy con $x_n\\to\\hat x\\in X^*(\\theta)$. Vì $V(\\theta)\\ge f(x_n,\\theta)$,\n\n$$\\frac{V(\\theta_n)-V(\\theta)}{\\theta_n-\\theta}\\le\\frac{f(x_n,\\theta_n)-f(x_n,\\theta)}{\\theta_n-\\theta}=f_\\theta(x_n,\\xi_n)\\to f_\\theta(\\hat x,\\theta).$$\n\nVế phải không vượt quá $\\max_{x\\in X^*(\\theta)}f_\\theta(x,\\theta)$. Kết hợp Bước 1 được công thức cho $V'(\\theta^+)$.\n\n**Bước 3, phía trái.** Lập luận tương tự, bất đẳng thức đổi chiều, nên giá trị nhỏ nhất xuất hiện.\n\n**Bước 4.** $V$ khả vi khi và chỉ khi hai độ dốc bằng nhau, tức là max và min của $f_\\theta$ trên $X^*(\\theta)$ bằng nhau.",
+  "econ_use": [
+    {
+      "ref": "Hotelling và Shephard lemma",
+      "where": "Đạo hàm của hàm lợi nhuận theo giá bán là sản lượng. Đạo hàm của hàm chi phí theo giá đầu vào là lượng cầu đầu vào. Cả hai là envelope với tập lựa chọn không phụ thuộc giá."
+    },
+    {
+      "ref": "Deryugina và Hsiang (2017), The Marginal Product of Climate, NBER Working Paper",
+      "where": "Kinh tế khí hậu: tại điểm tối ưu, thích ứng nhỏ không đổi thu nhập ở bậc một. Vì vậy tác động biên của thời tiết có thể dùng để suy ra tác động biên của khí hậu, dưới các giả định của bài. (Điều kiện cụ thể: cần đối chiếu.)"
+    },
+    {
+      "ref": "Myerson (1981), Optimal Auction Design",
+      "where": "Thỏa dụng của người mua viết thành tích phân của xác suất thắng. Đây là dạng tích phân của envelope theorem, với $\\theta$ là loại của người mua."
+    },
+    {
+      "ref": "Benveniste và Scheinkman (1979), Econometrica 47(3)",
+      "where": "Hàm giá trị trong quy hoạch động khả vi, và đạo hàm của nó bằng lợi ích biên trực tiếp của trạng thái."
+    }
+  ],
+  "pitfalls": [
+    "**Tưởng ràng buộc làm hỏng công thức.** Thêm $x\\le 1$ vào $\\max\\theta x-x^2/2$ chỉ làm gãy $x^*(\\theta)$. $V$ vẫn khả vi tại $\\theta=1$: hai đạo hàm một phía đều bằng $1$. Điều quan trọng là tập lựa chọn có đổi theo $\\theta$ không.",
+    "**Dùng cho thay đổi lớn.** Công thức chỉ nói về đạo hàm. Với thay đổi lớn, phải lấy tích phân theo đường đi của $x^*$, và lúc đó phản ứng của $x^*$ có vai trò.",
+    "**Quên Lagrangian.** Đạo hàm của indirect utility theo giá không phải là $u_p=0$. Giá nằm trong ràng buộc, nên kết quả là $-\\lambda x_i$ (Roy).",
+    "**Áp dụng cho biến không được tối ưu hóa.** Nếu $x$ do người khác chọn, hoặc có externality, tác động gián tiếp không triệt tiêu."
+  ],
+  "prereqs": [
+    "berge-maximum"
+  ],
+  "exercises": [
+    {
+      "level": 1,
+      "prompt": "Doanh nghiệp có $\\pi(p)=\\max_{q\\ge0}\\,pq-q^2$ với $p>0$. Tính $V=\\pi(p)$ và kiểm tra $V'(p)=q^*(p)$.",
+      "hints": [
+        "Viết điều kiện bậc nhất theo $q$.",
+        "Thay $q^*=p/2$ vào mục tiêu.",
+        "Lấy đạo hàm $p^2/4$ rồi so với $q^*$."
+      ],
+      "solution": "$q^*=p/2$, nên $\\pi(p)=p^2/2-p^2/4=p^2/4$. Đạo hàm là $p/2=q^*(p)$. Tập $q\\ge0$ không compact, nhưng nghiệm tồn tại, duy nhất, và với $p$ trong một khoảng bị chặn có thể giới hạn $q$ vào một đoạn đủ lớn mà không đổi nghiệm."
+    },
+    {
+      "level": 2,
+      "prompt": "Cho $V(\\theta)=\\max\\{\\theta x-x^2/2:\\ 0\\le x\\le\\theta/2\\}$ với $\\theta>0$. Tính $V'$ trực tiếp. Sau đó tính lại bằng Lagrangian và giải thích phần chênh so với $\\partial f/\\partial\\theta$.",
+      "hints": [
+        "Không có ràng buộc thì nghiệm là $x=\\theta$. Ràng buộc có chặt không?",
+        "Viết $L=\\theta x-x^2/2+\\lambda(\\theta/2-x)$ và tìm $\\lambda$.",
+        "Lấy $\\partial L/\\partial\\theta$ khi giữ $x$ và $\\lambda$ cố định."
+      ],
+      "solution": "Mục tiêu tăng theo $x$ trên $[0,\\theta]$, nên ràng buộc chặt: $x^*=\\theta/2$. $V=\\theta^2/2-\\theta^2/8=3\\theta^2/8$, và $V'=3\\theta/4$.\n\nTừ điều kiện bậc nhất, $\\lambda=\\theta-x^*=\\theta/2$. Khi đó $\\partial L/\\partial\\theta=x^*+\\lambda/2=\\theta/2+\\theta/4=3\\theta/4$.\n\nPhần chênh $\\theta/4$ là giá trị của việc $\\theta$ nới ràng buộc: giá bóng $\\lambda$ nhân với tốc độ nới $1/2$."
+    },
+    {
+      "level": 3,
+      "prompt": "Mỗi nông hộ chọn lúa (lợi nhuận $1$) hoặc cà phê (lợi nhuận $3\\theta-2-\\varepsilon$). $\\varepsilon$ phân phối đều trên $[-1,1]$ giữa các hộ. Với một hộ có $\\varepsilon=0$, $V$ khả vi tại $\\theta=1$ không? Lợi nhuận bình quân $\\bar V(\\theta)=E[\\max\\{1,3\\theta-2-\\varepsilon\\}]$ có khả vi tại $\\theta=1$ không?",
+      "hints": [
+        "Với $\\varepsilon=0$, hai cây trồng cho lợi nhuận bằng nhau tại $\\theta$ nào?",
+        "Với mỗi $\\theta$, tỷ lệ hộ đúng ở điểm bàng quan bằng bao nhiêu?",
+        "Lấy đạo hàm dưới dấu kỳ vọng: mỗi hộ trồng cà phê đóng góp $3$."
+      ],
+      "solution": "Với $\\varepsilon=0$: $V=\\max\\{1,3\\theta-2\\}$ gãy tại $\\theta=1$, đạo hàm trái $0$, phải $3$.\n\nHộ trồng cà phê khi $\\varepsilon\\le3\\theta-3$. Với $\\theta$ gần $1$, tỷ lệ này là $(3\\theta-2)/2$. Tại mỗi $\\theta$, tập hộ bàng quan có xác suất $0$, và độ dốc của mọi hộ bị chặn bởi $3$. Dominated convergence cho phép đổi thứ tự đạo hàm và kỳ vọng:\n\n$$\\bar V'(\\theta)=3\\cdot\\frac{3\\theta-2}{2},\\qquad \\bar V'(1)=\\tfrac32.$$\n\nLựa chọn rời rạc làm $V$ của từng hộ gãy, nhưng khác biệt liên tục giữa các hộ làm tổng trơn lại."
+    }
+  ],
+  "viz": "envelope"
+}
