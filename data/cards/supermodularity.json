@@ -1,0 +1,292 @@
+{
+ "id": "supermodularity",
+ "layer": 1,
+ "module": "1.8",
+ "order": 1,
+ "title": {
+  "vi": "Supermodularity và increasing differences",
+  "en": "Supermodularity and increasing differences"
+ },
+ "hook": {
+  "vi": "Máy móc tốt hơn làm lao động lành nghề đáng giá hơn. Làm sao viết ý hai thứ bổ trợ cho nhau thành một điều kiện kiểm tra được, kể cả khi lựa chọn là rời rạc?",
+  "en": "Better machines make skilled labour more valuable. How can the idea that two things complement each other become a condition that can be checked, even when choices are discrete?"
+ },
+ "intuition": {
+  "vi": "Hai biến bổ trợ nếu tăng biến này làm lợi ích thêm từ việc tăng biến kia lớn hơn. Đó là sai phân tăng (increasing differences).\n\nVẽ một hình chữ nhật trong mặt phẳng. Supermodularity nói rằng tổng giá trị tại hai góc cùng thấp và cùng cao không nhỏ hơn tổng tại hai góc lệch. Với hàm trơn, điều này tương đương với đạo hàm chéo không âm.",
+  "en": "Two variables are complements if raising one increases the gain from raising the other. This is increasing differences.\n\nDraw a rectangle in the plane. Supermodularity says that the sum of values at the two corners where both are low or both are high is at least the sum at the two mixed corners. For smooth functions this is equivalent to a nonnegative cross derivative."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "dàn, meet và join",
+    "en": "lattice, meet and join"
+   },
+   "text": {
+    "vi": "Với $x,y\\in\\mathbb{R}^n$, $x\\wedge y$ và $x\\vee y$ lấy min và max theo từng tọa độ. $X\\subseteq\\mathbb{R}^n$ là dàn con nếu $x,y\\in X$ kéo theo $x\\wedge y,\\,x\\vee y\\in X$.",
+    "en": "For $x,y\\in\\mathbb{R}^n$, $x\\wedge y$ and $x\\vee y$ take coordinatewise minima and maxima. $X\\subseteq\\mathbb{R}^n$ is a sublattice if $x,y\\in X$ implies $x\\wedge y,\\,x\\vee y\\in X$."
+   }
+  },
+  {
+   "term": {
+    "vi": "hàm supermodular",
+    "en": "supermodular function"
+   },
+   "text": {
+    "vi": "$f:X\\to\\mathbb{R}$ trên dàn $X$ là supermodular nếu $f(x)+f(y)\\le f(x\\wedge y)+f(x\\vee y)$ với mọi $x,y\\in X$. $f$ submodular nếu $-f$ supermodular.",
+    "en": "$f:X\\to\\mathbb{R}$ on a lattice $X$ is supermodular if $f(x)+f(y)\\le f(x\\wedge y)+f(x\\vee y)$ for all $x,y\\in X$. $f$ is submodular if $-f$ is supermodular."
+   }
+  },
+  {
+   "term": {
+    "vi": "increasing differences (ID)",
+    "en": "increasing differences (ID)"
+   },
+   "text": {
+    "vi": "$f(x,t)$ có ID theo $(x;t)$ nếu với mọi $x\\le x'$, hiệu $f(x',t)-f(x,t)$ không giảm theo $t$.",
+    "en": "$f(x,t)$ has ID in $(x;t)$ if, for all $x\\le x'$, the difference $f(x',t)-f(x,t)$ is nondecreasing in $t$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $X=I_1\\times\\dots\\times I_n$ với các $I_i\\subseteq\\mathbb{R}$ là khoảng mở, và $f:X\\to\\mathbb{R}$.\n\n(a) $f$ supermodular khi và chỉ khi $f$ có ID theo mọi cặp tọa độ $(x_i;x_j)$, $i\\ne j$, khi các tọa độ khác cố định.\n\n(b) Nếu $f$ khả vi liên tục hai lần: $f$ supermodular khi và chỉ khi $\\dfrac{\\partial^2f}{\\partial x_i\\partial x_j}\\ge0$ trên $X$ với mọi $i\\ne j$.\n\n(c) **Phép toán bảo toàn.** Trên dàn bất kỳ, nếu $f,g$ supermodular và $\\alpha,\\beta\\ge0$ thì $\\alpha f+\\beta g$ supermodular. Nếu $X,T$ là dàn, $f$ supermodular trên $X\\times T$ và $V(t)=\\sup_{x\\in X}f(x,t)$ hữu hạn, thì $V$ supermodular trên $T$.\n\nDấu của $\\partial^2f/\\partial x_i^2$ không có vai trò: supermodularity không liên quan tới tính lõm.",
+  "en": "Let $X=I_1\\times\\dots\\times I_n$ with open intervals $I_i\\subseteq\\mathbb{R}$, and $f:X\\to\\mathbb{R}$.\n\n(a) $f$ is supermodular if and only if $f$ has ID in every pair of coordinates $(x_i;x_j)$, $i\\ne j$, with the others held fixed.\n\n(b) If $f$ is twice continuously differentiable: $f$ is supermodular if and only if $\\dfrac{\\partial^2f}{\\partial x_i\\partial x_j}\\ge0$ on $X$ for all $i\\ne j$.\n\n(c) **Operations that preserve it.** On any lattice, if $f,g$ are supermodular and $\\alpha,\\beta\\ge0$, then $\\alpha f+\\beta g$ is supermodular. If $X,T$ are lattices, $f$ is supermodular on $X\\times T$ and $V(t)=\\sup_{x\\in X}f(x,t)$ is finite, then $V$ is supermodular on $T$.\n\nThe sign of $\\partial^2f/\\partial x_i^2$ plays no role: supermodularity is unrelated to concavity."
+ },
+ "conditions": [
+  {
+   "viz_key": "cross",
+   "cond": {
+    "vi": "Đạo hàm chéo $\\ge0$ trên toàn bộ $X$ (trong (b))",
+    "en": "Cross derivatives $\\ge0$ on all of $X$ (in (b))"
+   },
+   "role": {
+    "vi": "Tích phân kép của đạo hàm chéo trên một hình chữ nhật chính là hiệu của hai tổng đường chéo.",
+    "en": "The double integral of the cross derivative over a rectangle is exactly the difference between the two diagonal sums."
+   },
+   "counterexample": {
+    "vi": "$f(x,y)=yx(1-x)$ trên $(0,1)^2$ có $f_{xy}=1-2x$, âm khi $x>\\tfrac12$. Với $x\\in\\{0.6,0.9\\}$, $y\\in\\{0.2,0.8\\}$: $f(0.9,0.8)+f(0.6,0.2)=0.072+0.048=0.12$, còn $f(0.9,0.2)+f(0.6,0.8)=0.018+0.192=0.21$. Bất đẳng thức supermodular sai.",
+    "en": "$f(x,y)=yx(1-x)$ on $(0,1)^2$ has $f_{xy}=1-2x$, negative for $x>\\tfrac12$. With $x\\in\\{0.6,0.9\\}$, $y\\in\\{0.2,0.8\\}$: $f(0.9,0.8)+f(0.6,0.2)=0.072+0.048=0.12$, while $f(0.9,0.2)+f(0.6,0.8)=0.018+0.192=0.21$. The supermodular inequality fails."
+   },
+   "weaker": {
+    "vi": "Để so sánh tĩnh trên một dàn con, chỉ cần đạo hàm chéo $\\ge0$ trên một hộp chứa mọi điểm được so sánh. Khi không khả vi, dùng định nghĩa ID.",
+    "en": "For comparative statics on a sublattice it is enough that the cross derivatives are $\\ge0$ on a box containing all points being compared. Without differentiability, use the definition of ID."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$X$ là hộp (tích các khoảng) trong (a) và (b)",
+    "en": "$X$ is a box (a product of intervals) in (a) and (b)"
+   },
+   "role": {
+    "vi": "Để cả hình chữ nhật có bốn góc $x\\wedge y,x,y,x\\vee y$ nằm trong $X$, rồi tích phân hoặc đi từng tọa độ được.",
+    "en": "So that the whole rectangle with corners $x\\wedge y,x,y,x\\vee y$ lies in $X$, and one can integrate or move one coordinate at a time."
+   },
+   "counterexample": {
+    "vi": "$X=J\\times J$ với $J=(-0.1,0.1)\\cup(0.9,1.1)$: một dàn con mở, không là hộp. Đặt $f=1$ khi $|x-y|>\\tfrac12$ và $f=0$ khi $|x-y|<\\tfrac12$. $f$ hằng trên từng mảnh nên $f_{xy}=0\\ge0$. Nhưng $f(1,0)+f(0,1)=2>0=f(0,0)+f(1,1)$.",
+    "en": "$X=J\\times J$ with $J=(-0.1,0.1)\\cup(0.9,1.1)$: an open sublattice that is not a box. Put $f=1$ when $|x-y|>\\tfrac12$ and $f=0$ when $|x-y|<\\tfrac12$. $f$ is constant on each piece, so $f_{xy}=0\\ge0$. Yet $f(1,0)+f(0,1)=2>0=f(0,0)+f(1,1)$."
+   },
+   "weaker": {
+    "vi": "(a) đúng cho tích của $n$ tập con tùy ý của $\\mathbb{R}$, ví dụ lưới rời rạc: chứng minh chỉ đổi từng tọa độ. (b) cần khoảng.",
+    "en": "(a) holds for a product of $n$ arbitrary subsets of $\\mathbb{R}$, such as a discrete grid: the proof changes one coordinate at a time. (b) needs intervals."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Với hai biến, bất đẳng thức hình chữ nhật chính là ID, và bằng tích phân kép của $f_{xy}$. Với $n$ biến, đi từ $x\\wedge y$ tới $x\\vee y$ theo hai nhóm tọa độ rời nhau, nâng từng tọa độ một và cộng các bất đẳng thức hai biến. Phần (c) lấy hai lựa chọn gần tối ưu rồi so meet và join của chúng.",
+  "en": "With two variables, the rectangle inequality is exactly ID and equals the double integral of $f_{xy}$. With $n$ variables, go from $x\\wedge y$ to $x\\vee y$ along two disjoint groups of coordinates, raising one coordinate at a time and adding the two-variable inequalities. Part (c) takes two nearly optimal choices and compares their meet and join."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) ID theo từng cặp kéo theo supermodular, và ngược lại.",
+    "en": "(a) ID in every pair implies supermodular, and conversely."
+   },
+   "argument": {
+    "vi": "($\\Leftarrow$) Cho $x,y\\in X$, $m=x\\wedge y$, $a=x-m\\ge0$, $b=y-m\\ge0$. Tại mỗi tọa độ, $a_i=0$ hoặc $b_i=0$, và $x\\vee y=m+a+b$. Đặt $D(z)=f(z+a)-f(z)$. Viết $D(z)$ thành tổng các bước nâng từng tọa độ $i$ có $a_i>0$. Mỗi bước là một hiệu theo $x_i$, không giảm khi nâng một tọa độ $j\\ne i$, do ID. Mọi $j$ có $b_j>0$ đều có $a_j=0$, nên $j\\ne i$. Nâng lần lượt các tọa độ của $b$: $D(m+b)\\ge D(m)$, tức $f(x\\vee y)-f(y)\\ge f(x)-f(x\\wedge y)$. Mọi điểm trung gian nằm trong hộp $X$ (điều kiện 2).\n\n($\\Rightarrow$) Cho $x_i\\le x_i'$, $x_j\\le x_j'$, các tọa độ khác cố định. Áp dụng supermodularity cho hai điểm $(x_i',x_j)$ và $(x_i,x_j')$: meet là $(x_i,x_j)$, join là $(x_i',x_j')$. Chuyển vế được ID.",
+    "en": "($\\Leftarrow$) Take $x,y\\in X$, $m=x\\wedge y$, $a=x-m\\ge0$, $b=y-m\\ge0$. In each coordinate $a_i=0$ or $b_i=0$, and $x\\vee y=m+a+b$. Put $D(z)=f(z+a)-f(z)$. Write $D(z)$ as a sum of steps that raise one coordinate $i$ with $a_i>0$ at a time. Each step is a difference in $x_i$, nondecreasing when some coordinate $j\\ne i$ is raised, by ID. Every $j$ with $b_j>0$ has $a_j=0$, so $j\\ne i$. Raise the coordinates of $b$ one after another: $D(m+b)\\ge D(m)$, that is $f(x\\vee y)-f(y)\\ge f(x)-f(x\\wedge y)$. All intermediate points lie in the box $X$ (condition 2).\n\n($\\Rightarrow$) Take $x_i\\le x_i'$, $x_j\\le x_j'$ with the other coordinates fixed. Apply supermodularity to the points $(x_i',x_j)$ and $(x_i,x_j')$: the meet is $(x_i,x_j)$, the join is $(x_i',x_j')$. Rearranging gives ID."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Đạo hàm chéo.",
+    "en": "(b) The cross derivative."
+   },
+   "argument": {
+    "vi": "Với $x_i<x_i'$, $x_j<x_j'$, định lý cơ bản của giải tích áp dụng hai lần trên hình chữ nhật (nằm trong $X$ theo điều kiện 2):\n$$\\big[f(x_i',x_j')-f(x_i,x_j')\\big]-\\big[f(x_i',x_j)-f(x_i,x_j)\\big]=\\int_{x_i}^{x_i'}\\int_{x_j}^{x_j'}\\frac{\\partial^2f}{\\partial x_i\\partial x_j}\\,ds_j\\,ds_i.$$\nNếu đạo hàm chéo $\\ge0$ (điều kiện 1) thì vế trái $\\ge0$: ID, và (a) cho supermodular. Ngược lại, nếu đạo hàm chéo âm tại một điểm, tính liên tục cho nó âm trên một hình chữ nhật nhỏ quanh điểm đó, tích phân âm, và ID sai.",
+    "en": "For $x_i<x_i'$, $x_j<x_j'$, the fundamental theorem of calculus applied twice on the rectangle (which lies in $X$ by condition 2) gives\n$$\\big[f(x_i',x_j')-f(x_i,x_j')\\big]-\\big[f(x_i',x_j)-f(x_i,x_j)\\big]=\\int_{x_i}^{x_i'}\\int_{x_j}^{x_j'}\\frac{\\partial^2f}{\\partial x_i\\partial x_j}\\,ds_j\\,ds_i.$$\nIf the cross derivative is $\\ge0$ (condition 1), the left side is $\\ge0$: ID, and (a) gives supermodularity. Conversely, if it is negative at a point, by continuity it is negative on a small rectangle around that point, the integral is negative, and ID fails."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Tổng và cực đại từng phần.",
+    "en": "(c) Sums and partial maximization."
+   },
+   "argument": {
+    "vi": "Tổng: cộng hai bất đẳng thức với hệ số không âm. Cực đại từng phần: với $t,t'\\in T$ và $x,x'\\in X$ bất kỳ,\n$$f(x,t)+f(x',t')\\le f(x\\wedge x',t\\wedge t')+f(x\\vee x',t\\vee t')\\le V(t\\wedge t')+V(t\\vee t').$$\nVế phải không phụ thuộc $x,x'$. Lấy supremum theo $x$ rồi theo $x'$: $V(t)+V(t')\\le V(t\\wedge t')+V(t\\vee t')$.",
+    "en": "Sums: add the two inequalities with nonnegative weights. Partial maximization: for any $t,t'\\in T$ and $x,x'\\in X$,\n$$f(x,t)+f(x',t')\\le f(x\\wedge x',t\\wedge t')+f(x\\vee x',t\\vee t')\\le V(t\\wedge t')+V(t\\vee t').$$\nThe right-hand side does not depend on $x,x'$. Take the supremum over $x$ and then over $x'$: $V(t)+V(t')\\le V(t\\wedge t')+V(t\\vee t')$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Milgrom và Roberts (1990), American Economic Review 80(3)",
+    "en": "Milgrom and Roberts (1990), American Economic Review 80(3)"
+   },
+   "where": {
+    "vi": "Các hoạt động của một nhà máy hiện đại bổ trợ nhau từng cặp. Khi giá máy tính giảm, hãng thay đổi nhiều hoạt động cùng lúc, kể cả khi từng thay đổi riêng lẻ không có lợi.",
+    "en": "The activities of a modern plant are pairwise complements. When computing becomes cheaper, a firm changes many of them at once, even when no single change would pay."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Becker (1973), Journal of Political Economy 81(4)",
+    "en": "Becker (1973), Journal of Political Economy 81(4)"
+   },
+   "where": {
+    "vi": "Ghép cặp với chuyển nhượng: nếu sản lượng của cặp supermodular theo hai loại, ghép người giỏi với người giỏi làm tổng sản lượng lớn nhất. Đó chính là bất đẳng thức hình chữ nhật.",
+    "en": "Matching with transfers: if the output of a pair is supermodular in the two types, pairing high with high maximizes total output. This is exactly the rectangle inequality."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nghĩ rằng supermodularity giữ nguyên qua biến đổi tăng.** $x+y$ supermodular, nhưng $\\ln(x+y)$ có đạo hàm chéo $-1/(x+y)^2<0$. Tính chất này là số lượng (cardinal), không phải thứ tự. Bản thứ tự là quasisupermodularity ở thẻ Milgrom–Shannon.",
+   "en": "**Thinking that supermodularity survives increasing transformations.** $x+y$ is supermodular, but $\\ln(x+y)$ has cross derivative $-1/(x+y)^2<0$. The property is cardinal, not ordinal. The ordinal version is quasisupermodularity, on the Milgrom–Shannon card."
+  },
+  {
+   "vi": "**Kiểm tra đạo hàm chéo chỉ tại điểm tối ưu.** ID là điều kiện toàn cục trên miền được so sánh. Dấu dương tại một điểm chỉ cho kết luận địa phương.",
+   "en": "**Checking the cross derivative only at the optimum.** ID is a global condition on the region being compared. A positive sign at one point gives only a local conclusion."
+  },
+  {
+   "vi": "**Nhầm với hàm một biến.** Trên $X\\subseteq\\mathbb{R}$, mọi hàm đều supermodular, vì hai số luôn so sánh được. Nội dung chỉ xuất hiện khi có ít nhất hai biến, hoặc một biến và một tham số.",
+   "en": "**Confusing the one-variable case.** On $X\\subseteq\\mathbb{R}$ every function is supermodular, since two numbers are always comparable. The condition has content only with at least two variables, or one variable and a parameter."
+  }
+ ],
+ "prereqs": [
+  "hessian-definiteness",
+  "tarski-fixed-point"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Hàm nào supermodular trên $(0,\\infty)^2$: (a) $x^ay^b$ với $a,b>0$; (b) $(x+y)^2$; (c) $\\ln(x+y)$; (d) $\\min\\{x,y\\}$; (e) $\\max\\{x,y\\}$?",
+    "en": "Which functions are supermodular on $(0,\\infty)^2$: (a) $x^ay^b$ with $a,b>0$; (b) $(x+y)^2$; (c) $\\ln(x+y)$; (d) $\\min\\{x,y\\}$; (e) $\\max\\{x,y\\}$?"
+   },
+   "hints": [
+    {
+     "vi": "Ba hàm đầu: đạo hàm chéo.",
+     "en": "The first three: cross derivatives."
+    },
+    {
+     "vi": "$\\min\\{x,y\\}+\\max\\{x,y\\}=x+y$, một hàm có đẳng thức supermodular.",
+     "en": "$\\min\\{x,y\\}+\\max\\{x,y\\}=x+y$, which satisfies the supermodular inequality with equality."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $abx^{a-1}y^{b-1}>0$: có. (b) $2>0$: có. (c) $-1/(x+y)^2<0$: không, đây là hàm submodular. (d) Có: với $y<y'$, $\\min\\{x',y\\}-\\min\\{x,y\\}$ là độ dài phần của $[x,x']$ nằm dưới $y$, không giảm theo $y$, nên ID đúng. (e) $\\max\\{x,y\\}=x+y-\\min\\{x,y\\}$ là submodular. Nó không supermodular: tại $(1,2)$ và $(2,1)$, $2+2>1+2$.",
+    "en": "(a) $abx^{a-1}y^{b-1}>0$: yes. (b) $2>0$: yes. (c) $-1/(x+y)^2<0$: no, it is submodular. (d) Yes: for $x<x'$, $\\min\\{x',y\\}-\\min\\{x,y\\}$ is the length of the part of $[x,x']$ below $y$, nondecreasing in $y$, so ID holds. (e) $\\max\\{x,y\\}=x+y-\\min\\{x,y\\}$ is submodular. It is not supermodular: at $(1,2)$ and $(2,1)$, $2+2>1+2$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Hãng có lợi nhuận $\\pi(k,l;p,r,w)=pF(k,l)-rk-wl$ trên $k,l>0$, với $p>0$, $F$ khả vi liên tục hai lần, tăng, và $F_{kl}\\ge0$. Chứng minh $\\pi$ supermodular theo $(k,l)$ và có ID theo $((k,l);(p,-r,-w))$. Không giả sử $F$ lõm. Kết quả nói gì về lao động khi giá vốn $r$ giảm?",
+    "en": "A firm has profit $\\pi(k,l;p,r,w)=pF(k,l)-rk-wl$ on $k,l>0$, with $p>0$, $F$ twice continuously differentiable, increasing, and $F_{kl}\\ge0$. Show that $\\pi$ is supermodular in $(k,l)$ and has ID in $((k,l);(p,-r,-w))$. Do not assume that $F$ is concave. What does this say about labour when the price of capital $r$ falls?"
+   },
+   "hints": [
+    {
+     "vi": "Viết $-rk=(-r)k$ và tính mọi đạo hàm chéo giữa một biến chọn và một tham số.",
+     "en": "Write $-rk=(-r)k$ and compute every cross derivative between a choice variable and a parameter."
+    },
+    {
+     "vi": "Định lý Topkis dùng đúng hai tính chất này.",
+     "en": "Topkis's theorem uses exactly these two properties."
+    }
+   ],
+   "solution": {
+    "vi": "$\\pi_{kl}=pF_{kl}\\ge0$. Với tham số: $\\pi_{kp}=F_k\\ge0$, $\\pi_{lp}=F_l\\ge0$; $\\partial^2\\pi/\\partial k\\partial(-r)=1$, $\\partial^2\\pi/\\partial l\\partial(-r)=0$; tương tự với $-w$. Mọi đạo hàm chéo $\\ge0$, nên cả hai tính chất đúng. Khi $r$ giảm, $-r$ tăng, và theo định lý Topkis tập lựa chọn tối ưu tăng theo cả $k$ và $l$: vốn rẻ hơn làm cầu lao động không giảm, dù $l$ không liên hệ trực tiếp với $r$. Kết luận không cần $F$ lõm; nếu $F$ lõm chặt và nghiệm trong, có thể kiểm tra lại bằng định lý hàm ẩn.",
+    "en": "$\\pi_{kl}=pF_{kl}\\ge0$. With the parameters: $\\pi_{kp}=F_k\\ge0$, $\\pi_{lp}=F_l\\ge0$; $\\partial^2\\pi/\\partial k\\partial(-r)=1$, $\\partial^2\\pi/\\partial l\\partial(-r)=0$; likewise for $-w$. All cross derivatives are $\\ge0$, so both properties hold. When $r$ falls, $-r$ rises, and by Topkis's theorem the set of optimal choices rises in both $k$ and $l$: cheaper capital does not reduce labour demand, although $l$ is not directly linked to $r$. The conclusion does not need concavity of $F$; if $F$ is strictly concave and the solution interior, the implicit function theorem gives a check."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $f$ supermodular trên hộp mở $X\\subseteq\\mathbb{R}^n$, khả vi liên tục hai lần và tăng theo từng biến, $g:\\mathbb{R}\\to\\mathbb{R}$ khả vi liên tục hai lần, tăng và lồi. (a) Chứng minh $g\\circ f$ supermodular. (b) Cho phản ví dụ khi bỏ giả thiết $g$ lồi. (c) Cho phản ví dụ khi bỏ giả thiết $f$ tăng.",
+    "en": "Let $f$ be supermodular on an open box $X\\subseteq\\mathbb{R}^n$, twice continuously differentiable and increasing in each variable, and $g:\\mathbb{R}\\to\\mathbb{R}$ twice continuously differentiable, increasing and convex. (a) Show that $g\\circ f$ is supermodular. (b) Give a counterexample without convexity of $g$. (c) Give a counterexample without monotonicity of $f$."
+   },
+   "hints": [
+    {
+     "vi": "Tính $\\partial^2(g\\circ f)/\\partial x_i\\partial x_j$.",
+     "en": "Compute $\\partial^2(g\\circ f)/\\partial x_i\\partial x_j$."
+    },
+    {
+     "vi": "Trong (c), chọn $f$ sao cho $f_if_j<0$ và $f_{ij}=0$.",
+     "en": "In (c), choose $f$ with $f_if_j<0$ and $f_{ij}=0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\partial_{ij}(g\\circ f)=g''(f)f_if_j+g'(f)f_{ij}$. $g''\\ge0$, $f_i,f_j\\ge0$, $g'\\ge0$, $f_{ij}\\ge0$, nên tổng $\\ge0$. Áp dụng (b) của định lý.\n\n(b) $f=x+y$ trên $(0,\\infty)^2$. $g(s)=-e^{-s}$ tăng và lõm. $g\\circ f=-e^{-x-y}$ có đạo hàm chéo $-e^{-x-y}<0$.\n\n(c) $f=x-y$ có $f_{xy}=0$ nên supermodular, giảm theo $y$. $g(s)=e^s$ tăng và lồi. $g\\circ f=e^{x-y}$ có đạo hàm chéo $-e^{x-y}<0$.",
+    "en": "(a) $\\partial_{ij}(g\\circ f)=g''(f)f_if_j+g'(f)f_{ij}$. $g''\\ge0$, $f_i,f_j\\ge0$, $g'\\ge0$, $f_{ij}\\ge0$, so the sum is $\\ge0$. Apply part (b) of the theorem.\n\n(b) $f=x+y$ on $(0,\\infty)^2$. $g(s)=-e^{-s}$ is increasing and concave. $g\\circ f=-e^{-x-y}$ has cross derivative $-e^{-x-y}<0$.\n\n(c) $f=x-y$ has $f_{xy}=0$, so it is supermodular, and it decreases in $y$. $g(s)=e^s$ is increasing and convex. $g\\circ f=e^{x-y}$ has cross derivative $-e^{x-y}<0$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "border-lattice",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 18",
+   "pdf_page": 12,
+   "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-lattice",
+   "ch": "",
+   "section": "",
+   "result": "Definition of supermodular function",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-singlecrossing",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1",
+   "pdf_page": 1,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "milgrom-shannon-1994",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6",
+   "pdf_page": 9,
+   "printed_page": 164,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$x\\wedge y,\\ x\\vee y$",
+   "meaning": {
+    "vi": "min và max theo từng tọa độ",
+    "en": "coordinatewise minimum and maximum"
+   }
+  }
+ ],
+ "viz": "supermodularity"
+}

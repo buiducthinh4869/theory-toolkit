@@ -1,0 +1,228 @@
+@@ id milgrom-shannon | milgrom-shannon
+@@ title
+Định lý Milgrom–Shannon
+===
+Milgrom–Shannon theorem
+@@ hook
+Lấy logarit của lợi nhuận không làm đổi mức giá tối ưu. Vậy điều kiện để giá tối ưu tăng theo tham số cũng không nên phụ thuộc vào phép lấy logarit. Điều kiện đó là gì?
+===
+Taking the logarithm of profit does not change the optimal price. So a condition for the optimal price to rise with a parameter should not depend on taking logarithms either. What is that condition?
+@@ intuition
+Định lý Topkis dùng sai phân tăng, một tính chất về độ lớn. Nhưng lựa chọn tối ưu chỉ phụ thuộc thứ tự. Bản thứ tự là single crossing: nếu ở tham số thấp đã thích lựa chọn cao hơn, thì ở tham số cao cũng vậy. Hiệu $f(x',t)-f(x,t)$ cắt số không nhiều nhất một lần, từ dưới lên.
+
+Khi lựa chọn có nhiều chiều, cần thêm bản thứ tự của supermodularity giữa các chiều. Hai điều này không chỉ đủ. Chúng đúng là điều cần để tập nghiệm tăng trên mọi tập lựa chọn.
+===
+Topkis's theorem uses increasing differences, a property of magnitudes. But optimal choices depend only on order. The ordinal version is single crossing: if the higher choice is already preferred at a low parameter, it is preferred at a high parameter too. The difference $f(x',t)-f(x,t)$ crosses zero at most once, from below.
+
+When the choice has several dimensions, an ordinal version of supermodularity across dimensions is needed as well. The two properties are not only sufficient. They are exactly what is needed for the solution set to increase over all choice sets.
+@@ def single crossing property (SCP) | single crossing property (SCP)
+$f:X\times T\to\mathbb{R}$ có SCP theo $(x;t)$ nếu với mọi $x<x'$ và $t<t'$: $f(x',t)\ge f(x,t)\Rightarrow f(x',t')\ge f(x,t')$, và $f(x',t)>f(x,t)\Rightarrow f(x',t')>f(x,t')$.
+===
+$f:X\times T\to\mathbb{R}$ has the SCP in $(x;t)$ if for all $x<x'$ and $t<t'$: $f(x',t)\ge f(x,t)\Rightarrow f(x',t')\ge f(x,t')$, and $f(x',t)>f(x,t)\Rightarrow f(x',t')>f(x,t')$.
+@@ def quasisupermodular (QSM) | quasisupermodular (QSM)
+$f:X\to\mathbb{R}$ là QSM nếu $f(x)\ge f(x\wedge y)\Rightarrow f(x\vee y)\ge f(y)$, và $f(x)>f(x\wedge y)\Rightarrow f(x\vee y)>f(y)$, với mọi $x,y\in X$.
+===
+$f:X\to\mathbb{R}$ is QSM if $f(x)\ge f(x\wedge y)\Rightarrow f(x\vee y)\ge f(y)$, and $f(x)>f(x\wedge y)\Rightarrow f(x\vee y)>f(y)$, for all $x,y\in X$.
+@@ def thứ tự tập mạnh (strong set order) | strong set order
+$S\le_sS'$ nếu với mọi $x\in S$, $x'\in S'$: $x\wedge x'\in S$ và $x\vee x'\in S'$.
+===
+$S\le_sS'$ if for all $x\in S$, $x'\in S'$: $x\wedge x'\in S$ and $x\vee x'\in S'$.
+@@ statement
+Cho $X$ là dàn, $T$ là tập sắp thứ tự bộ phận, $f:X\times T\to\mathbb{R}$, và $M(t,S)=\arg\max_{x\in S}f(x,t)$ với $S\subseteq X$. Hai mệnh đề sau tương đương:
+
+(i) $f(\cdot,t)$ là QSM với mọi $t$, và $f$ có SCP theo $(x;t)$.
+
+(ii) $M(t,S)\le_sM(t',S')$ với mọi $t\le t'$ và mọi $S\le_sS'$.
+
+Thêm vào đó:
+
+(a) Nếu $f$ thỏa (i) và $h(\cdot,t)$ tăng chặt với mọi $t$, thì $h(f(x,t),t)$ thỏa (i).
+
+(b) $f$ supermodular theo $x$ thì QSM; $f$ có ID theo $(x;t)$ thì có SCP. Chiều ngược lại sai.
+
+(c) Nếu $X\subseteq\mathbb{R}$, mọi hàm đều QSM, nên chỉ cần SCP.
+
+Kết luận không nói rằng $M$ khác rỗng. Quy ước: $\varnothing\le_sS$ và $S\le_s\varnothing$ với mọi $S$.
+===
+Let $X$ be a lattice, $T$ a partially ordered set, $f:X\times T\to\mathbb{R}$, and $M(t,S)=\arg\max_{x\in S}f(x,t)$ for $S\subseteq X$. The following are equivalent:
+
+(i) $f(\cdot,t)$ is QSM for every $t$, and $f$ has the SCP in $(x;t)$.
+
+(ii) $M(t,S)\le_sM(t',S')$ for all $t\le t'$ and all $S\le_sS'$.
+
+Moreover:
+
+(a) If $f$ satisfies (i) and $h(\cdot,t)$ is strictly increasing for every $t$, then $h(f(x,t),t)$ satisfies (i).
+
+(b) If $f$ is supermodular in $x$, it is QSM; if $f$ has ID in $(x;t)$, it has the SCP. The converses fail.
+
+(c) If $X\subseteq\mathbb{R}$, every function is QSM, so only the SCP is needed.
+
+The conclusion does not say that $M$ is nonempty. Convention: $\varnothing\le_sS$ and $S\le_s\varnothing$ for every $S$.
+@@ cond scp | SCP theo $(x;t)$ | SCP in $(x;t)$
+@@ role
+Chuyển việc thích lựa chọn cao từ tham số thấp sang tham số cao.
+===
+It carries a preference for the higher choice from a low parameter to a high one.
+@@ counter
+$X=[0,1]$, $f(x,t)=-(x-4t(1-t))^2$. Nghiệm là $4t(1-t)$: tăng tới $t=\tfrac12$ rồi quay lại. SCP sai: tại $t=\tfrac12$, $f(0.9)>f(0.1)$; tại $t'=1$, đỉnh ở $0$ nên $f(0.1)>f(0.9)$.
+===
+$X=[0,1]$, $f(x,t)=-(x-4t(1-t))^2$. The maximizer is $4t(1-t)$: it rises until $t=\tfrac12$ and then comes back. The SCP fails: at $t=\tfrac12$, $f(0.9)>f(0.1)$; at $t'=1$ the peak is at $0$, so $f(0.1)>f(0.9)$.
+@@ weaker
+Nếu tập lựa chọn là một đoạn cố định $S\subseteq\mathbb{R}$, điều kiện interval dominance order của Quah và Strulovici (2009) yếu hơn SCP và vẫn cho kết luận. Kết quả này không chứng minh ở đây.
+===
+If the choice set is a fixed interval $S\subseteq\mathbb{R}$, the interval dominance order of Quah and Strulovici (2009) is weaker than the SCP and still delivers the conclusion. It is not proved here.
+@@ cond qsm | $f(\cdot,t)$ là QSM | $f(\cdot,t)$ is QSM
+@@ role
+Giữ các chiều của lựa chọn cùng đi lên, không chiều nào bị kéo xuống khi chiều khác tăng.
+===
+It keeps the dimensions of the choice moving up together, so that none is pulled down when another rises.
+@@ counter
+$X=\{0,1\}^2$, $f(x,t)=(1+t)x_1+1.5x_2-10x_1x_2$ với $t\in\{0,1\}$: hai hàng hóa thay thế nhau. $f$ có ID theo $(x;t)$, nên có SCP. QSM sai tại $t=0$: $f(1,0)=1>0=f(0,0)$ nhưng $f(1,1)=-7.5<1.5=f(0,1)$. $M(0)=\{(0,1)\}$, $M(1)=\{(1,0)\}$, và $(0,1)\vee(1,0)=(1,1)\notin M(1)$: nghiệm không tăng.
+===
+$X=\{0,1\}^2$, $f(x,t)=(1+t)x_1+1.5x_2-10x_1x_2$ with $t\in\{0,1\}$: two goods that are substitutes. $f$ has ID in $(x;t)$, hence the SCP. QSM fails at $t=0$: $f(1,0)=1>0=f(0,0)$ but $f(1,1)=-7.5<1.5=f(0,1)$. $M(0)=\{(0,1)\}$, $M(1)=\{(1,0)\}$, and $(0,1)\vee(1,0)=(1,1)\notin M(1)$: the solution does not increase.
+@@ weaker
+Không cần khi $X\subseteq\mathbb{R}$, xem (c).
+===
+Not needed when $X\subseteq\mathbb{R}$; see (c).
+@@ cond - | $S\le_sS'$ | $S\le_sS'$
+@@ role
+Để meet và join của hai nghiệm nằm trong đúng tập lựa chọn cần dùng.
+===
+So that the meet and join of two solutions lie in the choice sets where they are needed.
+@@ counter
+$X=[0,3]$, $f(x)=x$ không phụ thuộc $t$. $S=\{0,3\}$, $S'=\{1,2\}$. $3\vee1=3\notin S'$ nên $S\not\le_sS'$. $M(S)=\{3\}$ và $M(S')=\{2\}$: nghiệm giảm.
+===
+$X=[0,3]$, $f(x)=x$, independent of $t$. $S=\{0,3\}$, $S'=\{1,2\}$. $3\vee1=3\notin S'$, so $S\not\le_sS'$. $M(S)=\{3\}$ and $M(S')=\{2\}$: the solution falls.
+@@ weaker
+Nếu chỉ tham số đổi, lấy $S=S'$. Khi đó điều kiện là $S$ là dàn con của $X$.
+===
+If only the parameter changes, take $S=S'$. The condition then says that $S$ is a sublattice of $X$.
+@@ sketch
+(i) $\Rightarrow$ (ii): lấy một nghiệm cũ $x$ và một nghiệm mới $x'$. $x$ không thua $x\wedge x'$, nên theo QSM $x\vee x'$ không thua $x'$ ở tham số cũ, và theo SCP cũng vậy ở tham số mới. Vậy join là nghiệm mới. Lập luận với bất đẳng thức chặt cho meet. (ii) $\Rightarrow$ (i): áp dụng (ii) cho các tập chỉ có hai phần tử.
+===
+(i) $\Rightarrow$ (ii): take an old solution $x$ and a new solution $x'$. $x$ does no worse than $x\wedge x'$, so by QSM $x\vee x'$ does no worse than $x'$ at the old parameter, and by the SCP the same holds at the new one. So the join is a new solution. The strict versions handle the meet. (ii) $\Rightarrow$ (i): apply (ii) to sets with two elements.
+@@ step 1,2,3
+(i) $\Rightarrow$ (ii).
+--
+Lấy $x\in M(t,S)$, $x'\in M(t',S')$. Theo điều kiện 3, $x\wedge x'\in S$ và $x\vee x'\in S'$.
+
+**Join.** $f(x,t)\ge f(x\wedge x',t)$. QSM cho $f(x\vee x',t)\ge f(x',t)$. SCP (hoặc đẳng thức, nếu $x\vee x'=x'$ hay $t=t'$) cho $f(x\vee x',t')\ge f(x',t')$. $x'$ tối ưu trên $S'$, nên $x\vee x'\in M(t',S')$.
+
+**Meet.** $x'$ tối ưu nên $f(x\vee x',t')\le f(x',t')$. Phần chặt của SCP, lấy phản đảo, cho $f(x\vee x',t)\le f(x',t)$. Phần chặt của QSM, lấy phản đảo, cho $f(x,t)\le f(x\wedge x',t)$. $x$ tối ưu trên $S$, nên $x\wedge x'\in M(t,S)$.
+===
+(i) $\Rightarrow$ (ii).
+--
+Take $x\in M(t,S)$, $x'\in M(t',S')$. By condition 3, $x\wedge x'\in S$ and $x\vee x'\in S'$.
+
+**Join.** $f(x,t)\ge f(x\wedge x',t)$. QSM gives $f(x\vee x',t)\ge f(x',t)$. The SCP (or equality, if $x\vee x'=x'$ or $t=t'$) gives $f(x\vee x',t')\ge f(x',t')$. $x'$ is optimal on $S'$, so $x\vee x'\in M(t',S')$.
+
+**Meet.** $x'$ is optimal, so $f(x\vee x',t')\le f(x',t')$. The contrapositive of the strict part of the SCP gives $f(x\vee x',t)\le f(x',t)$. The contrapositive of the strict part of QSM gives $f(x,t)\le f(x\wedge x',t)$. $x$ is optimal on $S$, so $x\wedge x'\in M(t,S)$.
+@@ step
+(ii) $\Rightarrow$ QSM.
+--
+Cố định $t$ và $x,y\in X$. Đặt $S=\{x\wedge y,x\}$, $S'=\{y,x\vee y\}$; kiểm tra trực tiếp $S\le_sS'$. Giả sử $f(x)\ge f(x\wedge y)$, tức $x\in M(t,S)$. $M(t,S')\ne\varnothing$. Nếu $y\in M(t,S')$ thì (ii) cho $x\vee y\in M(t,S')$; nếu không thì $M(t,S')=\{x\vee y\}$. Cả hai trường hợp $f(x\vee y)\ge f(y)$. Giả sử thêm $f(x)>f(x\wedge y)$ mà $f(x\vee y)\le f(y)$. Khi đó $y\in M(t,S')$, và (ii) cho $x\wedge y\in M(t,S)$, trái với $f(x)>f(x\wedge y)$.
+===
+(ii) $\Rightarrow$ QSM.
+--
+Fix $t$ and $x,y\in X$. Put $S=\{x\wedge y,x\}$, $S'=\{y,x\vee y\}$; one checks directly that $S\le_sS'$. Suppose $f(x)\ge f(x\wedge y)$, that is $x\in M(t,S)$. $M(t,S')\ne\varnothing$. If $y\in M(t,S')$, then (ii) gives $x\vee y\in M(t,S')$; otherwise $M(t,S')=\{x\vee y\}$. In both cases $f(x\vee y)\ge f(y)$. Now suppose $f(x)>f(x\wedge y)$ but $f(x\vee y)\le f(y)$. Then $y\in M(t,S')$, and (ii) gives $x\wedge y\in M(t,S)$, contradicting $f(x)>f(x\wedge y)$.
+@@ step
+(ii) $\Rightarrow$ SCP.
+--
+Lấy $x<x'$, $t<t'$ và $S=S'=\{x,x'\}$, một xích nên $S\le_sS$. Nếu $f(x',t)\ge f(x,t)$ thì $x'\in M(t,S)$. Lấy $y\in M(t',S)$: (ii) cho $x'\vee y=x'\in M(t',S)$, nên $f(x',t')\ge f(x,t')$. Nếu $f(x',t)>f(x,t)$ mà $f(x',t')\le f(x,t')$, thì $x\in M(t',S)$, và (ii) cho $x'\wedge x=x\in M(t,S)$, mâu thuẫn.
+===
+(ii) $\Rightarrow$ SCP.
+--
+Take $x<x'$, $t<t'$ and $S=S'=\{x,x'\}$, a chain, so $S\le_sS$. If $f(x',t)\ge f(x,t)$, then $x'\in M(t,S)$. Take $y\in M(t',S)$: (ii) gives $x'\vee y=x'\in M(t',S)$, so $f(x',t')\ge f(x,t')$. If $f(x',t)>f(x,t)$ but $f(x',t')\le f(x,t')$, then $x\in M(t',S)$, and (ii) gives $x'\wedge x=x\in M(t,S)$, a contradiction.
+@@ step
+(a), (b), (c).
+--
+(a) QSM và SCP chỉ so sánh các giá trị của $f$ tại cùng một $t$; $h(\cdot,t)$ tăng chặt giữ nguyên mọi so sánh đó. (b) Nếu $f$ supermodular, $f(x\vee y)-f(y)\ge f(x)-f(x\wedge y)$, nên vế phải $\ge0$ (hay $>0$) kéo theo vế trái cũng vậy. Với ID lập luận giống hệt cho $f(x',t')-f(x,t')\ge f(x',t)-f(x,t)$. Bài tập 1 cho hàm có SCP mà không có ID. (c) Trong $\mathbb{R}$, $\{x\wedge y,x\vee y\}=\{x,y\}$ và hai bất đẳng thức của QSM thành trùng nhau hoặc hiển nhiên.
+===
+(a), (b), (c).
+--
+(a) QSM and the SCP only compare values of $f$ at the same $t$; a strictly increasing $h(\cdot,t)$ preserves all these comparisons. (b) If $f$ is supermodular, $f(x\vee y)-f(y)\ge f(x)-f(x\wedge y)$, so a right side $\ge0$ (or $>0$) forces the same on the left. The same argument with ID applies to $f(x',t')-f(x,t')\ge f(x',t)-f(x,t)$. Exercise 1 gives a function with the SCP and without ID. (c) In $\mathbb{R}$, $\{x\wedge y,x\vee y\}=\{x,y\}$ and the two QSM implications become identical statements or trivial.
+@@ use Độc quyền và chi phí biên | Monopoly pricing and marginal cost
+Giá tối ưu tăng theo chi phí biên với mọi hàm cầu giảm, không cần lợi nhuận lõm hay nghiệm duy nhất. Xem bài tập 2.
+===
+The optimal price rises with marginal cost for every decreasing demand, without concave profit or a unique solution. See exercise 2.
+@@ use Spence (1973) và Mirrlees (1971): điều kiện single crossing | Spence (1973) and Mirrlees (1971): the single crossing condition
+Trong mô hình phát tín hiệu và thuế tối ưu, người có loại cao hơn sẵn sàng đánh đổi nhiều hơn. Milgrom và Shannon nêu quan hệ giữa điều kiện đó và SCP.
+===
+In signalling and optimal tax models, higher types are willing to trade off more. Milgrom and Shannon relate that condition to the SCP.
+@@ pit
+**Chỉ kiểm tra phần yếu của SCP.** Phần chặt cần cho meet. Với $X=\{0,1\}$, $f(1,t)-f(0,t)=1$ tại $t$ và $=0$ tại $t'>t$: phần yếu đúng, nhưng $M(t)=\{1\}$, $M(t')=\{0,1\}$ và $1\wedge0=0\notin M(t)$.
+===
+**Checking only the weak part of the SCP.** The strict part is needed for the meet. With $X=\{0,1\}$, let $f(1,t)-f(0,t)=1$ at $t$ and $=0$ at $t'>t$: the weak part holds, but $M(t)=\{1\}$, $M(t')=\{0,1\}$ and $1\wedge0=0\notin M(t)$.
+@@ pit
+**Nghĩ rằng tổng của hai hàm có SCP cũng có SCP.** ID giữ qua phép cộng, SCP thì không. Khi lấy kỳ vọng hay cộng thêm chi phí phải kiểm tra lại.
+===
+**Thinking that a sum of functions with the SCP has the SCP.** ID survives addition, the SCP does not. After taking expectations or adding a cost, check again.
+@@ pit
+**Đọc $\le_s$ như thể mọi nghiệm mới lớn hơn mọi nghiệm cũ.** Hai tập nghiệm có thể giao nhau. Kết luận đúng là phần tử lớn nhất và nhỏ nhất, nếu tồn tại, đều không giảm.
+===
+**Reading $\le_s$ as if every new solution exceeded every old one.** The two solution sets may overlap. What follows is that the largest and smallest elements, when they exist, do not fall.
+@@ ex 1
+Cho $f(x,t)=e^{-(x-t)^2}$ với $x,t\in\mathbb{R}$. Chứng minh $f$ có SCP nhưng không có ID. Tìm $M(t,\mathbb{R})$.
+===
+Let $f(x,t)=e^{-(x-t)^2}$ for $x,t\in\mathbb{R}$. Show that $f$ has the SCP but not ID. Find $M(t,\mathbb{R})$.
+@@ hint
+$\ln f$ có đạo hàm chéo là hằng số.
+===
+$\ln f$ has a constant cross derivative.
+@@ hint
+Tính $f_{xt}$ tại $x-t=1$.
+===
+Compute $f_{xt}$ at $x-t=1$.
+@@ sol
+$\ln f=-(x-t)^2$ có $\partial_{xt}=2>0$, nên có ID, nên có SCP; $f=\exp(\ln f)$ có SCP theo (a). $f_x=-2(x-t)f$, $f_{xt}=2f-4(x-t)^2f=2f\,(1-2(x-t)^2)$, bằng $-2e^{-1}<0$ khi $x-t=1$, nên $f$ không có ID. $M(t,\mathbb{R})=\{t\}$, tăng theo $t$.
+===
+$\ln f=-(x-t)^2$ has $\partial_{xt}=2>0$, hence ID, hence the SCP; $f=\exp(\ln f)$ has the SCP by (a). $f_x=-2(x-t)f$, $f_{xt}=2f-4(x-t)^2f=2f\,(1-2(x-t)^2)$, which is $-2e^{-1}<0$ when $x-t=1$, so $f$ does not have ID. $M(t,\mathbb{R})=\{t\}$, increasing in $t$.
+@@ ex 2
+Nhà độc quyền có chi phí biên $c$ và cầu $D(p)>0$, giảm chặt. (a) Chứng minh tập giá tối ưu tăng theo $c$ trong thứ tự tập mạnh. (b) Với cầu $D(p,\theta)=e^{-p/\theta}$, $\theta>0$, $c=0$, chứng minh lợi nhuận $pe^{-p/\theta}$ không có ID theo $(p;\theta)$ trên $p>0$, nhưng giá tối ưu tăng theo $\theta$. Tìm giá đó.
+===
+A monopolist has marginal cost $c$ and demand $D(p)>0$, strictly decreasing. (a) Show that the set of optimal prices increases in $c$ in the strong set order. (b) With demand $D(p,\theta)=e^{-p/\theta}$, $\theta>0$, $c=0$, show that profit $pe^{-p/\theta}$ does not have ID in $(p;\theta)$ on $p>0$, yet the optimal price increases in $\theta$. Find it.
+@@ hint
+(a) $\pi=pD(p)-cD(p)$; xét $\pi(p',c)-\pi(p,c)$ như một hàm của $c$.
+===
+(a) $\pi=pD(p)-cD(p)$; view $\pi(p',c)-\pi(p,c)$ as a function of $c$.
+@@ hint
+(b) Lấy logarit.
+===
+(b) Take logarithms.
+@@ sol
+(a) Với $p<p'$, $\pi(p',c)-\pi(p,c)=p'D(p')-pD(p)+c\,(D(p)-D(p'))$, tăng theo $c$ vì $D(p)>D(p')$. $\pi$ có ID theo $(p;c)$, nên có SCP; $p$ là số thực nên QSM hiển nhiên. Định lý cho kết luận, không cần $D$ khả vi.
+
+(b) $\ln\pi=\ln p-p/\theta$ có $\partial_{p\theta}=1/\theta^2>0$: ID, nên SCP, và $\pi$ có SCP theo (a) của định lý. $\pi_\theta=\frac{p^2}{\theta^2}e^{-p/\theta}$, $\pi_{\theta p}=\frac p{\theta^2}e^{-p/\theta}\left(2-\frac p\theta\right)<0$ khi $p>2\theta$, nên $\pi$ không có ID. Điều kiện bậc một $1/p=1/\theta$ cho $p^*=\theta$; $\ln\pi$ lõm chặt theo $p$ nên đây là cực đại toàn cục duy nhất.
+===
+(a) For $p<p'$, $\pi(p',c)-\pi(p,c)=p'D(p')-pD(p)+c\,(D(p)-D(p'))$, increasing in $c$ because $D(p)>D(p')$. $\pi$ has ID in $(p;c)$, hence the SCP; $p$ is a real number, so QSM is trivial. The theorem gives the conclusion without differentiability of $D$.
+
+(b) $\ln\pi=\ln p-p/\theta$ has $\partial_{p\theta}=1/\theta^2>0$: ID, hence the SCP, and $\pi$ has the SCP by part (a) of the theorem. $\pi_\theta=\frac{p^2}{\theta^2}e^{-p/\theta}$, $\pi_{\theta p}=\frac p{\theta^2}e^{-p/\theta}\left(2-\frac p\theta\right)<0$ for $p>2\theta$, so $\pi$ does not have ID. The first-order condition $1/p=1/\theta$ gives $p^*=\theta$; $\ln\pi$ is strictly concave in $p$, so this is the unique global maximizer.
+@@ ex 3
+Cho $X\subseteq\mathbb{R}$ và $f$ có SCP chặt: với $x<x'$, $t<t'$, $f(x',t)\ge f(x,t)\Rightarrow f(x',t')>f(x,t')$. Chứng minh mọi phép chọn nghiệm đều không giảm: nếu $x\in M(t,X)$, $x'\in M(t',X)$, $t<t'$ thì $x\le x'$. Cho ví dụ có SCP (không chặt) mà một phép chọn giảm.
+===
+Let $X\subseteq\mathbb{R}$ and let $f$ have the strict SCP: for $x<x'$, $t<t'$, $f(x',t)\ge f(x,t)\Rightarrow f(x',t')>f(x,t')$. Show that every selection is nondecreasing: if $x\in M(t,X)$, $x'\in M(t',X)$, $t<t'$, then $x\le x'$. Give an example with the SCP (not strict) in which some selection falls.
+@@ hint
+Giả sử $x>x'$ rồi dùng tính tối ưu của $x$ tại $t$.
+===
+Suppose $x>x'$ and use the optimality of $x$ at $t$.
+@@ hint
+Với ví dụ, thử hàm không đổi.
+===
+For the example, try a constant function.
+@@ sol
+Giả sử $x>x'$. $x\in M(t,X)$ nên $f(x,t)\ge f(x',t)$. SCP chặt áp dụng cho $x'<x$ cho $f(x,t')>f(x',t')$, trái với $x'\in M(t',X)$. Vậy $x\le x'$.
+
+Ví dụ: $X=\{0,1\}$, $f\equiv0$. SCP đúng, $M(t)=M(t')=\{0,1\}$. Phép chọn $1$ tại $t$ và $0$ tại $t'$ giảm. Kết luận theo $\le_s$ vẫn đúng.
+===
+Suppose $x>x'$. $x\in M(t,X)$ gives $f(x,t)\ge f(x',t)$. The strict SCP applied to $x'<x$ gives $f(x,t')>f(x',t')$, contradicting $x'\in M(t',X)$. So $x\le x'$.
+
+Example: $X=\{0,1\}$, $f\equiv0$. The SCP holds and $M(t)=M(t')=\{0,1\}$. Selecting $1$ at $t$ and $0$ at $t'$ falls. The conclusion in the order $\le_s$ is still true.
+@@ note $M(t,S)$
+tập nghiệm của $\max_{x\in S}f(x,t)$
+===
+solution set of $\max_{x\in S}f(x,t)$
+@@ note $\le_s$
+thứ tự tập mạnh
+===
+strong set order

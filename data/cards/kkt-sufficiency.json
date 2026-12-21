@@ -1,0 +1,357 @@
+{
+ "id": "kkt-sufficiency",
+ "layer": 1,
+ "module": "1.4",
+ "order": 5,
+ "title": {
+  "vi": "Khi nào KKT là đủ",
+  "en": "When KKT is sufficient"
+ },
+ "hook": {
+  "vi": "Bạn giải hệ KKT và tìm được một điểm. Khi nào có thể dừng lại và nói đó là nghiệm toàn cục, không cần so sánh với điểm nào khác?",
+  "en": "You solve the KKT system and find one point. When can you stop and call it the global solution, without comparing it with any other point?"
+ },
+ "intuition": {
+  "vi": "KKT chỉ nói rằng ở bậc một, không hướng khả thi nào làm $f$ tăng. Thông tin đó là địa phương. Để có kết luận toàn cục, cần một giả thiết nối đạo hàm tại một điểm với giá trị của $f$ ở mọi nơi.\n\nHàm lõm làm được điều đó: đồ thị nằm dưới tiếp tuyến, nên không tăng ở bậc một thì không tăng ở đâu cả. Hàm tựa lõm cũng làm được, miễn là $\\nabla f(x^*)\\ne0$. Phía ràng buộc cần $g_j$ tựa lồi, để đi từ $x^*$ tới một điểm khả thi luôn là một hướng không vi phạm ràng buộc ở bậc một.",
+  "en": "KKT only says that, to first order, no feasible direction raises $f$. That is local information. A global conclusion needs a hypothesis linking the derivative at one point to the values of $f$ everywhere.\n\nConcavity does this: the graph lies below its tangent, so no first-order gain means no gain anywhere. Quasiconcavity does it too, as long as $\\nabla f(x^*)\\ne0$. On the constraint side, quasiconvex $g_j$ ensure that the direction from $x^*$ to any feasible point respects the binding constraints to first order."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "điểm KKT",
+    "en": "KKT point"
+   },
+   "text": {
+    "vi": "Điểm khả thi $x^*$ có $\\lambda\\in\\mathbb{R}^m$ với $\\nabla f(x^*)=\\sum_j\\lambda_j\\nabla g_j(x^*)$, $\\lambda_j\\ge0$ và $\\lambda_jg_j(x^*)=0$ với mọi $j$.",
+    "en": "A feasible point $x^*$ with some $\\lambda\\in\\mathbb{R}^m$ such that $\\nabla f(x^*)=\\sum_j\\lambda_j\\nabla g_j(x^*)$, $\\lambda_j\\ge0$ and $\\lambda_jg_j(x^*)=0$ for every $j$."
+   }
+  },
+  {
+   "term": {
+    "vi": "tựa lồi (quasiconvex)",
+    "en": "quasiconvex"
+   },
+   "text": {
+    "vi": "$g$ tựa lồi nếu $-g$ tựa lõm, tức mọi tập $\\{x:g(x)\\le c\\}$ lồi.",
+    "en": "$g$ is quasiconvex if $-g$ is quasiconcave, that is, every set $\\{x:g(x)\\le c\\}$ is convex."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $U\\subseteq\\mathbb{R}^n$ mở và lồi, $f,g_1,\\dots,g_m:U\\to\\mathbb{R}$ khả vi liên tục, mọi $g_j$ tựa lồi. Xét $\\max f(x)$ với $g_j(x)\\le0$, $j=1,\\dots,m$, và giả sử $x^*$ là một điểm KKT.\n\n(a) Nếu $f$ lõm thì $x^*$ là cực đại toàn cục.\n\n(b) (Arrow–Enthoven) Nếu $f$ tựa lõm và $\\nabla f(x^*)\\ne0$ thì $x^*$ là cực đại toàn cục.\n\n(c) Tổng quát hơn, kết luận đúng nếu với mọi $x$ khả thi, $f(x)>f(x^*)$ kéo theo $\\nabla f(x^*)\\cdot(x-x^*)>0$.\n\n(d) Nếu $f$ tựa lõm chặt thì bài toán có nhiều nhất một nghiệm.\n\n**Đây là các điều kiện đủ.** Không cần constraint qualification: nhân tử đã có sẵn trong giả thiết.",
+  "en": "Let $U\\subseteq\\mathbb{R}^n$ be open and convex, $f,g_1,\\dots,g_m:U\\to\\mathbb{R}$ continuously differentiable, every $g_j$ quasiconvex. Consider $\\max f(x)$ subject to $g_j(x)\\le0$, $j=1,\\dots,m$, and let $x^*$ be a KKT point.\n\n(a) If $f$ is concave, $x^*$ is a global maximizer.\n\n(b) (Arrow–Enthoven) If $f$ is quasiconcave and $\\nabla f(x^*)\\ne0$, $x^*$ is a global maximizer.\n\n(c) More generally, the conclusion holds if, for every feasible $x$, $f(x)>f(x^*)$ implies $\\nabla f(x^*)\\cdot(x-x^*)>0$.\n\n(d) If $f$ is strictly quasiconcave, the problem has at most one solution.\n\n**These are sufficient conditions.** No constraint qualification is needed: the multiplier is already part of the hypothesis."
+ },
+ "conditions": [
+  {
+   "viz_key": "concave",
+   "cond": {
+    "vi": "$f$ lõm, hoặc tựa lõm trong (b)",
+    "en": "$f$ concave, or quasiconcave in (b)"
+   },
+   "role": {
+    "vi": "Biến điều kiện bậc một tại $x^*$ thành so sánh với mọi điểm khả thi.",
+    "en": "It turns the first-order condition at $x^*$ into a comparison with every feasible point."
+   },
+   "counterexample": {
+    "vi": "$\\max x^2$ trên $[-1,1]$, viết $x-1\\le0$ và $-x-1\\le0$. Tại $x^*=0$, $f'(0)=0$ nên KKT đúng với $\\lambda=(0,0)$. Nhưng $0$ là cực tiểu toàn cục; giá trị lớn nhất là $1$ tại $x=\\pm1$.",
+    "en": "$\\max x^2$ on $[-1,1]$, written $x-1\\le0$ and $-x-1\\le0$. At $x^*=0$, $f'(0)=0$, so KKT holds with $\\lambda=(0,0)$. Yet $0$ is the global minimizer; the maximum is $1$, at $x=\\pm1$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần tính chất ở (c), và chỉ tại $x^*$. Hàm lõm và hàm giả lõm (pseudoconcave) đều có tính chất này.",
+    "en": "Only the property in (c) is needed, and only at $x^*$. Concave and pseudoconcave functions have it."
+   }
+  },
+  {
+   "viz_key": "grad",
+   "cond": {
+    "vi": "$\\nabla f(x^*)\\ne0$ (chỉ trong (b))",
+    "en": "$\\nabla f(x^*)\\ne0$ (only in (b))"
+   },
+   "role": {
+    "vi": "Hàm tựa lõm có thể phẳng ở bậc một tại điểm không phải cực đại. Gradient khác không loại trường hợp đó.",
+    "en": "A quasiconcave function can be flat to first order at a point that is not a maximizer. A nonzero gradient rules this out."
+   },
+   "counterexample": {
+    "vi": "$\\max x^3$ trên $[-1,1]$. $x^3$ tăng nên tựa lõm. Tại $x^*=0$, $f'(0)=0$ và KKT đúng với $\\lambda=(0,0)$, nhưng $f(1)=1>0=f(0)$.",
+    "en": "$\\max x^3$ on $[-1,1]$. $x^3$ is increasing, hence quasiconcave. At $x^*=0$, $f'(0)=0$ and KKT holds with $\\lambda=(0,0)$, but $f(1)=1>0=f(0)$."
+   },
+   "weaker": {
+    "vi": "Không cần khi $f$ lõm, xem (a). Border, Theorem 26 liệt kê các điều kiện thay thế cho bài toán có $x\\ge0$.",
+    "en": "Not needed when $f$ is concave; see (a). Border, Theorem 26 lists alternative conditions for problems with $x\\ge0$."
+   }
+  },
+  {
+   "viz_key": "quasi",
+   "cond": {
+    "vi": "Mọi $g_j$ tựa lồi",
+    "en": "Every $g_j$ quasiconvex"
+   },
+   "role": {
+    "vi": "Làm cho đoạn thẳng từ $x^*$ tới một điểm khả thi bất kỳ không vi phạm ràng buộc chặt ở bậc một.",
+    "en": "It makes the segment from $x^*$ to any feasible point respect the binding constraints to first order."
+   },
+   "counterexample": {
+    "vi": "$\\max x$ với $g(x)=x(x-1)(x-2)(x-3)\\le0$, tập khả thi $[0,1]\\cup[2,3]$. Tại $x^*=1$, $g'(1)=2$ nên KKT đúng với $\\lambda=\\tfrac12$. Mục tiêu tuyến tính, nên lõm và có gradient khác $0$, nhưng $x=3$ cho giá trị lớn hơn.",
+    "en": "$\\max x$ subject to $g(x)=x(x-1)(x-2)(x-3)\\le0$, with feasible set $[0,1]\\cup[2,3]$. At $x^*=1$, $g'(1)=2$, so KKT holds with $\\lambda=\\tfrac12$. The objective is linear, hence concave with nonzero gradient, but $x=3$ gives a larger value."
+   },
+   "weaker": {
+    "vi": "Chỉ cần các $g_j$ có $\\lambda_j>0$ thỏa: $g_j(x)\\le0$ kéo theo $\\nabla g_j(x^*)\\cdot(x-x^*)\\le0$. Ràng buộc có nhân tử bằng $0$ không cần giả thiết nào.",
+    "en": "It is enough that the $g_j$ with $\\lambda_j>0$ satisfy: $g_j(x)\\le0$ implies $\\nabla g_j(x^*)\\cdot(x-x^*)\\le0$. Constraints with a zero multiplier need no hypothesis."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Từ tính tựa lồi, $\\nabla g_j(x^*)\\cdot(x-x^*)\\le0$ với mọi ràng buộc chặt và mọi $x$ khả thi. Nhân với $\\lambda_j\\ge0$ rồi cộng: $\\nabla f(x^*)\\cdot(x-x^*)\\le0$. Hàm lõm nằm dưới tiếp tuyến, nên $f(x)\\le f(x^*)$. Với hàm tựa lõm, nếu có $x$ tốt hơn thì dịch $x$ một chút theo $-\\nabla f(x^*)$ vẫn tốt hơn, nhưng đạo hàm theo hướng đó âm chặt, mâu thuẫn.",
+  "en": "Quasiconvexity gives $\\nabla g_j(x^*)\\cdot(x-x^*)\\le0$ for every binding constraint and every feasible $x$. Multiply by $\\lambda_j\\ge0$ and add: $\\nabla f(x^*)\\cdot(x-x^*)\\le0$. A concave function lies below its tangent, so $f(x)\\le f(x^*)$. For a quasiconcave function, if some $x$ were better, moving $x$ slightly along $-\\nabla f(x^*)$ would still be better, while the derivative in that direction is strictly negative, a contradiction."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Với mọi $x$ khả thi, $\\nabla f(x^*)\\cdot(x-x^*)\\le0$.",
+    "en": "For every feasible $x$, $\\nabla f(x^*)\\cdot(x-x^*)\\le0$."
+   },
+   "argument": {
+    "vi": "Lấy $j$ với $g_j(x^*)=0$. $x$ khả thi nên $g_j(x)\\le0=g_j(x^*)$. Tập $\\{g_j\\le0\\}$ lồi (điều kiện 3), nên $g_j(x^*+t(x-x^*))\\le0=g_j(x^*)$ với $t\\in[0,1]$. Vậy đạo hàm phải tại $t=0$ không dương: $\\nabla g_j(x^*)\\cdot(x-x^*)\\le0$. Nếu $g_j(x^*)<0$ thì $\\lambda_j=0$. Trong cả hai trường hợp $\\lambda_j\\nabla g_j(x^*)\\cdot(x-x^*)\\le0$. Cộng theo $j$ và dùng $\\nabla f(x^*)=\\sum_j\\lambda_j\\nabla g_j(x^*)$.",
+    "en": "Take $j$ with $g_j(x^*)=0$. Since $x$ is feasible, $g_j(x)\\le0=g_j(x^*)$. The set $\\{g_j\\le0\\}$ is convex (condition 3), so $g_j(x^*+t(x-x^*))\\le0=g_j(x^*)$ for $t\\in[0,1]$. Hence the right derivative at $t=0$ is at most $0$: $\\nabla g_j(x^*)\\cdot(x-x^*)\\le0$. If $g_j(x^*)<0$, then $\\lambda_j=0$. In both cases $\\lambda_j\\nabla g_j(x^*)\\cdot(x-x^*)\\le0$. Add over $j$ and use $\\nabla f(x^*)=\\sum_j\\lambda_j\\nabla g_j(x^*)$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) và (a).",
+    "en": "(c) and (a)."
+   },
+   "argument": {
+    "vi": "(c) Nếu có $x$ khả thi với $f(x)>f(x^*)$, giả thiết của (c) cho $\\nabla f(x^*)\\cdot(x-x^*)>0$, trái Bước 1. (a) $f$ lõm và khả vi nên $f(x)\\le f(x^*)+\\nabla f(x^*)\\cdot(x-x^*)\\le f(x^*)$.",
+    "en": "(c) If some feasible $x$ had $f(x)>f(x^*)$, the hypothesis of (c) would give $\\nabla f(x^*)\\cdot(x-x^*)>0$, contradicting Step 1. (a) $f$ is concave and differentiable, so $f(x)\\le f(x^*)+\\nabla f(x^*)\\cdot(x-x^*)\\le f(x^*)$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Trường hợp tựa lõm.",
+    "en": "(b) The quasiconcave case."
+   },
+   "argument": {
+    "vi": "Đặt $p=\\nabla f(x^*)\\ne0$ (điều kiện 2). Giả sử có $x$ khả thi với $f(x)>f(x^*)$. $f$ liên tục và $U$ mở, nên với $t>0$ đủ nhỏ, $y=x-tp\\in U$ và $f(y)>f(x^*)$. $f$ tựa lõm (điều kiện 1), nên $f(x^*+s(y-x^*))\\ge f(x^*)$ với $s\\in[0,1]$, và đạo hàm phải tại $s=0$ cho $p\\cdot(y-x^*)\\ge0$. Nhưng $p\\cdot(y-x^*)=p\\cdot(x-x^*)-t\\|p\\|^2\\le-t\\|p\\|^2<0$ theo Bước 1. Mâu thuẫn. Điểm $y$ không cần khả thi.",
+    "en": "Put $p=\\nabla f(x^*)\\ne0$ (condition 2). Suppose some feasible $x$ has $f(x)>f(x^*)$. $f$ is continuous and $U$ is open, so for small $t>0$, $y=x-tp\\in U$ and $f(y)>f(x^*)$. $f$ is quasiconcave (condition 1), so $f(x^*+s(y-x^*))\\ge f(x^*)$ for $s\\in[0,1]$, and the right derivative at $s=0$ gives $p\\cdot(y-x^*)\\ge0$. But $p\\cdot(y-x^*)=p\\cdot(x-x^*)-t\\|p\\|^2\\le-t\\|p\\|^2<0$ by Step 1. Contradiction. The point $y$ need not be feasible."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Duy nhất.",
+    "en": "(d) Uniqueness."
+   },
+   "argument": {
+    "vi": "Tập khả thi là giao của các tập lồi $\\{g_j\\le0\\}$, nên lồi. Nếu $x\\ne x'$ cùng là nghiệm thì $z=\\tfrac12x+\\tfrac12x'$ khả thi, và tính tựa lõm chặt cho $f(z)>\\min\\{f(x),f(x')\\}$, tức $z$ tốt hơn nghiệm. Mâu thuẫn.",
+    "en": "The feasible set is an intersection of the convex sets $\\{g_j\\le0\\}$, hence convex. If $x\\ne x'$ were both solutions, $z=\\tfrac12x+\\tfrac12x'$ would be feasible, and strict quasiconcavity would give $f(z)>\\min\\{f(x),f(x')\\}$, so $z$ would beat a solution. Contradiction."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 3.D",
+    "en": "Mas-Colell, Whinston and Green (1995), Microeconomic Theory, section 3.D"
+   },
+   "where": {
+    "vi": "Bài toán người tiêu dùng: lợi ích tựa lõm, đơn điệu với gradient khác $0$, ngân sách affine. Một giỏ hàng thỏa KKT là cầu Walras, kể cả nghiệm góc.",
+    "en": "The consumer problem: quasiconcave utility with a nonzero gradient and an affine budget. A bundle that satisfies KKT is a Walrasian demand, corner solutions included."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Cực tiểu chi phí",
+    "en": "Cost minimization"
+   },
+   "where": {
+    "vi": "Mục tiêu tuyến tính, ràng buộc $\\bar y-F(z)\\le0$ tựa lồi khi $F$ tựa lõm. Điều kiện MRTS bằng tỷ lệ giá là đủ, dù $F$ có lợi suất tăng theo quy mô.",
+    "en": "The objective is linear and the constraint $\\bar y-F(z)\\le0$ is quasiconvex when $F$ is quasiconcave. MRTS equal to the price ratio is sufficient, even when $F$ has increasing returns to scale."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Dùng (b) tại điểm có gradient bằng không.** $x^3$ tại $0$ là phản ví dụ nhỏ nhất. Phải kiểm tra $\\nabla f(x^*)\\ne0$ trước khi kết luận.",
+   "en": "**Using (b) at a point with zero gradient.** $x^3$ at $0$ is the smallest counterexample. Check $\\nabla f(x^*)\\ne0$ before concluding."
+  },
+  {
+   "vi": "**Nghĩ rằng cần constraint qualification.** Nó cần cho chiều ngược lại: nghiệm thì có nhân tử. Khi đã tìm được nhân tử, nó không còn vai trò. Nếu nó hỏng, nghiệm có thể tồn tại mà không là điểm KKT.",
+   "en": "**Thinking that a constraint qualification is needed.** It is needed for the other direction: a solution has a multiplier. Once a multiplier has been found, it plays no role. If it fails, a solution may exist without being a KKT point."
+  },
+  {
+   "vi": "**Dùng tính lồi của tập khả thi thay cho tính tựa lồi của $g_j$.** Với $g(x)=(x-1)^3$ và $-x\\le0$ thì ổn vì $g$ tựa lồi. Với cách viết mà $g_j$ không tựa lồi, bất đẳng thức gradient ở Bước 1 phải được kiểm tra trực tiếp.",
+   "en": "**Replacing quasiconvexity of the $g_j$ by convexity of the feasible set.** With $g(x)=(x-1)^3$ and $-x\\le0$ all is well because $g$ is quasiconvex. When some $g_j$ is not quasiconvex, the gradient inequality in Step 1 has to be checked directly."
+  }
+ ],
+ "prereqs": [
+  "kkt-cq",
+  "quasiconcavity"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Giải $\\max\\,-x^2-(y-2)^2$ với $x^2+y^2\\le1$ và $x\\le y$. Vì sao điểm KKT tìm được là nghiệm toàn cục duy nhất?",
+    "en": "Solve $\\max\\,-x^2-(y-2)^2$ subject to $x^2+y^2\\le1$ and $x\\le y$. Why is the KKT point you find the unique global solution?"
+   },
+   "hints": [
+    {
+     "vi": "Về hình học, đây là hình chiếu của $(0,2)$ lên tập khả thi.",
+     "en": "Geometrically this is the projection of $(0,2)$ onto the feasible set."
+    },
+    {
+     "vi": "Thử điểm $(0,1)$: ràng buộc nào chặt?",
+     "en": "Try $(0,1)$: which constraint binds?"
+    }
+   ],
+   "solution": {
+    "vi": "Tại $(0,1)$: $g_1=x^2+y^2-1=0$ chặt, $g_2=x-y=-1<0$ nên $\\lambda_2=0$. $\\nabla f=(-2x,-2(y-2))=(0,2)$ và $\\nabla g_1=(0,2)$, nên $\\lambda_1=1\\ge0$. KKT đúng. $f$ lõm chặt, $g_1$ lồi, $g_2$ affine, nên (a) cho cực đại toàn cục và (d) cho tính duy nhất. Giá trị là $-1$.",
+    "en": "At $(0,1)$: $g_1=x^2+y^2-1=0$ binds, $g_2=x-y=-1<0$, so $\\lambda_2=0$. $\\nabla f=(-2x,-2(y-2))=(0,2)$ and $\\nabla g_1=(0,2)$, so $\\lambda_1=1\\ge0$. KKT holds. $f$ is strictly concave, $g_1$ convex, $g_2$ affine, so (a) gives a global maximizer and (d) uniqueness. The value is $-1$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Doanh nghiệp chọn $K,L>0$ để cực tiểu $rK+wL$ với $AK^{3/4}L^{1/4}\\ge q$, trong đó $r,w,A,q>0$. Tìm nghiệm, chi phí $c(q)$ và nhân tử, rồi chỉ ra định lý nào cho nghiệm toàn cục.",
+    "en": "A firm chooses $K,L>0$ to minimize $rK+wL$ subject to $AK^{3/4}L^{1/4}\\ge q$, with $r,w,A,q>0$. Find the solution, the cost $c(q)$ and the multiplier, and say which part of the theorem gives a global solution."
+   },
+   "hints": [
+    {
+     "vi": "Viết thành $\\max\\,-(rK+wL)$ với $g=q-AK^{3/4}L^{1/4}\\le0$.",
+     "en": "Write it as $\\max\\,-(rK+wL)$ with $g=q-AK^{3/4}L^{1/4}\\le0$."
+    },
+    {
+     "vi": "Chia hai điều kiện bậc một: $rK=3wL$.",
+     "en": "Divide the two first-order conditions: $rK=3wL$."
+    }
+   ],
+   "solution": {
+    "vi": "KKT: $r=\\lambda\\tfrac34F/K$, $w=\\lambda\\tfrac14F/L$, nên $\\lambda>0$, $F=q$ và $rK=3wL$. Thay $K=3wL/r$ vào $F=q$: $L=\\frac qA\\left(\\frac r{3w}\\right)^{3/4}$, $K=\\frac qA\\left(\\frac{3w}r\\right)^{1/4}$. Chi phí $c(q)=rK+wL=4wL$, và $\\lambda=4wL/q=c(q)/q=c'(q)$. $F$ lõm trên $\\{K,L>0\\}$ nên $g$ lồi, mục tiêu tuyến tính nên lõm: (a) áp dụng.",
+    "en": "KKT: $r=\\lambda\\tfrac34F/K$, $w=\\lambda\\tfrac14F/L$, so $\\lambda>0$, $F=q$ and $rK=3wL$. Substituting $K=3wL/r$ into $F=q$: $L=\\frac qA\\left(\\frac r{3w}\\right)^{3/4}$, $K=\\frac qA\\left(\\frac{3w}r\\right)^{1/4}$. The cost is $c(q)=rK+wL=4wL$, and $\\lambda=4wL/q=c(q)/q=c'(q)$. $F$ is concave on $\\{K,L>0\\}$, so $g$ is convex; the objective is linear, hence concave: (a) applies."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Một người có $T>0$ giờ, lương $w>0$ và thu nhập khác $m>0$, tối đa $u(c,\\ell)=c\\ell$ với $c+w\\ell\\le wT+m$ và $\\ell\\le T$, trên $c,\\ell>0$. Tìm nghiệm với mọi $m$. Khi nào người đó không đi làm? Vì sao cần (b) thay vì (a)?",
+    "en": "A person has $T>0$ hours, wage $w>0$ and other income $m>0$, and maximizes $u(c,\\ell)=c\\ell$ subject to $c+w\\ell\\le wT+m$ and $\\ell\\le T$, on $c,\\ell>0$. Find the solution for every $m$. When does the person not work? Why is (b) needed rather than (a)?"
+   },
+   "hints": [
+    {
+     "vi": "KKT: $\\ell=\\lambda_1$, $c=\\lambda_1w+\\lambda_2$.",
+     "en": "KKT: $\\ell=\\lambda_1$, $c=\\lambda_1w+\\lambda_2$."
+    },
+    {
+     "vi": "Xét riêng $\\lambda_2=0$ và $\\lambda_2>0$.",
+     "en": "Treat $\\lambda_2=0$ and $\\lambda_2>0$ separately."
+    }
+   ],
+   "solution": {
+    "vi": "$\\lambda_1=\\ell>0$ nên ngân sách chặt. Nếu $\\lambda_2=0$: $c=w\\ell$, nên $\\ell=\\frac{wT+m}{2w}$, $c=\\frac{wT+m}2$; cần $\\ell\\le T$, tức $m\\le wT$. Nếu $\\ell=T$: $c=m$, $\\lambda_2=m-wT\\ge0$, tức $m\\ge wT$. Vậy người đó không đi làm khi và chỉ khi $m\\ge wT$.\n\n$u=c\\ell$ không lõm: Hessian $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ có giá trị riêng $\\pm1$. Nhưng $u=\\exp(\\ln c+\\ln\\ell)$ là biến đổi tăng của hàm lõm, nên tựa lõm, và $\\nabla u=(\\ell,c)\\ne0$. (b) cho nghiệm toàn cục.",
+    "en": "$\\lambda_1=\\ell>0$, so the budget binds. If $\\lambda_2=0$: $c=w\\ell$, so $\\ell=\\frac{wT+m}{2w}$, $c=\\frac{wT+m}2$; this needs $\\ell\\le T$, that is $m\\le wT$. If $\\ell=T$: $c=m$, $\\lambda_2=m-wT\\ge0$, that is $m\\ge wT$. So the person does not work if and only if $m\\ge wT$.\n\n$u=c\\ell$ is not concave: its Hessian $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ has eigenvalues $\\pm1$. But $u=\\exp(\\ln c+\\ln\\ell)$ is an increasing transform of a concave function, hence quasiconcave, and $\\nabla u=(\\ell,c)\\ne0$. (b) gives the global solution."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.K",
+   "result": "Theorem M.K.3",
+   "pdf_page": 967,
+   "printed_page": 961,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-max2",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 26 (Arrow–Enthoven)",
+   "pdf_page": 18,
+   "printed_page": 18,
+   "status": "verified"
+  },
+  {
+   "source_id": "osborne-43",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.3.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "osborne-43",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.3.2",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "arrow-enthoven-1961",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Hình chiếu lên đĩa đơn vị có thêm ràng buộc",
+    "en": "Projection onto the unit disc with an extra constraint"
+   },
+   "exercise": 1
+  },
+  {
+   "exam": "CASED Optimization K6",
+   "topic": {
+    "vi": "Cực tiểu chi phí Cobb–Douglas",
+    "en": "Cobb–Douglas cost minimization"
+   },
+   "exercise": 2
+  },
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Lựa chọn tiêu dùng và nghỉ ngơi",
+    "en": "Consumption and leisure choice"
+   },
+   "exercise": 3
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$\\lambda_j$",
+   "meaning": {
+    "vi": "nhân tử của ràng buộc $g_j\\le0$",
+    "en": "multiplier of the constraint $g_j\\le0$"
+   }
+  },
+  {
+   "symbol": "$U$",
+   "meaning": {
+    "vi": "miền mở và lồi nơi các hàm xác định",
+    "en": "open convex domain on which the functions are defined"
+   }
+  }
+ ],
+ "viz": "kkt-sufficiency"
+}

@@ -1,0 +1,313 @@
+{
+ "id": "banach-fixed-point",
+ "layer": 1,
+ "module": "1.7",
+ "order": 1,
+ "title": {
+  "vi": "Định lý điểm bất động Banach",
+  "en": "Banach fixed-point theorem"
+ },
+ "hook": {
+  "vi": "Máy tính đoán một nghiệm, sửa nó, rồi lại sửa. Khi nào quá trình này chắc chắn dừng ở đúng một đáp số, và cần bao nhiêu bước?",
+  "en": "A computer guesses a solution, corrects it, and corrects it again. When is this process sure to settle at exactly one answer, and how many steps does it take?"
+ },
+ "intuition": {
+  "vi": "Một ánh xạ co kéo mọi cặp điểm lại gần nhau theo một tỷ lệ cố định $\\beta<1$. Lặp lại, bước nhảy tiếp theo nhỏ hơn bước trước ít nhất $\\beta$ lần. Tổng các bước nhảy là một chuỗi hình học hữu hạn, nên dãy lặp phải dồn về một chỗ.\n\nKhông gian đầy đủ bảo đảm chỗ đó thuộc không gian. Hai điểm bất động khác nhau không thể tồn tại, vì ánh xạ phải kéo chúng lại gần nhau hơn.",
+  "en": "A contraction pulls every pair of points closer by a fixed factor $\\beta<1$. Under iteration, each jump is smaller than the previous one by at least this factor. The jumps add up to a finite geometric series, so the iterates must gather at one place.\n\nCompleteness ensures that this place belongs to the space. Two distinct fixed points cannot exist, since the map would have to bring them closer together."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "ánh xạ co (contraction)",
+    "en": "contraction"
+   },
+   "text": {
+    "vi": "$T:X\\to X$ là ánh xạ co với môđun $\\beta\\in[0,1)$ nếu $d(Tx,Ty)\\le\\beta\\,d(x,y)$ với mọi $x,y\\in X$.",
+    "en": "$T:X\\to X$ is a contraction with modulus $\\beta\\in[0,1)$ if $d(Tx,Ty)\\le\\beta\\,d(x,y)$ for all $x,y\\in X$."
+   }
+  },
+  {
+   "term": {
+    "vi": "điểm bất động",
+    "en": "fixed point"
+   },
+   "text": {
+    "vi": "$x^*\\in X$ với $Tx^*=x^*$. Viết $T^nx$ cho kết quả sau $n$ lần áp dụng $T$.",
+    "en": "A point $x^*\\in X$ with $Tx^*=x^*$. Write $T^nx$ for the result of applying $T$ $n$ times."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $(X,d)$ là không gian metric đầy đủ, khác rỗng, và $T:X\\to X$ là ánh xạ co với môđun $\\beta\\in[0,1)$. Khi đó:\n\n(a) $T$ có đúng một điểm bất động $x^*$.\n\n(b) Với mọi $x_0\\in X$, $x_n=T^nx_0\\to x^*$, và\n\n$$d(x_n,x^*)\\le\\frac{\\beta^n}{1-\\beta}\\,d(x_1,x_0),\\qquad d(x_n,x^*)\\le\\frac{\\beta}{1-\\beta}\\,d(x_n,x_{n-1})\\quad(n\\ge1).$$\n\n(c) Nếu $S\\subseteq X$ đóng, khác rỗng và $T(S)\\subseteq S$ thì $x^*\\in S$.",
+  "en": "Let $(X,d)$ be a nonempty complete metric space and $T:X\\to X$ a contraction with modulus $\\beta\\in[0,1)$. Then:\n\n(a) $T$ has exactly one fixed point $x^*$.\n\n(b) For every $x_0\\in X$, $x_n=T^nx_0\\to x^*$, and\n\n$$d(x_n,x^*)\\le\\frac{\\beta^n}{1-\\beta}\\,d(x_1,x_0),\\qquad d(x_n,x^*)\\le\\frac{\\beta}{1-\\beta}\\,d(x_n,x_{n-1})\\quad(n\\ge1).$$\n\n(c) If $S\\subseteq X$ is closed and nonempty with $T(S)\\subseteq S$, then $x^*\\in S$."
+ },
+ "conditions": [
+  {
+   "viz_key": "modulus",
+   "cond": {
+    "vi": "Có một $\\beta<1$ dùng chung cho mọi cặp điểm",
+    "en": "A single $\\beta<1$ works for every pair of points"
+   },
+   "role": {
+    "vi": "Làm tổng các bước nhảy hữu hạn, nên dãy lặp là dãy Cauchy.",
+    "en": "It makes the total length of the jumps finite, so the iterates form a Cauchy sequence."
+   },
+   "counterexample": {
+    "vi": "$T(x)=x+\\tfrac1x$ trên $X=[1,\\infty)$, một tập đóng nên đầy đủ. Với $x\\ne y$, $|Tx-Ty|=|x-y|\\left(1-\\tfrac1{xy}\\right)<|x-y|$. Nhưng $Tx>x$ với mọi $x$, nên không có điểm bất động. Tỷ số $1-\\tfrac1{xy}$ tiến về $1$, nên không có $\\beta<1$ dùng chung.",
+    "en": "$T(x)=x+\\tfrac1x$ on $X=[1,\\infty)$, a closed and hence complete set. For $x\\ne y$, $|Tx-Ty|=|x-y|\\left(1-\\tfrac1{xy}\\right)<|x-y|$. Yet $Tx>x$ for every $x$, so there is no fixed point. The ratio $1-\\tfrac1{xy}$ tends to $1$, so no common $\\beta<1$ exists."
+   },
+   "weaker": {
+    "vi": "Trên không gian compact, $d(Tx,Ty)<d(x,y)$ với mọi $x\\ne y$ là đủ cho (a). Trong không gian đầy đủ, chỉ cần một lũy thừa $T^m$ là ánh xạ co, xem bài tập 3.",
+    "en": "On a compact space, $d(Tx,Ty)<d(x,y)$ for all $x\\ne y$ is enough for (a). On a complete space it is enough that some power $T^m$ is a contraction; see exercise 3."
+   }
+  },
+  {
+   "viz_key": "complete",
+   "cond": {
+    "vi": "$(X,d)$ đầy đủ",
+    "en": "$(X,d)$ complete"
+   },
+   "role": {
+    "vi": "Dãy Cauchy các điểm lặp phải có giới hạn trong $X$.",
+    "en": "The Cauchy sequence of iterates must have a limit in $X$."
+   },
+   "counterexample": {
+    "vi": "$T(x)=x/2$ trên $X=(0,1]$. $T$ là ánh xạ co với $\\beta=\\tfrac12$ và $T(X)\\subseteq X$, nhưng $x_n=2^{-n}x_0\\to0\\notin X$. Phương trình $x/2=x$ không có nghiệm trong $X$.",
+    "en": "$T(x)=x/2$ on $X=(0,1]$. $T$ is a contraction with $\\beta=\\tfrac12$ and $T(X)\\subseteq X$, but $x_n=2^{-n}x_0\\to0\\notin X$. The equation $x/2=x$ has no solution in $X$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần bao đóng của một quỹ đạo $\\{T^nx_0\\}$ là tập đầy đủ. Tính duy nhất không cần tính đầy đủ.",
+    "en": "It is enough that the closure of one orbit $\\{T^nx_0\\}$ is complete. Uniqueness does not need completeness."
+   }
+  },
+  {
+   "viz_key": "self",
+   "cond": {
+    "vi": "$T$ đưa $X$ vào chính nó",
+    "en": "$T$ maps $X$ into itself"
+   },
+   "role": {
+    "vi": "Để có thể lặp mãi mà không ra khỏi $X$.",
+    "en": "So that the iteration can continue without leaving $X$."
+   },
+   "counterexample": {
+    "vi": "$T(x)=\\tfrac x2+2$ trên $X=[0,3]$. $X$ đầy đủ và $|Tx-Ty|=\\tfrac12|x-y|$, nhưng $T(3)=3.5\\notin X$. Nghiệm duy nhất của $x=\\tfrac x2+2$ là $4\\notin X$.",
+    "en": "$T(x)=\\tfrac x2+2$ on $X=[0,3]$. $X$ is complete and $|Tx-Ty|=\\tfrac12|x-y|$, but $T(3)=3.5\\notin X$. The only solution of $x=\\tfrac x2+2$ is $4\\notin X$."
+   },
+   "weaker": {
+    "vi": "Trên một hình cầu đóng $B(x_0,r)$, chỉ cần $d(Tx_0,x_0)\\le(1-\\beta)r$: khi đó $T$ tự đưa hình cầu vào chính nó.",
+    "en": "On a closed ball $B(x_0,r)$ it is enough that $d(Tx_0,x_0)\\le(1-\\beta)r$: then $T$ maps the ball into itself."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Các bước nhảy giảm theo cấp số nhân, nên dãy $x_n$ là Cauchy và hội tụ về một $x^*\\in X$. Ánh xạ co liên tục, nên cho qua giới hạn trong $x_{n+1}=Tx_n$ được $x^*=Tx^*$. Hai điểm bất động có khoảng cách $d\\le\\beta d$, nên $d=0$. Chặn sai số lấy từ tổng chuỗi hình học.",
+  "en": "The jumps shrink geometrically, so $x_n$ is Cauchy and converges to some $x^*\\in X$. A contraction is continuous, so passing to the limit in $x_{n+1}=Tx_n$ gives $x^*=Tx^*$. Two fixed points are at distance $d\\le\\beta d$, so $d=0$. The error bounds come from summing the geometric series."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "$x_n=T^nx_0$ là dãy Cauchy.",
+    "en": "$x_n=T^nx_0$ is a Cauchy sequence."
+   },
+   "argument": {
+    "vi": "$T(X)\\subseteq X$ nên mọi $x_n$ được định nghĩa. Quy nạp với điều kiện 1: $d(x_{n+1},x_n)\\le\\beta^nd(x_1,x_0)$. Với $m>n$, bất đẳng thức tam giác cho $d(x_m,x_n)\\le\\sum_{i=n}^{m-1}\\beta^id(x_1,x_0)\\le\\frac{\\beta^n}{1-\\beta}d(x_1,x_0)$. Vế phải tiến về $0$ khi $n\\to\\infty$.",
+    "en": "$T(X)\\subseteq X$, so every $x_n$ is defined. By induction with condition 1, $d(x_{n+1},x_n)\\le\\beta^nd(x_1,x_0)$. For $m>n$ the triangle inequality gives $d(x_m,x_n)\\le\\sum_{i=n}^{m-1}\\beta^id(x_1,x_0)\\le\\frac{\\beta^n}{1-\\beta}d(x_1,x_0)$. The right-hand side tends to $0$ as $n\\to\\infty$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Tồn tại và duy nhất.",
+    "en": "Existence and uniqueness."
+   },
+   "argument": {
+    "vi": "$X$ đầy đủ (điều kiện 2) nên $x_n\\to x^*\\in X$. $d(Tx_n,Tx^*)\\le\\beta d(x_n,x^*)\\to0$, nên $x_{n+1}=Tx_n\\to Tx^*$. Giới hạn là duy nhất, vậy $Tx^*=x^*$. Nếu $Ty=y$ thì $d(x^*,y)=d(Tx^*,Ty)\\le\\beta d(x^*,y)$, và $\\beta<1$ buộc $d(x^*,y)=0$.",
+    "en": "$X$ is complete (condition 2), so $x_n\\to x^*\\in X$. $d(Tx_n,Tx^*)\\le\\beta d(x_n,x^*)\\to0$, so $x_{n+1}=Tx_n\\to Tx^*$. Limits are unique, hence $Tx^*=x^*$. If $Ty=y$, then $d(x^*,y)=d(Tx^*,Ty)\\le\\beta d(x^*,y)$, and $\\beta<1$ forces $d(x^*,y)=0$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Các chặn sai số trong (b).",
+    "en": "The error bounds in (b)."
+   },
+   "argument": {
+    "vi": "Trong Bước 1, cho $m\\to\\infty$ với $n$ cố định; metric liên tục nên $d(x_n,x^*)\\le\\frac{\\beta^n}{1-\\beta}d(x_1,x_0)$. Áp dụng kết quả này với $n=1$ và điểm đầu $x_{n-1}$: điểm lặp thứ nhất là $x_n$, nên $d(x_n,x^*)\\le\\frac\\beta{1-\\beta}d(x_n,x_{n-1})$.",
+    "en": "In Step 1 let $m\\to\\infty$ with $n$ fixed; the metric is continuous, so $d(x_n,x^*)\\le\\frac{\\beta^n}{1-\\beta}d(x_1,x_0)$. Apply this with $n=1$ and starting point $x_{n-1}$: the first iterate is $x_n$, so $d(x_n,x^*)\\le\\frac\\beta{1-\\beta}d(x_n,x_{n-1})$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) $x^*\\in S$.",
+    "en": "(c) $x^*\\in S$."
+   },
+   "argument": {
+    "vi": "Lấy $x_0\\in S$. $T(S)\\subseteq S$ nên mọi $x_n\\in S$. $x_n\\to x^*$ và $S$ đóng, nên $x^*\\in S$.",
+    "en": "Take $x_0\\in S$. $T(S)\\subseteq S$, so every $x_n\\in S$. $x_n\\to x^*$ and $S$ is closed, so $x^*\\in S$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Stokey, Lucas và Prescott (1989), Recursive Methods in Economic Dynamics, chương 3 và 4",
+    "en": "Stokey, Lucas and Prescott (1989), Recursive Methods in Economic Dynamics, chapters 3 and 4"
+   },
+   "where": {
+    "vi": "Toán tử Bellman là ánh xạ co trên không gian hàm bị chặn, nên hàm giá trị tồn tại, duy nhất, và lặp hàm giá trị hội tụ. (c) được dùng để chứng minh hàm giá trị tăng hay lõm.",
+    "en": "The Bellman operator is a contraction on a space of bounded functions, so the value function exists, is unique, and value function iteration converges. Part (c) is used to show that the value function is increasing or concave."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Tính cân bằng bằng máy",
+    "en": "Computing an equilibrium"
+   },
+   "where": {
+    "vi": "Khi ánh xạ phản ứng tốt nhất là ánh xạ co, cân bằng Nash là duy nhất và lặp phản ứng tốt nhất tìm được nó từ mọi điểm đầu.",
+    "en": "When the best-reply map is a contraction, the Nash equilibrium is unique and iterated best replies find it from any starting point."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Kiểm tra $d(Tx,Ty)<d(x,y)$ rồi kết luận.** Điều này yếu hơn ánh xạ co. $x+1/x$ trên $[1,\\infty)$ thỏa nó mà không có điểm bất động.",
+   "en": "**Checking $d(Tx,Ty)<d(x,y)$ and concluding.** This is weaker than being a contraction. $x+1/x$ on $[1,\\infty)$ satisfies it and has no fixed point."
+  },
+  {
+   "vi": "**Dừng lặp khi $d(x_n,x_{n-1})<\\varepsilon$ và coi sai số là $\\varepsilon$.** Sai số có thể tới $\\frac\\beta{1-\\beta}\\varepsilon$. Với $\\beta=0.99$, đó là $99\\varepsilon$.",
+   "en": "**Stopping when $d(x_n,x_{n-1})<\\varepsilon$ and calling the error $\\varepsilon$.** The error can be as large as $\\frac\\beta{1-\\beta}\\varepsilon$. With $\\beta=0.99$ that is $99\\varepsilon$."
+  },
+  {
+   "vi": "**Quên rằng tính co phụ thuộc metric.** Cùng một ánh xạ có thể co theo chuẩn sup mà không co theo chuẩn Euclid. Tính đầy đủ cũng phải kiểm tra với cùng metric đó.",
+   "en": "**Forgetting that the contraction property depends on the metric.** The same map can be a contraction in the sup norm and not in the Euclidean norm. Completeness must be checked in the same metric."
+  }
+ ],
+ "prereqs": [
+  "cauchy-completeness",
+  "metric-open-closed"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Lặp hàm giá trị với $\\beta=0.9$ và $d(x_1,x_0)=1$. Theo chặn thứ nhất trong (b), cần bao nhiêu bước để chắc chắn $d(x_n,x^*)\\le0.001$?",
+    "en": "Value function iteration runs with $\\beta=0.9$ and $d(x_1,x_0)=1$. By the first bound in (b), how many steps guarantee $d(x_n,x^*)\\le0.001$?"
+   },
+   "hints": [
+    {
+     "vi": "Giải $0.9^n/0.1\\le0.001$.",
+     "en": "Solve $0.9^n/0.1\\le0.001$."
+    },
+    {
+     "vi": "Lấy logarit; $\\ln0.9<0$ nên dấu bất đẳng thức đổi chiều.",
+     "en": "Take logarithms; $\\ln0.9<0$, so the inequality reverses."
+    }
+   ],
+   "solution": {
+    "vi": "$0.9^n\\le10^{-4}$ khi và chỉ khi $n\\ge\\frac{\\ln10^4}{-\\ln0.9}\\approx\\frac{9.2103}{0.10536}\\approx87.4$. Vậy $n=88$ bước là đủ. Đây là chặn trên; số bước thật có thể ít hơn.",
+    "en": "$0.9^n\\le10^{-4}$ if and only if $n\\ge\\frac{\\ln10^4}{-\\ln0.9}\\approx\\frac{9.2103}{0.10536}\\approx87.4$. So $n=88$ steps suffice. This is an upper bound; fewer steps may be enough in practice."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Cournot với $n$ hãng, giá $P=a-\\sum_iq_i$, chi phí biên $c<a$. Phản ứng tốt nhất là $B_i(q)=\\max\\{0,\\tfrac12(a-c-\\sum_{j\\ne i}q_j)\\}$. (a) Chứng minh $B$ là ánh xạ co trên $[0,a-c]^n$ theo chuẩn sup khi $n=2$, và tìm cân bằng. (b) Lập luận này có dùng được với $n=3$ không?",
+    "en": "Cournot with $n$ firms, price $P=a-\\sum_iq_i$ and marginal cost $c<a$. The best reply is $B_i(q)=\\max\\{0,\\tfrac12(a-c-\\sum_{j\\ne i}q_j)\\}$. (a) Show that $B$ is a contraction on $[0,a-c]^n$ in the sup norm when $n=2$, and find the equilibrium. (b) Does the argument work for $n=3$?"
+   },
+   "hints": [
+    {
+     "vi": "$|\\max\\{0,s\\}-\\max\\{0,t\\}|\\le|s-t|$.",
+     "en": "$|\\max\\{0,s\\}-\\max\\{0,t\\}|\\le|s-t|$."
+    },
+    {
+     "vi": "Với $n=3$, thử hai điểm có mọi tọa độ chênh nhau cùng một lượng.",
+     "en": "For $n=3$, try two points whose coordinates all differ by the same amount."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $|B_i(q)-B_i(q')|\\le\\tfrac12\\sum_{j\\ne i}|q_j-q_j'|\\le\\tfrac{n-1}2\\|q-q'\\|_\\infty$. Với $n=2$ môđun là $\\tfrac12$. $[0,a-c]^2$ đóng nên đầy đủ, và $B$ đưa nó vào chính nó. Điểm bất động duy nhất: $q=\\tfrac12(a-c-q)$, tức $q_1=q_2=\\tfrac{a-c}3$.\n\n(b) Với $n=3$ chặn trên là $1$ và đạt được: $q=(s,s,s)$ và $q'=(s+\\varepsilon,s+\\varepsilon,s+\\varepsilon)$ với $s$ nhỏ cho $|B_i(q)-B_i(q')|=\\varepsilon$. $B$ không là ánh xạ co theo chuẩn sup, nên định lý không áp dụng. Cân bằng $q_i=\\tfrac{a-c}4$ vẫn tồn tại, nhưng phải chứng minh bằng cách khác.",
+    "en": "(a) $|B_i(q)-B_i(q')|\\le\\tfrac12\\sum_{j\\ne i}|q_j-q_j'|\\le\\tfrac{n-1}2\\|q-q'\\|_\\infty$. For $n=2$ the modulus is $\\tfrac12$. $[0,a-c]^2$ is closed, hence complete, and $B$ maps it into itself. The unique fixed point has $q=\\tfrac12(a-c-q)$, that is $q_1=q_2=\\tfrac{a-c}3$.\n\n(b) For $n=3$ the bound is $1$ and it is attained: $q=(s,s,s)$ and $q'=(s+\\varepsilon,s+\\varepsilon,s+\\varepsilon)$ with small $s$ give $|B_i(q)-B_i(q')|=\\varepsilon$. $B$ is not a contraction in the sup norm, so the theorem does not apply. The equilibrium $q_i=\\tfrac{a-c}4$ still exists, but it needs another argument."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $X$ đầy đủ, khác rỗng và $T:X\\to X$ (không giả sử liên tục) sao cho $T^m$ là ánh xạ co với một $m\\ge1$. Chứng minh $T$ có đúng một điểm bất động và $T^nx_0$ hội tụ về nó với mọi $x_0$.",
+    "en": "Let $X$ be complete and nonempty and $T:X\\to X$ (not assumed continuous) such that $T^m$ is a contraction for some $m\\ge1$. Show that $T$ has exactly one fixed point and that $T^nx_0$ converges to it for every $x_0$."
+   },
+   "hints": [
+    {
+     "vi": "Gọi $x^*$ là điểm bất động của $T^m$. Tính $T^m(Tx^*)$.",
+     "en": "Let $x^*$ be the fixed point of $T^m$. Compute $T^m(Tx^*)$."
+    },
+    {
+     "vi": "Chia dãy $T^nx_0$ thành $m$ dãy con theo số dư của $n$ khi chia cho $m$.",
+     "en": "Split $T^nx_0$ into $m$ subsequences by the remainder of $n$ modulo $m$."
+    }
+   ],
+   "solution": {
+    "vi": "$T^m$ có đúng một điểm bất động $x^*$. $T^m(Tx^*)=T(T^mx^*)=Tx^*$, nên $Tx^*$ cũng là điểm bất động của $T^m$; do duy nhất, $Tx^*=x^*$. Nếu $Ty=y$ thì $T^my=y$, nên $y=x^*$. Với mỗi $r\\in\\{0,\\dots,m-1\\}$, $T^{km+r}x_0=(T^m)^k(T^rx_0)\\to x^*$ khi $k\\to\\infty$. Có hữu hạn dãy con, cùng giới hạn và phủ hết các chỉ số, nên $T^nx_0\\to x^*$.",
+    "en": "$T^m$ has exactly one fixed point $x^*$. $T^m(Tx^*)=T(T^mx^*)=Tx^*$, so $Tx^*$ is also a fixed point of $T^m$; by uniqueness $Tx^*=x^*$. If $Ty=y$, then $T^my=y$, so $y=x^*$. For each $r\\in\\{0,\\dots,m-1\\}$, $T^{km+r}x_0=(T^m)^k(T^rx_0)\\to x^*$ as $k\\to\\infty$. There are finitely many subsequences, with the same limit and covering all indices, so $T^nx_0\\to x^*$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.6.2",
+   "pdf_page": 296,
+   "printed_page": 296,
+   "status": "verified"
+  },
+  {
+   "source_id": "ok-topology-3",
+   "ch": "",
+   "section": "",
+   "result": "Banach Fixed Point Theorem",
+   "pdf_page": 21,
+   "printed_page": 21,
+   "status": "verified"
+  },
+  {
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.7",
+   "pdf_page": 281,
+   "printed_page": 267,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$T^n$",
+   "meaning": {
+    "vi": "ánh xạ $T$ áp dụng $n$ lần",
+    "en": "the map $T$ applied $n$ times"
+   }
+  },
+  {
+   "symbol": "$\\beta$",
+   "meaning": {
+    "vi": "môđun của ánh xạ co",
+    "en": "modulus of the contraction"
+   }
+  }
+ ],
+ "viz": "banach-fixed-point"
+}

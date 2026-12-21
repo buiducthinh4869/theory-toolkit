@@ -1,0 +1,200 @@
+@@ id tarski-fixed-point | tarski-fixed-point
+@@ title
+Định lý điểm bất động Tarski
+===
+Tarski fixed-point theorem
+@@ hook
+Càng nhiều người dùng một ứng dụng, càng có thêm người muốn dùng. Mức sử dụng có thể nhảy bậc. Có chắc tồn tại một mức ổn định không, và có bao nhiêu mức như vậy?
+===
+The more people use an app, the more others want to use it. Usage can jump. Must a stable level exist, and how many can there be?
+@@ intuition
+Hàm tăng trên $[0,1]$ bắt đầu ở trên hoặc trên đường chéo và kết thúc ở dưới hoặc trên đường chéo. Nó chỉ có thể nhảy lên. Để đi từ phía trên xuống phía dưới đường chéo mà không nhảy xuống, đồ thị phải chạm đường chéo.
+
+Lập luận chỉ dùng thứ tự: lấy cận trên đúng của mọi điểm mà hàm còn muốn đẩy lên. Không cần liên tục, không cần lồi.
+===
+An increasing function on $[0,1]$ starts on or above the diagonal and ends on or below it. It can only jump up. To get from above the diagonal to below it without jumping down, the graph must meet the diagonal.
+
+The argument uses order only: take the supremum of all points that the function still wants to push up. Neither continuity nor convexity is needed.
+@@ def dàn đầy đủ (complete lattice) | complete lattice
+Tập sắp thứ tự bộ phận $(L,\le)$, khác rỗng, trong đó mọi tập con $E\subseteq L$ có $\sup E$ và $\inf E$ trong $L$. Ví dụ: $[0,1]^n$ với thứ tự theo từng tọa độ. Quy ước $\sup\varnothing=\inf L$.
+===
+A nonempty partially ordered set $(L,\le)$ in which every subset $E\subseteq L$ has $\sup E$ and $\inf E$ in $L$. Example: $[0,1]^n$ with the coordinatewise order. By convention $\sup\varnothing=\inf L$.
+@@ def hàm tăng | increasing function
+$f:L\to L$ tăng nếu $x\le y$ kéo theo $f(x)\le f(y)$.
+===
+$f:L\to L$ is increasing if $x\le y$ implies $f(x)\le f(y)$.
+@@ statement
+Cho $(L,\le)$ là dàn đầy đủ và $f:L\to L$ tăng. Gọi $P$ là tập điểm bất động của $f$.
+
+(a) $P\ne\varnothing$. Điểm bất động lớn nhất là $\bar x=\sup\{x\in L:x\le f(x)\}$, điểm bất động nhỏ nhất là $\underline x=\inf\{x\in L:f(x)\le x\}$.
+
+(b) $(P,\le)$ là dàn đầy đủ.
+
+(c) **So sánh tĩnh.** Nếu $f,h:L\to L$ tăng và $f(x)\le h(x)$ với mọi $x$, thì $\bar x_f\le\bar x_h$ và $\underline x_f\le\underline x_h$.
+===
+Let $(L,\le)$ be a complete lattice and $f:L\to L$ increasing. Let $P$ be the set of fixed points of $f$.
+
+(a) $P\ne\varnothing$. The largest fixed point is $\bar x=\sup\{x\in L:x\le f(x)\}$ and the smallest is $\underline x=\inf\{x\in L:f(x)\le x\}$.
+
+(b) $(P,\le)$ is a complete lattice.
+
+(c) **Comparative statics.** If $f,h:L\to L$ are increasing and $f(x)\le h(x)$ for all $x$, then $\bar x_f\le\bar x_h$ and $\underline x_f\le\underline x_h$.
+@@ cond increasing | $f$ tăng | $f$ increasing
+@@ role
+Cấm đồ thị nhảy xuống qua đường chéo.
+===
+It prevents the graph from jumping down across the diagonal.
+@@ counter
+Trên $[0,1]$: $f(x)=0.8$ với $x\le\tfrac12$ và $f(x)=0.2$ với $x>\tfrac12$. $f(x)=x$ đòi $x=0.8$ hoặc $x=0.2$, nhưng $f(0.8)=0.2$ và $f(0.2)=0.8$. Không có điểm bất động.
+===
+On $[0,1]$: $f(x)=0.8$ for $x\le\tfrac12$ and $f(x)=0.2$ for $x>\tfrac12$. $f(x)=x$ would need $x=0.8$ or $x=0.2$, but $f(0.8)=0.2$ and $f(0.2)=0.8$. There is no fixed point.
+@@ weaker
+Trên $[0,1]$ chỉ cần $f$ không có bước nhảy xuống: $\limsup_{s\uparrow x}f(s)\le f(x)\le\liminf_{s\downarrow x}f(s)$. Khi đó tồn tại điểm bất động, nhưng (b) và (c) không còn được bảo đảm.
+===
+On $[0,1]$ it is enough that $f$ has no downward jumps: $\limsup_{s\uparrow x}f(s)\le f(x)\le\liminf_{s\downarrow x}f(s)$. Then a fixed point exists, but (b) and (c) are no longer guaranteed.
+@@ cond complete | $L$ là dàn đầy đủ | $L$ is a complete lattice
+@@ role
+Cung cấp $\sup$ được dùng làm ứng viên cho điểm bất động.
+===
+It supplies the supremum that serves as the candidate fixed point.
+@@ counter
+$L=[0,1]\setminus\{\tfrac12\}$ và $f(x)=\tfrac14+\tfrac x2$. $f$ tăng, và $f(x)=\tfrac12$ chỉ khi $x=\tfrac12$, nên $f(L)\subseteq L$. Phương trình $f(x)=x$ chỉ có nghiệm $\tfrac12\notin L$. Ở đây $\{x\in L:x\le f(x)\}=[0,\tfrac12)$ không có $\sup$ trong $L$.
+===
+$L=[0,1]\setminus\{\tfrac12\}$ and $f(x)=\tfrac14+\tfrac x2$. $f$ is increasing, and $f(x)=\tfrac12$ only if $x=\tfrac12$, so $f(L)\subseteq L$. The equation $f(x)=x$ has the only solution $\tfrac12\notin L$. Here $\{x\in L:x\le f(x)\}=[0,\tfrac12)$ has no supremum in $L$.
+@@ weaker
+Để có điểm bất động nhỏ nhất, chỉ cần $L$ có phần tử nhỏ nhất và mọi xích (tập con sắp thứ tự toàn phần) có $\sup$. Kết quả này không chứng minh ở đây.
+===
+For a smallest fixed point it is enough that $L$ has a least element and every chain (totally ordered subset) has a supremum. This is not proved here.
+@@ cond - | $f$ đưa $L$ vào chính nó | $f$ maps $L$ into itself
+@@ role
+Để $f(\bar x)$ vẫn là một phần tử của $L$ và so sánh được với $\bar x$.
+===
+So that $f(\bar x)$ is still an element of $L$ and can be compared with $\bar x$.
+@@ counter
+$L=[0,1]$, $f(x)=1+\tfrac x2$. $f$ tăng nhưng $f(1)=1.5\notin L$. Nghiệm của $f(x)=x$ là $2\notin L$.
+===
+$L=[0,1]$, $f(x)=1+\tfrac x2$. $f$ is increasing but $f(1)=1.5\notin L$. The solution of $f(x)=x$ is $2\notin L$.
+@@ weaker
+Nếu có $a\le b$ với $a\le f(a)$ và $f(b)\le b$ thì $f$ đưa đoạn $[a,b]$ vào chính nó, và định lý áp dụng trên $[a,b]$.
+===
+If some $a\le b$ satisfy $a\le f(a)$ and $f(b)\le b$, then $f$ maps the interval $[a,b]$ into itself and the theorem applies on $[a,b]$.
+@@ sketch
+Gọi $E$ là tập các điểm mà $f$ còn đẩy lên, và $\bar x=\sup E$. Tính tăng cho $\bar x\le f(\bar x)$. Áp dụng $f$ lần nữa, $f(\bar x)$ cũng thuộc $E$, nên $f(\bar x)\le\bar x$. Mọi điểm bất động thuộc $E$, nên $\bar x$ là lớn nhất. Phần (b) lặp lại lập luận trên các đoạn con của $L$.
+===
+Let $E$ be the set of points that $f$ still pushes up, and $\bar x=\sup E$. Monotonicity gives $\bar x\le f(\bar x)$. Applying $f$ once more, $f(\bar x)$ also belongs to $E$, so $f(\bar x)\le\bar x$. Every fixed point lies in $E$, so $\bar x$ is the largest. Part (b) repeats the argument on subintervals of $L$.
+@@ step 1,2,3
+(a) $\bar x$ là điểm bất động lớn nhất; $\underline x$ là điểm bất động nhỏ nhất.
+--
+$E=\{x\in L:x\le f(x)\}$ chứa $\inf L$, và $\bar x=\sup E$ tồn tại (điều kiện 2). Với $x\in E$, $x\le\bar x$ nên $x\le f(x)\le f(\bar x)$ (điều kiện 1). Vậy $f(\bar x)$ là một cận trên của $E$ trong $L$ (điều kiện 3), và $\bar x\le f(\bar x)$. Áp dụng $f$: $f(\bar x)\le f(f(\bar x))$, nên $f(\bar x)\in E$ và $f(\bar x)\le\bar x$. Tính phản đối xứng cho $f(\bar x)=\bar x$. Mọi điểm bất động thuộc $E$ nên $\le\bar x$. Kết luận cho $\underline x$ có được khi đảo chiều thứ tự: $(L,\ge)$ vẫn là dàn đầy đủ và $f$ vẫn tăng.
+===
+(a) $\bar x$ is the largest fixed point; $\underline x$ is the smallest.
+--
+$E=\{x\in L:x\le f(x)\}$ contains $\inf L$, and $\bar x=\sup E$ exists (condition 2). For $x\in E$, $x\le\bar x$, so $x\le f(x)\le f(\bar x)$ (condition 1). Hence $f(\bar x)$ is an upper bound of $E$ in $L$ (condition 3), and $\bar x\le f(\bar x)$. Apply $f$: $f(\bar x)\le f(f(\bar x))$, so $f(\bar x)\in E$ and $f(\bar x)\le\bar x$. Antisymmetry gives $f(\bar x)=\bar x$. Every fixed point lies in $E$, hence is $\le\bar x$. The claim for $\underline x$ follows by reversing the order: $(L,\ge)$ is still a complete lattice and $f$ is still increasing.
+@@ step 1,2
+(b) Mọi $Q\subseteq P$ có cận trên đúng và cận dưới đúng trong $P$.
+--
+Đặt $e=\sup_LQ$ và $M=\{x\in L:x\ge e\}$. $M$ là dàn đầy đủ: với tập con khác rỗng, $\sup$ và $\inf$ lấy trong $L$ vẫn $\ge e$; với tập rỗng dùng $e$ và $\sup L$. Nếu $x\ge e$ thì với mọi $p\in Q$, $x\ge p$ nên $f(x)\ge f(p)=p$; vậy $f(x)\ge e$, tức $f(M)\subseteq M$. Theo (a), $f$ có điểm bất động nhỏ nhất $m$ trong $M$. $m\in P$ là cận trên của $Q$. Một cận trên bất kỳ của $Q$ trong $P$ thì $\ge e$, thuộc $M$, nên $\ge m$. Vậy $m=\sup_PQ$. Cận dưới đúng: đảo chiều thứ tự.
+===
+(b) Every $Q\subseteq P$ has a supremum and an infimum in $P$.
+--
+Put $e=\sup_LQ$ and $M=\{x\in L:x\ge e\}$. $M$ is a complete lattice: for nonempty subsets, suprema and infima taken in $L$ remain $\ge e$; for the empty set use $e$ and $\sup L$. If $x\ge e$, then for every $p\in Q$, $x\ge p$ and $f(x)\ge f(p)=p$; so $f(x)\ge e$, that is $f(M)\subseteq M$. By (a), $f$ has a smallest fixed point $m$ in $M$. $m\in P$ is an upper bound of $Q$. Any upper bound of $Q$ in $P$ is $\ge e$, belongs to $M$, and is therefore $\ge m$. So $m=\sup_PQ$. For the infimum, reverse the order.
+@@ step 1
+(c) So sánh tĩnh.
+--
+Nếu $x\le f(x)$ thì $x\le f(x)\le h(x)$, nên $\{x\le f(x)\}\subseteq\{x\le h(x)\}$. $\sup$ của tập lớn hơn thì lớn hơn hoặc bằng, vậy $\bar x_f\le\bar x_h$. Tương tự $\{h(x)\le x\}\subseteq\{f(x)\le x\}$ cho $\underline x_f\le\underline x_h$.
+===
+(c) Comparative statics.
+--
+If $x\le f(x)$, then $x\le f(x)\le h(x)$, so $\{x\le f(x)\}\subseteq\{x\le h(x)\}$. The supremum of a larger set is at least as large, so $\bar x_f\le\bar x_h$. Likewise $\{h(x)\le x\}\subseteq\{f(x)\le x\}$ gives $\underline x_f\le\underline x_h$.
+@@ use Milgrom và Roberts (1990), Econometrica 58(6) | Milgrom and Roberts (1990), Econometrica 58(6)
+Trò chơi có tính bổ trợ chiến lược (strategic complements): phản ứng tốt nhất lớn nhất là hàm tăng, nên có cân bằng Nash thuần túy lớn nhất và nhỏ nhất, dù hàm lợi ích không tựa lõm.
+===
+Games with strategic complements: the largest best reply is an increasing function, so there are a largest and a smallest pure Nash equilibrium, even when payoffs are not quasiconcave.
+@@ use Hiệu ứng mạng và bẫy nghèo | Network effects and poverty traps
+Nhiều điểm bất động nghĩa là nhiều mức cân bằng. (c) nói một chính sách đẩy $f$ lên sẽ làm tăng cả mức cân bằng thấp nhất và cao nhất.
+===
+Several fixed points mean several equilibrium levels. Part (c) says that a policy that raises $f$ raises both the lowest and the highest equilibrium.
+@@ pit
+**Áp dụng (c) cho mọi điểm bất động.** Chỉ điểm lớn nhất và nhỏ nhất được bảo đảm tăng. Điểm ở giữa có thể giảm: $f$ tăng với độ dốc lớn hơn $1$ tại đó, dịch lên thì giao điểm dịch sang trái.
+===
+**Applying (c) to every fixed point.** Only the largest and the smallest are guaranteed to rise. An intermediate one can fall: where $f$ has slope above $1$, shifting it up moves the crossing to the left.
+@@ pit
+**Nghĩ rằng $\sup$ của hai điểm bất động trong $L$ là điểm bất động.** (b) nói $P$ là dàn đầy đủ với $\sup$ của chính nó, có thể lớn hơn $\sup$ trong $L$. $P$ không nhất thiết là dàn con của $L$.
+===
+**Thinking that the supremum in $L$ of two fixed points is a fixed point.** Part (b) says that $P$ is a complete lattice with its own supremum, which can be larger than the one in $L$. $P$ need not be a sublattice of $L$.
+@@ pit
+**Tìm điểm nhỏ nhất bằng cách lặp từ $\inf L$ mà không kiểm tra tính liên tục.** Dãy lặp tăng nhưng giới hạn của nó có thể không là điểm bất động, xem bài tập 3.
+===
+**Finding the smallest fixed point by iterating from $\inf L$ without checking continuity.** The iterates increase, but their limit need not be a fixed point; see exercise 3.
+@@ ex 1
+Trên $[0,1]$, $f(x)=0.3$ với $x<0.5$ và $f(x)=0.7$ với $x\ge0.5$. Tìm mọi điểm bất động và kiểm tra công thức của $\bar x$ và $\underline x$.
+===
+On $[0,1]$, $f(x)=0.3$ for $x<0.5$ and $f(x)=0.7$ for $x\ge0.5$. Find all fixed points and check the formulas for $\bar x$ and $\underline x$.
+@@ hint
+Giá trị của $f$ chỉ có thể là $0.3$ hoặc $0.7$.
+===
+The only values of $f$ are $0.3$ and $0.7$.
+@@ hint
+Tập $\{x\le f(x)\}$ gồm hai đoạn.
+===
+The set $\{x\le f(x)\}$ consists of two intervals.
+@@ sol
+$f(0.3)=0.3$ và $f(0.7)=0.7$, nên $P=\{0.3,0.7\}$. $\{x\le f(x)\}=[0,0.3]\cup[0.5,0.7]$ có $\sup=0.7$. $\{f(x)\le x\}=[0.3,0.5)\cup[0.7,1]$ có $\inf=0.3$. $f$ không liên tục nhưng tăng, nên định lý áp dụng còn Brouwer thì không.
+===
+$f(0.3)=0.3$ and $f(0.7)=0.7$, so $P=\{0.3,0.7\}$. $\{x\le f(x)\}=[0,0.3]\cup[0.5,0.7]$ has supremum $0.7$. $\{f(x)\le x\}=[0.3,0.5)\cup[0.7,1]$ has infimum $0.3$. $f$ is not continuous but is increasing, so this theorem applies while Brouwer does not.
+@@ ex 2
+Tỷ lệ người dùng một công nghệ là $x\in[0,1]$. Người có chi phí $k$ sẽ dùng nếu $k\le2x+s$, trong đó $k$ phân phối đều trên $[0,1]$ và $s$ là trợ cấp. (a) Viết $f_s$ sao cho cân bằng là điểm bất động. (b) Tìm mọi cân bằng khi $s=-0.1$ và khi $s=0.1$. (c) So với (c) của định lý.
+===
+The share of users of a technology is $x\in[0,1]$. A person with cost $k$ adopts if $k\le2x+s$, where $k$ is uniform on $[0,1]$ and $s$ is a subsidy. (a) Write $f_s$ such that equilibria are its fixed points. (b) Find all equilibria for $s=-0.1$ and for $s=0.1$. (c) Compare with part (c) of the theorem.
+@@ hint
+Tỷ lệ người có $k\le z$ là $\min\{1,\max\{0,z\}\}$.
+===
+The share of people with $k\le z$ is $\min\{1,\max\{0,z\}\}$.
+@@ hint
+Xét riêng ba vùng: $f=0$, $0<f<1$, $f=1$.
+===
+Treat the three regions $f=0$, $0<f<1$, $f=1$ separately.
+@@ sol
+(a) $f_s(x)=\min\{1,\max\{0,2x+s\}\}$, tăng theo $x$ và theo $s$.
+
+(b) $s=-0.1$: $f(0)=0$; $x=2x-0.1$ cho $x=0.1$; $f(1)=1$. $P=\{0,0.1,1\}$. $s=0.1$: $x=2x+0.1$ cho $x=-0.1$, loại; $f(0)=0.1\ne0$; $f(1)=1$. $P=\{1\}$.
+
+(c) $f_{-0.1}\le f_{0.1}$. Điểm nhỏ nhất tăng từ $0$ lên $1$, điểm lớn nhất giữ ở $1$, đúng như (c). Một trợ cấp nhỏ làm cân bằng thấp biến mất và mức dùng nhảy lên.
+===
+(a) $f_s(x)=\min\{1,\max\{0,2x+s\}\}$, increasing in $x$ and in $s$.
+
+(b) $s=-0.1$: $f(0)=0$; $x=2x-0.1$ gives $x=0.1$; $f(1)=1$. $P=\{0,0.1,1\}$. $s=0.1$: $x=2x+0.1$ gives $x=-0.1$, rejected; $f(0)=0.1\ne0$; $f(1)=1$. $P=\{1\}$.
+
+(c) $f_{-0.1}\le f_{0.1}$. The smallest fixed point rises from $0$ to $1$ and the largest stays at $1$, as (c) says. A small subsidy removes the low equilibrium and usage jumps.
+@@ ex 3
+Cho $f:[0,1]^n\to[0,1]^n$ tăng và $x_0=0$, $x_{k+1}=f(x_k)$. (a) Chứng minh $x_k$ tăng và hội tụ về một $z\le\underline x$. (b) Chứng minh $z=\underline x$ nếu $f$ liên tục. (c) Cho ví dụ $n=1$ trong đó $z$ không là điểm bất động.
+===
+Let $f:[0,1]^n\to[0,1]^n$ be increasing and $x_0=0$, $x_{k+1}=f(x_k)$. (a) Show that $x_k$ is increasing and converges to some $z\le\underline x$. (b) Show that $z=\underline x$ if $f$ is continuous. (c) Give an example with $n=1$ in which $z$ is not a fixed point.
+@@ hint
+Quy nạp hai điều: $x_k\le x_{k+1}$ và $x_k\le\underline x$.
+===
+Prove two things by induction: $x_k\le x_{k+1}$ and $x_k\le\underline x$.
+@@ hint
+Trong (c), cho $f$ nhảy lên đúng tại giới hạn.
+===
+In (c), let $f$ jump up exactly at the limit.
+@@ sol
+(a) $x_0=0\le x_1$; nếu $x_{k-1}\le x_k$ thì $x_k=f(x_{k-1})\le f(x_k)=x_{k+1}$. $x_0\le\underline x$; nếu $x_k\le\underline x$ thì $x_{k+1}\le f(\underline x)=\underline x$. Mỗi tọa độ là dãy tăng bị chặn, nên hội tụ, và giới hạn $z\le\underline x$.
+
+(b) $f$ liên tục: $f(z)=\lim f(x_k)=\lim x_{k+1}=z$. $z$ là điểm bất động $\le\underline x$, nên $z=\underline x$.
+
+(c) $f(x)=\tfrac14+\tfrac x2$ với $x<\tfrac12$ và $f(x)=1$ với $x\ge\tfrac12$. $f$ tăng. Từ $0$, $x_k=\tfrac12-2^{-k-1}\to\tfrac12$, nhưng $f(\tfrac12)=1$. Điểm bất động duy nhất là $1$.
+===
+(a) $x_0=0\le x_1$; if $x_{k-1}\le x_k$, then $x_k=f(x_{k-1})\le f(x_k)=x_{k+1}$. $x_0\le\underline x$; if $x_k\le\underline x$, then $x_{k+1}\le f(\underline x)=\underline x$. Each coordinate is an increasing bounded sequence, so it converges, with limit $z\le\underline x$.
+
+(b) $f$ continuous: $f(z)=\lim f(x_k)=\lim x_{k+1}=z$. $z$ is a fixed point $\le\underline x$, so $z=\underline x$.
+
+(c) $f(x)=\tfrac14+\tfrac x2$ for $x<\tfrac12$ and $f(x)=1$ for $x\ge\tfrac12$. $f$ is increasing. From $0$, $x_k=\tfrac12-2^{-k-1}\to\tfrac12$, but $f(\tfrac12)=1$. The only fixed point is $1$.
+@@ note $\bar x,\underline x$
+điểm bất động lớn nhất và nhỏ nhất
+===
+largest and smallest fixed points
+@@ note $P$
+tập điểm bất động của $f$
+===
+set of fixed points of $f$

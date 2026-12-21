@@ -1,0 +1,204 @@
+@@ id slater-saddlepoint | slater-saddlepoint
+@@ title
+Điều kiện Slater và điểm yên ngựa
+===
+Slater condition and saddle points
+@@ hook
+Thay vì cấm vượt hạn mức, nhà nước thu một mức phí cho mỗi đơn vị vượt. Khi nào có một mức phí dẫn tới đúng lựa chọn tối ưu?
+===
+Instead of forbidding excess use, the state charges a fee per unit of excess. When is there a fee that leads to exactly the optimal choice?
+@@ intuition
+Vẽ mọi cặp (mức vi phạm $u$, giá trị $r$) có thể đạt được. Bài toán hỏi giá trị cao nhất tại $u\le0$. Một véctơ giá $\lambda$ là độ dốc của một đường thẳng nằm trên tập này và chạm vào nó.
+
+Nếu tập lồi, có một đường tựa đi qua đúng điểm tối ưu. Điều kiện Slater bảo đảm đường đó không thẳng đứng, nên độ dốc $\lambda$ hữu hạn. Nếu tập không lồi, có thể có một khoảng trống giữa đường thẳng và điểm tối ưu: khoảng cách đối ngẫu (duality gap).
+===
+Draw every attainable pair (violation $u$, value $r$). The problem asks for the highest value at $u\le0$. A price vector $\lambda$ is the slope of a line that lies above this set and touches it.
+
+If the set is convex, a supporting line passes through the optimal point. The Slater condition ensures that this line is not vertical, so its slope $\lambda$ is finite. If the set is not convex, a space can open between the line and the optimal point: the duality gap.
+@@ def điểm yên ngựa | saddle point
+Với $\mathcal{L}(x,\lambda)=f(x)-\lambda\cdot g(x)$ trên $X\times\mathbb{R}^m_+$, cặp $(x^*,\lambda^*)$ là điểm yên ngựa nếu $\mathcal{L}(x,\lambda^*)\le\mathcal{L}(x^*,\lambda^*)\le\mathcal{L}(x^*,\lambda)$ với mọi $x\in X$, $\lambda\ge0$.
+===
+For $\mathcal{L}(x,\lambda)=f(x)-\lambda\cdot g(x)$ on $X\times\mathbb{R}^m_+$, a pair $(x^*,\lambda^*)$ is a saddle point if $\mathcal{L}(x,\lambda^*)\le\mathcal{L}(x^*,\lambda^*)\le\mathcal{L}(x^*,\lambda)$ for all $x\in X$, $\lambda\ge0$.
+@@ def điều kiện Slater | Slater condition
+Có $\bar x\in X$ với $g_j(\bar x)<0$ với mọi $j$.
+===
+Some $\bar x\in X$ has $g_j(\bar x)<0$ for every $j$.
+@@ def hàm giá trị và hàm đối ngẫu | value function and dual function
+$v(b)=\sup\{f(x):x\in X,\ g(x)\le b\}$ và $q(\lambda)=\sup_{x\in X}\mathcal{L}(x,\lambda)$.
+===
+$v(b)=\sup\{f(x):x\in X,\ g(x)\le b\}$ and $q(\lambda)=\sup_{x\in X}\mathcal{L}(x,\lambda)$.
+@@ statement
+Cho $X\subseteq\mathbb{R}^n$ khác rỗng, $f,g_1,\dots,g_m:X\to\mathbb{R}$. Xét $\max_{x\in X}f(x)$ với $g(x)\le0$.
+
+(a) **Yên ngựa là đủ.** Nếu $(x^*,\lambda^*)$ là điểm yên ngựa của $\mathcal{L}$ thì $x^*$ là nghiệm và $\lambda_j^*g_j(x^*)=0$ với mọi $j$. Không cần giả thiết nào về $X$, $f$, $g$.
+
+(b) **Đối ngẫu yếu.** $v(0)\le q(\lambda)$ với mọi $\lambda\ge0$.
+
+(c) **Yên ngựa là cần, dưới tính lồi và Slater.** Nếu $X$ lồi, $f$ lõm, các $g_j$ lồi, điều kiện Slater đúng và $x^*$ là nghiệm, thì có $\lambda^*\ge0$ sao cho $(x^*,\lambda^*)$ là điểm yên ngựa. Khi đó $v(0)=q(\lambda^*)=\min_{\lambda\ge0}q(\lambda)$.
+
+(d) **Giá bóng.** Với $\lambda^*$ ở (c), $v(b)\le v(0)+\lambda^*\cdot b$ với mọi $b\in\mathbb{R}^m$ có $v(b)$ xác định.
+
+Không cần khả vi.
+===
+Let $X\subseteq\mathbb{R}^n$ be nonempty and $f,g_1,\dots,g_m:X\to\mathbb{R}$. Consider $\max_{x\in X}f(x)$ subject to $g(x)\le0$.
+
+(a) **A saddle point is sufficient.** If $(x^*,\lambda^*)$ is a saddle point of $\mathcal{L}$, then $x^*$ is a solution and $\lambda_j^*g_j(x^*)=0$ for every $j$. No hypothesis on $X$, $f$, $g$ is needed.
+
+(b) **Weak duality.** $v(0)\le q(\lambda)$ for every $\lambda\ge0$.
+
+(c) **A saddle point is necessary, under convexity and Slater.** If $X$ is convex, $f$ concave, the $g_j$ convex, the Slater condition holds and $x^*$ is a solution, there is $\lambda^*\ge0$ such that $(x^*,\lambda^*)$ is a saddle point. Then $v(0)=q(\lambda^*)=\min_{\lambda\ge0}q(\lambda)$.
+
+(d) **Shadow price.** With $\lambda^*$ from (c), $v(b)\le v(0)+\lambda^*\cdot b$ for every $b\in\mathbb{R}^m$ at which $v(b)$ is defined.
+
+Differentiability is not needed.
+@@ cond slater | Điều kiện Slater (trong (c)) | Slater condition (in (c))
+@@ role
+Loại đường tựa thẳng đứng, nên $f$ có trọng số dương trong Lagrangian.
+===
+It rules out a vertical supporting line, so $f$ carries a positive weight in the Lagrangian.
+@@ counter
+$\max x$ trên $X=\mathbb{R}$ với $x^2\le0$. Điểm khả thi duy nhất là $0$, và không có $\bar x$ với $\bar x^2<0$. Điểm yên ngựa đòi $x-\lambda x^2\le0$ với mọi $x$. Với $\lambda=0$, $x=1$ vi phạm; với $\lambda>0$, $x=\tfrac1{2\lambda}$ cho $\tfrac1{4\lambda}>0$. Không có nhân tử. Ở đây $v(b)=\sqrt b$ có độ dốc vô hạn tại $0$.
+===
+$\max x$ on $X=\mathbb{R}$ subject to $x^2\le0$. The only feasible point is $0$, and no $\bar x$ has $\bar x^2<0$. A saddle point needs $x-\lambda x^2\le0$ for all $x$. With $\lambda=0$, $x=1$ violates it; with $\lambda>0$, $x=\tfrac1{2\lambda}$ gives $\tfrac1{4\lambda}>0$. No multiplier exists. Here $v(b)=\sqrt b$ has infinite slope at $0$.
+@@ weaker
+Ràng buộc affine không cần thỏa chặt: chỉ cần một điểm trong phần trong tương đối của $X$ thỏa mọi ràng buộc, và thỏa chặt các ràng buộc không affine (Boyd và Vandenberghe, 5.27). Bỏ hẳn Slater, vẫn có $(\mu,\lambda)\ne0$, $\mu,\lambda\ge0$ với $\mu f-\lambda\cdot g$ đạt cực đại tại $x^*$ (Border, Theorem 6).
+===
+Affine constraints need not hold strictly: a point in the relative interior of $X$ that satisfies all constraints, and the non-affine ones strictly, is enough (Boyd and Vandenberghe, 5.27). Without Slater there still is $(\mu,\lambda)\ne0$, $\mu,\lambda\ge0$ such that $x^*$ maximizes $\mu f-\lambda\cdot g$ (Border, Theorem 6).
+@@ cond convex | $X$ lồi, $f$ lõm, các $g_j$ lồi (trong (c)) | $X$ convex, $f$ concave, the $g_j$ convex (in (c))
+@@ role
+Làm cho tập các cặp đạt được lồi, để có siêu phẳng tách.
+===
+It makes the set of attainable pairs convex, so a separating hyperplane exists.
+@@ counter
+$\max x^2$ trên $X=[0,1]$ với $2x-1\le0$. Slater đúng tại $\bar x=0$. Nghiệm là $\tfrac12$ với $v(0)=\tfrac14$. $\mathcal{L}=x^2-2\lambda x+\lambda$ lồi theo $x$ nên $q(\lambda)=\max\{\lambda,1-\lambda\}\ge\tfrac12$. Khoảng cách đối ngẫu là $\tfrac14$ và không có điểm yên ngựa.
+===
+$\max x^2$ on $X=[0,1]$ subject to $2x-1\le0$. Slater holds at $\bar x=0$. The solution is $\tfrac12$ with $v(0)=\tfrac14$. $\mathcal{L}=x^2-2\lambda x+\lambda$ is convex in $x$, so $q(\lambda)=\max\{\lambda,1-\lambda\}\ge\tfrac12$. The duality gap is $\tfrac14$ and there is no saddle point.
+@@ weaker
+Chỉ cần tập $A$ trong chứng minh lồi. Điều này có thể đúng dù $f$ không lõm, nhưng phải kiểm tra trực tiếp.
+===
+Only the set $A$ in the proof has to be convex. This can happen even when $f$ is not concave, but it must be checked directly.
+@@ sketch
+(a) và (b) là phép thế trực tiếp. Với (c), tập $A=\{(u,r):\exists x\in X,\ g(x)\le u,\ r\le f(x)\}$ lồi và không chứa điểm nào ngay phía trên $(0,v(0))$. Tách hai tập cho một véctơ $(-\lambda,\mu)$. Hình dạng của $A$ buộc $\lambda,\mu\ge0$, và Slater buộc $\mu>0$. Chia cho $\mu$ được nhân tử.
+===
+(a) and (b) are direct substitution. For (c), the set $A=\{(u,r):\exists x\in X,\ g(x)\le u,\ r\le f(x)\}$ is convex and contains no point directly above $(0,v(0))$. Separation gives a vector $(-\lambda,\mu)$. The shape of $A$ forces $\lambda,\mu\ge0$, and Slater forces $\mu>0$. Dividing by $\mu$ yields the multiplier.
+@@ step
+(a) và (b).
+--
+(a) Bất đẳng thức phải cho $\lambda^*\cdot g(x^*)\ge\lambda\cdot g(x^*)$ với mọi $\lambda\ge0$. Nếu $g_j(x^*)>0$ với $j$ nào đó, cho $\lambda_j\to\infty$ sẽ mâu thuẫn; vậy $g(x^*)\le0$. Lấy $\lambda=0$: $\lambda^*\cdot g(x^*)\ge0$. Mỗi số hạng $\lambda_j^*g_j(x^*)\le0$ nên tất cả bằng $0$. Với $x$ khả thi, $f(x)\le f(x)-\lambda^*\cdot g(x)=\mathcal{L}(x,\lambda^*)\le\mathcal{L}(x^*,\lambda^*)=f(x^*)$.
+
+(b) Với $x$ khả thi và $\lambda\ge0$, $f(x)\le\mathcal{L}(x,\lambda)\le q(\lambda)$. Lấy supremum theo $x$ khả thi.
+===
+(a) and (b).
+--
+(a) The right inequality gives $\lambda^*\cdot g(x^*)\ge\lambda\cdot g(x^*)$ for all $\lambda\ge0$. If $g_j(x^*)>0$ for some $j$, letting $\lambda_j\to\infty$ is a contradiction; so $g(x^*)\le0$. Take $\lambda=0$: $\lambda^*\cdot g(x^*)\ge0$. Each term $\lambda_j^*g_j(x^*)\le0$, so all are $0$. For feasible $x$, $f(x)\le f(x)-\lambda^*\cdot g(x)=\mathcal{L}(x,\lambda^*)\le\mathcal{L}(x^*,\lambda^*)=f(x^*)$.
+
+(b) For feasible $x$ and $\lambda\ge0$, $f(x)\le\mathcal{L}(x,\lambda)\le q(\lambda)$. Take the supremum over feasible $x$.
+@@ step 2
+(c) Có $(\lambda,\mu)\ne0$, $\lambda\ge0$, $\mu\ge0$ với $\mu f(x)-\lambda\cdot g(x)\le\mu f(x^*)$ với mọi $x\in X$.
+--
+$A$ khác rỗng. $A$ lồi: nếu $(u,r)$, $(u',r')$ ứng với $x$, $x'$ thì $\theta x+(1-\theta)x'\in X$ và các bất đẳng thức của $g_j$ lồi, $f$ lõm cho tổ hợp lồi tương ứng. Tập $D=\{(0,s):s>f(x^*)\}$ lồi và không giao $A$, vì $(0,s)\in A$ cho một $x$ khả thi với $f(x)\ge s>f(x^*)$. Định lý tách hai tập lồi rời nhau cho $(-\lambda,\mu)\ne0$ với $-\lambda\cdot u+\mu r\le\mu s$ với mọi $(u,r)\in A$, $s>f(x^*)$. Trong $A$, $u_j$ tăng tùy ý nên $\lambda_j\ge0$; $r$ giảm tùy ý nên $\mu\ge0$. Lấy $(u,r)=(g(x),f(x))$ và cho $s\downarrow f(x^*)$.
+===
+(c) There is $(\lambda,\mu)\ne0$, $\lambda\ge0$, $\mu\ge0$ with $\mu f(x)-\lambda\cdot g(x)\le\mu f(x^*)$ for all $x\in X$.
+--
+$A$ is nonempty. $A$ is convex: if $(u,r)$, $(u',r')$ come from $x$, $x'$, then $\theta x+(1-\theta)x'\in X$ and the inequalities for convex $g_j$ and concave $f$ give the corresponding convex combination. The set $D=\{(0,s):s>f(x^*)\}$ is convex and disjoint from $A$, since $(0,s)\in A$ would give a feasible $x$ with $f(x)\ge s>f(x^*)$. The separation theorem for disjoint convex sets gives $(-\lambda,\mu)\ne0$ with $-\lambda\cdot u+\mu r\le\mu s$ for all $(u,r)\in A$, $s>f(x^*)$. In $A$, $u_j$ can grow without bound, so $\lambda_j\ge0$; $r$ can fall without bound, so $\mu\ge0$. Take $(u,r)=(g(x),f(x))$ and let $s\downarrow f(x^*)$.
+@@ step 1
+(c) $\mu>0$, và $(x^*,\lambda/\mu)$ là điểm yên ngựa.
+--
+Nếu $\mu=0$ thì $\lambda\ne0$, $\lambda\ge0$, và $\lambda\cdot g(x)\ge0$ với mọi $x\in X$. Tại điểm Slater $\bar x$, $\lambda\cdot g(\bar x)<0$, mâu thuẫn. Đặt $\lambda^*=\lambda/\mu$: $f(x)-\lambda^*\cdot g(x)\le f(x^*)$ với mọi $x\in X$. Tại $x=x^*$: $\lambda^*\cdot g(x^*)\ge0$, mà $x^*$ khả thi nên tích này $\le0$; vậy nó bằng $0$. Do đó $\mathcal{L}(x,\lambda^*)\le f(x^*)=\mathcal{L}(x^*,\lambda^*)$, và $\mathcal{L}(x^*,\lambda)=f(x^*)-\lambda\cdot g(x^*)\ge f(x^*)$ với $\lambda\ge0$. Suy ra $q(\lambda^*)=f(x^*)=v(0)$, và (b) cho đây là giá trị nhỏ nhất của $q$.
+===
+(c) $\mu>0$, and $(x^*,\lambda/\mu)$ is a saddle point.
+--
+If $\mu=0$, then $\lambda\ne0$, $\lambda\ge0$, and $\lambda\cdot g(x)\ge0$ for all $x\in X$. At the Slater point $\bar x$, $\lambda\cdot g(\bar x)<0$, a contradiction. Put $\lambda^*=\lambda/\mu$: $f(x)-\lambda^*\cdot g(x)\le f(x^*)$ for all $x\in X$. At $x=x^*$: $\lambda^*\cdot g(x^*)\ge0$, while feasibility of $x^*$ makes this product $\le0$; so it is $0$. Hence $\mathcal{L}(x,\lambda^*)\le f(x^*)=\mathcal{L}(x^*,\lambda^*)$, and $\mathcal{L}(x^*,\lambda)=f(x^*)-\lambda\cdot g(x^*)\ge f(x^*)$ for $\lambda\ge0$. So $q(\lambda^*)=f(x^*)=v(0)$, and by (b) this is the minimum of $q$.
+@@ step
+(d) $\lambda^*$ là siêu gradient của $v$ tại $0$.
+--
+Nếu $x\in X$ và $g(x)\le b$ thì $f(x)\le v(0)+\lambda^*\cdot g(x)\le v(0)+\lambda^*\cdot b$, vì $\lambda^*\ge0$. Lấy supremum theo $x$.
+===
+(d) $\lambda^*$ is a supergradient of $v$ at $0$.
+--
+If $x\in X$ and $g(x)\le b$, then $f(x)\le v(0)+\lambda^*\cdot g(x)\le v(0)+\lambda^*\cdot b$, because $\lambda^*\ge0$. Take the supremum over $x$.
+@@ use Phân quyền bằng giá: thuế Pigou và giấy phép | Decentralization by prices: Pigouvian taxes and permits
+Khi có điểm yên ngựa, mức phí $\lambda^*$ trên mỗi đơn vị tài nguyên làm từng người tự chọn đúng phân bổ tối ưu. Nếu có khoảng cách đối ngẫu, không mức phí tuyến tính nào làm được.
+===
+When a saddle point exists, a fee $\lambda^*$ per unit of the resource makes each agent choose the optimal allocation. When there is a duality gap, no linear fee does so.
+@@ use Boyd và Vandenberghe (2004), Convex Optimization, mục 5.4 | Boyd and Vandenberghe (2004), Convex Optimization, section 5.4
+Điểm yên ngựa đọc như một trò chơi tổng bằng không giữa người chọn $x$ và người chọn giá $\lambda$.
+===
+A saddle point can be read as a zero-sum game between a player choosing $x$ and a player choosing the price $\lambda$.
+@@ pit
+**Nghĩ rằng không có khoảng cách đối ngẫu thì có nhân tử.** Với $\max x$, $x^2\le0$: $q(\lambda)=\tfrac1{4\lambda}\to0=v(0)$ khi $\lambda\to\infty$. Khoảng cách bằng $0$ nhưng không $\lambda$ nào đạt được.
+===
+**Thinking that no duality gap means a multiplier exists.** For $\max x$, $x^2\le0$: $q(\lambda)=\tfrac1{4\lambda}\to0=v(0)$ as $\lambda\to\infty$. The gap is $0$ but no $\lambda$ attains it.
+@@ pit
+**Kiểm tra Slater trên ràng buộc đẳng thức.** Viết $h(x)=0$ thành $h\le0$ và $-h\le0$ thì không điểm nào thỏa chặt cả hai. Với $h$ affine dùng dạng yếu hơn ở trên.
+===
+**Checking Slater on an equality constraint.** Written as $h\le0$ and $-h\le0$, no point satisfies both strictly. For affine $h$ use the weaker form above.
+@@ pit
+**Lấy nghiệm của $\max_x\mathcal{L}(x,\lambda^*)$ làm nghiệm của bài toán.** Khi $\mathcal{L}(\cdot,\lambda^*)$ có nhiều điểm cực đại, một số có thể không khả thi. Phải kiểm tra thêm tính khả thi và $\lambda^*\cdot g=0$.
+===
+**Taking any maximizer of $\mathcal{L}(\cdot,\lambda^*)$ as a solution.** When $\mathcal{L}(\cdot,\lambda^*)$ has several maximizers, some may be infeasible. Feasibility and $\lambda^*\cdot g=0$ must be checked as well.
+@@ ex 1
+Với $\max\ln x$ trên $X=(0,\infty)$, $x-1\le0$: tính $q(\lambda)$, tìm $\lambda^*$ và kiểm tra điểm yên ngựa.
+===
+For $\max\ln x$ on $X=(0,\infty)$ subject to $x-1\le0$: compute $q(\lambda)$, find $\lambda^*$ and check the saddle point.
+@@ hint
+Với $\lambda>0$, $\ln x-\lambda(x-1)$ đạt cực đại tại $x=1/\lambda$.
+===
+For $\lambda>0$, $\ln x-\lambda(x-1)$ is maximized at $x=1/\lambda$.
+@@ hint
+Tìm $\lambda$ làm $q$ nhỏ nhất.
+===
+Find the $\lambda$ that minimizes $q$.
+@@ sol
+$q(\lambda)=-\ln\lambda-1+\lambda$ với $\lambda>0$, và $q(0)=+\infty$. $q'(\lambda)=1-1/\lambda=0$ tại $\lambda^*=1$, $q(1)=0=\ln1=v(0)$. $\mathcal{L}(x,1)=\ln x-x+1\le0=\mathcal{L}(1,1)=\mathcal{L}(1,\lambda)$ với mọi $\lambda$, nên $(1,1)$ là điểm yên ngựa.
+===
+$q(\lambda)=-\ln\lambda-1+\lambda$ for $\lambda>0$, and $q(0)=+\infty$. $q'(\lambda)=1-1/\lambda=0$ at $\lambda^*=1$, and $q(1)=0=\ln1=v(0)$. $\mathcal{L}(x,1)=\ln x-x+1\le0=\mathcal{L}(1,1)=\mathcal{L}(1,\lambda)$ for all $\lambda$, so $(1,1)$ is a saddle point.
+@@ ex 2
+Giải $\min x+y$ với $x^2+y^2\le1$ bằng điểm yên ngựa. Tính $v(b)$ của bài toán $\max\,-(x+y)$ với $x^2+y^2-1\le b$, và so $v'(0)$ với $\lambda^*$.
+===
+Solve $\min x+y$ subject to $x^2+y^2\le1$ through a saddle point. Compute $v(b)$ for $\max\,-(x+y)$ subject to $x^2+y^2-1\le b$, and compare $v'(0)$ with $\lambda^*$.
+@@ hint
+$\mathcal{L}=-(x+y)-\lambda(x^2+y^2-1)$ lõm theo $(x,y)$ khi $\lambda>0$.
+===
+$\mathcal{L}=-(x+y)-\lambda(x^2+y^2-1)$ is concave in $(x,y)$ when $\lambda>0$.
+@@ hint
+Bán kính của đĩa nới rộng là $\sqrt{1+b}$.
+===
+The radius of the relaxed disc is $\sqrt{1+b}$.
+@@ sol
+Slater đúng tại $(0,0)$. Cực đại $\mathcal{L}$: $x=y=-\tfrac1{2\lambda}$. Ràng buộc chặt: $\tfrac1{2\lambda^2}=1$, $\lambda^*=\tfrac1{\sqrt2}$, $x=y=-\tfrac1{\sqrt2}$, và $x+y=-\sqrt2$. Nghiệm khả thi, $\lambda^*g=0$, nên là điểm yên ngựa. Theo tỷ lệ, $v(b)=\sqrt{2(1+b)}$ với $b\ge-1$, nên $v'(0)=\tfrac{\sqrt2}2=\tfrac1{\sqrt2}=\lambda^*$.
+===
+Slater holds at $(0,0)$. Maximizing $\mathcal{L}$: $x=y=-\tfrac1{2\lambda}$. The constraint binds: $\tfrac1{2\lambda^2}=1$, $\lambda^*=\tfrac1{\sqrt2}$, $x=y=-\tfrac1{\sqrt2}$, and $x+y=-\sqrt2$. The point is feasible and $\lambda^*g=0$, so it is a saddle point. By scaling, $v(b)=\sqrt{2(1+b)}$ for $b\ge-1$, so $v'(0)=\tfrac{\sqrt2}2=\tfrac1{\sqrt2}=\lambda^*$.
+@@ ex 3
+Có $\omega>0$ đơn vị nước chia cho $n$ hộ, hộ $i$ có lợi ích $a_i\ln x_i$, $a_i>0$. (a) Tìm $\lambda^*$ của bài toán $\max\sum_ia_i\ln x_i$ với $\sum_ix_i\le\omega$. (b) Chứng minh rằng nếu mỗi hộ trả giá $\lambda^*$ và tối đa $a_i\ln x_i-\lambda^*x_i$, phân bổ thu được là tối ưu. (c) Vì sao lập luận hỏng nếu $a_i\ln x_i$ được thay bằng $x_i^2$ trên $[0,\omega]$ với $n=2$?
+===
+There are $\omega>0$ units of water for $n$ households; household $i$ has utility $a_i\ln x_i$, $a_i>0$. (a) Find $\lambda^*$ for $\max\sum_ia_i\ln x_i$ subject to $\sum_ix_i\le\omega$. (b) Show that if each household pays the price $\lambda^*$ and maximizes $a_i\ln x_i-\lambda^*x_i$, the resulting allocation is optimal. (c) Why does the argument fail when $a_i\ln x_i$ is replaced by $x_i^2$ on $[0,\omega]$ with $n=2$?
+@@ hint
+$\mathcal{L}$ là tổng của $n$ bài toán riêng cộng hằng số $\lambda\omega$.
+===
+$\mathcal{L}$ is a sum of $n$ separate problems plus the constant $\lambda\omega$.
+@@ hint
+Với $x_i^2$, mỗi hộ chọn một trong hai đầu mút.
+===
+With $x_i^2$, each household chooses one of the two end points.
+@@ sol
+(a) $a_i/x_i=\lambda$ cho $x_i=a_i/\lambda$; ràng buộc chặt cho $\lambda^*=\sum_ia_i/\omega$ và $x_i^*=a_i\omega/\sum_ka_k$.
+
+(b) $\mathcal{L}(x,\lambda^*)=\sum_i(a_i\ln x_i-\lambda^*x_i)+\lambda^*\omega$, nên cực đại $\mathcal{L}$ theo $x$ tách thành từng hộ, và mỗi hộ chọn $x_i^*$. $\sum_ix_i^*=\omega$, nên bất đẳng thức phải của điểm yên ngựa đúng với dấu bằng. (a) của định lý cho $x^*$ tối ưu.
+
+(c) Tối ưu là $(\omega,0)$ hoặc $(0,\omega)$ với giá trị $\omega^2$. Với giá $\lambda$, mỗi hộ so $\omega^2-\lambda\omega$ với $0$: khi $\lambda<\omega$ cả hai đòi $\omega$, khi $\lambda>\omega$ cả hai chọn $0$. Khi $\lambda=\omega$ mỗi hộ bàng quan giữa $0$ và $\omega$; phân bổ tối ưu là một trong bốn khả năng, nhưng giá không chọn ra nó. Ở đây $q(\omega)=\omega^2=v(0)$, nên không có khoảng cách; vấn đề là giá không còn xác định được lựa chọn của từng hộ.
+===
+(a) $a_i/x_i=\lambda$ gives $x_i=a_i/\lambda$; the binding constraint gives $\lambda^*=\sum_ia_i/\omega$ and $x_i^*=a_i\omega/\sum_ka_k$.
+
+(b) $\mathcal{L}(x,\lambda^*)=\sum_i(a_i\ln x_i-\lambda^*x_i)+\lambda^*\omega$, so maximizing $\mathcal{L}$ over $x$ separates across households, and each chooses $x_i^*$. Since $\sum_ix_i^*=\omega$, the right saddle inequality holds with equality. Part (a) of the theorem makes $x^*$ optimal.
+
+(c) The optimum is $(\omega,0)$ or $(0,\omega)$ with value $\omega^2$. At a price $\lambda$ each household compares $\omega^2-\lambda\omega$ with $0$: when $\lambda<\omega$ both demand $\omega$, when $\lambda>\omega$ both choose $0$. When $\lambda=\omega$ each is indifferent between $0$ and $\omega$; the optimal allocation is one of four possible outcomes, but the price does not select it. Here $q(\omega)=\omega^2=v(0)$, so there is no gap; the problem is that the price no longer determines each household's choice.
+@@ cased CASED Optimization K13 | 2 | Cực tiểu hàm tuyến tính trên đĩa đơn vị | Minimizing a linear function on the unit disc
+@@ note $v(b)$
+giá trị tối ưu khi nới vế phải thành $b$
+===
+the optimal value when the right-hand side is relaxed to $b$
+@@ note $q(\lambda)$
+hàm đối ngẫu $\sup_x\mathcal{L}(x,\lambda)$
+===
+the dual function $\sup_x\mathcal{L}(x,\lambda)$

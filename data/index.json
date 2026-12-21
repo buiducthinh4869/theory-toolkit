@@ -722,11 +722,32 @@
         "vi": "Khi nào KKT là đủ",
         "en": "When KKT is sufficient"
        },
+       "hook": {
+        "vi": "Bạn giải hệ KKT và tìm được một điểm. Khi nào có thể dừng lại và nói đó là nghiệm toàn cục, không cần so sánh với điểm nào khác?",
+        "en": "You solve the KKT system and find one point. When can you stop and call it the global solution, without comparing it with any other point?"
+       },
        "prereqs": [
         "kkt-cq",
         "quasiconcavity"
        ],
-       "ready": false
+       "viz": "kkt-sufficiency",
+       "notation": [
+        {
+         "symbol": "$\\lambda_j$",
+         "meaning": {
+          "vi": "nhân tử của ràng buộc $g_j\\le0$",
+          "en": "multiplier of the constraint $g_j\\le0$"
+         }
+        },
+        {
+         "symbol": "$U$",
+         "meaning": {
+          "vi": "miền mở và lồi nơi các hàm xác định",
+          "en": "open convex domain on which the functions are defined"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "slater-saddlepoint",
@@ -735,11 +756,32 @@
         "vi": "Điều kiện Slater và điểm yên ngựa",
         "en": "Slater condition and saddle points"
        },
+       "hook": {
+        "vi": "Thay vì cấm vượt hạn mức, nhà nước thu một mức phí cho mỗi đơn vị vượt. Khi nào có một mức phí dẫn tới đúng lựa chọn tối ưu?",
+        "en": "Instead of forbidding excess use, the state charges a fee per unit of excess. When is there a fee that leads to exactly the optimal choice?"
+       },
        "prereqs": [
         "kkt-sufficiency",
         "separating-hyperplane"
        ],
-       "ready": false
+       "viz": "slater-saddlepoint",
+       "notation": [
+        {
+         "symbol": "$v(b)$",
+         "meaning": {
+          "vi": "giá trị tối ưu khi nới vế phải thành $b$",
+          "en": "the optimal value when the right-hand side is relaxed to $b$"
+         }
+        },
+        {
+         "symbol": "$q(\\lambda)$",
+         "meaning": {
+          "vi": "hàm đối ngẫu $\\sup_x\\mathcal{L}(x,\\lambda)$",
+          "en": "the dual function $\\sup_x\\mathcal{L}(x,\\lambda)$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "envelope",
@@ -1039,11 +1081,32 @@
         "vi": "Định lý điểm bất động Banach",
         "en": "Banach fixed-point theorem"
        },
+       "hook": {
+        "vi": "Máy tính đoán một nghiệm, sửa nó, rồi lại sửa. Khi nào quá trình này chắc chắn dừng ở đúng một đáp số, và cần bao nhiêu bước?",
+        "en": "A computer guesses a solution, corrects it, and corrects it again. When is this process sure to settle at exactly one answer, and how many steps does it take?"
+       },
        "prereqs": [
         "cauchy-completeness",
         "metric-open-closed"
        ],
-       "ready": false
+       "viz": "banach-fixed-point",
+       "notation": [
+        {
+         "symbol": "$T^n$",
+         "meaning": {
+          "vi": "ánh xạ $T$ áp dụng $n$ lần",
+          "en": "the map $T$ applied $n$ times"
+         }
+        },
+        {
+         "symbol": "$\\beta$",
+         "meaning": {
+          "vi": "môđun của ánh xạ co",
+          "en": "modulus of the contraction"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "brouwer-kakutani",
@@ -1079,10 +1142,31 @@
         "vi": "Định lý điểm bất động Tarski",
         "en": "Tarski fixed-point theorem"
        },
+       "hook": {
+        "vi": "Càng nhiều người dùng một ứng dụng, càng có thêm người muốn dùng. Mức sử dụng có thể nhảy bậc. Có chắc tồn tại một mức ổn định không, và có bao nhiêu mức như vậy?",
+        "en": "The more people use an app, the more others want to use it. Usage can jump. Must a stable level exist, and how many can there be?"
+       },
        "prereqs": [
         "brouwer-kakutani"
        ],
-       "ready": false
+       "viz": "tarski-fixed-point",
+       "notation": [
+        {
+         "symbol": "$\\bar x,\\underline x$",
+         "meaning": {
+          "vi": "điểm bất động lớn nhất và nhỏ nhất",
+          "en": "largest and smallest fixed points"
+         }
+        },
+        {
+         "symbol": "$P$",
+         "meaning": {
+          "vi": "tập điểm bất động của $f$",
+          "en": "set of fixed points of $f$"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -1110,11 +1194,25 @@
         "vi": "Supermodularity và increasing differences",
         "en": "Supermodularity and increasing differences"
        },
+       "hook": {
+        "vi": "Máy móc tốt hơn làm lao động lành nghề đáng giá hơn. Làm sao viết ý hai thứ bổ trợ cho nhau thành một điều kiện kiểm tra được, kể cả khi lựa chọn là rời rạc?",
+        "en": "Better machines make skilled labour more valuable. How can the idea that two things complement each other become a condition that can be checked, even when choices are discrete?"
+       },
        "prereqs": [
         "hessian-definiteness",
         "tarski-fixed-point"
        ],
-       "ready": false
+       "viz": "supermodularity",
+       "notation": [
+        {
+         "symbol": "$x\\wedge y,\\ x\\vee y$",
+         "meaning": {
+          "vi": "min và max theo từng tọa độ",
+          "en": "coordinatewise minimum and maximum"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "topkis",
@@ -1156,10 +1254,31 @@
         "vi": "Định lý Milgrom–Shannon",
         "en": "Milgrom–Shannon theorem"
        },
+       "hook": {
+        "vi": "Lấy logarit của lợi nhuận không làm đổi mức giá tối ưu. Vậy điều kiện để giá tối ưu tăng theo tham số cũng không nên phụ thuộc vào phép lấy logarit. Điều kiện đó là gì?",
+        "en": "Taking the logarithm of profit does not change the optimal price. So a condition for the optimal price to rise with a parameter should not depend on taking logarithms either. What is that condition?"
+       },
        "prereqs": [
         "topkis"
        ],
-       "ready": false
+       "viz": "milgrom-shannon",
+       "notation": [
+        {
+         "symbol": "$M(t,S)$",
+         "meaning": {
+          "vi": "tập nghiệm của $\\max_{x\\in S}f(x,t)$",
+          "en": "solution set of $\\max_{x\\in S}f(x,t)$"
+         }
+        },
+        {
+         "symbol": "$\\le_s$",
+         "meaning": {
+          "vi": "thứ tự tập mạnh",
+          "en": "strong set order"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     }
@@ -1617,6 +1736,36 @@
   }
  ],
  "citations": [
+  {
+   "card": "banach-fixed-point",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.6.2",
+   "pdf_page": 296,
+   "printed_page": 296,
+   "status": "verified"
+  },
+  {
+   "card": "banach-fixed-point",
+   "source_id": "ok-topology-3",
+   "ch": "",
+   "section": "",
+   "result": "Banach Fixed Point Theorem",
+   "pdf_page": 21,
+   "printed_page": 21,
+   "status": "verified"
+  },
+  {
+   "card": "banach-fixed-point",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.7",
+   "pdf_page": 281,
+   "printed_page": 267,
+   "status": "verified"
+  },
   {
    "card": "berge-maximum",
    "source_id": "mwg",
@@ -2138,6 +2287,56 @@
    "status": "to_check"
   },
   {
+   "card": "kkt-sufficiency",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.K",
+   "result": "Theorem M.K.3",
+   "pdf_page": 967,
+   "printed_page": 961,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-sufficiency",
+   "source_id": "border-max2",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 26 (Arrow–Enthoven)",
+   "pdf_page": 18,
+   "printed_page": 18,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-sufficiency",
+   "source_id": "osborne-43",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.3.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-sufficiency",
+   "source_id": "osborne-43",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.3.2",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-sufficiency",
+   "source_id": "arrow-enthoven-1961",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "lagrange-equality",
    "source_id": "mwg",
    "ch": "",
@@ -2265,6 +2464,26 @@
    "result": "Theorem M.F.1",
    "pdf_page": 950,
    "printed_page": 944,
+   "status": "verified"
+  },
+  {
+   "card": "milgrom-shannon",
+   "source_id": "milgrom-shannon-1994",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 4",
+   "pdf_page": 7,
+   "printed_page": 162,
+   "status": "verified"
+  },
+  {
+   "card": "milgrom-shannon",
+   "source_id": "milgrom-shannon-1994",
+   "ch": "",
+   "section": "",
+   "result": "Single crossing property (definition)",
+   "pdf_page": 5,
+   "printed_page": 160,
    "status": "verified"
   },
   {
@@ -2445,6 +2664,96 @@
    "result": "Theorem 6",
    "pdf_page": 4,
    "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "card": "slater-saddlepoint",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "5.2.3",
+   "result": "",
+   "pdf_page": 240,
+   "printed_page": 226,
+   "status": "verified"
+  },
+  {
+   "card": "slater-saddlepoint",
+   "source_id": "border-saddlepoint",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 4",
+   "pdf_page": 2,
+   "printed_page": 2,
+   "status": "verified"
+  },
+  {
+   "card": "slater-saddlepoint",
+   "source_id": "border-saddlepoint",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6",
+   "pdf_page": 2,
+   "printed_page": 2,
+   "status": "verified"
+  },
+  {
+   "card": "supermodularity",
+   "source_id": "border-lattice",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 18",
+   "pdf_page": 12,
+   "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "card": "supermodularity",
+   "source_id": "border-lattice",
+   "ch": "",
+   "section": "",
+   "result": "Definition of supermodular function",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "card": "supermodularity",
+   "source_id": "border-singlecrossing",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1",
+   "pdf_page": 1,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "supermodularity",
+   "source_id": "milgrom-shannon-1994",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6",
+   "pdf_page": 9,
+   "printed_page": 164,
+   "status": "verified"
+  },
+  {
+   "card": "tarski-fixed-point",
+   "source_id": "tarski-1955",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1",
+   "pdf_page": 3,
+   "printed_page": 286,
+   "status": "verified"
+  },
+  {
+   "card": "tarski-fixed-point",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.I",
+   "result": "Theorem M.I.3",
+   "pdf_page": 959,
+   "printed_page": 953,
    "status": "verified"
   },
   {
