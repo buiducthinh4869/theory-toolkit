@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản mẫu Economist Toolkit</title>
+<meta name="claude:search" content="Bản mẫu website học kinh tế toán song ngữ Việt Anh, phong cách vở ô ly mực tím. Thanh điều hướng chia năm tầng kiến thức, mỗi tầng có trang riêng với hình vẽ mực và danh sách chủ đề. Trang chủ có mô phỏng cobweb dãy Solow tự chạy; trang KKT cho kéo điểm trên biên ràng buộc và bật tắt từng điều kiện. Giống một sổ tay toán tương tác.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/literata@5.3.1/wght.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.3.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+/* Vở ô ly, mực tím (Theory Toolkit) trên khung cột của trang cá nhân. Mực đỏ chỉ khi một điều kiện bị phá. */
+:root{color-scheme:light dark;--paper:light-dark(#f7efd8,#1d1930);--sheet:light-dark(#fdf9ec,#262140);--ink:light-dark(#2a2058,#eee6d2);--ink-2:light-dark(#5d5480,#b5abc9);--line:light-dark(#cdbfd6,#4a4268);--g1:light-dark(#d9cce0,#40385f);--g2:light-dark(#ece3e6,#2f2950);--wash:light-dark(#2a205818,#eee6d21c);--red:light-dark(#c4122f,#ff7183);--red-w:light-dark(#c4122f12,#ff71831f);--serif:"Literata Variable",Literata,Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif;--tap:44px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--serif);overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+html[data-lang=vi] [data-l=en],html[data-lang=en] [data-l=vi]{display:none!important}
+button{font:500 15px/1.3 var(--sans);color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:3px;min-height:var(--tap);padding:8px 16px;cursor:pointer}
+button:hover{background:var(--wash)}
+button.solid,a.cta{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--ink-2);outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 max(5vw,18px)}
+.small{font:400 14px/1.55 var(--sans);color:var(--ink-2)}
+.katex{font-size:1.06em}
+svg .ink{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+svg .thin{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+svg .dash{fill:none;stroke:var(--ink-2);stroke-width:1.3;stroke-dasharray:4 4}
+svg .wash{fill:var(--wash)}
+svg .dot{fill:var(--ink)}
+svg text{font:13px var(--sans);fill:var(--ink-2)}
+svg .m{font:italic 15px var(--serif);fill:var(--ink)}
+svg .halo{paint-order:stroke;stroke:var(--sheet);stroke-width:5px;stroke-linejoin:round}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.3s cubic-bezier(.3,.6,.2,1) forwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.view{animation:fade .28s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dr{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="gp" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M10 0V50M20 0V50M30 0V50M40 0V50M0 10H50M0 20H50M0 30H50M0 40H50" stroke="var(--g2)" stroke-width="1"/><path d="M0 0V50M0 0H50" stroke="var(--g1)" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+</defs></svg>
+
+<style>
+.site{border-bottom:1px solid var(--line);background:var(--paper);position:relative;z-index:20}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding-top:12px;padding-bottom:6px}
+.home{font:600 20px var(--serif);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:var(--tap)}
+.nav{display:flex;align-items:center;gap:2px 18px;flex-wrap:wrap;font:500 14px var(--sans)}
+.ng{position:relative}
+.ng>a,.nav>a{display:flex;flex-direction:column;justify-content:center;min-height:var(--tap);text-decoration:none;color:var(--ink-2);border-bottom:1.5px solid transparent;line-height:1.15}
+.ng>a small{font:400 11.5px var(--sans);color:var(--ink-2);opacity:.85}
+.ng>a:hover,.nav>a:hover{color:var(--ink)}
+.ng>a[aria-current],.nav>a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.menu{display:none;position:absolute;left:-14px;top:100%;min-width:250px;background:var(--sheet);border:1px solid var(--line);padding:6px 0;z-index:30}
+.menu a{display:flex;gap:10px;align-items:center;padding:8px 14px;text-decoration:none;color:var(--ink);font:400 14px/1.35 var(--sans);border-left:2px solid transparent}
+.menu a:hover{background:var(--wash);border-left-color:var(--ink)}
+.menu .w{color:var(--ink-2)}
+.menu i{font-style:normal;color:var(--ink-2);width:2em;flex:none}
+@media(hover:hover) and (min-width:760px){.ng:hover .menu,.ng:focus-within .menu{display:block}}
+.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.pill button{border:0;border-radius:999px;min-height:32px;padding:2px 12px;font-size:13px;color:var(--ink-2)}
+.pill button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:760px){.nav{gap:2px 14px}}
+</style>
+<header class="site">
+  <div class="wrap">
+    <a class="home" href="#home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="var(--sheet)" stroke="var(--line)"/><path d="M4 8h12M16 24h12" stroke="var(--ink)" stroke-width="4"/><circle cx="16" cy="8" r="4" fill="var(--red)"/></svg>Economist Toolkit</a>
+    <nav class="nav" id="nav" aria-label="Chính"></nav>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="v-home" class="view">
+<style>
+#v-home{padding:clamp(28px,5vw,52px) 0 72px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.hook{font:600 clamp(30px,4.4vw,44px)/1.14 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.intro{margin-top:16px;text-align:justify;hyphens:auto}
+.stat{margin-top:22px;font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+.stat b{font:600 30px/1 var(--serif);color:var(--ink);display:block;margin-bottom:4px}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:22px;font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.scale{display:inline-flex}
+.scale i,.box{display:inline-block;width:22px;height:18px;border:1.5px solid var(--ink);background:color-mix(in oklab,var(--ink) var(--f,0%),var(--sheet))}
+.scale i{border-width:1px;margin-left:-1px}
+a.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:8px 22px;border-radius:3px;font:500 16px var(--sans);text-decoration:none}
+.viz{background:var(--sheet);border:1px solid var(--line);padding:clamp(12px,2vw,20px)}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vh h2{font:600 19px/1.3 var(--serif)}
+.vh a{font:500 14px var(--sans)}
+.plots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 24px;margin-top:10px}
+.plots svg{display:block;width:100%;height:auto;overflow:visible}
+.plots h4{margin:0;font:500 13px var(--sans);color:var(--ink-2)}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px 20px;align-items:end;margin-top:8px}
+.ctl label{display:grid;font:500 14px var(--sans);color:var(--ink-2)}
+.ctl output{color:var(--ink);font:500 16px var(--serif);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:var(--tap);background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:3px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:var(--ink);border:4px solid var(--sheet);box-shadow:0 0 0 1.5px var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--sheet);box-shadow:0 0 0 1.5px var(--ink)}
+.say{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:16px;line-height:1.6;min-height:3.4em}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:44px}
+.shead h2{font:600 22px/1.2 var(--serif)}
+.shead span{font:400 13px var(--sans);color:var(--ink-2)}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--g1);align-items:center}
+.tl svg{display:block;width:100%;height:auto;border:1px solid var(--line);transition:transform .25s}
+.tl li:hover svg{transform:rotate(-1.2deg) scale(1.02)}
+.tl a.t{font:600 19px/1.3 var(--serif);text-decoration:none}
+.tl a.t:hover{text-decoration:underline}
+.tl p{font-size:15.5px;line-height:1.5;margin-top:4px}
+.bar{height:6px;background:var(--g2);margin-top:10px;max-width:16rem}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .9s cubic-bezier(.3,.6,.2,1)}
+.tl .meta{font:400 13px var(--sans);color:var(--ink-2);margin-top:6px}
+@media(min-width:1000px){.grid{grid-template-columns:19rem minmax(0,44rem);justify-content:space-between;column-gap:3.5rem;align-items:start}.side{position:sticky;top:28px}}
+@media(max-width:640px){.plots,.ctl{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}.tl svg{max-width:260px}}
+</style>
+<div class="wrap grid">
+  <section class="side">
+    <h1 class="hook"><span data-l="vi">Hiểu điều kiện là hiểu định lý</span><span data-l="en">Understand the conditions, understand the theorem</span></h1>
+    <p class="intro"><span data-l="vi">Năm tầng kiến thức của một nhà kinh tế, từ nền toán tới năng lực nghiên cứu. Mỗi thẻ mở đầu bằng một câu hỏi kinh tế. Bạn phá từng điều kiện trong mô phỏng và xem kết luận hỏng ra sao.</span><span data-l="en">Five layers of an economist's training, from mathematics to research craft. Each card opens with an economic question. Break one condition at a time and watch the conclusion fail.</span></p>
+    <p class="stat"><b>3</b><span data-l="vi">thẻ đến hạn ôn hôm nay</span><span data-l="en">cards due for review today</span></p>
+    <a class="cta" href="#kkt"><span data-l="vi">Ôn tập</span><span data-l="en">Review</span></a>
+    <p class="key"><span data-l="vi">Ô càng đầy mực, thẻ càng ở hộp cao:</span><span data-l="en">The darker the box, the higher its review box:</span><span class="scale" aria-hidden="true"><i style="--f:0%"></i><i style="--f:10%"></i><i style="--f:22%"></i><i style="--f:36%"></i><i style="--f:78%"></i><i style="--f:100%"></i></span></p>
+    <p class="small" style="margin-top:10px"><span data-l="vi">Tiến độ trên trang này là dữ liệu mẫu.</span><span data-l="en">Progress on this page is sample data.</span></p>
+  </section>
+  <div>
+    <div class="viz">
+      <div class="vh"><h2><span data-l="vi">Thẻ hôm nay: dãy Solow hội tụ</span><span data-l="en">Today's card: the Solow sequence converges</span></h2><a href="#t1"><span data-l="vi">1.1 Dãy số</span><span data-l="en">1.1 Sequences</span></a></div>
+      <p class="small" style="margin-top:4px">\(k_{t+1}=(1-\delta)k_t+\lambda k_t^{\alpha}\), \(\alpha=0.4,\ \lambda=0.3\)</p>
+      <div class="plots">
+        <div><h4><span data-l="vi">Sơ đồ mạng nhện</span><span data-l="en">Cobweb diagram</span></h4><svg id="cob" viewBox="0 0 300 260" role="img" aria-label="Sơ đồ mạng nhện"></svg></div>
+        <div><h4><span data-l="vi">Quỹ đạo theo thời gian</span><span data-l="en">Path over time</span></h4><svg id="ts" viewBox="0 0 360 260" role="img" aria-label="Quỹ đạo k theo t"></svg></div>
+      </div>
+      <div class="ctl">
+        <label for="k0"><span>k₀ = <output id="ok0">1.0</output></span><input id="k0" type="range" min="0.3" max="14" step="0.1" value="1"></label>
+        <label for="dl"><span>δ = <output id="odl">0.10</output></span><input id="dl" type="range" min="0.08" max="0.3" step="0.01" value="0.1"></label>
+        <button type="button" id="play" class="solid"><span data-l="vi">Chạy lại</span><span data-l="en">Replay</span></button>
+      </div>
+      <p class="say" id="csay"></p>
+    </div>
+    <div class="shead"><h2><span data-l="vi">Năm tầng</span><span data-l="en">Five layers</span></h2><span><span data-l="vi">Đọc từ nền lên</span><span data-l="en">Read from the base up</span></span></div>
+    <ul class="tl" id="tl"></ul>
+  </div>
+</div>
+</main>
+
+<!-- ============ TIER PAGE ============ -->
+<main id="v-tier" class="view" hidden>
+<style>
+#v-tier{padding:clamp(24px,4vw,48px) 0 80px}
+.th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.th .num{font:500 14px var(--sans);color:var(--ink-2)}
+.th h1{font:600 clamp(32px,4.6vw,46px)/1.12 var(--serif);letter-spacing:-.012em;margin-top:6px}
+.th p.d{margin-top:14px;text-align:justify;hyphens:auto;max-width:36rem}
+.th svg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.ml{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.ml li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--g1)}
+.ml svg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.ml a.t{font:600 18px/1.35 var(--serif);text-decoration:none}
+.ml a.t:hover{text-decoration:underline}
+.ml p{font-size:15.5px;line-height:1.5;margin-top:2px}
+.ml .meta{font:400 13px var(--sans);color:var(--ink-2);margin-top:4px}
+.ml li.wait{opacity:.72}
+.ml li.wait .box{border-style:dashed;border-color:var(--line)}
+.ml li:hover svg .ink{stroke-width:2.8}
+@media(max-width:800px){.th{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ml li{grid-template-columns:96px minmax(0,1fr)}.ml .box{display:none}}
+</style>
+<div class="wrap" id="tier"></div>
+</main>
+
+<!-- ============ KKT ============ -->
+<main id="v-kkt" class="view" hidden>
+<style>
+#v-kkt{padding:clamp(24px,4vw,48px) 0 80px}
+.crumb{font:500 14px var(--sans);color:var(--ink-2)}
+.crumb a{color:var(--ink-2)}
+.title{font:600 clamp(30px,4.4vw,44px)/1.14 var(--serif);letter-spacing:-.012em;margin-top:10px}
+.lede{max-width:40rem;margin-top:14px;font-size:19px;font-style:italic}
+.by{margin-top:14px;font:500 14px/1.5 var(--sans);color:var(--ink-2)}
+.by .chk{color:var(--red)}
+.vc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vc button{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 12px;border:1px solid var(--line);line-height:1.3;transition:color .2s,border-color .2s,background .2s}
+.vc .mk{font:600 17px var(--sans);flex:none;width:1em}
+.vc button.br{color:var(--red);border-color:var(--red);background:var(--red-w)}
+#plot{display:block;width:100%;height:auto;margin-top:12px;transition:opacity .25s;touch-action:none}
+#plot.dim{opacity:.35}
+#plot .hd{cursor:grab}
+.vo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px 32px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.vo .say{margin:0;padding:0;border:0}
+.concl{list-style:none;font:400 15px/1.45 var(--sans)}
+.concl li{display:grid;grid-template-columns:1.4em 1fr;padding:3px 0;transition:color .2s}
+.concl .br{color:var(--red)}
+.part{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 40px;margin-top:52px;padding-top:20px;border-top:1px solid var(--line)}
+.part h2{font:600 22px/1.25 var(--serif)}
+.part .rail .small{margin-top:8px}
+.body{max-width:40rem}
+.body>*+*{margin-top:.8em}
+.body p{text-align:justify;hyphens:auto}
+.mathb{overflow-x:auto;padding:4px 0}
+.cond{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:10px 28px;padding:18px 0;border-top:1px solid var(--g1)}
+.cond:first-child{border-top:0;padding-top:0}
+.cond h3{font:600 17px/1.4 var(--serif)}
+.cond .st{font:500 13px/1.4 var(--sans);color:var(--ink-2);margin-top:4px}
+.cond.br h3{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.cond.br .st{color:var(--red)}
+.cond dl{margin:0}.cond dt{font:600 14px/1.5 var(--sans)}.cond dd{margin:0;font-size:16px}.cond dd+dt{margin-top:8px}
+#steps{padding-left:1.4em}
+#steps li+li{margin-top:.6em}
+#steps li[hidden]{display:none}
+#steps li{animation:fade .3s ease-out}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.hint{padding-left:18px;border-left:1px solid var(--ink-2)}
+details{border-top:1px solid var(--g1);padding:2px 0}
+summary{font:500 15px var(--sans);min-height:var(--tap);display:flex;align-items:center;cursor:pointer}
+details p{padding-bottom:10px}
+.srcs{list-style:none}
+.srcs li{padding:10px 0;border-bottom:1px solid var(--g1);font-size:16px}
+.srcs .s{display:block;font:400 13px var(--sans);color:var(--ink-2)}
+.srcs .s.chk{color:var(--red)}
+@media(min-width:1000px){.part{grid-template-columns:14rem minmax(0,40rem);justify-content:space-between;column-gap:4rem}}
+@media(max-width:720px){.vc,.vo{grid-template-columns:minmax(0,1fr)}.cond{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+  <p class="crumb"><a href="#t1"><span data-l="vi">Tầng 1, Nền toán</span><span data-l="en">Layer 1, Mathematics</span></a> › <span data-l="vi">1.4 Tối ưu tĩnh</span><span data-l="en">1.4 Static optimization</span></p>
+  <h1 class="title">Karush–Kuhn–Tucker</h1>
+  <p class="lede"><span data-l="vi">Một hộ gia đình có thể không tiêu hết ngân sách, hoặc không mua một mặt hàng nào. Khi ràng buộc là bất đẳng thức, điều kiện tối ưu thay đổi ra sao?</span><span data-l="en">A household may leave money unspent, or buy none of a good. With inequality constraints, how do the optimality conditions change?</span></p>
+  <p class="by"><span data-l="vi">Sundaram (1996), Ch. 6. Simon và Blume (1994), Ch. 18.</span><span data-l="en">Sundaram (1996), Ch. 6. Simon and Blume (1994), Ch. 18.</span> <span class="chk"><span data-l="vi">Số trang cần đối chiếu.</span><span data-l="en">Page numbers to verify.</span></span></p>
+  <div class="viz" style="margin-top:28px">
+    <div class="vc" id="vc"></div>
+    <svg id="plot" viewBox="0 0 640 330" role="img" aria-label="Mô phỏng KKT, kéo điểm trên biên" tabindex="0"></svg>
+    <div class="vo"><p class="say" id="say"></p><ul class="concl" id="concl"></ul></div>
+  </div>
+</div>
+<div class="wrap">
+  <section class="part">
+    <div class="rail"><h2><span data-l="vi">Phát biểu</span><span data-l="en">Statement</span></h2><p class="small"><span data-l="vi">Cần trước: hàm lồi (1.3), Lagrange (1.4).</span><span data-l="en">Prerequisites: convex functions (1.3), Lagrange (1.4).</span></p></div>
+    <div class="body">
+      <div class="mathb">\[\max_{x\in\mathbb{R}^n} f(x)\quad\text{s.t.}\quad g_j(x)\le 0,\ \ j=1,\dots,m.\]</div>
+      <p><span data-l="vi">Ràng buộc \(j\) chặt (binding) tại \(x^*\) nếu \(g_j(x^*)=0\); gọi tập này là \(J(x^*)\). Nếu \(x^*\) là cực đại địa phương và các điều kiện bên dưới thỏa, tồn tại \(\lambda\ge 0\) sao cho</span><span data-l="en">Constraint \(j\) binds at \(x^*\) if \(g_j(x^*)=0\); call this set \(J(x^*)\). If \(x^*\) is a local maximum and the conditions below hold, there is \(\lambda\ge 0\) with</span></p>
+      <div class="mathb">\[\nabla f(x^*)=\sum_{j=1}^m\lambda_j\nabla g_j(x^*),\qquad \lambda_j\,g_j(x^*)=0\ \ \forall j.\]</div>
+    </div>
+  </section>
+  <section class="part">
+    <div class="rail"><h2><span data-l="vi">Điều kiện</span><span data-l="en">Conditions</span></h2><p class="small"><span data-l="vi">Bấm vào điều kiện trong mô phỏng để phá nó.</span><span data-l="en">Click a condition in the simulation to break it.</span></p></div>
+    <div class="body" id="conds"></div>
+  </section>
+  <section class="part">
+    <div class="rail"><h2><span data-l="vi">Chứng minh</span><span data-l="en">Proof</span></h2><p class="small"><span data-l="vi">Tự thử trước, rồi mở từng bước.</span><span data-l="en">Try first, then reveal one step at a time.</span></p></div>
+    <div class="body">
+      <ol id="steps">
+        <li><span data-l="vi">Dưới LICQ, nón tiếp tuyến tại \(x^*\) trùng với nón tuyến tính hóa \(L=\{d:\nabla g_j(x^*)\cdot d\le 0,\ j\in J(x^*)\}\).</span><span data-l="en">Under LICQ the tangent cone at \(x^*\) equals the linearized cone \(L=\{d:\nabla g_j(x^*)\cdot d\le 0,\ j\in J(x^*)\}\).</span></li>
+        <li hidden><span data-l="vi">\(x^*\) là cực đại địa phương nên \(\nabla f(x^*)\cdot d\le 0\) với mọi hướng tiếp tuyến \(d\), do đó với mọi \(d\in L\).</span><span data-l="en">As \(x^*\) is a local maximum, \(\nabla f(x^*)\cdot d\le 0\) for every tangent direction \(d\), hence for all \(d\in L\).</span></li>
+        <li hidden><span data-l="vi">Bổ đề Farkas: hoặc có \(d\in L\) với \(\nabla f(x^*)\cdot d>0\), hoặc \(\nabla f(x^*)=\sum_{j\in J}\lambda_j\nabla g_j(x^*)\) với \(\lambda_j\ge 0\). Bước 2 loại khả năng đầu.</span><span data-l="en">Farkas' lemma: either some \(d\in L\) has \(\nabla f(x^*)\cdot d>0\), or \(\nabla f(x^*)=\sum_{j\in J}\lambda_j\nabla g_j(x^*)\) with \(\lambda_j\ge 0\). Step 2 rules out the first.</span></li>
+        <li hidden><span data-l="vi">Đặt \(\lambda_j=0\) cho ràng buộc không chặt; khi đó \(\lambda_j g_j(x^*)=0\) với mọi \(j\). \(\blacksquare\)</span><span data-l="en">Set \(\lambda_j=0\) for slack constraints; then \(\lambda_j g_j(x^*)=0\) for all \(j\). \(\blacksquare\)</span></li>
+      </ol>
+      <div class="btns"><button type="button" class="solid" id="next"><span data-l="vi">Mở bước tiếp</span><span data-l="en">Reveal next step</span></button><button type="button" id="hide"><span data-l="vi">Ẩn lại</span><span data-l="en">Hide again</span></button></div>
+      <p class="hint small"><span data-l="vi">Ý tưởng: kéo điểm trong mô phỏng. Khi \(\nabla f\) chưa cùng hướng \(\nabla g\), luôn còn một hướng dọc biên làm \(f\) tăng. Farkas biến quan sát hình học đó thành sự tồn tại của nhân tử.</span><span data-l="en">Idea: drag the point in the simulation. While \(\nabla f\) is not aligned with \(\nabla g\), some direction along the boundary still raises \(f\). Farkas turns that picture into the existence of multipliers.</span></p>
+    </div>
+  </section>
+  <section class="part">
+    <div class="rail"><h2><span data-l="vi">Bài tập</span><span data-l="en">Exercises</span></h2><p class="small"><span data-l="vi">Dạng bài tối ưu có ràng buộc trong đề CASED.</span><span data-l="en">Like the constrained-optimization items in CASED exams.</span></p></div>
+    <div class="body">
+      <p><b>1.</b> <span data-l="vi">Giải \(\max\ xy\) với \(x+y\le 4,\ x\ge 0,\ y\ge 0\).</span><span data-l="en">Solve \(\max\ xy\) subject to \(x+y\le 4,\ x\ge 0,\ y\ge 0\).</span></p>
+      <details><summary><span data-l="vi">Gợi ý</span><span data-l="en">Hint</span></summary><p><span data-l="vi">Ở các góc \(f=0\), nên ràng buộc không âm không chặt. Ràng buộc nào chặt?</span><span data-l="en">At the corners \(f=0\), so non-negativity is slack. Which constraint binds?</span></p></details>
+      <details><summary><span data-l="vi">Lời giải</span><span data-l="en">Solution</span></summary><p><span data-l="vi">\(\nabla f=(y,x)=\lambda(1,1)\Rightarrow x=y\). Từ \(x+y=4\): \(x^*=y^*=2\), \(\lambda=2>0\). LICQ thỏa vì gradient \((1,1)\neq 0\). \(f\) không lõm trên \(\mathbb{R}^2_+\) nhưng tựa lõm, nên điều kiện vẫn đủ theo Arrow–Enthoven.</span><span data-l="en">\(\nabla f=(y,x)=\lambda(1,1)\Rightarrow x=y\). From \(x+y=4\): \(x^*=y^*=2\), \(\lambda=2>0\). LICQ holds since \((1,1)\neq 0\). \(f\) is not concave on \(\mathbb{R}^2_+\) but quasiconcave, so the conditions remain sufficient by Arrow–Enthoven.</span></p></details>
+      <p style="margin-top:1.2em"><b>2.</b> <span data-l="vi">Với \(\max x\) sao cho \(y\le(1-x)^3,\ y\ge 0\), chứng minh không tồn tại \(\lambda\ge 0\) tại \(x^*=(1,0)\).</span><span data-l="en">For \(\max x\) subject to \(y\le(1-x)^3,\ y\ge 0\), show that no \(\lambda\ge 0\) exists at \(x^*=(1,0)\).</span></p>
+    </div>
+  </section>
+  <section class="part">
+    <div class="rail"><h2><span data-l="vi">Ôn tập</span><span data-l="en">Review</span></h2><p class="small" id="boxnow"></p></div>
+    <div class="body">
+      <p><span data-l="vi">Không nhìn trang, phát biểu lại định lý và nêu một phản ví dụ khi bỏ điều kiện chính quy.</span><span data-l="en">Without looking, restate the theorem and give a counterexample without the constraint qualification.</span></p>
+      <div class="btns"><button type="button" id="forgot"><span data-l="vi">Chưa nhớ</span><span data-l="en">Not yet</span></button><button type="button" class="solid" id="knew"><span data-l="vi">Đã nhớ</span><span data-l="en">Remembered</span></button></div>
+    </div>
+  </section>
+  <section class="part">
+    <div class="rail"><h2><span data-l="vi">Nguồn</span><span data-l="en">Sources</span></h2></div>
+    <div class="body"><ul class="srcs">
+      <li>Sundaram, R. K. (1996). <i>A First Course in Optimization Theory</i>. Ch. 6.<span class="s chk"><span data-l="vi">Cần đối chiếu số trang</span><span data-l="en">Page numbers to verify</span></span></li>
+      <li>Simon, C. P. &amp; Blume, L. (1994). <i>Mathematics for Economists</i>. Ch. 18.<span class="s chk"><span data-l="vi">Cần đối chiếu số trang</span><span data-l="en">Page numbers to verify</span></span></li>
+      <li><span data-l="vi">Lời giải Optimization CASED K13 của bạn, phần tối ưu có ràng buộc.</span><span data-l="en">Your CASED K13 Optimization solutions, constrained optimization.</span><span class="s"><span data-l="vi">Nguồn nội bộ, không công khai</span><span data-l="en">Private source, not published</span></span></li>
+    </ul></div>
+  </section>
+</div>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{padding-top:20px;padding-bottom:40px}
+</style>
+<footer class="foot"><div class="wrap small"><span data-l="vi">Bản mẫu thiết kế. Nội dung hướng dẫn do Gia sư AI soạn; chỗ ghi cần đối chiếu chưa được kiểm tra với sách gốc.</span><span data-l="en">Design mockup. Tutorial text is written by an AI tutor; items marked to verify have not been checked against the books.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),R=document.documentElement;
+const S={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
+const bi=(vi,en)=>`<span data-l="vi">${vi}</span><span data-l="en">${en}</span>`;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- ink drawings ---------- */
+const P=(w,h,p)=>(x,y)=>[p+x*(w-2*p),h-p-y*(h-2*p)];
+const path=(f,a,b,n,m)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=f(x);if(y==null||y>1.08||y<-0.05){continue}const [X,Y]=m(x,y);d+=(d?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)}return d};
+const ink=(d,i=0,c='ink')=>`<path pathLength="1" class="${c} dr" style="--i:${i}" d="${d}"/>`;
+const frame=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect width="${w}" height="${h}" fill="var(--sheet)"/><rect width="${w}" height="${h}" fill="url(#gp)"/>${body}</svg>`;
+const axes=(m)=>{const [x0,y0]=m(0,0),[x1]=m(1,0),[,y1]=m(0,1);return `<path class="thin" d="M${x0} ${y1}V${y0}H${x1}"/>`};
+const D={
+ cob:(w=120,h=80)=>{const m=P(w,h,10),g=x=>0.22+0.62*x**0.55;let s=axes(m)+ink(path(x=>x,0,1,2,m),0,'thin')+ink(path(g,0,1,40,m),1);let k=0.04,d='';for(let i=0;i<7;i++){const a=m(k,k),b=m(k,g(k)),c=m(g(k),g(k));d+=(i?'':`M${a[0]} ${a[1]}`)+`L${b[0]} ${b[1]}L${c[0]} ${c[1]}`;k=g(k)}return frame(w,h,s+ink(d,2,'dash'))},
+ ball:(w=120,h=80)=>{const c=[w/2,h/2],r=h*0.32;return frame(w,h,`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" class="wash"/>`+ink(`M${c[0]+r} ${c[1]}A${r} ${r} 0 1 1 ${c[0]+r-0.01} ${c[1]-0.5}`,0,'dash')+ink(`M${c[0]} ${c[1]}L${c[0]+r*0.7} ${c[1]-r*0.7}`,1)+`<circle cx="${c[0]}" cy="${c[1]}" r="3" class="dot"/><text x="${c[0]+r*0.42}" y="${c[1]-r*0.2}" class="m" style="font-size:12px">ε</text>`)},
+ convex:(w=120,h=80)=>{const blob=`M${w*.2} ${h*.6}C${w*.18} ${h*.2} ${w*.55} ${h*.08} ${w*.78} ${h*.3}C${w*.92} ${h*.45} ${w*.8} ${h*.85} ${w*.5} ${h*.86}C${w*.32} ${h*.87} ${w*.22} ${h*.78} ${w*.2} ${h*.6}Z`;return frame(w,h,`<path d="${blob}" class="wash"/>`+ink(blob,0)+ink(`M${w*.3} ${h*.65}L${w*.72} ${h*.35}`,1,'dash')+`<circle cx="${w*.3}" cy="${h*.65}" r="3" class="dot"/><circle cx="${w*.72}" cy="${h*.35}" r="3" class="dot"/>`)},
+ tang:(w=120,h=80)=>{const m=P(w,h,8);let s='';[0.06,0.14,0.24].forEach((c,i)=>s+=ink(path(x=>c/x,0.05,1,50,m),i,i===1?'ink':'thin'));const t=m(0,0.75),u=m(0.75,0);s+=ink(`M${t[0]} ${t[1]}L${u[0]} ${u[1]}`,3,'dash');const o=m(0.375,0.375);return frame(w,h,axes(m)+s+`<circle cx="${o[0]}" cy="${o[1]}" r="3.5" class="dot"/>`)},
+ phase:(w=120,h=80)=>{const m=P(w,h,9);let s=axes(m)+ink(path(x=>1.6*x*(1-x)*1.05,0,1,40,m),0,'thin');const v1=m(0.42,0),v2=m(0.42,1);s+=ink(`M${v1[0]} ${v1[1]}L${v2[0]} ${v2[1]}`,1,'thin');s+=ink(path(x=>0.12+0.95*x**0.8,0.05,0.85,30,m),2);const e=m(0.42,0.12+0.95*0.42**0.8);return frame(w,h,s+`<circle cx="${e[0]}" cy="${e[1]}" r="3.5" class="dot"/>`)},
+ vfi:(w=120,h=80)=>{const m=P(w,h,9);let s=axes(m);[0.25,0.5,0.75,0.95].forEach((a,i)=>s+=ink(path(x=>a*Math.sqrt(x)*0.95+0.02,0,1,40,m),i,i===3?'ink':'thin'));return frame(w,h,s)},
+ fixed:(w=120,h=80)=>{const m=P(w,h,10),f=x=>0.15+0.55*x+0.18*Math.sin(5*x);let a=0,b=1;for(let i=0;i<40;i++){const c=(a+b)/2;(f(c)-c>0)?a=c:b=c}const o=m(a,a),q0=m(0,0),q1=m(1,1);return frame(w,h,`<rect x="${q0[0]}" y="${q1[1]}" width="${q1[0]-q0[0]}" height="${q0[1]-q1[1]}" class="thin"/>`+ink(path(x=>x,0,1,2,m),0,'thin')+ink(path(f,0,1,50,m),1)+`<circle cx="${o[0]}" cy="${o[1]}" r="3.5" class="dot"/>`)},
+ mcs:(w=120,h=80)=>{const m=P(w,h,9),g=c=>x=>0.85-3.2*(x-c)**2;const a=m(0.33,0.92),b=m(0.66,0.92);return frame(w,h,axes(m)+ink(path(g(0.33),0,1,40,m),0,'thin')+ink(path(g(0.66),0,1,40,m),1)+`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]-4}" y2="${b[1]}" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/>`)},
+ edge:(w=240,h=150)=>{const p=14,W=w-2*p,H=h-2*p;let s=`<rect x="${p}" y="${p}" width="${W}" height="${H}" class="thin"/>`;const A=(c)=>{let d='';for(let i=0;i<=30;i++){const x=0.08+i*0.9/30,y=c/x;if(y>1)continue;d+=(d?'L':'M')+(p+x*W).toFixed(1)+' '+(p+H-y*H).toFixed(1)}return d};const B=(c)=>{let d='';for(let i=0;i<=30;i++){const x=0.08+i*0.9/30,y=c/x;if(y>1)continue;d+=(d?'L':'M')+(p+W-x*W).toFixed(1)+' '+(p+y*H).toFixed(1)}return d};s+=ink(A(0.16),0)+ink(A(0.3),1,'thin')+ink(B(0.16),2)+ink(B(0.3),3,'thin')+ink(`M${p} ${p+H}C${p+W*.4} ${p+H*.7} ${p+W*.6} ${p+H*.3} ${p+W} ${p}`,4,'dash');return frame(w,h,s+`<text x="${p+4}" y="${h-p-4}">A</text><text x="${w-p-12}" y="${p+14}">B</text>`)},
+ event:(w=240,h=150)=>{const m=P(w,h,16);let s=`<path class="thin" d="M${m(0,0.35)[0]} ${m(0,0.35)[1]}H${m(1,0.35)[0]}"/>`;const z=m(0.42,0),z2=m(0.42,1);s+=`<path class="dash" d="M${z[0]} ${z[1]}V${z2[1]}"/>`;[0.36,0.33,0.37,0.35,0.34,0.5,0.62,0.7,0.76,0.8].forEach((y,i)=>{const [X,Y]=m(0.04+i*0.1,y),e=(i>4?0.09:0.06)*(h-32);s+=`<path class="thin" d="M${X} ${Y-e}V${Y+e}"/><circle cx="${X}" cy="${Y}" r="3.4" class="dot" style="animation:pop .4s ${i*70}ms both"/>`});return frame(w,h,s)},
+ grid:(w=240,h=150)=>{const m=P(w,h,14);let s=axes(m);for(let i=1;i<=10;i++)s+=`<circle cx="${m(i/10.5,0)[0]}" cy="${m(0,0)[1]}" r="2.4" class="dot"/>`;[0.2,0.45,0.7,0.88,0.96].forEach((a,i)=>s+=ink(path(x=>a*(0.15+0.8*Math.log(1+4*x)/Math.log(5)),0,1,40,m),i,i===4?'ink':'thin'));return frame(w,h,s)},
+ paper:(w=240,h=150)=>{let s=`<rect x="${w*.28}" y="14" width="${w*.44}" height="${h-28}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`;s+=ink(`M${w*.33} 32H${w*.62}`,0);[44,54,64].forEach((y,i)=>s+=ink(`M${w*.33} ${y}H${w*(i==2?.55:.67)}`,i+1,'thin'));s+=`<rect x="${w*.33}" y="74" width="${w*.34}" height="34" class="thin"/>`+ink(`M${w*.35} 102L${w*.42} 94L${w*.5} 97L${w*.58} 84L${w*.65} 80`,4);[118,126].forEach((y,i)=>s+=ink(`M${w*.33} ${y}H${w*.67}`,5+i,'thin'));s+=`<text x="${w*.76}" y="44" class="m" style="font-size:30px;fill:var(--ink-2)">?</text>`;return frame(w,h,s)}};
+D.tangBig=()=>D.tang(240,150);
+
+/* ---------- data ---------- */
+const FILL=[0,10,22,36,78,100];
+const box=()=>S.get('et-box-kkt',2);
+const TIERS=[
+ {id:'t1',n:1,vi:'Nền toán',en:'Mathematics',dvi:'Ngôn ngữ chung để đọc và viết kinh tế học hiện đại: dãy số, topo, lồi, tối ưu tĩnh và động, điểm bất động.',den:'The shared language of modern economics: sequences, topology, convexity, static and dynamic optimization, fixed points.',pic:'tangBig',mods:[
+  ['1.1','Dãy số và hệ động lực rời rạc','Sequences and discrete dynamics','Hội tụ đơn điệu, điểm dừng của Solow rời rạc.','Monotone convergence, the steady state of discrete Solow.','','cob',5],
+  ['1.2','Không gian metric và topo','Metric spaces and topology','Tập compact, hàm liên tục, định lý Weierstrass.','Compact sets, continuity, the Weierstrass theorem.','1.1','ball',4],
+  ['1.3','Giải tích lồi','Convex analysis','Tập lồi, hàm lồi và tựa lồi, siêu phẳng tách.','Convex sets, convex and quasiconvex functions, separating hyperplanes.','1.2','convex',3],
+  ['1.4','Tối ưu tĩnh','Static optimization','Lagrange, KKT, định lý bao.','Lagrange, KKT, the envelope theorem.','1.3','tang',-1],
+  ['1.5','Phương trình vi phân và sai phân','Differential and difference equations','Ổn định, phase diagram, đường yên ngựa.','Stability, phase diagrams, saddle paths.','1.1','phase',1],
+  ['1.6','Tối ưu động','Dynamic optimization','Phương trình Bellman, optimal control, Hamiltonian.','Bellman equations, optimal control, the Hamiltonian.','1.4, 1.5, 1.7','vfi',0],
+  ['1.7','Định lý điểm bất động','Fixed-point theorems','Brouwer, Kakutani, ánh xạ co.','Brouwer, Kakutani, contraction mappings.','1.2','fixed',0],
+  ['1.8','Monotone comparative statics','Monotone comparative statics','Siêu mô đun, Topkis, Milgrom và Shannon.','Supermodularity, Topkis, Milgrom and Shannon.','1.4','mcs',0]]},
+ {id:'t2',n:2,vi:'Lý thuyết lõi',en:'Core theory',dvi:'Vi mô và vĩ mô năm đầu PhD: từ hành vi cá nhân tới cân bằng, từ tăng trưởng tới chu kỳ.',den:'First-year micro and macro: from individual choice to equilibrium, from growth to cycles.',pic:'edge',mods:[['2.1','Người tiêu dùng và nhà sản xuất','Consumers and producers','Lý thuyết lựa chọn, đối ngẫu, phân tích phúc lợi.','Choice, duality, welfare analysis.','1.4'],['2.2','Cân bằng tổng thể','General equilibrium','Hộp Edgeworth, các định lý phúc lợi, tồn tại cân bằng.','Edgeworth box, welfare theorems, existence.','1.7'],['2.3','Lý thuyết trò chơi','Game theory','Nash, trò chơi động, thông tin không đầy đủ.','Nash, dynamic games, incomplete information.','1.7'],['2.4','Hợp đồng và mechanism design','Contracts and mechanism design','Rủi ro đạo đức, chọn lựa nghịch, revelation principle.','Moral hazard, adverse selection, revelation principle.','2.3'],['2.5','Tăng trưởng','Growth','Solow, Ramsey, OLG, tăng trưởng nội sinh.','Solow, Ramsey, OLG, endogenous growth.','1.6'],['2.6','Chu kỳ và tác nhân không đồng nhất','Cycles and heterogeneous agents','RBC, New Keynesian, Aiyagari, HANK.','RBC, New Keynesian, Aiyagari, HANK.','2.5']]},
+ {id:'t3',n:3,vi:'Thực nghiệm',en:'Empirics',dvi:'Từ kinh tế lượng lõi tới suy diễn nhân quả hiện đại và ước lượng cấu trúc.',den:'From core econometrics to modern causal inference and structural estimation.',pic:'event',mods:[['3.1','Kinh tế lượng lõi','Core econometrics','OLS, GMM, MLE, sai số chuẩn.','OLS, GMM, MLE, standard errors.','1.2'],['3.2','DID và event study','DID and event studies','Can thiệp lệch thời điểm, hiệu ứng không đồng nhất.','Staggered adoption, heterogeneous effects.','3.1'],['3.3','IV và shift-share','IV and shift-share','Công cụ yếu, Bartik, judge designs.','Weak instruments, Bartik, judge designs.','3.1'],['3.4','RDD','Regression discontinuity','rdrobust, bandwidth, RD không gian.','rdrobust, bandwidths, spatial RD.','3.1'],['3.5','Synthetic control','Synthetic control','SCM, synthetic DID.','SCM, synthetic DID.','3.2'],['3.6','Ước lượng cấu trúc','Structural estimation','Discrete choice động, BLP, SMM.','Dynamic discrete choice, BLP, SMM.','2.1, 3.1']]},
+ {id:'t4',n:4,vi:'Tính toán và dữ liệu',en:'Computation and data',dvi:'Phương pháp số để giải mô hình, và kỷ luật làm việc với dữ liệu lớn có thể tái lập.',den:'Numerical methods for solving models, and reproducible work with large data.',pic:'grid',mods:[['4.1','Lập trình và tái lập','Programming and reproducibility','Git, cấu trúc dự án, replication package.','Git, project layout, replication packages.',''],['4.2','Phương pháp số','Numerical methods','Nội suy, giải phi tuyến, tối ưu số.','Interpolation, nonlinear solvers, optimization.','1.4'],['4.3','VFI và EGM','VFI and EGM','Lặp hàm giá trị, endogenous grid method.','Value function iteration, endogenous grids.','1.6, 4.2'],['4.4','Dữ liệu không gian','Spatial data','Raster, vệ tinh, đường đi bão.','Rasters, satellites, storm tracks.','4.1']]},
+ {id:'t5',n:5,vi:'Năng lực nghiên cứu',en:'Research craft',dvi:'Phần ít được dạy trong lớp nhưng quyết định một paper: câu hỏi, cách viết, cách trình bày.',den:'Rarely taught, yet it decides a paper: the question, the writing, the talk.',pic:'paper',mods:[['5.1','Đặt câu hỏi','Asking questions','Câu trả lời có đổi điều người ta đang tin không.','Would the answer change what people believe.',''],['5.2','Viết','Writing','Phần mở đầu, câu ngắn, kết quả gắn độ lớn.','Introductions, short sentences, magnitudes.','5.1'],['5.3','Trình bày','Presenting','Seminar, job talk, trả lời câu hỏi khó.','Seminars, job talks, hard questions.','5.2'],['5.4','Phản biện','Refereeing','Đọc như referee, tự phản biện trước.','Read as a referee, critique yourself first.','5.2']]}];
+const started=t=>t.n===1?t.mods.filter(m=>(m[7]<0?box():m[7])>0).length:0;
+
+/* ---------- nav ---------- */
+const nav=()=>{
+  $('#nav').innerHTML=TIERS.map(t=>`<div class="ng"><a href="#${t.id}" data-v="${t.id}"><small>${bi('Tầng '+t.n,'Layer '+t.n)}</small>${bi(t.vi,t.en)}</a><div class="menu">${t.mods.map(m=>`<a href="#${t.n===1?'kkt':t.id}" class="${t.n===1?'':'w'}"><i>${m[0]}</i>${bi(m[1],m[2])}</a>`).join('')}</div></div>`).join('')+
+  `<a href="#kkt">${bi('Ôn tập','Review')}</a><span class="pill" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-set="vi">VI</button><button type="button" data-set="en">EN</button></span>`;
+};
+nav();
+const lang=l=>{R.dataset.lang=l;R.lang=l;document.querySelectorAll('.pill button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));S.set('et-lang',l)};
+lang(S.get('et-lang','vi'));
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('.pill button');if(b)lang(b.dataset.set)});
+
+/* ---------- home tiers ---------- */
+const homeList=()=>{
+  $('#tl').innerHTML=TIERS.map(t=>{const n=started(t),p=Math.round(100*n/t.mods.length);return `<li><a href="#${t.id}" tabindex="-1" aria-hidden="true">${D[t.pic]()}</a><div><a class="t" href="#${t.id}">${bi('Tầng '+t.n+'. '+t.vi,'Layer '+t.n+'. '+t.en)}</a><p>${bi(t.dvi,t.den)}</p><div class="bar"><i data-w="${p}"></i></div><p class="meta">${t.n===1?bi(`${n}/${t.mods.length} chủ đề đã bắt đầu`,`${n}/${t.mods.length} topics started`):bi(`${t.mods.length} chủ đề, sắp có`,`${t.mods.length} topics, planned`)}</p></div></li>`}).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#tl .bar i').forEach(i=>i.style.width=i.dataset.w+'%')));
+};
+
+/* ---------- tier page ---------- */
+const tierPage=id=>{
+  const t=TIERS.find(x=>x.id===id);
+  $('#tier').innerHTML=`<div class="th"><div><p class="num">${bi('Tầng '+t.n+' trên 5','Layer '+t.n+' of 5')}</p><h1>${bi(t.vi,t.en)}</h1><p class="d">${bi(t.dvi,t.den)}</p><p class="small" style="margin-top:12px">${t.n===1?bi(`${started(t)} trên ${t.mods.length} chủ đề đã bắt đầu. Bản mẫu chỉ dựng trang KKT.`,`${started(t)} of ${t.mods.length} topics started. Only the KKT page is built in this mockup.`):bi('Tầng này sắp có. Danh sách dưới đây là khung dự kiến.','This layer is planned. The list below is the intended outline.')}</p></div>${D[t.pic]()}</div>`+
+  `<ul class="ml">${t.mods.map(m=>{const live=t.n===1,b=live?(m[7]<0?box():m[7]):0,pic=live?D[m[6]]():D[t.pic]();return `<li class="${live?'':'wait'}"><a href="#${live?'kkt':t.id}" tabindex="-1" aria-hidden="true">${pic}</a><div><a class="t" href="#${live?'kkt':t.id}">${m[0]} ${bi(m[1],m[2])}</a><p>${bi(m[3],m[4])}</p>${m[5]?`<p class="meta">${bi('Cần trước: '+m[5],'Needs: '+m[5])}</p>`:''}</div><span class="box" style="--f:${FILL[b]}%" title="${b}/5"></span></li>`}).join('')}</ul>`;
+};
+
+/* ---------- routing ---------- */
+const route=()=>{
+  const h=location.hash.slice(1)||'home',v=h==='kkt'?'kkt':(TIERS.some(t=>t.id===h)?'tier':'home');
+  ['home','tier','kkt'].forEach(x=>{const el=$('#v-'+x);el.hidden=x!==v;if(x===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}});
+  document.querySelectorAll('#nav [data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(h==='kkt'?'t1':h)));
+  if(v==='tier')tierPage(h);
+  if(v==='home'){homeList();cobPlay()}
+  if(v==='kkt'){kktUpdate()}
+  scrollTo(0,0);
+};
+
+/* ---------- cobweb ---------- */
+const A=0.4,L=0.3;let timer=null;
+const cob=$('#cob'),ts=$('#ts');
+const cobDraw=(n)=>{
+  const k0=+$('#k0').value,d=+$('#dl').value;$('#ok0').textContent=k0.toFixed(1);$('#odl').textContent=d.toFixed(2);
+  const ks=(L/d)**(1/(1-A)),K=Math.max(ks*1.5,k0*1.1,4),g=k=>(1-d)*k+L*k**A;
+  const seq=[k0];for(let i=0;i<24;i++)seq.push(g(seq[i]));
+  const m=(x,y)=>[30+x/K*255,232-y/K*215];
+  let s=`<rect width="300" height="260" fill="url(#gp)"/><path class="thin" d="M30 12V232H292"/><text x="282" y="250">kₜ</text><text x="4" y="18">kₜ₊₁</text>`;
+  s+=`<path class="dash" d="M${m(0,0)} L${m(K,K)}"/>`;
+  let dg='';for(let i=0;i<=60;i++){const x=K*i/60,y=g(x);if(y>K*1.02)break;dg+=(i?'L':'M')+m(x,y).map(v=>v.toFixed(1)).join(' ')}
+  s+=`<path class="ink" d="${dg}"/>`;
+  let w='';const lim=Math.min(n,24);for(let i=0;i<lim;i++){const a=m(seq[i],i?seq[i]:0),b=m(seq[i],seq[i+1]),c=m(seq[i+1],seq[i+1]);w+=`${i?'':'M'+a.join(' ')}L${b.join(' ')}L${c.join(' ')}`}
+  if(w)s+=`<path d="${w}" fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".75"/>`;
+  const e=m(ks,ks);s+=`<circle cx="${e[0]}" cy="${e[1]}" r="5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/><text x="${e[0]+8}" y="${e[1]+18}" class="m halo">k*</text>`;
+  if(lim<24){const c=m(seq[lim],seq[lim]);s+=`<circle cx="${c[0]}" cy="${c[1]}" r="4.5" class="dot"/>`}
+  cob.innerHTML=s;
+  const T=24,M=(t,y)=>[34+t/T*310,232-y/K*215];
+  let t=`<rect width="360" height="260" fill="url(#gp)"/><path class="thin" d="M34 12V232H352"/><text x="342" y="250">t</text><text x="4" y="18">kₜ</text>`;
+  const ys=M(0,ks)[1];t+=`<path class="dash" d="M34 ${ys}H352"/><text x="300" y="${ys-6}" class="m halo">k*</text>`;
+  let pd='',dots='';for(let i=0;i<=Math.min(n,24);i++){const p=M(i,seq[i]);pd+=(i?'L':'M')+p.map(v=>v.toFixed(1)).join(' ');dots+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===Math.min(n,24)?4.5:2.6}" class="dot"/>`}
+  t+=`<path class="ink" d="${pd}"/>`+dots;ts.innerHTML=t;
+  const up=k0<ks;
+  $('#csay').innerHTML=bi(`Điểm dừng \\(k^*=(\\lambda/\\delta)^{1/(1-\\alpha)}=${ks.toFixed(2)}\\). Với \\(k_0=${k0.toFixed(1)}\\) ${Math.abs(k0-ks)<0.05?'dãy đứng yên tại điểm dừng.':up?'nằm dưới \\(k^*\\), dãy tăng và bị chặn trên, nên hội tụ theo định lý hội tụ đơn điệu.':'nằm trên \\(k^*\\), dãy giảm và bị chặn dưới, nên cũng hội tụ về \\(k^*\\).'}`,
+   `Steady state \\(k^*=(\\lambda/\\delta)^{1/(1-\\alpha)}=${ks.toFixed(2)}\\). With \\(k_0=${k0.toFixed(1)}\\) ${Math.abs(k0-ks)<0.05?'the sequence sits at the steady state.':up?'below \\(k^*\\), the sequence rises and is bounded above, so it converges by the monotone convergence theorem.':'above \\(k^*\\), the sequence falls and is bounded below, so it also converges to \\(k^*\\).'}`);
+  tex($('#csay'));
+};
+const cobPlay=()=>{clearInterval(timer);if(reduced){cobDraw(24);return}let n=0;cobDraw(0);timer=setInterval(()=>{n++;cobDraw(n);if(n>=24)clearInterval(timer)},260)};
+$('#play').addEventListener('click',cobPlay);
+['#k0','#dl'].forEach(i=>$(i).addEventListener('input',()=>{clearInterval(timer);cobDraw(24)}));
+['#k0','#dl'].forEach(i=>$(i).addEventListener('change',cobPlay));
+
+/* ---------- KKT ---------- */
+const C=[
+ {k:'c1',vi:'Khả vi liên tục',en:'Continuously differentiable',dvi:'\\(f, g_j\\in C^1\\) quanh \\(x^*\\).',den:'\\(f, g_j\\in C^1\\) near \\(x^*\\).',wvi:'Để có gradient và xấp xỉ tuyến tính quanh \\(x^*\\).',wen:'Gradients and a linear approximation around \\(x^*\\) exist.',bvi:'Không định nghĩa được \\(\\nabla f\\), \\(\\nabla g_j\\); định lý không áp dụng.',ben:'\\(\\nabla f\\), \\(\\nabla g_j\\) are undefined; the theorem does not apply.'},
+ {k:'cq',vi:'Điều kiện chính quy (LICQ)',en:'Constraint qualification (LICQ)',dvi:'Các \\(\\nabla g_j(x^*)\\), \\(j\\in J(x^*)\\), độc lập tuyến tính.',den:'\\(\\nabla g_j(x^*)\\), \\(j\\in J(x^*)\\), are linearly independent.',wvi:'Để hình học của tập khả thi khớp với xấp xỉ tuyến tính của nó.',wen:'The feasible set\'s geometry matches its linear approximation.',bvi:'Ở điểm nhọn, cực đại vẫn tồn tại nhưng có thể không có nhân tử nào.',ben:'At a cusp a maximum exists, yet no multiplier may exist.'},
+ {k:'cv',vi:'f lõm, mọi g lồi',en:'f concave, every g convex',dvi:'Không cần cho chiều điều kiện cần.',den:'Not needed for necessity.',wvi:'Biến KKT từ điều kiện cần thành điều kiện đủ.',wen:'Turns KKT from necessary into sufficient.',bvi:'Một điểm thỏa KKT có thể chỉ là điểm dừng, không phải cực đại.',ben:'A KKT point may be a stationary point, not a maximum.'}];
+const on={c1:true,cq:true,cv:true};let th=0.95;
+const svg=$('#plot'),W=640,H=330,ox=230,oy=165,r=120,U=60;
+const arr=(x1,y1,x2,y2,c,w=2.6,dash='')=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" ${dash?'stroke-dasharray="6 5"':''} marker-end="url(#ah)"/>`;
+const lab=(x,y,t,st='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="m halo" ${st}>${t}</text>`;
+const draw=()=>{
+  let s=`<rect width="${W}" height="${H}" fill="url(#gp)"/>`;const ink='var(--ink)',red='var(--red)';
+  if(on.cq){
+    s+=`<path class="thin" d="M40 ${oy}H620M${ox} 18V315"/>`;
+    [0.5,1,1.5].forEach(k=>s+=`<path class="dash" d="M${ox+k*r} 18V315"/>`);
+    s+=`<text x="${ox+1.5*r+6}" y="34">f = x</text>`;
+    s+=`<circle cx="${ox}" cy="${oy}" r="${r}" class="wash" stroke="${ink}" stroke-width="3"/>`;
+    const c=Math.cos(th),sn=Math.sin(th),px=ox+r*c,py=oy-r*sn,opt=Math.abs(th)<0.035;
+    s+=arr(px,py,px+U,py,ink)+arr(px,py,px+2*U*c,py-2*U*sn,'var(--ink-2)');
+    if(!opt){const sg=sn>0?1:-1,dx=sn*sg,dy=-c*sg;/* tangent direction along which f=x rises */s+=arr(px,py,px+70*dx,py-70*dy,ink,1.8,1)+lab(px+70*dx+(dx<0?-120:6),py-70*dy+(dy>0?-6:16),'<tspan data-l="vi">f tăng</tspan><tspan data-l="en">f rises</tspan>','style="font-size:13px"')}
+    s+=`<circle class="hd" cx="${px}" cy="${py}" r="16" fill="transparent"/><circle cx="${px}" cy="${py}" r="6.5" class="dot" style="pointer-events:none"/>`;
+    s+=lab(px+U+6,py+(sn>0.3?16:-8),'∇f')+lab(px+2*U*c+6,py-2*U*sn+(sn>0?-4:14),'∇g');
+    s+=lab(48,306,opt?'x* = (1, 0):  ∇f = ½ ∇g,  λ = ½':`θ = ${th.toFixed(2)}`);
+  }else{
+    const X=x=>110+x*250,Y=y=>205-y*140;
+    s+=`<path class="thin" d="M40 ${Y(0)}H620M${X(0)} 18V315"/>`;
+    let d=`M${X(-0.25)} ${Y(0)} L${X(1)} ${Y(0)}`;for(let i=0;i<=80;i++){const x=1-i*1.25/80;d+=` L${X(x).toFixed(1)} ${Y((1-x)**3).toFixed(1)}`}
+    s+=`<path d="${d} Z" fill="var(--red-w)" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`;
+    const px=X(1),py=Y(0);
+    s+=arr(px,py,px+80,py,ink)+arr(px,py,px,py-80,red)+arr(px,py,px,py+80,red);
+    s+=`<circle cx="${px}" cy="${py}" r="6.5" fill="${red}"><animate attributeName="r" values="6.5;9;6.5" dur="1.6s" repeatCount="indefinite"/></circle>`;
+    s+=lab(px+84,py-8,'∇f')+lab(px+10,py-70,'∇g₁ = (0, 1)','style="fill:var(--red)"')+lab(px+10,py+80,'∇g₂ = (0, −1)','style="fill:var(--red)"')+lab(px-34,py+22,'x*')+lab(X(0.05),Y(0.75),'y ≤ (1 − x)³,  y ≥ 0');
+  }
+  svg.innerHTML=s;svg.classList.toggle('dim',!on.c1);
+};
+const kktSay=()=>{
+  let sv,se;const opt=Math.abs(th)<0.035;
+  if(!on.c1){sv='Không có gradient thì không có điều kiện bậc nhất. Hình mờ đi vì định lý không nói gì.';se='Without gradients there is no first-order condition. The figure fades because the theorem is silent.'}
+  else if(!on.cq){sv='Tập khả thi có điểm nhọn tại \\((1,0)\\). Hai gradient ràng buộc ngược chiều nhau, và \\(\\nabla f=(1,0)\\) nằm ngoài nón chúng sinh ra. Cực đại vẫn ở đó, nhưng không có \\(\\lambda\\ge 0\\) nào.';se='The feasible set has a cusp at \\((1,0)\\). The two constraint gradients point in opposite directions, and \\(\\nabla f=(1,0)\\) lies outside their cone. The maximum is still there, but no \\(\\lambda\\ge 0\\) exists.'}
+  else if(!opt){sv='Kéo điểm dọc đường tròn. Ở đây \\(\\nabla f\\) chưa cùng hướng với \\(\\nabla g\\): mũi tên đứt chỉ một hướng dọc biên vẫn làm \\(f=x\\) tăng, nên điểm này chưa tối ưu.';se='Drag the point along the circle. Here \\(\\nabla f\\) is not aligned with \\(\\nabla g\\): the dashed arrow shows a direction along the boundary that still raises \\(f=x\\), so this point is not optimal.'}
+  else{sv='Tại \\(x^*=(1,0)\\), \\(\\nabla f\\) cùng hướng với \\(\\nabla g\\) và không còn hướng khả thi nào làm \\(f\\) tăng. Nhân tử \\(\\lambda=\\tfrac12\\).'+(on.cv?' Vì \\(f\\) tuyến tính và \\(g\\) lồi, đây chắc chắn là cực đại toàn cục.':' Bỏ tính lõm thì điểm KKT chỉ là ứng viên.');se='At \\(x^*=(1,0)\\), \\(\\nabla f\\) aligns with \\(\\nabla g\\) and no feasible direction raises \\(f\\). Multiplier \\(\\lambda=\\tfrac12\\).'+(on.cv?' Since \\(f\\) is linear and \\(g\\) convex, this is a global maximum.':' Without concavity a KKT point is only a candidate.')}
+  $('#say').innerHTML=bi(sv,se);tex($('#say'));
+  const ok1=on.c1&&on.cq,ok2=ok1&&on.cv;
+  $('#concl').innerHTML=[[ok1,'Tồn tại \\(\\lambda\\ge 0\\) tại cực đại','A multiplier \\(\\lambda\\ge 0\\) exists at the maximum'],[ok1,'Điều kiện bù thỏa','Complementary slackness holds'],[ok2,'KKT là điều kiện đủ','KKT is sufficient']].map(r=>`<li class="${r[0]?'':'br'}"><span>${r[0]?'✓':'✗'}</span>${bi(r[1],r[2])}</li>`).join('');
+  tex($('#concl'));
+};
+const kktUpdate=()=>{
+  $('#vc').innerHTML=C.map(c=>`<button type="button" data-k="${c.k}" class="${on[c.k]?'':'br'}" aria-pressed="${!on[c.k]}"><span class="mk">${on[c.k]?'✓':'✗'}</span>${bi(c.vi,c.en)}</button>`).join('');
+  $('#conds').innerHTML=C.map(c=>`<div class="cond ${on[c.k]?'':'br'}"><div><h3>${bi(c.vi,c.en)}</h3><p class="st">${on[c.k]?bi('Đang thỏa','Holds'):bi('Đang bị phá','Broken')}</p></div><dl><dt>${bi('Phát biểu','Statement')}</dt><dd>${bi(c.dvi,c.den)}</dd><dt>${bi('Để làm gì','What it does')}</dt><dd>${bi(c.wvi,c.wen)}</dd><dt>${bi('Khi bị phá','When broken')}</dt><dd>${bi(c.bvi,c.ben)}</dd></dl></div>`).join('');
+  tex($('#conds'));draw();kktSay();
+  $('#boxnow').innerHTML=bi(`Thẻ này đang ở hộp ${box()}/5.`,`This card is in box ${box()}/5.`);
+};
+$('#vc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.k]=!on[b.dataset.k];kktUpdate()});
+let drag=false;
+const setFrom=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());let a=Math.atan2(oy-q.y,q.x-ox);if(Math.abs(a)<0.06)a=0;th=a;draw();kktSay()};
+svg.addEventListener('pointerdown',e=>{if(!on.cq||!on.c1)return;drag=true;svg.setPointerCapture(e.pointerId);setFrom(e)});
+svg.addEventListener('pointermove',e=>{if(drag)setFrom(e)});
+svg.addEventListener('pointerup',()=>drag=false);
+svg.addEventListener('keydown',e=>{if(!on.cq)return;if(e.key==='ArrowUp'||e.key==='ArrowLeft'){th=Math.min(3.1,th+0.08);e.preventDefault()}else if(e.key==='ArrowDown'||e.key==='ArrowRight'){th=Math.max(-3.1,th-0.08);e.preventDefault()}else return;if(Math.abs(th)<0.05)th=0;draw();kktSay()});
+
+/* proof + review */
+const li=[...document.querySelectorAll('#steps li')];
+$('#next').addEventListener('click',()=>{const h=li.find(l=>l.hidden);if(h)h.hidden=false});
+$('#hide').addEventListener('click',()=>li.forEach((l,i)=>l.hidden=i>0));
+$('#knew').addEventListener('click',()=>{S.set('et-box-kkt',Math.min(5,box()+1));kktUpdate()});
+$('#forgot').addEventListener('click',()=>{S.set('et-box-kkt',1);kktUpdate()});
+
+addEventListener('hashchange',route);
+const go=()=>{tex(document.body);route()};
+if(document.readyState==='complete')go();else addEventListener('load',go);
+}
+</script>
+<style>@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1}}svg .dot{transform-box:fill-box;transform-origin:center}</style>
+</body>
+</html>
