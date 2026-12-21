@@ -12,10 +12,10 @@ Nothing is pushed or merged without Thinh's approval.
 | 2. Open sources and text extraction | done. 109 extracted folders; not yet confirmed that every course PDF has a `toc.json` |
 | 3. Layer 1 content map | approved 2026-12-21: 39 cards, uhc in Border's sense, constraints g ≤ 0 |
 | 4. Site architecture | done, 2026-12-21 |
-| 5. Content, by module | 1.1 done and reviewed; 1.2 done and reviewed; 1.3 in progress. Order: 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.6, 1.8 |
+| 5. Content, by module | all 40 cards written and published, 2026-12-21; 1.1 to 1.3 reviewed, 1.4 to 1.8 not yet |
 | 6. Finishing | not started |
 
-**Next:** module 1.3 (convex-sets-functions written; hessian-definiteness text written, viz and test pending; then quasiconcavity, separating-hyperplane, farkas-lemma). Per module: read the cited pages in `05_extracted`, write `cards-src/<id>.txt`, convert, write `js/viz/<id>.js` and `tests/<id>.test.mjs`, run the checks, then call `reviewer` with the math brief.
+**Next:** see `HANDOFF.md`. It replaces older "still to write" lists below.
 
 ### Step 4 result
 - Schema v2 for cards (`layer`, `module`, `order`, bilingual `{vi,en}` text, `definitions`, `proof` steps with `uses`, structured `sources`, `cased`, `notation`). `scripts/validate_cards.py` checks it, including style lint and `viz_key` against the simulation's `CONDITIONS`.
