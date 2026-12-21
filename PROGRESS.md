@@ -9,20 +9,31 @@ Nothing is pushed or merged without Thinh's approval.
 |---|---|
 | 0. Inventory | done, 2026-12-21 |
 | 1. Restructure the source library | done, 2026-12-21: 92 files moved, hashes match, undo script tested |
-| 2. Open sources and text extraction | done except the OCR of MWG, which was still running at the time of writing |
-| 3. Layer 1 content map | written, **waiting for approval** |
-| 4. Site architecture | not started |
-| 5. Content, by module | not started |
+| 2. Open sources and text extraction | done. 109 extracted folders; not yet confirmed that every course PDF has a `toc.json` |
+| 3. Layer 1 content map | approved 2026-12-21: 39 cards, uhc in Border's sense, constraints g ≤ 0 |
+| 4. Site architecture | done, 2026-12-21 |
+| 5. Content, by module | not started. Order: 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.6, 1.8 |
 | 6. Finishing | not started |
 
-**Next:** after Thinh approves the map, Step 4 (schema v2, pages, nav, bilingual). Then Step 5, one module at a time.
+**Next:** Step 5, module 1.1. Per module: read the cited pages in `05_extracted`, write `cards-src/<id>.txt`, convert, write `js/viz/<id>.js` and `tests/<id>.test.mjs`, run the checks, then call `reviewer` with the math brief.
 
-Commands, run in the library root:
-- `python 00_admin/extract_text.py` resumes the text extraction (finished pages are skipped).
-- `python 00_admin/build_toc.py` rebuilds every `toc.json`. Run it once after the MWG OCR ends.
-- `python 00_admin/download_open.py` rebuilds `MANIFEST.csv`; files already present are kept.
+### Step 4 result
+- Schema v2 for cards (`layer`, `module`, `order`, bilingual `{vi,en}` text, `definitions`, `proof` steps with `uses`, structured `sources`, `cased`, `notation`). `scripts/validate_cards.py` checks it, including style lint and `viz_key` against the simulation's `CONDITIONS`.
+- `data/layers.json`: 5 layers, 28 modules. `scripts/build_index.py` writes layer → module → card.
+- Cards are written as text in `cards-src/<id>.txt` and converted by `python scripts/card_from_text.py cards-src/<id>.txt` (no JSON escaping of LaTeX). The 8 existing cards were rebuilt this way; their ids are unchanged, so saved progress (`card/<id>`, `tt:hints:<id>`) keeps working. Exercises 1 to 3 of each card stay in their old positions.
+- Pages: `index`, `layer`, `module`, `card`, `exercise`, `review`, `sources`, `roadmap`, `reading`, plus new `notation` and `method`. One shell module (`js/core/shell.js`) builds the header, the 5-layer nav with menus, the VI/EN pill and the dark-mode button on every page.
+- Ink drawings: `js/core/drawings.js` (5 layers, 28 modules).
+- KKT now uses g ≤ 0: ∇f = λ1∇g1 + λ2∇g2 with λ ≥ 0.
 
-In this repo: `python scripts/check_map.py --library <library root>` checks every citation in the map against the extracted page and rewrites `docs/layer1_map.md`.
+Checks on 2026-12-21:
+- `node --test`: 66 pass. Updated tests: `cards.test.mjs` (v2 fields, both languages, three levels, `viz_key` set equal to `CONDITIONS`); `berge-maximum.test.mjs` (reads `viz_key` instead of the removed `conditionKey`); `modules.test.mjs` (KKT sign under g ≤ 0).
+- `python -m unittest discover tests`: 7 pass. `test_validate.py` now breaks v2 fields (layer, module, language pair, empty sources, bad status, bad `uses`, Vietnamese inside a formula, em dash, "we", bad `viz_key`, missing level).
+- `python scripts/validate_cards.py`: 0 errors; warnings are only prerequisites without a card yet.
+- Browser check (Playwright, 21 pages, 375 and 1280 px, VI, EN and dark): no console error, no horizontal scroll, no KaTeX error, no text in the wrong language. Screenshots in `docs/screens/`.
+- Not yet done: numeric tests for the numbers written into the rebuilt cards (envelope V = 3θ²/8; KKT V(b) = 1 + b^{1/3}; Berge exercise 2 demands; Brouwer q = 2/(a+3); Topkis −312 at (0.99, 0.1); Myerson s = (3−√3)/6 and revenue 5/12, 4/9 vs 1/3; Ramsey b and the non-concave example). They are added with each card's module in Step 5.
+
+### For the final report
+- `03_my-solutions/optimization/K12_Official_Solutions.tex`: line 441 drops a factor p1. Line 438 is right. Correct: c1* = (p1(w1+1) + p2(w2+1)) / (p1(1+β)) − 1. Lines 446, 447, 450 and the Part 7 formulas after line 454 carry the slip. Thinh chose to use the corrected formula on the site; the .tex file is not edited.
 
 ## Findings from Steps 2 and 3
 

@@ -1,86 +1,364 @@
 {
-  "id": "kkt-cq",
-  "tier": 2,
-  "title": "KKT và constraint qualification",
-  "hook": "Nới ngân sách thêm một đồng đáng giá bao nhiêu? Khi nào con số đó không tồn tại?",
-  "intuition": "Nhân tử $\\lambda$ là giá của ràng buộc. Nó cho biết mục tiêu tăng bao nhiêu khi ràng buộc được nới một chút.\n\nKKT viết rằng lực kéo của mục tiêu được cân bằng bởi lực đẩy của các ràng buộc chặt. Nếu hình dạng tập khả thi quá nhọn tại nghiệm, các gradient ràng buộc không mô tả đúng hướng đi được, và không có mức giá nào cân bằng nổi.",
-  "statement": "Xét bài toán $\\max f(x)$ với $g_i(x)\\ge0$, $i=1,\\dots,m$. Các hàm $f,g_i:U\\to\\mathbb{R}$ khả vi liên tục trên tập mở $U\\subseteq\\mathbb{R}^n$. Gọi $x^*$ là một cực đại địa phương, và $I(x^*)=\\{i:g_i(x^*)=0\\}$ là tập các ràng buộc chặt (active).\n\nGiả sử constraint qualification LICQ đúng tại $x^*$: các véctơ $\\nabla g_i(x^*)$, $i\\in I(x^*)$, độc lập tuyến tính.\n\nKhi đó tồn tại duy nhất $\\lambda\\in\\mathbb{R}^m$ sao cho\n\n$$\\nabla f(x^*)+\\sum_{i=1}^m\\lambda_i\\nabla g_i(x^*)=0,\\qquad \\lambda_i\\ge0,\\qquad \\lambda_i g_i(x^*)=0\\ \\ \\forall i.$$\n\n**Đây là điều kiện cần.** Một điểm thỏa KKT chưa chắc tối ưu.\n\n**Điều kiện đủ.** Nếu $U$ lồi, $f$ lõm, mọi $g_i$ lõm, và $x^*$ khả thi thỏa KKT, thì $x^*$ là cực đại toàn cục. Chiều này không cần constraint qualification.",
-  "source": "Kuhn và Tucker (1951), Nonlinear Programming. Sundaram (1996), chương 6 (số định lý: cần đối chiếu). Mas-Colell, Whinston và Green (1995), Mathematical Appendix, mục M.K (cần đối chiếu).",
-  "conditions": [
+ "id": "kkt-cq",
+ "layer": 1,
+ "module": "1.4",
+ "order": 4,
+ "title": {
+  "vi": "KKT và constraint qualification",
+  "en": "KKT and constraint qualification"
+ },
+ "hook": {
+  "vi": "Nới ngân sách thêm một đồng đáng giá bao nhiêu? Khi nào con số đó không tồn tại?",
+  "en": "How much is one more unit of budget worth? When does that number fail to exist?"
+ },
+ "intuition": {
+  "vi": "Nhân tử $\\lambda$ là giá của ràng buộc. Nó cho biết mục tiêu tăng bao nhiêu khi ràng buộc được nới một chút.\n\nKKT viết rằng lực kéo của mục tiêu được cân bằng bởi lực đẩy của các ràng buộc chặt. Nếu tập khả thi quá nhọn tại nghiệm, các gradient ràng buộc không mô tả đúng những hướng đi được. Khi đó có thể không có mức giá nào cân bằng nổi.",
+  "en": "The multiplier $\\lambda$ is the price of a constraint. It tells how much the objective rises when the constraint is relaxed slightly.\n\nKKT says that the pull of the objective is balanced by the push of the binding constraints. If the feasible set is too sharp at the solution, the constraint gradients do not describe the directions in which one can move. Then it may be that no price restores the balance."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "ràng buộc chặt (binding constraint)",
+    "en": "binding constraint"
+   },
+   "text": {
+    "vi": "Ràng buộc $g_i(x)\\le0$ chặt tại $x^*$ nếu $g_i(x^*)=0$. Tập chỉ số các ràng buộc chặt là $I(x^*)=\\{i:g_i(x^*)=0\\}$.",
+    "en": "The constraint $g_i(x)\\le0$ binds at $x^*$ if $g_i(x^*)=0$. The index set of binding constraints is $I(x^*)=\\{i:g_i(x^*)=0\\}$."
+   }
+  },
+  {
+   "term": {
+    "vi": "LICQ (linear independence constraint qualification)",
+    "en": "LICQ (linear independence constraint qualification)"
+   },
+   "text": {
+    "vi": "LICQ đúng tại $x^*$ nếu các véctơ $\\nabla g_i(x^*)$, $i\\in I(x^*)$, độc lập tuyến tính. Khi $I(x^*)=\\varnothing$, LICQ đúng một cách hiển nhiên.",
+    "en": "LICQ holds at $x^*$ if the vectors $\\nabla g_i(x^*)$, $i\\in I(x^*)$, are linearly independent. When $I(x^*)=\\varnothing$, LICQ holds vacuously."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Xét bài toán $\\max f(x)$ với $g_i(x)\\le0$, $i=1,\\dots,m$. Các hàm $f,g_i:U\\to\\mathbb{R}$ khả vi liên tục trên tập mở $U\\subseteq\\mathbb{R}^n$. Gọi $x^*$ là một cực đại địa phương của bài toán có ràng buộc.\n\nGiả sử LICQ đúng tại $x^*$. Khi đó tồn tại duy nhất $\\lambda\\in\\mathbb{R}^m$ sao cho\n\n$$\\nabla f(x^*)=\\sum_{i=1}^m\\lambda_i\\nabla g_i(x^*),\\qquad \\lambda_i\\ge0,\\qquad \\lambda_i g_i(x^*)=0\\ \\ \\forall i.$$\n\nĐẳng thức cuối gọi là complementary slackness: ràng buộc không chặt có nhân tử bằng $0$.\n\n**Đây là điều kiện cần.** Một điểm thỏa KKT chưa chắc là cực đại. Các giả thiết biến KKT thành điều kiện đủ nằm ở thẻ sau.",
+  "en": "Consider $\\max f(x)$ subject to $g_i(x)\\le0$, $i=1,\\dots,m$. The functions $f,g_i:U\\to\\mathbb{R}$ are continuously differentiable on an open set $U\\subseteq\\mathbb{R}^n$. Let $x^*$ be a local maximizer of the constrained problem.\n\nSuppose LICQ holds at $x^*$. Then there is a unique $\\lambda\\in\\mathbb{R}^m$ such that\n\n$$\\nabla f(x^*)=\\sum_{i=1}^m\\lambda_i\\nabla g_i(x^*),\\qquad \\lambda_i\\ge0,\\qquad \\lambda_i g_i(x^*)=0\\ \\ \\forall i.$$\n\nThe last equality is complementary slackness: a constraint that does not bind has multiplier $0$.\n\n**This is a necessary condition.** A point that satisfies KKT need not be a maximizer. The hypotheses that make KKT sufficient are on the next card."
+ },
+ "conditions": [
+  {
+   "viz_key": "cq",
+   "cond": {
+    "vi": "Constraint qualification (ở đây là LICQ)",
+    "en": "Constraint qualification (here LICQ)"
+   },
+   "role": {
+    "vi": "Bảo đảm các gradient ràng buộc mô tả đúng những hướng có thể đi trong tập khả thi gần $x^*$.",
+    "en": "It ensures that the constraint gradients describe the directions in which one can move inside the feasible set near $x^*$."
+   },
+   "counterexample": {
+    "vi": "$\\max x$ với $y-(1-x)^3\\le0$ và $-y\\le0$. Nghiệm là $(1,0)$. Tại đó $\\nabla g_1=(0,1)$ và $\\nabla g_2=(0,-1)$ ngược hướng nhau, còn $\\nabla f=(1,0)$. Không có $\\lambda$ nào thỏa phương trình.",
+    "en": "$\\max x$ subject to $y-(1-x)^3\\le0$ and $-y\\le0$. The solution is $(1,0)$. There $\\nabla g_1=(0,1)$ and $\\nabla g_2=(0,-1)$ point in opposite directions, while $\\nabla f=(1,0)$. No $\\lambda$ satisfies the equation."
+   },
+   "weaker": {
+    "vi": "LICQ có thể thay bằng MFCQ: có hướng $d$ với $\\nabla g_i(x^*)\\cdot d<0$ với mọi $i\\in I(x^*)$. Nếu các $g_i$ lồi, chỉ cần Slater: có điểm $\\bar x$ với $g_i(\\bar x)<0$ với mọi $i$. Nếu mọi ràng buộc affine thì không cần gì thêm. Với các điều kiện yếu hơn này, $\\lambda$ tồn tại nhưng có thể không duy nhất.",
+    "en": "LICQ can be replaced by MFCQ: some direction $d$ has $\\nabla g_i(x^*)\\cdot d<0$ for all $i\\in I(x^*)$. If the $g_i$ are convex, Slater suffices: some $\\bar x$ has $g_i(\\bar x)<0$ for all $i$. If every constraint is affine, nothing more is needed. Under these weaker conditions $\\lambda$ exists but may not be unique."
+   }
+  },
+  {
+   "viz_key": "diff",
+   "cond": {
+    "vi": "$f$ và $g_i$ khả vi liên tục",
+    "en": "$f$ and $g_i$ continuously differentiable"
+   },
+   "role": {
+    "vi": "Phương trình KKT viết bằng gradient. Không có gradient thì không có phương trình.",
+    "en": "The KKT equation is written with gradients. Without gradients there is no equation."
+   },
+   "counterexample": {
+    "vi": "$\\max\\,-|x-\\tfrac12|-y$ với $x+y-1\\le0$, $-y\\le0$. Nghiệm là $(\\tfrac12,0)$, đúng chỗ mục tiêu gãy theo $x$. $\\nabla f$ không tồn tại ở đó.",
+    "en": "$\\max\\,-|x-\\tfrac12|-y$ subject to $x+y-1\\le0$, $-y\\le0$. The solution is $(\\tfrac12,0)$, exactly where the objective has a kink in $x$. There $\\nabla f$ does not exist."
+   },
+   "weaker": {
+    "vi": "Với $f$ lõm và $g_i$ lồi, có thể thay gradient bằng supergradient của $f$ và subgradient của $g_i$. Định lý tương tự vẫn đúng dưới Slater.",
+    "en": "With $f$ concave and $g_i$ convex, the gradients can be replaced by a supergradient of $f$ and subgradients of the $g_i$. The analogous theorem holds under Slater."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$x^*$ là cực đại địa phương",
+    "en": "$x^*$ is a local maximizer"
+   },
+   "role": {
+    "vi": "KKT mô tả nghiệm, không mô tả điểm khả thi bất kỳ.",
+    "en": "KKT describes a solution, not an arbitrary feasible point."
+   },
+   "counterexample": {
+    "vi": "$\\max x$ với $x-1\\le0$. Điểm $x=0$ khả thi, và LICQ đúng hiển nhiên vì không có ràng buộc chặt. KKT đòi $1=0$, nên $x=0$ không có nhân tử.",
+    "en": "$\\max x$ subject to $x-1\\le0$. The point $x=0$ is feasible, and LICQ holds vacuously because no constraint binds. KKT would require $1=0$, so $x=0$ has no multiplier."
+   },
+   "weaker": {
+    "vi": "Không bỏ được. Cực đại địa phương là đủ, không cần toàn cục.",
+    "en": "It cannot be dropped. A local maximizer is enough; a global one is not required."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Khi $\\nabla f$ nằm ngoài nón sinh bởi các gradient ràng buộc chặt, luôn có một hướng làm $f$ tăng mà không vi phạm ràng buộc ở bậc một. LICQ biến hướng bậc một đó thành một đường cong thật sự nằm trong tập khả thi. Điều này mâu thuẫn với tính tối ưu. Vậy $\\nabla f$ nằm trong nón, và bổ đề Farkas cho các hệ số không âm.",
+  "en": "When $\\nabla f$ lies outside the cone generated by the binding gradients, some direction raises $f$ and respects the constraints to first order. LICQ turns this first-order direction into an actual curve inside the feasible set. That contradicts optimality. So $\\nabla f$ lies in the cone, and the Farkas lemma supplies the nonnegative coefficients."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Gọi $A$ là ma trận có các hàng $\\nabla g_i(x^*)$, $i\\in I(x^*)$. Với mọi $d$ có $Ad\\le0$, tồn tại một đường cong khả thi $x(t)$, $t\\in[0,\\varepsilon)$, với $x(0)=x^*$ và $x'(0)=d$.",
+    "en": "Let $A$ be the matrix with rows $\\nabla g_i(x^*)$, $i\\in I(x^*)$. For every $d$ with $Ad\\le0$ there is a feasible curve $x(t)$, $t\\in[0,\\varepsilon)$, with $x(0)=x^*$ and $x'(0)=d$."
+   },
+   "argument": {
+    "vi": "Gọi $k$ là số hàng của $A$. Nếu $k=0$, lấy $x(t)=x^*+td$. Mọi ràng buộc đều âm tại $x^*$ nên vẫn âm khi $t$ nhỏ.\n\nNếu $k\\ge1$, LICQ cho $A$ hạng $k$, nên $AA^\\top$ khả nghịch. Đặt $g_I=(g_i)_{i\\in I(x^*)}$ và\n\n$$F(t,u)=g_I(x^*+td+A^\\top u)-t\\,Ad,\\qquad u\\in\\mathbb{R}^k.$$\n\n$F$ khả vi liên tục, $F(0,0)=0$ và $D_uF(0,0)=AA^\\top$. Định lý hàm ẩn cho hàm khả vi liên tục $u(t)$ với $u(0)=0$ và $F(t,u(t))=0$ khi $t$ gần $0$. Lấy đạo hàm tại $t=0$: $Ad+AA^\\top u'(0)-Ad=0$, nên $u'(0)=0$.\n\nĐặt $x(t)=x^*+td+A^\\top u(t)$. Khi đó $x'(0)=d$. Với $i\\in I(x^*)$ và $t\\ge0$, $g_i(x(t))=t\\,\\nabla g_i(x^*)\\cdot d\\le0$. Các ràng buộc không chặt vẫn âm khi $t$ nhỏ vì $g_i$ liên tục.\n\nLICQ được dùng đúng ở chỗ $AA^\\top$ khả nghịch. Trong ví dụ điểm nhọn, $d=(1,0)$ có $Ad=0$, nhưng không có đường cong khả thi nào đi ra theo $d$.",
+    "en": "Let $k$ be the number of rows of $A$. If $k=0$, take $x(t)=x^*+td$. Every constraint is negative at $x^*$ and stays negative for small $t$.\n\nIf $k\\ge1$, LICQ gives $A$ rank $k$, so $AA^\\top$ is invertible. Put $g_I=(g_i)_{i\\in I(x^*)}$ and\n\n$$F(t,u)=g_I(x^*+td+A^\\top u)-t\\,Ad,\\qquad u\\in\\mathbb{R}^k.$$\n\n$F$ is continuously differentiable, $F(0,0)=0$ and $D_uF(0,0)=AA^\\top$. The implicit function theorem gives a continuously differentiable $u(t)$ with $u(0)=0$ and $F(t,u(t))=0$ for $t$ near $0$. Differentiating at $t=0$: $Ad+AA^\\top u'(0)-Ad=0$, so $u'(0)=0$.\n\nPut $x(t)=x^*+td+A^\\top u(t)$. Then $x'(0)=d$. For $i\\in I(x^*)$ and $t\\ge0$, $g_i(x(t))=t\\,\\nabla g_i(x^*)\\cdot d\\le0$. The slack constraints stay negative for small $t$ because the $g_i$ are continuous.\n\nLICQ is used exactly where $AA^\\top$ is inverted. In the cusp example $d=(1,0)$ has $Ad=0$, but no feasible curve leaves $x^*$ in the direction $d$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Nếu $Ad\\le0$ thì $\\nabla f(x^*)\\cdot d\\le0$.",
+    "en": "If $Ad\\le0$, then $\\nabla f(x^*)\\cdot d\\le0$."
+   },
+   "argument": {
+    "vi": "Lấy đường cong ở Bước 1. Vì $x^*$ là cực đại địa phương và $x(t)$ khả thi, $f(x(t))\\le f(x^*)$ với $t\\ge0$ nhỏ. Vậy đạo hàm phải của $f(x(t))$ tại $t=0$ không dương. Đạo hàm đó bằng $\\nabla f(x^*)\\cdot x'(0)=\\nabla f(x^*)\\cdot d$.",
+    "en": "Take the curve from Step 1. Since $x^*$ is a local maximizer and $x(t)$ is feasible, $f(x(t))\\le f(x^*)$ for small $t\\ge0$. So the right derivative of $f(x(t))$ at $t=0$ is at most $0$. That derivative equals $\\nabla f(x^*)\\cdot x'(0)=\\nabla f(x^*)\\cdot d$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Tồn tại $\\lambda_i\\ge0$, $i\\in I(x^*)$, với $\\nabla f(x^*)=\\sum_{i\\in I(x^*)}\\lambda_i\\nabla g_i(x^*)$.",
+    "en": "There are $\\lambda_i\\ge0$, $i\\in I(x^*)$, with $\\nabla f(x^*)=\\sum_{i\\in I(x^*)}\\lambda_i\\nabla g_i(x^*)$."
+   },
+   "argument": {
+    "vi": "Theo Bước 2, hệ $Ad\\le0$, $\\nabla f(x^*)\\cdot d>0$ không có nghiệm $d$. Bổ đề Farkas nói rằng khi đó hệ $A^\\top\\mu=\\nabla f(x^*)$, $\\mu\\ge0$ có nghiệm. Các thành phần của $\\mu$ là các $\\lambda_i$ cần tìm. Khi $I(x^*)=\\varnothing$, Bước 2 đúng với cả $d$ và $-d$, nên $\\nabla f(x^*)=0$ và tổng rỗng bằng $0$.",
+    "en": "By Step 2 the system $Ad\\le0$, $\\nabla f(x^*)\\cdot d>0$ has no solution $d$. The Farkas lemma then says that the system $A^\\top\\mu=\\nabla f(x^*)$, $\\mu\\ge0$ has a solution. The components of $\\mu$ are the required $\\lambda_i$. When $I(x^*)=\\varnothing$, Step 2 holds for both $d$ and $-d$, so $\\nabla f(x^*)=0$ and the empty sum equals $0$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "Complementary slackness đúng, và $\\lambda$ là duy nhất.",
+    "en": "Complementary slackness holds, and $\\lambda$ is unique."
+   },
+   "argument": {
+    "vi": "Đặt $\\lambda_i=0$ với $i\\notin I(x^*)$. Nếu $i\\in I(x^*)$ thì $g_i(x^*)=0$, còn nếu $i\\notin I(x^*)$ thì $\\lambda_i=0$. Vậy $\\lambda_ig_i(x^*)=0$ với mọi $i$.\n\nGiả sử $\\lambda'$ cũng thỏa KKT. Complementary slackness buộc $\\lambda'_i=0$ với $i\\notin I(x^*)$. Trừ hai phương trình: $\\sum_{i\\in I(x^*)}(\\lambda_i-\\lambda'_i)\\nabla g_i(x^*)=0$. LICQ cho $\\lambda_i=\\lambda'_i$ với mọi $i\\in I(x^*)$.",
+    "en": "Set $\\lambda_i=0$ for $i\\notin I(x^*)$. If $i\\in I(x^*)$ then $g_i(x^*)=0$, and if $i\\notin I(x^*)$ then $\\lambda_i=0$. So $\\lambda_ig_i(x^*)=0$ for every $i$.\n\nSuppose $\\lambda'$ also satisfies KKT. Complementary slackness forces $\\lambda'_i=0$ for $i\\notin I(x^*)$. Subtract the two equations: $\\sum_{i\\in I(x^*)}(\\lambda_i-\\lambda'_i)\\nabla g_i(x^*)=0$. LICQ gives $\\lambda_i=\\lambda'_i$ for all $i\\in I(x^*)$."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mas-Colell, Whinston và Green (1995), chương 3",
+    "en": "Mas-Colell, Whinston and Green (1995), chapter 3"
+   },
+   "where": {
+    "vi": "Bài toán của người tiêu dùng: $\\lambda$ là lợi ích biên của thu nhập. Với giá và thu nhập dương, mọi ràng buộc đều affine nên constraint qualification tự thỏa.",
+    "en": "The consumer problem: $\\lambda$ is the marginal utility of income. With positive prices and income every constraint is affine, so the constraint qualification holds automatically."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Kinh tế khí hậu: trần phát thải",
+    "en": "Climate economics: an emission cap"
+   },
+   "where": {
+    "vi": "Khi tổng phát thải bị chặn, nhân tử của ràng buộc là giá bóng của một tấn carbon. Trong thị trường giấy phép cạnh tranh, giá giấy phép đóng vai trò này.",
+    "en": "When total emissions are capped, the multiplier of the cap is the shadow price of a tonne of carbon. In a competitive permit market the permit price plays this role."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Mô hình có ràng buộc vay",
+    "en": "Models with a borrowing constraint"
+   },
+   "where": {
+    "vi": "Nhân tử của ràng buộc vay tạo ra một khoảng chênh trong phương trình Euler. Nó dương khi hộ muốn vay thêm mà không được.",
+    "en": "The multiplier of the borrowing constraint opens a gap in the Euler equation. It is positive when the household would like to borrow more and cannot."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Giải KKT rồi dừng.** Nếu constraint qualification hỏng ở đâu đó, nghiệm có thể nằm ngoài danh sách điểm KKT. Phải xét riêng các điểm vi phạm constraint qualification.",
+   "en": "**Solving KKT and stopping.** If the constraint qualification fails somewhere, the solution may be missing from the list of KKT points. The points that violate it must be examined separately."
+  },
+  {
+   "vi": "**Đọc KKT như điều kiện đủ.** Với $\\max x^2$ trên $[-1,1]$, $x=0$ thỏa KKT với $\\lambda=0$ nhưng là cực tiểu.",
+   "en": "**Reading KKT as a sufficient condition.** For $\\max x^2$ on $[-1,1]$, $x=0$ satisfies KKT with $\\lambda=0$ but is a minimizer."
+  },
+  {
+   "vi": "**Nhầm dấu.** $\\lambda\\ge0$ đi với bài toán $\\max$, ràng buộc dạng $g\\le0$, và gradient ràng buộc ở vế phải. Viết ràng buộc dạng $g\\ge0$ thì phương trình thành $\\nabla f+\\sum\\lambda_i\\nabla g_i=0$.",
+   "en": "**Getting the sign wrong.** $\\lambda\\ge0$ goes with a maximization problem, constraints of the form $g\\le0$, and the constraint gradients on the right-hand side. With constraints of the form $g\\ge0$ the equation becomes $\\nabla f+\\sum\\lambda_i\\nabla g_i=0$."
+  },
+  {
+   "vi": "**Nghĩ constraint qualification là tính chất của tập khả thi.** Nó phụ thuộc cách viết ràng buộc. Cùng một tập $\\{x\\le1\\}$, viết $x-1\\le0$ thì LICQ đúng, viết $(x-1)^3\\le0$ thì gradient bằng $0$ tại $x=1$.",
+   "en": "**Treating the constraint qualification as a property of the feasible set.** It depends on how the constraints are written. For the same set $\\{x\\le1\\}$, LICQ holds with $x-1\\le0$, while with $(x-1)^3\\le0$ the gradient is $0$ at $x=1$."
+  }
+ ],
+ "prereqs": [
+  "lagrange-equality",
+  "farkas-lemma"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Giải $\\max\\ln x_1+\\ln x_2$ với $p_1x_1+p_2x_2-m\\le0$, $p_i>0$, $m>0$. Tìm $\\lambda$ và so với $V'(m)$.",
+    "en": "Solve $\\max\\ln x_1+\\ln x_2$ subject to $p_1x_1+p_2x_2-m\\le0$, with $p_i>0$ and $m>0$. Find $\\lambda$ and compare it with $V'(m)$."
+   },
+   "hints": [
     {
-      "viz_key": "cq",
-      "cond": "Constraint qualification (ở đây là LICQ)",
-      "role": "Bảo đảm các gradient ràng buộc mô tả đúng những hướng có thể đi trong tập khả thi gần $x^*$.",
-      "counterexample": "$\\max x$ với $(1-x)^3-y\\ge0$ và $y\\ge0$. Nghiệm là $(1,0)$. Tại đó $\\nabla g_1=(0,-1)$ và $\\nabla g_2=(0,1)$ ngược hướng nhau, còn $\\nabla f=(1,0)$. Không có $\\lambda$ nào thỏa phương trình.",
-      "weaker": "LICQ có thể thay bằng MFCQ: có hướng $d$ với $\\nabla g_i(x^*)\\cdot d>0$ với mọi $i\\in I(x^*)$. Nếu các $g_i$ lõm, chỉ cần Slater: có điểm $\\bar x$ với $g_i(\\bar x)>0$ với mọi $i$. Nếu mọi ràng buộc affine thì không cần gì thêm. Với các điều kiện yếu hơn này, $\\lambda$ tồn tại nhưng có thể không duy nhất."
+     "vi": "Mục tiêu tăng theo cả hai biến. Ràng buộc có chặt không?",
+     "en": "The objective increases in both variables. Does the constraint bind?"
     },
     {
-      "viz_key": "diff",
-      "cond": "$f$ và $g_i$ khả vi liên tục",
-      "role": "Phương trình KKT viết bằng gradient. Không có gradient thì không có phương trình.",
-      "counterexample": "$\\max\\,-|x-\\tfrac12|-y$ với $1-x-y\\ge0$, $y\\ge0$. Nghiệm là $(\\tfrac12,0)$, đúng chỗ mục tiêu gãy theo $x$. $\\nabla f$ không tồn tại ở đó.",
-      "weaker": "Với $f$ và $g_i$ lõm, có thể thay gradient bằng supergradient và vẫn có định lý tương tự dưới Slater."
+     "vi": "Từ $1/x_i=\\lambda p_i$, tính tổng chi tiêu theo $\\lambda$.",
+     "en": "From $1/x_i=\\lambda p_i$, compute total spending in terms of $\\lambda$."
     },
     {
-      "cond": "$x^*$ là cực đại địa phương",
-      "role": "KKT mô tả nghiệm, không mô tả điểm khả thi bất kỳ.",
-      "counterexample": "$\\max x$ với $1-x\\ge0$. Điểm $x=0$ khả thi và thỏa LICQ một cách hiển nhiên vì không có ràng buộc chặt. KKT đòi $1=0$, nên $x=0$ không có nhân tử.",
-      "weaker": "Không bỏ được. Cực đại địa phương là đủ, không cần toàn cục."
+     "vi": "Thay nghiệm vào mục tiêu để có $V(m)$.",
+     "en": "Substitute the solution into the objective to obtain $V(m)$."
     }
-  ],
-  "proof_sketch": "**Bước 1, hướng khả thi.** Lấy $d$ với $\\nabla g_i(x^*)\\cdot d\\ge0$ với mọi $i\\in I(x^*)$. Nhờ LICQ, implicit function theorem cho một đường cong $x(t)$ khả thi với $x(0)=x^*$ và $x'(0)=d$.\n\n**Bước 2, dùng tính tối ưu.** Vì $f(x(t))\\le f(x^*)$ với $t>0$ nhỏ, ta có $\\nabla f(x^*)\\cdot d\\le0$.\n\n**Bước 3, Farkas.** Vậy mọi $d$ có $\\nabla g_i(x^*)\\cdot d\\ge0$ với mọi $i\\in I(x^*)$ đều có $-\\nabla f(x^*)\\cdot d\\ge0$. Bổ đề Farkas cho $\\lambda_i\\ge0$ với $-\\nabla f(x^*)=\\sum_{i\\in I(x^*)}\\lambda_i\\nabla g_i(x^*)$. Đặt $\\lambda_i=0$ với ràng buộc không chặt.\n\n**Bước 4, duy nhất.** Các gradient độc lập tuyến tính nên hệ số là duy nhất.\n\nConstraint qualification chỉ dùng ở Bước 1. Trong ví dụ Kuhn–Tucker, $d=(1,0)$ thỏa điều kiện tuyến tính hóa, nhưng không có đường cong khả thi nào đi ra theo hướng đó.",
-  "econ_use": [
+   ],
+   "solution": {
+    "vi": "Ràng buộc có gradient $(p_1,p_2)\\ne0$, nên LICQ đúng ở mọi điểm mà nó chặt. Nếu $\\lambda=0$ thì $1/x_i=0$, vô lý. Vậy $\\lambda>0$ và ràng buộc chặt.\n\n$1/x_i=\\lambda p_i$ nên $p_ix_i=1/\\lambda$. Tổng chi tiêu $2/\\lambda=m$, vậy $\\lambda=2/m$ và $x_i=m/(2p_i)$. $V(m)=2\\ln m-\\ln(4p_1p_2)$, nên $V'(m)=2/m=\\lambda$.\n\nMục tiêu lõm và ràng buộc affine, nên điểm KKT này là cực đại toàn cục.",
+    "en": "The constraint has gradient $(p_1,p_2)\\ne0$, so LICQ holds wherever it binds. If $\\lambda=0$ then $1/x_i=0$, which is impossible. So $\\lambda>0$ and the constraint binds.\n\n$1/x_i=\\lambda p_i$ gives $p_ix_i=1/\\lambda$. Total spending is $2/\\lambda=m$, so $\\lambda=2/m$ and $x_i=m/(2p_i)$. $V(m)=2\\ln m-\\ln(4p_1p_2)$, hence $V'(m)=2/m=\\lambda$.\n\nThe objective is concave and the constraint is affine, so this KKT point is a global maximizer."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Trong ví dụ điểm nhọn, nới ràng buộc thứ nhất thành $y-(1-x)^3\\le b$ với $b\\ge0$, giữ $-y\\le0$. Tính giá trị tối ưu $V(b)$ của $\\max x$ và độ dốc của nó tại $b=0$. Kết quả nói gì về giá của ràng buộc?",
+    "en": "In the cusp example, relax the first constraint to $y-(1-x)^3\\le b$ with $b\\ge0$ and keep $-y\\le0$. Compute the optimal value $V(b)$ of $\\max x$ and its slope at $b=0$. What does the result say about the price of the constraint?"
+   },
+   "hints": [
     {
-      "ref": "Mas-Colell, Whinston và Green (1995), chương 3",
-      "where": "Bài toán của người tiêu dùng: $\\lambda$ là lợi ích biên của thu nhập. Với giá và thu nhập dương, ràng buộc affine nên constraint qualification tự thỏa."
+     "vi": "Muốn $x$ lớn nhất thì nên chọn $y$ bằng bao nhiêu?",
+     "en": "Which $y$ allows the largest $x$?"
     },
     {
-      "ref": "Kinh tế khí hậu: trần phát thải",
-      "where": "Khi tổng phát thải bị chặn, nhân tử của ràng buộc là giá bóng của một tấn carbon. Trong thị trường giấy phép cạnh tranh, giá giấy phép đóng vai trò này."
+     "vi": "Giải $(1-x)^3=-b$.",
+     "en": "Solve $(1-x)^3=-b$."
     },
     {
-      "ref": "Mô hình có ràng buộc vay",
-      "where": "Nhân tử của ràng buộc vay tạo ra chênh lệch trong phương trình Euler. Nó dương đúng khi hộ muốn vay thêm mà không được."
+     "vi": "Lấy giới hạn của $(V(b)-V(0))/b$ khi $b\\downarrow0$.",
+     "en": "Take the limit of $(V(b)-V(0))/b$ as $b\\downarrow0$."
     }
-  ],
-  "pitfalls": [
-    "**Tìm nghiệm bằng cách giải KKT rồi dừng.** Nếu constraint qualification hỏng ở đâu đó, nghiệm có thể nằm ngoài danh sách điểm KKT. Phải xét riêng các điểm vi phạm constraint qualification.",
-    "**Đọc KKT như điều kiện đủ.** Với $\\max x^2$ trên $[-1,1]$, $x=0$ thỏa KKT với $\\lambda=0$ nhưng là cực tiểu.",
-    "**Nhầm dấu.** $\\lambda\\ge0$ đi với dạng $\\max$, $g\\ge0$ và dấu cộng trước $\\lambda$. Đổi một trong ba thì dấu đổi theo.",
-    "**Nghĩ constraint qualification là tính chất của tập khả thi.** Nó phụ thuộc cách viết ràng buộc. Cùng một tập $\\{x\\le1\\}$, viết $1-x\\ge0$ thì ổn, viết $(1-x)^3\\ge0$ thì gradient bằng $0$ tại $x=1$."
-  ],
-  "prereqs": [],
-  "exercises": [
+   ],
+   "solution": {
+    "vi": "Ràng buộc là $(1-x)^3\\ge y-b$. Vế phải nhỏ nhất khi $y=0$, nên chọn $y=0$. Khi đó $(1-x)^3\\ge-b$ cho $x\\le1+b^{1/3}$, vậy $V(b)=1+b^{1/3}$.\n\n$(V(b)-V(0))/b=b^{-2/3}\\to\\infty$. Giá trị biên của việc nới ràng buộc là vô hạn. Không có $\\lambda$ hữu hạn nào diễn tả được nó, khớp với việc nhân tử KKT không tồn tại. Trong mô phỏng, $\\lambda=1/s$ cũng tăng vô hạn khi $s\\to0$.",
+    "en": "The constraint reads $(1-x)^3\\ge y-b$. The right-hand side is smallest at $y=0$, so choose $y=0$. Then $(1-x)^3\\ge-b$ gives $x\\le1+b^{1/3}$, and $V(b)=1+b^{1/3}$.\n\n$(V(b)-V(0))/b=b^{-2/3}\\to\\infty$. The marginal value of relaxing the constraint is infinite. No finite $\\lambda$ can express it, which agrees with the absence of KKT multipliers. In the simulation $\\lambda=1/s$ also grows without bound as $s\\to0$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Xét $\\max x$ với $x+y-1\\le0$, $-y\\le0$, $2x+y-2\\le0$. Tại $(1,0)$, LICQ có đúng không? MFCQ có đúng không? Tìm mọi bộ nhân tử.",
+    "en": "Consider $\\max x$ subject to $x+y-1\\le0$, $-y\\le0$, $2x+y-2\\le0$. Does LICQ hold at $(1,0)$? Does MFCQ? Find all multiplier vectors."
+   },
+   "hints": [
     {
-      "level": 1,
-      "prompt": "Giải $\\max\\ln x_1+\\ln x_2$ với $m-p_1x_1-p_2x_2\\ge0$, $p_i>0$, $m>0$. Tìm $\\lambda$ và so với $V'(m)$.",
-      "hints": [
-        "Mục tiêu tăng theo cả hai biến. Ràng buộc có chặt không?",
-        "Từ $1/x_i=\\lambda p_i$, tính tổng chi tiêu theo $\\lambda$.",
-        "Thay nghiệm vào mục tiêu để có $V(m)$."
-      ],
-      "solution": "$1/x_i=\\lambda p_i$ nên $p_ix_i=1/\\lambda$. Tổng chi tiêu $2/\\lambda=m$, vậy $\\lambda=2/m$ và $x_i=m/(2p_i)$. $V(m)=2\\ln m-\\ln(4p_1p_2)$, nên $V'(m)=2/m=\\lambda$. Mục tiêu lõm và ràng buộc affine, nên KKT cũng là điều kiện đủ."
+     "vi": "Có bao nhiêu ràng buộc chặt, trong không gian mấy chiều?",
+     "en": "How many constraints bind, and what is the dimension of the space?"
     },
     {
-      "level": 2,
-      "prompt": "Trong ví dụ Kuhn–Tucker, nới ràng buộc thứ nhất thành $(1-x)^3-y\\ge-b$ với $b\\ge0$. Tính giá trị tối ưu $V(b)$ và độ dốc của nó tại $b=0$. Kết quả nói gì về \"giá\" của ràng buộc?",
-      "hints": [
-        "Muốn $x$ lớn nhất thì nên chọn $y$ bằng bao nhiêu?",
-        "Giải $(1-x)^3=-b$.",
-        "Lấy giới hạn của $(V(b)-V(0))/b$ khi $b\\downarrow0$."
-      ],
-      "solution": "Chọn $y=0$. Khi đó $(1-x)^3\\ge-b$ cho $x\\le1+b^{1/3}$, nên $V(b)=1+b^{1/3}$.\n\n$(V(b)-V(0))/b=b^{-2/3}\\to\\infty$. Giá trị biên của việc nới ràng buộc là vô hạn. Không có $\\lambda$ hữu hạn nào diễn tả được nó, khớp với việc nhân tử KKT không tồn tại. Trong mô phỏng, $\\lambda=1/s$ cũng tăng vô hạn khi $s\\to0$."
+     "vi": "Thử hướng $d=(-2,1)$.",
+     "en": "Try the direction $d=(-2,1)$."
     },
     {
-      "level": 3,
-      "prompt": "Xét $\\max x$ với $1-x-y\\ge0$, $y\\ge0$, $2-2x-y\\ge0$. Tại $(1,0)$, LICQ có đúng không? MFCQ có đúng không? Tìm mọi bộ nhân tử.",
-      "hints": [
-        "Có bao nhiêu ràng buộc chặt, trong không gian mấy chiều?",
-        "Thử hướng $d=(-2,1)$.",
-        "Giải hệ $\\lambda_1+2\\lambda_3=1$, $\\lambda_2=\\lambda_1+\\lambda_3$ với $\\lambda\\ge0$."
-      ],
-      "solution": "Ba gradient $(-1,-1)$, $(0,1)$, $(-2,-1)$ trong $\\mathbb{R}^2$ không thể độc lập tuyến tính. LICQ hỏng.\n\nVới $d=(-2,1)$, ba tích vô hướng là $1$, $1$, $3$, đều dương. MFCQ đúng.\n\nNhân tử: $\\lambda_3=t$, $\\lambda_1=1-2t$, $\\lambda_2=1-t$ với $t\\in[0,\\tfrac12]$. Nhân tử tồn tại, không duy nhất, và tập nhân tử bị chặn. LICQ là điều kiện đủ để có nhân tử, không phải điều kiện cần."
+     "vi": "Giải hệ $\\lambda_1+2\\lambda_3=1$, $\\lambda_2=\\lambda_1+\\lambda_3$ với $\\lambda\\ge0$.",
+     "en": "Solve $\\lambda_1+2\\lambda_3=1$, $\\lambda_2=\\lambda_1+\\lambda_3$ with $\\lambda\\ge0$."
     }
-  ],
-  "viz": "kkt-cq"
+   ],
+   "solution": {
+    "vi": "Cả ba ràng buộc đều chặt. Ba gradient $(1,1)$, $(0,-1)$, $(2,1)$ trong $\\mathbb{R}^2$ không thể độc lập tuyến tính. LICQ hỏng.\n\nVới $d=(-2,1)$, ba tích vô hướng là $-1$, $-1$, $-3$, đều âm. MFCQ đúng.\n\nKKT là $(1,0)=\\lambda_1(1,1)+\\lambda_2(0,-1)+\\lambda_3(2,1)$. Nghiệm: $\\lambda_3=t$, $\\lambda_1=1-2t$, $\\lambda_2=1-t$ với $t\\in[0,\\tfrac12]$. Nhân tử tồn tại, không duy nhất, và tập nhân tử bị chặn. LICQ là điều kiện đủ để có nhân tử, không phải điều kiện cần.",
+    "en": "All three constraints bind. The gradients $(1,1)$, $(0,-1)$, $(2,1)$ in $\\mathbb{R}^2$ cannot be linearly independent. LICQ fails.\n\nFor $d=(-2,1)$ the three inner products are $-1$, $-1$, $-3$, all negative. MFCQ holds.\n\nKKT reads $(1,0)=\\lambda_1(1,1)+\\lambda_2(0,-1)+\\lambda_3(2,1)$. The solutions are $\\lambda_3=t$, $\\lambda_1=1-2t$, $\\lambda_2=1-t$ with $t\\in[0,\\tfrac12]$. Multipliers exist, are not unique, and form a bounded set. LICQ is sufficient for multipliers to exist. It is not necessary."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.K",
+   "result": "Theorem M.K.2",
+   "pdf_page": 965,
+   "printed_page": 954,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-max2",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 16",
+   "pdf_page": 11,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "5.5.3",
+   "result": "",
+   "pdf_page": 257,
+   "printed_page": 243,
+   "status": "verified"
+  },
+  {
+   "source_id": "osborne-42",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.2.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "kuhn-tucker-1951",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$I(x^*)$",
+   "meaning": {
+    "vi": "tập chỉ số các ràng buộc chặt tại $x^*$",
+    "en": "index set of the constraints that bind at $x^*$"
+   }
+  },
+  {
+   "symbol": "$\\lambda_i$",
+   "meaning": {
+    "vi": "nhân tử của ràng buộc $g_i\\le0$",
+    "en": "multiplier of the constraint $g_i\\le0$"
+   }
+  },
+  {
+   "symbol": "$A$",
+   "meaning": {
+    "vi": "ma trận có các hàng $\\nabla g_i(x^*)$, $i\\in I(x^*)$",
+    "en": "matrix with rows $\\nabla g_i(x^*)$, $i\\in I(x^*)$"
+   }
+  }
+ ],
+ "viz": "kkt-cq"
 }

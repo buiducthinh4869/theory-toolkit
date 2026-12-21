@@ -1,0 +1,290 @@
+@@ id berge-maximum | berge-maximum
+@@ title
+Định lý Berge (maximum theorem)
+===
+The Berge maximum theorem
+@@ hook
+Giá gạo tăng một chút. Lựa chọn tối ưu của hộ gia đình có nhảy đột ngột không?
+===
+The price of rice rises slightly. Can the best choice of a household jump?
+@@ intuition
+Khi tham số đổi một chút, có hai thứ đổi theo: mục tiêu và tập lựa chọn. Nếu cả hai đổi liên tục, giá trị tối đa cũng đổi liên tục.
+
+Tập lựa chọn có thể gây ra hai loại bước nhảy. Nếu nó mất đột ngột những điểm tốt, giá trị rơi xuống. Nếu nó đột ngột có thêm những điểm tốt, giá trị vọt lên. Hai điều kiện lhc và uhc loại từng trường hợp.
+===
+When the parameter changes slightly, two things change with it: the objective and the choice set. If both change continuously, the maximum value changes continuously.
+
+The choice set can cause two kinds of jump. If it suddenly loses good points, the value drops. If it suddenly gains good points, the value leaps up. The conditions lhc and uhc rule out one case each.
+@@ def correspondence | correspondence
+$C:\Theta\rightrightarrows X$ gán cho mỗi $\theta\in\Theta$ một tập con $C(\theta)\subseteq X$. $C$ có giá trị compact nếu mọi $C(\theta)$ compact.
+===
+$C:\Theta\rightrightarrows X$ assigns to each $\theta\in\Theta$ a subset $C(\theta)\subseteq X$. $C$ is compact-valued if every $C(\theta)$ is compact.
+@@ def upper hemicontinuous (uhc) | upper hemicontinuous (uhc)
+$C$ là uhc tại $\theta$ nếu với mọi tập mở $U\supseteq C(\theta)$, có một lân cận $N$ của $\theta$ sao cho $C(\theta')\subseteq U$ với mọi $\theta'\in N$. Đây là định nghĩa bằng lân cận mở. Định nghĩa M.H.3 của Mas-Colell, Whinston và Green dùng đồ thị đóng và ảnh bị chặn. Hai định nghĩa trùng nhau khi $C$ có giá trị compact và bị chặn địa phương trong một tập $X$ đóng.
+===
+$C$ is uhc at $\theta$ if for every open set $U\supseteq C(\theta)$ there is a neighbourhood $N$ of $\theta$ with $C(\theta')\subseteq U$ for all $\theta'\in N$. This is the open-neighbourhood definition. Definition M.H.3 of Mas-Colell, Whinston and Green uses a closed graph and bounded images. The two definitions agree when $C$ is compact-valued and locally bounded in a closed set $X$.
+@@ def lower hemicontinuous (lhc) | lower hemicontinuous (lhc)
+$C$ là lhc tại $\theta$ nếu với mọi tập mở $U$ có $U\cap C(\theta)\ne\varnothing$, có một lân cận $N$ của $\theta$ sao cho $U\cap C(\theta')\ne\varnothing$ với mọi $\theta'\in N$. $C$ liên tục nếu nó vừa uhc vừa lhc tại mọi $\theta$.
+===
+$C$ is lhc at $\theta$ if for every open set $U$ with $U\cap C(\theta)\ne\varnothing$ there is a neighbourhood $N$ of $\theta$ with $U\cap C(\theta')\ne\varnothing$ for all $\theta'\in N$. $C$ is continuous if it is both uhc and lhc at every $\theta$.
+@@ statement
+Cho $X\subseteq\mathbb{R}^l$ và $\Theta\subseteq\mathbb{R}^m$ khác rỗng. Cho $f:X\times\Theta\to\mathbb{R}$ liên tục, và $C:\Theta\rightrightarrows X$ có giá trị khác rỗng, compact, và liên tục. Đặt
+
+$$V(\theta)=\max_{x\in C(\theta)}f(x,\theta),\qquad C^*(\theta)=\{x\in C(\theta):f(x,\theta)=V(\theta)\}.$$
+
+Khi đó:
+
+(a) $V$ xác định và liên tục trên $\Theta$;
+
+(b) $C^*$ có giá trị khác rỗng, compact, và là uhc.
+
+Riêng khi $C^*(\theta)$ có đúng một phần tử với mọi $\theta$, hàm $\theta\mapsto x^*(\theta)$ liên tục.
+
+**Định lý không nói** $C^*$ là lhc. Tập nghiệm có thể co lại đột ngột (bài tập 3).
+===
+Let $X\subseteq\mathbb{R}^l$ and $\Theta\subseteq\mathbb{R}^m$ be nonempty. Let $f:X\times\Theta\to\mathbb{R}$ be continuous, and let $C:\Theta\rightrightarrows X$ be continuous with nonempty compact values. Define
+
+$$V(\theta)=\max_{x\in C(\theta)}f(x,\theta),\qquad C^*(\theta)=\{x\in C(\theta):f(x,\theta)=V(\theta)\}.$$
+
+Then:
+
+(a) $V$ is well defined and continuous on $\Theta$;
+
+(b) $C^*$ has nonempty compact values and is uhc.
+
+In particular, if $C^*(\theta)$ has exactly one element for every $\theta$, the function $\theta\mapsto x^*(\theta)$ is continuous.
+
+**The theorem does not claim** that $C^*$ is lhc. The set of maximizers can shrink suddenly (exercise 3).
+@@ cond fcont | $f$ liên tục theo $(x,\theta)$ | $f$ continuous in $(x,\theta)$
+@@ role
+Bảo đảm max tồn tại, và giá trị của $f$ dọc một dãy hội tụ tiến về giá trị tại giới hạn.
+===
+It guarantees that a maximum exists, and that the values of $f$ along a convergent sequence tend to the value at the limit.
+@@ counter
+$C(\theta)=X=[0,1]$, $f(x)=x$ khi $x<1$ và $f(1)=0$. Sup bằng $1$ nhưng không điểm nào đạt. $C$ hằng nên uhc, lhc và compact đều đúng.
+===
+$C(\theta)=X=[0,1]$, $f(x)=x$ for $x<1$ and $f(1)=0$. The supremum is $1$ and no point attains it. $C$ is constant, so uhc, lhc and compactness all hold.
+@@ weaker
+Có hai bản một phía. Nếu $f$ nửa liên tục trên và $C$ uhc, khác rỗng, giá trị compact, thì $V$ nửa liên tục trên. Nếu $f$ nửa liên tục dưới và $C$ lhc, thì $\sup_{C(\theta)}f$ nửa liên tục dưới.
+===
+There are two one-sided versions. If $f$ is upper semicontinuous and $C$ is uhc with nonempty compact values, then $V$ is upper semicontinuous. If $f$ is lower semicontinuous and $C$ is lhc, then $\sup_{C(\theta)}f$ is lower semicontinuous.
+@@ cond compact | $C(\theta)$ khác rỗng và compact | $C(\theta)$ nonempty and compact
+@@ role
+Cho phép dùng định lý Weierstrass tại từng $\theta$, và giữ giới hạn của một dãy nghiệm ở lại trong $C(\theta)$.
+===
+It allows the Weierstrass theorem to be used at each $\theta$, and keeps the limit of a sequence of maximizers inside $C(\theta)$.
+@@ counter
+$C(\theta)=(0,1)$ với mọi $\theta$, $f=x$. $C$ hằng nên uhc và lhc. Sup bằng $1$, không điểm nào đạt.
+===
+$C(\theta)=(0,1)$ for every $\theta$, $f=x$. $C$ is constant, hence uhc and lhc. The supremum is $1$ and no point attains it.
+@@ weaker
+Có thể thay $C$ bằng một correspondence $D$ liên tục, giá trị khác rỗng và compact, với $D(\theta)\subseteq C(\theta)$ và mọi nghiệm trên $C(\theta)$ đều nằm trong $D(\theta)$.
+===
+One may replace $C$ by a continuous correspondence $D$ with nonempty compact values, provided $D(\theta)\subseteq C(\theta)$ and every maximizer over $C(\theta)$ lies in $D(\theta)$.
+@@ cond lhc | $C$ là lhc | $C$ is lhc
+@@ role
+Ngăn $V$ rơi xuống. Một điểm tốt tại $\theta$ phải có điểm khả thi ở gần nó khi tham số nhích đi.
+===
+It prevents $V$ from dropping. A good point at $\theta$ must have feasible points near it when the parameter moves a little.
+@@ counter
+$C(\theta)=[0,1]$ khi $\theta\le0$ và $C(\theta)=\{0\}$ khi $\theta>0$, $f=x$. $C$ là uhc và có giá trị compact. $V$ rơi từ $1$ xuống $0$ ngay sau $\theta=0$.
+===
+$C(\theta)=[0,1]$ for $\theta\le0$ and $C(\theta)=\{0\}$ for $\theta>0$, $f=x$. $C$ is uhc with compact values. $V$ drops from $1$ to $0$ right after $\theta=0$.
+@@ weaker
+Bỏ lhc thì $V$ vẫn nửa liên tục trên. Điều đó đủ để $V$ đạt max trên một tập $\theta$ compact.
+===
+Without lhc, $V$ is still upper semicontinuous. That is enough for $V$ to attain a maximum on a compact set of parameters.
+@@ cond uhc | $C$ là uhc | $C$ is uhc
+@@ role
+Ngăn $V$ vọt lên. Tập lựa chọn không được đột ngột mở ra những điểm ở xa $C(\theta)$.
+===
+It prevents $V$ from leaping up. The choice set may not suddenly open up points far from $C(\theta)$.
+@@ counter
+$C(\theta)=\{0\}$ khi $\theta\le0$ và $C(\theta)=[0,1]$ khi $\theta>0$, $f=x$. $C$ là lhc và có giá trị compact. $V$ vọt từ $0$ lên $1$ ngay sau $\theta=0$.
+===
+$C(\theta)=\{0\}$ for $\theta\le0$ and $C(\theta)=[0,1]$ for $\theta>0$, $f=x$. $C$ is lhc with compact values. $V$ leaps from $0$ to $1$ right after $\theta=0$.
+@@ weaker
+Bỏ uhc thì $V$ vẫn nửa liên tục dưới. Khi $X$ compact, uhc tương đương với đồ thị đóng nếu $C$ có giá trị đóng.
+===
+Without uhc, $V$ is still lower semicontinuous. When $X$ is compact and $C$ is closed-valued, uhc is equivalent to a closed graph.
+@@ sketch
+Chặn $V$ từ hai phía. Phía dưới: lấy nghiệm tại $\theta$, lhc cho những điểm khả thi ở gần nó, nên $V$ gần đó không thấp hơn nhiều. Phía trên: lấy nghiệm tại các tham số ở gần, uhc và compact cho một điểm giới hạn khả thi tại $\theta$, nên $V$ gần đó không cao hơn nhiều. Điểm giới hạn ấy cũng là nghiệm, và đó là uhc của tập nghiệm.
+===
+Bound $V$ from both sides. From below: take a maximizer at $\theta$. By lhc there are feasible points near it, so $V$ nearby is not much lower. From above: take maximizers at nearby parameters. By uhc and compactness they have a limit point that is feasible at $\theta$, so $V$ nearby is not much higher. That limit point is itself a maximizer, which gives uhc of the set of maximizers.
+@@ step 1,2
+$C^*(\theta)$ khác rỗng và compact với mọi $\theta$.
+--
+$f(\cdot,\theta)$ liên tục trên tập khác rỗng compact $C(\theta)$, nên đạt max theo định lý Weierstrass. $C^*(\theta)=\{x\in C(\theta):f(x,\theta)\ge V(\theta)\}$ là tập con đóng của $C(\theta)$, nên compact.
+===
+$C^*(\theta)$ is nonempty and compact for every $\theta$.
+--
+$f(\cdot,\theta)$ is continuous on the nonempty compact set $C(\theta)$, so it attains its maximum by the Weierstrass theorem. $C^*(\theta)=\{x\in C(\theta):f(x,\theta)\ge V(\theta)\}$ is a closed subset of $C(\theta)$, hence compact.
+@@ step 2,4
+Bổ đề dãy. Nếu $\theta_n\to\theta$ và $x_n\in C(\theta_n)$, thì $x_n$ có một dãy con hội tụ về một điểm của $C(\theta)$.
+--
+Giả sử không có dãy con nào như vậy. Khi đó với mỗi $y\in C(\theta)$ có một hình cầu mở $B_y$ tâm $y$ chỉ chứa $x_n$ với hữu hạn chỉ số $n$. $C(\theta)$ compact nên được phủ bởi hữu hạn hình cầu $B_{y_1},\dots,B_{y_k}$. Gọi $U$ là hợp của chúng. $U$ mở và chứa $C(\theta)$, nên uhc cho $x_n\in C(\theta_n)\subseteq U$ với mọi $n$ đủ lớn. Nhưng $U$ chỉ chứa $x_n$ với hữu hạn $n$. Mâu thuẫn.
+===
+Sequence lemma. If $\theta_n\to\theta$ and $x_n\in C(\theta_n)$, then $x_n$ has a subsequence that converges to a point of $C(\theta)$.
+--
+Suppose there is no such subsequence. Then each $y\in C(\theta)$ has an open ball $B_y$ centred at $y$ that contains $x_n$ for only finitely many $n$. $C(\theta)$ is compact, so finitely many balls $B_{y_1},\dots,B_{y_k}$ cover it. Let $U$ be their union. $U$ is open and contains $C(\theta)$, so uhc gives $x_n\in C(\theta_n)\subseteq U$ for all large $n$. But $U$ contains $x_n$ for only finitely many $n$. Contradiction.
+@@ step 1,3
+$V$ nửa liên tục dưới: nếu $\theta_n\to\theta$ thì $\liminf V(\theta_n)\ge V(\theta)$.
+--
+Lấy $x^*\in C^*(\theta)$. Với mỗi số nguyên $k\ge1$, hình cầu mở bán kính $1/k$ quanh $x^*$ cắt $C(\theta)$. Theo lhc, nó cắt $C(\theta_n)$ với mọi $n$ đủ lớn. Vậy có thể chọn $x_n\in C(\theta_n)$ với $x_n\to x^*$. Khi đó $V(\theta_n)\ge f(x_n,\theta_n)\to f(x^*,\theta)=V(\theta)$ vì $f$ liên tục.
+===
+$V$ is lower semicontinuous: if $\theta_n\to\theta$ then $\liminf V(\theta_n)\ge V(\theta)$.
+--
+Take $x^*\in C^*(\theta)$. For each integer $k\ge1$ the open ball of radius $1/k$ around $x^*$ meets $C(\theta)$. By lhc it meets $C(\theta_n)$ for all large $n$. So one can choose $x_n\in C(\theta_n)$ with $x_n\to x^*$. Then $V(\theta_n)\ge f(x_n,\theta_n)\to f(x^*,\theta)=V(\theta)$ because $f$ is continuous.
+@@ step 1,2,4
+$V$ nửa liên tục trên: nếu $\theta_n\to\theta$ thì $\limsup V(\theta_n)\le V(\theta)$. Kết hợp với Bước 3, $V$ liên tục.
+--
+Chuyển sang một dãy con mà $V(\theta_n)$ tiến về giới hạn trên. Chọn $x_n\in C^*(\theta_n)$. Theo Bước 2, một dãy con nữa có $x_n\to\hat x\in C(\theta)$. Vì $f$ liên tục, $V(\theta_n)=f(x_n,\theta_n)\to f(\hat x,\theta)\le V(\theta)$.
+===
+$V$ is upper semicontinuous: if $\theta_n\to\theta$ then $\limsup V(\theta_n)\le V(\theta)$. With Step 3, $V$ is continuous.
+--
+Pass to a subsequence along which $V(\theta_n)$ tends to the upper limit. Choose $x_n\in C^*(\theta_n)$. By Step 2 a further subsequence has $x_n\to\hat x\in C(\theta)$. Since $f$ is continuous, $V(\theta_n)=f(x_n,\theta_n)\to f(\hat x,\theta)\le V(\theta)$.
+@@ step 1,2,3,4
+$C^*$ là uhc.
+--
+Giả sử $C^*$ không uhc tại $\theta$. Khi đó có tập mở $U\supseteq C^*(\theta)$, một dãy $\theta_n\to\theta$ và $x_n\in C^*(\theta_n)$ với $x_n\notin U$. Theo Bước 2, một dãy con có $x_n\to\hat x\in C(\theta)$. Phần bù của $U$ đóng nên $\hat x\notin U$. Mặt khác $f(\hat x,\theta)=\lim f(x_n,\theta_n)=\lim V(\theta_n)=V(\theta)$, vì $f$ và $V$ liên tục. Vậy $\hat x\in C^*(\theta)\subseteq U$. Mâu thuẫn.
+===
+$C^*$ is uhc.
+--
+Suppose $C^*$ is not uhc at $\theta$. Then there are an open set $U\supseteq C^*(\theta)$, a sequence $\theta_n\to\theta$ and $x_n\in C^*(\theta_n)$ with $x_n\notin U$. By Step 2 a subsequence has $x_n\to\hat x\in C(\theta)$. The complement of $U$ is closed, so $\hat x\notin U$. On the other hand $f(\hat x,\theta)=\lim f(x_n,\theta_n)=\lim V(\theta_n)=V(\theta)$, because $f$ and $V$ are continuous. So $\hat x\in C^*(\theta)\subseteq U$. Contradiction.
+@@ step
+Nếu $C^*(\theta)=\{x^*(\theta)\}$ với mọi $\theta$ thì $x^*(\cdot)$ liên tục.
+--
+Cho $\varepsilon>0$ và $U$ là hình cầu mở bán kính $\varepsilon$ quanh $x^*(\theta)$. $C^*$ uhc nên $x^*(\theta')\in U$ với mọi $\theta'$ đủ gần $\theta$. Đó là định nghĩa của tính liên tục.
+===
+If $C^*(\theta)=\{x^*(\theta)\}$ for every $\theta$, then $x^*(\cdot)$ is continuous.
+--
+Let $\varepsilon>0$ and let $U$ be the open ball of radius $\varepsilon$ around $x^*(\theta)$. $C^*$ is uhc, so $x^*(\theta')\in U$ for all $\theta'$ close enough to $\theta$. That is the definition of continuity.
+@@ use Stokey, Lucas và Prescott (1989), chương 4 | Stokey, Lucas and Prescott (1989), chapter 4
+Toán tử Bellman biến một hàm liên tục bị chặn thành một hàm liên tục bị chặn. Bước đó dùng định lý Berge.
+===
+The Bellman operator maps a bounded continuous function to a bounded continuous function. That step uses the Berge theorem.
+@@ use Tồn tại cân bằng Nash | Existence of Nash equilibrium
+Khi lợi ích liên tục và tập chiến lược compact, best response của mỗi người là uhc theo chiến lược của người khác. Đây là điều kiện đồ thị đóng trong định lý Kakutani.
+===
+When payoffs are continuous and strategy sets are compact, the best response of each player is uhc in the strategies of the others. This is the closed-graph condition in the Kakutani theorem.
+@@ use Lý thuyết người tiêu dùng | Consumer theory
+Với giá và thu nhập dương, tập ngân sách liên tục theo $(p,w)$. Hàm thỏa dụng gián tiếp vì vậy liên tục, và cầu liên tục khi nghiệm duy nhất.
+===
+With positive prices and income the budget set is continuous in $(p,w)$. Indirect utility is therefore continuous, and demand is continuous when the maximizer is unique.
+@@ pit
+**Quên kiểm tra biên của miền tham số.** Khi một giá bằng $0$, tập ngân sách không còn compact. Khi thu nhập bằng $0$ và một giá cũng bằng $0$, tính lhc có thể hỏng.
+===
+**Ignoring the boundary of the parameter set.** When a price equals $0$ the budget set is no longer compact. When income is $0$ and some price is $0$ too, lhc can fail.
+@@ pit
+**Kết luận $C^*$ là một hàm liên tục.** Định lý chỉ cho uhc. Muốn có hàm liên tục, cần nghiệm duy nhất, chẳng hạn khi $C(\theta)$ lồi và $f(\cdot,\theta)$ tựa lõm ngặt.
+===
+**Concluding that $C^*$ is a continuous function.** The theorem gives only uhc. A continuous function needs a unique maximizer, for instance when $C(\theta)$ is convex and $f(\cdot,\theta)$ is strictly quasiconcave.
+@@ pit
+**Kiểm tra $f$ liên tục theo từng biến.** Cần liên tục theo cặp $(x,\theta)$. Liên tục riêng theo $x$ và riêng theo $\theta$ là chưa đủ.
+===
+**Checking continuity of $f$ one variable at a time.** Continuity is needed in the pair $(x,\theta)$. Continuity in $x$ alone and in $\theta$ alone is not enough.
+@@ ex 1
+Chứng minh tập ngân sách $B(p,w)=\{x\in\mathbb{R}^l_+:p\cdot x\le w\}$ có giá trị khác rỗng, compact và liên tục trên tập các $(p,w)$ có $p\gg0$, $w>0$.
+===
+Show that the budget set $B(p,w)=\{x\in\mathbb{R}^l_+:p\cdot x\le w\}$ has nonempty compact values and is continuous on the set of $(p,w)$ with $p\gg0$ and $w>0$.
+@@ hint
+Kiểm tra compact trước: mỗi tọa độ bị chặn bởi bao nhiêu?
+===
+Check compactness first: what bounds each coordinate?
+@@ hint
+Với uhc: giả sử có tập mở $U\supseteq B(p,w)$ và $x_n\in B(p_n,w_n)$ nằm ngoài $U$. Dãy $x_n$ có bị chặn không?
+===
+For uhc: suppose there are an open $U\supseteq B(p,w)$ and $x_n\in B(p_n,w_n)$ outside $U$. Is the sequence $x_n$ bounded?
+@@ hint
+Với lhc: cho $x\in B(p,w)$, thử $x_n=t_nx$ với $t_n\le1$ vừa đủ để $x_n$ khả thi.
+===
+For lhc: given $x\in B(p,w)$, try $x_n=t_nx$ with $t_n\le1$ just small enough for $x_n$ to be feasible.
+@@ sol
+**Khác rỗng, compact.** $0\in B(p,w)$. Tập đóng, và $0\le x_i\le w/p_i$ nên bị chặn.
+
+**uhc.** Giả sử uhc hỏng tại $(p,w)$. Khi đó có tập mở $U\supseteq B(p,w)$, $(p_n,w_n)\to(p,w)$ và $x_n\in B(p_n,w_n)\setminus U$. Vì $w_n/p_{n,i}\to w/p_i$, dãy $x_n$ bị chặn, nên có dãy con $x_n\to\hat x\ge0$. Lấy giới hạn của $p_n\cdot x_n\le w_n$: $p\cdot\hat x\le w$, tức $\hat x\in B(p,w)\subseteq U$. Nhưng phần bù của $U$ đóng, nên $\hat x\notin U$. Mâu thuẫn.
+
+**lhc.** Cho tập mở $U$ và $x\in U\cap B(p,w)$. Lấy bất kỳ $(p_n,w_n)\to(p,w)$. Nếu $p\cdot x=0$ thì $x=0$ vì $p\gg0$, và $0\in B(p_n,w_n)$ với mọi $n$. Nếu $p\cdot x>0$, đặt $t_n=\min\{1,\,w_n/(p_n\cdot x)\}$. Khi đó $t_nx\in B(p_n,w_n)$, và $t_n\to\min\{1,\,w/(p\cdot x)\}=1$. Vậy $t_nx\to x$, nên $t_nx\in U$ khi $n$ lớn. Điều này đúng với mọi dãy, nên $U\cap B(p',w')\ne\varnothing$ trên một lân cận của $(p,w)$.
+===
+**Nonempty, compact.** $0\in B(p,w)$. The set is closed, and $0\le x_i\le w/p_i$, so it is bounded.
+
+**uhc.** Suppose uhc fails at $(p,w)$. Then there are an open $U\supseteq B(p,w)$, $(p_n,w_n)\to(p,w)$ and $x_n\in B(p_n,w_n)\setminus U$. Since $w_n/p_{n,i}\to w/p_i$, the sequence $x_n$ is bounded, so a subsequence has $x_n\to\hat x\ge0$. Taking limits in $p_n\cdot x_n\le w_n$ gives $p\cdot\hat x\le w$, that is $\hat x\in B(p,w)\subseteq U$. But the complement of $U$ is closed, so $\hat x\notin U$. Contradiction.
+
+**lhc.** Let $U$ be open and $x\in U\cap B(p,w)$. Take any $(p_n,w_n)\to(p,w)$. If $p\cdot x=0$ then $x=0$ because $p\gg0$, and $0\in B(p_n,w_n)$ for every $n$. If $p\cdot x>0$, put $t_n=\min\{1,\,w_n/(p_n\cdot x)\}$. Then $t_nx\in B(p_n,w_n)$, and $t_n\to\min\{1,\,w/(p\cdot x)\}=1$. So $t_nx\to x$, and $t_nx\in U$ for large $n$. This holds for every sequence, so $U\cap B(p',w')\ne\varnothing$ on a neighbourhood of $(p,w)$.
+@@ ex 2
+Một người có của cải ban đầu $(w_1,w_2)\gg0$ và giá $p\gg0$. Người đó tối đa hóa $\ln(1+c_1)+\beta\ln(1+c_2)$ với $\beta\in(0,1)$, $c\ge0$ và $p\cdot c\le p\cdot w$. Không giải bài toán, chứng minh hàm giá trị và cầu liên tục theo $(p,w)$. Sau đó tính cầu khi nghiệm trong và kiểm tra.
+===
+A consumer has endowment $(w_1,w_2)\gg0$ and faces prices $p\gg0$. They maximize $\ln(1+c_1)+\beta\ln(1+c_2)$ with $\beta\in(0,1)$, $c\ge0$ and $p\cdot c\le p\cdot w$. Without solving the problem, show that the value function and demand are continuous in $(p,w)$. Then compute demand at an interior solution and check.
+@@ hint
+Thu nhập là $m=p\cdot w$. Dùng bài tập 1 với $(p,m)$.
+===
+Income is $m=p\cdot w$. Use exercise 1 with $(p,m)$.
+@@ hint
+Mục tiêu lõm ngặt và tập ngân sách lồi. Có thể có hai nghiệm không?
+===
+The objective is strictly concave and the budget set is convex. Can there be two maximizers?
+@@ hint
+Với nghiệm trong, $1+c_1=1/(\lambda p_1)$ và $1+c_2=\beta/(\lambda p_2)$. Thay vào ràng buộc ngân sách.
+===
+At an interior solution, $1+c_1=1/(\lambda p_1)$ and $1+c_2=\beta/(\lambda p_2)$. Substitute into the budget constraint.
+@@ sol
+**Liên tục.** $m=p\cdot w>0$ liên tục theo $(p,w)$. Hợp của một ánh xạ liên tục với correspondence $B$ ở bài tập 1 là correspondence liên tục, giá trị khác rỗng và compact. Mục tiêu liên tục trên $c\ge0$. Theo Berge, $V$ liên tục và tập nghiệm là uhc. Mục tiêu lõm ngặt: nếu có hai nghiệm khác nhau, trung điểm của chúng khả thi và cho giá trị cao hơn. Vậy nghiệm duy nhất, và cầu là hàm liên tục.
+
+**Nghiệm trong.** Mục tiêu tăng nên ràng buộc ngân sách chặt. Đặt $S=p_1(1+w_1)+p_2(1+w_2)$. Cộng $p_1(1+c_1)=1/\lambda$ và $p_2(1+c_2)=\beta/\lambda$ được $(1+\beta)/\lambda=S$. Vậy
+
+$$c_1=\frac{S}{(1+\beta)p_1}-1,\qquad c_2=\frac{\beta S}{(1+\beta)p_2}-1.$$
+
+Hai số này phải dương: $S>(1+\beta)p_1$ và $\beta S>(1+\beta)p_2$. Khi một bất đẳng thức hỏng, nghiệm nằm ở góc. Nếu $\beta S\le(1+\beta)p_2$ thì $c_2=0$, $c_1=m/p_1$. Nếu $S\le(1+\beta)p_1$ thì $c_1=0$, $c_2=m/p_2$. Hai trường hợp góc không thể cùng xảy ra: cộng hai bất đẳng thức cho $(1+\beta)S\le(1+\beta)(p_1+p_2)$, trái với $S>p_1+p_2$.
+
+Tại chỗ chuyển $\beta S=(1+\beta)p_2$, công thức nghiệm trong cho $c_2=0$, khớp với nghiệm góc. Cầu liên tục như định lý hứa, nhưng gãy tại đó.
+===
+**Continuity.** $m=p\cdot w>0$ is continuous in $(p,w)$. Composing a continuous map with the correspondence $B$ of exercise 1 gives a continuous correspondence with nonempty compact values. The objective is continuous on $c\ge0$. By Berge, $V$ is continuous and the set of maximizers is uhc. The objective is strictly concave: with two different maximizers, their midpoint would be feasible and give a higher value. So the maximizer is unique and demand is a continuous function.
+
+**Interior solution.** The objective is increasing, so the budget constraint binds. Put $S=p_1(1+w_1)+p_2(1+w_2)$. Adding $p_1(1+c_1)=1/\lambda$ and $p_2(1+c_2)=\beta/\lambda$ gives $(1+\beta)/\lambda=S$. Hence
+
+$$c_1=\frac{S}{(1+\beta)p_1}-1,\qquad c_2=\frac{\beta S}{(1+\beta)p_2}-1.$$
+
+Both must be positive: $S>(1+\beta)p_1$ and $\beta S>(1+\beta)p_2$. When one inequality fails the solution is at a corner. If $\beta S\le(1+\beta)p_2$ then $c_2=0$ and $c_1=m/p_1$. If $S\le(1+\beta)p_1$ then $c_1=0$ and $c_2=m/p_2$. The two corner cases cannot occur together: adding the inequalities gives $(1+\beta)S\le(1+\beta)(p_1+p_2)$, against $S>p_1+p_2$.
+
+At the switch $\beta S=(1+\beta)p_2$ the interior formula gives $c_2=0$, which matches the corner. Demand is continuous, as the theorem promises, but it has a kink there.
+@@ ex 3
+Cho $f(x)=x_1+x_2$ và $C(p)=\{x\in\mathbb{R}^2_+:px_1+x_2\le1\}$ với $p>0$. Tìm $V(p)$ và $C^*(p)$. Tại $p=1$, $C^*$ có uhc không, có lhc không? Sau đó chứng minh: nếu thêm giả thiết $C(\theta)$ lồi và $f(\cdot,\theta)$ tựa lõm ngặt, $C^*$ là một hàm liên tục.
+===
+Let $f(x)=x_1+x_2$ and $C(p)=\{x\in\mathbb{R}^2_+:px_1+x_2\le1\}$ with $p>0$. Find $V(p)$ and $C^*(p)$. At $p=1$, is $C^*$ uhc? Is it lhc? Then prove: if in addition $C(\theta)$ is convex and $f(\cdot,\theta)$ is strictly quasiconcave, $C^*$ is a continuous function.
+@@ hint
+So lượng $x_1$ mua được bằng một đồng với lượng $x_2$.
+===
+Compare how much $x_1$ and how much $x_2$ one unit of money buys.
+@@ hint
+Tại $p=1$, xét điểm $(\tfrac12,\tfrac12)$ và một tập mở nhỏ quanh nó.
+===
+At $p=1$, consider the point $(\tfrac12,\tfrac12)$ and a small open set around it.
+@@ hint
+Tựa lõm ngặt: với $x\ne y$ và $0<t<1$, $f(tx+(1-t)y)>\min\{f(x),f(y)\}$.
+===
+Strict quasiconcavity: for $x\ne y$ and $0<t<1$, $f(tx+(1-t)y)>\min\{f(x),f(y)\}$.
+@@ sol
+Khi $p<1$, chi hết cho $x_1$: $C^*=\{(1/p,0)\}$, $V=1/p$. Khi $p>1$: $C^*=\{(0,1)\}$, $V=1$. Khi $p=1$: $C^*=\{x\ge0:x_1+x_2=1\}$, $V=1$. Vậy $V(p)=\max\{1/p,1\}$ liên tục.
+
+**uhc tại $p=1$: đúng.** Đây là kết luận (b), vì $C$ liên tục theo bài tập 1. Kiểm tra trực tiếp: $(1/p,0)\to(1,0)$ khi $p\uparrow1$ và $(0,1)$ đều thuộc $C^*(1)$.
+
+**lhc tại $p=1$: sai.** Hình cầu bán kính $\tfrac14$ quanh $(\tfrac12,\tfrac12)$ cắt $C^*(1)$, nhưng không chứa $(1/p,0)$ hay $(0,1)$ với bất kỳ $p\ne1$ nào.
+
+**Phần cuối.** Giả sử $x\ne y$ cùng thuộc $C^*(\theta)$. Trung điểm $z$ thuộc $C(\theta)$ vì tập này lồi, và $f(z,\theta)>\min\{f(x,\theta),f(y,\theta)\}=V(\theta)$. Mâu thuẫn. Vậy $C^*(\theta)$ có đúng một phần tử, và Bước 6 cho tính liên tục. Trong ví dụ trên, $f$ tuyến tính nên tựa lõm nhưng không tựa lõm ngặt.
+===
+When $p<1$, spend everything on $x_1$: $C^*=\{(1/p,0)\}$, $V=1/p$. When $p>1$: $C^*=\{(0,1)\}$, $V=1$. When $p=1$: $C^*=\{x\ge0:x_1+x_2=1\}$, $V=1$. So $V(p)=\max\{1/p,1\}$ is continuous.
+
+**uhc at $p=1$: yes.** This is conclusion (b), because $C$ is continuous by exercise 1. A direct check: $(1/p,0)\to(1,0)$ as $p\uparrow1$, and both $(1,0)$ and $(0,1)$ belong to $C^*(1)$.
+
+**lhc at $p=1$: no.** The ball of radius $\tfrac14$ around $(\tfrac12,\tfrac12)$ meets $C^*(1)$ but contains neither $(1/p,0)$ nor $(0,1)$ for any $p\ne1$.
+
+**Last part.** Suppose $x\ne y$ both belong to $C^*(\theta)$. The midpoint $z$ belongs to $C(\theta)$ because this set is convex, and $f(z,\theta)>\min\{f(x,\theta),f(y,\theta)\}=V(\theta)$. Contradiction. So $C^*(\theta)$ has exactly one element, and Step 6 gives continuity. In the example, $f$ is linear, hence quasiconcave but not strictly quasiconcave.
+@@ note $C:\Theta\rightrightarrows X$
+correspondence từ $\Theta$ vào $X$
+===
+correspondence from $\Theta$ to $X$
+@@ note $C^*(\theta)$
+tập nghiệm tại $\theta$
+===
+set of maximizers at $\theta$
+@@ cased CASED Optimization K12 | 2 | Bài toán người tiêu dùng hai hàng hóa với lợi ích log | Consumer problem with two goods and log utility

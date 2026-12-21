@@ -39,10 +39,12 @@ export function mergeRecords(a, b) {
   return out;
 }
 
-// Câu hỏi sinh từ thẻ
+// Câu hỏi sinh từ thẻ, song ngữ. Thẻ chỉ có định nghĩa thì hỏi phát biểu.
 export function questions(card) {
+  const { title, conditions } = card, b = (vi, en) => ({ vi, en });
+  if (!conditions.length) return [{ ask: b(`Phát biểu: ${title.vi}.`, `State: ${title.en}.`), answer: [card.statement] }];
   return [
-    { ask: `Nêu điều kiện của ${card.title}.`, answer: card.conditions.map(c => `${c.cond}. ${c.role}`) },
-    ...card.conditions.map(c => ({ ask: `${card.title}. Bỏ điều kiện “${c.cond}” thì kết luận nào hỏng?`, answer: [c.counterexample, c.role] })),
+    { ask: b(`Nêu các điều kiện của kết quả: ${title.vi}.`, `State the conditions of the result: ${title.en}.`), answer: conditions.map(c => b(`**${c.cond.vi}.** ${c.role.vi}`, `**${c.cond.en}.** ${c.role.en}`)) },
+    ...conditions.map(c => ({ ask: b(`${title.vi}. Bỏ điều kiện này thì kết luận nào hỏng: ${c.cond.vi}?`, `${title.en}. Which conclusion fails without this condition: ${c.cond.en}?`), answer: [c.counterexample, c.role] })),
   ];
 }

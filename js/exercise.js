@@ -1,24 +1,17 @@
-import { loadCard } from './core/cards.js';
-import { h, inline } from './core/render.js';
-import { initTheme } from './core/theme.js';
+import { allCards, loadCard } from './core/cards.js';
+import { bi, h } from './core/render.js';
+import { initShell } from './core/shell.js';
+import { both, fail, setTitle } from './core/parts.js';
 import { exerciseView } from './core/exercise.js';
 import { hintsOf, noteHints, sync } from './core/progress.js';
 
 const root = document.getElementById('page');
-initTheme(document.getElementById('theme'));
-
-async function main() {
+(async () => {
   const id = new URLSearchParams(location.search).get('id');
-  const card = await loadCard(id);
-  document.title = `Bài tập: ${card.title}`;
-  const best = hintsOf(id);
-  root.replaceChildren(
-    h('header', { cls: 'opening' }, h('h1', { cls: 'title' }, 'Bài tập: ', ...inline(card.title)),
-      h('p', { cls: 'intuition' }, 'Tự làm trước. Mỗi bài có ba gợi ý, lời giải mở sau cùng. ', h('a', { href: `card.html?id=${id}` }, 'Xem lại thẻ'))),
-    h('div', { cls: 'column' }, ...card.exercises.map((e, i) => exerciseView(e, i + 1, {
-      best: best[i + 1] ?? 0,
-      onHint(used) { noteHints(id, i + 1, used); sync().catch(() => {}); },   // lỗi mạng: bản trên máy vẫn giữ
-    }))));
+  const [, card] = await Promise.all([initShell(i => allCards(i).find(c => c.id === id)?.layer), loadCard(id)]), best = hintsOf(id);
+  setTitle({ vi: `Bài tập: ${card.title.vi}`, en: `Exercises: ${card.title.en}` });
+  root.replaceChildren(h('h1', { cls: 'title' }, both('Bài tập: ', 'Exercises: '), bi(card.title)),
+    h('p', { cls: 'lede plain' }, both('Tự làm trước. Mỗi lần bấm mở một gợi ý, lời giải mở sau cùng. ', 'Try first. Each click opens one hint. The solution comes last. '), h('a', { href: `card.html?id=${id}` }, both('Xem lại thẻ', 'Back to the card'))),
+    h('div', { cls: 'column' }, ...card.exercises.map((e, i) => exerciseView(e, i + 1, { best: best[i + 1] ?? 0, onHint(used) { noteHints(id, i + 1, used); sync().catch(() => {}); } }))));
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
-}
-main().catch(e => { console.error(e); root.replaceChildren(h('p', { cls: 'page-message' }, e.message)); });
+})().catch(fail(root));

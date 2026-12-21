@@ -28,13 +28,18 @@ class Validator(unittest.TestCase):
     def test_missing_prereq_is_only_a_warning(self):
         self.assertTrue(any("weierstrass" in w for w in RESULT["warnings"]))
 
-    def test_optional_fields_may_be_absent(self):
-        self.assertEqual(self.card(lambda c: (c.pop("hook"), c.pop("viz"))), [])
+    def test_optional_fields_may_be_empty(self):
+        self.assertEqual(self.card(lambda c: c.update(cased=[], notation=[], definitions=[])), [])
 
     def test_catches_bad_cards(self):
         cases = {
-            "thiếu trường": lambda c: c.pop("source"), "sai id": lambda c: c.update(id="khac"), "tier": lambda c: c.update(tier=9),
-            "tự trỏ": lambda c: c.update(prereqs=["berge-maximum"]), "thiếu gợi ý": lambda c: c["exercises"][0]["hints"].pop(),
+            "thiếu trường": lambda c: c.pop("sources"), "sai id": lambda c: c.update(id="khac"), "layer": lambda c: c.update(layer=9),
+            "module khác tầng": lambda c: c.update(module="2.1"), "thiếu tiếng Anh": lambda c: c["title"].update(en=""),
+            "sources rỗng": lambda c: c.update(sources=[]), "status": lambda c: c["sources"][0].update(status="ok"),
+            "uses": lambda c: c["proof"][0].update(uses=[9]), "chữ Việt trong công thức": lambda c: c["statement"].update(vi="$x\\text{với}$"),
+            "em dash": lambda c: c["hook"].update(en="a — b"), "we": lambda c: c["hook"].update(en="Here we show it."),
+            "viz_key": lambda c: c["conditions"][0].update(viz_key="khac"), "thiếu mức": lambda c: c["exercises"][2].update(level=1),
+            "tự trỏ": lambda c: c.update(prereqs=["berge-maximum"]), "không gợi ý": lambda c: c["exercises"][0].update(hints=[]),
             "thiếu role": lambda c: c["conditions"][0].pop("role"), "dấu $": lambda c: c.update(intuition="$x"),
             "viz": lambda c: c.update(viz="khong-co"),
         }
@@ -53,7 +58,7 @@ class Validator(unittest.TestCase):
                 self.assertTrue(broken(RESULT["reading"]["ch6"], change, lambda r: check_reading(r, "ch6", VIZ)))
 
     def test_catches_bad_sources(self):
-        cases = {"trùng id": lambda s: s.append(s[0]), "tier": lambda s: s[0]["chapters"][0].update(tiers=[0]), "thiếu url": lambda s: s[0].pop("url")}
+        cases = {"trùng id": lambda s: s.append(s[0]), "tier": lambda s: next(x for x in s if x["chapters"])["chapters"][0].update(layers=[0]), "thiếu url": lambda s: s[0].pop("url")}
         for name, change in cases.items():
             with self.subTest(name):
                 self.assertTrue(broken(SOURCES, change, check_sources))

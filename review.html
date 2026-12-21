@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn tập, Theory Toolkit</title>
-<meta name="description" content="Sổ tay toán sống cho economic theory: mỗi định lý một mô phỏng, tự bật và tắt từng điều kiện.">
+<meta name="description" content="Sổ tay toán cho economic theory: mỗi định lý một mô phỏng, tự bật và tắt từng điều kiện. Interactive theorems for economic theory, in Vietnamese and English.">
+<script>try{var r=document.documentElement,l=localStorage.getItem('lang'),t=JSON.parse(localStorage.getItem('tt:theme'));if(l==='en')r.lang=r.dataset.lang=l;if(t==='dark'||t==='light')r.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7efd8'/%3E%3Cpath d='M4 8h12M16 24h12' stroke='%232a2058' stroke-width='4'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%23c4122f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/literata@5.3.1/wght.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/literata@5.3.1/wght-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.3.1/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.3.1/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5.3.1/600.css">
@@ -16,21 +18,19 @@
 <link rel="stylesheet" href="css/review.css">
 </head>
 <body>
-<header class="site"><a class="home" href="index.html">Theory Toolkit</a><nav><a href="index.html">Bản đồ</a><a href="roadmap.html">Lộ trình</a><a href="reading.html">Đọc kèm</a><a href="review.html" aria-current="page">Ôn tập</a><a href="sources.html">Nguồn</a><button type="button" id="theme">Đổi nền tối</button></nav></header>
 <main>
-<section id="session"><p class="page-message">Đang tải thẻ cần ôn…</p></section>
+<section id="session"><p class="page-message"><span data-l="vi">Đang tải thẻ cần ôn…</span><span data-l="en">Loading the cards to review…</span></p></section>
 <section class="sync">
 <p id="sync-status" role="status"></p>
-<details><summary>Nối Google Sheet</summary>
+<details><summary><span data-l="vi">Nối Google Sheet</span><span data-l="en">Connect a Google Sheet</span></summary>
 <form id="sync-form">
-<p>Địa chỉ và khóa chỉ lưu trong trình duyệt này. Cách cài nằm trong README của repo. Để trống cả hai ô rồi lưu để ngắt.</p>
-<label for="sync-url">Địa chỉ web app</label><input id="sync-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
-<label for="sync-key">Khóa đồng bộ</label><input id="sync-key" type="password" autocomplete="off">
-<button type="submit">Lưu và đồng bộ</button>
+<p><span data-l="vi">Địa chỉ và khóa chỉ lưu trong trình duyệt này. Cách cài nằm trong README của repo. Để trống cả hai ô rồi lưu để ngắt.</span><span data-l="en">The address and key are stored only in this browser. The README of the repository explains the setup. Leave both fields empty and save to disconnect.</span></p>
+<label for="sync-url"><span data-l="vi">Địa chỉ web app</span><span data-l="en">Web app address</span></label><input id="sync-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+<label for="sync-key"><span data-l="vi">Khóa đồng bộ</span><span data-l="en">Sync key</span></label><input id="sync-key" type="password" autocomplete="off">
+<button type="submit"><span data-l="vi">Lưu và đồng bộ</span><span data-l="en">Save and sync</span></button>
 </form></details>
 </section>
 </main>
-<footer class="foot">Nội dung hướng dẫn do Gia sư AI soạn, không phải lời của các tác giả được dẫn nguồn. Chỗ ghi “cần đối chiếu” chưa được kiểm tra với sách gốc.</footer>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script type="module" src="js/review.js"></script>
 </body>

@@ -1,69 +1,114 @@
 {
-  "ch": 6,
-  "title": "MẪU: Dynamic Programming and Optimal Growth",
-  "tiers": [
-    5
-  ],
-  "reading_plan": [
+ "ch": 6,
+ "title": {
+  "vi": "MẪU: Dynamic Programming and Optimal Growth",
+  "en": "SAMPLE: Dynamic Programming and Optimal Growth"
+ },
+ "reading_plan": [
+  {
+   "section": "MẪU 6.A",
+   "mode": "kỹ",
+   "why": {
+    "vi": "MẪU. Dòng này thử giao diện cho mức đọc kỹ.",
+    "en": "SAMPLE. This line tests the layout for a careful read."
+   }
+  },
+  {
+   "section": "MẪU 6.B",
+   "mode": "lướt",
+   "why": {
+    "vi": "MẪU. Dòng này thử giao diện cho mức đọc lướt.",
+    "en": "SAMPLE. This line tests the layout for a quick read."
+   }
+  }
+ ],
+ "sections": [
+  {
+   "section": "MẪU 6.A",
+   "question": {
+    "vi": "MẪU. Vì sao lặp toán tử Bellman lại dẫn về một hàm giá trị duy nhất?",
+    "en": "SAMPLE. Why does iterating the Bellman operator lead to a single value function?"
+   },
+   "key_results": [
     {
-      "section": "MẪU 6.A",
-      "mode": "kỹ",
-      "why": "MẪU. Dòng này thử giao diện cho mức đọc kỹ."
+     "text_latex": {
+      "vi": "MẪU. Nếu $T$ là contraction với hệ số $\\beta\\in(0,1)$ trên một không gian metric đầy đủ, khác rỗng, thì $T$ có đúng một điểm bất động.",
+      "en": "SAMPLE. If $T$ is a contraction with modulus $\\beta\\in(0,1)$ on a nonempty complete metric space, then $T$ has exactly one fixed point."
+     },
+     "card_id": "contraction-vfi"
+    }
+   ],
+   "viz": "contraction-vfi",
+   "checks": [
+    {
+     "vi": "MẪU. Nói bằng lời vai trò của $\\beta<1$.",
+     "en": "SAMPLE. State the role of $\\beta<1$ in words."
     },
     {
-      "section": "MẪU 6.B",
-      "mode": "lướt",
-      "why": "MẪU. Dòng này thử giao diện cho mức đọc lướt."
+     "vi": "MẪU. Nếu không gian không đầy đủ thì bước nào hỏng?",
+     "en": "SAMPLE. Which step fails if the space is not complete?"
     }
-  ],
-  "sections": [
+   ],
+   "pitfalls": [
     {
-      "section": "MẪU 6.A",
-      "question": "MẪU. Vì sao lặp toán tử Bellman lại dẫn về một hàm giá trị duy nhất?",
-      "key_results": [
-        {
-          "text_latex": "MẪU. Nếu $T$ là contraction với hệ số $\\beta\\in(0,1)$ trên một không gian metric đầy đủ, khác rỗng, thì $T$ có đúng một điểm bất động.",
-          "card_id": "contraction-vfi"
-        }
-      ],
-      "viz": "contraction-vfi",
-      "checks": [
-        "MẪU. Nói bằng lời vai trò của $\\beta<1$.",
-        "MẪU. Nếu không gian không đầy đủ thì bước nào hỏng?"
-      ],
-      "pitfalls": [
-        "MẪU. Nhầm khoảng cách giữa hai bước lặp với sai số thật."
-      ]
+     "vi": "MẪU. Nhầm khoảng cách giữa hai bước lặp với sai số thật.",
+     "en": "SAMPLE. Confusing the distance between two iterates with the true error."
+    }
+   ]
+  },
+  {
+   "section": "MẪU 6.B",
+   "question": {
+    "vi": "MẪU. Hàm giá trị có liên tục theo trạng thái không?",
+    "en": "SAMPLE. Is the value function continuous in the state?"
+   },
+   "key_results": [
+    {
+     "text_latex": {
+      "vi": "MẪU. Mục tiêu liên tục, tập lựa chọn khác rỗng, compact và liên tục theo trạng thái thì giá trị tối đa liên tục.",
+      "en": "SAMPLE. If the objective is continuous and the choice set is nonempty, compact and continuous in the state, then the maximum value is continuous."
+     },
+     "card_id": "berge-maximum"
+    }
+   ],
+   "viz": "",
+   "checks": [
+    {
+     "vi": "MẪU. Nêu các điều kiện vừa dùng.",
+     "en": "SAMPLE. List the conditions just used."
     },
     {
-      "section": "MẪU 6.B",
-      "question": "MẪU. Hàm giá trị có liên tục theo trạng thái không?",
-      "key_results": [
-        {
-          "text_latex": "MẪU. Mục tiêu liên tục, tập lựa chọn khác rỗng, compact và liên tục theo trạng thái thì giá trị tối đa liên tục.",
-          "card_id": "berge-maximum"
-        }
-      ],
-      "viz": "",
-      "checks": [
-        "MẪU. Nêu các điều kiện vừa dùng.",
-        "MẪU. Điều kiện nào ngăn giá trị nhảy xuống?"
-      ],
-      "pitfalls": [
-        "MẪU. Kết luận policy là hàm liên tục khi nghiệm chưa duy nhất."
-      ]
+     "vi": "MẪU. Điều kiện nào ngăn giá trị nhảy xuống?",
+     "en": "SAMPLE. Which condition prevents the value from jumping down?"
     }
-  ],
-  "extensions": [
+   ],
+   "pitfalls": [
     {
-      "title": "MẪU, khí hậu: Golosov, Hassler, Krusell và Tsyvinski (2014), Econometrica",
-      "url": "",
-      "why": "MẪU. Quy hoạch động với nhiên liệu hóa thạch."
-    },
-    {
-      "title": "MẪU, lao động: McCall (1970), QJE",
-      "url": "",
-      "why": "MẪU. Bài toán tìm việc viết bằng phương trình Bellman."
+     "vi": "MẪU. Kết luận policy là hàm liên tục khi nghiệm chưa duy nhất.",
+     "en": "SAMPLE. Concluding that the policy is a continuous function when the maximizer is not unique."
     }
-  ]
+   ]
+  }
+ ],
+ "extensions": [
+  {
+   "title": "MẪU, khí hậu: Golosov, Hassler, Krusell và Tsyvinski (2014), Econometrica",
+   "url": "",
+   "why": {
+    "vi": "MẪU. Quy hoạch động với nhiên liệu hóa thạch.",
+    "en": "SAMPLE. Dynamic programming with fossil fuel."
+   }
+  },
+  {
+   "title": "MẪU, lao động: McCall (1970), QJE",
+   "url": "",
+   "why": {
+    "vi": "MẪU. Bài toán tìm việc viết bằng phương trình Bellman.",
+    "en": "SAMPLE. Job search written as a Bellman equation."
+   }
+  }
+ ],
+ "layers": [
+  1
+ ]
 }

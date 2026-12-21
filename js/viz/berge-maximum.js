@@ -1,6 +1,9 @@
 // Mô phỏng Berge. Phần trên là toán thuần (tests/ dùng trực tiếp), phần dưới là hình.
 // Toán: max f(x,θ) trên C(θ). Mỗi phản ví dụ phá đúng MỘT điều kiện, ba điều kiện kia vẫn thỏa.
 
+import { L as tr, lang, onLang, t as pick } from '../core/i18n.js';
+import { num, short } from '../core/vizkit.js';
+
 const seg = (lo, hi, open = false) => ({ lo, hi, open });   // đoạn đóng [lo,hi] hoặc khoảng mở (lo,hi)
 const identity = x => x;
 
@@ -15,8 +18,6 @@ export const CASES = {
   fcont:   { f: x => (x < 1 ? x : 0), C: () => seg(0, 1) },
 };
 export const CONDITIONS = ['lhc', 'uhc', 'compact', 'fcont'];
-// Thẻ không khai viz_key thì nối theo chữ trong cond.
-export const conditionKey = cond => (/lhc/.test(cond) ? 'lhc' : /uhc/.test(cond) ? 'uhc' : /compact/.test(cond) ? 'compact' : /liên tục/.test(cond) ? 'fcont' : undefined);
 
 // Nghiệm giải tích. f tăng trên [0,1) ở mọi trường hợp, nên sup luôn là hi.
 export function solve(name, t) {
@@ -37,23 +38,21 @@ export function conclusions(name) {
 
 /* ---------- hình ---------- */
 
-const LABELS = { lhc: 'C là lhc', uhc: 'C là uhc', compact: 'C(θ) compact', fcont: 'f liên tục' };
+const LABELS = { lhc: { vi: 'C là lhc', en: 'C is lhc' }, uhc: { vi: 'C là uhc', en: 'C is uhc' }, compact: 'C(θ) compact', fcont: { vi: 'f liên tục', en: 'f continuous' } };
 const N_MAX = 30;
-const num = v => v.toFixed(2).replace('.', ',').replace('-', '−');
-const short = v => num(v).replace(/,?0+$/, '') || '0';        // 1,50 → 1,5; 1,00 → 1
 
 function say(name, t, n) {
   const x = num(sequence(n));
   return {
-    base: 'Giá p = 1 + θ/3, thu nhập bằng 1, hộ chỉ mua gạo. Giá tăng thì tập mua được co lại từ từ. V giảm liên tục. Ở đây nghiệm duy nhất, nên cầu cũng liên tục.',
+    base: tr('Giá p = 1 + θ/3, thu nhập bằng 1, hộ chỉ mua gạo. Giá tăng thì tập mua được co lại từ từ. V giảm liên tục. Ở đây nghiệm duy nhất, nên cầu cũng liên tục.', 'The price is p = 1 + θ/3, income is 1 and the household buys only rice. As the price rises the affordable set shrinks gradually. V falls continuously. The maximizer is unique here, so demand is continuous too.'),
     lhc: t <= 0
-      ? 'Điểm x = 1 vẫn mua được, nên V = 1. Kéo θ qua 0 để xem điểm này biến mất.'
-      : 'Chỉ còn x = 0. Điểm x = 1 khả thi tại θ = 0 nhưng không có điểm khả thi nào ở gần nó khi θ > 0. V rơi từ 1 xuống 0.',
+      ? tr('Điểm x = 1 vẫn mua được, nên V = 1. Kéo θ qua 0 để xem điểm này biến mất.', 'The point x = 1 is still affordable, so V = 1. Move θ past 0 to see this point vanish.')
+      : tr('Chỉ còn x = 0. Điểm x = 1 khả thi tại θ = 0 nhưng không có điểm khả thi nào ở gần nó khi θ > 0. V rơi từ 1 xuống 0.', 'Only x = 0 is left. The point x = 1 is feasible at θ = 0, but no feasible point is near it for θ > 0. V drops from 1 to 0.'),
     uhc: t <= 0
-      ? 'Chỉ có x = 0, nên V = 0. Kéo θ qua 0 để xem tập khả thi bung ra.'
-      : 'Cả đoạn [0, 1] xuất hiện ngay sau θ = 0, gồm các điểm ở xa C(0) = {0}. V vọt từ 0 lên 1.',
-    compact: `C(θ) = (0, 1) thiếu hai đầu mút. Điểm thứ ${n} cho f = ${x}, vẫn dưới 1. Kéo n: luôn có điểm tốt hơn, không có điểm tốt nhất.`,
-    fcont: `f(x) = x khi x < 1, nhưng f(1) = 0. Điểm thứ ${n} cho f = ${x}. Dãy tiến về x = 1, và đúng tại đó f rơi xuống 0. Không có điểm tốt nhất.`,
+      ? tr('Chỉ có x = 0, nên V = 0. Kéo θ qua 0 để xem tập khả thi bung ra.', 'Only x = 0 is feasible, so V = 0. Move θ past 0 to see the feasible set expand.')
+      : tr('Cả đoạn [0, 1] xuất hiện ngay sau θ = 0, gồm các điểm ở xa C(0) = {0}. V vọt từ 0 lên 1.', 'The whole interval [0, 1] appears right after θ = 0, including points far from C(0) = {0}. V jumps from 0 to 1.'),
+    compact: tr(`C(θ) = (0, 1) thiếu hai đầu mút. Điểm thứ ${n} cho f = ${x}, vẫn dưới 1. Kéo n: luôn có điểm tốt hơn, không có điểm tốt nhất.`, `C(θ) = (0, 1) lacks its endpoints. Point number ${n} gives f = ${x}, still below 1. Move n: there is always a better point and never a best one.`),
+    fcont: tr(`f(x) = x khi x < 1, nhưng f(1) = 0. Điểm thứ ${n} cho f = ${x}. Dãy tiến về x = 1, và đúng tại đó f rơi xuống 0. Không có điểm tốt nhất.`, `f(x) = x for x < 1, but f(1) = 0. Point number ${n} gives f = ${x}. The sequence tends to x = 1, exactly where f drops to 0. There is no best point.`),
   }[name];
 }
 
@@ -65,8 +64,8 @@ export function mount(container, { onConditionChange } = {}) {
   let raf = 0;
 
   const root = d3.select(container).append('div').attr('class', 'viz');
-  root.append('p').attr('class', 'viz-note').text('Ví dụ minh họa, không phải chứng minh');
-  const chips = root.append('div').attr('class', 'viz-conds').attr('role', 'group').attr('aria-label', 'Điều kiện của định lý')
+  const note = root.append('p').attr('class', 'viz-note');
+  const chips = root.append('div').attr('class', 'viz-conds').attr('role', 'group')
     .selectAll('button').data(CONDITIONS).join('button').attr('type', 'button').attr('id', d => `viz-${d}`)
     .on('click', (_, d) => setCondition(d, name === d));
   chips.append('span').attr('class', 'mark').attr('aria-hidden', 'true');
@@ -74,10 +73,10 @@ export function mount(container, { onConditionChange } = {}) {
 
   const plots = root.append('div').attr('class', 'viz-plots');
   const left = plots.append('div');
-  left.append('h4').text('Chọn x tốt nhất trong C(θ)');
+  const headA = left.append('h4');
   const svgA = left.append('svg').attr('role', 'img');
   const right = plots.append('div');
-  right.append('h4').text('Giá trị tối đa khi θ thay đổi');
+  const headB = right.append('h4');
   const svgB = right.append('svg').attr('role', 'img').attr('class', 'drag');
 
   const control = root.append('div').attr('class', 'viz-control');
@@ -90,7 +89,7 @@ export function mount(container, { onConditionChange } = {}) {
   const text = out.append('div').attr('class', 'viz-say');
   const read = text.append('p').attr('class', 'viz-read');
   const story = text.append('p');
-  const concl = out.append('ul').attr('class', 'viz-concl').attr('aria-label', 'Kết luận của định lý');
+  const concl = out.append('ul').attr('class', 'viz-concl');
 
   const usesN = () => name === 'compact' || name === 'fcont';
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
@@ -126,17 +125,21 @@ export function mount(container, { onConditionChange } = {}) {
   function syncState() {
     const states = Object.fromEntries(CONDITIONS.map(c => [c, c !== name]));
     chips.classed('is-broken', c => !states[c]).attr('aria-pressed', c => String(!states[c]))
-      .attr('aria-label', c => `${LABELS[c]}: ${states[c] ? 'thỏa' : 'bị phá'}`);
+      .attr('aria-label', c => `${pick(LABELS[c])}: ${states[c] ? tr('thỏa', 'holds') : tr('bị phá', 'broken')}`);
     chips.select('.mark').text(c => (states[c] ? '✓' : '✗'));
-    chips.select('.txt').text(c => LABELS[c]);
+    chips.select('.txt').text(c => pick(LABELS[c]));
+    note.text(tr('Ví dụ minh họa, không phải chứng minh', 'An illustration, not a proof'));
+    headA.text(tr('Chọn x tốt nhất trong C(θ)', 'Choose the best x in C(θ)'));
+    headB.text(tr('Giá trị tối đa khi θ thay đổi', 'Maximum value as θ changes'));
+    concl.attr('aria-label', tr('Kết luận của định lý', 'Conclusions of the theorem'));
     slider.attr('min', usesN() ? 1 : THETA[0]).attr('max', usesN() ? N_MAX : THETA[1]).attr('step', usesN() ? 1 : 0.01)
-      .attr('aria-label', usesN() ? 'Số thứ tự n của dãy' : 'Tham số θ');
-    play.text(usesN() ? 'Chạy dãy' : 'Quét θ');
+      .attr('aria-label', usesN() ? tr('Số thứ tự n của dãy', 'Index n of the sequence') : tr('Tham số θ', 'Parameter θ'));
+    play.text(usesN() ? tr('Chạy dãy', 'Run the sequence') : tr('Quét θ', 'Sweep θ'));
     const k = conclusions(name);
     concl.selectAll('li').data([
-      [k.exists, 'Có nghiệm tối ưu: C*(θ) khác rỗng', 'Không có nghiệm: C*(θ) rỗng với mọi θ'],
-      [k.Vcont, 'V liên tục', k.Vcont === null ? 'V không xác định vì không đạt max' : 'V nhảy tại θ = 0'],
-      [k.argmaxUhc, 'C* là uhc', k.argmaxUhc === null ? 'Không còn nghiệm để nói về C*' : 'C* không uhc tại θ = 0'],
+      [k.exists, tr('Có nghiệm tối ưu: C*(θ) khác rỗng', 'A maximizer exists: C*(θ) is nonempty'), tr('Không có nghiệm: C*(θ) rỗng với mọi θ', 'No maximizer: C*(θ) is empty for every θ')],
+      [k.Vcont, tr('V liên tục', 'V is continuous'), k.Vcont === null ? tr('V không xác định vì không đạt max', 'V is undefined because the maximum is not attained') : tr('V nhảy tại θ = 0', 'V jumps at θ = 0')],
+      [k.argmaxUhc, tr('C* là uhc', 'C* is uhc'), k.argmaxUhc === null ? tr('Không còn nghiệm để nói về C*', 'There is no maximizer, so C* is empty') : tr('C* không uhc tại θ = 0', 'C* is not uhc at θ = 0')],
     ]).join('li').attr('class', d => (d[0] ? '' : 'is-broken')).html('')
       .call(li => { li.append('span').text(d => (d[0] ? '✓' : '✗')); li.append('span').text(d => (d[0] ? d[1] : d[2])); });
     onConditionChange?.(states);
@@ -175,7 +178,7 @@ export function mount(container, { onConditionChange } = {}) {
 
     // Mức V hoặc cận trên đúng
     L(g, 'dash', x(0), y(s.sup), x(1.6), y(s.sup));
-    txt(g, s.attained ? 'm' : 'red', x(1.6), y(s.sup) - 8, s.attained ? `V(θ) = ${short(s.sup)}` : 'sup = 1, không đạt', 'end');
+    txt(g, s.attained ? 'm' : 'red', x(1.6), y(s.sup) - 8, s.attained ? `V(θ) = ${short(s.sup)}` : tr('sup = 1, không đạt', 'sup = 1, not attained'), 'end');
 
     // C(θ) trên trục hoành và phần đồ thị f nằm trên C(θ)
     if (c.hi > c.lo) {
@@ -189,8 +192,8 @@ export function mount(container, { onConditionChange } = {}) {
     if (s.attained) {
       L(g, 'dash', x(s.argmax), y(0), x(s.argmax), y(s.sup));
       dot(g, 'dot', x(s.argmax), y(f(s.argmax)), 7);
-      if (name === 'lhc' && t > 0) { L(g, 'dash red', x(1), y(0), x(1), y(1)); dot(g, 'hole red', x(1), y(1)); dot(g, 'hole red', x(1), y(0)); txt(g, 'red', x(1) + 10, y(0.3), 'x = 1 biến mất'); }
-      if (name === 'uhc' && t > 0) txt(g, 'red', x(1) + 10, y(0.3), 'x = 1 xuất hiện');
+      if (name === 'lhc' && t > 0) { L(g, 'dash red', x(1), y(0), x(1), y(1)); dot(g, 'hole red', x(1), y(1)); dot(g, 'hole red', x(1), y(0)); txt(g, 'red', x(1) + 10, y(0.3), tr('x = 1 biến mất', 'x = 1 vanishes')); }
+      if (name === 'uhc' && t > 0) txt(g, 'red', x(1) + 10, y(0.3), tr('x = 1 xuất hiện', 'x = 1 appears'));
     } else {
       for (let k = 1; k <= n; k++) dot(g, 'dot', x(sequence(k)), y(sequence(k)), k === n ? 6 : 3);
       L(g, 'dash', x(sequence(n)), y(0), x(sequence(n)), y(sequence(n)));
@@ -198,7 +201,7 @@ export function mount(container, { onConditionChange } = {}) {
       if (name === 'fcont') { L(g, 'dash red', x(1), y(1), x(1), y(0)); dot(g, 'dot red', x(1), y(0)); txt(g, 'red', x(1) + 10, y(0) - 10, 'f(1) = 0'); }
     }
     if (s.sup > 0.2) txt(g, 'm', x(1.6), y(0) - 8, 'x', 'end');   // V = 0 thì nhãn V(θ) chiếm chỗ này
-    g.attr('aria-label', `Hàm f trên tập khả thi. ${read.text()}`);
+    g.attr('aria-label', tr(`Hàm f trên tập khả thi. ${read.text()}`, `f on the feasible set. ${read.text()}`));
   }
 
   function drawTheta(w) {
@@ -234,7 +237,7 @@ export function mount(container, { onConditionChange } = {}) {
 
     if (usesN()) {
       L(g, 'dash red', x(-1), yV(1), x(1), yV(1));
-      txt(g, 'red', x(0), yV(1) - 10, 'sup = 1 với mọi θ, nhưng max không tồn tại', 'middle');
+      txt(g, 'red', x(0), yV(1) - 10, tr('sup = 1 với mọi θ, nhưng max không tồn tại', 'sup = 1 for every θ, but no maximum exists'), 'middle');
     } else {
       // V(θ): chỉ vẽ phần θ đã đi qua
       const V = d => solve(name, d).sup, line = d3.line().x(d => x(d)).y(d => yV(V(d)));
@@ -250,15 +253,15 @@ export function mount(container, { onConditionChange } = {}) {
       txt(g, 'm', x(t) + (flip ? -10 : 12), yV(V(t)) - 12, 'V(θ)', flip ? 'end' : 'start');
     }
     svgB.node().__x = x;
-    g.attr('aria-label', `Đồ thị V và tập khả thi theo θ. ${read.text()}`);
+    g.attr('aria-label', tr(`Đồ thị V và tập khả thi theo θ. ${read.text()}`, `V and the feasible set against θ. ${read.text()}`));
   }
 
   function draw() {
     const c = CASES[name].C(t), s = solve(name, t);
-    const set = c.open ? '(0; 1)' : c.hi > c.lo ? `[0; ${short(c.hi)}]` : '{0}';
+    const set = c.open ? tr('(0; 1)', '(0, 1)') : c.hi > c.lo ? `[0${lang() === 'en' ? ',' : ';'} ${short(c.hi)}]` : '{0}';
     label.text(usesN() ? `n = ${n}` : `θ = ${num(t)}`);
     slider.property('value', usesN() ? n : t);
-    read.text(usesN() ? `C(θ) = ${set}. xₙ = n/(n+1) = ${num(sequence(n))}.` : `C(θ) = ${set}. V(θ) = ${short(s.sup)}, đạt tại x = ${short(s.argmax)}.`);
+    read.text(usesN() ? `C(θ) = ${set}. xₙ = n/(n+1) = ${num(sequence(n))}.` : tr(`C(θ) = ${set}. V(θ) = ${short(s.sup)}, đạt tại x = ${short(s.argmax)}.`, `C(θ) = ${set}. V(θ) = ${short(s.sup)}, attained at x = ${short(s.argmax)}.`));
     story.text(say(name, t, n));
     drawSlice(svgA.node().clientWidth || 340);
     drawTheta(svgB.node().clientWidth || 340);
@@ -275,7 +278,8 @@ export function mount(container, { onConditionChange } = {}) {
 
   let width = 0;
   const ro = new ResizeObserver(() => { const w = container.clientWidth; if (w !== width) { width = w; draw(); } });
+  const off = onLang(() => { syncState(); draw(); });
   syncState(); draw(); ro.observe(container);
 
-  return { setCondition, destroy() { stop(); ro.disconnect(); root.remove(); } };
+  return { setCondition, destroy() { stop(); off(); ro.disconnect(); root.remove(); } };
 }

@@ -1,105 +1,1513 @@
 {
-  "cards": [
+ "layers": [
+  {
+   "n": 1,
+   "title": {
+    "vi": "Nền toán",
+    "en": "Mathematics"
+   },
+   "drawing": "tang",
+   "desc": {
+    "vi": "Ngôn ngữ chung để đọc và viết kinh tế học hiện đại: dãy số, topo, giải tích lồi, tối ưu tĩnh và động, điểm bất động.",
+    "en": "The shared language of modern economics: sequences, topology, convexity, static and dynamic optimization, fixed points."
+   },
+   "modules": [
     {
-      "id": "weierstrass",
-      "tier": 1,
-      "title": "Định lý Weierstrass",
-      "prereqs": [],
-      "ready": false
+     "id": "1.1",
+     "title": {
+      "vi": "Dãy số và hệ động lực rời rạc",
+      "en": "Sequences and discrete dynamics"
+     },
+     "desc": {
+      "vi": "Hội tụ đơn điệu, dãy Cauchy, ổn định của điểm dừng.",
+      "en": "Monotone convergence, Cauchy sequences, stability of steady states."
+     },
+     "prereqs": [],
+     "drawing": "cob",
+     "status": "open",
+     "cards": [
+      {
+       "id": "monotone-convergence",
+       "order": 1,
+       "title": {
+        "vi": "Hội tụ đơn điệu",
+        "en": "Monotone convergence"
+       },
+       "prereqs": [],
+       "ready": false
+      },
+      {
+       "id": "bolzano-weierstrass",
+       "order": 2,
+       "title": {
+        "vi": "Bolzano–Weierstrass",
+        "en": "Bolzano–Weierstrass"
+       },
+       "prereqs": [
+        "monotone-convergence"
+       ],
+       "ready": false
+      },
+      {
+       "id": "cauchy-completeness",
+       "order": 3,
+       "title": {
+        "vi": "Dãy Cauchy và tính đầy đủ",
+        "en": "Cauchy sequences and completeness"
+       },
+       "prereqs": [
+        "bolzano-weierstrass"
+       ],
+       "ready": false
+      },
+      {
+       "id": "linear-difference",
+       "order": 4,
+       "title": {
+        "vi": "Phương trình sai phân tuyến tính",
+        "en": "Linear difference equations"
+       },
+       "prereqs": [
+        "monotone-convergence"
+       ],
+       "ready": false
+      },
+      {
+       "id": "fixed-point-stability-1d",
+       "order": 5,
+       "title": {
+        "vi": "Ổn định của điểm dừng một chiều",
+        "en": "Stability of a one-dimensional steady state"
+       },
+       "prereqs": [
+        "linear-difference"
+       ],
+       "ready": false
+      }
+     ]
     },
     {
-      "id": "berge-maximum",
-      "tier": 2,
-      "title": "Berge Maximum Theorem",
-      "prereqs": [
+     "id": "1.2",
+     "title": {
+      "vi": "Không gian metric và topo",
+      "en": "Metric spaces and topology"
+     },
+     "desc": {
+      "vi": "Tập mở và đóng, tính compact, liên tục, định lý Weierstrass, ánh xạ đa trị.",
+      "en": "Open and closed sets, compactness, continuity, the Weierstrass theorem, correspondences."
+     },
+     "prereqs": [
+      "1.1"
+     ],
+     "drawing": "ball",
+     "status": "open",
+     "cards": [
+      {
+       "id": "metric-open-closed",
+       "order": 1,
+       "title": {
+        "vi": "Không gian metric, tập mở và tập đóng",
+        "en": "Metric spaces, open and closed sets"
+       },
+       "prereqs": [
+        "cauchy-completeness"
+       ],
+       "ready": false
+      },
+      {
+       "id": "compactness",
+       "order": 2,
+       "title": {
+        "vi": "Tính compact",
+        "en": "Compactness"
+       },
+       "prereqs": [
+        "metric-open-closed",
+        "bolzano-weierstrass"
+       ],
+       "ready": false
+      },
+      {
+       "id": "continuity-metric",
+       "order": 3,
+       "title": {
+        "vi": "Hàm liên tục",
+        "en": "Continuity"
+       },
+       "prereqs": [
+        "metric-open-closed"
+       ],
+       "ready": false
+      },
+      {
+       "id": "weierstrass",
+       "order": 4,
+       "title": {
+        "vi": "Định lý Weierstrass",
+        "en": "Weierstrass theorem"
+       },
+       "prereqs": [
+        "compactness",
+        "continuity-metric"
+       ],
+       "ready": false
+      },
+      {
+       "id": "correspondences",
+       "order": 5,
+       "title": {
+        "vi": "Ánh xạ đa trị: uhc, lhc, đồ thị đóng",
+        "en": "Correspondences: uhc, lhc, closed graph"
+       },
+       "prereqs": [
+        "compactness",
+        "continuity-metric"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "title": {
+      "vi": "Giải tích lồi",
+      "en": "Convex analysis"
+     },
+     "desc": {
+      "vi": "Tập lồi, hàm lồi và tựa lõm, Hessian, siêu phẳng tách, bổ đề Farkas.",
+      "en": "Convex sets, convex and quasiconcave functions, the Hessian, separating hyperplanes, the Farkas lemma."
+     },
+     "prereqs": [
+      "1.2"
+     ],
+     "drawing": "convex",
+     "status": "open",
+     "cards": [
+      {
+       "id": "convex-sets-functions",
+       "order": 1,
+       "title": {
+        "vi": "Tập lồi và hàm lồi",
+        "en": "Convex sets and convex functions"
+       },
+       "prereqs": [],
+       "ready": false
+      },
+      {
+       "id": "hessian-definiteness",
+       "order": 2,
+       "title": {
+        "vi": "Hessian và tính xác định dấu",
+        "en": "Hessian and definiteness"
+       },
+       "prereqs": [
+        "convex-sets-functions"
+       ],
+       "ready": false
+      },
+      {
+       "id": "quasiconcavity",
+       "order": 3,
+       "title": {
+        "vi": "Hàm tựa lõm",
+        "en": "Quasiconcavity"
+       },
+       "prereqs": [
+        "hessian-definiteness"
+       ],
+       "ready": false
+      },
+      {
+       "id": "separating-hyperplane",
+       "order": 4,
+       "title": {
+        "vi": "Siêu phẳng tách",
+        "en": "Separating and supporting hyperplanes"
+       },
+       "prereqs": [
+        "convex-sets-functions",
+        "compactness"
+       ],
+       "ready": false
+      },
+      {
+       "id": "farkas-lemma",
+       "order": 5,
+       "title": {
+        "vi": "Bổ đề Farkas",
+        "en": "Farkas lemma"
+       },
+       "prereqs": [
+        "separating-hyperplane"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "title": {
+      "vi": "Tối ưu tĩnh",
+      "en": "Static optimization"
+     },
+     "desc": {
+      "vi": "Lagrange, KKT, điều kiện đủ, hàm ẩn, định lý bao, định lý Berge.",
+      "en": "Lagrange, KKT, sufficiency, implicit functions, the envelope theorem, the maximum theorem."
+     },
+     "prereqs": [
+      "1.3"
+     ],
+     "drawing": "tang",
+     "status": "open",
+     "cards": [
+      {
+       "id": "unconstrained-foc-soc",
+       "order": 1,
+       "title": {
+        "vi": "Tối ưu không ràng buộc",
+        "en": "Unconstrained optimization"
+       },
+       "prereqs": [
+        "hessian-definiteness"
+       ],
+       "ready": false
+      },
+      {
+       "id": "implicit-function",
+       "order": 2,
+       "title": {
+        "vi": "Định lý hàm ẩn",
+        "en": "Implicit function theorem"
+       },
+       "prereqs": [
+        "unconstrained-foc-soc"
+       ],
+       "ready": false
+      },
+      {
+       "id": "lagrange-equality",
+       "order": 3,
+       "title": {
+        "vi": "Nhân tử Lagrange",
+        "en": "Lagrange multipliers"
+       },
+       "prereqs": [
+        "implicit-function"
+       ],
+       "ready": false
+      },
+      {
+       "id": "kkt-cq",
+       "order": 4,
+       "title": {
+        "vi": "KKT và constraint qualification",
+        "en": "KKT and constraint qualification"
+       },
+       "hook": {
+        "vi": "Nới ngân sách thêm một đồng đáng giá bao nhiêu? Khi nào con số đó không tồn tại?",
+        "en": "How much is one more unit of budget worth? When does that number fail to exist?"
+       },
+       "prereqs": [
+        "lagrange-equality",
+        "farkas-lemma"
+       ],
+       "viz": "kkt-cq",
+       "notation": [
+        {
+         "symbol": "$I(x^*)$",
+         "meaning": {
+          "vi": "tập chỉ số các ràng buộc chặt tại $x^*$",
+          "en": "index set of the constraints that bind at $x^*$"
+         }
+        },
+        {
+         "symbol": "$\\lambda_i$",
+         "meaning": {
+          "vi": "nhân tử của ràng buộc $g_i\\le0$",
+          "en": "multiplier of the constraint $g_i\\le0$"
+         }
+        },
+        {
+         "symbol": "$A$",
+         "meaning": {
+          "vi": "ma trận có các hàng $\\nabla g_i(x^*)$, $i\\in I(x^*)$",
+          "en": "matrix with rows $\\nabla g_i(x^*)$, $i\\in I(x^*)$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "kkt-sufficiency",
+       "order": 5,
+       "title": {
+        "vi": "Khi nào KKT là đủ",
+        "en": "When KKT is sufficient"
+       },
+       "prereqs": [
+        "kkt-cq",
+        "quasiconcavity"
+       ],
+       "ready": false
+      },
+      {
+       "id": "slater-saddlepoint",
+       "order": 6,
+       "title": {
+        "vi": "Điều kiện Slater và điểm yên ngựa",
+        "en": "Slater condition and saddle points"
+       },
+       "prereqs": [
+        "kkt-sufficiency",
+        "separating-hyperplane"
+       ],
+       "ready": false
+      },
+      {
+       "id": "envelope",
+       "order": 7,
+       "title": {
+        "vi": "Định lý bao (envelope theorem)",
+        "en": "The envelope theorem"
+       },
+       "hook": {
+        "vi": "Giá cà phê tăng một chút. Lợi nhuận của trang trại tăng bao nhiêu, khi trang trại được tự chỉnh sản lượng?",
+        "en": "The price of coffee rises slightly. By how much does the profit of a farm rise when the farm can adjust its output?"
+       },
+       "prereqs": [
+        "weierstrass",
+        "lagrange-equality"
+       ],
+       "viz": "envelope",
+       "notation": [
+        {
+         "symbol": "$f_\\theta$",
+         "meaning": {
+          "vi": "đạo hàm riêng của $f$ theo tham số $\\theta$",
+          "en": "partial derivative of $f$ in the parameter $\\theta$"
+         }
+        },
+        {
+         "symbol": "$V'(\\theta^+),V'(\\theta^-)$",
+         "meaning": {
+          "vi": "đạo hàm phải và đạo hàm trái của $V$",
+          "en": "right and left derivatives of $V$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "berge-maximum",
+       "order": 8,
+       "title": {
+        "vi": "Định lý Berge (maximum theorem)",
+        "en": "The Berge maximum theorem"
+       },
+       "hook": {
+        "vi": "Giá gạo tăng một chút. Lựa chọn tối ưu của hộ gia đình có nhảy đột ngột không?",
+        "en": "The price of rice rises slightly. Can the best choice of a household jump?"
+       },
+       "prereqs": [
+        "weierstrass",
+        "correspondences"
+       ],
+       "viz": "berge-maximum",
+       "notation": [
+        {
+         "symbol": "$C:\\Theta\\rightrightarrows X$",
+         "meaning": {
+          "vi": "correspondence từ $\\Theta$ vào $X$",
+          "en": "correspondence from $\\Theta$ to $X$"
+         }
+        },
+        {
+         "symbol": "$C^*(\\theta)$",
+         "meaning": {
+          "vi": "tập nghiệm tại $\\theta$",
+          "en": "set of maximizers at $\\theta$"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "title": {
+      "vi": "Phương trình vi phân và sai phân",
+      "en": "Differential and difference equations"
+     },
+     "desc": {
+      "vi": "Hệ tuyến tính, tuyến tính hóa, đường yên ngựa, sơ đồ pha.",
+      "en": "Linear systems, linearization, saddle paths, phase diagrams."
+     },
+     "prereqs": [
+      "1.1"
+     ],
+     "drawing": "phase",
+     "status": "open",
+     "cards": [
+      {
+       "id": "linear-ode",
+       "order": 1,
+       "title": {
+        "vi": "Phương trình vi phân tuyến tính bậc nhất",
+        "en": "First-order linear differential equations"
+       },
+       "prereqs": [
+        "linear-difference"
+       ],
+       "ready": false
+      },
+      {
+       "id": "linear-systems-2d",
+       "order": 2,
+       "title": {
+        "vi": "Hệ tuyến tính hai chiều",
+        "en": "Linear systems in two dimensions"
+       },
+       "prereqs": [
+        "linear-ode"
+       ],
+       "ready": false
+      },
+      {
+       "id": "linearization",
+       "order": 3,
+       "title": {
+        "vi": "Tuyến tính hóa",
+        "en": "Linearization"
+       },
+       "prereqs": [
+        "linear-systems-2d"
+       ],
+       "ready": false
+      },
+      {
+       "id": "stable-manifold",
+       "order": 4,
+       "title": {
+        "vi": "Đường yên ngựa và đa tạp ổn định",
+        "en": "Saddle paths and the stable manifold"
+       },
+       "prereqs": [
+        "linearization"
+       ],
+       "ready": false
+      },
+      {
+       "id": "phase-diagram",
+       "order": 5,
+       "title": {
+        "vi": "Dựng sơ đồ pha",
+        "en": "Building a phase diagram"
+       },
+       "prereqs": [
+        "stable-manifold"
+       ],
+       "ready": false
+      },
+      {
+       "id": "ramsey-phase",
+       "order": 6,
+       "title": {
+        "vi": "Sơ đồ pha Ramsey",
+        "en": "The Ramsey phase diagram"
+       },
+       "hook": {
+        "vi": "Một nước nghèo vốn nên tiêu dùng bao nhiêu ngay hôm nay? Vì sao chỉ có đúng một câu trả lời?",
+        "en": "How much should a capital-poor country consume today? Why is there exactly one answer?"
+       },
+       "prereqs": [
+        "phase-diagram"
+       ],
+       "viz": "ramsey-phase",
+       "notation": [
+        {
+         "symbol": "$\\sigma(c)$",
+         "meaning": {
+          "vi": "độ co giãn của lợi ích biên, hằng số với CRRA",
+          "en": "elasticity of marginal utility, constant under CRRA"
+         }
+        },
+        {
+         "symbol": "$\\mu(t)$",
+         "meaning": {
+          "vi": "giá trị hiện tại của một đơn vị vốn tại $t$",
+          "en": "present value of a unit of capital at $t$"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "title": {
+      "vi": "Tối ưu động",
+      "en": "Dynamic optimization"
+     },
+     "desc": {
+      "vi": "Phương trình Bellman, Euler, transversality, nguyên lý cực đại.",
+      "en": "Bellman equations, Euler equations, transversality, the maximum principle."
+     },
+     "prereqs": [
+      "1.4",
+      "1.5",
+      "1.7"
+     ],
+     "drawing": "vfi",
+     "status": "open",
+     "cards": [
+      {
+       "id": "bellman-principle",
+       "order": 1,
+       "title": {
+        "vi": "Nguyên lý tối ưu và phương trình Bellman",
+        "en": "Principle of optimality and the Bellman equation"
+       },
+       "prereqs": [
         "weierstrass"
-      ],
-      "hook": "Giá thay đổi một chút, lựa chọn tối ưu của hộ gia đình có nhảy đột ngột không?",
-      "ready": true
-    },
-    {
-      "id": "envelope",
-      "tier": 2,
-      "title": "Envelope theorem",
-      "prereqs": [
+       ],
+       "ready": false
+      },
+      {
+       "id": "contraction-vfi",
+       "order": 2,
+       "title": {
+        "vi": "Ánh xạ co và value function iteration",
+        "en": "Contraction mapping and value function iteration"
+       },
+       "hook": {
+        "vi": "Một gia đình phải chọn tiết kiệm cho mọi năm về sau. Làm sao giải bài toán vô hạn kỳ bằng một phép tính lặp đi lặp lại?",
+        "en": "A family must choose its saving for every future year. How can one repeated computation solve a problem with infinitely many periods?"
+       },
+       "prereqs": [
+        "bellman-principle",
+        "banach-fixed-point",
         "berge-maximum"
-      ],
-      "hook": "Giá cà phê tăng một chút. Lợi nhuận của trang trại tăng bao nhiêu, khi trang trại được tự chỉnh sản lượng?",
-      "ready": true
+       ],
+       "viz": "contraction-vfi",
+       "notation": [
+        {
+         "symbol": "$T$",
+         "meaning": {
+          "vi": "toán tử Bellman, hoặc ánh xạ co tổng quát",
+          "en": "the Bellman operator, or a general contraction"
+         }
+        },
+        {
+         "symbol": "$\\beta$",
+         "meaning": {
+          "vi": "hệ số chiết khấu, cũng là hệ số co",
+          "en": "the discount factor, also the modulus of the contraction"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "euler-tvc",
+       "order": 3,
+       "title": {
+        "vi": "Phương trình Euler và transversality",
+        "en": "Euler equation and transversality"
+       },
+       "prereqs": [
+        "bellman-principle",
+        "kkt-sufficiency"
+       ],
+       "ready": false
+      },
+      {
+       "id": "pontryagin",
+       "order": 4,
+       "title": {
+        "vi": "Nguyên lý cực đại Pontryagin",
+        "en": "Pontryagin maximum principle"
+       },
+       "prereqs": [
+        "euler-tvc",
+        "phase-diagram"
+       ],
+       "ready": false
+      }
+     ]
     },
     {
-      "id": "kkt-cq",
-      "tier": 2,
-      "title": "KKT và constraint qualification",
-      "prereqs": [],
-      "hook": "Nới ngân sách thêm một đồng đáng giá bao nhiêu? Khi nào con số đó không tồn tại?",
-      "ready": true
+     "id": "1.7",
+     "title": {
+      "vi": "Định lý điểm bất động",
+      "en": "Fixed-point theorems"
+     },
+     "desc": {
+      "vi": "Ánh xạ co, Brouwer, Kakutani, Tarski.",
+      "en": "Contraction mappings, Brouwer, Kakutani, Tarski."
+     },
+     "prereqs": [
+      "1.2",
+      "1.3"
+     ],
+     "drawing": "fixed",
+     "status": "open",
+     "cards": [
+      {
+       "id": "banach-fixed-point",
+       "order": 1,
+       "title": {
+        "vi": "Định lý điểm bất động Banach",
+        "en": "Banach fixed-point theorem"
+       },
+       "prereqs": [
+        "cauchy-completeness",
+        "metric-open-closed"
+       ],
+       "ready": false
+      },
+      {
+       "id": "brouwer-kakutani",
+       "order": 2,
+       "title": {
+        "vi": "Brouwer và Kakutani",
+        "en": "Brouwer and Kakutani"
+       },
+       "hook": {
+        "vi": "Giá cả các thị trường phụ thuộc lẫn nhau. Có chắc tồn tại một bộ giá mà ở đó mọi người cùng hài lòng với lựa chọn của mình không?",
+        "en": "Prices in different markets depend on one another. Must there be a price vector at which everyone is content with their choice?"
+       },
+       "prereqs": [
+        "convex-sets-functions",
+        "correspondences"
+       ],
+       "viz": "brouwer-kakutani",
+       "notation": [
+        {
+         "symbol": "$F:K\\rightrightarrows K$",
+         "meaning": {
+          "vi": "correspondence từ $K$ vào chính nó",
+          "en": "correspondence from $K$ into itself"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "tarski-fixed-point",
+       "order": 3,
+       "title": {
+        "vi": "Định lý điểm bất động Tarski",
+        "en": "Tarski fixed-point theorem"
+       },
+       "prereqs": [
+        "brouwer-kakutani"
+       ],
+       "ready": false
+      }
+     ]
     },
     {
-      "id": "implicit-function",
-      "tier": 2,
-      "title": "Định lý hàm ẩn",
-      "prereqs": [],
-      "ready": false
+     "id": "1.8",
+     "title": {
+      "vi": "Monotone comparative statics",
+      "en": "Monotone comparative statics"
+     },
+     "desc": {
+      "vi": "Supermodularity, Topkis, Milgrom và Shannon.",
+      "en": "Supermodularity, Topkis, Milgrom and Shannon."
+     },
+     "prereqs": [
+      "1.4",
+      "1.7"
+     ],
+     "drawing": "mcs",
+     "status": "open",
+     "cards": [
+      {
+       "id": "supermodularity",
+       "order": 1,
+       "title": {
+        "vi": "Supermodularity và increasing differences",
+        "en": "Supermodularity and increasing differences"
+       },
+       "prereqs": [
+        "hessian-definiteness",
+        "tarski-fixed-point"
+       ],
+       "ready": false
+      },
+      {
+       "id": "topkis",
+       "order": 2,
+       "title": {
+        "vi": "Định lý Topkis",
+        "en": "The Topkis theorem"
+       },
+       "hook": {
+        "vi": "Công nghệ mới giúp lao động có kỹ năng làm ra nhiều hơn. Doanh nghiệp có chắc sẽ thuê nhiều hơn không, nếu ta không biết hàm chi phí có lồi hay không?",
+        "en": "A new technology makes skilled workers more productive. Will the firm hire more of them if nothing is known about the convexity of its costs?"
+       },
+       "prereqs": [
+        "supermodularity"
+       ],
+       "viz": "topkis",
+       "notation": [
+        {
+         "symbol": "$x\\wedge x',\\ x\\vee x'$",
+         "meaning": {
+          "vi": "min và max từng tọa độ",
+          "en": "coordinatewise minimum and maximum"
+         }
+        },
+        {
+         "symbol": "$X^*(\\theta)$",
+         "meaning": {
+          "vi": "tập nghiệm tại $\\theta$",
+          "en": "set of maximizers at $\\theta$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "milgrom-shannon",
+       "order": 3,
+       "title": {
+        "vi": "Định lý Milgrom–Shannon",
+        "en": "Milgrom–Shannon theorem"
+       },
+       "prereqs": [
+        "topkis"
+       ],
+       "ready": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": {
+    "vi": "Lý thuyết lõi",
+    "en": "Core theory"
+   },
+   "drawing": "edge",
+   "desc": {
+    "vi": "Vi mô và vĩ mô năm đầu PhD: từ hành vi cá nhân tới cân bằng, từ tăng trưởng tới chu kỳ.",
+    "en": "First-year micro and macro: from individual choice to equilibrium, from growth to cycles."
+   },
+   "modules": [
+    {
+     "id": "2.1",
+     "title": {
+      "vi": "Người tiêu dùng và nhà sản xuất",
+      "en": "Consumers and producers"
+     },
+     "desc": {
+      "vi": "Lý thuyết lựa chọn, đối ngẫu, phân tích phúc lợi.",
+      "en": "Choice, duality, welfare analysis."
+     },
+     "prereqs": [
+      "1.4"
+     ],
+     "drawing": "budget",
+     "status": "planned",
+     "cards": []
     },
     {
-      "id": "topkis",
-      "tier": 3,
-      "title": "Định lý Topkis",
-      "prereqs": [],
-      "hook": "Công nghệ mới giúp lao động có kỹ năng làm ra nhiều hơn. Doanh nghiệp có chắc sẽ thuê nhiều hơn không, nếu ta không biết hàm chi phí có lồi hay không?",
-      "ready": true
+     "id": "2.2",
+     "title": {
+      "vi": "Cân bằng tổng thể",
+      "en": "General equilibrium"
+     },
+     "desc": {
+      "vi": "Hộp Edgeworth, các định lý phúc lợi, tồn tại cân bằng.",
+      "en": "The Edgeworth box, welfare theorems, existence."
+     },
+     "prereqs": [
+      "1.7"
+     ],
+     "drawing": "edge",
+     "status": "planned",
+     "cards": []
     },
     {
-      "id": "brouwer-kakutani",
-      "tier": 4,
-      "title": "Brouwer và Kakutani",
-      "prereqs": [
-        "berge-maximum"
-      ],
-      "hook": "Giá cả thị trường phụ thuộc lẫn nhau. Có chắc tồn tại một bộ giá mà ở đó mọi người cùng hài lòng với lựa chọn của mình không?",
-      "ready": true
+     "id": "2.3",
+     "title": {
+      "vi": "Lý thuyết trò chơi",
+      "en": "Game theory"
+     },
+     "desc": {
+      "vi": "Nash, trò chơi động, thông tin không đầy đủ.",
+      "en": "Nash, dynamic games, incomplete information."
+     },
+     "prereqs": [
+      "1.7"
+     ],
+     "drawing": "game",
+     "status": "planned",
+     "cards": []
     },
     {
-      "id": "contraction-vfi",
-      "tier": 5,
-      "title": "Contraction mapping và value function iteration",
-      "prereqs": [
-        "berge-maximum"
-      ],
-      "hook": "Một gia đình phải chọn tiết kiệm cho mọi năm về sau. Làm sao giải bài toán vô hạn kỳ bằng một phép tính lặp đi lặp lại?",
-      "ready": true
-    },
-    {
-      "id": "ramsey-phase",
-      "tier": 5,
-      "title": "Sơ đồ pha Ramsey",
-      "prereqs": [],
-      "hook": "Một nước nghèo vốn nên tiêu dùng bao nhiêu ngay hôm nay? Vì sao chỉ có đúng một câu trả lời?",
-      "ready": true
-    },
-    {
-      "id": "myerson-ironing",
-      "tier": 7,
-      "title": "Virtual value và ironing",
-      "prereqs": [
+     "id": "2.4",
+     "title": {
+      "vi": "Hợp đồng và mechanism design",
+      "en": "Contracts and mechanism design"
+     },
+     "desc": {
+      "vi": "Rủi ro đạo đức, lựa chọn nghịch, revelation principle.",
+      "en": "Moral hazard, adverse selection, the revelation principle."
+     },
+     "prereqs": [
+      "2.3"
+     ],
+     "drawing": "iron",
+     "status": "open",
+     "cards": [
+      {
+       "id": "myerson-ironing",
+       "order": 1,
+       "title": {
+        "vi": "Virtual value và ironing",
+        "en": "Virtual values and ironing"
+       },
+       "hook": {
+        "vi": "Nhà nước đấu giá một mỏ cát. Có nên đặt giá sàn cao đến mức đôi khi không bán được không?",
+        "en": "The state auctions a sand quarry. Should the floor price be so high that sometimes nothing is sold?"
+       },
+       "prereqs": [
         "envelope"
-      ],
-      "hook": "Nhà nước đấu giá một mỏ cát. Có nên đặt giá sàn cao đến mức đôi khi không bán được không?",
-      "ready": true
+       ],
+       "viz": "myerson-ironing",
+       "notation": [
+        {
+         "symbol": "$X_i(v_i)$",
+         "meaning": {
+          "vi": "xác suất thắng kỳ vọng của người $i$ có giá trị $v_i$",
+          "en": "expected winning probability of buyer $i$ with value $v_i$"
+         }
+        },
+        {
+         "symbol": "$\\varphi_i,\\ \\bar\\varphi_i$",
+         "meaning": {
+          "vi": "virtual value, trước và sau ironing",
+          "en": "virtual value, before and after ironing"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
     },
     {
-      "id": "dmp",
-      "tier": 8,
-      "title": "Mô hình tìm việc DMP",
-      "prereqs": [],
-      "ready": false
-    }
-  ],
-  "reading": [
+     "id": "2.5",
+     "title": {
+      "vi": "Tăng trưởng",
+      "en": "Growth"
+     },
+     "desc": {
+      "vi": "Solow, Ramsey, OLG, tăng trưởng nội sinh.",
+      "en": "Solow, Ramsey, OLG, endogenous growth."
+     },
+     "prereqs": [
+      "1.6"
+     ],
+     "drawing": "solow",
+     "status": "planned",
+     "cards": []
+    },
     {
-      "ch": 6,
-      "title": "MẪU: Dynamic Programming and Optimal Growth"
+     "id": "2.6",
+     "title": {
+      "vi": "Chu kỳ và tác nhân không đồng nhất",
+      "en": "Cycles and heterogeneous agents"
+     },
+     "desc": {
+      "vi": "RBC, New Keynesian, Aiyagari, HANK, tìm việc.",
+      "en": "RBC, New Keynesian, Aiyagari, HANK, job search."
+     },
+     "prereqs": [
+      "2.5"
+     ],
+     "drawing": "cycle",
+     "status": "planned",
+     "cards": [
+      {
+       "id": "dmp",
+       "order": 1,
+       "title": {
+        "vi": "Mô hình tìm việc DMP",
+        "en": "The DMP model of job search"
+       },
+       "prereqs": [
+        "contraction-vfi"
+       ],
+       "ready": false
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": {
+    "vi": "Thực nghiệm",
+    "en": "Empirics"
+   },
+   "drawing": "event",
+   "desc": {
+    "vi": "Từ kinh tế lượng lõi tới suy diễn nhân quả hiện đại và ước lượng cấu trúc.",
+    "en": "From core econometrics to modern causal inference and structural estimation."
+   },
+   "modules": [
+    {
+     "id": "3.1",
+     "title": {
+      "vi": "Kinh tế lượng lõi",
+      "en": "Core econometrics"
+     },
+     "desc": {
+      "vi": "OLS, GMM, MLE, sai số chuẩn.",
+      "en": "OLS, GMM, MLE, standard errors."
+     },
+     "prereqs": [
+      "1.2"
+     ],
+     "drawing": "ols",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "3.2",
+     "title": {
+      "vi": "DID và event study",
+      "en": "DID and event studies"
+     },
+     "desc": {
+      "vi": "Can thiệp lệch thời điểm, hiệu ứng không đồng nhất.",
+      "en": "Staggered adoption, heterogeneous effects."
+     },
+     "prereqs": [
+      "3.1"
+     ],
+     "drawing": "event",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "3.3",
+     "title": {
+      "vi": "IV và shift-share",
+      "en": "IV and shift-share"
+     },
+     "desc": {
+      "vi": "Công cụ yếu, Bartik, judge designs.",
+      "en": "Weak instruments, Bartik, judge designs."
+     },
+     "prereqs": [
+      "3.1"
+     ],
+     "drawing": "iv",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "3.4",
+     "title": {
+      "vi": "RDD",
+      "en": "Regression discontinuity"
+     },
+     "desc": {
+      "vi": "Chọn bandwidth, suy diễn, RD không gian.",
+      "en": "Bandwidth choice, inference, spatial RD."
+     },
+     "prereqs": [
+      "3.1"
+     ],
+     "drawing": "rdd",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "3.5",
+     "title": {
+      "vi": "Synthetic control",
+      "en": "Synthetic control"
+     },
+     "desc": {
+      "vi": "SCM, synthetic DID.",
+      "en": "SCM, synthetic DID."
+     },
+     "prereqs": [
+      "3.2"
+     ],
+     "drawing": "synth",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "3.6",
+     "title": {
+      "vi": "Ước lượng cấu trúc",
+      "en": "Structural estimation"
+     },
+     "desc": {
+      "vi": "Discrete choice động, BLP, SMM.",
+      "en": "Dynamic discrete choice, BLP, SMM."
+     },
+     "prereqs": [
+      "2.1",
+      "3.1"
+     ],
+     "drawing": "struct",
+     "status": "planned",
+     "cards": []
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": {
+    "vi": "Tính toán và dữ liệu",
+    "en": "Computation and data"
+   },
+   "drawing": "grid",
+   "desc": {
+    "vi": "Phương pháp số để giải mô hình, và cách làm việc tái lập được với dữ liệu lớn.",
+    "en": "Numerical methods for solving models, and reproducible work with large data."
+   },
+   "modules": [
+    {
+     "id": "4.1",
+     "title": {
+      "vi": "Lập trình và tái lập",
+      "en": "Programming and reproducibility"
+     },
+     "desc": {
+      "vi": "Git, cấu trúc dự án, replication package.",
+      "en": "Git, project layout, replication packages."
+     },
+     "prereqs": [],
+     "drawing": "git",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "4.2",
+     "title": {
+      "vi": "Phương pháp số",
+      "en": "Numerical methods"
+     },
+     "desc": {
+      "vi": "Nội suy, giải phương trình phi tuyến, tối ưu số.",
+      "en": "Interpolation, nonlinear solvers, optimization."
+     },
+     "prereqs": [
+      "1.4"
+     ],
+     "drawing": "interp",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "4.3",
+     "title": {
+      "vi": "VFI và EGM",
+      "en": "VFI and EGM"
+     },
+     "desc": {
+      "vi": "Lặp hàm giá trị, endogenous grid method.",
+      "en": "Value function iteration, endogenous grids."
+     },
+     "prereqs": [
+      "1.6",
+      "4.2"
+     ],
+     "drawing": "grid",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "4.4",
+     "title": {
+      "vi": "Dữ liệu không gian",
+      "en": "Spatial data"
+     },
+     "desc": {
+      "vi": "Raster, ảnh vệ tinh, đường đi của bão.",
+      "en": "Rasters, satellite images, storm tracks."
+     },
+     "prereqs": [
+      "4.1"
+     ],
+     "drawing": "raster",
+     "status": "planned",
+     "cards": []
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": {
+    "vi": "Năng lực nghiên cứu",
+    "en": "Research craft"
+   },
+   "drawing": "paper",
+   "desc": {
+    "vi": "Phần ít được dạy trong lớp: đặt câu hỏi, viết, trình bày, phản biện.",
+    "en": "The part that classes rarely teach: asking, writing, presenting, refereeing."
+   },
+   "modules": [
+    {
+     "id": "5.1",
+     "title": {
+      "vi": "Đặt câu hỏi",
+      "en": "Asking questions"
+     },
+     "desc": {
+      "vi": "Câu trả lời có đổi điều người ta đang tin không.",
+      "en": "Whether the answer would change what people believe."
+     },
+     "prereqs": [],
+     "drawing": "question",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "5.2",
+     "title": {
+      "vi": "Viết",
+      "en": "Writing"
+     },
+     "desc": {
+      "vi": "Phần mở đầu, câu ngắn, kết quả gắn với độ lớn.",
+      "en": "Introductions, short sentences, magnitudes."
+     },
+     "prereqs": [
+      "5.1"
+     ],
+     "drawing": "paper",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "5.3",
+     "title": {
+      "vi": "Trình bày",
+      "en": "Presenting"
+     },
+     "desc": {
+      "vi": "Seminar, job talk, trả lời câu hỏi khó.",
+      "en": "Seminars, job talks, hard questions."
+     },
+     "prereqs": [
+      "5.2"
+     ],
+     "drawing": "talk",
+     "status": "planned",
+     "cards": []
+    },
+    {
+     "id": "5.4",
+     "title": {
+      "vi": "Phản biện",
+      "en": "Refereeing"
+     },
+     "desc": {
+      "vi": "Đọc như một referee, tự phản biện trước.",
+      "en": "Read as a referee, criticize your own work first."
+     },
+     "prereqs": [
+      "5.2"
+     ],
+     "drawing": "referee",
+     "status": "planned",
+     "cards": []
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "ch": 6,
+   "title": {
+    "vi": "MẪU: Dynamic Programming and Optimal Growth",
+    "en": "SAMPLE: Dynamic Programming and Optimal Growth"
+   }
+  }
+ ],
+ "citations": [
+  {
+   "card": "berge-maximum",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.K",
+   "result": "Theorem M.K.6",
+   "pdf_page": 969,
+   "printed_page": 958,
+   "status": "verified"
+  },
+  {
+   "card": "berge-maximum",
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Propositions 33 and 34 (Berge)",
+   "pdf_page": 12,
+   "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "card": "brouwer-kakutani",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.I",
+   "result": "Theorem M.I.1",
+   "pdf_page": 958,
+   "printed_page": 947,
+   "status": "verified"
+  },
+  {
+   "card": "brouwer-kakutani",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.I",
+   "result": "Theorem M.I.2",
+   "pdf_page": 959,
+   "printed_page": 948,
+   "status": "verified"
+  },
+  {
+   "card": "brouwer-kakutani",
+   "source_id": "border-fixpt",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 3.2 and Corollary 3.7",
+   "pdf_page": 6,
+   "printed_page": 6,
+   "status": "verified"
+  },
+  {
+   "card": "contraction-vfi",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.9",
+   "pdf_page": 285,
+   "printed_page": 271,
+   "status": "verified"
+  },
+  {
+   "card": "contraction-vfi",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.3",
+   "pdf_page": 278,
+   "printed_page": 264,
+   "status": "verified"
+  },
+  {
+   "card": "contraction-vfi",
+   "source_id": "quantecon-os-numerical",
+   "ch": "",
+   "section": "",
+   "result": "Cake Eating",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "contraction-vfi",
+   "source_id": "blackwell-1965",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "envelope",
+   "source_id": "milgrom-segal-2002",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1",
+   "pdf_page": 4,
+   "printed_page": 585,
+   "status": "verified"
+  },
+  {
+   "card": "envelope",
+   "source_id": "milgrom-segal-2002",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2",
+   "pdf_page": 5,
+   "printed_page": 586,
+   "status": "verified"
+  },
+  {
+   "card": "envelope",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.L",
+   "result": "Theorem M.L.1",
+   "pdf_page": 971,
+   "printed_page": 960,
+   "status": "verified"
+  },
+  {
+   "card": "envelope",
+   "source_id": "border-max2",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 9",
+   "pdf_page": 5,
+   "printed_page": 5,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-cq",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.K",
+   "result": "Theorem M.K.2",
+   "pdf_page": 965,
+   "printed_page": 954,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-cq",
+   "source_id": "border-max2",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 16",
+   "pdf_page": 11,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-cq",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "5.5.3",
+   "result": "",
+   "pdf_page": 257,
+   "printed_page": 243,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-cq",
+   "source_id": "osborne-42",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.2.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "kkt-cq",
+   "source_id": "kuhn-tucker-1951",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "myerson-ironing",
+   "source_id": "myerson-1981",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "myerson-ironing",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "23.F",
+   "result": "Example 23.F.2",
+   "pdf_page": 909,
+   "printed_page": 903,
+   "status": "verified"
+  },
+  {
+   "card": "myerson-ironing",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "23.D",
+   "result": "Proposition 23.D.2",
+   "pdf_page": 894,
+   "printed_page": 888,
+   "status": "verified"
+  },
+  {
+   "card": "ramsey-phase",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "8.5",
+   "result": "",
+   "pdf_page": 401,
+   "printed_page": 387,
+   "status": "verified"
+  },
+  {
+   "card": "ramsey-phase",
+   "source_id": "quantecon-cass-koopmans-1",
+   "ch": "",
+   "section": "",
+   "result": "Cass-Koopmans",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "topkis",
+   "source_id": "border-lattice",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 17 (Topkis, Theorem 2.6.2)",
+   "pdf_page": 10,
+   "printed_page": 10,
+   "status": "verified"
+  },
+  {
+   "card": "topkis",
+   "source_id": "border-lattice",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 14 (Topkis, Theorem 2.7.1)",
+   "pdf_page": 8,
+   "printed_page": 8,
+   "status": "verified"
+  },
+  {
+   "card": "topkis",
+   "source_id": "ok-order-3",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 5.1",
+   "pdf_page": 29,
+   "printed_page": 29,
+   "status": "verified"
+  },
+  {
+   "card": "topkis",
+   "source_id": "topkis-1978",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ]
 }

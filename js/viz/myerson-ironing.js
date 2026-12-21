@@ -1,6 +1,6 @@
 // Virtual value φ(v) = v − (1−F(v))/f(v) trên [0,1], và ironing trong quantile space.
 // Với q = F(v): H(q) = ∫₀^q φ(F⁻¹(r))dr = −v(1−F(v)). G là bao lồi của H, φ̄(v) = G′(F(v)).
-import { frame, num, range, shell, short } from '../core/vizkit.js';
+import { L, frame, num, range, shell, short } from '../core/vizkit.js';
 
 export const CONDITIONS = ['regular'];
 const fact = n => (n < 2 ? 1 : n * fact(n - 1));
@@ -39,43 +39,43 @@ export function winProb(r) {
 export function mount(container, { onConditionChange } = {}) {
   let m = 0, r, win, last = -1;
   const ui = shell(container, {
-    labels: { regular: 'Regular: φ không giảm' }, onConditionChange,
+    labels: { regular: { vi: 'Regular: φ không giảm', en: 'Regular: φ nondecreasing' } }, onConditionChange,
     change(k) { const a = m, b = k ? 0.85 : 0; ui.animate(1500, u => { m = u === 1 ? b : a + (b - a) * u; ui.draw(); }); },
   });
   const calc = () => { if (m !== last) { r = iron(density(m), 600); win = winProb(r); last = m; } };
   ui.onDraw(() => {
     calc();
     const p = r.pools[0];
-    ui.text(`Reserve price r = ${num(r.reserve)}.${r.pools.length ? ` Gộp trên [${num(p.a)}; ${num(p.b)}] ở mức ${num(p.level)}.` : ''}`,
-      !r.pools.length ? (m === 0 ? 'Phân phối đều: φ(v) = 2v − 1, tăng theo v. Bán cho người có φ cao nhất, miễn là φ ≥ 0, tức v ≥ 1/2. H đã lồi sẵn, nên không cần ironing.' : 'φ vẫn không giảm, nên quy tắc dùng φ là tối ưu.')
-        : 'Ở vùng thưa giữa hai đỉnh, f nhỏ nên φ tụt xuống. Nếu bán theo φ, người trả cao hơn lại ít cơ hội thắng hơn, và họ sẽ khai thấp. Ironing thay H bằng bao lồi G. Trên đoạn gộp, mọi người mua được đối xử như nhau.');
+    ui.text(`Reserve price r = ${num(r.reserve)}.${r.pools.length ? L(` Gộp trên [${num(p.a)}; ${num(p.b)}] ở mức ${num(p.level)}.`, ` Pooled on [${num(p.a)}, ${num(p.b)}] at the level ${num(p.level)}.`) : ''}`,
+      !r.pools.length ? (m === 0 ? L('Phân phối đều: φ(v) = 2v − 1, tăng theo v. Bán cho người có φ cao nhất, miễn là φ ≥ 0, tức v ≥ 1/2. H đã lồi sẵn, nên không cần ironing.', 'Uniform distribution: φ(v) = 2v − 1 increases in v. Sell to the buyer with the highest φ, provided φ ≥ 0, that is v ≥ 1/2. H is already convex, so no ironing is needed.') : L('φ vẫn không giảm, nên quy tắc dùng φ là tối ưu.', 'φ is still nondecreasing, so the rule based on φ is optimal.'))
+        : L('Ở vùng thưa giữa hai đỉnh, f nhỏ nên φ tụt xuống. Nếu bán theo φ, người trả cao hơn lại ít cơ hội thắng hơn, và họ sẽ khai thấp. Ironing thay H bằng bao lồi G. Trên đoạn gộp, mọi người mua được đối xử như nhau.', 'In the thin region between the two peaks f is small, so φ falls. If the good is sold by φ, a buyer with a higher value wins less often and would report a lower value. Ironing replaces H by its convex hull G. All types in the pooled interval are treated alike.'));
     ui.conclude([
-      [!r.pools.length, 'Bán theo φ là incentive compatible', 'Bán theo φ làm xác suất thắng giảm theo v'],
-      [true, 'Bán theo φ đã ironed là tối ưu', ''],
+      [!r.pools.length, L('Bán theo φ là incentive compatible', 'Selling by φ is incentive compatible'), L('Bán theo φ làm xác suất thắng giảm theo v', 'Selling by φ makes the winning probability fall in v')],
+      [true, L('Bán theo φ đã ironed là tối ưu', 'Selling by the ironed φ is optimal'), ''],
     ]);
   });
   const every = (ys, fn = i => r.v[i]) => ys.map((y, i) => [fn(i), y]);
   const left = ui.column(), right = ui.column();
-  ui.plot(left, 'Mật độ f(v)', [110, 130], (g, w, H) => { const P = frame(g, w, H, { x: [0, 1], y: [0, 4], sx: 0.5, sy: 2, xl: 'v' }); P.curve('main', every(r.f)); });
-  ui.plot(left, 'Virtual value φ, trước và sau ironing', [200, 280], (g, w, H) => {
+  ui.plot(left, { vi: 'Mật độ f(v)', en: 'Density f(v)' }, [110, 130], (g, w, H) => { const P = frame(g, w, H, { x: [0, 1], y: [0, 4], sx: 0.5, sy: 2, xl: 'v' }); P.curve('main', every(r.f)); });
+  ui.plot(left, { vi: 'Virtual value φ, trước và sau ironing', en: 'Virtual value φ before and after ironing' }, [200, 280], (g, w, H) => {
     const P = frame(g, w, H, { x: [0, 1], y: [-1.6, 1.1], sx: 0.5, sy: 1, xl: 'v' });
     P.curve(r.pools.length ? 'faint red thin2' : 'main', every(r.phi));
-    if (r.pools.length) { P.curve('main', every(r.bar)); P.text('red', 0.62, r.phi[Math.round(0.62 * 600)], 'φ', { dx: 10, dy: 6 }); P.text('m', r.pools[0].a, r.pools[0].level, 'đã ironed', { dx: -6, dy: -22 }); } else P.text('m', 0.8, r.phi[480], 'φ', { dx: -16, dy: -6, anchor: 'end' });
+    if (r.pools.length) { P.curve('main', every(r.bar)); P.text('red', 0.62, r.phi[Math.round(0.62 * 600)], 'φ', { dx: 10, dy: 6 }); P.text('m', r.pools[0].a, r.pools[0].level, L('đã ironed', 'ironed'), { dx: -6, dy: -22 }); } else P.text('m', 0.8, r.phi[480], 'φ', { dx: -16, dy: -6, anchor: 'end' });
     P.line('dash', r.reserve, -1.6, r.reserve, 0); P.dot('dot', r.reserve, Math.max(0, r.bar[Math.round(r.reserve * 600)]), 6); P.text('m', r.reserve, -1.3, 'r', { dx: 8 });
   });
-  ui.plot(right, 'Quantile space: H(q) và bao lồi G(q)', [180, 205], (g, w, H) => {
+  ui.plot(right, { vi: 'Quantile space: H(q) và bao lồi G(q)', en: 'Quantile space: H(q) and its convex hull G(q)' }, [180, 205], (g, w, H) => {
     const P = frame(g, w, H, { x: [0, 1], y: [-0.4, 0.05], sx: 0.5, sy: 0.2, xl: 'q', left: 42 }), q = i => r.F[i];
     P.curve(r.pools.length ? 'faint red thin2' : 'main', every(r.H, q));
     if (r.pools.length) { P.curve('main', every(r.G, q)); for (const p of r.pools) { P.dot('dot', p.qa, -p.a * (1 - p.qa), 4); P.dot('dot', p.qb, -p.b * (1 - p.qb), 4); } }
-    P.text('m', 0.12, -0.02, r.pools.length ? 'H và G' : 'H = G', { dx: 10, dy: 8 });
+    P.text('m', 0.12, -0.02, r.pools.length ? L('H và G', 'H and G') : 'H = G', { dx: 10, dy: 8 });
   });
-  ui.plot(right, 'Xác suất thắng khi có 2 người mua', [160, 205], (g, w, H) => {
+  ui.plot(right, { vi: 'Xác suất thắng khi có 2 người mua', en: 'Winning probability with two buyers' }, [160, 205], (g, w, H) => {
     const P = frame(g, w, H, { x: [0, 1], y: [0, 1.05], sx: 0.5, sy: 0.5, xl: 'v', left: 42 });
-    if (r.pools.length) { P.curve('faint red thin2', every(win.naive)); P.text('red', 0.2, 0.9, 'đỏ: bán theo φ', {}); }
+    if (r.pools.length) { P.curve('faint red thin2', every(win.naive)); P.text('red', 0.2, 0.9, L('đỏ: bán theo φ', 'red: selling by φ'), {}); }
     P.curve('main', every(win.good));
   });
   ui.slider({
-    id: 'mix', name: 'Tỷ trọng hỗn hợp hai đỉnh', text: () => `Hai đỉnh ${num(m * 100, 0)}%`, get: () => m, bounds: () => [0, 0.9, 0.05],
+    id: 'mix', name: { vi: 'Tỷ trọng hỗn hợp hai đỉnh', en: 'Weight on the two-peaked mixture' }, text: () => `${L('Hai đỉnh', 'Two peaks')} ${num(m * 100, 0)}%`, get: () => m, bounds: () => [0, 0.9, 0.05],
     set(x) { m = x; calc(); const k = r.pools.length ? 'regular' : null; if (k !== ui.broken) ui.mark(k); },
   });
   ui.start();

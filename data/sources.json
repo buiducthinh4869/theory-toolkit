@@ -1,187 +1,683 @@
 [
-  {
-    "id": "acemoglu-2007",
-    "title": "Introduction to Modern Economic Growth, draft v1.1",
-    "author": "Daron Acemoglu",
-    "year": 2007,
-    "url": "https://www.theigc.org/wp-content/uploads/2016/06/acemoglu-2007.pdf",
-    "type": "giáo trình (bản thảo)",
-    "chapters": [
-      {
-        "ch": "6",
-        "title": "Dynamic Programming and Optimal Growth",
-        "tiers": [
-          5
-        ]
-      },
-      {
-        "ch": "7",
-        "title": "Review of the Theory of Optimal Control",
-        "tiers": [
-          5
-        ]
-      },
-      {
-        "ch": "8",
-        "title": "The Neoclassical Growth Model",
-        "tiers": [
-          5
-        ]
-      },
-      {
-        "ch": "16",
-        "title": "Stochastic Dynamic Programming",
-        "tiers": [
-          6
-        ]
-      },
-      {
-        "ch": "17",
-        "title": "Neoclassical Growth Under Uncertainty",
-        "tiers": [
-          6
-        ]
-      },
-      {
-        "ch": "29",
-        "title": "Review of Basic Set Theory",
-        "tiers": [
-          1
-        ]
-      },
-      {
-        "ch": "30",
-        "title": "Functions of Several Variables",
-        "tiers": [
-          2
-        ]
-      },
-      {
-        "ch": "31",
-        "title": "Review of Ordinary Differential Equations",
-        "tiers": [
-          5
-        ]
-      }
-    ]
+ {
+  "id": "acemoglu-2007",
+  "title": "Introduction to Modern Economic Growth, draft v1.1",
+  "author": "Daron Acemoglu",
+  "year": 2007,
+  "url": "https://www.theigc.org/wp-content/uploads/2016/06/acemoglu-2007.pdf",
+  "type": {
+   "vi": "giáo trình (bản thảo)",
+   "en": "textbook (draft)"
   },
-  {
-    "id": "sundaram",
-    "title": "A First Course in Optimization Theory",
-    "author": "Rangarajan K. Sundaram",
-    "year": 1996,
-    "url": "",
-    "type": "sách",
-    "chapters": [
-      {
-        "ch": "",
-        "title": "Toàn bộ",
-        "tiers": [
-          2
-        ]
-      }
+  "chapters": [
+   {
+    "ch": "6",
+    "title": "Dynamic Programming and Optimal Growth",
+    "layers": [
+     1
     ]
+   },
+   {
+    "ch": "7",
+    "title": "Review of the Theory of Optimal Control",
+    "layers": [
+     1
+    ]
+   },
+   {
+    "ch": "8",
+    "title": "The Neoclassical Growth Model",
+    "layers": [
+     1
+    ]
+   },
+   {
+    "ch": "16",
+    "title": "Stochastic Dynamic Programming",
+    "layers": [
+     2
+    ]
+   },
+   {
+    "ch": "17",
+    "title": "Neoclassical Growth Under Uncertainty",
+    "layers": [
+     2
+    ]
+   },
+   {
+    "ch": "29",
+    "title": "Review of Basic Set Theory",
+    "layers": [
+     1
+    ]
+   },
+   {
+    "ch": "30",
+    "title": "Functions of Several Variables",
+    "layers": [
+     1
+    ]
+   },
+   {
+    "ch": "31",
+    "title": "Review of Ordinary Differential Equations",
+    "layers": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arrow-enthoven-1961",
+  "title": "Quasi-Concave Programming, Econometrica 29(4)",
+  "author": "Kenneth J. Arrow, Alain C. Enthoven",
+  "year": 1961,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
   },
-  {
-    "id": "milgrom-shannon-1994",
-    "title": "Monotone Comparative Statics, Econometrica",
-    "author": "Paul Milgrom, Chris Shannon",
-    "year": 1994,
-    "url": "",
-    "type": "bài báo",
-    "chapters": [
-      {
-        "ch": "",
-        "title": "Toàn bộ",
-        "tiers": [
-          3
-        ]
-      }
-    ]
+  "chapters": []
+ },
+ {
+  "id": "blackwell-1965",
+  "title": "Discounted Dynamic Programming, Ann. Math. Statist. 36(1)",
+  "author": "David Blackwell",
+  "year": 1965,
+  "url": "https://projecteuclid.org/download/pdf_1/euclid.aoms/1177700285",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
   },
-  {
-    "id": "mwg",
-    "title": "Microeconomic Theory",
-    "author": "Andreu Mas-Colell, Michael D. Whinston, Jerry R. Green",
-    "year": 1995,
-    "url": "",
-    "type": "sách",
-    "chapters": [
-      {
-        "ch": "",
-        "title": "Toàn bộ",
-        "tiers": [
-          4
-        ]
-      }
-    ]
+  "chapters": []
+ },
+ {
+  "id": "border-correspondences",
+  "title": "Correspondences",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/Correspondences.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
   },
-  {
-    "id": "slp",
-    "title": "Recursive Methods in Economic Dynamics",
-    "author": "Nancy L. Stokey, Robert E. Lucas, Edward C. Prescott",
-    "year": 1989,
-    "url": "",
-    "type": "sách",
-    "chapters": [
-      {
-        "ch": "",
-        "title": "Toàn bộ",
-        "tiers": [
-          5
-        ]
-      }
-    ]
+  "chapters": []
+ },
+ {
+  "id": "border-diffeq",
+  "title": "First-order linear differential equation",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/DiffEq.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
   },
-  {
-    "id": "borgers",
-    "title": "An Introduction to the Theory of Mechanism Design",
-    "author": "Tilman Börgers",
-    "year": 2015,
-    "url": "",
-    "type": "sách",
-    "chapters": [
-      {
-        "ch": "",
-        "title": "Toàn bộ",
-        "tiers": [
-          7
-        ]
-      }
-    ]
+  "chapters": []
+ },
+ {
+  "id": "border-fixpt",
+  "title": "Fixed point theorems",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/FixPt.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
   },
-  {
-    "id": "pissarides",
-    "title": "Equilibrium Unemployment Theory",
-    "author": "Christopher A. Pissarides",
-    "year": 2000,
-    "url": "",
-    "type": "sách",
-    "chapters": [
-      {
-        "ch": "",
-        "title": "Toàn bộ",
-        "tiers": [
-          8
-        ]
-      }
-    ]
+  "chapters": []
+ },
+ {
+  "id": "border-ift",
+  "title": "Implicit function theorem",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/IFT.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
   },
-  {
-    "id": "quantecon",
-    "title": "QuantEcon (code)",
-    "author": "QuantEcon",
-    "year": null,
-    "url": "https://quantecon.org/",
-    "type": "trang web",
-    "chapters": [
-      {
-        "ch": "",
-        "title": "Toàn bộ",
-        "tiers": [
-          5
-        ]
-      }
-    ]
-  }
+  "chapters": []
+ },
+ {
+  "id": "border-singlecrossing",
+  "title": "Increasing differences and comparative statics",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/SingleCrossing.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-lattice",
+  "title": "Lattice comparative statics",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/Lattice.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-max1",
+  "title": "Maximization 1",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/Max1.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-max2",
+  "title": "Maximization 2",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/Max2.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-metricspaces",
+  "title": "Metric spaces",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/MetricSpaces.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-quadraticforms",
+  "title": "Quadratic forms",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/QuadraticForms.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-saddlepoint",
+  "title": "Saddlepoints",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/SaddlePoint.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-separatinghyperplane",
+  "title": "Separating hyperplane theorems",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/SeparatingHyperplane.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-alternative",
+  "title": "Theorems of the alternative",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://kcborder.caltech.edu/Notes/Alternative.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "boyd-vandenberghe",
+  "title": "Convex Optimization",
+  "author": "Stephen Boyd, Lieven Vandenberghe",
+  "year": 2004,
+  "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "borgers",
+  "title": "An Introduction to the Theory of Mechanism Design",
+  "author": "Tilman Börgers",
+  "year": 2015,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chiang",
+  "title": "Fundamental Methods of Mathematical Economics, 4th ed.",
+  "author": "Alpha C. Chiang, Kevin Wainwright",
+  "year": 2005,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "delafuente",
+  "title": "Mathematical Methods and Models for Economists",
+  "author": "Angel de la Fuente",
+  "year": 2000,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kuhn-tucker-1951",
+  "title": "Nonlinear Programming, Second Berkeley Symposium",
+  "author": "Harold W. Kuhn, Albert W. Tucker",
+  "year": 1951,
+  "url": "https://projecteuclid.org/download/pdf_1/euclid.bsmsp/1200500249",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "lebl",
+  "title": "Basic Analysis: Introduction to Real Analysis, vol. I",
+  "author": "Jiri Lebl",
+  "year": null,
+  "url": "https://www.jirka.org/ra/realanal.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "liberzon",
+  "title": "Calculus of Variations and Optimal Control Theory (draft)",
+  "author": "Daniel Liberzon",
+  "year": 2012,
+  "url": "https://liberzon.csl.illinois.edu/teaching/cvoc.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mwg",
+  "title": "Microeconomic Theory",
+  "author": "Andreu Mas-Colell, Michael D. Whinston, Jerry R. Green",
+  "year": 1995,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "milgrom-segal-2002",
+  "title": "Envelope Theorems for Arbitrary Choice Sets, Econometrica 70(2)",
+  "author": "Paul Milgrom, Ilya Segal",
+  "year": 2002,
+  "url": "https://web.stanford.edu/~milgrom/publishedarticles/Envelope%20Theorems.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "milgrom-shannon-1994",
+  "title": "Monotone Comparative Statics, Econometrica",
+  "author": "Paul Milgrom, Chris Shannon",
+  "year": 1994,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ok-order-3",
+  "title": "Draft order theory book, ch. 3 Order-Preserving Maps",
+  "author": "Efe A. Ok",
+  "year": null,
+  "url": "https://drive.google.com/uc?export=download&id=1iCSjQbCCokXnFeCTe0dgGm-hGSv52IuT",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ok-topology-3",
+  "title": "Draft topology book, ch. 3 Complete Metric Spaces",
+  "author": "Efe A. Ok",
+  "year": null,
+  "url": "https://drive.google.com/uc?export=download&id=1SfHWEZLYK13FrS9aASuIdtpvnFxeWJ85",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ok-topology-7",
+  "title": "Draft topology book, ch. 7 Compactness",
+  "author": "Efe A. Ok",
+  "year": null,
+  "url": "https://drive.google.com/uc?export=download&id=1gCO6-DlUHU1WJL1WPmSQrHsIPz8pceUb",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ok-raea-a",
+  "title": "Real Analysis with Economic Applications, ch. A (sample chapter)",
+  "author": "Efe A. Ok",
+  "year": 2007,
+  "url": "",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-23",
+  "title": "Mathematical methods for economic theory: 3.4 Quasiconcavity and quasiconvexity",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/23",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-35",
+  "title": "Mathematical methods for economic theory: 6.1.2 Optimization with an equality constraint: interpretation of Lagrange multipliers",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/35",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-42",
+  "title": "Mathematical methods for economic theory: 7.2 Optimization with inequality constraints: the necessity of the Kuhn-Tucker conditions",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/42",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-43",
+  "title": "Mathematical methods for economic theory: 7.3 Optimization with inequality constraints: the sufficiency of the Kuhn-Tucker conditions",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/43",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-50",
+  "title": "Mathematical methods for economic theory: 8.4 Linear first-order differential equations",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/50",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-51",
+  "title": "Mathematical methods for economic theory: 8.5 Differential equations: phase diagrams for autonomous equations",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/51",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-53",
+  "title": "Mathematical methods for economic theory: 8.7 Systems of first-order linear differential equations",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/53",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-55",
+  "title": "Mathematical methods for economic theory: 9.1 First-order difference equations",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/55",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-56",
+  "title": "Mathematical methods for economic theory: 9.2 Second-order difference equations",
+  "author": "Martin J. Osborne",
+  "year": null,
+  "url": "https://mjo.osborne.economics.utoronto.ca/index.php/tutorial/index/1/56",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "pissarides",
+  "title": "Equilibrium Unemployment Theory",
+  "author": "Christopher A. Pissarides",
+  "year": 2000,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "quantecon",
+  "title": "QuantEcon (code)",
+  "author": "QuantEcon",
+  "year": null,
+  "url": "https://quantecon.org/",
+  "type": {
+   "vi": "trang web",
+   "en": "website"
+  },
+  "chapters": []
+ },
+ {
+  "id": "quantecon-cass-koopmans-1",
+  "title": "121. Cass-Koopmans Model — Intermediate Quantitative Economics with Python",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://python.quantecon.org/cass_koopmans_1.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "quantecon-scalar-dynam",
+  "title": "26. Dynamics in One Dimension — A First Course in Quantitative Economics with Python",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://intro.quantecon.org/scalar_dynam.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "quantecon-os",
+  "title": "77. Optimal Savings I: Cake Eating — Intermediate Quantitative Economics with Python",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://python.quantecon.org/os.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "quantecon-os-numerical",
+  "title": "78. Optimal Savings II: Numerical Cake Eating — Intermediate Quantitative Economics with Python",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://python.quantecon.org/os_numerical.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "simon-blume",
+  "title": "Mathematics for Economists",
+  "author": "Carl P. Simon, Lawrence Blume",
+  "year": 1994,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "slp",
+  "title": "Recursive Methods in Economic Dynamics",
+  "author": "Nancy L. Stokey, Robert E. Lucas, Edward C. Prescott",
+  "year": 1989,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sundaram",
+  "title": "A First Course in Optimization Theory",
+  "author": "Rangarajan K. Sundaram",
+  "year": 1996,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "tarski-1955",
+  "title": "A Lattice-Theoretical Fixpoint Theorem and Its Applications, Pacific J. Math. 5(2)",
+  "author": "Alfred Tarski",
+  "year": 1955,
+  "url": "https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "teschl",
+  "title": "Ordinary Differential Equations and Dynamical Systems",
+  "author": "Gerald Teschl",
+  "year": 2012,
+  "url": "https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "topkis-1978",
+  "title": "Minimizing a Submodular Function on a Lattice, Operations Research 26(2)",
+  "author": "Donald M. Topkis",
+  "year": 1978,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "myerson-1981",
+  "title": "Optimal Auction Design, Mathematics of Operations Research 6(1)",
+  "author": "Roger B. Myerson",
+  "year": 1981,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ }
 ]

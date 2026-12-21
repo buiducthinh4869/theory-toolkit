@@ -1,86 +1,364 @@
 {
-  "id": "topkis",
-  "tier": 3,
-  "title": "Định lý Topkis",
-  "hook": "Công nghệ mới giúp lao động có kỹ năng làm ra nhiều hơn. Doanh nghiệp có chắc sẽ thuê nhiều hơn không, nếu ta không biết hàm chi phí có lồi hay không?",
-  "intuition": "Cách thường dùng là lấy đạo hàm điều kiện bậc nhất. Cách đó cần hàm khả vi, lõm và nghiệm trong.\n\nTopkis chỉ hỏi một câu: khi $\\theta$ cao hơn, phần lợi thêm của việc tăng $x$ có lớn hơn không? Nếu luôn có, lựa chọn tối ưu không thể đi xuống. Hàm chi phí gồ ghề hay lựa chọn rời rạc đều không sao.",
-  "statement": "Cho $X\\subseteq\\mathbb{R}^n$ là một lattice (với mọi $x,x'\\in X$, các véctơ lấy min và max từng tọa độ $x\\wedge x'$ và $x\\vee x'$ cũng thuộc $X$). Cho $\\Theta$ là tập có thứ tự bộ phận, và $f:X\\times\\Theta\\to\\mathbb{R}$. Giả sử:\n\n(i) $f$ supermodular theo $x$: $f(x\\vee x',\\theta)+f(x\\wedge x',\\theta)\\ge f(x,\\theta)+f(x',\\theta)$ với mọi $x,x',\\theta$;\n\n(ii) $f$ có increasing differences theo $(x;\\theta)$: với $x'\\ge x$ và $\\theta'\\ge\\theta$,\n\n$$f(x',\\theta')-f(x,\\theta')\\ \\ge\\ f(x',\\theta)-f(x,\\theta);$$\n\n(iii) tập lựa chọn $S(\\theta)\\subseteq X$ tăng theo strong set order: nếu $\\theta'\\ge\\theta$, $x\\in S(\\theta)$, $x'\\in S(\\theta')$ thì $x\\wedge x'\\in S(\\theta)$ và $x\\vee x'\\in S(\\theta')$.\n\nĐặt $X^*(\\theta)=\\arg\\max_{x\\in S(\\theta)}f(x,\\theta)$. Khi đó $X^*$ tăng theo strong set order trên tập các $\\theta$ có $X^*(\\theta)\\ne\\varnothing$. Riêng khi nghiệm duy nhất, $x^*(\\theta)$ không giảm theo $\\theta$.\n\n**Trường hợp một chiều.** Nếu $X\\subseteq\\mathbb{R}$, điều kiện (i) luôn đúng.\n\n**Trường hợp trơn.** Nếu $f\\in C^2$ trên một hình hộp mở, (i) tương đương với $\\partial^2f/\\partial x_i\\partial x_j\\ge0$ với mọi $i\\ne j$, và (ii) tương đương với $\\partial^2f/\\partial x_i\\partial\\theta_k\\ge0$ với mọi $i,k$.\n\n**Không cần** $f$ lõm, khả vi, hay $X$ lồi. Định lý không khẳng định nghiệm tồn tại.",
-  "source": "Topkis (1978), Minimizing a Submodular Function on a Lattice, Operations Research 26(2) (số định lý: cần đối chiếu). Milgrom và Shannon (1994), Monotone Comparative Statics, Econometrica 62(1).",
-  "conditions": [
+ "id": "topkis",
+ "layer": 1,
+ "module": "1.8",
+ "order": 2,
+ "title": {
+  "vi": "Định lý Topkis",
+  "en": "The Topkis theorem"
+ },
+ "hook": {
+  "vi": "Công nghệ mới giúp lao động có kỹ năng làm ra nhiều hơn. Doanh nghiệp có chắc sẽ thuê nhiều hơn không, nếu ta không biết hàm chi phí có lồi hay không?",
+  "en": "A new technology makes skilled workers more productive. Will the firm hire more of them if nothing is known about the convexity of its costs?"
+ },
+ "intuition": {
+  "vi": "Cách thường dùng là lấy đạo hàm điều kiện bậc nhất. Cách đó cần hàm khả vi, lõm và nghiệm trong.\n\nTopkis chỉ hỏi một câu: khi $\\theta$ cao hơn, phần lợi thêm của việc tăng $x$ có lớn hơn không? Nếu luôn có, lựa chọn tối ưu không thể đi xuống. Hàm chi phí gồ ghề hay lựa chọn rời rạc đều không sao.",
+  "en": "The usual method differentiates the first-order condition. It needs a differentiable, concave objective and an interior solution.\n\nTopkis asks a single question: when $\\theta$ is higher, is the gain from raising $x$ larger? If it always is, the best choice cannot go down. Rugged costs and discrete choices do no harm."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "lattice",
+    "en": "lattice"
+   },
+   "text": {
+    "vi": "$X\\subseteq\\mathbb{R}^n$ là lattice nếu với mọi $x,x'\\in X$, véctơ lấy min từng tọa độ $x\\wedge x'$ và véctơ lấy max từng tọa độ $x\\vee x'$ cũng thuộc $X$.",
+    "en": "$X\\subseteq\\mathbb{R}^n$ is a lattice if for all $x,x'\\in X$ the coordinatewise minimum $x\\wedge x'$ and the coordinatewise maximum $x\\vee x'$ also belong to $X$."
+   }
+  },
+  {
+   "term": {
+    "vi": "strong set order",
+    "en": "strong set order"
+   },
+   "text": {
+    "vi": "Tập $S'$ cao hơn tập $S$ theo strong set order nếu với mọi $x\\in S$, $x'\\in S'$: $x\\wedge x'\\in S$ và $x\\vee x'\\in S'$. Với hai đoạn khác rỗng trên $\\mathbb{R}$, điều này có nghĩa cả hai đầu mút đều không giảm.",
+    "en": "$S'$ is higher than $S$ in the strong set order if for all $x\\in S$, $x'\\in S'$: $x\\wedge x'\\in S$ and $x\\vee x'\\in S'$. For two nonempty closed intervals in $\\mathbb{R}$ this means that both endpoints weakly increase."
+   }
+  },
+  {
+   "term": {
+    "vi": "supermodular",
+    "en": "supermodular"
+   },
+   "text": {
+    "vi": "$f(\\cdot,\\theta)$ supermodular trên lattice $X$ nếu $f(x\\vee x',\\theta)+f(x\\wedge x',\\theta)\\ge f(x,\\theta)+f(x',\\theta)$ với mọi $x,x'\\in X$.",
+    "en": "$f(\\cdot,\\theta)$ is supermodular on the lattice $X$ if $f(x\\vee x',\\theta)+f(x\\wedge x',\\theta)\\ge f(x,\\theta)+f(x',\\theta)$ for all $x,x'\\in X$."
+   }
+  },
+  {
+   "term": {
+    "vi": "increasing differences",
+    "en": "increasing differences"
+   },
+   "text": {
+    "vi": "$f$ có increasing differences theo $(x;\\theta)$ nếu $f(x',\\theta)-f(x,\\theta)$ không giảm theo $\\theta$ với mọi $x'\\ge x$.",
+    "en": "$f$ has increasing differences in $(x;\\theta)$ if $f(x',\\theta)-f(x,\\theta)$ is nondecreasing in $\\theta$ for all $x'\\ge x$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $X\\subseteq\\mathbb{R}^n$ là một lattice, $\\Theta$ là tập có thứ tự bộ phận, và $f:X\\times\\Theta\\to\\mathbb{R}$. Giả sử:\n\n(i) $f$ supermodular theo $x$ với mỗi $\\theta$;\n\n(ii) $f$ có increasing differences theo $(x;\\theta)$: với $x'\\ge x$ và $\\theta'\\ge\\theta$,\n\n$$f(x',\\theta')-f(x,\\theta')\\ \\ge\\ f(x',\\theta)-f(x,\\theta);$$\n\n(iii) tập lựa chọn $S(\\theta)\\subseteq X$ tăng theo strong set order: nếu $\\theta'\\ge\\theta$, $x\\in S(\\theta)$, $x'\\in S(\\theta')$ thì $x\\wedge x'\\in S(\\theta)$ và $x\\vee x'\\in S(\\theta')$.\n\nĐặt $X^*(\\theta)=\\arg\\max_{x\\in S(\\theta)}f(x,\\theta)$. Khi đó $X^*$ tăng theo strong set order trên tập các $\\theta$ có $X^*(\\theta)\\ne\\varnothing$. Riêng khi nghiệm duy nhất, $x^*(\\theta)$ không giảm theo $\\theta$.\n\n**Trường hợp một chiều.** Nếu $X\\subseteq\\mathbb{R}$, điều kiện (i) luôn đúng.\n\n**Trường hợp trơn.** Cho $X$ và $\\Theta\\subseteq\\mathbb{R}^k$ là các hình hộp mở và $f$ khả vi liên tục cấp hai. Khi đó (i) tương đương với $\\partial^2f/\\partial x_i\\partial x_j\\ge0$ với mọi $i\\ne j$, và (ii) tương đương với $\\partial^2f/\\partial x_i\\partial\\theta_l\\ge0$ với mọi $i,l$.\n\n**Không cần** $f$ lõm, khả vi, hay $X$ lồi. Định lý không khẳng định nghiệm tồn tại.",
+  "en": "Let $X\\subseteq\\mathbb{R}^n$ be a lattice, $\\Theta$ a partially ordered set, and $f:X\\times\\Theta\\to\\mathbb{R}$. Suppose:\n\n(i) $f$ is supermodular in $x$ for each $\\theta$;\n\n(ii) $f$ has increasing differences in $(x;\\theta)$: for $x'\\ge x$ and $\\theta'\\ge\\theta$,\n\n$$f(x',\\theta')-f(x,\\theta')\\ \\ge\\ f(x',\\theta)-f(x,\\theta);$$\n\n(iii) the choice set $S(\\theta)\\subseteq X$ is ascending in the strong set order: if $\\theta'\\ge\\theta$, $x\\in S(\\theta)$, $x'\\in S(\\theta')$, then $x\\wedge x'\\in S(\\theta)$ and $x\\vee x'\\in S(\\theta')$.\n\nLet $X^*(\\theta)=\\arg\\max_{x\\in S(\\theta)}f(x,\\theta)$. Then $X^*$ is ascending in the strong set order on the set of $\\theta$ with $X^*(\\theta)\\ne\\varnothing$. In particular, when the maximizer is unique, $x^*(\\theta)$ is nondecreasing in $\\theta$.\n\n**One-dimensional case.** If $X\\subseteq\\mathbb{R}$, condition (i) always holds.\n\n**Smooth case.** Let $X$ and $\\Theta\\subseteq\\mathbb{R}^k$ be open boxes and $f$ twice continuously differentiable. Then (i) is equivalent to $\\partial^2f/\\partial x_i\\partial x_j\\ge0$ for all $i\\ne j$, and (ii) is equivalent to $\\partial^2f/\\partial x_i\\partial\\theta_l\\ge0$ for all $i,l$.\n\n**Not required:** $f$ concave, $f$ differentiable, or $X$ convex. The theorem does not claim that a maximizer exists."
+ },
+ "conditions": [
+  {
+   "viz_key": "id",
+   "cond": {
+    "vi": "Increasing differences theo $(x;\\theta)$",
+    "en": "Increasing differences in $(x;\\theta)$"
+   },
+   "role": {
+    "vi": "$\\theta$ cao làm tăng lợi ích của việc chọn $x$ cao hơn. Đây là động cơ đẩy nghiệm đi lên.",
+    "en": "A higher $\\theta$ raises the gain from a higher $x$. This is what pushes the maximizer up."
+   },
+   "counterexample": {
+    "vi": "$f(x,\\theta)=-(x-\\sin\\theta)^2$ trên $X=[-1,1]$. $\\partial^2f/\\partial x\\partial\\theta=2\\cos\\theta$, âm khi $\\theta\\in(\\pi/2,3\\pi/2)$. Trên khoảng đó $x^*(\\theta)=\\sin\\theta$ giảm.",
+    "en": "$f(x,\\theta)=-(x-\\sin\\theta)^2$ on $X=[-1,1]$. $\\partial^2f/\\partial x\\partial\\theta=2\\cos\\theta$, which is negative for $\\theta\\in(\\pi/2,3\\pi/2)$. On that interval $x^*(\\theta)=\\sin\\theta$ decreases."
+   },
+   "weaker": {
+    "vi": "Có thể thay bằng single crossing property: với $x'>x$ và $\\theta'>\\theta$, nếu $f(x',\\theta)\\ge f(x,\\theta)$ thì $f(x',\\theta')\\ge f(x,\\theta')$, và tương tự với dấu $>$. Theo Milgrom và Shannon, $X^*$ tăng theo $(\\theta,S)$ khi và chỉ khi $f$ quasisupermodular theo $x$ và thỏa single crossing.",
+    "en": "It can be replaced by the single crossing property: for $x'>x$ and $\\theta'>\\theta$, $f(x',\\theta)\\ge f(x,\\theta)$ implies $f(x',\\theta')\\ge f(x,\\theta')$, and likewise with $>$. By Milgrom and Shannon, $X^*$ is ascending in $(\\theta,S)$ if and only if $f$ is quasisupermodular in $x$ and satisfies single crossing."
+   }
+  },
+  {
+   "viz_key": "choice",
+   "cond": {
+    "vi": "Tập lựa chọn tăng theo strong set order",
+    "en": "Choice set ascending in the strong set order"
+   },
+   "role": {
+    "vi": "Ngay cả khi người chọn muốn $x$ cao hơn, tập lựa chọn phải cho phép điều đó.",
+    "en": "Even when a higher $x$ is wanted, the choice set must allow it."
+   },
+   "counterexample": {
+    "vi": "$f=\\theta x-x^2/2$ có increasing differences, nhưng $S(\\theta)=[0,2-\\theta]$ với $\\theta\\in[0,2]$. Nghiệm là $\\min\\{\\theta,2-\\theta\\}$, giảm khi $\\theta>1$.",
+    "en": "$f=\\theta x-x^2/2$ has increasing differences, but $S(\\theta)=[0,2-\\theta]$ with $\\theta\\in[0,2]$. The maximizer is $\\min\\{\\theta,2-\\theta\\}$, which decreases for $\\theta>1$."
+   },
+   "weaker": {
+    "vi": "Nếu $S$ không phụ thuộc $\\theta$ và là một sublattice, điều kiện này tự thỏa.",
+    "en": "If $S$ does not depend on $\\theta$ and is a sublattice, this condition holds automatically."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$f$ supermodular theo $x$",
+    "en": "$f$ supermodular in $x$"
+   },
+   "role": {
+    "vi": "Với nhiều biến chọn, các thành phần của $x$ phải bổ trợ nhau. Nếu chúng thay thế nhau, một biến tăng có thể kéo biến kia xuống.",
+    "en": "With several choice variables, the components of $x$ must be complements. If they are substitutes, a rise in one can pull the other down."
+   },
+   "counterexample": {
+    "vi": "$X=\\{0,1\\}^2$, $f=\\theta x+\\tfrac12y-2xy$ với $\\theta\\in[0,1]$. Increasing differences đúng và tập lựa chọn cố định. Nhưng nghiệm đổi từ $(0,1)$ sang $(1,0)$ khi $\\theta$ vượt $\\tfrac12$, nên $y$ giảm.",
+    "en": "$X=\\{0,1\\}^2$, $f=\\theta x+\\tfrac12y-2xy$ with $\\theta\\in[0,1]$. Increasing differences holds and the choice set is fixed. But the maximizer moves from $(0,1)$ to $(1,0)$ as $\\theta$ passes $\\tfrac12$, so $y$ falls."
+   },
+   "weaker": {
+    "vi": "Quasisupermodularity là đủ. Với một biến chọn, điều kiện này tự thỏa.",
+    "en": "Quasisupermodularity is enough. With one choice variable the condition holds automatically."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Lấy một nghiệm $x$ ở tham số thấp và một nghiệm $x'$ ở tham số cao. Nếu chúng sai thứ tự, đổi chỗ các tọa độ để được $x\\wedge x'$ và $x\\vee x'$. Tính tối ưu, supermodularity và increasing differences tạo thành một chuỗi bất đẳng thức bắt đầu và kết thúc bằng $0$. Vì vậy mọi dấu đều là dấu bằng, và hai điểm sau khi đổi cũng là nghiệm.",
+  "en": "Take a maximizer $x$ at the low parameter and a maximizer $x'$ at the high one. If they are in the wrong order, swap coordinates to form $x\\wedge x'$ and $x\\vee x'$. Optimality, supermodularity and increasing differences form a chain of inequalities that starts and ends at $0$. So every inequality is an equality, and the two new points are maximizers as well."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Lấy $\\theta'\\ge\\theta$, $x\\in X^*(\\theta)$ và $x'\\in X^*(\\theta')$. Khi đó $x\\wedge x'$ khả thi tại $\\theta$ và $x\\vee x'$ khả thi tại $\\theta'$.",
+    "en": "Let $\\theta'\\ge\\theta$, $x\\in X^*(\\theta)$ and $x'\\in X^*(\\theta')$. Then $x\\wedge x'$ is feasible at $\\theta$ and $x\\vee x'$ is feasible at $\\theta'$."
+   },
+   "argument": {
+    "vi": "$x\\in S(\\theta)$ và $x'\\in S(\\theta')$. Đây chính là điều kiện (iii). Trong ví dụ $S(\\theta)=[0,2-\\theta]$, bước này hỏng: $x\\vee x'$ có thể nằm ngoài $S(\\theta')$.",
+    "en": "$x\\in S(\\theta)$ and $x'\\in S(\\theta')$. This is condition (iii). In the example $S(\\theta)=[0,2-\\theta]$ this step fails: $x\\vee x'$ can lie outside $S(\\theta')$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "$0\\le f(x,\\theta)-f(x\\wedge x',\\theta)\\le f(x\\vee x',\\theta)-f(x',\\theta)\\le f(x\\vee x',\\theta')-f(x',\\theta')\\le0$.",
+    "en": "$0\\le f(x,\\theta)-f(x\\wedge x',\\theta)\\le f(x\\vee x',\\theta)-f(x',\\theta)\\le f(x\\vee x',\\theta')-f(x',\\theta')\\le0$."
+   },
+   "argument": {
+    "vi": "Dấu thứ nhất: $x$ tối ưu tại $\\theta$ và $x\\wedge x'$ khả thi tại $\\theta$ (Bước 1). Dấu thứ hai: supermodularity, sau khi chuyển vế. Dấu thứ ba: increasing differences, vì $x\\vee x'\\ge x'$ và $\\theta'\\ge\\theta$. Dấu cuối: $x'$ tối ưu tại $\\theta'$ và $x\\vee x'$ khả thi tại $\\theta'$.",
+    "en": "First inequality: $x$ is optimal at $\\theta$ and $x\\wedge x'$ is feasible at $\\theta$ (Step 1). Second: supermodularity, rearranged. Third: increasing differences, because $x\\vee x'\\ge x'$ and $\\theta'\\ge\\theta$. Last: $x'$ is optimal at $\\theta'$ and $x\\vee x'$ is feasible at $\\theta'$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "$x\\wedge x'\\in X^*(\\theta)$ và $x\\vee x'\\in X^*(\\theta')$. Khi nghiệm duy nhất, $x^*(\\theta)\\le x^*(\\theta')$.",
+    "en": "$x\\wedge x'\\in X^*(\\theta)$ and $x\\vee x'\\in X^*(\\theta')$. When the maximizer is unique, $x^*(\\theta)\\le x^*(\\theta')$."
+   },
+   "argument": {
+    "vi": "Chuỗi ở Bước 2 bắt đầu và kết thúc bằng $0$, nên mọi dấu là dấu bằng. Vậy $f(x\\wedge x',\\theta)=f(x,\\theta)$ và $f(x\\vee x',\\theta')=f(x',\\theta')$. Hai điểm khả thi này đạt giá trị tối đa, nên là nghiệm.\n\nNếu $X^*(\\theta')=\\{x'\\}$ thì $x\\vee x'=x'$, tức $x\\le x'$.",
+    "en": "The chain in Step 2 starts and ends at $0$, so every inequality is an equality. Hence $f(x\\wedge x',\\theta)=f(x,\\theta)$ and $f(x\\vee x',\\theta')=f(x',\\theta')$. These two feasible points attain the maximum, so they are maximizers.\n\nIf $X^*(\\theta')=\\{x'\\}$, then $x\\vee x'=x'$, that is $x\\le x'$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "Trường hợp một chiều và trường hợp trơn.",
+    "en": "The one-dimensional case and the smooth case."
+   },
+   "argument": {
+    "vi": "**Một chiều.** Với $x,x'\\in\\mathbb{R}$, $\\{x\\wedge x',x\\vee x'\\}=\\{x,x'\\}$, nên (i) là một đẳng thức.\n\n**Trơn, (i).** Cho $x,x'$ trong hình hộp. Đặt $m=x\\wedge x'$, $d=x-m\\ge0$, $e=x'-m\\ge0$. Ở mỗi tọa độ, $d_i=0$ hoặc $e_i=0$. Vậy $m+d=x$, $m+e=x'$, $m+d+e=x\\vee x'$ và\n\n$$f(x\\vee x')+f(x\\wedge x')-f(x)-f(x')=\\int_0^1\\!\\!\\int_0^1\\sum_{i\\ne j}d_ie_j\\frac{\\partial^2f}{\\partial x_i\\partial x_j}(m+sd+te)\\,ds\\,dt.$$\n\nCác số hạng $i=j$ bằng $0$ vì $d_ie_i=0$. Mọi điểm $m+sd+te$ nằm trong hình hộp. Đạo hàm chéo không âm cho vế phải không âm. Ngược lại, lấy $d=hv_i$, $e=hv_j$ với $v_i,v_j$ là véctơ đơn vị thứ $i$ và $j$, $i\\ne j$. Chia vế trái cho $h^2$ rồi cho $h\\downarrow0$: đạo hàm chéo tại $m$ không âm.\n\n**Trơn, (ii).** Lập luận y hệt với $d=x'-x$ và $e=\\theta'-\\theta$:\n\n$$[f(x',\\theta')-f(x,\\theta')]-[f(x',\\theta)-f(x,\\theta)]=\\int_0^1\\!\\!\\int_0^1\\sum_{i,l}d_ie_l\\frac{\\partial^2f}{\\partial x_i\\partial\\theta_l}(x+sd,\\theta+te)\\,ds\\,dt.$$",
+    "en": "**One dimension.** For $x,x'\\in\\mathbb{R}$, $\\{x\\wedge x',x\\vee x'\\}=\\{x,x'\\}$, so (i) is an equality.\n\n**Smooth, (i).** Let $x,x'$ be in the box. Put $m=x\\wedge x'$, $d=x-m\\ge0$, $e=x'-m\\ge0$. In each coordinate, $d_i=0$ or $e_i=0$. So $m+d=x$, $m+e=x'$, $m+d+e=x\\vee x'$ and\n\n$$f(x\\vee x')+f(x\\wedge x')-f(x)-f(x')=\\int_0^1\\!\\!\\int_0^1\\sum_{i\\ne j}d_ie_j\\frac{\\partial^2f}{\\partial x_i\\partial x_j}(m+sd+te)\\,ds\\,dt.$$\n\nThe terms with $i=j$ vanish because $d_ie_i=0$. All points $m+sd+te$ lie in the box. Nonnegative cross derivatives make the right-hand side nonnegative. Conversely, take $d=hv_i$, $e=hv_j$ with $v_i,v_j$ the unit vectors number $i$ and $j$, $i\\ne j$. Divide the left-hand side by $h^2$ and let $h\\downarrow0$: the cross derivative at $m$ is nonnegative.\n\n**Smooth, (ii).** The same argument with $d=x'-x$ and $e=\\theta'-\\theta$:\n\n$$[f(x',\\theta')-f(x,\\theta')]-[f(x',\\theta)-f(x,\\theta)]=\\int_0^1\\!\\!\\int_0^1\\sum_{i,l}d_ie_l\\frac{\\partial^2f}{\\partial x_i\\partial\\theta_l}(x+sd,\\theta+te)\\,ds\\,dt.$$"
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Milgrom và Roberts (1990), Rationalizability, Learning, and Equilibrium in Games with Strategic Complementarities, Econometrica 58(6)",
+    "en": "Milgrom and Roberts (1990), Rationalizability, Learning, and Equilibrium in Games with Strategic Complementarities, Econometrica 58(6)"
+   },
+   "where": {
+    "vi": "Trong trò chơi supermodular, best response tăng theo hành động của người khác. Từ đó có cân bằng thuần lớn nhất và nhỏ nhất.",
+    "en": "In a supermodular game, best responses increase in the actions of others. This yields a largest and a smallest pure equilibrium."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Shimer và Smith (2000), Assortative Matching and Search, Econometrica 68(2)",
+    "en": "Shimer and Smith (2000), Assortative Matching and Search, Econometrica 68(2)"
+   },
+   "where": {
+    "vi": "Kinh tế lao động: trong mô hình không có ma sát, hàm sản xuất supermodular cho ghép cặp cùng chiều giữa người lao động và doanh nghiệp. Khi có ma sát tìm kiếm, bài này cho thấy cần điều kiện mạnh hơn.",
+    "en": "Labour economics: without frictions, a supermodular production function gives positive assortative matching of workers and firms. With search frictions, the paper shows that stronger conditions are needed."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Athey (2002), Monotone Comparative Statics under Uncertainty, QJE 117(1)",
+    "en": "Athey (2002), Monotone Comparative Statics under Uncertainty, QJE 117(1)"
+   },
+   "where": {
+    "vi": "Điều kiện trên hàm lợi ích và phân phối để lựa chọn dưới bất định vẫn đơn điệu theo tham số.",
+    "en": "Conditions on utility and distributions under which choices under uncertainty remain monotone in a parameter."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc thành điều kiện cần.** Thiếu increasing differences, nghiệm vẫn có thể tăng. Biến đổi đơn điệu $f\\mapsto e^{f}$ giữ nguyên nghiệm nhưng có thể phá increasing differences (bài tập 3).",
+   "en": "**Reading it as a necessary condition.** Without increasing differences the maximizer can still increase. The monotone transformation $f\\mapsto e^{f}$ keeps the maximizers but can destroy increasing differences (exercise 3)."
+  },
+  {
+   "vi": "**Đòi thêm tính lồi.** Với $f=\\theta x-\\sqrt{2x}$ trên $[0,2]$, chi phí lõm. Nghiệm nhảy từ $0$ lên $2$ tại $\\theta=1$ nhưng vẫn không giảm.",
+   "en": "**Asking for convexity.** With $f=\\theta x-\\sqrt{2x}$ on $[0,2]$ the cost is concave. The maximizer jumps from $0$ to $2$ at $\\theta=1$ but is still nondecreasing."
+  },
+  {
+   "vi": "**Bỏ qua thứ tự của biến.** Nếu hai biến thay thế nhau, thử đổi dấu một biến: $y\\mapsto-y$ có thể biến bài toán thành supermodular.",
+   "en": "**Ignoring the order on the variables.** If two variables are substitutes, try to reverse one of them: $y\\mapsto-y$ can make the problem supermodular."
+  },
+  {
+   "vi": "**Kết luận nghiệm tăng ngặt.** Topkis chỉ cho không giảm. Muốn tăng ngặt cần điều kiện mạnh hơn, chẳng hạn đạo hàm chéo dương ngặt và nghiệm trong.",
+   "en": "**Concluding that the maximizer strictly increases.** Topkis gives only nondecreasing. A strict increase needs stronger conditions, for instance a strictly positive cross derivative and an interior solution."
+  }
+ ],
+ "prereqs": [
+  "supermodularity"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Doanh nghiệp chọn $\\ell\\in[0,\\bar\\ell]$ để tối đa hóa $pF(\\ell)-w\\ell$, với $F$ không giảm, không nhất thiết lõm hay liên tục. Giả sử nghiệm tồn tại. Cầu lao động thay đổi thế nào theo $p$ và theo $w$?",
+    "en": "A firm chooses $\\ell\\in[0,\\bar\\ell]$ to maximize $pF(\\ell)-w\\ell$, with $F$ nondecreasing, not necessarily concave or continuous. Suppose a maximizer exists. How does labour demand change with $p$ and with $w$?"
+   },
+   "hints": [
     {
-      "viz_key": "id",
-      "cond": "Increasing differences theo $(x;\\theta)$",
-      "role": "$\\theta$ cao làm tăng lợi ích của việc chọn $x$ cao hơn. Đây là động cơ đẩy nghiệm đi lên.",
-      "counterexample": "$f(x,\\theta)=-(x-\\sin\\theta)^2$ trên $X=[-1,1]$. $\\partial^2f/\\partial x\\partial\\theta=2\\cos\\theta$, âm khi $\\theta\\in(\\pi/2,3\\pi/2)$. Trên khoảng đó $x^*(\\theta)=\\sin\\theta$ giảm.",
-      "weaker": "Có thể thay bằng single crossing property: với $x'>x$ và $\\theta'>\\theta$, nếu $f(x',\\theta)\\ge f(x,\\theta)$ thì $f(x',\\theta')\\ge f(x,\\theta')$, và tương tự với dấu $>$. Milgrom–Shannon: $X^*$ tăng theo $(\\theta,S)$ với mọi $S$ khi và chỉ khi $f$ quasisupermodular theo $x$ và thỏa single crossing."
+     "vi": "Viết hiệu $f(\\ell',p)-f(\\ell,p)$ với $\\ell'>\\ell$.",
+     "en": "Write the difference $f(\\ell',p)-f(\\ell,p)$ for $\\ell'>\\ell$."
     },
     {
-      "viz_key": "choice",
-      "cond": "Tập lựa chọn tăng theo strong set order",
-      "role": "Ngay cả khi người chọn muốn $x$ cao hơn, tập lựa chọn phải cho phép điều đó.",
-      "counterexample": "$f=\\theta x-x^2/2$ có increasing differences, nhưng $S(\\theta)=[0,2-\\theta]$ với $\\theta\\in[0,2]$. Nghiệm là $\\min\\{\\theta,2-\\theta\\}$, giảm khi $\\theta>1$.",
-      "weaker": "Nếu $S$ không phụ thuộc $\\theta$ và là một sublattice, điều kiện này tự thỏa."
+     "vi": "Hiệu đó thay đổi thế nào theo $p$?",
+     "en": "How does this difference change with $p$?"
     },
     {
-      "cond": "$f$ supermodular theo $x$",
-      "role": "Với nhiều biến chọn, các thành phần của $x$ phải bổ trợ nhau. Nếu chúng thay thế nhau, một biến tăng có thể kéo biến kia xuống.",
-      "counterexample": "$X=\\{0,1\\}^2$, $f=\\theta x+\\tfrac12y-2xy$ với $\\theta\\in[0,1]$. Increasing differences đúng. Nhưng nghiệm đổi từ $(0,1)$ sang $(1,0)$ khi $\\theta$ vượt $\\tfrac12$, nên $y$ giảm.",
-      "weaker": "Quasisupermodularity là đủ. Với một biến chọn, điều kiện này tự thỏa."
+     "vi": "Với $w$, dùng tham số $-w$.",
+     "en": "For $w$, use the parameter $-w$."
     }
-  ],
-  "proof_sketch": "Lấy $\\theta'\\ge\\theta$, $x\\in X^*(\\theta)$ và $x'\\in X^*(\\theta')$. Cần chỉ ra $x\\wedge x'\\in X^*(\\theta)$ và $x\\vee x'\\in X^*(\\theta')$.\n\n**Bước 1.** Theo (iii), $x\\wedge x'\\in S(\\theta)$ và $x\\vee x'\\in S(\\theta')$.\n\n**Bước 2.** Xếp các bất đẳng thức:\n\n$$0\\le f(x,\\theta)-f(x\\wedge x',\\theta)\\le f(x\\vee x',\\theta)-f(x',\\theta)\\le f(x\\vee x',\\theta')-f(x',\\theta')\\le0.$$\n\nDấu thứ nhất: $x$ tối ưu tại $\\theta$. Dấu thứ hai: supermodularity. Dấu thứ ba: increasing differences, vì $x\\vee x'\\ge x'$. Dấu cuối: $x'$ tối ưu tại $\\theta'$.\n\n**Bước 3.** Mọi dấu đều là dấu bằng. Vậy $x\\wedge x'$ cho cùng giá trị với $x$ tại $\\theta$, và $x\\vee x'$ cho cùng giá trị với $x'$ tại $\\theta'$. Cả hai đều tối ưu.",
-  "econ_use": [
+   ],
+   "solution": {
+    "vi": "Với $\\ell'>\\ell$, hiệu là $p[F(\\ell')-F(\\ell)]-w(\\ell'-\\ell)$. Nó không giảm theo $p$ vì $F$ không giảm, và tăng theo $-w$. Một biến chọn nên supermodularity tự thỏa, và tập lựa chọn cố định là một đoạn. Vậy cầu lao động không giảm theo $p$ và không tăng theo $w$ (theo strong set order). Không cần lợi suất giảm dần.",
+    "en": "For $\\ell'>\\ell$ the difference is $p[F(\\ell')-F(\\ell)]-w(\\ell'-\\ell)$. It is nondecreasing in $p$ because $F$ is nondecreasing, and it increases in $-w$. With one choice variable supermodularity is automatic, and the fixed choice set is an interval. So labour demand is nondecreasing in $p$ and nonincreasing in $w$ (in the strong set order). Decreasing returns are not needed."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Doanh nghiệp chọn $x\\in\\{0,1\\}$ (lao động kỹ năng) và $y\\in\\{0,1\\}$ (tự động hóa) với $f=\\theta x+\\tfrac12y-2xy$, $\\theta\\in[0,1]$. Tìm nghiệm theo $\\theta$. Dùng phép đổi biến để Topkis áp dụng được.",
+    "en": "A firm chooses $x\\in\\{0,1\\}$ (skilled labour) and $y\\in\\{0,1\\}$ (automation) with $f=\\theta x+\\tfrac12y-2xy$, $\\theta\\in[0,1]$. Find the maximizers for each $\\theta$. Use a change of variable to make Topkis applicable."
+   },
+   "hints": [
     {
-      "ref": "Milgrom và Roberts (1990), Rationalizability, Learning, and Equilibrium in Games with Strategic Complementarities, Econometrica 58(6)",
-      "where": "Trong trò chơi supermodular, best response tăng theo hành động của người khác. Từ đó có cân bằng thuần lớn nhất và nhỏ nhất."
+     "vi": "Liệt kê bốn giá trị của $f$.",
+     "en": "List the four values of $f$."
     },
     {
-      "ref": "Shimer và Smith (2000), Assortative Matching and Search, Econometrica 68(2)",
-      "where": "Kinh tế lao động: trong mô hình không có ma sát, hàm sản xuất supermodular cho ghép cặp cùng chiều giữa người lao động và doanh nghiệp. Khi có ma sát tìm kiếm, bài này cho thấy cần điều kiện mạnh hơn."
+     "vi": "$x$ và $y$ thay thế nhau. Đặt $z=-y$.",
+     "en": "$x$ and $y$ are substitutes. Put $z=-y$."
     },
     {
-      "ref": "Athey (2002), Monotone Comparative Statics under Uncertainty, QJE 117(1)",
-      "where": "Điều kiện trên hàm lợi ích và phân phối để lựa chọn dưới bất định vẫn đơn điệu theo tham số."
+     "vi": "Kiểm tra supermodularity của $\\theta x-\\tfrac12z+2xz$ theo $(x,z)$.",
+     "en": "Check supermodularity of $\\theta x-\\tfrac12z+2xz$ in $(x,z)$."
     }
-  ],
-  "pitfalls": [
-    "**Đọc thành điều kiện cần.** Thiếu increasing differences, nghiệm vẫn có thể tăng. Biến đổi đơn điệu $f\\mapsto e^{f}$ giữ nguyên nghiệm nhưng có thể phá increasing differences (bài tập 3).",
-    "**Đòi thêm tính lồi.** Với $c(x)=\\sqrt{2x}$, nghiệm nhảy từ $0$ lên $2$ nhưng vẫn không giảm.",
-    "**Bỏ qua thứ tự của biến.** Nếu hai biến thay thế nhau, thử đổi dấu một biến: $y\\mapsto-y$ có thể biến bài toán thành supermodular.",
-    "**Kết luận nghiệm tăng ngặt.** Topkis chỉ cho không giảm. Muốn tăng ngặt cần điều kiện mạnh hơn, chẳng hạn đạo hàm chéo dương ngặt và nghiệm trong."
-  ],
-  "prereqs": [],
-  "exercises": [
+   ],
+   "solution": {
+    "vi": "$f(0,0)=0$, $f(0,1)=\\tfrac12$, $f(1,0)=\\theta$, $f(1,1)=\\theta-\\tfrac32<0$. Nghiệm là $(0,1)$ khi $\\theta<\\tfrac12$, $(1,0)$ khi $\\theta>\\tfrac12$, và cả hai khi $\\theta=\\tfrac12$.\n\nVới $z=-y\\in\\{-1,0\\}$: $f=\\theta x-\\tfrac12z+2xz$. Số hạng chéo $2xz$ có hệ số dương nên $f$ supermodular theo $(x,z)$, và có increasing differences theo $\\theta$. Topkis cho $x$ và $z$ không giảm, tức $x$ không giảm và $y$ không tăng.",
+    "en": "$f(0,0)=0$, $f(0,1)=\\tfrac12$, $f(1,0)=\\theta$, $f(1,1)=\\theta-\\tfrac32<0$. The maximizer is $(0,1)$ for $\\theta<\\tfrac12$, $(1,0)$ for $\\theta>\\tfrac12$, and both at $\\theta=\\tfrac12$.\n\nWith $z=-y\\in\\{-1,0\\}$: $f=\\theta x-\\tfrac12z+2xz$. The cross term $2xz$ has a positive coefficient, so $f$ is supermodular in $(x,z)$, and it has increasing differences in $\\theta$. Topkis gives that $x$ and $z$ are nondecreasing, that is, $x$ is nondecreasing and $y$ is nonincreasing."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $f(x,\\theta)=x^\\theta(1-x)^{1-\\theta}$ với $x,\\theta\\in(0,1)$. Tìm $x^*(\\theta)$. $f$ có increasing differences ở mọi nơi không? Có cách nào vẫn dùng được Topkis?",
+    "en": "Let $f(x,\\theta)=x^\\theta(1-x)^{1-\\theta}$ with $x,\\theta\\in(0,1)$. Find $x^*(\\theta)$. Does $f$ have increasing differences everywhere? Is there still a way to use Topkis?"
+   },
+   "hints": [
     {
-      "level": 1,
-      "prompt": "Doanh nghiệp chọn $\\ell\\in[0,\\bar\\ell]$ để tối đa hóa $pF(\\ell)-w\\ell$, với $F$ không giảm, không nhất thiết lõm hay liên tục. Giả sử nghiệm tồn tại. Cầu lao động thay đổi thế nào theo $p$ và theo $w$?",
-      "hints": [
-        "Viết hiệu $f(\\ell',p)-f(\\ell,p)$ với $\\ell'>\\ell$.",
-        "Hiệu đó thay đổi thế nào theo $p$?",
-        "Với $w$, dùng tham số $-w$."
-      ],
-      "solution": "Với $\\ell'>\\ell$, hiệu là $p[F(\\ell')-F(\\ell)]-w(\\ell'-\\ell)$. Nó không giảm theo $p$ vì $F$ không giảm, và tăng theo $-w$. Một biến chọn nên supermodularity tự thỏa, và tập lựa chọn cố định. Vậy cầu lao động không giảm theo $p$ và không tăng theo $w$ (theo strong set order). Không cần lợi suất giảm dần."
+     "vi": "Lấy log trước khi tìm nghiệm.",
+     "en": "Take logs before solving."
     },
     {
-      "level": 2,
-      "prompt": "Doanh nghiệp chọn $x\\in\\{0,1\\}$ (lao động kỹ năng) và $y\\in\\{0,1\\}$ (tự động hóa) với $f=\\theta x+\\tfrac12y-2xy$, $\\theta\\in[0,1]$. Tìm nghiệm theo $\\theta$. Dùng phép đổi biến để Topkis áp dụng được.",
-      "hints": [
-        "Liệt kê bốn giá trị của $f$.",
-        "$x$ và $y$ thay thế nhau. Đặt $z=-y$.",
-        "Kiểm tra supermodularity của $\\theta x-\\tfrac12z+2xz$ theo $(x,z)$."
-      ],
-      "solution": "$f(0,0)=0$, $f(0,1)=\\tfrac12$, $f(1,0)=\\theta$, $f(1,1)=\\theta-\\tfrac32$. Nghiệm là $(0,1)$ khi $\\theta<\\tfrac12$ và $(1,0)$ khi $\\theta>\\tfrac12$.\n\nVới $z=-y$: $f=\\theta x-\\tfrac12z+2xz$. Số hạng chéo $2xz$ có hệ số dương nên $f$ supermodular theo $(x,z)$, và có increasing differences theo $\\theta$. Topkis cho $x$ và $z$ không giảm, tức $x$ không giảm và $y$ không tăng."
+     "vi": "Tính đạo hàm chéo của $\\ln f$.",
+     "en": "Compute the cross derivative of $\\ln f$."
     },
     {
-      "level": 3,
-      "prompt": "Cho $f(x,\\theta)=x^\\theta(1-x)^{1-\\theta}$ với $x,\\theta\\in(0,1)$. Tìm $x^*(\\theta)$. $f$ có increasing differences ở mọi nơi không? Có cách nào vẫn dùng được Topkis?",
-      "hints": [
-        "Lấy log trước khi tìm nghiệm.",
-        "Tính đạo hàm chéo của $\\ln f$.",
-        "Thử dấu đạo hàm chéo của $f$ tại $x=0{,}99$, $\\theta=0{,}1$."
-      ],
-      "solution": "$\\ln f=\\theta\\ln x+(1-\\theta)\\ln(1-x)$ lõm theo $x$, nghiệm là $x^*=\\theta$, tăng.\n\nĐạo hàm chéo của $\\ln f$ là $\\frac1x+\\frac1{1-x}>0$. Vậy $\\ln f$ có increasing differences, và Topkis áp dụng cho $\\ln f$. Vì $\\ln$ tăng ngặt, $f$ và $\\ln f$ có cùng nghiệm.\n\n$f$ thì không. Dấu đạo hàm chéo của $f$ là dấu của $\\left(\\frac\\theta x-\\frac{1-\\theta}{1-x}\\right)\\ln\\frac{x}{1-x}+\\frac1{x(1-x)}$. Tại $x=0{,}99$, $\\theta=0{,}1$, biểu thức này âm. Đây là lý do Milgrom và Shannon dùng single crossing, tính chất không đổi qua biến đổi đơn điệu."
+     "vi": "Thử dấu đạo hàm chéo của $f$ tại $x=0{,}99$, $\\theta=0{,}1$.",
+     "en": "Check the sign of the cross derivative of $f$ at $x=0.99$, $\\theta=0.1$."
     }
-  ],
-  "viz": "topkis"
+   ],
+   "solution": {
+    "vi": "$\\ln f=\\theta\\ln x+(1-\\theta)\\ln(1-x)$ lõm ngặt theo $x$, nghiệm là $x^*=\\theta$, tăng.\n\nĐạo hàm chéo của $\\ln f$ là $\\frac1x+\\frac1{1-x}>0$. Vậy $\\ln f$ có increasing differences, và Topkis áp dụng cho $\\ln f$. Vì $\\ln$ tăng ngặt, $f$ và $\\ln f$ có cùng nghiệm.\n\n$f$ thì không. Dấu đạo hàm chéo của $f$ là dấu của $\\left(\\frac\\theta x-\\frac{1-\\theta}{1-x}\\right)\\ln\\frac{x}{1-x}+\\frac1{x(1-x)}$. Tại $x=0{,}99$, $\\theta=0{,}1$, biểu thức này xấp xỉ $-312$. Đây là lý do Milgrom và Shannon dùng single crossing, tính chất không đổi qua biến đổi đơn điệu.",
+    "en": "$\\ln f=\\theta\\ln x+(1-\\theta)\\ln(1-x)$ is strictly concave in $x$, and the maximizer is $x^*=\\theta$, which increases.\n\nThe cross derivative of $\\ln f$ is $\\frac1x+\\frac1{1-x}>0$. So $\\ln f$ has increasing differences, and Topkis applies to $\\ln f$. Since $\\ln$ is strictly increasing, $f$ and $\\ln f$ have the same maximizers.\n\n$f$ itself does not. The cross derivative of $f$ has the sign of $\\left(\\frac\\theta x-\\frac{1-\\theta}{1-x}\\right)\\ln\\frac{x}{1-x}+\\frac1{x(1-x)}$. At $x=0.99$, $\\theta=0.1$ this expression is about $-312$. This is why Milgrom and Shannon use single crossing, a property that monotone transformations preserve."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "border-lattice",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 17 (Topkis, Theorem 2.6.2)",
+   "pdf_page": 10,
+   "printed_page": 10,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-lattice",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 14 (Topkis, Theorem 2.7.1)",
+   "pdf_page": 8,
+   "printed_page": 8,
+   "status": "verified"
+  },
+  {
+   "source_id": "ok-order-3",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 5.1",
+   "pdf_page": 29,
+   "printed_page": 29,
+   "status": "verified"
+  },
+  {
+   "source_id": "topkis-1978",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$x\\wedge x',\\ x\\vee x'$",
+   "meaning": {
+    "vi": "min và max từng tọa độ",
+    "en": "coordinatewise minimum and maximum"
+   }
+  },
+  {
+   "symbol": "$X^*(\\theta)$",
+   "meaning": {
+    "vi": "tập nghiệm tại $\\theta$",
+    "en": "set of maximizers at $\\theta$"
+   }
+  }
+ ],
+ "viz": "topkis"
 }

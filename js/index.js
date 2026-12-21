@@ -1,83 +1,56 @@
-import { loadIndex, loadSources, TIERS } from './core/cards.js';
-import { h } from './core/render.js';
-import { initTheme } from './core/theme.js';
+import { allCards } from './core/cards.js';
+import { bi, h } from './core/render.js';
+import { initShell } from './core/shell.js';
+import { boxCell, both, fail } from './core/parts.js';
+import { draw } from './core/drawings.js';
+import { L } from './core/i18n.js';
+import { mountViz } from './core/viz.js';
 import { isDue } from './core/leitner.js';
 import { all, sync, today } from './core/progress.js';
 
-const map = document.getElementById('map');
-const wires = document.getElementById('wires');
-const due = document.getElementById('due');
-initTheme(document.getElementById('theme'));
-let cards = [], sources = [];
+const root = document.getElementById('page');
+const picture = (name, big) => { const f = h('div', { cls: 'pic' }); f.innerHTML = draw(name, big); return f; };   // hình là chuỗi cố định trong drawings.js
 
-function node(c, rec) {
-  const box = rec?.box ?? 0;
-  if (!c.ready) return h('div', { cls: 'node waiting', 'data-id': c.id }, h('b', {}, c.title), h('span', {}, 'Chưa có thẻ'));
-  return h('a', { cls: `node box-${box}`, 'data-id': c.id, href: `card.html?id=${c.id}` },
-    h('b', {}, c.title), c.hook && h('span', {}, c.hook),
-    h('i', {}, box ? `Hộp ${box}/5${isDue(rec, today()) ? ', đến hạn ôn' : ''}` : 'Chưa ôn lần nào'));
+// Thẻ hôm nay: thẻ đã học đến hạn lâu nhất. Không có thì một thẻ đã mở bất kỳ. Người mới: đổi theo ngày.
+export function pickToday(ready, recs, day, rnd = Math.random) {
+  const seen = ready.filter(c => recs[`card/${c.id}`]?.box);
+  const due = seen.filter(c => isDue(recs[`card/${c.id}`], day)).sort((a, b) => recs[`card/${a.id}`].next_due.localeCompare(recs[`card/${b.id}`].next_due));
+  if (due.length) return due[0];
+  if (seen.length) return seen[Math.floor(rnd() * seen.length)];
+  return ready[[...day].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) % ready.length];
 }
 
-// "Acemoglu ch. 6, 7, 8, 31. Stokey…": chương nguồn của một tầng, lấy từ data/sources.json
-function chapters(tier) {
-  return sources.flatMap(s => {
-    const mine = s.chapters.filter(c => c.tiers.includes(tier)); if (!mine.length) return [];
-    const nums = mine.map(c => c.ch).filter(Boolean), who = s.author.split(',').map(a => a.trim().split(' ').at(-1)).join(', ');
-    return [`${who}${nums.length ? ` ch. ${nums.join(', ')}` : ''}`];
-  }).join('. ');
+function side(ready, recs) {
+  const n = ready.filter(c => isDue(recs[`card/${c.id}`], today())).length;
+  return [h('h1', { cls: 'hook' }, both('Hiểu điều kiện là hiểu định lý', 'Understand the conditions, understand the theorem')),
+    h('p', { cls: 'intro' }, both('Năm tầng kiến thức của một nhà kinh tế, từ nền toán tới năng lực nghiên cứu. Mỗi thẻ mở đầu bằng một câu hỏi kinh tế. Bạn phá từng điều kiện trong mô phỏng và xem kết luận hỏng ra sao.',
+      'Five layers in the training of an economist, from mathematics to research craft. Each card opens with an economic question. Break one condition at a time in the simulation and see how the conclusion fails.')),
+    h('p', { cls: 'stat' }, h('b', {}, String(n)), both('thẻ cần ôn hôm nay', n === 1 ? 'card to review today' : 'cards to review today')),
+    h('a', { cls: 'button', href: 'review.html' }, both('Ôn tập', 'Review')),
+    h('p', { cls: 'key' }, h('span', {}, both('Ô càng đậm mực, thẻ càng ở hộp ôn cao:', 'The darker the box, the higher its review box:')), h('span', { cls: 'scale', 'aria-hidden': 'true' }, ...[0, 1, 2, 3, 4, 5].map(b => boxCell(b))))];
 }
 
-function render() {
-  const recs = all();
-  map.replaceChildren(...TIERS.slice(1).map((name, i) => {
-    const mine = cards.filter(c => c.tier === i + 1);
-    return h('li', { cls: 'tier' }, h('div', { cls: 'tier-name' }, h('h2', {}, `${i + 1}. ${name}`), h('p', {}, chapters(i + 1))),
-      h('div', { cls: 'nodes' }, ...(mine.length ? mine.map(c => node(c, recs[`card/${c.id}`])) : [h('p', { cls: 'none' }, 'Chưa có thẻ')])));
-  }));
-  const n = cards.filter(c => c.ready && isDue(recs[`card/${c.id}`], today())).length;
-  due.textContent = n ? `Ôn ${n} thẻ hôm nay` : 'Ôn tập';
-  wire();
-}
-
-// Mũi tên prereq → thẻ. Tầng liền kề: đi thẳng xuống. Cách tầng: vòng qua lề để không cắt ngang ô khác.
-function wire() {
-  const base = wires.getBoundingClientRect();
-  const at = id => {
-    const r = map.querySelector(`[data-id="${CSS.escape(id)}"]`)?.getBoundingClientRect();
-    return r && { l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top };
-  };
-  const minL = Math.min(...[...map.querySelectorAll('.node')].map(n => n.getBoundingClientRect().left - base.left));
-  const tier = Object.fromEntries(cards.map(c => [c.id, c.tier]));
-  const oneColumn = matchMedia('(max-width: 700px)').matches;
-  const lanes = [...new Set(cards.flatMap(c => c.prereqs))];            // mỗi ô nguồn một làn, để các đường không chập nhau
-  const paths = [];
-  for (const c of cards) c.prereqs.forEach((p, k) => {
-    const a = at(p), b = at(c.id);
-    if (!a || !b) return;
-    if (tier[c.id] === tier[p] && !oneColumn && Math.abs(a.t - b.t) < 4) {          // cùng hàng: đi ngang
-      const y = (a.t + a.b) / 2, right = b.l > a.l;
-      paths.push(`M${right ? a.r : a.l} ${y}L${right ? b.l - 3 : b.r + 3} ${y}`);
-    } else if (tier[c.id] - tier[p] === 1 && !oneColumn) {
-      const x1 = (a.l + a.r) / 2, x2 = b.l + (b.r - b.l) * (k + 1) / (c.prereqs.length + 1), m = (a.b + b.t) / 2;
-      paths.push(`M${x1} ${a.b}C${x1} ${m} ${x2} ${m} ${x2} ${b.t - 3}`);
-    } else {
-      const left = a.l - minL < 2, s = left ? -1 : 1;
-      const x1 = left ? a.l : a.r, x2 = left ? b.l : b.r, y1 = (a.t + a.b) / 2, y2 = (b.t + b.b) / 2 + (k - (c.prereqs.length - 1) / 2) * 14;
-      const bend = (left ? Math.min(x1, x2) : Math.max(x1, x2)) + s * (left ? 14 + (lanes.indexOf(p) % 4) * 5 : 13);
-      paths.push(`M${x1} ${y1}C${bend} ${y1} ${bend} ${y1} ${bend} ${y1 + 16}L${bend} ${y2 - 16}C${bend} ${y2} ${bend} ${y2} ${x2 + s * 3} ${y2}`);
-    }
-  });
-  wires.querySelector('g').replaceChildren(...paths.map(d => {
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', d); p.setAttribute('marker-end', 'url(#tip)');
-    return p;
-  }));
+function layerRow(l, recs) {
+  const cards = l.modules.flatMap(m => m.cards), ready = cards.filter(c => c.ready), open = l.modules.filter(m => m.status === 'open').length;
+  const ink = ready.reduce((s, c) => s + (recs[`card/${c.id}`]?.box ?? 0), 0) / (5 * Math.max(1, ready.length));
+  return h('li', {}, h('a', { href: `layer.html?l=${l.n}`, tabindex: -1, 'aria-hidden': 'true' }, picture(l.drawing)), h('div', {},
+    h('a', { cls: 't', href: `layer.html?l=${l.n}` }, `${l.n}. `, bi(l.title)), h('p', {}, bi(l.desc)),
+    ready.length > 0 && h('div', { cls: 'bar', role: 'img', 'aria-label': L(`Tiến độ ôn ${Math.round(ink * 100)}%`, `Review progress ${Math.round(ink * 100)}%`) }, h('i', { style: `width:${ink * 100}%` })),
+    h('p', { cls: 'meta' }, ready.length ? both(`${l.modules.length} module, ${ready.length} thẻ đã viết`, `${l.modules.length} modules, ${ready.length} cards written`)
+      : both(`${l.modules.length} module, đang lên kế hoạch`, `${l.modules.length} modules, planned`))));
 }
 
 (async () => {
-  [{ cards }, sources] = await Promise.all([loadIndex(), loadSources().catch(() => [])]);
-  render();
-  new ResizeObserver(wire).observe(map);
-  document.fonts?.ready.then(wire);
-  if (await sync().catch(() => 'off') === 'ok') render();
-})().catch(e => { console.error(e); map.replaceChildren(h('li', { cls: 'page-message' }, e.message)); });
+  const { index } = await initShell();
+  if (!index) throw new Error(L('Không tải được data/index.json.', 'data/index.json could not be loaded.'));
+  const ready = allCards(index).filter(c => c.ready), first = all(), card = pickToday(ready, first, today());
+  const left = h('section', { cls: 'side' }, ...side(ready, first)), list = h('ul', { cls: 'tl' }, ...index.layers.map(l => layerRow(l, first)));
+  const box = h('div', { id: 'viz' });
+  root.className = 'home-page';
+  root.replaceChildren(h('div', { cls: 'grid' }, left, h('div', {},
+    h('div', { cls: 'vh' }, h('h2', {}, both('Thẻ hôm nay: ', "Today's card: "), bi(card.title)), h('a', { href: `card.html?id=${card.id}` }, both('Mở thẻ', 'Open the card'))),
+    h('p', { cls: 'lede' }, bi(card.hook)), box,
+    h('div', { cls: 'shead' }, h('h2', {}, both('Năm tầng', 'Five layers')), h('span', {}, both('Đọc từ nền lên', 'Read from the base up'))), list)));
+  await mountViz(card.viz, box);
+  if (await sync().catch(() => 'off') === 'ok') { const recs = all(); left.replaceChildren(...side(ready, recs)); list.replaceChildren(...index.layers.map(l => layerRow(l, recs))); }
+})().catch(fail(root));

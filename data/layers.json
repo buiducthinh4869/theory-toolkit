@@ -1,0 +1,520 @@
+[
+ {
+  "n": 1,
+  "title": {
+   "vi": "Nền toán",
+   "en": "Mathematics"
+  },
+  "drawing": "tang",
+  "desc": {
+   "vi": "Ngôn ngữ chung để đọc và viết kinh tế học hiện đại: dãy số, topo, giải tích lồi, tối ưu tĩnh và động, điểm bất động.",
+   "en": "The shared language of modern economics: sequences, topology, convexity, static and dynamic optimization, fixed points."
+  },
+  "modules": [
+   {
+    "id": "1.1",
+    "title": {
+     "vi": "Dãy số và hệ động lực rời rạc",
+     "en": "Sequences and discrete dynamics"
+    },
+    "desc": {
+     "vi": "Hội tụ đơn điệu, dãy Cauchy, ổn định của điểm dừng.",
+     "en": "Monotone convergence, Cauchy sequences, stability of steady states."
+    },
+    "prereqs": [],
+    "drawing": "cob",
+    "status": "open"
+   },
+   {
+    "id": "1.2",
+    "title": {
+     "vi": "Không gian metric và topo",
+     "en": "Metric spaces and topology"
+    },
+    "desc": {
+     "vi": "Tập mở và đóng, tính compact, liên tục, định lý Weierstrass, ánh xạ đa trị.",
+     "en": "Open and closed sets, compactness, continuity, the Weierstrass theorem, correspondences."
+    },
+    "prereqs": [
+     "1.1"
+    ],
+    "drawing": "ball",
+    "status": "open"
+   },
+   {
+    "id": "1.3",
+    "title": {
+     "vi": "Giải tích lồi",
+     "en": "Convex analysis"
+    },
+    "desc": {
+     "vi": "Tập lồi, hàm lồi và tựa lõm, Hessian, siêu phẳng tách, bổ đề Farkas.",
+     "en": "Convex sets, convex and quasiconcave functions, the Hessian, separating hyperplanes, the Farkas lemma."
+    },
+    "prereqs": [
+     "1.2"
+    ],
+    "drawing": "convex",
+    "status": "open"
+   },
+   {
+    "id": "1.4",
+    "title": {
+     "vi": "Tối ưu tĩnh",
+     "en": "Static optimization"
+    },
+    "desc": {
+     "vi": "Lagrange, KKT, điều kiện đủ, hàm ẩn, định lý bao, định lý Berge.",
+     "en": "Lagrange, KKT, sufficiency, implicit functions, the envelope theorem, the maximum theorem."
+    },
+    "prereqs": [
+     "1.3"
+    ],
+    "drawing": "tang",
+    "status": "open"
+   },
+   {
+    "id": "1.5",
+    "title": {
+     "vi": "Phương trình vi phân và sai phân",
+     "en": "Differential and difference equations"
+    },
+    "desc": {
+     "vi": "Hệ tuyến tính, tuyến tính hóa, đường yên ngựa, sơ đồ pha.",
+     "en": "Linear systems, linearization, saddle paths, phase diagrams."
+    },
+    "prereqs": [
+     "1.1"
+    ],
+    "drawing": "phase",
+    "status": "open"
+   },
+   {
+    "id": "1.6",
+    "title": {
+     "vi": "Tối ưu động",
+     "en": "Dynamic optimization"
+    },
+    "desc": {
+     "vi": "Phương trình Bellman, Euler, transversality, nguyên lý cực đại.",
+     "en": "Bellman equations, Euler equations, transversality, the maximum principle."
+    },
+    "prereqs": [
+     "1.4",
+     "1.5",
+     "1.7"
+    ],
+    "drawing": "vfi",
+    "status": "open"
+   },
+   {
+    "id": "1.7",
+    "title": {
+     "vi": "Định lý điểm bất động",
+     "en": "Fixed-point theorems"
+    },
+    "desc": {
+     "vi": "Ánh xạ co, Brouwer, Kakutani, Tarski.",
+     "en": "Contraction mappings, Brouwer, Kakutani, Tarski."
+    },
+    "prereqs": [
+     "1.2",
+     "1.3"
+    ],
+    "drawing": "fixed",
+    "status": "open"
+   },
+   {
+    "id": "1.8",
+    "title": {
+     "vi": "Monotone comparative statics",
+     "en": "Monotone comparative statics"
+    },
+    "desc": {
+     "vi": "Supermodularity, Topkis, Milgrom và Shannon.",
+     "en": "Supermodularity, Topkis, Milgrom and Shannon."
+    },
+    "prereqs": [
+     "1.4",
+     "1.7"
+    ],
+    "drawing": "mcs",
+    "status": "open"
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": {
+   "vi": "Lý thuyết lõi",
+   "en": "Core theory"
+  },
+  "drawing": "edge",
+  "desc": {
+   "vi": "Vi mô và vĩ mô năm đầu PhD: từ hành vi cá nhân tới cân bằng, từ tăng trưởng tới chu kỳ.",
+   "en": "First-year micro and macro: from individual choice to equilibrium, from growth to cycles."
+  },
+  "modules": [
+   {
+    "id": "2.1",
+    "title": {
+     "vi": "Người tiêu dùng và nhà sản xuất",
+     "en": "Consumers and producers"
+    },
+    "desc": {
+     "vi": "Lý thuyết lựa chọn, đối ngẫu, phân tích phúc lợi.",
+     "en": "Choice, duality, welfare analysis."
+    },
+    "prereqs": [
+     "1.4"
+    ],
+    "drawing": "budget",
+    "status": "planned"
+   },
+   {
+    "id": "2.2",
+    "title": {
+     "vi": "Cân bằng tổng thể",
+     "en": "General equilibrium"
+    },
+    "desc": {
+     "vi": "Hộp Edgeworth, các định lý phúc lợi, tồn tại cân bằng.",
+     "en": "The Edgeworth box, welfare theorems, existence."
+    },
+    "prereqs": [
+     "1.7"
+    ],
+    "drawing": "edge",
+    "status": "planned"
+   },
+   {
+    "id": "2.3",
+    "title": {
+     "vi": "Lý thuyết trò chơi",
+     "en": "Game theory"
+    },
+    "desc": {
+     "vi": "Nash, trò chơi động, thông tin không đầy đủ.",
+     "en": "Nash, dynamic games, incomplete information."
+    },
+    "prereqs": [
+     "1.7"
+    ],
+    "drawing": "game",
+    "status": "planned"
+   },
+   {
+    "id": "2.4",
+    "title": {
+     "vi": "Hợp đồng và mechanism design",
+     "en": "Contracts and mechanism design"
+    },
+    "desc": {
+     "vi": "Rủi ro đạo đức, lựa chọn nghịch, revelation principle.",
+     "en": "Moral hazard, adverse selection, the revelation principle."
+    },
+    "prereqs": [
+     "2.3"
+    ],
+    "drawing": "iron",
+    "status": "open"
+   },
+   {
+    "id": "2.5",
+    "title": {
+     "vi": "Tăng trưởng",
+     "en": "Growth"
+    },
+    "desc": {
+     "vi": "Solow, Ramsey, OLG, tăng trưởng nội sinh.",
+     "en": "Solow, Ramsey, OLG, endogenous growth."
+    },
+    "prereqs": [
+     "1.6"
+    ],
+    "drawing": "solow",
+    "status": "planned"
+   },
+   {
+    "id": "2.6",
+    "title": {
+     "vi": "Chu kỳ và tác nhân không đồng nhất",
+     "en": "Cycles and heterogeneous agents"
+    },
+    "desc": {
+     "vi": "RBC, New Keynesian, Aiyagari, HANK, tìm việc.",
+     "en": "RBC, New Keynesian, Aiyagari, HANK, job search."
+    },
+    "prereqs": [
+     "2.5"
+    ],
+    "drawing": "cycle",
+    "status": "planned"
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "title": {
+   "vi": "Thực nghiệm",
+   "en": "Empirics"
+  },
+  "drawing": "event",
+  "desc": {
+   "vi": "Từ kinh tế lượng lõi tới suy diễn nhân quả hiện đại và ước lượng cấu trúc.",
+   "en": "From core econometrics to modern causal inference and structural estimation."
+  },
+  "modules": [
+   {
+    "id": "3.1",
+    "title": {
+     "vi": "Kinh tế lượng lõi",
+     "en": "Core econometrics"
+    },
+    "desc": {
+     "vi": "OLS, GMM, MLE, sai số chuẩn.",
+     "en": "OLS, GMM, MLE, standard errors."
+    },
+    "prereqs": [
+     "1.2"
+    ],
+    "drawing": "ols",
+    "status": "planned"
+   },
+   {
+    "id": "3.2",
+    "title": {
+     "vi": "DID và event study",
+     "en": "DID and event studies"
+    },
+    "desc": {
+     "vi": "Can thiệp lệch thời điểm, hiệu ứng không đồng nhất.",
+     "en": "Staggered adoption, heterogeneous effects."
+    },
+    "prereqs": [
+     "3.1"
+    ],
+    "drawing": "event",
+    "status": "planned"
+   },
+   {
+    "id": "3.3",
+    "title": {
+     "vi": "IV và shift-share",
+     "en": "IV and shift-share"
+    },
+    "desc": {
+     "vi": "Công cụ yếu, Bartik, judge designs.",
+     "en": "Weak instruments, Bartik, judge designs."
+    },
+    "prereqs": [
+     "3.1"
+    ],
+    "drawing": "iv",
+    "status": "planned"
+   },
+   {
+    "id": "3.4",
+    "title": {
+     "vi": "RDD",
+     "en": "Regression discontinuity"
+    },
+    "desc": {
+     "vi": "Chọn bandwidth, suy diễn, RD không gian.",
+     "en": "Bandwidth choice, inference, spatial RD."
+    },
+    "prereqs": [
+     "3.1"
+    ],
+    "drawing": "rdd",
+    "status": "planned"
+   },
+   {
+    "id": "3.5",
+    "title": {
+     "vi": "Synthetic control",
+     "en": "Synthetic control"
+    },
+    "desc": {
+     "vi": "SCM, synthetic DID.",
+     "en": "SCM, synthetic DID."
+    },
+    "prereqs": [
+     "3.2"
+    ],
+    "drawing": "synth",
+    "status": "planned"
+   },
+   {
+    "id": "3.6",
+    "title": {
+     "vi": "Ước lượng cấu trúc",
+     "en": "Structural estimation"
+    },
+    "desc": {
+     "vi": "Discrete choice động, BLP, SMM.",
+     "en": "Dynamic discrete choice, BLP, SMM."
+    },
+    "prereqs": [
+     "2.1",
+     "3.1"
+    ],
+    "drawing": "struct",
+    "status": "planned"
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "title": {
+   "vi": "Tính toán và dữ liệu",
+   "en": "Computation and data"
+  },
+  "drawing": "grid",
+  "desc": {
+   "vi": "Phương pháp số để giải mô hình, và cách làm việc tái lập được với dữ liệu lớn.",
+   "en": "Numerical methods for solving models, and reproducible work with large data."
+  },
+  "modules": [
+   {
+    "id": "4.1",
+    "title": {
+     "vi": "Lập trình và tái lập",
+     "en": "Programming and reproducibility"
+    },
+    "desc": {
+     "vi": "Git, cấu trúc dự án, replication package.",
+     "en": "Git, project layout, replication packages."
+    },
+    "prereqs": [],
+    "drawing": "git",
+    "status": "planned"
+   },
+   {
+    "id": "4.2",
+    "title": {
+     "vi": "Phương pháp số",
+     "en": "Numerical methods"
+    },
+    "desc": {
+     "vi": "Nội suy, giải phương trình phi tuyến, tối ưu số.",
+     "en": "Interpolation, nonlinear solvers, optimization."
+    },
+    "prereqs": [
+     "1.4"
+    ],
+    "drawing": "interp",
+    "status": "planned"
+   },
+   {
+    "id": "4.3",
+    "title": {
+     "vi": "VFI và EGM",
+     "en": "VFI and EGM"
+    },
+    "desc": {
+     "vi": "Lặp hàm giá trị, endogenous grid method.",
+     "en": "Value function iteration, endogenous grids."
+    },
+    "prereqs": [
+     "1.6",
+     "4.2"
+    ],
+    "drawing": "grid",
+    "status": "planned"
+   },
+   {
+    "id": "4.4",
+    "title": {
+     "vi": "Dữ liệu không gian",
+     "en": "Spatial data"
+    },
+    "desc": {
+     "vi": "Raster, ảnh vệ tinh, đường đi của bão.",
+     "en": "Rasters, satellite images, storm tracks."
+    },
+    "prereqs": [
+     "4.1"
+    ],
+    "drawing": "raster",
+    "status": "planned"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "title": {
+   "vi": "Năng lực nghiên cứu",
+   "en": "Research craft"
+  },
+  "drawing": "paper",
+  "desc": {
+   "vi": "Phần ít được dạy trong lớp: đặt câu hỏi, viết, trình bày, phản biện.",
+   "en": "The part that classes rarely teach: asking, writing, presenting, refereeing."
+  },
+  "modules": [
+   {
+    "id": "5.1",
+    "title": {
+     "vi": "Đặt câu hỏi",
+     "en": "Asking questions"
+    },
+    "desc": {
+     "vi": "Câu trả lời có đổi điều người ta đang tin không.",
+     "en": "Whether the answer would change what people believe."
+    },
+    "prereqs": [],
+    "drawing": "question",
+    "status": "planned"
+   },
+   {
+    "id": "5.2",
+    "title": {
+     "vi": "Viết",
+     "en": "Writing"
+    },
+    "desc": {
+     "vi": "Phần mở đầu, câu ngắn, kết quả gắn với độ lớn.",
+     "en": "Introductions, short sentences, magnitudes."
+    },
+    "prereqs": [
+     "5.1"
+    ],
+    "drawing": "paper",
+    "status": "planned"
+   },
+   {
+    "id": "5.3",
+    "title": {
+     "vi": "Trình bày",
+     "en": "Presenting"
+    },
+    "desc": {
+     "vi": "Seminar, job talk, trả lời câu hỏi khó.",
+     "en": "Seminars, job talks, hard questions."
+    },
+    "prereqs": [
+     "5.2"
+    ],
+    "drawing": "talk",
+    "status": "planned"
+   },
+   {
+    "id": "5.4",
+    "title": {
+     "vi": "Phản biện",
+     "en": "Refereeing"
+    },
+    "desc": {
+     "vi": "Đọc như một referee, tự phản biện trước.",
+     "en": "Read as a referee, criticize your own work first."
+    },
+    "prereqs": [
+     "5.2"
+    ],
+    "drawing": "referee",
+    "status": "planned"
+   }
+  ]
+ }
+]

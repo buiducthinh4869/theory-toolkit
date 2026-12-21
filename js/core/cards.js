@@ -1,25 +1,27 @@
 // Tải dữ liệu JSON. id chỉ gồm chữ thường, số, gạch nối, nên không thể trỏ ra ngoài thư mục data/.
-export const TIERS = ['', 'Giải tích thực', 'Tối ưu', 'Monotone comparative statics', 'Điểm bất động',
-  'Quy hoạch động và điều khiển tối ưu', 'Xác suất', 'Mechanism design', 'Search và matching'];
+import { L } from './i18n.js';
 
 export const validId = id => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id ?? '');
 
 async function json(path, missing) {
   const res = await fetch(path);
-  if (!res.ok) throw new Error(missing);
+  if (!res.ok) throw new Error(missing());
   return res.json();
 }
 export async function loadCard(id) {
-  if (!validId(id)) throw new Error('Địa chỉ thiếu mã thẻ. Dạng đúng: card.html?id=berge-maximum');
-  return json(`data/cards/${id}.json`, `Chưa có thẻ “${id}”. Thêm file data/cards/${id}.json rồi tải lại trang.`);
+  if (!validId(id)) throw new Error(L('Địa chỉ thiếu mã thẻ. Dạng đúng: card.html?id=berge-maximum', 'The address has no card id. Correct form: card.html?id=berge-maximum'));
+  return json(`data/cards/${id}.json`, () => L(`Chưa có thẻ ${id}.`, `There is no card ${id} yet.`));
 }
 export async function loadReading(ch) {
-  if (!/^\d{1,2}$/.test(ch ?? '')) throw new Error('Địa chỉ thiếu số chương. Dạng đúng: reading.html?ch=6');
-  return json(`data/reading/ch${ch}.json`, `Chưa có phần đọc kèm cho chương ${ch}. Thêm file data/reading/ch${ch}.json rồi tải lại trang.`);
+  if (!/^\d{1,2}$/.test(ch ?? '')) throw new Error(L('Địa chỉ thiếu số chương. Dạng đúng: reading.html?ch=6', 'The address has no chapter number. Correct form: reading.html?ch=6'));
+  return json(`data/reading/ch${ch}.json`, () => L(`Chưa có phần đọc kèm cho chương ${ch}.`, `There is no companion for chapter ${ch} yet.`));
 }
-// {cards: [...], reading: [{ch, title}]}
-export const loadIndex = () => json('data/index.json', 'Không tải được data/index.json. Chạy python3 scripts/build_index.py rồi tải lại trang.');
-export const loadSources = () => json('data/sources.json', 'Không tải được data/sources.json.');
+// {layers: [{n, title, desc, drawing, modules: [{id, title, desc, prereqs, drawing, status, cards: [...]}]}], reading: [...], citations: [...]}
+export const loadIndex = () => json('data/index.json', () => L('Không tải được data/index.json. Chạy python scripts/build_index.py rồi tải lại trang.', 'data/index.json could not be loaded. Run python scripts/build_index.py and reload.'));
+export const loadSources = () => json('data/sources.json', () => L('Không tải được data/sources.json.', 'data/sources.json could not be loaded.'));
+
+export const allCards = index => (index?.layers ?? []).flatMap(l => l.modules.flatMap(m => m.cards.map(c => ({ ...c, layer: l.n, module: m.id }))));
+export const findModule = (index, id) => { for (const layer of index.layers) for (const module of layer.modules) if (module.id === id) return { layer, module }; return null; };
 
 // Chỉ nhận link https từ dữ liệu
 export const safeUrl = u => (/^https:\/\//.test(u ?? '') ? u : null);

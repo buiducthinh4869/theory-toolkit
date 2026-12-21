@@ -1,0 +1,289 @@
+@@ id envelope | envelope
+@@ title
+Định lý bao (envelope theorem)
+===
+The envelope theorem
+@@ hook
+Giá cà phê tăng một chút. Lợi nhuận của trang trại tăng bao nhiêu, khi trang trại được tự chỉnh sản lượng?
+===
+The price of coffee rises slightly. By how much does the profit of a farm rise when the farm can adjust its output?
+@@ intuition
+Giá tăng có hai tác động. Tác động trực tiếp: mỗi đơn vị đang bán thu thêm tiền. Tác động gián tiếp: trang trại đổi sản lượng.
+
+Tại điểm tối ưu, đổi sản lượng một chút không làm lợi nhuận thay đổi ở bậc một. Vì vậy chỉ còn tác động trực tiếp. Lợi nhuận tăng đúng bằng sản lượng hiện tại nhân với mức tăng giá.
+===
+A higher price has two effects. The direct effect: every unit already sold earns more. The indirect effect: the farm changes its output.
+
+At the optimum a small change in output does not change profit to first order. Only the direct effect remains. Profit rises by current output times the price increase.
+@@ def hàm giá trị (value function) | value function
+$V(\theta)=\max_{x\in X}f(x,\theta)$ là giá trị tối đa của mục tiêu khi tham số bằng $\theta$. Tập nghiệm là $X^*(\theta)=\{x\in X:f(x,\theta)=V(\theta)\}$.
+===
+$V(\theta)=\max_{x\in X}f(x,\theta)$ is the largest value of the objective when the parameter equals $\theta$. The set of maximizers is $X^*(\theta)=\{x\in X:f(x,\theta)=V(\theta)\}$.
+@@ def đạo hàm một phía | one-sided derivatives
+$V'(\theta^+)=\lim_{h\downarrow0}\frac{V(\theta+h)-V(\theta)}{h}$ và $V'(\theta^-)=\lim_{h\uparrow0}\frac{V(\theta+h)-V(\theta)}{h}$. $V$ khả vi tại $\theta$ khi và chỉ khi hai giới hạn tồn tại, hữu hạn và bằng nhau.
+===
+$V'(\theta^+)=\lim_{h\downarrow0}\frac{V(\theta+h)-V(\theta)}{h}$ and $V'(\theta^-)=\lim_{h\uparrow0}\frac{V(\theta+h)-V(\theta)}{h}$. $V$ is differentiable at $\theta$ if and only if both limits exist, are finite and are equal.
+@@ statement
+Cho $X\subseteq\mathbb{R}^l$ khác rỗng và compact, $\Theta\subseteq\mathbb{R}$ là một khoảng mở, $f:X\times\Theta\to\mathbb{R}$ liên tục, và đạo hàm riêng $f_\theta$ tồn tại và liên tục trên $X\times\Theta$. Khi đó với mọi $\theta\in\Theta$:
+
+(a) $V$ có đạo hàm hai phía, với
+
+$$V'(\theta^+)=\max_{x\in X^*(\theta)} f_\theta(x,\theta),\qquad V'(\theta^-)=\min_{x\in X^*(\theta)} f_\theta(x,\theta).$$
+
+(b) $V$ khả vi tại $\theta$ khi và chỉ khi $f_\theta(\cdot,\theta)$ nhận cùng một giá trị trên $X^*(\theta)$. Khi đó $V'(\theta)=f_\theta(x^*,\theta)$ với mọi $x^*\in X^*(\theta)$. Riêng khi $X^*(\theta)=\{x^*(\theta)\}$, ta có
+
+$$V'(\theta)=f_\theta(x^*(\theta),\theta).$$
+
+**Không cần** $X$ lồi, $f$ lõm theo $x$, hay nghiệm nằm trong phần trong của $X$.
+
+**Khi tập lựa chọn phụ thuộc $\theta$.** Công thức phải dùng Lagrangian. Giả sử ràng buộc là $g(x,\theta)\le0$, các hàm khả vi liên tục, $V$ khả vi tại $\theta$, và nghiệm $x^*$ có nhân tử KKT $\lambda$ là giới hạn đúng của giá trị biên. Khi đó $V'(\theta)=f_\theta(x^*,\theta)-\lambda g_\theta(x^*,\theta)$. Điều kiện chính xác nằm ở Theorem M.L.1 của Mas-Colell, Whinston và Green.
+===
+Let $X\subseteq\mathbb{R}^l$ be nonempty and compact, $\Theta\subseteq\mathbb{R}$ an open interval, $f:X\times\Theta\to\mathbb{R}$ continuous, and let the partial derivative $f_\theta$ exist and be continuous on $X\times\Theta$. Then for every $\theta\in\Theta$:
+
+(a) $V$ has both one-sided derivatives, with
+
+$$V'(\theta^+)=\max_{x\in X^*(\theta)} f_\theta(x,\theta),\qquad V'(\theta^-)=\min_{x\in X^*(\theta)} f_\theta(x,\theta).$$
+
+(b) $V$ is differentiable at $\theta$ if and only if $f_\theta(\cdot,\theta)$ takes a single value on $X^*(\theta)$. In that case $V'(\theta)=f_\theta(x^*,\theta)$ for every $x^*\in X^*(\theta)$. In particular, when $X^*(\theta)=\{x^*(\theta)\}$,
+
+$$V'(\theta)=f_\theta(x^*(\theta),\theta).$$
+
+**Not required:** $X$ convex, $f$ concave in $x$, or an interior maximizer.
+
+**When the choice set depends on $\theta$.** The formula must use the Lagrangian. Let the constraint be $g(x,\theta)\le0$ with continuously differentiable functions, let $V$ be differentiable at $\theta$, and let the solution $x^*$ have a KKT multiplier $\lambda$ that measures the marginal value of the constraint. Then $V'(\theta)=f_\theta(x^*,\theta)-\lambda g_\theta(x^*,\theta)$. The exact hypotheses are in Theorem M.L.1 of Mas-Colell, Whinston and Green.
+@@ cond unique | Nghiệm duy nhất tại $\theta$ | Unique maximizer at $\theta$
+@@ role
+Nếu có hai nghiệm với $f_\theta$ khác nhau, khi $\theta$ tăng nghiệm này thắng, khi $\theta$ giảm nghiệm kia thắng. Hai độ dốc một phía khác nhau.
+===
+If two maximizers have different $f_\theta$, one wins when $\theta$ rises and the other wins when $\theta$ falls. The two one-sided slopes differ.
+@@ counter
+$X=\{0,2\}$, $f=\theta x-x^2/2$. $V(\theta)=\max\{0,\,2\theta-2\}$. Tại $\theta=1$ cả hai lựa chọn tối ưu. Đạo hàm trái bằng $0$, đạo hàm phải bằng $2$.
+===
+$X=\{0,2\}$, $f=\theta x-x^2/2$. $V(\theta)=\max\{0,\,2\theta-2\}$. At $\theta=1$ both choices are optimal. The left derivative is $0$ and the right derivative is $2$.
+@@ weaker
+Chỉ cần $f_\theta(\cdot,\theta)$ bằng nhau trên mọi nghiệm. Phần (a) không cần điều kiện này.
+===
+It is enough that $f_\theta(\cdot,\theta)$ is the same at all maximizers. Part (a) does not need this condition.
+@@ cond fixedset | Tập lựa chọn $X$ không phụ thuộc $\theta$ | The choice set $X$ does not depend on $\theta$
+@@ role
+Giữ nguyên $x^*$ khi $\theta$ đổi phải luôn khả thi. Đó là chỗ chứng minh so sánh $V(\theta')$ với $f(x^*,\theta')$.
+===
+Keeping $x^*$ when $\theta$ changes must remain feasible. This is where the proof compares $V(\theta')$ with $f(x^*,\theta')$.
+@@ counter
+$f=\theta x-x^2/2$ với $0\le x\le\theta/2$. Nghiệm là $x^*=\theta/2$, $V=3\theta^2/8$. $V$ khả vi với $V'=3\theta/4$, nhưng $f_\theta(x^*,\theta)=\theta/2$.
+===
+$f=\theta x-x^2/2$ with $0\le x\le\theta/2$. The maximizer is $x^*=\theta/2$ and $V=3\theta^2/8$. $V$ is differentiable with $V'=3\theta/4$, but $f_\theta(x^*,\theta)=\theta/2$.
+@@ weaker
+Cho phép $X(\theta)$ đổi nếu dùng Lagrangian. Ở ví dụ này viết $g=x-\theta/2\le0$. Nhân tử là $\lambda=\theta-x^*=\theta/2$, và $f_\theta-\lambda g_\theta=\theta/2+\theta/4=3\theta/4$.
+===
+$X(\theta)$ may change if the Lagrangian is used. In this example write $g=x-\theta/2\le0$. The multiplier is $\lambda=\theta-x^*=\theta/2$, and $f_\theta-\lambda g_\theta=\theta/2+\theta/4=3\theta/4$.
+@@ cond smooth | $f_\theta$ tồn tại và liên tục | $f_\theta$ exists and is continuous
+@@ role
+$V$ thừa hưởng độ trơn theo $\theta$ từ $f$. Mục tiêu gãy theo $\theta$ thì $V$ có thể gãy theo.
+===
+$V$ inherits its smoothness in $\theta$ from $f$. If the objective has a kink in $\theta$, $V$ may have one too.
+@@ counter
+$f=\theta x-x^2/2-|\theta-1|$ trên $X=[0,3]$. $V=\theta^2/2-|\theta-1|$ với $0\le\theta\le 3$. Tại $\theta=1$, đạo hàm trái bằng $2$, đạo hàm phải bằng $0$.
+===
+$f=\theta x-x^2/2-|\theta-1|$ on $X=[0,3]$. $V=\theta^2/2-|\theta-1|$ for $0\le\theta\le 3$. At $\theta=1$ the left derivative is $2$ and the right derivative is $0$.
+@@ weaker
+Dạng tích phân $V(\theta)=V(\theta_0)+\int_{\theta_0}^{\theta}f_\theta(x^*(s),s)\,ds$ đúng dưới các giả thiết sau: $f(x,\cdot)$ absolutely continuous với mọi $x$; có hàm khả tích $b$ với $|f_\theta(x,s)|\le b(s)$ với mọi $x$ và hầu khắp $s$; $f(x,\cdot)$ khả vi với mọi $x$; và nghiệm tồn tại với hầu khắp $s$. Đây là Theorem 2 của Milgrom và Segal (2002).
+===
+The integral form $V(\theta)=V(\theta_0)+\int_{\theta_0}^{\theta}f_\theta(x^*(s),s)\,ds$ holds under these hypotheses: $f(x,\cdot)$ is absolutely continuous for all $x$; an integrable $b$ satisfies $|f_\theta(x,s)|\le b(s)$ for all $x$ and almost every $s$; $f(x,\cdot)$ is differentiable for all $x$; and a maximizer exists for almost every $s$. This is Theorem 2 of Milgrom and Segal (2002).
+@@ cond - | $X$ compact và $f$ liên tục | $X$ compact and $f$ continuous
+@@ role
+Bảo đảm nghiệm tồn tại, và giới hạn của một dãy nghiệm lại là nghiệm.
+===
+It guarantees that a maximizer exists, and that the limit of a sequence of maximizers is a maximizer.
+@@ counter
+$X=(0,1)$, $f(x,\theta)=x$. Không có nghiệm, nên công thức không có $x^*$ để thay vào.
+===
+$X=(0,1)$, $f(x,\theta)=x$. There is no maximizer, so the formula has no $x^*$ to use.
+@@ weaker
+Nếu đã biết nghiệm $x^*$ tồn tại và $V$ khả vi tại $\theta$, thì $V'(\theta)=f_\theta(x^*,\theta)$ đúng với tập $X$ bất kỳ, miễn là $f_\theta(x^*,\theta)$ tồn tại. Đây là Theorem 1 của Milgrom và Segal (2002).
+===
+If a maximizer $x^*$ is known to exist and $V$ is differentiable at $\theta$, then $V'(\theta)=f_\theta(x^*,\theta)$ holds for any set $X$, provided $f_\theta(x^*,\theta)$ exists. This is Theorem 1 of Milgrom and Segal (2002).
+@@ sketch
+Kẹp độ dốc của $V$ từ hai phía. Giữ nguyên nghiệm cũ là khả thi, nên $V$ tăng ít nhất bằng tác động trực tiếp tại nghiệm cũ. Mặt khác, dùng nghiệm mới tại tham số cũ không tốt hơn $V(\theta)$, nên $V$ tăng nhiều nhất bằng tác động trực tiếp tại nghiệm mới. Khi tham số mới tiến về tham số cũ, nghiệm mới tiến về một nghiệm cũ, và hai chặn gặp nhau.
+===
+Squeeze the slope of $V$ from both sides. Keeping the old maximizer is feasible, so $V$ rises at least by the direct effect at the old maximizer. Using the new maximizer at the old parameter does no better than $V(\theta)$, so $V$ rises at most by the direct effect at the new maximizer. As the new parameter tends to the old one, the new maximizer tends to an old one, and the two bounds meet.
+@@ step 2,4
+Với mọi $x^*\in X^*(\theta)$, $\liminf_{\theta'\downarrow\theta}\frac{V(\theta')-V(\theta)}{\theta'-\theta}\ge f_\theta(x^*,\theta)$. Do đó giới hạn dưới này ít nhất bằng $\max_{x\in X^*(\theta)}f_\theta(x,\theta)$.
+--
+$X^*(\theta)$ khác rỗng theo định lý Weierstrass. Vì $X$ không đổi theo $\theta$, $x^*$ vẫn khả thi tại $\theta'$, nên $V(\theta')\ge f(x^*,\theta')$. Trừ $V(\theta)=f(x^*,\theta)$ rồi chia cho $\theta'-\theta>0$:
+
+$$\frac{V(\theta')-V(\theta)}{\theta'-\theta}\ge\frac{f(x^*,\theta')-f(x^*,\theta)}{\theta'-\theta}\to f_\theta(x^*,\theta).$$
+
+$X^*(\theta)$ là tập con đóng của tập compact $X$, vì $f(\cdot,\theta)$ liên tục. Vậy nó compact, và $f_\theta(\cdot,\theta)$ liên tục đạt max trên đó. Khi $X$ đổi theo $\theta$, bất đẳng thức đầu tiên hỏng.
+===
+For every $x^*\in X^*(\theta)$, $\liminf_{\theta'\downarrow\theta}\frac{V(\theta')-V(\theta)}{\theta'-\theta}\ge f_\theta(x^*,\theta)$. Hence this lower limit is at least $\max_{x\in X^*(\theta)}f_\theta(x,\theta)$.
+--
+$X^*(\theta)$ is nonempty by the Weierstrass theorem. Since $X$ does not change with $\theta$, $x^*$ is still feasible at $\theta'$, so $V(\theta')\ge f(x^*,\theta')$. Subtract $V(\theta)=f(x^*,\theta)$ and divide by $\theta'-\theta>0$:
+
+$$\frac{V(\theta')-V(\theta)}{\theta'-\theta}\ge\frac{f(x^*,\theta')-f(x^*,\theta)}{\theta'-\theta}\to f_\theta(x^*,\theta).$$
+
+$X^*(\theta)$ is a closed subset of the compact set $X$ because $f(\cdot,\theta)$ is continuous. So it is compact, and the continuous function $f_\theta(\cdot,\theta)$ attains its maximum on it. If $X$ changes with $\theta$, the first inequality fails.
+@@ step 4
+Nếu $\theta_n\to\theta$ và $x_n\in X^*(\theta_n)$ thì có một dãy con của $x_n$ hội tụ về một $\hat x\in X^*(\theta)$.
+--
+$X$ compact nên có dãy con, vẫn ký hiệu $x_n$, hội tụ về $\hat x\in X$. Với mọi $y\in X$, $f(x_n,\theta_n)\ge f(y,\theta_n)$. Cho $n\to\infty$ và dùng $f$ liên tục: $f(\hat x,\theta)\ge f(y,\theta)$. Vậy $\hat x\in X^*(\theta)$.
+===
+If $\theta_n\to\theta$ and $x_n\in X^*(\theta_n)$, then a subsequence of $x_n$ converges to some $\hat x\in X^*(\theta)$.
+--
+$X$ is compact, so a subsequence, still written $x_n$, converges to some $\hat x\in X$. For every $y\in X$, $f(x_n,\theta_n)\ge f(y,\theta_n)$. Let $n\to\infty$ and use the continuity of $f$: $f(\hat x,\theta)\ge f(y,\theta)$. So $\hat x\in X^*(\theta)$.
+@@ step 3
+$\limsup_{\theta'\downarrow\theta}\frac{V(\theta')-V(\theta)}{\theta'-\theta}\le\max_{x\in X^*(\theta)}f_\theta(x,\theta)$.
+--
+Chọn $\theta_n\downarrow\theta$ sao cho các tỷ số tiến về giới hạn trên, và $x_n\in X^*(\theta_n)$. Theo Bước 2, chuyển sang dãy con có $x_n\to\hat x\in X^*(\theta)$. Vì $V(\theta)\ge f(x_n,\theta)$ và theo định lý giá trị trung bình, có $\xi_n\in(\theta,\theta_n)$ với
+
+$$\frac{V(\theta_n)-V(\theta)}{\theta_n-\theta}\le\frac{f(x_n,\theta_n)-f(x_n,\theta)}{\theta_n-\theta}=f_\theta(x_n,\xi_n)\to f_\theta(\hat x,\theta).$$
+
+Giới hạn dùng tính liên tục của $f_\theta$ theo cả hai biến. Vế phải không vượt quá $\max_{x\in X^*(\theta)}f_\theta(x,\theta)$. Kết hợp với Bước 1, giới hạn tồn tại và bằng max này.
+===
+$\limsup_{\theta'\downarrow\theta}\frac{V(\theta')-V(\theta)}{\theta'-\theta}\le\max_{x\in X^*(\theta)}f_\theta(x,\theta)$.
+--
+Choose $\theta_n\downarrow\theta$ along which the ratios tend to the upper limit, and $x_n\in X^*(\theta_n)$. By Step 2, pass to a subsequence with $x_n\to\hat x\in X^*(\theta)$. Since $V(\theta)\ge f(x_n,\theta)$, the mean value theorem gives $\xi_n\in(\theta,\theta_n)$ with
+
+$$\frac{V(\theta_n)-V(\theta)}{\theta_n-\theta}\le\frac{f(x_n,\theta_n)-f(x_n,\theta)}{\theta_n-\theta}=f_\theta(x_n,\xi_n)\to f_\theta(\hat x,\theta).$$
+
+The limit uses the joint continuity of $f_\theta$. The right-hand side is at most $\max_{x\in X^*(\theta)}f_\theta(x,\theta)$. With Step 1, the limit exists and equals this maximum.
+@@ step 2,3,4
+$V'(\theta^-)=\min_{x\in X^*(\theta)}f_\theta(x,\theta)$.
+--
+Áp dụng các Bước 1 đến 3 cho $\tilde f(x,\tau)=f(x,-\tau)$ tại $\tau=-\theta$. Hàm này thỏa cùng giả thiết, $\tilde V(\tau)=V(-\tau)$, tập nghiệm không đổi, và $\tilde f_\tau(x,-\theta)=-f_\theta(x,\theta)$. Vậy $\tilde V'((-\theta)^+)=\max_{X^*(\theta)}(-f_\theta)=-\min_{X^*(\theta)}f_\theta$. Mặt khác $\tilde V'((-\theta)^+)=-V'(\theta^-)$.
+===
+$V'(\theta^-)=\min_{x\in X^*(\theta)}f_\theta(x,\theta)$.
+--
+Apply Steps 1 to 3 to $\tilde f(x,\tau)=f(x,-\tau)$ at $\tau=-\theta$. This function satisfies the same hypotheses, $\tilde V(\tau)=V(-\tau)$, the set of maximizers is unchanged, and $\tilde f_\tau(x,-\theta)=-f_\theta(x,\theta)$. So $\tilde V'((-\theta)^+)=\max_{X^*(\theta)}(-f_\theta)=-\min_{X^*(\theta)}f_\theta$. On the other hand $\tilde V'((-\theta)^+)=-V'(\theta^-)$.
+@@ step 1
+Phần (b).
+--
+Hai đạo hàm một phía tồn tại và hữu hạn, nên $V$ khả vi tại $\theta$ khi và chỉ khi max và min của $f_\theta(\cdot,\theta)$ trên $X^*(\theta)$ bằng nhau. Điều đó đúng khi và chỉ khi $f_\theta(\cdot,\theta)$ là hằng số trên $X^*(\theta)$, và hằng số này là $V'(\theta)$. Nghiệm duy nhất là trường hợp $X^*(\theta)$ có một phần tử.
+===
+Part (b).
+--
+Both one-sided derivatives exist and are finite, so $V$ is differentiable at $\theta$ if and only if the maximum and minimum of $f_\theta(\cdot,\theta)$ on $X^*(\theta)$ coincide. This holds if and only if $f_\theta(\cdot,\theta)$ is constant on $X^*(\theta)$, and the constant is $V'(\theta)$. A unique maximizer is the case in which $X^*(\theta)$ has one element.
+@@ use Hotelling và Shephard lemma | Hotelling's and Shephard's lemmas
+Đạo hàm của hàm lợi nhuận theo giá bán là sản lượng. Đạo hàm của hàm chi phí theo giá đầu vào là lượng cầu đầu vào. Cả hai là định lý bao với tập lựa chọn không phụ thuộc giá.
+===
+The derivative of the profit function in the output price is output. The derivative of the cost function in an input price is the demand for that input. Both are envelope results with a choice set that does not depend on prices.
+@@ use Deryugina và Hsiang (2017), The Marginal Product of Climate, NBER Working Paper | Deryugina and Hsiang (2017), The Marginal Product of Climate, NBER Working Paper
+Kinh tế khí hậu: tại điểm tối ưu, thích ứng nhỏ không đổi thu nhập ở bậc một. Vì vậy tác động biên của thời tiết có thể dùng để suy ra tác động biên của khí hậu, dưới các giả định của bài. Các điều kiện cụ thể cần đối chiếu với bài gốc.
+===
+Climate economics: at the optimum a small adaptation does not change income to first order. The marginal effect of weather can therefore inform the marginal effect of climate, under the assumptions of the paper. The precise conditions are to be checked against the paper.
+@@ use Myerson (1981), Optimal Auction Design | Myerson (1981), Optimal Auction Design
+Thỏa dụng của người mua viết thành tích phân của xác suất thắng. Đây là dạng tích phân của định lý bao, với $\theta$ là loại của người mua.
+===
+The utility of a buyer is the integral of the winning probability. This is the integral form of the envelope theorem, with $\theta$ the type of the buyer.
+@@ use Benveniste và Scheinkman (1979), Econometrica 47(3) | Benveniste and Scheinkman (1979), Econometrica 47(3)
+Hàm giá trị trong quy hoạch động khả vi, và đạo hàm của nó bằng lợi ích biên trực tiếp của trạng thái.
+===
+The value function in dynamic programming is differentiable, and its derivative equals the direct marginal return of the state.
+@@ pit
+**Tưởng ràng buộc làm hỏng công thức.** Thêm $x\le 1$ vào $\max\theta x-x^2/2$ chỉ làm gãy $x^*(\theta)$. $V$ vẫn khả vi tại $\theta=1$: hai đạo hàm một phía đều bằng $1$. Điều cần hỏi là tập lựa chọn có đổi theo $\theta$ không.
+===
+**Assuming that a constraint breaks the formula.** Adding $x\le 1$ to $\max\theta x-x^2/2$ only puts a kink in $x^*(\theta)$. $V$ is still differentiable at $\theta=1$: both one-sided derivatives equal $1$. The question to ask is whether the choice set changes with $\theta$.
+@@ pit
+**Dùng cho thay đổi lớn.** Công thức chỉ nói về đạo hàm. Với thay đổi lớn, phải lấy tích phân theo đường đi của $x^*$, và lúc đó phản ứng của $x^*$ có vai trò.
+===
+**Applying it to large changes.** The formula is about a derivative. For a large change one must integrate along the path of $x^*$, and then the response of $x^*$ matters.
+@@ pit
+**Quên Lagrangian.** Đạo hàm của indirect utility theo giá không phải là $u_p=0$. Giá nằm trong ràng buộc, nên kết quả là $-\lambda x_i$ (Roy).
+===
+**Forgetting the Lagrangian.** The derivative of indirect utility in a price is not $u_p=0$. The price enters the constraint, so the result is $-\lambda x_i$ (Roy).
+@@ pit
+**Áp dụng cho biến không được tối ưu hóa.** Nếu $x$ do người khác chọn, hoặc có externality, tác động gián tiếp không triệt tiêu.
+===
+**Applying it to a variable that is not optimized.** If someone else chooses $x$, or there is an externality, the indirect effect does not vanish.
+@@ ex 1
+Doanh nghiệp có $\pi(p)=\max_{q\ge0}\,pq-q^2$ với $p>0$. Tính $\pi(p)$ và kiểm tra $\pi'(p)=q^*(p)$.
+===
+A firm has $\pi(p)=\max_{q\ge0}\,pq-q^2$ with $p>0$. Compute $\pi(p)$ and check that $\pi'(p)=q^*(p)$.
+@@ hint
+Viết điều kiện bậc nhất theo $q$.
+===
+Write the first-order condition in $q$.
+@@ hint
+Thay $q^*=p/2$ vào mục tiêu.
+===
+Substitute $q^*=p/2$ into the objective.
+@@ hint
+Lấy đạo hàm $p^2/4$ rồi so với $q^*$.
+===
+Differentiate $p^2/4$ and compare with $q^*$.
+@@ sol
+Mục tiêu lõm ngặt theo $q$, nên điều kiện bậc nhất $p-2q=0$ cho nghiệm duy nhất $q^*=p/2>0$. $\pi(p)=p^2/2-p^2/4=p^2/4$. Đạo hàm là $p/2=q^*(p)$.
+
+Tập $q\ge0$ không compact. Với $p$ trong $(0,\bar p)$, nghiệm nằm trong $[0,\bar p]$, nên thay tập lựa chọn bằng $[0,\bar p]$ không đổi bài toán. Khi đó định lý áp dụng được.
+===
+The objective is strictly concave in $q$, so the first-order condition $p-2q=0$ gives the unique maximizer $q^*=p/2>0$. $\pi(p)=p^2/2-p^2/4=p^2/4$. The derivative is $p/2=q^*(p)$.
+
+The set $q\ge0$ is not compact. For $p$ in $(0,\bar p)$ the maximizer lies in $[0,\bar p]$, so replacing the choice set by $[0,\bar p]$ does not change the problem. The theorem then applies.
+@@ ex 2
+Cho $V(\theta)=\max\{\theta x-x^2/2:\ 0\le x\le\theta/2\}$ với $\theta>0$. Tính $V'$ trực tiếp. Sau đó tính lại bằng Lagrangian và giải thích phần chênh so với $\partial f/\partial\theta$.
+===
+Let $V(\theta)=\max\{\theta x-x^2/2:\ 0\le x\le\theta/2\}$ with $\theta>0$. Compute $V'$ directly. Then compute it with the Lagrangian and explain the gap from $\partial f/\partial\theta$.
+@@ hint
+Không có ràng buộc thì nghiệm là $x=\theta$. Ràng buộc có chặt không?
+===
+Without the constraint the maximizer is $x=\theta$. Does the constraint bind?
+@@ hint
+Viết $L=\theta x-x^2/2-\lambda(x-\theta/2)$ và tìm $\lambda$.
+===
+Write $L=\theta x-x^2/2-\lambda(x-\theta/2)$ and find $\lambda$.
+@@ hint
+Lấy $\partial L/\partial\theta$ khi giữ $x$ và $\lambda$ cố định.
+===
+Take $\partial L/\partial\theta$ with $x$ and $\lambda$ held fixed.
+@@ sol
+Mục tiêu tăng theo $x$ trên $[0,\theta]$, nên ràng buộc trên chặt: $x^*=\theta/2>0$. $V=\theta^2/2-\theta^2/8=3\theta^2/8$, và $V'=3\theta/4$.
+
+Từ điều kiện bậc nhất, $\lambda=\theta-x^*=\theta/2$. Khi đó $\partial L/\partial\theta=x^*+\lambda/2=\theta/2+\theta/4=3\theta/4$.
+
+Phần chênh $\theta/4$ là giá trị của việc $\theta$ nới ràng buộc: giá bóng $\lambda$ nhân với tốc độ nới $1/2$.
+===
+The objective increases in $x$ on $[0,\theta]$, so the upper constraint binds: $x^*=\theta/2>0$. $V=\theta^2/2-\theta^2/8=3\theta^2/8$, and $V'=3\theta/4$.
+
+The first-order condition gives $\lambda=\theta-x^*=\theta/2$. Then $\partial L/\partial\theta=x^*+\lambda/2=\theta/2+\theta/4=3\theta/4$.
+
+The gap $\theta/4$ is the value of the relaxation of the constraint by $\theta$: the shadow price $\lambda$ times the rate of relaxation $1/2$.
+@@ ex 3
+Mỗi nông hộ chọn lúa (lợi nhuận $1$) hoặc cà phê (lợi nhuận $3\theta-2-\varepsilon$). $\varepsilon$ phân phối đều trên $[-1,1]$ giữa các hộ. Với một hộ có $\varepsilon=0$, $V$ khả vi tại $\theta=1$ không? Lợi nhuận bình quân $\bar V(\theta)=E[\max\{1,3\theta-2-\varepsilon\}]$ có khả vi tại $\theta=1$ không?
+===
+Each farm household chooses rice (profit $1$) or coffee (profit $3\theta-2-\varepsilon$). Across households $\varepsilon$ is uniform on $[-1,1]$. For a household with $\varepsilon=0$, is $V$ differentiable at $\theta=1$? Is average profit $\bar V(\theta)=E[\max\{1,3\theta-2-\varepsilon\}]$ differentiable at $\theta=1$?
+@@ hint
+Với $\varepsilon=0$, hai cây trồng cho lợi nhuận bằng nhau tại $\theta$ nào?
+===
+With $\varepsilon=0$, at which $\theta$ do the two crops give the same profit?
+@@ hint
+Với mỗi $\theta$, tỷ lệ hộ trồng cà phê bằng bao nhiêu?
+===
+For each $\theta$, what share of households grows coffee?
+@@ hint
+Lấy đạo hàm dưới dấu kỳ vọng: mỗi hộ trồng cà phê đóng góp $3$.
+===
+Differentiate under the expectation: each coffee household contributes $3$.
+@@ sol
+Với $\varepsilon=0$: $V=\max\{1,3\theta-2\}$ gãy tại $\theta=1$, đạo hàm trái $0$, đạo hàm phải $3$.
+
+Hộ trồng cà phê khi $\varepsilon\le3\theta-3$. Với $\theta\in[\tfrac23,\tfrac43]$, tỷ lệ này là $(3\theta-2)/2$. Tại mỗi $\theta$, tập hộ bàng quan có xác suất $0$, và các tỷ số sai phân của mọi hộ bị chặn bởi $3$. Định lý hội tụ bị chặn cho phép đổi thứ tự đạo hàm và kỳ vọng:
+
+$$\bar V'(\theta)=3\cdot\frac{3\theta-2}{2},\qquad \bar V'(1)=\tfrac32.$$
+
+Lựa chọn rời rạc làm $V$ của từng hộ gãy. Khác biệt liên tục giữa các hộ làm lợi nhuận bình quân trơn.
+===
+With $\varepsilon=0$: $V=\max\{1,3\theta-2\}$ has a kink at $\theta=1$, with left derivative $0$ and right derivative $3$.
+
+A household grows coffee when $\varepsilon\le3\theta-3$. For $\theta\in[\tfrac23,\tfrac43]$ this share is $(3\theta-2)/2$. At each $\theta$ the indifferent households have probability $0$, and the difference quotients of all households are bounded by $3$. The dominated convergence theorem allows the derivative and the expectation to be exchanged:
+
+$$\bar V'(\theta)=3\cdot\frac{3\theta-2}{2},\qquad \bar V'(1)=\tfrac32.$$
+
+A discrete choice puts a kink in the $V$ of each household. Continuous heterogeneity across households makes average profit smooth.
+@@ note $f_\theta$
+đạo hàm riêng của $f$ theo tham số $\theta$
+===
+partial derivative of $f$ in the parameter $\theta$
+@@ note $V'(\theta^+),V'(\theta^-)$
+đạo hàm phải và đạo hàm trái của $V$
+===
+right and left derivatives of $V$

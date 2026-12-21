@@ -1,57 +1,53 @@
-import { loadIndex } from './core/cards.js';
-import { h } from './core/render.js';
-import { initTheme } from './core/theme.js';
+import { allCards } from './core/cards.js';
+import { bi, h } from './core/render.js';
+import { initShell } from './core/shell.js';
+import { both, fail, opening, part } from './core/parts.js';
 import { isDone, record, setDone, sync } from './core/progress.js';
 
 const root = document.getElementById('page');
-initTheme(document.getElementById('theme'));
-
-// ch: chương Acemoglu (draft v1.1, 2007); card: id thẻ
+// ch: chương Acemoglu (bản nháp 2007); card: id thẻ; m: module
 const LEVELS = [
-  { name: 'A. Bắt buộc trước PhD', items: [
-    { text: 'Toán nền', ch: [29, 30, 31] },
-    { text: 'Quy hoạch động, điều khiển tối ưu, Ramsey', ch: [6, 7, 8] },
-    { text: 'Tầng 2: KKT, envelope, hàm ẩn', card: ['kkt-cq', 'envelope', 'implicit-function'] }] },
-  { name: 'B. Theo lĩnh vực', items: [
-    { text: 'Quy hoạch động ngẫu nhiên', ch: [16, 17] },
-    { text: 'Search và matching (DMP)', card: ['dmp'] },
-    { text: 'Monotone comparative statics', card: ['topkis'] }] },
-  { name: 'C. Theo việc cụ thể', items: [
-    { text: 'Mechanism design, ở mức làm việc được', card: ['myerson-ironing'] },
-    { text: 'Điểm bất động, ở mức hiểu điều kiện', card: ['brouwer-kakutani'] }] },
+  { name: { vi: 'A. Bắt buộc trước PhD', en: 'A. Before the PhD' }, items: [
+    { text: { vi: 'Dãy số, topo và giải tích lồi', en: 'Sequences, topology and convex analysis' }, m: ['1.1', '1.2', '1.3'] },
+    { text: { vi: 'Tối ưu tĩnh: KKT, envelope, hàm ẩn', en: 'Static optimization: KKT, envelope, implicit functions' }, card: ['kkt-cq', 'envelope', 'implicit-function'] },
+    { text: { vi: 'Quy hoạch động, điều khiển tối ưu, Ramsey', en: 'Dynamic programming, optimal control, Ramsey' }, ch: [6, 7, 8], card: ['contraction-vfi', 'ramsey-phase'] }] },
+  { name: { vi: 'B. Theo lĩnh vực', en: 'B. By field' }, items: [
+    { text: { vi: 'Quy hoạch động ngẫu nhiên', en: 'Stochastic dynamic programming' }, ch: [16, 17] },
+    { text: { vi: 'Search và matching (DMP)', en: 'Search and matching (DMP)' }, card: ['dmp'] },
+    { text: { vi: 'Monotone comparative statics', en: 'Monotone comparative statics' }, card: ['topkis'] }] },
+  { name: { vi: 'C. Theo việc cụ thể', en: 'C. By task' }, items: [
+    { text: { vi: 'Mechanism design, ở mức làm việc được', en: 'Mechanism design, at a working level' }, card: ['myerson-ironing'] },
+    { text: { vi: 'Điểm bất động, ở mức hiểu điều kiện', en: 'Fixed points, at the level of the conditions' }, card: ['brouwer-kakutani'] }] },
 ];
 const ENOUGH = [
-  ['bellman', 'Viết bài toán Bellman cho model của mình và kiểm tra điều kiện để toán tử Bellman là ánh xạ co.', 'contraction-vfi'],
-  ['ramsey', 'Rút ra phương trình Euler và transversality. Vẽ sơ đồ pha Ramsey và giải thích saddle path.', 'ramsey-phase'],
-  ['comparative-statics', 'Chứng minh dấu comparative statics trong model hai thời kỳ không cần dạng hàm cụ thể.', 'topkis'],
-  ['vfi', 'Viết value function iteration và kiểm tra với nghiệm đóng.', 'contraction-vfi'],
-  ['ghkt', 'Đọc phần model của Golosov, Hassler, Krusell và Tsyvinski (2014, Econometrica) về thuế tối ưu với nhiên liệu hóa thạch, và tự dựng lại công thức chính.', null],
+  ['bellman', { vi: 'Viết bài toán Bellman cho mô hình của mình và kiểm tra điều kiện để toán tử Bellman là ánh xạ co.', en: 'Write the Bellman problem of your own model and check the conditions under which the Bellman operator is a contraction.' }, 'contraction-vfi'],
+  ['ramsey', { vi: 'Rút ra phương trình Euler và transversality. Vẽ sơ đồ pha Ramsey và giải thích saddle path.', en: 'Derive the Euler equation and transversality. Draw the Ramsey phase diagram and explain the saddle path.' }, 'ramsey-phase'],
+  ['comparative-statics', { vi: 'Chứng minh dấu comparative statics trong mô hình hai thời kỳ không cần dạng hàm cụ thể.', en: 'Prove the sign of a comparative static in a two-period model without a functional form.' }, 'topkis'],
+  ['vfi', { vi: 'Viết value function iteration và kiểm tra với nghiệm đóng.', en: 'Code value function iteration and check it against a closed-form solution.' }, 'contraction-vfi'],
+  ['ghkt', { vi: 'Đọc phần mô hình của Golosov, Hassler, Krusell và Tsyvinski (2014, Econometrica) về thuế tối ưu với nhiên liệu hóa thạch, và tự dựng lại công thức chính.', en: 'Read the model section of Golosov, Hassler, Krusell and Tsyvinski (2014, Econometrica) on optimal taxes with fossil fuel, and derive the main formula yourself.' }, null],
 ];
 
 function render(index) {
+  const cards = allCards(index), mods = Object.fromEntries(index.layers.flatMap(l => l.modules.map(m => [m.id, m])));
   const card = id => {
-    const c = index.cards.find(x => x.id === id);
-    if (!c?.ready) return h('span', { cls: 'todo' }, `${c?.title ?? id} (chưa có thẻ)`);
+    const c = cards.find(x => x.id === id);
+    if (!c?.ready) return h('span', { cls: 'todo' }, bi(c?.title ?? id), both(' (chưa có thẻ)', ' (not written yet)'));
     const { box } = record(id);
-    return h('a', { href: `card.html?id=${id}` }, `${c.title}${box ? `, hộp ${box}/5` : ''}`);
+    return h('a', { href: `card.html?id=${id}` }, bi(c.title), box > 0 && both(`, hộp ${box}/5`, `, box ${box} of 5`));
   };
-  const chap = n => index.reading.some(r => r.ch === n) ? h('a', { href: `reading.html?ch=${n}` }, `Acemoglu ch. ${n}`)
-    : h('span', { cls: 'todo' }, `Acemoglu ch. ${n} (chưa có phần đọc kèm)`);
+  const chap = n => (index.reading.some(r => r.ch === n) ? h('a', { href: `reading.html?ch=${n}` }, `Acemoglu ch. ${n}`) : h('span', { cls: 'todo' }, `Acemoglu ch. ${n}`));
+  const mod = id => h('a', { href: `module.html?m=${id}` }, `${id} `, bi(mods[id].title));
   const done = h('p', { cls: 'meta', role: 'status' });
-  const count = () => { done.textContent = `Đã đạt ${ENOUGH.filter(([id]) => isDone('criterion', id)).length}/${ENOUGH.length} tiêu chí.`; };
+  const count = () => { const n = ENOUGH.filter(([id]) => isDone('criterion', id)).length; done.replaceChildren(both(`Đã đạt ${n}/${ENOUGH.length} tiêu chí.`, `${n} of ${ENOUGH.length} criteria met.`)); };
   count();
-  root.replaceChildren(
-    h('header', { cls: 'opening' }, h('h1', { cls: 'title' }, 'Học đến đâu là đủ'),
-      h('p', { cls: 'intuition' }, 'Ba mức, xếp theo việc cần làm trước. Cuối trang là năm việc bạn phải tự làm được.')),
-    ...LEVELS.map(l => h('section', { cls: 'part' }, h('h2', {}, l.name), h('ul', { cls: 'body road' },
-      ...l.items.map(i => h('li', {}, h('h3', {}, i.text), h('div', { cls: 'chips' }, ...(i.ch ?? []).map(chap), ...(i.card ?? []).map(card))))))),
-    h('section', { cls: 'part' }, h('h2', {}, 'Tiêu chí “đủ”'), h('div', { cls: 'body' }, done,
-      h('ul', { cls: 'checks' }, ...ENOUGH.map(([id, text, ref]) => h('li', {},
-        h('label', { for: `c-${id}` }, h('input', { type: 'checkbox', id: `c-${id}`, checked: isDone('criterion', id), onchange: e => { setDone('criterion', id, e.target.checked); count(); sync().catch(() => {}); } }), h('span', {}, text)),
-        ref && h('p', { cls: 'go' }, card(ref))))))));
+  root.replaceChildren(opening({ vi: 'Học đến đâu là đủ', en: 'How much is enough' }, h('p', { cls: 'lede plain' }, both('Ba mức, xếp theo việc cần làm trước. Cuối trang là năm việc bạn phải tự làm được.', 'Three levels, ordered by what to do first. At the end are five things you should be able to do on your own.'))),
+    ...LEVELS.map(l => part(null, l.name, null, h('ul', { cls: 'road' }, ...l.items.map(i => h('li', {}, h('h3', {}, bi(i.text)), h('div', { cls: 'chips' }, ...(i.m ?? []).map(mod), ...(i.ch ?? []).map(chap), ...(i.card ?? []).map(card))))))),
+    part(null, { vi: 'Thế nào là đủ', en: 'What counts as enough' }, null, done, h('ul', { cls: 'checks' }, ...ENOUGH.map(([id, text, ref]) => h('li', {},
+      h('label', { for: `c-${id}` }, h('input', { type: 'checkbox', id: `c-${id}`, checked: isDone('criterion', id), onchange: e => { setDone('criterion', id, e.target.checked); count(); sync().catch(() => {}); } }), h('span', {}, bi(text))),
+      ref && h('p', { cls: 'go' }, card(ref)))))));
 }
 (async () => {
-  const index = await loadIndex();
+  const { index } = await initShell();
   render(index);
   if (await sync().catch(() => 'off') === 'ok') render(index);
-})().catch(e => { console.error(e); root.replaceChildren(h('p', { cls: 'page-message' }, e.message)); });
+})().catch(fail(root));

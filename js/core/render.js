@@ -29,6 +29,7 @@ export function tokenize(text) {
 }
 
 function math(tex, displayMode) {
+  if (!window.katex) return document.createTextNode(tex);                      // CDN hỏng: vẫn đọc được công thức thô
   const el = h(displayMode ? 'div' : 'span', { cls: displayMode ? 'math-block' : null, tabindex: displayMode ? 0 : null });
   try { window.katex.render(tex, el, { displayMode, throwOnError: true }); }
   catch (e) {
@@ -52,3 +53,17 @@ export function rich(text, cls = '') {
   }
   return box;
 }
+
+// Song ngữ: đặt cả hai bản vào trang, CSS ẩn một bản. Nhờ vậy đổi ngôn ngữ không làm mất gợi ý đã mở hay bước chứng minh đang xem.
+// o là {vi, en} hoặc một chuỗi chung. Kết quả là DocumentFragment để chèn được vào mọi thẻ.
+export function bi(o, view = inline) {
+  const f = document.createDocumentFragment();
+  if (typeof o === 'string') { const v = view(o); f.append(...(Array.isArray(v) ? v : [v])); return f; }
+  if (!o) return f;
+  for (const l of ['vi', 'en']) {
+    const v = view(o[l]);
+    f.append(Array.isArray(v) ? h('span', { 'data-l': l, lang: l }, ...v) : (v.setAttribute('data-l', l), v.setAttribute('lang', l), v));
+  }
+  return f;
+}
+export const biRich = (o, cls) => bi(o, s => rich(s, cls));

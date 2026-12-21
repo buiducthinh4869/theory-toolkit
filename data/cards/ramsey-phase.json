@@ -1,92 +1,389 @@
 {
-  "id": "ramsey-phase",
-  "tier": 5,
-  "title": "Sơ đồ pha Ramsey",
-  "hook": "Một nước nghèo vốn nên tiêu dùng bao nhiêu ngay hôm nay? Vì sao chỉ có đúng một câu trả lời?",
-  "intuition": "Phương trình Euler chỉ nói tiêu dùng thay đổi thế nào theo thời gian. Nó không nói nên bắt đầu từ mức nào.\n\nBắt đầu quá cao thì vốn cạn. Bắt đầu quá thấp thì tích lũy mãi mà không hưởng. Chỉ một mức ở giữa đưa nền kinh tế lên saddle path và về trạng thái dừng.",
-  "statement": "Bài toán của social planner, không có tăng dân số và tiến bộ kỹ thuật:\n\n$$\\max\\int_0^\\infty e^{-\\rho t}u(c(t))\\,dt\\quad\\text{s.t.}\\quad\\dot k=f(k)-\\delta k-c,\\ \\ k(0)=k_0>0,\\ \\ k,c\\ge0.$$\n\nMô phỏng dùng $f(k)=k^\\alpha$ và $u(c)=\\frac{c^{1-\\sigma}-1}{1-\\sigma}$, với $0<\\alpha<1$ và $\\rho,\\delta,\\sigma>0$ ($u=\\ln c$ khi $\\sigma=1$).\n\n**Điều kiện đủ.** Giả sử $u$ và $f$ tăng ngặt, lõm ngặt, khả vi liên tục cấp hai. Nếu đường đi $(k,c)$ với $k,c>0$ thỏa\n\n$$\\dot k=f(k)-\\delta k-c,\\qquad \\frac{\\dot c}{c}=\\frac{f'(k)-\\delta-\\rho}{\\sigma(c)},\\quad \\sigma(c)=-\\frac{u''(c)c}{u'(c)},$$\n\nvà điều kiện transversality\n\n$$\\lim_{t\\to\\infty}e^{-\\rho t}u'(c(t))k(t)=0,$$\n\nthì nó tối ưu trong số các đường đi khả thi có giá trị mục tiêu xác định, và là nghiệm duy nhất.\n\n**Trạng thái dừng và saddle path.** Với $f$ thỏa điều kiện Inada, có đúng một trạng thái dừng dương: $f'(k^*)=\\delta+\\rho$, $c^*=f(k^*)-\\delta k^*$. Hệ tuyến tính hóa tại đó có định thức $\\frac{c^*f''(k^*)}{\\sigma(c^*)}<0$, nên có một trị riêng âm và một trị riêng dương. Với mỗi $k_0>0$ có đúng một $c(0)$ đặt nền kinh tế lên saddle path hội tụ về $(k^*,c^*)$.",
-  "source": "Acemoglu (draft v1.1, 2007), chương 7 (optimal control) và chương 8 (mô hình tăng trưởng tân cổ điển) (số định lý: cần đối chiếu). Barro và Sala-i-Martin (2004), chương 2. Bài gốc: Ramsey (1928), Cass (1965), Koopmans (1965).",
-  "conditions": [
+ "id": "ramsey-phase",
+ "layer": 1,
+ "module": "1.5",
+ "order": 6,
+ "title": {
+  "vi": "Sơ đồ pha Ramsey",
+  "en": "The Ramsey phase diagram"
+ },
+ "hook": {
+  "vi": "Một nước nghèo vốn nên tiêu dùng bao nhiêu ngay hôm nay? Vì sao chỉ có đúng một câu trả lời?",
+  "en": "How much should a capital-poor country consume today? Why is there exactly one answer?"
+ },
+ "intuition": {
+  "vi": "Phương trình Euler chỉ nói tiêu dùng thay đổi thế nào theo thời gian. Nó không nói nên bắt đầu từ mức nào.\n\nBắt đầu quá cao thì vốn cạn. Bắt đầu quá thấp thì tích lũy mãi mà không hưởng. Chỉ một mức ở giữa đưa nền kinh tế lên saddle path và về trạng thái dừng.",
+  "en": "The Euler equation says only how consumption changes over time. It does not say where to start.\n\nStart too high and capital runs out. Start too low and capital is accumulated without being enjoyed. Only one level in between puts the economy on the saddle path and leads to the steady state."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "đường đi khả thi (feasible path)",
+    "en": "feasible path"
+   },
+   "text": {
+    "vi": "Cặp $(k,c)$ với $k$ liên tục, khả vi từng khúc, $c$ liên tục từng khúc, $\\dot k=f(k)-\\delta k-c$, $k(0)=k_0$ và $k,c\\ge0$ với mọi $t\\ge0$.",
+    "en": "A pair $(k,c)$ with $k$ continuous and piecewise differentiable, $c$ piecewise continuous, $\\dot k=f(k)-\\delta k-c$, $k(0)=k_0$ and $k,c\\ge0$ for all $t\\ge0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "tối ưu",
+    "en": "optimal path"
+   },
+   "text": {
+    "vi": "Đường $(\\hat k,\\hat c)$ tối ưu nếu nó khả thi và với mọi đường khả thi $(k,c)$, $\\liminf_{T\\to\\infty}\\int_0^Te^{-\\rho t}[u(\\hat c)-u(c)]\\,dt\\ge0$. Khi hai tích phân vô hạn hội tụ, đây là so sánh thông thường giữa hai giá trị mục tiêu.",
+    "en": "The path $(\\hat k,\\hat c)$ is optimal if it is feasible and for every feasible $(k,c)$, $\\liminf_{T\\to\\infty}\\int_0^Te^{-\\rho t}[u(\\hat c)-u(c)]\\,dt\\ge0$. When both infinite integrals converge, this is the usual comparison of two objective values."
+   }
+  },
+  {
+   "term": {
+    "vi": "saddle path",
+    "en": "saddle path"
+   },
+   "text": {
+    "vi": "Tập các điểm $(k,c)$ mà nghiệm của hệ vi phân xuất phát từ đó hội tụ về trạng thái dừng $(k^*,c^*)$.",
+    "en": "The set of points $(k,c)$ from which the solution of the differential system converges to the steady state $(k^*,c^*)$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Bài toán của social planner, không có tăng dân số và tiến bộ kỹ thuật:\n\n$$\\max\\int_0^\\infty e^{-\\rho t}u(c(t))\\,dt\\quad\\text{s.t.}\\quad\\dot k=f(k)-\\delta k-c,\\ \\ k(0)=k_0>0,\\ \\ k,c\\ge0,$$\n\nvới $\\rho,\\delta>0$. Giả sử $u$ và $f$ khả vi liên tục cấp hai trên $(0,\\infty)$, $f$ liên tục trên $[0,\\infty)$, $u',f'>0$ và $u'',f''<0$.\n\n**(a) Điều kiện đủ.** Nếu đường khả thi $(\\hat k,\\hat c)$ có $\\hat k,\\hat c>0$ và thỏa\n\n$$\\frac{\\dot c}{c}=\\frac{f'(k)-\\delta-\\rho}{\\sigma(c)},\\qquad \\sigma(c)=-\\frac{u''(c)c}{u'(c)},$$\n\ncùng điều kiện transversality\n\n$$\\lim_{t\\to\\infty}e^{-\\rho t}u'(\\hat c(t))\\hat k(t)=0,$$\n\nthì nó là đường tối ưu duy nhất.\n\n**(b) Trạng thái dừng và saddle path.** Giả sử thêm $u$ có dạng CRRA với hệ số $\\sigma>0$, $f(0)=0$, $\\lim_{k\\to0}f'(k)=\\infty$ và $\\lim_{k\\to\\infty}f'(k)=0$. Có đúng một trạng thái dừng dương: $f'(k^*)=\\delta+\\rho$, $c^*=f(k^*)-\\delta k^*>0$. Nó là một điểm yên ngựa. Với mỗi $k_0>0$ có đúng một $c(0)>0$ mà nghiệm hội tụ về $(k^*,c^*)$, và đường đó là đường tối ưu.\n\nMô phỏng dùng $f(k)=k^\\alpha$ với $0<\\alpha<1$ và $u(c)=\\frac{c^{1-\\sigma}-1}{1-\\sigma}$ ($u=\\ln c$ khi $\\sigma=1$).",
+  "en": "The problem of a social planner, without population growth or technical progress:\n\n$$\\max\\int_0^\\infty e^{-\\rho t}u(c(t))\\,dt\\quad\\text{s.t.}\\quad\\dot k=f(k)-\\delta k-c,\\ \\ k(0)=k_0>0,\\ \\ k,c\\ge0,$$\n\nwith $\\rho,\\delta>0$. Suppose $u$ and $f$ are twice continuously differentiable on $(0,\\infty)$, $f$ is continuous on $[0,\\infty)$, $u',f'>0$ and $u'',f''<0$.\n\n**(a) Sufficiency.** If a feasible path $(\\hat k,\\hat c)$ has $\\hat k,\\hat c>0$ and satisfies\n\n$$\\frac{\\dot c}{c}=\\frac{f'(k)-\\delta-\\rho}{\\sigma(c)},\\qquad \\sigma(c)=-\\frac{u''(c)c}{u'(c)},$$\n\ntogether with the transversality condition\n\n$$\\lim_{t\\to\\infty}e^{-\\rho t}u'(\\hat c(t))\\hat k(t)=0,$$\n\nthen it is the unique optimal path.\n\n**(b) Steady state and saddle path.** Suppose in addition that $u$ is CRRA with coefficient $\\sigma>0$, $f(0)=0$, $\\lim_{k\\to0}f'(k)=\\infty$ and $\\lim_{k\\to\\infty}f'(k)=0$. There is exactly one positive steady state: $f'(k^*)=\\delta+\\rho$, $c^*=f(k^*)-\\delta k^*>0$. It is a saddle point. For each $k_0>0$ there is exactly one $c(0)>0$ from which the solution converges to $(k^*,c^*)$, and that path is optimal.\n\nThe simulation uses $f(k)=k^\\alpha$ with $0<\\alpha<1$ and $u(c)=\\frac{c^{1-\\sigma}-1}{1-\\sigma}$ ($u=\\ln c$ when $\\sigma=1$)."
+ },
+ "conditions": [
+  {
+   "viz_key": "feasible",
+   "cond": {
+    "vi": "Khả thi: $k(t)\\ge0$ với mọi $t$",
+    "en": "Feasibility: $k(t)\\ge0$ for all $t$"
+   },
+   "role": {
+    "vi": "Loại các đường tiêu dùng quá nhiều, vay từ một tương lai không tồn tại.",
+    "en": "It rules out paths that consume too much by borrowing from a future that does not exist."
+   },
+   "counterexample": {
+    "vi": "Chọn $c(0)$ cao hơn saddle path. Euler vẫn đúng, nhưng vốn về $0$ sau một thời gian hữu hạn. Khi $k=0$, sản lượng bằng $0$, nên $c$ phải rơi về $0$ và phương trình Euler bị phá.",
+    "en": "Choose $c(0)$ above the saddle path. Euler holds, but capital reaches $0$ in finite time. At $k=0$ output is $0$, so $c$ must fall to $0$ and the Euler equation breaks."
+   },
+   "weaker": {
+    "vi": "Trong nền kinh tế phi tập trung, vai trò này thuộc về điều kiện no-Ponzi trên tài sản của hộ gia đình.",
+    "en": "In a decentralized economy this role is played by the no-Ponzi condition on household assets."
+   }
+  },
+  {
+   "viz_key": "tvc",
+   "cond": {
+    "vi": "Transversality",
+    "en": "Transversality"
+   },
+   "role": {
+    "vi": "Loại các đường tích lũy quá mức. Vốn còn lại ở vô cùng không được có giá trị hiện tại dương.",
+    "en": "It rules out paths that accumulate too much. The capital left at infinity may not have positive present value."
+   },
+   "counterexample": {
+    "vi": "Với $f=k^\\alpha$ và $u$ CRRA, chọn $c(0)$ thấp hơn saddle path. Vốn tiến về $\\bar k=\\delta^{-1/(1-\\alpha)}$ và $c\\to0$. $e^{-\\rho t}u'(c)k$ tăng với tốc độ giới hạn $\\delta(1-\\alpha)>0$, nên không về $0$ (bài tập 2).",
+    "en": "With $f=k^\\alpha$ and CRRA $u$, choose $c(0)$ below the saddle path. Capital tends to $\\bar k=\\delta^{-1/(1-\\alpha)}$ and $c\\to0$. $e^{-\\rho t}u'(c)k$ grows at the limiting rate $\\delta(1-\\alpha)>0$, so it does not tend to $0$ (exercise 2)."
+   },
+   "weaker": {
+    "vi": "Với đường đi có $\\hat k$ bị chặn, chỉ cần $e^{-\\rho t}u'(\\hat c)\\to0$. Chứng minh chỉ dùng $\\liminf_{T\\to\\infty}\\mu(T)\\hat k(T)=0$ nếu so sánh bằng $\\limsup$.",
+    "en": "When $\\hat k$ is bounded, $e^{-\\rho t}u'(\\hat c)\\to0$ is enough. The proof needs only $\\liminf_{T\\to\\infty}\\mu(T)\\hat k(T)=0$ if paths are compared through $\\limsup$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Phương trình Euler",
+    "en": "The Euler equation"
+   },
+   "role": {
+    "vi": "Loại các đường đi có thể cải thiện bằng cách dời một ít tiêu dùng giữa hai thời điểm gần nhau.",
+    "en": "It rules out paths that can be improved by moving a little consumption between two nearby dates."
+   },
+   "counterexample": {
+    "vi": "Giữ $c=f(k_0)-\\delta k_0$ mãi mãi với $k_0<k^*$. Đường này khả thi, $k$ không đổi và transversality đúng. Nhưng $f'(k_0)>\\delta+\\rho$: tiết kiệm thêm lúc đầu rồi tiêu dùng nhiều hơn về sau làm tăng phúc lợi.",
+    "en": "Keep $c=f(k_0)-\\delta k_0$ forever with $k_0<k^*$. This path is feasible, $k$ is constant and transversality holds. But $f'(k_0)>\\delta+\\rho$: saving more at first and consuming more later raises welfare."
+   },
+   "weaker": {
+    "vi": "Khi ràng buộc $c\\ge0$ hoặc một ràng buộc khác chặt, Euler trở thành bất đẳng thức.",
+    "en": "When $c\\ge0$ or another constraint binds, Euler becomes an inequality."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$u$ và $f$ lõm",
+    "en": "$u$ and $f$ concave"
+   },
+   "role": {
+    "vi": "Biến điều kiện bậc nhất cùng transversality thành điều kiện đủ.",
+    "en": "It turns the first-order condition with transversality into a sufficient condition."
+   },
+   "counterexample": {
+    "vi": "$u=\\ln c$, $\\delta=0{,}1$, $\\rho=0{,}3$, $f(k)=k^2$ khi $k\\le1$ và $f(k)=1+2\\ln k$ khi $k>1$. Tại $k_0=0{,}2$, $f'(k_0)=\\delta+\\rho$. Đứng yên với $c=0{,}02$ thỏa Euler và transversality. Nhưng nó không tối ưu: đường $k(t)=0{,}2+0{,}0005\\,e^{0{,}15t}\\sin(0{,}1t)$ trên $[0,10\\pi]$, rồi trở lại $0{,}2$, khả thi và cho tổng lợi ích chiết khấu cao hơn khoảng $3{,}7\\times10^{-5}$.",
+    "en": "$u=\\ln c$, $\\delta=0.1$, $\\rho=0.3$, $f(k)=k^2$ for $k\\le1$ and $f(k)=1+2\\ln k$ for $k>1$. At $k_0=0.2$, $f'(k_0)=\\delta+\\rho$. Staying put with $c=0.02$ satisfies Euler and transversality. It is not optimal: the path $k(t)=0.2+0.0005\\,e^{0.15t}\\sin(0.1t)$ on $[0,10\\pi]$, followed by a return to $0.2$, is feasible and yields higher discounted utility by about $3.7\\times10^{-5}$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần maximized Hamiltonian lõm theo $k$ (điều kiện Arrow).",
+    "en": "It is enough that the maximized Hamiltonian is concave in $k$ (the Arrow condition)."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Phần (a) so đường ứng viên với một đường khả thi bất kỳ. Lõm cho phép thay chênh lệch lợi ích và sản lượng bằng phần tuyến tính. Euler làm phần tuyến tính ấy trở thành đạo hàm toàn phần, nên chỉ còn lại một số hạng ở cuối đường. Transversality làm số hạng đó biến mất.\n\nPhần (b) tuyến tính hóa hệ tại trạng thái dừng để có một hướng ổn định, rồi đi ngược thời gian dọc hướng đó. Đường đi ngược phủ hết các mức vốn dương.",
+  "en": "Part (a) compares the candidate with an arbitrary feasible path. Concavity replaces differences in utility and output by their linear parts. Euler turns the linear part into a total derivative, so only a term at the end of the path remains. Transversality makes that term vanish.\n\nPart (b) linearizes the system at the steady state to find one stable direction, then follows it backward in time. The backward path covers all positive capital levels."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Đặt $\\mu(t)=e^{-\\rho t}u'(\\hat c(t))>0$. Với mọi đường khả thi $(k,c)$ và mọi $T$, $\\int_0^Te^{-\\rho t}[u(\\hat c)-u(c)]\\,dt\\ge-\\mu(T)\\hat k(T)$.",
+    "en": "Put $\\mu(t)=e^{-\\rho t}u'(\\hat c(t))>0$. For every feasible path $(k,c)$ and every $T$, $\\int_0^Te^{-\\rho t}[u(\\hat c)-u(c)]\\,dt\\ge-\\mu(T)\\hat k(T)$."
+   },
+   "argument": {
+    "vi": "Euler viết lại thành $\\dot\\mu=-(f'(\\hat k)-\\delta)\\mu$, vì $\\dot\\mu/\\mu=-\\rho+u''(\\hat c)\\dot{\\hat c}/u'(\\hat c)=-\\rho-\\sigma(\\hat c)\\dot{\\hat c}/\\hat c$.\n\n$u$ lõm nên $e^{-\\rho t}[u(\\hat c)-u(c)]\\ge\\mu(\\hat c-c)$. Thay $\\hat c$ và $c$ từ phương trình vốn, rồi dùng $f$ lõm, tức $f(\\hat k)-f(k)\\ge f'(\\hat k)(\\hat k-k)$:\n\n$$\\mu(\\hat c-c)\\ \\ge\\ \\mu\\big[(f'(\\hat k)-\\delta)(\\hat k-k)-(\\dot{\\hat k}-\\dot k)\\big]=-\\frac{d}{dt}\\big[\\mu(\\hat k-k)\\big].$$\n\nLấy tích phân từ $0$ đến $T$. Vì $\\hat k(0)=k(0)$, vế phải bằng $-\\mu(T)(\\hat k(T)-k(T))$. Vì $k(T)\\ge0$ và $\\mu(T)>0$, nó không nhỏ hơn $-\\mu(T)\\hat k(T)$. Đây là chỗ dùng tính khả thi của đường so sánh.",
+    "en": "Euler can be written $\\dot\\mu=-(f'(\\hat k)-\\delta)\\mu$, because $\\dot\\mu/\\mu=-\\rho+u''(\\hat c)\\dot{\\hat c}/u'(\\hat c)=-\\rho-\\sigma(\\hat c)\\dot{\\hat c}/\\hat c$.\n\n$u$ is concave, so $e^{-\\rho t}[u(\\hat c)-u(c)]\\ge\\mu(\\hat c-c)$. Replace $\\hat c$ and $c$ using the capital equation, then use concavity of $f$, that is $f(\\hat k)-f(k)\\ge f'(\\hat k)(\\hat k-k)$:\n\n$$\\mu(\\hat c-c)\\ \\ge\\ \\mu\\big[(f'(\\hat k)-\\delta)(\\hat k-k)-(\\dot{\\hat k}-\\dot k)\\big]=-\\frac{d}{dt}\\big[\\mu(\\hat k-k)\\big].$$\n\nIntegrate from $0$ to $T$. Since $\\hat k(0)=k(0)$, the right-hand side equals $-\\mu(T)(\\hat k(T)-k(T))$. Since $k(T)\\ge0$ and $\\mu(T)>0$, it is at least $-\\mu(T)\\hat k(T)$. This is where feasibility of the comparison path is used."
+   },
+   "uses": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Đường $(\\hat k,\\hat c)$ tối ưu, và là duy nhất.",
+    "en": "The path $(\\hat k,\\hat c)$ is optimal, and it is the only one."
+   },
+   "argument": {
+    "vi": "Cho $T\\to\\infty$ trong Bước 1. Transversality làm vế phải về $0$, nên $\\liminf\\ge0$.\n\nGiả sử $c\\ne\\hat c$ tại một thời điểm mà cả hai liên tục. Khi đó chúng khác nhau trên cả một đoạn. $u$ lõm ngặt nên bất đẳng thức đầu tiên trong Bước 1 ngặt trên đoạn đó. Vậy có $\\eta>0$ sao cho với mọi $T$ đủ lớn, hiệu lợi ích đến $T$ không nhỏ hơn $\\eta-\\mu(T)\\hat k(T)$. Giới hạn dưới của hiệu ít nhất bằng $\\eta>0$, nên $(k,c)$ không tối ưu. Nếu $c=\\hat c$ thì $k$ và $\\hat k$ giải cùng một phương trình vi phân với cùng giá trị đầu. Vì $\\hat k>0$ và $f$ khả vi liên tục trên $(0,\\infty)$, nghiệm là duy nhất và $k=\\hat k$.",
+    "en": "Let $T\\to\\infty$ in Step 1. Transversality sends the right-hand side to $0$, so the $\\liminf$ is at least $0$.\n\nSuppose $c\\ne\\hat c$ at a date where both are continuous. Then they differ on a whole interval. $u$ is strictly concave, so the first inequality of Step 1 is strict on that interval. Hence there is $\\eta>0$ such that for all large $T$ the utility difference up to $T$ is at least $\\eta-\\mu(T)\\hat k(T)$. Its lower limit is at least $\\eta>0$, so $(k,c)$ is not optimal. If $c=\\hat c$, then $k$ and $\\hat k$ solve the same differential equation with the same initial value. Since $\\hat k>0$ and $f$ is continuously differentiable on $(0,\\infty)$, the solution is unique and $k=\\hat k$."
+   },
+   "uses": [
+    2,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Có đúng một trạng thái dừng với $k,c>0$, và nó là điểm yên ngựa.",
+    "en": "There is exactly one steady state with $k,c>0$, and it is a saddle point."
+   },
+   "argument": {
+    "vi": "$\\dot c=0$ với $c>0$ đòi $f'(k)=\\delta+\\rho$. $f'$ liên tục, giảm ngặt từ $\\infty$ về $0$, nên có đúng một $k^*$. $f$ lõm ngặt và $f(0)=0$ nên $f(k^*)>f'(k^*)k^*=(\\delta+\\rho)k^*$, và $c^*=f(k^*)-\\delta k^*>\\rho k^*>0$.\n\nMa trận Jacobi tại $(k^*,c^*)$ là\n\n$$J=\\begin{pmatrix}\\rho&-1\\\\ c^*f''(k^*)/\\sigma&0\\end{pmatrix},\\qquad\\det J=\\frac{c^*f''(k^*)}{\\sigma}<0.$$\n\nHai trị riêng thực trái dấu. Gọi $\\lambda_s<0$ là trị riêng âm. Hàng đầu của $Jv=\\lambda_sv$ cho véctơ riêng $v=(1,\\rho-\\lambda_s)$, có độ dốc $\\rho-\\lambda_s>\\rho$.",
+    "en": "$\\dot c=0$ with $c>0$ requires $f'(k)=\\delta+\\rho$. $f'$ is continuous and strictly decreasing from $\\infty$ to $0$, so there is exactly one $k^*$. $f$ is strictly concave with $f(0)=0$, so $f(k^*)>f'(k^*)k^*=(\\delta+\\rho)k^*$, and $c^*=f(k^*)-\\delta k^*>\\rho k^*>0$.\n\nThe Jacobian at $(k^*,c^*)$ is\n\n$$J=\\begin{pmatrix}\\rho&-1\\\\ c^*f''(k^*)/\\sigma&0\\end{pmatrix},\\qquad\\det J=\\frac{c^*f''(k^*)}{\\sigma}<0.$$\n\nThe two eigenvalues are real with opposite signs. Let $\\lambda_s<0$ be the negative one. The first row of $Jv=\\lambda_sv$ gives the eigenvector $v=(1,\\rho-\\lambda_s)$, with slope $\\rho-\\lambda_s>\\rho$."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Với mỗi $k_0\\in(0,k^*)$ có đúng một $c(0)>0$ mà nghiệm hội tụ về $(k^*,c^*)$.",
+    "en": "For each $k_0\\in(0,k^*)$ there is exactly one $c(0)>0$ from which the solution converges to $(k^*,c^*)$."
+   },
+   "argument": {
+    "vi": "Định lý đa tạp ổn định cho một đường cong ổn định địa phương qua $(k^*,c^*)$, tiếp xúc với $v$. Mọi nghiệm hội tụ về $(k^*,c^*)$ cuối cùng nằm trên đường cong này. Ở phía $k<k^*$, đường cong dốc hơn đường $\\dot k=0$, vốn có độ dốc $f'(k^*)-\\delta=\\rho$. Vậy nhánh trái bắt đầu trong miền sau, nơi $\\dot k>0$ và $\\dot c>0$:\n\n$$D=\\{0<k<k^*,\\ 0<c<f(k)-\\delta k\\}.$$\n\nĐi ngược thời gian, $k$ và $c$ giảm. Nghiệm không rời $D$: trên biên $c=f(k)-\\delta k$ có $\\dot k=0$, $\\dot c>0$, nên dòng chảy ngược đi vào $D$; $c=0$ không bao giờ bị chạm vì $\\dot c/c$ bị chặn khi $k$ không gần $0$; và $k$ giảm nên không chạm $k^*$.\n\nĐi ngược thời gian, $k$ giảm về một giới hạn $\\underline k\\ge0$. Giả sử $\\underline k>0$. Khi đó nghiệm ở trong một tập compact, tồn tại mãi, và hội tụ về một điểm dừng $(\\underline k,\\underline c)$. Nếu $\\underline c>0$ thì $f'(\\underline k)=\\delta+\\rho$, trái với $\\underline k<k^*$. Nếu $\\underline c=0$ thì $\\dot k=f(\\underline k)-\\delta\\underline k>0$ tại đó, cũng mâu thuẫn. Vậy $\\underline k=0$.\n\n$k$ đơn điệu ngặt dọc nhánh, nên nhánh trái là đồ thị của một hàm $c=\\phi(k)$ trên $(0,k^*)$. Một nghiệm hội tụ xuất phát từ $k_0<k^*$ phải nằm trên nhánh trái, vì nhánh phải nằm trong miền $k>k^*$ (Bước 5). Vậy $c(0)=\\phi(k_0)$ là duy nhất.",
+    "en": "The stable manifold theorem gives a local stable curve through $(k^*,c^*)$, tangent to $v$. Every solution that converges to $(k^*,c^*)$ eventually lies on this curve. On the side $k<k^*$ the curve is steeper than the locus $\\dot k=0$, whose slope is $f'(k^*)-\\delta=\\rho$. So the left branch starts in the following region, where $\\dot k>0$ and $\\dot c>0$:\n\n$$D=\\{0<k<k^*,\\ 0<c<f(k)-\\delta k\\}.$$\n\nBackward in time, $k$ and $c$ decrease. The solution does not leave $D$: on the boundary $c=f(k)-\\delta k$ one has $\\dot k=0$, $\\dot c>0$, so the backward flow enters $D$; $c=0$ is never reached because $\\dot c/c$ is bounded while $k$ stays away from $0$; and $k$ decreases, so it does not reach $k^*$.\n\nBackward in time $k$ decreases to a limit $\\underline k\\ge0$. Suppose $\\underline k>0$. Then the solution stays in a compact set, exists forever, and converges to a rest point $(\\underline k,\\underline c)$. If $\\underline c>0$ then $f'(\\underline k)=\\delta+\\rho$, against $\\underline k<k^*$. If $\\underline c=0$ then $\\dot k=f(\\underline k)-\\delta\\underline k>0$ there, again a contradiction. So $\\underline k=0$.\n\n$k$ is strictly monotone along the branch, so the left branch is the graph of a function $c=\\phi(k)$ on $(0,k^*)$. A convergent solution that starts at $k_0<k^*$ must lie on the left branch, because the right branch lies in the region $k>k^*$ (Step 5). So $c(0)=\\phi(k_0)$ is unique."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Kết luận tương tự đúng với $k_0>k^*$, và với $k_0=k^*$ chỉ có $c(0)=c^*$.",
+    "en": "The same holds for $k_0>k^*$, and for $k_0=k^*$ only $c(0)=c^*$ works."
+   },
+   "argument": {
+    "vi": "Nhánh phải bắt đầu trong miền $D'=\\{k>k^*,\\ c>f(k)-\\delta k,\\ c>0\\}$, trong đó $\\dot k<0$ và $\\dot c<0$. Đi ngược thời gian, $k$ và $c$ tăng. Nghiệm không rời $D'$: trên biên $c=f(k)-\\delta k>0$ có $\\dot k=0$, $\\dot c<0$, nên dòng chảy ngược đi vào $D'$.\n\nGọi $\\bar k\\le\\infty$ là giới hạn của $k$ khi đi ngược thời gian, và giả sử $\\bar k<\\infty$. Tốc độ $|\\dot c/c|\\le(\\delta+\\rho)/\\sigma$, nên $c$ không bùng nổ trong thời gian hữu hạn và nghiệm tồn tại mãi về quá khứ. Nếu $c$ bị chặn, nghiệm hội tụ về một điểm dừng có $c>0$ và $k=\\bar k>k^*$, vô lý. Nếu $c\\to\\infty$ thì $\\dot k\\to-\\infty$, nên $k$ đi ngược thời gian tăng không giới hạn, vô lý. Vậy $\\bar k=\\infty$, và nhánh phải là đồ thị của một hàm trên $(k^*,\\infty)$.\n\nHai nhánh không chạm đường $k=k^*$ ngoài điểm dừng. Vậy với $k_0=k^*$, chỉ $c(0)=c^*$ cho nghiệm hội tụ.",
+    "en": "The right branch starts in the region $D'=\\{k>k^*,\\ c>f(k)-\\delta k,\\ c>0\\}$, where $\\dot k<0$ and $\\dot c<0$. Backward in time, $k$ and $c$ increase. The solution does not leave $D'$: on the boundary $c=f(k)-\\delta k>0$ one has $\\dot k=0$, $\\dot c<0$, so the backward flow enters $D'$.\n\nLet $\\bar k\\le\\infty$ be the limit of $k$ backward in time, and suppose $\\bar k<\\infty$. The rate satisfies $|\\dot c/c|\\le(\\delta+\\rho)/\\sigma$, so $c$ does not explode in finite time and the solution exists for all past dates. If $c$ is bounded, the solution converges to a rest point with $c>0$ and $k=\\bar k>k^*$, which is impossible. If $c\\to\\infty$ then $\\dot k\\to-\\infty$, so backward in time $k$ grows without bound, which is impossible. So $\\bar k=\\infty$, and the right branch is the graph of a function on $(k^*,\\infty)$.\n\nThe two branches do not touch the line $k=k^*$ outside the steady state. So for $k_0=k^*$ only $c(0)=c^*$ gives a convergent solution."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Đường nằm trên saddle path là đường tối ưu.",
+    "en": "The path on the saddle path is optimal."
+   },
+   "argument": {
+    "vi": "Nó thỏa Euler theo cách dựng, và $k,c>0$ theo Bước 4 và 5, nên khả thi. $k(t)\\to k^*$ và $c(t)\\to c^*>0$, nên $u'(c(t))k(t)$ bị chặn và $e^{-\\rho t}u'(c(t))k(t)\\to0$. Phần (a) áp dụng được.",
+    "en": "It satisfies Euler by construction, and $k,c>0$ by Steps 4 and 5, so it is feasible. $k(t)\\to k^*$ and $c(t)\\to c^*>0$, so $u'(c(t))k(t)$ is bounded and $e^{-\\rho t}u'(c(t))k(t)\\to0$. Part (a) applies."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Nordhaus, mô hình DICE",
+    "en": "Nordhaus, the DICE model"
+   },
+   "where": {
+    "vi": "Phần kinh tế của DICE là mô hình Ramsey có thêm khí hậu. Lãi suất dài hạn gắn với $\\rho$, và nó quyết định phần lớn mức chiết khấu thiệt hại tương lai.",
+    "en": "The economic part of DICE is a Ramsey model with climate added. The long-run interest rate is tied to $\\rho$ and governs much of the discounting of future damages."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Golosov, Hassler, Krusell và Tsyvinski (2014), Optimal Taxes on Fossil Fuel in General Equilibrium, Econometrica 82(1)",
+    "en": "Golosov, Hassler, Krusell and Tsyvinski (2014), Optimal Taxes on Fossil Fuel in General Equilibrium, Econometrica 82(1)"
+   },
+   "where": {
+    "vi": "Mô hình Ramsey với năng lượng hóa thạch. Với lợi ích log và khấu hao toàn phần, tỷ lệ tiết kiệm không đổi và thuế carbon tối ưu có công thức đơn giản theo sản lượng.",
+    "en": "A Ramsey model with fossil energy. With log utility and full depreciation, the saving rate is constant and the optimal carbon tax is a simple formula in output."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Cass (1965), Review of Economic Studies 32(3); Koopmans (1965)",
+    "en": "Cass (1965), Review of Economic Studies 32(3); Koopmans (1965)"
+   },
+   "where": {
+    "vi": "Phân tích tăng trưởng tối ưu bằng saddle path và transversality.",
+    "en": "The analysis of optimal growth through the saddle path and transversality."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nghĩ rằng Euler là đủ.** Mọi đường cong trong sơ đồ pha đều thỏa Euler. Chỉ một đường tối ưu từ mỗi $k_0$.",
+   "en": "**Thinking that Euler is sufficient.** Every curve in the phase diagram satisfies Euler. Only one path from each $k_0$ is optimal."
+  },
+  {
+   "vi": "**Coi saddle path là bất ổn nên vô lý.** $c$ là biến nhảy được. Planner chọn $c(0)$ để đứng đúng trên saddle path. Một trị riêng âm cho một biến trạng thái là đúng số lượng cần.",
+   "en": "**Dismissing the saddle path as unstable.** $c$ is free to jump. The planner chooses $c(0)$ to be exactly on the saddle path. One negative eigenvalue for one state variable is the right count."
+  },
+  {
+   "vi": "**Nhầm với golden rule.** $k^*$ thỏa $f'(k)=\\delta+\\rho$, nhỏ hơn mức golden rule $f'(k)=\\delta$. Đường đi vi phạm transversality vượt qua cả golden rule.",
+   "en": "**Confusing it with the golden rule.** $k^*$ satisfies $f'(k)=\\delta+\\rho$ and lies below the golden rule level $f'(k)=\\delta$. The path that violates transversality goes beyond the golden rule."
+  },
+  {
+   "vi": "**Đọc transversality như điều kiện cần trong mọi bài toán.** Ở đây nó nằm trong bộ điều kiện đủ. Tính cần của nó đòi thêm giả định và có phản ví dụ khi không chiết khấu.",
+   "en": "**Reading transversality as necessary in every problem.** Here it is part of a set of sufficient conditions. Its necessity requires further assumptions and has counterexamples without discounting."
+  }
+ ],
+ "prereqs": [
+  "phase-diagram"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Với $f(k)=k^\\alpha$, tính $k^*$ và $c^*$. $\\rho$ tăng thì mỗi đại lượng thay đổi thế nào?",
+    "en": "With $f(k)=k^\\alpha$, compute $k^*$ and $c^*$. How does each change when $\\rho$ rises?"
+   },
+   "hints": [
     {
-      "viz_key": "feasible",
-      "cond": "Khả thi: $k(t)\\ge0$ với mọi $t$",
-      "role": "Loại các đường tiêu dùng quá nhiều, vay từ một tương lai không tồn tại.",
-      "counterexample": "Chọn $c(0)$ cao hơn saddle path. Euler vẫn đúng, nhưng vốn về $0$ sau một thời gian hữu hạn. Khi $k=0$, sản lượng bằng $0$, nên $c$ phải rơi về $0$ và phương trình Euler bị phá.",
-      "weaker": "Trong nền kinh tế phi tập trung, vai trò này thuộc về điều kiện no-Ponzi trên tài sản của hộ gia đình."
+     "vi": "Cho $\\dot c=0$ để tìm $k^*$.",
+     "en": "Set $\\dot c=0$ to find $k^*$."
     },
     {
-      "viz_key": "tvc",
-      "cond": "Transversality",
-      "role": "Loại các đường tích lũy quá mức. Vốn còn lại ở vô cùng không được có giá trị hiện tại dương.",
-      "counterexample": "Chọn $c(0)$ thấp hơn saddle path. Vốn tiến về $\\bar k=\\delta^{-1/(1-\\alpha)}$ và $c\\to0$. $e^{-\\rho t}u'(c)k$ tăng với tốc độ giới hạn $\\delta(1-\\alpha)>0$, nên không về $0$.",
-      "weaker": "Với đường đi có $k$ bị chặn, chỉ cần $e^{-\\rho t}u'(c)\\to0$."
+     "vi": "$c^*=f(k^*)-\\delta k^*$. Lấy đạo hàm theo $k^*$.",
+     "en": "$c^*=f(k^*)-\\delta k^*$. Differentiate with respect to $k^*$."
     },
     {
-      "cond": "Phương trình Euler",
-      "role": "Loại các đường đi có thể cải thiện bằng cách dời một ít tiêu dùng giữa hai thời điểm gần nhau.",
-      "counterexample": "Giữ $c=f(k_0)-\\delta k_0$ mãi mãi với $k_0<k^*$. Đường này khả thi, $k$ không đổi và transversality đúng. Nhưng $f'(k_0)>\\delta+\\rho$: tiết kiệm thêm lúc đầu rồi tiêu dùng nhiều hơn về sau làm tăng phúc lợi.",
-      "weaker": "Khi $c\\ge0$ hoặc ràng buộc khác bị chặt, Euler trở thành bất đẳng thức."
-    },
-    {
-      "cond": "$u$ và $f$ lõm",
-      "role": "Biến điều kiện bậc nhất cùng transversality thành điều kiện đủ.",
-      "counterexample": "Nếu $f$ lồi rồi mới lõm (lợi suất tăng ở vốn thấp), có thể có nhiều đường đi cùng thỏa Euler và transversality từ một $k_0$, trong đó chỉ một số tối ưu. Skiba (1978) cho thấy có thể xuất hiện một ngưỡng vốn.",
-      "weaker": "Chỉ cần maximized Hamiltonian lõm theo $k$ (điều kiện Arrow)."
+     "vi": "Tại $k^*$, $f'(k^*)-\\delta$ bằng bao nhiêu?",
+     "en": "At $k^*$, what is $f'(k^*)-\\delta$?"
     }
-  ],
-  "proof_sketch": "**Tính đủ.** Gọi $(\\hat k,\\hat c)$ là đường đi thỏa các điều kiện, $(k,c)$ là một đường khả thi bất kỳ, và $\\mu(t)=e^{-\\rho t}u'(\\hat c(t))$. Euler viết lại thành $\\dot\\mu=-(f'(\\hat k)-\\delta)\\mu$.\n\n**Bước 1.** $u$ lõm nên $e^{-\\rho t}[u(\\hat c)-u(c)]\\ge\\mu(\\hat c-c)$.\n\n**Bước 2.** Thay $c$ từ phương trình vốn và dùng $f$ lõm:\n\n$$\\hat c-c\\ \\ge\\ (f'(\\hat k)-\\delta)(\\hat k-k)-(\\dot{\\hat k}-\\dot k).$$\n\n**Bước 3.** Vế phải nhân với $\\mu$ chính là $-\\frac{d}{dt}[\\mu(\\hat k-k)]$. Lấy tích phân từ $0$ đến $T$, với $\\hat k(0)=k(0)$:\n\n$$\\int_0^Te^{-\\rho t}[u(\\hat c)-u(c)]dt\\ \\ge\\ -\\mu(T)(\\hat k(T)-k(T))\\ \\ge\\ -\\mu(T)\\hat k(T).$$\n\nDấu cuối dùng $k(T)\\ge0$ và $\\mu>0$. Cho $T\\to\\infty$: transversality làm vế phải về $0$. Lõm ngặt cho tính duy nhất.\n\n**Saddle path.** Định thức âm tại trạng thái dừng cho một hướng ổn định. Đi ngược thời gian dọc hướng đó vẽ được saddle path trên toàn miền $k>0$. Mô phỏng dùng đúng cách này.",
-  "econ_use": [
+   ],
+   "solution": {
+    "vi": "$\\alpha k^{*\\alpha-1}=\\delta+\\rho$ nên $k^*=\\left(\\frac\\alpha{\\delta+\\rho}\\right)^{1/(1-\\alpha)}$, giảm theo $\\rho$. $c^*=k^{*\\alpha}-\\delta k^*$, và $dc^*/dk^*=f'(k^*)-\\delta=\\rho>0$, nên $c^*$ cũng giảm. Người thiếu kiên nhẫn hơn có vốn và tiêu dùng dài hạn thấp hơn.",
+    "en": "$\\alpha k^{*\\alpha-1}=\\delta+\\rho$, so $k^*=\\left(\\frac\\alpha{\\delta+\\rho}\\right)^{1/(1-\\alpha)}$, which decreases in $\\rho$. $c^*=k^{*\\alpha}-\\delta k^*$, and $dc^*/dk^*=f'(k^*)-\\delta=\\rho>0$, so $c^*$ falls too. A less patient planner has lower long-run capital and consumption."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Trên đường đi có $c(0)$ quá thấp, $k\\to\\bar k$ với $f(\\bar k)=\\delta\\bar k$ và $c\\to0$. Với $f=k^\\alpha$ và lợi ích CRRA, tính tốc độ tăng giới hạn của $e^{-\\rho t}u'(c)k$.",
+    "en": "On the path with $c(0)$ too low, $k\\to\\bar k$ with $f(\\bar k)=\\delta\\bar k$ and $c\\to0$. With $f=k^\\alpha$ and CRRA utility, compute the limiting growth rate of $e^{-\\rho t}u'(c)k$."
+   },
+   "hints": [
     {
-      "ref": "Nordhaus, mô hình DICE",
-      "where": "Phần kinh tế của DICE là mô hình Ramsey có thêm khí hậu. Lãi suất dài hạn và $\\rho$ quyết định phần lớn mức chiết khấu thiệt hại tương lai."
+     "vi": "Tính $f'(\\bar k)$ theo $\\alpha$ và $\\delta$.",
+     "en": "Compute $f'(\\bar k)$ in terms of $\\alpha$ and $\\delta$."
     },
     {
-      "ref": "Golosov, Hassler, Krusell và Tsyvinski (2014), Optimal Taxes on Fossil Fuel in General Equilibrium, Econometrica 82(1)",
-      "where": "Mô hình Ramsey với năng lượng hóa thạch. Với lợi ích log và khấu hao toàn phần, tỷ lệ tiết kiệm không đổi và thuế carbon tối ưu có công thức đơn giản theo sản lượng."
+     "vi": "$u'(c)=c^{-\\sigma}$, nên tốc độ tăng của $u'(c)$ là $-\\sigma\\dot c/c$.",
+     "en": "$u'(c)=c^{-\\sigma}$, so the growth rate of $u'(c)$ is $-\\sigma\\dot c/c$."
     },
     {
-      "ref": "Cass (1965), Review of Economic Studies 32(3); Koopmans (1965)",
-      "where": "Phân tích tăng trưởng tối ưu bằng saddle path và transversality."
+     "vi": "Cộng ba phần: $-\\rho$, $-\\sigma\\dot c/c$, và tốc độ tăng của $k$.",
+     "en": "Add three parts: $-\\rho$, $-\\sigma\\dot c/c$, and the growth rate of $k$."
     }
-  ],
-  "pitfalls": [
-    "**Nghĩ rằng Euler là đủ.** Mọi đường cong trong sơ đồ pha đều thỏa Euler. Chỉ một đường tối ưu từ mỗi $k_0$.",
-    "**Coi saddle path là bất ổn nên vô lý.** $c$ là biến nhảy được. Planner chọn $c(0)$ để đứng đúng trên saddle path. Một trị riêng âm cho một biến trạng thái là đúng số lượng cần.",
-    "**Nhầm với golden rule.** $k^*$ thỏa $f'(k)=\\delta+\\rho$, nhỏ hơn mức golden rule $f'(k)=\\delta$. Đường đi vi phạm transversality vượt qua cả golden rule.",
-    "**Đọc transversality như điều kiện cần trong mọi bài toán.** Ở đây nó nằm trong bộ điều kiện đủ. Tính cần của nó đòi thêm giả định và có phản ví dụ khi không chiết khấu."
-  ],
-  "prereqs": [],
-  "exercises": [
+   ],
+   "solution": {
+    "vi": "$\\bar k^{\\alpha-1}=\\delta$ nên $f'(\\bar k)=\\alpha\\delta$. Euler cho $\\sigma\\dot c/c\\to\\alpha\\delta-\\delta-\\rho$. $\\dot k/k=k^{\\alpha-1}-\\delta-c/k\\to0$. Tổng: $-\\rho-(\\alpha\\delta-\\delta-\\rho)=\\delta(1-\\alpha)>0$. Biểu thức tăng vô hạn, nên transversality bị phá với mọi $\\rho$ và $\\sigma$.",
+    "en": "$\\bar k^{\\alpha-1}=\\delta$, so $f'(\\bar k)=\\alpha\\delta$. Euler gives $\\sigma\\dot c/c\\to\\alpha\\delta-\\delta-\\rho$. $\\dot k/k=k^{\\alpha-1}-\\delta-c/k\\to0$. The sum is $-\\rho-(\\alpha\\delta-\\delta-\\rho)=\\delta(1-\\alpha)>0$. The expression grows without bound, so transversality fails for every $\\rho$ and $\\sigma$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Với $f(k)=k^\\alpha$ và lợi ích CRRA có $\\sigma=\\alpha$, saddle path có nghiệm đóng. Chứng minh $c=bk$ với một hằng số $b$, và tìm $b$.",
+    "en": "With $f(k)=k^\\alpha$ and CRRA utility with $\\sigma=\\alpha$, the saddle path has a closed form. Show that $c=bk$ for a constant $b$, and find $b$."
+   },
+   "hints": [
     {
-      "level": 1,
-      "prompt": "Với $f(k)=k^\\alpha$, tính $k^*$ và $c^*$. $\\rho$ tăng thì mỗi đại lượng thay đổi thế nào?",
-      "hints": [
-        "Cho $\\dot c=0$ để tìm $k^*$.",
-        "$c^*=f(k^*)-\\delta k^*$. Lấy đạo hàm theo $k^*$.",
-        "Tại $k^*$, $f'(k^*)-\\delta$ bằng bao nhiêu?"
-      ],
-      "solution": "$\\alpha k^{*\\alpha-1}=\\delta+\\rho$ nên $k^*=\\left(\\frac\\alpha{\\delta+\\rho}\\right)^{1/(1-\\alpha)}$, giảm theo $\\rho$. $dc^*/dk^*=f'(k^*)-\\delta=\\rho>0$, nên $c^*$ cũng giảm. Người thiếu kiên nhẫn hơn có vốn và tiêu dùng dài hạn thấp hơn."
+     "vi": "Nếu $c=bk$ thì $\\dot c/c=\\dot k/k$.",
+     "en": "If $c=bk$ then $\\dot c/c=\\dot k/k$."
     },
     {
-      "level": 2,
-      "prompt": "Trên đường đi có $c(0)$ quá thấp, $k\\to\\bar k$ với $f(\\bar k)=\\delta\\bar k$ và $c\\to0$. Với $f=k^\\alpha$ và lợi ích CRRA, tính tốc độ tăng giới hạn của $e^{-\\rho t}u'(c)k$.",
-      "hints": [
-        "Tính $f'(\\bar k)$ theo $\\alpha$ và $\\delta$.",
-        "$u'(c)=c^{-\\sigma}$, nên tốc độ tăng của $u'(c)$ là $-\\sigma\\dot c/c$.",
-        "Cộng ba phần: $-\\rho$, $-\\sigma\\dot c/c$, và tốc độ tăng của $k$."
-      ],
-      "solution": "$\\bar k^{\\alpha-1}=\\delta$ nên $f'(\\bar k)=\\alpha\\delta$. Euler cho $\\sigma\\dot c/c\\to\\alpha\\delta-\\delta-\\rho$. $k$ hội tụ nên tốc độ tăng của nó về $0$. Tổng: $-\\rho-(\\alpha\\delta-\\delta-\\rho)=\\delta(1-\\alpha)>0$. Biểu thức tăng vô hạn, nên transversality bị phá với mọi $\\rho$ và $\\sigma$."
+     "vi": "Viết cả hai tốc độ theo $k^{\\alpha-1}$.",
+     "en": "Write both rates in terms of $k^{\\alpha-1}$."
     },
     {
-      "level": 3,
-      "prompt": "Khi $\\sigma=\\alpha$, saddle path có nghiệm đóng. Chứng minh $c=bk$ với một hằng số $b$, và tìm $b$.",
-      "hints": [
-        "Nếu $c=bk$ thì $\\dot c/c=\\dot k/k$.",
-        "Viết cả hai tốc độ theo $k^{\\alpha-1}$.",
-        "Với $\\sigma=\\alpha$, hệ số của $k^{\\alpha-1}$ ở hai vế bằng nhau."
-      ],
-      "solution": "$\\dot k/k=k^{\\alpha-1}-\\delta-b$. $\\dot c/c=\\frac{\\alpha k^{\\alpha-1}-\\delta-\\rho}{\\alpha}=k^{\\alpha-1}-\\frac{\\delta+\\rho}\\alpha$.\n\nHai vế bằng nhau khi $b=\\frac{\\delta+\\rho}\\alpha-\\delta=\\frac{\\rho+\\delta(1-\\alpha)}\\alpha>0$.\n\nTại trạng thái dừng, $c^*/k^*=k^{*\\alpha-1}-\\delta=\\frac{\\delta+\\rho}\\alpha-\\delta=b$, nên đường thẳng này đi qua $(k^*,c^*)$ và là saddle path. Test của trang dùng kết quả này để kiểm tra phép shooting."
+     "vi": "Với $\\sigma=\\alpha$, hệ số của $k^{\\alpha-1}$ ở hai vế bằng nhau.",
+     "en": "With $\\sigma=\\alpha$ the coefficients of $k^{\\alpha-1}$ on both sides are equal."
     }
-  ],
-  "viz": "ramsey-phase"
+   ],
+   "solution": {
+    "vi": "$\\dot k/k=k^{\\alpha-1}-\\delta-b$. $\\dot c/c=\\frac{\\alpha k^{\\alpha-1}-\\delta-\\rho}{\\alpha}=k^{\\alpha-1}-\\frac{\\delta+\\rho}\\alpha$.\n\nHai vế bằng nhau khi $b=\\frac{\\delta+\\rho}\\alpha-\\delta=\\frac{\\rho+\\delta(1-\\alpha)}\\alpha>0$. Vậy tia $c=bk$ là quỹ đạo của hệ.\n\nTrên tia này $\\dot k=k^\\alpha-(\\delta+b)k$, một phương trình Solow, nên $k\\to(\\delta+b)^{-1/(1-\\alpha)}=\\left(\\frac{\\alpha}{\\delta+\\rho}\\right)^{1/(1-\\alpha)}=k^*$ từ mọi $k_0>0$. Khi đó $c\\to bk^*=c^*$. Theo phần (b), $c(0)$ hội tụ là duy nhất, nên tia này là saddle path. Test của trang dùng kết quả này để kiểm tra phép tính số.",
+    "en": "$\\dot k/k=k^{\\alpha-1}-\\delta-b$. $\\dot c/c=\\frac{\\alpha k^{\\alpha-1}-\\delta-\\rho}{\\alpha}=k^{\\alpha-1}-\\frac{\\delta+\\rho}\\alpha$.\n\nThe two sides agree when $b=\\frac{\\delta+\\rho}\\alpha-\\delta=\\frac{\\rho+\\delta(1-\\alpha)}\\alpha>0$. So the ray $c=bk$ is a trajectory of the system.\n\nOn this ray $\\dot k=k^\\alpha-(\\delta+b)k$, a Solow equation, so $k\\to(\\delta+b)^{-1/(1-\\alpha)}=\\left(\\frac{\\alpha}{\\delta+\\rho}\\right)^{1/(1-\\alpha)}=k^*$ from every $k_0>0$. Then $c\\to bk^*=c^*$. By part (b) the convergent $c(0)$ is unique, so this ray is the saddle path. The tests of this site use the result to check the numerical computation."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "8.5",
+   "result": "",
+   "pdf_page": 401,
+   "printed_page": 387,
+   "status": "verified"
+  },
+  {
+   "source_id": "quantecon-cass-koopmans-1",
+   "ch": "",
+   "section": "",
+   "result": "Cass-Koopmans",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\sigma(c)$",
+   "meaning": {
+    "vi": "độ co giãn của lợi ích biên, hằng số với CRRA",
+    "en": "elasticity of marginal utility, constant under CRRA"
+   }
+  },
+  {
+   "symbol": "$\\mu(t)$",
+   "meaning": {
+    "vi": "giá trị hiện tại của một đơn vị vốn tại $t$",
+    "en": "present value of a unit of capital at $t$"
+   }
+  }
+ ],
+ "viz": "ramsey-phase"
 }

@@ -1,7 +1,7 @@
 // Chạy từ thư mục gốc của repo: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CASES, CONDITIONS, conclusions, conditionKey, price, sequence, solve } from '../js/viz/berge-maximum.js';
+import { CASES, CONDITIONS, conclusions, price, sequence, solve } from '../js/viz/berge-maximum.js';
 
 const near = (a, b, tol = 1e-3) => assert.ok(Math.abs(a - b) <= tol, `${a} khác ${b}`);
 const contains = (c, x) => (c.open ? x > c.lo && x < c.hi : x >= c.lo && x <= c.hi);
@@ -87,7 +87,7 @@ test('kết luận hiển thị khớp với tính số', () => {
 test('nút phá nối đúng với điều kiện trong thẻ', async () => {
   const { readFileSync } = await import('node:fs');
   const card = JSON.parse(readFileSync(new URL('../data/cards/berge-maximum.json', import.meta.url)));
-  assert.deepEqual(card.conditions.map(c => conditionKey(c.cond)), ['fcont', 'compact', 'lhc', 'uhc']);
+  assert.deepEqual(card.conditions.map(c => c.viz_key), ['fcont', 'compact', 'lhc', 'uhc']);
 });
 test('bài tập: tập ngân sách liên tục khi p ≫ 0, w > 0; giá bằng 0 làm hỏng uhc, thu nhập bằng 0 làm hỏng lhc', () => {
   // phép co λx nằm trong B(p_n) và tiến về x

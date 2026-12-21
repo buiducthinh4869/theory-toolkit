@@ -1,6 +1,12 @@
 // Khung chung cho các mô phỏng: nút điều kiện, đồ thị, slider, phần chữ. Không có DOM khi import.
-export const num = (v, d = 2) => v.toFixed(d).replace('.', ',').replace('-', '−');
-export const short = (v, d = 2) => (num(v, d).includes(',') ? num(v, d).replace(/,?0+$/, '') : num(v, d)).replace(/^−0$/, '0');
+// Mọi nhãn nhận {vi, en}, một chuỗi, hoặc một hàm. Chữ viết trong lúc vẽ dùng L(vi, en). Đổi ngôn ngữ thì vẽ lại, giữ nguyên trạng thái.
+import { L, lang, onLang, t } from './i18n.js';
+export { L, t };
+const say = x => (typeof x === 'function' ? x() : t(x));
+
+// Dấu thập phân theo ngôn ngữ: 0,5 hoặc 0.5
+export const num = (v, d = 2) => { const s = v.toFixed(d).replace('-', '−'); return lang() === 'en' ? s : s.replace('.', ','); };
+export const short = (v, d = 2) => (/[.,]/.test(num(v, d)) ? num(v, d).replace(/[.,]?0+$/, '') : num(v, d)).replace(/^−0$/, '0');
 export const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
 
 let uid = 0;
@@ -11,25 +17,28 @@ export function shell(container, { labels, onConditionChange, change }) {
   let broken = null, raf = 0, width = 0;
   const plots = [], sliders = [];
   const root = d3.select(container).append('div').attr('class', 'viz');
-  root.append('p').attr('class', 'viz-note').text('Ví dụ minh họa, không phải chứng minh');
-  const chips = root.append('div').attr('class', 'viz-conds').style('--n', Math.min(4, keys.length)).attr('role', 'group').attr('aria-label', 'Điều kiện của định lý')
+  const note = root.append('p').attr('class', 'viz-note');
+  const chips = root.append('div').attr('class', 'viz-conds').style('--n', Math.min(4, keys.length)).attr('role', 'group')
     .selectAll('button').data(keys).join('button').attr('type', 'button').attr('id', k => `viz-${k}`).on('click', (_, k) => setCondition(k, broken === k));
   chips.append('span').attr('class', 'mark').attr('aria-hidden', 'true');
-  chips.append('span').text(k => labels[k]);
+  chips.append('span').attr('class', 'txt');
   const plotBox = root.append('div').attr('class', 'viz-plots');
   const sliderBox = root.append('div').attr('class', 'viz-sliders');
   const actions = root.append('div').attr('class', 'viz-actions');
   const out = root.append('div').attr('class', 'viz-out');
-  const say = out.append('div').attr('class', 'viz-say');
-  const read = say.append('p').attr('class', 'viz-read'), story = say.append('p');
-  const concl = out.append('ul').attr('class', 'viz-concl').attr('aria-label', 'Kết luận của định lý');
+  const words = out.append('div').attr('class', 'viz-say');
+  const read = words.append('p').attr('class', 'viz-read'), story = words.append('p');
+  const concl = out.append('ul').attr('class', 'viz-concl');
 
   // Ghi trạng thái (không gọi change). Dùng khi slider tự đi vào vùng vi phạm.
   function mark(key) {
     broken = key;
     chips.classed('is-broken', k => k === key).attr('aria-pressed', k => String(k === key))
-      .attr('aria-label', k => `${labels[k]}: ${k === key ? 'bị phá' : 'thỏa'}`);
+      .attr('aria-label', k => `${say(labels[k])}: ${k === key ? L('bị phá', 'broken') : L('thỏa', 'holds')}`);
     chips.select('.mark').text(k => (k === key ? '✗' : '✓'));
+    chips.select('.txt').text(k => say(labels[k]));
+    note.text(L('Ví dụ minh họa, không phải chứng minh', 'An illustration, not a proof'));
+    concl.attr('aria-label', L('Kết luận của định lý', 'Conclusions of the theorem'));
     onConditionChange?.(Object.fromEntries(keys.map(k => [k, k !== key])));
   }
   function setCondition(key, holds) {
@@ -54,9 +63,11 @@ export function shell(container, { labels, onConditionChange, change }) {
       const w = p.svg.node().clientWidth || 340, H = w < 420 ? p.h[0] : p.h[1];
       p.svg.attr('height', H).attr('viewBox', `0 0 ${w} ${H}`).selectAll('*').remove();
       p.paint(p.svg, w, H);
-      p.svg.attr('aria-label', `${p.title}. ${read.text()}`);
+      p.head.text(say(p.title));
+      p.svg.attr('aria-label', `${say(p.title)}. ${read.text()}`);
     }
   }
+  const off = onLang(() => { mark(broken); draw(); });
   const ro = new ResizeObserver(() => { if (container.clientWidth !== width) { width = container.clientWidth; draw(); } });
 
   return {
@@ -66,24 +77,29 @@ export function shell(container, { labels, onConditionChange, change }) {
     column: () => plotBox.append('div'),
     // h = [cao trên điện thoại, cao trên máy tính]
     plot(col, title, h, paint) {
-      col.append('h4').text(title);
+      const head = col.append('h4');
       const svg = col.append('svg').attr('role', 'img');
-      plots.push({ svg, title, h, paint });
+      plots.push({ svg, head, title, h, paint });
       return svg;
     },
     slider({ id, name, text, get, set, bounds, hidden }) {
       const row = sliderBox.append('div').attr('class', 'viz-control');
       const lab = row.append('label').attr('for', `viz-${id}`);
-      const inp = row.append('input').attr('type', 'range').attr('id', `viz-${id}`).attr('aria-label', name)
+      const inp = row.append('input').attr('type', 'range').attr('id', `viz-${id}`)
         .on('input', e => { stop(); set(+e.target.value); draw(); });
       sliders.push(() => {
         const [min, max, step] = bounds();
         row.style('display', hidden?.() ? 'none' : null);
         lab.text(text());
+        inp.attr('aria-label', say(name));
         inp.attr('min', min).attr('max', max).attr('step', step).property('value', get());
       });
     },
-    button(id, label, fn) { return actions.append('button').attr('type', 'button').attr('id', `viz-${id}`).text(label).on('click', fn); },
+    button(id, label, fn, hidden) {
+      const b = actions.append('button').attr('type', 'button').attr('id', `viz-${id}`).on('click', fn);
+      sliders.push(() => b.text(say(label)).style('display', hidden?.() ? 'none' : null));
+      return b;
+    },
     text(a, b) { read.text(a); story.text(b); },
     // [đúng?, câu khi đúng, câu khi hỏng]
     conclude(rows) {
@@ -101,7 +117,7 @@ export function shell(container, { labels, onConditionChange, change }) {
       svg.on('pointerdown', e => { svg.node().setPointerCapture(e.pointerId); go(e, true); }).on('pointermove', e => { if (e.buttons) go(e, false); });
     },
     start() { mark(null); draw(); ro.observe(container); },
-    destroy() { stop(); ro.disconnect(); root.remove(); },
+    destroy() { stop(); off(); ro.disconnect(); root.remove(); },
   };
 }
 

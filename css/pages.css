@@ -6,7 +6,6 @@
 .chips > * { display: inline-flex; align-items: center; min-height: var(--tap); }
 .todo { color: var(--ink-2); }
 .road h3 a { display: inline-flex; align-items: center; min-height: var(--tap); }
-.go a { display: inline-flex; align-items: center; min-height: var(--tap); font: 500 15px/1.4 var(--sans); }
 
 .checks li { padding: 12px 0; border-top: 1px solid var(--line); }
 .checks { margin-top: 12px; }
@@ -21,7 +20,7 @@ progress::-moz-progress-bar { background: var(--ink); }
 .plan li { display: grid; grid-template-columns: 6rem 5.5rem minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
 .plan .mode { font: 500 15px/1.7 var(--sans); }
 .reading-section { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
-.reading-section > :not(.reading-viz) { max-width: 72ch; }
+.reading-section > :not(.reading-viz) { max-width: 40rem; }
 .reading-section > button { margin-top: 24px; }
 .reading-viz { margin-top: 24px; }
 .question { font: 600 clamp(21px, 2.6vw, 27px)/1.35 var(--serif); margin: 10px 0 20px; }

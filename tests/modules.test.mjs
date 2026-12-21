@@ -49,9 +49,9 @@ test('kkt: (1,0) là nghiệm với mọi s; nhân tử 1/s thỏa phương trì
     const best = Math.max(...grid(-1, 3, 4000).filter(x => kkt.h(x, s) >= -1e-12));
     near(best, 1, 1e-9, `s=${s}`);
     const g = kkt.gradients(s), m = kkt.multipliers(s), e = 1e-6;
-    near((kkt.h(1 + e, s) - kkt.h(1 - e, s)) / (2 * e), g.g1[0], 1e-6);
+    near(-(kkt.h(1 + e, s) - kkt.h(1 - e, s)) / (2 * e), g.g1[0], 1e-6);   // g1 = y − h, nên ∂g1/∂x = −h_x
     near(g.g1[0] * g.g2[1] - g.g1[1] * g.g2[0], kkt.det(s), 1e-12);
-    if (s > 0) for (const i of [0, 1]) near(g.f[i] + m[0] * g.g1[i] + m[1] * g.g2[i], 0, 1e-12);
+    if (s > 0) { for (const i of [0, 1]) near(g.f[i] - m[0] * g.g1[i] - m[1] * g.g2[i], 0, 1e-12); for (const v of m) assert.ok(v > 0); }   // ∇f = λ1∇g1 + λ2∇g2, ràng buộc g ≤ 0
     else { assert.equal(m, null); assert.ok(g.g1[0] === 0 && g.g2[0] === 0 && g.f[0] !== 0); }
   }
 });

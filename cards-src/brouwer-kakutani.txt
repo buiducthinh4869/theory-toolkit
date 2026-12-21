@@ -1,0 +1,281 @@
+@@ id brouwer-kakutani | brouwer-kakutani
+@@ title
+Brouwer và Kakutani
+===
+Brouwer and Kakutani
+@@ hook
+Giá cả các thị trường phụ thuộc lẫn nhau. Có chắc tồn tại một bộ giá mà ở đó mọi người cùng hài lòng với lựa chọn của mình không?
+===
+Prices in different markets depend on one another. Must there be a price vector at which everyone is content with their choice?
+@@ intuition
+Cân bằng là một điểm không còn bị đẩy đi. Nếu quy tắc điều chỉnh biến trạng thái $x$ thành $f(x)$, cân bằng là $x=f(x)$.
+
+Brouwer nói: trên một miền bị chặn, đóng và lồi, một phép biến đổi liên tục luôn để lại ít nhất một điểm đứng yên. Kakutani mở rộng điều đó cho trường hợp mỗi người có nhiều phản ứng tốt nhất.
+===
+An equilibrium is a point that is no longer pushed away. If the adjustment rule turns the state $x$ into $f(x)$, an equilibrium is $x=f(x)$.
+
+Brouwer says that on a bounded, closed and convex domain, a continuous transformation leaves at least one point fixed. Kakutani extends this to the case in which each person has several best responses.
+@@ def điểm bất động (fixed point) | fixed point
+$x^*$ là điểm bất động của hàm $f:K\to K$ nếu $f(x^*)=x^*$, và của correspondence $F:K\rightrightarrows K$ nếu $x^*\in F(x^*)$.
+===
+$x^*$ is a fixed point of the function $f:K\to K$ if $f(x^*)=x^*$, and of the correspondence $F:K\rightrightarrows K$ if $x^*\in F(x^*)$.
+@@ def đồ thị đóng (closed graph) | closed graph
+$F$ có đồ thị đóng nếu $x_n\to x$, $y_n\to y$ và $y_n\in F(x_n)$ với mọi $n$ kéo theo $y\in F(x)$. Khi $K$ compact và $F$ có giá trị đóng, điều này tương đương với $F$ uhc.
+===
+$F$ has a closed graph if $x_n\to x$, $y_n\to y$ and $y_n\in F(x_n)$ for all $n$ imply $y\in F(x)$. When $K$ is compact and $F$ is closed-valued, this is equivalent to $F$ being uhc.
+@@ statement
+**Brouwer.** Cho $K\subseteq\mathbb{R}^m$ khác rỗng, compact và lồi. Nếu $f:K\to K$ liên tục thì tồn tại $x^*\in K$ với $f(x^*)=x^*$.
+
+**Kakutani.** Cho $K\subseteq\mathbb{R}^m$ khác rỗng, compact và lồi. Cho correspondence $F:K\rightrightarrows K$ sao cho:
+
+(i) $F(x)$ khác rỗng và lồi với mọi $x\in K$;
+
+(ii) $F$ có đồ thị đóng.
+
+Khi đó tồn tại $x^*\in K$ với $x^*\in F(x^*)$.
+
+**Liên hệ.** Với $F(x)=\{f(x)\}$ và $K$ compact, đồ thị đóng tương đương với $f$ liên tục. Vậy Kakutani chứa Brouwer.
+
+**Áp dụng.** Trong trò chơi hữu hạn, đặt $K$ là tích các tập chiến lược trộn và $F$ là tích các best response. Điểm bất động của $F$ là cân bằng Nash.
+
+Các định lý chỉ cho sự tồn tại. Chúng không nói cân bằng duy nhất, ổn định, hay cách tính.
+===
+**Brouwer.** Let $K\subseteq\mathbb{R}^m$ be nonempty, compact and convex. If $f:K\to K$ is continuous, there is $x^*\in K$ with $f(x^*)=x^*$.
+
+**Kakutani.** Let $K\subseteq\mathbb{R}^m$ be nonempty, compact and convex. Let the correspondence $F:K\rightrightarrows K$ satisfy:
+
+(i) $F(x)$ is nonempty and convex for every $x\in K$;
+
+(ii) $F$ has a closed graph.
+
+Then there is $x^*\in K$ with $x^*\in F(x^*)$.
+
+**Relation.** With $F(x)=\{f(x)\}$ and $K$ compact, a closed graph is equivalent to continuity of $f$. So Kakutani contains Brouwer.
+
+**Application.** In a finite game let $K$ be the product of the sets of mixed strategies and $F$ the product of the best responses. A fixed point of $F$ is a Nash equilibrium.
+
+The theorems give existence only. They say nothing about uniqueness, stability or computation.
+@@ cond cont | $f$ liên tục, hoặc $F$ có đồ thị đóng | $f$ continuous, or $F$ with a closed graph
+@@ role
+Không cho đồ thị nhảy qua đường $45°$ mà không chạm nó.
+===
+It prevents the graph from jumping across the $45°$ line without touching it.
+@@ counter
+$K=[0,1]$, $f(x)=1$ khi $x\le\tfrac12$ và $f(x)=0$ khi $x>\tfrac12$. Nửa trái có $f(x)>x$, nửa phải có $f(x)<x$. Không có điểm bất động.
+===
+$K=[0,1]$, $f(x)=1$ for $x\le\tfrac12$ and $f(x)=0$ for $x>\tfrac12$. On the left half $f(x)>x$, on the right half $f(x)<x$. There is no fixed point.
+@@ weaker
+Trong $\mathbb{R}$, nếu $f:[0,1]\to[0,1]$ không giảm thì điểm bất động tồn tại dù $f$ có nhảy (Tarski, bài tập 1).
+===
+In $\mathbb{R}$, if $f:[0,1]\to[0,1]$ is nondecreasing, a fixed point exists even if $f$ jumps (Tarski, exercise 1).
+@@ cond compact | $K$ compact | $K$ compact
+@@ role
+Không cho điểm bất động trôi ra ngoài miền.
+===
+It keeps the fixed point from drifting out of the domain.
+@@ counter
+$K=[0,1)$, $f(x)=(1+x)/2$. $f$ liên tục và đi từ $K$ vào $K$, và $K$ lồi. Phương trình $f(x)=x$ chỉ có nghiệm $x=1\notin K$.
+===
+$K=[0,1)$, $f(x)=(1+x)/2$. $f$ is continuous, maps $K$ into $K$, and $K$ is convex. The equation $f(x)=x$ has the single solution $x=1\notin K$.
+@@ weaker
+Nếu $K$ đóng, lồi và $f(K)$ nằm trong một tập con compact của $K$, kết luận vẫn đúng. Trong $\mathbb{R}^m$, áp dụng Brouwer trên bao lồi đóng của $f(K)$. Bản vô hạn chiều là định lý Schauder.
+===
+If $K$ is closed and convex and $f(K)$ lies in a compact subset of $K$, the conclusion still holds. In $\mathbb{R}^m$, apply Brouwer on the closed convex hull of $f(K)$. The infinite-dimensional version is the Schauder theorem.
+@@ cond domain | $K$ lồi | $K$ convex
+@@ role
+Miền không được rời rạc hay có lỗ để phép biến đổi quay quanh.
+===
+The domain may not be disconnected or have a hole around which the transformation can turn.
+@@ counter
+Matching pennies chỉ với chiến lược thuần: $K=\{0,1\}^2$. Mỗi best response có đúng một phần tử, nên có giá trị lồi. Đồ thị đóng và $K$ compact. Nhưng không tổ hợp nào là cân bằng.
+===
+Matching pennies with pure strategies only: $K=\{0,1\}^2$. Each best response has exactly one element, so the values are convex. The graph is closed and $K$ is compact. Yet no profile is an equilibrium.
+@@ weaker
+Với Brouwer, chỉ cần $K$ đồng phôi với một tập compact lồi khác rỗng. Miền có lỗ như hình vành khăn thì hỏng.
+===
+For Brouwer it is enough that $K$ is homeomorphic to a nonempty compact convex set. A domain with a hole, such as an annulus, does not work.
+@@ cond values | $F(x)$ khác rỗng và lồi | $F(x)$ nonempty and convex
+@@ role
+Khi một người bàng quan, mọi cách trộn giữa các phản ứng tốt nhất cũng là phản ứng tốt nhất. Nhờ vậy đồ thị của $F$ không có khe.
+===
+When a player is indifferent, every mixture of best responses is a best response too. So the graph of $F$ has no gap.
+@@ counter
+Matching pennies với $K=[0,1]^2$, nhưng khi bàng quan người chơi chỉ được chọn $0$ hoặc $1$. Khi đó giá trị tại $\tfrac12$ là $\{0,1\}$, không lồi. Đồ thị vẫn đóng, và không có điểm bất động.
+===
+Matching pennies with $K=[0,1]^2$, but an indifferent player may choose only $0$ or $1$. Then the value at $\tfrac12$ is $\{0,1\}$, which is not convex. The graph is still closed, and there is no fixed point.
+@@ weaker
+Trong trò chơi, best response có giá trị lồi khi lợi ích tựa lõm theo hành động của chính mình. Có thể thay giá trị lồi bằng giá trị contractible (định lý Eilenberg và Montgomery).
+===
+In a game, best responses are convex-valued when payoffs are quasiconcave in own action. Convex values can be replaced by contractible values (the Eilenberg and Montgomery theorem).
+@@ sketch
+Trong một chiều, Brouwer là định lý giá trị trung gian áp dụng cho $f(x)-x$. Trong nhiều chiều, trang này trích dẫn Brouwer. Từ Brouwer sang Kakutani: thay $F$ bằng một dãy hàm liên tục $f_n$, mỗi hàm lấy trung bình có trọng số các giá trị của $F$ tại những điểm ở gần. Mỗi $f_n$ có một điểm bất động. Cho $n\to\infty$, đồ thị đóng và giá trị lồi biến giới hạn thành điểm bất động của $F$.
+===
+In one dimension Brouwer is the intermediate value theorem applied to $f(x)-x$. In several dimensions this page cites Brouwer. From Brouwer to Kakutani: replace $F$ by a sequence of continuous functions $f_n$, each a weighted average of values of $F$ at nearby points. Each $f_n$ has a fixed point. As $n\to\infty$, the closed graph and convex values turn the limit into a fixed point of $F$.
+@@ step 1,2,3
+Brouwer đúng khi $m=1$.
+--
+Tập con khác rỗng, compact và lồi của $\mathbb{R}$ là một đoạn $[a,b]$. Đặt $g(x)=f(x)-x$. Vì $f$ nhận giá trị trong $[a,b]$, $g(a)\ge0$ và $g(b)\le0$. $g$ liên tục, nên định lý giá trị trung gian cho $x^*$ với $g(x^*)=0$.
+
+Compact dùng để có hai đầu mút, lồi để miền là một đoạn, liên tục để dùng định lý giá trị trung gian.
+===
+Brouwer holds for $m=1$.
+--
+A nonempty compact convex subset of $\mathbb{R}$ is an interval $[a,b]$. Put $g(x)=f(x)-x$. Since $f$ takes values in $[a,b]$, $g(a)\ge0$ and $g(b)\le0$. $g$ is continuous, so the intermediate value theorem gives $x^*$ with $g(x^*)=0$.
+
+Compactness supplies the two endpoints, convexity makes the domain an interval, and continuity allows the intermediate value theorem.
+@@ step 1,2,3
+Brouwer đúng với mọi $m$ (trích dẫn, không chứng minh ở đây).
+--
+Chứng minh đầy đủ có trong ghi chú của Border: Theorem 3.2 cho simplex, dùng bổ đề Sperner, và Corollary 3.7 cho tập compact lồi bất kỳ. Các bước sau chỉ dùng kết luận của Brouwer.
+===
+Brouwer holds for every $m$ (cited, not proved here).
+--
+A full proof is in the notes by Border: Theorem 3.2 for the simplex, through the Sperner lemma, and Corollary 3.7 for any compact convex set. The steps below use only the conclusion of Brouwer.
+@@ step 2,3,4
+Với mỗi $n\ge1$ có một hàm liên tục $f_n:K\to K$ sao cho $f_n(x)$ luôn là tổ hợp lồi của các điểm $y_j\in F(v_j)$ với $|v_j-x|<1/n$.
+--
+$K$ compact nên có hữu hạn điểm $v_1,\dots,v_J\in K$ sao cho các hình cầu mở bán kính $1/n$ quanh chúng phủ $K$. $F(v_j)\ne\varnothing$, nên chọn được $y_j\in F(v_j)$. Đặt
+
+$$\psi_j(x)=\max\{0,\tfrac1n-|x-v_j|\},\qquad f_n(x)=\frac{\sum_j\psi_j(x)y_j}{\sum_j\psi_j(x)}.$$
+
+Mẫu số dương trên $K$ vì mỗi $x$ nằm trong ít nhất một hình cầu. Vậy $f_n$ liên tục. $f_n(x)$ là tổ hợp lồi của các điểm $y_j\in K$, nên thuộc $K$ vì $K$ lồi. Chỉ những $j$ có $|v_j-x|<1/n$ mới có trọng số dương.
+===
+For each $n\ge1$ there is a continuous $f_n:K\to K$ such that $f_n(x)$ is always a convex combination of points $y_j\in F(v_j)$ with $|v_j-x|<1/n$.
+--
+$K$ is compact, so there are finitely many points $v_1,\dots,v_J\in K$ whose open balls of radius $1/n$ cover $K$. $F(v_j)\ne\varnothing$, so choose $y_j\in F(v_j)$. Put
+
+$$\psi_j(x)=\max\{0,\tfrac1n-|x-v_j|\},\qquad f_n(x)=\frac{\sum_j\psi_j(x)y_j}{\sum_j\psi_j(x)}.$$
+
+The denominator is positive on $K$ because each $x$ lies in at least one ball. So $f_n$ is continuous. $f_n(x)$ is a convex combination of points $y_j\in K$, hence in $K$ because $K$ is convex. Only those $j$ with $|v_j-x|<1/n$ have positive weight.
+@@ step 2,3
+Có các dãy $x_n\in K$, $v_n^i\in K$, $y_n^i\in F(v_n^i)$ và trọng số $t_n^i\ge0$, $i=0,\dots,m$, với $\sum_it_n^i=1$, $x_n=\sum_it_n^iy_n^i$ và $|v_n^i-x_n|<1/n$. Dọc một dãy con, tất cả hội tụ.
+--
+Brouwer cho $x_n$ với $x_n=f_n(x_n)$. Theo Bước 3, $x_n$ thuộc bao lồi của các $y_j\in F(v_j)$ với $|v_j-x_n|<1/n$. Định lý Carathéodory trong $\mathbb{R}^m$ viết $x_n$ thành tổ hợp lồi của nhiều nhất $m+1$ điểm trong số đó. Lặp lại một điểm với trọng số $0$ nếu cần để có đúng $m+1$ điểm.
+
+$x_n$, $v_n^i$ và $y_n^i$ nằm trong tập compact $K$, còn $t_n^i$ nằm trong $[0,1]$. Số dãy là hữu hạn và không phụ thuộc $n$, nên một dãy con chung cho $x_n\to x^*$, $y_n^i\to y^i$, $t_n^i\to t^i$. Vì $|v_n^i-x_n|<1/n$, ta cũng có $v_n^i\to x^*$.
+===
+There are sequences $x_n\in K$, $v_n^i\in K$, $y_n^i\in F(v_n^i)$ and weights $t_n^i\ge0$, $i=0,\dots,m$, with $\sum_it_n^i=1$, $x_n=\sum_it_n^iy_n^i$ and $|v_n^i-x_n|<1/n$. Along a subsequence all of them converge.
+--
+Brouwer gives $x_n$ with $x_n=f_n(x_n)$. By Step 3, $x_n$ lies in the convex hull of the $y_j\in F(v_j)$ with $|v_j-x_n|<1/n$. The Carathéodory theorem in $\mathbb{R}^m$ writes $x_n$ as a convex combination of at most $m+1$ of these points. Repeat a point with weight $0$ if necessary to have exactly $m+1$ points.
+
+$x_n$, $v_n^i$ and $y_n^i$ lie in the compact set $K$, and $t_n^i$ lies in $[0,1]$. The number of sequences is finite and does not depend on $n$, so a common subsequence gives $x_n\to x^*$, $y_n^i\to y^i$, $t_n^i\to t^i$. Since $|v_n^i-x_n|<1/n$, also $v_n^i\to x^*$.
+@@ step 1,4
+$x^*\in F(x^*)$.
+--
+Với mỗi $i$: $v_n^i\to x^*$, $y_n^i\to y^i$ và $y_n^i\in F(v_n^i)$. Đồ thị đóng cho $y^i\in F(x^*)$. Lấy giới hạn của $x_n=\sum_it_n^iy_n^i$: $x^*=\sum_it^iy^i$ với $t^i\ge0$ và $\sum_it^i=1$. $F(x^*)$ lồi, nên $x^*\in F(x^*)$.
+===
+$x^*\in F(x^*)$.
+--
+For each $i$: $v_n^i\to x^*$, $y_n^i\to y^i$ and $y_n^i\in F(v_n^i)$. The closed graph gives $y^i\in F(x^*)$. Take limits in $x_n=\sum_it_n^iy_n^i$: $x^*=\sum_it^iy^i$ with $t^i\ge0$ and $\sum_it^i=1$. $F(x^*)$ is convex, so $x^*\in F(x^*)$.
+@@ use Nash (1950), Equilibrium Points in n-Person Games, PNAS 36(1) | Nash (1950), Equilibrium Points in n-Person Games, PNAS 36(1)
+Áp dụng Kakutani cho tích các best response để chứng minh trò chơi hữu hạn luôn có cân bằng trong chiến lược trộn.
+===
+Applies Kakutani to the product of best responses to prove that a finite game has an equilibrium in mixed strategies.
+@@ use Arrow và Debreu (1954), Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3) | Arrow and Debreu (1954), Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3)
+Tồn tại giá cân bằng trong nền kinh tế cạnh tranh, qua một trò chơi suy rộng có thêm người chọn giá.
+===
+Existence of equilibrium prices in a competitive economy, through a generalized game with an added player who chooses prices.
+@@ use Mô hình không gian và thương mại | Spatial and trade models
+Tiền lương cân bằng giữa các vùng thường được viết thành điểm bất động của một ánh xạ dư cầu. Brouwer cho sự tồn tại, còn tính duy nhất cần lập luận khác.
+===
+Equilibrium wages across regions are often written as a fixed point of a map built from excess demand. Brouwer gives existence. Uniqueness needs a separate argument.
+@@ pit
+**Gọi sai điều kiện bị phá.** Cấm chiến lược trộn làm hỏng tính lồi của miền, không phải tính lồi của giá trị. Với đối thủ chơi thuần, best response trong matching pennies chỉ có một phần tử, và tập một phần tử luôn lồi.
+===
+**Naming the wrong condition.** A ban on mixed strategies destroys convexity of the domain, not of the values. Against a pure strategy, the best response in matching pennies has a single element, and a set with one element is convex.
+@@ pit
+**Coi cân bằng là duy nhất.** Hình trái của mô phỏng có thể có ba, bốn hay năm điểm bất động. Định lý chỉ hứa ít nhất một.
+===
+**Treating the equilibrium as unique.** The left panel of the simulation can have three, four or five fixed points. The theorem promises only one or more.
+@@ pit
+**Nhầm với contraction.** Brouwer không cho thuật toán. Lặp $x_{n+1}=f(x_n)$ có thể chạy vòng mãi, chẳng hạn $f(x)=1-x$ trên $[0,1]$.
+===
+**Confusing it with a contraction.** Brouwer gives no algorithm. The iteration $x_{n+1}=f(x_n)$ may cycle forever, for instance with $f(x)=1-x$ on $[0,1]$.
+@@ pit
+**Quên kiểm tra $F(K)\subseteq K$.** Ánh xạ đi ra ngoài miền thì định lý không áp dụng. Trong mô hình cân bằng, bước này thường là chỗ khó nhất.
+===
+**Forgetting to check $F(K)\subseteq K$.** If the map leaves the domain, the theorem does not apply. In equilibrium models this is often the hardest step.
+@@ ex 1
+Cho $f:[0,1]\to[0,1]$ không giảm, có thể có bước nhảy. Chứng minh $f$ có điểm bất động.
+===
+Let $f:[0,1]\to[0,1]$ be nondecreasing, possibly with jumps. Show that $f$ has a fixed point.
+@@ hint
+Xét $A=\{x:f(x)\ge x\}$. Tập này có rỗng không?
+===
+Consider $A=\{x:f(x)\ge x\}$. Is this set empty?
+@@ hint
+Đặt $s=\sup A$. So sánh $f(s)$ với mọi $x\in A$.
+===
+Put $s=\sup A$. Compare $f(s)$ with every $x\in A$.
+@@ hint
+Từ $f(s)\ge s$, áp dụng $f$ lần nữa.
+===
+From $f(s)\ge s$, apply $f$ once more.
+@@ sol
+$0\in A$. Đặt $s=\sup A$. Với mọi $x\in A$, $x\le s$ nên $x\le f(x)\le f(s)$. Vậy $f(s)$ là một chặn trên của $A$, và $f(s)\ge s$.
+
+Áp dụng $f$: $f(f(s))\ge f(s)$, nên $f(s)\in A$ và $f(s)\le s$. Vậy $f(s)=s$.
+
+Tính liên tục là điều kiện đủ trong Brouwer, không phải điều kiện cần để điểm bất động tồn tại.
+===
+$0\in A$. Put $s=\sup A$. For every $x\in A$, $x\le s$, so $x\le f(x)\le f(s)$. Hence $f(s)$ is an upper bound of $A$, and $f(s)\ge s$.
+
+Apply $f$: $f(f(s))\ge f(s)$, so $f(s)\in A$ and $f(s)\le s$. Therefore $f(s)=s$.
+
+Continuity is sufficient in Brouwer. It is not necessary for a fixed point to exist.
+@@ ex 2
+Matching pennies, nhưng người 1 nhận $a>0$ khi cả hai ra ngửa (thay vì $1$). Các lợi ích khác giữ nguyên: người 1 nhận $1$ khi cả hai sấp, $-1$ khi khác nhau; người 2 nhận $-1$ khi giống nhau, $1$ khi khác nhau. Gọi $p,q$ là xác suất ra ngửa của người 1 và người 2. Tìm cân bằng. Ai đổi chiến lược khi $a$ tăng?
+===
+Matching pennies, but player 1 receives $a>0$ when both show heads (instead of $1$). The other payoffs are unchanged: player 1 receives $1$ when both show tails and $-1$ when they differ; player 2 receives $-1$ when they match and $1$ when they differ. Let $p,q$ be the probabilities of heads for players 1 and 2. Find the equilibrium. Who changes strategy when $a$ rises?
+@@ hint
+Cân bằng trộn làm đối phương bàng quan.
+===
+In a mixed equilibrium each player makes the other indifferent.
+@@ hint
+Người 1 bàng quan khi $aq-(1-q)=-q+(1-q)$.
+===
+Player 1 is indifferent when $aq-(1-q)=-q+(1-q)$.
+@@ hint
+Lợi ích của người 2 có phụ thuộc $a$ không?
+===
+Do the payoffs of player 2 depend on $a$?
+@@ sol
+**Không có cân bằng mà một người chơi thuần.** Nếu $p=1$, người 2 chọn $q=0$, và người 1 khi đó muốn $p=0$. Nếu $p=0$, người 2 chọn $q=1$, và người 1 muốn $p=1$ vì $a>-1$. Nếu $q=1$, người 1 chọn $p=1$, và người 2 muốn $q=0$. Nếu $q=0$, người 1 chọn $p=0$, và người 2 muốn $q=1$. Vậy $p,q\in(0,1)$ và cả hai bàng quan.
+
+Người 1 bàng quan khi $(a+1)q-1=1-2q$, tức $q=\frac{2}{a+3}$. Người 2 bàng quan khi $p=\tfrac12$. Khi $a$ tăng, người 1 vẫn trộn $\tfrac12$, còn người 2 ra ngửa ít hơn. Thay đổi lợi ích của một người làm đổi chiến lược của người kia. Với $a=1$ ta có lại $(\tfrac12,\tfrac12)$.
+===
+**No equilibrium has a player using a pure strategy.** If $p=1$, player 2 chooses $q=0$, and then player 1 wants $p=0$. If $p=0$, player 2 chooses $q=1$, and player 1 wants $p=1$ because $a>-1$. If $q=1$, player 1 chooses $p=1$, and player 2 wants $q=0$. If $q=0$, player 1 chooses $p=0$, and player 2 wants $q=1$. So $p,q\in(0,1)$ and both are indifferent.
+
+Player 1 is indifferent when $(a+1)q-1=1-2q$, that is $q=\frac{2}{a+3}$. Player 2 is indifferent when $p=\tfrac12$. As $a$ rises player 1 still mixes $\tfrac12$ and player 2 shows heads less often. A change in the payoff of one player changes the strategy of the other. With $a=1$ the result is $(\tfrac12,\tfrac12)$ again.
+@@ ex 3
+Cho $K$ là đường tròn đơn vị trong $\mathbb{R}^2$ và $f$ là phép quay góc $90°$. Điều kiện nào của Brouwer hỏng? Nếu $K$ là cả hình tròn đặc thì sao? Sau đó chứng minh Brouwer cho ánh xạ $f$ từ $K$ vào $K$ kéo theo: với mọi $h:K\to\mathbb{R}^m$ liên tục trên $K$ compact lồi khác rỗng, có $x^*\in K$ với $h(x^*)\cdot(x-x^*)\le0$ với mọi $x\in K$.
+===
+Let $K$ be the unit circle in $\mathbb{R}^2$ and $f$ the rotation by $90°$. Which condition of Brouwer fails? What if $K$ is the full disk? Then show that Brouwer implies: for every continuous $h:K\to\mathbb{R}^m$ on a nonempty compact convex $K$ there is $x^*\in K$ with $h(x^*)\cdot(x-x^*)\le0$ for all $x\in K$.
+@@ hint
+Kiểm tra lần lượt: khác rỗng, compact, liên tục, lồi. Tâm hình tròn đi đâu dưới phép quay?
+===
+Check in turn: nonempty, compact, continuous, convex. Where does the rotation send the centre of the disk?
+@@ hint
+Gọi $\pi(z)$ là hình chiếu của $z$ lên $K$. Xét $f(x)=\pi(x+h(x))$.
+===
+Let $\pi(z)$ be the projection of $z$ on $K$. Consider $f(x)=\pi(x+h(x))$.
+@@ hint
+Hình chiếu thỏa $(z-\pi(z))\cdot(x-\pi(z))\le0$ với mọi $x\in K$.
+===
+The projection satisfies $(z-\pi(z))\cdot(x-\pi(z))\le0$ for every $x\in K$.
+@@ sol
+Đường tròn khác rỗng và compact, phép quay liên tục và đi từ $K$ vào $K$. Chỉ có tính lồi hỏng, và không điểm nào đứng yên. Với hình tròn đặc, $K$ lồi và tâm là điểm bất động, đúng như Brouwer hứa.
+
+**Phần cuối.** Hình chiếu $\pi$ lên một tập đóng lồi khác rỗng xác định và liên tục (nó không làm tăng khoảng cách). Vậy $f(x)=\pi(x+h(x))$ liên tục từ $K$ vào $K$. Brouwer cho $x^*=\pi(x^*+h(x^*))$. Đặt $z=x^*+h(x^*)$, nên $\pi(z)=x^*$ và $z-\pi(z)=h(x^*)$. Tính chất của hình chiếu cho $h(x^*)\cdot(x-x^*)\le0$ với mọi $x\in K$.
+
+Khi $K$ là simplex giá và $h$ là hàm dư cầu thỏa định luật Walras, $h(x^*)\cdot x^*=0$, nên $h(x^*)\cdot x\le0$ với mọi giá $x$. Lấy $x$ là từng véctơ đơn vị: $h(x^*)\le0$. Không thị trường nào có dư cầu.
+===
+The circle is nonempty and compact, and the rotation is continuous and maps $K$ into $K$. Only convexity fails, and no point stays fixed. For the full disk, $K$ is convex and the centre is a fixed point, as Brouwer promises.
+
+**Last part.** The projection $\pi$ on a nonempty closed convex set is well defined and continuous (it does not increase distances). So $f(x)=\pi(x+h(x))$ is continuous from $K$ into $K$. Brouwer gives $x^*=\pi(x^*+h(x^*))$. Put $z=x^*+h(x^*)$, so that $\pi(z)=x^*$ and $z-\pi(z)=h(x^*)$. The property of the projection gives $h(x^*)\cdot(x-x^*)\le0$ for all $x\in K$.
+
+When $K$ is the price simplex and $h$ is an excess demand function that satisfies Walras' law, $h(x^*)\cdot x^*=0$, so $h(x^*)\cdot x\le0$ for every price $x$. Taking $x$ to be each unit vector gives $h(x^*)\le0$. No market has excess demand.
+@@ note $F:K\rightrightarrows K$
+correspondence từ $K$ vào chính nó
+===
+correspondence from $K$ into itself

@@ -1,5 +1,5 @@
 // Envelope theorem. π(x,θ) = θx − x²/2, tập lựa chọn gốc X = [0, 3].
-import { frame, num, range, shell, short } from '../core/vizkit.js';
+import { L, frame, num, range, shell, short } from '../core/vizkit.js';
 
 export const CONDITIONS = ['unique', 'fixedset', 'smooth'];
 const quad = (x, t) => t * x - x * x / 2;
@@ -25,29 +25,28 @@ export function mount(container, { onConditionChange } = {}) {
   const T = [0, 2.4], rest = () => (cap ? 'cap' : 'base');
   let cap = false;
   const ui = shell(container, {
-    labels: { unique: 'Nghiệm duy nhất', fixedset: 'X không phụ thuộc θ', smooth: 'π khả vi theo θ' }, onConditionChange,
-    change(k) { name = k ?? rest(); sync(); const end = k === 'fixedset' || !k ? 1.6 : 1; ui.animate(1500, s => { t = Math.round((0.2 + (end - 0.2) * s) * 20) / 20; ui.draw(); }); },
+    labels: { unique: { vi: 'Nghiệm duy nhất', en: 'Unique maximizer' }, fixedset: { vi: 'X không phụ thuộc θ', en: 'X does not depend on θ' }, smooth: { vi: 'π khả vi theo θ', en: 'π differentiable in θ' } }, onConditionChange,
+    change(k) { name = k ?? rest(); const end = k === 'fixedset' || !k ? 1.6 : 1; ui.animate(1500, s => { t = Math.round((0.2 + (end - 0.2) * s) * 20) / 20; ui.draw(); }); },
   });
-  const sync = () => capBtn.text(cap ? 'Bỏ ràng buộc x ≤ 1' : 'Thêm ràng buộc x ≤ 1').style('display', ui.broken ? 'none' : null);
 
-  const story = {
-    base: 'Mỗi đường mảnh là lợi nhuận khi giữ cố định một sản lượng x. V là đường bao trên của chúng. Tại θ đang chọn, V tiếp xúc với đường của x*(θ), nên hai độ dốc bằng nhau.',
-    cap: 'Ràng buộc x ≤ 1 chặn lại từ θ = 1. x*(θ) bị gãy tại đó, nhưng V vẫn khả vi: hai độ dốc một phía đều bằng 1. Nghiệm ở biên không làm hỏng định lý khi X không đổi theo θ.',
-    unique: 'Chỉ chọn được x = 0 hoặc x = 2. Tại θ = 1 cả hai cùng tối ưu. V gãy: độ dốc trái bằng 0, độ dốc phải bằng 2.',
-    fixedset: 'Ràng buộc là x ≤ θ/2, nên θ tăng còn nới tập lựa chọn. V dốc hơn đường của x*(θ). Phần chênh θ/4 là giá trị của ràng buộc được nới: λ · 1/2 với λ = θ/2.',
-    smooth: 'π có thêm số hạng −|θ − 1|. Tại θ = 1, ∂π/∂θ không tồn tại với mọi x, nên V cũng gãy.',
-  };
+  const story = () => ({
+    base: L('Mỗi đường mảnh là lợi nhuận khi giữ cố định một sản lượng x. V là đường bao trên của chúng. Tại θ đang chọn, V tiếp xúc với đường của x*(θ), nên hai độ dốc bằng nhau.', 'Each thin line is profit at a fixed output x. V is their upper envelope. At the chosen θ, V is tangent to the line of x*(θ), so the two slopes are equal.'),
+    cap: L('Ràng buộc x ≤ 1 chặn lại từ θ = 1. x*(θ) bị gãy tại đó, nhưng V vẫn khả vi: hai độ dốc một phía đều bằng 1. Nghiệm ở biên không làm hỏng định lý khi X không đổi theo θ.', 'The constraint x ≤ 1 binds from θ = 1. x*(θ) has a kink there, but V is still differentiable: both one-sided slopes equal 1. A boundary solution does no harm when X does not change with θ.'),
+    unique: L('Chỉ chọn được x = 0 hoặc x = 2. Tại θ = 1 cả hai cùng tối ưu. V gãy: độ dốc trái bằng 0, độ dốc phải bằng 2.', 'Only x = 0 or x = 2 can be chosen. At θ = 1 both are optimal. V has a kink: the left slope is 0 and the right slope is 2.'),
+    fixedset: L('Ràng buộc là x ≤ θ/2, nên θ tăng còn nới tập lựa chọn. V dốc hơn đường của x*(θ). Phần chênh θ/4 là giá trị của ràng buộc được nới: λ · 1/2 với λ = θ/2.', 'The constraint is x ≤ θ/2, so a higher θ also enlarges the choice set. V is steeper than the line of x*(θ). The gap θ/4 is the value of relaxing the constraint: λ · 1/2 with λ = θ/2.'),
+    smooth: L('π có thêm số hạng −|θ − 1|. Tại θ = 1, ∂π/∂θ không tồn tại với mọi x, nên V cũng gãy.', 'π contains the extra term −|θ − 1|. At θ = 1, ∂π/∂θ does not exist for any x, and V has a kink as well.'),
+  });
 
   ui.onDraw(() => {
     const s = CASES[name].solve(t), kink = Math.abs(s.dL - s.dR) > 1e-9;
-    ui.text(`x*(θ) = ${s.x.map(v => short(v)).join(' hoặc ')}. V(θ) = ${short(s.V)}. ${kink ? `Độ dốc trái ${short(s.dL)}, phải ${short(s.dR)}.` : `V′(θ) = ${short(s.dL)}${s.ft.length ? `, ∂π/∂θ = ${short(s.ft[0])}` : ''}.`}`, story[name]);
+    ui.text(`x*(θ) = ${s.x.map(v => short(v)).join(L(' hoặc ', ' or '))}. V(θ) = ${short(s.V)}. ${kink ? L(`Độ dốc trái ${short(s.dL)}, phải ${short(s.dR)}.`, `Left slope ${short(s.dL)}, right slope ${short(s.dR)}.`) : `V′(θ) = ${short(s.dL)}${s.ft.length ? `, ∂π/∂θ = ${short(s.ft[0])}` : ''}.`}`, story()[name]);
     ui.conclude([
-      [name !== 'unique' && name !== 'smooth', 'V khả vi tại mọi θ trong hình', 'V gãy tại θ = 1'],
-      [name === 'base' || name === 'cap', 'V′(θ) = ∂π/∂θ tại x*(θ)', name === 'fixedset' ? 'V′(θ) ≠ ∂π/∂θ tại x*(θ)' : 'Công thức không dùng được tại θ = 1'],
+      [name !== 'unique' && name !== 'smooth', L('V khả vi tại mọi θ trong hình', 'V is differentiable at every θ shown'), L('V gãy tại θ = 1', 'V has a kink at θ = 1')],
+      [name === 'base' || name === 'cap', L('V′(θ) = ∂π/∂θ tại x*(θ)', 'V′(θ) = ∂π/∂θ at x*(θ)'), name === 'fixedset' ? L('V′(θ) ≠ ∂π/∂θ tại x*(θ)', 'V′(θ) ≠ ∂π/∂θ at x*(θ)') : L('Công thức không dùng được tại θ = 1', 'The formula cannot be used at θ = 1')],
     ]);
   });
 
-  ui.plot(ui.column(), 'Lợi nhuận theo θ: mỗi đường một x cố định', [230, 380], (g, w, H) => {
+  ui.plot(ui.column(), { vi: 'Lợi nhuận theo θ: mỗi đường một x cố định', en: 'Profit against θ: one line for each fixed x' }, [230, 380], (g, w, H) => {
     const P = frame(g, w, H, { x: T, y: [-1.2, 3], sx: 1, sy: 1, xl: 'θ' });
     const { f, solve } = CASES[name], s = solve(t);
     const bars = name === 'unique' ? [0, 2] : range(0, name === 'cap' ? 1 : 2.4, name === 'cap' ? 5 : 12);
@@ -62,7 +61,7 @@ export function mount(container, { onConditionChange } = {}) {
     P.dot('dot', t, s.V, 7);
     P.text('m', 2.1, solve(2.1).V, 'V(θ)', { anchor: 'end', dx: -12, dy: -8 });
   });
-  ui.plot(ui.column(), 'Độ dốc của V so với ∂π/∂θ tại x*', [180, 380], (g, w, H) => {
+  ui.plot(ui.column(), { vi: 'Độ dốc của V so với ∂π/∂θ tại x*', en: 'Slope of V against ∂π/∂θ at x*' }, [180, 380], (g, w, H) => {
     const P = frame(g, w, H, { x: T, y: [-0.2, 2.6], sx: 1, sy: 1, xl: 'θ' });
     const { solve } = CASES[name], s = solve(t), jump = name === 'unique' || name === 'smooth';
     const part = (a, b) => P.curve('main', range(a, b, 60).map(v => [v, solve(v).dL]));
@@ -70,13 +69,13 @@ export function mount(container, { onConditionChange } = {}) {
       part(0, 1 - 1e-6); part(1 + 1e-6, T[1]);
       const o = solve(1); P.line('dash red', 1, o.dL, 1, o.dR); P.dot('hole red', 1, o.dL); P.dot('hole red', 1, o.dR);
     } else part(...T);
-    if (name === 'fixedset') { P.curve('dash red', range(...T, 20).map(v => [v, solve(v).ft[0]])); P.text('red', 1.9, 0.95, '∂π/∂θ tại x*', { anchor: 'middle', dy: 22 }); }
+    if (name === 'fixedset') { P.curve('dash red', range(...T, 20).map(v => [v, solve(v).ft[0]])); P.text('red', 1.9, 0.95, L('∂π/∂θ tại x*', '∂π/∂θ at x*'), { anchor: 'middle', dy: 22 }); }
     P.line('faint', t, -0.2, t, 2.6);
     if (Math.abs(s.dL - s.dR) < 1e-9) P.dot('dot', t, s.dL, 7);
     P.text('m', 0.5, solve(0.5).dL, 'V′(θ)', { dx: -8, dy: -14, anchor: 'end' });
   });
-  ui.slider({ id: 'theta', name: 'Giá θ', text: () => `θ = ${num(t)}`, get: () => t, set: v => { t = v; }, bounds: () => [0.05, 2.4, 0.05] });
-  const capBtn = ui.button('cap', '', () => { cap = !cap; name = rest(); sync(); ui.draw(); });
-  sync(); ui.start();
+  ui.slider({ id: 'theta', name: { vi: 'Giá θ', en: 'Price θ' }, text: () => `θ = ${num(t)}`, get: () => t, set: v => { t = v; }, bounds: () => [0.05, 2.4, 0.05] });
+  ui.button('cap', () => (cap ? L('Bỏ ràng buộc x ≤ 1', 'Remove the constraint x ≤ 1') : L('Thêm ràng buộc x ≤ 1', 'Add the constraint x ≤ 1')), () => { cap = !cap; name = rest(); ui.draw(); }, () => ui.broken);
+  ui.start();
   return { setCondition: ui.setCondition, destroy: ui.destroy };
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm tra data/cards/, data/reading/ và data/sources.json. Chạy: python3 scripts/validate_cards.py
+"""Kiểm tra data/cards/ (schema v2), data/layers.json, data/reading/, data/sources.json. Chạy: python scripts/validate_cards.py
 Lỗi thì thoát với mã 1. Prereq hoặc card_id trỏ tới thẻ chưa có chỉ là cảnh báo. Chỉ dùng thư viện chuẩn."""
 import json
 import re
@@ -8,65 +8,125 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-STR, LIST = "chuỗi khác rỗng", "danh sách"
-REQUIRED = {"id": STR, "tier": "số 1–8", "title": STR, "intuition": STR, "statement": STR, "source": STR,
-            "conditions": LIST, "proof_sketch": STR, "econ_use": LIST, "pitfalls": LIST, "prereqs": LIST, "exercises": LIST}
-OPTIONAL = {"hook", "viz"}
-ITEMS = {"conditions": ({"cond", "role", "counterexample", "weaker"}, {"viz_key"}),
-         "econ_use": ({"ref", "where"}, set()),
-         "exercises": ({"level", "prompt", "hints", "solution"}, set())}
+MATH = re.compile(r"\$\$([\s\S]+?)\$\$|\$([^$]+?)\$")
+VIETNAMESE = re.compile(r"[À-ỹĐđ]")
+# Từ và dấu không dùng trong văn bản của trang (xem method.html)
+STYLE = {"vi": re.compile(r"[—“”\"]"),
+         "en": re.compile(r"[—“”\"]|\b(significant(ly)?|crucial(ly)?|powerful|robust|worth noting|we|our|us)\b", re.I)}
 
 
 def is_text(v):
     return isinstance(v, str) and bool(v.strip())
 
 
-def texts(v):
+def is_bi(v):
+    return isinstance(v, dict) and set(v) == {"vi", "en"} and is_text(v["vi"]) and is_text(v["en"])
+
+
+def is_int(v):
+    return type(v) is int
+
+
+def is_list(v):
+    return isinstance(v, list)
+
+
+def is_str(v):
+    return isinstance(v, str)
+
+
+def is_texts(v):
+    return isinstance(v, list) and all(map(is_text, v))
+
+
+def is_layers(v):
+    return isinstance(v, list) and bool(v) and all(is_int(t) and 1 <= t <= 5 for t in v)
+
+
+def is_url(v):
+    return v == "" or (isinstance(v, str) and v.startswith("https://"))
+
+
+def opt(check):
+    return lambda v: v is None or check(v)
+
+
+CARD = {"id": is_text, "layer": lambda v: is_int(v) and 1 <= v <= 5, "module": lambda v: is_str(v) and bool(re.fullmatch(r"[1-5]\.\d", v)), "order": is_int,
+        "title": is_bi, "hook": is_bi, "intuition": is_bi, "definitions": is_list, "statement": is_bi, "conditions": is_list, "proof_sketch": is_bi, "proof": is_list,
+        "econ_use": is_list, "pitfalls": lambda v: is_list(v) and all(map(is_bi, v)), "prereqs": is_texts, "exercises": is_list, "sources": is_list, "cased": is_list,
+        "notation": is_list, "viz": is_text}
+ITEMS = {"definitions": {"term": is_bi, "text": is_bi},
+         "conditions": {"viz_key": opt(is_text), "cond": is_bi, "role": is_bi, "counterexample": is_bi, "weaker": opt(is_bi)},
+         "proof": {"claim": is_bi, "argument": is_bi, "uses": lambda v: is_list(v) and all(map(is_int, v))},
+         "econ_use": {"ref": is_bi, "where": is_bi},
+         "exercises": {"level": lambda v: v in (1, 2, 3), "prompt": is_bi, "hints": lambda v: is_list(v) and bool(v) and all(map(is_bi, v)), "solution": is_bi},
+         "sources": {"source_id": is_text, "ch": is_str, "section": is_str, "result": is_str, "pdf_page": opt(is_int), "printed_page": opt(is_int), "status": lambda v: v in ("verified", "to_check")},
+         "cased": {"exam": is_text, "topic": is_bi, "exercise": opt(is_int)},
+         "notation": {"symbol": is_text, "meaning": is_bi}}
+
+
+def texts(v, key=""):
+    """Mọi chuỗi trong v, kèm ngôn ngữ (vi, en hoặc rỗng)."""
     if isinstance(v, str):
-        yield v
+        yield v, key if key in STYLE else ""
     elif isinstance(v, (list, dict)):
-        for x in (v.values() if isinstance(v, dict) else v):
-            yield from texts(x)
+        for k, x in (v.items() if isinstance(v, dict) else ((key, x) for x in v)):
+            yield from texts(x, k)
 
 
-def check_card(card, stem, viz_dir):
+def text_errors(obj):
+    err = []
+    for s, lg in texts(obj):
+        if s.count("$") % 2:
+            err.append(f"dấu $ không khép kín: {s[:60]}")
+        err += [f"chữ tiếng Việt có dấu trong công thức: {m.group(0)[:50]}" for m in MATH.finditer(s) if VIETNAMESE.search(m.group(0))]
+        if lg and (m := STYLE[lg].search(MATH.sub("", s))):
+            err.append(f"văn phong ({lg}), không dùng {m.group(0)!r}: {s[:60]}")
+    return err
+
+
+def viz_conditions(path):
+    """Danh sách CONDITIONS khai trong một file mô phỏng, hoặc None."""
+    if not path.is_file():
+        return None
+    m = re.search(r"export const CONDITIONS = \[([^\]]*)\]", path.read_text(encoding="utf-8"))
+    return re.findall(r"'([\w-]+)'", m.group(1)) if m else None
+
+
+def check_card(card, stem, viz_dir, source_ids=None):
     """Trả về danh sách lỗi của một thẻ."""
-    if not isinstance(card, dict):
-        return ["thẻ phải là một object JSON"]
-    err = [f"thiếu trường {k}" for k in REQUIRED if k not in card]
-    err += [f"trường lạ: {k}" for k in card if k not in REQUIRED and k not in OPTIONAL]
-    for k, kind in REQUIRED.items():
-        if k in card and ((kind == STR and not is_text(card[k])) or (kind == LIST and not isinstance(card[k], list))):
-            err.append(f"{k} phải là {kind}")
+    err = fields(card, CARD, "thẻ")
     if err:
         return err
-
     if not ID.fullmatch(card["id"]) or card["id"] != stem:
-        err.append(f"id “{card['id']}” phải trùng tên file “{stem}”, chỉ gồm a-z, 0-9 và gạch nối")
-    if type(card["tier"]) is not int or not 1 <= card["tier"] <= 8:
-        err.append("tier phải là số nguyên từ 1 đến 8")
-    for field, (need, extra) in ITEMS.items():
-        for i, item in enumerate(card[field], 1):
-            if not isinstance(item, dict):
-                err.append(f"{field} mục {i} phải là object")
-                continue
-            err += [f"{field} mục {i} thiếu {k}" for k in sorted(need - item.keys())]
-            err += [f"{field} mục {i} có trường lạ {k}" for k in sorted(item.keys() - need - extra)]
-            err += [f"{field} mục {i}: {k} phải là {STR}" for k in sorted((need | extra) - {"level", "hints", "weaker", "solution"})
-                    if k in item and not is_text(item[k])]
-            if field == "exercises" and not (isinstance(item.get("hints"), list) and len(item["hints"]) == 3
-                                             and all(map(is_text, item["hints"]))):
-                err.append(f"exercises mục {i} cần đúng 3 gợi ý")
-    err += [f"pitfalls mục {i} phải là {STR}" for i, p in enumerate(card["pitfalls"], 1) if not is_text(p)]
-    for p in card["prereqs"]:
-        if p == card["id"]:
-            err.append("thẻ không thể là prereq của chính nó")
-    if "viz" in card and not (viz_dir / f"{card['viz']}.js").is_file():
-        err.append(f"không thấy js/viz/{card['viz']}.js")
-    for s in texts(card):
-        if s.count("$") % 2:
-            err.append(f"dấu $ không khép kín: {s[:60]}…")
-    return err
+        err.append(f"id {card['id']} phải trùng tên file {stem}, chỉ gồm a-z, 0-9 và gạch nối")
+    if card["module"][0] != str(card["layer"]):
+        err.append("module phải thuộc layer")
+    for name, spec in ITEMS.items():
+        err += each(card[name], spec, name)
+    if err:
+        return err
+    if not card["sources"]:
+        err.append("sources rỗng")
+    if not card["proof"]:
+        err.append("proof rỗng")
+    if {e["level"] for e in card["exercises"]} != {1, 2, 3}:
+        err.append("exercises cần đủ ba mức 1, 2, 3")
+    if card["id"] in card["prereqs"]:
+        err.append("thẻ không thể là prereq của chính nó")
+    err += [f"proof bước {i}: uses {u} không trỏ tới điều kiện nào" for i, s in enumerate(card["proof"], 1) for u in s["uses"] if not 1 <= u <= len(card["conditions"])]
+    err += [f"cased trỏ tới bài {c['exercise']} không có" for c in card["cased"] if c["exercise"] and c["exercise"] > len(card["exercises"])]
+    for s in card["sources"]:
+        if source_ids is not None and s["source_id"] not in source_ids:
+            err.append(f"sources: {s['source_id']} chưa có trong data/sources.json")
+        if s["status"] == "verified" and not (s["result"] or s["section"]):
+            err.append(f"sources: {s['source_id']} ghi verified nhưng không nêu mục hay kết quả")
+    declared = viz_conditions(viz_dir / f"{card['viz']}.js")
+    if declared is None:
+        err.append(f"không thấy js/viz/{card['viz']}.js hoặc CONDITIONS trong đó")
+    elif sorted(keys := [c["viz_key"] for c in card["conditions"] if c["viz_key"]]) != sorted(declared):
+        err.append(f"viz_key {sorted(keys)} khác CONDITIONS {sorted(declared)} của mô phỏng")
+    return err + text_errors(card)
 
 
 def find_cycle(graph):
@@ -97,24 +157,8 @@ def fields(obj, spec, where):
             + [f"{where}: {k} sai kiểu" for k, ok in spec.items() if k in obj and not ok(obj[k])])
 
 
-def is_list(v):
-    return isinstance(v, list)
-
-
-def is_str(v):
-    return isinstance(v, str)
-
-
-def is_texts(v):
-    return isinstance(v, list) and all(map(is_text, v))
-
-
-def is_tiers(v):
-    return isinstance(v, list) and bool(v) and all(type(t) is int and 1 <= t <= 8 for t in v)
-
-
-def is_url(v):
-    return v == "" or (isinstance(v, str) and v.startswith("https://"))
+def is_bis(v):
+    return isinstance(v, list) and all(map(is_bi, v))
 
 
 def each(items, spec, where):
@@ -122,41 +166,59 @@ def each(items, spec, where):
 
 
 def check_reading(r, stem, viz_dir):
-    err = fields(r, {"ch": lambda v: type(v) is int, "title": is_text, "tiers": is_tiers, "reading_plan": is_list,
+    err = fields(r, {"ch": lambda v: type(v) is int, "title": is_bi, "layers": is_layers, "reading_plan": is_list,
                      "sections": is_list, "extensions": is_list}, "file")
     if err:
         return err
     if stem != f"ch{r['ch']}":
         err.append(f"ch = {r['ch']} không khớp tên file {stem}")
-    err += each(r["reading_plan"], {"section": is_text, "mode": lambda v: v in ("kỹ", "lướt", "bỏ qua"), "why": is_text}, "reading_plan")
-    err += each(r["extensions"], {"title": is_text, "url": is_url, "why": is_text}, "extensions")
-    bad = each(r["sections"], {"section": is_text, "question": is_text, "key_results": is_list, "viz": is_str,
-                               "checks": is_texts, "pitfalls": is_texts}, "sections")
+    err += each(r["reading_plan"], {"section": is_text, "mode": lambda v: v in ("kỹ", "lướt", "bỏ qua"), "why": is_bi}, "reading_plan")
+    err += each(r["extensions"], {"title": is_text, "url": is_url, "why": is_bi}, "extensions")
+    bad = each(r["sections"], {"section": is_text, "question": is_bi, "key_results": is_list, "viz": is_str,
+                               "checks": is_bis, "pitfalls": is_bis}, "sections")
     if not bad:
         names = [s["section"] for s in r["sections"]]
         bad += ["sections có mục trùng tên"] if len(set(names)) != len(names) else []
         for s in r["sections"]:
-            bad += each(s["key_results"], {"text_latex": is_text, "card_id": is_str}, f"{s['section']}, key_results")
+            bad += each(s["key_results"], {"text_latex": is_bi, "card_id": is_str}, f"{s['section']}, key_results")
             if s["viz"] and not (viz_dir / f"{s['viz']}.js").is_file():
                 bad.append(f"{s['section']}: không thấy js/viz/{s['viz']}.js")
     err += bad
-    err += [f"dấu $ không khép kín: {t[:60]}…" for t in texts(r) if t.count("$") % 2]
-    return err
+    return err + text_errors(r)
 
 
 def check_sources(sources):
     if not isinstance(sources, list):
         return ["phải là danh sách"]
     err = each(sources, {"id": lambda v: is_str(v) and bool(ID.fullmatch(v)), "title": is_text, "author": is_text,
-                         "year": lambda v: v is None or type(v) is int, "url": is_url, "type": is_text, "chapters": is_list}, "nguồn")
+                         "year": lambda v: v is None or type(v) is int, "url": is_url, "type": is_bi, "chapters": is_list}, "nguồn")
     if err:
         return err
     ids = [s["id"] for s in sources]
     if len(set(ids)) != len(ids):
         err.append("có id trùng")
     for s in sources:
-        err += each(s["chapters"], {"ch": is_str, "title": is_text, "tiers": is_tiers}, f"{s['id']}, chapters")
+        err += each(s["chapters"], {"ch": is_str, "title": is_text, "layers": is_layers}, f"{s['id']}, chapters")
     return err
+
+
+MODULE = {"id": is_text, "title": is_bi, "desc": is_bi, "prereqs": is_texts, "drawing": is_text, "status": lambda v: v in ("open", "planned")}
+
+
+def check_layers(layers):
+    err = each(layers, {"n": is_int, "title": is_bi, "desc": is_bi, "drawing": is_text, "modules": is_list}, "tầng") if is_list(layers) else ["phải là danh sách"]
+    if err:
+        return err
+    mods = [m for l in layers for m in l["modules"]]
+    err = each(mods, MODULE, "module")
+    err += [e for m in mods for e in each(m.get("questions", []), {"ask": is_bi, "answer": is_bi}, f"câu hỏi {m.get('id')}")]
+    if not err:
+        ids = {m["id"] for m in mods}
+        err += ["có module trùng id"] if len(ids) != len(mods) else []
+        err += [f"{m['id']}: prereq {p} không có" for m in mods for p in m["prereqs"] if p not in ids]
+        if c := find_cycle({m["id"]: m["prereqs"] for m in mods}):
+            err.append("prereqs của module tạo thành vòng: " + " → ".join(c))
+    return err + text_errors(layers)
 
 
 def load(folder, errors):
@@ -174,27 +236,32 @@ def validate(root=ROOT):
     errors, warnings = [], []
     cards, reading = load(root / "data/cards", errors), load(root / "data/reading", errors)
     top = load(root / "data", errors)
-    planned, viz = top.get("planned", []), root / "js/viz"
+    planned, viz, layers = top.get("planned", []), root / "js/viz", top.get("layers", [])
+    source_ids = {s.get("id") for s in top.get("sources", []) if isinstance(s, dict)}
     for stem, card in cards.items():
-        errors += [f"cards/{stem}.json: {e}" for e in check_card(card, stem, viz)]
+        errors += [f"cards/{stem}.json: {e}" for e in check_card(card, stem, viz, source_ids)]
     for stem, r in reading.items():
         errors += [f"reading/{stem}.json: {e}" for e in check_reading(r, stem, viz)]
+    errors += [f"layers.json: {e}" for e in check_layers(layers)]
     errors += [f"sources.json: {e}" for e in check_sources(top.get("sources"))]
-    errors += [f"planned.json: {e}" for e in each(planned, {"id": is_text, "tier": lambda v: type(v) is int and 1 <= v <= 8,
-                                                             "title": is_text, "prereqs": is_texts}, "ô chờ")]
+    errors += [f"planned.json: {e}" for e in each(planned, {"id": is_text, "layer": is_int, "module": is_text, "order": is_int,
+                                                             "title": is_bi, "prereqs": is_texts}, "ô chờ")]
     if not errors:
+        known = {m["id"] for l in layers for m in l["modules"]}
+        errors += [f"cards/{k}.json: module {c['module']} không có trong layers.json" for k, c in cards.items() if c["module"] not in known]
         graph = {**{p["id"]: p["prereqs"] for p in planned}, **{k: c["prereqs"] for k, c in cards.items()}}
         if len({p["id"] for p in planned}) != len(planned):
             errors.append("planned.json có id trùng")
         if c := find_cycle(graph):
             errors.append("prereqs tạo thành vòng: " + " → ".join(c))
-        warnings += [f"{k}: prereq “{p}” chưa có thẻ" for k, ps in graph.items() for p in ps if p not in cards]
-        warnings += [f"reading/{stem}.json: card_id “{k['card_id']}” chưa có thẻ" for stem, r in reading.items()
+        warnings += [f"{k}: prereq {p} chưa có thẻ" for k, ps in graph.items() for p in ps if p not in cards]
+        warnings += [f"reading/{stem}.json: card_id {k['card_id']} chưa có thẻ" for stem, r in reading.items()
                      for s in r["sections"] for k in s["key_results"] if k["card_id"] and k["card_id"] not in cards]
-    return {"cards": cards, "reading": reading, "planned": planned, "errors": errors, "warnings": warnings}
+    return {"cards": cards, "reading": reading, "planned": planned, "layers": layers, "errors": errors, "warnings": warnings}
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")                     # console Windows mặc định là cp1252
     result = validate()
     for w in result["warnings"]:
         print("! cảnh báo:", w)

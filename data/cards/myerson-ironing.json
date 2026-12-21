@@ -1,93 +1,396 @@
 {
-  "id": "myerson-ironing",
-  "tier": 7,
-  "title": "Virtual value và ironing",
-  "hook": "Nhà nước đấu giá một mỏ cát. Có nên đặt giá sàn cao đến mức đôi khi không bán được không?",
-  "intuition": "Bán cho một người mua có giá trị $v$ cũng buộc người bán giảm giá cho mọi người có giá trị cao hơn. Virtual value là $v$ trừ đi khoản nhượng bộ đó. Nó đóng vai trò doanh thu biên.\n\nNgười bán muốn bán cho người có doanh thu biên cao nhất, và giữ lại món hàng nếu mọi doanh thu biên đều âm. Khi doanh thu biên không tăng theo $v$, quy tắc này khiến người trả cao có cơ hội thắng thấp hơn. Ironing sửa điều đó bằng cách đối xử như nhau với cả một nhóm.",
-  "statement": "Người bán có một món hàng không chia được, giá trị giữ lại bằng $0$. Có $n$ người mua trung lập với rủi ro. Giá trị $v_i$ là thông tin riêng, độc lập giữa các người mua, với phân phối $F_i$ có mật độ $f_i$ liên tục và dương trên $[a_i,b_i]$. Đặt virtual value\n\n$$\\varphi_i(v)=v-\\frac{1-F_i(v)}{f_i(v)}.$$\n\n**Doanh thu bằng virtual surplus.** Trong mọi cơ chế incentive compatible (Bayes), với $x_i(v)$ là xác suất người $i$ nhận hàng và $U_i(a_i)$ là thỏa dụng kỳ vọng của loại thấp nhất,\n\n$$E[\\text{doanh thu}]=E\\Big[\\sum_i\\varphi_i(v_i)x_i(v)\\Big]-\\sum_iU_i(a_i).$$\n\nMột quy tắc phân bổ thực hiện được khi và chỉ khi xác suất thắng kỳ vọng $X_i(v_i)=E_{v_{-i}}[x_i(v)]$ không giảm theo $v_i$.\n\n**Trường hợp regular.** Nếu mọi $\\varphi_i$ không giảm, cơ chế tối ưu giao hàng cho người có $\\varphi_i(v_i)$ cao nhất, miễn là giá trị đó không âm, và giữ lại hàng nếu mọi $\\varphi_i(v_i)<0$.\n\n**Trường hợp tổng quát, ironing.** Với $q\\in[0,1]$ đặt\n\n$$h_i(q)=\\varphi_i(F_i^{-1}(q)),\\quad H_i(q)=\\int_0^qh_i(r)\\,dr,\\quad\\bar\\varphi_i(v)=G_i'(F_i(v)).$$\n\nỞ đây $G_i$ là bao lồi của $H_i$, tức hàm lồi lớn nhất không vượt quá $H_i$, và $G_i'$ là đạo hàm phải ở chỗ $G_i$ không khả vi. $\\bar\\varphi_i$ không giảm. Cơ chế tối ưu giao hàng cho người có $\\bar\\varphi_i(v_i)$ cao nhất nếu nó không âm, với quy tắc phá hòa không phụ thuộc $v$ trong từng đoạn gộp.\n\n**Ví dụ đều $[0,1]$.** $\\varphi(v)=2v-1$, reserve price là $\\tfrac12$.",
-  "source": "Myerson (1981), Optimal Auction Design, Mathematics of Operations Research 6(1) (số mục và bổ đề: cần đối chiếu). Börgers (2015), An Introduction to the Theory of Mechanism Design, chương 2 và 3 (cần đối chiếu).",
-  "conditions": [
+ "id": "myerson-ironing",
+ "layer": 2,
+ "module": "2.4",
+ "order": 1,
+ "title": {
+  "vi": "Virtual value và ironing",
+  "en": "Virtual values and ironing"
+ },
+ "hook": {
+  "vi": "Nhà nước đấu giá một mỏ cát. Có nên đặt giá sàn cao đến mức đôi khi không bán được không?",
+  "en": "The state auctions a sand quarry. Should the floor price be so high that sometimes nothing is sold?"
+ },
+ "intuition": {
+  "vi": "Bán cho một người mua có giá trị $v$ cũng buộc người bán giảm giá cho mọi người có giá trị cao hơn. Virtual value là $v$ trừ đi khoản nhượng bộ đó. Nó đóng vai trò doanh thu biên.\n\nNgười bán muốn bán cho người có doanh thu biên cao nhất, và giữ lại món hàng nếu mọi doanh thu biên đều âm. Khi doanh thu biên không tăng theo $v$, quy tắc này khiến người trả cao có cơ hội thắng thấp hơn. Ironing sửa điều đó bằng cách đối xử như nhau với cả một nhóm.",
+  "en": "Selling to a buyer with value $v$ also forces the seller to lower the price for every buyer with a higher value. The virtual value is $v$ minus this concession. It plays the role of marginal revenue.\n\nThe seller wants to sell to the buyer with the highest marginal revenue, and to keep the object if every marginal revenue is negative. When marginal revenue does not increase in $v$, this rule gives a buyer with a higher value a lower chance of winning. Ironing repairs this by treating a whole group alike."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "virtual value",
+    "en": "virtual value"
+   },
+   "text": {
+    "vi": "$\\varphi_i(v)=v-\\dfrac{1-F_i(v)}{f_i(v)}$, với $F_i$ là hàm phân phối và $f_i$ là mật độ của giá trị người mua $i$. Bài toán là regular nếu mọi $\\varphi_i$ không giảm.",
+    "en": "$\\varphi_i(v)=v-\\dfrac{1-F_i(v)}{f_i(v)}$, where $F_i$ is the distribution function and $f_i$ the density of the value of buyer $i$. The problem is regular if every $\\varphi_i$ is nondecreasing."
+   }
+  },
+  {
+   "term": {
+    "vi": "incentive compatible (Bayes)",
+    "en": "incentive compatible (Bayesian)"
+   },
+   "text": {
+    "vi": "Gọi $X_i(z)$ và $P_i(z)$ là xác suất thắng kỳ vọng và khoản trả kỳ vọng của người $i$ khi khai $z$, nếu những người khác khai thật. Cơ chế là incentive compatible nếu $vX_i(v)-P_i(v)\\ge vX_i(z)-P_i(z)$ với mọi $i,v,z$. Nó là individually rational nếu $U_i(v)=vX_i(v)-P_i(v)\\ge0$ với mọi $i,v$.",
+    "en": "Let $X_i(z)$ and $P_i(z)$ be the expected winning probability and expected payment of buyer $i$ who reports $z$ when the others report truthfully. The mechanism is incentive compatible if $vX_i(v)-P_i(v)\\ge vX_i(z)-P_i(z)$ for all $i,v,z$. It is individually rational if $U_i(v)=vX_i(v)-P_i(v)\\ge0$ for all $i,v$."
+   }
+  },
+  {
+   "term": {
+    "vi": "virtual value đã ironing",
+    "en": "ironed virtual value"
+   },
+   "text": {
+    "vi": "Với $q\\in[0,1]$ đặt $h_i(q)=\\varphi_i(F_i^{-1}(q))$ và $H_i(q)=\\int_0^qh_i(r)\\,dr$. $G_i$ là bao lồi của $H_i$, tức hàm lồi lớn nhất không vượt quá $H_i$. Virtual value đã ironing là $\\bar\\varphi_i(v)=G_i'(F_i(v))$.",
+    "en": "For $q\\in[0,1]$ put $h_i(q)=\\varphi_i(F_i^{-1}(q))$ and $H_i(q)=\\int_0^qh_i(r)\\,dr$. $G_i$ is the convex hull of $H_i$, the largest convex function that does not exceed $H_i$. The ironed virtual value is $\\bar\\varphi_i(v)=G_i'(F_i(v))$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Người bán có một món hàng không chia được, giá trị giữ lại bằng $0$. Có $n$ người mua trung lập với rủi ro. Giá trị $v_i$ là thông tin riêng, độc lập giữa các người mua, với phân phối $F_i$ có mật độ $f_i$ liên tục và dương trên $[a_i,b_i]$, $a_i\\ge0$. Gọi $x_i(v)$ là xác suất người $i$ nhận hàng khi các giá trị là $v=(v_1,\\dots,v_n)$.\n\n**(a) Thực hiện được.** Có các khoản trả làm quy tắc phân bổ $x$ incentive compatible khi và chỉ khi mỗi $X_i(v_i)=E_{v_{-i}}[x_i(v)]$ không giảm theo $v_i$.\n\n**(b) Doanh thu bằng virtual surplus.** Trong mọi cơ chế incentive compatible,\n\n$$E[\\text{revenue}]=E\\Big[\\sum_i\\varphi_i(v_i)x_i(v)\\Big]-\\sum_iU_i(a_i).$$\n\n**(c) Trường hợp regular.** Nếu mọi $\\varphi_i$ không giảm, trong các cơ chế incentive compatible và individually rational, doanh thu kỳ vọng lớn nhất khi giao hàng cho người có $\\varphi_i(v_i)$ cao nhất, miễn là giá trị đó không âm, giữ lại hàng nếu mọi $\\varphi_i(v_i)<0$, và $U_i(a_i)=0$.\n\n**(d) Trường hợp tổng quát.** Kết luận (c) đúng với mọi $F_i$ như trên nếu thay $\\varphi_i$ bằng $\\bar\\varphi_i$, với quy tắc phá hòa chỉ phụ thuộc vào các giá trị $\\bar\\varphi_i(v_i)$ và một thứ tự cố định giữa các người mua.\n\n**Ví dụ đều $[0,1]$.** $\\varphi(v)=2v-1$, reserve price là $\\tfrac12$.",
+  "en": "The seller has one indivisible object and values it at $0$. There are $n$ risk-neutral buyers. The value $v_i$ is private information, independent across buyers, with distribution $F_i$ and a density $f_i$ that is continuous and positive on $[a_i,b_i]$, $a_i\\ge0$. Let $x_i(v)$ be the probability that buyer $i$ receives the object when the values are $v=(v_1,\\dots,v_n)$.\n\n**(a) Implementability.** Some payments make the allocation rule $x$ incentive compatible if and only if each $X_i(v_i)=E_{v_{-i}}[x_i(v)]$ is nondecreasing in $v_i$.\n\n**(b) Revenue equals virtual surplus.** In every incentive compatible mechanism,\n\n$$E[\\text{revenue}]=E\\Big[\\sum_i\\varphi_i(v_i)x_i(v)\\Big]-\\sum_iU_i(a_i).$$\n\n**(c) Regular case.** If every $\\varphi_i$ is nondecreasing, then among incentive compatible and individually rational mechanisms expected revenue is highest when the object goes to the buyer with the highest $\\varphi_i(v_i)$, provided it is nonnegative, is kept if every $\\varphi_i(v_i)<0$, and $U_i(a_i)=0$.\n\n**(d) General case.** Conclusion (c) holds for all $F_i$ as above when $\\varphi_i$ is replaced by $\\bar\\varphi_i$, with a tie-breaking rule that depends only on the numbers $\\bar\\varphi_i(v_i)$ and a fixed order of the buyers.\n\n**Uniform example on $[0,1]$.** $\\varphi(v)=2v-1$, and the reserve price is $\\tfrac12$."
+ },
+ "conditions": [
+  {
+   "viz_key": "regular",
+   "cond": {
+    "vi": "Regular: $\\varphi_i$ không giảm",
+    "en": "Regular: $\\varphi_i$ nondecreasing"
+   },
+   "role": {
+    "vi": "Cho phép bán trực tiếp theo $\\varphi$ mà vẫn giữ xác suất thắng không giảm theo $v$. Chỉ phần (c) cần điều kiện này.",
+    "en": "It allows the seller to allocate directly by $\\varphi$ while the winning probability stays nondecreasing in $v$. Only part (c) needs it."
+   },
+   "counterexample": {
+    "vi": "Mật độ $\\tfrac32$ trên $[0,\\tfrac12]$ và $\\tfrac12$ trên $(\\tfrac12,1]$, hoặc bản làm trơn của nó. Tại $\\tfrac12$, $\\varphi$ rơi từ $\\tfrac13$ xuống $0$. Bán theo $\\varphi$ làm người có giá trị ngay trên $\\tfrac12$ thắng ít hơn người có giá trị ngay dưới $\\tfrac12$, nên họ khai thấp. Mô phỏng dùng một mật độ hai đỉnh có cùng hiện tượng.",
+    "en": "A density of $\\tfrac32$ on $[0,\\tfrac12]$ and $\\tfrac12$ on $(\\tfrac12,1]$, or a smoothed version of it. At $\\tfrac12$, $\\varphi$ falls from $\\tfrac13$ to $0$. Allocating by $\\varphi$ makes buyers just above $\\tfrac12$ win less often than buyers just below $\\tfrac12$, so they report less. The simulation uses a two-peaked density with the same feature."
+   },
+   "weaker": {
+    "vi": "Không cần cho sự tồn tại của cơ chế tối ưu: phần (d) xử lý mọi trường hợp. Điều kiện đủ hay dùng là hazard rate $f/(1-F)$ không giảm. Chiều ngược lại không đúng.",
+    "en": "It is not needed for an optimal mechanism to exist: part (d) covers every case. A common sufficient condition is a nondecreasing hazard rate $f/(1-F)$. The converse is false."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mật độ $f_i$ liên tục và dương trên $[a_i,b_i]$",
+    "en": "Density $f_i$ continuous and positive on $[a_i,b_i]$"
+   },
+   "role": {
+    "vi": "Để $\\varphi_i$ xác định và $h_i$ liên tục.",
+    "en": "It makes $\\varphi_i$ well defined and $h_i$ continuous."
+   },
+   "counterexample": {
+    "vi": "$v$ phân phối đều trên $[0,1]\\cup[2,3]$. Trên $(1,2)$, $f=0$ và $\\varphi$ không xác định.",
+    "en": "$v$ uniform on $[0,1]\\cup[2,3]$. On $(1,2)$, $f=0$ and $\\varphi$ is not defined."
+   },
+   "weaker": {
+    "vi": "Làm việc trong quantile space với doanh thu của giá niêm yết như một hàm của xác suất bán, rồi lấy bao lõm. Cách này không cần mật độ, kể cả khi phân phối rời rạc.",
+    "en": "Work in quantile space with the revenue of a posted price as a function of the probability of sale, and take its concave hull. This needs no density, even for discrete distributions."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Các giá trị độc lập",
+    "en": "Independent values"
+   },
+   "role": {
+    "vi": "Thông tin của người này không cho biết gì về người kia. Nhờ vậy $X_i(z)$ và $P_i(z)$ không phụ thuộc giá trị thật của người $i$.",
+    "en": "The information of one buyer says nothing about another. So $X_i(z)$ and $P_i(z)$ do not depend on the true value of buyer $i$."
+   },
+   "counterexample": {
+    "vi": "Hai người mua có $v_1=v_2=v$, đều trên $[0,1]$. Bán cho người 1 với giá bằng lời khai của người 2. Lời khai của ai cũng không ảnh hưởng đến chính người đó, nên khai thật là cân bằng. Doanh thu là $E[v]=\\tfrac12$, lớn hơn $\\tfrac5{12}$, mức cao nhất khi hai giá trị độc lập (bài tập 2).",
+    "en": "Two buyers have $v_1=v_2=v$, uniform on $[0,1]$. Sell to buyer 1 at a price equal to the report of buyer 2. No report affects the reporter, so truth-telling is an equilibrium. Revenue is $E[v]=\\tfrac12$, above $\\tfrac5{12}$, the most that independent values allow (exercise 2)."
+   },
+   "weaker": {
+    "vi": "Không có bản nới đơn giản. Với giá trị tương quan, Crémer và McLean cho điều kiện hạng trên niềm tin để người bán thu hết thặng dư.",
+    "en": "There is no simple relaxation. With correlated values, Crémer and McLean give a rank condition on beliefs under which the seller extracts the full surplus."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Người mua trung lập với rủi ro và không bị giới hạn ngân sách",
+    "en": "Risk-neutral buyers without budget limits"
+   },
+   "role": {
+    "vi": "Thỏa dụng tuyến tính theo tiền, nên chỉ khoản trả kỳ vọng quan trọng.",
+    "en": "Utility is linear in money, so only the expected payment matters."
+   },
+   "counterexample": {
+    "vi": "Hai người mua, giá trị độc lập đều trên $[0,1]$, thỏa dụng $\\sqrt{v-p}$ khi thắng với giá $p$. Đấu giá kín giá thứ nhất có cân bằng trả giá $\\tfrac23v$, doanh thu $\\tfrac49$. Đấu giá giá thứ hai cho $\\tfrac13$. Hai cơ chế có cùng quy tắc phân bổ và cùng $U_i(0)=0$ nhưng doanh thu khác nhau, nên (b) hỏng.",
+    "en": "Two buyers, values independent and uniform on $[0,1]$, utility $\\sqrt{v-p}$ from winning at price $p$. The first-price sealed-bid auction has an equilibrium with bids $\\tfrac23v$ and revenue $\\tfrac49$. The second-price auction yields $\\tfrac13$. The two mechanisms share the allocation rule and $U_i(0)=0$ but not the revenue, so (b) fails."
+   },
+   "weaker": {
+    "vi": "Thái độ rủi ro của người bán không ảnh hưởng đến công thức doanh thu kỳ vọng, nhưng mục tiêu của người bán đổi.",
+    "en": "The risk attitude of the seller does not affect the formula for expected revenue, but it changes the objective."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Incentive compatibility biến thỏa dụng của người mua thành tích phân của xác suất thắng, theo định lý bao. Vì vậy khoản trả, và do đó doanh thu, chỉ phụ thuộc vào quy tắc phân bổ. Đổi thứ tự tích phân cho virtual value. Khi $\\varphi$ không giảm, tối đa hóa từng điểm là xong. Khi không, thay $\\varphi$ bằng bản san phẳng $\\bar\\varphi$: nó là chặn trên của doanh thu với mọi quy tắc đơn điệu, và chặn này đạt được.",
+  "en": "Incentive compatibility turns the utility of a buyer into the integral of the winning probability, by the envelope theorem. So payments, and hence revenue, depend only on the allocation rule. Exchanging the order of integration yields the virtual value. When $\\varphi$ is nondecreasing, pointwise maximization finishes the proof. Otherwise replace $\\varphi$ by the flattened $\\bar\\varphi$: it bounds revenue from above for every monotone rule, and the bound is attained."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Incentive compatibility kéo theo $X_i$ không giảm và $U_i(v)=U_i(a_i)+\\int_{a_i}^vX_i(s)\\,ds$.",
+    "en": "Incentive compatibility implies that $X_i$ is nondecreasing and $U_i(v)=U_i(a_i)+\\int_{a_i}^vX_i(s)\\,ds$."
+   },
+   "argument": {
+    "vi": "Viết điều kiện cho hai loại $v>z$: $U_i(v)\\ge U_i(z)+(v-z)X_i(z)$ và $U_i(z)\\ge U_i(v)-(v-z)X_i(v)$. Gộp lại:\n\n$$X_i(z)\\le\\frac{U_i(v)-U_i(z)}{v-z}\\le X_i(v).$$\n\nVậy $X_i$ không giảm. Vì $0\\le X_i\\le1$, $U_i$ là hàm Lipschitz, nên bằng tích phân của đạo hàm của nó. Tại mọi điểm mà $X_i$ liên tục, tức mọi điểm trừ nhiều nhất đếm được, cho $z\\to v$ được $U_i'(v)=X_i(v)$.\n\nĐộc lập được dùng để hai loại đối mặt với cùng $X_i(z)$, $P_i(z)$. Trung lập với rủi ro được dùng để thỏa dụng là $vX_i-P_i$.",
+    "en": "Write the condition for two types $v>z$: $U_i(v)\\ge U_i(z)+(v-z)X_i(z)$ and $U_i(z)\\ge U_i(v)-(v-z)X_i(v)$. Together:\n\n$$X_i(z)\\le\\frac{U_i(v)-U_i(z)}{v-z}\\le X_i(v).$$\n\nSo $X_i$ is nondecreasing. Since $0\\le X_i\\le1$, $U_i$ is Lipschitz and equals the integral of its derivative. At every point of continuity of $X_i$, that is at all but countably many points, letting $z\\to v$ gives $U_i'(v)=X_i(v)$.\n\nIndependence is used so that both types face the same $X_i(z)$, $P_i(z)$. Risk neutrality is used to write utility as $vX_i-P_i$."
+   },
+   "uses": [
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Ngược lại, nếu $X_i$ không giảm thì $P_i(v)=vX_i(v)-\\int_{a_i}^vX_i(s)\\,ds$ làm cơ chế incentive compatible, với $U_i(a_i)=0$ và $U_i\\ge0$.",
+    "en": "Conversely, if $X_i$ is nondecreasing, then $P_i(v)=vX_i(v)-\\int_{a_i}^vX_i(s)\\,ds$ makes the mechanism incentive compatible, with $U_i(a_i)=0$ and $U_i\\ge0$."
+   },
+   "argument": {
+    "vi": "Khi đó $U_i(v)=\\int_{a_i}^vX_i(s)\\,ds\\ge0$. Loại $v$ khai $z$ nhận $vX_i(z)-P_i(z)=U_i(z)+(v-z)X_i(z)$. Phần thiệt khi khai sai là\n\n$$U_i(v)-U_i(z)-(v-z)X_i(z)=\\int_z^v[X_i(s)-X_i(z)]\\,ds\\ge0,$$\n\nđúng cả khi $z<v$ lẫn $z>v$ vì $X_i$ không giảm. Người bán có thể thu đúng $P_i(v_i)$ từ mỗi người. Vậy (a) đúng.",
+    "en": "Then $U_i(v)=\\int_{a_i}^vX_i(s)\\,ds\\ge0$. Type $v$ who reports $z$ receives $vX_i(z)-P_i(z)=U_i(z)+(v-z)X_i(z)$. The loss from the false report is\n\n$$U_i(v)-U_i(z)-(v-z)X_i(z)=\\int_z^v[X_i(s)-X_i(z)]\\,ds\\ge0,$$\n\nboth for $z<v$ and for $z>v$ because $X_i$ is nondecreasing. The seller can charge exactly $P_i(v_i)$ to each buyer. So (a) holds."
+   },
+   "uses": [
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Phần (b): $E[P_i]=\\int_{a_i}^{b_i}\\varphi_i(v)X_i(v)f_i(v)\\,dv-U_i(a_i)$.",
+    "en": "Part (b): $E[P_i]=\\int_{a_i}^{b_i}\\varphi_i(v)X_i(v)f_i(v)\\,dv-U_i(a_i)$."
+   },
+   "argument": {
+    "vi": "$P_i(v)=vX_i(v)-U_i(a_i)-\\int_{a_i}^vX_i(s)\\,ds$. Đổi thứ tự tích phân:\n\n$$\\int_{a_i}^{b_i}\\!\\int_{a_i}^vX_i(s)\\,ds\\,f_i(v)\\,dv=\\int_{a_i}^{b_i}X_i(s)(1-F_i(s))\\,ds=\\int_{a_i}^{b_i}\\frac{1-F_i(s)}{f_i(s)}X_i(s)f_i(s)\\,ds.$$\n\nPhép chia dùng $f_i>0$. Vì $X_i(v_i)=E_{v_{-i}}[x_i(v)]$ và các giá trị độc lập, tích phân bằng $E[\\varphi_i(v_i)x_i(v)]$. Cộng theo $i$.",
+    "en": "$P_i(v)=vX_i(v)-U_i(a_i)-\\int_{a_i}^vX_i(s)\\,ds$. Exchange the order of integration:\n\n$$\\int_{a_i}^{b_i}\\!\\int_{a_i}^vX_i(s)\\,ds\\,f_i(v)\\,dv=\\int_{a_i}^{b_i}X_i(s)(1-F_i(s))\\,ds=\\int_{a_i}^{b_i}\\frac{1-F_i(s)}{f_i(s)}X_i(s)f_i(s)\\,ds.$$\n\nThe division uses $f_i>0$. Since $X_i(v_i)=E_{v_{-i}}[x_i(v)]$ and values are independent, the integral equals $E[\\varphi_i(v_i)x_i(v)]$. Sum over $i$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Phần (c).",
+    "en": "Part (c)."
+   },
+   "argument": {
+    "vi": "Individual rationality cho $U_i(a_i)\\ge0$, nên doanh thu không vượt quá $E[\\sum_i\\varphi_i(v_i)x_i(v)]\\le E[\\max\\{0,\\max_i\\varphi_i(v_i)\\}]$, vì $x_i\\ge0$ và $\\sum_ix_i\\le1$. Quy tắc trong (c) đạt chặn này tại từng $v$. Nếu $\\varphi_i$ không giảm, tăng $v_i$ không làm người $i$ đang thắng thành thua (phá hòa theo thứ tự cố định). Vậy $x_i$ và $X_i$ không giảm theo $v_i$, và Bước 2 cho các khoản trả với $U_i(a_i)=0$. Khi $\\varphi_i$ giảm ở đâu đó, bước này hỏng.",
+    "en": "Individual rationality gives $U_i(a_i)\\ge0$, so revenue is at most $E[\\sum_i\\varphi_i(v_i)x_i(v)]\\le E[\\max\\{0,\\max_i\\varphi_i(v_i)\\}]$, because $x_i\\ge0$ and $\\sum_ix_i\\le1$. The rule in (c) attains this bound at every $v$. If $\\varphi_i$ is nondecreasing, a rise in $v_i$ does not turn a winning buyer $i$ into a loser (ties are broken by the fixed order). So $x_i$ and $X_i$ are nondecreasing in $v_i$, and Step 2 supplies payments with $U_i(a_i)=0$. If $\\varphi_i$ decreases somewhere, this step fails."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Với mọi $X_i$ không giảm, $E[\\varphi_i(v_i)X_i(v_i)]\\le E[\\bar\\varphi_i(v_i)X_i(v_i)]$. Dấu bằng xảy ra nếu $X_i$ không đổi trên mỗi đoạn mà $H_i>G_i$.",
+    "en": "For every nondecreasing $X_i$, $E[\\varphi_i(v_i)X_i(v_i)]\\le E[\\bar\\varphi_i(v_i)X_i(v_i)]$. Equality holds if $X_i$ is constant on every interval where $H_i>G_i$."
+   },
+   "argument": {
+    "vi": "Bỏ chỉ số $i$. Đổi biến $q=F(v)$ và viết $X(q)$ cho $X(F^{-1}(q))$. $h$ liên tục nên $H$ khả vi liên tục, và bao lồi $G$ của nó khả vi trên $(0,1)$, với $G(0)=H(0)$ và $G(1)=H(1)$. Tích phân từng phần:\n\n$$\\int_0^1[h(q)-G'(q)]X(q)\\,dq=\\big[(H-G)X\\big]_0^1-\\int_0^1[H(q)-G(q)]\\,dX(q)=-\\int_0^1[H(q)-G(q)]\\,dX(q)\\le0,$$\n\nvì $H\\ge G$ và $X$ không giảm. Tích phân cuối bằng $0$ khi $X$ không đổi trên mỗi đoạn mở mà $H>G$, vì ở ngoài các đoạn đó $H=G$.",
+    "en": "Drop the index $i$. Change variables to $q=F(v)$ and write $X(q)$ for $X(F^{-1}(q))$. $h$ is continuous, so $H$ is continuously differentiable, and its convex hull $G$ is differentiable on $(0,1)$, with $G(0)=H(0)$ and $G(1)=H(1)$. Integrate by parts:\n\n$$\\int_0^1[h(q)-G'(q)]X(q)\\,dq=\\big[(H-G)X\\big]_0^1-\\int_0^1[H(q)-G(q)]\\,dX(q)=-\\int_0^1[H(q)-G(q)]\\,dX(q)\\le0,$$\n\nbecause $H\\ge G$ and $X$ is nondecreasing. The last integral is $0$ when $X$ is constant on each open interval where $H>G$, because $H=G$ outside these intervals."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Phần (d).",
+    "en": "Part (d)."
+   },
+   "argument": {
+    "vi": "Theo Bước 3, Bước 5 và (a), mọi cơ chế incentive compatible và individually rational có doanh thu không vượt quá $E[\\sum_i\\bar\\varphi_i(v_i)x_i(v)]\\le E[\\max\\{0,\\max_i\\bar\\varphi_i(v_i)\\}]$. Quy tắc giao hàng cho người có $\\bar\\varphi_i(v_i)$ cao nhất khi nó không âm đạt chặn thứ hai.\n\n$G_i$ lồi nên $\\bar\\varphi_i$ không giảm, và $X_i$ không giảm như trong Bước 4. Trên một đoạn mà $H_i>G_i$, $G_i$ là đường thẳng, nên $\\bar\\varphi_i$ không đổi. Quy tắc chỉ phụ thuộc $v_i$ qua $\\bar\\varphi_i(v_i)$, nên $X_i$ không đổi trên đoạn đó và chặn thứ nhất cũng đạt. Bước 2 cho các khoản trả với $U_i(a_i)=0$.",
+    "en": "By Step 3, Step 5 and (a), every incentive compatible and individually rational mechanism has revenue of at most $E[\\sum_i\\bar\\varphi_i(v_i)x_i(v)]\\le E[\\max\\{0,\\max_i\\bar\\varphi_i(v_i)\\}]$. Giving the object to the buyer with the highest $\\bar\\varphi_i(v_i)$ when it is nonnegative attains the second bound.\n\n$G_i$ is convex, so $\\bar\\varphi_i$ is nondecreasing, and $X_i$ is nondecreasing as in Step 4. On an interval where $H_i>G_i$, $G_i$ is a straight line, so $\\bar\\varphi_i$ is constant. The rule depends on $v_i$ only through $\\bar\\varphi_i(v_i)$, so $X_i$ is constant on that interval and the first bound is attained too. Step 2 supplies payments with $U_i(a_i)=0$."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Bulow và Roberts (1989), The Simple Economics of Optimal Auctions, JPE 97(5)",
+    "en": "Bulow and Roberts (1989), The Simple Economics of Optimal Auctions, JPE 97(5)"
+   },
+   "where": {
+    "vi": "Đọc virtual value như doanh thu biên của một nhà độc quyền phân biệt giá giữa các thị trường. Ironing là san phẳng đường doanh thu biên.",
+    "en": "Reads the virtual value as the marginal revenue of a monopolist who discriminates across markets. Ironing flattens the marginal revenue curve."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Mussa và Rosen (1978), Monopoly and Product Quality, JET 18(2)",
+    "en": "Mussa and Rosen (1978), Monopoly and Product Quality, JET 18(2)"
+   },
+   "where": {
+    "vi": "Nhà độc quyền bán sản phẩm theo chất lượng. Khi doanh thu biên không đơn điệu, nhiều loại khách được gộp vào cùng một chất lượng.",
+    "en": "A monopolist sells a product of varying quality. When marginal revenue is not monotone, several types of customer are pooled at one quality."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Đấu giá giấy phép phát thải và tài nguyên",
+    "en": "Auctions of emission permits and natural resources"
+   },
+   "where": {
+    "vi": "Giá sàn trong đấu giá giấy phép có cùng cơ chế với reserve price. Mục tiêu của nhà nước thường gồm cả phúc lợi, nên mức tối ưu khác với Myerson.",
+    "en": "The floor price in a permit auction works like a reserve price. A government usually cares about welfare as well, so its best level differs from the one in Myerson."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nghĩ reserve price phụ thuộc số người mua.** Với các người mua đối xứng và regular, $r$ giải $\\varphi(r)=0$, không có $n$ trong đó.",
+   "en": "**Thinking that the reserve price depends on the number of buyers.** With symmetric buyers in the regular case, $r$ solves $\\varphi(r)=0$, and $n$ does not appear."
+  },
+  {
+   "vi": "**Nhầm hiệu quả với tối đa doanh thu.** Reserve price dương làm mất những giao dịch có lợi. Khi người mua không đối xứng, cơ chế tối ưu có thể không bán cho người có giá trị cao nhất.",
+   "en": "**Confusing efficiency with revenue maximization.** A positive reserve price destroys some beneficial trades. With asymmetric buyers the optimal mechanism may not sell to the buyer with the highest value."
+  },
+  {
+   "vi": "**Ironing trên trục $v$.** Bao lồi phải lấy trong quantile space. San phẳng $\\varphi$ theo $v$ mà không có trọng số $f$ cho mức gộp sai.",
+   "en": "**Ironing on the $v$ axis.** The convex hull must be taken in quantile space. Flattening $\\varphi$ in $v$ without the weights $f$ gives the wrong level."
+  },
+  {
+   "vi": "**Coi hai đỉnh là chắc chắn không regular.** Trong mô phỏng, khi tỷ trọng hai đỉnh còn nhỏ, $\\varphi$ vẫn không giảm. Chỉ khi vùng giữa đủ thưa thì $\\varphi$ mới tụt.",
+   "en": "**Assuming that two peaks always break regularity.** In the simulation $\\varphi$ stays nondecreasing while the weight of the two peaks is small. It falls only when the middle is sparse enough."
+  }
+ ],
+ "prereqs": [
+  "envelope"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Một người mua, $v$ đều trên $[0,1]$. Tìm giá niêm yết tối ưu, doanh thu, và so với nghiệm của $\\varphi(r)=0$. Làm lại với $v$ đều trên $[1,2]$.",
+    "en": "One buyer, $v$ uniform on $[0,1]$. Find the optimal posted price and revenue, and compare with the solution of $\\varphi(r)=0$. Repeat with $v$ uniform on $[1,2]$."
+   },
+   "hints": [
     {
-      "viz_key": "regular",
-      "cond": "Regular: $\\varphi$ không giảm",
-      "role": "Cho phép bán trực tiếp theo $\\varphi$ mà vẫn giữ xác suất thắng không giảm theo $v$.",
-      "counterexample": "Hỗn hợp hai đỉnh. Giữa hai đỉnh, $f$ nhỏ nên $(1-F)/f$ lớn và $\\varphi$ tụt xuống. Bán theo $\\varphi$ làm người có giá trị trong vùng đó thắng ít hơn người có giá trị thấp hơn, nên họ khai thấp.",
-      "weaker": "Không cần cho sự tồn tại của cơ chế tối ưu: ironing xử lý mọi trường hợp. Điều kiện đủ hay dùng là hazard rate $f/(1-F)$ không giảm. Chiều ngược lại không đúng."
+     "vi": "Doanh thu tại giá $p$ là $p\\cdot P(v\\ge p)$.",
+     "en": "Revenue at price $p$ is $p\\cdot P(v\\ge p)$."
     },
     {
-      "cond": "Mật độ $f$ dương trên $[a,b]$",
-      "role": "Để $\\varphi$ xác định và $F^{-1}$ liên tục.",
-      "counterexample": "$v$ phân phối đều trên $[0,1]\\cup[2,3]$. Trên $(1,2)$, $f=0$ và $\\varphi$ không xác định.",
-      "weaker": "Làm việc trong quantile space với hàm doanh thu $R(q)=v(q)\\cdot P(\\text{mua})$ và bao lõm của nó. Cách này không cần mật độ, kể cả khi phân phối rời rạc."
+     "vi": "Với $[0,1]$: tối đa hóa $p(1-p)$.",
+     "en": "For $[0,1]$: maximize $p(1-p)$."
     },
     {
-      "cond": "Các giá trị độc lập",
-      "role": "Thông tin của người này không cho biết gì về người kia.",
-      "counterexample": "Khi các giá trị tương quan, Crémer và McLean (1988) cho thấy, dưới một điều kiện hạng trên niềm tin, người bán có thể thu hết thặng dư. Công thức virtual value không còn cho doanh thu tối ưu.",
-      "weaker": "Không có bản nới đơn giản. Bài toán có tương quan cần kỹ thuật khác."
-    },
-    {
-      "cond": "Người mua trung lập với rủi ro và không bị giới hạn ngân sách",
-      "role": "Thỏa dụng tuyến tính theo tiền, nên chỉ khoản trả kỳ vọng quan trọng.",
-      "counterexample": "Với người mua ngại rủi ro và phân phối đối xứng, đấu giá kín giá thứ nhất cho doanh thu cao hơn đấu giá giá thứ hai với cùng reserve price. Revenue equivalence hỏng, nên chỉ biết quy tắc phân bổ là chưa đủ để biết doanh thu.",
-      "weaker": "Người bán ngại rủi ro hay không thì công thức doanh thu kỳ vọng vẫn đúng, nhưng mục tiêu của người bán đổi."
+     "vi": "Với $[1,2]$, $\\varphi(v)=2v-2$. Dấu của nó trên $[1,2]$ là gì?",
+     "en": "For $[1,2]$, $\\varphi(v)=2v-2$. What is its sign on $[1,2]$?"
     }
-  ],
-  "proof_sketch": "**Bước 1, envelope.** Đặt $U_i(v_i)$ là thỏa dụng của loại $v_i$ khi khai thật. Incentive compatibility cho $U_i(v_i)=\\max_{z}\\,v_iX_i(z)-P_i(z)$. Envelope theorem dạng tích phân:\n\n$$U_i(v_i)=U_i(a_i)+\\int_{a_i}^{v_i}X_i(s)\\,ds,$$\n\nvà $X_i$ không giảm.\n\n**Bước 2, doanh thu.** Khoản trả là $P_i(v_i)=v_iX_i(v_i)-U_i(v_i)$. Lấy kỳ vọng và đổi thứ tự tích phân:\n\n$$E[P_i]=\\int\\Big(v-\\frac{1-F_i(v)}{f_i(v)}\\Big)X_i(v)f_i(v)\\,dv-U_i(a_i).$$\n\nNgười bán đặt $U_i(a_i)=0$.\n\n**Bước 3, regular.** Bỏ qua ràng buộc đơn điệu, tối đa hóa từng điểm: chọn $\\varphi_i$ cao nhất nếu không âm. Nếu $\\varphi_i$ không giảm, $X_i$ không giảm, nên nghiệm này thực hiện được.\n\n**Bước 4, ironing.** Với $X$ không giảm, tích phân từng phần theo $q$ (dùng $H(0)=G(0)$, $H(1)=G(1)$):\n\n$$\\int_0^1h(q)X(q)\\,dq=\\int_0^1G'(q)X(q)\\,dq-\\int_0^1[H(q)-G(q)]\\,dX(q).$$\n\nSố hạng cuối không dương vì $H\\ge G$ và $X$ không giảm. Vậy doanh thu không vượt quá giá trị tính theo $\\bar\\varphi$. Quy tắc bán theo $\\bar\\varphi$ đạt chặn này: $X$ không đổi trên đoạn gộp, đúng nơi $H>G$.\n\n**Dạng đóng của $H$.** Vì $\\frac{d}{dv}[-v(1-F(v))]=\\varphi(v)f(v)$, khi $a=0$ ta có $H(q)=-v(1-F(v))$ với $q=F(v)$. $H$ là doanh thu của giá niêm yết, đổi dấu. Reserve price là điểm thấp nhất của $H$.",
-  "econ_use": [
+   ],
+   "solution": {
+    "vi": "$[0,1]$: $p=\\tfrac12$, doanh thu $\\tfrac14$. $\\varphi(v)=2v-1$ bằng $0$ tại $\\tfrac12$, khớp.\n\n$[1,2]$: $\\varphi(v)=v-(2-v)=2v-2\\ge0$ trên cả miền. Bán cho mọi loại với giá $1$, doanh thu $1$. Kiểm tra trực tiếp: với $p\\in[1,2]$, $p(2-p)$ giảm theo $p$, và mọi giá dưới $1$ cho doanh thu thấp hơn $1$. Không loại ai khi giá trị thấp nhất đã đủ cao.",
+    "en": "$[0,1]$: $p=\\tfrac12$, revenue $\\tfrac14$. $\\varphi(v)=2v-1$ is $0$ at $\\tfrac12$, which matches.\n\n$[1,2]$: $\\varphi(v)=v-(2-v)=2v-2\\ge0$ on the whole range. Sell to every type at price $1$, with revenue $1$. A direct check: for $p\\in[1,2]$, $p(2-p)$ decreases in $p$, and any price below $1$ earns less than $1$. No type is excluded when the lowest value is high enough."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Hai người mua, giá trị độc lập và đều trên $[0,1]$. So doanh thu của đấu giá giá thứ hai không có reserve với đấu giá có reserve $\\tfrac12$.",
+    "en": "Two buyers, values independent and uniform on $[0,1]$. Compare the revenue of a second-price auction without a reserve to one with reserve $\\tfrac12$."
+   },
+   "hints": [
     {
-      "ref": "Bulow và Roberts (1989), The Simple Economics of Optimal Auctions, JPE 97(5)",
-      "where": "Đọc virtual value như doanh thu biên của một nhà độc quyền phân biệt giá giữa các thị trường. Ironing là san phẳng đường doanh thu biên."
+     "vi": "Không reserve: doanh thu là kỳ vọng của giá trị thấp hơn.",
+     "en": "Without a reserve, revenue is the expected lower value."
     },
     {
-      "ref": "Mussa và Rosen (1978), Monopoly and Product Quality, JET 18(2)",
-      "where": "Nhà độc quyền bán sản phẩm theo chất lượng. Khi doanh thu biên không đơn điệu, nhiều loại khách được gộp vào cùng một chất lượng."
+     "vi": "Có reserve: dùng công thức $E[\\max\\{\\varphi(v_{(1)}),0\\}]$ với $v_{(1)}$ là giá trị cao hơn.",
+     "en": "With the reserve, use $E[\\max\\{\\varphi(v_{(1)}),0\\}]$, where $v_{(1)}$ is the higher value."
     },
     {
-      "ref": "Đấu giá giấy phép phát thải và tài nguyên",
-      "where": "Giá sàn trong đấu giá giấy phép có cùng cơ chế với reserve price. Mục tiêu của nhà nước thường gồm cả phúc lợi, nên mức tối ưu khác với Myerson."
+     "vi": "Mật độ của $v_{(1)}$ là $2v$.",
+     "en": "The density of $v_{(1)}$ is $2v$."
     }
-  ],
-  "pitfalls": [
-    "**Nghĩ reserve price phụ thuộc số người mua.** Với các người mua đối xứng và regular, $r$ giải $\\varphi(r)=0$, không có $n$ trong đó.",
-    "**Nhầm hiệu quả với tối đa doanh thu.** Reserve price dương làm mất những giao dịch có lợi. Khi người mua không đối xứng, cơ chế tối ưu có thể không bán cho người có giá trị cao nhất.",
-    "**Ironing trên trục $v$.** Bao lồi phải lấy trong quantile space. San phẳng $\\varphi$ theo $v$ mà không có trọng số $f$ cho mức gộp sai.",
-    "**Coi hai đỉnh là chắc chắn không regular.** Trong mô phỏng, khi tỷ trọng hai đỉnh còn nhỏ, $\\varphi$ vẫn không giảm. Chỉ khi vùng giữa đủ thưa thì $\\varphi$ mới tụt."
-  ],
-  "prereqs": [
-    "envelope"
-  ],
-  "exercises": [
+   ],
+   "solution": {
+    "vi": "Không reserve: $E[\\min\\{v_1,v_2\\}]=\\tfrac13$. Có reserve $\\tfrac12$: $\\int_{1/2}^1(2v-1)2v\\,dv=\\left[\\tfrac43v^3-v^2\\right]_{1/2}^1=\\tfrac13+\\tfrac1{12}=\\tfrac5{12}$. Reserve tăng doanh thu thêm $\\tfrac1{12}$, dù với xác suất $\\tfrac14$ món hàng không bán được. Phân phối đều là regular, nên theo (c) không cơ chế nào cho doanh thu cao hơn $\\tfrac5{12}$.",
+    "en": "Without a reserve: $E[\\min\\{v_1,v_2\\}]=\\tfrac13$. With reserve $\\tfrac12$: $\\int_{1/2}^1(2v-1)2v\\,dv=\\left[\\tfrac43v^3-v^2\\right]_{1/2}^1=\\tfrac13+\\tfrac1{12}=\\tfrac5{12}$. The reserve raises revenue by $\\tfrac1{12}$, although with probability $\\tfrac14$ the object is not sold. The uniform distribution is regular, so by (c) no mechanism earns more than $\\tfrac5{12}$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Mật độ $f=\\tfrac32$ trên $[0,\\tfrac12]$ và $f=\\tfrac12$ trên $(\\tfrac12,1]$. Tính $\\varphi$, chỉ ra nó không đơn điệu, rồi tìm đoạn gộp và mức $\\bar\\varphi$ trên đó. (Mật độ có một bước nhảy; Bước 5 vẫn đúng vì $H$ liên tục và tuyến tính từng khúc về độ dốc.)",
+    "en": "The density is $f=\\tfrac32$ on $[0,\\tfrac12]$ and $f=\\tfrac12$ on $(\\tfrac12,1]$. Compute $\\varphi$, show that it is not monotone, and find the pooling interval and the level of $\\bar\\varphi$ on it. (The density has one jump. Step 5 still holds because $H$ is continuous with a piecewise linear slope.)"
+   },
+   "hints": [
     {
-      "level": 1,
-      "prompt": "Một người mua, $v$ đều trên $[0,1]$. Tìm giá niêm yết tối ưu, doanh thu, và so với nghiệm của $\\varphi(r)=0$. Làm lại với $v$ đều trên $[1,2]$.",
-      "hints": [
-        "Doanh thu tại giá $p$ là $p\\cdot P(v\\ge p)$.",
-        "Với $[0,1]$: tối đa hóa $p(1-p)$.",
-        "Với $[1,2]$, $\\varphi(v)=2v-2$. Dấu của nó trên $[1,2]$ là gì?"
-      ],
-      "solution": "$[0,1]$: $p=\\tfrac12$, doanh thu $\\tfrac14$. $\\varphi(v)=2v-1$ bằng $0$ tại $\\tfrac12$, khớp. $[1,2]$: $\\varphi(v)=v-(2-v)=2v-2\\ge0$ trên cả miền. Bán cho mọi loại với giá $1$, doanh thu $1$. Không loại ai khi giá trị thấp nhất đã đủ cao."
+     "vi": "Tính $F$ trên từng nửa. Tại $v=\\tfrac12$, hai giới hạn của $\\varphi$ là bao nhiêu?",
+     "en": "Compute $F$ on each half. What are the two limits of $\\varphi$ at $v=\\tfrac12$?"
     },
     {
-      "level": 2,
-      "prompt": "Hai người mua, giá trị độc lập và đều trên $[0,1]$. So doanh thu của đấu giá giá thứ hai không có reserve với đấu giá có reserve $\\tfrac12$.",
-      "hints": [
-        "Không reserve: doanh thu là kỳ vọng của giá trị thấp hơn.",
-        "Có reserve: dùng công thức $E[\\max\\{\\varphi(v_{(1)}),0\\}]$ với $v_{(1)}$ là giá trị cao hơn.",
-        "Mật độ của $v_{(1)}$ là $2v$."
-      ],
-      "solution": "Không reserve: $E[\\min\\{v_1,v_2\\}]=\\tfrac13$. Có reserve $\\tfrac12$: $\\int_{1/2}^1(2v-1)2v\\,dv=\\left[\\tfrac43v^3-v^2\\right]_{1/2}^1=\\tfrac13+\\tfrac1{12}=\\tfrac5{12}$. Reserve tăng doanh thu thêm $\\tfrac1{12}$, dù với xác suất $\\tfrac14$ món hàng không bán được."
+     "vi": "$H(q)=-v(1-F(v))$ với $q=F(v)$, vì $\\frac{d}{dv}[-v(1-F(v))]=\\varphi(v)f(v)$. Viết theo $q$ ở hai phía của $q=\\tfrac34$.",
+     "en": "$H(q)=-v(1-F(v))$ with $q=F(v)$, because $\\frac{d}{dv}[-v(1-F(v))]=\\varphi(v)f(v)$. Write it in $q$ on both sides of $q=\\tfrac34$."
     },
     {
-      "level": 3,
-      "prompt": "Mật độ $f=\\tfrac32$ trên $[0,\\tfrac12]$ và $f=\\tfrac12$ trên $(\\tfrac12,1]$. Tính $\\varphi$, chỉ ra nó không đơn điệu, rồi tìm đoạn gộp và mức $\\bar\\varphi$ trên đó.",
-      "hints": [
-        "Tính $F$ trên từng nửa. Tại $v=\\tfrac12$, hai giới hạn của $\\varphi$ là bao nhiêu?",
-        "$H(q)=-v(1-F(v))$. Viết theo $q$ ở hai phía của $q=\\tfrac34$.",
-        "Tìm đường thẳng tiếp xúc cả hai nhánh. Gọi độ dốc là $s$, được $6s^2-6s+1=0$."
-      ],
-      "solution": "Trên $[0,\\tfrac12]$: $F=\\tfrac32v$, $\\varphi=2v-\\tfrac23$. Trên $(\\tfrac12,1]$: $1-F=\\tfrac12(1-v)$, $\\varphi=2v-1$. Tại $\\tfrac12$, $\\varphi$ rơi từ $\\tfrac13$ xuống $0$.\n\nTheo $q$: $h=\\frac{4q-2}3$ khi $q\\le\\tfrac34$ và $h=4q-3$ khi $q>\\tfrac34$. Tiếp tuyến chung có độ dốc $s$ chạm tại $q_1=\\frac{3s+2}4$ và $q_2=\\frac{s+3}4$. Điều kiện $H(q_2)-H(q_1)=s(q_2-q_1)$ cho $6s^2-6s+1=0$. Nghiệm nằm trong $[0,\\tfrac13]$ là\n\n$$s=\\frac{3-\\sqrt3}6\\approx0{,}211.$$\n\nĐoạn gộp là $[v_1,v_2]$ với $v_1=\\frac{s+2/3}2\\approx0{,}439$ và $v_2=\\frac{1+s}2\\approx0{,}606$. Vì $s>0$, các loại trong đoạn này vẫn được bán. Reserve price là $\\tfrac13$."
+     "vi": "Tìm đường thẳng tiếp xúc cả hai nhánh. Gọi độ dốc là $s$, được $6s^2-6s+1=0$.",
+     "en": "Find the line tangent to both branches. With slope $s$ this gives $6s^2-6s+1=0$."
     }
-  ],
-  "viz": "myerson-ironing"
+   ],
+   "solution": {
+    "vi": "Trên $[0,\\tfrac12]$: $F=\\tfrac32v$, $\\varphi=2v-\\tfrac23$. Trên $(\\tfrac12,1]$: $1-F=\\tfrac12(1-v)$, $\\varphi=2v-1$. Tại $\\tfrac12$, $\\varphi$ rơi từ $\\tfrac13$ xuống $0$.\n\nTheo $q$: $h=\\frac{4q-2}3$ khi $q\\le\\tfrac34$ và $h=4q-3$ khi $q>\\tfrac34$. Tiếp tuyến chung có độ dốc $s$ chạm tại $q_1=\\frac{3s+2}4$ và $q_2=\\frac{s+3}4$. Điều kiện $H(q_2)-H(q_1)=s(q_2-q_1)$ cho $6s^2-6s+1=0$. Cần $q_1\\le\\tfrac34\\le q_2$, tức $0\\le s\\le\\tfrac13$. Nghiệm kia là $\\frac{3+\\sqrt3}6\\approx0{,}789$, bị loại. Vậy\n\n$$s=\\frac{3-\\sqrt3}6\\approx0{,}211.$$\n\nĐoạn gộp là $[v_1,v_2]$ với $v_1=\\frac{s+2/3}2\\approx0{,}439$ và $v_2=\\frac{1+s}2\\approx0{,}606$. Vì $s>0$, các loại trong đoạn này vẫn được bán. Reserve price là $\\tfrac13$, nơi $2v-\\tfrac23=0$.",
+    "en": "On $[0,\\tfrac12]$: $F=\\tfrac32v$, $\\varphi=2v-\\tfrac23$. On $(\\tfrac12,1]$: $1-F=\\tfrac12(1-v)$, $\\varphi=2v-1$. At $\\tfrac12$, $\\varphi$ falls from $\\tfrac13$ to $0$.\n\nIn terms of $q$: $h=\\frac{4q-2}3$ for $q\\le\\tfrac34$ and $h=4q-3$ for $q>\\tfrac34$. The common tangent with slope $s$ touches at $q_1=\\frac{3s+2}4$ and $q_2=\\frac{s+3}4$. The condition $H(q_2)-H(q_1)=s(q_2-q_1)$ gives $6s^2-6s+1=0$. One needs $q_1\\le\\tfrac34\\le q_2$, that is $0\\le s\\le\\tfrac13$. The other root is $\\frac{3+\\sqrt3}6\\approx0.789$ and is excluded. So\n\n$$s=\\frac{3-\\sqrt3}6\\approx0.211.$$\n\nThe pooling interval is $[v_1,v_2]$ with $v_1=\\frac{s+2/3}2\\approx0.439$ and $v_2=\\frac{1+s}2\\approx0.606$. Since $s>0$, the types in this interval are still served. The reserve price is $\\tfrac13$, where $2v-\\tfrac23=0$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "myerson-1981",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "23.F",
+   "result": "Example 23.F.2",
+   "pdf_page": 909,
+   "printed_page": 903,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "23.D",
+   "result": "Proposition 23.D.2",
+   "pdf_page": 894,
+   "printed_page": 888,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$X_i(v_i)$",
+   "meaning": {
+    "vi": "xác suất thắng kỳ vọng của người $i$ có giá trị $v_i$",
+    "en": "expected winning probability of buyer $i$ with value $v_i$"
+   }
+  },
+  {
+   "symbol": "$\\varphi_i,\\ \\bar\\varphi_i$",
+   "meaning": {
+    "vi": "virtual value, trước và sau ironing",
+    "en": "virtual value, before and after ironing"
+   }
+  }
+ ],
+ "viz": "myerson-ironing"
 }

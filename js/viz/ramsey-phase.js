@@ -1,5 +1,5 @@
 // Ramsey: k̇ = k^α − δk − c,  ċ/c = (αk^{α−1} − δ − ρ)/σ. Không tăng dân số, không tiến bộ kỹ thuật.
-import { frame, num, range, shell, short } from '../core/vizkit.js';
+import { L, frame, num, range, shell, short } from '../core/vizkit.js';
 
 export const CONDITIONS = ['feasible', 'tvc'];
 export const flow = ({ a, r, d, s }, k, c) => [k ** a - d * k - c, c * (a * k ** (a - 1) - d - r) / s];
@@ -47,7 +47,7 @@ export function mount(container, { onConditionChange } = {}) {
   const p = { a: 0.35, r: 0.05, d: 0.08, s: 1.5 };
   let x0 = 0.35, m = 1, ss, path, run, T;                      // k0 = x0·k*, c0 = m·c_saddle(k0)
   const ui = shell(container, {
-    labels: { feasible: 'Khả thi: k ≥ 0', tvc: 'Transversality' }, onConditionChange,
+    labels: { feasible: { vi: 'Khả thi: k ≥ 0', en: 'Feasible: k ≥ 0' }, tvc: 'Transversality' }, onConditionChange,
     change(k) { const a = 1, b = k === 'feasible' ? 1.15 : k === 'tvc' ? 0.85 : 1; ui.animate(k ? 1100 : 1, u => { m = a + (b - a) * u; ui.draw(); }); },
   });
   const choose = v => { m = Math.abs(v - 1) < 0.012 ? 1 : v; const k = m === 1 ? null : m > 1 ? 'feasible' : 'tvc'; if (k !== ui.broken) ui.mark(k); };
@@ -55,17 +55,17 @@ export function mount(container, { onConditionChange } = {}) {
     ss = steady(p); path = saddle(p); T = 6 / -eigen(p)[0];
     const cs = onSaddle(path, x0 * ss.k); run = shoot(p, path, x0 * ss.k, m * cs, T);
     const bar = p.d ** (-1 / (1 - p.a)), end = run.pts.at(-1)[2];
-    ui.text(`Trạng thái dừng: k* = ${short(ss.k)}, c* = ${short(ss.c)}. k(0) = ${short(x0 * ss.k)}, c(0) = ${num(m * cs, 3)}, saddle path cần ${num(cs, 3)}.`, {
-      optimal: 'Trên saddle path. Đường đi thỏa Euler, khả thi, và thỏa transversality. Nó hội tụ về trạng thái dừng và là nghiệm tối ưu.',
-      feasible: `Tiêu dùng ban đầu quá cao. Đường đi vẫn thỏa Euler, nhưng vốn cạn về 0 sau khoảng ${num(end, 0)} đơn vị thời gian. Sau đó không thể tiếp tục, nên đường này không khả thi.`,
-      tvc: `Tiêu dùng ban đầu quá thấp. Vốn tích lũy mãi, tiến về mức tối đa ${short(bar, 1)}, còn c về 0. e^(−ρt)·u′(c)·k không về 0, nên transversality bị phá. Tiêu dùng thêm ngay từ đầu sẽ tốt hơn.`,
+    ui.text(L(`Trạng thái dừng: k* = ${short(ss.k)}, c* = ${short(ss.c)}. k(0) = ${short(x0 * ss.k)}, c(0) = ${num(m * cs, 3)}, saddle path cần ${num(cs, 3)}.`, `Steady state: k* = ${short(ss.k)}, c* = ${short(ss.c)}. k(0) = ${short(x0 * ss.k)}, c(0) = ${num(m * cs, 3)}, the saddle path needs ${num(cs, 3)}.`), {
+      optimal: L('Trên saddle path. Đường đi thỏa Euler, khả thi, và thỏa transversality. Nó hội tụ về trạng thái dừng và là nghiệm tối ưu.', 'On the saddle path. The path satisfies Euler, is feasible and satisfies transversality. It converges to the steady state and is the solution.'),
+      feasible: L(`Tiêu dùng ban đầu quá cao. Đường đi vẫn thỏa Euler, nhưng vốn cạn về 0 sau khoảng ${num(end, 0)} đơn vị thời gian. Sau đó không thể tiếp tục, nên đường này không khả thi.`, `Initial consumption is too high. The path satisfies Euler, but capital runs out after about ${num(end, 0)} units of time. It cannot be continued, so it is not feasible.`),
+      tvc: L(`Tiêu dùng ban đầu quá thấp. Vốn tích lũy mãi, tiến về mức tối đa ${short(bar, 1)}, còn c về 0. e^(−ρt)·u′(c)·k không về 0, nên transversality bị phá. Tiêu dùng thêm ngay từ đầu sẽ tốt hơn.`, `Initial consumption is too low. Capital keeps growing towards its largest sustainable level ${short(bar, 1)} and c tends to 0. e^(−ρt)·u′(c)·k does not tend to 0, so transversality fails. Consuming more from the start is better.`),
     }[run.kind]);
     ui.conclude([
-      [true, 'Đường đi thỏa phương trình Euler', ''],
-      [run.kind === 'optimal', 'Đường đi tối ưu và hội tụ về (k*, c*)', run.kind === 'feasible' ? 'Chạm k = 0' : 'Vi phạm transversality'],
+      [true, L('Đường đi thỏa phương trình Euler', 'The path satisfies the Euler equation'), ''],
+      [run.kind === 'optimal', L('Đường đi tối ưu và hội tụ về (k*, c*)', 'The path is optimal and converges to (k*, c*)'), run.kind === 'feasible' ? L('Chạm k = 0', 'Hits k = 0') : L('Vi phạm transversality', 'Violates transversality')],
     ]);
   });
-  const svg = ui.plot(ui.column(), 'Sơ đồ pha. Chạm để chọn c(0)', [270, 400], (g, w, H) => {
+  const svg = ui.plot(ui.column(), { vi: 'Sơ đồ pha. Chạm để chọn c(0)', en: 'Phase diagram. Tap to choose c(0)' }, [270, 400], (g, w, H) => {
     const kM = 2.2 * ss.k, cM = 1.75 * ss.c, n = r => (r > 6 ? 2 : r > 2.5 ? 1 : r > 1.2 ? 0.5 : 0.2);
     const P = frame(g, w, H, { x: [0, kM], y: [0, cM], sx: kM > 20 ? 10 : kM > 10 ? 5 : n(kM), sy: n(cM), xl: 'k', yl: 'c' });
     for (const i of range(1, 6, 5)) for (const j of range(1, 5, 4)) {
@@ -85,7 +85,7 @@ export function mount(container, { onConditionChange } = {}) {
     if (run.kind === 'tvc') P.text('red', kM, cM * 0.08, 'c → 0', { anchor: 'end', dy: 0 });
   });
   ui.drag(svg, (_, c) => choose(Math.min(1.9, Math.max(0.15, c / onSaddle(path, x0 * ss.k)))), true);
-  ui.plot(ui.column(), 'Theo thời gian, so với trạng thái dừng', [170, 400], (g, w, H) => {
+  ui.plot(ui.column(), { vi: 'Theo thời gian, so với trạng thái dừng', en: 'Over time, relative to the steady state' }, [170, 400], (g, w, H) => {
     const P = frame(g, w, H, { x: [0, T], y: [0, 2.2], sx: T > 60 ? 50 : T > 25 ? 20 : 5, sy: 1, xl: 't' });
     P.line('dash', 0, 1, T, 1);
     const cls = run.kind === 'optimal' ? '' : ' red';
@@ -93,9 +93,9 @@ export function mount(container, { onConditionChange } = {}) {
     P.text('m', 0, x0, 'k/k*', { dx: 8, dy: run.pts[0][1] / ss.c > x0 ? 18 : -8 }); P.text('m', 0, run.pts[0][1] / ss.c, 'c/c*', { dx: 8, dy: run.pts[0][1] / ss.c > x0 ? -10 : 18 });
   });
   const S = (id, name, key, bounds) => ui.slider({ id, name, text: () => `${name} = ${num(p[key])}`, get: () => p[key], set: v => { p[key] = v; }, bounds: () => bounds });
-  ui.slider({ id: 'k0', name: 'Vốn ban đầu so với k*', text: () => `k(0) = ${num(x0)}k*`, get: () => x0, set: v => { x0 = v; }, bounds: () => [0.15, 2, 0.05] });
+  ui.slider({ id: 'k0', name: { vi: 'Vốn ban đầu so với k*', en: 'Initial capital relative to k*' }, text: () => `k(0) = ${num(x0)}k*`, get: () => x0, set: v => { x0 = v; }, bounds: () => [0.15, 2, 0.05] });
   S('alpha', 'α', 'a', [0.25, 0.5, 0.05]); S('rho', 'ρ', 'r', [0.02, 0.1, 0.01]); S('delta', 'δ', 'd', [0.04, 0.12, 0.01]); S('sigma', 'σ', 's', [0.5, 4, 0.25]);
-  ui.button('opt', 'Đặt c(0) lên saddle path', () => { ui.stop(); choose(1); ui.draw(); });
+  ui.button('opt', { vi: 'Đặt c(0) lên saddle path', en: 'Put c(0) on the saddle path' }, () => { ui.stop(); choose(1); ui.draw(); });
   ui.start();
   return { setCondition: ui.setCondition, destroy: ui.destroy };
 }

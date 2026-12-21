@@ -1,31 +1,32 @@
-import { h, rich } from './render.js';
+import { bi, biRich, h } from './render.js';
+import { both } from './parts.js';
+import { UI } from './i18n.js';
 
 // Một bài tập: mở lần lượt từng gợi ý, rồi mới mở được lời giải.
 export function exerciseView(ex, number, { best = 0, onHint } = {}) {
-  const hints = ex.hints ?? [];
-  const shown = h('div', { 'aria-live': 'polite' });
-  const count = h('span', {});
-  const btn = h('button', { type: 'button' });
+  const hints = ex.hints, n = hints.length;
+  const shown = h('div', { 'aria-live': 'polite' }), count = h('span', {}), btn = h('button', { type: 'button' });
   let used = 0, solved = false;
 
   const sync = () => {
-    btn.textContent = used < hints.length ? `Mở gợi ý ${used + 1}` : 'Mở lời giải';
-    btn.hidden = solved || (used === hints.length && !ex.solution);
-    count.textContent = `Đã dùng ${used}/${hints.length} gợi ý${solved ? ', đã xem lời giải' : used === hints.length && !ex.solution ? '. Thẻ này chưa có lời giải' : ''}${best > used ? `. Lần trước dùng ${best}` : ''}`;
+    btn.replaceChildren(used < n ? both(`Mở gợi ý ${used + 1}`, `Show hint ${used + 1}`) : both('Mở lời giải', 'Show the solution'));
+    btn.hidden = solved;
+    count.replaceChildren(both(`Đã dùng ${used}/${n} gợi ý${solved ? ', đã xem lời giải' : ''}${best > used ? `. Lần trước dùng ${best}` : ''}`,
+      `${used} of ${n} hints used${solved ? ', solution shown' : ''}${best > used ? `. Last time: ${best}` : ''}`));
   };
   btn.addEventListener('click', () => {
-    if (used < hints.length) {
-      shown.append(h('div', { cls: 'hint' }, h('b', {}, `Gợi ý ${used + 1}`), rich(hints[used])));
+    if (used < n) {
+      shown.append(h('div', { cls: 'hint' }, h('b', {}, both(`Gợi ý ${used + 1}`, `Hint ${used + 1}`)), biRich(hints[used])));
       used += 1;
       onHint?.(used);
     } else {
-      shown.append(h('div', { cls: 'hint' }, h('b', {}, 'Lời giải'), rich(ex.solution)));
+      shown.append(h('div', { cls: 'hint' }, h('b', {}, both('Lời giải', 'Solution')), biRich(ex.solution)));
       solved = true;
     }
     sync();
   });
   sync();
   return h('article', { cls: 'exercise', id: `bai-${number}` },
-    h('h2', {}, `Bài ${number}, mức ${ex.level}`), rich(ex.prompt), shown,
+    h('h3', {}, both(`Bài ${number}`, `Exercise ${number}`), h('span', { cls: 'level' }, bi(UI.level[ex.level]))), biRich(ex.prompt), shown,
     h('div', { cls: 'hint-bar' }, btn, count));
 }

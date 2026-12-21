@@ -1,0 +1,305 @@
+@@ id contraction-vfi | contraction-vfi
+@@ title
+Ánh xạ co và value function iteration
+===
+Contraction mapping and value function iteration
+@@ hook
+Một gia đình phải chọn tiết kiệm cho mọi năm về sau. Làm sao giải bài toán vô hạn kỳ bằng một phép tính lặp đi lặp lại?
+===
+A family must choose its saving for every future year. How can one repeated computation solve a problem with infinitely many periods?
+@@ intuition
+Phương trình Bellman đổi bài toán vô hạn kỳ thành một câu hỏi: giá trị hôm nay bằng lợi ích hôm nay cộng giá trị ngày mai đã chiết khấu. Giá trị $V$ xuất hiện ở cả hai vế, nên $V$ là một điểm bất động.
+
+Vì tương lai bị chiết khấu, mọi sai lầm trong phỏng đoán về $V$ co lại theo hệ số $\beta$ sau mỗi lần tính. Lặp đủ lâu thì phỏng đoán nào cũng dẫn về cùng một $V$.
+===
+The Bellman equation turns the infinite-horizon problem into one question: the value today equals the payoff today plus the discounted value tomorrow. The value $V$ appears on both sides, so $V$ is a fixed point.
+
+Because the future is discounted, any error in a guess of $V$ shrinks by the factor $\beta$ at each computation. After enough rounds every guess leads to the same $V$.
+@@ def ánh xạ co (contraction) | contraction
+Cho $(S,\rho)$ là không gian metric. $T:S\to S$ là ánh xạ co với hệ số $\beta\in(0,1)$ nếu $\rho(Tx,Ty)\le\beta\rho(x,y)$ với mọi $x,y\in S$.
+===
+Let $(S,\rho)$ be a metric space. $T:S\to S$ is a contraction with modulus $\beta\in(0,1)$ if $\rho(Tx,Ty)\le\beta\rho(x,y)$ for all $x,y\in S$.
+@@ def sup norm | sup norm
+$B(X)$ là tập các hàm bị chặn $f:X\to\mathbb{R}$, với $\|f\|=\sup_{x\in X}|f(x)|$. $B(X)$ là không gian metric đầy đủ với $\rho(f,g)=\|f-g\|$.
+===
+$B(X)$ is the set of bounded functions $f:X\to\mathbb{R}$, with $\|f\|=\sup_{x\in X}|f(x)|$. $B(X)$ is a complete metric space under $\rho(f,g)=\|f-g\|$.
+@@ statement
+**Contraction mapping theorem (Banach).** Cho $(S,\rho)$ là không gian metric đầy đủ, khác rỗng, và $T:S\to S$ thỏa $\rho(Tx,Ty)\le\beta\rho(x,y)$ với mọi $x,y\in S$, với một $\beta\in(0,1)$. Khi đó:
+
+(a) $T$ có đúng một điểm bất động $v\in S$;
+
+(b) với mọi $v_0\in S$ và mọi $n\ge0$, $\rho(T^nv_0,v)\le\beta^n\rho(v_0,v)$.
+
+**Điều kiện đủ của Blackwell.** Cho $X\subseteq\mathbb{R}^l$ khác rỗng. Toán tử $T:B(X)\to B(X)$ là ánh xạ co với hệ số $\beta$ nếu:
+
+(i) đơn điệu: $f\le g$ tại mọi điểm kéo theo $Tf\le Tg$;
+
+(ii) discounting: có $\beta\in(0,1)$ sao cho $T(f+a)\le Tf+\beta a$ với mọi $f\in B(X)$ và mọi hằng số $a\ge0$.
+
+Kết quả vẫn đúng khi thay $B(X)$ bằng một tập con chứa $f+a$ mỗi khi chứa $f$, chẳng hạn tập các hàm liên tục bị chặn.
+
+**Áp dụng vào mô hình tăng trưởng.** $u(c)=\ln c$, $k'=k^\alpha-c$, $0<\alpha<1$, $0<\beta<1$:
+
+$$(Tv)(k)=\max_{k'}\ \ln(k^\alpha-k')+\beta v(k').$$
+
+Trên toàn bộ $k>0$, $\ln$ không bị chặn, nên không dùng Blackwell trực tiếp được. Mô phỏng giới hạn $k,k'$ vào một đoạn $[\underline k,\bar k]$ với $0<\underline k<\underline k^\alpha$. Khi đó $Tv$ bị chặn nếu $v$ bị chặn, và (i), (ii) đúng. Đoạn được chọn đủ rộng để chứa policy tối ưu $k'=\alpha\beta k^\alpha$.
+===
+**Contraction mapping theorem (Banach).** Let $(S,\rho)$ be a nonempty complete metric space, and let $T:S\to S$ satisfy $\rho(Tx,Ty)\le\beta\rho(x,y)$ for all $x,y\in S$, for some $\beta\in(0,1)$. Then:
+
+(a) $T$ has exactly one fixed point $v\in S$;
+
+(b) for every $v_0\in S$ and every $n\ge0$, $\rho(T^nv_0,v)\le\beta^n\rho(v_0,v)$.
+
+**Blackwell's sufficient conditions.** Let $X\subseteq\mathbb{R}^l$ be nonempty. An operator $T:B(X)\to B(X)$ is a contraction with modulus $\beta$ if:
+
+(i) monotonicity: $f\le g$ at every point implies $Tf\le Tg$;
+
+(ii) discounting: there is $\beta\in(0,1)$ with $T(f+a)\le Tf+\beta a$ for all $f\in B(X)$ and all constants $a\ge0$.
+
+The result still holds when $B(X)$ is replaced by a subset that contains $f+a$ whenever it contains $f$, for instance the bounded continuous functions.
+
+**Application to the growth model.** $u(c)=\ln c$, $k'=k^\alpha-c$, $0<\alpha<1$, $0<\beta<1$:
+
+$$(Tv)(k)=\max_{k'}\ \ln(k^\alpha-k')+\beta v(k').$$
+
+On all of $k>0$, $\ln$ is unbounded, so Blackwell does not apply directly. The simulation restricts $k,k'$ to an interval $[\underline k,\bar k]$ with $0<\underline k<\underline k^\alpha$. Then $Tv$ is bounded when $v$ is, and (i), (ii) hold. The interval is wide enough to contain the optimal policy $k'=\alpha\beta k^\alpha$.
+@@ cond discount | Discounting với $\beta<1$ | Discounting with $\beta<1$
+@@ role
+Làm sai số co lại sau mỗi bước lặp.
+===
+It makes the error shrink at every iteration.
+@@ counter
+$Tx=x+1$ trên $\mathbb{R}$ có $|Tx-Ty|=|x-y|$, tức hệ số $1$, và không có điểm bất động. Trong mô phỏng, đặt $\beta\ge1$ làm $V_n$ trôi đi và $\|V_n-V_{n-1}\|$ không về $0$.
+===
+$Tx=x+1$ on $\mathbb{R}$ has $|Tx-Ty|=|x-y|$, a modulus of $1$, and no fixed point. In the simulation, $\beta\ge1$ makes $V_n$ drift away and $\|V_n-V_{n-1}\|$ does not tend to $0$.
+@@ weaker
+Nếu một lũy thừa $T^N$ là ánh xạ co thì $T$ vẫn có đúng một điểm bất động. Còn điều kiện $\rho(Tx,Ty)<\rho(x,y)$ với $x\ne y$ thì chưa đủ: $Tx=x+1/x$ trên $[1,\infty)$ không có điểm bất động.
+===
+If some power $T^N$ is a contraction, $T$ still has exactly one fixed point. The condition $\rho(Tx,Ty)<\rho(x,y)$ for $x\ne y$ is not enough: $Tx=x+1/x$ on $[1,\infty)$ has no fixed point.
+@@ cond - | $T$ đơn điệu | $T$ monotone
+@@ role
+Cùng với discounting, nó cho phép chặn $Tf-Tg$ bởi $\beta\|f-g\|$.
+===
+Together with discounting, it allows $Tf-Tg$ to be bounded by $\beta\|f-g\|$.
+@@ counter
+$X=\{1,2\}$ và $(Tf)(1)=2f(1)-2f(2)$, $(Tf)(2)=0$. $T(f+a)=Tf$, nên discounting đúng. $T$ không đơn điệu vì giảm theo $f(2)$. Xuất phát từ $f=(1,0)$, dãy lặp là $(2,0),(4,0),(8,0),\dots$ và phân kỳ.
+===
+$X=\{1,2\}$ and $(Tf)(1)=2f(1)-2f(2)$, $(Tf)(2)=0$. $T(f+a)=Tf$, so discounting holds. $T$ is not monotone because it decreases in $f(2)$. Starting from $f=(1,0)$ the iterates are $(2,0),(4,0),(8,0),\dots$ and diverge.
+@@ weaker
+Blackwell chỉ là điều kiện đủ. Có thể kiểm tra trực tiếp bất đẳng thức co.
+===
+Blackwell's conditions are only sufficient. The contraction inequality can be checked directly.
+@@ cond - | Không gian đầy đủ | The space is complete
+@@ role
+Dãy lặp là dãy Cauchy. Không gian đầy đủ bảo đảm giới hạn của nó còn nằm trong không gian.
+===
+The iterates form a Cauchy sequence. Completeness ensures that their limit is still in the space.
+@@ counter
+$S=(0,1]$, $Tx=x/2$. $T$ là ánh xạ co với hệ số $\tfrac12$, nhưng giới hạn $0\notin S$ và không có điểm bất động.
+===
+$S=(0,1]$, $Tx=x/2$. $T$ is a contraction with modulus $\tfrac12$, but the limit $0\notin S$ and there is no fixed point.
+@@ weaker
+Nếu $S$ không đầy đủ nhưng $T$ đưa một tập con đầy đủ khác rỗng vào chính nó, áp dụng định lý trên tập con đó.
+===
+If $S$ is not complete but $T$ maps a nonempty complete subset into itself, apply the theorem on that subset.
+@@ cond - | $T$ đưa không gian vào chính nó | $T$ maps the space into itself
+@@ role
+Phải được phép áp dụng $T$ vô hạn lần. Với Bellman, cần $Tv$ bị chặn khi $v$ bị chặn.
+===
+One must be allowed to apply $T$ infinitely often. For the Bellman operator, $Tv$ must be bounded when $v$ is.
+@@ counter
+$S=[0,1]$, $Tx=\tfrac12x+1$. Hệ số co là $\tfrac12$ và $S$ đầy đủ, nhưng $T(1)=\tfrac32\notin S$. Nghiệm của $Tx=x$ là $2\notin S$.
+===
+$S=[0,1]$, $Tx=\tfrac12x+1$. The modulus is $\tfrac12$ and $S$ is complete, but $T(1)=\tfrac32\notin S$. The solution of $Tx=x$ is $2\notin S$.
+@@ weaker
+Với lợi ích không bị chặn, có thể dùng weighted sup norm, hoặc giới hạn trạng thái vào một tập compact chứa đường đi tối ưu.
+===
+With unbounded payoffs one can use a weighted sup norm, or restrict the state to a compact set that contains the optimal path.
+@@ sketch
+Khoảng cách giữa hai bước lặp liên tiếp giảm theo cấp số nhân, nên dãy lặp là dãy Cauchy. Không gian đầy đủ cho nó một giới hạn, và $T$ liên tục nên giới hạn là điểm bất động. Hai điểm bất động khác nhau sẽ phải gần nhau hơn chính chúng. Blackwell thay việc kiểm tra bất đẳng thức co bằng hai tính chất dễ thấy của toán tử Bellman.
+===
+The distance between successive iterates falls geometrically, so the iterates form a Cauchy sequence. Completeness gives a limit, and continuity of $T$ makes the limit a fixed point. Two different fixed points would have to be closer together than they are. Blackwell replaces the contraction inequality by two properties that are easy to see for the Bellman operator.
+@@ step 1,4
+$v_n=T^nv_0$ là dãy Cauchy.
+--
+$T$ đưa $S$ vào $S$ nên mọi $v_n$ xác định. Áp dụng bất đẳng thức co $n$ lần: $\rho(v_{n+1},v_n)\le\beta^n\rho(v_1,v_0)$. Với $m>n$, bất đẳng thức tam giác và tổng cấp số nhân cho
+
+$$\rho(v_m,v_n)\le\sum_{j=n}^{m-1}\beta^j\rho(v_1,v_0)\le\frac{\beta^n}{1-\beta}\rho(v_1,v_0).$$
+
+Vế phải tiến về $0$ khi $n\to\infty$ vì $\beta<1$.
+===
+$v_n=T^nv_0$ is a Cauchy sequence.
+--
+$T$ maps $S$ into $S$, so every $v_n$ is defined. Applying the contraction inequality $n$ times: $\rho(v_{n+1},v_n)\le\beta^n\rho(v_1,v_0)$. For $m>n$ the triangle inequality and the geometric sum give
+
+$$\rho(v_m,v_n)\le\sum_{j=n}^{m-1}\beta^j\rho(v_1,v_0)\le\frac{\beta^n}{1-\beta}\rho(v_1,v_0).$$
+
+The right-hand side tends to $0$ as $n\to\infty$ because $\beta<1$.
+@@ step 1,3
+Giới hạn của $v_n$ là một điểm bất động.
+--
+Không gian đầy đủ nên $v_n\to v\in S$. $\rho(Tv,v)\le\rho(Tv,Tv_n)+\rho(v_{n+1},v)\le\beta\rho(v,v_n)+\rho(v_{n+1},v)\to0$. Vậy $Tv=v$.
+===
+The limit of $v_n$ is a fixed point.
+--
+The space is complete, so $v_n\to v\in S$. $\rho(Tv,v)\le\rho(Tv,Tv_n)+\rho(v_{n+1},v)\le\beta\rho(v,v_n)+\rho(v_{n+1},v)\to0$. So $Tv=v$.
+@@ step 1
+Điểm bất động là duy nhất, và (b) đúng.
+--
+Nếu $Tv=v$ và $T\hat v=\hat v$ thì $\rho(v,\hat v)=\rho(Tv,T\hat v)\le\beta\rho(v,\hat v)$. Vì $\beta<1$, $\rho(v,\hat v)=0$.
+
+$\rho(T^nv_0,v)=\rho(T(T^{n-1}v_0),Tv)\le\beta\rho(T^{n-1}v_0,v)$. Lặp lại $n$ lần được (b).
+===
+The fixed point is unique, and (b) holds.
+--
+If $Tv=v$ and $T\hat v=\hat v$, then $\rho(v,\hat v)=\rho(Tv,T\hat v)\le\beta\rho(v,\hat v)$. Since $\beta<1$, $\rho(v,\hat v)=0$.
+
+$\rho(T^nv_0,v)=\rho(T(T^{n-1}v_0),Tv)\le\beta\rho(T^{n-1}v_0,v)$. Repeating this $n$ times gives (b).
+@@ step 1,2
+Blackwell: (i) và (ii) kéo theo $\|Tf-Tg\|\le\beta\|f-g\|$.
+--
+Với $f,g\in B(X)$, tại mọi điểm $f\le g+\|f-g\|$. Đơn điệu rồi discounting, với $a=\|f-g\|\ge0$:
+
+$$Tf\le T(g+\|f-g\|)\le Tg+\beta\|f-g\|.$$
+
+Đổi vai $f$ và $g$: $Tg\le Tf+\beta\|f-g\|$. Vậy $|Tf-Tg|\le\beta\|f-g\|$ tại mọi điểm. Lấy sup.
+===
+Blackwell: (i) and (ii) imply $\|Tf-Tg\|\le\beta\|f-g\|$.
+--
+For $f,g\in B(X)$, $f\le g+\|f-g\|$ at every point. By monotonicity and then discounting, with $a=\|f-g\|\ge0$:
+
+$$Tf\le T(g+\|f-g\|)\le Tg+\beta\|f-g\|.$$
+
+Exchange the roles of $f$ and $g$: $Tg\le Tf+\beta\|f-g\|$. So $|Tf-Tg|\le\beta\|f-g\|$ at every point. Take the supremum.
+@@ step 1,2,4
+Toán tử Bellman trên $[\underline k,\bar k]$ thỏa (i), (ii), và đưa hàm liên tục (nên bị chặn) thành hàm liên tục.
+--
+Tập lựa chọn là $\Gamma(k)=\{k'\in[\underline k,\bar k]:k'\le k^\alpha\}$, với quy ước $\ln0=-\infty$. Lựa chọn $k'=\underline k$ luôn cho tiêu dùng ít nhất $\underline k^\alpha-\underline k>0$. Vì vậy với $v$ liên tục, nghiệm luôn nằm trong một tập có tiêu dùng $k^\alpha-k'\ge\varepsilon$, với $\varepsilon>0$ đủ nhỏ và không phụ thuộc $k$. Tập $\{k'\in[\underline k,\bar k]:k'\le k^\alpha-\varepsilon\}$ là đoạn $[\underline k,\min\{\bar k,k^\alpha-\varepsilon\}]$, khác rỗng, compact và liên tục theo $k$. Định lý Berge cho $Tv$ liên tục, nên bị chặn trên $[\underline k,\bar k]$.
+
+(i) Nếu $v\le w$ thì mục tiêu với $v$ không vượt quá mục tiêu với $w$ tại mọi $k'$, nên $Tv\le Tw$. (ii) Cộng hằng số $a$ vào $v$ làm mục tiêu tăng đúng $\beta a$ tại mọi $k'$, nên $T(v+a)=Tv+\beta a$.
+===
+The Bellman operator on $[\underline k,\bar k]$ satisfies (i) and (ii), and maps continuous (hence bounded) functions to continuous functions.
+--
+The choice set is $\Gamma(k)=\{k'\in[\underline k,\bar k]:k'\le k^\alpha\}$, with the convention $\ln0=-\infty$. The choice $k'=\underline k$ always gives consumption of at least $\underline k^\alpha-\underline k>0$. So for continuous $v$ the maximizer always lies in a set where consumption satisfies $k^\alpha-k'\ge\varepsilon$, for a small $\varepsilon>0$ that does not depend on $k$. The set $\{k'\in[\underline k,\bar k]:k'\le k^\alpha-\varepsilon\}$ is the interval $[\underline k,\min\{\bar k,k^\alpha-\varepsilon\}]$, which is nonempty, compact and continuous in $k$. The Berge theorem gives a continuous $Tv$, which is bounded on $[\underline k,\bar k]$.
+
+(i) If $v\le w$, the objective with $v$ does not exceed the objective with $w$ at any $k'$, so $Tv\le Tw$. (ii) Adding a constant $a$ to $v$ raises the objective by exactly $\beta a$ at every $k'$, so $T(v+a)=Tv+\beta a$.
+@@ use Stokey, Lucas và Prescott (1989), chương 4 | Stokey, Lucas and Prescott (1989), chapter 4
+Ánh xạ co trên không gian hàm liên tục bị chặn cho sự tồn tại và duy nhất của hàm giá trị. Áp dụng tiếp trên tập con đóng các hàm lõm hoặc đơn điệu để suy ra tính chất của $V$.
+===
+A contraction on the space of bounded continuous functions gives existence and uniqueness of the value function. Applying it on the closed subset of concave or monotone functions yields properties of $V$.
+@@ use McCall (1970), Economics of Information and Job Search, QJE 84(1) | McCall (1970), Economics of Information and Job Search, QJE 84(1)
+Kinh tế lao động: người tìm việc so nhận lương $w$ với chờ thêm. Toán tử Bellman là ánh xạ co và cho một reservation wage (bài tập 3).
+===
+Labour economics: a job seeker compares accepting a wage $w$ with waiting. The Bellman operator is a contraction and yields a reservation wage (exercise 3).
+@@ use Cai và Lontzek (2019), The Social Cost of Carbon with Economic and Climate Risks, JPE 127(6) | Cai and Lontzek (2019), The Social Cost of Carbon with Economic and Climate Risks, JPE 127(6)
+Kinh tế khí hậu: quy hoạch động nhiều trạng thái với rủi ro khí hậu, giải bằng phương pháp số.
+===
+Climate economics: dynamic programming with many states and climate risk, solved numerically.
+@@ pit
+**Dừng vì hai bước liên tiếp gần nhau.** $\|V_n-V_{n-1}\|<\varepsilon$ chỉ cho $\|V_n-V\|\le\frac{\beta}{1-\beta}\varepsilon$. Với $\beta=0{,}99$, sai số thật có thể gấp $99$ lần.
+===
+**Stopping because two successive steps are close.** $\|V_n-V_{n-1}\|<\varepsilon$ gives only $\|V_n-V\|\le\frac{\beta}{1-\beta}\varepsilon$. With $\beta=0.99$ the true error can be $99$ times larger.
+@@ pit
+**Coi $\beta$ là tốc độ chính xác.** $\beta$ là chặn trên của tỷ số sai số. Những bước đầu có thể co nhanh hơn.
+===
+**Reading $\beta$ as the exact rate.** $\beta$ is an upper bound on the error ratio. The first steps can shrink faster.
+@@ pit
+**Bỏ qua tính bị chặn.** $\ln c$ không bị chặn trên $k>0$. Phải giới hạn miền, hoặc kiểm tra nghiệm đóng trực tiếp.
+===
+**Ignoring boundedness.** $\ln c$ is unbounded on $k>0$. One must restrict the domain or verify the closed-form solution directly.
+@@ pit
+**Quên kiểm tra điểm bất động là giá trị thật.** Định lý nói phương trình Bellman có nghiệm duy nhất trong không gian đã chọn. Việc nghiệm đó bằng giá trị của bài toán vô hạn kỳ cần thêm principle of optimality.
+===
+**Forgetting to check that the fixed point is the true value.** The theorem says that the Bellman equation has a unique solution in the chosen space. That this solution equals the value of the infinite-horizon problem needs the principle of optimality.
+@@ ex 1
+Một trái phiếu trả $1$ đồng mỗi kỳ, bắt đầu từ kỳ này. Hệ số chiết khấu $\beta\in(0,1)$. Viết giá trị $v$ thành điểm bất động của một ánh xạ trên $\mathbb{R}$. Xuất phát từ $v_0=0$, tính $v_n$ và sai số.
+===
+A bond pays $1$ in every period, starting now. The discount factor is $\beta\in(0,1)$. Write the value $v$ as a fixed point of a map on $\mathbb{R}$. Starting from $v_0=0$, compute $v_n$ and the error.
+@@ hint
+Giá trị hôm nay bằng khoản trả hôm nay cộng giá trị ngày mai đã chiết khấu.
+===
+The value today equals the payment today plus the discounted value tomorrow.
+@@ hint
+$Tv=1+\beta v$. Hệ số co là bao nhiêu?
+===
+$Tv=1+\beta v$. What is the modulus?
+@@ hint
+Cộng cấp số nhân.
+===
+Sum the geometric series.
+@@ sol
+$Tv=1+\beta v$ là ánh xạ co hệ số $\beta$ trên $\mathbb{R}$. Điểm bất động là $v=\frac1{1-\beta}$. $v_n=\frac{1-\beta^n}{1-\beta}$, nên sai số là $\frac{\beta^n}{1-\beta}=\beta^n|v_0-v|$, đúng bằng chặn trong định lý.
+===
+$Tv=1+\beta v$ is a contraction with modulus $\beta$ on $\mathbb{R}$. The fixed point is $v=\frac1{1-\beta}$. $v_n=\frac{1-\beta^n}{1-\beta}$, so the error is $\frac{\beta^n}{1-\beta}=\beta^n|v_0-v|$, exactly the bound in the theorem.
+@@ ex 2
+Với $u=\ln c$ và $k'=k^\alpha-c$, đoán $V(k)=A+B\ln k$ với $B>0$. Tìm $B$, $A$ và policy.
+===
+With $u=\ln c$ and $k'=k^\alpha-c$, guess $V(k)=A+B\ln k$ with $B>0$. Find $B$, $A$ and the policy.
+@@ hint
+Thay phỏng đoán vào vế phải và lấy điều kiện bậc nhất theo $k'$.
+===
+Substitute the guess into the right-hand side and take the first-order condition in $k'$.
+@@ hint
+Được $k'=\frac{\beta B}{1+\beta B}k^\alpha$. Thay lại.
+===
+The result is $k'=\frac{\beta B}{1+\beta B}k^\alpha$. Substitute it back.
+@@ hint
+So hệ số của $\ln k$ ở hai vế.
+===
+Match the coefficients of $\ln k$ on both sides.
+@@ sol
+Mục tiêu $\ln(k^\alpha-k')+\beta A+\beta B\ln k'$ lõm ngặt theo $k'$ và tiến về $-\infty$ ở hai đầu của $(0,k^\alpha)$, nên điều kiện bậc nhất là đủ. $\frac1{k^\alpha-k'}=\frac{\beta B}{k'}$ cho $k'=\frac{\beta B}{1+\beta B}k^\alpha$.
+
+Hệ số của $\ln k$: $B=\alpha+\alpha\beta B$, vậy $B=\frac{\alpha}{1-\alpha\beta}>0$. Khi đó $\beta B/(1+\beta B)=\alpha\beta$ và $k'=\alpha\beta k^\alpha$.
+
+So hằng số: $A=\frac1{1-\beta}\left[\ln(1-\alpha\beta)+\frac{\alpha\beta}{1-\alpha\beta}\ln(\alpha\beta)\right]$.
+===
+The objective $\ln(k^\alpha-k')+\beta A+\beta B\ln k'$ is strictly concave in $k'$ and tends to $-\infty$ at both ends of $(0,k^\alpha)$, so the first-order condition is sufficient. $\frac1{k^\alpha-k'}=\frac{\beta B}{k'}$ gives $k'=\frac{\beta B}{1+\beta B}k^\alpha$.
+
+The coefficient of $\ln k$: $B=\alpha+\alpha\beta B$, so $B=\frac{\alpha}{1-\alpha\beta}>0$. Then $\beta B/(1+\beta B)=\alpha\beta$ and $k'=\alpha\beta k^\alpha$.
+
+Matching constants: $A=\frac1{1-\beta}\left[\ln(1-\alpha\beta)+\frac{\alpha\beta}{1-\alpha\beta}\ln(\alpha\beta)\right]$.
+@@ ex 3
+Mô hình McCall: mỗi kỳ một người thất nghiệp nhận đề nghị lương $w\in[0,\bar w]$, $\bar w>0$, độc lập theo phân phối $F$. Nhận thì làm mãi với lương $w$. Từ chối thì nhận trợ cấp $b\ge0$ và chờ kỳ sau. Viết toán tử Bellman, kiểm tra Blackwell, và mô tả policy.
+===
+The McCall model: each period an unemployed worker receives a wage offer $w\in[0,\bar w]$, $\bar w>0$, drawn independently from a distribution $F$. Accepting means working forever at wage $w$. Rejecting gives a benefit $b\ge0$ and a new offer next period. Write the Bellman operator, check Blackwell's conditions, and describe the policy.
+@@ hint
+Giá trị của việc nhận là $w/(1-\beta)$.
+===
+The value of accepting is $w/(1-\beta)$.
+@@ hint
+$(Tv)(w)=\max\{w/(1-\beta),\ b+\beta\int v\,dF\}$.
+===
+$(Tv)(w)=\max\{w/(1-\beta),\ b+\beta\int v\,dF\}$.
+@@ hint
+Vế từ chối không phụ thuộc $w$. Vế nhận tăng theo $w$. Xét riêng $b>\bar w$.
+===
+The value of rejecting does not depend on $w$. The value of accepting increases in $w$. Treat $b>\bar w$ separately.
+@@ sol
+$(Tv)(w)=\max\left\{\frac w{1-\beta},\ b+\beta\int_0^{\bar w}v(x)\,dF(x)\right\}$ trên không gian các hàm liên tục trên $[0,\bar w]$ với sup norm, một không gian đầy đủ. $Tv$ là max của một hàm liên tục và một hằng số, nên liên tục.
+
+Đơn điệu: $v$ lớn hơn thì tích phân lớn hơn. Discounting: cộng $a\ge0$ vào $v$ làm vế từ chối tăng $\beta a$, nên max tăng nhiều nhất $\beta a$. Vậy $T$ là ánh xạ co hệ số $\beta$ và có $v$ duy nhất.
+
+Gọi $R=b+\beta\int v\,dF$ là giá trị của việc từ chối.
+
+**Trường hợp $b\le\bar w$.** Nếu $v\le\frac{\bar w}{1-\beta}$ thì $Tv\le\max\{\frac{\bar w}{1-\beta},\bar w+\frac{\beta\bar w}{1-\beta}\}=\frac{\bar w}{1-\beta}$. Tập các hàm thỏa chặn này đóng, nên điểm bất động cũng thỏa, và $0\le R\le\frac{\bar w}{1-\beta}$. Vế nhận tăng ngặt và liên tục từ $0$ đến $\frac{\bar w}{1-\beta}$, nên có đúng một $w^*\in[0,\bar w]$ với $\frac{w^*}{1-\beta}=R$. Nhận khi $w>w^*$, từ chối khi $w<w^*$, bàng quan tại $w^*$.
+
+**Trường hợp $b>\bar w$.** $v=\frac b{1-\beta}$ là điểm bất động, vì $b+\beta\frac b{1-\beta}=\frac b{1-\beta}>\frac w{1-\beta}$ với mọi $w\le\bar w$. Người này từ chối mọi đề nghị.
+===
+$(Tv)(w)=\max\left\{\frac w{1-\beta},\ b+\beta\int_0^{\bar w}v(x)\,dF(x)\right\}$ on the space of continuous functions on $[0,\bar w]$ with the sup norm, which is complete. $Tv$ is the maximum of a continuous function and a constant, so it is continuous.
+
+Monotonicity: a larger $v$ gives a larger integral. Discounting: adding $a\ge0$ to $v$ raises the value of rejecting by $\beta a$, so the maximum rises by at most $\beta a$. So $T$ is a contraction with modulus $\beta$ and there is a unique $v$.
+
+Let $R=b+\beta\int v\,dF$ be the value of rejecting.
+
+**Case $b\le\bar w$.** If $v\le\frac{\bar w}{1-\beta}$ then $Tv\le\max\{\frac{\bar w}{1-\beta},\bar w+\frac{\beta\bar w}{1-\beta}\}=\frac{\bar w}{1-\beta}$. The set of functions with this bound is closed, so the fixed point satisfies it, and $0\le R\le\frac{\bar w}{1-\beta}$. The value of accepting is continuous and strictly increasing from $0$ to $\frac{\bar w}{1-\beta}$, so exactly one $w^*\in[0,\bar w]$ satisfies $\frac{w^*}{1-\beta}=R$. Accept when $w>w^*$, reject when $w<w^*$, and be indifferent at $w^*$.
+
+**Case $b>\bar w$.** $v=\frac b{1-\beta}$ is the fixed point, because $b+\beta\frac b{1-\beta}=\frac b{1-\beta}>\frac w{1-\beta}$ for every $w\le\bar w$. The worker rejects every offer.
+@@ note $T$
+toán tử Bellman, hoặc ánh xạ co tổng quát
+===
+the Bellman operator, or a general contraction
+@@ note $\beta$
+hệ số chiết khấu, cũng là hệ số co
+===
+the discount factor, also the modulus of the contraction
