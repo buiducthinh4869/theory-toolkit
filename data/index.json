@@ -1063,13 +1063,27 @@
        "id": "bellman-principle",
        "order": 1,
        "title": {
-        "vi": "Nguyên lý tối ưu và phương trình Bellman",
-        "en": "Principle of optimality and the Bellman equation"
+        "vi": "Nguyên lý tối ưu Bellman",
+        "en": "Bellman's principle of optimality"
+       },
+       "hook": {
+        "vi": "Chọn cả một dãy vô hạn quyết định cùng lúc nghe bất khả thi. Khi nào chỉ cần chọn hôm nay cho đúng, rồi để ngày mai tự lo phần của nó?",
+        "en": "Choosing an infinite sequence of decisions at once sounds hopeless. When is it enough to choose well today and let tomorrow take care of itself?"
        },
        "prereqs": [
         "weierstrass"
        ],
-       "ready": false
+       "viz": "bellman-principle",
+       "notation": [
+        {
+         "symbol": "$V^*$",
+         "meaning": {
+          "vi": "hàm giá trị của bài toán dãy",
+          "en": "value function of the sequence problem"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "contraction-vfi",
@@ -1110,27 +1124,55 @@
        "id": "euler-tvc",
        "order": 3,
        "title": {
-        "vi": "Phương trình Euler và transversality",
-        "en": "Euler equation and transversality"
+        "vi": "Phương trình Euler và điều kiện transversality",
+        "en": "Euler equations and the transversality condition"
+       },
+       "hook": {
+        "vi": "Có vô số cách ăn một chiếc bánh mà ở mọi kỳ đều cân bằng hôm nay với ngày mai. Chỉ một cách ăn hết bánh. Điều kiện nào chọn ra nó?",
+        "en": "There are infinitely many ways to eat a cake that balance today against tomorrow at every date. Only one eats the whole cake. Which condition selects it?"
        },
        "prereqs": [
         "bellman-principle",
         "kkt-sufficiency"
        ],
-       "ready": false
+       "viz": "euler-tvc",
+       "notation": [
+        {
+         "symbol": "$U_1,\\ U_2$",
+         "meaning": {
+          "vi": "gradient của $U(x,y)$ theo $x$ và theo $y$",
+          "en": "gradients of $U(x,y)$ in $x$ and in $y$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "pontryagin",
        "order": 4,
        "title": {
         "vi": "Nguyên lý cực đại Pontryagin",
-        "en": "Pontryagin maximum principle"
+        "en": "Pontryagin's maximum principle"
+       },
+       "hook": {
+        "vi": "Mỗi khoảnh khắc phải chọn đầu tư bao nhiêu, và mỗi lựa chọn ảnh hưởng mọi khoảnh khắc sau. Một con số duy nhất tóm được toàn bộ tương lai đó: giá bóng của vốn.",
+        "en": "At every instant an investment must be chosen, and each choice affects all later instants. A single number summarizes that whole future: the shadow price of capital."
        },
        "prereqs": [
         "euler-tvc",
         "phase-diagram"
        ],
-       "ready": false
+       "viz": "pontryagin",
+       "notation": [
+        {
+         "symbol": "$\\mu,\\ \\lambda$",
+         "meaning": {
+          "vi": "giá bóng theo giá trị hiện hành, và quy về thời điểm $0$",
+          "en": "shadow price in current value, and in date $0$ value"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -1844,6 +1886,46 @@
    "status": "verified"
   },
   {
+   "card": "bellman-principle",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.1",
+   "pdf_page": 277,
+   "printed_page": 263,
+   "status": "verified"
+  },
+  {
+   "card": "bellman-principle",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.2",
+   "pdf_page": 277,
+   "printed_page": 263,
+   "status": "verified"
+  },
+  {
+   "card": "bellman-principle",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.N",
+   "result": "Theorem M.N.1",
+   "pdf_page": 975,
+   "printed_page": 969,
+   "status": "verified"
+  },
+  {
+   "card": "bellman-principle",
+   "source_id": "quantecon-os",
+   "ch": "",
+   "section": "",
+   "result": "Cake Eating",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
    "card": "berge-maximum",
    "source_id": "mwg",
    "ch": "",
@@ -2191,6 +2273,16 @@
    "result": "Theorem 9",
    "pdf_page": 5,
    "printed_page": 5,
+   "status": "verified"
+  },
+  {
+   "card": "euler-tvc",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.10",
+   "pdf_page": 297,
+   "printed_page": 283,
    "status": "verified"
   },
   {
@@ -2751,6 +2843,46 @@
    "result": "Proposition 8.5.1",
    "pdf_page": null,
    "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "pontryagin",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.3",
+   "pdf_page": 338,
+   "printed_page": 324,
+   "status": "verified"
+  },
+  {
+   "card": "pontryagin",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.14",
+   "pdf_page": 360,
+   "printed_page": 346,
+   "status": "verified"
+  },
+  {
+   "card": "pontryagin",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.5",
+   "pdf_page": 340,
+   "printed_page": 326,
+   "status": "verified"
+  },
+  {
+   "card": "pontryagin",
+   "source_id": "liberzon",
+   "ch": "",
+   "section": "4.1",
+   "result": "",
+   "pdf_page": 91,
+   "printed_page": 81,
    "status": "verified"
   },
   {

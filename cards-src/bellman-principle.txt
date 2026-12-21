@@ -1,0 +1,196 @@
+@@ id bellman-principle | bellman-principle
+@@ title
+Nguyên lý tối ưu Bellman
+===
+Bellman's principle of optimality
+@@ hook
+Chọn cả một dãy vô hạn quyết định cùng lúc nghe bất khả thi. Khi nào chỉ cần chọn hôm nay cho đúng, rồi để ngày mai tự lo phần của nó?
+===
+Choosing an infinite sequence of decisions at once sounds hopeless. When is it enough to choose well today and let tomorrow take care of itself?
+@@ intuition
+Giả sử có một kế hoạch tốt nhất. Đến giữa đường, phần còn lại của kế hoạch vẫn phải là tốt nhất kể từ điểm đó. Nếu không, chỉ cần thay phần đuôi là được một kế hoạch tốt hơn ngay từ đầu.
+
+Lập luận này cần một điều: người ở giữa đường đánh giá phần đuôi giống hệt người ở điểm xuất phát. Nếu sở thích thay đổi theo thời điểm ra quyết định, nó sụp đổ.
+===
+Suppose a best plan exists. Midway, the rest of the plan must still be best from that point on. If not, replacing the tail would give a better plan from the very start.
+
+The argument needs one thing: the person midway values the tail exactly as the person at the start does. If preferences depend on the date of decision, it collapses.
+@@ def bài toán dãy (sequence problem) | sequence problem
+$X\subseteq\mathbb{R}^K$, $\Gamma:X\rightrightarrows X$ có giá trị không rỗng, $U(x,y)$ xác định khi $y\in\Gamma(x)$, $\beta\in(0,1)$. Kế hoạch khả thi từ $x_0$ là dãy với $x_{t+1}\in\Gamma(x_t)$. Hàm giá trị là $V^*(x_0)=\sup\sum_{t=0}^\infty\beta^tU(x_t,x_{t+1})$ trên mọi kế hoạch khả thi.
+===
+$X\subseteq\mathbb{R}^K$, $\Gamma:X\rightrightarrows X$ has nonempty values, $U(x,y)$ is defined for $y\in\Gamma(x)$, $\beta\in(0,1)$. A feasible plan from $x_0$ is a sequence with $x_{t+1}\in\Gamma(x_t)$. The value function is $V^*(x_0)=\sup\sum_{t=0}^\infty\beta^tU(x_t,x_{t+1})$ over all feasible plans.
+@@ def phương trình Bellman | Bellman equation
+$V(x)=\sup_{y\in\Gamma(x)}\{U(x,y)+\beta V(y)\}$ với mọi $x\in X$.
+===
+$V(x)=\sup_{y\in\Gamma(x)}\{U(x,y)+\beta V(y)\}$ for every $x\in X$.
+@@ statement
+Giả sử $U$ bị chặn.
+
+(a) $V^*$ bị chặn và thỏa phương trình Bellman.
+
+(b) Nếu $V$ bị chặn và thỏa phương trình Bellman thì $V=V^*$.
+
+(c) **Nguyên lý tối ưu.** Một kế hoạch khả thi $(x^*_t)$ từ $x_0$ là tối ưu khi và chỉ khi
+$$V^*(x^*_t)=U(x^*_t,x^*_{t+1})+\beta V^*(x^*_{t+1})$$
+đúng với mọi $t\ge0$. Khi đó, với mọi $s$, phần đuôi $(x^*_s,x^*_{s+1},\dots)$ là tối ưu từ $x^*_s$.
+===
+Suppose $U$ is bounded.
+
+(a) $V^*$ is bounded and satisfies the Bellman equation.
+
+(b) If $V$ is bounded and satisfies the Bellman equation, then $V=V^*$.
+
+(c) **Principle of optimality.** A feasible plan $(x^*_t)$ from $x_0$ is optimal if and only if
+$$V^*(x^*_t)=U(x^*_t,x^*_{t+1})+\beta V^*(x^*_{t+1})\qquad\text{for all }t\ge0.$$
+In that case, for every $s$, the tail $(x^*_s,x^*_{s+1},\dots)$ is optimal from $x^*_s$.
+@@ cond geo | Mục tiêu đệ quy: tổng với hệ số $\beta^t$ | Recursive objective: a sum with weights $\beta^t$
+@@ role
+Phần đuôi của mục tiêu tại $0$ bằng $\beta^s$ lần mục tiêu của người ở kỳ $s$. Vì vậy hai người xếp hạng các đuôi giống nhau.
+===
+The tail of the objective at date $0$ equals $\beta^s$ times the objective of the person at date $s$. So both rank tails in the same way.
+@@ counter
+Chiết khấu gần hyperbolic, ba kỳ, chiếc bánh cỡ $1$, $u=\ln$: người ở kỳ $s$ đặt trọng số $1$ cho kỳ $s$ và $\tfrac12$ cho mỗi kỳ sau. Người ở kỳ $0$ chọn $(\tfrac12,\tfrac14,\tfrac14)$. Tới kỳ $1$ còn $\tfrac12$, người ở kỳ $1$ muốn $(\tfrac13,\tfrac16)$, không phải $(\tfrac14,\tfrac14)$. Đuôi của kế hoạch tốt nhất không còn tốt nhất.
+===
+Quasi-hyperbolic discounting, three periods, a cake of size $1$, $u=\ln$: the person at date $s$ puts weight $1$ on date $s$ and $\tfrac12$ on each later date. The person at date $0$ chooses $(\tfrac12,\tfrac14,\tfrac14)$. At date $1$ the cake is $\tfrac12$, and the person at date $1$ wants $(\tfrac13,\tfrac16)$ rather than $(\tfrac14,\tfrac14)$. The tail of the best plan is no longer best.
+@@ weaker
+Không cần tổng cộng tính. Chỉ cần mục tiêu có dạng $W(x_0,x_1,J_1)$ với $W$ tăng theo $J_1$, giá trị của phần đuôi. Xem lại thẻ contraction-vfi cho điều kiện Blackwell.
+===
+Additivity is not needed. It is enough that the objective has the form $W(x_0,x_1,J_1)$ with $W$ increasing in $J_1$, the value of the tail. See the contraction-vfi card for Blackwell's conditions.
+@@ cond bound | $U$ bị chặn (trong (c)) | $U$ is bounded (in (c))
+@@ role
+Để $\beta^TV^*(x_T)\to0$. Không có điều này, một kế hoạch có thể hoãn phần thưởng mãi mãi.
+===
+So that $\beta^TV^*(x_T)\to0$. Without it a plan can postpone the reward forever.
+@@ counter
+$X=[0,\infty)$, $\Gamma(x)=[0,x/\beta]$, $U(x,y)=x-\beta y$. Tổng tới kỳ $T-1$ là $x_0-\beta^Tx_T\le x_0$, nên $V^*(x)=x$. Kế hoạch $x_t=x_0\beta^{-t}$ thỏa đẳng thức trong (c) ở mọi kỳ: $x_t=0+\beta x_{t+1}$. Nhưng nó thu về $0$, trong khi ăn hết ngay thu về $x_0$.
+===
+$X=[0,\infty)$, $\Gamma(x)=[0,x/\beta]$, $U(x,y)=x-\beta y$. The sum up to date $T-1$ is $x_0-\beta^Tx_T\le x_0$, so $V^*(x)=x$. The plan $x_t=x_0\beta^{-t}$ satisfies the equality in (c) at every date: $x_t=0+\beta x_{t+1}$. Yet it earns $0$, while eating everything at once earns $x_0$.
+@@ weaker
+Cho chiều đủ của (c), chỉ cần $V^*$ hữu hạn và $\limsup_T\beta^TV^*(x^*_T)\le0$ dọc chính kế hoạch đang xét.
+===
+For the sufficiency direction of (c), it is enough that $V^*$ is finite and $\limsup_T\beta^TV^*(x^*_T)\le0$ along the plan in question.
+@@ cond - | $V$ bị chặn (trong (b)) | $V$ is bounded (in (b))
+@@ role
+Loại các nghiệm giả của phương trình Bellman.
+===
+It rules out spurious solutions of the Bellman equation.
+@@ counter
+$X=[0,\infty)$, $\Gamma(x)=\{x/\beta\}$, $U\equiv0$. $U$ bị chặn và $V^*\equiv0$. Nhưng $V(x)=x$ cũng thỏa phương trình Bellman: $x=0+\beta\cdot x/\beta$.
+===
+$X=[0,\infty)$, $\Gamma(x)=\{x/\beta\}$, $U\equiv0$. $U$ is bounded and $V^*\equiv0$. Yet $V(x)=x$ also satisfies the Bellman equation: $x=0+\beta\cdot x/\beta$.
+@@ weaker
+Đủ nếu $\beta^TV(x_T)\to0$ dọc mọi kế hoạch khả thi.
+===
+It is enough that $\beta^TV(x_T)\to0$ along every feasible plan.
+@@ sketch
+Tách kỳ đầu khỏi phần còn lại: $\sum_{t\ge0}\beta^tU_t=U_0+\beta\sum_{t\ge0}\beta^tU_{t+1}$. (a) lấy sup hai bước. (b) và (c) lặp phương trình $T$ lần và cho phần dư $\beta^TV(x_T)$ về $0$.
+===
+Split the first date from the rest: $\sum_{t\ge0}\beta^tU_t=U_0+\beta\sum_{t\ge0}\beta^tU_{t+1}$. (a) takes the supremum in two steps. (b) and (c) iterate the equation $T$ times and let the remainder $\beta^TV(x_T)$ go to $0$.
+@@ step 1,2
+(a) $V^*$ thỏa phương trình Bellman.
+--
+Nếu $|U|\le M$ (điều kiện 2) thì $|V^*|\le M/(1-\beta)$, vì $\Gamma$ có giá trị không rỗng nên có kế hoạch khả thi. Lấy một kế hoạch từ $x$ với bước đầu $y$. Mục tiêu là đệ quy (điều kiện 1), nên giá trị của nó là $U(x,y)$ cộng $\beta$ lần giá trị của đuôi, không quá $U(x,y)+\beta V^*(y)\le\sup_{y'}\{U(x,y')+\beta V^*(y')\}$. Lấy sup theo kế hoạch: $V^*(x)\le$ vế phải. Ngược lại, với $y\in\Gamma(x)$ và $\varepsilon>0$, chọn kế hoạch từ $y$ có giá trị ít nhất $V^*(y)-\varepsilon$. Ghép $x$ vào trước: $V^*(x)\ge U(x,y)+\beta V^*(y)-\beta\varepsilon$. Cho $\varepsilon\to0$ rồi lấy sup theo $y$.
+===
+(a) $V^*$ satisfies the Bellman equation.
+--
+If $|U|\le M$ (condition 2), then $|V^*|\le M/(1-\beta)$, because $\Gamma$ has nonempty values and feasible plans exist. Take a plan from $x$ with first step $y$. The objective is recursive (condition 1), so its value is $U(x,y)$ plus $\beta$ times the value of the tail, at most $U(x,y)+\beta V^*(y)\le\sup_{y'}\{U(x,y')+\beta V^*(y')\}$. Take the supremum over plans: $V^*(x)\le$ the right side. Conversely, for $y\in\Gamma(x)$ and $\varepsilon>0$ choose a plan from $y$ worth at least $V^*(y)-\varepsilon$. Put $x$ in front: $V^*(x)\ge U(x,y)+\beta V^*(y)-\beta\varepsilon$. Let $\varepsilon\to0$ and take the supremum over $y$.
+@@ step 3
+(b) Nghiệm bị chặn là duy nhất.
+--
+Với mọi kế hoạch khả thi từ $x_0$, lặp $V(x_t)\ge U(x_t,x_{t+1})+\beta V(x_{t+1})$ cho $V(x_0)\ge\sum_{t<T}\beta^tU(x_t,x_{t+1})+\beta^TV(x_T)$. $V$ bị chặn (điều kiện 3), nên $T\to\infty$ cho $V(x_0)\ge\sum_t\beta^tU(x_t,x_{t+1})$, và $V\ge V^*$. Ngược lại, cho $\varepsilon>0$, lần lượt chọn $x_{t+1}\in\Gamma(x_t)$ với $U(x_t,x_{t+1})+\beta V(x_{t+1})\ge V(x_t)-(1-\beta)\varepsilon$. Lặp lại: $V(x_0)\le\sum_{t<T}\beta^tU(x_t,x_{t+1})+\beta^TV(x_T)+\varepsilon$. $T\to\infty$: $V(x_0)\le V^*(x_0)+\varepsilon$.
+===
+(b) The bounded solution is unique.
+--
+For any feasible plan from $x_0$, iterating $V(x_t)\ge U(x_t,x_{t+1})+\beta V(x_{t+1})$ gives $V(x_0)\ge\sum_{t<T}\beta^tU(x_t,x_{t+1})+\beta^TV(x_T)$. $V$ is bounded (condition 3), so $T\to\infty$ gives $V(x_0)\ge\sum_t\beta^tU(x_t,x_{t+1})$, and $V\ge V^*$. Conversely, for $\varepsilon>0$ choose in turn $x_{t+1}\in\Gamma(x_t)$ with $U(x_t,x_{t+1})+\beta V(x_{t+1})\ge V(x_t)-(1-\beta)\varepsilon$. Iterating: $V(x_0)\le\sum_{t<T}\beta^tU(x_t,x_{t+1})+\beta^TV(x_T)+\varepsilon$. $T\to\infty$: $V(x_0)\le V^*(x_0)+\varepsilon$.
+@@ step 1,2
+(c) Nguyên lý tối ưu.
+--
+($\Leftarrow$) Lặp đẳng thức $T$ lần: $V^*(x_0)=\sum_{t<T}\beta^tU(x^*_t,x^*_{t+1})+\beta^TV^*(x^*_T)$. $V^*$ bị chặn vì $U$ bị chặn (điều kiện 2), nên $V^*(x_0)$ bằng giá trị của kế hoạch. ($\Rightarrow$) Gọi $J_1$ là giá trị của đuôi từ $x^*_1$. Kế hoạch tối ưu và mục tiêu đệ quy (điều kiện 1) cho $V^*(x_0)=U(x_0,x^*_1)+\beta J_1\le U(x_0,x^*_1)+\beta V^*(x^*_1)\le V^*(x_0)$, bất đẳng thức cuối theo (a). Vậy mọi dấu đều là đẳng thức: đẳng thức Bellman đúng tại $t=0$ và $J_1=V^*(x^*_1)$, tức đuôi tối ưu từ $x^*_1$. Lặp lại cho $t=1,2,\dots$
+===
+(c) Principle of optimality.
+--
+($\Leftarrow$) Iterate the equality $T$ times: $V^*(x_0)=\sum_{t<T}\beta^tU(x^*_t,x^*_{t+1})+\beta^TV^*(x^*_T)$. $V^*$ is bounded because $U$ is (condition 2), so $V^*(x_0)$ equals the value of the plan. ($\Rightarrow$) Let $J_1$ be the value of the tail from $x^*_1$. Optimality and the recursive objective (condition 1) give $V^*(x_0)=U(x_0,x^*_1)+\beta J_1\le U(x_0,x^*_1)+\beta V^*(x^*_1)\le V^*(x_0)$, the last inequality by (a). So every relation is an equality: the Bellman equality holds at $t=0$ and $J_1=V^*(x^*_1)$, that is, the tail is optimal from $x^*_1$. Repeat for $t=1,2,\dots$
+@@ use Tăng trưởng, tìm việc, định giá tài sản | Growth, job search, asset pricing
+Mọi mô hình này được viết dưới dạng một phương trình Bellman. (b) là lý do việc giải phương trình đó cũng giải được bài toán gốc.
+===
+All these models are written as a Bellman equation. Part (b) is the reason why solving that equation also solves the original problem.
+@@ use Laibson (1997), Quarterly Journal of Economics 112(2) | Laibson (1997), Quarterly Journal of Economics 112(2)
+Chiết khấu gần hyperbolic phá điều kiện 1. Người tiêu dùng khi đó sẵn sàng trả tiền để tự trói tay mình, ví dụ qua tài sản khó bán. Xem bài tập 3.
+===
+Quasi-hyperbolic discounting breaks condition 1. Consumers are then willing to pay to tie their own hands, for example with illiquid assets. See exercise 3.
+@@ pit
+**Đoán đúng một nghiệm của phương trình Bellman rồi dừng.** Còn phải kiểm tra số hạng $\beta^TV(x_T)$. Với hàm lợi ích log hoặc CRRA, $U$ không bị chặn và (b) không áp dụng trực tiếp.
+===
+**Guessing a solution of the Bellman equation and stopping there.** The term $\beta^TV(x_T)$ still has to be checked. With log or CRRA utility $U$ is unbounded and (b) does not apply directly.
+@@ pit
+**Quên rằng biến trạng thái phải chứa đủ thông tin.** Nếu tập lựa chọn hoặc lợi ích hôm nay phụ thuộc quá khứ ngoài $x_t$, chẳng hạn thói quen tiêu dùng, phải thêm biến đó vào trạng thái.
+===
+**Forgetting that the state must contain enough information.** If today's choice set or payoff depends on the past beyond $x_t$, as with consumption habits, that variable must be added to the state.
+@@ pit
+**Nhầm hàm giá trị với hàm chính sách.** $V^*$ là duy nhất trong (b). Kế hoạch tối ưu thì có thể không duy nhất, hoặc không tồn tại khi sup không đạt được.
+===
+**Confusing the value function with the policy.** $V^*$ is unique in (b). The optimal plan may be non-unique, or may not exist when the supremum is not attained.
+@@ ex 1
+Chiếc bánh cỡ $W$, ba kỳ, $\max\ln c_0+\beta\ln c_1+\beta^2\ln c_2$ với $c_0+c_1+c_2=W$. Giải bằng quy nạp lùi, rồi kiểm tra đuôi của lời giải là tối ưu từ kỳ $1$.
+===
+A cake of size $W$, three periods, $\max\ln c_0+\beta\ln c_1+\beta^2\ln c_2$ with $c_0+c_1+c_2=W$. Solve by backward induction, then check that the tail of the solution is optimal from period $1$.
+@@ hint
+$V_2(W)=\ln W$.
+===
+$V_2(W)=\ln W$.
+@@ hint
+$V_1(W)=\max_c\ln c+\beta\ln(W-c)$.
+===
+$V_1(W)=\max_c\ln c+\beta\ln(W-c)$.
+@@ sol
+Kỳ $2$: ăn hết. Kỳ $1$: $\tfrac1c=\tfrac\beta{W-c}$, $c_1=\tfrac{W_1}{1+\beta}$ và $V_1(W)=(1+\beta)\ln W$ cộng một hằng số. Kỳ $0$: $\tfrac1c=\tfrac{\beta(1+\beta)}{W-c}$, $c_0=\tfrac W{1+\beta+\beta^2}$. Suy ra $c_1=\beta c_0$, $c_2=\beta^2c_0$. Đuôi: $W_1=(\beta+\beta^2)c_0$ và $\tfrac{W_1}{1+\beta}=\beta c_0=c_1$, đúng là lựa chọn tối ưu của kỳ $1$.
+===
+Period $2$: eat everything. Period $1$: $\tfrac1c=\tfrac\beta{W-c}$, $c_1=\tfrac{W_1}{1+\beta}$ and $V_1(W)=(1+\beta)\ln W+\text{constant}$. Period $0$: $\tfrac1c=\tfrac{\beta(1+\beta)}{W-c}$, $c_0=\tfrac W{1+\beta+\beta^2}$. Hence $c_1=\beta c_0$, $c_2=\beta^2c_0$. Tail: $W_1=(\beta+\beta^2)c_0$ and $\tfrac{W_1}{1+\beta}=\beta c_0=c_1$, which is the optimal choice of period $1$.
+@@ ex 2
+Chiếc bánh với vô hạn kỳ: $\max\sum\beta^t\ln c_t$, $x_{t+1}=x_t-c_t\ge0$. (a) Thử $V(x)=A\ln x+B$ trong phương trình Bellman và tìm chính sách. (b) $\ln$ không bị chặn nên (b) của định lý không dùng được. Chứng minh trực tiếp rằng chính sách tìm được là tối ưu.
+===
+A cake with infinitely many periods: $\max\sum\beta^t\ln c_t$, $x_{t+1}=x_t-c_t\ge0$. (a) Try $V(x)=A\ln x+B$ in the Bellman equation and find the policy. (b) $\ln$ is unbounded, so part (b) of the theorem is not available. Prove directly that the policy found is optimal.
+@@ hint
+Điều kiện bậc nhất: $\tfrac1c=\tfrac{\beta A}{x-c}$.
+===
+First-order condition: $\tfrac1c=\tfrac{\beta A}{x-c}$.
+@@ hint
+$\ln c\le\ln c^*+\tfrac{c-c^*}{c^*}$, và $\beta^t/c^*_t$ không đổi theo $t$.
+===
+$\ln c\le\ln c^*+\tfrac{c-c^*}{c^*}$, and $\beta^t/c^*_t$ does not depend on $t$.
+@@ sol
+(a) $c=\tfrac x{1+\beta A}$. So sánh hệ số của $\ln x$: $A=1+\beta A$, $A=\tfrac1{1-\beta}$, nên $c=(1-\beta)x$, $x_{t+1}=\beta x_t$, $c^*_t=(1-\beta)\beta^tx_0$. Hằng số là $B=\tfrac{\ln(1-\beta)}{1-\beta}+\tfrac{\beta\ln\beta}{(1-\beta)^2}$.
+
+(b) Cho $(c_t)$ khả thi, tức $\sum c_t\le x_0$. $\ln$ lõm nên $\ln c_t\le\ln c^*_t+\tfrac{c_t-c^*_t}{c^*_t}$. Nhân $\beta^t$ và cộng, với $\tfrac{\beta^t}{c^*_t}=\tfrac1{(1-\beta)x_0}$:
+$$\sum\beta^t\ln c_t\le\sum\beta^t\ln c^*_t+\frac{\sum c_t-\sum c^*_t}{(1-\beta)x_0}\le\sum\beta^t\ln c^*_t,$$
+vì $\sum c^*_t=x_0$.
+===
+(a) $c=\tfrac x{1+\beta A}$. Matching the coefficient of $\ln x$: $A=1+\beta A$, $A=\tfrac1{1-\beta}$, so $c=(1-\beta)x$, $x_{t+1}=\beta x_t$, $c^*_t=(1-\beta)\beta^tx_0$. The constant is $B=\tfrac{\ln(1-\beta)}{1-\beta}+\tfrac{\beta\ln\beta}{(1-\beta)^2}$.
+
+(b) Let $(c_t)$ be feasible, so $\sum c_t\le x_0$. $\ln$ is concave, so $\ln c_t\le\ln c^*_t+\tfrac{c_t-c^*_t}{c^*_t}$. Multiply by $\beta^t$ and add, with $\tfrac{\beta^t}{c^*_t}=\tfrac1{(1-\beta)x_0}$:
+$$\sum\beta^t\ln c_t\le\sum\beta^t\ln c^*_t+\frac{\sum c_t-\sum c^*_t}{(1-\beta)x_0}\le\sum\beta^t\ln c^*_t,$$
+because $\sum c^*_t=x_0$.
+@@ ex 3
+Trong phản ví dụ của điều kiện 1 (ba kỳ, trọng số $1,\tfrac12,\tfrac12$, bánh cỡ $1$): (a) Người ở kỳ $0$ biết trước rằng kỳ $1$ sẽ đổi ý. Người đó chọn $c_0$ bao nhiêu? (b) Người đó sẵn sàng bỏ bao nhiêu phần trăm chiếc bánh để trói được tay người ở kỳ $1$?
+===
+In the counterexample to condition 1 (three periods, weights $1,\tfrac12,\tfrac12$, cake of size $1$): (a) The person at date $0$ foresees that date $1$ will deviate. What $c_0$ do they choose? (b) What share of the cake would they give up to bind the person at date $1$?
+@@ hint
+Người ở kỳ $1$ ăn $\tfrac23$ phần còn lại, bất kể cỡ của nó.
+===
+The person at date $1$ eats $\tfrac23$ of what is left, whatever its size.
+@@ hint
+Với bánh cỡ $W$, giá trị của người ở kỳ $0$ có dạng $2\ln W$ cộng một hằng số trong cả hai trường hợp.
+===
+With a cake of size $W$ the value at date $0$ has the form $2\ln W+\text{constant}$ in both cases.
+@@ sol
+(a) $\max\ln c_0+\tfrac12\ln\tfrac{2(1-c_0)}3+\tfrac12\ln\tfrac{1-c_0}3$. Điều kiện bậc nhất $\tfrac1{c_0}=\tfrac1{1-c_0}$, $c_0=\tfrac12$. Với log, biết trước không đổi $c_0$. Tiêu dùng là $(\tfrac12,\tfrac13,\tfrac16)$.
+
+(b) Có cam kết: $\ln\tfrac12+\ln\tfrac14$. Không cam kết: $\ln\tfrac12+\tfrac12\ln\tfrac1{18}$. Chênh lệch là $\ln\tfrac{\sqrt{18}}4\approx0.059$. Với bánh cỡ $W$ và cam kết, giá trị thay đổi $2\ln W$, nên $W=\big(\tfrac4{\sqrt{18}}\big)^{1/2}\approx0.971$. Người đó sẵn sàng bỏ khoảng $2.9\%$ chiếc bánh.
+===
+(a) $\max\ln c_0+\tfrac12\ln\tfrac{2(1-c_0)}3+\tfrac12\ln\tfrac{1-c_0}3$. The first-order condition is $\tfrac1{c_0}=\tfrac1{1-c_0}$, $c_0=\tfrac12$. With log utility foresight does not change $c_0$. Consumption is $(\tfrac12,\tfrac13,\tfrac16)$.
+
+(b) With commitment: $\ln\tfrac12+\ln\tfrac14$. Without: $\ln\tfrac12+\tfrac12\ln\tfrac1{18}$. The difference is $\ln\tfrac{\sqrt{18}}4\approx0.059$. With a cake of size $W$ and commitment the value changes by $2\ln W$, so $W=\big(\tfrac4{\sqrt{18}}\big)^{1/2}\approx0.971$. They would give up about $2.9\%$ of the cake.
+@@ note $V^*$
+hàm giá trị của bài toán dãy
+===
+value function of the sequence problem

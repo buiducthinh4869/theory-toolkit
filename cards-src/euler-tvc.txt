@@ -1,0 +1,199 @@
+@@ id euler-tvc | euler-tvc
+@@ title
+Phương trình Euler và điều kiện transversality
+===
+Euler equations and the transversality condition
+@@ hook
+Có vô số cách ăn một chiếc bánh mà ở mọi kỳ đều cân bằng hôm nay với ngày mai. Chỉ một cách ăn hết bánh. Điều kiện nào chọn ra nó?
+===
+There are infinitely many ways to eat a cake that balance today against tomorrow at every date. Only one eats the whole cake. Which condition selects it?
+@@ intuition
+Phương trình Euler nói rằng dời một chút tiêu dùng từ kỳ này sang kỳ sau không có lợi. Nó chỉ so hai kỳ liền nhau. Một kế hoạch để thừa của cải mãi mãi vẫn có thể qua mọi phép thử hai kỳ.
+
+Điều kiện transversality là phép thử ở vô hạn: giá trị hôm nay của những gì còn lại phải về $0$. Khi bài toán lõm, hai phép thử cộng lại là đủ.
+===
+The Euler equation says that moving a little consumption from one date to the next brings no gain. It compares only two adjacent dates. A plan that leaves wealth unused forever can pass every two-date test.
+
+The transversality condition is the test at infinity: the value today of what is left must go to $0$. When the problem is concave, the two tests together are enough.
+@@ def phương trình Euler | Euler equation
+Với bài toán $\max\sum\beta^tU(x_t,x_{t+1})$, $x_{t+1}\in\Gamma(x_t)$, viết $U_1,U_2$ cho gradient theo biến thứ nhất và thứ hai. Phương trình Euler là $U_2(x_t,x_{t+1})+\beta U_1(x_{t+1},x_{t+2})=0$ với mọi $t\ge0$.
+===
+For $\max\sum\beta^tU(x_t,x_{t+1})$, $x_{t+1}\in\Gamma(x_t)$, write $U_1,U_2$ for the gradients in the first and second argument. The Euler equation is $U_2(x_t,x_{t+1})+\beta U_1(x_{t+1},x_{t+2})=0$ for all $t\ge0$.
+@@ def điều kiện transversality (TVC) | transversality condition (TVC)
+$\lim_{t\to\infty}\beta^tU_1(x_t,x_{t+1})\cdot x_t=0$.
+===
+$\lim_{t\to\infty}\beta^tU_1(x_t,x_{t+1})\cdot x_t=0$.
+@@ statement
+Cho $X\subseteq\mathbb{R}^K_+$ lồi, đồ thị $G=\{(x,y):x\in X,\ y\in\Gamma(x)\}$ lồi, $\beta\in(0,1)$, $U:G\to\mathbb{R}$ khả vi liên tục trên $\operatorname{int}G$. Cho $(x^*_t)$ là một kế hoạch khả thi từ $x_0$ với $(x^*_t,x^*_{t+1})\in\operatorname{int}G$ và $\sum\beta^tU(x^*_t,x^*_{t+1})$ hội tụ.
+
+(a) **Cần.** Nếu $(x^*_t)$ tối ưu thì nó thỏa phương trình Euler.
+
+(b) **Đủ.** Nếu $U$ lõm, $U_1\ge0$, và $(x^*_t)$ thỏa phương trình Euler cùng TVC, thì $(x^*_t)$ tối ưu: với mọi kế hoạch khả thi $(x_t)$ từ $x_0$,
+$$\limsup_{T\to\infty}\sum_{t=0}^T\beta^tU(x_t,x_{t+1})\le\sum_{t=0}^\infty\beta^tU(x^*_t,x^*_{t+1}).$$
+===
+Let $X\subseteq\mathbb{R}^K_+$ be convex, let the graph $G=\{(x,y):x\in X,\ y\in\Gamma(x)\}$ be convex, $\beta\in(0,1)$, and $U:G\to\mathbb{R}$ continuously differentiable on $\operatorname{int}G$. Let $(x^*_t)$ be a feasible plan from $x_0$ with $(x^*_t,x^*_{t+1})\in\operatorname{int}G$ and $\sum\beta^tU(x^*_t,x^*_{t+1})$ convergent.
+
+(a) **Necessity.** If $(x^*_t)$ is optimal, it satisfies the Euler equation.
+
+(b) **Sufficiency.** If $U$ is concave, $U_1\ge0$, and $(x^*_t)$ satisfies the Euler equation and the TVC, then $(x^*_t)$ is optimal: for every feasible plan $(x_t)$ from $x_0$,
+$$\limsup_{T\to\infty}\sum_{t=0}^T\beta^tU(x_t,x_{t+1})\le\sum_{t=0}^\infty\beta^tU(x^*_t,x^*_{t+1}).$$
+@@ cond tvc | TVC: $\beta^tU_1(x^*_t,x^*_{t+1})\cdot x^*_t\to0$ | TVC: $\beta^tU_1(x^*_t,x^*_{t+1})\cdot x^*_t\to0$
+@@ role
+Chặn số hạng biên còn lại sau khi phương trình Euler triệt tiêu mọi số hạng ở giữa.
+===
+It controls the boundary term left after the Euler equation cancels everything in between.
+@@ counter
+Chiếc bánh: $U(x,y)=\ln(x-y)$, $x_0=1$. Euler: $c_{t+1}=\beta c_t$. Kế hoạch $c_t=\tfrac12(1-\beta)\beta^t$ thỏa Euler ở mọi kỳ, nhưng tổng ăn chỉ là $\tfrac12$: nửa chiếc bánh bị bỏ phí. $\beta^tU_1x_t=\beta^t\tfrac{x_t}{c_t}=\tfrac{x_t}{c_0}\to\tfrac1{1-\beta}\ne0$. Ăn gấp đôi mỗi kỳ là khả thi và tốt hơn.
+===
+A cake: $U(x,y)=\ln(x-y)$, $x_0=1$. Euler: $c_{t+1}=\beta c_t$. The plan $c_t=\tfrac12(1-\beta)\beta^t$ satisfies Euler at every date, but only $\tfrac12$ is eaten in total: half the cake is wasted. $\beta^tU_1x_t=\beta^t\tfrac{x_t}{c_t}=\tfrac{x_t}{c_0}\to\tfrac1{1-\beta}\ne0$. Eating twice as much at every date is feasible and better.
+@@ weaker
+Chứng minh chỉ cần $\liminf_t\beta^tU_1(x^*_t,x^*_{t+1})\cdot(x^*_t-x_t)\le0$ cho mỗi kế hoạch khả thi. TVC là một cách đủ để có điều đó.
+===
+The proof only needs $\liminf_t\beta^tU_1(x^*_t,x^*_{t+1})\cdot(x^*_t-x_t)\le0$ for each feasible plan. The TVC is one sufficient way to get it.
+@@ cond conc | $U$ lõm | $U$ is concave
+@@ role
+Biến điều kiện bậc nhất thành bất đẳng thức toàn cục.
+===
+It turns the first-order conditions into a global inequality.
+@@ counter
+$U(k,k')=\ln(f(k)-k')$ với $f(k)=1+\tfrac58k^2$ lồi, $k\in[0,2]$, $\beta=0.8$, $k_0=1$. Kế hoạch đứng yên $k_t=1$ thỏa Euler vì $\beta f'(1)=1$, và thỏa TVC. Giá trị là $5\ln\tfrac58\approx-2.35$. Kế hoạch $1,\tfrac32,2,2,\dots$ có giá trị khoảng $-1.50$: tích lũy để vào vùng năng suất cao thì tốt hơn.
+===
+$U(k,k')=\ln(f(k)-k')$ with $f(k)=1+\tfrac58k^2$ convex, $k\in[0,2]$, $\beta=0.8$, $k_0=1$. The constant plan $k_t=1$ satisfies Euler because $\beta f'(1)=1$, and it satisfies the TVC. Its value is $5\ln\tfrac58\approx-2.35$. The plan $1,\tfrac32,2,2,\dots$ is worth about $-1.50$: accumulating to reach the productive region is better.
+@@ weaker
+Chỉ cần bất đẳng thức gradient đúng tại các điểm của $(x^*_t)$, không cần lõm ở mọi nơi.
+===
+It is enough that the gradient inequality holds at the points of $(x^*_t)$. Concavity everywhere is not needed.
+@@ cond - | $x_t\ge0$ và $U_1\ge0$ | $x_t\ge0$ and $U_1\ge0$
+@@ role
+Để số hạng $U_1\cdot x_{t+1}$ của kế hoạch cạnh tranh có dấu đúng và bỏ đi được.
+===
+So that the term $U_1\cdot x_{t+1}$ of the competing plan has the right sign and can be dropped.
+@@ counter
+Chiếc bánh như trên nhưng cho nợ tùy ý: $X=\mathbb{R}$. Kế hoạch $c_t=(1-\beta)\beta^t$ thỏa Euler và TVC, và $U$ lõm. Nhưng $2c_t$ cũng khả thi, với $x_t\to-1$, và tốt hơn đúng $\tfrac{\ln2}{1-\beta}$.
+===
+The cake as above, but with unlimited debt: $X=\mathbb{R}$. The plan $c_t=(1-\beta)\beta^t$ satisfies Euler and the TVC, and $U$ is concave. But $2c_t$ is also feasible, with $x_t\to-1$, and is better by exactly $\tfrac{\ln2}{1-\beta}$.
+@@ weaker
+Khi cho phép vay, thay bằng điều kiện không Ponzi: $\liminf_t\beta^tU_1(x^*_t,x^*_{t+1})\cdot x_t\ge0$ với mọi kế hoạch khả thi.
+===
+When borrowing is allowed, replace it by a no-Ponzi condition: $\liminf_t\beta^tU_1(x^*_t,x^*_{t+1})\cdot x_t\ge0$ for every feasible plan.
+@@ cond - | Phương trình Euler ở mọi kỳ | The Euler equation at every date
+@@ role
+Triệt tiêu các số hạng ở giữa trong tổng.
+===
+It cancels the intermediate terms of the sum.
+@@ counter
+Chiếc bánh, $x_{t+1}=gx_t$ với $g\in(0,1)$, $g\ne\beta$. Bánh được ăn hết và $\beta^tU_1x_t=\tfrac{\beta^t}{1-g}\to0$, nên TVC đúng. Nhưng $c_{t+1}=gc_t\ne\beta c_t$, và kế hoạch với $g=\beta$ tốt hơn.
+===
+The cake with $x_{t+1}=gx_t$, $g\in(0,1)$, $g\ne\beta$. The whole cake is eaten and $\beta^tU_1x_t=\tfrac{\beta^t}{1-g}\to0$, so the TVC holds. But $c_{t+1}=gc_t\ne\beta c_t$, and the plan with $g=\beta$ is better.
+@@ weaker
+Ở biên, phương trình Euler trở thành bất đẳng thức với điều kiện bù, như trong KKT.
+===
+At a boundary the Euler equation becomes an inequality with complementary slackness, as in KKT.
+@@ sketch
+(a) Cố định mọi $x_s$ trừ $x_{t+1}$ và lấy điều kiện bậc nhất. (b) Dùng bất đẳng thức gradient cho hiệu của hai tổng. Phương trình Euler làm các số hạng triệt tiêu từng cặp, chỉ còn số hạng ở kỳ cuối. Dấu của $U_1$ và $x$ cùng TVC đưa nó về $0$.
+===
+(a) Fix all $x_s$ except $x_{t+1}$ and take the first-order condition. (b) Apply the gradient inequality to the difference of the two sums. The Euler equation cancels terms in pairs and leaves only one at the last date. The signs of $U_1$ and $x$ and the TVC send it to $0$.
+@@ step
+(a) Phương trình Euler là điều kiện cần.
+--
+Cố định $t$. Vì $(x^*_t,x^*_{t+1})$ và $(x^*_{t+1},x^*_{t+2})$ ở trong $\operatorname{int}G$, thay $x^*_{t+1}$ bằng $z$ gần nó vẫn khả thi. Chỉ hai số hạng thay đổi, nên $z\mapsto U(x^*_t,z)+\beta U(z,x^*_{t+2})$ có cực đại địa phương trong tại $z=x^*_{t+1}$. Đạo hàm bằng $0$ là phương trình Euler. Bước này không dùng tính lõm.
+===
+(a) The Euler equation is necessary.
+--
+Fix $t$. Since $(x^*_t,x^*_{t+1})$ and $(x^*_{t+1},x^*_{t+2})$ lie in $\operatorname{int}G$, replacing $x^*_{t+1}$ by a nearby $z$ stays feasible. Only two terms change, so $z\mapsto U(x^*_t,z)+\beta U(z,x^*_{t+2})$ has an interior local maximum at $z=x^*_{t+1}$. A zero derivative is the Euler equation. This step does not use concavity.
+@@ step 2,4
+(b) Bước 1: hiệu của hai tổng hữu hạn chỉ còn một số hạng biên.
+--
+Cho $(x_t)$ khả thi, $x_0=x^*_0$, và $D_T=\sum_{t=0}^T\beta^t[U(x^*_t,x^*_{t+1})-U(x_t,x_{t+1})]$. Viết $U^*_{i,t}$ cho $U_i(x^*_t,x^*_{t+1})$. $U$ lõm (điều kiện 2), nên
+$$D_T\ge\sum_{t=0}^T\beta^t\big[U^*_{1,t}\cdot(x^*_t-x_t)+U^*_{2,t}\cdot(x^*_{t+1}-x_{t+1})\big].$$
+Số hạng $U^*_{1,0}$ nhân với $0$. Với $t=1,\dots,T$, hệ số của $x^*_t-x_t$ là $\beta^{t-1}(U^*_{2,t-1}+\beta U^*_{1,t})=0$ theo Euler (điều kiện 4). Còn lại $D_T\ge\beta^TU^*_{2,T}\cdot(x^*_{T+1}-x_{T+1})=-\beta^{T+1}U^*_{1,T+1}\cdot(x^*_{T+1}-x_{T+1})$, dùng Euler một lần nữa.
+===
+(b) Step 1: the difference of the finite sums reduces to one boundary term.
+--
+Let $(x_t)$ be feasible, $x_0=x^*_0$, and $D_T=\sum_{t=0}^T\beta^t[U(x^*_t,x^*_{t+1})-U(x_t,x_{t+1})]$. Write $U^*_{i,t}$ for $U_i(x^*_t,x^*_{t+1})$. $U$ is concave (condition 2), so
+$$D_T\ge\sum_{t=0}^T\beta^t\big[U^*_{1,t}\cdot(x^*_t-x_t)+U^*_{2,t}\cdot(x^*_{t+1}-x_{t+1})\big].$$
+The term $U^*_{1,0}$ multiplies $0$. For $t=1,\dots,T$ the coefficient of $x^*_t-x_t$ is $\beta^{t-1}(U^*_{2,t-1}+\beta U^*_{1,t})=0$ by Euler (condition 4). What remains is $D_T\ge\beta^TU^*_{2,T}\cdot(x^*_{T+1}-x_{T+1})=-\beta^{T+1}U^*_{1,T+1}\cdot(x^*_{T+1}-x_{T+1})$, using Euler once more.
+@@ step 1,3
+(b) Bước 2: số hạng biên về $0$.
+--
+$U^*_{1,T+1}\ge0$ và $x_{T+1}\ge0$ (điều kiện 3), nên $D_T\ge-\beta^{T+1}U^*_{1,T+1}\cdot x^*_{T+1}$. Vế phải về $0$ theo TVC (điều kiện 1). Vậy $\liminf D_T\ge0$. Tổng của $(x^*_t)$ hội tụ, nên $\limsup_T\sum_{t\le T}\beta^tU(x_t,x_{t+1})\le\sum_t\beta^tU(x^*_t,x^*_{t+1})$.
+===
+(b) Step 2: the boundary term goes to $0$.
+--
+$U^*_{1,T+1}\ge0$ and $x_{T+1}\ge0$ (condition 3), so $D_T\ge-\beta^{T+1}U^*_{1,T+1}\cdot x^*_{T+1}$. The right side goes to $0$ by the TVC (condition 1). Hence $\liminf D_T\ge0$. The sum of $(x^*_t)$ converges, so $\limsup_T\sum_{t\le T}\beta^tU(x_t,x_{t+1})\le\sum_t\beta^tU(x^*_t,x^*_{t+1})$.
+@@ use Hall (1978), Journal of Political Economy 86(6) | Hall (1978), Journal of Political Economy 86(6)
+Kiểm định trên dữ liệu chỉ dùng phương trình Euler của người tiêu dùng, vì nó là điều kiện cần và không đòi hỏi giải cả mô hình.
+===
+Empirical tests use only the consumer's Euler equation, because it is necessary and does not require solving the whole model.
+@@ use Mô hình tăng trưởng tối ưu | The optimal growth model
+Đường yên ngựa là đường duy nhất thỏa cả Euler, khả thi và TVC. Các đường khác vi phạm khả thi hoặc TVC.
+===
+The saddle path is the only one that satisfies Euler, feasibility and the TVC. The other paths violate feasibility or the TVC.
+@@ pit
+**Đọc TVC là $x_t\to0$.** Trong mô hình tăng trưởng $k_t\to k^*>0$ mà TVC vẫn đúng, vì $\beta^tU_1\to0$. Điều phải về $0$ là giá trị chiết khấu.
+===
+**Reading the TVC as $x_t\to0$.** In the growth model $k_t\to k^*>0$ and the TVC still holds, because $\beta^tU_1\to0$. What must go to $0$ is the discounted value.
+@@ pit
+**Coi TVC là điều kiện cần trong mọi bài toán.** (b) chỉ dùng nó như điều kiện đủ. Tính cần thiết đòi hỏi thêm giả thiết; bài tập 3 cho một trường hợp.
+===
+**Treating the TVC as necessary in every problem.** Part (b) uses it only as a sufficient condition. Necessity needs extra assumptions; exercise 3 gives one case.
+@@ pit
+**Nhầm TVC với điều kiện không Ponzi.** Điều kiện không Ponzi là một ràng buộc lên mọi kế hoạch, do người cho vay đặt ra. TVC là một tính chất của kế hoạch tối ưu.
+===
+**Confusing the TVC with the no-Ponzi condition.** The no-Ponzi condition is a constraint on every plan, imposed by lenders. The TVC is a property of the optimal plan.
+@@ ex 1
+$\max\sum\beta^t\ln c_t$ với $k_{t+1}=Ak_t^\alpha-c_t$, $\alpha\in(0,1)$, $A>0$. Chứng minh chính sách $k_{t+1}=\alpha\beta Ak_t^\alpha$ thỏa Euler và TVC. Kết luận gì?
+===
+$\max\sum\beta^t\ln c_t$ with $k_{t+1}=Ak_t^\alpha-c_t$, $\alpha\in(0,1)$, $A>0$. Show that the policy $k_{t+1}=\alpha\beta Ak_t^\alpha$ satisfies Euler and the TVC. What follows?
+@@ hint
+$U(k,k')=\ln(Ak^\alpha-k')$.
+===
+$U(k,k')=\ln(Ak^\alpha-k')$.
+@@ hint
+$c_t=(1-\alpha\beta)Ak_t^\alpha$.
+===
+$c_t=(1-\alpha\beta)Ak_t^\alpha$.
+@@ sol
+Euler: $\tfrac1{c_t}=\beta\tfrac{\alpha Ak_{t+1}^{\alpha-1}}{c_{t+1}}$. Vế phải là $\tfrac{\beta\alpha}{(1-\alpha\beta)k_{t+1}}=\tfrac{\beta\alpha}{(1-\alpha\beta)\alpha\beta Ak_t^\alpha}=\tfrac1{c_t}$. TVC: $\beta^tU_1k_t=\beta^t\tfrac{\alpha Ak_t^\alpha}{c_t}=\tfrac{\beta^t\alpha}{1-\alpha\beta}\to0$. $U$ lõm vì $Ak^\alpha-k'$ lõm và $\ln$ tăng, lõm; $U_1>0$. $k_t$ hội tụ về một mức dương nên tổng hội tụ. Theo (b), chính sách tối ưu.
+===
+Euler: $\tfrac1{c_t}=\beta\tfrac{\alpha Ak_{t+1}^{\alpha-1}}{c_{t+1}}$. The right side is $\tfrac{\beta\alpha}{(1-\alpha\beta)k_{t+1}}=\tfrac{\beta\alpha}{(1-\alpha\beta)\alpha\beta Ak_t^\alpha}=\tfrac1{c_t}$. TVC: $\beta^tU_1k_t=\beta^t\tfrac{\alpha Ak_t^\alpha}{c_t}=\tfrac{\beta^t\alpha}{1-\alpha\beta}\to0$. $U$ is concave because $Ak^\alpha-k'$ is concave and $\ln$ is increasing and concave; $U_1>0$. $k_t$ converges to a positive level, so the sum converges. By (b) the policy is optimal.
+@@ ex 2
+Tiết kiệm: $\max\sum\beta^t\tfrac{c_t^{1-\sigma}}{1-\sigma}$, $a_{t+1}=R(a_t-c_t)\ge0$, $\sigma>0$, $\sigma\ne1$, $a_0>0$. Đặt $G=(\beta R)^{1/\sigma}$. Tìm kế hoạch tối ưu và điều kiện trên tham số để TVC đúng.
+===
+Saving: $\max\sum\beta^t\tfrac{c_t^{1-\sigma}}{1-\sigma}$, $a_{t+1}=R(a_t-c_t)\ge0$, $\sigma>0$, $\sigma\ne1$, $a_0>0$. Let $G=(\beta R)^{1/\sigma}$. Find the optimal plan and the condition on parameters for the TVC.
+@@ hint
+Euler: $c_{t+1}=Gc_t$. Thử $a_{t+1}=Ga_t$.
+===
+Euler: $c_{t+1}=Gc_t$. Try $a_{t+1}=Ga_t$.
+@@ hint
+$U(a,a')=u(a-a'/R)$, nên $U_1=c^{-\sigma}$.
+===
+$U(a,a')=u(a-a'/R)$, so $U_1=c^{-\sigma}$.
+@@ sol
+$U_2=-\tfrac1Rc_t^{-\sigma}$ và Euler là $c_t^{-\sigma}=\beta Rc_{t+1}^{-\sigma}$, tức $c_{t+1}=Gc_t$. Với $a_{t+1}=Ga_t$: $c_t=(1-\tfrac GR)a_t$, dương khi $G<R$. TVC: $\beta^tc_t^{-\sigma}a_t$ tỉ lệ với $(\beta G^{1-\sigma})^t$. Vì $G^\sigma=\beta R$, $\beta G^{1-\sigma}=\tfrac GR$, nên TVC đúng khi và chỉ khi $G<R$, tức $\beta^{1/\sigma}R^{1/\sigma-1}<1$. Cùng điều kiện làm tổng lợi ích hội tụ. $U$ lõm, $U_1>0$, $a\ge0$, nên (b) cho tối ưu.
+===
+$U_2=-\tfrac1Rc_t^{-\sigma}$ and Euler is $c_t^{-\sigma}=\beta Rc_{t+1}^{-\sigma}$, that is $c_{t+1}=Gc_t$. With $a_{t+1}=Ga_t$: $c_t=(1-\tfrac GR)a_t$, positive when $G<R$. TVC: $\beta^tc_t^{-\sigma}a_t$ is proportional to $(\beta G^{1-\sigma})^t$. Since $G^\sigma=\beta R$, $\beta G^{1-\sigma}=\tfrac GR$, so the TVC holds if and only if $G<R$, that is $\beta^{1/\sigma}R^{1/\sigma-1}<1$. The same condition makes the utility sum converge. $U$ is concave, $U_1>0$, $a\ge0$, so (b) gives optimality.
+@@ ex 3
+**Khi nào TVC là cần.** Giả sử $0\in X$, $U$ lõm và bị chặn, $U_1\ge0$, và kế hoạch tối ưu $(x^*_t)$ ở trong như trong định lý. Giả sử $V^*$ khả vi tại mỗi $x^*_t$ với $\nabla V^*(x^*_t)=U_1(x^*_t,x^*_{t+1})$ (định lý bao). Chứng minh TVC đúng.
+===
+**When the TVC is necessary.** Suppose $0\in X$, $U$ is concave and bounded, $U_1\ge0$, and the optimal plan $(x^*_t)$ is interior as in the theorem. Suppose $V^*$ is differentiable at each $x^*_t$ with $\nabla V^*(x^*_t)=U_1(x^*_t,x^*_{t+1})$ (envelope theorem). Prove that the TVC holds.
+@@ hint
+Chứng minh $V^*$ lõm.
+===
+Show that $V^*$ is concave.
+@@ hint
+Viết bất đẳng thức gradient của $V^*$ tại $x^*_t$, so với điểm $0$.
+===
+Write the gradient inequality of $V^*$ at $x^*_t$, compared with the point $0$.
+@@ sol
+$V^*$ lõm: tổ hợp lồi của hai kế hoạch khả thi là khả thi vì $G$ lồi, và $U$ lõm. $V^*$ bị chặn vì $U$ bị chặn. Bất đẳng thức gradient tại $x^*_t$: $V^*(0)\le V^*(x^*_t)+\nabla V^*(x^*_t)\cdot(0-x^*_t)$. Do đó
+$$0\le\beta^tU_1(x^*_t,x^*_{t+1})\cdot x^*_t\le\beta^t[V^*(x^*_t)-V^*(0)]\to0,$$
+bất đẳng thức trái vì $U_1\ge0$ và $x^*_t\ge0$. Giả thiết $U$ bị chặn và $\beta<1$ là nơi lập luận có thể hỏng.
+===
+$V^*$ is concave: a convex combination of two feasible plans is feasible because $G$ is convex, and $U$ is concave. $V^*$ is bounded because $U$ is. The gradient inequality at $x^*_t$: $V^*(0)\le V^*(x^*_t)+\nabla V^*(x^*_t)\cdot(0-x^*_t)$. Hence
+$$0\le\beta^tU_1(x^*_t,x^*_{t+1})\cdot x^*_t\le\beta^t[V^*(x^*_t)-V^*(0)]\to0,$$
+the left inequality because $U_1\ge0$ and $x^*_t\ge0$. The assumptions that $U$ is bounded and $\beta<1$ are where the argument can fail.
+@@ note $U_1,\ U_2$
+gradient của $U(x,y)$ theo $x$ và theo $y$
+===
+gradients of $U(x,y)$ in $x$ and in $y$

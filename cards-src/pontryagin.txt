@@ -1,0 +1,219 @@
+@@ id pontryagin | pontryagin
+@@ title
+Nguyên lý cực đại Pontryagin
+===
+Pontryagin's maximum principle
+@@ hook
+Mỗi khoảnh khắc phải chọn đầu tư bao nhiêu, và mỗi lựa chọn ảnh hưởng mọi khoảnh khắc sau. Một con số duy nhất tóm được toàn bộ tương lai đó: giá bóng của vốn.
+===
+At every instant an investment must be chosen, and each choice affects all later instants. A single number summarizes that whole future: the shadow price of capital.
+@@ intuition
+Biến đồng trạng thái $\mu(t)$ là giá trị của một đơn vị $x$ có thêm tại thời điểm $t$. Khi biết giá này, bài toán động trở thành một dãy bài toán tĩnh: tại mỗi $t$, chọn $y$ để tối đa hóa lợi ích hôm nay cộng giá trị của phần $x$ tạo thêm. Tổng đó là Hamiltonian.
+
+Giá bóng phải tự nhất quán. Nó thay đổi theo thời gian như giá của một tài sản, và ở cuối kỳ thì bằng $0$ nếu $x$ để lại không còn ích gì.
+===
+The costate $\mu(t)$ is the value of one extra unit of $x$ at time $t$. Once this price is known, the dynamic problem becomes a family of static ones: at each $t$ choose $y$ to maximize today's payoff plus the value of the $x$ created. That sum is the Hamiltonian.
+
+The shadow price must be self-consistent. It moves over time like the price of an asset, and at the final date it is $0$ if leftover $x$ is useless.
+@@ def bài toán điều khiển | control problem
+$\max\int_0^Te^{-\rho t}f(x(t),y(t))\,dt$ với $\dot x=g(x,y)$, $x(0)=x_0$, $x(t)\in X$, $y(t)\in Y$, $x(T)$ tự do. $x$ là trạng thái, $y$ là điều khiển, $\rho\ge0$.
+===
+$\max\int_0^Te^{-\rho t}f(x(t),y(t))\,dt$ subject to $\dot x=g(x,y)$, $x(0)=x_0$, $x(t)\in X$, $y(t)\in Y$, $x(T)$ free. $x$ is the state, $y$ the control, $\rho\ge0$.
+@@ def Hamiltonian giá trị hiện hành | current-value Hamiltonian
+$H(x,y,\mu)=f(x,y)+\mu g(x,y)$. Hamiltonian cực đại hóa là $M(x,\mu)=\max_{y\in Y}H(x,y,\mu)$.
+===
+$H(x,y,\mu)=f(x,y)+\mu g(x,y)$. The maximized Hamiltonian is $M(x,\mu)=\max_{y\in Y}H(x,y,\mu)$.
+@@ def giá trị quy về hiện tại | present value
+$\lambda(t)=e^{-\rho t}\mu(t)$ là giá bóng tính theo đơn vị của thời điểm $0$. Với $\lambda$, phương trình đồng trạng thái là $\dot\lambda=-e^{-\rho t}H_x$.
+===
+$\lambda(t)=e^{-\rho t}\mu(t)$ is the shadow price in units of date $0$. In terms of $\lambda$ the costate equation is $\dot\lambda=-e^{-\rho t}H_x$.
+@@ statement
+Cho $X,Y\subseteq\mathbb{R}$ là các khoảng mở, $f,g$ khả vi liên tục.
+
+(a) **Cần.** Cho $T<\infty$ và $\hat y$ liên tục, tối ưu, với trạng thái $\hat x$. Khi đó có $\mu$ khả vi liên tục sao cho với mọi $t\in[0,T]$:
+$$H_y(\hat x,\hat y,\mu)=0,\qquad\dot\mu=\rho\mu-H_x(\hat x,\hat y,\mu),\qquad\mu(T)=0.$$
+
+(b) **Đủ (Arrow).** Cho $(\hat x,\hat y)$ khả thi và $\mu$ thỏa phương trình đồng trạng thái. Giả sử với mỗi $t$, $\hat y(t)$ tối đa hóa $H(\hat x(t),\cdot,\mu(t))$ trên $Y$ và $M(\cdot,\mu(t))$ hữu hạn, lõm trên $X$. Khi đó $(\hat x,\hat y)$ tối ưu nếu một trong hai điều sau đúng:
+
+- $T<\infty$ và $\mu(T)=0$;
+- $T=\infty$, $\int_0^\infty e^{-\rho t}f(\hat x,\hat y)dt$ hội tụ, $X\subseteq\mathbb{R}_+$, $\mu\ge0$ và $\lim_{t\to\infty}e^{-\rho t}\mu(t)\hat x(t)=0$ (transversality).
+===
+Let $X,Y\subseteq\mathbb{R}$ be open intervals and $f,g$ continuously differentiable.
+
+(a) **Necessity.** Let $T<\infty$ and let $\hat y$ be continuous and optimal, with state $\hat x$. Then there is a continuously differentiable $\mu$ such that for all $t\in[0,T]$:
+$$H_y(\hat x,\hat y,\mu)=0,\qquad\dot\mu=\rho\mu-H_x(\hat x,\hat y,\mu),\qquad\mu(T)=0.$$
+
+(b) **Sufficiency (Arrow).** Let $(\hat x,\hat y)$ be feasible and let $\mu$ satisfy the costate equation. Suppose that for each $t$, $\hat y(t)$ maximizes $H(\hat x(t),\cdot,\mu(t))$ over $Y$ and $M(\cdot,\mu(t))$ is finite and concave on $X$. Then $(\hat x,\hat y)$ is optimal if one of the following holds:
+
+- $T<\infty$ and $\mu(T)=0$;
+- $T=\infty$, $\int_0^\infty e^{-\rho t}f(\hat x,\hat y)dt$ converges, $X\subseteq\mathbb{R}_+$, $\mu\ge0$ and $\lim_{t\to\infty}e^{-\rho t}\mu(t)\hat x(t)=0$ (transversality).
+@@ cond term | Điều kiện cuối: $\mu(T)=0$ hoặc transversality | End condition: $\mu(T)=0$ or transversality
+@@ role
+Chọn đúng một đường trong họ các đường thỏa hai điều kiện còn lại.
+===
+It selects one path from the family that satisfies the other two conditions.
+@@ counter
+$f=x-\tfrac12y^2$, $g=y-\tfrac15x$, $\rho=\tfrac1{10}$, $T=5$. $H$ lõm, $y=\mu$ và $\dot\mu=\tfrac3{10}\mu-1$ có một họ nghiệm theo $\mu(0)$. Chỉ $\mu(0)=\tfrac{1-e^{-1.5}}{0.3}\approx2.59$ cho $\mu(5)=0$. Với $\mu(0)=2$ mọi điều kiện khác vẫn đúng, nhưng mục tiêu thấp hơn khoảng $3.89$.
+===
+$f=x-\tfrac12y^2$, $g=y-\tfrac15x$, $\rho=\tfrac1{10}$, $T=5$. $H$ is concave, $y=\mu$, and $\dot\mu=\tfrac3{10}\mu-1$ has a family of solutions indexed by $\mu(0)$. Only $\mu(0)=\tfrac{1-e^{-1.5}}{0.3}\approx2.59$ gives $\mu(5)=0$. With $\mu(0)=2$ all other conditions still hold, but the objective is lower by about $3.89$.
+@@ weaker
+Chứng minh chỉ cần $\liminf_{t\to T}e^{-\rho t}\mu(t)(\hat x(t)-x(t))\le0$ cho mỗi đường khả thi $x$. Nếu có ràng buộc $x(T)\ge0$, đủ là $\mu(T)\ge0$ và $\mu(T)\hat x(T)=0$.
+===
+The proof only needs $\liminf_{t\to T}e^{-\rho t}\mu(t)(\hat x(t)-x(t))\le0$ for each feasible path $x$. Under a constraint $x(T)\ge0$ it is enough that $\mu(T)\ge0$ and $\mu(T)\hat x(T)=0$.
+@@ cond conc | $M(\cdot,\mu(t))$ lõm theo $x$ | $M(\cdot,\mu(t))$ is concave in $x$
+@@ role
+Biến điều kiện dọc $\hat x$ thành so sánh với mọi đường khác.
+===
+It turns conditions along $\hat x$ into a comparison with every other path.
+@@ counter
+$f=\tfrac12x^2-\tfrac12y^2$, $g=y$, $\rho=0$, $x_0=0$, $T=3$. $\hat x=\hat y=\mu=0$ thỏa mọi điều kiện còn lại. $M=\tfrac12x^2+\tfrac12\mu^2$ lồi theo $x$. Đường $x(t)=s\sin\tfrac{\pi t}6$ cho mục tiêu $\tfrac34s^2\big(1-\tfrac{\pi^2}{36}\big)>0$ với mọi $s\ne0$.
+===
+$f=\tfrac12x^2-\tfrac12y^2$, $g=y$, $\rho=0$, $x_0=0$, $T=3$. $\hat x=\hat y=\mu=0$ satisfies all other conditions. $M=\tfrac12x^2+\tfrac12\mu^2$ is convex in $x$. The path $x(t)=s\sin\tfrac{\pi t}6$ gives the objective $\tfrac34s^2\big(1-\tfrac{\pi^2}{36}\big)>0$ for every $s\ne0$.
+@@ weaker
+$H$ lõm theo $(x,y)$ (Mangasarian) mạnh hơn: nó kéo theo $M$ lõm. Chiều ngược lại không đúng, nên điều kiện của Arrow phủ nhiều bài toán hơn.
+===
+Concavity of $H$ in $(x,y)$ (Mangasarian) is stronger: it implies that $M$ is concave. The converse fails, so Arrow's condition covers more problems.
+@@ cond - | $\hat y(t)$ tối đa hóa $H$, không chỉ $H_y=0$ | $\hat y(t)$ maximizes $H$, not only $H_y=0$
+@@ role
+Để $H(x,y,\mu)\le M(x,\mu)$ thành đẳng thức dọc đường đang xét.
+===
+So that $H(x,y,\mu)\le M(x,\mu)$ is an equality along the path considered.
+@@ counter
+$f=\tfrac{y^2}{1+y^4}$, $g=0$. $\hat y=0$ có $H_y=0$, $\mu=0$, và $M=\tfrac12$ là hằng số nên lõm. Nhưng $\hat y=0$ là cực tiểu của $H$; $y=1$ cho $\tfrac12$ tại mọi thời điểm.
+===
+$f=\tfrac{y^2}{1+y^4}$, $g=0$. $\hat y=0$ has $H_y=0$, $\mu=0$, and $M=\tfrac12$ is constant, hence concave. But $\hat y=0$ minimizes $H$; $y=1$ earns $\tfrac12$ at every instant.
+@@ weaker
+Khi $H$ lõm theo $y$, $H_y=0$ là đủ để tối đa hóa.
+===
+When $H$ is concave in $y$, $H_y=0$ is enough for a maximum.
+@@ cond - | $T=\infty$: $x\ge0$ và $\mu\ge0$ | $T=\infty$: $x\ge0$ and $\mu\ge0$
+@@ role
+Để bỏ được số hạng $e^{-\rho t}\mu x$ của đường cạnh tranh.
+===
+So that the term $e^{-\rho t}\mu x$ of the competing path can be dropped.
+@@ counter
+$f=\ln c$, $\dot a=\rho a-c$, $a_0=1$, cho nợ tùy ý ($X=\mathbb{R}$). $\hat c=\rho$, $\hat a=1$, $\mu=\tfrac1\rho$ thỏa mọi điều kiện khác và $e^{-\rho t}\mu\hat a\to0$. Nhưng $c=2\rho$ cũng khả thi, với $a(t)=2-e^{\rho t}\to-\infty$, và tốt hơn.
+===
+$f=\ln c$, $\dot a=\rho a-c$, $a_0=1$, unlimited debt allowed ($X=\mathbb{R}$). $\hat c=\rho$, $\hat a=1$, $\mu=\tfrac1\rho$ satisfies all other conditions and $e^{-\rho t}\mu\hat a\to0$. But $c=2\rho$ is also feasible, with $a(t)=2-e^{\rho t}\to-\infty$, and is better.
+@@ weaker
+Điều kiện không Ponzi $\liminf_te^{-\rho t}\mu(t)x(t)\ge0$ cho mọi đường khả thi.
+===
+The no-Ponzi condition $\liminf_te^{-\rho t}\mu(t)x(t)\ge0$ for every feasible path.
+@@ sketch
+(a) Nhiễu điều khiển $\hat y+\varepsilon\eta$ và đạo hàm mục tiêu theo $\varepsilon$. Chọn $\mu$ để mọi ảnh hưởng gián tiếp qua $x$ triệt tiêu, chỉ còn $\int e^{-\rho t}H_y\eta\,dt=0$ với mọi $\eta$. (b) So hai đường: hiệu của lợi ích lớn hơn hoặc bằng một đạo hàm toàn phần, nên tích phân chỉ còn số hạng biên.
+===
+(a) Perturb the control to $\hat y+\varepsilon\eta$ and differentiate the objective in $\varepsilon$. Choose $\mu$ so that every indirect effect through $x$ cancels, leaving $\int e^{-\rho t}H_y\eta\,dt=0$ for all $\eta$. (b) Compare two paths: the payoff difference is at least a total derivative, so only a boundary term remains after integration.
+@@ step
+(a) Điều kiện cần, bằng nhiễu.
+--
+Cho $\eta$ liên tục trên $[0,T]$. $Y$ mở và $\hat y$ liên tục trên một tập compact, nên $\hat y+\varepsilon\eta$ nhận giá trị trong $Y$ khi $|\varepsilon|$ nhỏ. Gọi $x_\varepsilon$ là trạng thái tương ứng; nó tồn tại trên $[0,T]$, nằm trong $X$ và khả vi theo $\varepsilon$ (sự phụ thuộc trơn của nghiệm phương trình vi phân vào tham số). $z=\partial_\varepsilon x_\varepsilon|_{\varepsilon=0}$ thỏa $\dot z=g_xz+g_y\eta$, $z(0)=0$, các đạo hàm tính dọc $(\hat x,\hat y)$. Gọi $\mu$ là nghiệm của phương trình tuyến tính $\dot\mu=\rho\mu-f_x-\mu g_x$ với $\mu(T)=0$. Khi đó
+$$\frac d{dt}(e^{-\rho t}\mu z)=e^{-\rho t}(-f_xz+\mu g_y\eta).$$
+Tích phân, với $z(0)=0$ và $\mu(T)=0$: $\int e^{-\rho t}f_xz\,dt=\int e^{-\rho t}\mu g_y\eta\,dt$. Mục tiêu $J(\varepsilon)$ có cực đại tại $0$, nên $0=J'(0)=\int e^{-\rho t}(f_xz+f_y\eta)dt=\int e^{-\rho t}H_y\eta\,dt$. Chọn $\eta=H_y$: $\int e^{-\rho t}H_y^2dt=0$, và $H_y$ liên tục nên $H_y\equiv0$.
+===
+(a) Necessary conditions, by perturbation.
+--
+Let $\eta$ be continuous on $[0,T]$. $Y$ is open and $\hat y$ is continuous on a compact set, so $\hat y+\varepsilon\eta$ takes values in $Y$ for small $|\varepsilon|$. Let $x_\varepsilon$ be the corresponding state; it exists on $[0,T]$, lies in $X$ and is differentiable in $\varepsilon$ (smooth dependence of solutions of differential equations on parameters). $z=\partial_\varepsilon x_\varepsilon|_{\varepsilon=0}$ satisfies $\dot z=g_xz+g_y\eta$, $z(0)=0$, with derivatives taken along $(\hat x,\hat y)$. Let $\mu$ solve the linear equation $\dot\mu=\rho\mu-f_x-\mu g_x$ with $\mu(T)=0$. Then
+$$\frac d{dt}(e^{-\rho t}\mu z)=e^{-\rho t}(-f_xz+\mu g_y\eta).$$
+Integrate, with $z(0)=0$ and $\mu(T)=0$: $\int e^{-\rho t}f_xz\,dt=\int e^{-\rho t}\mu g_y\eta\,dt$. The objective $J(\varepsilon)$ is maximal at $0$, so $0=J'(0)=\int e^{-\rho t}(f_xz+f_y\eta)dt=\int e^{-\rho t}H_y\eta\,dt$. Choose $\eta=H_y$: $\int e^{-\rho t}H_y^2dt=0$, and $H_y$ is continuous, so $H_y\equiv0$.
+@@ step 2,3
+(b) Bước 1: hiệu lợi ích lớn hơn hoặc bằng một đạo hàm toàn phần.
+--
+Cho $(x,y)$ khả thi. $f=H-\mu\dot x$ dọc mọi đường, nên $f(\hat x,\hat y)-f(x,y)=H(\hat x,\hat y,\mu)-H(x,y,\mu)-\mu(\dot{\hat x}-\dot x)$. $\hat y$ tối đa hóa (điều kiện 3): $H(\hat x,\hat y,\mu)=M(\hat x,\mu)$, còn $H(x,y,\mu)\le M(x,\mu)$. $M$ lõm (điều kiện 2) nên có $p$ với $M(x',\mu)\le M(\hat x,\mu)+p(x'-\hat x)$ với mọi $x'\in X$. Hàm $x'\mapsto H(x',\hat y,\mu)$ nằm dưới $M$ và bằng $M$ tại điểm trong $\hat x$, nên $p=H_x(\hat x,\hat y,\mu)=\rho\mu-\dot\mu$. Vậy
+$$e^{-\rho t}[f(\hat x,\hat y)-f(x,y)]\ge e^{-\rho t}[(\rho\mu-\dot\mu)(\hat x-x)-\mu(\dot{\hat x}-\dot x)]=-\frac d{dt}\big[e^{-\rho t}\mu(\hat x-x)\big].$$
+===
+(b) Step 1: the payoff difference is at least a total derivative.
+--
+Let $(x,y)$ be feasible. Along any path $f=H-\mu\dot x$, so $f(\hat x,\hat y)-f(x,y)=H(\hat x,\hat y,\mu)-H(x,y,\mu)-\mu(\dot{\hat x}-\dot x)$. $\hat y$ is a maximizer (condition 3): $H(\hat x,\hat y,\mu)=M(\hat x,\mu)$, while $H(x,y,\mu)\le M(x,\mu)$. $M$ is concave (condition 2), so there is $p$ with $M(x',\mu)\le M(\hat x,\mu)+p(x'-\hat x)$ for all $x'\in X$. The function $x'\mapsto H(x',\hat y,\mu)$ lies below $M$ and equals it at the interior point $\hat x$, so $p=H_x(\hat x,\hat y,\mu)=\rho\mu-\dot\mu$. Hence
+$$e^{-\rho t}[f(\hat x,\hat y)-f(x,y)]\ge e^{-\rho t}[(\rho\mu-\dot\mu)(\hat x-x)-\mu(\dot{\hat x}-\dot x)]=-\frac d{dt}\big[e^{-\rho t}\mu(\hat x-x)\big].$$
+@@ step 1,4
+(b) Bước 2: số hạng biên.
+--
+Tích phân từ $0$ tới $S$, với $\hat x(0)=x(0)$: hiệu của hai tích phân tới $S$ ít nhất là $-e^{-\rho S}\mu(S)(\hat x(S)-x(S))$. Nếu $T<\infty$, lấy $S=T$; $\mu(T)=0$ (điều kiện 1) cho hiệu $\ge0$. Nếu $T=\infty$, $\mu(S)x(S)\ge0$ (điều kiện 4), nên hiệu ít nhất là $-e^{-\rho S}\mu(S)\hat x(S)\to0$ (điều kiện 1). Vậy $\limsup_S\int_0^Se^{-\rho t}f(x,y)dt\le\int_0^\infty e^{-\rho t}f(\hat x,\hat y)dt$.
+===
+(b) Step 2: the boundary term.
+--
+Integrate from $0$ to $S$, with $\hat x(0)=x(0)$: the difference of the integrals up to $S$ is at least $-e^{-\rho S}\mu(S)(\hat x(S)-x(S))$. If $T<\infty$, take $S=T$; $\mu(T)=0$ (condition 1) makes the difference $\ge0$. If $T=\infty$, $\mu(S)x(S)\ge0$ (condition 4), so the difference is at least $-e^{-\rho S}\mu(S)\hat x(S)\to0$ (condition 1). Hence $\limsup_S\int_0^Se^{-\rho t}f(x,y)dt\le\int_0^\infty e^{-\rho t}f(\hat x,\hat y)dt$.
+@@ use Mô hình Ramsey thời gian liên tục | The Ramsey model in continuous time
+$\mu$ là lợi ích biên của tiêu dùng, và phương trình đồng trạng thái trở thành phương trình Euler. Xem bài tập 2 và thẻ ramsey-phase.
+===
+$\mu$ is the marginal utility of consumption, and the costate equation becomes the Euler equation. See exercise 2 and the ramsey-phase card.
+@@ use Lý thuyết q của đầu tư | The q-theory of investment
+$\mu$ là $q$ biên: giá trị của một đơn vị vốn trong hãng. Đầu tư là hàm tăng của $q$.
+===
+$\mu$ is marginal $q$: the value of a unit of capital inside the firm. Investment is an increasing function of $q$.
+@@ pit
+**Coi transversality là điều kiện cần cho mọi bài toán vô hạn.** Với $\max\int_0^\infty(1-x)y\,dt$, $\dot x=(1-x)y$, $x(0)=0$, $y\in(0,1)$, đường $\hat y=\tfrac12$ tối ưu vì mục tiêu là $\lim x(t)\le1$. Nhưng $H_y=(1+\mu)(1-x)=0$ buộc $\mu=-1$, và $\mu\hat x\to-1$ (Halkin 1974). Định lý 7.14 của Acemoglu cho tính cần thiết khi $\rho>0$ và có thêm giả thiết.
+===
+**Treating transversality as necessary in every infinite-horizon problem.** For $\max\int_0^\infty(1-x)y\,dt$, $\dot x=(1-x)y$, $x(0)=0$, $y\in(0,1)$, the path $\hat y=\tfrac12$ is optimal because the objective is $\lim x(t)\le1$. Yet $H_y=(1+\mu)(1-x)=0$ forces $\mu=-1$, and $\mu\hat x\to-1$ (Halkin 1974). Acemoglu's Theorem 7.14 gives necessity when $\rho>0$ and further assumptions hold.
+@@ pit
+**Trộn hai quy ước.** Với $\mu$ có số hạng $\rho\mu$; với $\lambda=e^{-\rho t}\mu$ thì không. Quên một trong hai làm sai tốc độ tăng của tiêu dùng.
+===
+**Mixing the two conventions.** With $\mu$ there is a term $\rho\mu$; with $\lambda=e^{-\rho t}\mu$ there is none. Dropping it gives the wrong growth rate of consumption.
+@@ pit
+**Đặt $\mu(T)=0$ khi $x(T)$ bị cố định.** Nếu $x(T)$ cho trước, $\mu(T)$ tự do; nếu $x(T)\ge0$, dùng điều kiện bù như trong KKT.
+===
+**Setting $\mu(T)=0$ when $x(T)$ is fixed.** If $x(T)$ is given, $\mu(T)$ is free; if $x(T)\ge0$, use complementary slackness as in KKT.
+@@ ex 1
+$\max\int_0^Te^{-\rho t}(x-\tfrac12y^2)dt$, $\dot x=y-\delta x$, $x(0)=x_0$, $x(T)$ tự do, $\delta,\rho>0$. (a) Tìm $\hat y$ và giải thích dạng của nó. (b) Chứng minh với mọi điều khiển $y$ liên tục, mục tiêu thấp hơn tối ưu đúng $\tfrac12\int_0^Te^{-\rho t}(y-\hat y)^2dt$.
+===
+$\max\int_0^Te^{-\rho t}(x-\tfrac12y^2)dt$, $\dot x=y-\delta x$, $x(0)=x_0$, $x(T)$ free, $\delta,\rho>0$. (a) Find $\hat y$ and explain its shape. (b) Show that for every continuous control $y$ the objective falls short of the optimum by exactly $\tfrac12\int_0^Te^{-\rho t}(y-\hat y)^2dt$.
+@@ hint
+$H_y=-y+\mu$.
+===
+$H_y=-y+\mu$.
+@@ hint
+Trong bước 1 của (b), tính $H(\hat x,\hat y,\mu)-H(x,y,\mu)$ chính xác.
+===
+In step 1 of (b), compute $H(\hat x,\hat y,\mu)-H(x,y,\mu)$ exactly.
+@@ sol
+(a) $\hat y=\mu$, $\dot\mu=(\rho+\delta)\mu-1$, $\mu(T)=0$, nên $\hat y(t)=\tfrac{1-e^{-(\rho+\delta)(T-t)}}{\rho+\delta}$. Đầu tư giảm dần về $0$: một đơn vị vốn tạo ra gần cuối chỉ sinh lợi trong thời gian ngắn. $H$ lõm nên đây là tối ưu theo (b).
+
+(b) $H=x-\tfrac12y^2+\mu(y-\delta x)$ tuyến tính theo $x$, và với $\hat y=\mu$: $H(\hat x,\hat y,\mu)-H(x,y,\mu)=(1-\delta\mu)(\hat x-x)+\tfrac12(y-\hat y)^2$. $1-\delta\mu=H_x=\rho\mu-\dot\mu$. Vậy trong bước 1 của (b) có đẳng thức với số hạng thêm $\tfrac12e^{-\rho t}(y-\hat y)^2$. Tích phân, số hạng biên bằng $0$ vì $\mu(T)=0$ và $\hat x(0)=x(0)$.
+===
+(a) $\hat y=\mu$, $\dot\mu=(\rho+\delta)\mu-1$, $\mu(T)=0$, so $\hat y(t)=\tfrac{1-e^{-(\rho+\delta)(T-t)}}{\rho+\delta}$. Investment falls to $0$: capital created near the end pays off only for a short time. $H$ is concave, so this is optimal by (b).
+
+(b) $H=x-\tfrac12y^2+\mu(y-\delta x)$ is linear in $x$, and with $\hat y=\mu$: $H(\hat x,\hat y,\mu)-H(x,y,\mu)=(1-\delta\mu)(\hat x-x)+\tfrac12(y-\hat y)^2$. $1-\delta\mu=H_x=\rho\mu-\dot\mu$. So step 1 of (b) holds with equality and the extra term $\tfrac12e^{-\rho t}(y-\hat y)^2$. Integrate; the boundary term is $0$ because $\mu(T)=0$ and $\hat x(0)=x(0)$.
+@@ ex 2
+Mô hình Ramsey: $\max\int_0^\infty e^{-\rho t}\tfrac{c^{1-\sigma}}{1-\sigma}dt$, $\dot k=f(k)-\delta k-c$, $k\ge0$, $f$ tăng và lõm, $\sigma>0$, $\sigma\ne1$. (a) Suy ra phương trình Euler. (b) Chứng minh một đường hội tụ về $(k^*,c^*)$ dương và thỏa Euler là tối ưu.
+===
+The Ramsey model: $\max\int_0^\infty e^{-\rho t}\tfrac{c^{1-\sigma}}{1-\sigma}dt$, $\dot k=f(k)-\delta k-c$, $k\ge0$, $f$ increasing and concave, $\sigma>0$, $\sigma\ne1$. (a) Derive the Euler equation. (b) Show that a path converging to a positive $(k^*,c^*)$ and satisfying Euler is optimal.
+@@ hint
+$c^{-\sigma}=\mu$. Lấy log rồi đạo hàm.
+===
+$c^{-\sigma}=\mu$. Take logs and differentiate.
+@@ hint
+Kiểm tra bốn điều kiện của (b).
+===
+Check the four conditions of (b).
+@@ sol
+(a) $H=\tfrac{c^{1-\sigma}}{1-\sigma}+\mu(f(k)-\delta k-c)$. $H_c=0$ cho $\mu=c^{-\sigma}$. $\dot\mu=\rho\mu-\mu(f'(k)-\delta)$. Vì $\tfrac{\dot\mu}\mu=-\sigma\tfrac{\dot c}c$: $\tfrac{\dot c}c=\tfrac{f'(k)-\delta-\rho}\sigma$.
+
+(b) $\mu=c^{-\sigma}>0$ và $k\ge0$ (điều kiện 4). $H$ lõm theo $c$, nên $H_c=0$ cho cực đại (điều kiện 3). $M$ bằng $\mu(f(k)-\delta k)$ cộng một số hạng không phụ thuộc $k$, nên lõm vì $f$ lõm và $\mu>0$ (điều kiện 2). $\mu k\to(c^*)^{-\sigma}k^*$ hữu hạn, nên $e^{-\rho t}\mu k\to0$ (điều kiện 1). $c$ bị chặn và cách xa $0$ khi $t$ lớn, nên tích phân hội tụ. Định lý (b) áp dụng.
+===
+(a) $H=\tfrac{c^{1-\sigma}}{1-\sigma}+\mu(f(k)-\delta k-c)$. $H_c=0$ gives $\mu=c^{-\sigma}$. $\dot\mu=\rho\mu-\mu(f'(k)-\delta)$. Since $\tfrac{\dot\mu}\mu=-\sigma\tfrac{\dot c}c$: $\tfrac{\dot c}c=\tfrac{f'(k)-\delta-\rho}\sigma$.
+
+(b) $\mu=c^{-\sigma}>0$ and $k\ge0$ (condition 4). $H$ is concave in $c$, so $H_c=0$ gives a maximum (condition 3). $M=\text{a term constant in }k+\mu(f(k)-\delta k)$ is concave because $f$ is concave and $\mu>0$ (condition 2). $\mu k\to(c^*)^{-\sigma}k^*$, finite, so $e^{-\rho t}\mu k\to0$ (condition 1). $c$ is bounded and bounded away from $0$ for large $t$, so the integral converges. Theorem (b) applies.
+@@ ex 3
+Khai thác mỏ: $\max\int_0^Te^{-\rho t}\ln c\,dt$, $\dot x=-c$, $x(0)=x_0>0$, $x(T)\ge0$. (a) Sửa điều kiện cuối và chứng minh nó đủ. (b) Tìm $\hat c$. Điều gì xảy ra khi $T\to\infty$?
+===
+Extracting a mine: $\max\int_0^Te^{-\rho t}\ln c\,dt$, $\dot x=-c$, $x(0)=x_0>0$, $x(T)\ge0$. (a) Adapt the end condition and show that it is sufficient. (b) Find $\hat c$. What happens as $T\to\infty$?
+@@ hint
+Cần $\mu(T)(\hat x(T)-x(T))\le0$ với mọi $x(T)\ge0$.
+===
+What is needed is $\mu(T)(\hat x(T)-x(T))\le0$ for all $x(T)\ge0$.
+@@ hint
+$\dot\mu=\rho\mu$ và $c=1/\mu$.
+===
+$\dot\mu=\rho\mu$ and $c=1/\mu$.
+@@ sol
+(a) Nếu $\mu(T)\ge0$ và $\mu(T)\hat x(T)=0$ thì $\mu(T)(\hat x(T)-x(T))=-\mu(T)x(T)\le0$ khi $x(T)\ge0$. Bước 2 của (b) cho hiệu $\ge0$. Đây là điều kiện bù.
+
+(b) $H=\ln c-\mu c$, $c=1/\mu$, $H_x=0$ nên $\mu=\mu_0e^{\rho t}$ và $\hat c=\hat c_0e^{-\rho t}$. $\mu(T)>0$ nên $\hat x(T)=0$: $\hat c_0\tfrac{1-e^{-\rho T}}\rho=x_0$, $\hat c(t)=\tfrac{\rho x_0e^{-\rho t}}{1-e^{-\rho T}}$. $M$ không phụ thuộc $x$ nên lõm. Giá bóng tăng với tốc độ $\rho$, quy tắc Hotelling. Khi $T\to\infty$, $\hat c\to\rho x_0e^{-\rho t}=\rho\hat x(t)$, tương ứng với $c=(1-\beta)x$ ở thời gian rời rạc.
+===
+(a) If $\mu(T)\ge0$ and $\mu(T)\hat x(T)=0$, then $\mu(T)(\hat x(T)-x(T))=-\mu(T)x(T)\le0$ when $x(T)\ge0$. Step 2 of (b) makes the difference $\ge0$. This is complementary slackness.
+
+(b) $H=\ln c-\mu c$, $c=1/\mu$, $H_x=0$, so $\mu=\mu_0e^{\rho t}$ and $\hat c=\hat c_0e^{-\rho t}$. $\mu(T)>0$, so $\hat x(T)=0$: $\hat c_0\tfrac{1-e^{-\rho T}}\rho=x_0$, $\hat c(t)=\tfrac{\rho x_0e^{-\rho t}}{1-e^{-\rho T}}$. $M$ does not depend on $x$, hence is concave. The shadow price grows at rate $\rho$, Hotelling's rule. As $T\to\infty$, $\hat c\to\rho x_0e^{-\rho t}=\rho\hat x(t)$, the counterpart of $c=(1-\beta)x$ in discrete time.
+@@ note $\mu,\ \lambda$
+giá bóng theo giá trị hiện hành, và quy về thời điểm $0$
+===
+shadow price in current value, and in date $0$ value
