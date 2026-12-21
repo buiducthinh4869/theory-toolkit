@@ -22,8 +22,8 @@
     "en": "upper semicontinuous"
    },
    "text": {
-    "vi": "$f:K\\to\\mathbb{R}$ nửa liên tục trên tại $x$ nếu $\\limsup_n f(x_n)\\le f(x)$ với mọi dãy $x_n\\to x$ trong $K$. Tương đương: mọi tập $\\{x\\in K:f(x)\\ge\\alpha\\}$ đóng trong $K$.",
-    "en": "$f:K\\to\\mathbb{R}$ is upper semicontinuous at $x$ if $\\limsup_n f(x_n)\\le f(x)$ for every sequence $x_n\\to x$ in $K$. Equivalently, every set $\\{x\\in K:f(x)\\ge\\alpha\\}$ is closed in $K$."
+    "vi": "$f:K\\to\\mathbb{R}$ nửa liên tục trên tại $x$ nếu $\\limsup_n f(x_n)\\le f(x)$ với mọi dãy $x_n\\to x$ trong $K$. $f$ nửa liên tục trên nếu nó nửa liên tục trên tại mọi $x\\in K$; tương đương, mọi tập $\\{x\\in K:f(x)\\ge\\alpha\\}$ đóng trong $K$.",
+    "en": "$f:K\\to\\mathbb{R}$ is upper semicontinuous at $x$ if $\\limsup_n f(x_n)\\le f(x)$ for every sequence $x_n\\to x$ in $K$. $f$ is upper semicontinuous if it is so at every $x\\in K$; equivalently, every set $\\{x\\in K:f(x)\\ge\\alpha\\}$ is closed in $K$."
    }
   },
   {
@@ -57,8 +57,8 @@
     "en": "$f(x)=x/(1+x)$ on $K=[0,2)$. $\\sup_K f=\\tfrac23$, but $f(x)<\\tfrac23$ for every $x<2$. The sequence $x_n=2-\\tfrac1n$ has $f(x_n)\\to\\tfrac23$ and converges to $2\\notin K$."
    },
    "weaker": {
-    "vi": "Chỉ cần tập mức trên $\\{x\\in K:f(x)\\ge f(x_0)\\}$ đóng với một $x_0$, như ở (c).",
-    "en": "It suffices that one upper level set $\\{x\\in K:f(x)\\ge f(x_0)\\}$ be closed, as in (c)."
+    "vi": "Chỉ cần tập mức trên $\\{x\\in K:f(x)\\ge f(x_0)\\}$ đóng trong $\\mathbb{R}^n$ với một $x_0$, như ở (c).",
+    "en": "It suffices that one upper level set $\\{x\\in K:f(x)\\ge f(x_0)\\}$ be closed in $\\mathbb{R}^n$, as in (c)."
    }
   },
   {
@@ -143,8 +143,8 @@
     "en": "(a) The maximum is attained."
    },
    "argument": {
-    "vi": "$K$ đóng (điều kiện 1) và bị chặn (điều kiện 2), nên trên $\\mathbb{R}^n$ compact theo Heine–Borel. Có dãy con $x_{n_k}\\to x^*\\in K$. $f$ liên tục (điều kiện 3), nên $f(x_{n_k})\\to f(x^*)$. Nhưng $f(x_{n_k})\\to s$, nên $s=f(x^*)$ là hữu hạn và đạt được. Giá trị nhỏ nhất: áp dụng cho $-f$. $f$ bị chặn vì cả $\\max$ và $\\min$ hữu hạn.",
-    "en": "$K$ is closed (condition 1) and bounded (condition 2), so in $\\mathbb{R}^n$ it is compact by Heine–Borel. There is a subsequence $x_{n_k}\\to x^*\\in K$. $f$ is continuous (condition 3), so $f(x_{n_k})\\to f(x^*)$. But $f(x_{n_k})\\to s$, so $s=f(x^*)$ is finite and attained. For the minimum apply this to $-f$. $f$ is bounded because both the $\\max$ and the $\\min$ are finite."
+    "vi": "$K$ compact (trên $\\mathbb{R}^n$, theo Heine–Borel từ điều kiện 1 và 2), nên compact theo dãy. Có dãy con $x_{n_k}\\to x^*\\in K$. $f$ liên tục (điều kiện 3), nên $f(x_{n_k})\\to f(x^*)$. Nhưng $f(x_{n_k})\\to s$, nên $s=f(x^*)$ là hữu hạn và đạt được. Giá trị nhỏ nhất: áp dụng cho $-f$. $f$ bị chặn vì cả $\\max$ và $\\min$ hữu hạn.",
+    "en": "$K$ is compact (in $\\mathbb{R}^n$, by Heine–Borel from conditions 1 and 2), hence sequentially compact. There is a subsequence $x_{n_k}\\to x^*\\in K$. $f$ is continuous (condition 3), so $f(x_{n_k})\\to f(x^*)$. But $f(x_{n_k})\\to s$, so $s=f(x^*)$ is finite and attained. For the minimum apply this to $-f$. $f$ is bounded because both the $\\max$ and the $\\min$ are finite."
    },
    "uses": [
     1,
@@ -176,8 +176,8 @@
     "en": "Let $K'=\\{x\\in S:f(x)\\ge f(x_0)\\}$. $K'$ contains $x_0$, so it is nonempty. $K'=f^{-1}([f(x_0),\\infty))$ is closed in $S$ because $f$ is continuous (condition 3), and $S$ is closed, so $K'$ is closed in $\\mathbb{R}^n$. $K'$ is bounded by hypothesis. By (a), $f$ attains a maximum on $K'$ at some $x^*$. For $x\\in S\\setminus K'$, $f(x)<f(x_0)\\le f(x^*)$. So $x^*$ is a maximizer on all of $S$."
    },
    "uses": [
-    3,
-    4
+    1,
+    3
    ]
   }
  ],
@@ -281,8 +281,8 @@
     }
    ],
    "solution": {
-    "vi": "(a) Cho $s=\\sup f\\in(-\\infty,\\infty]$ và $\\alpha_k\\uparrow s$ với $\\alpha_k<s$. Mỗi $F_k=\\{f\\ge\\alpha_k\\}$ khác rỗng (vì $\\alpha_k<s$), đóng (nửa liên tục trên) và $F_{k+1}\\subseteq F_k$. Nếu $\\bigcap_kF_k=\\varnothing$, các tập mở $[0,1]\\setminus F_k$ phủ $[0,1]$, nên hữu hạn tập phủ được; vì chúng tăng, một tập $[0,1]\\setminus F_m$ đã phủ $[0,1]$, tức $F_m=\\varnothing$, mâu thuẫn. Vậy có $x^*\\in\\bigcap_kF_k$, và $f(x^*)\\ge\\alpha_k$ với mọi $k$, nên $f(x^*)\\ge s$. Do đó $s$ hữu hạn và $f(x^*)=s$.\n\n(b) $f(x)=x$ khi $x<1$ và $f(1)=0$. Tại $1$: $\\liminf_{x\\to1}f(x)=0\\ge f(1)$, nên $f$ nửa liên tục dưới; ở các điểm khác $f$ liên tục. $\\sup f=1$ không đạt.\n\n(c) $\\lfloor x\\rfloor$ bằng $0$ trên $[0,1)$, bằng $1$ trên $[1,2)$ và bằng $2$ tại $2$. Các tập $\\{f\\ge\\alpha\\}$ là $[0,2]$, $[1,2]$, $\\{2\\}$ hoặc $\\varnothing$, đều đóng, nên $f$ nửa liên tục trên. Giá trị lớn nhất là $2$, đạt tại $x=2$, đúng như (b) dự báo.",
-    "en": "(a) Let $s=\\sup f\\in(-\\infty,\\infty]$ and $\\alpha_k\\uparrow s$ with $\\alpha_k<s$. Each $F_k=\\{f\\ge\\alpha_k\\}$ is nonempty (since $\\alpha_k<s$), closed (upper semicontinuity), and $F_{k+1}\\subseteq F_k$. If $\\bigcap_kF_k=\\varnothing$, the open sets $[0,1]\\setminus F_k$ cover $[0,1]$, so finitely many of them do; since they increase, one set $[0,1]\\setminus F_m$ already covers $[0,1]$, so $F_m=\\varnothing$, a contradiction. Hence some $x^*\\in\\bigcap_kF_k$ has $f(x^*)\\ge\\alpha_k$ for all $k$, so $f(x^*)\\ge s$. So $s$ is finite and $f(x^*)=s$.\n\n(b) $f(x)=x$ for $x<1$ and $f(1)=0$. At $1$: $\\liminf_{x\\to1}f(x)=0\\ge f(1)$, so $f$ is lower semicontinuous; at other points $f$ is continuous. $\\sup f=1$ is not attained.\n\n(c) $\\lfloor x\\rfloor$ is $0$ on $[0,1)$, $1$ on $[1,2)$ and $2$ at $2$. The sets $\\{f\\ge\\alpha\\}$ are $[0,2]$, $[1,2]$, $\\{2\\}$ or $\\varnothing$, all closed, so $f$ is upper semicontinuous. The maximum is $2$, attained at $x=2$, as (b) predicts."
+    "vi": "(a) Cho $s=\\sup f\\in(-\\infty,\\infty]$ và $\\alpha_k\\uparrow s$ với $\\alpha_k<s$. Mỗi $F_k=\\{f\\ge\\alpha_k\\}$ khác rỗng (vì $\\alpha_k<s$), đóng (nửa liên tục trên) và $F_{k+1}\\subseteq F_k$. Nếu $\\bigcap_kF_k=\\varnothing$, các tập mở $[0,1]\\setminus F_k$ phủ $[0,1]$, nên hữu hạn tập phủ được; vì chúng tăng, một tập $[0,1]\\setminus F_m$ đã phủ $[0,1]$, tức $F_m=\\varnothing$, mâu thuẫn. Vậy có $x^*\\in\\bigcap_kF_k$, và $f(x^*)\\ge\\alpha_k$ với mọi $k$, nên $f(x^*)\\ge s$. Do đó $s$ hữu hạn và $f(x^*)=s$.\n\n(b) $f(x)=x$ khi $x<1$ và $f(1)=0$. Tại $1$: $\\liminf_{x\\to1}f(x)=1\\ge0=f(1)$, nên $f$ nửa liên tục dưới; ở các điểm khác $f$ liên tục. $\\sup f=1$ không đạt.\n\n(c) $\\lfloor x\\rfloor$ bằng $0$ trên $[0,1)$, bằng $1$ trên $[1,2)$ và bằng $2$ tại $2$. Các tập $\\{f\\ge\\alpha\\}$ là $[0,2]$, $[1,2]$, $\\{2\\}$ hoặc $\\varnothing$, đều đóng, nên $f$ nửa liên tục trên. Giá trị lớn nhất là $2$, đạt tại $x=2$, đúng như (b) dự báo.",
+    "en": "(a) Let $s=\\sup f\\in(-\\infty,\\infty]$ and $\\alpha_k\\uparrow s$ with $\\alpha_k<s$. Each $F_k=\\{f\\ge\\alpha_k\\}$ is nonempty (since $\\alpha_k<s$), closed (upper semicontinuity), and $F_{k+1}\\subseteq F_k$. If $\\bigcap_kF_k=\\varnothing$, the open sets $[0,1]\\setminus F_k$ cover $[0,1]$, so finitely many of them do; since they increase, one set $[0,1]\\setminus F_m$ already covers $[0,1]$, so $F_m=\\varnothing$, a contradiction. Hence some $x^*\\in\\bigcap_kF_k$ has $f(x^*)\\ge\\alpha_k$ for all $k$, so $f(x^*)\\ge s$. So $s$ is finite and $f(x^*)=s$.\n\n(b) $f(x)=x$ for $x<1$ and $f(1)=0$. At $1$: $\\liminf_{x\\to1}f(x)=1\\ge0=f(1)$, so $f$ is lower semicontinuous; at other points $f$ is continuous. $\\sup f=1$ is not attained.\n\n(c) $\\lfloor x\\rfloor$ is $0$ on $[0,1)$, $1$ on $[1,2)$ and $2$ at $2$. The sets $\\{f\\ge\\alpha\\}$ are $[0,2]$, $[1,2]$, $\\{2\\}$ or $\\varnothing$, all closed, so $f$ is upper semicontinuous. The maximum is $2$, attained at $x=2$, as (b) predicts."
    }
   }
  ],

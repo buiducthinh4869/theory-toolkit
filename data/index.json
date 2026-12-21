@@ -386,8 +386,29 @@
         "vi": "Tập lồi và hàm lồi",
         "en": "Convex sets and convex functions"
        },
+       "hook": {
+        "vi": "Vì sao một điểm cực tiểu địa phương của chi phí trên một tập khả thi lồi là cực tiểu toàn cục? Vì sao rủi ro làm giảm lợi ích kỳ vọng của người ghét rủi ro?",
+        "en": "Why is a local minimum of cost on a convex feasible set a global minimum? Why does risk lower the expected utility of a risk-averse agent?"
+       },
        "prereqs": [],
-       "ready": false
+       "viz": "convex-sets-functions",
+       "notation": [
+        {
+         "symbol": "$\\operatorname{epi}f$",
+         "meaning": {
+          "vi": "trên đồ thị của $f$",
+          "en": "the epigraph of $f$"
+         }
+        },
+        {
+         "symbol": "$\\theta$",
+         "meaning": {
+          "vi": "trọng số trong một tổ hợp lồi",
+          "en": "a weight in a convex combination"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "hessian-definiteness",
@@ -1606,6 +1627,16 @@
    "status": "verified"
   },
   {
+   "card": "continuity-metric",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.5.8",
+   "pdf_page": 291,
+   "printed_page": 291,
+   "status": "verified"
+  },
+  {
    "card": "contraction-vfi",
    "source_id": "acemoglu-2007",
    "ch": "",
@@ -1644,6 +1675,46 @@
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"
+  },
+  {
+   "card": "convex-sets-functions",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.C",
+   "result": "Theorem M.C.1",
+   "pdf_page": 937,
+   "printed_page": 931,
+   "status": "verified"
+  },
+  {
+   "card": "convex-sets-functions",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.1.1",
+   "result": "",
+   "pdf_page": 81,
+   "printed_page": 67,
+   "status": "verified"
+  },
+  {
+   "card": "convex-sets-functions",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.1.7",
+   "result": "",
+   "pdf_page": 89,
+   "printed_page": 75,
+   "status": "verified"
+  },
+  {
+   "card": "convex-sets-functions",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.1.8",
+   "result": "",
+   "pdf_page": 91,
+   "printed_page": 77,
+   "status": "verified"
   },
   {
    "card": "correspondences",

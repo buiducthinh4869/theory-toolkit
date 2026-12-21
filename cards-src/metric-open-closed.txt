@@ -34,7 +34,7 @@ Cho $(X,d)$ là một không gian metric.
 
 (b) Hợp của một họ bất kỳ các tập mở là tập mở. Giao của **hữu hạn** tập mở là tập mở. Tương ứng: giao của họ bất kỳ các tập đóng là đóng, hợp của hữu hạn tập đóng là đóng.
 
-(c) $E\subseteq X$ đóng khi và chỉ khi: với mọi dãy $(x_n)$ trong $E$ hội tụ về $x\in X$, ta có $x\in E$.
+(c) $E\subseteq X$ đóng khi và chỉ khi: với mọi dãy $(x_n)$ trong $E$ hội tụ về $x\in X$, thì $x\in E$.
 
 (d) Trên $\mathbb{R}^n$, $\|x\|_\infty\le\|x\|_2\le\|x\|_1\le n\|x\|_\infty$. Vì vậy $d_1$, $d_2$, $d_\infty$ cho cùng các tập mở, cùng các tập đóng và cùng các dãy hội tụ.
 
@@ -57,7 +57,7 @@ Giữ giới hạn của mọi dãy hội tụ trong $E$ ở lại trong $E$. Đ
 ===
 It keeps the limit of every convergent sequence in $E$ inside $E$. This is how closedness is used in most existence proofs.
 @@ counter
-$E=(0,1]$ và $x_n=1/n$: mọi $x_n\in E$, $x_n\to0$, nhưng $0\notin E$. Trong kinh tế: tập giá dương ngặt $\{p\gg0\}$ không đóng, và một dãy giá có thể hội tụ về một giá bằng $0$.
+$E=(0,1]$ và $x_n=1/n$: mọi $x_n\in E$, $x_n\to0$, nhưng $0\notin E$. Trong kinh tế: tập giá dương ngặt $\{p\gg0\}$ không đóng, và một dãy giá có thể hội tụ về một véctơ giá có một thành phần bằng $0$.
 ===
 $E=(0,1]$ and $x_n=1/n$: every $x_n\in E$, $x_n\to0$, but $0\notin E$. In economics: the set of strictly positive prices $\{p\gg0\}$ is not closed, and a price sequence can converge to a price with a zero entry.
 @@ weaker
@@ -98,10 +98,14 @@ An open ball is open by the triangle inequality. A union of open sets keeps the 
 (a) $B(x,\delta)$ mở.
 --
 Cho $y\in B(x,\delta)$ và đặt $r=\delta-d(x,y)>0$. Nếu $d(y,z)<r$ thì $d(x,z)\le d(x,y)+d(y,z)<\delta$. Vậy $B(y,r)\subseteq B(x,\delta)$.
+
+(e): trong không gian $[0,1]$, $[0,\tfrac12)$ là quả cầu $B(0,\tfrac12)$, nên mở; trong $\mathbb{R}$, không khoảng $(-r,r)$ nào nằm trong $[0,\tfrac12)$, nên không mở.
 ===
 (a) $B(x,\delta)$ is open.
 --
 Let $y\in B(x,\delta)$ and put $r=\delta-d(x,y)>0$. If $d(y,z)<r$, then $d(x,z)\le d(x,y)+d(y,z)<\delta$. So $B(y,r)\subseteq B(x,\delta)$.
+
+(e): in the space $[0,1]$, $[0,\tfrac12)$ is the ball $B(0,\tfrac12)$, hence open; in $\mathbb{R}$, no interval $(-r,r)$ lies in $[0,\tfrac12)$, so it is not open.
 @@ step 2
 (b) Hợp và giao.
 --
@@ -131,9 +135,9 @@ $\max_i|x_i|^2\le\sum_ix_i^2\le\big(\sum_i|x_i|\big)^2\le(n\max_i|x_i|)^2$; lấ
 --
 $\max_i|x_i|^2\le\sum_ix_i^2\le\big(\sum_i|x_i|\big)^2\le(n\max_i|x_i|)^2$; take square roots. Let $B_p$ be the ball for $d_p$. The chain gives $B_1(x,r)\subseteq B_2(x,r)\subseteq B_\infty(x,r)\subseteq B_1(x,nr)$. So a set that contains a ball around each point for one norm also contains one for the other. The constant $n$ is finite (condition 3); in function spaces no such constant exists.
 @@ use Mas-Colell, Whinston và Green (1995), Microeconomic Theory, Oxford University Press | Mas-Colell, Whinston and Green (1995), Microeconomic Theory, Oxford University Press
-Tính liên tục của sở thích được định nghĩa bằng tính đóng: tập $\{(x,y):x\succsim y\}$ đóng. Tương đương: giới hạn của các so sánh được giữ nguyên.
+Tính liên tục của sở thích được định nghĩa bằng dãy: nếu $x_n\succsim y_n$ với mọi $n$, $x_n\to x$ và $y_n\to y$, thì $x\succsim y$. Tương đương: tập $\{(x,y):x\succsim y\}$ đóng.
 ===
-Continuity of preferences is defined through closedness: the set $\{(x,y):x\succsim y\}$ is closed. Equivalently, comparisons are preserved in the limit.
+Continuity of preferences is defined with sequences: if $x_n\succsim y_n$ for all $n$, $x_n\to x$ and $y_n\to y$, then $x\succsim y$. Equivalently, the set $\{(x,y):x\succsim y\}$ is closed.
 @@ use Arrow và Debreu (1954), Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3) | Arrow and Debreu (1954), Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3)
 Tập giá dương ngặt không đóng. Bài báo làm việc trên đơn hình giá đóng, rồi phải xử lý riêng các giá bằng $0$ ở biên.
 ===

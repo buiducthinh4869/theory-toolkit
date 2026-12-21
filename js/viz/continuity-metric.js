@@ -32,8 +32,8 @@ export function mount(container, { onConditionChange } = {}) {
   ui.onDraw(() => {
     const d = deltaStar(f, c, eps), fail = d < 2e-4;
     ui.text(`c = ${num(c)}, f(c) = ${num(f(c), 3)}, ε = ${num(eps)}. δ* = ${num(fail ? 0 : d, 3)}.`,
-      fail ? L(`f nhảy ${num(JUMP)} tại c. Mọi khoảng quanh c chứa điểm bên trái có f(x) cách f(c) ít nhất ${num(JUMP)} > ε, nên không δ nào dùng được. Dãy c − 1/n hội tụ về c, nhưng f(c − 1/n) hội tụ về ${num(f(c) - JUMP, 3)}, không về f(c).`,
-        `f jumps by ${num(JUMP)} at c. Every interval around c contains points on the left where f(x) is at least ${num(JUMP)} > ε away from f(c), so no δ works. The sequence c − 1/n converges to c, but f(c − 1/n) converges to ${num(f(c) - JUMP, 3)}, not to f(c).`)
+      fail ? L(`f nhảy ${num(JUMP)} tại c. Mọi khoảng quanh c chứa điểm bên trái có f(x) cách f(c) gần bằng ${num(JUMP)} > ε, nên không δ nào dùng được. Dãy c − 1/n hội tụ về c, nhưng f(c − 1/n) hội tụ về ${num(f(c) - JUMP, 3)}, không về f(c).`,
+        `f jumps by ${num(JUMP)} at c. Every interval around c contains points on the left where f(x) is about ${num(JUMP)} > ε away from f(c), so no δ works. The sequence c − 1/n converges to c, but f(c − 1/n) converges to ${num(f(c) - JUMP, 3)}, not to f(c).`)
         : broken && Math.abs(c - A) < 1e-9 ? L(`ε lớn hơn bước nhảy ${num(JUMP)}, nên một δ dùng được. Giảm ε xuống dưới ${num(JUMP)} để thấy liên tục bị phá.`, `ε exceeds the jump ${num(JUMP)}, so some δ works. Lower ε below ${num(JUMP)} to see continuity fail.`)
           : L('Mọi x trong (c − δ*, c + δ*) cho f(x) trong dải ε. Giảm ε thì δ* nhỏ lại nhưng vẫn dương.', 'Every x in (c − δ*, c + δ*) gives f(x) inside the ε band. Shrinking ε shrinks δ*, but it stays positive.'));
     ui.conclude([[!fail, L('Có δ > 0 cho ε đã chọn', 'Some δ > 0 works for the chosen ε'), L('Không δ > 0 nào dùng được', 'No δ > 0 works')]]);

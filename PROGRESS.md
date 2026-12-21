@@ -12,10 +12,10 @@ Nothing is pushed or merged without Thinh's approval.
 | 2. Open sources and text extraction | done. 109 extracted folders; not yet confirmed that every course PDF has a `toc.json` |
 | 3. Layer 1 content map | approved 2026-12-21: 39 cards, uhc in Border's sense, constraints g ≤ 0 |
 | 4. Site architecture | done, 2026-12-21 |
-| 5. Content, by module | 1.1 done and reviewed; 1.2 done, review pending. Order: 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.6, 1.8 |
+| 5. Content, by module | 1.1 done and reviewed; 1.2 done and reviewed; 1.3 in progress. Order: 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.6, 1.8 |
 | 6. Finishing | not started |
 
-**Next:** fix severe points from the 1.2 review, then module 1.3. Per module: read the cited pages in `05_extracted`, write `cards-src/<id>.txt`, convert, write `js/viz/<id>.js` and `tests/<id>.test.mjs`, run the checks, then call `reviewer` with the math brief.
+**Next:** module 1.3 (convex-sets-functions written; hessian-definiteness text written, viz and test pending; then quasiconcavity, separating-hyperplane, farkas-lemma). Per module: read the cited pages in `05_extracted`, write `cards-src/<id>.txt`, convert, write `js/viz/<id>.js` and `tests/<id>.test.mjs`, run the checks, then call `reviewer` with the math brief.
 
 ### Step 4 result
 - Schema v2 for cards (`layer`, `module`, `order`, bilingual `{vi,en}` text, `definitions`, `proof` steps with `uses`, structured `sources`, `cased`, `notation`). `scripts/validate_cards.py` checks it, including style lint and `viz_key` against the simulation's `CONDITIONS`.
@@ -40,6 +40,15 @@ Checks on 2026-12-21:
   - Tests that checked nothing were replaced (modulus from the actual roots; ln n unbounded).
 - `scripts/check_map.py` now reads the printed page from the page's running head when it is near the voted offset. The voted offset was wrong for the MWG appendix (off by 6) and for Ok chapter A (off by 8); 25 printed pages were corrected.
 - **1.2** (5 cards: metric-open-closed, compactness, continuity-metric, weierstrass, correspondences). uhc follows Border's open-neighbourhood definition. Part (e) of the correspondences card proves that MWG M.H.3 agrees with it for compact values. Checks: validator 18 cards, 0 errors; 143 node tests and 7 Python tests pass; browser check of 9 pages finds 0 problems.
+- 1.2 review fixed:
+  - correspondences: with a zero price, uhc is lost too, not only compactness.
+  - The upper semicontinuity definitions now keep the local form separate from the global one (weierstrass, continuity-metric).
+  - weierstrass (a) now gets compactness explicitly.
+  - compactness: a proof step for completeness plus total boundedness is added, and the claim about where Heine–Borel holds is narrowed.
+  - `uses` lists corrected; tests that checked nothing were replaced.
+  - The berge-maximum uhc note now agrees with correspondences (e).
+- Open question for Thinh (quasiconcavity card): MWG Theorem M.C.4 states an "if and only if" for the bordered Hessian condition. The "if" direction fails: x⁴ meets the condition everywhere but is not quasiconcave. Chiang 12.4 separates a necessary condition from a sufficient one.
+- Web sources (osborne-*, quantecon-*) have `pdf_page` null. They are checked against the single extracted page of the web document.
 - Still open from the 1.1 review (minor): CASED cross-references in `docs/layer1_map.md` differ from the cards for monotone-convergence and fixed-point-stability-1d; the cards are the record.
 
 ### For the final report

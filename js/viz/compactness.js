@@ -26,7 +26,7 @@ export function mount(container, { onConditionChange } = {}) {
   const P_ = picks();
   ui.onDraw(() => {
     if (name === 'bounded') {
-      ui.text(`x(n) = (n/8; sin n). ‖x(${8 * k})‖ ≥ ${num(k, 0)}.`, L('Dải |y| ≤ 1 đóng nhưng không bị chặn. Tọa độ thứ nhất tăng ra vô cùng, nên không dãy con nào hội tụ.', 'The strip |y| ≤ 1 is closed but unbounded. The first coordinate goes to infinity, so no subsequence converges.'));
+      ui.text(`x(n) = (n/8; sin n), ${L('dãy của thẻ với trục ngang co 8 lần', 'the card’s sequence with the horizontal axis scaled by 1/8')}. ‖x(${8 * k})‖ ≥ ${num(k, 0)}.`, L('Dải |y| ≤ 1 đóng nhưng không bị chặn. Tọa độ thứ nhất tăng ra vô cùng, nên không dãy con nào hội tụ.', 'The strip |y| ≤ 1 is closed but unbounded. The first coordinate goes to infinity, so no subsequence converges.'));
     } else {
       const n = P_[k - 1], p = x(n), d = Math.hypot(p[0] - 1, p[1]);
       ui.text(`n${k > 9 ? '' : '₀₁₂₃₄₅₆₇₈₉'[k]} = ${n}. ${L('Khoảng cách tới (1, 0)', 'Distance to (1, 0)')}: ${num(d, 4)}.`,

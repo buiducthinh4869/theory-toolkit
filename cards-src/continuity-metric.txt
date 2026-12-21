@@ -57,9 +57,9 @@ $f(x)=x$ khi $x<1$ và $f(x)=x+1$ khi $x\ge1$. Với $\varepsilon=\tfrac12$ khô
 ===
 $f(x)=x$ for $x<1$ and $f(x)=x+1$ for $x\ge1$. With $\varepsilon=\tfrac12$ no $\delta$ works at $c=1$. The sequence $x_n=1-\tfrac1n\to1$ gives $f(x_n)\to1\ne2=f(1)$. The set $(\tfrac32,\infty)$ is open, but $f^{-1}((\tfrac32,\infty))=[1,\infty)$ is not.
 @@ weaker
-Nửa liên tục trên (upper semicontinuous): $\limsup_n f(x_n)\le f(c)$ khi $x_n\to c$, tương đương mọi tập $\{f\ge\alpha\}$ đóng. Như vậy đủ cho sự tồn tại của giá trị lớn nhất trên tập compact. Hàm nhảy ở trên là nửa liên tục trên.
+Nửa liên tục trên (upper semicontinuous) tại $c$: $\limsup_n f(x_n)\le f(c)$ khi $x_n\to c$. Nửa liên tục trên tại mọi điểm tương đương với mọi tập $\{f\ge\alpha\}$ đóng. Như vậy đủ cho sự tồn tại của giá trị lớn nhất trên tập compact. Hàm nhảy ở trên là nửa liên tục trên.
 ===
-Upper semicontinuity: $\limsup_n f(x_n)\le f(c)$ whenever $x_n\to c$, equivalently every set $\{f\ge\alpha\}$ is closed. That suffices for a maximum to exist on a compact set. The jump function above is upper semicontinuous.
+Upper semicontinuity at $c$: $\limsup_n f(x_n)\le f(c)$ whenever $x_n\to c$. Upper semicontinuity at every point is equivalent to every set $\{f\ge\alpha\}$ being closed. That suffices for a maximum to exist on a compact set. The jump function above is upper semicontinuous.
 @@ cond - | Tập đích $U$ mở (hay $F$ đóng) | The target set $U$ is open (or $F$ is closed)
 @@ role
 Tính mở của $U$ cho một quả cầu quanh $f(x)$ nằm trong $U$; liên tục kéo quả cầu đó về thành một quả cầu quanh $x$.
@@ -205,6 +205,7 @@ For (c), try a constant function.
 (b) By part (c) of the theorem, $f(U)$ is compact, hence closed and bounded in $\mathbb{R}$. $s=\sup f(U)$ is finite because $f(U)$ is bounded, and there are $y_n\in f(U)$ with $y_n\to s$; $s\in f(U)$ because $f(U)$ is closed. So $s=f(x^*)$ for some $x^*\in U$.
 
 (c) No. $f\equiv0$ and $K=\{0\}$ is compact, but $f^{-1}(K)=\mathbb{R}$ is unbounded. Preimages keep closedness, not boundedness.
+@@ src lebl | Theorem 7.5.8 | 291 | 291 | - | verified
 @@ cased CASED Optimization K13 | 1 | Max và min của hai hàm liên tục | Max and min of two continuous functions
 @@ cased CASED Optimization K13 | 2 | Tập mức của một hàm liên tục | Level sets of a continuous function
 @@ cased CASED Optimization K10 | 3 | Ảnh của tập đóng và tập compact qua hàm liên tục | Images of closed and compact sets under a continuous function

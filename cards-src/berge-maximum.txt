@@ -20,9 +20,9 @@ $C:\Theta\rightrightarrows X$ gán cho mỗi $\theta\in\Theta$ một tập con $
 ===
 $C:\Theta\rightrightarrows X$ assigns to each $\theta\in\Theta$ a subset $C(\theta)\subseteq X$. $C$ is compact-valued if every $C(\theta)$ is compact.
 @@ def upper hemicontinuous (uhc) | upper hemicontinuous (uhc)
-$C$ là uhc tại $\theta$ nếu với mọi tập mở $U\supseteq C(\theta)$, có một lân cận $N$ của $\theta$ sao cho $C(\theta')\subseteq U$ với mọi $\theta'\in N$. Đây là định nghĩa bằng lân cận mở. Định nghĩa M.H.3 của Mas-Colell, Whinston và Green dùng đồ thị đóng và ảnh bị chặn. Hai định nghĩa trùng nhau khi $C$ có giá trị compact và bị chặn địa phương trong một tập $X$ đóng.
+$C$ là uhc tại $\theta$ nếu với mọi tập mở $U\supseteq C(\theta)$, có một lân cận $N$ của $\theta$ sao cho $C(\theta')\subseteq U$ với mọi $\theta'\in N$. Đây là định nghĩa bằng lân cận mở. Định nghĩa M.H.3 của Mas-Colell, Whinston và Green dùng đồ thị đóng và ảnh bị chặn. Khi tập đích $X$ đóng, uhc theo MWG tương đương với uhc theo lân cận mở cộng giá trị compact (thẻ ánh xạ đa trị, phần (e)).
 ===
-$C$ is uhc at $\theta$ if for every open set $U\supseteq C(\theta)$ there is a neighbourhood $N$ of $\theta$ with $C(\theta')\subseteq U$ for all $\theta'\in N$. This is the open-neighbourhood definition. Definition M.H.3 of Mas-Colell, Whinston and Green uses a closed graph and bounded images. The two definitions agree when $C$ is compact-valued and locally bounded in a closed set $X$.
+$C$ is uhc at $\theta$ if for every open set $U\supseteq C(\theta)$ there is a neighbourhood $N$ of $\theta$ with $C(\theta')\subseteq U$ for all $\theta'\in N$. This is the open-neighbourhood definition. Definition M.H.3 of Mas-Colell, Whinston and Green uses a closed graph and bounded images. When the target set $X$ is closed, uhc in the MWG sense is equivalent to open-neighbourhood uhc plus compact values (correspondences card, part (e)).
 @@ def lower hemicontinuous (lhc) | lower hemicontinuous (lhc)
 $C$ là lhc tại $\theta$ nếu với mọi tập mở $U$ có $U\cap C(\theta)\ne\varnothing$, có một lân cận $N$ của $\theta$ sao cho $U\cap C(\theta')\ne\varnothing$ với mọi $\theta'\in N$. $C$ liên tục nếu nó vừa uhc vừa lhc tại mọi $\theta$.
 ===

@@ -17,7 +17,12 @@ test('Ba phản ví dụ: cận trên đúng và không đạt', () => {
   assert.ok([1, 10, 1e3, 1e8].every(x => g(x) < 1) && 1 - g(1e8) < 1e-7);           // [0, ∞): sup 1 không đạt
   assert.equal(value('cont', b, b), 0);
   assert.ok(grid(0, b, 1000).every(x => value('cont', b, x) < 2 / 3));               // f(2) = 0, sup 2/3 không đạt
-  assert.ok(!solve('closed', b).attained && !solve('bounded', b).attained && !solve('cont', b).attained);
+  // Trên lưới ngày càng mịn của K, max của f tiến tới sup nhưng luôn nhỏ hơn sup.
+  for (const n of [1e2, 1e3, 1e4]) {
+    const m1 = grid(0, b, n).slice(0, -1).reduce((m, x) => Math.max(m, value('closed', b, x)), -Infinity);
+    const m3 = grid(0, b, n).reduce((m, x) => Math.max(m, value('cont', b, x)), -Infinity);
+    assert.ok(m1 < 2 / 3 && m3 < 2 / 3 && 2 / 3 - m1 < 2 / n);
+  }
 });
 
 test('Bẫy: x³ − 3x có điểm dừng ±1 nhưng không có max/min toàn cục', () => {

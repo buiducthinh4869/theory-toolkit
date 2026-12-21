@@ -1,0 +1,368 @@
+{
+ "id": "convex-sets-functions",
+ "layer": 1,
+ "module": "1.3",
+ "order": 1,
+ "title": {
+  "vi": "Tập lồi và hàm lồi",
+  "en": "Convex sets and convex functions"
+ },
+ "hook": {
+  "vi": "Vì sao một điểm cực tiểu địa phương của chi phí trên một tập khả thi lồi là cực tiểu toàn cục? Vì sao rủi ro làm giảm lợi ích kỳ vọng của người ghét rủi ro?",
+  "en": "Why is a local minimum of cost on a convex feasible set a global minimum? Why does risk lower the expected utility of a risk-averse agent?"
+ },
+ "intuition": {
+  "vi": "Một tập lồi chứa cả đoạn thẳng nối hai điểm bất kỳ của nó. Một hàm lồi nằm dưới mọi dây cung của đồ thị: giá trị tại điểm trung bình không vượt quá trung bình các giá trị. Hai khái niệm gặp nhau qua trên đồ thị (epigraph): hàm lồi khi và chỉ khi phần nằm trên đồ thị là tập lồi.\n\nTính lồi loại bỏ các thung lũng phụ. Nếu có một điểm thấp hơn ở đâu đó, đoạn thẳng tới điểm đó đi xuống ngay từ đầu, nên một điểm cực tiểu địa phương không thể bị vượt qua ở xa.",
+  "en": "A convex set contains the whole segment between any two of its points. A convex function lies below every chord of its graph: the value at an average point is at most the average of the values. The two notions meet through the epigraph: a function is convex if and only if the region above its graph is a convex set.\n\nConvexity rules out secondary valleys. If a lower point exists somewhere, the segment toward it goes down from the start, so a local minimum cannot be beaten far away."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "tập lồi",
+    "en": "convex set"
+   },
+   "text": {
+    "vi": "$S\\subseteq\\mathbb{R}^n$ lồi nếu $\\theta x+(1-\\theta)y\\in S$ với mọi $x,y\\in S$ và $\\theta\\in[0,1]$.",
+    "en": "$S\\subseteq\\mathbb{R}^n$ is convex if $\\theta x+(1-\\theta)y\\in S$ for all $x,y\\in S$ and $\\theta\\in[0,1]$."
+   }
+  },
+  {
+   "term": {
+    "vi": "hàm lồi",
+    "en": "convex function"
+   },
+   "text": {
+    "vi": "$f:S\\to\\mathbb{R}$, với $S$ lồi, là lồi nếu $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)$ với mọi $x,y\\in S$, $\\theta\\in[0,1]$. Lồi ngặt nếu bất đẳng thức ngặt khi $x\\ne y$ và $\\theta\\in(0,1)$. $f$ lõm nếu $-f$ lồi.",
+    "en": "$f:S\\to\\mathbb{R}$, with $S$ convex, is convex if $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)$ for all $x,y\\in S$ and $\\theta\\in[0,1]$. It is strictly convex if the inequality is strict whenever $x\\ne y$ and $\\theta\\in(0,1)$. $f$ is concave if $-f$ is convex."
+   }
+  },
+  {
+   "term": {
+    "vi": "trên đồ thị",
+    "en": "epigraph"
+   },
+   "text": {
+    "vi": "$\\operatorname{epi}f=\\{(x,t)\\in S\\times\\mathbb{R}:f(x)\\le t\\}$.",
+    "en": "$\\operatorname{epi}f=\\{(x,t)\\in S\\times\\mathbb{R}:f(x)\\le t\\}$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $S\\subseteq\\mathbb{R}^n$ lồi và $f:S\\to\\mathbb{R}$.\n\n(a) Giao của các tập lồi là lồi. Ảnh và nghịch ảnh của một tập lồi qua một ánh xạ affine là lồi.\n\n(b) $f$ lồi khi và chỉ khi $\\operatorname{epi}f$ lồi. Nếu $f$ lồi, mọi tập mức dưới $\\{x\\in S:f(x)\\le\\alpha\\}$ lồi; chiều ngược lại sai.\n\n(c) **Jensen.** Nếu $f$ lồi, $x_1,\\dots,x_k\\in S$, $\\theta_i\\ge0$ và $\\sum_i\\theta_i=1$, thì $f(\\sum_i\\theta_ix_i)\\le\\sum_i\\theta_if(x_i)$.\n\n(d) Nếu $S$ mở và $f$ khả vi, $f$ lồi khi và chỉ khi $f(y)\\ge f(x)+\\nabla f(x)\\cdot(y-x)$ với mọi $x,y\\in S$.\n\n(e) Tổng có trọng số không âm của các hàm lồi là lồi. Cận trên theo điểm của một họ hàm lồi là lồi (khi hữu hạn). Nếu $g$ lồi và $h:\\mathbb{R}\\to\\mathbb{R}$ lồi và không giảm, thì $h\\circ g$ lồi.\n\n(f) Nếu $f$ lồi, mọi điểm cực tiểu địa phương của $f$ trên $S$ là cực tiểu toàn cục, và tập các điểm cực tiểu là lồi. Nếu $f$ lồi ngặt, có nhiều nhất một điểm cực tiểu.\n\nPhần (f) không cho sự tồn tại của điểm cực tiểu: $e^x$ lồi ngặt trên $\\mathbb{R}$ và không có cực tiểu.",
+  "en": "Let $S\\subseteq\\mathbb{R}^n$ be convex and $f:S\\to\\mathbb{R}$.\n\n(a) Intersections of convex sets are convex. Images and preimages of convex sets under affine maps are convex.\n\n(b) $f$ is convex if and only if $\\operatorname{epi}f$ is convex. If $f$ is convex, every sublevel set $\\{x\\in S:f(x)\\le\\alpha\\}$ is convex; the converse is false.\n\n(c) **Jensen.** If $f$ is convex, $x_1,\\dots,x_k\\in S$, $\\theta_i\\ge0$ and $\\sum_i\\theta_i=1$, then $f(\\sum_i\\theta_ix_i)\\le\\sum_i\\theta_if(x_i)$.\n\n(d) If $S$ is open and $f$ is differentiable, $f$ is convex if and only if $f(y)\\ge f(x)+\\nabla f(x)\\cdot(y-x)$ for all $x,y\\in S$.\n\n(e) Nonnegative weighted sums of convex functions are convex. The pointwise supremum of a family of convex functions is convex (where finite). If $g$ is convex and $h:\\mathbb{R}\\to\\mathbb{R}$ is convex and nondecreasing, then $h\\circ g$ is convex.\n\n(f) If $f$ is convex, every local minimizer of $f$ on $S$ is a global minimizer, and the set of minimizers is convex. If $f$ is strictly convex, there is at most one minimizer.\n\nPart (f) does not give existence of a minimizer: $e^x$ is strictly convex on $\\mathbb{R}$ and has no minimum."
+ },
+ "conditions": [
+  {
+   "viz_key": "domain",
+   "cond": {
+    "vi": "Miền $S$ lồi",
+    "en": "The domain $S$ is convex"
+   },
+   "role": {
+    "vi": "Cho phép đi theo đoạn thẳng từ một điểm tới một điểm khác mà không rời miền.",
+    "en": "It allows moving along the segment from one point to another without leaving the domain."
+   },
+   "counterexample": {
+    "vi": "$S=[-2,-0.8]\\cup[0.8,2]$ và $f(x)=0.4(x-0.3)^2+0.2$, một hàm lồi trên $\\mathbb{R}$. Trên $S$, $x=-0.8$ là cực tiểu địa phương với $f=0.684$, nhưng $f(0.8)=0.3$ nhỏ hơn. Đoạn từ $-0.8$ tới $0.8$ đi qua chỗ $S$ không có.",
+    "en": "$S=[-2,-0.8]\\cup[0.8,2]$ and $f(x)=0.4(x-0.3)^2+0.2$, a convex function on $\\mathbb{R}$. On $S$, $x=-0.8$ is a local minimizer with $f=0.684$, but $f(0.8)=0.3$ is smaller. The segment from $-0.8$ to $0.8$ passes through a gap in $S$."
+   },
+   "weaker": {
+    "vi": "Cho (f) chỉ cần đoạn nối điểm đang xét với một điểm cực tiểu toàn cục nằm trong $S$, tức $S$ hình sao (star-shaped) quanh điểm cực tiểu.",
+    "en": "For (f) it is enough that the segment from the point in question to a global minimizer lies in $S$, that is, $S$ is star-shaped around the minimizer."
+   }
+  },
+  {
+   "viz_key": "f",
+   "cond": {
+    "vi": "$f$ lồi",
+    "en": "$f$ is convex"
+   },
+   "role": {
+    "vi": "Đặt đồ thị dưới dây cung, nên không có thung lũng phụ.",
+    "en": "It puts the graph below its chords, so there are no secondary valleys."
+   },
+   "counterexample": {
+    "vi": "$f(x)=(x^2-1)^2+0.3x$ trên $S=[-2,2]$. Dây cung từ $x=-1$ tới $x=1$ có giá trị $0$ tại $0$, mà $f(0)=1$. $f$ có cực tiểu địa phương gần $x=0.96$ với $f\\approx0.29$, không toàn cục vì $f$ gần $x=-1.04$ xấp xỉ $-0.31$.",
+    "en": "$f(x)=(x^2-1)^2+0.3x$ on $S=[-2,2]$. The chord from $x=-1$ to $x=1$ has value $0$ at $0$, while $f(0)=1$. $f$ has a local minimizer near $x=0.96$ with $f\\approx0.29$, which is not global because $f$ near $x=-1.04$ is about $-0.31$."
+   },
+   "weaker": {
+    "vi": "Với (f), tựa lồi (quasiconvex) chưa đủ: $f$ có thể có một đoạn phẳng là cực tiểu địa phương nhưng không toàn cục. Tựa lồi ngặt (strict quasiconvexity) là đủ.",
+    "en": "For (f), quasiconvexity is not enough: $f$ can have a flat stretch that is a local but not a global minimum. Strict quasiconvexity suffices."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$h$ không giảm (trong quy tắc hợp ở (e))",
+    "en": "$h$ is nondecreasing (in the composition rule of (e))"
+   },
+   "role": {
+    "vi": "Giữ chiều của bất đẳng thức khi đưa $g(\\theta x+(1-\\theta)y)\\le\\theta g(x)+(1-\\theta)g(y)$ vào $h$.",
+    "en": "It keeps the direction of the inequality when $g(\\theta x+(1-\\theta)y)\\le\\theta g(x)+(1-\\theta)g(y)$ is fed into $h$."
+   },
+   "counterexample": {
+    "vi": "$h(t)=-t$ lồi nhưng giảm, $g(x)=x^2$ lồi. $h(g(x))=-x^2$ lõm ngặt, không lồi.",
+    "en": "$h(t)=-t$ is convex but decreasing, $g(x)=x^2$ is convex. $h(g(x))=-x^2$ is strictly concave, not convex."
+   },
+   "weaker": {
+    "vi": "Nếu $g$ affine, $h\\circ g$ lồi với mọi $h$ lồi, không cần đơn điệu. Nếu $g$ lõm, cần $h$ lồi và không tăng.",
+    "en": "If $g$ is affine, $h\\circ g$ is convex for every convex $h$, with no monotonicity needed. If $g$ is concave, $h$ must be convex and nonincreasing."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Các phần (a) đến (e) là kiểm tra trực tiếp định nghĩa, với quy nạp cho Jensen và giới hạn của thương sai phân cho (d). Phần (f): nếu một điểm $y$ tốt hơn điểm cực tiểu địa phương $x$, các điểm trên đoạn từ $x$ tới $y$, gần $x$, cũng tốt hơn $x$, mâu thuẫn.",
+  "en": "Parts (a) to (e) check the definition directly, with induction for Jensen and a limit of difference quotients for (d). Part (f): if a point $y$ beats the local minimizer $x$, points on the segment from $x$ to $y$ close to $x$ also beat $x$, a contradiction."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) và (b).",
+    "en": "(a) and (b)."
+   },
+   "argument": {
+    "vi": "(a) Nếu $x,y$ thuộc mọi $S_i$, đoạn nối chúng nằm trong mọi $S_i$. Với $A(x)=Mx+c$: $A(\\theta x+(1-\\theta)y)=\\theta A(x)+(1-\\theta)A(y)$, nên đoạn nối hai điểm ảnh là ảnh của đoạn nối hai điểm, và nghịch ảnh tương tự.\n\n(b) Nếu $f$ lồi và $(x,s),(y,t)\\in\\operatorname{epi}f$, thì $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)\\le\\theta s+(1-\\theta)t$. Ngược lại, áp dụng tính lồi của $\\operatorname{epi}f$ cho $(x,f(x))$ và $(y,f(y))$. Tập mức dưới: nếu $f(x),f(y)\\le\\alpha$ thì $f(\\theta x+(1-\\theta)y)\\le\\alpha$. Chiều ngược sai: $f(x)=\\sqrt{|x|}$ có mọi tập mức dưới là đoạn, nhưng không lồi.",
+    "en": "(a) If $x,y$ lie in every $S_i$, the segment between them lies in every $S_i$. For $A(x)=Mx+c$: $A(\\theta x+(1-\\theta)y)=\\theta A(x)+(1-\\theta)A(y)$, so the segment between two image points is the image of a segment, and preimages work the same way.\n\n(b) If $f$ is convex and $(x,s),(y,t)\\in\\operatorname{epi}f$, then $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)\\le\\theta s+(1-\\theta)t$. Conversely, apply convexity of $\\operatorname{epi}f$ to $(x,f(x))$ and $(y,f(y))$. Sublevel sets: if $f(x),f(y)\\le\\alpha$ then $f(\\theta x+(1-\\theta)y)\\le\\alpha$. The converse fails: $f(x)=\\sqrt{|x|}$ has every sublevel set an interval but is not convex."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(c) Jensen, theo quy nạp trên $k$.",
+    "en": "(c) Jensen, by induction on $k$."
+   },
+   "argument": {
+    "vi": "$k=2$ là định nghĩa. Giả sử đúng với $k-1$ và $\\theta_k<1$. Viết $\\sum_i\\theta_ix_i=(1-\\theta_k)z+\\theta_kx_k$ với $z=\\sum_{i<k}\\frac{\\theta_i}{1-\\theta_k}x_i$. $z\\in S$ vì $S$ lồi (điều kiện 1). Tính lồi của $f$ (điều kiện 2) rồi giả thiết quy nạp cho $f(\\sum_i\\theta_ix_i)\\le(1-\\theta_k)f(z)+\\theta_kf(x_k)\\le\\sum_i\\theta_if(x_i)$.",
+    "en": "$k=2$ is the definition. Assume the claim for $k-1$ and $\\theta_k<1$. Write $\\sum_i\\theta_ix_i=(1-\\theta_k)z+\\theta_kx_k$ with $z=\\sum_{i<k}\\frac{\\theta_i}{1-\\theta_k}x_i$. $z\\in S$ because $S$ is convex (condition 1). Convexity of $f$ (condition 2) and then the induction hypothesis give $f(\\sum_i\\theta_ix_i)\\le(1-\\theta_k)f(z)+\\theta_kf(x_k)\\le\\sum_i\\theta_if(x_i)$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Đặc trưng bậc nhất.",
+    "en": "(d) First-order characterization."
+   },
+   "argument": {
+    "vi": "*Cần.* Với $\\theta\\in(0,1]$, tính lồi (điều kiện 2) cho $f(x+\\theta(y-x))\\le f(x)+\\theta(f(y)-f(x))$, tức $\\frac{f(x+\\theta(y-x))-f(x)}{\\theta}\\le f(y)-f(x)$. Cho $\\theta\\to0^+$: vế trái tiến tới $\\nabla f(x)\\cdot(y-x)$.\n\n*Đủ.* Cho $z=\\theta x+(1-\\theta)y\\in S$ (điều kiện 1). Bất đẳng thức tại $z$ cho $f(x)\\ge f(z)+\\nabla f(z)\\cdot(x-z)$ và $f(y)\\ge f(z)+\\nabla f(z)\\cdot(y-z)$. Nhân với $\\theta$ và $1-\\theta$ rồi cộng: số hạng gradient triệt tiêu vì $\\theta(x-z)+(1-\\theta)(y-z)=0$, còn lại $\\theta f(x)+(1-\\theta)f(y)\\ge f(z)$.",
+    "en": "*Necessity.* For $\\theta\\in(0,1]$, convexity (condition 2) gives $f(x+\\theta(y-x))\\le f(x)+\\theta(f(y)-f(x))$, that is $\\frac{f(x+\\theta(y-x))-f(x)}{\\theta}\\le f(y)-f(x)$. Let $\\theta\\to0^+$: the left side tends to $\\nabla f(x)\\cdot(y-x)$.\n\n*Sufficiency.* Let $z=\\theta x+(1-\\theta)y\\in S$ (condition 1). The inequality at $z$ gives $f(x)\\ge f(z)+\\nabla f(z)\\cdot(x-z)$ and $f(y)\\ge f(z)+\\nabla f(z)\\cdot(y-z)$. Multiply by $\\theta$ and $1-\\theta$ and add: the gradient terms cancel because $\\theta(x-z)+(1-\\theta)(y-z)=0$, leaving $\\theta f(x)+(1-\\theta)f(y)\\ge f(z)$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Các phép toán giữ tính lồi.",
+    "en": "(e) Operations that preserve convexity."
+   },
+   "argument": {
+    "vi": "Tổng: cộng các bất đẳng thức định nghĩa với trọng số không âm. Cận trên: với mỗi $i$, $f_i(\\theta x+(1-\\theta)y)\\le\\theta f_i(x)+(1-\\theta)f_i(y)\\le\\theta\\sup_jf_j(x)+(1-\\theta)\\sup_jf_j(y)$; lấy cận trên theo $i$. Hợp: $g(\\theta x+(1-\\theta)y)\\le\\theta g(x)+(1-\\theta)g(y)$; vì $h$ không giảm (điều kiện 3), $h(g(\\theta x+(1-\\theta)y))\\le h(\\theta g(x)+(1-\\theta)g(y))$, và vì $h$ lồi, vế phải $\\le\\theta h(g(x))+(1-\\theta)h(g(y))$.",
+    "en": "Sums: add the defining inequalities with nonnegative weights. Supremum: for each $i$, $f_i(\\theta x+(1-\\theta)y)\\le\\theta f_i(x)+(1-\\theta)f_i(y)\\le\\theta\\sup_jf_j(x)+(1-\\theta)\\sup_jf_j(y)$; take the supremum over $i$. Composition: $g(\\theta x+(1-\\theta)y)\\le\\theta g(x)+(1-\\theta)g(y)$; since $h$ is nondecreasing (condition 3), $h(g(\\theta x+(1-\\theta)y))\\le h(\\theta g(x)+(1-\\theta)g(y))$, and since $h$ is convex the right side is $\\le\\theta h(g(x))+(1-\\theta)h(g(y))$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(f) Cực tiểu địa phương là cực tiểu toàn cục.",
+    "en": "(f) A local minimizer is a global minimizer."
+   },
+   "argument": {
+    "vi": "Cho $x$ là cực tiểu địa phương: $f(x)\\le f(z)$ với $z\\in S$, $\\|z-x\\|<r$. Giả sử có $y\\in S$ với $f(y)<f(x)$. Với $\\theta\\in(0,1)$ nhỏ, $z_\\theta=(1-\\theta)x+\\theta y\\in S$ (điều kiện 1) và $\\|z_\\theta-x\\|=\\theta\\|y-x\\|<r$. Tính lồi (điều kiện 2) cho $f(z_\\theta)\\le(1-\\theta)f(x)+\\theta f(y)<f(x)$, mâu thuẫn.\n\nTập các điểm cực tiểu là $\\{x\\in S:f(x)\\le m\\}$ với $m=\\min f$, một tập mức dưới, lồi theo (b). Nếu $f$ lồi ngặt và $x\\ne y$ đều là cực tiểu, thì $f(\\tfrac12x+\\tfrac12y)<m$, mâu thuẫn.",
+    "en": "Let $x$ be a local minimizer: $f(x)\\le f(z)$ for $z\\in S$ with $\\|z-x\\|<r$. Suppose some $y\\in S$ has $f(y)<f(x)$. For small $\\theta\\in(0,1)$, $z_\\theta=(1-\\theta)x+\\theta y\\in S$ (condition 1) and $\\|z_\\theta-x\\|=\\theta\\|y-x\\|<r$. Convexity (condition 2) gives $f(z_\\theta)\\le(1-\\theta)f(x)+\\theta f(y)<f(x)$, a contradiction.\n\nThe set of minimizers is $\\{x\\in S:f(x)\\le m\\}$ with $m=\\min f$, a sublevel set, convex by (b). If $f$ is strictly convex and $x\\ne y$ are both minimizers, then $f(\\tfrac12x+\\tfrac12y)<m$, a contradiction."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Arrow (1965), Aspects of the Theory of Risk-Bearing, Yrjö Jahnsson Foundation",
+    "en": "Arrow (1965), Aspects of the Theory of Risk-Bearing, Yrjö Jahnsson Foundation"
+   },
+   "where": {
+    "vi": "Với lợi ích Bernoulli lõm $u$, Jensen cho $\\mathbb E[u(W)]\\le u(\\mathbb E[W])$: người ghét rủi ro không chấp nhận một trò chơi công bằng. Độ lõm đo bằng $-u''/u'$ cho mức ghét rủi ro.",
+    "en": "With a concave Bernoulli utility $u$, Jensen gives $\\mathbb E[u(W)]\\le u(\\mathbb E[W])$: a risk-averse agent rejects a fair gamble. Concavity measured by $-u''/u'$ gives the degree of risk aversion."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Boyd và Vandenberghe (2004), Convex Optimization, Cambridge University Press, chương 4",
+    "en": "Boyd and Vandenberghe (2004), Convex Optimization, Cambridge University Press, chapter 4"
+   },
+   "where": {
+    "vi": "Trong ước lượng, bình phương tối thiểu và hợp lý cực đại logit có hàm mục tiêu lồi (hay lõm), nên một thuật toán tìm điểm dừng địa phương cho nghiệm toàn cục.",
+    "en": "In estimation, least squares and logit maximum likelihood have convex (or concave) objectives, so an algorithm that finds a local stationary point returns the global solution."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Kiểm tra hàm mà quên miền.** $f(x)=1/x$ lồi trên $(0,\\infty)$, nhưng không lồi trên $\\mathbb{R}\\setminus\\{0\\}$, vì miền đó không lồi.",
+   "en": "**Checking the function and forgetting the domain.** $f(x)=1/x$ is convex on $(0,\\infty)$, but not on $\\mathbb{R}\\setminus\\{0\\}$, because that domain is not convex."
+  },
+  {
+   "vi": "**Đảo chiều của (b).** Tập mức dưới lồi không cho hàm lồi; nó chỉ cho hàm tựa lồi. $\\sqrt{|x|}$ là ví dụ.",
+   "en": "**Reversing (b).** Convex sublevel sets do not give a convex function; they give only a quasiconvex one. $\\sqrt{|x|}$ is an example."
+  },
+  {
+   "vi": "**Nghĩ rằng tích của hai hàm lồi là lồi.** $x$ và $x^2$ đều lồi trên $\\mathbb{R}$, nhưng $x\\cdot x^2=x^3$ không lồi.",
+   "en": "**Thinking that the product of two convex functions is convex.** $x$ and $x^2$ are both convex on $\\mathbb{R}$, but $x\\cdot x^2=x^3$ is not."
+  }
+ ],
+ "prereqs": [],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Chứng minh từ định nghĩa: $f(x)=3|x|$ lồi trên $\\mathbb{R}$, khả vi trên $(-\\infty,0)$ và $(0,\\infty)$, và không khả vi tại $0$. Kiểm tra bất đẳng thức của (d) tại $x=0$ với $3$ thay cho $\\nabla f(0)$.",
+    "en": "Prove from the definition: $f(x)=3|x|$ is convex on $\\mathbb{R}$, differentiable on $(-\\infty,0)$ and $(0,\\infty)$, and not differentiable at $0$. Check the inequality of (d) at $x=0$ with $3$ in place of $\\nabla f(0)$."
+   },
+   "hints": [
+    {
+     "vi": "Bất đẳng thức tam giác cho $|\\theta x+(1-\\theta)y|$.",
+     "en": "The triangle inequality for $|\\theta x+(1-\\theta)y|$."
+    },
+    {
+     "vi": "Tại $0$, so sánh thương sai phân bên trái và bên phải.",
+     "en": "At $0$, compare the left and right difference quotients."
+    }
+   ],
+   "solution": {
+    "vi": "**Lồi.** $|\\theta x+(1-\\theta)y|\\le\\theta|x|+(1-\\theta)|y|$ với $\\theta\\in[0,1]$; nhân với $3$.\n\n**Khả vi ngoài $0$.** Với $x<0$ và $|h|<|x|$, $f(x+h)=-3(x+h)$, nên thương sai phân bằng $-3$ và $f'(x)=-3$. Với $x>0$, tương tự $f'(x)=3$.\n\n**Tại $0$.** $\\frac{f(h)-f(0)}{h}=3|h|/h$ bằng $3$ khi $h>0$ và $-3$ khi $h<0$. Hai giới hạn một phía khác nhau, nên $f$ không khả vi tại $0$.\n\n**Bất đẳng thức (d).** $f(y)=3|y|\\ge3y=f(0)+3(y-0)$ với mọi $y$. Mọi $g\\in[-3,3]$ cũng thỏa $3|y|\\ge gy$: đó là các dưới gradient (subgradient) của $f$ tại $0$.",
+    "en": "**Convex.** $|\\theta x+(1-\\theta)y|\\le\\theta|x|+(1-\\theta)|y|$ for $\\theta\\in[0,1]$; multiply by $3$.\n\n**Differentiable away from $0$.** For $x<0$ and $|h|<|x|$, $f(x+h)=-3(x+h)$, so the difference quotient is $-3$ and $f'(x)=-3$. For $x>0$, likewise $f'(x)=3$.\n\n**At $0$.** $\\frac{f(h)-f(0)}{h}=3|h|/h$ equals $3$ for $h>0$ and $-3$ for $h<0$. The one-sided limits differ, so $f$ is not differentiable at $0$.\n\n**Inequality (d).** $f(y)=3|y|\\ge3y=f(0)+3(y-0)$ for every $y$. Every $g\\in[-3,3]$ also satisfies $3|y|\\ge gy$: these are the subgradients of $f$ at $0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Chứng minh các hàm sau lồi: (a) $f(x)=\\|x\\|$ trên $\\mathbb{R}^n$; (b) $f(x,y)=x^2/y$ trên $\\mathbb{R}\\times(0,\\infty)$; (c) $f(x)=\\max_i(a_i\\cdot x+b_i)$ trên $\\mathbb{R}^n$.",
+    "en": "Prove that the following functions are convex: (a) $f(x)=\\|x\\|$ on $\\mathbb{R}^n$; (b) $f(x,y)=x^2/y$ on $\\mathbb{R}\\times(0,\\infty)$; (c) $f(x)=\\max_i(a_i\\cdot x+b_i)$ on $\\mathbb{R}^n$."
+   },
+   "hints": [
+    {
+     "vi": "(a) dùng bất đẳng thức tam giác và tính thuần nhất của chuẩn.",
+     "en": "(a) uses the triangle inequality and homogeneity of the norm."
+    },
+    {
+     "vi": "(b) viết ma trận Hess dưới dạng một bội của $vv^\\top$.",
+     "en": "(b) write the Hessian as a multiple of $vv^\\top$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\|\\theta x+(1-\\theta)y\\|\\le\\|\\theta x\\|+\\|(1-\\theta)y\\|=\\theta\\|x\\|+(1-\\theta)\\|y\\|$.\n\n(b) Miền $\\mathbb{R}\\times(0,\\infty)$ lồi. $f_{xx}=2/y$, $f_{xy}=-2x/y^2$, $f_{yy}=2x^2/y^3$, nên\n$$D^2f=\\frac{2}{y^3}\\begin{pmatrix}y^2&-xy\\\\-xy&x^2\\end{pmatrix}=\\frac{2}{y^3}vv^\\top,\\quad v=(y,-x).$$\nVới mọi $z$, $z^\\top D^2fz=\\tfrac{2}{y^3}(v\\cdot z)^2\\ge0$. Ma trận Hess nửa xác định dương trên miền mở và lồi, nên $f$ lồi (xem thẻ ma trận Hess). Không lồi ngặt: $f(tx,ty)=tf(x,y)$ là tuyến tính dọc các tia.\n\n(c) Mỗi $x\\mapsto a_i\\cdot x+b_i$ affine nên lồi; theo (e), cận trên của chúng lồi.",
+    "en": "(a) $\\|\\theta x+(1-\\theta)y\\|\\le\\|\\theta x\\|+\\|(1-\\theta)y\\|=\\theta\\|x\\|+(1-\\theta)\\|y\\|$.\n\n(b) The domain $\\mathbb{R}\\times(0,\\infty)$ is convex. $f_{xx}=2/y$, $f_{xy}=-2x/y^2$, $f_{yy}=2x^2/y^3$, so\n$$D^2f=\\frac{2}{y^3}\\begin{pmatrix}y^2&-xy\\\\-xy&x^2\\end{pmatrix}=\\frac{2}{y^3}vv^\\top,\\quad v=(y,-x).$$\nFor every $z$, $z^\\top D^2fz=\\tfrac{2}{y^3}(v\\cdot z)^2\\ge0$. The Hessian is positive semidefinite on an open convex domain, so $f$ is convex (see the Hessian card). It is not strictly convex: $f(tx,ty)=tf(x,y)$ is linear along rays.\n\n(c) Each $x\\mapsto a_i\\cdot x+b_i$ is affine, hence convex; by (e) their supremum is convex."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Hàm $f:\\mathbb{R}^n\\to\\mathbb{R}$ thuần nhất dương nếu $f(\\lambda x)=\\lambda f(x)$ với mọi $\\lambda>0$. Chứng minh: (a) một hàm thuần nhất dương là lồi khi và chỉ khi $f(x+y)\\le f(x)+f(y)$ với mọi $x,y$; (b) khi đó $f(\\sum_i\\lambda_ix_i)\\le\\sum_i\\lambda_if(x_i)$ với mọi $\\lambda_i>0$; (c) hàm chi phí $c(w)=\\min\\{w\\cdot x:x\\in X\\}$, với $X\\ne\\varnothing$ cố định, là lõm và thuần nhất dương theo $w$ khi cực tiểu tồn tại.",
+    "en": "A function $f:\\mathbb{R}^n\\to\\mathbb{R}$ is positively homogeneous if $f(\\lambda x)=\\lambda f(x)$ for all $\\lambda>0$. Prove: (a) a positively homogeneous function is convex if and only if $f(x+y)\\le f(x)+f(y)$ for all $x,y$; (b) then $f(\\sum_i\\lambda_ix_i)\\le\\sum_i\\lambda_if(x_i)$ for all $\\lambda_i>0$; (c) the cost function $c(w)=\\min\\{w\\cdot x:x\\in X\\}$, for a fixed nonempty $X$, is concave and positively homogeneous in $w$ whenever the minimum exists."
+   },
+   "hints": [
+    {
+     "vi": "Với chiều thuận của (a), viết $x+y=2\\cdot(\\tfrac12x+\\tfrac12y)$.",
+     "en": "For the forward direction of (a), write $x+y=2\\cdot(\\tfrac12x+\\tfrac12y)$."
+    },
+    {
+     "vi": "Với (c), $c$ là cận dưới theo điểm của các hàm tuyến tính $w\\mapsto w\\cdot x$.",
+     "en": "For (c), $c$ is the pointwise infimum of the linear functions $w\\mapsto w\\cdot x$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) *Lồi suy ra dưới cộng tính:* $f(x+y)=2f(\\tfrac12x+\\tfrac12y)\\le2(\\tfrac12f(x)+\\tfrac12f(y))=f(x)+f(y)$. *Ngược lại:* với $\\theta\\in(0,1)$, $f(\\theta x+(1-\\theta)y)\\le f(\\theta x)+f((1-\\theta)y)=\\theta f(x)+(1-\\theta)f(y)$; các trường hợp $\\theta\\in\\{0,1\\}$ hiển nhiên.\n\n(b) Quy nạp trên số số hạng bằng dưới cộng tính, rồi $f(\\lambda_ix_i)=\\lambda_if(x_i)$.\n\n(c) $c(\\lambda w)=\\min_x\\lambda w\\cdot x=\\lambda c(w)$ với $\\lambda>0$. Với $x\\in X$ bất kỳ, $w\\cdot x\\ge c(w)$ và $w'\\cdot x\\ge c(w')$, nên $(\\theta w+(1-\\theta)w')\\cdot x\\ge\\theta c(w)+(1-\\theta)c(w')$; lấy cực tiểu theo $x$: $c(\\theta w+(1-\\theta)w')\\ge\\theta c(w)+(1-\\theta)c(w')$. Đây là dạng lõm của quy tắc cận trên ở (e).",
+    "en": "(a) *Convex implies subadditive:* $f(x+y)=2f(\\tfrac12x+\\tfrac12y)\\le2(\\tfrac12f(x)+\\tfrac12f(y))=f(x)+f(y)$. *Conversely:* for $\\theta\\in(0,1)$, $f(\\theta x+(1-\\theta)y)\\le f(\\theta x)+f((1-\\theta)y)=\\theta f(x)+(1-\\theta)f(y)$; the cases $\\theta\\in\\{0,1\\}$ are immediate.\n\n(b) Induction on the number of terms using subadditivity, then $f(\\lambda_ix_i)=\\lambda_if(x_i)$.\n\n(c) $c(\\lambda w)=\\min_x\\lambda w\\cdot x=\\lambda c(w)$ for $\\lambda>0$. For any $x\\in X$, $w\\cdot x\\ge c(w)$ and $w'\\cdot x\\ge c(w')$, so $(\\theta w+(1-\\theta)w')\\cdot x\\ge\\theta c(w)+(1-\\theta)c(w')$; minimizing over $x$ gives $c(\\theta w+(1-\\theta)w')\\ge\\theta c(w)+(1-\\theta)c(w')$. This is the concave version of the supremum rule in (e)."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.C",
+   "result": "Theorem M.C.1",
+   "pdf_page": 937,
+   "printed_page": 931,
+   "status": "verified"
+  },
+  {
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.1.1",
+   "result": "",
+   "pdf_page": 81,
+   "printed_page": 67,
+   "status": "verified"
+  },
+  {
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.1.7",
+   "result": "",
+   "pdf_page": 89,
+   "printed_page": 75,
+   "status": "verified"
+  },
+  {
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.1.8",
+   "result": "",
+   "pdf_page": 91,
+   "printed_page": 77,
+   "status": "verified"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Hàm giá trị tuyệt đối: lồi và không khả vi tại 0",
+    "en": "The absolute value function: convex and not differentiable at 0"
+   },
+   "exercise": 1
+  },
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Chứng minh một số hàm là lồi",
+    "en": "Proving that some functions are convex"
+   },
+   "exercise": 2
+  },
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Hàm thuần nhất dương: lồi và dưới cộng tính",
+    "en": "Positively homogeneous functions: convexity and subadditivity"
+   },
+   "exercise": 3
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$\\operatorname{epi}f$",
+   "meaning": {
+    "vi": "trên đồ thị của $f$",
+    "en": "the epigraph of $f$"
+   }
+  },
+  {
+   "symbol": "$\\theta$",
+   "meaning": {
+    "vi": "trọng số trong một tổ hợp lồi",
+    "en": "a weight in a convex combination"
+   }
+  }
+ ],
+ "viz": "convex-sets-functions"
+}

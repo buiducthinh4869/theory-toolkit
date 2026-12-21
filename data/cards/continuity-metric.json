@@ -57,8 +57,8 @@
     "en": "$f(x)=x$ for $x<1$ and $f(x)=x+1$ for $x\\ge1$. With $\\varepsilon=\\tfrac12$ no $\\delta$ works at $c=1$. The sequence $x_n=1-\\tfrac1n\\to1$ gives $f(x_n)\\to1\\ne2=f(1)$. The set $(\\tfrac32,\\infty)$ is open, but $f^{-1}((\\tfrac32,\\infty))=[1,\\infty)$ is not."
    },
    "weaker": {
-    "vi": "Nửa liên tục trên (upper semicontinuous): $\\limsup_n f(x_n)\\le f(c)$ khi $x_n\\to c$, tương đương mọi tập $\\{f\\ge\\alpha\\}$ đóng. Như vậy đủ cho sự tồn tại của giá trị lớn nhất trên tập compact. Hàm nhảy ở trên là nửa liên tục trên.",
-    "en": "Upper semicontinuity: $\\limsup_n f(x_n)\\le f(c)$ whenever $x_n\\to c$, equivalently every set $\\{f\\ge\\alpha\\}$ is closed. That suffices for a maximum to exist on a compact set. The jump function above is upper semicontinuous."
+    "vi": "Nửa liên tục trên (upper semicontinuous) tại $c$: $\\limsup_n f(x_n)\\le f(c)$ khi $x_n\\to c$. Nửa liên tục trên tại mọi điểm tương đương với mọi tập $\\{f\\ge\\alpha\\}$ đóng. Như vậy đủ cho sự tồn tại của giá trị lớn nhất trên tập compact. Hàm nhảy ở trên là nửa liên tục trên.",
+    "en": "Upper semicontinuity at $c$: $\\limsup_n f(x_n)\\le f(c)$ whenever $x_n\\to c$. Upper semicontinuity at every point is equivalent to every set $\\{f\\ge\\alpha\\}$ being closed. That suffices for a maximum to exist on a compact set. The jump function above is upper semicontinuous."
    }
   },
   {
@@ -268,6 +268,15 @@
    "result": "Lemma 7.5.7",
    "pdf_page": 290,
    "printed_page": 290,
+   "status": "verified"
+  },
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.5.8",
+   "pdf_page": 291,
+   "printed_page": 291,
    "status": "verified"
   }
  ],

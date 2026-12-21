@@ -32,8 +32,8 @@
     "en": "upper hemicontinuous (uhc)"
    },
    "text": {
-    "vi": "$C$ là uhc tại $\\theta$ nếu với mọi tập mở $U\\supseteq C(\\theta)$, có một lân cận $N$ của $\\theta$ sao cho $C(\\theta')\\subseteq U$ với mọi $\\theta'\\in N$. Đây là định nghĩa bằng lân cận mở. Định nghĩa M.H.3 của Mas-Colell, Whinston và Green dùng đồ thị đóng và ảnh bị chặn. Hai định nghĩa trùng nhau khi $C$ có giá trị compact và bị chặn địa phương trong một tập $X$ đóng.",
-    "en": "$C$ is uhc at $\\theta$ if for every open set $U\\supseteq C(\\theta)$ there is a neighbourhood $N$ of $\\theta$ with $C(\\theta')\\subseteq U$ for all $\\theta'\\in N$. This is the open-neighbourhood definition. Definition M.H.3 of Mas-Colell, Whinston and Green uses a closed graph and bounded images. The two definitions agree when $C$ is compact-valued and locally bounded in a closed set $X$."
+    "vi": "$C$ là uhc tại $\\theta$ nếu với mọi tập mở $U\\supseteq C(\\theta)$, có một lân cận $N$ của $\\theta$ sao cho $C(\\theta')\\subseteq U$ với mọi $\\theta'\\in N$. Đây là định nghĩa bằng lân cận mở. Định nghĩa M.H.3 của Mas-Colell, Whinston và Green dùng đồ thị đóng và ảnh bị chặn. Khi tập đích $X$ đóng, uhc theo MWG tương đương với uhc theo lân cận mở cộng giá trị compact (thẻ ánh xạ đa trị, phần (e)).",
+    "en": "$C$ is uhc at $\\theta$ if for every open set $U\\supseteq C(\\theta)$ there is a neighbourhood $N$ of $\\theta$ with $C(\\theta')\\subseteq U$ for all $\\theta'\\in N$. This is the open-neighbourhood definition. Definition M.H.3 of Mas-Colell, Whinston and Green uses a closed graph and bounded images. When the target set $X$ is closed, uhc in the MWG sense is equivalent to open-neighbourhood uhc plus compact values (correspondences card, part (e))."
    }
   },
   {

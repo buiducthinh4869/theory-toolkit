@@ -42,8 +42,11 @@ test('Bài tập 3: c₁*(R) = (w₁ + w₂/R)/(2p₁) giải bài toán và tă
 });
 
 test('Phản ví dụ điều kiện 1 và 2', () => {
-  // φ(x) = [0,1] (x ≠ 0), [0, 1/2] (x = 0): điểm (1/n, 1) → (0, 1) ∉ Gr φ; 1 ∉ (−1, 3/4).
-  assert.ok(1 > 0.5 && 1 >= 0.75);
+  // φ(x) = [0,1] (x ≠ 0), [0, 1/2] (x = 0): với G = (−1, 3/4) ⊇ φ(0), mọi φ(1/n) có điểm ngoài G.
+  const phi = x => (x === 0 ? [0, 0.5] : [0, 1]), inG = y => y > -1 && y < 0.75;
+  assert.ok(inG(phi(0)[0]) && inG(phi(0)[1]));
+  for (const n of [1, 10, 1e6]) { const [lo, hi] = phi(1 / n), ys = Array.from({ length: 101 }, (_, i) => lo + (hi - lo) * i / 100); assert.ok(ys.some(y => !inG(y))); }
+  assert.ok(!(phi(0)[1] >= 1));                                        // (0, 1) ∉ Gr φ, dù (1/n, 1) ∈ Gr φ
   // {1/x}: với 0 < |z| < 1, |1/z| > 1 nên {1/z} ⊄ (−1, 1).
   for (const z of [0.9, 0.1, -0.5, 1e-6]) assert.ok(Math.abs(1 / z) > 1);
 });

@@ -38,7 +38,7 @@ Cho $X,Y$ là các không gian metric và $\varphi:X\rightrightarrows Y$ có gi�
 
 (b) Nếu $\varphi$ uhc tại $x$ và $\varphi(x)$ đóng, thì $\varphi$ đóng tại $x$: $x_n\to x$, $y_n\in\varphi(x_n)$, $y_n\to y$ kéo theo $y\in\varphi(x)$.
 
-(c) Với $\varphi(x)$ compact: $\varphi$ uhc tại $x$ khi và chỉ khi với mọi $x_n\to x$ và $y_n\in\varphi(x_n)$, có dãy con $y_{n_k}\to y\in\varphi(x)$. $\varphi$ lhc tại $x$ khi và chỉ khi với mọi $x_n\to x$ và $y\in\varphi(x)$, có $y_n\in\varphi(x_n)$ với $y_n\to y$.
+(c) Khi $\varphi(x)$ compact, $\varphi$ uhc tại $x$ khi và chỉ khi với mọi $x_n\to x$ và $y_n\in\varphi(x_n)$, có dãy con $y_{n_k}\to y\in\varphi(x)$. Không cần giả thiết compact: $\varphi$ lhc tại $x$ khi và chỉ khi với mọi $x_n\to x$ và $y\in\varphi(x)$, có $y_n\in\varphi(x_n)$ với $y_n\to y$.
 
 (d) Ánh xạ ngân sách $B(p,w)=\{x\in\mathbb{R}^L_+:p\cdot x\le w\}$ liên tục và có giá trị khác rỗng, compact trên $\{(p,w):p\gg0,\ w\ge0\}$.
 
@@ -50,7 +50,7 @@ Let $X,Y$ be metric spaces and $\varphi:X\rightrightarrows Y$ have nonempty valu
 
 (b) If $\varphi$ is uhc at $x$ and $\varphi(x)$ is closed, then $\varphi$ is closed at $x$: $x_n\to x$, $y_n\in\varphi(x_n)$, $y_n\to y$ imply $y\in\varphi(x)$.
 
-(c) With $\varphi(x)$ compact: $\varphi$ is uhc at $x$ if and only if for all $x_n\to x$ and $y_n\in\varphi(x_n)$ some subsequence $y_{n_k}\to y\in\varphi(x)$. $\varphi$ is lhc at $x$ if and only if for all $x_n\to x$ and $y\in\varphi(x)$ there are $y_n\in\varphi(x_n)$ with $y_n\to y$.
+(c) When $\varphi(x)$ is compact, $\varphi$ is uhc at $x$ if and only if for all $x_n\to x$ and $y_n\in\varphi(x_n)$ some subsequence $y_{n_k}\to y\in\varphi(x)$. With no compactness assumption, $\varphi$ is lhc at $x$ if and only if for all $x_n\to x$ and $y\in\varphi(x)$ there are $y_n\in\varphi(x_n)$ with $y_n\to y$.
 
 (d) The budget correspondence $B(p,w)=\{x\in\mathbb{R}^L_+:p\cdot x\le w\}$ is continuous with nonempty compact values on $\{(p,w):p\gg0,\ w\ge0\}$.
 
@@ -91,9 +91,9 @@ $L=2$, $p=(1,0)$, $w=0$: $B(p,0)=\{0\}\times[0,\infty)$, không compact. Với $
 ===
 $L=2$, $p=(1,0)$, $w=0$: $B(p,0)=\{0\}\times[0,\infty)$, which is not compact. With $p_n=(1,\tfrac1n)$, $B(p_n,0)=\{0\}$, so the point $(0,1)\in B(p,0)$ is not a limit of points of $B(p_n,0)$: $B$ is not lhc at $(p,0)$.
 @@ weaker
-Với $w>0$, lhc vẫn đúng khi một số giá bằng $0$; chỉ tính compact mất. Giả thiết Debreu thường dùng thay cho $p\gg0$ là có một giỏ $x$ với $p\cdot x<w$.
+Với $w>0$, lhc vẫn đúng khi một số giá bằng $0$; nhưng tính compact và uhc đều mất, vì $B$ không bị chặn địa phương. Giả thiết Debreu thường dùng thay cho $p\gg0$ là có một giỏ $x$ với $p\cdot x<w$.
 ===
-With $w>0$, lhc still holds when some prices are $0$; only compactness is lost. The assumption often used instead of $p\gg0$, following Debreu, is that some bundle $x$ has $p\cdot x<w$.
+With $w>0$, lhc still holds when some prices are $0$; but compactness and uhc are both lost, because $B$ is not locally bounded. The assumption often used instead of $p\gg0$, following Debreu, is that some bundle $x$ has $p\cdot x<w$.
 @@ sketch
 (a) Phản chứng: nếu uhc sai, có $y_n\in\varphi(x_n)\setminus G$; $Y$ compact cho dãy con hội tụ, đồ thị đóng đưa giới hạn vào $\varphi(x)\subseteq G$, mâu thuẫn vì $G$ mở. (b) Tách $y\notin\varphi(x)$ khỏi tập đóng $\varphi(x)$ bằng hai tập mở rời nhau. (c) Dùng các lân cận $\varepsilon$ của $\varphi(x)$ và dãy. (d) Kiểm tra đồ thị đóng, bị chặn địa phương và co dãn một giỏ cho trước để giữ nó khả thi.
 ===
@@ -126,7 +126,7 @@ Let $x_n\to x$, $y_n\in\varphi(x_n)$, $y_n\to y$, and suppose $y\notin\varphi(x)
 *uhc, forward.* For each $k$, $G_k=\{z:d(z,\varphi(x))<1/k\}$ is open and contains $\varphi(x)$, so $\varphi(x_n)\subseteq G_k$ for large $n$. Hence $d(y_n,\varphi(x))\to0$. Choose $z_n\in\varphi(x)$ with $d(y_n,z_n)=d(y_n,\varphi(x))$, which exists because $\varphi(x)$ is compact. A subsequence $z_{n_k}\to y\in\varphi(x)$, and $y_{n_k}\to y$. *uhc, backward:* as in (a), with the subsequence in place of compactness of $Y$.
 
 *lhc, forward.* Given $y\in\varphi(x)$ and each $k$, lhc gives a neighbourhood $N_k$ of $x$ with $\varphi(z)\cap B(y,1/k)\ne\varnothing$ for $z\in N_k$; the $N_k$ can be chosen with $N_{k+1}\subseteq N_k$. For large $n$, let $k(n)=\max\{k\le n:x_n\in N_k\}$ and choose $y_n\in\varphi(x_n)\cap B(y,1/k(n))$; for small $n$ choose any $y_n\in\varphi(x_n)$. Since $x_n\to x$, $k(n)\to\infty$, so $y_n\to y$. *lhc, backward:* if lhc fails, there is an open $G$ with $y\in G\cap\varphi(x)$ and $x_n\to x$ with $\varphi(x_n)\cap G=\varnothing$. Every $y_n\in\varphi(x_n)$ lies outside $G$, and $G$ contains a ball around $y$, so $y_n\not\to y$.
-@@ step 3
+@@ step 1,3
 (d) Ánh xạ ngân sách.
 --
 *Giá trị.* $0\in B(p,w)$ khi $w\ge0$. $B(p,w)$ đóng, và $0\le x_\ell\le w/p_\ell$ vì $p\gg0$ (điều kiện 3), nên compact.
@@ -142,14 +142,14 @@ Let $x_n\to x$, $y_n\in\varphi(x_n)$, $y_n\to y$, and suppose $y\notin\varphi(x)
 *uhc.* Closed graph: if $p_n\cdot x_n\le w_n$, $x_n\ge0$ and $(p_n,w_n,x_n)\to(p,w,x)$, then $p\cdot x\le w$ and $x\ge0$. Local boundedness: when $p'_\ell\ge p_\ell/2$ for all $\ell$ and $w'\le w+1$, every $x\in B(p',w')$ has $x_\ell\le2(w+1)/p_\ell$. Apply (a) on that neighbourhood, with $Y$ this compact box.
 
 *lhc.* Let $x\in B(p,w)$ and $(p_n,w_n)\to(p,w)$. If $x=0$, take $x_n=0$. If $x\ne0$, then $p\cdot x>0$ because $p\gg0$ (condition 3), so $w\ge p\cdot x>0$. Put $t_n=\min\{1,w_n/(p_n\cdot x)\}$ and $x_n=t_nx\in B(p_n,w_n)$. Then $t_n\to\min\{1,w/(p\cdot x)\}=1$, so $x_n\to x$. By (c), $B$ is lhc.
-@@ step
+@@ step 1
 (e) Hai định nghĩa uhc.
 --
-*MWG suy ra lân cận mở.* Ảnh của tập compact bị chặn cho mỗi $\varphi(x)$ bị chặn; đồ thị đóng cho $\varphi(x)$ đóng; nên $\varphi(x)$ compact. Nếu uhc sai tại $x$, có $G\supseteq\varphi(x)$ mở, $x_n\to x$ và $y_n\in\varphi(x_n)\setminus G$. Tập $C=\{x\}\cup\{x_n\}$ compact, nên $\varphi(C)$ bị chặn và một dãy con $y_{n_k}\to y\in Y$, vì $Y$ đóng. Đồ thị đóng cho $y\in\varphi(x)\subseteq G$, mâu thuẫn như ở (a). *Ngược lại:* uhc và giá trị compact cho đồ thị đóng theo (b). Với $C\subseteq X$ compact và $x_n\in C$, $y_n\in\varphi(x_n)$: một dãy con $x_{n_k}\to x\in C$, và theo (c) một dãy con tiếp $y_{n_k}$ hội tụ, nên $\varphi(C)$ không chứa dãy không bị chặn.
+*MWG suy ra lân cận mở.* Ảnh của tập compact bị chặn cho mỗi $\varphi(x)$ bị chặn; đồ thị đóng cho $\varphi(x)$ đóng; nên $\varphi(x)$ compact. Nếu uhc sai tại $x$, có $G\supseteq\varphi(x)$ mở, $x_n\to x$ và $y_n\in\varphi(x_n)\setminus G$. Tập $C=\{x\}\cup\{x_n\}$ compact, nên $\varphi(C)$ bị chặn và một dãy con $y_{n_k}\to y\in Y$, vì $Y$ đóng. Đồ thị đóng cho $y\in\varphi(x)\subseteq G$, mâu thuẫn như ở (a). *Ngược lại:* uhc và giá trị compact cho đồ thị đóng theo (b). Với $C\subseteq X$ compact và $x_n\in C$, $y_n\in\varphi(x_n)$: một dãy con $x_{n_k}\to x\in C$, và theo (c) một dãy con tiếp $y_{n_k}$ hội tụ, nên $\varphi(C)$ bị chặn: một tập không bị chặn chứa $y_n$ với $\|y_n\|\to\infty$, và dãy đó không có dãy con hội tụ.
 ===
 (e) The two definitions of uhc.
 --
-*MWG implies the open-neighbourhood version.* Bounded images of compact sets make each $\varphi(x)$ bounded; the closed graph makes $\varphi(x)$ closed; so $\varphi(x)$ is compact. If uhc fails at $x$, there are an open $G\supseteq\varphi(x)$, $x_n\to x$ and $y_n\in\varphi(x_n)\setminus G$. The set $C=\{x\}\cup\{x_n\}$ is compact, so $\varphi(C)$ is bounded and a subsequence $y_{n_k}\to y\in Y$, since $Y$ is closed. The closed graph gives $y\in\varphi(x)\subseteq G$, a contradiction as in (a). *Conversely:* uhc with compact values gives a closed graph by (b). For compact $C\subseteq X$ and $x_n\in C$, $y_n\in\varphi(x_n)$: a subsequence $x_{n_k}\to x\in C$, and by (c) a further subsequence of $y_{n_k}$ converges, so $\varphi(C)$ contains no unbounded sequence.
+*MWG implies the open-neighbourhood version.* Bounded images of compact sets make each $\varphi(x)$ bounded; the closed graph makes $\varphi(x)$ closed; so $\varphi(x)$ is compact. If uhc fails at $x$, there are an open $G\supseteq\varphi(x)$, $x_n\to x$ and $y_n\in\varphi(x_n)\setminus G$. The set $C=\{x\}\cup\{x_n\}$ is compact, so $\varphi(C)$ is bounded and a subsequence $y_{n_k}\to y\in Y$, since $Y$ is closed. The closed graph gives $y\in\varphi(x)\subseteq G$, a contradiction as in (a). *Conversely:* uhc with compact values gives a closed graph by (b). For compact $C\subseteq X$ and $x_n\in C$, $y_n\in\varphi(x_n)$: a subsequence $x_{n_k}\to x\in C$, and by (c) a further subsequence of $y_{n_k}$ converges, so $\varphi(C)$ is bounded: an unbounded set contains $y_n$ with $\|y_n\|\to\infty$, which has no convergent subsequence.
 @@ use Debreu (1959), Theory of Value, Yale University Press | Debreu (1959), Theory of Value, Yale University Press
 Chứng minh sự tồn tại cân bằng tổng quát dùng tính liên tục của ánh xạ ngân sách, định lý cực đại để có cầu uhc, rồi định lý điểm bất động Kakutani.
 ===

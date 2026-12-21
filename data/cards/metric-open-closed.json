@@ -48,7 +48,7 @@
   }
  ],
  "statement": {
-  "vi": "Cho $(X,d)$ là một không gian metric.\n\n(a) Mọi quả cầu mở là tập mở.\n\n(b) Hợp của một họ bất kỳ các tập mở là tập mở. Giao của **hữu hạn** tập mở là tập mở. Tương ứng: giao của họ bất kỳ các tập đóng là đóng, hợp của hữu hạn tập đóng là đóng.\n\n(c) $E\\subseteq X$ đóng khi và chỉ khi: với mọi dãy $(x_n)$ trong $E$ hội tụ về $x\\in X$, ta có $x\\in E$.\n\n(d) Trên $\\mathbb{R}^n$, $\\|x\\|_\\infty\\le\\|x\\|_2\\le\\|x\\|_1\\le n\\|x\\|_\\infty$. Vì vậy $d_1$, $d_2$, $d_\\infty$ cho cùng các tập mở, cùng các tập đóng và cùng các dãy hội tụ.\n\n(e) Mở và đóng là tương đối với không gian bao quanh: $[0,\\tfrac12)$ mở trong $[0,1]$ nhưng không mở trong $\\mathbb{R}$.",
+  "vi": "Cho $(X,d)$ là một không gian metric.\n\n(a) Mọi quả cầu mở là tập mở.\n\n(b) Hợp của một họ bất kỳ các tập mở là tập mở. Giao của **hữu hạn** tập mở là tập mở. Tương ứng: giao của họ bất kỳ các tập đóng là đóng, hợp của hữu hạn tập đóng là đóng.\n\n(c) $E\\subseteq X$ đóng khi và chỉ khi: với mọi dãy $(x_n)$ trong $E$ hội tụ về $x\\in X$, thì $x\\in E$.\n\n(d) Trên $\\mathbb{R}^n$, $\\|x\\|_\\infty\\le\\|x\\|_2\\le\\|x\\|_1\\le n\\|x\\|_\\infty$. Vì vậy $d_1$, $d_2$, $d_\\infty$ cho cùng các tập mở, cùng các tập đóng và cùng các dãy hội tụ.\n\n(e) Mở và đóng là tương đối với không gian bao quanh: $[0,\\tfrac12)$ mở trong $[0,1]$ nhưng không mở trong $\\mathbb{R}$.",
   "en": "Let $(X,d)$ be a metric space.\n\n(a) Every open ball is an open set.\n\n(b) The union of any family of open sets is open. The intersection of **finitely many** open sets is open. Correspondingly, the intersection of any family of closed sets is closed, and the union of finitely many closed sets is closed.\n\n(c) $E\\subseteq X$ is closed if and only if for every sequence $(x_n)$ in $E$ converging to some $x\\in X$, $x\\in E$.\n\n(d) On $\\mathbb{R}^n$, $\\|x\\|_\\infty\\le\\|x\\|_2\\le\\|x\\|_1\\le n\\|x\\|_\\infty$. Hence $d_1$, $d_2$, $d_\\infty$ give the same open sets, the same closed sets and the same convergent sequences.\n\n(e) Open and closed are relative to the surrounding space: $[0,\\tfrac12)$ is open in $[0,1]$ but not open in $\\mathbb{R}$."
  },
  "conditions": [
@@ -63,7 +63,7 @@
     "en": "It keeps the limit of every convergent sequence in $E$ inside $E$. This is how closedness is used in most existence proofs."
    },
    "counterexample": {
-    "vi": "$E=(0,1]$ và $x_n=1/n$: mọi $x_n\\in E$, $x_n\\to0$, nhưng $0\\notin E$. Trong kinh tế: tập giá dương ngặt $\\{p\\gg0\\}$ không đóng, và một dãy giá có thể hội tụ về một giá bằng $0$.",
+    "vi": "$E=(0,1]$ và $x_n=1/n$: mọi $x_n\\in E$, $x_n\\to0$, nhưng $0\\notin E$. Trong kinh tế: tập giá dương ngặt $\\{p\\gg0\\}$ không đóng, và một dãy giá có thể hội tụ về một véctơ giá có một thành phần bằng $0$.",
     "en": "$E=(0,1]$ and $x_n=1/n$: every $x_n\\in E$, $x_n\\to0$, but $0\\notin E$. In economics: the set of strictly positive prices $\\{p\\gg0\\}$ is not closed, and a price sequence can converge to a price with a zero entry."
    },
    "weaker": {
@@ -121,8 +121,8 @@
     "en": "(a) $B(x,\\delta)$ is open."
    },
    "argument": {
-    "vi": "Cho $y\\in B(x,\\delta)$ và đặt $r=\\delta-d(x,y)>0$. Nếu $d(y,z)<r$ thì $d(x,z)\\le d(x,y)+d(y,z)<\\delta$. Vậy $B(y,r)\\subseteq B(x,\\delta)$.",
-    "en": "Let $y\\in B(x,\\delta)$ and put $r=\\delta-d(x,y)>0$. If $d(y,z)<r$, then $d(x,z)\\le d(x,y)+d(y,z)<\\delta$. So $B(y,r)\\subseteq B(x,\\delta)$."
+    "vi": "Cho $y\\in B(x,\\delta)$ và đặt $r=\\delta-d(x,y)>0$. Nếu $d(y,z)<r$ thì $d(x,z)\\le d(x,y)+d(y,z)<\\delta$. Vậy $B(y,r)\\subseteq B(x,\\delta)$.\n\n(e): trong không gian $[0,1]$, $[0,\\tfrac12)$ là quả cầu $B(0,\\tfrac12)$, nên mở; trong $\\mathbb{R}$, không khoảng $(-r,r)$ nào nằm trong $[0,\\tfrac12)$, nên không mở.",
+    "en": "Let $y\\in B(x,\\delta)$ and put $r=\\delta-d(x,y)>0$. If $d(y,z)<r$, then $d(x,z)\\le d(x,y)+d(y,z)<\\delta$. So $B(y,r)\\subseteq B(x,\\delta)$.\n\n(e): in the space $[0,1]$, $[0,\\tfrac12)$ is the ball $B(0,\\tfrac12)$, hence open; in $\\mathbb{R}$, no interval $(-r,r)$ lies in $[0,\\tfrac12)$, so it is not open."
    },
    "uses": []
   },
@@ -173,8 +173,8 @@
     "en": "Mas-Colell, Whinston and Green (1995), Microeconomic Theory, Oxford University Press"
    },
    "where": {
-    "vi": "Tính liên tục của sở thích được định nghĩa bằng tính đóng: tập $\\{(x,y):x\\succsim y\\}$ đóng. Tương đương: giới hạn của các so sánh được giữ nguyên.",
-    "en": "Continuity of preferences is defined through closedness: the set $\\{(x,y):x\\succsim y\\}$ is closed. Equivalently, comparisons are preserved in the limit."
+    "vi": "Tính liên tục của sở thích được định nghĩa bằng dãy: nếu $x_n\\succsim y_n$ với mọi $n$, $x_n\\to x$ và $y_n\\to y$, thì $x\\succsim y$. Tương đương: tập $\\{(x,y):x\\succsim y\\}$ đóng.",
+    "en": "Continuity of preferences is defined with sequences: if $x_n\\succsim y_n$ for all $n$, $x_n\\to x$ and $y_n\\to y$, then $x\\succsim y$. Equivalently, the set $\\{(x,y):x\\succsim y\\}$ is closed."
    }
   },
   {

@@ -1,0 +1,260 @@
+@@ id hessian-definiteness | hessian-definiteness
+@@ title
+Ma trận Hess và tính xác định
+===
+The Hessian and definiteness
+@@ hook
+Làm sao kiểm tra một hàm sản xuất hay một hàm lợi ích là lõm mà không phải thử mọi dây cung?
+===
+How can a production or utility function be checked for concavity without testing every chord?
+@@ intuition
+Một hàm khả vi hai lần là lồi khi nó cong lên theo mọi hướng, tại mọi điểm. Độ cong theo hướng $z$ là $z^\top D^2f(x)z$. Vậy câu hỏi về hàm trở thành câu hỏi về ma trận: dạng toàn phương $z^\top Az$ có không âm với mọi $z$ không.
+
+Với ma trận đối xứng, câu trả lời nằm ở giá trị riêng. Định thức con chính (principal minors) cho một phép thử không cần tìm giá trị riêng, nhưng phép thử cho trường hợp nửa xác định phải xét mọi định thức con chính, không chỉ các định thức con chính đầu (leading principal minors).
+===
+A twice differentiable function is convex when it curves upward in every direction at every point. The curvature in direction $z$ is $z^\top D^2f(x)z$. So a question about the function becomes a question about a matrix: is the quadratic form $z^\top Az$ nonnegative for every $z$?
+
+For a symmetric matrix the answer lies in the eigenvalues. Principal minors give a test that needs no eigenvalues, but the test for the semidefinite case must use every principal minor, not just the leading principal minors.
+@@ def xác định dương, nửa xác định dương | positive definite, positive semidefinite
+Ma trận đối xứng $A$ xác định dương nếu $z^\top Az>0$ với mọi $z\ne0$; nửa xác định dương nếu $z^\top Az\ge0$ với mọi $z$. Xác định âm và nửa xác định âm: đổi chiều bất đẳng thức.
+===
+A symmetric matrix $A$ is positive definite if $z^\top Az>0$ for all $z\ne0$, and positive semidefinite if $z^\top Az\ge0$ for all $z$. Negative definite and negative semidefinite reverse the inequality.
+@@ def định thức con chính | principal minor
+Định thức của ma trận con lấy cùng một tập chỉ số $I$ cho hàng và cột. Định thức con chính đầu cấp $k$, $D_k$, dùng $I=\{1,\dots,k\}$.
+===
+The determinant of the submatrix that keeps the same index set $I$ of rows and columns. The leading principal minor of order $k$, $D_k$, uses $I=\{1,\dots,k\}$.
+@@ statement
+Cho $S\subseteq\mathbb{R}^n$ mở và lồi, $f:S\to\mathbb{R}$ khả vi liên tục hai lần, và $A$ là một ma trận đối xứng $n\times n$.
+
+(a) $f$ lồi khi và chỉ khi $D^2f(x)$ nửa xác định dương với mọi $x\in S$. Nếu $D^2f(x)$ xác định dương với mọi $x$, $f$ lồi ngặt; chiều ngược lại sai. Với $f$ lõm, thay bằng nửa xác định âm.
+
+(b) $A$ xác định dương khi và chỉ khi mọi giá trị riêng dương, khi và chỉ khi $D_k>0$ với $k=1,\dots,n$ (Sylvester). $A$ xác định âm khi và chỉ khi $(-1)^kD_k>0$ với mọi $k$.
+
+(c) $A$ nửa xác định dương khi và chỉ khi mọi giá trị riêng không âm, khi và chỉ khi mọi định thức con chính (với mọi $I$) không âm. Nửa xác định âm: mọi định thức con chính cấp $k$ có dấu của $(-1)^k$ hoặc bằng $0$.
+
+(d) Trên một không gian con: $z^\top Az<0$ với mọi $z\ne0$ có $B^\top z=0$ khi và chỉ khi $Z^\top AZ$ xác định âm, với $Z$ là ma trận có các cột là một cơ sở của $\{z:B^\top z=0\}$. Border (Định lý 8) cho phép thử tương đương bằng dấu của các định thức con của ma trận có viền $\begin{pmatrix}A&B\\B^\top&0\end{pmatrix}$.
+===
+Let $S\subseteq\mathbb{R}^n$ be open and convex, $f:S\to\mathbb{R}$ twice continuously differentiable, and $A$ a symmetric $n\times n$ matrix.
+
+(a) $f$ is convex if and only if $D^2f(x)$ is positive semidefinite for every $x\in S$. If $D^2f(x)$ is positive definite for every $x$, $f$ is strictly convex; the converse is false. For concave $f$, use negative semidefinite.
+
+(b) $A$ is positive definite if and only if all its eigenvalues are positive, if and only if $D_k>0$ for $k=1,\dots,n$ (Sylvester). $A$ is negative definite if and only if $(-1)^kD_k>0$ for all $k$.
+
+(c) $A$ is positive semidefinite if and only if all eigenvalues are nonnegative, if and only if every principal minor (for every $I$) is nonnegative. Negative semidefinite: every principal minor of order $k$ has the sign of $(-1)^k$ or is $0$.
+
+(d) On a subspace: $z^\top Az<0$ for all $z\ne0$ with $B^\top z=0$ if and only if $Z^\top AZ$ is negative definite, where the columns of $Z$ form a basis of $\{z:B^\top z=0\}$. Border (Theorem 8) gives an equivalent sign test on the minors of the bordered matrix $\begin{pmatrix}A&B\\B^\top&0\end{pmatrix}$.
+@@ cond psd | $D^2f(x)$ nửa xác định dương với mọi $x$ | $D^2f(x)$ is positive semidefinite for all $x$
+@@ role
+Làm cho $f$ cong lên theo mọi hướng, nên đạo hàm theo mỗi đường thẳng không giảm.
+===
+It makes $f$ curve upward in every direction, so the derivative along each line is nondecreasing.
+@@ counter
+$f(x,y)=x^2-y^2$ có $D^2f=\operatorname{diag}(2,-2)$, có một giá trị riêng âm. Dây cung từ $(0,-1)$ tới $(0,1)$ có giá trị $-1$ tại gốc, mà $f(0,0)=0$: dây cung ở dưới đồ thị, nên $f$ không lồi.
+===
+$f(x,y)=x^2-y^2$ has $D^2f=\operatorname{diag}(2,-2)$, with a negative eigenvalue. The chord from $(0,-1)$ to $(0,1)$ has value $-1$ at the origin, while $f(0,0)=0$: the chord lies below the graph, so $f$ is not convex.
+@@ weaker
+Chỉ cần nửa xác định dương; xác định dương là đủ cho lồi ngặt nhưng không cần: $x^4$ lồi ngặt và $f''(0)=0$.
+===
+Semidefiniteness is enough; definiteness suffices for strict convexity but is not necessary: $x^4$ is strictly convex and $f''(0)=0$.
+@@ cond minors | Xét mọi định thức con chính (trong (c)) | Check every principal minor (in (c))
+@@ role
+Bắt các hướng mà các định thức con chính đầu không nhìn thấy, khi một định thức đầu bằng $0$.
+===
+It catches directions that the leading minors miss when a leading minor is $0$.
+@@ counter
+$A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}$: $D_1=0$ và $D_2=0$, đều không âm. Nhưng $z=(0,1)$ cho $z^\top Az=-1$: $A$ không nửa xác định dương. Định thức con chính $\{2\}$, bằng $-1$, phát hiện điều đó.
+===
+$A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}$: $D_1=0$ and $D_2=0$, both nonnegative. But $z=(0,1)$ gives $z^\top Az=-1$: $A$ is not positive semidefinite. The principal minor for $I=\{2\}$, equal to $-1$, detects this.
+@@ weaker
+Nếu mọi $D_k>0$ (ngặt), chỉ cần các định thức con chính đầu, như ở (b). Phép thử đầy đủ chỉ cần khi có một $D_k=0$.
+===
+If every $D_k>0$ (strictly), the leading minors suffice, as in (b). The full test is needed only when some $D_k=0$.
+@@ cond - | $S$ mở (trong chiều cần của (a)) | $S$ is open (in the necessity part of (a))
+@@ role
+Cho phép đi một đoạn ngắn từ $x$ theo mọi hướng $z$ mà vẫn ở trong miền.
+===
+It allows a short move from $x$ in every direction $z$ while staying in the domain.
+@@ counter
+$S=\{(x,0):x\in\mathbb{R}\}$, lồi nhưng không mở, và $f(x,y)=-y^2$. Trên $S$, $f\equiv0$ lồi. Nhưng $D^2f=\operatorname{diag}(0,-2)$ không nửa xác định dương: hướng $(0,1)$ đi ra khỏi $S$.
+===
+$S=\{(x,0):x\in\mathbb{R}\}$, convex but not open, and $f(x,y)=-y^2$. On $S$, $f\equiv0$ is convex. But $D^2f=\operatorname{diag}(0,-2)$ is not positive semidefinite: the direction $(0,1)$ leaves $S$.
+@@ weaker
+Chỉ cần $S$ lồi với phần trong khác rỗng và $f$ khả vi hai lần liên tục trên một tập mở chứa $S$; khi đó điều kiện ở phần trong mở rộng ra biên theo tính liên tục.
+===
+It is enough that $S$ be convex with nonempty interior and $f$ be twice continuously differentiable on an open set containing $S$; the condition on the interior then extends to the boundary by continuity.
+@@ sketch
+Hạn chế $f$ lên các đường thẳng: $g(t)=f(x+tz)$ có $g''(0)=z^\top D^2f(x)z$, và một hàm một biến lồi khi và chỉ khi đạo hàm của nó không giảm. Với ma trận, định lý phổ đưa dạng toàn phương về tổng $\sum\lambda_i w_i^2$. Sylvester dùng phần bù Schur và quy nạp; phép thử nửa xác định dùng $A+\varepsilon I$.
+===
+Restrict $f$ to lines: $g(t)=f(x+tz)$ has $g''(0)=z^\top D^2f(x)z$, and a function of one variable is convex if and only if its derivative is nondecreasing. For matrices, the spectral theorem reduces the quadratic form to a sum $\sum\lambda_i w_i^2$. Sylvester uses the Schur complement and induction; the semidefinite test uses $A+\varepsilon I$.
+@@ step 1,3
+(a) Độ cong theo đường thẳng.
+--
+$f$ lồi khi và chỉ khi mọi $g(t)=f(x+tz)$ lồi trên khoảng $\{t:x+tz\in S\}$, vì định nghĩa chỉ dùng các đoạn thẳng. $g''(t)=z^\top D^2f(x+tz)z$.
+
+*Đủ.* Nếu $D^2f\succeq0$ (điều kiện 1), $g''\ge0$, nên $g'$ không giảm và $g(t)-g(s)=\int_s^tg'\ge g'(s)(t-s)$. Theo đặc trưng bậc nhất (thẻ tập lồi), $g$ lồi. Nếu $D^2f\succ0$, $g'$ tăng ngặt, bất đẳng thức ngặt khi $t\ne s$, và $g$ lồi ngặt.
+
+*Cần.* Cho $x\in S$ và $z$. Vì $S$ mở (điều kiện 3), $g$ xác định trên một khoảng quanh $0$. $g$ lồi nên với $s<t$, $g'(s)\le\frac{g(t)-g(s)}{t-s}\le g'(t)$; vậy $g'$ không giảm và $g''(0)=z^\top D^2f(x)z\ge0$.
+
+Chiều ngược của phần ngặt sai: $g(t)=t^4$ lồi ngặt với $g''(0)=0$.
+===
+(a) Curvature along lines.
+--
+$f$ is convex if and only if every $g(t)=f(x+tz)$ is convex on the interval $\{t:x+tz\in S\}$, since the definition only uses segments. $g''(t)=z^\top D^2f(x+tz)z$.
+
+*Sufficiency.* If $D^2f\succeq0$ (condition 1), then $g''\ge0$, so $g'$ is nondecreasing and $g(t)-g(s)=\int_s^tg'\ge g'(s)(t-s)$. By the first-order characterization (convex sets card), $g$ is convex. If $D^2f\succ0$, $g'$ is strictly increasing, the inequality is strict for $t\ne s$, and $g$ is strictly convex.
+
+*Necessity.* Let $x\in S$ and $z$ be given. Since $S$ is open (condition 3), $g$ is defined on an interval around $0$. $g$ is convex, so for $s<t$, $g'(s)\le\frac{g(t)-g(s)}{t-s}\le g'(t)$; hence $g'$ is nondecreasing and $g''(0)=z^\top D^2f(x)z\ge0$.
+
+The converse of the strict part fails: $g(t)=t^4$ is strictly convex with $g''(0)=0$.
+@@ step
+(b) Giá trị riêng và Sylvester.
+--
+Định lý phổ: $A=Q\Lambda Q^\top$ với $Q$ trực giao. Với $w=Q^\top z$, $z^\top Az=\sum_i\lambda_iw_i^2$, và $z\ne0$ khi và chỉ khi $w\ne0$. Vậy $A\succ0$ khi và chỉ khi mọi $\lambda_i>0$.
+
+*Sylvester, chiều thuận.* Ma trận con đầu $A_k$ xác định dương (lấy $z$ có các tọa độ sau $k$ bằng $0$), nên $D_k=\det A_k$ là tích các giá trị riêng dương.
+
+*Chiều ngược, quy nạp trên $n$.* $A_{n-1}\succ0$ theo giả thiết quy nạp. Viết $A=\begin{pmatrix}A_{n-1}&b\\b^\top&c\end{pmatrix}$ và $s=c-b^\top A_{n-1}^{-1}b$. Khi đó $D_n=D_{n-1}s$, nên $s>0$. Với $z=(u,t)$:
+$$z^\top Az=(u+tA_{n-1}^{-1}b)^\top A_{n-1}(u+tA_{n-1}^{-1}b)+st^2,$$
+dương trừ khi $t=0$ và $u=0$. Trường hợp xác định âm áp dụng cho $-A$, có $D_k(-A)=(-1)^kD_k(A)$.
+===
+(b) Eigenvalues and Sylvester.
+--
+Spectral theorem: $A=Q\Lambda Q^\top$ with $Q$ orthogonal. With $w=Q^\top z$, $z^\top Az=\sum_i\lambda_iw_i^2$, and $z\ne0$ if and only if $w\ne0$. So $A\succ0$ if and only if every $\lambda_i>0$.
+
+*Sylvester, forward.* The leading submatrix $A_k$ is positive definite (take $z$ with coordinates after $k$ equal to $0$), so $D_k=\det A_k$ is a product of positive eigenvalues.
+
+*Backward, by induction on $n$.* $A_{n-1}\succ0$ by the induction hypothesis. Write $A=\begin{pmatrix}A_{n-1}&b\\b^\top&c\end{pmatrix}$ and $s=c-b^\top A_{n-1}^{-1}b$. Then $D_n=D_{n-1}s$, so $s>0$. For $z=(u,t)$:
+$$z^\top Az=(u+tA_{n-1}^{-1}b)^\top A_{n-1}(u+tA_{n-1}^{-1}b)+st^2,$$
+which is positive unless $t=0$ and $u=0$. The negative definite case applies this to $-A$, with $D_k(-A)=(-1)^kD_k(A)$.
+@@ step 2
+(c) Phép thử nửa xác định.
+--
+*Thuận.* Mỗi ma trận con chính $A_I$ nửa xác định dương (lấy $z$ bằng $0$ ngoài $I$), nên $\det A_I$ là tích các giá trị riêng không âm.
+
+*Ngược.* Với $\varepsilon>0$, khai triển $\det(A_k+\varepsilon I_k)=\sum_{j=0}^k\varepsilon^{k-j}E_j$, với $E_j$ là tổng các định thức con chính cấp $j$ của $A_k$ và $E_0=1$. Mọi $E_j\ge0$ theo giả thiết (điều kiện 2), nên $\det(A_k+\varepsilon I_k)\ge\varepsilon^k>0$. Theo Sylvester, $A+\varepsilon I\succ0$, nên $z^\top Az+\varepsilon\|z\|^2>0$ với mọi $\varepsilon>0$, và $z^\top Az\ge0$. Nếu chỉ biết $D_k\ge0$, các $E_j$ có thể âm, và phản ví dụ của điều kiện 2 cho thấy kết luận sai.
+===
+(c) The semidefinite test.
+--
+*Forward.* Each principal submatrix $A_I$ is positive semidefinite (take $z$ zero outside $I$), so $\det A_I$ is a product of nonnegative eigenvalues.
+
+*Backward.* For $\varepsilon>0$, expand $\det(A_k+\varepsilon I_k)=\sum_{j=0}^k\varepsilon^{k-j}E_j$, where $E_j$ is the sum of the principal minors of order $j$ of $A_k$ and $E_0=1$. Every $E_j\ge0$ by hypothesis (condition 2), so $\det(A_k+\varepsilon I_k)\ge\varepsilon^k>0$. By Sylvester, $A+\varepsilon I\succ0$, so $z^\top Az+\varepsilon\|z\|^2>0$ for every $\varepsilon>0$, and $z^\top Az\ge0$. If only $D_k\ge0$ is known, the $E_j$ can be negative, and the counterexample to condition 2 shows the conclusion fails.
+@@ step
+(d) Xác định trên một không gian con.
+--
+Mỗi $z$ với $B^\top z=0$ viết duy nhất là $z=Zv$, và $z\ne0$ khi và chỉ khi $v\ne0$ vì các cột của $Z$ độc lập tuyến tính. $z^\top Az=v^\top(Z^\top AZ)v$. Vậy hai điều kiện trùng nhau.
+===
+(d) Definiteness on a subspace.
+--
+Each $z$ with $B^\top z=0$ is uniquely $z=Zv$, and $z\ne0$ if and only if $v\ne0$ because the columns of $Z$ are linearly independent. $z^\top Az=v^\top(Z^\top AZ)v$. So the two conditions coincide.
+@@ use Varian (1992), Microeconomic Analysis, 3rd ed., Norton, chương 1 | Varian (1992), Microeconomic Analysis, 3rd ed., Norton, chapter 1
+Hàm lợi nhuận $\pi(p)$ lồi theo giá, nên ma trận đạo hàm bậc hai, tức ma trận các đạo hàm của cung và cầu yếu tố theo giá, nửa xác định dương. Từ đó đường cung có độ dốc không âm.
+===
+The profit function $\pi(p)$ is convex in prices, so its matrix of second derivatives, the matrix of price derivatives of supply and factor demand, is positive semidefinite. Hence supply curves slope upward.
+@@ use Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 2.F | Mas-Colell, Whinston and Green (1995), Microeconomic Theory, section 2.F
+Ma trận thay thế Slutsky nửa xác định âm. Đây là cách luật cầu được viết thành một điều kiện có thể kiểm định trên dữ liệu.
+===
+The Slutsky substitution matrix is negative semidefinite. This is how the law of demand becomes a testable condition on data.
+@@ pit
+**Dùng định thức con chính đầu cho trường hợp nửa xác định.** $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ qua phép thử đầu mà không nửa xác định dương. Khi một $D_k=0$, phải xét mọi định thức con chính.
+===
+**Using leading minors for the semidefinite case.** $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ passes the leading test but is not positive semidefinite. When some $D_k=0$, every principal minor must be checked.
+@@ pit
+**Kiểm tra tại một điểm thay vì mọi điểm.** $f(x)=x^3$ có $f''(1)=6>0$, nhưng $f$ không lồi trên $\mathbb{R}$. Điều kiện của (a) phải đúng trên cả miền.
+===
+**Checking at one point instead of every point.** $f(x)=x^3$ has $f''(1)=6>0$, but $f$ is not convex on $\mathbb{R}$. The condition in (a) must hold on the whole domain.
+@@ pit
+**Nhầm dấu cho trường hợp âm.** Xác định âm đòi $D_1<0$, $D_2>0$, $D_3<0$, xen kẽ; không phải mọi $D_k<0$. $-I_2$ có $D_2=1>0$.
+===
+**Getting the signs wrong in the negative case.** Negative definite needs $D_1<0$, $D_2>0$, $D_3<0$, alternating; not every $D_k<0$. $-I_2$ has $D_2=1>0$.
+@@ ex 1
+Xác định mỗi hàm sau lồi, lõm hay không: (a) $\sqrt{x+1}$ trên $[-1,\infty)$; (b) $x^{2n}+2$ trên $\mathbb{R}$, $n\ge1$ nguyên; (c) $x^3+2x$ trên $\mathbb{R}$; (d) $x^3-\ln x$ trên $(0,\infty)$.
+===
+Decide whether each function is convex, concave or neither: (a) $\sqrt{x+1}$ on $[-1,\infty)$; (b) $x^{2n}+2$ on $\mathbb{R}$ with integer $n\ge1$; (c) $x^3+2x$ on $\mathbb{R}$; (d) $x^3-\ln x$ on $(0,\infty)$.
+@@ hint
+Tính đạo hàm bậc hai và xét dấu trên cả miền.
+===
+Compute the second derivative and check its sign on the whole domain.
+@@ hint
+Với (a), miền không mở: dùng phần trong rồi tính liên tục tại $-1$.
+===
+For (a), the domain is not open: use the interior and then continuity at $-1$.
+@@ sol
+(a) Trên $(-1,\infty)$, $f''(x)=-\tfrac14(x+1)^{-3/2}<0$, nên $f$ lõm ngặt ở đó. Bất đẳng thức lõm với một đầu mút tại $-1$ có được bằng cách cho đầu mút đó tiến về $-1$, vì $f$ liên tục. Vậy $f$ lõm trên $[-1,\infty)$.
+
+(b) $f''(x)=2n(2n-1)x^{2n-2}\ge0$, nên lồi. Với $n\ge2$, $f''(0)=0$ nhưng $f$ vẫn lồi ngặt, vì $f'$ tăng ngặt.
+
+(c) $f''(x)=6x$ đổi dấu tại $0$: lõm trên $(-\infty,0]$, lồi trên $[0,\infty)$, không lồi và không lõm trên $\mathbb{R}$.
+
+(d) $f''(x)=6x+1/x^2>0$ trên $(0,\infty)$, nên lồi ngặt.
+===
+(a) On $(-1,\infty)$, $f''(x)=-\tfrac14(x+1)^{-3/2}<0$, so $f$ is strictly concave there. The concavity inequality with an endpoint at $-1$ follows by letting that endpoint tend to $-1$, since $f$ is continuous. So $f$ is concave on $[-1,\infty)$.
+
+(b) $f''(x)=2n(2n-1)x^{2n-2}\ge0$, so it is convex. For $n\ge2$, $f''(0)=0$ but $f$ is still strictly convex, because $f'$ is strictly increasing.
+
+(c) $f''(x)=6x$ changes sign at $0$: concave on $(-\infty,0]$, convex on $[0,\infty)$, neither convex nor concave on $\mathbb{R}$.
+
+(d) $f''(x)=6x+1/x^2>0$ on $(0,\infty)$, so it is strictly convex.
+@@ ex 2
+Cho $f(x_1,x_2)=x_1^ax_2^b$ trên $\mathbb{R}^2_{++}$ với $a,b>0$. Chứng minh: $f$ lõm khi và chỉ khi $a+b\le1$; lõm ngặt khi $a+b<1$; với $a+b=1$, lõm nhưng không lõm ngặt.
+===
+Let $f(x_1,x_2)=x_1^ax_2^b$ on $\mathbb{R}^2_{++}$ with $a,b>0$. Prove: $f$ is concave if and only if $a+b\le1$; strictly concave when $a+b<1$; for $a+b=1$, concave but not strictly concave.
+@@ hint
+Tính $D_1=f_{11}$ và $D_2=f_{11}f_{22}-f_{12}^2$ theo $f$, $x_1$, $x_2$.
+===
+Compute $D_1=f_{11}$ and $D_2=f_{11}f_{22}-f_{12}^2$ in terms of $f$, $x_1$, $x_2$.
+@@ hint
+Khi $a+b=1$, xét $f$ dọc một tia $t\mapsto(tx_1,tx_2)$.
+===
+When $a+b=1$, look at $f$ along a ray $t\mapsto(tx_1,tx_2)$.
+@@ sol
+$f_{11}=a(a-1)f/x_1^2$, $f_{22}=b(b-1)f/x_2^2$, $f_{12}=abf/(x_1x_2)$. Nên
+$$D_2=\frac{f^2}{x_1^2x_2^2}\big(ab(a-1)(b-1)-a^2b^2\big)=\frac{abf^2}{x_1^2x_2^2}(1-a-b).$$
+
+*$a+b<1$:* $a<1$ nên $D_1<0$, và $D_2>0$: xác định âm tại mọi điểm, $f$ lõm ngặt.
+
+*$a+b=1$:* $D_2=0$, $f_{11}<0$, $f_{22}<0$: mọi định thức con chính cấp $1$ âm và cấp $2$ bằng $0$, nên nửa xác định âm và $f$ lõm. Dọc tia $f(tx)=tf(x)$ tuyến tính, nên không lõm ngặt.
+
+*$a+b>1$:* $D_2<0$, nên $D^2f$ có một giá trị riêng dương và một âm; không nửa xác định âm, $f$ không lõm. Dọc tia, $f(tx)=t^{a+b}f(x)$ lồi ngặt theo $t$.
+===
+$f_{11}=a(a-1)f/x_1^2$, $f_{22}=b(b-1)f/x_2^2$, $f_{12}=abf/(x_1x_2)$. So
+$$D_2=\frac{f^2}{x_1^2x_2^2}\big(ab(a-1)(b-1)-a^2b^2\big)=\frac{abf^2}{x_1^2x_2^2}(1-a-b).$$
+
+*$a+b<1$:* $a<1$, so $D_1<0$, and $D_2>0$: negative definite everywhere, and $f$ is strictly concave.
+
+*$a+b=1$:* $D_2=0$, $f_{11}<0$, $f_{22}<0$: every principal minor of order $1$ is negative and the one of order $2$ is $0$, so the Hessian is negative semidefinite and $f$ is concave. Along a ray $f(tx)=tf(x)$ is linear, so $f$ is not strictly concave.
+
+*$a+b>1$:* $D_2<0$, so $D^2f$ has one positive and one negative eigenvalue; it is not negative semidefinite and $f$ is not concave. Along a ray, $f(tx)=t^{a+b}f(x)$ is strictly convex in $t$.
+@@ ex 3
+(a) Tìm mọi ma trận đối xứng $2\times2$ có $D_1\ge0$, $D_2\ge0$ mà không nửa xác định dương. (b) Cho một ví dụ $3\times3$ có $D_1>0$, $D_2=D_3=0$ mà không nửa xác định dương.
+===
+(a) Find every symmetric $2\times2$ matrix with $D_1\ge0$ and $D_2\ge0$ that is not positive semidefinite. (b) Give a $3\times3$ example with $D_1>0$ and $D_2=D_3=0$ that is not positive semidefinite.
+@@ hint
+Viết $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ và tách hai trường hợp $a>0$, $a=0$.
+===
+Write $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ and split the cases $a>0$ and $a=0$.
+@@ hint
+Với (b), dùng một ma trận chéo.
+===
+For (b), use a diagonal matrix.
+@@ sol
+(a) Nếu $a>0$ và $ac-b^2\ge0$ thì $c\ge b^2/a\ge0$, và $z^\top Az=a(z_1+\tfrac baz_2)^2+(c-\tfrac{b^2}a)z_2^2\ge0$: nửa xác định dương. Nếu $a=0$, $D_2=-b^2\ge0$ buộc $b=0$, và $A=\operatorname{diag}(0,c)$ nửa xác định dương khi và chỉ khi $c\ge0$. Vậy các ma trận cần tìm là đúng $\begin{pmatrix}0&0\\0&c\end{pmatrix}$ với $c<0$.
+
+(b) $A=\operatorname{diag}(1,0,-1)$: $D_1=1$, $D_2=0$, $D_3=0$. $z=(0,0,1)$ cho $z^\top Az=-1$. Định thức con chính với $I=\{3\}$ bằng $-1$.
+===
+(a) If $a>0$ and $ac-b^2\ge0$, then $c\ge b^2/a\ge0$ and $z^\top Az=a(z_1+\tfrac baz_2)^2+(c-\tfrac{b^2}a)z_2^2\ge0$: positive semidefinite. If $a=0$, $D_2=-b^2\ge0$ forces $b=0$, and $A=\operatorname{diag}(0,c)$ is positive semidefinite if and only if $c\ge0$. So the matrices sought are exactly $\begin{pmatrix}0&0\\0&c\end{pmatrix}$ with $c<0$.
+
+(b) $A=\operatorname{diag}(1,0,-1)$: $D_1=1$, $D_2=0$, $D_3=0$. $z=(0,0,1)$ gives $z^\top Az=-1$. The principal minor with $I=\{3\}$ equals $-1$.
+@@ cased CASED Optimization K13 | 1 | Xét tính lồi, lõm của hàm một biến | Convexity and concavity of functions of one variable
+@@ cased CASED Optimization K13 | 2 | Tính lõm của hàm Cobb–Douglas | Concavity of the Cobb–Douglas function
+@@ note $D^2f(x)$
+ma trận Hess của $f$ tại $x$
+===
+the Hessian of $f$ at $x$
+@@ note $A\succeq0$, $A\succ0$
+$A$ nửa xác định dương, xác định dương
+===
+$A$ positive semidefinite, positive definite
+@@ note $D_k$
+định thức con chính đầu cấp $k$
+===
+the leading principal minor of order $k$

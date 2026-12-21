@@ -34,7 +34,7 @@ $K$ is totally bounded if for every $\varepsilon>0$ it is covered by finitely ma
 
 (c) **Heine–Borel.** $K\subseteq\mathbb{R}^n$ compact khi và chỉ khi $K$ đóng và bị chặn.
 
-Chiều đảo của (b) chỉ đúng trong $\mathbb{R}^n$ (và các không gian định chuẩn hữu hạn chiều). Nó sai trong không gian vô hạn chiều, và cũng sai trong một không gian metric con như $\mathbb{Q}$.
+Trong các không gian định chuẩn, chiều đảo của (b) đúng khi và chỉ khi số chiều hữu hạn. Trong một không gian metric tổng quát nó có thể sai, ví dụ trong $\mathbb{Q}$.
 ===
 (a) In a metric space, for $K\subseteq X$ the following are equivalent: $K$ is compact; $K$ is sequentially compact; $K$ is complete and totally bounded.
 
@@ -42,7 +42,7 @@ Chiều đảo của (b) chỉ đúng trong $\mathbb{R}^n$ (và các không gian
 
 (c) **Heine–Borel.** $K\subseteq\mathbb{R}^n$ is compact if and only if $K$ is closed and bounded.
 
-The converse of (b) holds only in $\mathbb{R}^n$ (and finite-dimensional normed spaces). It fails in infinite-dimensional spaces, and also in a metric subspace such as $\mathbb{Q}$.
+Among normed spaces, the converse of (b) holds exactly in finite dimensions. In a general metric space it can fail, for instance in $\mathbb{Q}$.
 @@ cond closed | $K$ đóng | $K$ is closed
 @@ role
 Giữ giới hạn của dãy con ở trong $K$.
@@ -89,7 +89,7 @@ Compact implies sequentially compact: if a sequence has no subsequence convergin
 @@ step
 Compact suy ra compact theo dãy.
 --
-Cho $(x_n)$ trong $K$ và giả sử không dãy con nào hội tụ về một điểm của $K$. Khi đó mỗi $y\in K$ có $r_y>0$ sao cho $B(y,r_y)$ chứa $x_n$ với chỉ hữu hạn chỉ số $n$; nếu không, ta rút được dãy con hội tụ về $y$. Các quả cầu $B(y,r_y)$ phủ $K$. Có hữu hạn quả cầu phủ $K$, và mỗi quả chỉ chứa hữu hạn chỉ số. Vậy chỉ có hữu hạn chỉ số $n$, mâu thuẫn.
+Cho $(x_n)$ trong $K$ và giả sử không dãy con nào hội tụ về một điểm của $K$. Khi đó mỗi $y\in K$ có $r_y>0$ sao cho $B(y,r_y)$ chứa $x_n$ với chỉ hữu hạn chỉ số $n$; nếu không, rút được dãy con hội tụ về $y$. Các quả cầu $B(y,r_y)$ phủ $K$. Có hữu hạn quả cầu phủ $K$, và mỗi quả chỉ chứa hữu hạn chỉ số. Vậy chỉ có hữu hạn chỉ số $n$, mâu thuẫn.
 ===
 Compact implies sequentially compact.
 --
@@ -114,6 +114,18 @@ Let $\{U_\lambda\}$ be an open cover of $K$.
 *Total boundedness.* Finitely many balls $B(y_i,\delta)$ cover $K$. Otherwise choose $y_1,y_2,\dots$ with $y_{k+1}\notin\bigcup_{i\le k}B(y_i,\delta)$. Then $d(y_i,y_j)\ge\delta$ for $i\ne j$, and no subsequence is Cauchy, a contradiction.
 
 Each $B(y_i,\delta)$ lies in some $U_{\lambda_i}$, and $U_{\lambda_1},\dots,U_{\lambda_m}$ cover $K$.
+@@ step
+Compact theo dãy tương đương với đầy đủ và bị chặn hoàn toàn.
+--
+*Thuận.* Một dãy Cauchy trong $K$ có dãy con hội tụ về $x\in K$, và một dãy Cauchy có dãy con hội tụ thì cả dãy hội tụ về cùng giới hạn; vậy $K$ đầy đủ. Lập luận bị chặn hoàn toàn ở bước trên dùng được với mọi $\delta>0$.
+
+*Ngược.* Cho $(x_n)$ trong $K$. Hữu hạn quả cầu bán kính $1$ phủ $K$, nên một quả chứa $x_n$ với vô hạn chỉ số; giữ các chỉ số đó. Trong đó, hữu hạn quả cầu bán kính $\tfrac12$ phủ $K$, và một quả chứa vô hạn chỉ số còn lại. Lặp lại với bán kính $2^{-k}$, rồi chọn $n_1<n_2<\cdots$ với $n_k$ thuộc tập chỉ số ở bước $k$. Với $j,l\ge k$, $x_{n_j}$ và $x_{n_l}$ nằm trong một quả cầu bán kính $2^{-k}$, nên $d(x_{n_j},x_{n_l})<2^{1-k}$: dãy con là dãy Cauchy, và hội tụ trong $K$ vì $K$ đầy đủ.
+===
+Sequential compactness is equivalent to completeness plus total boundedness.
+--
+*Forward.* A Cauchy sequence in $K$ has a subsequence converging to some $x\in K$, and a Cauchy sequence with a convergent subsequence converges to the same limit; so $K$ is complete. The total boundedness argument of the previous step works for every $\delta>0$.
+
+*Backward.* Let $(x_n)$ be in $K$. Finitely many balls of radius $1$ cover $K$, so one of them contains $x_n$ for infinitely many indices; keep those indices. Among them, finitely many balls of radius $\tfrac12$ cover $K$, and one contains infinitely many of the remaining indices. Repeat with radius $2^{-k}$ and choose $n_1<n_2<\cdots$ with $n_k$ in the index set of step $k$. For $j,l\ge k$, $x_{n_j}$ and $x_{n_l}$ lie in one ball of radius $2^{-k}$, so $d(x_{n_j},x_{n_l})<2^{1-k}$: the subsequence is Cauchy, and it converges in $K$ because $K$ is complete.
 @@ step
 (b) Compact suy ra đóng và bị chặn; tập con đóng của tập compact là compact.
 --
@@ -199,13 +211,13 @@ Bound $a$ from both sides using $c_1\ge0$ and $c_2\ge0$.
 
 **Bị chặn.** Từ $c_1\ge0$: $a\le w_1$. Từ $c_2\ge0$: $Ra\ge-w_2$, tức $a\ge-w_2/R$. Khi đó $0\le c_1\le(w_1-a)/p_1\le(w_1+w_2/R)/p_1$ và $0\le c_2\le(w_2+Ra)/p_2\le(w_2+Rw_1)/p_2$. Theo Heine–Borel, $\mathcal B$ compact.
 
-**Vai trò của giả thiết.** Nếu $p_1=0$, $c_1$ không bị chặn. Nếu $R=0$, ràng buộc thứ hai không chặn $a$ từ dưới: vay bao nhiêu cũng được vì không phải trả, và $c_1$ không bị chặn.
+**Vai trò của giả thiết.** Nếu $p_1=0$, $c_1$ không bị chặn; nếu $p_2=0$, $c_2$ không bị chặn. Nếu $R=0$, ràng buộc thứ hai không chặn $a$ từ dưới: vay bao nhiêu cũng được vì không phải trả, và $c_1$ không bị chặn.
 ===
 **Closed and convex.** Each constraint has the form $\ell(c_1,c_2,a)\le k$ with $\ell$ linear, so it is a closed convex half-space. $\mathcal B$ is the intersection of four such sets, hence closed and convex.
 
 **Bounded.** From $c_1\ge0$: $a\le w_1$. From $c_2\ge0$: $Ra\ge-w_2$, that is $a\ge-w_2/R$. Then $0\le c_1\le(w_1-a)/p_1\le(w_1+w_2/R)/p_1$ and $0\le c_2\le(w_2+Ra)/p_2\le(w_2+Rw_1)/p_2$. By Heine–Borel, $\mathcal B$ is compact.
 
-**Role of the assumptions.** If $p_1=0$, $c_1$ is unbounded. If $R=0$, the second constraint does not bound $a$ from below: any amount can be borrowed since nothing is repaid, and $c_1$ is unbounded.
+**Role of the assumptions.** If $p_1=0$, $c_1$ is unbounded; if $p_2=0$, $c_2$ is unbounded. If $R=0$, the second constraint does not bound $a$ from below: any amount can be borrowed since nothing is repaid, and $c_1$ is unbounded.
 @@ ex 3
 Cho $U,V\subseteq\mathbb{R}^n$. Chứng minh: (a) nếu $U,V$ compact thì $U+V$ compact; (b) nếu $U$ compact và $V$ đóng thì $U+V$ đóng; (c) nếu chỉ biết $U,V$ đóng thì $U+V$ có thể không đóng.
 ===
@@ -223,13 +235,13 @@ For (b), take $u_k+v_k\to z$ and extract a subsequence of $(u_k)$.
 
 (b) Cho $z_k=u_k+v_k\to z$. Rút dãy con $u_{k_j}\to u\in U$ ($U$ compact). Khi đó $v_{k_j}=z_{k_j}-u_{k_j}\to z-u$, và $z-u\in V$ vì $V$ đóng. Vậy $z=u+(z-u)\in U+V$.
 
-(c) Trên $\mathbb{R}$: $U=\{2,3,4,\dots\}$ và $V=\{-n+\tfrac1n:n\ge2\}$. Hai tập đóng vì các điểm của mỗi tập cách nhau ít nhất $\tfrac12$, nên không có dãy hội tụ không hằng. $n+(-n+\tfrac1n)=\tfrac1n\in U+V$ và $\tfrac1n\to0$. Nhưng $0\notin U+V$: $m-n+\tfrac1n=0$ đòi $\tfrac1n=n-m$ là số nguyên, không thể với $n\ge2$.
+(c) Trên $\mathbb{R}$: $U=\{2,3,4,\dots\}$ và $V=\{-n+\tfrac1n:n\ge2\}$. Hai tập đóng vì các điểm của mỗi tập cách nhau ít nhất $\tfrac12$, nên chỉ các dãy hằng từ một chỉ số nào đó mới hội tụ. $n+(-n+\tfrac1n)=\tfrac1n\in U+V$ và $\tfrac1n\to0$. Nhưng $0\notin U+V$: $m-n+\tfrac1n=0$ đòi $\tfrac1n=n-m$ là số nguyên, không thể với $n\ge2$.
 ===
 (a) Let $z_k=u_k+v_k$. Extract a subsequence with $u_{k_j}\to u\in U$, then a further one with $v_{k_j}\to v\in V$. Then $z_{k_j}\to u+v\in U+V$. So $U+V$ is sequentially compact.
 
 (b) Let $z_k=u_k+v_k\to z$. Extract a subsequence $u_{k_j}\to u\in U$ ($U$ is compact). Then $v_{k_j}=z_{k_j}-u_{k_j}\to z-u$, and $z-u\in V$ because $V$ is closed. So $z=u+(z-u)\in U+V$.
 
-(c) On $\mathbb{R}$: $U=\{2,3,4,\dots\}$ and $V=\{-n+\tfrac1n:n\ge2\}$. Both are closed because points of each set are at least $\tfrac12$ apart, so no nonconstant sequence converges. $n+(-n+\tfrac1n)=\tfrac1n\in U+V$ and $\tfrac1n\to0$. But $0\notin U+V$: $m-n+\tfrac1n=0$ would need $\tfrac1n=n-m$ to be an integer, which is impossible for $n\ge2$.
+(c) On $\mathbb{R}$: $U=\{2,3,4,\dots\}$ and $V=\{-n+\tfrac1n:n\ge2\}$. Both are closed because points of each set are at least $\tfrac12$ apart, so only sequences that are eventually constant converge. $n+(-n+\tfrac1n)=\tfrac1n\in U+V$ and $\tfrac1n\to0$. But $0\notin U+V$: $m-n+\tfrac1n=0$ would need $\tfrac1n=n-m$ to be an integer, which is impossible for $n\ge2$.
 @@ cased CASED Optimization K13 | 1 | Chứng minh một số tập là compact hoặc đóng | Proving that some sets are compact or closed
 @@ cased CASED Optimization K13 | 2 | Tập ngân sách hai kỳ có vay và cho vay | Two-period budget set with borrowing and lending
 @@ cased CASED Optimization K13 | 3 | Tổng Minkowski của các tập compact và đóng | Minkowski sums of compact and closed sets
