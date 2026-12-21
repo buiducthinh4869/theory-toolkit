@@ -1,0 +1,346 @@
+{
+ "id": "separating-hyperplane",
+ "layer": 1,
+ "module": "1.3",
+ "order": 4,
+ "title": {
+  "vi": "Siêu phẳng tách và siêu phẳng tựa",
+  "en": "Separating and supporting hyperplanes"
+ },
+ "hook": {
+  "vi": "Vì sao một phân bổ hiệu quả Pareto có thể được hỗ trợ bởi một hệ giá? Giá đó đến từ đâu?",
+  "en": "Why can a Pareto efficient allocation be supported by a price system? Where do those prices come from?"
+ },
+ "intuition": {
+  "vi": "Hai tập lồi không giao nhau có thể đặt ở hai phía của một đường thẳng (trong $\\mathbb{R}^n$, một siêu phẳng). Cách tìm đường đó: lấy cặp điểm gần nhau nhất, rồi vẽ đường vuông góc với đoạn nối chúng. Tính lồi bảo đảm không phần nào của một tập vượt qua đường đó.\n\nVéctơ pháp tuyến $p$ của siêu phẳng là một hệ giá. Siêu phẳng tựa tại một điểm biên nói rằng điểm đó rẻ nhất, theo giá $p$, trong số các điểm của tập. Đó là nội dung hình học của định lý phúc lợi thứ hai.",
+  "en": "Two disjoint convex sets can be placed on the two sides of a line (in $\\mathbb{R}^n$, a hyperplane). To find it, take the closest pair of points and draw the line perpendicular to the segment between them. Convexity ensures that no part of either set crosses that line.\n\nThe normal vector $p$ of the hyperplane is a price system. A supporting hyperplane at a boundary point says that the point is the cheapest, at prices $p$, among the points of the set. This is the geometric content of the second welfare theorem."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "siêu phẳng",
+    "en": "hyperplane"
+   },
+   "text": {
+    "vi": "$H(p,c)=\\{x\\in\\mathbb{R}^n:p\\cdot x=c\\}$ với $p\\ne0$. Nó tách $A$ và $B$ nếu $p\\cdot a\\ge c\\ge p\\cdot b$ với mọi $a\\in A$, $b\\in B$; tách mạnh (strongly) nếu có $\\delta>0$ với $p\\cdot a\\ge c+\\delta$ và $p\\cdot b\\le c-\\delta$.",
+    "en": "$H(p,c)=\\{x\\in\\mathbb{R}^n:p\\cdot x=c\\}$ with $p\\ne0$. It separates $A$ and $B$ if $p\\cdot a\\ge c\\ge p\\cdot b$ for all $a\\in A$, $b\\in B$; it separates them strongly if there is $\\delta>0$ with $p\\cdot a\\ge c+\\delta$ and $p\\cdot b\\le c-\\delta$."
+   }
+  },
+  {
+   "term": {
+    "vi": "siêu phẳng tựa",
+    "en": "supporting hyperplane"
+   },
+   "text": {
+    "vi": "$H(p,p\\cdot x)$ tựa $B$ tại $x$ nếu $p\\cdot x\\ge p\\cdot y$ với mọi $y\\in B$.",
+    "en": "$H(p,p\\cdot x)$ supports $B$ at $x$ if $p\\cdot x\\ge p\\cdot y$ for every $y\\in B$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Trong $\\mathbb{R}^n$:\n\n(a) **Hình chiếu.** Nếu $C$ khác rỗng, đóng và lồi và $x\\notin C$, có duy nhất một điểm $\\bar y\\in C$ gần $x$ nhất, và $(x-\\bar y)\\cdot(y-\\bar y)\\le0$ với mọi $y\\in C$.\n\n(b) Khi đó $p=x-\\bar y$ cho $p\\cdot x>c>p\\cdot y$ với mọi $y\\in C$, với $c=p\\cdot\\bar y+\\tfrac12\\|p\\|^2$.\n\n(c) **Tách mạnh.** Nếu $K$, $C$ khác rỗng, lồi, rời nhau, $K$ compact và $C$ đóng, có $p\\ne0$ tách mạnh $K$ và $C$.\n\n(d) **Siêu phẳng tựa.** Nếu $B$ lồi và $x$ không thuộc phần trong của $B$, có $p\\ne0$ với $p\\cdot x\\ge p\\cdot y$ với mọi $y\\in B$.\n\n(e) Nếu $A$, $B$ lồi, khác rỗng và rời nhau, có $p\\ne0$ và $c$ với $p\\cdot a\\ge c\\ge p\\cdot b$ với mọi $a\\in A$, $b\\in B$.\n\nTách ở (d) và (e) có thể không mạnh, và siêu phẳng có thể chứa điểm của cả hai tập.",
+  "en": "In $\\mathbb{R}^n$:\n\n(a) **Projection.** If $C$ is nonempty, closed and convex and $x\\notin C$, there is a unique point $\\bar y\\in C$ closest to $x$, and $(x-\\bar y)\\cdot(y-\\bar y)\\le0$ for every $y\\in C$.\n\n(b) Then $p=x-\\bar y$ gives $p\\cdot x>c>p\\cdot y$ for every $y\\in C$, with $c=p\\cdot\\bar y+\\tfrac12\\|p\\|^2$.\n\n(c) **Strong separation.** If $K$ and $C$ are nonempty, convex and disjoint, $K$ is compact and $C$ is closed, some $p\\ne0$ strongly separates $K$ and $C$.\n\n(d) **Supporting hyperplane.** If $B$ is convex and $x$ is not in the interior of $B$, there is $p\\ne0$ with $p\\cdot x\\ge p\\cdot y$ for every $y\\in B$.\n\n(e) If $A$ and $B$ are convex, nonempty and disjoint, there are $p\\ne0$ and $c$ with $p\\cdot a\\ge c\\ge p\\cdot b$ for all $a\\in A$, $b\\in B$.\n\nThe separation in (d) and (e) may fail to be strong, and the hyperplane may contain points of both sets."
+ },
+ "conditions": [
+  {
+   "viz_key": "convex",
+   "cond": {
+    "vi": "Các tập lồi",
+    "en": "The sets are convex"
+   },
+   "role": {
+    "vi": "Giữ cả tập ở một phía của siêu phẳng qua cặp điểm gần nhất: một điểm vượt qua sẽ cho một điểm gần hơn trên đoạn nối.",
+    "en": "It keeps each set on one side of the hyperplane through the closest pair: a point that crossed would yield a closer point on a connecting segment."
+   },
+   "counterexample": {
+    "vi": "$K=\\{\\|y\\|\\le0.4\\}$ và $C=\\{1\\le\\|y\\|\\le2\\}$ trong $\\mathbb{R}^2$: compact, rời nhau, $C$ không lồi. Mọi nửa mặt phẳng chứa $C$ chứa bao lồi của $C$, tức hình tròn bán kính $2$, và hình tròn đó chứa $K$. Không đường thẳng nào tách chúng.",
+    "en": "$K=\\{\\|y\\|\\le0.4\\}$ and $C=\\{1\\le\\|y\\|\\le2\\}$ in $\\mathbb{R}^2$: compact and disjoint, with $C$ not convex. Every half-plane containing $C$ contains the convex hull of $C$, the disc of radius $2$, which contains $K$. No line separates them."
+   },
+   "weaker": {
+    "vi": "Chỉ cần bao lồi của hai tập rời nhau: $A$ và $B$ tách được khi và chỉ khi $\\operatorname{conv}A$ và $\\operatorname{conv}B$ tách được.",
+    "en": "It is enough that the convex hulls be disjoint: $A$ and $B$ can be separated if and only if $\\operatorname{conv}A$ and $\\operatorname{conv}B$ can."
+   }
+  },
+  {
+   "viz_key": "compact",
+   "cond": {
+    "vi": "Một tập compact (trong (c))",
+    "en": "One set is compact (in (c))"
+   },
+   "role": {
+    "vi": "Bảo đảm khoảng cách giữa hai tập đạt được và dương, nên có một khe để đặt siêu phẳng.",
+    "en": "It ensures that the distance between the sets is attained and positive, so there is a gap in which to place the hyperplane."
+   },
+   "counterexample": {
+    "vi": "$K=\\{(x,y):x>0,\\ y\\ge1/x\\}$ và $C=\\{(x,y):y\\le0\\}$: đóng, lồi, rời nhau, không tập nào compact. $(n,1/n)\\in K$ và $(n,0)\\in C$ cách nhau $1/n\\to0$. Đường $y=0$ tách chúng, nhưng không siêu phẳng nào tách mạnh.",
+    "en": "$K=\\{(x,y):x>0,\\ y\\ge1/x\\}$ and $C=\\{(x,y):y\\le0\\}$: closed, convex, disjoint, neither compact. $(n,1/n)\\in K$ and $(n,0)\\in C$ are $1/n\\to0$ apart. The line $y=0$ separates them, but no hyperplane separates them strongly."
+   },
+   "weaker": {
+    "vi": "Chỉ cần $K-C$ đóng và không chứa $0$; hoặc khoảng cách $\\inf\\{\\|k-y\\|\\}$ dương.",
+    "en": "It is enough that $K-C$ be closed and not contain $0$; or that the distance $\\inf\\{\\|k-y\\|\\}$ be positive."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$C$ đóng (trong (a), (b), (c))",
+    "en": "$C$ is closed (in (a), (b), (c))"
+   },
+   "role": {
+    "vi": "Cho điểm gần nhất tồn tại trong $C$.",
+    "en": "It makes the closest point exist in $C$."
+   },
+   "counterexample": {
+    "vi": "$C=\\{\\|y\\|<1\\}$, mở và lồi, $x=(1,0)\\notin C$. Không có điểm gần nhất: $\\inf_{y\\in C}\\|x-y\\|=0$ không đạt. Không có $p$ nào cho $p\\cdot x>c>p\\cdot y$ với một khe: $\\sup_Cp\\cdot y=\\|p\\|\\ge p\\cdot x$.",
+    "en": "$C=\\{\\|y\\|<1\\}$, open and convex, and $x=(1,0)\\notin C$. There is no closest point: $\\inf_{y\\in C}\\|x-y\\|=0$ is not attained. No $p$ gives $p\\cdot x>c>p\\cdot y$ with a gap: $\\sup_Cp\\cdot y=\\|p\\|\\ge p\\cdot x$."
+   },
+   "weaker": {
+    "vi": "Nếu $x\\notin\\bar C$, áp dụng (a) cho bao đóng $\\bar C$, cũng lồi. Nếu $x$ nằm trên biên, chỉ còn tách yếu, như ở (d).",
+    "en": "If $x\\notin\\bar C$, apply (a) to the closure $\\bar C$, which is also convex. If $x$ is on the boundary, only weak separation remains, as in (d)."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Điểm gần nhất tồn tại nhờ Weierstrass trên một phần compact của $C$, và duy nhất nhờ tính lồi chặt của $\\|\\cdot\\|^2$. Điều kiện góc tù đến từ việc đi một bước nhỏ từ $\\bar y$ về phía $y$. Tách mạnh áp dụng phép chiếu cho tập lồi đóng $K-C$ và điểm $0$. Siêu phẳng tựa là giới hạn của các siêu phẳng tách điểm $x_m\\to x$ khỏi $B$.",
+  "en": "The closest point exists by Weierstrass on a compact part of $C$ and is unique by strict convexity of $\\|\\cdot\\|^2$. The obtuse-angle condition comes from a small step from $\\bar y$ toward $y$. Strong separation applies the projection to the closed convex set $K-C$ and the point $0$. A supporting hyperplane is a limit of hyperplanes that separate points $x_m\\to x$ from $B$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Hình chiếu.",
+    "en": "(a) Projection."
+   },
+   "argument": {
+    "vi": "*Tồn tại.* Lấy $y_0\\in C$ và $C'=C\\cap\\{y:\\|x-y\\|\\le\\|x-y_0\\|\\}$, khác rỗng, đóng ($C$ đóng, điều kiện 3) và bị chặn. Hàm $y\\mapsto\\|x-y\\|$ liên tục, nên đạt cực tiểu trên $C'$ tại $\\bar y$, và đó là cực tiểu trên $C$.\n\n*Duy nhất.* Nếu $\\bar y_1\\ne\\bar y_2$ cùng ở khoảng cách $d$, trung điểm $m$ thuộc $C$ (điều kiện 1) và $\\|x-m\\|^2=d^2-\\tfrac14\\|\\bar y_1-\\bar y_2\\|^2<d^2$ theo đẳng thức hình bình hành, mâu thuẫn.\n\n*Góc tù.* Với $y\\in C$ và $t\\in(0,1]$, $\\bar y+t(y-\\bar y)\\in C$ (điều kiện 1), nên $\\|x-\\bar y-t(y-\\bar y)\\|^2\\ge\\|x-\\bar y\\|^2$, tức $-2t(x-\\bar y)\\cdot(y-\\bar y)+t^2\\|y-\\bar y\\|^2\\ge0$. Chia cho $t$ và cho $t\\to0^+$.",
+    "en": "*Existence.* Take $y_0\\in C$ and $C'=C\\cap\\{y:\\|x-y\\|\\le\\|x-y_0\\|\\}$, which is nonempty, closed ($C$ is closed, condition 3) and bounded. The map $y\\mapsto\\|x-y\\|$ is continuous, so it attains a minimum on $C'$ at some $\\bar y$, which is a minimum on $C$.\n\n*Uniqueness.* If $\\bar y_1\\ne\\bar y_2$ are both at distance $d$, the midpoint $m$ lies in $C$ (condition 1), and $\\|x-m\\|^2=d^2-\\tfrac14\\|\\bar y_1-\\bar y_2\\|^2<d^2$ by the parallelogram identity, a contradiction.\n\n*Obtuse angle.* For $y\\in C$ and $t\\in(0,1]$, $\\bar y+t(y-\\bar y)\\in C$ (condition 1), so $\\|x-\\bar y-t(y-\\bar y)\\|^2\\ge\\|x-\\bar y\\|^2$, that is $-2t(x-\\bar y)\\cdot(y-\\bar y)+t^2\\|y-\\bar y\\|^2\\ge0$. Divide by $t$ and let $t\\to0^+$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Tách một điểm khỏi một tập lồi đóng.",
+    "en": "(b) Separating a point from a closed convex set."
+   },
+   "argument": {
+    "vi": "$p=x-\\bar y\\ne0$ vì $x\\notin C$. Theo (a), $p\\cdot y\\le p\\cdot\\bar y$ với mọi $y\\in C$. Và $p\\cdot x-p\\cdot\\bar y=\\|p\\|^2>0$. Vậy $p\\cdot x=c+\\tfrac12\\|p\\|^2$ và $p\\cdot y\\le c-\\tfrac12\\|p\\|^2$ với $c=p\\cdot\\bar y+\\tfrac12\\|p\\|^2$.",
+    "en": "$p=x-\\bar y\\ne0$ because $x\\notin C$. By (a), $p\\cdot y\\le p\\cdot\\bar y$ for every $y\\in C$. And $p\\cdot x-p\\cdot\\bar y=\\|p\\|^2>0$. So $p\\cdot x=c+\\tfrac12\\|p\\|^2$ and $p\\cdot y\\le c-\\tfrac12\\|p\\|^2$, with $c=p\\cdot\\bar y+\\tfrac12\\|p\\|^2$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Tách mạnh.",
+    "en": "(c) Strong separation."
+   },
+   "argument": {
+    "vi": "$D=K-C=\\{k-y:k\\in K,\\ y\\in C\\}$ lồi (điều kiện 1) và đóng, vì tổng của một tập compact (điều kiện 2) và một tập đóng là đóng (thẻ tập compact, bài tập 3). $0\\notin D$ vì hai tập rời nhau. Theo (b) với điểm $0$: có $q\\ne0$ và $c'$ với $q\\cdot0>c'>q\\cdot d$ cho mọi $d\\in D$, và $c'<0$. Đặt $p=-q$ và $\\delta=-c'/2>0$: $p\\cdot k-p\\cdot y\\ge2\\delta$ với mọi $k$, $y$. Lấy $c=\\inf_Kp\\cdot k-\\delta$; inf hữu hạn vì $K$ compact. Khi đó $p\\cdot k\\ge c+\\delta$ và $p\\cdot y\\le c-\\delta$.",
+    "en": "$D=K-C=\\{k-y:k\\in K,\\ y\\in C\\}$ is convex (condition 1) and closed, because the sum of a compact set (condition 2) and a closed set is closed (compactness card, exercise 3). $0\\notin D$ because the sets are disjoint. By (b) with the point $0$: there are $q\\ne0$ and $c'$ with $q\\cdot0>c'>q\\cdot d$ for all $d\\in D$, and $c'<0$. Put $p=-q$ and $\\delta=-c'/2>0$: $p\\cdot k-p\\cdot y\\ge2\\delta$ for all $k$, $y$. Let $c=\\inf_Kp\\cdot k-\\delta$; the inf is finite because $K$ is compact. Then $p\\cdot k\\ge c+\\delta$ and $p\\cdot y\\le c-\\delta$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Bao đóng của một tập lồi có cùng phần trong.",
+    "en": "The closure of a convex set has the same interior."
+   },
+   "argument": {
+    "vi": "Cho $B$ lồi và $x$ thuộc phần trong của $\\bar B$: có $r>0$ với $\\{z:\\|z-x\\|<r\\}\\subseteq\\bar B$. Chọn $n+1$ điểm độc lập affine $v_0,\\dots,v_n$ trong quả cầu đó, với $x=\\sum_i\\lambda_iv_i$, mọi $\\lambda_i>0$ (một đơn hình nhỏ quanh $x$). Mỗi $v_i\\in\\bar B$, nên có $w_i\\in B$ gần $v_i$ tùy ý. Tọa độ trọng tâm của $x$ theo các đỉnh là nghiệm của một hệ tuyến tính khả nghịch, liên tục theo các đỉnh; nên với $w_i$ đủ gần $v_i$, các $w_i$ vẫn độc lập affine và $x=\\sum_i\\mu_iw_i$ với mọi $\\mu_i>0$. $B$ lồi (điều kiện 1), nên $x\\in B$. Vậy phần trong của $\\bar B$ nằm trong $B$, và do đó bằng phần trong của $B$.",
+    "en": "Let $B$ be convex and $x$ an interior point of $\\bar B$: there is $r>0$ with $\\{z:\\|z-x\\|<r\\}\\subseteq\\bar B$. Choose $n+1$ affinely independent points $v_0,\\dots,v_n$ in that ball with $x=\\sum_i\\lambda_iv_i$, all $\\lambda_i>0$ (a small simplex around $x$). Each $v_i\\in\\bar B$, so there are $w_i\\in B$ arbitrarily close to $v_i$. The barycentric coordinates of $x$ with respect to the vertices solve an invertible linear system and depend continuously on the vertices; so for $w_i$ close enough to $v_i$, the $w_i$ stay affinely independent and $x=\\sum_i\\mu_iw_i$ with all $\\mu_i>0$. $B$ is convex (condition 1), so $x\\in B$. Hence the interior of $\\bar B$ lies in $B$, and so it equals the interior of $B$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Siêu phẳng tựa, và (e).",
+    "en": "(d) Supporting hyperplane, and (e)."
+   },
+   "argument": {
+    "vi": "$\\bar B$ lồi. Theo bước trên, $x$ không thuộc phần trong của $\\bar B$, nên có $x_m\\notin\\bar B$ với $x_m\\to x$. Theo (b) với tập lồi đóng $\\bar B$, có $p_m$ với $\\|p_m\\|=1$ và $p_m\\cdot x_m>p_m\\cdot y$ với mọi $y\\in B$. Mặt cầu đơn vị compact, nên một dãy con $p_m\\to p$ với $\\|p\\|=1$. Lấy giới hạn: $p\\cdot x\\ge p\\cdot y$.\n\n(e): $D=B-A$ lồi (điều kiện 1) và $0\\notin D$, nên $0$ không thuộc phần trong của $D$. Theo (d), có $p\\ne0$ với $p\\cdot0\\ge p\\cdot(b-a)$, tức $p\\cdot a\\ge p\\cdot b$ với mọi $a$, $b$. Lấy $c=\\sup_Bp\\cdot b$, hữu hạn vì bị chặn trên bởi $p\\cdot a$ với một $a$ bất kỳ.",
+    "en": "$\\bar B$ is convex. By the previous step, $x$ is not an interior point of $\\bar B$, so there are $x_m\\notin\\bar B$ with $x_m\\to x$. By (b) applied to the closed convex set $\\bar B$, there are $p_m$ with $\\|p_m\\|=1$ and $p_m\\cdot x_m>p_m\\cdot y$ for all $y\\in B$. The unit sphere is compact, so a subsequence $p_m\\to p$ with $\\|p\\|=1$. Passing to the limit: $p\\cdot x\\ge p\\cdot y$.\n\n(e): $D=B-A$ is convex (condition 1) and $0\\notin D$, so $0$ is not an interior point of $D$. By (d), there is $p\\ne0$ with $p\\cdot0\\ge p\\cdot(b-a)$, that is $p\\cdot a\\ge p\\cdot b$ for all $a$, $b$. Take $c=\\sup_Bp\\cdot b$, which is finite because it is bounded above by $p\\cdot a$ for any $a$."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Debreu (1954), Valuation equilibrium and Pareto optimum, PNAS 40",
+    "en": "Debreu (1954), Valuation equilibrium and Pareto optimum, PNAS 40"
+   },
+   "where": {
+    "vi": "Định lý phúc lợi thứ hai: với sở thích lồi, tập các giỏ mà mọi người ít nhất cũng thích như phân bổ hiệu quả là lồi và không giao phần trong với tập sản xuất được. Siêu phẳng tách giữa chúng cho hệ giá hỗ trợ phân bổ đó.",
+    "en": "The second welfare theorem: with convex preferences, the set of bundles that everyone likes at least as much as an efficient allocation is convex and does not meet the interior of the feasible set. A separating hyperplane between them gives the supporting prices."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 3.F",
+    "en": "Mas-Colell, Whinston and Green (1995), Microeconomic Theory, section 3.F"
+   },
+   "where": {
+    "vi": "Đối ngẫu trong lý thuyết người tiêu dùng: một tập mức trên lồi và đóng của lợi ích bằng giao của mọi nửa không gian $\\{x:p\\cdot x\\ge e(p,u)\\}$, nên hàm chi tiêu chứa đủ thông tin về sở thích.",
+    "en": "Duality in consumer theory: a closed convex upper contour set of utility equals the intersection of all half-spaces $\\{x:p\\cdot x\\ge e(p,u)\\}$, so the expenditure function carries all the information about preferences."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đòi tách mạnh từ hai tập đóng.** Hai tập đóng, lồi, rời nhau có thể có khoảng cách $0$, như $\\{y\\ge1/x,\\ x>0\\}$ và $\\{y\\le0\\}$. Cần một tập compact.",
+   "en": "**Expecting strong separation from two closed sets.** Two closed, convex, disjoint sets can be at distance $0$, like $\\{y\\ge1/x,\\ x>0\\}$ and $\\{y\\le0\\}$. One of them must be compact."
+  },
+  {
+   "vi": "**Nghĩ rằng siêu phẳng tách là duy nhất.** Hai hình tròn cách xa nhau được tách bởi vô số đường thẳng. Cách dựng bằng cặp điểm gần nhất chỉ chọn ra một.",
+   "en": "**Thinking the separating hyperplane is unique.** Two distant discs are separated by infinitely many lines. The closest-pair construction picks just one."
+  },
+  {
+   "vi": "**Quên tính lồi khi dùng giá hỗ trợ.** Với sở thích không lồi, một phân bổ hiệu quả có thể không được hỗ trợ bởi giá nào: điểm đó không thuộc biên của bao lồi.",
+   "en": "**Forgetting convexity when using supporting prices.** With nonconvex preferences an efficient allocation may not be supported by any prices: the point is not on the boundary of the convex hull."
+  }
+ ],
+ "prereqs": [
+  "convex-sets-functions",
+  "compactness"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Cho $C=\\{y\\in\\mathbb{R}^2:\\|y\\|\\le1\\}$ và $x=(3,4)$. Tìm điểm $\\bar y$ của $C$ gần $x$ nhất, kiểm tra điều kiện góc tù, và viết một đường thẳng tách $x$ khỏi $C$ với khe dương.",
+    "en": "Let $C=\\{y\\in\\mathbb{R}^2:\\|y\\|\\le1\\}$ and $x=(3,4)$. Find the point $\\bar y$ of $C$ closest to $x$, check the obtuse-angle condition, and write a line that separates $x$ from $C$ with a positive gap."
+   },
+   "hints": [
+    {
+     "vi": "Điểm gần nhất nằm trên tia từ gốc tới $x$.",
+     "en": "The closest point lies on the ray from the origin to $x$."
+    },
+    {
+     "vi": "Dùng Cauchy–Schwarz cho $p\\cdot y$ với $\\|y\\|\\le1$.",
+     "en": "Use Cauchy–Schwarz for $p\\cdot y$ with $\\|y\\|\\le1$."
+    }
+   ],
+   "solution": {
+    "vi": "$\\bar y=x/\\|x\\|=(0.6,0.8)$, vì với $\\|y\\|\\le1$, $\\|x-y\\|\\ge\\|x\\|-\\|y\\|\\ge5-1=4=\\|x-\\bar y\\|$. $p=x-\\bar y=(2.4,3.2)$. Với $\\|y\\|\\le1$: $p\\cdot(y-\\bar y)=p\\cdot y-4\\le\\|p\\|-4=0$ theo Cauchy–Schwarz, nên góc tù đúng. $c=p\\cdot\\bar y+\\tfrac12\\|p\\|^2=4+8=12$. $p\\cdot x=20>12$ và $p\\cdot y\\le4<12$. Chia cho $0.8$: đường $3y_1+4y_2=15$ tách $x$ (giá trị $25$) khỏi $C$ (giá trị tối đa $5$).",
+    "en": "$\\bar y=x/\\|x\\|=(0.6,0.8)$, because for $\\|y\\|\\le1$, $\\|x-y\\|\\ge\\|x\\|-\\|y\\|\\ge5-1=4=\\|x-\\bar y\\|$. $p=x-\\bar y=(2.4,3.2)$. For $\\|y\\|\\le1$: $p\\cdot(y-\\bar y)=p\\cdot y-4\\le\\|p\\|-4=0$ by Cauchy–Schwarz, so the obtuse-angle condition holds. $c=p\\cdot\\bar y+\\tfrac12\\|p\\|^2=4+8=12$. $p\\cdot x=20>12$ and $p\\cdot y\\le4<12$. Dividing by $0.8$: the line $3y_1+4y_2=15$ separates $x$ (value $25$) from $C$ (maximum value $5$)."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Cho $u(x)=x_1x_2$ trên $\\mathbb{R}^2_+$ và $U=\\{x\\ge0:u(x)\\ge4\\}$. Tìm $p\\ne0$ để siêu phẳng qua $\\bar x=(2,2)$ với pháp tuyến $p$ tựa $U$, theo nghĩa $p\\cdot x\\ge p\\cdot\\bar x$ với mọi $x\\in U$. Giải thích bằng tối thiểu hóa chi tiêu.",
+    "en": "Let $u(x)=x_1x_2$ on $\\mathbb{R}^2_+$ and $U=\\{x\\ge0:u(x)\\ge4\\}$. Find $p\\ne0$ such that the hyperplane through $\\bar x=(2,2)$ with normal $p$ supports $U$, in the sense $p\\cdot x\\ge p\\cdot\\bar x$ for all $x\\in U$. Interpret it as expenditure minimization."
+   },
+   "hints": [
+    {
+     "vi": "Thử $p$ cùng hướng với $\\nabla u(\\bar x)$.",
+     "en": "Try $p$ in the direction of $\\nabla u(\\bar x)$."
+    },
+    {
+     "vi": "Bất đẳng thức trung bình cộng và trung bình nhân.",
+     "en": "The arithmetic and geometric mean inequality."
+    }
+   ],
+   "solution": {
+    "vi": "$\\nabla u(2,2)=(2,2)$, nên thử $p=(1,1)$. Với $x\\in U$, $x_1+x_2\\ge2\\sqrt{x_1x_2}\\ge2\\cdot2=4=p\\cdot\\bar x$. Vậy $\\{x:x_1+x_2=4\\}$ tựa $U$ tại $\\bar x$. Ý nghĩa: với giá $(1,1)$, $\\bar x$ là giỏ rẻ nhất đạt lợi ích $4$, và chi tiêu tối thiểu là $e((1,1),4)=4$. Ở đây $U$ là tập lồi; $p$ có thể chọn khác $0$ nhờ (d), vì $\\bar x$ nằm trên biên của $U$. Mọi bội dương của $(1,1)$ cũng dùng được, và không hướng nào khác dùng được, vì biên $x_1x_2=4$ trơn tại $\\bar x$.",
+    "en": "$\\nabla u(2,2)=(2,2)$, so try $p=(1,1)$. For $x\\in U$, $x_1+x_2\\ge2\\sqrt{x_1x_2}\\ge2\\cdot2=4=p\\cdot\\bar x$. So $\\{x:x_1+x_2=4\\}$ supports $U$ at $\\bar x$. Interpretation: at prices $(1,1)$, $\\bar x$ is the cheapest bundle giving utility $4$, and minimum expenditure is $e((1,1),4)=4$. Here $U$ is convex; a nonzero $p$ exists by (d) because $\\bar x$ is on the boundary of $U$. Every positive multiple of $(1,1)$ also works, and no other direction does, because the boundary $x_1x_2=4$ is smooth at $\\bar x$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "(a) Chứng minh không siêu phẳng nào tách mạnh $K=\\{(x,y):x>0,\\ y\\ge1/x\\}$ và $C=\\{(x,y):y\\le0\\}$. (b) Cho $A$, $B$ lồi, rời nhau, $A$ mở. Chứng minh có $p\\ne0$, $c$ với $p\\cdot a>c\\ge p\\cdot b$ với mọi $a\\in A$, $b\\in B$.",
+    "en": "(a) Prove that no hyperplane strongly separates $K=\\{(x,y):x>0,\\ y\\ge1/x\\}$ and $C=\\{(x,y):y\\le0\\}$. (b) Let $A$ and $B$ be convex and disjoint, with $A$ open. Prove that there are $p\\ne0$ and $c$ with $p\\cdot a>c\\ge p\\cdot b$ for all $a\\in A$, $b\\in B$."
+   },
+   "hints": [
+    {
+     "vi": "Với (a), tách mạnh buộc $\\inf\\{\\|k-y\\|\\}>0$.",
+     "en": "For (a), strong separation forces $\\inf\\{\\|k-y\\|\\}>0$."
+    },
+    {
+     "vi": "Với (b), bắt đầu từ (e) và đẩy một điểm của $A$ một chút theo hướng $-p$.",
+     "en": "For (b), start from (e) and push a point of $A$ slightly in the direction $-p$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Nếu $p\\cdot k\\ge c+\\delta$ và $p\\cdot y\\le c-\\delta$, thì $2\\delta\\le p\\cdot(k-y)\\le\\|p\\|\\|k-y\\|$ với mọi $k\\in K$, $y\\in C$, nên $\\|k-y\\|\\ge2\\delta/\\|p\\|>0$. Nhưng $\\|(n,1/n)-(n,0)\\|=1/n\\to0$.\n\n(b) Theo (e), có $p\\ne0$, $c$ với $p\\cdot a\\ge c\\ge p\\cdot b$. Giả sử $p\\cdot a=c$ với một $a\\in A$. $A$ mở, nên $a-\\varepsilon p\\in A$ với $\\varepsilon>0$ nhỏ, và $p\\cdot(a-\\varepsilon p)=c-\\varepsilon\\|p\\|^2<c$, mâu thuẫn. Vậy $p\\cdot a>c$ với mọi $a\\in A$.",
+    "en": "(a) If $p\\cdot k\\ge c+\\delta$ and $p\\cdot y\\le c-\\delta$, then $2\\delta\\le p\\cdot(k-y)\\le\\|p\\|\\|k-y\\|$ for all $k\\in K$, $y\\in C$, so $\\|k-y\\|\\ge2\\delta/\\|p\\|>0$. But $\\|(n,1/n)-(n,0)\\|=1/n\\to0$.\n\n(b) By (e), there are $p\\ne0$ and $c$ with $p\\cdot a\\ge c\\ge p\\cdot b$. Suppose $p\\cdot a=c$ for some $a\\in A$. $A$ is open, so $a-\\varepsilon p\\in A$ for small $\\varepsilon>0$, and $p\\cdot(a-\\varepsilon p)=c-\\varepsilon\\|p\\|^2<c$, a contradiction. So $p\\cdot a>c$ for every $a\\in A$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.G",
+   "result": "Theorem M.G.2",
+   "pdf_page": 954,
+   "printed_page": 948,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.G",
+   "result": "Theorem M.G.3",
+   "pdf_page": 955,
+   "printed_page": 949,
+   "status": "verified"
+  },
+  {
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "2.5.1",
+   "result": "",
+   "pdf_page": 60,
+   "printed_page": 46,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-separatinghyperplane",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$H(p,c)$",
+   "meaning": {
+    "vi": "siêu phẳng $\\{x:p\\cdot x=c\\}$",
+    "en": "the hyperplane $\\{x:p\\cdot x=c\\}$"
+   }
+  },
+  {
+   "symbol": "$\\bar y$",
+   "meaning": {
+    "vi": "điểm của $C$ gần $x$ nhất",
+    "en": "the point of $C$ closest to $x$"
+   }
+  },
+  {
+   "symbol": "$\\bar B$",
+   "meaning": {
+    "vi": "bao đóng của $B$",
+    "en": "the closure of $B$"
+   }
+  }
+ ],
+ "viz": "separating-hyperplane"
+}
