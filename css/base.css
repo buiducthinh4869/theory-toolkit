@@ -1,15 +1,15 @@
 /* Theory Toolkit: hệ thống thiết kế.
    Ý tưởng: vở ô ly. Bảng màu: cửa gỗ xanh, tường vữa ngà, gỗ nâu, be đào. Chữ viết bằng mực xanh. Mực đỏ chỉ dùng khi một điều kiện bị phá, và cho trích dẫn cần đối chiếu. */
 :root {
-  color-scheme: light dark;
-  --paper: light-dark(#f5efe6, #1f3340);       /* tường vữa ngà / xanh đêm */
-  --sheet: light-dark(#fffcf7, #284050);       /* tờ giấy kẻ ô đặt trên trang */
+  color-scheme: light;   /* mặc định nền sáng như trang chủ; nền tối chỉ khi bấm nút */
+  --paper: light-dark(#faf9f5, #1f3340);       /* giấy trắng ấm, cùng màu nền trang chủ */
+  --sheet: light-dark(#fffefb, #284050);       /* tờ giấy kẻ ô đặt trên trang */
   --ink: light-dark(#173f57, #f3e7da);          /* mực xanh cửa gỗ */
   --ink-2: light-dark(#4d6b7e, #a9c6d8);        /* mực loãng: chữ phụ, trục */
   --accent: light-dark(#a8704a, #e8b48e);       /* nâu gỗ / đào: nhấn nhẹ */
-  --line: light-dark(#e0cbb5, #44606f);         /* nét kẻ, viền (be đào) */
-  --grid-1: light-dark(#e9d8c6, #3a5463);       /* ô ly lớn */
-  --grid-2: light-dark(#f2e8dc, #2e4756);       /* ô ly nhỏ */
+  --line: light-dark(#e4e1d8, #44606f);         /* nét kẻ, viền (be đào) */
+  --grid-1: light-dark(#e9e5db, #3a5463);       /* ô ly lớn */
+  --grid-2: light-dark(#f2f0e9, #2e4756);       /* ô ly nhỏ */
   --wash: light-dark(#1679a81a, #8eb4cf26);     /* vùng khả thi: xanh nhạt */
   --broken: light-dark(#b8361e, #ff8f75);       /* MỰC ĐỎ: điều kiện bị phá, trích dẫn cần đối chiếu */
   --broken-wash: light-dark(#b8361e12, #ff8f7520);
