@@ -1,0 +1,347 @@
+{
+ "id": "compactness",
+ "layer": 1,
+ "module": "1.2",
+ "order": 2,
+ "title": {
+  "vi": "Tập compact",
+  "en": "Compactness"
+ },
+ "hook": {
+  "vi": "Tập ngân sách nào bảo đảm người tiêu dùng có lựa chọn tốt nhất? Khi nào một dãy kế hoạch có thể không có giới hạn trong tập?",
+  "en": "Which budget sets guarantee that a consumer has a best choice? When can a sequence of plans fail to have a limit inside the set?"
+ },
+ "intuition": {
+  "vi": "Một tập compact không có lối thoát cho dãy: dãy không chạy ra vô cùng được, và không hội tụ về một lỗ trên biên được. Mọi dãy trong đó có dãy con hội tụ về một điểm của tập.\n\nTrên $\\mathbb{R}^n$, compact đúng là đóng cộng bị chặn. Bị chặn chặn lối ra vô cùng, đóng lấp các lỗ. Trong không gian vô hạn chiều, đóng và bị chặn chưa đủ.",
+  "en": "A compact set gives a sequence no way out: the sequence cannot run off to infinity, and it cannot converge to a hole on the boundary. Every sequence in it has a subsequence converging to a point of the set.\n\nIn $\\mathbb{R}^n$, compact is exactly closed plus bounded. Boundedness blocks the way to infinity; closedness fills the holes. In infinite-dimensional spaces, closed and bounded is not enough."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "compact",
+    "en": "compact"
+   },
+   "text": {
+    "vi": "$K\\subseteq X$ compact nếu mọi phủ mở (open cover) của $K$, tức một họ tập mở có hợp chứa $K$, có một phủ con hữu hạn.",
+    "en": "$K\\subseteq X$ is compact if every open cover of $K$, that is every family of open sets whose union contains $K$, has a finite subcover."
+   }
+  },
+  {
+   "term": {
+    "vi": "compact theo dãy",
+    "en": "sequentially compact"
+   },
+   "text": {
+    "vi": "$K$ compact theo dãy nếu mọi dãy trong $K$ có một dãy con hội tụ về một điểm của $K$.",
+    "en": "$K$ is sequentially compact if every sequence in $K$ has a subsequence converging to a point of $K$."
+   }
+  },
+  {
+   "term": {
+    "vi": "bị chặn hoàn toàn",
+    "en": "totally bounded"
+   },
+   "text": {
+    "vi": "$K$ bị chặn hoàn toàn nếu với mọi $\\varepsilon>0$, $K$ được phủ bởi hữu hạn quả cầu bán kính $\\varepsilon$.",
+    "en": "$K$ is totally bounded if for every $\\varepsilon>0$ it is covered by finitely many balls of radius $\\varepsilon$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) Trong một không gian metric, với $K\\subseteq X$ các điều sau tương đương: $K$ compact; $K$ compact theo dãy; $K$ đầy đủ và bị chặn hoàn toàn.\n\n(b) Mọi tập compact trong một không gian metric đều đóng và bị chặn. Một tập con đóng của một tập compact là compact.\n\n(c) **Heine–Borel.** $K\\subseteq\\mathbb{R}^n$ compact khi và chỉ khi $K$ đóng và bị chặn.\n\nChiều đảo của (b) chỉ đúng trong $\\mathbb{R}^n$ (và các không gian định chuẩn hữu hạn chiều). Nó sai trong không gian vô hạn chiều, và cũng sai trong một không gian metric con như $\\mathbb{Q}$.",
+  "en": "(a) In a metric space, for $K\\subseteq X$ the following are equivalent: $K$ is compact; $K$ is sequentially compact; $K$ is complete and totally bounded.\n\n(b) Every compact subset of a metric space is closed and bounded. A closed subset of a compact set is compact.\n\n(c) **Heine–Borel.** $K\\subseteq\\mathbb{R}^n$ is compact if and only if $K$ is closed and bounded.\n\nThe converse of (b) holds only in $\\mathbb{R}^n$ (and finite-dimensional normed spaces). It fails in infinite-dimensional spaces, and also in a metric subspace such as $\\mathbb{Q}$."
+ },
+ "conditions": [
+  {
+   "viz_key": "closed",
+   "cond": {
+    "vi": "$K$ đóng",
+    "en": "$K$ is closed"
+   },
+   "role": {
+    "vi": "Giữ giới hạn của dãy con ở trong $K$.",
+    "en": "It keeps the limit of the subsequence inside $K$."
+   },
+   "counterexample": {
+    "vi": "$K=\\{x\\in\\mathbb{R}^2:\\|x\\|<1\\}$, hình tròn mở. Dãy $x_n=(1-\\tfrac1n)(\\cos\\theta,\\sin\\theta)$ nằm trong $K$, và mọi dãy con hội tụ về $(\\cos\\theta,\\sin\\theta)\\notin K$. Phủ mở $\\{\\|x\\|<1-\\tfrac1n\\}_{n\\ge2}$ không có phủ con hữu hạn.",
+    "en": "$K=\\{x\\in\\mathbb{R}^2:\\|x\\|<1\\}$, the open disc. The sequence $x_n=(1-\\tfrac1n)(\\cos\\theta,\\sin\\theta)$ lies in $K$, and every subsequence converges to $(\\cos\\theta,\\sin\\theta)\\notin K$. The open cover $\\{\\|x\\|<1-\\tfrac1n\\}_{n\\ge2}$ has no finite subcover."
+   },
+   "weaker": {
+    "vi": "Nếu chỉ cần nghiệm của một bài toán tối ưu tồn tại, có thể thay $K$ bằng một tập con compact chứa mọi ứng viên, ví dụ một tập mức trên khác rỗng và compact.",
+    "en": "If only the existence of an optimum is needed, $K$ can be replaced by a compact subset that contains all candidates, for instance a nonempty compact upper level set."
+   }
+  },
+  {
+   "viz_key": "bounded",
+   "cond": {
+    "vi": "$K$ bị chặn",
+    "en": "$K$ is bounded"
+   },
+   "role": {
+    "vi": "Ngăn dãy chạy ra vô cùng, để Bolzano–Weierstrass rút được dãy con hội tụ.",
+    "en": "It stops sequences from running off to infinity, so that Bolzano–Weierstrass can extract a convergent subsequence."
+   },
+   "counterexample": {
+    "vi": "$K=\\{(x,y):|y|\\le1\\}$, một dải đóng. Dãy $x_n=(n,\\sin n)$ nằm trong $K$, nhưng tọa độ thứ nhất tiến ra vô cùng, nên không dãy con nào hội tụ.",
+    "en": "$K=\\{(x,y):|y|\\le1\\}$, a closed strip. The sequence $x_n=(n,\\sin n)$ lies in $K$, but its first coordinate goes to infinity, so no subsequence converges."
+   },
+   "weaker": {
+    "vi": "Trong một không gian metric tổng quát, bị chặn được thay bằng bị chặn hoàn toàn. Trên $\\mathbb{R}^n$ hai khái niệm trùng nhau.",
+    "en": "In a general metric space, bounded is replaced by totally bounded. In $\\mathbb{R}^n$ the two notions coincide."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Không gian hữu hạn chiều (trong Heine–Borel)",
+    "en": "Finite-dimensional space (in Heine–Borel)"
+   },
+   "role": {
+    "vi": "Cho phép dùng Bolzano–Weierstrass, vốn rút dãy con từng tọa độ một.",
+    "en": "It allows Bolzano–Weierstrass, which extracts subsequences one coordinate at a time."
+   },
+   "counterexample": {
+    "vi": "Hình cầu đơn vị đóng $\\{x\\in\\ell^2:\\|x\\|\\le1\\}$ đóng và bị chặn. Các véctơ đơn vị $e_n$ nằm trong đó với $\\|e_n-e_k\\|=\\sqrt2$ khi $n\\ne k$, nên không dãy con nào hội tụ. Hình cầu không compact.",
+    "en": "The closed unit ball $\\{x\\in\\ell^2:\\|x\\|\\le1\\}$ is closed and bounded. The unit vectors $e_n$ lie in it with $\\|e_n-e_k\\|=\\sqrt2$ for $n\\ne k$, so no subsequence converges. The ball is not compact."
+   },
+   "weaker": {
+    "vi": "Trong không gian hàm, Arzelà–Ascoli: một tập trong $C[a,b]$ compact khi và chỉ khi nó đóng, bị chặn và đồng liên tục.",
+    "en": "In function spaces, Arzelà–Ascoli: a set in $C[a,b]$ is compact if and only if it is closed, bounded and equicontinuous."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Compact suy ra compact theo dãy: nếu một dãy không có dãy con hội tụ trong $K$, mỗi điểm có một quả cầu chỉ chứa hữu hạn số hạng, và hữu hạn quả cầu như vậy không phủ được vô hạn số hạng. Chiều ngược dùng số Lebesgue và tính bị chặn hoàn toàn. Heine–Borel: đóng và bị chặn cho compact theo dãy nhờ Bolzano–Weierstrass, và đặc trưng tập đóng bằng dãy.",
+  "en": "Compact implies sequentially compact: if a sequence has no subsequence converging in $K$, each point has a ball containing only finitely many terms, and finitely many such balls cannot cover infinitely many terms. The converse uses a Lebesgue number and total boundedness. Heine–Borel: closed and bounded gives sequential compactness by Bolzano–Weierstrass and the sequential characterization of closed sets."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Compact suy ra compact theo dãy.",
+    "en": "Compact implies sequentially compact."
+   },
+   "argument": {
+    "vi": "Cho $(x_n)$ trong $K$ và giả sử không dãy con nào hội tụ về một điểm của $K$. Khi đó mỗi $y\\in K$ có $r_y>0$ sao cho $B(y,r_y)$ chứa $x_n$ với chỉ hữu hạn chỉ số $n$; nếu không, ta rút được dãy con hội tụ về $y$. Các quả cầu $B(y,r_y)$ phủ $K$. Có hữu hạn quả cầu phủ $K$, và mỗi quả chỉ chứa hữu hạn chỉ số. Vậy chỉ có hữu hạn chỉ số $n$, mâu thuẫn.",
+    "en": "Let $(x_n)$ be in $K$ and suppose that no subsequence converges to a point of $K$. Then each $y\\in K$ has $r_y>0$ such that $B(y,r_y)$ contains $x_n$ for only finitely many indices $n$; otherwise a subsequence converging to $y$ could be extracted. The balls $B(y,r_y)$ cover $K$. Finitely many of them cover $K$, and each holds only finitely many indices. So there are only finitely many indices $n$, a contradiction."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "Compact theo dãy suy ra compact.",
+    "en": "Sequentially compact implies compact."
+   },
+   "argument": {
+    "vi": "Cho một phủ mở $\\{U_\\lambda\\}$ của $K$.\n\n*Số Lebesgue.* Có $\\delta>0$ sao cho mọi $B(x,\\delta)$ với $x\\in K$ nằm trong một $U_\\lambda$. Nếu không, chọn $x_n\\in K$ với $B(x_n,1/n)$ không nằm trong $U_\\lambda$ nào. Một dãy con hội tụ về $x\\in K$; $x\\in U_\\lambda$ với một $\\lambda$ và $B(x,\\varepsilon)\\subseteq U_\\lambda$. Với $n$ lớn, $d(x_n,x)<\\varepsilon/2$ và $1/n<\\varepsilon/2$, nên $B(x_n,1/n)\\subseteq B(x,\\varepsilon)\\subseteq U_\\lambda$, mâu thuẫn.\n\n*Bị chặn hoàn toàn.* Hữu hạn quả cầu $B(y_i,\\delta)$ phủ $K$. Nếu không, chọn lần lượt $y_1,y_2,\\dots$ với $y_{k+1}\\notin\\bigcup_{i\\le k}B(y_i,\\delta)$. Khi đó $d(y_i,y_j)\\ge\\delta$ với $i\\ne j$, và không dãy con nào là dãy Cauchy, mâu thuẫn.\n\nMỗi $B(y_i,\\delta)$ nằm trong một $U_{\\lambda_i}$, và $U_{\\lambda_1},\\dots,U_{\\lambda_m}$ phủ $K$.",
+    "en": "Let $\\{U_\\lambda\\}$ be an open cover of $K$.\n\n*Lebesgue number.* There is $\\delta>0$ such that every $B(x,\\delta)$ with $x\\in K$ lies in some $U_\\lambda$. Otherwise, choose $x_n\\in K$ with $B(x_n,1/n)$ in no $U_\\lambda$. A subsequence converges to some $x\\in K$; $x\\in U_\\lambda$ for some $\\lambda$ and $B(x,\\varepsilon)\\subseteq U_\\lambda$. For large $n$, $d(x_n,x)<\\varepsilon/2$ and $1/n<\\varepsilon/2$, so $B(x_n,1/n)\\subseteq B(x,\\varepsilon)\\subseteq U_\\lambda$, a contradiction.\n\n*Total boundedness.* Finitely many balls $B(y_i,\\delta)$ cover $K$. Otherwise choose $y_1,y_2,\\dots$ with $y_{k+1}\\notin\\bigcup_{i\\le k}B(y_i,\\delta)$. Then $d(y_i,y_j)\\ge\\delta$ for $i\\ne j$, and no subsequence is Cauchy, a contradiction.\n\nEach $B(y_i,\\delta)$ lies in some $U_{\\lambda_i}$, and $U_{\\lambda_1},\\dots,U_{\\lambda_m}$ cover $K$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Compact suy ra đóng và bị chặn; tập con đóng của tập compact là compact.",
+    "en": "(b) Compact implies closed and bounded; a closed subset of a compact set is compact."
+   },
+   "argument": {
+    "vi": "*Bị chặn:* các quả cầu $B(x_0,n)$ phủ $X$; hữu hạn quả phủ $K$, nên $K\\subseteq B(x_0,N)$. *Đóng:* nếu $x_n\\in K$ và $x_n\\to x$, một dãy con hội tụ về một điểm của $K$, và giới hạn đó là $x$; vậy $x\\in K$. *Tập con đóng $F\\subseteq K$:* một dãy trong $F$ có dãy con hội tụ về một điểm của $K$, và điểm đó thuộc $F$ vì $F$ đóng.",
+    "en": "*Bounded:* the balls $B(x_0,n)$ cover $X$; finitely many cover $K$, so $K\\subseteq B(x_0,N)$. *Closed:* if $x_n\\in K$ and $x_n\\to x$, a subsequence converges to a point of $K$, and that limit is $x$; so $x\\in K$. *Closed subset $F\\subseteq K$:* a sequence in $F$ has a subsequence converging to a point of $K$, which lies in $F$ because $F$ is closed."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(c) Heine–Borel.",
+    "en": "(c) Heine–Borel."
+   },
+   "argument": {
+    "vi": "Cho $K\\subseteq\\mathbb{R}^n$ đóng và bị chặn, và $(x_k)$ trong $K$. Dãy bị chặn (điều kiện 2), nên theo Bolzano–Weierstrass, cần $n$ hữu hạn (điều kiện 3), có dãy con hội tụ về $x\\in\\mathbb{R}^n$. $K$ đóng (điều kiện 1), nên $x\\in K$. Vậy $K$ compact theo dãy, và theo (a) compact. Chiều ngược là (b).",
+    "en": "Let $K\\subseteq\\mathbb{R}^n$ be closed and bounded, and $(x_k)$ a sequence in $K$. The sequence is bounded (condition 2), so by Bolzano–Weierstrass, which needs $n$ finite (condition 3), a subsequence converges to some $x\\in\\mathbb{R}^n$. $K$ is closed (condition 1), so $x\\in K$. Hence $K$ is sequentially compact, and by (a) compact. The converse is (b)."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Debreu (1959), Theory of Value, Yale University Press",
+    "en": "Debreu (1959), Theory of Value, Yale University Press"
+   },
+   "where": {
+    "vi": "Với giá dương ngặt, tập ngân sách $\\{x\\ge0:p\\cdot x\\le w\\}$ đóng và bị chặn, nên compact. Khi một giá bằng $0$, tập ngân sách không bị chặn và lựa chọn tối ưu có thể không tồn tại.",
+    "en": "With strictly positive prices, the budget set $\\{x\\ge0:p\\cdot x\\le w\\}$ is closed and bounded, hence compact. When a price is $0$, the budget set is unbounded and an optimal choice may fail to exist."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Stokey, Lucas và Prescott (1989), Recursive Methods in Economic Dynamics, Harvard University Press",
+    "en": "Stokey, Lucas and Prescott (1989), Recursive Methods in Economic Dynamics, Harvard University Press"
+   },
+   "where": {
+    "vi": "Trong quy hoạch động, tập lựa chọn khả thi $\\Gamma(x)$ được giả sử compact với mỗi trạng thái $x$, để phương trình Bellman có nghiệm tối ưu ở mỗi bước.",
+    "en": "In dynamic programming, the feasible choice set $\\Gamma(x)$ is assumed compact for each state $x$, so that the Bellman equation has a maximizer at each step."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Newey và McFadden (1994), Large Sample Estimation and Hypothesis Testing, Handbook of Econometrics vol. 4",
+    "en": "Newey and McFadden (1994), Large Sample Estimation and Hypothesis Testing, Handbook of Econometrics vol. 4"
+   },
+   "where": {
+    "vi": "Định lý nhất quán cơ bản cho ước lượng cực trị giả sử không gian tham số compact. Khi không có giả thiết này, cần thêm điều kiện như tính lõm của hàm mục tiêu.",
+    "en": "The basic consistency theorem for extremum estimators assumes a compact parameter space. Without it, extra conditions such as concavity of the objective are needed."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Dùng Heine–Borel ngoài $\\mathbb{R}^n$.** Trong không gian hàm, hình cầu đơn vị đóng không compact. Đó là lý do quy hoạch động dùng ánh xạ co thay vì một lập luận compact.",
+   "en": "**Using Heine–Borel outside $\\mathbb{R}^n$.** In function spaces the closed unit ball is not compact. This is why dynamic programming uses contractions rather than a compactness argument."
+  },
+  {
+   "vi": "**Quên rằng tập có thể bị chặn theo một chiều mà không theo chiều kia.** $\\{x_1x_2=1\\}$ đóng nhưng không bị chặn: $(n,1/n)$ thuộc tập và $\\|(n,1/n)\\|\\to\\infty$.",
+   "en": "**Forgetting that a set can be bounded in one direction but not another.** $\\{x_1x_2=1\\}$ is closed but unbounded: $(n,1/n)$ lies in it and $\\|(n,1/n)\\|\\to\\infty$."
+  },
+  {
+   "vi": "**Nghĩ rằng tổng của hai tập đóng là đóng.** $U=\\{2,3,4,\\dots\\}$ và $V=\\{-n+\\tfrac1n:n\\ge2\\}$ đều đóng, nhưng $U+V$ chứa mọi $\\tfrac1n$ mà không chứa $0$. Cần ít nhất một tập compact (bài tập 3).",
+   "en": "**Thinking that the sum of two closed sets is closed.** $U=\\{2,3,4,\\dots\\}$ and $V=\\{-n+\\tfrac1n:n\\ge2\\}$ are both closed, but $U+V$ contains every $\\tfrac1n$ and not $0$. At least one of the sets must be compact (exercise 3)."
+  }
+ ],
+ "prereqs": [
+  "metric-open-closed",
+  "bolzano-weierstrass"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Chứng minh: (a) $B=\\{x\\in\\mathbb{R}^2:|x_1|+|x_2|\\le1\\}$ compact; (b) hình hộp $P=\\{x\\in\\mathbb{R}^n:a_i\\le x_i\\le b_i\\ \\forall i\\}$ compact; (c) $C=\\{x\\in\\mathbb{R}^2:x_1x_2=1\\}$ đóng nhưng không compact.",
+    "en": "Prove: (a) $B=\\{x\\in\\mathbb{R}^2:|x_1|+|x_2|\\le1\\}$ is compact; (b) the box $P=\\{x\\in\\mathbb{R}^n:a_i\\le x_i\\le b_i\\ \\forall i\\}$ is compact; (c) $C=\\{x\\in\\mathbb{R}^2:x_1x_2=1\\}$ is closed but not compact."
+   },
+   "hints": [
+    {
+     "vi": "Viết mỗi tập dưới dạng nghịch ảnh của một tập đóng qua một hàm liên tục.",
+     "en": "Write each set as the preimage of a closed set under a continuous function."
+    },
+    {
+     "vi": "Rồi kiểm tra bị chặn, và dùng Heine–Borel.",
+     "en": "Then check boundedness and use Heine–Borel."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $B=g^{-1}((-\\infty,1])$ với $g(x)=|x_1|+|x_2|$ liên tục, nên đóng. $\\|x\\|_2\\le\\|x\\|_1\\le1$ trên $B$, nên bị chặn. Theo Heine–Borel, $B$ compact.\n\n(b) $P=\\bigcap_i\\pi_i^{-1}([a_i,b_i])$ với phép chiếu $\\pi_i(x)=x_i$ liên tục: giao các tập đóng nên đóng. $|x_i|\\le M=\\max_i\\max\\{|a_i|,|b_i|\\}$ nên $\\|x\\|_2\\le\\sqrt nM$. Vậy $P$ compact.\n\n(c) $C=h^{-1}(\\{1\\})$ với $h(x)=x_1x_2$ liên tục, và $\\{1\\}$ đóng, nên $C$ đóng. $(n,1/n)\\in C$ với $\\|(n,1/n)\\|\\ge n$, nên $C$ không bị chặn và không compact.",
+    "en": "(a) $B=g^{-1}((-\\infty,1])$ with $g(x)=|x_1|+|x_2|$ continuous, so it is closed. $\\|x\\|_2\\le\\|x\\|_1\\le1$ on $B$, so it is bounded. By Heine–Borel, $B$ is compact.\n\n(b) $P=\\bigcap_i\\pi_i^{-1}([a_i,b_i])$ with the continuous projections $\\pi_i(x)=x_i$: an intersection of closed sets, hence closed. $|x_i|\\le M=\\max_i\\max\\{|a_i|,|b_i|\\}$, so $\\|x\\|_2\\le\\sqrt nM$. So $P$ is compact.\n\n(c) $C=h^{-1}(\\{1\\})$ with $h(x)=x_1x_2$ continuous and $\\{1\\}$ closed, so $C$ is closed. $(n,1/n)\\in C$ with $\\|(n,1/n)\\|\\ge n$, so $C$ is unbounded and not compact."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Người tiêu dùng sống hai kỳ, có $w_1,w_2>0$ đơn vị tiền, đi vay hoặc cho vay $a$ với lãi suất gộp $R>0$, và giá $p_1,p_2>0$. Chứng minh tập\n$$\\mathcal B=\\{(c_1,c_2,a)\\in\\mathbb{R}^3:\\ p_1c_1+a\\le w_1,\\ p_2c_2\\le w_2+Ra,\\ c_1,c_2\\ge0\\}$$\nlồi và compact. Vì sao cần $R>0$ và $p_1,p_2>0$?",
+    "en": "A consumer lives for two periods, has $w_1,w_2>0$ units of money, can borrow or lend $a$ at gross interest rate $R>0$, and faces prices $p_1,p_2>0$. Prove that\n$$\\mathcal B=\\{(c_1,c_2,a)\\in\\mathbb{R}^3:\\ p_1c_1+a\\le w_1,\\ p_2c_2\\le w_2+Ra,\\ c_1,c_2\\ge0\\}$$\nis convex and compact. Why are $R>0$ and $p_1,p_2>0$ needed?"
+   },
+   "hints": [
+    {
+     "vi": "Mỗi ràng buộc là một nửa không gian đóng.",
+     "en": "Each constraint is a closed half-space."
+    },
+    {
+     "vi": "Chặn $a$ từ cả hai phía bằng $c_1\\ge0$ và $c_2\\ge0$.",
+     "en": "Bound $a$ from both sides using $c_1\\ge0$ and $c_2\\ge0$."
+    }
+   ],
+   "solution": {
+    "vi": "**Đóng và lồi.** Mỗi ràng buộc có dạng $\\ell(c_1,c_2,a)\\le k$ với $\\ell$ tuyến tính, nên là một nửa không gian đóng và lồi. $\\mathcal B$ là giao của bốn tập như vậy, nên đóng và lồi.\n\n**Bị chặn.** Từ $c_1\\ge0$: $a\\le w_1$. Từ $c_2\\ge0$: $Ra\\ge-w_2$, tức $a\\ge-w_2/R$. Khi đó $0\\le c_1\\le(w_1-a)/p_1\\le(w_1+w_2/R)/p_1$ và $0\\le c_2\\le(w_2+Ra)/p_2\\le(w_2+Rw_1)/p_2$. Theo Heine–Borel, $\\mathcal B$ compact.\n\n**Vai trò của giả thiết.** Nếu $p_1=0$, $c_1$ không bị chặn. Nếu $R=0$, ràng buộc thứ hai không chặn $a$ từ dưới: vay bao nhiêu cũng được vì không phải trả, và $c_1$ không bị chặn.",
+    "en": "**Closed and convex.** Each constraint has the form $\\ell(c_1,c_2,a)\\le k$ with $\\ell$ linear, so it is a closed convex half-space. $\\mathcal B$ is the intersection of four such sets, hence closed and convex.\n\n**Bounded.** From $c_1\\ge0$: $a\\le w_1$. From $c_2\\ge0$: $Ra\\ge-w_2$, that is $a\\ge-w_2/R$. Then $0\\le c_1\\le(w_1-a)/p_1\\le(w_1+w_2/R)/p_1$ and $0\\le c_2\\le(w_2+Ra)/p_2\\le(w_2+Rw_1)/p_2$. By Heine–Borel, $\\mathcal B$ is compact.\n\n**Role of the assumptions.** If $p_1=0$, $c_1$ is unbounded. If $R=0$, the second constraint does not bound $a$ from below: any amount can be borrowed since nothing is repaid, and $c_1$ is unbounded."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $U,V\\subseteq\\mathbb{R}^n$. Chứng minh: (a) nếu $U,V$ compact thì $U+V$ compact; (b) nếu $U$ compact và $V$ đóng thì $U+V$ đóng; (c) nếu chỉ biết $U,V$ đóng thì $U+V$ có thể không đóng.",
+    "en": "Let $U,V\\subseteq\\mathbb{R}^n$. Prove: (a) if $U,V$ are compact, $U+V$ is compact; (b) if $U$ is compact and $V$ closed, $U+V$ is closed; (c) if $U,V$ are only known to be closed, $U+V$ may fail to be closed."
+   },
+   "hints": [
+    {
+     "vi": "Với (a), $U+V$ là ảnh của $U\\times V$ qua phép cộng liên tục; hoặc dùng dãy.",
+     "en": "For (a), $U+V$ is the image of $U\\times V$ under the continuous addition map; or use sequences."
+    },
+    {
+     "vi": "Với (b), lấy $u_k+v_k\\to z$ và rút dãy con của $(u_k)$.",
+     "en": "For (b), take $u_k+v_k\\to z$ and extract a subsequence of $(u_k)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Cho $z_k=u_k+v_k$. Rút dãy con để $u_{k_j}\\to u\\in U$, rồi rút tiếp để $v_{k_j}\\to v\\in V$. Khi đó $z_{k_j}\\to u+v\\in U+V$. Vậy $U+V$ compact theo dãy.\n\n(b) Cho $z_k=u_k+v_k\\to z$. Rút dãy con $u_{k_j}\\to u\\in U$ ($U$ compact). Khi đó $v_{k_j}=z_{k_j}-u_{k_j}\\to z-u$, và $z-u\\in V$ vì $V$ đóng. Vậy $z=u+(z-u)\\in U+V$.\n\n(c) Trên $\\mathbb{R}$: $U=\\{2,3,4,\\dots\\}$ và $V=\\{-n+\\tfrac1n:n\\ge2\\}$. Hai tập đóng vì các điểm của mỗi tập cách nhau ít nhất $\\tfrac12$, nên không có dãy hội tụ không hằng. $n+(-n+\\tfrac1n)=\\tfrac1n\\in U+V$ và $\\tfrac1n\\to0$. Nhưng $0\\notin U+V$: $m-n+\\tfrac1n=0$ đòi $\\tfrac1n=n-m$ là số nguyên, không thể với $n\\ge2$.",
+    "en": "(a) Let $z_k=u_k+v_k$. Extract a subsequence with $u_{k_j}\\to u\\in U$, then a further one with $v_{k_j}\\to v\\in V$. Then $z_{k_j}\\to u+v\\in U+V$. So $U+V$ is sequentially compact.\n\n(b) Let $z_k=u_k+v_k\\to z$. Extract a subsequence $u_{k_j}\\to u\\in U$ ($U$ is compact). Then $v_{k_j}=z_{k_j}-u_{k_j}\\to z-u$, and $z-u\\in V$ because $V$ is closed. So $z=u+(z-u)\\in U+V$.\n\n(c) On $\\mathbb{R}$: $U=\\{2,3,4,\\dots\\}$ and $V=\\{-n+\\tfrac1n:n\\ge2\\}$. Both are closed because points of each set are at least $\\tfrac12$ apart, so no nonconstant sequence converges. $n+(-n+\\tfrac1n)=\\tfrac1n\\in U+V$ and $\\tfrac1n\\to0$. But $0\\notin U+V$: $m-n+\\tfrac1n=0$ would need $\\tfrac1n=n-m$ to be an integer, which is impossible for $n\\ge2$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.4.11",
+   "pdf_page": 282,
+   "printed_page": 282,
+   "status": "verified"
+  },
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.4.14",
+   "pdf_page": 284,
+   "printed_page": 284,
+   "status": "verified"
+  },
+  {
+   "source_id": "ok-topology-7",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.1",
+   "pdf_page": 18,
+   "printed_page": 18,
+   "status": "verified"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Chứng minh một số tập là compact hoặc đóng",
+    "en": "Proving that some sets are compact or closed"
+   },
+   "exercise": 1
+  },
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Tập ngân sách hai kỳ có vay và cho vay",
+    "en": "Two-period budget set with borrowing and lending"
+   },
+   "exercise": 2
+  },
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Tổng Minkowski của các tập compact và đóng",
+    "en": "Minkowski sums of compact and closed sets"
+   },
+   "exercise": 3
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$\\{U_\\lambda\\}$",
+   "meaning": {
+    "vi": "một phủ mở",
+    "en": "an open cover"
+   }
+  }
+ ],
+ "viz": "compactness"
+}

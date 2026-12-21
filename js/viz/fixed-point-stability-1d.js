@@ -20,7 +20,7 @@ export function twoCycle(r) {
 export function mount(container, { onConditionChange } = {}) {
   let r = 0.6, x0 = 0.3, steps = T;
   const ui = shell(container, {
-    labels: { slope: '|f′(x*)| < 1' }, onConditionChange,
+    labels: { slope: { vi: 'f khả vi tại x* và |f′(x*)| < 1', en: 'f differentiable at x* with |f′(x*)| < 1' } }, onConditionChange,
     change(k) { const from = r, to = k ? 2.3 : 1.5; ui.animate(1600, s => { r = from + (to - from) * s; x0 = Math.min(x0, xmax(r)); steps = T; ui.draw(); }); },
   });
   const sync = () => { const bad = Math.abs(slope(r)) >= 1 - 1e-9; if (bad !== (ui.broken === 'slope')) ui.mark(bad ? 'slope' : null); };
@@ -29,7 +29,7 @@ export function mount(container, { onConditionChange } = {}) {
     xs = orbit(f(r), x0, T);
     const d = slope(r), cyc = twoCycle(r);
     ui.text(`r = ${num(r)}. f′(1) = ${num(d)}. x(${T}) = ${num(xs[T], 4)}.`,
-      Math.abs(Math.abs(d) - 1) < 0.005 ? L('f′(1) = −1: phép thử đạo hàm im lặng. Ở đây quỹ đạo vẫn về 1 nhưng rất chậm; điều đó đến từ bậc ba, không từ f′.', 'f′(1) = −1: the derivative test is silent. Here the orbit still reaches 1, very slowly; that comes from third-order terms, not from f′.')
+      Math.abs(Math.abs(d) - 1) < 0.005 ? L('f′(1) = −1: phép thử đạo hàm im lặng. Ở đây quỹ đạo vẫn về 1 nhưng rất chậm; điều đó đến từ các số hạng bậc ba của f∘f, không từ f′.', 'f′(1) = −1: the derivative test is silent. Here the orbit still reaches 1, very slowly; that comes from third-order terms of f∘f, not from f′.')
         : d > 0 ? L('0 < f′(1) < 1: gần x*, hàm như một đường thẳng độ dốc dương nhỏ hơn 1. Quỹ đạo tiến về x* từ một phía.', '0 < f′(1) < 1: near x* the map is like a line with positive slope below 1. The orbit approaches x* from one side.')
           : d > -1 ? L('−1 < f′(1) < 0: mỗi bước quỹ đạo đổi phía, nhưng độ lệch vẫn co lại.', '−1 < f′(1) < 0: the orbit changes side at every step, but the deviation still shrinks.')
             : L(`f′(1) < −1: độ lệch nhân với hơn 1 về trị tuyệt đối, nên x* đẩy quỹ đạo ra. Quỹ đạo rơi vào chu kỳ hai {${short(cyc[0], 3)}; ${short(cyc[1], 3)}}.`, `f′(1) < −1: the deviation is multiplied by more than 1 in absolute value, so x* repels orbits. The orbit settles on the two-cycle {${short(cyc[0], 3)}, ${short(cyc[1], 3)}}.`));

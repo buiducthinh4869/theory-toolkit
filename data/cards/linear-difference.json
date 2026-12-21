@@ -70,25 +70,6 @@
     "vi": "Nếu chỉ cần hội tụ từ một số điểm xuất phát, chỉ cần $x_0-x^*$ nằm trong không gian con sinh bởi các véctơ riêng (và véctơ riêng suy rộng) của các nghiệm có mô đun nhỏ hơn $1$. Đây là không gian con ổn định, cơ sở của nghiệm điểm yên ngựa.",
     "en": "If convergence is needed only from some starting points, it suffices that $x_0-x^*$ lies in the subspace spanned by the eigenvectors (and generalized eigenvectors) of roots with modulus below $1$. This is the stable subspace, the basis of saddle-path solutions."
    }
-  },
-  {
-   "viz_key": null,
-   "cond": {
-    "vi": "$1$ không là nghiệm đặc trưng ($a\\ne1$)",
-    "en": "$1$ is not a characteristic root ($a\\ne1$)"
-   },
-   "role": {
-    "vi": "Bảo đảm trạng thái dừng tồn tại và duy nhất, vì $I-A$ khả nghịch. Khi đó có thể viết phương trình theo độ lệch.",
-    "en": "It makes the steady state exist and be unique, since $I-A$ is invertible. The equation can then be written in deviations."
-   },
-   "counterexample": {
-    "vi": "$x_{t+1}=x_t+b$ với $b\\ne0$: không có trạng thái dừng, và $x_t=x_0+bt$ tăng hoặc giảm tuyến tính. Với $b=0$, mọi điểm đều là trạng thái dừng, và không điểm nào hút các điểm khác.",
-    "en": "$x_{t+1}=x_t+b$ with $b\\ne0$: no steady state exists, and $x_t=x_0+bt$ moves linearly. With $b=0$ every point is a steady state, and none attracts the others."
-   },
-   "weaker": {
-    "vi": "Khi $1$ là nghiệm, thử nghiệm riêng dạng $kt$ (hoặc $kt^2$ nếu là nghiệm kép). Phương pháp này giống trường hợp cộng hưởng trong phương trình vi phân.",
-    "en": "When $1$ is a root, try a particular solution of the form $kt$ (or $kt^2$ for a double root). This mirrors the resonance case of differential equations."
-   }
   }
  ],
  "proof_sketch": {
@@ -102,12 +83,10 @@
     "en": "The unique steady state and the equation in deviations."
    },
    "argument": {
-    "vi": "$x^*=Ax^*+b$ tương đương $(I-A)x^*=b$. Vì $1$ không là giá trị riêng (điều kiện 2), $I-A$ khả nghịch và $x^*=(I-A)^{-1}b$ là nghiệm duy nhất. Trừ hai phương trình: $z_{t+1}=x_{t+1}-x^*=A(x_t-x^*)=Az_t$, nên $z_t=A^tz_0$. Với $n=1$: $z_t=a^tz_0$, cho công thức (a). $a^t\\to0$ khi và chỉ khi $|a|<1$, và dấu của $a^t$ đổi mỗi kỳ khi $a<0$.",
-    "en": "$x^*=Ax^*+b$ is equivalent to $(I-A)x^*=b$. Since $1$ is not an eigenvalue (condition 2), $I-A$ is invertible and $x^*=(I-A)^{-1}b$ is the unique solution. Subtracting the two equations, $z_{t+1}=x_{t+1}-x^*=A(x_t-x^*)=Az_t$, so $z_t=A^tz_0$. For $n=1$: $z_t=a^tz_0$, which gives formula (a). $a^t\\to0$ if and only if $|a|<1$, and the sign of $a^t$ alternates when $a<0$."
+    "vi": "$x^*=Ax^*+b$ tương đương $(I-A)x^*=b$. Vì $1$ không là giá trị riêng (giả thiết của định lý), $I-A$ khả nghịch và $x^*=(I-A)^{-1}b$ là nghiệm duy nhất. Trừ hai phương trình: $z_{t+1}=x_{t+1}-x^*=A(x_t-x^*)=Az_t$, nên $z_t=A^tz_0$. Với $n=1$: $z_t=a^tz_0$, cho công thức (a). $a^t\\to0$ khi và chỉ khi $|a|<1$, và dấu của $a^t$ đổi mỗi kỳ khi $a<0$.",
+    "en": "$x^*=Ax^*+b$ is equivalent to $(I-A)x^*=b$. Since $1$ is not an eigenvalue (a hypothesis of the theorem), $I-A$ is invertible and $x^*=(I-A)^{-1}b$ is the unique solution. Subtracting the two equations, $z_{t+1}=x_{t+1}-x^*=A(x_t-x^*)=Az_t$, so $z_t=A^tz_0$. For $n=1$: $z_t=a^tz_0$, which gives formula (a). $a^t\\to0$ if and only if $|a|<1$, and the sign of $a^t$ alternates when $a<0$."
    },
-   "uses": [
-    2
-   ]
+   "uses": []
   },
   {
    "claim": {
@@ -141,12 +120,11 @@
     "en": "Second-order equations."
    },
    "argument": {
-    "vi": "Đặt $w_t=(y_{t+1},y_t)$. Khi đó $w_{t+1}=Cw_t+(c,0)$ với $C$ là ma trận đồng hành, và $\\det(\\lambda I-C)=\\lambda^2+a_1\\lambda+a_2$. $1$ không là nghiệm khi $1+a_1+a_2\\ne0$ (điều kiện 2), cho $y^*$. Với hai nghiệm phân biệt, $\\lambda_i^t$ là nghiệm của phương trình thuần nhất vì $\\lambda_i^{t+2}+a_1\\lambda_i^{t+1}+a_2\\lambda_i^t=\\lambda_i^tp(\\lambda_i)=0$. Với nghiệm kép, $t\\lambda^t$ cũng là nghiệm vì $p(\\lambda)=p'(\\lambda)=0$. Với nghiệm phức liên hợp, lấy phần thực và phần ảo của $\\lambda^t=r^te^{i\\theta t}$. Hai nghiệm cơ bản độc lập, nên khớp được mọi $(y_0,y_1)$. Ổn định là phần (b) với $A=C$ (điều kiện 1).",
-    "en": "Put $w_t=(y_{t+1},y_t)$. Then $w_{t+1}=Cw_t+(c,0)$ with $C$ the companion matrix, and $\\det(\\lambda I-C)=\\lambda^2+a_1\\lambda+a_2$. $1$ is not a root when $1+a_1+a_2\\ne0$ (condition 2), which gives $y^*$. With distinct roots, $\\lambda_i^t$ solves the homogeneous equation because $\\lambda_i^{t+2}+a_1\\lambda_i^{t+1}+a_2\\lambda_i^t=\\lambda_i^tp(\\lambda_i)=0$. With a double root, $t\\lambda^t$ is also a solution because $p(\\lambda)=p'(\\lambda)=0$. With complex conjugate roots, take real and imaginary parts of $\\lambda^t=r^te^{i\\theta t}$. The two basic solutions are independent, so they fit any $(y_0,y_1)$. Stability is part (b) with $A=C$ (condition 1)."
+    "vi": "Đặt $w_t=(y_{t+1},y_t)$. Khi đó $w_{t+1}=Cw_t+(c,0)$ với $C$ là ma trận đồng hành, và $\\det(\\lambda I-C)=p(\\lambda)$ với $p(\\lambda)=\\lambda^2+a_1\\lambda+a_2$. $1$ không là nghiệm khi $1+a_1+a_2\\ne0$ (giả thiết của (c)), cho $y^*$. Với hai nghiệm phân biệt, $\\lambda_i^t$ là nghiệm của phương trình thuần nhất vì $\\lambda_i^{t+2}+a_1\\lambda_i^{t+1}+a_2\\lambda_i^t=\\lambda_i^tp(\\lambda_i)=0$. Với nghiệm kép, $t\\lambda^t$ cũng là nghiệm vì $p(\\lambda)=p'(\\lambda)=0$. Với nghiệm phức liên hợp, lấy phần thực và phần ảo của $\\lambda^t=r^te^{i\\theta t}$. Hai nghiệm cơ bản độc lập, nên khớp được mọi $(y_0,y_1)$. Ổn định là phần (b) với $A=C$ (điều kiện 1).",
+    "en": "Put $w_t=(y_{t+1},y_t)$. Then $w_{t+1}=Cw_t+(c,0)$ with $C$ the companion matrix, and $\\det(\\lambda I-C)=p(\\lambda)$ with $p(\\lambda)=\\lambda^2+a_1\\lambda+a_2$. $1$ is not a root when $1+a_1+a_2\\ne0$ (hypothesis of (c)), which gives $y^*$. With distinct roots, $\\lambda_i^t$ solves the homogeneous equation because $\\lambda_i^{t+2}+a_1\\lambda_i^{t+1}+a_2\\lambda_i^t=\\lambda_i^tp(\\lambda_i)=0$. With a double root, $t\\lambda^t$ is also a solution because $p(\\lambda)=p'(\\lambda)=0$. With complex conjugate roots, take real and imaginary parts of $\\lambda^t=r^te^{i\\theta t}$. The two basic solutions are independent, so they fit any $(y_0,y_1)$. Stability is part (b) with $A=C$ (condition 1)."
    },
    "uses": [
-    1,
-    2
+    1
    ]
   }
  ],
@@ -196,7 +174,11 @@
    "en": "**Judging from the entries of $A$.** A matrix whose entries are all below $1$ can still have $\\rho(A)>1$; for example $\\begin{pmatrix}0.9&0.9\\\\0.9&0.9\\end{pmatrix}$ has eigenvalue $1.8$."
   },
   {
-   "vi": "**Quên điều kiện đầu khi tìm hằng số.** $A_1,A_2$ được xác định từ $y_0,y_1$ sau khi đã cộng $y^*$, không phải trước.",
+   "vi": "**Quên trường hợp $1$ là nghiệm.** Giả thiết $a\\ne1$ (hay $1$ không là giá trị riêng) đứng trước mọi công thức. $x_{t+1}=x_t+b$ với $b\\ne0$ không có trạng thái dừng, và $x_t=x_0+bt$; khi đó thử nghiệm riêng dạng $kt$.",
+   "en": "**Forgetting the case where $1$ is a root.** The hypothesis $a\\ne1$ (or $1$ not an eigenvalue) comes before every formula. $x_{t+1}=x_t+b$ with $b\\ne0$ has no steady state, and $x_t=x_0+bt$; a particular solution of the form $kt$ is then needed."
+  },
+  {
+   "vi": "**Tìm hằng số trước khi cộng trạng thái dừng.** $A_1,A_2$ được xác định từ $y_0,y_1$ sau khi đã cộng $y^*$, không phải trước.",
    "en": "**Fitting constants before adding the steady state.** $A_1,A_2$ come from $y_0,y_1$ after $y^*$ has been added, not before."
   }
  ],

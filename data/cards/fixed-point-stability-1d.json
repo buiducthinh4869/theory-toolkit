@@ -55,39 +55,20 @@
   {
    "viz_key": "slope",
    "cond": {
-    "vi": "$|g'(x^*)|<1$",
-    "en": "$|g'(x^*)|<1$"
+    "vi": "$g$ khả vi tại $x^*$ và $|g'(x^*)|<1$",
+    "en": "$g$ differentiable at $x^*$ with $|g'(x^*)|<1$"
    },
    "role": {
-    "vi": "Làm cho độ lệch co lại theo một tỉ lệ $q<1$ ở gần $x^*$. Đây là đối tác một chiều của điều kiện mọi giá trị riêng nằm trong hình tròn đơn vị.",
-    "en": "It makes the deviation shrink by a factor $q<1$ near $x^*$. It is the one-dimensional counterpart of all eigenvalues inside the unit circle."
+    "vi": "Khả vi cho phép thay $g$ bằng tiếp tuyến ở gần $x^*$; độ dốc nhỏ hơn $1$ làm độ lệch co lại theo một tỉ lệ $q<1$. Đây là đối tác một chiều của điều kiện mọi giá trị riêng nằm trong hình tròn đơn vị.",
+    "en": "Differentiability lets $g$ be replaced by its tangent near $x^*$; a slope below $1$ makes the deviation shrink by a factor $q<1$. It is the one-dimensional counterpart of all eigenvalues inside the unit circle."
    },
    "counterexample": {
     "vi": "$g(x)=(1+r)x-rx^2$ có $x^*=1$ và $g'(1)=1-r$. Với $r=2{,}3$, $g'(1)=-1{,}3$. Quỹ đạo rời $x^*$ và tiến tới chu kỳ hai $\\{0{,}688;\\ 1{,}182\\}$.",
     "en": "$g(x)=(1+r)x-rx^2$ has $x^*=1$ and $g'(1)=1-r$. With $r=2.3$, $g'(1)=-1.3$. Orbits leave $x^*$ and approach the two-cycle $\\{0.688,\\ 1.182\\}$."
    },
    "weaker": {
-    "vi": "Không cần đạo hàm: chỉ cần có $q<1$ và $\\delta>0$ với $|g(x)-x^*|\\le q|x-x^*|$ khi $|x-x^*|<\\delta$. Với $|g'(x^*)|=1$, xét bậc cao hơn: $g(x)=x-x^3$ hội tụ về $0$, còn $g(x)=x+x^3$ đi ra xa, dù cả hai có $g'(0)=1$.",
-    "en": "No derivative is needed: it suffices that there are $q<1$ and $\\delta>0$ with $|g(x)-x^*|\\le q|x-x^*|$ for $|x-x^*|<\\delta$. With $|g'(x^*)|=1$, look at higher orders: $g(x)=x-x^3$ converges to $0$, while $g(x)=x+x^3$ moves away, although both have $g'(0)=1$."
-   }
-  },
-  {
-   "viz_key": null,
-   "cond": {
-    "vi": "$g$ khả vi tại $x^*$",
-    "en": "$g$ is differentiable at $x^*$"
-   },
-   "role": {
-    "vi": "Cho phép thay $g$ bằng đường tiếp tuyến ở gần $x^*$, với sai số nhỏ hơn mọi bội của $|x-x^*|$.",
-    "en": "It allows $g$ to be replaced by its tangent line near $x^*$, with an error smaller than any multiple of $|x-x^*|$."
-   },
-   "counterexample": {
-    "vi": "$g(x)=x^*+\\tfrac12(x-x^*)$ khi $x<x^*$ và $g(x)=x^*+2(x-x^*)$ khi $x\\ge x^*$. Độ dốc bên trái là $\\tfrac12<1$, nhưng mọi quỹ đạo xuất phát bên phải $x^*$ đi ra xa: $x_t-x^*=2^t(x_0-x^*)$.",
-    "en": "$g(x)=x^*+\\tfrac12(x-x^*)$ for $x<x^*$ and $g(x)=x^*+2(x-x^*)$ for $x\\ge x^*$. The left slope is $\\tfrac12<1$, yet every orbit starting to the right of $x^*$ moves away: $x_t-x^*=2^t(x_0-x^*)$."
-   },
-   "weaker": {
-    "vi": "Điều kiện Lipschitz một phía ở trên (với $q<1$) thay được cho khả vi. Với hàm có đạo hàm hai phía khác nhau, cả hai độ dốc một phía phải có trị tuyệt đối nhỏ hơn $1$.",
-    "en": "The one-sided Lipschitz condition above (with $q<1$) can replace differentiability. For a map with different one-sided derivatives, both one-sided slopes must have absolute value below $1$."
+    "vi": "Không cần đạo hàm: chỉ cần $g$ co về phía $x^*$, tức có $q<1$ và $\\delta>0$ với $|g(x)-x^*|\\le q|x-x^*|$ khi $|x-x^*|<\\delta$. Điều kiện này đủ nhưng không cần: với độ dốc trái $\\tfrac12$ và độ dốc phải $-2$, quỹ đạo từ $x^*+h$ đi tới $x^*-2h$, rồi $x^*-h$, $x^*-\\tfrac h2$, và vẫn hội tụ. Với $|g'(x^*)|=1$, xét bậc cao hơn: $g(x)=x-x^3$ hội tụ về $0$, còn $g(x)=x+x^3$ đi ra xa, dù cả hai có $g'(0)=1$.",
+    "en": "No derivative is needed: it suffices that $g$ is a contraction toward $x^*$, that is, there are $q<1$ and $\\delta>0$ with $|g(x)-x^*|\\le q|x-x^*|$ for $|x-x^*|<\\delta$. This is sufficient, not necessary: with left slope $\\tfrac12$ and right slope $-2$, the orbit from $x^*+h$ goes to $x^*-2h$, then $x^*-h$, $x^*-\\tfrac h2$, and still converges. With $|g'(x^*)|=1$, look at higher orders: $g(x)=x-x^3$ converges to $0$, while $g(x)=x+x^3$ moves away, although both have $g'(0)=1$."
    }
   }
  ],
@@ -102,12 +83,11 @@
     "en": "(a) Local contraction."
    },
    "argument": {
-    "vi": "Cho $q\\in(|g'(x^*)|,1)$, có được vì $|g'(x^*)|<1$ (điều kiện 1). Đặt $\\varepsilon=q-|g'(x^*)|>0$. Vì $g$ khả vi tại $x^*$ (điều kiện 2), có $\\delta>0$ với\n$$|g(x)-x^*-g'(x^*)(x-x^*)|\\le\\varepsilon|x-x^*|\\quad\\text{khi }|x-x^*|<\\delta.$$\nBất đẳng thức tam giác cho $|g(x)-x^*|\\le q|x-x^*|$ trên khoảng đó. Nếu $|x_0-x^*|<\\delta$, quy nạp cho $|x_t-x^*|\\le q^t|x_0-x^*|<\\delta$: mỗi bước ở lại trong khoảng và độ lệch co lại. Vậy $x_t\\to x^*$, và với $\\eta=\\min\\{\\delta,\\varepsilon'\\}$ quỹ đạo không rời khoảng bán kính $\\varepsilon'$.",
-    "en": "Let $q\\in(|g'(x^*)|,1)$, which exists because $|g'(x^*)|<1$ (condition 1). Put $\\varepsilon=q-|g'(x^*)|>0$. Since $g$ is differentiable at $x^*$ (condition 2), there is $\\delta>0$ with\n$$|g(x)-x^*-g'(x^*)(x-x^*)|\\le\\varepsilon|x-x^*|\\quad\\text{for }|x-x^*|<\\delta.$$\nThe triangle inequality gives $|g(x)-x^*|\\le q|x-x^*|$ on that interval. If $|x_0-x^*|<\\delta$, induction gives $|x_t-x^*|\\le q^t|x_0-x^*|<\\delta$: each step stays in the interval and the deviation shrinks. So $x_t\\to x^*$, and with $\\eta=\\min\\{\\delta,\\varepsilon'\\}$ the orbit never leaves the interval of radius $\\varepsilon'$."
+    "vi": "Cho $q\\in(|g'(x^*)|,1)$, có được vì $|g'(x^*)|<1$ (điều kiện 1). Đặt $\\varepsilon=q-|g'(x^*)|>0$. Vì $g$ khả vi tại $x^*$ (điều kiện 1), có $\\delta>0$ sao cho $(x^*-\\delta,x^*+\\delta)\\subseteq I$ và, khi $|x-x^*|<\\delta$,\n$$|g(x)-x^*-g'(x^*)(x-x^*)|\\le\\varepsilon|x-x^*|.$$\nBất đẳng thức tam giác cho $|g(x)-x^*|\\le q|x-x^*|$ trên khoảng đó. Nếu $|x_0-x^*|<\\delta$, quy nạp cho $|x_t-x^*|\\le q^t|x_0-x^*|<\\delta$: mỗi bước ở lại trong khoảng và độ lệch co lại. Vậy $x_t\\to x^*$. Với mọi $r>0$, chọn $\\eta=\\min\\{\\delta,r\\}$: nếu $|x_0-x^*|<\\eta$ thì $|x_t-x^*|<r$ với mọi $t$.",
+    "en": "Let $q\\in(|g'(x^*)|,1)$, which exists because $|g'(x^*)|<1$ (condition 1). Put $\\varepsilon=q-|g'(x^*)|>0$. Since $g$ is differentiable at $x^*$ (condition 1), there is $\\delta>0$ such that $(x^*-\\delta,x^*+\\delta)\\subseteq I$ and, for $|x-x^*|<\\delta$,\n$$|g(x)-x^*-g'(x^*)(x-x^*)|\\le\\varepsilon|x-x^*|.$$\nThe triangle inequality gives $|g(x)-x^*|\\le q|x-x^*|$ on that interval. If $|x_0-x^*|<\\delta$, induction gives $|x_t-x^*|\\le q^t|x_0-x^*|<\\delta$: each step stays in the interval and the deviation shrinks. So $x_t\\to x^*$. For every $r>0$ take $\\eta=\\min\\{\\delta,r\\}$: if $|x_0-x^*|<\\eta$, then $|x_t-x^*|<r$ for all $t$."
    },
    "uses": [
-    1,
-    2
+    1
    ]
   },
   {
@@ -116,12 +96,10 @@
     "en": "(b) Local repulsion."
    },
    "argument": {
-    "vi": "Lấy $q\\in(1,|g'(x^*)|)$ và $\\varepsilon=|g'(x^*)|-q$. Khả vi (điều kiện 2) cho $\\delta>0$ với $|g(x)-x^*|\\ge q|x-x^*|$ khi $|x-x^*|<\\delta$. Nếu $0<|x_0-x^*|<\\delta$ và quỹ đạo ở trong khoảng tới thời điểm $t$, thì $|x_t-x^*|\\ge q^t|x_0-x^*|$. Vế phải vượt $\\delta$ khi $t$ đủ lớn, nên quỹ đạo phải rời khoảng bán kính $\\delta$.",
-    "en": "Take $q\\in(1,|g'(x^*)|)$ and $\\varepsilon=|g'(x^*)|-q$. Differentiability (condition 2) gives $\\delta>0$ with $|g(x)-x^*|\\ge q|x-x^*|$ for $|x-x^*|<\\delta$. If $0<|x_0-x^*|<\\delta$ and the orbit stays in the interval up to time $t$, then $|x_t-x^*|\\ge q^t|x_0-x^*|$. The right-hand side exceeds $\\delta$ for large $t$, so the orbit must leave the interval of radius $\\delta$."
+    "vi": "Lấy $q\\in(1,|g'(x^*)|)$ và $\\varepsilon=|g'(x^*)|-q$. Khả vi tại $x^*$ cho $\\delta>0$ với $|g(x)-x^*|\\ge q|x-x^*|$ khi $|x-x^*|<\\delta$. Nếu $0<|x_0-x^*|<\\delta$ và quỹ đạo ở trong khoảng tới thời điểm $t$, thì $|x_t-x^*|\\ge q^t|x_0-x^*|$. Vế phải vượt $\\delta$ khi $t$ đủ lớn, nên quỹ đạo phải rời khoảng bán kính $\\delta$.",
+    "en": "Take $q\\in(1,|g'(x^*)|)$ and $\\varepsilon=|g'(x^*)|-q$. Differentiability at $x^*$ gives $\\delta>0$ with $|g(x)-x^*|\\ge q|x-x^*|$ for $|x-x^*|<\\delta$. If $0<|x_0-x^*|<\\delta$ and the orbit stays in the interval up to time $t$, then $|x_t-x^*|\\ge q^t|x_0-x^*|$. The right-hand side exceeds $\\delta$ for large $t$, so the orbit must leave the interval of radius $\\delta$."
    },
-   "uses": [
-    2
-   ]
+   "uses": []
   },
   {
    "claim": {
@@ -140,12 +118,10 @@
     "en": "(d) Global stability."
    },
    "argument": {
-    "vi": "Đặt $d_t=|x_t-x^*|$. Định lý giá trị trung bình cho $\\xi$ giữa $x_t$ và $x^*$ với $d_{t+1}=|g'(\\xi)|d_t$, nên $d_{t+1}<d_t$ khi $d_t>0$. Dãy $(d_t)$ giảm và không âm, nên $d_t\\to d\\ge0$. Giả sử $d>0$. Quỹ đạo bị chặn, nên theo Bolzano–Weierstrass có dãy con $x_{t_k}\\to y$, với $y\\in I$ vì $I$ đóng, và $|y-x^*|=d$. $g$ liên tục, nên $x_{t_k+1}=g(x_{t_k})\\to g(y)$ và $|g(y)-x^*|=\\lim d_{t_k+1}=d$. Nhưng $y\\ne x^*$ và $|g'|<1$ trên $I$, nên $|g(y)-x^*|<|y-x^*|=d$, mâu thuẫn. Vậy $d=0$.\n\nKhông thể chỉ nói $d_{t+1}<d_t$ nên $d_t\\to0$: tỉ lệ co $|g'(\\xi)|$ có thể tiến về $1$.",
-    "en": "Let $d_t=|x_t-x^*|$. The mean value theorem gives $\\xi$ between $x_t$ and $x^*$ with $d_{t+1}=|g'(\\xi)|d_t$, so $d_{t+1}<d_t$ when $d_t>0$. The sequence $(d_t)$ decreases and is nonnegative, so $d_t\\to d\\ge0$. Suppose $d>0$. The orbit is bounded, so by Bolzano–Weierstrass there is a subsequence $x_{t_k}\\to y$, with $y\\in I$ because $I$ is closed, and $|y-x^*|=d$. $g$ is continuous, so $x_{t_k+1}=g(x_{t_k})\\to g(y)$ and $|g(y)-x^*|=\\lim d_{t_k+1}=d$. But $y\\ne x^*$ and $|g'|<1$ on $I$, so $|g(y)-x^*|<|y-x^*|=d$, a contradiction. Hence $d=0$.\n\nIt is not enough to say that $d_{t+1}<d_t$ and so $d_t\\to0$: the contraction factor $|g'(\\xi)|$ may approach $1$."
+    "vi": "Bước này dùng các giả thiết riêng của (d): $g$ khả vi trên $I$, $|g'|<1$ trên cả $I$, và $I$ đóng. Đặt $d_t=|x_t-x^*|$. Định lý giá trị trung bình cho $\\xi$ giữa $x_t$ và $x^*$ với $d_{t+1}=|g'(\\xi)|d_t$, nên $d_{t+1}<d_t$ khi $d_t>0$. Dãy $(d_t)$ giảm và không âm, nên $d_t\\to d\\ge0$. Giả sử $d>0$. Quỹ đạo bị chặn, nên theo Bolzano–Weierstrass có dãy con $x_{t_k}\\to y$, với $y\\in I$ vì $I$ đóng, và $|y-x^*|=d$. $g$ liên tục, nên $x_{t_k+1}=g(x_{t_k})\\to g(y)$ và $|g(y)-x^*|=\\lim d_{t_k+1}=d$. Nhưng $y\\ne x^*$ và $|g'|<1$ trên $I$, nên $|g(y)-x^*|<|y-x^*|=d$, mâu thuẫn. Vậy $d=0$.\n\nKhông thể chỉ nói $d_{t+1}<d_t$ nên $d_t\\to0$: tỉ lệ co $|g'(\\xi)|$ có thể tiến về $1$.",
+    "en": "This step uses the separate hypotheses of (d): $g$ differentiable on $I$, $|g'|<1$ on all of $I$, and $I$ closed. Let $d_t=|x_t-x^*|$. The mean value theorem gives $\\xi$ between $x_t$ and $x^*$ with $d_{t+1}=|g'(\\xi)|d_t$, so $d_{t+1}<d_t$ when $d_t>0$. The sequence $(d_t)$ decreases and is nonnegative, so $d_t\\to d\\ge0$. Suppose $d>0$. The orbit is bounded, so by Bolzano–Weierstrass there is a subsequence $x_{t_k}\\to y$, with $y\\in I$ because $I$ is closed, and $|y-x^*|=d$. $g$ is continuous, so $x_{t_k+1}=g(x_{t_k})\\to g(y)$ and $|g(y)-x^*|=\\lim d_{t_k+1}=d$. But $y\\ne x^*$ and $|g'|<1$ on $I$, so $|g(y)-x^*|<|y-x^*|=d$, a contradiction. Hence $d=0$.\n\nIt is not enough to say that $d_{t+1}<d_t$ and so $d_t\\to0$: the contraction factor $|g'(\\xi)|$ may approach $1$."
    },
-   "uses": [
-    1
-   ]
+   "uses": []
   }
  ],
  "econ_use": [
@@ -190,6 +166,10 @@
    "en": "**Treating $|g'|<1$ as a contraction.** $g(x)=\\sqrt{1+x^2}$ has $|g'(x)|<1$ on all of $\\mathbb{R}$ but no fixed point, and $x_t\\to\\infty$. Part (d) assumes a fixed point; it does not prove one exists."
   },
   {
+   "vi": "**Dùng phép thử khi $g$ có góc tại $x^*$.** $g(x)=x^*+\\tfrac12(x-x^*)$ khi $x<x^*$ và $g(x)=x^*+2(x-x^*)$ khi $x\\ge x^*$. Nhìn từ bên trái, độ dốc là $\\tfrac12$; nhưng $g'(x^*)$ không tồn tại, và mọi quỹ đạo bên phải đi ra xa: $x_t-x^*=2^t(x_0-x^*)$.",
+   "en": "**Using the test when $g$ has a kink at $x^*$.** $g(x)=x^*+\\tfrac12(x-x^*)$ for $x<x^*$ and $g(x)=x^*+2(x-x^*)$ for $x\\ge x^*$. Seen from the left the slope is $\\tfrac12$; but $g'(x^*)$ does not exist, and every orbit on the right moves away: $x_t-x^*=2^t(x_0-x^*)$."
+  },
+  {
    "vi": "**Quên điểm bất động tầm thường.** Nhiều mô hình có cả $0$ và $x^*>0$ là điểm bất động. Ổn định phải được kiểm tra riêng tại từng điểm.",
    "en": "**Forgetting the trivial fixed point.** Many models have both $0$ and some $x^*>0$ as fixed points. Stability must be checked at each of them separately."
   },
@@ -219,8 +199,8 @@
     }
    ],
    "solution": {
-    "vi": "(a) $f'(x)=\\tfrac32-x>0$ trên $(0,1)$. $f$ liên tục và tăng, $f(0)=0$, $f(1)=1$, nên $f$ ánh xạ $(0,1)$ vào $(0,1)$.\n\n(b) $f(x)-x=\\tfrac12x(1-x)>0$ trên $(0,1)$, nên $x_{t+1}>x_t$. Dãy tăng và bị chặn trên bởi $1$, nên hội tụ về $L\\in(x_0,1]$ với $f(L)=L$. Các điểm bất động là $0$ và $1$, và $L>x_0>0$, nên $L=1$.\n\n(c) $f'(1)=1-r\\in(0,1)$ khi $r\\in(0,1)$. Theo (a) của định lý, $x^*=1$ ổn định tiệm cận cục bộ, và vì $f'(1)>0$ quỹ đạo gần $1$ đơn điệu. Còn $f'(0)=1+r>1$, nên $0$ không ổn định: dân số nhỏ không ở lại gần $0$.",
-    "en": "(a) $f'(x)=\\tfrac32-x>0$ on $(0,1)$. $f$ is continuous and increasing, $f(0)=0$ and $f(1)=1$, so $f$ maps $(0,1)$ into $(0,1)$.\n\n(b) $f(x)-x=\\tfrac12x(1-x)>0$ on $(0,1)$, so $x_{t+1}>x_t$. The sequence increases and is bounded above by $1$, so it converges to some $L\\in(x_0,1]$ with $f(L)=L$. The fixed points are $0$ and $1$, and $L>x_0>0$, so $L=1$.\n\n(c) $f'(1)=1-r\\in(0,1)$ for $r\\in(0,1)$. By part (a) of the theorem, $x^*=1$ is locally asymptotically stable, and since $f'(1)>0$ orbits near $1$ are monotone. Also $f'(0)=1+r>1$, so $0$ is unstable: a small population does not stay near $0$."
+    "vi": "(a) $f'(x)=\\tfrac32-x>0$ trên $(0,1)$. $f$ liên tục và tăng, $f(0)=0$, $f(1)=1$, nên $f$ ánh xạ $(0,1)$ vào $(0,1)$.\n\n(b) $f(x)-x=\\tfrac12x(1-x)>0$ trên $(0,1)$, nên $x_{t+1}>x_t$. Dãy tăng và bị chặn trên bởi $1$, nên hội tụ về $L\\in(x_0,1]$ với $f(L)=L$. Các điểm bất động là $0$ và $1$, và $L>x_0>0$, nên $L=1$.\n\n(c) $f'(1)=1-r\\in(0,1)$ khi $r\\in(0,1)$. Theo (a) của định lý, $x^*=1$ ổn định tiệm cận cục bộ, và vì $f'(1)>0$ quỹ đạo gần $1$ đơn điệu. Còn $f'(0)=1+r>1$, nên $0$ không ổn định: quỹ đạo xuất phát gần $0$ không ở lại gần $0$.",
+    "en": "(a) $f'(x)=\\tfrac32-x>0$ on $(0,1)$. $f$ is continuous and increasing, $f(0)=0$ and $f(1)=1$, so $f$ maps $(0,1)$ into $(0,1)$.\n\n(b) $f(x)-x=\\tfrac12x(1-x)>0$ on $(0,1)$, so $x_{t+1}>x_t$. The sequence increases and is bounded above by $1$, so it converges to some $L\\in(x_0,1]$ with $f(L)=L$. The fixed points are $0$ and $1$, and $L>x_0>0$, so $L=1$.\n\n(c) $f'(1)=1-r\\in(0,1)$ for $r\\in(0,1)$. By part (a) of the theorem, $x^*=1$ is locally asymptotically stable, and since $f'(1)>0$ orbits near $1$ are monotone. Also $f'(0)=1+r>1$, so $0$ is unstable: orbits that start near $0$ do not stay near $0$."
    }
   },
   {
@@ -247,8 +227,8 @@
   {
    "level": 3,
    "prompt": {
-    "vi": "Giá điều chỉnh theo $p_{t+1}=p_t+\\kappa z(p_t)$ với dư cầu $z(p)=1/p-1$ và tốc độ $\\kappa>0$. (a) Tìm giá cân bằng $p^*$. (b) Với giá trị nào của $\\kappa$, $p^*$ ổn định tiệm cận cục bộ? Không ổn định? (c) Khi nào giá gần $p^*$ tiến về đơn điệu? (d) Với $\\kappa=1$, chứng minh $p_t\\to1$ với mọi $p_0>0$.",
-    "en": "The price adjusts by $p_{t+1}=p_t+\\kappa z(p_t)$ with excess demand $z(p)=1/p-1$ and speed $\\kappa>0$. (a) Find the equilibrium price $p^*$. (b) For which $\\kappa$ is $p^*$ locally asymptotically stable? Unstable? (c) When does the price near $p^*$ move monotonically? (d) With $\\kappa=1$, prove that $p_t\\to1$ for every $p_0>0$."
+    "vi": "Giá điều chỉnh theo $p_{t+1}=p_t+\\kappa z(p_t)$ với dư cầu $z(p)=1/p-1$ và tốc độ $\\kappa\\in(0,4)$, để giá luôn dương. (a) Tìm giá cân bằng $p^*$. (b) Với giá trị nào của $\\kappa$, $p^*$ ổn định tiệm cận cục bộ? Không ổn định? (c) Khi nào giá gần $p^*$ tiến về đơn điệu? (d) Với $\\kappa=1$, chứng minh $p_t\\to1$ với mọi $p_0>0$.",
+    "en": "The price adjusts by $p_{t+1}=p_t+\\kappa z(p_t)$ with excess demand $z(p)=1/p-1$ and speed $\\kappa\\in(0,4)$, so that prices stay positive. (a) Find the equilibrium price $p^*$. (b) For which $\\kappa$ is $p^*$ locally asymptotically stable? Unstable? (c) When does the price near $p^*$ move monotonically? (d) With $\\kappa=1$, prove that $p_t\\to1$ for every $p_0>0$."
    },
    "hints": [
     {
@@ -261,8 +241,8 @@
     }
    ],
    "solution": {
-    "vi": "(a) $z(p^*)=0$ cho $p^*=1$.\n\n(b) $g'(1)=1-\\kappa$. $|1-\\kappa|<1$ khi và chỉ khi $0<\\kappa<2$: ổn định tiệm cận cục bộ. $\\kappa>2$: $g'(1)<-1$, không ổn định. $\\kappa=2$: phép thử không kết luận.\n\n(c) Đơn điệu gần $p^*$ khi $g'(1)\\ge0$, tức $\\kappa\\le1$; với $1<\\kappa<2$ giá dao động quanh $1$ và tắt dần.\n\n(d) $g(p)=p+1/p-1$, nên $g(p)-1=(p-1)^2/p\\ge0$: $p_1\\ge1$. Trên $[1,\\infty)$, $g'(p)=1-1/p^2\\in[0,1)$ và $g(p)-p=1/p-1\\le0$. Vậy từ $p_1$ trở đi dãy giảm, bị chặn dưới bởi $1$, hội tụ về một điểm bất động trong $[1,\\infty)$, tức về $1$. Ý nghĩa: định lý ổn định cục bộ không cấm giá ban đầu xa cân bằng; ở đây một bước đã đưa giá về phía trên cân bằng.",
-    "en": "(a) $z(p^*)=0$ gives $p^*=1$.\n\n(b) $g'(1)=1-\\kappa$. $|1-\\kappa|<1$ if and only if $0<\\kappa<2$: locally asymptotically stable. $\\kappa>2$: $g'(1)<-1$, unstable. $\\kappa=2$: the test is inconclusive.\n\n(c) Monotone near $p^*$ when $g'(1)\\ge0$, that is $\\kappa\\le1$; for $1<\\kappa<2$ the price oscillates around $1$ with shrinking swings.\n\n(d) $g(p)=p+1/p-1$, so $g(p)-1=(p-1)^2/p\\ge0$: $p_1\\ge1$. On $[1,\\infty)$, $g'(p)=1-1/p^2\\in[0,1)$ and $g(p)-p=1/p-1\\le0$. So from $p_1$ on the sequence decreases, is bounded below by $1$, and converges to a fixed point in $[1,\\infty)$, that is to $1$. Interpretation: the local theorem does not rule out starting far from equilibrium; here one step already brings the price above equilibrium."
+    "vi": "(a) $z(p^*)=0$ cho $p^*=1$.\n\n(b) $g'(1)=1-\\kappa$. $|1-\\kappa|<1$ khi và chỉ khi $0<\\kappa<2$: ổn định tiệm cận cục bộ. $\\kappa>2$: $g'(1)<-1$, không ổn định. $\\kappa=2$: phép thử không kết luận.\n\n(c) Đơn điệu gần $p^*$ khi $g'(1)>0$, tức $\\kappa<1$. Tại $\\kappa=1$, $g'(1)=0$: quỹ đạo xuất phát dưới $1$ vượt lên trên $1$ một lần, rồi giảm. Với $1<\\kappa<2$ giá dao động quanh $1$ và tắt dần. Giả thiết $\\kappa<4$ cần vì $\\min_{p>0}g(p)=2\\sqrt\\kappa-\\kappa$, dương khi và chỉ khi $\\kappa<4$.\n\n(d) $g(p)=p+1/p-1$, nên $g(p)-1=(p-1)^2/p\\ge0$: $p_1\\ge1$. Trên $[1,\\infty)$, $g'(p)=1-1/p^2\\in[0,1)$ và $g(p)-p=1/p-1\\le0$. Vậy từ $p_1$ trở đi dãy giảm, bị chặn dưới bởi $1$, hội tụ về một điểm bất động trong $[1,\\infty)$, tức về $1$. Ý nghĩa: định lý ổn định cục bộ không cấm giá ban đầu xa cân bằng; ở đây một bước đã đưa giá về phía trên cân bằng.",
+    "en": "(a) $z(p^*)=0$ gives $p^*=1$.\n\n(b) $g'(1)=1-\\kappa$. $|1-\\kappa|<1$ if and only if $0<\\kappa<2$: locally asymptotically stable. $\\kappa>2$: $g'(1)<-1$, unstable. $\\kappa=2$: the test is inconclusive.\n\n(c) Monotone near $p^*$ when $g'(1)>0$, that is $\\kappa<1$. At $\\kappa=1$, $g'(1)=0$: an orbit that starts below $1$ jumps above $1$ once and then decreases. For $1<\\kappa<2$ the price oscillates around $1$ with shrinking swings. The assumption $\\kappa<4$ is needed because $\\min_{p>0}g(p)=2\\sqrt\\kappa-\\kappa$, which is positive if and only if $\\kappa<4$.\n\n(d) $g(p)=p+1/p-1$, so $g(p)-1=(p-1)^2/p\\ge0$: $p_1\\ge1$. On $[1,\\infty)$, $g'(p)=1-1/p^2\\in[0,1)$ and $g(p)-p=1/p-1\\le0$. So from $p_1$ on the sequence decreases, is bounded below by $1$, and converges to a fixed point in $[1,\\infty)$, that is to $1$. Interpretation: the local theorem does not rule out starting far from equilibrium; here one step already brings the price above equilibrium."
    }
   }
  ],

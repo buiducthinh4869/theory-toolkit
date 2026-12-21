@@ -33,7 +33,9 @@ test('Bài 3(b) Samuelson: hội tụ khi cv < 1; mô đun √(cv) khi nghiệm 
   for (const [c, v] of [[0.8, 1], [0.8, 1.5], [0.6, 2]]) {
     const a1 = -c * (1 + v), a2 = c * v;
     assert.equal(triangle(a1, a2), c * v < 1);
-    if (c * (1 + v) ** 2 < 4 * v) near(Math.sqrt(a2), Math.sqrt(c * v));
+    const disc = a1 * a1 - 4 * a2;
+    if (disc < 0) near(Math.hypot(-a1 / 2, Math.sqrt(-disc) / 2), Math.sqrt(c * v), 1e-12);   // mô đun tính từ nghiệm thật
+    assert.equal(disc < 0, c * (1 + v) ** 2 < 4 * v);
   }
 });
 

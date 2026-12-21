@@ -12,10 +12,10 @@ Nothing is pushed or merged without Thinh's approval.
 | 2. Open sources and text extraction | done. 109 extracted folders; not yet confirmed that every course PDF has a `toc.json` |
 | 3. Layer 1 content map | approved 2026-12-21: 39 cards, uhc in Border's sense, constraints g ≤ 0 |
 | 4. Site architecture | done, 2026-12-21 |
-| 5. Content, by module | not started. Order: 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.6, 1.8 |
+| 5. Content, by module | 1.1 done and reviewed; 1.2 done, review pending. Order: 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.6, 1.8 |
 | 6. Finishing | not started |
 
-**Next:** Step 5, module 1.1. Per module: read the cited pages in `05_extracted`, write `cards-src/<id>.txt`, convert, write `js/viz/<id>.js` and `tests/<id>.test.mjs`, run the checks, then call `reviewer` with the math brief.
+**Next:** fix severe points from the 1.2 review, then module 1.3. Per module: read the cited pages in `05_extracted`, write `cards-src/<id>.txt`, convert, write `js/viz/<id>.js` and `tests/<id>.test.mjs`, run the checks, then call `reviewer` with the math brief.
 
 ### Step 4 result
 - Schema v2 for cards (`layer`, `module`, `order`, bilingual `{vi,en}` text, `definitions`, `proof` steps with `uses`, structured `sources`, `cased`, `notation`). `scripts/validate_cards.py` checks it, including style lint and `viz_key` against the simulation's `CONDITIONS`.
@@ -31,6 +31,16 @@ Checks on 2026-12-21:
 - `python scripts/validate_cards.py`: 0 errors; warnings are only prerequisites without a card yet.
 - Browser check (Playwright, 21 pages, 375 and 1280 px, VI, EN and dark): no console error, no horizontal scroll, no KaTeX error, no text in the wrong language. Screenshots in `docs/screens/`.
 - Not yet done: numeric tests for the numbers written into the rebuilt cards (envelope V = 3θ²/8; KKT V(b) = 1 + b^{1/3}; Berge exercise 2 demands; Brouwer q = 2/(a+3); Topkis −312 at (0.99, 0.1); Myerson s = (3−√3)/6 and revenue 5/12, 4/9 vs 1/3; Ramsey b and the non-concave example). They are added with each card's module in Step 5.
+
+### Step 5 log
+- **1.1** (5 cards: monotone-convergence, bolzano-weierstrass, cauchy-completeness, linear-difference, fixed-point-stability-1d). Reviewed. Fixed after review:
+  - linear-difference: "1 is not a root" followed from condition 1, so it became a hypothesis of the theorem with its own pitfall.
+  - fixed-point-stability-1d: differentiability is merged into the slope condition, and the kink example moved to a pitfall. The weaker form is now called a contraction toward x*, sufficient but not necessary. The exercise has κ ∈ (0, 4) and corrects the κ = 1 case.
+  - bolzano-weierstrass: the closedness sentence is corrected. An Ok p. 50 source is added, and the card says that the extension to R^m is its own.
+  - Tests that checked nothing were replaced (modulus from the actual roots; ln n unbounded).
+- `scripts/check_map.py` now reads the printed page from the page's running head when it is near the voted offset. The voted offset was wrong for the MWG appendix (off by 6) and for Ok chapter A (off by 8); 25 printed pages were corrected.
+- **1.2** (5 cards: metric-open-closed, compactness, continuity-metric, weierstrass, correspondences). uhc follows Border's open-neighbourhood definition. Part (e) of the correspondences card proves that MWG M.H.3 agrees with it for compact values. Checks: validator 18 cards, 0 errors; 143 node tests and 7 Python tests pass; browser check of 9 pages finds 0 problems.
+- Still open from the 1.1 review (minor): CASED cross-references in `docs/layer1_map.md` differ from the cards for monotone-convergence and fixed-point-stability-1d; the cards are the record.
 
 ### For the final report
 - `03_my-solutions/optimization/K12_Official_Solutions.tex`: line 441 drops a factor p1. Line 438 is right. Correct: c1* = (p1(w1+1) + p2(w2+1)) / (p1(1+β)) − 1. Lines 446, 447, 450 and the Part 7 formulas after line 454 carry the slip. Thinh chose to use the corrected formula on the site; the .tex file is not edited.

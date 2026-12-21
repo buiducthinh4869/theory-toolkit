@@ -1,0 +1,375 @@
+{
+ "id": "correspondences",
+ "layer": 1,
+ "module": "1.2",
+ "order": 5,
+ "title": {
+  "vi": "Ánh xạ đa trị và tính nửa liên tục",
+  "en": "Correspondences and hemicontinuity"
+ },
+ "hook": {
+  "vi": "Tập ngân sách thay đổi thế nào khi giá và thu nhập thay đổi? Khi nào tập lựa chọn tốt nhất có thể nở ra hay co lại đột ngột?",
+  "en": "How does the budget set move when prices and income move? When can the set of best choices suddenly expand or shrink?"
+ },
+ "intuition": {
+  "vi": "Một ánh xạ đa trị (correspondence) gán cho mỗi tham số một tập. Có hai cách để tập đó nhảy. Nó có thể nở ra đột ngột tại tham số giới hạn; nửa liên tục trên (uhc) cấm điều này. Nó có thể co lại đột ngột; nửa liên tục dưới (lhc) cấm điều này.\n\nVới hàm thông thường hai điều kiện trùng nhau và trùng với liên tục. Với ánh xạ đa trị chúng tách rời: tập nghiệm của một bài toán tối ưu thường là uhc nhưng không lhc.",
+  "en": "A correspondence assigns a set to each parameter. The set can jump in two ways. It can suddenly expand at the limit parameter; upper hemicontinuity (uhc) rules this out. It can suddenly shrink; lower hemicontinuity (lhc) rules this out.\n\nFor ordinary functions the two conditions coincide with each other and with continuity. For correspondences they come apart: the solution set of an optimization problem is often uhc but not lhc."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "ánh xạ đa trị",
+    "en": "correspondence"
+   },
+   "text": {
+    "vi": "$\\varphi:X\\rightrightarrows Y$ gán cho mỗi $x\\in X$ một tập $\\varphi(x)\\subseteq Y$. Đồ thị của nó là $\\operatorname{Gr}\\varphi=\\{(x,y):y\\in\\varphi(x)\\}$.",
+    "en": "$\\varphi:X\\rightrightarrows Y$ assigns to each $x\\in X$ a set $\\varphi(x)\\subseteq Y$. Its graph is $\\operatorname{Gr}\\varphi=\\{(x,y):y\\in\\varphi(x)\\}$."
+   }
+  },
+  {
+   "term": {
+    "vi": "uhc",
+    "en": "uhc"
+   },
+   "text": {
+    "vi": "$\\varphi$ uhc tại $x$ nếu với mọi tập mở $G\\supseteq\\varphi(x)$ có một lân cận $N$ của $x$ với $\\varphi(z)\\subseteq G$ khi $z\\in N$. Đây là định nghĩa bằng lân cận mở, như ở thẻ định lý cực đại Berge.",
+    "en": "$\\varphi$ is uhc at $x$ if for every open $G\\supseteq\\varphi(x)$ there is a neighbourhood $N$ of $x$ with $\\varphi(z)\\subseteq G$ for $z\\in N$. This is the open-neighbourhood definition, as on the Berge maximum theorem card."
+   }
+  },
+  {
+   "term": {
+    "vi": "lhc",
+    "en": "lhc"
+   },
+   "text": {
+    "vi": "$\\varphi$ lhc tại $x$ nếu với mọi tập mở $G$ có $G\\cap\\varphi(x)\\ne\\varnothing$, có một lân cận $N$ của $x$ với $G\\cap\\varphi(z)\\ne\\varnothing$ khi $z\\in N$. $\\varphi$ liên tục nếu nó vừa uhc vừa lhc.",
+    "en": "$\\varphi$ is lhc at $x$ if for every open $G$ with $G\\cap\\varphi(x)\\ne\\varnothing$ there is a neighbourhood $N$ of $x$ with $G\\cap\\varphi(z)\\ne\\varnothing$ for $z\\in N$. $\\varphi$ is continuous if it is both uhc and lhc."
+   }
+  },
+  {
+   "term": {
+    "vi": "đồ thị đóng",
+    "en": "closed graph"
+   },
+   "text": {
+    "vi": "$\\operatorname{Gr}\\varphi$ đóng trong $X\\times Y$: nếu $x_n\\to x$, $y_n\\in\\varphi(x_n)$ và $y_n\\to y$, thì $y\\in\\varphi(x)$.",
+    "en": "$\\operatorname{Gr}\\varphi$ is closed in $X\\times Y$: if $x_n\\to x$, $y_n\\in\\varphi(x_n)$ and $y_n\\to y$, then $y\\in\\varphi(x)$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $X,Y$ là các không gian metric và $\\varphi:X\\rightrightarrows Y$ có giá trị khác rỗng.\n\n(a) Nếu $\\operatorname{Gr}\\varphi$ đóng và $Y$ compact, thì $\\varphi$ uhc và có giá trị compact.\n\n(b) Nếu $\\varphi$ uhc tại $x$ và $\\varphi(x)$ đóng, thì $\\varphi$ đóng tại $x$: $x_n\\to x$, $y_n\\in\\varphi(x_n)$, $y_n\\to y$ kéo theo $y\\in\\varphi(x)$.\n\n(c) Với $\\varphi(x)$ compact: $\\varphi$ uhc tại $x$ khi và chỉ khi với mọi $x_n\\to x$ và $y_n\\in\\varphi(x_n)$, có dãy con $y_{n_k}\\to y\\in\\varphi(x)$. $\\varphi$ lhc tại $x$ khi và chỉ khi với mọi $x_n\\to x$ và $y\\in\\varphi(x)$, có $y_n\\in\\varphi(x_n)$ với $y_n\\to y$.\n\n(d) Ánh xạ ngân sách $B(p,w)=\\{x\\in\\mathbb{R}^L_+:p\\cdot x\\le w\\}$ liên tục và có giá trị khác rỗng, compact trên $\\{(p,w):p\\gg0,\\ w\\ge0\\}$.\n\n(e) Với $X\\subseteq\\mathbb{R}^n$ và $Y\\subseteq\\mathbb{R}^k$ đóng: $\\varphi$ uhc theo Định nghĩa M.H.3 của MWG (đồ thị đóng và ảnh của tập compact bị chặn) khi và chỉ khi $\\varphi$ uhc theo định nghĩa trên và có giá trị compact.",
+  "en": "Let $X,Y$ be metric spaces and $\\varphi:X\\rightrightarrows Y$ have nonempty values.\n\n(a) If $\\operatorname{Gr}\\varphi$ is closed and $Y$ is compact, then $\\varphi$ is uhc with compact values.\n\n(b) If $\\varphi$ is uhc at $x$ and $\\varphi(x)$ is closed, then $\\varphi$ is closed at $x$: $x_n\\to x$, $y_n\\in\\varphi(x_n)$, $y_n\\to y$ imply $y\\in\\varphi(x)$.\n\n(c) With $\\varphi(x)$ compact: $\\varphi$ is uhc at $x$ if and only if for all $x_n\\to x$ and $y_n\\in\\varphi(x_n)$ some subsequence $y_{n_k}\\to y\\in\\varphi(x)$. $\\varphi$ is lhc at $x$ if and only if for all $x_n\\to x$ and $y\\in\\varphi(x)$ there are $y_n\\in\\varphi(x_n)$ with $y_n\\to y$.\n\n(d) The budget correspondence $B(p,w)=\\{x\\in\\mathbb{R}^L_+:p\\cdot x\\le w\\}$ is continuous with nonempty compact values on $\\{(p,w):p\\gg0,\\ w\\ge0\\}$.\n\n(e) For $X\\subseteq\\mathbb{R}^n$ and closed $Y\\subseteq\\mathbb{R}^k$: $\\varphi$ is uhc in the sense of MWG Definition M.H.3 (closed graph and bounded images of compact sets) if and only if $\\varphi$ is uhc in the sense above and has compact values."
+ },
+ "conditions": [
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Đồ thị đóng (trong (a))",
+    "en": "Closed graph (in (a))"
+   },
+   "role": {
+    "vi": "Giữ giới hạn của các điểm $y_n\\in\\varphi(x_n)$ ở trong $\\varphi(x)$.",
+    "en": "It keeps limits of points $y_n\\in\\varphi(x_n)$ inside $\\varphi(x)$."
+   },
+   "counterexample": {
+    "vi": "$Y=[0,1]$, $\\varphi(x)=[0,1]$ khi $x\\ne0$ và $\\varphi(0)=[0,\\tfrac12]$. $(\\tfrac1n,1)\\in\\operatorname{Gr}\\varphi$ hội tụ về $(0,1)\\notin\\operatorname{Gr}\\varphi$. Với $G=(-1,\\tfrac34)\\supseteq\\varphi(0)$, không lân cận nào của $0$ có $\\varphi(z)\\subseteq G$, nên $\\varphi$ không uhc tại $0$.",
+    "en": "$Y=[0,1]$, $\\varphi(x)=[0,1]$ for $x\\ne0$ and $\\varphi(0)=[0,\\tfrac12]$. $(\\tfrac1n,1)\\in\\operatorname{Gr}\\varphi$ converges to $(0,1)\\notin\\operatorname{Gr}\\varphi$. With $G=(-1,\\tfrac34)\\supseteq\\varphi(0)$, no neighbourhood of $0$ has $\\varphi(z)\\subseteq G$, so $\\varphi$ is not uhc at $0$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần đóng tại $x$, tức đồ thị đóng tại các điểm có tọa độ đầu là $x$, để có uhc tại $x$.",
+    "en": "Closedness at $x$ alone, meaning the graph is closed at points with first coordinate $x$, suffices for uhc at $x$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$Y$ compact (trong (a))",
+    "en": "$Y$ is compact (in (a))"
+   },
+   "role": {
+    "vi": "Cho dãy con hội tụ của các $y_n$, để đồ thị đóng có điểm giới hạn để giữ lại.",
+    "en": "It gives a convergent subsequence of the $y_n$, so that the closed graph has a limit point to retain."
+   },
+   "counterexample": {
+    "vi": "$\\varphi(x)=\\{1/x\\}$ khi $x\\ne0$ và $\\varphi(0)=\\{0\\}$, từ $\\mathbb{R}$ vào $\\mathbb{R}$. Đồ thị đóng: nó là hợp của hyperbol $xy=1$ và điểm $(0,0)$. Với $G=(-1,1)\\supseteq\\varphi(0)$, $\\varphi(z)=\\{1/z\\}\\not\\subseteq G$ khi $0<|z|<1$, nên $\\varphi$ không uhc tại $0$.",
+    "en": "$\\varphi(x)=\\{1/x\\}$ for $x\\ne0$ and $\\varphi(0)=\\{0\\}$, from $\\mathbb{R}$ to $\\mathbb{R}$. The graph is closed: it is the union of the hyperbola $xy=1$ and the point $(0,0)$. With $G=(-1,1)\\supseteq\\varphi(0)$, $\\varphi(z)=\\{1/z\\}\\not\\subseteq G$ for $0<|z|<1$, so $\\varphi$ is not uhc at $0$."
+   },
+   "weaker": {
+    "vi": "Bị chặn địa phương (locally bounded): mỗi $x$ có một lân cận $N$ với $\\varphi(N)$ nằm trong một tập compact. Đây là điều kiện dùng trong (d) và (e).",
+    "en": "Local boundedness: each $x$ has a neighbourhood $N$ with $\\varphi(N)$ inside a compact set. This is the condition used in (d) and (e)."
+   }
+  },
+  {
+   "viz_key": "prices",
+   "cond": {
+    "vi": "Giá dương ngặt $p\\gg0$ (trong (d))",
+    "en": "Strictly positive prices $p\\gg0$ (in (d))"
+   },
+   "role": {
+    "vi": "Chặn mỗi lượng hàng hóa bởi $w/p_\\ell$, và buộc $B(p,0)=\\{0\\}$.",
+    "en": "It bounds each quantity by $w/p_\\ell$, and forces $B(p,0)=\\{0\\}$."
+   },
+   "counterexample": {
+    "vi": "$L=2$, $p=(1,0)$, $w=0$: $B(p,0)=\\{0\\}\\times[0,\\infty)$, không compact. Với $p_n=(1,\\tfrac1n)$, $B(p_n,0)=\\{0\\}$, nên điểm $(0,1)\\in B(p,0)$ không là giới hạn của điểm nào trong $B(p_n,0)$: $B$ không lhc tại $(p,0)$.",
+    "en": "$L=2$, $p=(1,0)$, $w=0$: $B(p,0)=\\{0\\}\\times[0,\\infty)$, which is not compact. With $p_n=(1,\\tfrac1n)$, $B(p_n,0)=\\{0\\}$, so the point $(0,1)\\in B(p,0)$ is not a limit of points of $B(p_n,0)$: $B$ is not lhc at $(p,0)$."
+   },
+   "weaker": {
+    "vi": "Với $w>0$, lhc vẫn đúng khi một số giá bằng $0$; chỉ tính compact mất. Giả thiết Debreu thường dùng thay cho $p\\gg0$ là có một giỏ $x$ với $p\\cdot x<w$.",
+    "en": "With $w>0$, lhc still holds when some prices are $0$; only compactness is lost. The assumption often used instead of $p\\gg0$, following Debreu, is that some bundle $x$ has $p\\cdot x<w$."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Phản chứng: nếu uhc sai, có $y_n\\in\\varphi(x_n)\\setminus G$; $Y$ compact cho dãy con hội tụ, đồ thị đóng đưa giới hạn vào $\\varphi(x)\\subseteq G$, mâu thuẫn vì $G$ mở. (b) Tách $y\\notin\\varphi(x)$ khỏi tập đóng $\\varphi(x)$ bằng hai tập mở rời nhau. (c) Dùng các lân cận $\\varepsilon$ của $\\varphi(x)$ và dãy. (d) Kiểm tra đồ thị đóng, bị chặn địa phương và co dãn một giỏ cho trước để giữ nó khả thi.",
+  "en": "(a) By contradiction: if uhc fails, there are $y_n\\in\\varphi(x_n)\\setminus G$; compactness of $Y$ gives a convergent subsequence, and the closed graph puts the limit in $\\varphi(x)\\subseteq G$, a contradiction since $G$ is open. (b) Separate $y\\notin\\varphi(x)$ from the closed set $\\varphi(x)$ by two disjoint open sets. (c) Use $\\varepsilon$-neighbourhoods of $\\varphi(x)$ and sequences. (d) Check the closed graph and local boundedness, and rescale a given bundle to keep it feasible."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Đồ thị đóng và $Y$ compact cho uhc.",
+    "en": "(a) A closed graph and compact $Y$ give uhc."
+   },
+   "argument": {
+    "vi": "Giả sử $\\varphi$ không uhc tại $x$: có $G$ mở, $G\\supseteq\\varphi(x)$, và với mỗi $n$ một $x_n\\in B(x,1/n)$ cùng $y_n\\in\\varphi(x_n)\\setminus G$. $Y$ compact (điều kiện 2), nên một dãy con $y_{n_k}\\to y$. $(x_{n_k},y_{n_k})\\to(x,y)$ và đồ thị đóng (điều kiện 1), nên $y\\in\\varphi(x)\\subseteq G$. $G$ mở, nên $y_{n_k}\\in G$ với $k$ lớn, mâu thuẫn. Giá trị: $\\varphi(x)$ đóng (lấy $x_n=x$) trong $Y$ compact, nên compact.",
+    "en": "Suppose $\\varphi$ is not uhc at $x$: there is an open $G\\supseteq\\varphi(x)$ and, for each $n$, some $x_n\\in B(x,1/n)$ and $y_n\\in\\varphi(x_n)\\setminus G$. $Y$ is compact (condition 2), so a subsequence $y_{n_k}\\to y$. $(x_{n_k},y_{n_k})\\to(x,y)$ and the graph is closed (condition 1), so $y\\in\\varphi(x)\\subseteq G$. $G$ is open, so $y_{n_k}\\in G$ for large $k$, a contradiction. Values: $\\varphi(x)$ is closed (take $x_n=x$) in the compact $Y$, hence compact."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) uhc và giá trị đóng cho đồ thị đóng tại $x$.",
+    "en": "(b) uhc and closed values give a closed graph at $x$."
+   },
+   "argument": {
+    "vi": "Cho $x_n\\to x$, $y_n\\in\\varphi(x_n)$, $y_n\\to y$, và giả sử $y\\notin\\varphi(x)$. Vì $\\varphi(x)$ đóng, $r=\\inf_{z\\in\\varphi(x)}d(y,z)>0$. Đặt $G=\\{z:d(z,\\varphi(x))<r/2\\}$, mở và chứa $\\varphi(x)$, và $U=B(y,r/2)$, rời $G$. uhc cho $\\varphi(x_n)\\subseteq G$ với $n$ lớn, nên $y_n\\in G$ và $y_n\\notin U$. Điều này mâu thuẫn với $y_n\\to y$.",
+    "en": "Let $x_n\\to x$, $y_n\\in\\varphi(x_n)$, $y_n\\to y$, and suppose $y\\notin\\varphi(x)$. Since $\\varphi(x)$ is closed, $r=\\inf_{z\\in\\varphi(x)}d(y,z)>0$. Let $G=\\{z:d(z,\\varphi(x))<r/2\\}$, which is open and contains $\\varphi(x)$, and $U=B(y,r/2)$, which is disjoint from $G$. uhc gives $\\varphi(x_n)\\subseteq G$ for large $n$, so $y_n\\in G$ and $y_n\\notin U$. This contradicts $y_n\\to y$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(c) Đặc trưng bằng dãy.",
+    "en": "(c) Sequential characterizations."
+   },
+   "argument": {
+    "vi": "*uhc, chiều thuận.* Với mỗi $k$, $G_k=\\{z:d(z,\\varphi(x))<1/k\\}$ mở và chứa $\\varphi(x)$, nên $\\varphi(x_n)\\subseteq G_k$ với $n$ lớn. Vậy $d(y_n,\\varphi(x))\\to0$. Chọn $z_n\\in\\varphi(x)$ với $d(y_n,z_n)=d(y_n,\\varphi(x))$, có được vì $\\varphi(x)$ compact. Một dãy con $z_{n_k}\\to y\\in\\varphi(x)$, và $y_{n_k}\\to y$. *uhc, chiều ngược:* như ở (a), với dãy con thay cho tính compact của $Y$.\n\n*lhc, chiều thuận.* Với $y\\in\\varphi(x)$ và mỗi $k$, lhc cho một lân cận $N_k$ của $x$ với $\\varphi(z)\\cap B(y,1/k)\\ne\\varnothing$ khi $z\\in N_k$; có thể chọn $N_{k+1}\\subseteq N_k$. Với $n$ lớn, đặt $k(n)=\\max\\{k\\le n:x_n\\in N_k\\}$, rồi chọn $y_n\\in\\varphi(x_n)\\cap B(y,1/k(n))$; với $n$ nhỏ chọn $y_n\\in\\varphi(x_n)$ tùy ý. Vì $x_n\\to x$, $k(n)\\to\\infty$, nên $y_n\\to y$. *lhc, chiều ngược:* nếu lhc sai, có $G$ mở với $y\\in G\\cap\\varphi(x)$ và $x_n\\to x$ với $\\varphi(x_n)\\cap G=\\varnothing$. Mọi $y_n\\in\\varphi(x_n)$ nằm ngoài $G$, mà $G$ chứa một quả cầu quanh $y$, nên $y_n\\not\\to y$.",
+    "en": "*uhc, forward.* For each $k$, $G_k=\\{z:d(z,\\varphi(x))<1/k\\}$ is open and contains $\\varphi(x)$, so $\\varphi(x_n)\\subseteq G_k$ for large $n$. Hence $d(y_n,\\varphi(x))\\to0$. Choose $z_n\\in\\varphi(x)$ with $d(y_n,z_n)=d(y_n,\\varphi(x))$, which exists because $\\varphi(x)$ is compact. A subsequence $z_{n_k}\\to y\\in\\varphi(x)$, and $y_{n_k}\\to y$. *uhc, backward:* as in (a), with the subsequence in place of compactness of $Y$.\n\n*lhc, forward.* Given $y\\in\\varphi(x)$ and each $k$, lhc gives a neighbourhood $N_k$ of $x$ with $\\varphi(z)\\cap B(y,1/k)\\ne\\varnothing$ for $z\\in N_k$; the $N_k$ can be chosen with $N_{k+1}\\subseteq N_k$. For large $n$, let $k(n)=\\max\\{k\\le n:x_n\\in N_k\\}$ and choose $y_n\\in\\varphi(x_n)\\cap B(y,1/k(n))$; for small $n$ choose any $y_n\\in\\varphi(x_n)$. Since $x_n\\to x$, $k(n)\\to\\infty$, so $y_n\\to y$. *lhc, backward:* if lhc fails, there is an open $G$ with $y\\in G\\cap\\varphi(x)$ and $x_n\\to x$ with $\\varphi(x_n)\\cap G=\\varnothing$. Every $y_n\\in\\varphi(x_n)$ lies outside $G$, and $G$ contains a ball around $y$, so $y_n\\not\\to y$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(d) Ánh xạ ngân sách.",
+    "en": "(d) The budget correspondence."
+   },
+   "argument": {
+    "vi": "*Giá trị.* $0\\in B(p,w)$ khi $w\\ge0$. $B(p,w)$ đóng, và $0\\le x_\\ell\\le w/p_\\ell$ vì $p\\gg0$ (điều kiện 3), nên compact.\n\n*uhc.* Đồ thị đóng: nếu $p_n\\cdot x_n\\le w_n$, $x_n\\ge0$ và $(p_n,w_n,x_n)\\to(p,w,x)$, thì $p\\cdot x\\le w$ và $x\\ge0$. Bị chặn địa phương: khi $p'_\\ell\\ge p_\\ell/2$ với mọi $\\ell$ và $w'\\le w+1$, mọi $x\\in B(p',w')$ có $x_\\ell\\le2(w+1)/p_\\ell$. Áp dụng (a) với $Y$ là hộp compact này, trên lân cận đó.\n\n*lhc.* Cho $x\\in B(p,w)$ và $(p_n,w_n)\\to(p,w)$. Nếu $x=0$, lấy $x_n=0$. Nếu $x\\ne0$ thì $p\\cdot x>0$ vì $p\\gg0$ (điều kiện 3), nên $w\\ge p\\cdot x>0$. Đặt $t_n=\\min\\{1,w_n/(p_n\\cdot x)\\}$ và $x_n=t_nx\\in B(p_n,w_n)$. Khi đó $t_n\\to\\min\\{1,w/(p\\cdot x)\\}=1$, nên $x_n\\to x$. Theo (c), $B$ lhc.",
+    "en": "*Values.* $0\\in B(p,w)$ when $w\\ge0$. $B(p,w)$ is closed, and $0\\le x_\\ell\\le w/p_\\ell$ because $p\\gg0$ (condition 3), so it is compact.\n\n*uhc.* Closed graph: if $p_n\\cdot x_n\\le w_n$, $x_n\\ge0$ and $(p_n,w_n,x_n)\\to(p,w,x)$, then $p\\cdot x\\le w$ and $x\\ge0$. Local boundedness: when $p'_\\ell\\ge p_\\ell/2$ for all $\\ell$ and $w'\\le w+1$, every $x\\in B(p',w')$ has $x_\\ell\\le2(w+1)/p_\\ell$. Apply (a) on that neighbourhood, with $Y$ this compact box.\n\n*lhc.* Let $x\\in B(p,w)$ and $(p_n,w_n)\\to(p,w)$. If $x=0$, take $x_n=0$. If $x\\ne0$, then $p\\cdot x>0$ because $p\\gg0$ (condition 3), so $w\\ge p\\cdot x>0$. Put $t_n=\\min\\{1,w_n/(p_n\\cdot x)\\}$ and $x_n=t_nx\\in B(p_n,w_n)$. Then $t_n\\to\\min\\{1,w/(p\\cdot x)\\}=1$, so $x_n\\to x$. By (c), $B$ is lhc."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Hai định nghĩa uhc.",
+    "en": "(e) The two definitions of uhc."
+   },
+   "argument": {
+    "vi": "*MWG suy ra lân cận mở.* Ảnh của tập compact bị chặn cho mỗi $\\varphi(x)$ bị chặn; đồ thị đóng cho $\\varphi(x)$ đóng; nên $\\varphi(x)$ compact. Nếu uhc sai tại $x$, có $G\\supseteq\\varphi(x)$ mở, $x_n\\to x$ và $y_n\\in\\varphi(x_n)\\setminus G$. Tập $C=\\{x\\}\\cup\\{x_n\\}$ compact, nên $\\varphi(C)$ bị chặn và một dãy con $y_{n_k}\\to y\\in Y$, vì $Y$ đóng. Đồ thị đóng cho $y\\in\\varphi(x)\\subseteq G$, mâu thuẫn như ở (a). *Ngược lại:* uhc và giá trị compact cho đồ thị đóng theo (b). Với $C\\subseteq X$ compact và $x_n\\in C$, $y_n\\in\\varphi(x_n)$: một dãy con $x_{n_k}\\to x\\in C$, và theo (c) một dãy con tiếp $y_{n_k}$ hội tụ, nên $\\varphi(C)$ không chứa dãy không bị chặn.",
+    "en": "*MWG implies the open-neighbourhood version.* Bounded images of compact sets make each $\\varphi(x)$ bounded; the closed graph makes $\\varphi(x)$ closed; so $\\varphi(x)$ is compact. If uhc fails at $x$, there are an open $G\\supseteq\\varphi(x)$, $x_n\\to x$ and $y_n\\in\\varphi(x_n)\\setminus G$. The set $C=\\{x\\}\\cup\\{x_n\\}$ is compact, so $\\varphi(C)$ is bounded and a subsequence $y_{n_k}\\to y\\in Y$, since $Y$ is closed. The closed graph gives $y\\in\\varphi(x)\\subseteq G$, a contradiction as in (a). *Conversely:* uhc with compact values gives a closed graph by (b). For compact $C\\subseteq X$ and $x_n\\in C$, $y_n\\in\\varphi(x_n)$: a subsequence $x_{n_k}\\to x\\in C$, and by (c) a further subsequence of $y_{n_k}$ converges, so $\\varphi(C)$ contains no unbounded sequence."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Debreu (1959), Theory of Value, Yale University Press",
+    "en": "Debreu (1959), Theory of Value, Yale University Press"
+   },
+   "where": {
+    "vi": "Chứng minh sự tồn tại cân bằng tổng quát dùng tính liên tục của ánh xạ ngân sách, định lý cực đại để có cầu uhc, rồi định lý điểm bất động Kakutani.",
+    "en": "The proof of existence of general equilibrium uses continuity of the budget correspondence, the maximum theorem to get uhc demand, and then Kakutani's fixed point theorem."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Nash (1950), Equilibrium points in n-person games, PNAS 36",
+    "en": "Nash (1950), Equilibrium points in n-person games, PNAS 36"
+   },
+   "where": {
+    "vi": "Ánh xạ phản ứng tốt nhất của một trò chơi hữu hạn với chiến lược hỗn hợp có đồ thị đóng và giá trị lồi, khác rỗng. Đó là các giả thiết của Kakutani.",
+    "en": "The best-response correspondence of a finite game in mixed strategies has a closed graph and nonempty convex values. These are Kakutani's hypotheses."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Lẫn hai định nghĩa uhc.** $\\varphi(x)=(0,1)$ với mọi $x$ là uhc theo định nghĩa lân cận mở, nhưng đồ thị không đóng, nên không uhc theo MWG. Hai định nghĩa trùng nhau khi giá trị compact, như ở (e).",
+   "en": "**Mixing up the two definitions of uhc.** $\\varphi(x)=(0,1)$ for all $x$ is uhc under the open-neighbourhood definition, but its graph is not closed, so it is not uhc in the MWG sense. The two definitions agree for compact values, as in (e)."
+  },
+  {
+   "vi": "**Nhầm hướng của uhc và lhc.** $\\varphi(x)=[0,1]$ khi $x\\le0$ và $\\{0\\}$ khi $x>0$ co lại tại $0$ khi đi sang phải: uhc nhưng không lhc. Ánh xạ ngược lại, $\\{0\\}$ khi $x\\le0$ và $[0,1]$ khi $x>0$, nở ra: lhc nhưng không uhc.",
+   "en": "**Getting the directions of uhc and lhc backwards.** $\\varphi(x)=[0,1]$ for $x\\le0$ and $\\{0\\}$ for $x>0$ shrinks at $0$ when moving right: uhc but not lhc. The reverse map, $\\{0\\}$ for $x\\le0$ and $[0,1]$ for $x>0$, expands: lhc but not uhc."
+  },
+  {
+   "vi": "**Coi đồ thị đóng là đủ.** Không có tính compact của $Y$ hay tính bị chặn địa phương, đồ thị đóng không cho uhc: $\\{1/x\\}$ ở trên.",
+   "en": "**Treating a closed graph as enough.** Without compactness of $Y$ or local boundedness, a closed graph does not give uhc: $\\{1/x\\}$ above."
+  }
+ ],
+ "prereqs": [
+  "compactness",
+  "continuity-metric"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Với mỗi ánh xạ $\\mathbb{R}\\rightrightarrows\\mathbb{R}$ sau, xác định tại $x=0$: đồ thị có đóng không, có uhc không, có lhc không. (a) $\\varphi_1(x)=[0,1]$ khi $x\\le0$, $\\{0\\}$ khi $x>0$. (b) $\\varphi_2(x)=\\{0\\}$ khi $x\\le0$, $[0,1]$ khi $x>0$. (c) $\\varphi_3(x)=[0,|x|]$.",
+    "en": "For each correspondence $\\mathbb{R}\\rightrightarrows\\mathbb{R}$ below, determine at $x=0$ whether the graph is closed, whether it is uhc and whether it is lhc. (a) $\\varphi_1(x)=[0,1]$ for $x\\le0$, $\\{0\\}$ for $x>0$. (b) $\\varphi_2(x)=\\{0\\}$ for $x\\le0$, $[0,1]$ for $x>0$. (c) $\\varphi_3(x)=[0,|x|]$."
+   },
+   "hints": [
+    {
+     "vi": "Vẽ đồ thị trong mặt phẳng $(x,y)$.",
+     "en": "Draw the graph in the $(x,y)$ plane."
+    },
+    {
+     "vi": "Với lhc, thử điểm $y=1$; với uhc, thử tập mở $G=(-\\tfrac12,\\tfrac12)$.",
+     "en": "For lhc, try the point $y=1$; for uhc, try the open set $G=(-\\tfrac12,\\tfrac12)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đồ thị là $(-\\infty,0]\\times[0,1]$ hợp $(0,\\infty)\\times\\{0\\}$, đóng. Giá trị trong $[0,1]$ compact, nên theo (a) của định lý $\\varphi_1$ uhc. Không lhc: $1\\in\\varphi_1(0)$, nhưng với $x_n=\\tfrac1n$ mọi $y_n\\in\\varphi_1(x_n)$ bằng $0$.\n\n(b) Đồ thị không đóng: $(\\tfrac1n,1)\\to(0,1)$ và $1\\notin\\varphi_2(0)$. Không uhc: $G=(-\\tfrac12,\\tfrac12)\\supseteq\\varphi_2(0)$ nhưng $\\varphi_2(\\tfrac1n)\\not\\subseteq G$. lhc: điểm duy nhất của $\\varphi_2(0)$ là $0$, và $0\\in\\varphi_2(x)$ với mọi $x$.\n\n(c) Đồ thị $\\{(x,y):0\\le y\\le|x|\\}$ đóng. $\\varphi_3(0)=\\{0\\}$; với $G\\ni0$ mở, $[0,|x|]\\subseteq G$ khi $|x|$ nhỏ, nên uhc; $0\\in\\varphi_3(x)$ với mọi $x$, nên lhc. $\\varphi_3$ liên tục tại $0$.",
+    "en": "(a) The graph is $(-\\infty,0]\\times[0,1]$ union $(0,\\infty)\\times\\{0\\}$, which is closed. Values lie in $[0,1]$, which is compact, so by part (a) of the theorem $\\varphi_1$ is uhc. It is not lhc: $1\\in\\varphi_1(0)$, but for $x_n=\\tfrac1n$ every $y_n\\in\\varphi_1(x_n)$ equals $0$.\n\n(b) The graph is not closed: $(\\tfrac1n,1)\\to(0,1)$ and $1\\notin\\varphi_2(0)$. Not uhc: $G=(-\\tfrac12,\\tfrac12)\\supseteq\\varphi_2(0)$ but $\\varphi_2(\\tfrac1n)\\not\\subseteq G$. lhc: the only point of $\\varphi_2(0)$ is $0$, and $0\\in\\varphi_2(x)$ for every $x$.\n\n(c) The graph $\\{(x,y):0\\le y\\le|x|\\}$ is closed. $\\varphi_3(0)=\\{0\\}$; for open $G\\ni0$, $[0,|x|]\\subseteq G$ when $|x|$ is small, so it is uhc; $0\\in\\varphi_3(x)$ for every $x$, so it is lhc. $\\varphi_3$ is continuous at $0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Lợi ích $u(x)=x_1+x_2$ trên $B(p,w)$ với $p\\gg0$, $w>0$. Tìm tập cầu $x^*(p,w)$. Chứng minh $x^*$ uhc nhưng không lhc tại $p_1=p_2$.",
+    "en": "Utility $u(x)=x_1+x_2$ on $B(p,w)$ with $p\\gg0$ and $w>0$. Find the demand set $x^*(p,w)$. Prove that $x^*$ is uhc but not lhc at $p_1=p_2$."
+   },
+   "hints": [
+    {
+     "vi": "Người tiêu dùng mua hàng hóa rẻ hơn; khi giá bằng nhau, mọi giỏ trên đường ngân sách đều tối ưu.",
+     "en": "The consumer buys the cheaper good; when prices are equal, every bundle on the budget line is optimal."
+    },
+    {
+     "vi": "Với uhc, dùng định lý cực đại Berge, hoặc kiểm tra đồ thị đóng và bị chặn địa phương.",
+     "en": "For uhc, use the Berge maximum theorem, or check the closed graph and local boundedness."
+    }
+   ],
+   "solution": {
+    "vi": "$x^*(p,w)=\\{(w/p_1,0)\\}$ khi $p_1<p_2$, $\\{(0,w/p_2)\\}$ khi $p_1>p_2$, và $\\{x\\ge0:x_1+x_2=w/p_1\\}$ khi $p_1=p_2$.\n\n**uhc.** $u$ liên tục và $B$ liên tục với giá trị compact khác rỗng theo (d), nên theo định lý cực đại Berge $x^*$ uhc. Trực tiếp: nếu $(p^n,w^n)\\to(p,w)$ và $x^n\\in x^*(p^n,w^n)$, $x^n\\to x$, thì $x\\in B(p,w)$ và $x_1+x_2=\\lim w^n/\\min\\{p^n_1,p^n_2\\}=w/\\min\\{p_1,p_2\\}$, giá trị lớn nhất; nên đồ thị đóng. Giá trị bị chặn địa phương như ở (d).\n\n**Không lhc tại $p_1=p_2=1$.** $(0,w)\\in x^*((1,1),w)$. Với $p^n=(1-\\tfrac1n,1)$, $x^*(p^n,w)=\\{(w/(1-\\tfrac1n),0)\\}$, và các điểm này hội tụ về $(w,0)\\ne(0,w)$. Không dãy $x^n\\in x^*(p^n,w)$ nào hội tụ về $(0,w)$.",
+    "en": "$x^*(p,w)=\\{(w/p_1,0)\\}$ if $p_1<p_2$, $\\{(0,w/p_2)\\}$ if $p_1>p_2$, and $\\{x\\ge0:x_1+x_2=w/p_1\\}$ if $p_1=p_2$.\n\n**uhc.** $u$ is continuous and $B$ is continuous with nonempty compact values by (d), so by the Berge maximum theorem $x^*$ is uhc. Directly: if $(p^n,w^n)\\to(p,w)$ and $x^n\\in x^*(p^n,w^n)$ with $x^n\\to x$, then $x\\in B(p,w)$ and $x_1+x_2=\\lim w^n/\\min\\{p^n_1,p^n_2\\}=w/\\min\\{p_1,p_2\\}$, the maximum value; so the graph is closed. Values are locally bounded as in (d).\n\n**Not lhc at $p_1=p_2=1$.** $(0,w)\\in x^*((1,1),w)$. With $p^n=(1-\\tfrac1n,1)$, $x^*(p^n,w)=\\{(w/(1-\\tfrac1n),0)\\}$, and these points converge to $(w,0)\\ne(0,w)$. No sequence $x^n\\in x^*(p^n,w)$ converges to $(0,w)$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Trở lại tập ngân sách hai kỳ $\\mathcal B(R)=\\{(c_1,c_2,a):p_1c_1+a\\le w_1,\\ p_2c_2\\le w_2+Ra,\\ c_1,c_2\\ge0\\}$ với $p_1,p_2,w_1,w_2>0$, xem như một ánh xạ đa trị của lãi suất gộp $R\\ge0$. (a) Chứng minh $\\mathcal B$ uhc với giá trị compact trên $(0,\\infty)$. (b) Chứng minh $\\mathcal B(0)$ không compact, và với $u=\\ln c_1+\\ln c_2$ bài toán $\\max_{\\mathcal B(0)}u$ không có nghiệm. (c) Với $R>0$, tìm $c_1^*(R)$ và chỉ ra $c_1^*(R)\\to\\infty$ khi $R\\to0^+$.",
+    "en": "Return to the two-period budget set $\\mathcal B(R)=\\{(c_1,c_2,a):p_1c_1+a\\le w_1,\\ p_2c_2\\le w_2+Ra,\\ c_1,c_2\\ge0\\}$ with $p_1,p_2,w_1,w_2>0$, now as a correspondence of the gross interest rate $R\\ge0$. (a) Prove that $\\mathcal B$ is uhc with compact values on $(0,\\infty)$. (b) Prove that $\\mathcal B(0)$ is not compact and that, for $u=\\ln c_1+\\ln c_2$, the problem $\\max_{\\mathcal B(0)}u$ has no solution. (c) For $R>0$, find $c_1^*(R)$ and show that $c_1^*(R)\\to\\infty$ as $R\\to0^+$."
+   },
+   "hints": [
+    {
+     "vi": "Với (a), lặp lại các chặn của $a$, $c_1$, $c_2$ từ thẻ tập compact, đều theo $R$ trong một đoạn $[R_0/2,2R_0]$.",
+     "en": "For (a), repeat the bounds on $a$, $c_1$ and $c_2$ from the compactness card, uniformly for $R$ in an interval $[R_0/2,2R_0]$."
+    },
+    {
+     "vi": "Với (c), gộp hai ràng buộc thành một ràng buộc ngân sách trọn đời.",
+     "en": "For (c), merge the two constraints into one lifetime budget constraint."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đồ thị $\\{(R,c_1,c_2,a)\\}$ được xác định bởi các bất đẳng thức không ngặt với hai vế liên tục, nên đóng. Với $R\\in[R_0/2,2R_0]$: $a\\le w_1$, $a\\ge-w_2/R\\ge-2w_2/R_0$, $c_1\\le(w_1+2w_2/R_0)/p_1$, $c_2\\le(w_2+2R_0w_1)/p_2$. Các điểm nằm trong một hộp compact cố định, nên theo (a) của định lý $\\mathcal B$ uhc với giá trị compact tại $R_0$.\n\n(b) Với $R=0$: $(c_1,c_2,a)=(n,0,w_1-p_1n)\\in\\mathcal B(0)$ với mọi $n$, nên $\\mathcal B(0)$ không bị chặn. Với $u$: chọn $c_2=w_2/p_2$ và $c_1=n$, $a=w_1-p_1n$; $u=\\ln n+\\ln(w_2/p_2)\\to\\infty$, nên không có giá trị lớn nhất. Vay không phải trả khi $R=0$.\n\n(c) Từ hai ràng buộc chặt: $p_1c_1+p_2c_2/R=w_1+w_2/R$. Với $u=\\ln c_1+\\ln c_2$, mỗi kỳ chi một nửa giá trị trọn đời: $c_1^*=(w_1+w_2/R)/(2p_1)$ và $c_2^*=(Rw_1+w_2)/(2p_2)$. Khi $R\\to0^+$, $c_1^*\\to\\infty$ và $c_2^*\\to w_2/(2p_2)$. Đây là cách định lý cực đại hỏng khi tính compact mất tại điểm giới hạn.",
+    "en": "(a) The graph $\\{(R,c_1,c_2,a)\\}$ is defined by weak inequalities between continuous functions, so it is closed. For $R\\in[R_0/2,2R_0]$: $a\\le w_1$, $a\\ge-w_2/R\\ge-2w_2/R_0$, $c_1\\le(w_1+2w_2/R_0)/p_1$, $c_2\\le(w_2+2R_0w_1)/p_2$. All points lie in a fixed compact box, so by part (a) of the theorem $\\mathcal B$ is uhc with compact values at $R_0$.\n\n(b) For $R=0$: $(c_1,c_2,a)=(n,0,w_1-p_1n)\\in\\mathcal B(0)$ for every $n$, so $\\mathcal B(0)$ is unbounded. For $u$: choose $c_2=w_2/p_2$, $c_1=n$ and $a=w_1-p_1n$; $u=\\ln n+\\ln(w_2/p_2)\\to\\infty$, so there is no maximum. Borrowing need not be repaid when $R=0$.\n\n(c) From the two binding constraints: $p_1c_1+p_2c_2/R=w_1+w_2/R$. With $u=\\ln c_1+\\ln c_2$, each period receives half of lifetime wealth: $c_1^*=(w_1+w_2/R)/(2p_1)$ and $c_2^*=(Rw_1+w_2)/(2p_2)$. As $R\\to0^+$, $c_1^*\\to\\infty$ and $c_2^*\\to w_2/(2p_2)$. This is how the maximum theorem breaks when compactness is lost at the limit point."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.H",
+   "result": "Definition M.H.3",
+   "pdf_page": 956,
+   "printed_page": 950,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Definition 10",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Definition 16",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 11",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 19",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Tập ngân sách hai kỳ như một hàm của lãi suất",
+    "en": "The two-period budget set as a function of the interest rate"
+   },
+   "exercise": 3
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$\\varphi:X\\rightrightarrows Y$",
+   "meaning": {
+    "vi": "một ánh xạ đa trị từ $X$ vào các tập con của $Y$",
+    "en": "a correspondence from $X$ to subsets of $Y$"
+   }
+  },
+  {
+   "symbol": "$\\operatorname{Gr}\\varphi$",
+   "meaning": {
+    "vi": "đồ thị của $\\varphi$",
+    "en": "the graph of $\\varphi$"
+   }
+  },
+  {
+   "symbol": "$B(p,w)$",
+   "meaning": {
+    "vi": "tập ngân sách với giá $p$ và thu nhập $w$",
+    "en": "the budget set at prices $p$ and income $w$"
+   }
+  }
+ ],
+ "viz": "correspondences"
+}

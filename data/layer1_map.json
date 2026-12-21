@@ -88,7 +88,7 @@
      "pdf_page": 49,
      "find": "Proposition 8",
      "status": "verified",
-     "printed_page": 43
+     "printed_page": 51
     }
    ],
    "cased_links": [
@@ -138,7 +138,7 @@
      "pdf_page": 49,
      "find": "Proposition 9",
      "status": "verified",
-     "printed_page": 43
+     "printed_page": 51
     }
    ],
    "cased_links": [
@@ -381,7 +381,7 @@
      "pdf_page": 950,
      "find": "Theorem M.F.1",
      "status": "verified",
-     "printed_page": 939
+     "printed_page": 944
     }
    ],
    "cased_links": [
@@ -571,7 +571,7 @@
      "pdf_page": 951,
      "find": "Theorem M.F.2",
      "status": "verified",
-     "printed_page": 940
+     "printed_page": 945
     },
     {
      "source_id": "border-metricspaces",
@@ -622,7 +622,7 @@
      "pdf_page": 956,
      "find": "Definition M.H.3",
      "status": "verified",
-     "printed_page": 945
+     "printed_page": 950
     },
     {
      "source_id": "border-correspondences",
@@ -671,7 +671,7 @@
      "pdf_page": 937,
      "find": "Theorem M.C.1",
      "status": "verified",
-     "printed_page": 926
+     "printed_page": 931
     },
     {
      "source_id": "boyd-vandenberghe",
@@ -755,7 +755,7 @@
      "pdf_page": 942,
      "find": "Theorem M.D.2",
      "status": "verified",
-     "printed_page": 931
+     "printed_page": 936
     },
     {
      "source_id": "mwg",
@@ -764,7 +764,7 @@
      "pdf_page": 939,
      "find": "Theorem M.C.2",
      "status": "verified",
-     "printed_page": 928
+     "printed_page": 933
     },
     {
      "source_id": "border-quadraticforms",
@@ -818,7 +818,7 @@
      "pdf_page": 940,
      "find": "Theorem M.C.3",
      "status": "verified",
-     "printed_page": 929
+     "printed_page": 934
     },
     {
      "source_id": "mwg",
@@ -827,7 +827,7 @@
      "pdf_page": 941,
      "find": "Theorem M.C.4",
      "status": "verified",
-     "printed_page": 930
+     "printed_page": 935
     },
     {
      "source_id": "boyd-vandenberghe",
@@ -900,7 +900,7 @@
      "pdf_page": 954,
      "find": "Theorem M.G.2",
      "status": "verified",
-     "printed_page": 943
+     "printed_page": 948
     },
     {
      "source_id": "mwg",
@@ -909,7 +909,7 @@
      "pdf_page": 955,
      "find": "Theorem M.G.3",
      "status": "verified",
-     "printed_page": 944
+     "printed_page": 949
     },
     {
      "source_id": "boyd-vandenberghe",
@@ -1001,7 +1001,7 @@
      "pdf_page": 960,
      "find": "Theorem M.J.1",
      "status": "verified",
-     "printed_page": 949
+     "printed_page": 954
     },
     {
      "source_id": "mwg",
@@ -1010,7 +1010,7 @@
      "pdf_page": 961,
      "find": "Theorem M.J.2",
      "status": "verified",
-     "printed_page": 950
+     "printed_page": 955
     },
     {
      "source_id": "mwg",
@@ -1019,7 +1019,7 @@
      "pdf_page": 961,
      "find": "Theorem M.J.3",
      "status": "verified",
-     "printed_page": 950
+     "printed_page": 955
     },
     {
      "source_id": "border-max1",
@@ -1065,7 +1065,7 @@
      "pdf_page": 947,
      "find": "Theorem M.E.1",
      "status": "verified",
-     "printed_page": 936
+     "printed_page": 941
     },
     {
      "source_id": "border-ift",
@@ -1102,7 +1102,7 @@
      "pdf_page": 962,
      "find": "Theorem M.K.1",
      "status": "verified",
-     "printed_page": 951
+     "printed_page": 956
     },
     {
      "source_id": "mwg",
@@ -1111,7 +1111,7 @@
      "pdf_page": 969,
      "find": "Theorem M.K.5",
      "status": "verified",
-     "printed_page": 958
+     "printed_page": 963
     },
     {
      "source_id": "boyd-vandenberghe",
@@ -1176,7 +1176,7 @@
      "pdf_page": 965,
      "find": "Theorem M.K.2",
      "status": "verified",
-     "printed_page": 954
+     "printed_page": 959
     },
     {
      "source_id": "border-max2",
@@ -1258,7 +1258,7 @@
      "pdf_page": 967,
      "find": "Theorem M.K.3",
      "status": "verified",
-     "printed_page": 956
+     "printed_page": 961
     },
     {
      "source_id": "border-max2",
@@ -1422,7 +1422,7 @@
      "pdf_page": 971,
      "find": "Theorem M.L.1",
      "status": "verified",
-     "printed_page": 960
+     "printed_page": 965
     },
     {
      "source_id": "border-max2",
@@ -1465,7 +1465,7 @@
      "pdf_page": 969,
      "find": "Theorem M.K.6",
      "status": "verified",
-     "printed_page": 958
+     "printed_page": 963
     },
     {
      "source_id": "border-correspondences",
@@ -1814,7 +1814,7 @@
      "pdf_page": 975,
      "find": "Theorem M.N.1",
      "status": "verified",
-     "printed_page": 964
+     "printed_page": 969
     },
     {
      "source_id": "quantecon-os",
@@ -2041,7 +2041,7 @@
      "pdf_page": 958,
      "find": "Brouwer.s Fixed Point Theorem",
      "status": "verified",
-     "printed_page": 947
+     "printed_page": 952
     },
     {
      "source_id": "mwg",
@@ -2050,7 +2050,7 @@
      "pdf_page": 959,
      "find": "Kakutani.s Fixed Point Theorem",
      "status": "verified",
-     "printed_page": 948
+     "printed_page": 953
     },
     {
      "source_id": "border-fixpt",
@@ -2096,7 +2096,7 @@
      "pdf_page": 959,
      "find": "Tarsky.s Fixed Point Theorem",
      "status": "verified",
-     "printed_page": 948
+     "printed_page": 953
     }
    ],
    "cased_links": [],

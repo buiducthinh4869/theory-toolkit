@@ -1,0 +1,317 @@
+{
+ "id": "continuity-metric",
+ "layer": 1,
+ "module": "1.2",
+ "order": 3,
+ "title": {
+  "vi": "Liên tục trong không gian metric",
+  "en": "Continuity in metric spaces"
+ },
+ "hook": {
+  "vi": "Vì sao tập các giỏ hàng tốt ít nhất bằng một giỏ cho trước là tập đóng? Vì sao một hàm của ước lượng hội tụ thì hội tụ về hàm của tham số?",
+  "en": "Why is the set of bundles at least as good as a given bundle closed? Why does a function of a consistent estimator converge to the function of the parameter?"
+ },
+ "intuition": {
+  "vi": "Liên tục tại $c$ nghĩa là đầu ra không nhảy khi đầu vào xê dịch ít. Cho một sai số $\\varepsilon$ ở đầu ra, có một khoảng $\\delta$ quanh $c$ mà mọi điểm trong đó cho đầu ra sai lệch dưới $\\varepsilon$.\n\nBa cách nói cùng một ý: bằng $\\varepsilon$ và $\\delta$, bằng dãy, và bằng tập mở. Cách thứ ba cho hệ quả dùng nhiều nhất: nghịch ảnh của tập mở là mở, nghịch ảnh của tập đóng là đóng.",
+  "en": "Continuity at $c$ means the output does not jump when the input moves a little. Given an error $\\varepsilon$ in the output, there is an interval of radius $\\delta$ around $c$ on which the output is off by less than $\\varepsilon$.\n\nThree ways to say the same thing: with $\\varepsilon$ and $\\delta$, with sequences, and with open sets. The third gives the consequence used most: preimages of open sets are open, and preimages of closed sets are closed."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "liên tục tại $c$",
+    "en": "continuous at $c$"
+   },
+   "text": {
+    "vi": "$f:X\\to Y$ liên tục tại $c\\in X$ nếu với mọi $\\varepsilon>0$ có $\\delta>0$ sao cho $d_X(x,c)<\\delta$ kéo theo $d_Y(f(x),f(c))<\\varepsilon$. $f$ liên tục nếu nó liên tục tại mọi điểm.",
+    "en": "$f:X\\to Y$ is continuous at $c\\in X$ if for every $\\varepsilon>0$ there is $\\delta>0$ such that $d_X(x,c)<\\delta$ implies $d_Y(f(x),f(c))<\\varepsilon$. $f$ is continuous if it is continuous at every point."
+   }
+  },
+  {
+   "term": {
+    "vi": "nghịch ảnh",
+    "en": "preimage"
+   },
+   "text": {
+    "vi": "$f^{-1}(V)=\\{x\\in X:f(x)\\in V\\}$ với $V\\subseteq Y$. Nghịch ảnh giữ phép hợp, phép giao và phần bù: $f^{-1}(Y\\setminus V)=X\\setminus f^{-1}(V)$.",
+    "en": "$f^{-1}(V)=\\{x\\in X:f(x)\\in V\\}$ for $V\\subseteq Y$. Preimages preserve unions, intersections and complements: $f^{-1}(Y\\setminus V)=X\\setminus f^{-1}(V)$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $(X,d_X)$, $(Y,d_Y)$ là các không gian metric và $f:X\\to Y$.\n\n(a) Với $c\\in X$, các điều sau tương đương: $f$ liên tục tại $c$; với mọi dãy $x_n\\to c$, $f(x_n)\\to f(c)$; với mọi tập mở $U\\ni f(c)$, $f^{-1}(U)$ chứa một tập mở chứa $c$.\n\n(b) $f$ liên tục khi và chỉ khi $f^{-1}(U)$ mở với mọi $U$ mở trong $Y$, khi và chỉ khi $f^{-1}(F)$ đóng với mọi $F$ đóng trong $Y$.\n\n(c) Nếu $f$ liên tục và $K\\subseteq X$ compact thì $f(K)$ compact.\n\n(d) Hợp của hai hàm liên tục là liên tục. Với $Y=\\mathbb{R}$: tổng, tích, $\\max$ và $\\min$ của các hàm liên tục là liên tục.\n\nẢnh của một tập mở, hay một tập đóng, qua hàm liên tục có thể không mở, không đóng. Chỉ nghịch ảnh mới giữ các tính chất đó.",
+  "en": "Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces and $f:X\\to Y$.\n\n(a) For $c\\in X$ the following are equivalent: $f$ is continuous at $c$; for every sequence $x_n\\to c$, $f(x_n)\\to f(c)$; for every open $U\\ni f(c)$, $f^{-1}(U)$ contains an open set containing $c$.\n\n(b) $f$ is continuous if and only if $f^{-1}(U)$ is open for every open $U$ in $Y$, if and only if $f^{-1}(F)$ is closed for every closed $F$ in $Y$.\n\n(c) If $f$ is continuous and $K\\subseteq X$ is compact, then $f(K)$ is compact.\n\n(d) A composition of continuous functions is continuous. For $Y=\\mathbb{R}$: sums, products, $\\max$ and $\\min$ of continuous functions are continuous.\n\nThe image of an open set, or of a closed set, under a continuous function need not be open, or closed. Only preimages keep these properties."
+ },
+ "conditions": [
+  {
+   "viz_key": "cont",
+   "cond": {
+    "vi": "$f$ liên tục (tại $c$, hay tại mọi điểm)",
+    "en": "$f$ is continuous (at $c$, or at every point)"
+   },
+   "role": {
+    "vi": "Chuyển sự gần nhau ở đầu vào thành sự gần nhau ở đầu ra.",
+    "en": "It turns closeness of inputs into closeness of outputs."
+   },
+   "counterexample": {
+    "vi": "$f(x)=x$ khi $x<1$ và $f(x)=x+1$ khi $x\\ge1$. Với $\\varepsilon=\\tfrac12$ không $\\delta$ nào dùng được tại $c=1$. Dãy $x_n=1-\\tfrac1n\\to1$ cho $f(x_n)\\to1\\ne2=f(1)$. Tập $(\\tfrac32,\\infty)$ mở nhưng $f^{-1}((\\tfrac32,\\infty))=[1,\\infty)$ không mở.",
+    "en": "$f(x)=x$ for $x<1$ and $f(x)=x+1$ for $x\\ge1$. With $\\varepsilon=\\tfrac12$ no $\\delta$ works at $c=1$. The sequence $x_n=1-\\tfrac1n\\to1$ gives $f(x_n)\\to1\\ne2=f(1)$. The set $(\\tfrac32,\\infty)$ is open, but $f^{-1}((\\tfrac32,\\infty))=[1,\\infty)$ is not."
+   },
+   "weaker": {
+    "vi": "Nửa liên tục trên (upper semicontinuous): $\\limsup_n f(x_n)\\le f(c)$ khi $x_n\\to c$, tương đương mọi tập $\\{f\\ge\\alpha\\}$ đóng. Như vậy đủ cho sự tồn tại của giá trị lớn nhất trên tập compact. Hàm nhảy ở trên là nửa liên tục trên.",
+    "en": "Upper semicontinuity: $\\limsup_n f(x_n)\\le f(c)$ whenever $x_n\\to c$, equivalently every set $\\{f\\ge\\alpha\\}$ is closed. That suffices for a maximum to exist on a compact set. The jump function above is upper semicontinuous."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Tập đích $U$ mở (hay $F$ đóng)",
+    "en": "The target set $U$ is open (or $F$ is closed)"
+   },
+   "role": {
+    "vi": "Tính mở của $U$ cho một quả cầu quanh $f(x)$ nằm trong $U$; liên tục kéo quả cầu đó về thành một quả cầu quanh $x$.",
+    "en": "Openness of $U$ gives a ball around $f(x)$ inside $U$; continuity pulls that ball back to a ball around $x$."
+   },
+   "counterexample": {
+    "vi": "$f(x)=x^2$ liên tục trên $\\mathbb{R}$. $F=(0,1]$ không đóng, và $f^{-1}(F)=[-1,0)\\cup(0,1]$ không đóng: dãy $\\tfrac1n$ nằm trong đó và hội tụ về $0$, không thuộc tập.",
+    "en": "$f(x)=x^2$ is continuous on $\\mathbb{R}$. $F=(0,1]$ is not closed, and $f^{-1}(F)=[-1,0)\\cup(0,1]$ is not closed: the sequence $\\tfrac1n$ lies in it and converges to $0$, which is not in the set."
+   },
+   "weaker": {
+    "vi": "Một tập không mở vẫn có thể có nghịch ảnh mở, như $f^{-1}([0,1))=(-1,1)$ với $f(x)=x^2$. Điều kiện yếu hơn đủ dùng: $U\\cap f(X)$ mở tương đối trong $f(X)$; không cần $U$ mở trong cả $Y$.",
+    "en": "A set that is not open can still have an open preimage, as $f^{-1}([0,1))=(-1,1)$ for $f(x)=x^2$. A weaker condition that suffices: $U\\cap f(X)$ is relatively open in $f(X)$; $U$ need not be open in all of $Y$."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Dãy và $\\varepsilon$–$\\delta$: một chiều thay $\\delta$ vào chỉ số của dãy; chiều kia lấy phản đảo và dựng dãy $x_n$ với $d(x_n,c)<1/n$. Tập mở: một quả cầu là tập mở, và mọi tập mở chứa một quả cầu quanh mỗi điểm. Phần bù chuyển kết quả cho tập mở sang tập đóng. Ảnh của tập compact: rút dãy con trong $K$ rồi dùng liên tục theo dãy.",
+  "en": "Sequences and $\\varepsilon$–$\\delta$: one direction feeds $\\delta$ into the index of the sequence; the other takes the contrapositive and builds $x_n$ with $d(x_n,c)<1/n$. Open sets: a ball is open, and every open set contains a ball around each of its points. Complements carry the result from open to closed sets. Image of a compact set: extract a subsequence in $K$ and use sequential continuity."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "$\\varepsilon$–$\\delta$ suy ra liên tục theo dãy.",
+    "en": "$\\varepsilon$–$\\delta$ implies sequential continuity."
+   },
+   "argument": {
+    "vi": "Cho $x_n\\to c$ và $\\varepsilon>0$. Liên tục tại $c$ (điều kiện 1) cho $\\delta>0$. Có $N$ với $d_X(x_n,c)<\\delta$ khi $n\\ge N$, nên $d_Y(f(x_n),f(c))<\\varepsilon$ khi $n\\ge N$.",
+    "en": "Let $x_n\\to c$ and $\\varepsilon>0$. Continuity at $c$ (condition 1) gives $\\delta>0$. There is $N$ with $d_X(x_n,c)<\\delta$ for $n\\ge N$, so $d_Y(f(x_n),f(c))<\\varepsilon$ for $n\\ge N$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Liên tục theo dãy suy ra $\\varepsilon$–$\\delta$.",
+    "en": "Sequential continuity implies $\\varepsilon$–$\\delta$."
+   },
+   "argument": {
+    "vi": "Phản đảo. Giả sử có $\\varepsilon>0$ mà không $\\delta$ nào dùng được. Với $\\delta=1/n$ chọn $x_n$ với $d_X(x_n,c)<1/n$ và $d_Y(f(x_n),f(c))\\ge\\varepsilon$. Khi đó $x_n\\to c$ nhưng $f(x_n)\\not\\to f(c)$.",
+    "en": "Contrapositive. Suppose some $\\varepsilon>0$ admits no $\\delta$. For $\\delta=1/n$ choose $x_n$ with $d_X(x_n,c)<1/n$ and $d_Y(f(x_n),f(c))\\ge\\varepsilon$. Then $x_n\\to c$ but $f(x_n)\\not\\to f(c)$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "Đặc trưng bằng tập mở, và phần (b).",
+    "en": "Characterization by open sets, and part (b)."
+   },
+   "argument": {
+    "vi": "*Từ $\\varepsilon$–$\\delta$:* cho $U$ mở chứa $f(c)$. Vì $U$ mở (điều kiện 2), có $\\varepsilon$ với $B(f(c),\\varepsilon)\\subseteq U$. Liên tục (điều kiện 1) cho $\\delta$ với $f(B(c,\\delta))\\subseteq B(f(c),\\varepsilon)$, nên tập mở $B(c,\\delta)\\ni c$ nằm trong $f^{-1}(U)$. *Ngược lại:* lấy $U=B(f(c),\\varepsilon)$, là tập mở; $f^{-1}(U)$ chứa một tập mở $W\\ni c$, và $W$ chứa một quả cầu $B(c,\\delta)$. Đó là $\\delta$ cần tìm.\n\nPhần (b): nếu $f$ liên tục và $U$ mở, mỗi $x\\in f^{-1}(U)$ có một tập mở chứa $x$ nằm trong $f^{-1}(U)$, nên $f^{-1}(U)$ mở. Chiều ngược dùng $U=B(f(c),\\varepsilon)$ như trên. Với $F$ đóng, $f^{-1}(F)=X\\setminus f^{-1}(Y\\setminus F)$ là phần bù của một tập mở.",
+    "en": "*From $\\varepsilon$–$\\delta$:* let $U$ be open with $f(c)\\in U$. Since $U$ is open (condition 2), there is $\\varepsilon$ with $B(f(c),\\varepsilon)\\subseteq U$. Continuity (condition 1) gives $\\delta$ with $f(B(c,\\delta))\\subseteq B(f(c),\\varepsilon)$, so the open set $B(c,\\delta)\\ni c$ lies in $f^{-1}(U)$. *Conversely:* take $U=B(f(c),\\varepsilon)$, which is open; $f^{-1}(U)$ contains an open $W\\ni c$, and $W$ contains a ball $B(c,\\delta)$. That is the required $\\delta$.\n\nPart (b): if $f$ is continuous and $U$ is open, each $x\\in f^{-1}(U)$ has an open set containing $x$ inside $f^{-1}(U)$, so $f^{-1}(U)$ is open. The converse uses $U=B(f(c),\\varepsilon)$ as above. For closed $F$, $f^{-1}(F)=X\\setminus f^{-1}(Y\\setminus F)$ is the complement of an open set."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Ảnh của tập compact, và (d).",
+    "en": "(c) The image of a compact set, and (d)."
+   },
+   "argument": {
+    "vi": "Cho $y_n=f(x_n)$ với $x_n\\in K$. $K$ compact theo dãy, nên có dãy con $x_{n_k}\\to x\\in K$. Liên tục (điều kiện 1) cho $y_{n_k}=f(x_{n_k})\\to f(x)\\in f(K)$. Vậy $f(K)$ compact theo dãy, do đó compact.\n\n(d): nếu $x_n\\to c$ thì $g(x_n)\\to g(c)$ và $f(g(x_n))\\to f(g(c))$. Với $\\max$: $\\max\\{a,b\\}=\\tfrac12(a+b+|a-b|)$, và $f+g$, $|f-g|$ liên tục.",
+    "en": "Let $y_n=f(x_n)$ with $x_n\\in K$. $K$ is sequentially compact, so a subsequence $x_{n_k}\\to x\\in K$. Continuity (condition 1) gives $y_{n_k}=f(x_{n_k})\\to f(x)\\in f(K)$. So $f(K)$ is sequentially compact, hence compact.\n\n(d): if $x_n\\to c$, then $g(x_n)\\to g(c)$ and $f(g(x_n))\\to f(g(c))$. For $\\max$: $\\max\\{a,b\\}=\\tfrac12(a+b+|a-b|)$, and $f+g$ and $|f-g|$ are continuous."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Debreu (1954), Representation of a preference ordering by a numerical function",
+    "en": "Debreu (1954), Representation of a preference ordering by a numerical function"
+   },
+   "where": {
+    "vi": "Một quan hệ ưa thích liên tục khi tập mức trên (upper contour set) và tập mức dưới (lower contour set) của mỗi giỏ đều đóng. Nếu $u$ liên tục, $\\{x:u(x)\\ge u(\\bar x)\\}=u^{-1}([u(\\bar x),\\infty))$ là đóng theo (b).",
+    "en": "A preference relation is continuous when its upper and lower contour sets are closed. If $u$ is continuous, $\\{x:u(x)\\ge u(\\bar x)\\}=u^{-1}([u(\\bar x),\\infty))$ is closed by (b)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "van der Vaart (1998), Asymptotic Statistics, Cambridge University Press, chương 2",
+    "en": "van der Vaart (1998), Asymptotic Statistics, Cambridge University Press, chapter 2"
+   },
+   "where": {
+    "vi": "Định lý ánh xạ liên tục: nếu $\\hat\\theta_n\\to\\theta$ theo xác suất và $g$ liên tục tại $\\theta$, thì $g(\\hat\\theta_n)\\to g(\\theta)$ theo xác suất. Chứng minh dùng đặc trưng $\\varepsilon$–$\\delta$ tại $\\theta$.",
+    "en": "Continuous mapping theorem: if $\\hat\\theta_n\\to\\theta$ in probability and $g$ is continuous at $\\theta$, then $g(\\hat\\theta_n)\\to g(\\theta)$ in probability. The proof uses the $\\varepsilon$–$\\delta$ characterization at $\\theta$."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Liên tục theo từng biến không phải liên tục.** $f(x,y)=xy/(x^2+y^2)$ với $f(0,0)=0$ bằng $0$ trên hai trục, nên liên tục theo từng biến tại gốc. Trên đường chéo $f(t,t)=\\tfrac12$, nên $f$ không liên tục tại gốc.",
+   "en": "**Separate continuity is not continuity.** $f(x,y)=xy/(x^2+y^2)$ with $f(0,0)=0$ is $0$ on both axes, so it is continuous in each variable at the origin. On the diagonal $f(t,t)=\\tfrac12$, so $f$ is not continuous at the origin."
+  },
+  {
+   "vi": "**Dùng ảnh thay cho nghịch ảnh.** $f(x)=x^2$ đưa tập mở $(-1,1)$ thành $[0,1)$, không mở. $f(x)=e^x$ đưa tập đóng $(-\\infty,0]$ thành $(0,1]$, không đóng.",
+   "en": "**Using images instead of preimages.** $f(x)=x^2$ maps the open set $(-1,1)$ to $[0,1)$, which is not open. $f(x)=e^x$ maps the closed set $(-\\infty,0]$ to $(0,1]$, which is not closed."
+  },
+  {
+   "vi": "**Coi $\\delta$ không phụ thuộc vào $c$.** Với $f(x)=1/x$ trên $(0,1)$ và $\\varepsilon$ cố định, $\\delta$ lớn nhất dùng được tại $c$ là $\\varepsilon c^2/(1+\\varepsilon c)$, tiến về $0$ khi $c\\to0$. Khi một $\\delta$ dùng được cho mọi $c$, hàm liên tục đều (uniformly continuous).",
+   "en": "**Treating $\\delta$ as independent of $c$.** For $f(x)=1/x$ on $(0,1)$ and fixed $\\varepsilon$, the largest $\\delta$ that works at $c$ is $\\varepsilon c^2/(1+\\varepsilon c)$, which tends to $0$ as $c\\to0$. When one $\\delta$ works for every $c$, the function is uniformly continuous."
+  }
+ ],
+ "prereqs": [
+  "metric-open-closed"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Cho $f,g:\\mathbb{R}\\to\\mathbb{R}$ liên tục tại $x_0$. Chứng minh $\\max\\{f,g\\}$ và $\\min\\{f,g\\}$ liên tục tại $x_0$, theo hai cách: bằng một đồng nhất thức đại số, và bằng dãy.",
+    "en": "Let $f,g:\\mathbb{R}\\to\\mathbb{R}$ be continuous at $x_0$. Prove that $\\max\\{f,g\\}$ and $\\min\\{f,g\\}$ are continuous at $x_0$ in two ways: with an algebraic identity, and with sequences."
+   },
+   "hints": [
+    {
+     "vi": "Viết $\\max\\{a,b\\}$ qua $a+b$ và $|a-b|$.",
+     "en": "Write $\\max\\{a,b\\}$ in terms of $a+b$ and $|a-b|$."
+    },
+    {
+     "vi": "Với cách dùng dãy: $t\\mapsto|t|$ liên tục vì $||s|-|t||\\le|s-t|$.",
+     "en": "For the sequential proof: $t\\mapsto|t|$ is continuous because $||s|-|t||\\le|s-t|$."
+    }
+   ],
+   "solution": {
+    "vi": "**Đồng nhất thức.** $\\max\\{a,b\\}=\\tfrac12(a+b)+\\tfrac12|a-b|$ và $\\min\\{a,b\\}=\\tfrac12(a+b)-\\tfrac12|a-b|$. $f+g$ và $f-g$ liên tục tại $x_0$; $|f-g|$ là hợp của $f-g$ với $t\\mapsto|t|$, liên tục. Tổ hợp tuyến tính của các hàm liên tục tại $x_0$ là liên tục tại $x_0$.\n\n**Dãy.** Cho $x_k\\to x_0$. Khi đó $f(x_k)\\to f(x_0)$ và $g(x_k)\\to g(x_0)$. Vì $|\\max\\{a,b\\}-\\max\\{a',b'\\}|\\le\\max\\{|a-a'|,|b-b'|\\}$, nên $\\max\\{f(x_k),g(x_k)\\}\\to\\max\\{f(x_0),g(x_0)\\}$. Với $\\min$ dùng $\\min\\{a,b\\}=-\\max\\{-a,-b\\}$.",
+    "en": "**Identity.** $\\max\\{a,b\\}=\\tfrac12(a+b)+\\tfrac12|a-b|$ and $\\min\\{a,b\\}=\\tfrac12(a+b)-\\tfrac12|a-b|$. $f+g$ and $f-g$ are continuous at $x_0$; $|f-g|$ is the composition of $f-g$ with $t\\mapsto|t|$, which is continuous. Linear combinations of functions continuous at $x_0$ are continuous at $x_0$.\n\n**Sequences.** Let $x_k\\to x_0$. Then $f(x_k)\\to f(x_0)$ and $g(x_k)\\to g(x_0)$. Since $|\\max\\{a,b\\}-\\max\\{a',b'\\}|\\le\\max\\{|a-a'|,|b-b'|\\}$, $\\max\\{f(x_k),g(x_k)\\}\\to\\max\\{f(x_0),g(x_0)\\}$. For $\\min$, use $\\min\\{a,b\\}=-\\max\\{-a,-b\\}$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Cho $f:\\mathbb{R}^2\\to\\mathbb{R}$ liên tục và $\\alpha\\in\\mathbb{R}$. Chứng minh $\\{f\\ge\\alpha\\}$ và $\\{f=\\alpha\\}$ đóng, $\\{f>\\alpha\\}$ mở. Suy ra: với hàm lợi ích liên tục $u$ trên $\\mathbb{R}^2_+$, tập các giỏ tốt ít nhất bằng $\\bar x$ là đóng trong $\\mathbb{R}^2_+$.",
+    "en": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$ be continuous and $\\alpha\\in\\mathbb{R}$. Prove that $\\{f\\ge\\alpha\\}$ and $\\{f=\\alpha\\}$ are closed and $\\{f>\\alpha\\}$ is open. Deduce that for a continuous utility $u$ on $\\mathbb{R}^2_+$, the set of bundles at least as good as $\\bar x$ is closed in $\\mathbb{R}^2_+$."
+   },
+   "hints": [
+    {
+     "vi": "Mỗi tập là nghịch ảnh của một tập con của $\\mathbb{R}$.",
+     "en": "Each set is the preimage of a subset of $\\mathbb{R}$."
+    },
+    {
+     "vi": "Với $\\mathbb{R}^2_+$, dùng định lý cho $u$ trên không gian metric $\\mathbb{R}^2_+$, rồi để ý $\\mathbb{R}^2_+$ đóng trong $\\mathbb{R}^2$.",
+     "en": "For $\\mathbb{R}^2_+$, apply the theorem to $u$ on the metric space $\\mathbb{R}^2_+$, and note that $\\mathbb{R}^2_+$ is closed in $\\mathbb{R}^2$."
+    }
+   ],
+   "solution": {
+    "vi": "$\\{f\\ge\\alpha\\}=f^{-1}([\\alpha,\\infty))$, $\\{f=\\alpha\\}=f^{-1}(\\{\\alpha\\})$ và $\\{f>\\alpha\\}=f^{-1}((\\alpha,\\infty))$. Hai tập đầu là nghịch ảnh của tập đóng, tập thứ ba là nghịch ảnh của tập mở; theo (b) chúng lần lượt đóng, đóng, mở.\n\nCách dùng dãy cho tập đầu: nếu $f(x_k)\\ge\\alpha$ và $x_k\\to x$, thì $f(x_k)\\to f(x)$, và giới hạn của một dãy $\\ge\\alpha$ cũng $\\ge\\alpha$.\n\nVới $u$ trên $X=\\mathbb{R}^2_+$: $\\{x\\in X:u(x)\\ge u(\\bar x)\\}=u^{-1}([u(\\bar x),\\infty))$ đóng trong $X$. Một tập đóng trong một tập con đóng của $\\mathbb{R}^2$ cũng đóng trong $\\mathbb{R}^2$: nếu $x_k$ trong tập và $x_k\\to x\\in\\mathbb{R}^2$, thì $x\\in X$ vì $X$ đóng, rồi $x$ thuộc tập vì tập đóng trong $X$.",
+    "en": "$\\{f\\ge\\alpha\\}=f^{-1}([\\alpha,\\infty))$, $\\{f=\\alpha\\}=f^{-1}(\\{\\alpha\\})$ and $\\{f>\\alpha\\}=f^{-1}((\\alpha,\\infty))$. The first two are preimages of closed sets, the third of an open set; by (b) they are closed, closed and open.\n\nSequential argument for the first set: if $f(x_k)\\ge\\alpha$ and $x_k\\to x$, then $f(x_k)\\to f(x)$, and the limit of a sequence that is $\\ge\\alpha$ is $\\ge\\alpha$.\n\nFor $u$ on $X=\\mathbb{R}^2_+$: $\\{x\\in X:u(x)\\ge u(\\bar x)\\}=u^{-1}([u(\\bar x),\\infty))$ is closed in $X$. A set closed in a closed subset of $\\mathbb{R}^2$ is closed in $\\mathbb{R}^2$: if $x_k$ is in the set and $x_k\\to x\\in\\mathbb{R}^2$, then $x\\in X$ because $X$ is closed, and then $x$ is in the set because the set is closed in $X$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $f:\\mathbb{R}\\to\\mathbb{R}$ liên tục. (a) Chứng minh hoặc bác bỏ: nếu $U$ đóng thì $f(U)$ đóng. (b) Chứng minh: nếu $U$ compact thì $f(U)$ compact, và $f$ đạt giá trị lớn nhất trên $U$ khi $U\\ne\\varnothing$. (c) Nghịch ảnh $f^{-1}(K)$ của một tập compact có compact không?",
+    "en": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be continuous. (a) Prove or refute: if $U$ is closed, $f(U)$ is closed. (b) Prove that if $U$ is compact, $f(U)$ is compact, and $f$ attains a maximum on $U$ when $U\\ne\\varnothing$. (c) Is the preimage $f^{-1}(K)$ of a compact set compact?"
+   },
+   "hints": [
+    {
+     "vi": "Với (a), tìm một hàm liên tục có tiệm cận ngang trên một nửa đường thẳng đóng.",
+     "en": "For (a), look for a continuous function with a horizontal asymptote on a closed half-line."
+    },
+    {
+     "vi": "Với (c), thử một hàm hằng.",
+     "en": "For (c), try a constant function."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Sai. $f(x)=e^x$ và $U=(-\\infty,0]$ đóng. $f(U)=(0,1]$: dãy $e^{-n}\\in f(U)$ hội tụ về $0\\notin f(U)$, nên $f(U)$ không đóng. Lỗi nằm ở chỗ $x_n=-n$ không có dãy con hội tụ: $U$ không bị chặn.\n\n(b) Theo (c) của định lý, $f(U)$ compact, nên đóng và bị chặn trong $\\mathbb{R}$. $s=\\sup f(U)$ hữu hạn vì $f(U)$ bị chặn, và có $y_n\\in f(U)$ với $y_n\\to s$; $s\\in f(U)$ vì $f(U)$ đóng. Vậy $s=f(x^*)$ với một $x^*\\in U$.\n\n(c) Không. $f\\equiv0$ và $K=\\{0\\}$ compact, nhưng $f^{-1}(K)=\\mathbb{R}$ không bị chặn. Nghịch ảnh giữ tính đóng, không giữ tính bị chặn.",
+    "en": "(a) False. $f(x)=e^x$ and $U=(-\\infty,0]$ is closed. $f(U)=(0,1]$: the sequence $e^{-n}\\in f(U)$ converges to $0\\notin f(U)$, so $f(U)$ is not closed. The problem is that $x_n=-n$ has no convergent subsequence: $U$ is unbounded.\n\n(b) By part (c) of the theorem, $f(U)$ is compact, hence closed and bounded in $\\mathbb{R}$. $s=\\sup f(U)$ is finite because $f(U)$ is bounded, and there are $y_n\\in f(U)$ with $y_n\\to s$; $s\\in f(U)$ because $f(U)$ is closed. So $s=f(x^*)$ for some $x^*\\in U$.\n\n(c) No. $f\\equiv0$ and $K=\\{0\\}$ is compact, but $f^{-1}(K)=\\mathbb{R}$ is unbounded. Preimages keep closedness, not boundedness."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Definition 7.5.1",
+   "pdf_page": 288,
+   "printed_page": 288,
+   "status": "verified"
+  },
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.5.2",
+   "pdf_page": 288,
+   "printed_page": 288,
+   "status": "verified"
+  },
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Lemma 7.5.7",
+   "pdf_page": 290,
+   "printed_page": 290,
+   "status": "verified"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Max và min của hai hàm liên tục",
+    "en": "Max and min of two continuous functions"
+   },
+   "exercise": 1
+  },
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Tập mức của một hàm liên tục",
+    "en": "Level sets of a continuous function"
+   },
+   "exercise": 2
+  },
+  {
+   "exam": "CASED Optimization K10",
+   "topic": {
+    "vi": "Ảnh của tập đóng và tập compact qua hàm liên tục",
+    "en": "Images of closed and compact sets under a continuous function"
+   },
+   "exercise": 3
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$f^{-1}(V)$",
+   "meaning": {
+    "vi": "nghịch ảnh của $V$",
+    "en": "the preimage of $V$"
+   }
+  },
+  {
+   "symbol": "$B(c,\\delta)$",
+   "meaning": {
+    "vi": "quả cầu mở tâm $c$ bán kính $\\delta$",
+    "en": "the open ball with centre $c$ and radius $\\delta$"
+   }
+  }
+ ],
+ "viz": "continuity-metric"
+}

@@ -26,7 +26,17 @@ class Validator(unittest.TestCase):
         self.assertEqual(RESULT["errors"], [])
 
     def test_missing_prereq_is_only_a_warning(self):
-        self.assertTrue(any("weierstrass" in w for w in RESULT["warnings"]))
+        import shutil, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for d in ("data", "js"):
+                shutil.copytree(ROOT / d, Path(tmp) / d)
+            f = Path(tmp) / "data/cards/berge-maximum.json"
+            c = json.loads(f.read_text(encoding="utf-8"))
+            c["prereqs"].append("no-such-card")
+            f.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
+            r = validate(Path(tmp))
+        self.assertEqual(r["errors"], [])
+        self.assertIn("berge-maximum: prereq no-such-card chưa có thẻ", r["warnings"])
 
     def test_optional_fields_may_be_empty(self):
         self.assertEqual(self.card(lambda c: c.update(cased=[], notation=[], definitions=[])), [])

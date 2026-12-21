@@ -35,5 +35,6 @@ test('Bài 2: |max(x,y) − max(x′,y′)| ≤ max(|x−x′|, |y−y′|)', ()
 test('Bài 3: |x(k) − x(n)| ≤ c rⁿ/(1 − r) khi bước ≤ c rⁿ; ln n là phản ví dụ', () => {
   const c = 2, r = 0.7, xs = [0]; for (let n = 0; n < 60; n++) xs.push(xs[n] + c * r ** n * Math.cos(n));
   for (let n = 0; n < 60; n++) for (let k = n + 1; k <= 60; k++) assert.ok(Math.abs(xs[k] - xs[n]) <= c * r ** n / (1 - r) + 1e-12);
-  assert.ok(Math.log(1e6) > 13 && Math.log(1 + 1e-6) < 1e-5);
+  for (let n = 1; n < 5000; n++) assert.ok(Math.log(1 + 1 / (n + 1)) < Math.log(1 + 1 / n));   // bước ln(n+1) − ln n giảm
+  for (const B of [5, 10, 20]) assert.ok(Math.log(Math.ceil(Math.exp(B)) + 1) > B);              // ln n vượt mọi B
 });

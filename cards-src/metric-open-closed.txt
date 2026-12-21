@@ -1,0 +1,226 @@
+@@ id metric-open-closed | metric-open-closed
+@@ title
+Không gian metric, tập mở và tập đóng
+===
+Metric spaces, open and closed sets
+@@ hook
+Một chuỗi giá cả nằm trong miền cho phép và hội tụ. Giá giới hạn có còn trong miền cho phép không?
+===
+A sequence of prices stays inside the admissible region and converges. Is the limiting price still admissible?
+@@ intuition
+Một tập là mở nếu quanh mỗi điểm của nó có chỗ để di chuyển một chút mà không ra khỏi tập. Một tập là đóng nếu không có dãy nào trong tập hội tụ ra ngoài tập.
+
+Mở và đóng phụ thuộc vào cách đo khoảng cách và vào không gian bao quanh. Trên $\mathbb{R}^n$, mọi chuẩn quen thuộc cho cùng các tập mở. Trong không gian hàm thì không.
+===
+A set is open if around each of its points there is room to move a little without leaving the set. A set is closed if no sequence inside it converges to a point outside it.
+
+Open and closed depend on how distance is measured and on the surrounding space. On $\mathbb{R}^n$ all the usual norms give the same open sets. In function spaces they do not.
+@@ def metric | metric
+$d:X\times X\to[0,\infty)$ là metric nếu $d(x,y)=0\iff x=y$, $d(x,y)=d(y,x)$ và $d(x,z)\le d(x,y)+d(y,z)$. Trên $\mathbb{R}^n$: $d_1(x,y)=\sum_i|x_i-y_i|$, $d_2(x,y)=\big(\sum_i(x_i-y_i)^2\big)^{1/2}$, $d_\infty(x,y)=\max_i|x_i-y_i|$.
+===
+$d:X\times X\to[0,\infty)$ is a metric if $d(x,y)=0\iff x=y$, $d(x,y)=d(y,x)$ and $d(x,z)\le d(x,y)+d(y,z)$. On $\mathbb{R}^n$: $d_1(x,y)=\sum_i|x_i-y_i|$, $d_2(x,y)=\big(\sum_i(x_i-y_i)^2\big)^{1/2}$, $d_\infty(x,y)=\max_i|x_i-y_i|$.
+@@ def tập mở, tập đóng | open set, closed set
+Quả cầu mở $B(x,\delta)=\{y\in X:d(x,y)<\delta\}$. $V\subseteq X$ mở nếu với mọi $x\in V$ có $\delta>0$ với $B(x,\delta)\subseteq V$. $E$ đóng nếu phần bù $X\setminus E$ mở. Một tập có thể vừa không mở vừa không đóng, như $[0,1)$ trong $\mathbb{R}$.
+===
+Open ball $B(x,\delta)=\{y\in X:d(x,y)<\delta\}$. $V\subseteq X$ is open if for every $x\in V$ there is $\delta>0$ with $B(x,\delta)\subseteq V$. $E$ is closed if its complement $X\setminus E$ is open. A set can be neither open nor closed, like $[0,1)$ in $\mathbb{R}$.
+@@ def bao đóng, phần trong, biên | closure, interior, boundary
+Bao đóng $\bar E$ là tập đóng nhỏ nhất chứa $E$; phần trong $E^\circ$ là tập mở lớn nhất nằm trong $E$; biên là $\partial E=\bar E\setminus E^\circ$.
+===
+The closure $\bar E$ is the smallest closed set containing $E$; the interior $E^\circ$ is the largest open set inside $E$; the boundary is $\partial E=\bar E\setminus E^\circ$.
+@@ statement
+Cho $(X,d)$ là một không gian metric.
+
+(a) Mọi quả cầu mở là tập mở.
+
+(b) Hợp của một họ bất kỳ các tập mở là tập mở. Giao của **hữu hạn** tập mở là tập mở. Tương ứng: giao của họ bất kỳ các tập đóng là đóng, hợp của hữu hạn tập đóng là đóng.
+
+(c) $E\subseteq X$ đóng khi và chỉ khi: với mọi dãy $(x_n)$ trong $E$ hội tụ về $x\in X$, ta có $x\in E$.
+
+(d) Trên $\mathbb{R}^n$, $\|x\|_\infty\le\|x\|_2\le\|x\|_1\le n\|x\|_\infty$. Vì vậy $d_1$, $d_2$, $d_\infty$ cho cùng các tập mở, cùng các tập đóng và cùng các dãy hội tụ.
+
+(e) Mở và đóng là tương đối với không gian bao quanh: $[0,\tfrac12)$ mở trong $[0,1]$ nhưng không mở trong $\mathbb{R}$.
+===
+Let $(X,d)$ be a metric space.
+
+(a) Every open ball is an open set.
+
+(b) The union of any family of open sets is open. The intersection of **finitely many** open sets is open. Correspondingly, the intersection of any family of closed sets is closed, and the union of finitely many closed sets is closed.
+
+(c) $E\subseteq X$ is closed if and only if for every sequence $(x_n)$ in $E$ converging to some $x\in X$, $x\in E$.
+
+(d) On $\mathbb{R}^n$, $\|x\|_\infty\le\|x\|_2\le\|x\|_1\le n\|x\|_\infty$. Hence $d_1$, $d_2$, $d_\infty$ give the same open sets, the same closed sets and the same convergent sequences.
+
+(e) Open and closed are relative to the surrounding space: $[0,\tfrac12)$ is open in $[0,1]$ but not open in $\mathbb{R}$.
+@@ cond closed | $E$ đóng (trong (c)) | $E$ is closed (in (c))
+@@ role
+Giữ giới hạn của mọi dãy hội tụ trong $E$ ở lại trong $E$. Đây là cách dùng tính đóng trong hầu hết chứng minh tồn tại.
+===
+It keeps the limit of every convergent sequence in $E$ inside $E$. This is how closedness is used in most existence proofs.
+@@ counter
+$E=(0,1]$ và $x_n=1/n$: mọi $x_n\in E$, $x_n\to0$, nhưng $0\notin E$. Trong kinh tế: tập giá dương ngặt $\{p\gg0\}$ không đóng, và một dãy giá có thể hội tụ về một giá bằng $0$.
+===
+$E=(0,1]$ and $x_n=1/n$: every $x_n\in E$, $x_n\to0$, but $0\notin E$. In economics: the set of strictly positive prices $\{p\gg0\}$ is not closed, and a price sequence can converge to a price with a zero entry.
+@@ weaker
+Nếu chỉ cần giới hạn nằm trong $E$ với các dãy trong một tập con $K\subseteq E$, chỉ cần $\bar K\subseteq E$. Ví dụ, $E$ không đóng nhưng mọi dãy cần xét nằm trong một tập compact bên trong $E$.
+===
+If the limit only needs to lie in $E$ for sequences in a subset $K\subseteq E$, it is enough that $\bar K\subseteq E$. For example, $E$ is not closed but all sequences of interest lie in a compact set inside $E$.
+@@ cond - | Hữu hạn tập trong phép giao (của tập mở) | Finitely many sets in the intersection (of open sets)
+@@ role
+Cho phép lấy bán kính nhỏ nhất trong hữu hạn bán kính, và số nhỏ nhất đó vẫn dương.
+===
+It allows taking the smallest of finitely many radii, and that minimum is still positive.
+@@ counter
+$\bigcap_{n\ge1}(-\tfrac1n,\tfrac1n)=\{0\}$ không mở. Đối ngẫu: $\bigcup_{n\ge2}[\tfrac1n,1]=(0,1]$ không đóng.
+===
+$\bigcap_{n\ge1}(-\tfrac1n,\tfrac1n)=\{0\}$ is not open. Dually, $\bigcup_{n\ge2}[\tfrac1n,1]=(0,1]$ is not closed.
+@@ weaker
+Một giao vô hạn vẫn mở nếu các bán kính được chặn dưới đều: có $\delta>0$ với $B(x,\delta)\subseteq V_i$ với mọi $i$.
+===
+An infinite intersection is still open if the radii are bounded below uniformly: there is $\delta>0$ with $B(x,\delta)\subseteq V_i$ for all $i$.
+@@ cond - | Không gian hữu hạn chiều (trong (d)) | Finite-dimensional space (in (d))
+@@ role
+Cho các hằng số $1$ và $n$ trong bất đẳng thức giữa các chuẩn. Từ đó mỗi quả cầu theo một chuẩn chứa một quả cầu theo chuẩn kia.
+===
+It provides the constants $1$ and $n$ in the inequalities between norms. Then each ball for one norm contains a ball for the other.
+@@ counter
+Trên $C[0,1]$, so $\|f\|_\infty=\max|f|$ với $\|f\|_1=\int_0^1|f|$. Với $f_n(x)=x^n$: $\|f_n\|_1=1/(n+1)\to0$ nhưng $\|f_n\|_\infty=1$. Tập $\{f:\|f\|_\infty<\tfrac12\}$ mở theo chuẩn sup nhưng không mở theo chuẩn tích phân, vì mọi quả cầu $\|\cdot\|_1$ quanh $0$ chứa $\tfrac34f_n$ với $n$ lớn, mà $\|\tfrac34f_n\|_\infty=\tfrac34$.
+===
+On $C[0,1]$, compare $\|f\|_\infty=\max|f|$ with $\|f\|_1=\int_0^1|f|$. With $f_n(x)=x^n$: $\|f_n\|_1=1/(n+1)\to0$ but $\|f_n\|_\infty=1$. The set $\{f:\|f\|_\infty<\tfrac12\}$ is open for the sup norm but not for the integral norm, since every $\|\cdot\|_1$-ball around $0$ contains $\tfrac34f_n$ for large $n$, while $\|\tfrac34f_n\|_\infty=\tfrac34$.
+@@ weaker
+Mọi chuẩn trên một không gian định chuẩn hữu hạn chiều đều tương đương. Trong vô hạn chiều, phải chọn chuẩn theo bài toán.
+===
+All norms on a finite-dimensional normed space are equivalent. In infinite dimensions the norm must be chosen for the problem at hand.
+@@ sketch
+Một quả cầu mở là mở nhờ bất đẳng thức tam giác. Hợp các tập mở giữ nguyên quả cầu quanh mỗi điểm; giao hữu hạn lấy bán kính nhỏ nhất. Đặc trưng bằng dãy: nếu $E$ đóng và một dãy trong $E$ hội tụ ra ngoài, thì một quả cầu quanh giới hạn nằm ngoài $E$ nhưng chứa các số hạng của dãy. Bất đẳng thức giữa các chuẩn biến quả cầu theo chuẩn này thành quả cầu theo chuẩn kia.
+===
+An open ball is open by the triangle inequality. A union of open sets keeps the ball around each point; a finite intersection takes the smallest radius. Sequential characterization: if $E$ is closed and a sequence in $E$ converges outside, a ball around the limit lies outside $E$ yet contains terms of the sequence. The norm inequalities turn a ball for one norm into a ball for another.
+@@ step
+(a) $B(x,\delta)$ mở.
+--
+Cho $y\in B(x,\delta)$ và đặt $r=\delta-d(x,y)>0$. Nếu $d(y,z)<r$ thì $d(x,z)\le d(x,y)+d(y,z)<\delta$. Vậy $B(y,r)\subseteq B(x,\delta)$.
+===
+(a) $B(x,\delta)$ is open.
+--
+Let $y\in B(x,\delta)$ and put $r=\delta-d(x,y)>0$. If $d(y,z)<r$, then $d(x,z)\le d(x,y)+d(y,z)<\delta$. So $B(y,r)\subseteq B(x,\delta)$.
+@@ step 2
+(b) Hợp và giao.
+--
+Nếu $x\in\bigcup_iV_i$ thì $x\in V_j$ với một $j$, và quả cầu $B(x,\delta)\subseteq V_j\subseteq\bigcup_iV_i$. Nếu $x\in V_1\cap\dots\cap V_k$, có $\delta_j>0$ với $B(x,\delta_j)\subseteq V_j$; đặt $\delta=\min_j\delta_j$. Số này dương vì chỉ có hữu hạn $\delta_j$ (điều kiện 2), và $B(x,\delta)$ nằm trong mọi $V_j$. Phần về tập đóng suy ra bằng cách lấy phần bù (luật De Morgan).
+===
+(b) Unions and intersections.
+--
+If $x\in\bigcup_iV_i$, then $x\in V_j$ for some $j$, and a ball $B(x,\delta)\subseteq V_j\subseteq\bigcup_iV_i$. If $x\in V_1\cap\dots\cap V_k$, there are $\delta_j>0$ with $B(x,\delta_j)\subseteq V_j$; put $\delta=\min_j\delta_j$. It is positive because there are finitely many $\delta_j$ (condition 2), and $B(x,\delta)$ lies in every $V_j$. The statements about closed sets follow by taking complements (De Morgan's laws).
+@@ step 1
+(c) Đặc trưng tập đóng bằng dãy.
+--
+($\Rightarrow$) Cho $E$ đóng (điều kiện 1), $x_n\in E$, $x_n\to x$. Nếu $x\notin E$, vì $X\setminus E$ mở nên có $\delta>0$ với $B(x,\delta)\cap E=\varnothing$. Nhưng $x_n\in B(x,\delta)$ khi $n$ lớn, và $x_n\in E$: mâu thuẫn.
+
+($\Leftarrow$) Giả sử $E$ không đóng. Khi đó $X\setminus E$ không mở: có $x\notin E$ sao cho mọi quả cầu $B(x,1/n)$ chứa một điểm $x_n\in E$. Vậy $x_n\to x\notin E$.
+===
+(c) Sequential characterization of closed sets.
+--
+($\Rightarrow$) Let $E$ be closed (condition 1), $x_n\in E$, $x_n\to x$. If $x\notin E$, then since $X\setminus E$ is open there is $\delta>0$ with $B(x,\delta)\cap E=\varnothing$. But $x_n\in B(x,\delta)$ for large $n$, and $x_n\in E$: a contradiction.
+
+($\Leftarrow$) Suppose $E$ is not closed. Then $X\setminus E$ is not open: there is $x\notin E$ such that every ball $B(x,1/n)$ contains a point $x_n\in E$. So $x_n\to x\notin E$.
+@@ step 3
+(d) Các chuẩn trên $\mathbb{R}^n$ cho cùng tập mở.
+--
+$\max_i|x_i|^2\le\sum_ix_i^2\le\big(\sum_i|x_i|\big)^2\le(n\max_i|x_i|)^2$; lấy căn. Gọi $B_p$ là quả cầu theo $d_p$. Từ chuỗi bất đẳng thức: $B_1(x,r)\subseteq B_2(x,r)\subseteq B_\infty(x,r)\subseteq B_1(x,nr)$. Vậy một tập chứa một quả cầu quanh mỗi điểm theo một chuẩn thì cũng chứa một quả cầu theo chuẩn kia. Hằng số $n$ hữu hạn (điều kiện 3); trong không gian hàm không có hằng số như vậy.
+===
+(d) The norms on $\mathbb{R}^n$ give the same open sets.
+--
+$\max_i|x_i|^2\le\sum_ix_i^2\le\big(\sum_i|x_i|\big)^2\le(n\max_i|x_i|)^2$; take square roots. Let $B_p$ be the ball for $d_p$. The chain gives $B_1(x,r)\subseteq B_2(x,r)\subseteq B_\infty(x,r)\subseteq B_1(x,nr)$. So a set that contains a ball around each point for one norm also contains one for the other. The constant $n$ is finite (condition 3); in function spaces no such constant exists.
+@@ use Mas-Colell, Whinston và Green (1995), Microeconomic Theory, Oxford University Press | Mas-Colell, Whinston and Green (1995), Microeconomic Theory, Oxford University Press
+Tính liên tục của sở thích được định nghĩa bằng tính đóng: tập $\{(x,y):x\succsim y\}$ đóng. Tương đương: giới hạn của các so sánh được giữ nguyên.
+===
+Continuity of preferences is defined through closedness: the set $\{(x,y):x\succsim y\}$ is closed. Equivalently, comparisons are preserved in the limit.
+@@ use Arrow và Debreu (1954), Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3) | Arrow and Debreu (1954), Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3)
+Tập giá dương ngặt không đóng. Bài báo làm việc trên đơn hình giá đóng, rồi phải xử lý riêng các giá bằng $0$ ở biên.
+===
+The set of strictly positive prices is not closed. The paper works on the closed price simplex and then treats zero prices on the boundary separately.
+@@ use Stokey, Lucas và Prescott (1989), Recursive Methods in Economic Dynamics, Harvard University Press | Stokey, Lucas and Prescott (1989), Recursive Methods in Economic Dynamics, Harvard University Press
+Không gian hàm giá trị dùng chuẩn sup. Với chuẩn đó, tập các hàm liên tục là đóng, nên giới hạn của các hàm liên tục vẫn liên tục.
+===
+The space of value functions uses the sup norm. For that norm the set of continuous functions is closed, so limits of continuous functions remain continuous.
+@@ pit
+**Nghĩ rằng không mở thì là đóng.** $[0,1)$ không mở cũng không đóng; $\mathbb{R}$ và $\varnothing$ vừa mở vừa đóng.
+===
+**Thinking that not open means closed.** $[0,1)$ is neither; $\mathbb{R}$ and $\varnothing$ are both.
+@@ pit
+**Quên không gian bao quanh.** Câu hỏi $E$ có mở không chỉ có nghĩa khi biết $E$ nằm trong không gian nào. $[0,\tfrac12)$ mở trong $[0,1]$, không mở trong $\mathbb{R}$.
+===
+**Forgetting the surrounding space.** Whether $E$ is open only makes sense once the space containing $E$ is fixed. $[0,\tfrac12)$ is open in $[0,1]$, not in $\mathbb{R}$.
+@@ pit
+**Dùng giao vô hạn tập mở.** Ràng buộc $x<1/n$ với mọi $n$ cho $x\le0$, một tập đóng. Các điều kiện chặt vô hạn lần có thể tạo ra điều kiện lỏng.
+===
+**Using infinite intersections of open sets.** The constraints $x<1/n$ for all $n$ give $x\le0$, a closed set. Infinitely many strict conditions can produce a weak one.
+@@ pit
+**Chứng minh tập đóng bằng một dãy cụ thể.** Một dãy có giới hạn trong $E$ không chứng minh được gì. Phải lấy một dãy hội tụ bất kỳ trong $E$.
+===
+**Proving closedness with one particular sequence.** One sequence whose limit lies in $E$ proves nothing. The argument must take an arbitrary convergent sequence in $E$.
+@@ ex 1
+Chỉ dùng định nghĩa. (a) Với $a\in\mathbb{R}$, chứng minh nửa mặt phẳng $S=\{(x,y)\in\mathbb{R}^2:x<a\}$ mở. (b) Chứng minh $B=\{(x,y)\in\mathbb{R}^2:y\ge|x|\}$ đóng.
+===
+Use only the definitions. (a) For $a\in\mathbb{R}$, prove that the half-plane $S=\{(x,y)\in\mathbb{R}^2:x<a\}$ is open. (b) Prove that $B=\{(x,y)\in\mathbb{R}^2:y\ge|x|\}$ is closed.
+@@ hint
+Với (a), lấy bán kính $a-x$.
+===
+For (a), take the radius $a-x$.
+@@ hint
+Với (b), dùng đặc trưng bằng dãy và tính liên tục của $|\cdot|$, hoặc chứng minh phần bù mở.
+===
+For (b), use the sequential characterization and continuity of $|\cdot|$, or show that the complement is open.
+@@ sol
+(a) Cho $(x,y)\in S$ và $\delta=a-x>0$. Nếu $(u,v)\in B((x,y),\delta)$ thì $|u-x|\le d_2((u,v),(x,y))<\delta$, nên $u<x+\delta=a$. Vậy $B((x,y),\delta)\subseteq S$.
+
+(b) Cho $(x_n,y_n)\in B$ hội tụ về $(x,y)$. Khi đó $x_n\to x$ và $y_n\to y$, và $\big||x_n|-|x|\big|\le|x_n-x|\to0$. Lấy giới hạn trong $y_n\ge|x_n|$ (bất đẳng thức không ngặt được giữ qua giới hạn): $y\ge|x|$. Theo (c), $B$ đóng.
+===
+(a) Let $(x,y)\in S$ and $\delta=a-x>0$. If $(u,v)\in B((x,y),\delta)$, then $|u-x|\le d_2((u,v),(x,y))<\delta$, so $u<x+\delta=a$. Hence $B((x,y),\delta)\subseteq S$.
+
+(b) Let $(x_n,y_n)\in B$ converge to $(x,y)$. Then $x_n\to x$ and $y_n\to y$, and $\big||x_n|-|x|\big|\le|x_n-x|\to0$. Taking limits in $y_n\ge|x_n|$ (weak inequalities survive limits): $y\ge|x|$. By (c), $B$ is closed.
+@@ ex 2
+Cho $U,V\subseteq\mathbb{R}^n$ và $U+V=\{u+v:u\in U,v\in V\}$. Chứng minh: nếu $U$ mở thì $U+V$ mở, với mọi $V$.
+===
+Let $U,V\subseteq\mathbb{R}^n$ and $U+V=\{u+v:u\in U,v\in V\}$. Prove that if $U$ is open, then $U+V$ is open, for every $V$.
+@@ hint
+Viết $U+V=\bigcup_{v\in V}(U+v)$.
+===
+Write $U+V=\bigcup_{v\in V}(U+v)$.
+@@ hint
+Phép tịnh tiến giữ nguyên khoảng cách.
+===
+Translations preserve distances.
+@@ sol
+Với mỗi $v$, $U+v$ mở: nếu $u+v\in U+v$ và $B(u,\delta)\subseteq U$, thì $B(u+v,\delta)=B(u,\delta)+v\subseteq U+v$, vì $d(z+v,w+v)=d(z,w)$. $U+V=\bigcup_{v\in V}(U+v)$ là hợp của các tập mở, nên mở theo (b). Không cần $V$ mở, đóng hay hữu hạn; nếu $V=\varnothing$ thì $U+V=\varnothing$, cũng mở.
+===
+For each $v$, $U+v$ is open: if $u+v\in U+v$ and $B(u,\delta)\subseteq U$, then $B(u+v,\delta)=B(u,\delta)+v\subseteq U+v$, because $d(z+v,w+v)=d(z,w)$. $U+V=\bigcup_{v\in V}(U+v)$ is a union of open sets, hence open by (b). $V$ need not be open, closed or finite; if $V=\varnothing$, then $U+V=\varnothing$, which is open too.
+@@ ex 3
+(a) Vẽ ba quả cầu đơn vị quanh $0$ trong $\mathbb{R}^2$ theo $d_1$, $d_2$, $d_\infty$, và kiểm tra $B_1(0,1)\subseteq B_2(0,1)\subseteq B_\infty(0,1)\subseteq B_1(0,2)$. (b) Trên $C[0,1]$, chứng minh rằng không có hằng số $c$ nào với $\|f\|_\infty\le c\|f\|_1$ với mọi $f$.
+===
+(a) Draw the three unit balls around $0$ in $\mathbb{R}^2$ for $d_1$, $d_2$, $d_\infty$, and check $B_1(0,1)\subseteq B_2(0,1)\subseteq B_\infty(0,1)\subseteq B_1(0,2)$. (b) On $C[0,1]$, prove that no constant $c$ gives $\|f\|_\infty\le c\|f\|_1$ for all $f$.
+@@ hint
+Quả cầu $d_1$ là hình thoi, $d_2$ là hình tròn, $d_\infty$ là hình vuông.
+===
+The $d_1$ ball is a diamond, the $d_2$ ball a disc, the $d_\infty$ ball a square.
+@@ hint
+Với (b), thử $f_n(x)=x^n$.
+===
+For (b), try $f_n(x)=x^n$.
+@@ sol
+(a) $B_1(0,1)$ là hình thoi $|x|+|y|<1$, $B_2(0,1)$ là hình tròn, $B_\infty(0,1)$ là hình vuông $\max\{|x|,|y|\}<1$, và $B_1(0,2)$ là hình thoi có đỉnh $(\pm2,0),(0,\pm2)$, chứa hình vuông vì $|x|+|y|\le2\max\{|x|,|y|\}<2$. Các bao hàm đúng là chuỗi bất đẳng thức ở (d) với $n=2$.
+
+(b) $\|x^n\|_\infty=1$ và $\|x^n\|_1=\int_0^1x^ndx=\frac1{n+1}$. Nếu có $c$ thì $1\le c/(n+1)$ với mọi $n$, sai khi $n\ge c$. Vậy hai chuẩn không tương đương: một dãy có thể hội tụ về $0$ theo chuẩn tích phân mà không hội tụ theo chuẩn sup.
+===
+(a) $B_1(0,1)$ is the diamond $|x|+|y|<1$, $B_2(0,1)$ the disc, $B_\infty(0,1)$ the square $\max\{|x|,|y|\}<1$, and $B_1(0,2)$ the diamond with vertices $(\pm2,0),(0,\pm2)$, which contains the square because $|x|+|y|\le2\max\{|x|,|y|\}<2$. The inclusions are the chain of inequalities in (d) with $n=2$.
+
+(b) $\|x^n\|_\infty=1$ and $\|x^n\|_1=\int_0^1x^ndx=\frac1{n+1}$. If $c$ existed, $1\le c/(n+1)$ for all $n$, which fails for $n\ge c$. So the two norms are not equivalent: a sequence can converge to $0$ in the integral norm without converging in the sup norm.
+@@ cased CASED Optimization K10 | 1 | Nửa mặt phẳng mở theo định nghĩa | A half-plane is open, from the definition
+@@ cased CASED Optimization K13 | 2 | Tổng Minkowski của một tập mở và một tập bất kỳ | Minkowski sum of an open set and any set
+@@ note $B(x,\delta)$
+quả cầu mở tâm $x$ bán kính $\delta$
+===
+open ball with centre $x$ and radius $\delta$
+@@ note $\bar E,\ E^\circ,\ \partial E$
+bao đóng, phần trong, biên của $E$
+===
+closure, interior and boundary of $E$

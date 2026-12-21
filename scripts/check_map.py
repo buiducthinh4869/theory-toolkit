@@ -39,6 +39,18 @@ if lib:
             offsets[folder] = votes.most_common(1)[0][0] if votes else None
         return offsets[folder]
 
+    def printed(folder, page, pdf):
+        # The voted offset can be wrong for part of a book (MWG appendix, Ok chapter A). Prefer a page number printed in the
+        # running head or foot of this page when it is close to the voted offset; otherwise use the vote.
+        vote = offset(folder)
+        if page.is_file():
+            t = page.read_text(encoding="utf-8", errors="replace")
+            nums = [int(x) for x in re.findall(r"(?<![\d.,])(\d{1,4})(?![\d.,])", t[:150] + " " + t[-100:])]
+            near = [n for n in nums if n > 0 and abs((pdf - n) - vote) <= 15]
+            if near:
+                return min(near, key=lambda n: abs((pdf - n) - vote))
+        return pdf - vote
+
     for c in cards:
         for s in c["sources"]:
             sid = s["source_id"]
@@ -58,7 +70,7 @@ if lib:
             else:
                 errors.append(f"{c['id']}: {sid} {s['result']!r} not found on PDF page {s['pdf_page']}")
             if s["pdf_page"] and offset(folder) is not None:
-                s["printed_page"] = s["pdf_page"] - offset(folder)
+                s["printed_page"] = printed(folder, page, s["pdf_page"])
     MAP.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 # ---- document

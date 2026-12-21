@@ -34,7 +34,7 @@ export function mount(container, { onConditionChange } = {}) {
     ui.text(`${L('Nghiệm', 'Roots')}: ${roots}. ${L('Mô đun lớn nhất', 'Largest modulus')} ${num(m, 3)}. a₁ = ${num(a1, 3)}, a₂ = ${num(a2, 3)}.`,
       m < 1 ? (cx ? L('Nghiệm phức trong hình tròn: dao động tắt dần với hệ số rᵗ.', 'Complex roots inside the circle: oscillations damped by the factor rᵗ.')
         : L('Hai nghiệm thực trong (−1, 1): độ lệch tắt dần. Nghiệm âm làm đường đi đổi dấu.', 'Two real roots in (−1, 1): the deviation dies out. A negative root makes the path change sign.'))
-        : m === 1 || Math.abs(m - 1) < 5e-3 ? L('Mô đun bằng 1: độ lệch không tắt và không nổ.', 'Modulus equal to 1: the deviation neither dies out nor explodes.')
+        : Math.abs(m - 1) < 5e-3 ? (!cx && Math.abs(r.re - r.mu) < 5e-3 ? L('Nghiệm kép có mô đun 1: số hạng t·λᵗ làm độ lệch tăng tuyến tính.', 'A double root of modulus 1: the term t·λᵗ makes the deviation grow linearly.') : L('Mô đun bằng 1 với các nghiệm đơn: độ lệch không tắt và không nổ.', 'Modulus 1 with simple roots: the deviation neither dies out nor explodes.'))
           : (cx ? L('Mô đun lớn hơn 1: dao động ngày càng mạnh. Phần thực vẫn có thể nhỏ hơn 1; điều quyết định là mô đun.', 'Modulus above 1: oscillations grow. The real part may still be below 1; what matters is the modulus.')
             : L('Một nghiệm thực ngoài (−1, 1): độ lệch tăng theo lũy thừa của nghiệm đó.', 'A real root outside (−1, 1): the deviation grows like powers of that root.')));
     ui.conclude([[m < 1, L('y(t) → y* với mọi điều kiện đầu', 'y(t) → y* from every initial condition'), L('Có điều kiện đầu mà y(t) không về y*', 'Some initial conditions do not lead to y*')]]);

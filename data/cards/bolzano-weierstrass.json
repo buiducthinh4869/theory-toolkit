@@ -12,8 +12,8 @@
   "en": "A sequence of consumption plans stays inside the budget but does not converge. Can a convergent subsequence be extracted, so that its limit becomes a candidate optimum?"
  },
  "intuition": {
-  "vi": "Một dãy bị chặn không nhất thiết hội tụ, nhưng nó không thể trốn đi đâu. Chia đôi đoạn chứa dãy. Một trong hai nửa chứa vô hạn số hạng. Giữ nửa đó và chia tiếp. Các đoạn lồng nhau co về một điểm, và ta chọn mỗi đoạn một số hạng.\n\nTrên $\\mathbb{R}^n$ làm từng tọa độ một. Vì chỉ có hữu hạn tọa độ, quá trình dừng sau $n$ lần rút dãy con.",
-  "en": "A bounded sequence need not converge, but it has nowhere to escape. Halve an interval that contains the sequence. One of the halves contains infinitely many terms. Keep that half and halve again. The nested intervals shrink to a point, and one term is picked from each.\n\nIn $\\mathbb{R}^n$ the coordinates are treated one at a time. There are finitely many coordinates, so the process stops after $n$ extractions."
+  "vi": "Một dãy bị chặn không nhất thiết hội tụ, nhưng nó không thể trốn đi đâu. Chia đôi đoạn chứa dãy. Một trong hai nửa chứa vô hạn số hạng. Giữ nửa đó và chia tiếp. Các đoạn lồng nhau co về một điểm, và mỗi đoạn cho một số hạng của dãy con.\n\nTrên $\\mathbb{R}^m$ làm từng tọa độ một. Vì chỉ có hữu hạn tọa độ, quá trình dừng sau $m$ lần rút dãy con.",
+  "en": "A bounded sequence need not converge, but it has nowhere to escape. Halve an interval that contains the sequence. One of the halves contains infinitely many terms. Keep that half and halve again. The nested intervals shrink to a point, and one term is picked from each.\n\nIn $\\mathbb{R}^m$ the coordinates are treated one at a time. There are finitely many coordinates, so the process stops after $m$ extractions."
  },
  "definitions": [
   {
@@ -38,8 +38,8 @@
   }
  ],
  "statement": {
-  "vi": "(a) Mọi dãy bị chặn $(x_n)$ trong $\\mathbb{R}^m$ có một dãy con hội tụ.\n\n(b) Cho $(x_n)$ bị chặn trong $\\mathbb{R}^m$. Nếu mọi dãy con hội tụ của $(x_n)$ đều có cùng giới hạn $x$, thì $x_n\\to x$.\n\nGiới hạn ở (a) nằm trong bao đóng của tập các số hạng. Nó nằm trong một tập $S$ chứa mọi $x_n$ chỉ khi $S$ đóng. Định lý không nói gì về việc dãy ban đầu hội tụ.",
-  "en": "(a) Every bounded sequence $(x_n)$ in $\\mathbb{R}^m$ has a convergent subsequence.\n\n(b) Let $(x_n)$ be bounded in $\\mathbb{R}^m$. If every convergent subsequence of $(x_n)$ has the same limit $x$, then $x_n\\to x$.\n\nThe limit in (a) lies in the closure of the set of terms. It lies in a set $S$ containing every $x_n$ only when $S$ is closed. The theorem says nothing about convergence of the original sequence."
+  "vi": "(a) Mọi dãy bị chặn $(x_n)$ trong $\\mathbb{R}^m$ có một dãy con hội tụ.\n\n(b) Cho $(x_n)$ bị chặn trong $\\mathbb{R}^m$. Nếu mọi dãy con hội tụ của $(x_n)$ đều có cùng giới hạn $x$, thì $x_n\\to x$.\n\nGiới hạn ở (a) nằm trong bao đóng của tập các số hạng. Nếu $S$ đóng và chứa mọi $x_n$, giới hạn nằm trong $S$; không có tính đóng thì có thể không ($1/n$ trong $(0,1]$). Định lý không nói gì về việc dãy ban đầu hội tụ.\n\nCác nguồn trích dẫn phát biểu (a) trên $\\mathbb{R}$; Ok nêu (b) như một bài tập trên $\\mathbb{R}$. Mở rộng lên $\\mathbb{R}^m$ được chứng minh ở Bước 3.",
+  "en": "(a) Every bounded sequence $(x_n)$ in $\\mathbb{R}^m$ has a convergent subsequence.\n\n(b) Let $(x_n)$ be bounded in $\\mathbb{R}^m$. If every convergent subsequence of $(x_n)$ has the same limit $x$, then $x_n\\to x$.\n\nThe limit in (a) lies in the closure of the set of terms. If $S$ is closed and contains every $x_n$, the limit lies in $S$; without closedness it may not ($1/n$ in $(0,1]$). The theorem says nothing about convergence of the original sequence.\n\nThe cited sources state (a) on $\\mathbb{R}$; Ok gives (b) as an exercise on $\\mathbb{R}$. The extension to $\\mathbb{R}^m$ is proved in Step 3."
  },
  "conditions": [
   {
@@ -111,7 +111,7 @@
     "en": "Every real sequence has a monotone subsequence."
    },
    "argument": {
-    "vi": "Gọi $n$ là một đỉnh (peak) nếu $x_n\\ge x_k$ với mọi $k>n$.\n\nNếu có vô hạn đỉnh $n_1<n_2<\\cdots$, thì $x_{n_1}\\ge x_{n_2}\\ge\\cdots$, vì mỗi $n_j$ là đỉnh và $n_{j+1}>n_j$. Đây là một dãy con giảm.\n\nNếu chỉ có hữu hạn đỉnh, lấy $n_1$ lớn hơn mọi đỉnh. $n_1$ không là đỉnh, nên có $n_2>n_1$ với $x_{n_2}>x_{n_1}$. $n_2$ cũng không là đỉnh, nên có $n_3>n_2$ với $x_{n_3}>x_{n_2}$. Cứ thế ta được một dãy con tăng ngặt. Bước này không dùng giả thiết nào.",
+    "vi": "Gọi $n$ là một đỉnh (peak) nếu $x_n\\ge x_k$ với mọi $k>n$.\n\nNếu có vô hạn đỉnh $n_1<n_2<\\cdots$, thì $x_{n_1}\\ge x_{n_2}\\ge\\cdots$, vì mỗi $n_j$ là đỉnh và $n_{j+1}>n_j$. Đây là một dãy con giảm.\n\nNếu chỉ có hữu hạn đỉnh, lấy $n_1$ lớn hơn mọi đỉnh. $n_1$ không là đỉnh, nên có $n_2>n_1$ với $x_{n_2}>x_{n_1}$. $n_2$ cũng không là đỉnh, nên có $n_3>n_2$ với $x_{n_3}>x_{n_2}$. Cứ thế được một dãy con tăng ngặt. Bước này không dùng giả thiết nào.",
     "en": "Call $n$ a peak if $x_n\\ge x_k$ for all $k>n$.\n\nIf there are infinitely many peaks $n_1<n_2<\\cdots$, then $x_{n_1}\\ge x_{n_2}\\ge\\cdots$, because each $n_j$ is a peak and $n_{j+1}>n_j$. This is a decreasing subsequence.\n\nIf there are finitely many peaks, take $n_1$ larger than all of them. $n_1$ is not a peak, so there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. $n_2$ is not a peak either, so there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$. Continuing gives a strictly increasing subsequence. This step uses no hypothesis."
    },
    "uses": []
@@ -136,12 +136,13 @@
     "en": "Part (a) on $\\mathbb{R}^m$."
    },
    "argument": {
-    "vi": "Viết $x_n=(x_n^1,\\dots,x_n^m)$. Mỗi dãy tọa độ bị chặn vì $|x_n^i|\\le\\|x_n\\|$. Theo Bước 2, có dãy con theo đó $x^1$ hội tụ. Từ dãy con này rút tiếp một dãy con theo đó $x^2$ hội tụ; $x^1$ vẫn hội tụ vì dãy con của một dãy hội tụ thì hội tụ. Sau $m$ lần (điều kiện 2: $m$ hữu hạn), mọi tọa độ hội tụ, và\n$$\\|x_{n_k}-x\\|\\le\\sum_{i=1}^m|x_{n_k}^i-x^i|\\to0.$$\nVới vô hạn tọa độ, phép rút đường chéo vẫn cho hội tụ từng tọa độ, nhưng bất đẳng thức trên mất: $e_n\\to0$ từng tọa độ trong khi $\\|e_n\\|=1$.",
-    "en": "Write $x_n=(x_n^1,\\dots,x_n^m)$. Each coordinate sequence is bounded because $|x_n^i|\\le\\|x_n\\|$. By Step 2 there is a subsequence along which $x^1$ converges. From it extract a further subsequence along which $x^2$ converges; $x^1$ still converges because a subsequence of a convergent sequence converges. After $m$ extractions (condition 2: $m$ is finite) every coordinate converges, and\n$$\\|x_{n_k}-x\\|\\le\\sum_{i=1}^m|x_{n_k}^i-x^i|\\to0.$$\nWith infinitely many coordinates, a diagonal extraction still gives coordinatewise convergence, but the inequality above is lost: $e_n\\to0$ coordinatewise while $\\|e_n\\|=1$."
+    "vi": "Viết $x_n=(x_n^1,\\dots,x_n^m)$. Mỗi dãy tọa độ bị chặn vì $|x_n^i|\\le\\|x_n\\|$. Theo Bước 2 (dùng điều kiện 3), có dãy con theo đó $x^1$ hội tụ. Từ dãy con này rút tiếp một dãy con theo đó $x^2$ hội tụ; $x^1$ vẫn hội tụ vì dãy con của một dãy hội tụ thì hội tụ. Sau $m$ lần (điều kiện 2: $m$ hữu hạn), mọi tọa độ hội tụ, và\n$$\\|x_{n_k}-x\\|\\le\\sum_{i=1}^m|x_{n_k}^i-x^i|\\to0.$$\nVới vô hạn tọa độ, phép rút đường chéo vẫn cho hội tụ từng tọa độ, nhưng bất đẳng thức trên mất: $e_n\\to0$ từng tọa độ trong khi $\\|e_n\\|=1$.",
+    "en": "Write $x_n=(x_n^1,\\dots,x_n^m)$. Each coordinate sequence is bounded because $|x_n^i|\\le\\|x_n\\|$. By Step 2 (which uses condition 3) there is a subsequence along which $x^1$ converges. From it extract a further subsequence along which $x^2$ converges; $x^1$ still converges because a subsequence of a convergent sequence converges. After $m$ extractions (condition 2: $m$ is finite) every coordinate converges, and\n$$\\|x_{n_k}-x\\|\\le\\sum_{i=1}^m|x_{n_k}^i-x^i|\\to0.$$\nWith infinitely many coordinates, a diagonal extraction still gives coordinatewise convergence, but the inequality above is lost: $e_n\\to0$ coordinatewise while $\\|e_n\\|=1$."
    },
    "uses": [
     1,
-    2
+    2,
+    3
    ]
   },
   {
@@ -150,11 +151,13 @@
     "en": "Part (b)."
    },
    "argument": {
-    "vi": "Giả sử $x_n\\not\\to x$. Khi đó có $\\varepsilon>0$ và các chỉ số $n_1<n_2<\\cdots$ với $\\|x_{n_k}-x\\|\\ge\\varepsilon$. Dãy con này bị chặn (điều kiện 1), nên theo (a) nó có một dãy con hội tụ về một điểm $y$. Vì mọi số hạng cách $x$ ít nhất $\\varepsilon$, $\\|y-x\\|\\ge\\varepsilon$. Đây cũng là dãy con hội tụ của $(x_n)$ với giới hạn $y\\ne x$, mâu thuẫn.",
-    "en": "Suppose $x_n\\not\\to x$. Then there are $\\varepsilon>0$ and indices $n_1<n_2<\\cdots$ with $\\|x_{n_k}-x\\|\\ge\\varepsilon$. This subsequence is bounded (condition 1), so by (a) it has a subsequence converging to some $y$. All its terms are at least $\\varepsilon$ from $x$, so $\\|y-x\\|\\ge\\varepsilon$. This is also a convergent subsequence of $(x_n)$ with limit $y\\ne x$, a contradiction."
+    "vi": "Giả sử $x_n\\not\\to x$. Khi đó có $\\varepsilon>0$ và các chỉ số $n_1<n_2<\\cdots$ với $\\|x_{n_k}-x\\|\\ge\\varepsilon$. Dãy con này bị chặn (điều kiện 1), nên theo (a), với các điều kiện 2 và 3, nó có một dãy con hội tụ về một điểm $y$. Vì mọi số hạng cách $x$ ít nhất $\\varepsilon$, $\\|y-x\\|\\ge\\varepsilon$. Đây cũng là dãy con hội tụ của $(x_n)$ với giới hạn $y\\ne x$, mâu thuẫn.",
+    "en": "Suppose $x_n\\not\\to x$. Then there are $\\varepsilon>0$ and indices $n_1<n_2<\\cdots$ with $\\|x_{n_k}-x\\|\\ge\\varepsilon$. This subsequence is bounded (condition 1), so by (a), with conditions 2 and 3, it has a subsequence converging to some $y$. All its terms are at least $\\varepsilon$ from $x$, so $\\|y-x\\|\\ge\\varepsilon$. This is also a convergent subsequence of $(x_n)$ with limit $y\\ne x$, a contradiction."
    },
    "uses": [
-    1
+    1,
+    2,
+    3
    ]
   }
  ],
@@ -292,7 +295,16 @@
    "section": "",
    "result": "Proposition 9",
    "pdf_page": 49,
-   "printed_page": 43,
+   "printed_page": 51,
+   "status": "verified"
+  },
+  {
+   "source_id": "ok-raea-a",
+   "ch": "",
+   "section": "A",
+   "result": "Bolzano-Weierstrass Theorem; Exercise 39",
+   "pdf_page": 50,
+   "printed_page": 52,
    "status": "verified"
   }
  ],

@@ -207,61 +207,159 @@
         "vi": "Không gian metric, tập mở và tập đóng",
         "en": "Metric spaces, open and closed sets"
        },
+       "hook": {
+        "vi": "Một chuỗi giá cả nằm trong miền cho phép và hội tụ. Giá giới hạn có còn trong miền cho phép không?",
+        "en": "A sequence of prices stays inside the admissible region and converges. Is the limiting price still admissible?"
+       },
        "prereqs": [
         "cauchy-completeness"
        ],
-       "ready": false
+       "viz": "metric-open-closed",
+       "notation": [
+        {
+         "symbol": "$B(x,\\delta)$",
+         "meaning": {
+          "vi": "quả cầu mở tâm $x$ bán kính $\\delta$",
+          "en": "open ball with centre $x$ and radius $\\delta$"
+         }
+        },
+        {
+         "symbol": "$\\bar E,\\ E^\\circ,\\ \\partial E$",
+         "meaning": {
+          "vi": "bao đóng, phần trong, biên của $E$",
+          "en": "closure, interior and boundary of $E$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "compactness",
        "order": 2,
        "title": {
-        "vi": "Tính compact",
+        "vi": "Tập compact",
         "en": "Compactness"
+       },
+       "hook": {
+        "vi": "Tập ngân sách nào bảo đảm người tiêu dùng có lựa chọn tốt nhất? Khi nào một dãy kế hoạch có thể không có giới hạn trong tập?",
+        "en": "Which budget sets guarantee that a consumer has a best choice? When can a sequence of plans fail to have a limit inside the set?"
        },
        "prereqs": [
         "metric-open-closed",
         "bolzano-weierstrass"
        ],
-       "ready": false
+       "viz": "compactness",
+       "notation": [
+        {
+         "symbol": "$\\{U_\\lambda\\}$",
+         "meaning": {
+          "vi": "một phủ mở",
+          "en": "an open cover"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "continuity-metric",
        "order": 3,
        "title": {
-        "vi": "Hàm liên tục",
-        "en": "Continuity"
+        "vi": "Liên tục trong không gian metric",
+        "en": "Continuity in metric spaces"
+       },
+       "hook": {
+        "vi": "Vì sao tập các giỏ hàng tốt ít nhất bằng một giỏ cho trước là tập đóng? Vì sao một hàm của ước lượng hội tụ thì hội tụ về hàm của tham số?",
+        "en": "Why is the set of bundles at least as good as a given bundle closed? Why does a function of a consistent estimator converge to the function of the parameter?"
        },
        "prereqs": [
         "metric-open-closed"
        ],
-       "ready": false
+       "viz": "continuity-metric",
+       "notation": [
+        {
+         "symbol": "$f^{-1}(V)$",
+         "meaning": {
+          "vi": "nghịch ảnh của $V$",
+          "en": "the preimage of $V$"
+         }
+        },
+        {
+         "symbol": "$B(c,\\delta)$",
+         "meaning": {
+          "vi": "quả cầu mở tâm $c$ bán kính $\\delta$",
+          "en": "the open ball with centre $c$ and radius $\\delta$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "weierstrass",
        "order": 4,
        "title": {
         "vi": "Định lý Weierstrass",
-        "en": "Weierstrass theorem"
+        "en": "The Weierstrass theorem"
+       },
+       "hook": {
+        "vi": "Khi nào một bài toán tối đa hóa lợi ích hay tối thiểu hóa chi phí chắc chắn có nghiệm, trước khi giải điều kiện bậc nhất?",
+        "en": "When is a utility maximization or cost minimization problem sure to have a solution, before any first-order condition is solved?"
        },
        "prereqs": [
         "compactness",
         "continuity-metric"
        ],
-       "ready": false
+       "viz": "weierstrass",
+       "notation": [
+        {
+         "symbol": "$s=\\sup_Kf$",
+         "meaning": {
+          "vi": "cận trên của $f$ trên $K$, có thể bằng $+\\infty$ trước khi chứng minh",
+          "en": "the supremum of $f$ on $K$, possibly $+\\infty$ before the proof"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "correspondences",
        "order": 5,
        "title": {
-        "vi": "Ánh xạ đa trị: uhc, lhc, đồ thị đóng",
-        "en": "Correspondences: uhc, lhc, closed graph"
+        "vi": "Ánh xạ đa trị và tính nửa liên tục",
+        "en": "Correspondences and hemicontinuity"
+       },
+       "hook": {
+        "vi": "Tập ngân sách thay đổi thế nào khi giá và thu nhập thay đổi? Khi nào tập lựa chọn tốt nhất có thể nở ra hay co lại đột ngột?",
+        "en": "How does the budget set move when prices and income move? When can the set of best choices suddenly expand or shrink?"
        },
        "prereqs": [
         "compactness",
         "continuity-metric"
        ],
-       "ready": false
+       "viz": "correspondences",
+       "notation": [
+        {
+         "symbol": "$\\varphi:X\\rightrightarrows Y$",
+         "meaning": {
+          "vi": "một ánh xạ đa trị từ $X$ vào các tập con của $Y$",
+          "en": "a correspondence from $X$ to subsets of $Y$"
+         }
+        },
+        {
+         "symbol": "$\\operatorname{Gr}\\varphi$",
+         "meaning": {
+          "vi": "đồ thị của $\\varphi$",
+          "en": "the graph of $\\varphi$"
+         }
+        },
+        {
+         "symbol": "$B(p,w)$",
+         "meaning": {
+          "vi": "tập ngân sách với giá $p$ và thu nhập $w$",
+          "en": "the budget set at prices $p$ and income $w$"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -1344,7 +1442,7 @@
    "section": "M.K",
    "result": "Theorem M.K.6",
    "pdf_page": 969,
-   "printed_page": 958,
+   "printed_page": 963,
    "status": "verified"
   },
   {
@@ -1374,7 +1472,17 @@
    "section": "",
    "result": "Proposition 9",
    "pdf_page": 49,
-   "printed_page": 43,
+   "printed_page": 51,
+   "status": "verified"
+  },
+  {
+   "card": "bolzano-weierstrass",
+   "source_id": "ok-raea-a",
+   "ch": "",
+   "section": "A",
+   "result": "Bolzano-Weierstrass Theorem; Exercise 39",
+   "pdf_page": 50,
+   "printed_page": 52,
    "status": "verified"
   },
   {
@@ -1384,7 +1492,7 @@
    "section": "M.I",
    "result": "Theorem M.I.1",
    "pdf_page": 958,
-   "printed_page": 947,
+   "printed_page": 952,
    "status": "verified"
   },
   {
@@ -1394,7 +1502,7 @@
    "section": "M.I",
    "result": "Theorem M.I.2",
    "pdf_page": 959,
-   "printed_page": 948,
+   "printed_page": 953,
    "status": "verified"
   },
   {
@@ -1438,6 +1546,66 @@
    "status": "verified"
   },
   {
+   "card": "compactness",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.4.11",
+   "pdf_page": 282,
+   "printed_page": 282,
+   "status": "verified"
+  },
+  {
+   "card": "compactness",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.4.14",
+   "pdf_page": 284,
+   "printed_page": 284,
+   "status": "verified"
+  },
+  {
+   "card": "compactness",
+   "source_id": "ok-topology-7",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.1",
+   "pdf_page": 18,
+   "printed_page": 18,
+   "status": "verified"
+  },
+  {
+   "card": "continuity-metric",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Definition 7.5.1",
+   "pdf_page": 288,
+   "printed_page": 288,
+   "status": "verified"
+  },
+  {
+   "card": "continuity-metric",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.5.2",
+   "pdf_page": 288,
+   "printed_page": 288,
+   "status": "verified"
+  },
+  {
+   "card": "continuity-metric",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Lemma 7.5.7",
+   "pdf_page": 290,
+   "printed_page": 290,
+   "status": "verified"
+  },
+  {
    "card": "contraction-vfi",
    "source_id": "acemoglu-2007",
    "ch": "",
@@ -1478,6 +1646,56 @@
    "status": "to_check"
   },
   {
+   "card": "correspondences",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.H",
+   "result": "Definition M.H.3",
+   "pdf_page": 956,
+   "printed_page": 950,
+   "status": "verified"
+  },
+  {
+   "card": "correspondences",
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Definition 10",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "card": "correspondences",
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Definition 16",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "card": "correspondences",
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 11",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "card": "correspondences",
+   "source_id": "border-correspondences",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 19",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
    "card": "envelope",
    "source_id": "milgrom-segal-2002",
    "ch": "",
@@ -1504,7 +1722,7 @@
    "section": "M.L",
    "result": "Theorem M.L.1",
    "pdf_page": 971,
-   "printed_page": 960,
+   "printed_page": 965,
    "status": "verified"
   },
   {
@@ -1564,7 +1782,7 @@
    "section": "M.K",
    "result": "Theorem M.K.2",
    "pdf_page": 965,
-   "printed_page": 954,
+   "printed_page": 959,
    "status": "verified"
   },
   {
@@ -1658,6 +1876,36 @@
    "status": "verified"
   },
   {
+   "card": "metric-open-closed",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Definition 7.2.1",
+   "pdf_page": 264,
+   "printed_page": 264,
+   "status": "verified"
+  },
+  {
+   "card": "metric-open-closed",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Definition 7.2.4",
+   "pdf_page": 264,
+   "printed_page": 264,
+   "status": "verified"
+  },
+  {
+   "card": "metric-open-closed",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.F",
+   "result": "Theorem M.F.1",
+   "pdf_page": 950,
+   "printed_page": 944,
+   "status": "verified"
+  },
+  {
    "card": "monotone-convergence",
    "source_id": "lebl",
    "ch": "",
@@ -1674,7 +1922,7 @@
    "section": "",
    "result": "Proposition 8",
    "pdf_page": 49,
-   "printed_page": 43,
+   "printed_page": 51,
    "status": "verified"
   },
   {
@@ -1766,6 +2014,46 @@
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"
+  },
+  {
+   "card": "weierstrass",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.5.6",
+   "pdf_page": 290,
+   "printed_page": 290,
+   "status": "verified"
+  },
+  {
+   "card": "weierstrass",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.F",
+   "result": "Theorem M.F.2",
+   "pdf_page": 951,
+   "printed_page": 945,
+   "status": "verified"
+  },
+  {
+   "card": "weierstrass",
+   "source_id": "border-metricspaces",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 16",
+   "pdf_page": 14,
+   "printed_page": 14,
+   "status": "verified"
+  },
+  {
+   "card": "weierstrass",
+   "source_id": "border-metricspaces",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 15",
+   "pdf_page": 14,
+   "printed_page": 14,
+   "status": "verified"
   }
  ]
 }

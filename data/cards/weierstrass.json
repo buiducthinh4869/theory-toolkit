@@ -1,0 +1,355 @@
+{
+ "id": "weierstrass",
+ "layer": 1,
+ "module": "1.2",
+ "order": 4,
+ "title": {
+  "vi": "Định lý Weierstrass",
+  "en": "The Weierstrass theorem"
+ },
+ "hook": {
+  "vi": "Khi nào một bài toán tối đa hóa lợi ích hay tối thiểu hóa chi phí chắc chắn có nghiệm, trước khi giải điều kiện bậc nhất?",
+  "en": "When is a utility maximization or cost minimization problem sure to have a solution, before any first-order condition is solved?"
+ },
+ "intuition": {
+  "vi": "Đi theo một dãy điểm có giá trị tiến tới cận trên. Tập compact cho một dãy con hội tụ về một điểm trong tập. Hàm liên tục đưa giá trị tại các điểm đó về giá trị tại điểm giới hạn, nên cận trên đạt được.\n\nMỗi giả thiết chặn một lối thoát. Tập không đóng: điểm tốt nhất là một lỗ trên biên. Tập không bị chặn: giá trị tốt hơn mãi khi đi ra vô cùng. Hàm nhảy: giá trị rơi xuống đúng tại điểm giới hạn.",
+  "en": "Follow a sequence of points whose values approach the supremum. A compact set gives a subsequence converging to a point of the set. A continuous function carries the values at those points to the value at the limit, so the supremum is attained.\n\nEach hypothesis closes one escape route. A set that is not closed: the best point is a hole on the boundary. An unbounded set: values keep improving toward infinity. A jump: the value drops exactly at the limit point."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "nửa liên tục trên",
+    "en": "upper semicontinuous"
+   },
+   "text": {
+    "vi": "$f:K\\to\\mathbb{R}$ nửa liên tục trên tại $x$ nếu $\\limsup_n f(x_n)\\le f(x)$ với mọi dãy $x_n\\to x$ trong $K$. Tương đương: mọi tập $\\{x\\in K:f(x)\\ge\\alpha\\}$ đóng trong $K$.",
+    "en": "$f:K\\to\\mathbb{R}$ is upper semicontinuous at $x$ if $\\limsup_n f(x_n)\\le f(x)$ for every sequence $x_n\\to x$ in $K$. Equivalently, every set $\\{x\\in K:f(x)\\ge\\alpha\\}$ is closed in $K$."
+   }
+  },
+  {
+   "term": {
+    "vi": "điểm cực đại toàn cục",
+    "en": "global maximizer"
+   },
+   "text": {
+    "vi": "$x^*\\in K$ với $f(x^*)\\ge f(x)$ với mọi $x\\in K$.",
+    "en": "$x^*\\in K$ with $f(x^*)\\ge f(x)$ for every $x\\in K$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) Cho $K$ là một tập con khác rỗng, compact của một không gian metric (trên $\\mathbb{R}^n$: đóng và bị chặn), và $f:K\\to\\mathbb{R}$ liên tục. Khi đó $f$ bị chặn và đạt giá trị lớn nhất và nhỏ nhất trên $K$.\n\n(b) Nếu $f$ chỉ nửa liên tục trên, $f$ vẫn đạt giá trị lớn nhất trên $K$.\n\n(c) Cho $S\\subseteq\\mathbb{R}^n$ đóng, $f:S\\to\\mathbb{R}$ liên tục, và $x_0\\in S$ sao cho tập $\\{x\\in S:f(x)\\ge f(x_0)\\}$ bị chặn. Khi đó $f$ đạt giá trị lớn nhất trên $S$.\n\nCác giả thiết là điều kiện đủ, không phải điều kiện cần: $f(x)=-x^2$ đạt giá trị lớn nhất trên $\\mathbb{R}$, dù $\\mathbb{R}$ không compact. Định lý chỉ cho sự tồn tại, không cho tính duy nhất, và không cho cách tìm nghiệm.",
+  "en": "(a) Let $K$ be a nonempty compact subset of a metric space (in $\\mathbb{R}^n$: closed and bounded), and $f:K\\to\\mathbb{R}$ continuous. Then $f$ is bounded and attains a maximum and a minimum on $K$.\n\n(b) If $f$ is only upper semicontinuous, $f$ still attains a maximum on $K$.\n\n(c) Let $S\\subseteq\\mathbb{R}^n$ be closed, $f:S\\to\\mathbb{R}$ continuous, and $x_0\\in S$ such that the set $\\{x\\in S:f(x)\\ge f(x_0)\\}$ is bounded. Then $f$ attains a maximum on $S$.\n\nThe hypotheses are sufficient, not necessary: $f(x)=-x^2$ attains a maximum on $\\mathbb{R}$, although $\\mathbb{R}$ is not compact. The theorem gives existence only, not uniqueness, and no way to find the solution."
+ },
+ "conditions": [
+  {
+   "viz_key": "closed",
+   "cond": {
+    "vi": "$K$ đóng",
+    "en": "$K$ is closed"
+   },
+   "role": {
+    "vi": "Giữ giới hạn của dãy cực đại hóa ở trong $K$.",
+    "en": "It keeps the limit of a maximizing sequence inside $K$."
+   },
+   "counterexample": {
+    "vi": "$f(x)=x/(1+x)$ trên $K=[0,2)$. $\\sup_K f=\\tfrac23$, nhưng $f(x)<\\tfrac23$ với mọi $x<2$. Dãy $x_n=2-\\tfrac1n$ có $f(x_n)\\to\\tfrac23$ và hội tụ về $2\\notin K$.",
+    "en": "$f(x)=x/(1+x)$ on $K=[0,2)$. $\\sup_K f=\\tfrac23$, but $f(x)<\\tfrac23$ for every $x<2$. The sequence $x_n=2-\\tfrac1n$ has $f(x_n)\\to\\tfrac23$ and converges to $2\\notin K$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần tập mức trên $\\{x\\in K:f(x)\\ge f(x_0)\\}$ đóng với một $x_0$, như ở (c).",
+    "en": "It suffices that one upper level set $\\{x\\in K:f(x)\\ge f(x_0)\\}$ be closed, as in (c)."
+   }
+  },
+  {
+   "viz_key": "bounded",
+   "cond": {
+    "vi": "$K$ bị chặn",
+    "en": "$K$ is bounded"
+   },
+   "role": {
+    "vi": "Ngăn dãy cực đại hóa chạy ra vô cùng, để có dãy con hội tụ.",
+    "en": "It stops a maximizing sequence from running off to infinity, so that a subsequence converges."
+   },
+   "counterexample": {
+    "vi": "$f(x)=x/(1+x)$ trên $K=[0,\\infty)$, đóng nhưng không bị chặn. $\\sup_K f=1$ không đạt: $f(x)<1$ với mọi $x$, và $f(n)\\to1$.",
+    "en": "$f(x)=x/(1+x)$ on $K=[0,\\infty)$, closed but unbounded. $\\sup_K f=1$ is not attained: $f(x)<1$ for every $x$, and $f(n)\\to1$."
+   },
+   "weaker": {
+    "vi": "Tính cưỡng bức (coercivity), như ở (c): một tập mức trên khác rỗng bị chặn. Với bài toán tối thiểu hóa: $f(x)\\to\\infty$ khi $\\|x\\|\\to\\infty$.",
+    "en": "Coercivity, as in (c): some nonempty upper level set is bounded. For minimization: $f(x)\\to\\infty$ as $\\|x\\|\\to\\infty$."
+   }
+  },
+  {
+   "viz_key": "cont",
+   "cond": {
+    "vi": "$f$ liên tục",
+    "en": "$f$ is continuous"
+   },
+   "role": {
+    "vi": "Đưa giá trị tại các điểm của dãy về giá trị tại điểm giới hạn.",
+    "en": "It carries the values along the sequence to the value at the limit point."
+   },
+   "counterexample": {
+    "vi": "$K=[0,2]$, $f(x)=x/(1+x)$ khi $x<2$ và $f(2)=0$. $\\sup_K f=\\tfrac23$ không đạt: dãy $2-\\tfrac1n$ hội tụ về $2$, nhưng $f$ rơi xuống $0$ tại đó.",
+    "en": "$K=[0,2]$, $f(x)=x/(1+x)$ for $x<2$ and $f(2)=0$. $\\sup_K f=\\tfrac23$ is not attained: the sequence $2-\\tfrac1n$ converges to $2$, but $f$ drops to $0$ there."
+   },
+   "weaker": {
+    "vi": "Nửa liên tục trên đủ cho giá trị lớn nhất, như ở (b). Hàm trong phản ví dụ nửa liên tục dưới tại $2$, không nửa liên tục trên.",
+    "en": "Upper semicontinuity suffices for a maximum, as in (b). The function in the counterexample is lower semicontinuous at $2$, not upper semicontinuous."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$K$ khác rỗng",
+    "en": "$K$ is nonempty"
+   },
+   "role": {
+    "vi": "Bảo đảm có ít nhất một ứng viên, để $\\sup$ là một số thực.",
+    "en": "It guarantees at least one candidate, so that the $\\sup$ is a real number."
+   },
+   "counterexample": {
+    "vi": "Tập ngân sách $\\{x\\ge0:p\\cdot x\\le w\\}$ với $w<0$ là rỗng và compact. Bài toán không có nghiệm vì không có lựa chọn khả thi nào.",
+    "en": "The budget set $\\{x\\ge0:p\\cdot x\\le w\\}$ with $w<0$ is empty and compact. The problem has no solution because there is no feasible choice."
+   },
+   "weaker": {
+    "vi": "Không có điều kiện yếu hơn; cần kiểm tra trực tiếp, ví dụ chỉ ra một điểm khả thi.",
+    "en": "No weaker form exists; it has to be checked directly, for instance by exhibiting a feasible point."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Lấy dãy cực đại hóa $f(x_n)\\to\\sup_Kf$. Compact cho dãy con hội tụ về $x^*\\in K$. Liên tục, hay chỉ nửa liên tục trên, cho $f(x^*)\\ge\\sup_Kf$. Phần (c) thu hẹp bài toán về một tập mức trên compact.",
+  "en": "Take a maximizing sequence $f(x_n)\\to\\sup_Kf$. Compactness gives a subsequence converging to some $x^*\\in K$. Continuity, or just upper semicontinuity, gives $f(x^*)\\ge\\sup_Kf$. Part (c) reduces the problem to a compact upper level set."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Dãy cực đại hóa.",
+    "en": "A maximizing sequence."
+   },
+   "argument": {
+    "vi": "$K\\ne\\varnothing$ (điều kiện 4), nên $s=\\sup_Kf\\in(-\\infty,+\\infty]$ có nghĩa. Theo định nghĩa của cận trên, có $x_n\\in K$ với $f(x_n)\\to s$ (nếu $s=+\\infty$, chọn $f(x_n)>n$).",
+    "en": "$K\\ne\\varnothing$ (condition 4), so $s=\\sup_Kf\\in(-\\infty,+\\infty]$ makes sense. By the definition of the supremum, there are $x_n\\in K$ with $f(x_n)\\to s$ (if $s=+\\infty$, choose $f(x_n)>n$)."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(a) Giá trị lớn nhất đạt được.",
+    "en": "(a) The maximum is attained."
+   },
+   "argument": {
+    "vi": "$K$ đóng (điều kiện 1) và bị chặn (điều kiện 2), nên trên $\\mathbb{R}^n$ compact theo Heine–Borel. Có dãy con $x_{n_k}\\to x^*\\in K$. $f$ liên tục (điều kiện 3), nên $f(x_{n_k})\\to f(x^*)$. Nhưng $f(x_{n_k})\\to s$, nên $s=f(x^*)$ là hữu hạn và đạt được. Giá trị nhỏ nhất: áp dụng cho $-f$. $f$ bị chặn vì cả $\\max$ và $\\min$ hữu hạn.",
+    "en": "$K$ is closed (condition 1) and bounded (condition 2), so in $\\mathbb{R}^n$ it is compact by Heine–Borel. There is a subsequence $x_{n_k}\\to x^*\\in K$. $f$ is continuous (condition 3), so $f(x_{n_k})\\to f(x^*)$. But $f(x_{n_k})\\to s$, so $s=f(x^*)$ is finite and attained. For the minimum apply this to $-f$. $f$ is bounded because both the $\\max$ and the $\\min$ are finite."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Nửa liên tục trên.",
+    "en": "(b) Upper semicontinuity."
+   },
+   "argument": {
+    "vi": "Với dãy con như trên, $x_{n_k}\\to x^*\\in K$ (điều kiện 1 và 2). Nửa liên tục trên cho $f(x^*)\\ge\\limsup_kf(x_{n_k})=s$. Vì $f(x^*)$ là một số thực, $s<\\infty$, và $f(x^*)\\ge s\\ge f(x^*)$ nên $f(x^*)=s$.",
+    "en": "With the subsequence above, $x_{n_k}\\to x^*\\in K$ (conditions 1 and 2). Upper semicontinuity gives $f(x^*)\\ge\\limsup_kf(x_{n_k})=s$. Since $f(x^*)$ is a real number, $s<\\infty$, and $f(x^*)\\ge s\\ge f(x^*)$, so $f(x^*)=s$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Thu hẹp về một tập mức trên.",
+    "en": "(c) Reduction to an upper level set."
+   },
+   "argument": {
+    "vi": "Đặt $K'=\\{x\\in S:f(x)\\ge f(x_0)\\}$. $K'$ chứa $x_0$ nên khác rỗng. $K'=f^{-1}([f(x_0),\\infty))$ đóng trong $S$ vì $f$ liên tục (điều kiện 3), và $S$ đóng, nên $K'$ đóng trong $\\mathbb{R}^n$. $K'$ bị chặn theo giả thiết. Theo (a), $f$ đạt giá trị lớn nhất trên $K'$ tại $x^*$. Với $x\\in S\\setminus K'$, $f(x)<f(x_0)\\le f(x^*)$. Vậy $x^*$ là điểm cực đại trên cả $S$.",
+    "en": "Let $K'=\\{x\\in S:f(x)\\ge f(x_0)\\}$. $K'$ contains $x_0$, so it is nonempty. $K'=f^{-1}([f(x_0),\\infty))$ is closed in $S$ because $f$ is continuous (condition 3), and $S$ is closed, so $K'$ is closed in $\\mathbb{R}^n$. $K'$ is bounded by hypothesis. By (a), $f$ attains a maximum on $K'$ at some $x^*$. For $x\\in S\\setminus K'$, $f(x)<f(x_0)\\le f(x^*)$. So $x^*$ is a maximizer on all of $S$."
+   },
+   "uses": [
+    3,
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 3.D",
+    "en": "Mas-Colell, Whinston and Green (1995), Microeconomic Theory, section 3.D"
+   },
+   "where": {
+    "vi": "Bài toán tối đa hóa lợi ích có nghiệm khi giá dương ngặt và lợi ích liên tục: tập ngân sách khác rỗng (chứa $0$ khi $w\\ge0$) và compact. Đây là bước đầu tiên trước khi định nghĩa hàm cầu Walras.",
+    "en": "The utility maximization problem has a solution when prices are strictly positive and utility is continuous: the budget set is nonempty (it contains $0$ when $w\\ge0$) and compact. This is the first step before Walrasian demand can be defined."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Newey và McFadden (1994), Large Sample Estimation and Hypothesis Testing, Handbook of Econometrics vol. 4",
+    "en": "Newey and McFadden (1994), Large Sample Estimation and Hypothesis Testing, Handbook of Econometrics vol. 4"
+   },
+   "where": {
+    "vi": "Ước lượng hợp lý cực đại tồn tại khi hàm hợp lý liên tục theo tham số trên một không gian tham số compact. Không có tính compact, hàm hợp lý có thể tăng mãi, ví dụ khi phương sai của một thành phần hỗn hợp tiến về $0$.",
+    "en": "The maximum likelihood estimator exists when the likelihood is continuous in the parameter on a compact parameter space. Without compactness the likelihood can increase without bound, for instance when the variance of one mixture component goes to $0$."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Coi định lý là điều kiện cần.** $\\max_{x\\in\\mathbb{R}}(-x^2)=0$ tồn tại dù $\\mathbb{R}$ không compact. Khi giả thiết không thỏa, định lý không nói gì; cần một lập luận khác, như (c).",
+   "en": "**Reading the theorem as a necessary condition.** $\\max_{x\\in\\mathbb{R}}(-x^2)=0$ exists although $\\mathbb{R}$ is not compact. When the hypotheses fail the theorem says nothing; another argument, such as (c), is needed."
+  },
+  {
+   "vi": "**Giải điều kiện bậc nhất trước khi biết nghiệm tồn tại.** $f(x)=x^3-3x$ trên $\\mathbb{R}$ có $f'(\\pm1)=0$, nhưng không có giá trị lớn nhất hay nhỏ nhất toàn cục: $f(x)\\to\\pm\\infty$. Điều kiện bậc nhất chỉ chọn ra ứng viên khi đã biết nghiệm tồn tại và nằm ở phần trong.",
+   "en": "**Solving first-order conditions before knowing a solution exists.** $f(x)=x^3-3x$ on $\\mathbb{R}$ has $f'(\\pm1)=0$, but no global maximum or minimum: $f(x)\\to\\pm\\infty$. First-order conditions only select candidates once a solution is known to exist and to lie in the interior."
+  },
+  {
+   "vi": "**Quên rằng giá bằng $0$ làm tập ngân sách không bị chặn.** Với $p=(1,0)$ và lợi ích tăng ngặt theo hàng hóa thứ hai, cầu không tồn tại.",
+   "en": "**Forgetting that a zero price makes the budget set unbounded.** With $p=(1,0)$ and utility strictly increasing in the second good, demand does not exist."
+  }
+ ],
+ "prereqs": [
+  "compactness",
+  "continuity-metric"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Cho $f:\\mathbb{R}\\to\\mathbb{R}$ liên tục với $\\lim_{x\\to-\\infty}f(x)=\\lim_{x\\to+\\infty}f(x)=0$. Chứng minh $f$ có giá trị lớn nhất hoặc giá trị nhỏ nhất trên $\\mathbb{R}$. Cho một ví dụ mà $f$ chỉ có một trong hai.",
+    "en": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be continuous with $\\lim_{x\\to-\\infty}f(x)=\\lim_{x\\to+\\infty}f(x)=0$. Prove that $f$ has a maximum or a minimum on $\\mathbb{R}$. Give an example where $f$ has only one of the two."
+   },
+   "hints": [
+    {
+     "vi": "Nếu $f\\equiv0$ thì xong. Nếu không, giả sử $f(x_0)>0$ với một $x_0$.",
+     "en": "If $f\\equiv0$ there is nothing to prove. Otherwise suppose $f(x_0)>0$ for some $x_0$."
+    },
+    {
+     "vi": "Ngoài một đoạn $[a,b]$ đủ lớn, $f<\\tfrac12f(x_0)$.",
+     "en": "Outside a large enough interval $[a,b]$, $f<\\tfrac12f(x_0)$."
+    }
+   ],
+   "solution": {
+    "vi": "Nếu $f\\equiv0$, mọi điểm vừa là cực đại vừa là cực tiểu. Nếu không, có $x_0$ với $f(x_0)\\ne0$; xét $f(x_0)>0$ (trường hợp $f(x_0)<0$ áp dụng cho $-f$ và cho giá trị nhỏ nhất).\n\nVì $f\\to0$ ở hai đầu, có $a<x_0<b$ sao cho $f(x)<\\tfrac12f(x_0)$ khi $x<a$ hoặc $x>b$. $[a,b]$ khác rỗng và compact, $f$ liên tục, nên theo (a) có $x^*\\in[a,b]$ với $f(x^*)\\ge f(x)$ trên $[a,b]$. Đặc biệt $f(x^*)\\ge f(x_0)>\\tfrac12f(x_0)>f(x)$ với mọi $x\\notin[a,b]$. Vậy $x^*$ là điểm cực đại trên $\\mathbb{R}$.\n\nVí dụ: $f(x)=e^{-x^2}$ có giá trị lớn nhất $1$ tại $0$. Giá trị nhỏ nhất không tồn tại vì $f>0$ và $\\inf f=0$.",
+    "en": "If $f\\equiv0$, every point is both a maximizer and a minimizer. Otherwise some $x_0$ has $f(x_0)\\ne0$; take $f(x_0)>0$ (the case $f(x_0)<0$ applies the argument to $-f$ and gives a minimum).\n\nSince $f\\to0$ at both ends, there are $a<x_0<b$ with $f(x)<\\tfrac12f(x_0)$ for $x<a$ or $x>b$. $[a,b]$ is nonempty and compact and $f$ is continuous, so by (a) there is $x^*\\in[a,b]$ with $f(x^*)\\ge f(x)$ on $[a,b]$. In particular $f(x^*)\\ge f(x_0)>\\tfrac12f(x_0)>f(x)$ for every $x\\notin[a,b]$. So $x^*$ is a maximizer on $\\mathbb{R}$.\n\nExample: $f(x)=e^{-x^2}$ has maximum $1$ at $0$. It has no minimum because $f>0$ and $\\inf f=0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Một doanh nghiệp tối thiểu hóa chi phí $rK+wL$ với $r,w>0$, chịu ràng buộc $K,L\\ge0$ và $K^aL^{1-a}\\ge q$, với $a\\in(0,1)$ và $q>0$. (a) Chứng minh tập khả thi đóng, lồi nhưng không compact. (b) Chứng minh bài toán có nghiệm.",
+    "en": "A firm minimizes the cost $rK+wL$ with $r,w>0$, subject to $K,L\\ge0$ and $K^aL^{1-a}\\ge q$, with $a\\in(0,1)$ and $q>0$. (a) Prove that the feasible set is closed and convex but not compact. (b) Prove that the problem has a solution."
+   },
+   "hints": [
+    {
+     "vi": "Với tính không bị chặn: giữ $K$ rất lớn và chọn $L$ vừa đủ.",
+     "en": "For unboundedness: keep $K$ very large and pick $L$ just large enough."
+    },
+    {
+     "vi": "Chọn một điểm khả thi $(K_0,L_0)$ và chỉ xét các điểm có chi phí không quá $rK_0+wL_0$.",
+     "en": "Pick a feasible point $(K_0,L_0)$ and consider only points whose cost is at most $rK_0+wL_0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $F(K,L)=K^aL^{1-a}$ liên tục trên $\\mathbb{R}^2_+$, nên $S=\\{(K,L)\\in\\mathbb{R}^2_+:F\\ge q\\}$ đóng (nghịch ảnh của $[q,\\infty)$ trong tập đóng $\\mathbb{R}^2_+$). $F$ lõm (Cobb–Douglas với tổng số mũ bằng $1$), nên tập mức trên $S$ lồi. Với $K=M$ và $L=(q/M^a)^{1/(1-a)}$, $F(K,L)=q$, nên $(M,L)\\in S$ với mọi $M>0$: $S$ không bị chặn và không compact.\n\n(b) Điểm $(K_0,L_0)=(q,q)$ khả thi vì $F(q,q)=q$. Đặt $c_0=rq+wq$ và $S'=\\{(K,L)\\in S:rK+wL\\le c_0\\}$. $S'$ khác rỗng, đóng (giao hai tập đóng) và bị chặn vì $0\\le K\\le c_0/r$, $0\\le L\\le c_0/w$. Chi phí liên tục, nên theo (a) của định lý nó đạt giá trị nhỏ nhất trên $S'$ tại $(K^*,L^*)$. Mọi điểm của $S\\setminus S'$ có chi phí $>c_0\\ge rK^*+wL^*$. Vậy $(K^*,L^*)$ là nghiệm trên $S$. Đây là phần (c) của định lý áp dụng cho $-(rK+wL)$.",
+    "en": "(a) $F(K,L)=K^aL^{1-a}$ is continuous on $\\mathbb{R}^2_+$, so $S=\\{(K,L)\\in\\mathbb{R}^2_+:F\\ge q\\}$ is closed (the preimage of $[q,\\infty)$ within the closed set $\\mathbb{R}^2_+$). $F$ is concave (Cobb–Douglas with exponents summing to $1$), so its upper level set $S$ is convex. With $K=M$ and $L=(q/M^a)^{1/(1-a)}$, $F(K,L)=q$, so $(M,L)\\in S$ for every $M>0$: $S$ is unbounded and not compact.\n\n(b) The point $(K_0,L_0)=(q,q)$ is feasible since $F(q,q)=q$. Put $c_0=rq+wq$ and $S'=\\{(K,L)\\in S:rK+wL\\le c_0\\}$. $S'$ is nonempty, closed (an intersection of two closed sets) and bounded because $0\\le K\\le c_0/r$ and $0\\le L\\le c_0/w$. The cost is continuous, so by part (a) of the theorem it attains a minimum on $S'$ at some $(K^*,L^*)$. Every point of $S\\setminus S'$ costs more than $c_0\\ge rK^*+wL^*$. So $(K^*,L^*)$ solves the problem on $S$. This is part (c) of the theorem applied to $-(rK+wL)$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "(a) Chứng minh phần (b) của định lý trên $K=[0,1]$ bằng tập mức trên: các tập $\\{f\\ge\\alpha\\}$ với $\\alpha<\\sup f$ là đóng, khác rỗng và lồng nhau. (b) Chỉ ra một hàm nửa liên tục dưới trên $[0,1]$ không có giá trị lớn nhất. (c) Hàm $f(x)=\\lfloor x\\rfloor$ trên $[0,2]$ có nửa liên tục trên không? Nó có giá trị lớn nhất không?",
+    "en": "(a) Prove part (b) of the theorem on $K=[0,1]$ using upper level sets: the sets $\\{f\\ge\\alpha\\}$ with $\\alpha<\\sup f$ are closed, nonempty and nested. (b) Give a lower semicontinuous function on $[0,1]$ with no maximum. (c) Is $f(x)=\\lfloor x\\rfloor$ on $[0,2]$ upper semicontinuous? Does it have a maximum?"
+   },
+   "hints": [
+    {
+     "vi": "Họ tập đóng lồng nhau, khác rỗng, trong một tập compact có giao khác rỗng.",
+     "en": "A nested family of nonempty closed sets in a compact set has nonempty intersection."
+    },
+    {
+     "vi": "Với (b), dùng một hàm tăng có giá trị nhỏ tại điểm cuối.",
+     "en": "For (b), use an increasing function with a low value at the right endpoint."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Cho $s=\\sup f\\in(-\\infty,\\infty]$ và $\\alpha_k\\uparrow s$ với $\\alpha_k<s$. Mỗi $F_k=\\{f\\ge\\alpha_k\\}$ khác rỗng (vì $\\alpha_k<s$), đóng (nửa liên tục trên) và $F_{k+1}\\subseteq F_k$. Nếu $\\bigcap_kF_k=\\varnothing$, các tập mở $[0,1]\\setminus F_k$ phủ $[0,1]$, nên hữu hạn tập phủ được; vì chúng tăng, một tập $[0,1]\\setminus F_m$ đã phủ $[0,1]$, tức $F_m=\\varnothing$, mâu thuẫn. Vậy có $x^*\\in\\bigcap_kF_k$, và $f(x^*)\\ge\\alpha_k$ với mọi $k$, nên $f(x^*)\\ge s$. Do đó $s$ hữu hạn và $f(x^*)=s$.\n\n(b) $f(x)=x$ khi $x<1$ và $f(1)=0$. Tại $1$: $\\liminf_{x\\to1}f(x)=0\\ge f(1)$, nên $f$ nửa liên tục dưới; ở các điểm khác $f$ liên tục. $\\sup f=1$ không đạt.\n\n(c) $\\lfloor x\\rfloor$ bằng $0$ trên $[0,1)$, bằng $1$ trên $[1,2)$ và bằng $2$ tại $2$. Các tập $\\{f\\ge\\alpha\\}$ là $[0,2]$, $[1,2]$, $\\{2\\}$ hoặc $\\varnothing$, đều đóng, nên $f$ nửa liên tục trên. Giá trị lớn nhất là $2$, đạt tại $x=2$, đúng như (b) dự báo.",
+    "en": "(a) Let $s=\\sup f\\in(-\\infty,\\infty]$ and $\\alpha_k\\uparrow s$ with $\\alpha_k<s$. Each $F_k=\\{f\\ge\\alpha_k\\}$ is nonempty (since $\\alpha_k<s$), closed (upper semicontinuity), and $F_{k+1}\\subseteq F_k$. If $\\bigcap_kF_k=\\varnothing$, the open sets $[0,1]\\setminus F_k$ cover $[0,1]$, so finitely many of them do; since they increase, one set $[0,1]\\setminus F_m$ already covers $[0,1]$, so $F_m=\\varnothing$, a contradiction. Hence some $x^*\\in\\bigcap_kF_k$ has $f(x^*)\\ge\\alpha_k$ for all $k$, so $f(x^*)\\ge s$. So $s$ is finite and $f(x^*)=s$.\n\n(b) $f(x)=x$ for $x<1$ and $f(1)=0$. At $1$: $\\liminf_{x\\to1}f(x)=0\\ge f(1)$, so $f$ is lower semicontinuous; at other points $f$ is continuous. $\\sup f=1$ is not attained.\n\n(c) $\\lfloor x\\rfloor$ is $0$ on $[0,1)$, $1$ on $[1,2)$ and $2$ at $2$. The sets $\\{f\\ge\\alpha\\}$ are $[0,2]$, $[1,2]$, $\\{2\\}$ or $\\varnothing$, all closed, so $f$ is upper semicontinuous. The maximum is $2$, attained at $x=2$, as (b) predicts."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.5.6",
+   "pdf_page": 290,
+   "printed_page": 290,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.F",
+   "result": "Theorem M.F.2",
+   "pdf_page": 951,
+   "printed_page": 945,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-metricspaces",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 16",
+   "pdf_page": 14,
+   "printed_page": 14,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-metricspaces",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 15",
+   "pdf_page": 14,
+   "printed_page": 14,
+   "status": "verified"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Hàm liên tục có giới hạn 0 ở hai đầu",
+    "en": "A continuous function with limit 0 at both ends"
+   },
+   "exercise": 1
+  },
+  {
+   "exam": "CASED Optimization K6",
+   "topic": {
+    "vi": "Tối thiểu hóa chi phí trên tập khả thi không bị chặn",
+    "en": "Cost minimization on an unbounded feasible set"
+   },
+   "exercise": 2
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$s=\\sup_Kf$",
+   "meaning": {
+    "vi": "cận trên của $f$ trên $K$, có thể bằng $+\\infty$ trước khi chứng minh",
+    "en": "the supremum of $f$ on $K$, possibly $+\\infty$ before the proof"
+   }
+  }
+ ],
+ "viz": "weierstrass"
+}
