@@ -1,17 +1,18 @@
 /* Theory Toolkit: hệ thống thiết kế.
-   Ý tưởng: vở ô ly. Chữ viết bằng mực tím. Mực đỏ chỉ dùng khi một điều kiện bị phá, và cho trích dẫn cần đối chiếu. */
+   Ý tưởng: vở ô ly. Bảng màu: cửa gỗ xanh, tường vữa ngà, gỗ nâu, be đào. Chữ viết bằng mực xanh. Mực đỏ chỉ dùng khi một điều kiện bị phá, và cho trích dẫn cần đối chiếu. */
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#f7efd8, #1d1930);
-  --sheet: light-dark(#fdf9ec, #262140);       /* tờ giấy kẻ ô đặt trên trang */
-  --ink: light-dark(#2a2058, #eee6d2);          /* mực tím */
-  --ink-2: light-dark(#5d5480, #b5abc9);        /* mực loãng: chữ phụ, trục */
-  --line: light-dark(#cdbfd6, #4a4268);         /* nét kẻ, viền */
-  --grid-1: light-dark(#d9cce0, #40385f);       /* ô ly lớn */
-  --grid-2: light-dark(#ece3e6, #2f2950);       /* ô ly nhỏ */
-  --wash: light-dark(#2a205818, #eee6d21c);     /* vùng khả thi */
-  --broken: light-dark(#c4122f, #ff7183);       /* MỰC ĐỎ: điều kiện bị phá, trích dẫn cần đối chiếu */
-  --broken-wash: light-dark(#c4122f12, #ff71831f);
+  --paper: light-dark(#f5efe6, #1f3340);       /* tường vữa ngà / xanh đêm */
+  --sheet: light-dark(#fffcf7, #284050);       /* tờ giấy kẻ ô đặt trên trang */
+  --ink: light-dark(#173f57, #f3e7da);          /* mực xanh cửa gỗ */
+  --ink-2: light-dark(#4d6b7e, #a9c6d8);        /* mực loãng: chữ phụ, trục */
+  --accent: light-dark(#a8704a, #e8b48e);       /* nâu gỗ / đào: nhấn nhẹ */
+  --line: light-dark(#e0cbb5, #44606f);         /* nét kẻ, viền (be đào) */
+  --grid-1: light-dark(#e9d8c6, #3a5463);       /* ô ly lớn */
+  --grid-2: light-dark(#f2e8dc, #2e4756);       /* ô ly nhỏ */
+  --wash: light-dark(#1679a81a, #8eb4cf26);     /* vùng khả thi: xanh nhạt */
+  --broken: light-dark(#b8361e, #ff8f75);       /* MỰC ĐỎ: điều kiện bị phá, trích dẫn cần đối chiếu */
+  --broken-wash: light-dark(#b8361e12, #ff8f7520);
 
   --serif: "Literata Variable", "Literata", "Iowan Old Style", Georgia, serif;
   --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -76,7 +77,7 @@ main > .page-message { max-width: 40rem; }
 .ng > a, .nav > a { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); text-decoration: none; color: var(--ink-2); border-bottom: 1.5px solid transparent; line-height: 1.2; }
 .ng > a small { font: 400 11.5px var(--sans); }
 .ng > a:hover, .nav > a:hover { color: var(--ink); }
-.ng > a[aria-current], .nav > a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+.ng > a[aria-current], .nav > a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); border-bottom-width: 2px; }
 .menu { display: none; position: absolute; left: -14px; top: 100%; min-width: 270px; background: var(--sheet); border: 1px solid var(--line); padding: 6px 0; z-index: 30; }
 .menu a { display: flex; gap: 10px; align-items: center; min-height: 40px; padding: 6px 14px; text-decoration: none; color: var(--ink); font: 400 14px/1.35 var(--sans); }
 .menu a:hover { background: var(--wash); }
