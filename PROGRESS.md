@@ -8,14 +8,29 @@ Nothing is pushed or merged without Thinh's approval.
 | Step | State |
 |---|---|
 | 0. Inventory | done, 2026-12-21 |
-| 1. Restructure the source library | plan written, **waiting for "đồng ý"** |
-| 2. Open sources and text extraction | not started |
-| 3. Layer 1 content map | not started (second approval stop) |
+| 1. Restructure the source library | done, 2026-12-21: 92 files moved, hashes match, undo script tested |
+| 2. Open sources and text extraction | done except the OCR of MWG, which was still running at the time of writing |
+| 3. Layer 1 content map | written, **waiting for approval** |
 | 4. Site architecture | not started |
 | 5. Content, by module | not started |
 | 6. Finishing | not started |
 
-**Next:** after approval, run the move described in `00_admin/MOVE_PLAN.csv` of the local library, then Step 2.
+**Next:** after Thinh approves the map, Step 4 (schema v2, pages, nav, bilingual). Then Step 5, one module at a time.
+
+Commands, run in the library root:
+- `python 00_admin/extract_text.py` resumes the text extraction (finished pages are skipped).
+- `python 00_admin/build_toc.py` rebuilds every `toc.json`. Run it once after the MWG OCR ends.
+- `python 00_admin/download_open.py` rebuilds `MANIFEST.csv`; files already present are kept.
+
+In this repo: `python scripts/check_map.py --library <library root>` checks every citation in the map against the extracted page and rewrites `docs/layer1_map.md`.
+
+## Findings from Steps 2 and 3
+
+- The local Acemoglu draft ends with chapter 15 and the references. Chapters 16 to 31, including the mathematical appendix, are in its contents list only. `roadmap.html` and `data/sources.json` cite chapters 16, 17, 29, 30 and 31, so those citations cannot be checked here.
+- Chiang states few numbered theorems, and OCR misreads their Roman numerals. Cite it by section.
+- Kuhn and Tucker (1951) and Blackwell (1965): Project Euclid answered the download with a web page. Cite only. Topkis (1978): no author or university copy found. Cite only.
+- Upper hemicontinuity has two non-equivalent definitions in the sources. MWG M.H.3: closed graph, and bounded images of compact sets. Border, Definition 10: the open-neighbourhood definition. They agree for compact values. The constant correspondence with value R is uhc under Border and not under MWG.
+- `check_map.py` confirms that a result is on the stated page. It does not check that the card states it correctly; that is Step 5 and the reviewer.
 
 ## Baseline (commit 74eebcb, Windows, Node 24, Python 3.14)
 
@@ -50,5 +65,6 @@ Nothing is pushed or merged without Thinh's approval.
 
 ## Open items
 
-- Sign convention for constraints: the existing `kkt-cq` card uses g ≥ 0, the mockup uses g ≤ 0. Settle in the Step 3 map and `notation.html`.
+- Sign convention for constraints: the existing `kkt-cq` card uses g ≥ 0, the mockup uses g ≤ 0. MWG and Osborne write g ≤ c, Border g ≥ 0. Proposed: g ≤ 0.
+- Two cards proposed beyond the agreed minimum: `slater-saddlepoint` (1.4) and `stable-manifold` (1.5).
 - Two of the three textbooks are scans without a text layer, so Step 2 needs OCR. OCR garbles formulas; a citation is marked `verified` only after looking at the page image.

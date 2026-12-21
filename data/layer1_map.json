@@ -1,0 +1,2255 @@
+{
+ "layer": 1,
+ "status": "awaiting approval",
+ "modules": [
+  {
+   "id": "1.1",
+   "title": {
+    "vi": "Dãy số và hệ động lực rời rạc",
+    "en": "Sequences and discrete dynamics"
+   }
+  },
+  {
+   "id": "1.2",
+   "title": {
+    "vi": "Không gian metric và topo",
+    "en": "Metric spaces and topology"
+   }
+  },
+  {
+   "id": "1.3",
+   "title": {
+    "vi": "Giải tích lồi",
+    "en": "Convex analysis"
+   }
+  },
+  {
+   "id": "1.4",
+   "title": {
+    "vi": "Tối ưu tĩnh",
+    "en": "Static optimization"
+   }
+  },
+  {
+   "id": "1.5",
+   "title": {
+    "vi": "Phương trình vi phân và sai phân",
+    "en": "Differential and difference equations"
+   }
+  },
+  {
+   "id": "1.6",
+   "title": {
+    "vi": "Tối ưu động",
+    "en": "Dynamic optimization"
+   }
+  },
+  {
+   "id": "1.7",
+   "title": {
+    "vi": "Định lý điểm bất động",
+    "en": "Fixed-point theorems"
+   }
+  },
+  {
+   "id": "1.8",
+   "title": {
+    "vi": "Monotone comparative statics",
+    "en": "Monotone comparative statics"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "monotone-convergence",
+   "module": "1.1",
+   "order": 1,
+   "title": {
+    "vi": "Hội tụ đơn điệu",
+    "en": "Monotone convergence"
+   },
+   "prereqs": [],
+   "viz_plan": "Cobweb and time path of discrete Solow k(t+1) = (1-d)k + l k^a, with sliders for k0 and d.",
+   "breaks": "bounded: add linear growth and the sequence diverges; monotone: an oscillating bounded sequence",
+   "sources": [
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Theorem 2.1.10",
+     "pdf_page": 55,
+     "find": "Theorem 2.1.10",
+     "status": "verified",
+     "printed_page": 55
+    },
+    {
+     "source_id": "ok-raea-a",
+     "section": "",
+     "result": "Proposition 8",
+     "pdf_page": 49,
+     "find": "Proposition 8",
+     "status": "verified",
+     "printed_page": 43
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 1"
+    },
+    {
+     "file": "K10_Solutions_Both_Tests.tex",
+     "item": "Exercise 1"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 1"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "bolzano-weierstrass",
+   "module": "1.1",
+   "order": 2,
+   "title": {
+    "vi": "Bolzano–Weierstrass",
+    "en": "Bolzano–Weierstrass"
+   },
+   "prereqs": [
+    "monotone-convergence"
+   ],
+   "viz_plan": "Bisect the interval and pick out a convergent subsequence step by step.",
+   "breaks": "bounded: x(n) = n has no convergent subsequence",
+   "sources": [
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Theorem 2.3.8",
+     "pdf_page": 78,
+     "find": "Theorem 2.3.8",
+     "status": "verified",
+     "printed_page": 78
+    },
+    {
+     "source_id": "ok-raea-a",
+     "section": "",
+     "result": "Proposition 9",
+     "pdf_page": 49,
+     "find": "Proposition 9",
+     "status": "verified",
+     "printed_page": 43
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 5"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "cauchy-completeness",
+   "module": "1.1",
+   "order": 3,
+   "title": {
+    "vi": "Dãy Cauchy và tính đầy đủ",
+    "en": "Cauchy sequences and completeness"
+   },
+   "prereqs": [
+    "bolzano-weierstrass"
+   ],
+   "viz_plan": "Newton iterates for sqrt(2) in Q and in R: the tail shrinks in both, the limit exists only in R.",
+   "breaks": "completeness: the limit leaves Q",
+   "sources": [
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Theorem 2.4.5",
+     "pdf_page": 85,
+     "find": "Theorem 2.4.5",
+     "status": "verified",
+     "printed_page": 85
+    },
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Proposition 7.4.4",
+     "pdf_page": 279,
+     "find": "Proposition 7.4.4",
+     "status": "verified",
+     "printed_page": 279
+    },
+    {
+     "source_id": "ok-topology-3",
+     "section": "",
+     "result": "Proposition 1.8",
+     "pdf_page": 9,
+     "find": "Proposition 1.8",
+     "status": "verified",
+     "printed_page": 9
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 4"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "linear-difference",
+   "module": "1.1",
+   "order": 4,
+   "title": {
+    "vi": "Phương trình sai phân tuyến tính",
+    "en": "Linear difference equations"
+   },
+   "prereqs": [
+    "monotone-convergence"
+   ],
+   "viz_plan": "Roots of the characteristic equation in the complex plane next to the time path; drag the roots across the unit circle.",
+   "breaks": "|root| < 1: explosive or oscillating path",
+   "sources": [
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 2.2",
+     "pdf_page": 76,
+     "find": "Theorem 2.2",
+     "status": "verified",
+     "printed_page": 62
+    },
+    {
+     "source_id": "chiang",
+     "section": "17.2",
+     "result": "17.2",
+     "pdf_page": 559,
+     "find": "Solving a First-Order Difference Equation",
+     "status": "verified",
+     "printed_page": 546
+    },
+    {
+     "source_id": "chiang",
+     "section": "18.1",
+     "result": "18.1",
+     "pdf_page": 582,
+     "find": "Second-Order Linear Difference",
+     "status": "verified",
+     "printed_page": 569
+    },
+    {
+     "source_id": "osborne-55",
+     "section": "",
+     "result": "Proposition 9.1.1",
+     "pdf_page": null,
+     "find": "Proposition 9.1.1",
+     "status": "verified",
+     "printed_page": null
+    },
+    {
+     "source_id": "osborne-56",
+     "section": "",
+     "result": "Proposition 9.2.1",
+     "pdf_page": null,
+     "find": "Proposition 9.2.1",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 3"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 1"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "fixed-point-stability-1d",
+   "module": "1.1",
+   "order": 5,
+   "title": {
+    "vi": "Ổn định của điểm dừng một chiều",
+    "en": "Stability of a one-dimensional steady state"
+   },
+   "prereqs": [
+    "linear-difference"
+   ],
+   "viz_plan": "Cobweb for f(x) = x(1+r) - r x^2 with r on a slider, tangent slope shown at the steady state.",
+   "breaks": "|f'(x*)| < 1: steady state repels, a two-cycle appears; |f'| = 1 shown as the undecided case",
+   "sources": [
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 2.3",
+     "pdf_page": 77,
+     "find": "Theorem 2.3",
+     "status": "verified",
+     "printed_page": 63
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Corollary 2.1",
+     "pdf_page": 77,
+     "find": "Corollary 2.1",
+     "status": "verified",
+     "printed_page": 63
+    },
+    {
+     "source_id": "chiang",
+     "section": "17.6",
+     "result": "17.6",
+     "pdf_page": 575,
+     "find": "Nonlinear Difference Equations",
+     "status": "verified",
+     "printed_page": 562
+    },
+    {
+     "source_id": "quantecon-scalar-dynam",
+     "section": "",
+     "result": "Dynamics in One Dimension",
+     "pdf_page": null,
+     "find": "Dynamics in One Dimension",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 2"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 1"
+    },
+    {
+     "file": "K10_Solutions_Both_Tests.tex",
+     "item": "Exercise 1"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "metric-open-closed",
+   "module": "1.2",
+   "order": 1,
+   "title": {
+    "vi": "Không gian metric, tập mở và tập đóng",
+    "en": "Metric spaces, open and closed sets"
+   },
+   "prereqs": [
+    "cauchy-completeness"
+   ],
+   "viz_plan": "Drag a point and its epsilon-ball in open, closed and mixed sets under three norms.",
+   "breaks": "exploratory; also a sequence in a non-closed set converging outside it",
+   "sources": [
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Definition 7.2.1",
+     "pdf_page": 264,
+     "find": "Definition 7.2.1",
+     "status": "verified",
+     "printed_page": 264
+    },
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Definition 7.2.4",
+     "pdf_page": 264,
+     "find": "Definition 7.2.4",
+     "status": "verified",
+     "printed_page": 264
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.F",
+     "result": "Theorem M.F.1",
+     "pdf_page": 950,
+     "find": "Theorem M.F.1",
+     "status": "verified",
+     "printed_page": 939
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 6"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 8"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 9"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 2 Part 1"
+    },
+    {
+     "file": "K10_Solutions_Both_Tests.tex",
+     "item": "Exercise 2 Part 1"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 2 Part 1"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "compactness",
+   "module": "1.2",
+   "order": 2,
+   "title": {
+    "vi": "Tính compact",
+    "en": "Compactness"
+   },
+   "prereqs": [
+    "metric-open-closed",
+    "bolzano-weierstrass"
+   ],
+   "viz_plan": "A sequence of points in a set of R^2: watch for an accumulation point inside, at the missing boundary, or at infinity.",
+   "breaks": "closed; bounded; finite dimension (unit ball of l2) for Heine-Borel",
+   "sources": [
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Theorem 7.4.11",
+     "pdf_page": 282,
+     "find": "Theorem 7.4.11",
+     "status": "verified",
+     "printed_page": 282
+    },
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Theorem 7.4.14",
+     "pdf_page": 284,
+     "find": "Theorem 7.4.14",
+     "status": "verified",
+     "printed_page": 284
+    },
+    {
+     "source_id": "ok-topology-7",
+     "section": "",
+     "result": "Theorem 2.1",
+     "pdf_page": 18,
+     "find": "Theorem 2.1",
+     "status": "verified",
+     "printed_page": 18
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 6"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 8"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 10"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 2 Part 2"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 4 Part 2"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "continuity-metric",
+   "module": "1.2",
+   "order": 3,
+   "title": {
+    "vi": "Hàm liên tục",
+    "en": "Continuity"
+   },
+   "prereqs": [
+    "metric-open-closed"
+   ],
+   "viz_plan": "Epsilon band and the largest delta that works; drag the point, shrink epsilon, compare with a sequence.",
+   "breaks": "a jump: no delta works at the jump point",
+   "sources": [
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Definition 7.5.1",
+     "pdf_page": 288,
+     "find": "Definition 7.5.1",
+     "status": "verified",
+     "printed_page": 288
+    },
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Proposition 7.5.2",
+     "pdf_page": 288,
+     "find": "Proposition 7.5.2",
+     "status": "verified",
+     "printed_page": 288
+    },
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Lemma 7.5.7",
+     "pdf_page": 290,
+     "find": "Lemma 7.5.7",
+     "status": "verified",
+     "printed_page": 290
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 12"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 13"
+    },
+    {
+     "file": "K10_Solutions_Both_Tests.tex",
+     "item": "Exercise 3 Part 2"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "weierstrass",
+   "module": "1.2",
+   "order": 4,
+   "title": {
+    "vi": "Định lý Weierstrass",
+    "en": "Weierstrass theorem"
+   },
+   "prereqs": [
+    "compactness",
+    "continuity-metric"
+   ],
+   "viz_plan": "Maximum of f on a set with draggable endpoints; endpoints can be opened and f can be given a jump.",
+   "breaks": "closed; bounded; continuous",
+   "sources": [
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Theorem 7.5.6",
+     "pdf_page": 290,
+     "find": "Theorem 7.5.6",
+     "status": "verified",
+     "printed_page": 290
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.F",
+     "result": "Theorem M.F.2",
+     "pdf_page": 951,
+     "find": "Theorem M.F.2",
+     "status": "verified",
+     "printed_page": 940
+    },
+    {
+     "source_id": "border-metricspaces",
+     "section": "",
+     "result": "Theorem 16",
+     "pdf_page": 14,
+     "find": "16\\s+(Corollary|Theorem)",
+     "status": "verified",
+     "printed_page": 14
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 11"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 4 Part 3"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 4 Part 3"
+    }
+   ],
+   "gap": "",
+   "status": "planned in v1"
+  },
+  {
+   "id": "correspondences",
+   "module": "1.2",
+   "order": 5,
+   "title": {
+    "vi": "Ánh xạ đa trị: uhc, lhc, đồ thị đóng",
+    "en": "Correspondences: uhc, lhc, closed graph"
+   },
+   "prereqs": [
+    "compactness",
+    "continuity-metric"
+   ],
+   "viz_plan": "Budget set as prices and income move, next to the graph of a correspondence on R.",
+   "breaks": "income = 0 with a zero price breaks lhc; closed graph without compact values",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.H",
+     "result": "Definition M.H.3",
+     "pdf_page": 956,
+     "find": "Definition M.H.3",
+     "status": "verified",
+     "printed_page": 945
+    },
+    {
+     "source_id": "border-correspondences",
+     "section": "",
+     "result": "Definition 10",
+     "pdf_page": 4,
+     "find": "10\\s+Definition|Upper hemicontinuity",
+     "status": "verified",
+     "printed_page": 4
+    },
+    {
+     "source_id": "border-correspondences",
+     "section": "",
+     "result": "Definition 16",
+     "pdf_page": 7,
+     "find": "Definition 16",
+     "status": "verified",
+     "printed_page": 7
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 10"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "convex-sets-functions",
+   "module": "1.3",
+   "order": 1,
+   "title": {
+    "vi": "Tập lồi và hàm lồi",
+    "en": "Convex sets and convex functions"
+   },
+   "prereqs": [],
+   "viz_plan": "Drag two points to test the chord on a set, a graph and its epigraph; Jensen gap with a probability slider.",
+   "breaks": "convex domain; convex f",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.C",
+     "result": "Theorem M.C.1",
+     "pdf_page": 937,
+     "find": "Theorem M.C.1",
+     "status": "verified",
+     "printed_page": 926
+    },
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "3.1.1",
+     "result": "3.1.1",
+     "pdf_page": 81,
+     "find": "Definition",
+     "status": "verified",
+     "printed_page": 67
+    },
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "3.1.7",
+     "result": "3.1.7",
+     "pdf_page": 89,
+     "find": "Epigraph",
+     "status": "verified",
+     "printed_page": 75
+    },
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "3.1.8",
+     "result": "3.1.8",
+     "pdf_page": 91,
+     "find": "Jensen",
+     "status": "verified",
+     "printed_page": 77
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 14"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 16"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 18"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 20"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 3"
+    },
+    {
+     "file": "K10_Solutions_Both_Tests.tex",
+     "item": "Exercise 3 Part 3"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 3"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "hessian-definiteness",
+   "module": "1.3",
+   "order": 2,
+   "title": {
+    "vi": "Hessian và tính xác định dấu",
+    "en": "Hessian and definiteness"
+   },
+   "prereqs": [
+    "convex-sets-functions"
+   ],
+   "viz_plan": "Quadratic form with three draggable entries: surface contours, eigenvalues and leading minors together.",
+   "breaks": "semidefinite case: leading minors >= 0 do not suffice; x^4 is strictly convex with a zero second derivative",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.D",
+     "result": "Theorem M.D.2",
+     "pdf_page": 942,
+     "find": "Theorem M.D.2",
+     "status": "verified",
+     "printed_page": 931
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.C",
+     "result": "Theorem M.C.2",
+     "pdf_page": 939,
+     "find": "Theorem M.C.2",
+     "status": "verified",
+     "printed_page": 928
+    },
+    {
+     "source_id": "border-quadraticforms",
+     "section": "",
+     "result": "Theorem 8",
+     "pdf_page": 9,
+     "find": "Theorem 8",
+     "status": "verified",
+     "printed_page": 9
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 15"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 17"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 3 Part 2"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 4 Part 1"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "quasiconcavity",
+   "module": "1.3",
+   "order": 3,
+   "title": {
+    "vi": "Hàm tựa lõm",
+    "en": "Quasiconcavity"
+   },
+   "prereqs": [
+    "hessian-definiteness"
+   ],
+   "viz_plan": "Upper level sets with a movable level and a draggable chord, for a quasiconcave and a non-quasiconcave function.",
+   "breaks": "sum of two quasiconcave functions; bordered-Hessian sign with a zero gradient",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.C",
+     "result": "Theorem M.C.3",
+     "pdf_page": 940,
+     "find": "Theorem M.C.3",
+     "status": "verified",
+     "printed_page": 929
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.C",
+     "result": "Theorem M.C.4",
+     "pdf_page": 941,
+     "find": "Theorem M.C.4",
+     "status": "verified",
+     "printed_page": 930
+    },
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "3.4.1",
+     "result": "3.4.1",
+     "pdf_page": 109,
+     "find": "quasiconvex",
+     "status": "verified",
+     "printed_page": 95
+    },
+    {
+     "source_id": "chiang",
+     "section": "12.4",
+     "result": "12.4",
+     "pdf_page": 377,
+     "find": "Quasiconcavity",
+     "status": "verified",
+     "printed_page": 364
+    },
+    {
+     "source_id": "osborne-23",
+     "section": "",
+     "result": "Proposition 3.4.1",
+     "pdf_page": null,
+     "find": "Proposition 3.4.1",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "exercises_chapter1.tex",
+     "item": "Exercise 3"
+    },
+    {
+     "file": "exercises_chapter1.tex",
+     "item": "Exercise 5"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 27"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 3 Part 2"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "separating-hyperplane",
+   "module": "1.3",
+   "order": 4,
+   "title": {
+    "vi": "Siêu phẳng tách",
+    "en": "Separating and supporting hyperplanes"
+   },
+   "prereqs": [
+    "convex-sets-functions",
+    "compactness"
+   ],
+   "viz_plan": "Move two sets; the closest pair and the separating line follow. Supporting line at a boundary point.",
+   "breaks": "convexity: no line separates; compactness: disjoint closed sets with distance zero",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.G",
+     "result": "Theorem M.G.2",
+     "pdf_page": 954,
+     "find": "Theorem M.G.2",
+     "status": "verified",
+     "printed_page": 943
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.G",
+     "result": "Theorem M.G.3",
+     "pdf_page": 955,
+     "find": "Theorem M.G.3",
+     "status": "verified",
+     "printed_page": 944
+    },
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "2.5.1",
+     "result": "2.5.1",
+     "pdf_page": 60,
+     "find": "Separating hyperplane theorem",
+     "status": "verified",
+     "printed_page": 46
+    },
+    {
+     "source_id": "border-separatinghyperplane",
+     "section": "",
+     "result": "Theorem 6",
+     "pdf_page": 4,
+     "find": "6\\s+Strong Separating",
+     "status": "verified",
+     "printed_page": 4
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 2 Part 2"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 8"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "farkas-lemma",
+   "module": "1.3",
+   "order": 5,
+   "title": {
+    "vi": "Bổ đề Farkas",
+    "en": "Farkas lemma"
+   },
+   "prereqs": [
+    "separating-hyperplane"
+   ],
+   "viz_plan": "Cone of two or three draggable vectors and a target b: either the weights or a separating direction is drawn.",
+   "breaks": "closed cone: a cone from infinitely many generators that is not closed",
+   "sources": [
+    {
+     "source_id": "border-alternative",
+     "section": "",
+     "result": "Corollary 11",
+     "pdf_page": 6,
+     "find": "11\\s+Corollary",
+     "status": "verified",
+     "printed_page": 6
+    },
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "5.8.3",
+     "result": "5.8.3",
+     "pdf_page": 277,
+     "find": "Farkas",
+     "status": "verified",
+     "printed_page": 263
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions; exercises are written new.",
+   "status": "new"
+  },
+  {
+   "id": "unconstrained-foc-soc",
+   "module": "1.4",
+   "order": 1,
+   "title": {
+    "vi": "Tối ưu không ràng buộc",
+    "en": "Unconstrained optimization"
+   },
+   "prereqs": [
+    "hessian-definiteness"
+   ],
+   "viz_plan": "Contours of z = x^3 - 3x + x y^2 with a draggable point, its gradient and local quadratic form.",
+   "breaks": "interior point; second-order condition: saddle; concavity: a local maximum that is not global",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.J",
+     "result": "Theorem M.J.1",
+     "pdf_page": 960,
+     "find": "Theorem M.J.1",
+     "status": "verified",
+     "printed_page": 949
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.J",
+     "result": "Theorem M.J.2",
+     "pdf_page": 961,
+     "find": "Theorem M.J.2",
+     "status": "verified",
+     "printed_page": 950
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.J",
+     "result": "Theorem M.J.3",
+     "pdf_page": 961,
+     "find": "Theorem M.J.3",
+     "status": "verified",
+     "printed_page": 950
+    },
+    {
+     "source_id": "border-max1",
+     "section": "",
+     "result": "Theorem 10",
+     "pdf_page": 5,
+     "find": "10\\s+Theorem",
+     "status": "verified",
+     "printed_page": 5
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 23 Part 1"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 24"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "implicit-function",
+   "module": "1.4",
+   "order": 2,
+   "title": {
+    "vi": "Định lý hàm ẩn",
+    "en": "Implicit function theorem"
+   },
+   "prereqs": [
+    "unconstrained-foc-soc"
+   ],
+   "viz_plan": "Level curve F(x, a) = 0 with a draggable point and its tangent slope -F_a / F_x.",
+   "breaks": "F_x = 0: vertical tangent, two branches",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.E",
+     "result": "Theorem M.E.1",
+     "pdf_page": 947,
+     "find": "Theorem M.E.1",
+     "status": "verified",
+     "printed_page": 936
+    },
+    {
+     "source_id": "border-ift",
+     "section": "",
+     "result": "Theorem 4",
+     "pdf_page": 3,
+     "find": "Theorem 4",
+     "status": "verified",
+     "printed_page": 3
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "planned in v1"
+  },
+  {
+   "id": "lagrange-equality",
+   "module": "1.4",
+   "order": 3,
+   "title": {
+    "vi": "Nhân tử Lagrange",
+    "en": "Lagrange multipliers"
+   },
+   "prereqs": [
+    "implicit-function"
+   ],
+   "viz_plan": "Level curve tangent to the constraint; relax the constraint and compare the change in V with the multiplier.",
+   "breaks": "nonzero constraint gradient: (x-1)^3 = y^2",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.K",
+     "result": "Theorem M.K.1",
+     "pdf_page": 962,
+     "find": "Theorem M.K.1",
+     "status": "verified",
+     "printed_page": 951
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.K",
+     "result": "Theorem M.K.5",
+     "pdf_page": 969,
+     "find": "Theorem M.K.5",
+     "status": "verified",
+     "printed_page": 958
+    },
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "5.6.3",
+     "result": "5.6.3",
+     "pdf_page": 265,
+     "find": "Local sensitivity|shadow price",
+     "status": "verified",
+     "printed_page": 251
+    },
+    {
+     "source_id": "chiang",
+     "section": "12.2",
+     "result": "12.2",
+     "pdf_page": 362,
+     "find": "Finding the Stationary Values",
+     "status": "verified",
+     "printed_page": 349
+    },
+    {
+     "source_id": "osborne-35",
+     "section": "",
+     "result": "interpretation of Lagrange multipliers",
+     "pdf_page": null,
+     "find": "interpretation of Lagrange multipliers",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 28"
+    },
+    {
+     "file": "exercises_chapter1.tex",
+     "item": "Exercise 7"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "kkt-cq",
+   "module": "1.4",
+   "order": 4,
+   "title": {
+    "vi": "KKT và constraint qualification",
+    "en": "KKT and constraint qualification"
+   },
+   "prereqs": [
+    "lagrange-equality",
+    "farkas-lemma"
+   ],
+   "viz_plan": "Point draggable on the boundary with the gradients drawn (mockup); cusp when the qualification fails.",
+   "breaks": "LICQ (cusp); differentiability; local maximum",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.K",
+     "result": "Theorem M.K.2",
+     "pdf_page": 965,
+     "find": "Theorem M.K.2",
+     "status": "verified",
+     "printed_page": 954
+    },
+    {
+     "source_id": "border-max2",
+     "section": "",
+     "result": "Theorem 16",
+     "pdf_page": 11,
+     "find": "16\\s+Theorem \\(Karush",
+     "status": "verified",
+     "printed_page": 11
+    },
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "5.5.3",
+     "result": "5.5.3",
+     "pdf_page": 257,
+     "find": "KKT",
+     "status": "verified",
+     "printed_page": 243
+    },
+    {
+     "source_id": "osborne-42",
+     "section": "",
+     "result": "Proposition 7.2.1",
+     "pdf_page": null,
+     "find": "Proposition 7.2.1",
+     "status": "verified",
+     "printed_page": null
+    },
+    {
+     "source_id": "kuhn-tucker-1951",
+     "section": "",
+     "result": "",
+     "pdf_page": null,
+     "find": null,
+     "status": "to_check",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 26"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 23 Part 2"
+    },
+    {
+     "file": "K10_Solutions_Both_Tests.tex",
+     "item": "Exercise 4 Part 3"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 4 Part 5"
+    }
+   ],
+   "gap": "",
+   "status": "exists, migrate"
+  },
+  {
+   "id": "kkt-sufficiency",
+   "module": "1.4",
+   "order": 5,
+   "title": {
+    "vi": "Khi nào KKT là đủ",
+    "en": "When KKT is sufficient"
+   },
+   "prereqs": [
+    "kkt-cq",
+    "quasiconcavity"
+   ],
+   "viz_plan": "All KKT points of one problem marked on the feasible set; morph f from concave to quasiconcave to neither.",
+   "breaks": "concavity: a KKT point that is a minimum; nonzero gradient in Arrow-Enthoven: f = x^3 at 0",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.K",
+     "result": "Theorem M.K.3",
+     "pdf_page": 967,
+     "find": "Theorem M.K.3",
+     "status": "verified",
+     "printed_page": 956
+    },
+    {
+     "source_id": "border-max2",
+     "section": "",
+     "result": "Theorem 26 (Arrow–Enthoven)",
+     "pdf_page": 18,
+     "find": "26\\s+Theorem \\(Arrow",
+     "status": "verified",
+     "printed_page": 18
+    },
+    {
+     "source_id": "osborne-43",
+     "section": "",
+     "result": "Proposition 7.3.1",
+     "pdf_page": null,
+     "find": "Proposition 7.3.1",
+     "status": "verified",
+     "printed_page": null
+    },
+    {
+     "source_id": "osborne-43",
+     "section": "",
+     "result": "Proposition 7.3.2",
+     "pdf_page": null,
+     "find": "Proposition 7.3.2",
+     "status": "verified",
+     "printed_page": null
+    },
+    {
+     "source_id": "arrow-enthoven-1961",
+     "section": "",
+     "result": "",
+     "pdf_page": null,
+     "find": null,
+     "status": "to_check",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 27"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 30"
+    },
+    {
+     "file": "K10_Solutions_Both_Tests.tex",
+     "item": "Exercise 4 Part 5"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 4"
+    }
+   ],
+   "gap": "",
+   "status": "new"
+  },
+  {
+   "id": "slater-saddlepoint",
+   "module": "1.4",
+   "order": 6,
+   "title": {
+    "vi": "Điều kiện Slater và điểm yên ngựa",
+    "en": "Slater condition and saddle points"
+   },
+   "prereqs": [
+    "kkt-sufficiency",
+    "separating-hyperplane"
+   ],
+   "viz_plan": "Set of attainable (constraint, objective) pairs with its supporting line; the slope is the multiplier and the gap is visible.",
+   "breaks": "Slater point: min x s.t. x^2 <= 0 has no multiplier; convexity: positive duality gap",
+   "sources": [
+    {
+     "source_id": "boyd-vandenberghe",
+     "section": "5.2.3",
+     "result": "5.2.3",
+     "pdf_page": 240,
+     "find": "Slater",
+     "status": "verified",
+     "printed_page": 226
+    },
+    {
+     "source_id": "border-saddlepoint",
+     "section": "",
+     "result": "Theorem 4",
+     "pdf_page": 2,
+     "find": "Theorem 4",
+     "status": "verified",
+     "printed_page": 2
+    },
+    {
+     "source_id": "border-saddlepoint",
+     "section": "",
+     "result": "Theorem 6",
+     "pdf_page": 2,
+     "find": "Theorem 6",
+     "status": "verified",
+     "printed_page": 2
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 25"
+    },
+    {
+     "file": "K10_Solutions_Both_Tests.tex",
+     "item": "Exercise 4 Part 4 (Optional)"
+    },
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 4 Part 5"
+    },
+    {
+     "file": "cased_k6_solution.tex",
+     "item": "Exercise 4 Part 5"
+    }
+   ],
+   "gap": "",
+   "status": "proposed addition"
+  },
+  {
+   "id": "envelope",
+   "module": "1.4",
+   "order": 7,
+   "title": {
+    "vi": "Định lý bao",
+    "en": "Envelope theorem"
+   },
+   "prereqs": [
+    "weierstrass",
+    "lagrange-equality"
+   ],
+   "viz_plan": "Keep the current simulation: value function as the upper envelope of the family f(x, .).",
+   "breaks": "unique solution; fixed choice set; smoothness",
+   "sources": [
+    {
+     "source_id": "milgrom-segal-2002",
+     "section": "",
+     "result": "Theorem 1",
+     "pdf_page": 4,
+     "find": "Theorem 1",
+     "status": "verified",
+     "printed_page": 585
+    },
+    {
+     "source_id": "milgrom-segal-2002",
+     "section": "",
+     "result": "Theorem 2",
+     "pdf_page": 5,
+     "find": "Theorem 2",
+     "status": "verified",
+     "printed_page": 586
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.L",
+     "result": "Theorem M.L.1",
+     "pdf_page": 971,
+     "find": "Theorem M.L.1",
+     "status": "verified",
+     "printed_page": 960
+    },
+    {
+     "source_id": "border-max2",
+     "section": "",
+     "result": "Theorem 9",
+     "pdf_page": 5,
+     "find": "9\\s+(Envelope|Theorem)",
+     "status": "verified",
+     "printed_page": 5
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 29"
+    }
+   ],
+   "gap": "",
+   "status": "exists, migrate"
+  },
+  {
+   "id": "berge-maximum",
+   "module": "1.4",
+   "order": 8,
+   "title": {
+    "vi": "Định lý Berge",
+    "en": "Berge maximum theorem"
+   },
+   "prereqs": [
+    "weierstrass",
+    "correspondences"
+   ],
+   "viz_plan": "Keep the current simulation with its four break buttons.",
+   "breaks": "lhc; uhc; compact values; continuous f",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.K",
+     "result": "Theorem M.K.6",
+     "pdf_page": 969,
+     "find": "Theorem M.K.6",
+     "status": "verified",
+     "printed_page": 958
+    },
+    {
+     "source_id": "border-correspondences",
+     "section": "",
+     "result": "Propositions 33 and 34 (Berge)",
+     "pdf_page": 12,
+     "find": "Berge Maximum Theorem",
+     "status": "verified",
+     "printed_page": 12
+    }
+   ],
+   "cased_links": [
+    {
+     "file": "K12_Official_Solutions.tex",
+     "item": "Exercise 4 Part 7"
+    },
+    {
+     "file": "optimization_homework.tex",
+     "item": "Exercise 28"
+    }
+   ],
+   "gap": "The existing card is thin: one exercise without a solution and a one-line proof sketch.",
+   "status": "exists, migrate and extend"
+  },
+  {
+   "id": "linear-ode",
+   "module": "1.5",
+   "order": 1,
+   "title": {
+    "vi": "Phương trình vi phân tuyến tính bậc nhất",
+    "en": "First-order linear differential equations"
+   },
+   "prereqs": [
+    "linear-difference"
+   ],
+   "viz_plan": "Direction field of x' = a x + b with a draggable start; constant and variable coefficient.",
+   "breaks": "a < 0: the path leaves the steady state",
+   "sources": [
+    {
+     "source_id": "chiang",
+     "section": "15.1",
+     "result": "15.1",
+     "pdf_page": 488,
+     "find": "First-Order Linear Differential",
+     "status": "verified",
+     "printed_page": 475
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Corollary 2.2",
+     "pdf_page": 86,
+     "find": "Corollary 2.2",
+     "status": "verified",
+     "printed_page": 72
+    },
+    {
+     "source_id": "border-diffeq",
+     "section": "",
+     "result": "The economics of first-order",
+     "pdf_page": 1,
+     "find": "The economics of first-order",
+     "status": "verified",
+     "printed_page": 1
+    },
+    {
+     "source_id": "osborne-50",
+     "section": "",
+     "result": "Linear first-order",
+     "pdf_page": null,
+     "find": "Linear first-order",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "new"
+  },
+  {
+   "id": "linear-systems-2d",
+   "module": "1.5",
+   "order": 2,
+   "title": {
+    "vi": "Hệ tuyến tính hai chiều",
+    "en": "Linear systems in two dimensions"
+   },
+   "prereqs": [
+    "linear-ode"
+   ],
+   "viz_plan": "Phase portrait with a matrix set by dragging its point in the trace–determinant plane; eigenvectors drawn.",
+   "breaks": "negative real parts: saddle, source, centre",
+   "sources": [
+    {
+     "source_id": "teschl",
+     "section": "3.2",
+     "result": "Section 3.2, trace–determinant classification",
+     "pdf_page": 84,
+     "find": "expressed in terms of the determinant",
+     "status": "verified",
+     "printed_page": 73
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 2.4",
+     "pdf_page": 85,
+     "find": "Theorem 2.4",
+     "status": "verified",
+     "printed_page": 71
+    },
+    {
+     "source_id": "osborne-53",
+     "section": "",
+     "result": "Proposition 8.7.1",
+     "pdf_page": null,
+     "find": "Proposition 8.7.1",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "new"
+  },
+  {
+   "id": "linearization",
+   "module": "1.5",
+   "order": 3,
+   "title": {
+    "vi": "Tuyến tính hóa",
+    "en": "Linearization"
+   },
+   "prereqs": [
+    "linear-systems-2d"
+   ],
+   "viz_plan": "Nonlinear and linearized portraits side by side with a zoom slider around the steady state.",
+   "breaks": "hyperbolicity: a linear centre whose nonlinear system spirals in or out",
+   "sources": [
+    {
+     "source_id": "teschl",
+     "section": "",
+     "result": "Theorem 9.9",
+     "pdf_page": 275,
+     "find": "Theorem 9.9",
+     "status": "verified",
+     "printed_page": 264
+    },
+    {
+     "source_id": "teschl",
+     "section": "",
+     "result": "Theorem 6.10",
+     "pdf_page": 210,
+     "find": "Theorem 6.10",
+     "status": "verified",
+     "printed_page": 199
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 2.5",
+     "pdf_page": 86,
+     "find": "Theorem 2.5",
+     "status": "verified",
+     "printed_page": 72
+    },
+    {
+     "source_id": "chiang",
+     "section": "19.6",
+     "result": "19.6",
+     "pdf_page": 636,
+     "find": "Linearization",
+     "status": "verified",
+     "printed_page": 623
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "new"
+  },
+  {
+   "id": "stable-manifold",
+   "module": "1.5",
+   "order": 4,
+   "title": {
+    "vi": "Đường yên ngựa và đa tạp ổn định",
+    "en": "Saddle paths and the stable manifold"
+   },
+   "prereqs": [
+    "linearization"
+   ],
+   "viz_plan": "Shoot from different starting values of the jump variable; only one path reaches the saddle.",
+   "breaks": "number of stable roots = number of predetermined variables: no path, or a continuum",
+   "sources": [
+    {
+     "source_id": "teschl",
+     "section": "",
+     "result": "Theorem 9.4",
+     "pdf_page": 270,
+     "find": "Theorem 9.4",
+     "status": "verified",
+     "printed_page": 259
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 7.17",
+     "pdf_page": 369,
+     "find": "Theorem 7.17",
+     "status": "verified",
+     "printed_page": 355
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 7.18",
+     "pdf_page": 370,
+     "find": "Theorem 7.18",
+     "status": "verified",
+     "printed_page": 356
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "proposed addition"
+  },
+  {
+   "id": "phase-diagram",
+   "module": "1.5",
+   "order": 5,
+   "title": {
+    "vi": "Dựng sơ đồ pha",
+    "en": "Building a phase diagram"
+   },
+   "prereqs": [
+    "stable-manifold"
+   ],
+   "viz_plan": "Build one locus at a time: first nullcline, its arrows, second nullcline, its arrows, then the paths.",
+   "breaks": "exploratory; shift one parameter and redraw one locus only",
+   "sources": [
+    {
+     "source_id": "chiang",
+     "section": "19.5",
+     "result": "19.5",
+     "pdf_page": 627,
+     "find": "Two-Variable Phase Diagrams",
+     "status": "verified",
+     "printed_page": 614
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "8.5",
+     "result": "8.5",
+     "pdf_page": 401,
+     "find": "Transitional Dynamics",
+     "status": "verified",
+     "printed_page": 387
+    },
+    {
+     "source_id": "osborne-51",
+     "section": "",
+     "result": "Proposition 8.5.1",
+     "pdf_page": null,
+     "find": "Proposition 8.5.1",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "new"
+  },
+  {
+   "id": "ramsey-phase",
+   "module": "1.5",
+   "order": 6,
+   "title": {
+    "vi": "Sơ đồ pha Ramsey (ứng dụng)",
+    "en": "Ramsey phase diagram (application)"
+   },
+   "prereqs": [
+    "phase-diagram"
+   ],
+   "viz_plan": "Keep the current simulation.",
+   "breaks": "feasibility; transversality",
+   "sources": [
+    {
+     "source_id": "acemoglu-2007",
+     "section": "8.5",
+     "result": "8.5",
+     "pdf_page": 401,
+     "find": "Transitional Dynamics",
+     "status": "verified",
+     "printed_page": 387
+    },
+    {
+     "source_id": "quantecon-cass-koopmans-1",
+     "section": "",
+     "result": "Cass-Koopmans",
+     "pdf_page": null,
+     "find": "Cass-Koopmans",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [],
+   "gap": "",
+   "status": "exists, migrate"
+  },
+  {
+   "id": "bellman-principle",
+   "module": "1.6",
+   "order": 1,
+   "title": {
+    "vi": "Nguyên lý tối ưu và phương trình Bellman",
+    "en": "Principle of optimality and the Bellman equation"
+   },
+   "prereqs": [
+    "weierstrass"
+   ],
+   "viz_plan": "Cake eating solved backwards over a finite horizon, one period per click.",
+   "breaks": "time-consistent discounting: quasi-hyperbolic weights make the later self deviate",
+   "sources": [
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 6.1",
+     "pdf_page": 277,
+     "find": "Theorem 6.1",
+     "status": "verified",
+     "printed_page": 263
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 6.2",
+     "pdf_page": 277,
+     "find": "Theorem 6.2",
+     "status": "verified",
+     "printed_page": 263
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.N",
+     "result": "Theorem M.N.1",
+     "pdf_page": 975,
+     "find": "Theorem M.N.1",
+     "status": "verified",
+     "printed_page": 964
+    },
+    {
+     "source_id": "quantecon-os",
+     "section": "",
+     "result": "Cake Eating",
+     "pdf_page": null,
+     "find": "Cake Eating",
+     "status": "verified",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions; macro exams are used for style only.",
+   "status": "new"
+  },
+  {
+   "id": "contraction-vfi",
+   "module": "1.6",
+   "order": 2,
+   "title": {
+    "vi": "Ánh xạ co và value function iteration",
+    "en": "Contraction mapping and value function iteration"
+   },
+   "prereqs": [
+    "bellman-principle",
+    "banach-fixed-point",
+    "berge-maximum"
+   ],
+   "viz_plan": "Keep the current simulation; add Blackwell checks on the drawn functions.",
+   "breaks": "beta < 1; bounded functions; monotone operator",
+   "sources": [
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 6.9",
+     "pdf_page": 285,
+     "find": "Theorem 6.9",
+     "status": "verified",
+     "printed_page": 271
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 6.3",
+     "pdf_page": 278,
+     "find": "Theorem 6.3",
+     "status": "verified",
+     "printed_page": 264
+    },
+    {
+     "source_id": "quantecon-os-numerical",
+     "section": "",
+     "result": "Cake Eating",
+     "pdf_page": null,
+     "find": "Cake Eating",
+     "status": "verified",
+     "printed_page": null
+    },
+    {
+     "source_id": "blackwell-1965",
+     "section": "",
+     "result": "",
+     "pdf_page": null,
+     "find": null,
+     "status": "to_check",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [],
+   "gap": "",
+   "status": "exists, migrate and extend"
+  },
+  {
+   "id": "euler-tvc",
+   "module": "1.6",
+   "order": 3,
+   "title": {
+    "vi": "Phương trình Euler và transversality",
+    "en": "Euler equation and transversality"
+   },
+   "prereqs": [
+    "bellman-principle",
+    "kkt-sufficiency"
+   ],
+   "viz_plan": "Consumption paths that all satisfy Euler; one eats the cake, the others leave some forever.",
+   "breaks": "transversality: Euler holds and the path is not optimal; concavity",
+   "sources": [
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 6.10",
+     "pdf_page": 297,
+     "find": "Theorem 6.10",
+     "status": "verified",
+     "printed_page": 283
+    }
+   ],
+   "cased_links": [],
+   "gap": "One source with page number. SLP (1989) ch. 4 would add the standard reference.",
+   "status": "new"
+  },
+  {
+   "id": "pontryagin",
+   "module": "1.6",
+   "order": 4,
+   "title": {
+    "vi": "Nguyên lý cực đại Pontryagin",
+    "en": "Pontryagin maximum principle"
+   },
+   "prereqs": [
+    "euler-tvc",
+    "phase-diagram"
+   ],
+   "viz_plan": "State, control and costate paths with a switch between present-value and current-value form.",
+   "breaks": "concavity: conditions necessary but not sufficient; terminal condition",
+   "sources": [
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 7.3",
+     "pdf_page": 338,
+     "find": "Theorem 7.3",
+     "status": "verified",
+     "printed_page": 324
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 7.14",
+     "pdf_page": 360,
+     "find": "Theorem 7.14",
+     "status": "verified",
+     "printed_page": 346
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 7.5",
+     "pdf_page": 340,
+     "find": "Theorem 7.5",
+     "status": "verified",
+     "printed_page": 326
+    },
+    {
+     "source_id": "liberzon",
+     "section": "4.1",
+     "result": "4.1",
+     "pdf_page": 91,
+     "find": "maximum principle",
+     "status": "verified",
+     "printed_page": 81
+    }
+   ],
+   "cased_links": [],
+   "gap": "Transversality is not necessary in every infinite-horizon problem. The card states the conditions under which it is, and uses it as part of the sufficient conditions.",
+   "status": "new"
+  },
+  {
+   "id": "banach-fixed-point",
+   "module": "1.7",
+   "order": 1,
+   "title": {
+    "vi": "Định lý điểm bất động Banach",
+    "en": "Banach fixed-point theorem"
+   },
+   "prereqs": [
+    "cauchy-completeness",
+    "metric-open-closed"
+   ],
+   "viz_plan": "Iterate a map on an interval with the geometric error bound drawn as shrinking intervals.",
+   "breaks": "modulus < 1: x + 1/x on [1, inf); completeness: x/2 on (0,1]; self-map",
+   "sources": [
+    {
+     "source_id": "lebl",
+     "section": "",
+     "result": "Theorem 7.6.2",
+     "pdf_page": 296,
+     "find": "Theorem 7.6.2",
+     "status": "verified",
+     "printed_page": 296
+    },
+    {
+     "source_id": "ok-topology-3",
+     "section": "",
+     "result": "Banach Fixed Point Theorem",
+     "pdf_page": 21,
+     "find": "Banach Fixed Point Theorem",
+     "status": "verified",
+     "printed_page": 21
+    },
+    {
+     "source_id": "acemoglu-2007",
+     "section": "",
+     "result": "Theorem 6.7",
+     "pdf_page": 281,
+     "find": "Theorem 6.7",
+     "status": "verified",
+     "printed_page": 267
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "new"
+  },
+  {
+   "id": "brouwer-kakutani",
+   "module": "1.7",
+   "order": 2,
+   "title": {
+    "vi": "Brouwer và Kakutani",
+    "en": "Brouwer and Kakutani"
+   },
+   "prereqs": [
+    "convex-sets-functions",
+    "correspondences"
+   ],
+   "viz_plan": "Keep the current simulation; add the 1-D Brouwer case on [0,1].",
+   "breaks": "continuity or closed graph; compact; convex domain; convex values",
+   "sources": [
+    {
+     "source_id": "mwg",
+     "section": "M.I",
+     "result": "Theorem M.I.1",
+     "pdf_page": 958,
+     "find": "Brouwer.s Fixed Point Theorem",
+     "status": "verified",
+     "printed_page": 947
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.I",
+     "result": "Theorem M.I.2",
+     "pdf_page": 959,
+     "find": "Kakutani.s Fixed Point Theorem",
+     "status": "verified",
+     "printed_page": 948
+    },
+    {
+     "source_id": "border-fixpt",
+     "section": "",
+     "result": "Theorem 3.2 and Corollary 3.7",
+     "pdf_page": 6,
+     "find": "Let f : ∆m",
+     "status": "verified",
+     "printed_page": 6
+    }
+   ],
+   "cased_links": [],
+   "gap": "No open source with a full proof of Kakutani; the proof goes from Brouwer by approximation. Brouwer itself is proved in 1-D and cited in general.",
+   "status": "exists, migrate"
+  },
+  {
+   "id": "tarski-fixed-point",
+   "module": "1.7",
+   "order": 3,
+   "title": {
+    "vi": "Định lý điểm bất động Tarski",
+    "en": "Tarski fixed-point theorem"
+   },
+   "prereqs": [
+    "brouwer-kakutani"
+   ],
+   "viz_plan": "Increasing step function on [0,1] with draggable steps; the smallest and largest fixed points are marked.",
+   "breaks": "increasing: a downward jump skips the diagonal; complete lattice: remove a point",
+   "sources": [
+    {
+     "source_id": "tarski-1955",
+     "section": "",
+     "result": "Theorem 1",
+     "pdf_page": 3,
+     "find": "the set P is not empty",
+     "status": "verified",
+     "printed_page": 286
+    },
+    {
+     "source_id": "mwg",
+     "section": "M.I",
+     "result": "Theorem M.I.3",
+     "pdf_page": 959,
+     "find": "Tarsky.s Fixed Point Theorem",
+     "status": "verified",
+     "printed_page": 948
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "new"
+  },
+  {
+   "id": "supermodularity",
+   "module": "1.8",
+   "order": 1,
+   "title": {
+    "vi": "Supermodularity và increasing differences",
+    "en": "Supermodularity and increasing differences"
+   },
+   "prereqs": [
+    "hessian-definiteness",
+    "tarski-fixed-point"
+   ],
+   "viz_plan": "Rectangle test on contours: compare the two diagonal sums while dragging the corners.",
+   "breaks": "sign of the cross derivative on part of the domain",
+   "sources": [
+    {
+     "source_id": "border-lattice",
+     "section": "",
+     "result": "Theorem 18",
+     "pdf_page": 12,
+     "find": "18\\s+Theorem",
+     "status": "verified",
+     "printed_page": 12
+    },
+    {
+     "source_id": "border-lattice",
+     "section": "",
+     "result": "Definition of supermodular function",
+     "pdf_page": 7,
+     "find": "supermodular",
+     "status": "verified",
+     "printed_page": 7
+    },
+    {
+     "source_id": "border-singlecrossing",
+     "section": "",
+     "result": "Proposition 1",
+     "pdf_page": 1,
+     "find": "Proposition 1",
+     "status": "verified",
+     "printed_page": 1
+    },
+    {
+     "source_id": "milgrom-shannon-1994",
+     "section": "",
+     "result": "Theorem 6",
+     "pdf_page": 9,
+     "find": "THEOREM 6",
+     "status": "verified",
+     "printed_page": 164
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "new"
+  },
+  {
+   "id": "topkis",
+   "module": "1.8",
+   "order": 2,
+   "title": {
+    "vi": "Định lý Topkis",
+    "en": "Topkis theorem"
+   },
+   "prereqs": [
+    "supermodularity"
+   ],
+   "viz_plan": "Keep the current simulation.",
+   "breaks": "increasing differences; ascending choice set",
+   "sources": [
+    {
+     "source_id": "border-lattice",
+     "section": "",
+     "result": "Theorem 17 (Topkis, Theorem 2.6.2)",
+     "pdf_page": 10,
+     "find": "17\\s+Theorem \\(Topkis",
+     "status": "verified",
+     "printed_page": 10
+    },
+    {
+     "source_id": "border-lattice",
+     "section": "",
+     "result": "Theorem 14 (Topkis, Theorem 2.7.1)",
+     "pdf_page": 8,
+     "find": "14\\s+Theorem \\(Topkis",
+     "status": "verified",
+     "printed_page": 8
+    },
+    {
+     "source_id": "ok-order-3",
+     "section": "",
+     "result": "Theorem 5.1",
+     "pdf_page": 29,
+     "find": "Theorem 5.1",
+     "status": "verified",
+     "printed_page": 29
+    },
+    {
+     "source_id": "topkis-1978",
+     "section": "",
+     "result": "",
+     "pdf_page": null,
+     "find": null,
+     "status": "to_check",
+     "printed_page": null
+    }
+   ],
+   "cased_links": [],
+   "gap": "The 1978 article is cite only; Ok proves the result in full.",
+   "status": "exists, migrate"
+  },
+  {
+   "id": "milgrom-shannon",
+   "module": "1.8",
+   "order": 3,
+   "title": {
+    "vi": "Định lý Milgrom–Shannon",
+    "en": "Milgrom–Shannon theorem"
+   },
+   "prereqs": [
+    "topkis"
+   ],
+   "viz_plan": "Argmax against the parameter for an objective and its monotone transform; increasing differences fail, single crossing holds.",
+   "breaks": "single crossing: the argmax jumps back; quasi-supermodularity",
+   "sources": [
+    {
+     "source_id": "milgrom-shannon-1994",
+     "section": "",
+     "result": "Theorem 4",
+     "pdf_page": 7,
+     "find": "THEOREM 4",
+     "status": "verified",
+     "printed_page": 162
+    },
+    {
+     "source_id": "milgrom-shannon-1994",
+     "section": "",
+     "result": "Single crossing property (definition)",
+     "pdf_page": 5,
+     "find": "single crossing property",
+     "status": "verified",
+     "printed_page": 160
+    }
+   ],
+   "cased_links": [],
+   "gap": "No matching problem in the CASED solutions.",
+   "status": "new"
+  }
+ ]
+}
