@@ -98,3 +98,14 @@ Checks on 2026-12-21:
 - Sign convention for constraints: the existing `kkt-cq` card uses g ≥ 0, the mockup uses g ≤ 0. MWG and Osborne write g ≤ c, Border g ≥ 0. Proposed: g ≤ 0.
 - Two cards proposed beyond the agreed minimum: `slater-saddlepoint` (1.4) and `stable-manifold` (1.5).
 - Two of the three textbooks are scans without a text layer, so Step 2 needs OCR. OCR garbles formulas; a citation is marked `verified` only after looking at the page image.
+
+## Handoff (2026-12-21, usage limit reached)
+Done since last entry:
+- 1.3 complete (convex-sets-functions, hessian-definiteness, quasiconcavity, separating-hyperplane, farkas-lemma). It was reviewed and all findings are fixed (commit 7dd7d5b).
+- Quasiconcavity decision: the card states the necessary condition (d) and the strict sufficient condition (e). MWG M.C.4's "iff" fails for x⁴. This is still to be confirmed with Thinh.
+- 1.4 in progress: unconstrained-foc-soc, implicit-function and lagrange-equality are written, with simulations and tests (not yet reviewed).
+Next:
+1. 1.4: kkt-cq (migrate/extend), kkt-sufficiency, slater-saddlepoint, envelope and berge-maximum (extend + numeric tests). Then run the reviewer on 1.4 (math brief as in the 1.3 call).
+2. Modules 1.5, 1.7, 1.6, 1.8. Then Step 6 (today's card, layer 2–5 pages, responsive/dark checks, screenshots, README). Then the final review and the push.
+Commands: `cd D:\theory-toolkit; $env:PYTHONUTF8=1; python scripts/card_from_text.py cards-src/<id>.txt; python scripts/validate_cards.py; python scripts/build_index.py; node --test`
+Nothing has been pushed; branch layer1 is local only.

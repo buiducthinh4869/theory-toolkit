@@ -1,0 +1,185 @@
+@@ id lagrange-equality | lagrange-equality
+@@ title
+Nhân tử Lagrange với ràng buộc đẳng thức
+===
+Lagrange multipliers with equality constraints
+@@ hook
+Người tiêu dùng chi hết thu nhập. Tại giỏ tối ưu, tỷ lệ thay thế biên bằng tỷ lệ giá. Vì sao, và nhân tử Lagrange cho biết thêm điều gì về giá trị của một đồng thu nhập?
+===
+A consumer spends all income. At the optimal bundle, the marginal rate of substitution equals the price ratio. Why, and what does the Lagrange multiplier add about the value of one more unit of income?
+@@ intuition
+Trên tập ràng buộc $\{g=b\}$ chỉ được đi theo các hướng tiếp xúc. Tại cực đại, đạo hàm của $f$ theo mọi hướng tiếp xúc bằng $0$, nên $\nabla f$ vuông góc với tập ràng buộc, tức nằm trong không gian sinh bởi các $\nabla g_j$: $\nabla f=\sum_j\lambda_j\nabla g_j$. Về hình học, đường mức của $f$ tiếp xúc với tập ràng buộc.
+
+Lập luận này cần tập ràng buộc là một mặt trơn quanh $x^*$, với các $\nabla g_j$ độc lập tuyến tính. Tại một điểm nhọn (cusp), không có không gian tiếp xúc tốt và nhân tử có thể không tồn tại. Hệ số $\lambda_j$ là giá bóng (shadow price): tốc độ tăng của giá trị tối ưu khi nới $b_j$.
+===
+On the constraint set $\{g=b\}$ one may only move in tangent directions. At a maximum, the derivative of $f$ in every tangent direction is $0$, so $\nabla f$ is orthogonal to the constraint set, that is, it lies in the span of the $\nabla g_j$: $\nabla f=\sum_j\lambda_j\nabla g_j$. Geometrically, a level curve of $f$ is tangent to the constraint set.
+
+The argument needs the constraint set to be a smooth surface near $x^*$, with linearly independent $\nabla g_j$. At a cusp there is no good tangent space and a multiplier may not exist. The coefficient $\lambda_j$ is a shadow price: the rate at which the optimal value rises when $b_j$ is relaxed.
+@@ def cực đại có ràng buộc địa phương | local constrained maximizer
+$x^*\in C=\{x\in U:g(x)=b\}$ với $f(x)\le f(x^*)$ cho mọi $x\in C$ gần $x^*$.
+===
+A point $x^*\in C=\{x\in U:g(x)=b\}$ with $f(x)\le f(x^*)$ for every $x\in C$ near $x^*$.
+@@ def hàm Lagrange | Lagrangian
+$\mathcal{L}(x,\lambda)=f(x)-\lambda\cdot(g(x)-b)$ với $g=(g_1,\dots,g_m)$ và $\lambda\in\mathbb{R}^m$.
+===
+$\mathcal{L}(x,\lambda)=f(x)-\lambda\cdot(g(x)-b)$ with $g=(g_1,\dots,g_m)$ and $\lambda\in\mathbb{R}^m$.
+@@ statement
+Cho $U\subseteq\mathbb{R}^n$ mở, $f:U\to\mathbb{R}$ và $g:U\to\mathbb{R}^m$ khả vi liên tục, $m<n$, $C=\{x\in U:g(x)=b\}$.
+
+(a) **Điều kiện cần bậc một.** Nếu $x^*$ là cực đại có ràng buộc địa phương và $Dg(x^*)$ có hạng $m$, thì có duy nhất $\lambda\in\mathbb{R}^m$ với $\nabla f(x^*)=\sum_{j=1}^m\lambda_j\nabla g_j(x^*)$.
+
+(b) **Điều kiện đủ bậc hai.** Nếu $f$, $g$ khả vi liên tục hai lần, $x^*\in C$, $\nabla_x\mathcal{L}(x^*,\lambda)=0$, và $z^\top D_x^2\mathcal{L}(x^*,\lambda)z<0$ với mọi $z\ne0$ có $Dg(x^*)z=0$, thì $x^*$ là cực đại có ràng buộc địa phương chặt.
+
+(c) **Giá bóng.** Nếu với $b$ trong một tập mở, nghiệm $x^*(b)$ và nhân tử $\lambda(b)$ khả vi theo $b$, thì $V(b)=f(x^*(b))$ có $DV(b)=\lambda(b)^\top$.
+
+(a) chỉ cần: một điểm thỏa điều kiện bậc một có thể là cực tiểu hay điểm yên ngựa trên $C$.
+===
+Let $U\subseteq\mathbb{R}^n$ be open, $f:U\to\mathbb{R}$ and $g:U\to\mathbb{R}^m$ continuously differentiable, $m<n$, $C=\{x\in U:g(x)=b\}$.
+
+(a) **First-order necessary condition.** If $x^*$ is a local constrained maximizer and $Dg(x^*)$ has rank $m$, there is a unique $\lambda\in\mathbb{R}^m$ with $\nabla f(x^*)=\sum_{j=1}^m\lambda_j\nabla g_j(x^*)$.
+
+(b) **Second-order sufficient condition.** If $f$ and $g$ are twice continuously differentiable, $x^*\in C$, $\nabla_x\mathcal{L}(x^*,\lambda)=0$, and $z^\top D_x^2\mathcal{L}(x^*,\lambda)z<0$ for every $z\ne0$ with $Dg(x^*)z=0$, then $x^*$ is a strict local constrained maximizer.
+
+(c) **Shadow price.** If, for $b$ in an open set, the solution $x^*(b)$ and the multiplier $\lambda(b)$ are differentiable in $b$, then $V(b)=f(x^*(b))$ has $DV(b)=\lambda(b)^\top$.
+
+(a) is only necessary: a point that satisfies the first-order condition may be a minimizer or a saddle on $C$.
+@@ cond rank | $Dg(x^*)$ có hạng $m$ (điều kiện chính quy) | $Dg(x^*)$ has rank $m$ (constraint qualification)
+@@ role
+Làm cho $C$ là một mặt trơn quanh $x^*$, viết được dưới dạng đồ thị nhờ định lý hàm ẩn, và làm cho $\lambda$ duy nhất.
+===
+It makes $C$ a smooth surface near $x^*$, written as a graph through the implicit function theorem, and makes $\lambda$ unique.
+@@ counter
+$\max -x$ với ràng buộc $g(x,y)=y^2-(x-1)^3=0$. Khả thi buộc $(x-1)^3=y^2\ge0$, nên $x\ge1$, và nghiệm là $(1,0)$. Nhưng $\nabla g(1,0)=(0,0)$, hạng $0$, và $\nabla f=(-1,0)\ne\lambda\cdot(0,0)$ với mọi $\lambda$: không có nhân tử.
+===
+$\max -x$ subject to $g(x,y)=y^2-(x-1)^3=0$. Feasibility forces $(x-1)^3=y^2\ge0$, so $x\ge1$, and the solution is $(1,0)$. But $\nabla g(1,0)=(0,0)$, of rank $0$, and $\nabla f=(-1,0)\ne\lambda\cdot(0,0)$ for every $\lambda$: no multiplier exists.
+@@ weaker
+Điều kiện Fritz John không cần hạng đầy đủ: có $(\lambda_0,\lambda)\ne0$ với $\lambda_0\nabla f(x^*)=\sum_j\lambda_j\nabla g_j(x^*)$. Trong ví dụ trên, $\lambda_0=0$. Với ràng buộc affine, nhân tử luôn tồn tại mà không cần điều kiện hạng.
+===
+The Fritz John condition needs no rank assumption: there is $(\lambda_0,\lambda)\ne0$ with $\lambda_0\nabla f(x^*)=\sum_j\lambda_j\nabla g_j(x^*)$. In the example above, $\lambda_0=0$. With affine constraints a multiplier always exists without any rank condition.
+@@ cond local | $x^*$ là cực đại có ràng buộc địa phương (trong (a)) | $x^*$ is a local constrained maximizer (in (a))
+@@ role
+Cho hàm rút gọn trên tập ràng buộc một cực đại không ràng buộc, nên gradient của nó bằng $0$.
+===
+It gives the function reduced to the constraint set an unconstrained maximum, so its gradient is $0$.
+@@ counter
+$\max\ln x+\ln y$ với $x+2y=4$, tại điểm khả thi $(1,1.5)$: $\nabla f=(1,\tfrac23)$ không song song với $\nabla g=(1,2)$, nên không có $\lambda$. Đi theo đường ràng buộc về phía $(2,1)$ làm $f$ tăng.
+===
+$\max\ln x+\ln y$ subject to $x+2y=4$, at the feasible point $(1,1.5)$: $\nabla f=(1,\tfrac23)$ is not parallel to $\nabla g=(1,2)$, so there is no $\lambda$. Moving along the constraint toward $(2,1)$ raises $f$.
+@@ weaker
+Kết luận đúng tại mọi cực trị có ràng buộc địa phương, kể cả cực tiểu, và tại mọi điểm dừng của $f$ hạn chế trên $C$.
+===
+The conclusion holds at every local constrained extremum, minima included, and at every critical point of $f$ restricted to $C$.
+@@ sketch
+Hạng $m$ cho phép tách $x=(u,v)$ với $D_ug(x^*)$ khả nghịch. Theo định lý hàm ẩn, gần $x^*$ tập $C$ là đồ thị $u=h(v)$, nên $v\mapsto f(h(v),v)$ có cực đại không ràng buộc. Đặt gradient của nó bằng $0$ và định nghĩa $\lambda^\top=\nabla_uf\,(D_ug)^{-1}$. Phần đủ bậc hai dùng một dãy điểm khả thi tiến về $x^*$ và hướng giới hạn của nó. Giá bóng là quy tắc dây chuyền trên $g(x^*(b))=b$.
+===
+Rank $m$ allows a split $x=(u,v)$ with $D_ug(x^*)$ invertible. By the implicit function theorem, near $x^*$ the set $C$ is the graph $u=h(v)$, so $v\mapsto f(h(v),v)$ has an unconstrained maximum. Set its gradient to $0$ and define $\lambda^\top=\nabla_uf\,(D_ug)^{-1}$. The second-order sufficiency part uses a sequence of feasible points tending to $x^*$ and its limiting direction. The shadow price is the chain rule applied to $g(x^*(b))=b$.
+@@ step 1,2
+(a) Tồn tại và duy nhất của nhân tử.
+--
+$Dg(x^*)$ có hạng $m$ (điều kiện 1), nên sau khi đánh số lại biến, $x=(u,v)$ với $u\in\mathbb{R}^m$ và $D_ug(x^*)$ khả nghịch. Theo định lý hàm ẩn, có lân cận của $x^*=(u^*,v^*)$ trong đó $g(u,v)=b$ khi và chỉ khi $u=h(v)$, với $h$ khả vi liên tục và $Dh=-(D_ug)^{-1}D_vg$. $x^*$ là cực đại địa phương trên $C$ (điều kiện 2), nên $\varphi(v)=f(h(v),v)$ có cực đại địa phương không ràng buộc tại $v^*$ và $\nabla\varphi(v^*)=0$: $\nabla_vf-\nabla_uf\,(D_ug)^{-1}D_vg=0$. Đặt $\lambda^\top=\nabla_uf\,(D_ug)^{-1}$. Khi đó $\nabla_uf=\lambda^\top D_ug$ và $\nabla_vf=\lambda^\top D_vg$, tức $\nabla f=\lambda^\top Dg$. Duy nhất: các hàng của $Dg(x^*)$ độc lập tuyến tính, nên $\lambda^\top Dg=\mu^\top Dg$ kéo theo $\lambda=\mu$.
+===
+(a) Existence and uniqueness of the multiplier.
+--
+$Dg(x^*)$ has rank $m$ (condition 1), so after relabelling variables, $x=(u,v)$ with $u\in\mathbb{R}^m$ and $D_ug(x^*)$ invertible. By the implicit function theorem there is a neighbourhood of $x^*=(u^*,v^*)$ in which $g(u,v)=b$ if and only if $u=h(v)$, with $h$ continuously differentiable and $Dh=-(D_ug)^{-1}D_vg$. $x^*$ is a local maximizer on $C$ (condition 2), so $\varphi(v)=f(h(v),v)$ has an unconstrained local maximum at $v^*$ and $\nabla\varphi(v^*)=0$: $\nabla_vf-\nabla_uf\,(D_ug)^{-1}D_vg=0$. Put $\lambda^\top=\nabla_uf\,(D_ug)^{-1}$. Then $\nabla_uf=\lambda^\top D_ug$ and $\nabla_vf=\lambda^\top D_vg$, that is $\nabla f=\lambda^\top Dg$. Uniqueness: the rows of $Dg(x^*)$ are linearly independent, so $\lambda^\top Dg=\mu^\top Dg$ implies $\lambda=\mu$.
+@@ step
+(b) Điều kiện đủ bậc hai.
+--
+Giả sử $x^*$ không là cực đại chặt: có $x_k\in C$, $x_k\ne x^*$, $x_k\to x^*$ với $f(x_k)\ge f(x^*)$. Đặt $t_k=\|x_k-x^*\|$ và $d_k=(x_k-x^*)/t_k$; mặt cầu đơn vị compact nên một dãy con $d_k\to d$, $\|d\|=1$. Từ $g(x_k)=g(x^*)=b$: $0=(g(x_k)-g(x^*))/t_k\to Dg(x^*)d$, nên $d$ là hướng tiếp xúc. Trên $C$, $\mathcal{L}(x,\lambda)=f(x)$, nên $\mathcal{L}(x_k)-\mathcal{L}(x^*)\ge0$. Taylor với $\nabla_x\mathcal{L}(x^*)=0$ cho $\xi_k$ trên đoạn $[x^*,x_k]$ với $0\le\tfrac12t_k^2\,d_k^\top D_x^2\mathcal{L}(\xi_k)d_k$. Chia cho $t_k^2$ và cho $k\to\infty$: $d^\top D_x^2\mathcal{L}(x^*)d\ge0$, trái giả thiết.
+===
+(b) The second-order sufficient condition.
+--
+Suppose $x^*$ is not a strict maximizer: there are $x_k\in C$, $x_k\ne x^*$, $x_k\to x^*$ with $f(x_k)\ge f(x^*)$. Put $t_k=\|x_k-x^*\|$ and $d_k=(x_k-x^*)/t_k$; the unit sphere is compact, so a subsequence $d_k\to d$, $\|d\|=1$. From $g(x_k)=g(x^*)=b$: $0=(g(x_k)-g(x^*))/t_k\to Dg(x^*)d$, so $d$ is a tangent direction. On $C$, $\mathcal{L}(x,\lambda)=f(x)$, so $\mathcal{L}(x_k)-\mathcal{L}(x^*)\ge0$. Taylor with $\nabla_x\mathcal{L}(x^*)=0$ gives $\xi_k$ on the segment $[x^*,x_k]$ with $0\le\tfrac12t_k^2\,d_k^\top D_x^2\mathcal{L}(\xi_k)d_k$. Divide by $t_k^2$ and let $k\to\infty$: $d^\top D_x^2\mathcal{L}(x^*)d\ge0$, contradicting the hypothesis.
+@@ step
+(c) Nhân tử là giá bóng.
+--
+$V(b)=f(x^*(b))$, nên $DV=\nabla f(x^*)^\top Dx^*=\lambda^\top Dg(x^*)\,Dx^*$ theo điều kiện bậc một. Lấy đạo hàm $g(x^*(b))=b$ theo $b$: $Dg(x^*)\,Dx^*=I$. Vậy $DV(b)=\lambda(b)^\top$. Thẻ định lý bao (envelope) cho cùng kết quả mà không cần $x^*$ khả vi.
+===
+(c) The multiplier is a shadow price.
+--
+$V(b)=f(x^*(b))$, so $DV=\nabla f(x^*)^\top Dx^*=\lambda^\top Dg(x^*)\,Dx^*$ by the first-order condition. Differentiating $g(x^*(b))=b$ in $b$ gives $Dg(x^*)\,Dx^*=I$. So $DV(b)=\lambda(b)^\top$. The envelope theorem card gets the same result without assuming that $x^*$ is differentiable.
+@@ use Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 3.D | Mas-Colell, Whinston and Green (1995), Microeconomic Theory, section 3.D
+Bài toán người tiêu dùng với ngân sách chặt: $\nabla u(x^*)=\lambda p$, nên tỷ lệ thay thế biên bằng tỷ lệ giá, và $\lambda$ là lợi ích biên của thu nhập, $\partial v/\partial w$.
+===
+The consumer problem with a binding budget: $\nabla u(x^*)=\lambda p$, so the marginal rate of substitution equals the price ratio, and $\lambda$ is the marginal utility of income, $\partial v/\partial w$.
+@@ use Boyd và Vandenberghe (2004), Convex Optimization, mục 5.6.3 | Boyd and Vandenberghe (2004), Convex Optimization, section 5.6.3
+Độ nhạy cục bộ: nhân tử đối ngẫu cho tốc độ thay đổi của giá trị tối ưu khi vế phải của ràng buộc thay đổi một chút.
+===
+Local sensitivity: the dual multiplier gives the rate of change of the optimal value when the right-hand side of a constraint is perturbed slightly.
+@@ pit
+**Quên điều kiện chính quy.** Ví dụ điểm nhọn $y^2=(x-1)^3$ có nghiệm mà không có nhân tử. Khi giải tay, phải kiểm tra riêng các điểm có $\nabla g$ phụ thuộc tuyến tính.
+===
+**Forgetting the constraint qualification.** The cusp example $y^2=(x-1)^3$ has a solution with no multiplier. When solving by hand, check separately the points where the $\nabla g_j$ are linearly dependent.
+@@ pit
+**Coi mọi điểm dừng của hàm Lagrange là cực đại.** Với $\max xy$ trên $x^2+y^2=2$, điểm $(1,-1)$ thỏa điều kiện bậc một nhưng là cực tiểu.
+===
+**Taking every critical point of the Lagrangian as a maximizer.** For $\max xy$ on $x^2+y^2=2$, the point $(1,-1)$ satisfies the first-order condition but is a minimizer.
+@@ pit
+**Sai dấu của giá bóng.** Với $\mathcal{L}=f-\lambda(g-b)$, $\lambda=V'(b)$. Viết $\mathcal{L}=f+\lambda(g-b)$ thì $V'(b)=-\lambda$; hai cách viết cho cùng nghiệm $x^*$.
+===
+**Getting the sign of the shadow price wrong.** With $\mathcal{L}=f-\lambda(g-b)$, $\lambda=V'(b)$. Writing $\mathcal{L}=f+\lambda(g-b)$ gives $V'(b)=-\lambda$; both conventions give the same $x^*$.
+@@ ex 1
+Với $u(x_1,x_2)=x_1^ax_2^{1-a}$, $a\in(0,1)$, giá $p\gg0$ và thu nhập $w>0$, tìm cầu Walras, nhân tử $\lambda$, và kiểm tra $\lambda=\partial v/\partial w$.
+===
+With $u(x_1,x_2)=x_1^ax_2^{1-a}$, $a\in(0,1)$, prices $p\gg0$ and income $w>0$, find the Walrasian demand and the multiplier $\lambda$, and check $\lambda=\partial v/\partial w$.
+@@ hint
+Mọi giỏ tối ưu có $x\gg0$ và chi hết thu nhập; $\nabla g=p\ne0$ nên điều kiện hạng đúng.
+===
+Every optimal bundle has $x\gg0$ and exhausts income; $\nabla g=p\ne0$, so the rank condition holds.
+@@ hint
+Chia hai điều kiện bậc một cho nhau.
+===
+Divide the two first-order conditions.
+@@ sol
+$au/x_1=\lambda p_1$ và $(1-a)u/x_2=\lambda p_2$. Chia: $p_1x_1/(p_2x_2)=a/(1-a)$; cùng ngân sách: $x_1=aw/p_1$, $x_2=(1-a)w/p_2$. Từ phương trình thứ nhất, $\lambda=au/(p_1x_1)=u(x^*)/w=(a/p_1)^a((1-a)/p_2)^{1-a}$. Hàm gián tiếp $v=w\,(a/p_1)^a((1-a)/p_2)^{1-a}$ tuyến tính theo $w$, nên $\partial v/\partial w=\lambda$.
+===
+$au/x_1=\lambda p_1$ and $(1-a)u/x_2=\lambda p_2$. Dividing: $p_1x_1/(p_2x_2)=a/(1-a)$; with the budget: $x_1=aw/p_1$, $x_2=(1-a)w/p_2$. From the first equation, $\lambda=au/(p_1x_1)=u(x^*)/w=(a/p_1)^a((1-a)/p_2)^{1-a}$. The indirect utility $v=w\,(a/p_1)^a((1-a)/p_2)^{1-a}$ is linear in $w$, so $\partial v/\partial w=\lambda$.
+@@ ex 2
+Hộ gia đình sống hai kỳ, tối đa $\ln c_1+\beta\ln c_2$ với $c_1+c_2/R=w$, $\beta>0$, $R>0$. Tìm $c_1$, $c_2$, $\lambda$ và kiểm tra $V'(w)=\lambda$.
+===
+A household lives two periods and maximizes $\ln c_1+\beta\ln c_2$ subject to $c_1+c_2/R=w$, with $\beta>0$, $R>0$. Find $c_1$, $c_2$, $\lambda$ and check $V'(w)=\lambda$.
+@@ hint
+$1/c_1=\lambda$ và $\beta/c_2=\lambda/R$.
+===
+$1/c_1=\lambda$ and $\beta/c_2=\lambda/R$.
+@@ hint
+$V(w)=(1+\beta)\ln w+\text{hằng số}$.
+===
+$V(w)=(1+\beta)\ln w+\text{constant}$.
+@@ sol
+$c_2=\beta Rc_1$; ngân sách cho $c_1(1+\beta)=w$, nên $c_1=w/(1+\beta)$, $c_2=\beta Rw/(1+\beta)$, $\lambda=1/c_1=(1+\beta)/w$. $V(w)=\ln\frac{w}{1+\beta}+\beta\ln\frac{\beta Rw}{1+\beta}=(1+\beta)\ln w+\text{hằng số}$, nên $V'(w)=(1+\beta)/w=\lambda$. Với $\beta=0.9$, $R=1.05$, $w=10$: $c_1\approx5.263$, $c_2\approx4.974$, $\lambda=0.19$.
+===
+$c_2=\beta Rc_1$; the budget gives $c_1(1+\beta)=w$, so $c_1=w/(1+\beta)$, $c_2=\beta Rw/(1+\beta)$, $\lambda=1/c_1=(1+\beta)/w$. $V(w)=\ln\frac{w}{1+\beta}+\beta\ln\frac{\beta Rw}{1+\beta}=(1+\beta)\ln w+\text{constant}$, so $V'(w)=(1+\beta)/w=\lambda$. With $\beta=0.9$, $R=1.05$, $w=10$: $c_1\approx5.263$, $c_2\approx4.974$, $\lambda=0.19$.
+@@ ex 3
+Xét $\max xy$ với $x^2+y^2=b$, $b>0$. (a) Tìm mọi điểm thỏa điều kiện bậc một. (b) Dùng (b) của định lý để phân loại chúng. (c) Tính $V(b)$ và kiểm tra $V'(b)=\lambda$.
+===
+Consider $\max xy$ subject to $x^2+y^2=b$, $b>0$. (a) Find every point that satisfies the first-order condition. (b) Use part (b) of the theorem to classify them. (c) Compute $V(b)$ and check $V'(b)=\lambda$.
+@@ hint
+$y=2\lambda x$ và $x=2\lambda y$ cho $x=4\lambda^2x$.
+===
+$y=2\lambda x$ and $x=2\lambda y$ give $x=4\lambda^2x$.
+@@ hint
+Không gian tiếp xúc tại $(x,y)$ sinh bởi $(-y,x)$.
+===
+The tangent space at $(x,y)$ is spanned by $(-y,x)$.
+@@ sol
+(a) $\nabla g=(2x,2y)\ne0$ trên $C$. $y=2\lambda x$, $x=2\lambda y$. Nếu $x=0$ thì $y=0$, không khả thi; vậy $4\lambda^2=1$. $\lambda=\tfrac12$ cho $y=x=\pm\sqrt{b/2}$; $\lambda=-\tfrac12$ cho $y=-x$, $x=\pm\sqrt{b/2}$.
+
+(b) $D_x^2\mathcal{L}=\begin{pmatrix}-2\lambda&1\\1&-2\lambda\end{pmatrix}$. Với $z=(-y,x)$: $z^\top D^2\mathcal{L}z=-2\lambda(x^2+y^2)-2xy$. Khi $\lambda=\tfrac12$, $y=x$: $-b-b=-2b<0$, cực đại địa phương chặt. Khi $\lambda=-\tfrac12$, $y=-x$: $b+b=2b>0$; đổi dấu bài toán, đó là cực tiểu chặt.
+
+(c) $V(b)=xy=b/2$ tại $x=y=\sqrt{b/2}$, và $V'(b)=\tfrac12=\lambda$. Hai cực đại là toàn cục vì $C$ compact và chúng có giá trị lớn nhất trong các điểm thỏa điều kiện bậc một.
+===
+(a) $\nabla g=(2x,2y)\ne0$ on $C$. $y=2\lambda x$, $x=2\lambda y$. If $x=0$, then $y=0$, which is infeasible; so $4\lambda^2=1$. $\lambda=\tfrac12$ gives $y=x=\pm\sqrt{b/2}$; $\lambda=-\tfrac12$ gives $y=-x$, $x=\pm\sqrt{b/2}$.
+
+(b) $D_x^2\mathcal{L}=\begin{pmatrix}-2\lambda&1\\1&-2\lambda\end{pmatrix}$. With $z=(-y,x)$: $z^\top D^2\mathcal{L}z=-2\lambda(x^2+y^2)-2xy$. When $\lambda=\tfrac12$, $y=x$: $-b-b=-2b<0$, a strict local maximum. When $\lambda=-\tfrac12$, $y=-x$: $b+b=2b>0$; applying the theorem to $-f$, it is a strict minimum.
+
+(c) $V(b)=xy=b/2$ at $x=y=\sqrt{b/2}$, and $V'(b)=\tfrac12=\lambda$. The two maxima are global because $C$ is compact and they have the largest value among the points satisfying the first-order condition.
+@@ cased CASED Microeconomics, chương 1 | 1 | Cầu Walras của hàm Cobb–Douglas | Walrasian demand for Cobb–Douglas utility
+@@ cased CASED Optimization K13 | 2 | Tiêu dùng hai kỳ với lợi ích log | Two-period consumption with log utility
+@@ note $\mathcal{L}$
+hàm Lagrange $f-\lambda\cdot(g-b)$
+===
+the Lagrangian $f-\lambda\cdot(g-b)$
+@@ note $V(b)$
+giá trị tối ưu theo vế phải $b$
+===
+the optimal value as a function of the right-hand side $b$
