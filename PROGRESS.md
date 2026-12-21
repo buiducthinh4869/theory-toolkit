@@ -109,3 +109,10 @@ Next:
 2. Modules 1.5, 1.7, 1.6, 1.8. Then Step 6 (today's card, layer 2–5 pages, responsive/dark checks, screenshots, README). Then the final review and the push.
 Commands: `cd D:\theory-toolkit; $env:PYTHONUTF8=1; python scripts/card_from_text.py cards-src/<id>.txt; python scripts/validate_cards.py; python scripts/build_index.py; node --test`
 Nothing has been pushed; branch layer1 is local only.
+
+## Demo published (2026-12-21)
+Thinh asked for a demo on the web. `layer1` was fast-forwarded into `main` with 26 cards. Previous live version: 74eebcb.
+Checks before publishing: 207 JS tests, 7 Python tests, validator 0 errors, 48 pages at 375/1280 px, VI/EN, light/dark (VI) with no console error, overflow or KaTeX error.
+`kkt-cq`, `envelope` and `berge-maximum` are already migrated and extended; they only lack numeric tests of their exercises.
+Cards still to write (14): kkt-sufficiency, slater-saddlepoint; linear-ode, linear-systems-2d, linearization, stable-manifold, phase-diagram; banach-fixed-point, tarski-fixed-point; bellman-principle, euler-tvc, pontryagin; supermodularity, milgrom-shannon.
+Not reviewed yet: the 1.4 cards. Not done: Step 6 (README, screenshots) and the final review.
