@@ -1,0 +1,392 @@
+{
+ "id": "quasiconcavity",
+ "layer": 1,
+ "module": "1.3",
+ "order": 3,
+ "title": {
+  "vi": "Hàm tựa lõm",
+  "en": "Quasiconcavity"
+ },
+ "hook": {
+  "vi": "Sở thích lồi chỉ nói về hình dạng của các đường bàng quan. Tính chất nào của hàm lợi ích ứng với nó, và kiểm tra bằng đạo hàm thế nào?",
+  "en": "Convex preferences only say something about the shape of indifference curves. Which property of the utility function matches it, and how can derivatives test it?"
+ },
+ "intuition": {
+  "vi": "Một hàm tựa lõm (quasiconcave) có mọi tập mức trên $\\{f\\ge\\alpha\\}$ lồi. Đi trên một đoạn thẳng, giá trị của hàm không bao giờ xuống dưới giá trị nhỏ hơn ở hai đầu: đồ thị có thể lên rồi xuống, nhưng không xuống rồi lên.\n\nTính chất này chỉ phụ thuộc thứ tự của các giá trị, nên giữ nguyên qua mọi phép biến đổi tăng. Đổi lại, tổng của hai hàm tựa lõm có thể không tựa lõm, và điều kiện bậc hai chỉ cần thiết khi không chặt.",
+  "en": "A quasiconcave function has every upper level set $\\{f\\ge\\alpha\\}$ convex. Along a line segment the function never drops below the smaller of its two endpoint values: the graph may rise and then fall, but not fall and then rise.\n\nThe property depends only on the ordering of values, so it survives every increasing transformation. In exchange, a sum of two quasiconcave functions can fail to be quasiconcave, and the second-order condition in its weak form is only necessary."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "tựa lõm",
+    "en": "quasiconcave"
+   },
+   "text": {
+    "vi": "Cho $A\\subseteq\\mathbb{R}^n$ lồi. $f:A\\to\\mathbb{R}$ tựa lõm nếu mọi tập $U_\\alpha=\\{x\\in A:f(x)\\ge\\alpha\\}$ lồi.",
+    "en": "Let $A\\subseteq\\mathbb{R}^n$ be convex. $f:A\\to\\mathbb{R}$ is quasiconcave if every set $U_\\alpha=\\{x\\in A:f(x)\\ge\\alpha\\}$ is convex."
+   }
+  },
+  {
+   "term": {
+    "vi": "tựa lõm chặt",
+    "en": "strictly quasiconcave"
+   },
+   "text": {
+    "vi": "$f(\\lambda x+(1-\\lambda)x')>\\min\\{f(x),f(x')\\}$ với mọi $x\\ne x'$ trong $A$ và $\\lambda\\in(0,1)$. $f$ tựa lồi (quasiconvex) nếu $-f$ tựa lõm.",
+    "en": "$f(\\lambda x+(1-\\lambda)x')>\\min\\{f(x),f(x')\\}$ for all $x\\ne x'$ in $A$ and $\\lambda\\in(0,1)$. $f$ is quasiconvex if $-f$ is quasiconcave."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $A\\subseteq\\mathbb{R}^n$ lồi và $f:A\\to\\mathbb{R}$.\n\n(a) $f$ tựa lõm khi và chỉ khi $f(\\lambda x+(1-\\lambda)x')\\ge\\min\\{f(x),f(x')\\}$ với mọi $x,x'\\in A$, $\\lambda\\in[0,1]$.\n\n(b) Hàm lõm thì tựa lõm. Nếu $f$ tựa lõm và $h:\\mathbb{R}\\to\\mathbb{R}$ không giảm, $h\\circ f$ tựa lõm. Tổng của hai hàm tựa lõm có thể không tựa lõm.\n\nTừ đây giả sử thêm $A$ mở.\n\n(c) **Bậc một.** Nếu $f$ khả vi liên tục, $f$ tựa lõm khi và chỉ khi $f(x')\\ge f(x)$ kéo theo $\\nabla f(x)\\cdot(x'-x)\\ge0$.\n\n(d) **Bậc hai, cần.** Nếu $f$ khả vi liên tục hai lần và tựa lõm, thì tại mọi $x$: $z^\\top D^2f(x)z\\le0$ với mọi $z$ có $\\nabla f(x)\\cdot z=0$. Chiều ngược lại sai.\n\n(e) **Bậc hai, đủ.** Nếu $f$ khả vi liên tục hai lần và tại mọi $x$: $z^\\top D^2f(x)z<0$ với mọi $z\\ne0$ có $\\nabla f(x)\\cdot z=0$, thì $f$ tựa lõm chặt.\n\n(f) Với $n=2$ và $\\nabla f(x)\\ne0$, điều kiện của (e) tại $x$ tương đương $|B_2(x)|=2f_1f_2f_{12}-f_1^2f_{22}-f_2^2f_{11}>0$, định thức của ma trận Hessian có viền.",
+  "en": "Let $A\\subseteq\\mathbb{R}^n$ be convex and $f:A\\to\\mathbb{R}$.\n\n(a) $f$ is quasiconcave if and only if $f(\\lambda x+(1-\\lambda)x')\\ge\\min\\{f(x),f(x')\\}$ for all $x,x'\\in A$, $\\lambda\\in[0,1]$.\n\n(b) A concave function is quasiconcave. If $f$ is quasiconcave and $h:\\mathbb{R}\\to\\mathbb{R}$ is nondecreasing, $h\\circ f$ is quasiconcave. A sum of two quasiconcave functions can fail to be quasiconcave.\n\nFrom here on assume also that $A$ is open.\n\n(c) **First order.** If $f$ is continuously differentiable, $f$ is quasiconcave if and only if $f(x')\\ge f(x)$ implies $\\nabla f(x)\\cdot(x'-x)\\ge0$.\n\n(d) **Second order, necessary.** If $f$ is twice continuously differentiable and quasiconcave, then at every $x$: $z^\\top D^2f(x)z\\le0$ for every $z$ with $\\nabla f(x)\\cdot z=0$. The converse is false.\n\n(e) **Second order, sufficient.** If $f$ is twice continuously differentiable and at every $x$: $z^\\top D^2f(x)z<0$ for every $z\\ne0$ with $\\nabla f(x)\\cdot z=0$, then $f$ is strictly quasiconcave.\n\n(f) For $n=2$ and $\\nabla f(x)\\ne0$, the condition of (e) at $x$ is equivalent to $|B_2(x)|=2f_1f_2f_{12}-f_1^2f_{22}-f_2^2f_{11}>0$, the determinant of the bordered Hessian."
+ },
+ "conditions": [
+  {
+   "viz_key": "levels",
+   "cond": {
+    "vi": "$f$ tựa lõm (trong (c) và (d))",
+    "en": "$f$ is quasiconcave (in (c) and (d))"
+   },
+   "role": {
+    "vi": "Cho bất đẳng thức min trên mọi đoạn, từ đó suy ra điều kiện góc ở (c) và dấu của dạng toàn phương ở (d).",
+    "en": "It gives the min inequality on every segment, from which the angle condition in (c) and the sign of the quadratic form in (d) follow."
+   },
+   "counterexample": {
+    "vi": "$f(x)=x^3-x$ trên $\\mathbb{R}$, tổng của hai hàm đơn điệu $x^3$ và $-x$, mỗi hàm đều tựa lõm. $\\{f\\ge0\\}=[-1,0]\\cup[1,\\infty)$ không lồi. Đúng như (d) dự đoán, tại $x=1/\\sqrt3$ có $f'=0$ và $f''=2\\sqrt3>0$.",
+    "en": "$f(x)=x^3-x$ on $\\mathbb{R}$, the sum of the two monotone functions $x^3$ and $-x$, each quasiconcave. $\\{f\\ge0\\}=[-1,0]\\cup[1,\\infty)$ is not convex. As (d) predicts, at $x=1/\\sqrt3$, $f'=0$ and $f''=2\\sqrt3>0$."
+   },
+   "weaker": {
+    "vi": "Khi chỉ cần tập nghiệm của $\\max f$ lồi, chỉ cần tập mức trên tại giá trị tối ưu lồi.",
+    "en": "When all that is needed is a convex set of maximizers of $f$, it is enough that the upper level set at the optimal value be convex."
+   }
+  },
+  {
+   "viz_key": "strict",
+   "cond": {
+    "vi": "Bất đẳng thức chặt trong (e)",
+    "en": "The strict inequality in (e)"
+   },
+   "role": {
+    "vi": "Làm cho mọi điểm dừng của $f$ trên một đoạn là cực đại địa phương chặt, nên trên đoạn đó $f$ không có cực tiểu bên trong.",
+    "en": "It makes every critical point of $f$ along a segment a strict local maximum, so $f$ has no interior minimum on that segment."
+   },
+   "counterexample": {
+    "vi": "$f(x)=x^4$ trên $\\mathbb{R}$. Với $x\\ne0$, $f'(x)\\ne0$ nên chỉ có $z=0$; tại $x=0$, $z^2f''(0)=0\\le0$. Điều kiện không chặt của (d) đúng tại mọi điểm, nhưng $\\{x^4\\ge1\\}=(-\\infty,-1]\\cup[1,\\infty)$ không lồi.",
+    "en": "$f(x)=x^4$ on $\\mathbb{R}$. For $x\\ne0$, $f'(x)\\ne0$, so only $z=0$ qualifies; at $x=0$, $z^2f''(0)=0\\le0$. The weak condition of (d) holds at every point, yet $\\{x^4\\ge1\\}=(-\\infty,-1]\\cup[1,\\infty)$ is not convex."
+   },
+   "weaker": {
+    "vi": "Chứng minh chỉ dùng điều này: trên mọi đoạn $[x,y]\\subseteq A$, mọi điểm dừng của $t\\mapsto f(x+t(y-x))$ là cực đại địa phương chặt.",
+    "en": "The proof uses only this: on every segment $[x,y]\\subseteq A$, every critical point of $t\\mapsto f(x+t(y-x))$ is a strict local maximum."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Miền $A$ lồi",
+    "en": "The domain $A$ is convex"
+   },
+   "role": {
+    "vi": "Cho các đoạn thẳng nằm trong miền, nên định nghĩa và các phép thử trên đoạn có nghĩa.",
+    "en": "It keeps segments inside the domain, so the definition and the tests along segments make sense."
+   },
+   "counterexample": {
+    "vi": "$f(x)=-|x|$ trên $A=\\mathbb{R}\\setminus\\{0\\}$, mở, không lồi. $f(x')\\ge f(x)$ nghĩa là $|x'|\\le|x|$, và $f'(x)(x'-x)=|x|-\\operatorname{sgn}(x)x'\\ge|x|-|x'|\\ge0$: điều kiện bậc một của (c) đúng. Nhưng $\\{f\\ge-1\\}=[-1,0)\\cup(0,1]$ không lồi.",
+    "en": "$f(x)=-|x|$ on $A=\\mathbb{R}\\setminus\\{0\\}$, open but not convex. $f(x')\\ge f(x)$ means $|x'|\\le|x|$, and $f'(x)(x'-x)=|x|-\\operatorname{sgn}(x)x'\\ge|x|-|x'|\\ge0$: the first-order condition of (c) holds. Yet $\\{f\\ge-1\\}=[-1,0)\\cup(0,1]$ is not convex."
+   },
+   "weaker": {
+    "vi": "Có thể bỏ giả thiết mở nếu $f$ khả vi liên tục trên một tập mở chứa $A$; vẫn cần $A$ lồi.",
+    "en": "Openness can be dropped if $f$ is continuously differentiable on an open set containing $A$; convexity of $A$ is still needed."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Mọi phát biểu quy về hàm một biến $g(t)=f(x+t(y-x))$ trên $[0,1]$: $f$ tựa lõm khi và chỉ khi không có $g$ nào xuống dưới $\\min\\{g(0),g(1)\\}$. (c) đọc dấu của $g'$ tại những điểm thấp hơn hai đầu. (d) dựng một đường cong gần $x$ đi lên trên mức $f(x)$ trong khi đi ngược gradient. (e) loại cực tiểu bên trong của $g$ vì tại đó $g'=0$ kéo theo $g''<0$.",
+  "en": "Every claim reduces to the one-variable function $g(t)=f(x+t(y-x))$ on $[0,1]$: $f$ is quasiconcave if and only if no such $g$ drops below $\\min\\{g(0),g(1)\\}$. (c) reads the sign of $g'$ at points lower than both ends. (d) builds a curve near $x$ that rises above the level $f(x)$ while moving against the gradient. (e) rules out an interior minimum of $g$, because there $g'=0$ forces $g''<0$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Tập mức trên lồi và bất đẳng thức min.",
+    "en": "(a) Convex upper level sets and the min inequality."
+   },
+   "argument": {
+    "vi": "Giả sử mọi $U_\\alpha$ lồi. Với $x,x'\\in A$, đặt $\\alpha=\\min\\{f(x),f(x')\\}$; cả hai điểm thuộc $U_\\alpha$, nên $\\lambda x+(1-\\lambda)x'\\in U_\\alpha$. Ngược lại, nếu $x,x'\\in U_\\alpha$ thì $\\lambda x+(1-\\lambda)x'\\in A$ vì $A$ lồi (điều kiện 3), và $f(\\lambda x+(1-\\lambda)x')\\ge\\min\\{f(x),f(x')\\}\\ge\\alpha$.",
+    "en": "Suppose every $U_\\alpha$ is convex. For $x,x'\\in A$ put $\\alpha=\\min\\{f(x),f(x')\\}$; both points lie in $U_\\alpha$, so $\\lambda x+(1-\\lambda)x'\\in U_\\alpha$. Conversely, if $x,x'\\in U_\\alpha$, then $\\lambda x+(1-\\lambda)x'\\in A$ because $A$ is convex (condition 3), and $f(\\lambda x+(1-\\lambda)x')\\ge\\min\\{f(x),f(x')\\}\\ge\\alpha$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Hàm lõm, biến đổi tăng và tổng.",
+    "en": "(b) Concave functions, increasing transformations and sums."
+   },
+   "argument": {
+    "vi": "Nếu $f$ lõm, $f(\\lambda x+(1-\\lambda)x')\\ge\\lambda f(x)+(1-\\lambda)f(x')\\ge\\min\\{f(x),f(x')\\}$. Nếu $h$ không giảm, $h(f(\\lambda x+(1-\\lambda)x'))\\ge h(\\min\\{f(x),f(x')\\})=\\min\\{h(f(x)),h(f(x'))\\}$. Cả hai dùng (a), nên cần $A$ lồi (điều kiện 3). Với tổng: $x^3$ và $-x$ đơn điệu, nên mọi tập mức trên là một khoảng; tổng $x^3-x$ có $\\{x^3-x\\ge0\\}=[-1,0]\\cup[1,\\infty)$.",
+    "en": "If $f$ is concave, $f(\\lambda x+(1-\\lambda)x')\\ge\\lambda f(x)+(1-\\lambda)f(x')\\ge\\min\\{f(x),f(x')\\}$. If $h$ is nondecreasing, $h(f(\\lambda x+(1-\\lambda)x'))\\ge h(\\min\\{f(x),f(x')\\})=\\min\\{h(f(x)),h(f(x'))\\}$. Both use (a), so $A$ must be convex (condition 3). For the sum: $x^3$ and $-x$ are monotone, so every upper level set is an interval; the sum $x^3-x$ has $\\{x^3-x\\ge0\\}=[-1,0]\\cup[1,\\infty)$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Điều kiện bậc một.",
+    "en": "(c) The first-order condition."
+   },
+   "argument": {
+    "vi": "*Cần.* Cho $f$ tựa lõm (điều kiện 1) và $f(x')\\ge f(x)$. Với $\\alpha\\in(0,1]$, $x+\\alpha(x'-x)\\in A$ (điều kiện 3) và $f(x+\\alpha(x'-x))\\ge f(x)$ theo (a). Chia hiệu cho $\\alpha$ và cho $\\alpha\\to0^+$: $\\nabla f(x)\\cdot(x'-x)\\ge0$.\n\n*Đủ.* Giả sử điều kiện góc đúng nhưng $f$ không tựa lõm. Theo (a) có $x$, $y$ và $g(t)=f(x+t(y-x))$ với $g(t_0)<\\min\\{g(0),g(1)\\}$; đổi vai trò nếu cần để $g(0)\\le g(1)$. Tập $T=\\{t\\in(0,1):g(t)<g(0)\\}$ mở và khác rỗng. Với $t\\in T$, điểm $z_t=x+t(y-x)$ có $f(x)>f(z_t)$ và $f(y)>f(z_t)$, nên $\\nabla f(z_t)\\cdot(x-z_t)\\ge0$ và $\\nabla f(z_t)\\cdot(y-z_t)\\ge0$, tức $-tg'(t)\\ge0$ và $(1-t)g'(t)\\ge0$. Vậy $g'=0$ trên $T$. Lấy thành phần $(a,b)$ của $T$ chứa $t_0$: $g$ hằng trên $(a,b)$, $a\\notin T$ nên $g(a)\\ge g(0)$, nhưng do liên tục $g(a)=g(t_0)<g(0)$. Mâu thuẫn.",
+    "en": "*Necessity.* Let $f$ be quasiconcave (condition 1) and $f(x')\\ge f(x)$. For $\\alpha\\in(0,1]$, $x+\\alpha(x'-x)\\in A$ (condition 3) and $f(x+\\alpha(x'-x))\\ge f(x)$ by (a). Divide the difference by $\\alpha$ and let $\\alpha\\to0^+$: $\\nabla f(x)\\cdot(x'-x)\\ge0$.\n\n*Sufficiency.* Suppose the angle condition holds but $f$ is not quasiconcave. By (a) there are $x$, $y$ and $g(t)=f(x+t(y-x))$ with $g(t_0)<\\min\\{g(0),g(1)\\}$; swap the roles if needed so that $g(0)\\le g(1)$. The set $T=\\{t\\in(0,1):g(t)<g(0)\\}$ is open and nonempty. For $t\\in T$ the point $z_t=x+t(y-x)$ has $f(x)>f(z_t)$ and $f(y)>f(z_t)$, so $\\nabla f(z_t)\\cdot(x-z_t)\\ge0$ and $\\nabla f(z_t)\\cdot(y-z_t)\\ge0$, that is $-tg'(t)\\ge0$ and $(1-t)g'(t)\\ge0$. So $g'=0$ on $T$. Take the component $(a,b)$ of $T$ containing $t_0$: $g$ is constant on $(a,b)$, and $a\\notin T$ gives $g(a)\\ge g(0)$, while continuity gives $g(a)=g(t_0)<g(0)$. A contradiction."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Điều kiện bậc hai cần.",
+    "en": "(d) The necessary second-order condition."
+   },
+   "argument": {
+    "vi": "Cho $f$ tựa lõm (điều kiện 1), $v=\\nabla f(x)$, $H=D^2f(x)$, và giả sử có $z$ với $v\\cdot z=0$ và $z^\\top Hz=4c>0$.\n\nNếu $v=0$: $f(x\\pm tz)=f(x)+2ct^2+o(t^2)>f(x)$ với $t$ nhỏ, và $x$ là trung điểm của $x\\pm tz$, trái với (a).\n\nNếu $v\\ne0$: đặt $x_t=x+tz-ct^2v/\\|v\\|^2$, thuộc $A$ khi $t$ nhỏ vì $A$ mở (điều kiện 3). Khai triển Taylor bậc hai: $f(x_t)=f(x)-ct^2+2ct^2+o(t^2)>f(x)$ với $t\\ne0$ nhỏ. Nhưng $\\nabla f(x)\\cdot(x_t-x)=-ct^2<0$, trái với (c).\n\nChiều ngược sai: $x^4$ trong điều kiện 2.",
+    "en": "Let $f$ be quasiconcave (condition 1), $v=\\nabla f(x)$, $H=D^2f(x)$, and suppose some $z$ has $v\\cdot z=0$ and $z^\\top Hz=4c>0$.\n\nIf $v=0$: $f(x\\pm tz)=f(x)+2ct^2+o(t^2)>f(x)$ for small $t$, and $x$ is the midpoint of $x\\pm tz$, contradicting (a).\n\nIf $v\\ne0$: put $x_t=x+tz-ct^2v/\\|v\\|^2$, which lies in $A$ for small $t$ because $A$ is open (condition 3). A second-order Taylor expansion gives $f(x_t)=f(x)-ct^2+2ct^2+o(t^2)>f(x)$ for small $t\\ne0$. But $\\nabla f(x)\\cdot(x_t-x)=-ct^2<0$, contradicting (c).\n\nThe converse fails: $x^4$ in condition 2."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Điều kiện bậc hai đủ.",
+    "en": "(e) The sufficient second-order condition."
+   },
+   "argument": {
+    "vi": "Cho $x\\ne y$ trong $A$, $g(t)=f(x+t(y-x))$ trên $[0,1]$ (điều kiện 3), $d=y-x\\ne0$. Giả sử có $t\\in(0,1)$ với $g(t)\\le\\min\\{g(0),g(1)\\}$. $g$ liên tục trên $[0,1]$ nên đạt min tại một $t_0$, và có thể chọn $t_0\\in(0,1)$ vì $g(t)\\le\\min\\{g(0),g(1)\\}$. Tại đó $g'(t_0)=\\nabla f\\cdot d=0$, nên theo giả thiết (điều kiện 2) $g''(t_0)=d^\\top D^2f\\,d<0$: $t_0$ là cực đại địa phương chặt của $g$. Một điểm vừa là cực tiểu trên $[0,1]$ vừa là cực đại địa phương chặt thì không có, vì $g$ phải nhỏ hơn $g(t_0)$ ở hai bên gần $t_0$. Vậy $g(t)>\\min\\{g(0),g(1)\\}$ với mọi $t\\in(0,1)$.",
+    "en": "Let $x\\ne y$ in $A$, $g(t)=f(x+t(y-x))$ on $[0,1]$ (condition 3), $d=y-x\\ne0$. Suppose some $t\\in(0,1)$ has $g(t)\\le\\min\\{g(0),g(1)\\}$. $g$ is continuous on $[0,1]$, so it attains its minimum at some $t_0$, which can be chosen in $(0,1)$ because $g(t)\\le\\min\\{g(0),g(1)\\}$. There $g'(t_0)=\\nabla f\\cdot d=0$, so by hypothesis (condition 2) $g''(t_0)=d^\\top D^2f\\,d<0$: $t_0$ is a strict local maximum of $g$. No point is both a minimum on $[0,1]$ and a strict local maximum, since $g$ would be below $g(t_0)$ on both sides near $t_0$. So $g(t)>\\min\\{g(0),g(1)\\}$ for every $t\\in(0,1)$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(f) Định thức có viền khi $n=2$.",
+    "en": "(f) The bordered determinant when $n=2$."
+   },
+   "argument": {
+    "vi": "Khi $\\nabla f(x)=(f_1,f_2)\\ne0$, không gian $\\{z:\\nabla f\\cdot z=0\\}$ có chiều $1$, sinh bởi $w=(f_2,-f_1)$. Điều kiện của (e) là $w^\\top D^2f\\,w<0$, và $w^\\top D^2f\\,w=f_{11}f_2^2-2f_{12}f_1f_2+f_{22}f_1^2=-|B_2|$, với $|B_2|=\\det\\begin{pmatrix}0&f_1&f_2\\\\f_1&f_{11}&f_{12}\\\\f_2&f_{12}&f_{22}\\end{pmatrix}$. Với $n$ biến, thẻ ma trận Hessian (phần (d)) cho phép thử bằng các định thức con có viền.",
+    "en": "When $\\nabla f(x)=(f_1,f_2)\\ne0$, the space $\\{z:\\nabla f\\cdot z=0\\}$ is one-dimensional, spanned by $w=(f_2,-f_1)$. The condition of (e) reads $w^\\top D^2f\\,w<0$, and $w^\\top D^2f\\,w=f_{11}f_2^2-2f_{12}f_1f_2+f_{22}f_1^2=-|B_2|$, where $|B_2|=\\det\\begin{pmatrix}0&f_1&f_2\\\\f_1&f_{11}&f_{12}\\\\f_2&f_{12}&f_{22}\\end{pmatrix}$. With $n$ variables, the Hessian card (part (d)) gives the test through bordered minors."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 3.C",
+    "en": "Mas-Colell, Whinston and Green (1995), Microeconomic Theory, section 3.C"
+   },
+   "where": {
+    "vi": "Sở thích lồi khi và chỉ khi hàm lợi ích đại diện tựa lõm; lồi chặt khi và chỉ khi tựa lõm chặt. Vì tính chất này giữ qua biến đổi tăng, nó là tính chất của sở thích, không của một hàm lợi ích cụ thể.",
+    "en": "Preferences are convex if and only if a representing utility function is quasiconcave; strictly convex if and only if it is strictly quasiconcave. Because the property survives increasing transformations, it belongs to the preferences, not to a particular utility function."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Arrow và Enthoven (1961), Quasi-concave programming, Econometrica 29(4)",
+    "en": "Arrow and Enthoven (1961), Quasi-concave programming, Econometrica 29(4)"
+   },
+   "where": {
+    "vi": "Với hàm sản xuất tựa lõm, các tập đầu vào đủ để sản xuất $q$ là lồi, nên bài toán tối thiểu hóa chi phí có tập nghiệm lồi và điều kiện KKT đủ dưới các giả thiết mà bài báo nêu.",
+    "en": "With a quasiconcave production function, the input requirement sets for each output $q$ are convex, so cost minimization has a convex solution set, and the KKT conditions are sufficient under the hypotheses stated in the paper."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Cộng các hàm tựa lõm.** Tổng có thể không tựa lõm, như $x^3+(-x)$. Tính lõm được giữ qua phép cộng; tính tựa lõm thì không.",
+   "en": "**Adding quasiconcave functions.** The sum can fail, as $x^3+(-x)$ shows. Concavity survives addition; quasiconcavity does not."
+  },
+  {
+   "vi": "**Đọc điều kiện bậc hai không chặt như một điều kiện đủ.** $x^4$ thỏa $z^\\top D^2f\\,z\\le0$ trên mọi không gian tiếp xúc nhưng không tựa lõm. Mas-Colell, Whinston và Green chỉ chứng minh chiều cần của Định lý M.C.4; Chiang tách riêng điều kiện cần (12.25) và điều kiện đủ (12.26).",
+   "en": "**Reading the weak second-order condition as sufficient.** $x^4$ satisfies $z^\\top D^2f\\,z\\le0$ on every tangent space but is not quasiconcave. Mas-Colell, Whinston and Green prove only the necessity part of Theorem M.C.4; Chiang states a necessary condition (12.25) and a sufficient condition (12.26) separately."
+  },
+  {
+   "vi": "**Nghĩ rằng cực đại địa phương của hàm tựa lõm là toàn cục.** $f(x)=\\min\\{x,0\\}$ trên $(-\\infty,1)$ ghép với $f(x)=x-1$ cho $x\\ge1$ là không giảm nên tựa lõm. Mọi điểm của $(0,1)$, như $x=\\tfrac12$, là cực đại địa phương không toàn cục, vì $f$ bằng $0$ quanh đó và $f(2)=1$. Với hàm tựa lõm chặt thì đúng: nếu $f(y)>f(x)$, mọi điểm của đoạn gần $x$ có giá trị lớn hơn $f(x)$.",
+   "en": "**Thinking that a local maximum of a quasiconcave function is global.** The function equal to $\\min\\{x,0\\}$ on $(-\\infty,1)$ and to $x-1$ for $x\\ge1$ is nondecreasing, hence quasiconcave. Every point of $(0,1)$, such as $x=\\tfrac12$, is a local maximum that is not global, since $f$ equals $0$ around it and $f(2)=1$. For a strictly quasiconcave function it is true: if $f(y)>f(x)$, every point of the segment near $x$ has a value above $f(x)$."
+  }
+ ],
+ "prereqs": [
+  "hessian-definiteness"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "(a) Cho $g$ lõm trên $\\mathbb{R}^n$. Chứng minh $L_\\alpha=\\{x:g(x)>\\alpha\\}$ lồi với mọi $\\alpha$. (b) Chứng minh khẳng định đó vẫn đúng khi $g$ chỉ tựa lõm. (c) Tìm một hàm tựa lõm trên $\\mathbb{R}$ không liên tục.",
+    "en": "(a) Let $g$ be concave on $\\mathbb{R}^n$. Prove that $L_\\alpha=\\{x:g(x)>\\alpha\\}$ is convex for every $\\alpha$. (b) Prove that the claim still holds when $g$ is only quasiconcave. (c) Find a quasiconcave function on $\\mathbb{R}$ that is not continuous."
+   },
+   "hints": [
+    {
+     "vi": "Với (b), dùng bất đẳng thức min ở (a).",
+     "en": "For (b), use the min inequality from (a)."
+    },
+    {
+     "vi": "Với (c), mọi hàm đơn điệu đều tựa lõm.",
+     "en": "For (c), every monotone function is quasiconcave."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Với $x,y\\in L_\\alpha$ và $t\\in[0,1]$: $g(tx+(1-t)y)\\ge tg(x)+(1-t)g(y)>t\\alpha+(1-t)\\alpha=\\alpha$.\n\n(b) $g(tx+(1-t)y)\\ge\\min\\{g(x),g(y)\\}>\\alpha$, theo (a) của định lý.\n\n(c) $f(x)=0$ với $x<0$ và $f(x)=1$ với $x\\ge0$: không giảm, nên mọi tập mức trên là $\\emptyset$, $[0,\\infty)$ hoặc $\\mathbb{R}$, đều lồi. $f$ gián đoạn tại $0$.",
+    "en": "(a) For $x,y\\in L_\\alpha$ and $t\\in[0,1]$: $g(tx+(1-t)y)\\ge tg(x)+(1-t)g(y)>t\\alpha+(1-t)\\alpha=\\alpha$.\n\n(b) $g(tx+(1-t)y)\\ge\\min\\{g(x),g(y)\\}>\\alpha$, by part (a) of the theorem.\n\n(c) $f(x)=0$ for $x<0$ and $f(x)=1$ for $x\\ge0$: it is nondecreasing, so every upper level set is $\\emptyset$, $[0,\\infty)$ or $\\mathbb{R}$, all convex. $f$ is discontinuous at $0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Với $a,b>0$ và $x\\in\\mathbb{R}^2_{++}$, xét sở thích lồi và lồi chặt cho các hàm lợi ích: (i) $ax_1+bx_2$; (ii) $\\min\\{ax_1,bx_2\\}$; (iii) $x_1^2x_2^2$; (iv) $a\\sqrt{x_1}+b\\sqrt{x_2}$; (v) $x_1^2+x_2^2$.",
+    "en": "For $a,b>0$ and $x\\in\\mathbb{R}^2_{++}$, decide whether the preferences are convex and strictly convex for the utilities: (i) $ax_1+bx_2$; (ii) $\\min\\{ax_1,bx_2\\}$; (iii) $x_1^2x_2^2$; (iv) $a\\sqrt{x_1}+b\\sqrt{x_2}$; (v) $x_1^2+x_2^2$."
+   },
+   "hints": [
+    {
+     "vi": "Sở thích lồi khi và chỉ khi lợi ích tựa lõm. Thử biến đổi tăng $\\ln$ cho (iii).",
+     "en": "Preferences are convex if and only if utility is quasiconcave. Try the increasing transformation $\\ln$ for (iii)."
+    },
+    {
+     "vi": "Để bác bỏ tính lồi chặt, tìm hai giỏ trên cùng một đường bàng quan có trung điểm không tốt hơn.",
+     "en": "To rule out strict convexity, find two bundles on the same indifference curve whose midpoint is no better."
+    }
+   ],
+   "solution": {
+    "vi": "(i) Tuyến tính nên lõm, nên lồi. Không chặt: $(2/a,1/b)$ và $(1/a,2/b)$ đều cho $3$, và mọi điểm của đoạn nối chúng cũng cho $3$.\n\n(ii) Mỗi $x\\mapsto ax_1$, $x\\mapsto bx_2$ lõm, và min của các hàm lõm là lõm, nên lồi. Không chặt: $(1/a,1/b)$ và $(1/a,2/b)$ cho cùng giá trị $1$, trung điểm cũng $1$.\n\n(iii) $\\ln u=2\\ln x_1+2\\ln x_2$ lõm chặt trên $\\mathbb{R}^2_{++}$, và $u=e^{\\ln u}$ là biến đổi tăng chặt. Lõm chặt kéo theo tựa lõm chặt, và tính tựa lõm chặt giữ qua biến đổi tăng chặt: lồi chặt. Kiểm tra bằng (f): $f_1=2x_1x_2^2$, $f_2=2x_1^2x_2$, $f_{11}=2x_2^2$, $f_{22}=2x_1^2$, $f_{12}=4x_1x_2$, nên $|B_2|=2f_1f_2f_{12}-f_1^2f_{22}-f_2^2f_{11}=32x_1^4x_2^4-8x_1^4x_2^4-8x_1^4x_2^4=16x_1^4x_2^4>0$.\n\n(iv) Hessian chéo với các phần tử $-\\tfrac a4x_1^{-3/2}$ và $-\\tfrac b4x_2^{-3/2}$ âm: lõm chặt, nên lồi chặt.\n\n(v) $u(2,1)=u(1,2)=5$ nhưng trung điểm cho $u(\\tfrac32,\\tfrac32)=\\tfrac92<5$. Không lồi.",
+    "en": "(i) Linear, hence concave, so convex. Not strictly: $(2/a,1/b)$ and $(1/a,2/b)$ both give $3$, and so does every point of the segment between them.\n\n(ii) Each of $x\\mapsto ax_1$ and $x\\mapsto bx_2$ is concave, and a min of concave functions is concave, so convex. Not strictly: $(1/a,1/b)$ and $(1/a,2/b)$ give the same value $1$, and so does the midpoint.\n\n(iii) $\\ln u=2\\ln x_1+2\\ln x_2$ is strictly concave on $\\mathbb{R}^2_{++}$, and $u=e^{\\ln u}$ is a strictly increasing transformation. Strict concavity implies strict quasiconcavity, which survives strictly increasing transformations: strictly convex. Check with (f): $f_1=2x_1x_2^2$, $f_2=2x_1^2x_2$, $f_{11}=2x_2^2$, $f_{22}=2x_1^2$, $f_{12}=4x_1x_2$, so $|B_2|=2f_1f_2f_{12}-f_1^2f_{22}-f_2^2f_{11}=32x_1^4x_2^4-8x_1^4x_2^4-8x_1^4x_2^4=16x_1^4x_2^4>0$.\n\n(iv) The Hessian is diagonal with negative entries $-\\tfrac a4x_1^{-3/2}$ and $-\\tfrac b4x_2^{-3/2}$: strictly concave, so strictly convex.\n\n(v) $u(2,1)=u(1,2)=5$ but the midpoint gives $u(\\tfrac32,\\tfrac32)=\\tfrac92<5$. Not convex."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $f(x)=x_1^ax_2^b$ trên $\\mathbb{R}^2_{++}$ với $a,b>0$. (a) Chứng minh $f$ tựa lõm chặt với mọi $a,b>0$, kể cả khi $a+b>1$. (b) Chứng minh $f$ không lõm khi $a+b>1$.",
+    "en": "Let $f(x)=x_1^ax_2^b$ on $\\mathbb{R}^2_{++}$ with $a,b>0$. (a) Prove that $f$ is strictly quasiconcave for all $a,b>0$, including $a+b>1$. (b) Prove that $f$ is not concave when $a+b>1$."
+   },
+   "hints": [
+    {
+     "vi": "Viết các đạo hàm riêng theo $f$: $f_1=af/x_1$, $f_{11}=a(a-1)f/x_1^2$.",
+     "en": "Write the partial derivatives in terms of $f$: $f_1=af/x_1$, $f_{11}=a(a-1)f/x_1^2$."
+    },
+    {
+     "vi": "Với (b), xét $f$ trên đường chéo $x_1=x_2=t$.",
+     "en": "For (b), look at $f$ on the diagonal $x_1=x_2=t$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $f_1=af/x_1$, $f_2=bf/x_2$, $f_{11}=a(a-1)f/x_1^2$, $f_{22}=b(b-1)f/x_2^2$, $f_{12}=abf/(x_1x_2)$. Với $w=(f_2,-f_1)$:\n$$w^\\top D^2f\\,w=\\frac{f^3ab}{x_1^2x_2^2}\\big[(a-1)b-2ab+(b-1)a\\big]=-\\frac{f^3ab(a+b)}{x_1^2x_2^2}<0.$$\n$\\nabla f\\ne0$ trên $\\mathbb{R}^2_{++}$, nên theo (f) và (e), $f$ tựa lõm chặt. Có thể kiểm tra cách khác: $\\ln f=a\\ln x_1+b\\ln x_2$ lõm chặt.\n\n(b) $f(t,t)=t^{a+b}$, lồi chặt theo $t$ khi $a+b>1$. Với $x=(1,1)$, $y=(3,3)$: $f(2,2)=2^{a+b}<\\tfrac12(1+3^{a+b})$, nên bất đẳng thức của hàm lõm sai.",
+    "en": "(a) $f_1=af/x_1$, $f_2=bf/x_2$, $f_{11}=a(a-1)f/x_1^2$, $f_{22}=b(b-1)f/x_2^2$, $f_{12}=abf/(x_1x_2)$. With $w=(f_2,-f_1)$:\n$$w^\\top D^2f\\,w=\\frac{f^3ab}{x_1^2x_2^2}\\big[(a-1)b-2ab+(b-1)a\\big]=-\\frac{f^3ab(a+b)}{x_1^2x_2^2}<0.$$\n$\\nabla f\\ne0$ on $\\mathbb{R}^2_{++}$, so by (f) and (e), $f$ is strictly quasiconcave. A second check: $\\ln f=a\\ln x_1+b\\ln x_2$ is strictly concave.\n\n(b) $f(t,t)=t^{a+b}$, strictly convex in $t$ when $a+b>1$. With $x=(1,1)$, $y=(3,3)$: $f(2,2)=2^{a+b}<\\tfrac12(1+3^{a+b})$, so the concavity inequality fails."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.C",
+   "result": "Theorem M.C.3",
+   "pdf_page": 940,
+   "printed_page": 934,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.C",
+   "result": "(M.C.7)",
+   "pdf_page": 940,
+   "printed_page": 934,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.C",
+   "result": "Theorem M.C.4 (necessity proved; the converse is false, see $x^4$)",
+   "pdf_page": 941,
+   "printed_page": 935,
+   "status": "verified"
+  },
+  {
+   "source_id": "chiang",
+   "ch": "",
+   "section": "12.4",
+   "result": "(12.25), necessary condition",
+   "pdf_page": 382,
+   "printed_page": 369,
+   "status": "verified"
+  },
+  {
+   "source_id": "chiang",
+   "ch": "",
+   "section": "12.4",
+   "result": "(12.26), sufficient condition",
+   "pdf_page": 383,
+   "printed_page": 370,
+   "status": "verified"
+  },
+  {
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.4.1",
+   "result": "Quasiconvex functions, definition",
+   "pdf_page": 109,
+   "printed_page": 95,
+   "status": "verified"
+  },
+  {
+   "source_id": "osborne-23",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 3.4.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K6",
+   "topic": {
+    "vi": "Tập mức trên chặt của một hàm lõm là lồi",
+    "en": "The strict upper level set of a concave function is convex"
+   },
+   "exercise": 1
+  },
+  {
+   "exam": "CASED Microeconomics, chương 1",
+   "topic": {
+    "vi": "Tính lồi của sở thích cho năm hàm lợi ích",
+    "en": "Convexity of preferences for five utility functions"
+   },
+   "exercise": 2
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$U_\\alpha$",
+   "meaning": {
+    "vi": "tập mức trên $\\{x:f(x)\\ge\\alpha\\}$",
+    "en": "the upper level set $\\{x:f(x)\\ge\\alpha\\}$"
+   }
+  },
+  {
+   "symbol": "$|B_2|$",
+   "meaning": {
+    "vi": "định thức Hessian có viền bậc $2$",
+    "en": "the second bordered Hessian determinant"
+   }
+  }
+ ],
+ "viz": "quasiconcavity"
+}

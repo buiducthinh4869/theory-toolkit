@@ -457,10 +457,31 @@
         "vi": "Hàm tựa lõm",
         "en": "Quasiconcavity"
        },
+       "hook": {
+        "vi": "Sở thích lồi chỉ nói về hình dạng của các đường bàng quan. Tính chất nào của hàm lợi ích ứng với nó, và kiểm tra bằng đạo hàm thế nào?",
+        "en": "Convex preferences only say something about the shape of indifference curves. Which property of the utility function matches it, and how can derivatives test it?"
+       },
        "prereqs": [
         "hessian-definiteness"
        ],
-       "ready": false
+       "viz": "quasiconcavity",
+       "notation": [
+        {
+         "symbol": "$U_\\alpha$",
+         "meaning": {
+          "vi": "tập mức trên $\\{x:f(x)\\ge\\alpha\\}$",
+          "en": "the upper level set $\\{x:f(x)\\ge\\alpha\\}$"
+         }
+        },
+        {
+         "symbol": "$|B_2|$",
+         "meaning": {
+          "vi": "định thức Hessian có viền bậc $2$",
+          "en": "the second bordered Hessian determinant"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "separating-hyperplane",
@@ -2151,6 +2172,76 @@
    "result": "Proposition 23.D.2",
    "pdf_page": 894,
    "printed_page": 888,
+   "status": "verified"
+  },
+  {
+   "card": "quasiconcavity",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.C",
+   "result": "Theorem M.C.3",
+   "pdf_page": 940,
+   "printed_page": 934,
+   "status": "verified"
+  },
+  {
+   "card": "quasiconcavity",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.C",
+   "result": "(M.C.7)",
+   "pdf_page": 940,
+   "printed_page": 934,
+   "status": "verified"
+  },
+  {
+   "card": "quasiconcavity",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.C",
+   "result": "Theorem M.C.4 (necessity proved; the converse is false, see $x^4$)",
+   "pdf_page": 941,
+   "printed_page": 935,
+   "status": "verified"
+  },
+  {
+   "card": "quasiconcavity",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "12.4",
+   "result": "(12.25), necessary condition",
+   "pdf_page": 382,
+   "printed_page": 369,
+   "status": "verified"
+  },
+  {
+   "card": "quasiconcavity",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "12.4",
+   "result": "(12.26), sufficient condition",
+   "pdf_page": 383,
+   "printed_page": 370,
+   "status": "verified"
+  },
+  {
+   "card": "quasiconcavity",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.4.1",
+   "result": "Quasiconvex functions, definition",
+   "pdf_page": 109,
+   "printed_page": 95,
+   "status": "verified"
+  },
+  {
+   "card": "quasiconcavity",
+   "source_id": "osborne-23",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 3.4.1",
+   "pdf_page": null,
+   "printed_page": null,
    "status": "verified"
   },
   {
