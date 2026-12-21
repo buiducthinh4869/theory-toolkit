@@ -613,24 +613,66 @@
        "order": 2,
        "title": {
         "vi": "Định lý hàm ẩn",
-        "en": "Implicit function theorem"
+        "en": "The implicit function theorem"
+       },
+       "hook": {
+        "vi": "Thuế tăng một đồng thì giá cân bằng thay đổi bao nhiêu? Câu hỏi so sánh tĩnh (comparative statics) này chỉ có nghĩa nếu giá cân bằng là một hàm khả vi của thuế.",
+        "en": "If a tax rises by one unit, how much does the equilibrium price change? This comparative statics question only makes sense if the equilibrium price is a differentiable function of the tax."
        },
        "prereqs": [
         "unconstrained-foc-soc"
        ],
-       "ready": false
+       "viz": "implicit-function",
+       "notation": [
+        {
+         "symbol": "$D_xF$",
+         "meaning": {
+          "vi": "ma trận Jacobian của $F$ theo các biến nội sinh $x$",
+          "en": "the Jacobian matrix of $F$ with respect to the endogenous variables $x$"
+         }
+        },
+        {
+         "symbol": "$\\xi$",
+         "meaning": {
+          "vi": "hàm nghiệm $a\\mapsto x$",
+          "en": "the solution function $a\\mapsto x$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "lagrange-equality",
        "order": 3,
        "title": {
-        "vi": "Nhân tử Lagrange",
-        "en": "Lagrange multipliers"
+        "vi": "Nhân tử Lagrange với ràng buộc đẳng thức",
+        "en": "Lagrange multipliers with equality constraints"
+       },
+       "hook": {
+        "vi": "Người tiêu dùng chi hết thu nhập. Tại giỏ tối ưu, tỷ lệ thay thế biên bằng tỷ lệ giá. Vì sao, và nhân tử Lagrange cho biết thêm điều gì về giá trị của một đồng thu nhập?",
+        "en": "A consumer spends all income. At the optimal bundle, the marginal rate of substitution equals the price ratio. Why, and what does the Lagrange multiplier add about the value of one more unit of income?"
        },
        "prereqs": [
         "implicit-function"
        ],
-       "ready": false
+       "viz": "lagrange-equality",
+       "notation": [
+        {
+         "symbol": "$\\mathcal{L}$",
+         "meaning": {
+          "vi": "hàm Lagrange $f-\\lambda\\cdot(g-b)$",
+          "en": "the Lagrangian $f-\\lambda\\cdot(g-b)$"
+         }
+        },
+        {
+         "symbol": "$V(b)$",
+         "meaning": {
+          "vi": "giá trị tối ưu theo vế phải $b$",
+          "en": "the optimal value as a function of the right-hand side $b$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "kkt-cq",
@@ -2016,6 +2058,36 @@
    "status": "verified"
   },
   {
+   "card": "implicit-function",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.E",
+   "result": "Theorem M.E.1",
+   "pdf_page": 947,
+   "printed_page": 941,
+   "status": "verified"
+  },
+  {
+   "card": "implicit-function",
+   "source_id": "border-ift",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 4",
+   "pdf_page": 3,
+   "printed_page": 3,
+   "status": "verified"
+  },
+  {
+   "card": "implicit-function",
+   "source_id": "border-ift",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 3 (Implicit Function Theorem 1a)",
+   "pdf_page": 2,
+   "printed_page": 2,
+   "status": "verified"
+  },
+  {
    "card": "kkt-cq",
    "source_id": "mwg",
    "ch": "",
@@ -2064,6 +2136,56 @@
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"
+  },
+  {
+   "card": "lagrange-equality",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.K",
+   "result": "Theorem M.K.1",
+   "pdf_page": 962,
+   "printed_page": 956,
+   "status": "verified"
+  },
+  {
+   "card": "lagrange-equality",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.K",
+   "result": "Theorem M.K.5",
+   "pdf_page": 969,
+   "printed_page": 963,
+   "status": "verified"
+  },
+  {
+   "card": "lagrange-equality",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "5.6.3",
+   "result": "",
+   "pdf_page": 265,
+   "printed_page": 251,
+   "status": "verified"
+  },
+  {
+   "card": "lagrange-equality",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "12.2",
+   "result": "",
+   "pdf_page": 362,
+   "printed_page": 349,
+   "status": "verified"
+  },
+  {
+   "card": "lagrange-equality",
+   "source_id": "osborne-35",
+   "ch": "",
+   "section": "",
+   "result": "interpretation of Lagrange multipliers",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
   },
   {
    "card": "linear-difference",
