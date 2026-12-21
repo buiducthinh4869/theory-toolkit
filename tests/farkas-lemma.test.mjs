@@ -21,7 +21,12 @@ test('Phá hữu hạn: y·aₖ ≥ 0 với mọi k buộc y·b ≥ 0; khe 1/√
   assert.ok(margin(1e6) < 1e-5);
 });
 
-test('Điều kiện dấu: A = (1), b = −1 cho cả hai hệ có nghiệm khi bỏ x ≥ 0', () => { assert.equal(1 * -1, -1); assert.ok(1 * 1 >= 0 && 1 * -1 < 0); });
+test('Điều kiện dấu: A = (1), b = −1 cho cả hai hệ có nghiệm khi bỏ x ≥ 0', () => {
+  const A = 1, b = -1, x = b / A, y = 1;
+  assert.ok(A * x === b && x < 0);            // nghiệm duy nhất của Ax = b âm: (i) với x ≥ 0 sai
+  assert.ok(y * A >= 0 && y * b < 0);         // (ii) đúng
+  assert.equal(weights([1, 0], [1, 0], [-1, 0]), null); // cùng kết luận cho véctơ trong ℝ²
+});
 
 test('Bài tập 1: b = (3, 4) cho x = (1, 1); b′ = (−1, 1) cho x = (3/5, −4/5) và y = (1, 0)', () => {
   assert.deepEqual(weights([1, 3], [2, 1], [3, 4]).map(v => +v.toFixed(12)), [1, 1]);

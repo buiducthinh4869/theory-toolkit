@@ -29,10 +29,14 @@ test('Phá lồi: K trong lỗ của vành khuyên, mọi hướng cho hai kho�
   }
 });
 
-test('Phá compact: khoảng cách 1/n → 0 và không siêu phẳng nào có khe', () => {
-  for (const n of [1, 10, 1e4]) assert.ok(Math.abs(Math.hypot(0, 1 / n) - 1 / n) < 1e-15);
-  // Với p bất kỳ, sup_C p·y < inf_K p·k đòi p = (0, t), t > 0, và khi đó inf_K y = 0 = sup_C y.
-  for (const t of [0.5, 1, 3]) assert.ok(Math.min(...[1, 10, 1e6].map(x => t / x)) > 0 && t / 1e9 < 1e-8);
+test('Phá compact: với mọi hướng p, inf_K p·k − sup_C p·y ≤ 1/N trên mẫu cỡ N', () => {
+  const N = 1000, Cc = [[-N, 0], [N, 0], [-N, -N], [N, -N]], Ks = [];
+  for (let i = 1; i <= 4000; i++) { const x = Math.exp(Math.log(1 / N) + (Math.log(N) - Math.log(1 / N)) * i / 4000); Ks.push([x, 1 / x]); }
+  for (let k = 0; k < 720; k++) {
+    const t = k * Math.PI / 360, p = [Math.cos(t), Math.sin(t)];
+    const supC = Math.max(...Cc.map(y => p[0] * y[0] + p[1] * y[1])), infK = Math.min(...Ks.map(q => p[0] * q[0] + p[1] * q[1]));
+    assert.ok(infK - supC <= 1 / N + 1e-9);
+  }
 });
 
 test('Bài tập 1: (3, 4) chiếu lên (0,6; 0,8); đường 3y₁ + 4y₂ = 15', () => {

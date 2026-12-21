@@ -1,0 +1,196 @@
+@@ id implicit-function | implicit-function
+@@ title
+Định lý hàm ẩn
+===
+The implicit function theorem
+@@ hook
+Thuế tăng một đồng thì giá cân bằng thay đổi bao nhiêu? Câu hỏi so sánh tĩnh (comparative statics) này chỉ có nghĩa nếu giá cân bằng là một hàm khả vi của thuế.
+===
+If a tax rises by one unit, how much does the equilibrium price change? This comparative statics question only makes sense if the equilibrium price is a differentiable function of the tax.
+@@ intuition
+Một hệ $F(x,a)=0$ gồm $n$ phương trình cho $n$ ẩn $x$ và tham số $a$. Gần một nghiệm $(\bar x,\bar a)$, $F$ gần như tuyến tính: $F(x,a)\approx D_xF\,(x-\bar x)+D_aF\,(a-\bar a)$. Nếu ma trận $D_xF$ khả nghịch, phần tuyến tính giải được duy nhất theo $x$, và định lý nói nghiệm thật cũng vậy.
+
+Khi $D_xF$ suy biến, đường mức có thể có tiếp tuyến thẳng đứng: gần đó hai nhánh nghiệm gặp nhau ở một phía và không có nghiệm ở phía kia.
+===
+A system $F(x,a)=0$ has $n$ equations for $n$ unknowns $x$ and a parameter $a$. Near a solution $(\bar x,\bar a)$, $F$ is nearly linear: $F(x,a)\approx D_xF\,(x-\bar x)+D_aF\,(a-\bar a)$. If the matrix $D_xF$ is invertible, the linear part can be solved uniquely for $x$, and the theorem says the true solution can too.
+
+When $D_xF$ is singular, the level curve can have a vertical tangent: nearby, two branches of solutions meet on one side and there is no solution on the other.
+@@ def nghiệm giải được địa phương | locally solvable
+$F(x,a)=0$ giải được địa phương tại $(\bar x,\bar a)$ nếu có lân cận mở $V\ni\bar x$, $W\ni\bar a$ và hàm $\xi:W\to V$ sao cho với mọi $a\in W$, $\xi(a)$ là nghiệm duy nhất trong $V$ của $F(x,a)=0$.
+===
+$F(x,a)=0$ is locally solvable at $(\bar x,\bar a)$ if there are open neighbourhoods $V\ni\bar x$, $W\ni\bar a$ and a function $\xi:W\to V$ such that for every $a\in W$, $\xi(a)$ is the unique solution in $V$ of $F(x,a)=0$.
+@@ statement
+Cho $X\subseteq\mathbb{R}^n$ và $P\subseteq\mathbb{R}^m$ mở, $F:X\times P\to\mathbb{R}^n$ khả vi liên tục, và $F(\bar x,\bar a)=0$. Nếu $D_xF(\bar x,\bar a)$ khả nghịch, thì:
+
+(a) có lân cận mở $V\ni\bar x$, $W\ni\bar a$ và một hàm duy nhất $\xi:W\to V$ với $F(\xi(a),a)=0$ và $\xi(\bar a)=\bar x$; với mỗi $a\in W$, $\xi(a)$ là nghiệm duy nhất trong $V$;
+
+(b) $\xi$ khả vi liên tục, và $D\xi(a)=-[D_xF(\xi(a),a)]^{-1}D_aF(\xi(a),a)$.
+
+Khi $n=m=1$: $\xi'(a)=-F_a/F_x$. Định lý chỉ đủ: $D_xF$ suy biến không loại trừ một hàm nghiệm, nhưng hàm đó không thể khả vi nếu $D_aF$ có hạng đầy đủ.
+===
+Let $X\subseteq\mathbb{R}^n$ and $P\subseteq\mathbb{R}^m$ be open, $F:X\times P\to\mathbb{R}^n$ continuously differentiable, and $F(\bar x,\bar a)=0$. If $D_xF(\bar x,\bar a)$ is invertible, then:
+
+(a) there are open neighbourhoods $V\ni\bar x$, $W\ni\bar a$ and a unique function $\xi:W\to V$ with $F(\xi(a),a)=0$ and $\xi(\bar a)=\bar x$; for each $a\in W$, $\xi(a)$ is the unique solution in $V$;
+
+(b) $\xi$ is continuously differentiable, and $D\xi(a)=-[D_xF(\xi(a),a)]^{-1}D_aF(\xi(a),a)$.
+
+When $n=m=1$: $\xi'(a)=-F_a/F_x$. The theorem is only sufficient: a singular $D_xF$ does not rule out a solution function, but that function cannot be differentiable if $D_aF$ has full rank.
+@@ cond Fx | $D_xF(\bar x,\bar a)$ khả nghịch | $D_xF(\bar x,\bar a)$ is invertible
+@@ role
+Cho phần tuyến tính của hệ giải được duy nhất theo $x$; trong chứng minh nó biến $x\mapsto x-T^{-1}F(x,a)$ thành một ánh xạ co.
+===
+It makes the linear part of the system uniquely solvable in $x$; in the proof it turns $x\mapsto x-T^{-1}F(x,a)$ into a contraction.
+@@ counter
+$F(x,a)=x^2+a^2-1$ tại $(\bar x,\bar a)=(0,1)$: $F_x=2\bar x=0$. Với $a<1$ gần $1$ có hai nghiệm $x=\pm\sqrt{1-a^2}$ trong mọi lân cận của $0$, với $a>1$ không có nghiệm nào.
+===
+$F(x,a)=x^2+a^2-1$ at $(\bar x,\bar a)=(0,1)$: $F_x=2\bar x=0$. For $a<1$ near $1$ there are two solutions $x=\pm\sqrt{1-a^2}$ in every neighbourhood of $0$, and for $a>1$ there is none.
+@@ weaker
+Không thể bỏ hẳn mà không mất gì: $F(x,a)=x^3-a$ có $F_x(0,0)=0$ và vẫn có nghiệm duy nhất $\xi(a)=a^{1/3}$, liên tục nhưng không khả vi tại $0$. Phần (a) không đạo hàm còn đúng nếu $x\mapsto F(x,a)$ đơn ánh địa phương, đều theo $a$.
+===
+It cannot be dropped without loss: $F(x,a)=x^3-a$ has $F_x(0,0)=0$ and still a unique solution $\xi(a)=a^{1/3}$, continuous but not differentiable at $0$. Part (a) without derivatives survives if $x\mapsto F(x,a)$ is locally injective, uniformly in $a$.
+@@ cond c1 | $F$ khả vi liên tục | $F$ is continuously differentiable
+@@ role
+Giữ $D_xF(x,a)$ gần $D_xF(\bar x,\bar a)$ trên cả một lân cận, chứ không chỉ tại một điểm, nên ánh xạ co có hệ số co đều.
+===
+It keeps $D_xF(x,a)$ close to $D_xF(\bar x,\bar a)$ on a whole neighbourhood, not just at one point, so the contraction has a uniform modulus.
+@@ counter
+$F(x,a)=f(x)-a$ với $f(x)=x+2x^2\sin(1/x)$, $f(0)=0$. $f$ khả vi với $f'(0)=1\ne0$, nhưng $f'(x)=1+4x\sin(1/x)-2\cos(1/x)$ không liên tục tại $0$ và bằng $-1$ tại $x=1/(2\pi k)$. $f$ không đơn điệu trên lân cận nào của $0$, nên với $a$ nhỏ tùy ý, $f(x)=a$ có ít nhất hai nghiệm gần $0$: không có nghiệm duy nhất.
+===
+$F(x,a)=f(x)-a$ with $f(x)=x+2x^2\sin(1/x)$, $f(0)=0$. $f$ is differentiable with $f'(0)=1\ne0$, but $f'(x)=1+4x\sin(1/x)-2\cos(1/x)$ is discontinuous at $0$ and equals $-1$ at $x=1/(2\pi k)$. $f$ is not monotone on any neighbourhood of $0$, so for arbitrarily small $a$ the equation $f(x)=a$ has at least two solutions near $0$: no unique solution.
+@@ weaker
+Halkin chứng minh rằng chỉ cần $F$ liên tục và khả vi tại $(\bar x,\bar a)$ thì vẫn có một hàm nghiệm $\xi$ khả vi tại $\bar a$, nhưng mất tính duy nhất (Border, Định lý 4).
+===
+Halkin proved that if $F$ is only continuous and differentiable at $(\bar x,\bar a)$, some solution function $\xi$ differentiable at $\bar a$ still exists, but uniqueness is lost (Border, Theorem 4).
+@@ sketch
+Đặt $T=D_xF(\bar x,\bar a)$. Nghiệm của $F(x,a)=0$ là điểm bất động của $\Phi_a(x)=x-T^{-1}F(x,a)$. Gần $(\bar x,\bar a)$, $D_x\Phi_a=I-T^{-1}D_xF$ nhỏ, nên $\Phi_a$ là ánh xạ co trên một quả cầu đóng, và định lý điểm bất động Banach cho nghiệm duy nhất. Đạo hàm của $\xi$ đến từ việc lấy vi phân $F(\xi(a),a)=0$, sau khi chứng minh $\xi$ Lipschitz.
+===
+Put $T=D_xF(\bar x,\bar a)$. Solutions of $F(x,a)=0$ are fixed points of $\Phi_a(x)=x-T^{-1}F(x,a)$. Near $(\bar x,\bar a)$, $D_x\Phi_a=I-T^{-1}D_xF$ is small, so $\Phi_a$ is a contraction on a closed ball, and the Banach fixed point theorem gives a unique solution. The derivative of $\xi$ comes from differentiating $F(\xi(a),a)=0$, after showing that $\xi$ is Lipschitz.
+@@ step 1,2
+Ánh xạ co trên một quả cầu đóng.
+--
+$D_x\Phi_a(x)=I-T^{-1}D_xF(x,a)$ liên tục (điều kiện 2) và bằng $0$ tại $(\bar x,\bar a)$ (điều kiện 1 cho $T^{-1}$). Chọn $r>0$ với quả cầu đóng $\bar B(\bar x,r)\subseteq X$, $\bar B(\bar a,r)\subseteq P$ và $\|D_x\Phi_a(x)\|\le\tfrac12$ khi $\|x-\bar x\|\le r$, $\|a-\bar a\|\le r$. Bất đẳng thức giá trị trung bình trên quả cầu lồi cho $\|\Phi_a(x)-\Phi_a(x')\|\le\tfrac12\|x-x'\|$. Vì $\Phi_a(\bar x)-\bar x=-T^{-1}F(\bar x,a)$ liên tục theo $a$ và bằng $0$ tại $\bar a$, có $\delta\in(0,r]$ với $\|\Phi_a(\bar x)-\bar x\|\le r/2$ khi $\|a-\bar a\|<\delta$. Khi đó $\|\Phi_a(x)-\bar x\|\le\tfrac12\|x-\bar x\|+\tfrac r2\le r$: $\Phi_a$ biến $\bar B(\bar x,r)$ vào chính nó.
+===
+A contraction on a closed ball.
+--
+$D_x\Phi_a(x)=I-T^{-1}D_xF(x,a)$ is continuous (condition 2) and equals $0$ at $(\bar x,\bar a)$ (condition 1 provides $T^{-1}$). Choose $r>0$ with closed balls $\bar B(\bar x,r)\subseteq X$, $\bar B(\bar a,r)\subseteq P$ and $\|D_x\Phi_a(x)\|\le\tfrac12$ whenever $\|x-\bar x\|\le r$, $\|a-\bar a\|\le r$. The mean value inequality on the convex ball gives $\|\Phi_a(x)-\Phi_a(x')\|\le\tfrac12\|x-x'\|$. Since $\Phi_a(\bar x)-\bar x=-T^{-1}F(\bar x,a)$ is continuous in $a$ and $0$ at $\bar a$, there is $\delta\in(0,r]$ with $\|\Phi_a(\bar x)-\bar x\|\le r/2$ when $\|a-\bar a\|<\delta$. Then $\|\Phi_a(x)-\bar x\|\le\tfrac12\|x-\bar x\|+\tfrac r2\le r$: $\Phi_a$ maps $\bar B(\bar x,r)$ into itself.
+@@ step 1,2
+(a) Tồn tại và duy nhất.
+--
+$\bar B(\bar x,r)$ đóng trong $\mathbb{R}^n$ nên đầy đủ. Theo định lý điểm bất động Banach, với mỗi $a\in W=B(\bar a,\delta)$, $\Phi_a$ có đúng một điểm bất động $\xi(a)$ trong $\bar B(\bar x,r)$, tức nghiệm duy nhất của $F(x,a)=0$ ở đó; $\xi(\bar a)=\bar x$. Lấy $V=B(\bar x,r)$; điểm bất động nằm trong $V$ vì $\|\xi(a)-\bar x\|\le2\|\Phi_a(\bar x)-\bar x\|<r$ khi thu nhỏ $\delta$ để $\|\Phi_a(\bar x)-\bar x\|<r/2$.
+===
+(a) Existence and uniqueness.
+--
+$\bar B(\bar x,r)$ is closed in $\mathbb{R}^n$, hence complete. By the Banach fixed point theorem, for each $a\in W=B(\bar a,\delta)$, $\Phi_a$ has exactly one fixed point $\xi(a)$ in $\bar B(\bar x,r)$, that is, the unique solution of $F(x,a)=0$ there; $\xi(\bar a)=\bar x$. Take $V=B(\bar x,r)$; the fixed point lies in $V$ because $\|\xi(a)-\bar x\|\le2\|\Phi_a(\bar x)-\bar x\|<r$ once $\delta$ is shrunk so that $\|\Phi_a(\bar x)-\bar x\|<r/2$.
+@@ step 1,2
+(b) $\xi$ Lipschitz, rồi khả vi.
+--
+*Lipschitz.* Với $a,a'\in W$: $\|\xi(a)-\xi(a')\|=\|\Phi_a(\xi(a))-\Phi_{a'}(\xi(a'))\|\le\tfrac12\|\xi(a)-\xi(a')\|+\|T^{-1}\|\,\|F(\xi(a'),a)-F(\xi(a'),a')\|$. $F$ khả vi liên tục nên Lipschitz theo $a$ trên tập compact $\bar B(\bar x,r)\times\bar B(\bar a,r)$, với hằng số $K$. Vậy $\|\xi(a)-\xi(a')\|\le2\|T^{-1}\|K\|a-a'\|$.
+
+*Khả vi.* $\|I-T^{-1}D_xF(x,a)\|\le\tfrac12$ nên $T^{-1}D_xF(x,a)$ khả nghịch (chuỗi Neumann), do đó $D_xF(x,a)$ khả nghịch trên lân cận. Đặt $x=\xi(a)$, $\Delta=\xi(a+h)-\xi(a)$. Vì $F$ khả vi tại $(x,a)$: $0=F(x+\Delta,a+h)-F(x,a)=D_xF\,\Delta+D_aF\,h+o(\|\Delta\|+\|h\|)$, và $\|\Delta\|\le C\|h\|$ nên phần dư là $o(\|h\|)$. Vậy $\Delta=-D_xF^{-1}D_aF\,h+o(\|h\|)$. Công thức của $D\xi$ liên tục theo $a$ vì $\xi$, $D_xF$, $D_aF$ và phép nghịch đảo ma trận đều liên tục.
+===
+(b) $\xi$ is Lipschitz, then differentiable.
+--
+*Lipschitz.* For $a,a'\in W$: $\|\xi(a)-\xi(a')\|=\|\Phi_a(\xi(a))-\Phi_{a'}(\xi(a'))\|\le\tfrac12\|\xi(a)-\xi(a')\|+\|T^{-1}\|\,\|F(\xi(a'),a)-F(\xi(a'),a')\|$. $F$ is continuously differentiable, hence Lipschitz in $a$ on the compact set $\bar B(\bar x,r)\times\bar B(\bar a,r)$, with some constant $K$. So $\|\xi(a)-\xi(a')\|\le2\|T^{-1}\|K\|a-a'\|$.
+
+*Differentiable.* $\|I-T^{-1}D_xF(x,a)\|\le\tfrac12$, so $T^{-1}D_xF(x,a)$ is invertible (Neumann series), and hence $D_xF(x,a)$ is invertible on the neighbourhood. Put $x=\xi(a)$ and $\Delta=\xi(a+h)-\xi(a)$. Since $F$ is differentiable at $(x,a)$: $0=F(x+\Delta,a+h)-F(x,a)=D_xF\,\Delta+D_aF\,h+o(\|\Delta\|+\|h\|)$, and $\|\Delta\|\le C\|h\|$, so the remainder is $o(\|h\|)$. Hence $\Delta=-D_xF^{-1}D_aF\,h+o(\|h\|)$. The formula for $D\xi$ is continuous in $a$ because $\xi$, $D_xF$, $D_aF$ and matrix inversion are continuous.
+@@ step
+Khi $D_xF$ suy biến, hàm nghiệm không khả vi.
+--
+Với $n=m=1$: nếu một hàm nghiệm $\xi$ khả vi tại $\bar a$, lấy đạo hàm $F(\xi(a),a)=0$ cho $F_x\xi'(\bar a)+F_a=0$. Nếu $F_x=0$ thì $F_a=0$. Vậy khi $F_x(\bar x,\bar a)=0\ne F_a(\bar x,\bar a)$, không hàm nghiệm nào khả vi tại $\bar a$, như $a^{1/3}$ của $x^3-a$.
+===
+When $D_xF$ is singular, no solution function is differentiable.
+--
+With $n=m=1$: if a solution function $\xi$ is differentiable at $\bar a$, differentiating $F(\xi(a),a)=0$ gives $F_x\xi'(\bar a)+F_a=0$. If $F_x=0$, then $F_a=0$. So when $F_x(\bar x,\bar a)=0\ne F_a(\bar x,\bar a)$, no solution function is differentiable at $\bar a$, like $a^{1/3}$ for $x^3-a$.
+@@ use Samuelson (1947), Foundations of Economic Analysis, Harvard University Press, chương 2 | Samuelson (1947), Foundations of Economic Analysis, Harvard University Press, chapter 2
+So sánh tĩnh: viết điều kiện cân bằng hoặc điều kiện bậc một là $F(x,a)=0$, rồi đọc dấu của $D\xi=-D_xF^{-1}D_aF$. Với bài toán tối ưu, $D_xF$ là Hessian, nên điều kiện bậc hai chặt cũng là điều kiện khả nghịch.
+===
+Comparative statics: write the equilibrium or first-order conditions as $F(x,a)=0$ and read the sign of $D\xi=-D_xF^{-1}D_aF$. For an optimization problem $D_xF$ is the Hessian, so the strict second-order condition is also the invertibility condition.
+@@ use Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 17.D | Mas-Colell, Whinston and Green (1995), Microeconomic Theory, section 17.D
+Cân bằng tổng thể là địa phương duy nhất và thay đổi trơn theo tham số khi ma trận Jacobian của cầu dư khả nghịch; tính chất này đúng với hầu hết các nền kinh tế (cân bằng chính quy).
+===
+A general equilibrium is locally unique and moves smoothly with parameters when the Jacobian of excess demand is invertible; this holds for almost every economy (regular equilibria).
+@@ pit
+**Dùng công thức $-F_a/F_x$ khi $F_x=0$.** Công thức không có nghĩa, và hàm nghiệm có thể không tồn tại, không duy nhất, hoặc không khả vi.
+===
+**Using the formula $-F_a/F_x$ when $F_x=0$.** The formula is meaningless, and the solution function may fail to exist, to be unique, or to be differentiable.
+@@ pit
+**Quên rằng kết luận là địa phương.** $x^2+a^2=1$ có hai nhánh $\pm\sqrt{1-a^2}$; định lý cho một nhánh gần mỗi nghiệm, không cho một hàm trên toàn miền.
+===
+**Forgetting that the conclusion is local.** $x^2+a^2=1$ has two branches $\pm\sqrt{1-a^2}$; the theorem gives one branch near each solution, not a function on the whole domain.
+@@ pit
+**Đếm sai phương trình và ẩn.** $D_xF$ phải là ma trận vuông: cần đúng bằng số phương trình và số biến nội sinh.
+===
+**Miscounting equations and unknowns.** $D_xF$ must be square: there must be as many equations as endogenous variables.
+@@ ex 1
+Cho $F(x,a)=xe^x-a$. (a) Chứng minh $F(x,a)=0$ giải được địa phương quanh $(\bar x,\bar a)=(1,e)$ và tính $\xi'(e)$. (b) Tại điểm nào trên đường mức định lý không áp dụng được, và điều gì xảy ra ở đó?
+===
+Let $F(x,a)=xe^x-a$. (a) Prove that $F(x,a)=0$ is locally solvable around $(\bar x,\bar a)=(1,e)$ and compute $\xi'(e)$. (b) At which point of the level curve does the theorem fail to apply, and what happens there?
+@@ hint
+$F_x=(1+x)e^x$ và $F_a=-1$.
+===
+$F_x=(1+x)e^x$ and $F_a=-1$.
+@@ hint
+$xe^x$ đạt cực tiểu tại $x=-1$.
+===
+$xe^x$ has its minimum at $x=-1$.
+@@ sol
+(a) $F_x(1,e)=2e\ne0$, nên có $\xi$ khả vi liên tục gần $e$ với $\xi(e)=1$, và $\xi'(e)=-F_a/F_x=1/(2e)\approx0.184$.
+
+(b) $F_x=0$ khi $x=-1$, tức tại $(\bar x,\bar a)=(-1,-1/e)$. $xe^x$ có cực tiểu $-1/e$ tại $x=-1$, nên với $a<-1/e$ không có nghiệm gần $-1$, và với $a\in(-1/e,0)$ có hai nghiệm gần $-1$, một ở mỗi phía. Hai nhánh gặp nhau với tiếp tuyến thẳng đứng.
+===
+(a) $F_x(1,e)=2e\ne0$, so there is a continuously differentiable $\xi$ near $e$ with $\xi(e)=1$, and $\xi'(e)=-F_a/F_x=1/(2e)\approx0.184$.
+
+(b) $F_x=0$ when $x=-1$, that is at $(\bar x,\bar a)=(-1,-1/e)$. $xe^x$ has its minimum $-1/e$ at $x=-1$, so for $a<-1/e$ there is no solution near $-1$, and for $a\in(-1/e,0)$ there are two solutions near $-1$, one on each side. The two branches meet with a vertical tangent.
+@@ ex 2
+Một thị trường có cầu $D(q)$ với $D'<0$ theo giá người mua $q$ và cung $S(p)$ với $S'>0$ theo giá người bán $p$. Thuế $\tau$ trên mỗi đơn vị cho $q=p+\tau$. (a) Chứng minh giá cân bằng $p(\tau)$ khả vi và tìm $p'(\tau)$. (b) Ai chịu thuế nhiều hơn? (c) Kiểm tra với $D(q)=10-q$, $S(p)=p$.
+===
+A market has demand $D(q)$ with $D'<0$ in the buyers' price $q$ and supply $S(p)$ with $S'>0$ in the sellers' price $p$. A per-unit tax $\tau$ gives $q=p+\tau$. (a) Prove that the equilibrium price $p(\tau)$ is differentiable and find $p'(\tau)$. (b) Who bears more of the tax? (c) Check with $D(q)=10-q$, $S(p)=p$.
+@@ hint
+$F(p,\tau)=D(p+\tau)-S(p)$.
+===
+$F(p,\tau)=D(p+\tau)-S(p)$.
+@@ hint
+So sánh $|p'|$ với $1+p'$.
+===
+Compare $|p'|$ with $1+p'$.
+@@ sol
+(a) $F_p=D'-S'<0$, khác $0$, nên $p(\tau)$ khả vi liên tục và $p'=-F_\tau/F_p=-D'/(D'-S')=D'/(S'-D')\in(-1,0)$.
+
+(b) Giá người bán giảm $|p'|=|D'|/(S'+|D'|)$, giá người mua tăng $1+p'=S'/(S'+|D'|)$. Bên có độ dốc tuyệt đối nhỏ hơn chịu phần lớn hơn: nếu cầu ít co giãn hơn cung ($|D'|<S'$), người mua chịu nhiều hơn.
+
+(c) $10-p-\tau=p$ cho $p=(10-\tau)/2$, $p'=-\tfrac12$, khớp với $D'/(S'-D')=-1/2$. Mỗi bên chịu một nửa.
+===
+(a) $F_p=D'-S'<0$, which is nonzero, so $p(\tau)$ is continuously differentiable and $p'=-F_\tau/F_p=-D'/(D'-S')=D'/(S'-D')\in(-1,0)$.
+
+(b) The sellers' price falls by $|p'|=|D'|/(S'+|D'|)$, the buyers' price rises by $1+p'=S'/(S'+|D'|)$. The side with the smaller absolute slope bears the larger share: if demand is less responsive than supply ($|D'|<S'$), buyers bear more.
+
+(c) $10-p-\tau=p$ gives $p=(10-\tau)/2$ and $p'=-\tfrac12$, matching $D'/(S'-D')=-1/2$. Each side bears half.
+@@ ex 3
+Cho $f(x,a)$ khả vi liên tục hai lần và $x^*(a)$ là nghiệm bên trong của $\max_xf(x,a)$ với $f_{xx}(x^*(\bar a),\bar a)<0$. (a) Chứng minh $x^*$ khả vi gần $\bar a$, $x^{*\prime}=-f_{xa}/f_{xx}$, và dấu của $x^{*\prime}$ bằng dấu của $f_{xa}$. (b) Kiểm tra với $f(x,a)=a\ln x-x^2$, $a>0$.
+===
+Let $f(x,a)$ be twice continuously differentiable and $x^*(a)$ an interior solution of $\max_xf(x,a)$ with $f_{xx}(x^*(\bar a),\bar a)<0$. (a) Prove that $x^*$ is differentiable near $\bar a$, that $x^{*\prime}=-f_{xa}/f_{xx}$, and that the sign of $x^{*\prime}$ equals the sign of $f_{xa}$. (b) Check with $f(x,a)=a\ln x-x^2$, $a>0$.
+@@ hint
+Áp dụng định lý cho $F=f_x$.
+===
+Apply the theorem to $F=f_x$.
+@@ hint
+Cần thêm: nghiệm của $f_x=0$ gần $x^*(\bar a)$ là cực đại, và cực đại không nhảy sang chỗ khác.
+===
+One more thing is needed: the solution of $f_x=0$ near $x^*(\bar a)$ is a maximizer, and the maximizer does not jump elsewhere.
+@@ sol
+(a) Nghiệm bên trong thỏa $F(x,a)=f_x(x,a)=0$, và $F_x=f_{xx}<0$ tại $(x^*(\bar a),\bar a)$. Theo định lý có $\xi$ khả vi liên tục với $f_x(\xi(a),a)=0$ và $\xi'=-f_{xa}/f_{xx}$. Do $f_{xx}$ liên tục, $f_{xx}(\xi(a),a)<0$ gần $\bar a$, nên $\xi(a)$ là cực đại địa phương chặt. Nếu thêm nữa nghiệm $x^*(a)$ là duy nhất và liên tục theo $a$ (ví dụ $f$ lõm chặt theo $x$, hoặc theo định lý cực đại), thì $x^*(a)$ nằm trong $V$ khi $a$ gần $\bar a$, nên $x^*=\xi$. Vì $-f_{xx}>0$, $x^{*\prime}$ cùng dấu với $f_{xa}$.
+
+(b) $f_x=a/x-2x=0$ cho $x^*=\sqrt{a/2}$; $f$ lõm chặt theo $x$ trên $(0,\infty)$. $f_{xx}=-a/x^2-2$, $f_{xa}=1/x>0$. Tại $x^*$: $-f_{xa}/f_{xx}=(1/x^*)/(a/x^{*2}+2)=x^*/(2a)=1/(2\sqrt{2a})$, đúng bằng $\tfrac{d}{da}\sqrt{a/2}$.
+===
+(a) An interior solution satisfies $F(x,a)=f_x(x,a)=0$, and $F_x=f_{xx}<0$ at $(x^*(\bar a),\bar a)$. By the theorem there is a continuously differentiable $\xi$ with $f_x(\xi(a),a)=0$ and $\xi'=-f_{xa}/f_{xx}$. Since $f_{xx}$ is continuous, $f_{xx}(\xi(a),a)<0$ near $\bar a$, so $\xi(a)$ is a strict local maximizer. If in addition the solution $x^*(a)$ is unique and continuous in $a$ (for instance $f$ strictly concave in $x$, or by the maximum theorem), then $x^*(a)$ lies in $V$ for $a$ near $\bar a$, so $x^*=\xi$. Since $-f_{xx}>0$, $x^{*\prime}$ has the sign of $f_{xa}$.
+
+(b) $f_x=a/x-2x=0$ gives $x^*=\sqrt{a/2}$; $f$ is strictly concave in $x$ on $(0,\infty)$. $f_{xx}=-a/x^2-2$, $f_{xa}=1/x>0$. At $x^*$: $-f_{xa}/f_{xx}=(1/x^*)/(a/x^{*2}+2)=x^*/(2a)=1/(2\sqrt{2a})$, which equals $\tfrac{d}{da}\sqrt{a/2}$.
+@@ src border-ift | Theorem 3 (Implicit Function Theorem 1a) | 2 | 2 | - | verified
+@@ note $D_xF$
+ma trận Jacobian của $F$ theo các biến nội sinh $x$
+===
+the Jacobian matrix of $F$ with respect to the endogenous variables $x$
+@@ note $\xi$
+hàm nghiệm $a\mapsto x$
+===
+the solution function $a\mapsto x$

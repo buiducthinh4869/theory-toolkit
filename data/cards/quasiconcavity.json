@@ -312,7 +312,7 @@
    "source_id": "mwg",
    "ch": "",
    "section": "M.C",
-   "result": "Theorem M.C.4 (necessity proved; the converse is false, see $x^4$)",
+   "result": "Theorem M.C.4: necessity (d) and the strict sufficient condition (e); the \"iff\" fails for $x^4$",
    "pdf_page": 941,
    "printed_page": 935,
    "status": "verified"

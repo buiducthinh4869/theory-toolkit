@@ -768,12 +768,12 @@
     },
     {
      "source_id": "border-quadraticforms",
-     "section": "",
-     "result": "Theorem 8",
-     "pdf_page": 9,
-     "find": "Theorem 8",
+     "section": "2.3",
+     "result": "Theorem 11",
+     "pdf_page": 14,
+     "find": "Theorem 11",
      "status": "verified",
-     "printed_page": 9
+     "printed_page": 14
     }
    ],
    "cased_links": [

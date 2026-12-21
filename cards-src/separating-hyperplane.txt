@@ -57,13 +57,13 @@ Giữ cả tập ở một phía của siêu phẳng qua cặp điểm gần nh�
 ===
 It keeps each set on one side of the hyperplane through the closest pair: a point that crossed would yield a closer point on a connecting segment.
 @@ counter
-$K=\{\|y\|\le0.4\}$ và $C=\{1\le\|y\|\le2\}$ trong $\mathbb{R}^2$: compact, rời nhau, $C$ không lồi. Mọi nửa mặt phẳng chứa $C$ chứa bao lồi của $C$, tức hình tròn bán kính $2$, và hình tròn đó chứa $K$. Không đường thẳng nào tách chúng.
+$K=\{\|y\|\le0.4\}$ và $C=\{1\le\|y\|\le2\}$ trong $\mathbb{R}^2$: compact, rời nhau, $C$ không lồi. Mọi nửa mặt phẳng chứa $C$ chứa bao lồi của $C$, tức hình tròn bán kính $2$, và hình tròn đó chứa $K$. Nếu một đường thẳng tách chúng, $K$ nằm ở cả hai phía, tức nằm trên đường thẳng đó, vô lý vì $K$ có điểm trong.
 ===
-$K=\{\|y\|\le0.4\}$ and $C=\{1\le\|y\|\le2\}$ in $\mathbb{R}^2$: compact and disjoint, with $C$ not convex. Every half-plane containing $C$ contains the convex hull of $C$, the disc of radius $2$, which contains $K$. No line separates them.
+$K=\{\|y\|\le0.4\}$ and $C=\{1\le\|y\|\le2\}$ in $\mathbb{R}^2$: compact and disjoint, with $C$ not convex. Every half-plane containing $C$ contains the convex hull of $C$, the disc of radius $2$, which contains $K$. If a line separated them, $K$ would lie on both sides, hence on the line, which is impossible since $K$ has interior points.
 @@ weaker
-Chỉ cần bao lồi của hai tập rời nhau: $A$ và $B$ tách được khi và chỉ khi $\operatorname{conv}A$ và $\operatorname{conv}B$ tách được.
+Với (e), chỉ cần $\operatorname{conv}A\cap\operatorname{conv}B=\emptyset$, vì $A$ và $B$ tách được khi và chỉ khi bao lồi của chúng tách được. Với (c), điều kiện tương ứng là $\operatorname{conv}K$ rời bao đóng của $\operatorname{conv}C$.
 ===
-It is enough that the convex hulls be disjoint: $A$ and $B$ can be separated if and only if $\operatorname{conv}A$ and $\operatorname{conv}B$ can.
+For (e), it is enough that $\operatorname{conv}A\cap\operatorname{conv}B=\emptyset$, since $A$ and $B$ can be separated if and only if their convex hulls can. For (c), the matching condition is that $\operatorname{conv}K$ miss the closure of $\operatorname{conv}C$.
 @@ cond compact | Một tập compact (trong (c)) | One set is compact (in (c))
 @@ role
 Bảo đảm khoảng cách giữa hai tập đạt được và dương, nên có một khe để đặt siêu phẳng.
@@ -195,13 +195,13 @@ Bất đẳng thức trung bình cộng và trung bình nhân.
 ===
 The arithmetic and geometric mean inequality.
 @@ sol
-$\nabla u(2,2)=(2,2)$, nên thử $p=(1,1)$. Với $x\in U$, $x_1+x_2\ge2\sqrt{x_1x_2}\ge2\cdot2=4=p\cdot\bar x$. Vậy $\{x:x_1+x_2=4\}$ tựa $U$ tại $\bar x$. Ý nghĩa: với giá $(1,1)$, $\bar x$ là giỏ rẻ nhất đạt lợi ích $4$, và chi tiêu tối thiểu là $e((1,1),4)=4$. Ở đây $U$ là tập lồi; $p$ có thể chọn khác $0$ nhờ (d), vì $\bar x$ nằm trên biên của $U$. Mọi bội dương của $(1,1)$ cũng dùng được, và không hướng nào khác dùng được, vì biên $x_1x_2=4$ trơn tại $\bar x$.
+$\nabla u(2,2)=(2,2)$, nên thử $p=(1,1)$. Với $x\in U$, $x_1+x_2\ge2\sqrt{x_1x_2}\ge2\cdot2=4=p\cdot\bar x$. Vậy $\{x:x_1+x_2=4\}$ tựa $U$ tại $\bar x$. Ý nghĩa: với giá $(1,1)$, $\bar x$ là giỏ rẻ nhất đạt lợi ích $4$, và chi tiêu tối thiểu là $e((1,1),4)=4$. Ở đây $U$ là tập lồi; vì $\bar x$ nằm trên biên của $U$, (d) cho $q\ne0$ với $q\cdot\bar x\ge q\cdot x$ trên $U$, và $p=-q$ là một pháp tuyến như vậy. Mọi bội dương của $(1,1)$ cũng dùng được, và không hướng nào khác dùng được, vì biên $x_1x_2=4$ trơn tại $\bar x$.
 ===
-$\nabla u(2,2)=(2,2)$, so try $p=(1,1)$. For $x\in U$, $x_1+x_2\ge2\sqrt{x_1x_2}\ge2\cdot2=4=p\cdot\bar x$. So $\{x:x_1+x_2=4\}$ supports $U$ at $\bar x$. Interpretation: at prices $(1,1)$, $\bar x$ is the cheapest bundle giving utility $4$, and minimum expenditure is $e((1,1),4)=4$. Here $U$ is convex; a nonzero $p$ exists by (d) because $\bar x$ is on the boundary of $U$. Every positive multiple of $(1,1)$ also works, and no other direction does, because the boundary $x_1x_2=4$ is smooth at $\bar x$.
+$\nabla u(2,2)=(2,2)$, so try $p=(1,1)$. For $x\in U$, $x_1+x_2\ge2\sqrt{x_1x_2}\ge2\cdot2=4=p\cdot\bar x$. So $\{x:x_1+x_2=4\}$ supports $U$ at $\bar x$. Interpretation: at prices $(1,1)$, $\bar x$ is the cheapest bundle giving utility $4$, and minimum expenditure is $e((1,1),4)=4$. Here $U$ is convex; since $\bar x$ is on the boundary of $U$, (d) gives $q\ne0$ with $q\cdot\bar x\ge q\cdot x$ on $U$, and $p=-q$ is such a normal. Every positive multiple of $(1,1)$ also works, and no other direction does, because the boundary $x_1x_2=4$ is smooth at $\bar x$.
 @@ ex 3
-(a) Chứng minh không siêu phẳng nào tách mạnh $K=\{(x,y):x>0,\ y\ge1/x\}$ và $C=\{(x,y):y\le0\}$. (b) Cho $A$, $B$ lồi, rời nhau, $A$ mở. Chứng minh có $p\ne0$, $c$ với $p\cdot a>c\ge p\cdot b$ với mọi $a\in A$, $b\in B$.
+(a) Chứng minh không siêu phẳng nào tách mạnh $K=\{(x,y):x>0,\ y\ge1/x\}$ và $C=\{(x,y):y\le0\}$. (b) Cho $A$, $B$ lồi, khác rỗng, rời nhau, $A$ mở. Chứng minh có $p\ne0$, $c$ với $p\cdot a>c\ge p\cdot b$ với mọi $a\in A$, $b\in B$.
 ===
-(a) Prove that no hyperplane strongly separates $K=\{(x,y):x>0,\ y\ge1/x\}$ and $C=\{(x,y):y\le0\}$. (b) Let $A$ and $B$ be convex and disjoint, with $A$ open. Prove that there are $p\ne0$ and $c$ with $p\cdot a>c\ge p\cdot b$ for all $a\in A$, $b\in B$.
+(a) Prove that no hyperplane strongly separates $K=\{(x,y):x>0,\ y\ge1/x\}$ and $C=\{(x,y):y\le0\}$. (b) Let $A$ and $B$ be convex, nonempty and disjoint, with $A$ open. Prove that there are $p\ne0$ and $c$ with $p\cdot a>c\ge p\cdot b$ for all $a\in A$, $b\in B$.
 @@ hint
 Với (a), tách mạnh buộc $\inf\{\|k-y\|\}>0$.
 ===

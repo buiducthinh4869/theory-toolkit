@@ -387,8 +387,8 @@
         "en": "Convex sets and convex functions"
        },
        "hook": {
-        "vi": "Vì sao một điểm cực tiểu địa phương của chi phí trên một tập khả thi lồi là cực tiểu toàn cục? Vì sao rủi ro làm giảm lợi ích kỳ vọng của người ghét rủi ro?",
-        "en": "Why is a local minimum of cost on a convex feasible set a global minimum? Why does risk lower the expected utility of a risk-averse agent?"
+        "vi": "Vì sao một điểm cực tiểu địa phương của một hàm chi phí lồi trên một tập khả thi lồi là cực tiểu toàn cục? Vì sao rủi ro làm giảm lợi ích kỳ vọng của người ghét rủi ro?",
+        "en": "Why is a local minimum of a convex cost on a convex feasible set a global minimum? Why does risk lower the expected utility of a risk-averse agent?"
        },
        "prereqs": [],
        "viz": "convex-sets-functions",
@@ -579,13 +579,34 @@
        "id": "unconstrained-foc-soc",
        "order": 1,
        "title": {
-        "vi": "Tối ưu không ràng buộc",
-        "en": "Unconstrained optimization"
+        "vi": "Tối ưu không ràng buộc: điều kiện bậc một và bậc hai",
+        "en": "Unconstrained optimization: first- and second-order conditions"
+       },
+       "hook": {
+        "vi": "Doanh nghiệp chọn sản lượng hai mặt hàng để tối đa lợi nhuận. Đạo hàm bằng $0$ cho ứng viên. Khi nào ứng viên đó thật sự là cực đại, và khi nào là cực đại toàn cục?",
+        "en": "A firm chooses the outputs of two goods to maximize profit. Setting derivatives to $0$ gives candidates. When is a candidate actually a maximum, and when a global one?"
        },
        "prereqs": [
         "hessian-definiteness"
        ],
-       "ready": false
+       "viz": "unconstrained-foc-soc",
+       "notation": [
+        {
+         "symbol": "$D^2f(x^*)$",
+         "meaning": {
+          "vi": "ma trận Hessian của $f$ tại $x^*$",
+          "en": "the Hessian matrix of $f$ at $x^*$"
+         }
+        },
+        {
+         "symbol": "$B(x^*,r)$",
+         "meaning": {
+          "vi": "quả cầu mở tâm $x^*$ bán kính $r$",
+          "en": "the open ball with centre $x^*$ and radius $r$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "implicit-function",
@@ -1988,10 +2009,10 @@
    "card": "hessian-definiteness",
    "source_id": "border-quadraticforms",
    "ch": "",
-   "section": "",
-   "result": "Theorem 8",
-   "pdf_page": 9,
-   "printed_page": 9,
+   "section": "2.3",
+   "result": "Theorem 11",
+   "pdf_page": 14,
+   "printed_page": 14,
    "status": "verified"
   },
   {
@@ -2199,7 +2220,7 @@
    "source_id": "mwg",
    "ch": "",
    "section": "M.C",
-   "result": "Theorem M.C.4 (necessity proved; the converse is false, see $x^4$)",
+   "result": "Theorem M.C.4: necessity (d) and the strict sufficient condition (e); the \"iff\" fails for $x^4$",
    "pdf_page": 941,
    "printed_page": 935,
    "status": "verified"
@@ -2343,6 +2364,46 @@
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"
+  },
+  {
+   "card": "unconstrained-foc-soc",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.J",
+   "result": "Theorem M.J.1",
+   "pdf_page": 960,
+   "printed_page": 954,
+   "status": "verified"
+  },
+  {
+   "card": "unconstrained-foc-soc",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.J",
+   "result": "Theorem M.J.2",
+   "pdf_page": 961,
+   "printed_page": 955,
+   "status": "verified"
+  },
+  {
+   "card": "unconstrained-foc-soc",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.J",
+   "result": "Theorem M.J.3",
+   "pdf_page": 961,
+   "printed_page": 955,
+   "status": "verified"
+  },
+  {
+   "card": "unconstrained-foc-soc",
+   "source_id": "border-max1",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 10",
+   "pdf_page": 5,
+   "printed_page": 5,
+   "status": "verified"
   },
   {
    "card": "weierstrass",

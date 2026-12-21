@@ -32,7 +32,7 @@ Cho $S\subseteq\mathbb{R}^n$ mở và lồi, $f:S\to\mathbb{R}$ khả vi liên t
 
 (c) $A$ nửa xác định dương khi và chỉ khi mọi giá trị riêng không âm, khi và chỉ khi mọi định thức con chính (với mọi $I$) không âm. Nửa xác định âm: mọi định thức con chính cấp $k$ có dấu của $(-1)^k$ hoặc bằng $0$.
 
-(d) Trên một không gian con: $z^\top Az<0$ với mọi $z\ne0$ có $B^\top z=0$ khi và chỉ khi $Z^\top AZ$ xác định âm, với $Z$ là ma trận có các cột là một cơ sở của $\{z:B^\top z=0\}$. Border (Định lý 8) cho phép thử tương đương bằng dấu của các định thức con của ma trận có viền $\begin{pmatrix}A&B\\B^\top&0\end{pmatrix}$.
+(d) Trên một không gian con: $z^\top Az<0$ với mọi $z\ne0$ có $B^\top z=0$ khi và chỉ khi $Z^\top AZ$ xác định âm, với $Z$ là ma trận có các cột là một cơ sở của $\{z:B^\top z=0\}$. Khi $B$ là ma trận $n\times m$ có các cột độc lập tuyến tính, Border (Định lý 11) cho phép thử tương đương bằng dấu của các định thức con của ma trận có viền $\begin{pmatrix}A&B\\B^\top&0\end{pmatrix}$.
 ===
 Let $S\subseteq\mathbb{R}^n$ be open and convex, $f:S\to\mathbb{R}$ twice continuously differentiable, and $A$ a symmetric $n\times n$ matrix.
 
@@ -42,7 +42,7 @@ Let $S\subseteq\mathbb{R}^n$ be open and convex, $f:S\to\mathbb{R}$ twice contin
 
 (c) $A$ is positive semidefinite if and only if all eigenvalues are nonnegative, if and only if every principal minor (for every $I$) is nonnegative. Negative semidefinite: every principal minor of order $k$ has the sign of $(-1)^k$ or is $0$.
 
-(d) On a subspace: $z^\top Az<0$ for all $z\ne0$ with $B^\top z=0$ if and only if $Z^\top AZ$ is negative definite, where the columns of $Z$ form a basis of $\{z:B^\top z=0\}$. Border (Theorem 8) gives an equivalent sign test on the minors of the bordered matrix $\begin{pmatrix}A&B\\B^\top&0\end{pmatrix}$.
+(d) On a subspace: $z^\top Az<0$ for all $z\ne0$ with $B^\top z=0$ if and only if $Z^\top AZ$ is negative definite, where the columns of $Z$ form a basis of $\{z:B^\top z=0\}$. When $B$ is an $n\times m$ matrix with linearly independent columns, Border (Theorem 11) gives an equivalent sign test on the minors of the bordered matrix $\begin{pmatrix}A&B\\B^\top&0\end{pmatrix}$.
 @@ cond psd | $D^2f(x)$ nửa xác định dương với mọi $x$ | $D^2f(x)$ is positive semidefinite for all $x$
 @@ role
 Làm cho $f$ cong lên theo mọi hướng, nên đạo hàm theo mỗi đường thẳng không giảm.
@@ -91,7 +91,7 @@ Restrict $f$ to lines: $g(t)=f(x+tz)$ has $g''(0)=z^\top D^2f(x)z$, and a functi
 --
 $f$ lồi khi và chỉ khi mọi $g(t)=f(x+tz)$ lồi trên khoảng $\{t:x+tz\in S\}$, vì định nghĩa chỉ dùng các đoạn thẳng. $g''(t)=z^\top D^2f(x+tz)z$.
 
-*Đủ.* Nếu $D^2f\succeq0$ (điều kiện 1), $g''\ge0$, nên $g'$ không giảm và $g(t)-g(s)=\int_s^tg'\ge g'(s)(t-s)$. Theo đặc trưng bậc nhất (thẻ tập lồi), $g$ lồi. Nếu $D^2f\succ0$, $g'$ tăng ngặt, bất đẳng thức ngặt khi $t\ne s$, và $g$ lồi ngặt.
+*Đủ.* Nếu $D^2f\succeq0$ (điều kiện 1), $g''\ge0$, nên $g'$ không giảm và $g(t)-g(s)=\int_s^tg'\ge g'(s)(t-s)$. Theo đặc trưng bậc nhất (thẻ tập lồi), $g$ lồi. Nếu $D^2f\succ0$, $g'$ tăng ngặt, bất đẳng thức ngặt khi $t\ne s$: $g(t)-g(s)>g'(s)(t-s)$. Lập luận phần đủ của (d) trong thẻ tập lồi, với bất đẳng thức ngặt, cho $g$ lồi ngặt.
 
 *Cần.* Cho $x\in S$ và $z$. Vì $S$ mở (điều kiện 3), $g$ xác định trên một khoảng quanh $0$. $g$ lồi nên với $s<t$, $g'(s)\le\frac{g(t)-g(s)}{t-s}\le g'(t)$; vậy $g'$ không giảm và $g''(0)=z^\top D^2f(x)z\ge0$.
 
@@ -101,7 +101,7 @@ Chiều ngược của phần ngặt sai: $g(t)=t^4$ lồi ngặt với $g''(0)=
 --
 $f$ is convex if and only if every $g(t)=f(x+tz)$ is convex on the interval $\{t:x+tz\in S\}$, since the definition only uses segments. $g''(t)=z^\top D^2f(x+tz)z$.
 
-*Sufficiency.* If $D^2f\succeq0$ (condition 1), then $g''\ge0$, so $g'$ is nondecreasing and $g(t)-g(s)=\int_s^tg'\ge g'(s)(t-s)$. By the first-order characterization (convex sets card), $g$ is convex. If $D^2f\succ0$, $g'$ is strictly increasing, the inequality is strict for $t\ne s$, and $g$ is strictly convex.
+*Sufficiency.* If $D^2f\succeq0$ (condition 1), then $g''\ge0$, so $g'$ is nondecreasing and $g(t)-g(s)=\int_s^tg'\ge g'(s)(t-s)$. By the first-order characterization (convex sets card), $g$ is convex. If $D^2f\succ0$, $g'$ is strictly increasing, the inequality is strict for $t\ne s$: $g(t)-g(s)>g'(s)(t-s)$. The sufficiency argument of part (d) of the convex sets card, run with strict inequalities, makes $g$ strictly convex.
 
 *Necessity.* Let $x\in S$ and $z$ be given. Since $S$ is open (condition 3), $g$ is defined on an interval around $0$. $g$ is convex, so for $s<t$, $g'(s)\le\frac{g(t)-g(s)}{t-s}\le g'(t)$; hence $g'$ is nondecreasing and $g''(0)=z^\top D^2f(x)z\ge0$.
 

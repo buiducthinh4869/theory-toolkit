@@ -22,7 +22,7 @@ export function mount(container, { onConditionChange } = {}) {
   });
   ui.onDraw(() => {
     const e = eig(a, b, c), m = minors(a, b, c), ok = psd(a, b, c), lead = leadingSays(a, b, c);
-    ui.text(`A = [[${num(a)}; ${num(b)}]; [${num(b)}; ${num(c)}]]. λ = ${num(e.l1, 3)}; ${num(e.l2, 3)}. D₁ = ${num(m.D1, 3)}, D₂ = ${num(m.D2, 3)}, ${L('định thức con chính', 'principal minor')} {2}: ${num(c, 3)}.`,
+    ui.text(`q(z) = zᵀAz, D²q = 2A. A = [[${num(a)}; ${num(b)}]; [${num(b)}; ${num(c)}]]. λ = ${num(e.l1, 3)}; ${num(e.l2, 3)}. D₁ = ${num(m.D1, 3)}, D₂ = ${num(m.D2, 3)}, ${L('định thức con chính', 'principal minor')} {2}: ${num(c, 3)}.`,
       !ok && lead ? L('Các định thức con chính đầu đều không âm, nhưng giá trị riêng nhỏ nhất âm. Định thức con chính {2} = c < 0 phát hiện hướng z = (0; 1) với q(z) < 0.', 'The leading minors are all nonnegative, but the smallest eigenvalue is negative. The principal minor {2} = c < 0 detects the direction z = (0, 1) with q(z) < 0.')
         : !ok ? L('Một giá trị riêng âm: q giảm theo hướng riêng của nó, nên f(z) = q(z) không lồi. Dây cung qua gốc theo hướng đó nằm dưới đồ thị.', 'One eigenvalue is negative: q decreases along its eigenvector, so f(z) = q(z) is not convex. The chord through the origin in that direction lies below the graph.')
           : L('Mọi giá trị riêng không âm, và q cong lên theo mọi hướng. Các phép thử định thức cho cùng kết luận.', 'Every eigenvalue is nonnegative, and q curves upward in every direction. The determinant tests agree.'));

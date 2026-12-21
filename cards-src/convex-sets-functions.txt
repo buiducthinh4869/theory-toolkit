@@ -4,9 +4,9 @@ Tập lồi và hàm lồi
 ===
 Convex sets and convex functions
 @@ hook
-Vì sao một điểm cực tiểu địa phương của chi phí trên một tập khả thi lồi là cực tiểu toàn cục? Vì sao rủi ro làm giảm lợi ích kỳ vọng của người ghét rủi ro?
+Vì sao một điểm cực tiểu địa phương của một hàm chi phí lồi trên một tập khả thi lồi là cực tiểu toàn cục? Vì sao rủi ro làm giảm lợi ích kỳ vọng của người ghét rủi ro?
 ===
-Why is a local minimum of cost on a convex feasible set a global minimum? Why does risk lower the expected utility of a risk-averse agent?
+Why is a local minimum of a convex cost on a convex feasible set a global minimum? Why does risk lower the expected utility of a risk-averse agent?
 @@ intuition
 Một tập lồi chứa cả đoạn thẳng nối hai điểm bất kỳ của nó. Một hàm lồi nằm dưới mọi dây cung của đồ thị: giá trị tại điểm trung bình không vượt quá trung bình các giá trị. Hai khái niệm gặp nhau qua trên đồ thị (epigraph): hàm lồi khi và chỉ khi phần nằm trên đồ thị là tập lồi.
 
@@ -95,14 +95,14 @@ $h(t)=-t$ lồi nhưng giảm, $g(x)=x^2$ lồi. $h(g(x))=-x^2$ lõm ngặt, kh�
 ===
 $h(t)=-t$ is convex but decreasing, $g(x)=x^2$ is convex. $h(g(x))=-x^2$ is strictly concave, not convex.
 @@ weaker
-Nếu $g$ affine, $h\circ g$ lồi với mọi $h$ lồi, không cần đơn điệu. Nếu $g$ lõm, cần $h$ lồi và không tăng.
+Nếu $g$ affine, $h\circ g$ lồi với mọi $h$ lồi, không cần đơn điệu. Nếu $g$ lõm, chỉ cần $h$ lồi và không tăng là đủ.
 ===
-If $g$ is affine, $h\circ g$ is convex for every convex $h$, with no monotonicity needed. If $g$ is concave, $h$ must be convex and nonincreasing.
+If $g$ is affine, $h\circ g$ is convex for every convex $h$, with no monotonicity needed. If $g$ is concave, it suffices that $h$ be convex and nonincreasing.
 @@ sketch
 Các phần (a) đến (e) là kiểm tra trực tiếp định nghĩa, với quy nạp cho Jensen và giới hạn của thương sai phân cho (d). Phần (f): nếu một điểm $y$ tốt hơn điểm cực tiểu địa phương $x$, các điểm trên đoạn từ $x$ tới $y$, gần $x$, cũng tốt hơn $x$, mâu thuẫn.
 ===
 Parts (a) to (e) check the definition directly, with induction for Jensen and a limit of difference quotients for (d). Part (f): if a point $y$ beats the local minimizer $x$, points on the segment from $x$ to $y$ close to $x$ also beat $x$, a contradiction.
-@@ step
+@@ step 1,2
 (a) và (b).
 --
 (a) Nếu $x,y$ thuộc mọi $S_i$, đoạn nối chúng nằm trong mọi $S_i$. Với $A(x)=Mx+c$: $A(\theta x+(1-\theta)y)=\theta A(x)+(1-\theta)A(y)$, nên đoạn nối hai điểm ảnh là ảnh của đoạn nối hai điểm, và nghịch ảnh tương tự.
@@ -117,11 +117,11 @@ Parts (a) to (e) check the definition directly, with induction for Jensen and a 
 @@ step 1,2
 (c) Jensen, theo quy nạp trên $k$.
 --
-$k=2$ là định nghĩa. Giả sử đúng với $k-1$ và $\theta_k<1$. Viết $\sum_i\theta_ix_i=(1-\theta_k)z+\theta_kx_k$ với $z=\sum_{i<k}\frac{\theta_i}{1-\theta_k}x_i$. $z\in S$ vì $S$ lồi (điều kiện 1). Tính lồi của $f$ (điều kiện 2) rồi giả thiết quy nạp cho $f(\sum_i\theta_ix_i)\le(1-\theta_k)f(z)+\theta_kf(x_k)\le\sum_i\theta_if(x_i)$.
+$k=2$ là định nghĩa. Nếu $\theta_k=1$ thì khẳng định hiển nhiên. Giả sử đúng với $k-1$ và $\theta_k<1$. Viết $\sum_i\theta_ix_i=(1-\theta_k)z+\theta_kx_k$ với $z=\sum_{i<k}\frac{\theta_i}{1-\theta_k}x_i$. $z\in S$ theo cùng phép quy nạp áp dụng cho tổ hợp lồi trong $S$ lồi (điều kiện 1). Tính lồi của $f$ (điều kiện 2) rồi giả thiết quy nạp cho $f(\sum_i\theta_ix_i)\le(1-\theta_k)f(z)+\theta_kf(x_k)\le\sum_i\theta_if(x_i)$.
 ===
 (c) Jensen, by induction on $k$.
 --
-$k=2$ is the definition. Assume the claim for $k-1$ and $\theta_k<1$. Write $\sum_i\theta_ix_i=(1-\theta_k)z+\theta_kx_k$ with $z=\sum_{i<k}\frac{\theta_i}{1-\theta_k}x_i$. $z\in S$ because $S$ is convex (condition 1). Convexity of $f$ (condition 2) and then the induction hypothesis give $f(\sum_i\theta_ix_i)\le(1-\theta_k)f(z)+\theta_kf(x_k)\le\sum_i\theta_if(x_i)$.
+$k=2$ is the definition. If $\theta_k=1$ the claim is trivial. Assume the claim for $k-1$ and $\theta_k<1$. Write $\sum_i\theta_ix_i=(1-\theta_k)z+\theta_kx_k$ with $z=\sum_{i<k}\frac{\theta_i}{1-\theta_k}x_i$. $z\in S$ by the same induction applied to convex combinations in the convex set $S$ (condition 1). Convexity of $f$ (condition 2) and then the induction hypothesis give $f(\sum_i\theta_ix_i)\le(1-\theta_k)f(z)+\theta_kf(x_k)\le\sum_i\theta_if(x_i)$.
 @@ step 1,2
 (d) Đặc trưng bậc nhất.
 --

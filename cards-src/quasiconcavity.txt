@@ -267,7 +267,7 @@ $\nabla f\ne0$ on $\mathbb{R}^2_{++}$, so by (f) and (e), $f$ is strictly quasic
 @@ nomap
 @@ src mwg | Theorem M.C.3 | 940 | 934 | M.C | verified
 @@ src mwg | (M.C.7) | 940 | 934 | M.C | verified
-@@ src mwg | Theorem M.C.4 (necessity proved; the converse is false, see $x^4$) | 941 | 935 | M.C | verified
+@@ src mwg | Theorem M.C.4: necessity (d) and the strict sufficient condition (e); the "iff" fails for $x^4$ | 941 | 935 | M.C | verified
 @@ src chiang | (12.25), necessary condition | 382 | 369 | 12.4 | verified
 @@ src chiang | (12.26), sufficient condition | 383 | 370 | 12.4 | verified
 @@ src boyd-vandenberghe | Quasiconvex functions, definition | 109 | 95 | 3.4.1 | verified

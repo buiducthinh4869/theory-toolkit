@@ -8,8 +8,8 @@
   "en": "Convex sets and convex functions"
  },
  "hook": {
-  "vi": "Vì sao một điểm cực tiểu địa phương của chi phí trên một tập khả thi lồi là cực tiểu toàn cục? Vì sao rủi ro làm giảm lợi ích kỳ vọng của người ghét rủi ro?",
-  "en": "Why is a local minimum of cost on a convex feasible set a global minimum? Why does risk lower the expected utility of a risk-averse agent?"
+  "vi": "Vì sao một điểm cực tiểu địa phương của một hàm chi phí lồi trên một tập khả thi lồi là cực tiểu toàn cục? Vì sao rủi ro làm giảm lợi ích kỳ vọng của người ghét rủi ro?",
+  "en": "Why is a local minimum of a convex cost on a convex feasible set a global minimum? Why does risk lower the expected utility of a risk-averse agent?"
  },
  "intuition": {
   "vi": "Một tập lồi chứa cả đoạn thẳng nối hai điểm bất kỳ của nó. Một hàm lồi nằm dưới mọi dây cung của đồ thị: giá trị tại điểm trung bình không vượt quá trung bình các giá trị. Hai khái niệm gặp nhau qua trên đồ thị (epigraph): hàm lồi khi và chỉ khi phần nằm trên đồ thị là tập lồi.\n\nTính lồi loại bỏ các thung lũng phụ. Nếu có một điểm thấp hơn ở đâu đó, đoạn thẳng tới điểm đó đi xuống ngay từ đầu, nên một điểm cực tiểu địa phương không thể bị vượt qua ở xa.",
@@ -105,8 +105,8 @@
     "en": "$h(t)=-t$ is convex but decreasing, $g(x)=x^2$ is convex. $h(g(x))=-x^2$ is strictly concave, not convex."
    },
    "weaker": {
-    "vi": "Nếu $g$ affine, $h\\circ g$ lồi với mọi $h$ lồi, không cần đơn điệu. Nếu $g$ lõm, cần $h$ lồi và không tăng.",
-    "en": "If $g$ is affine, $h\\circ g$ is convex for every convex $h$, with no monotonicity needed. If $g$ is concave, $h$ must be convex and nonincreasing."
+    "vi": "Nếu $g$ affine, $h\\circ g$ lồi với mọi $h$ lồi, không cần đơn điệu. Nếu $g$ lõm, chỉ cần $h$ lồi và không tăng là đủ.",
+    "en": "If $g$ is affine, $h\\circ g$ is convex for every convex $h$, with no monotonicity needed. If $g$ is concave, it suffices that $h$ be convex and nonincreasing."
    }
   }
  ],
@@ -124,7 +124,10 @@
     "vi": "(a) Nếu $x,y$ thuộc mọi $S_i$, đoạn nối chúng nằm trong mọi $S_i$. Với $A(x)=Mx+c$: $A(\\theta x+(1-\\theta)y)=\\theta A(x)+(1-\\theta)A(y)$, nên đoạn nối hai điểm ảnh là ảnh của đoạn nối hai điểm, và nghịch ảnh tương tự.\n\n(b) Nếu $f$ lồi và $(x,s),(y,t)\\in\\operatorname{epi}f$, thì $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)\\le\\theta s+(1-\\theta)t$. Ngược lại, áp dụng tính lồi của $\\operatorname{epi}f$ cho $(x,f(x))$ và $(y,f(y))$. Tập mức dưới: nếu $f(x),f(y)\\le\\alpha$ thì $f(\\theta x+(1-\\theta)y)\\le\\alpha$. Chiều ngược sai: $f(x)=\\sqrt{|x|}$ có mọi tập mức dưới là đoạn, nhưng không lồi.",
     "en": "(a) If $x,y$ lie in every $S_i$, the segment between them lies in every $S_i$. For $A(x)=Mx+c$: $A(\\theta x+(1-\\theta)y)=\\theta A(x)+(1-\\theta)A(y)$, so the segment between two image points is the image of a segment, and preimages work the same way.\n\n(b) If $f$ is convex and $(x,s),(y,t)\\in\\operatorname{epi}f$, then $f(\\theta x+(1-\\theta)y)\\le\\theta f(x)+(1-\\theta)f(y)\\le\\theta s+(1-\\theta)t$. Conversely, apply convexity of $\\operatorname{epi}f$ to $(x,f(x))$ and $(y,f(y))$. Sublevel sets: if $f(x),f(y)\\le\\alpha$ then $f(\\theta x+(1-\\theta)y)\\le\\alpha$. The converse fails: $f(x)=\\sqrt{|x|}$ has every sublevel set an interval but is not convex."
    },
-   "uses": []
+   "uses": [
+    1,
+    2
+   ]
   },
   {
    "claim": {
@@ -132,8 +135,8 @@
     "en": "(c) Jensen, by induction on $k$."
    },
    "argument": {
-    "vi": "$k=2$ là định nghĩa. Giả sử đúng với $k-1$ và $\\theta_k<1$. Viết $\\sum_i\\theta_ix_i=(1-\\theta_k)z+\\theta_kx_k$ với $z=\\sum_{i<k}\\frac{\\theta_i}{1-\\theta_k}x_i$. $z\\in S$ vì $S$ lồi (điều kiện 1). Tính lồi của $f$ (điều kiện 2) rồi giả thiết quy nạp cho $f(\\sum_i\\theta_ix_i)\\le(1-\\theta_k)f(z)+\\theta_kf(x_k)\\le\\sum_i\\theta_if(x_i)$.",
-    "en": "$k=2$ is the definition. Assume the claim for $k-1$ and $\\theta_k<1$. Write $\\sum_i\\theta_ix_i=(1-\\theta_k)z+\\theta_kx_k$ with $z=\\sum_{i<k}\\frac{\\theta_i}{1-\\theta_k}x_i$. $z\\in S$ because $S$ is convex (condition 1). Convexity of $f$ (condition 2) and then the induction hypothesis give $f(\\sum_i\\theta_ix_i)\\le(1-\\theta_k)f(z)+\\theta_kf(x_k)\\le\\sum_i\\theta_if(x_i)$."
+    "vi": "$k=2$ là định nghĩa. Nếu $\\theta_k=1$ thì khẳng định hiển nhiên. Giả sử đúng với $k-1$ và $\\theta_k<1$. Viết $\\sum_i\\theta_ix_i=(1-\\theta_k)z+\\theta_kx_k$ với $z=\\sum_{i<k}\\frac{\\theta_i}{1-\\theta_k}x_i$. $z\\in S$ theo cùng phép quy nạp áp dụng cho tổ hợp lồi trong $S$ lồi (điều kiện 1). Tính lồi của $f$ (điều kiện 2) rồi giả thiết quy nạp cho $f(\\sum_i\\theta_ix_i)\\le(1-\\theta_k)f(z)+\\theta_kf(x_k)\\le\\sum_i\\theta_if(x_i)$.",
+    "en": "$k=2$ is the definition. If $\\theta_k=1$ the claim is trivial. Assume the claim for $k-1$ and $\\theta_k<1$. Write $\\sum_i\\theta_ix_i=(1-\\theta_k)z+\\theta_kx_k$ with $z=\\sum_{i<k}\\frac{\\theta_i}{1-\\theta_k}x_i$. $z\\in S$ by the same induction applied to convex combinations in the convex set $S$ (condition 1). Convexity of $f$ (condition 2) and then the induction hypothesis give $f(\\sum_i\\theta_ix_i)\\le(1-\\theta_k)f(z)+\\theta_kf(x_k)\\le\\sum_i\\theta_if(x_i)$."
    },
    "uses": [
     1,
