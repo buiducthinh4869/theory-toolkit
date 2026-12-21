@@ -1,0 +1,302 @@
+{
+ "id": "linear-systems-2d",
+ "layer": 1,
+ "module": "1.5",
+ "order": 2,
+ "title": {
+  "vi": "Hệ tuyến tính hai chiều",
+  "en": "Linear systems in two dimensions"
+ },
+ "hook": {
+  "vi": "Hai giá điều chỉnh cùng lúc, giá này kéo giá kia. Chỉ với hai con số tính từ ma trận, vết và định thức, có thể biết thị trường về cân bằng, dao động hay nổ ra.",
+  "en": "Two prices adjust at the same time and pull on each other. Two numbers computed from the matrix, the trace and the determinant, tell whether the market returns to equilibrium, oscillates or explodes."
+ },
+ "intuition": {
+  "vi": "Dọc một véctơ riêng, hệ hai chiều cư xử như phương trình một biến: chỉ co hay giãn theo tốc độ là giá trị riêng. Mọi nghiệm là tổng của hai chuyển động như vậy.\n\nKhi giá trị riêng là số phức, không có hướng nào được giữ nguyên. Nghiệm vừa quay vừa co hoặc giãn. Phần thực quyết định co hay giãn, phần ảo quyết định tốc độ quay.",
+  "en": "Along an eigenvector, the two-dimensional system behaves like a one-variable equation: it only shrinks or stretches, at a rate equal to the eigenvalue. Every solution is a sum of two such motions.\n\nWhen the eigenvalues are complex, no direction is preserved. Solutions rotate while shrinking or stretching. The real part sets the shrinking or stretching, the imaginary part the speed of rotation."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "mũ ma trận",
+    "en": "matrix exponential"
+   },
+   "text": {
+    "vi": "$e^{At}=\\sum_{k=0}^\\infty\\frac{t^k}{k!}A^k$.",
+    "en": "$e^{At}=\\sum_{k=0}^\\infty\\frac{t^k}{k!}A^k$."
+   }
+  },
+  {
+   "term": {
+    "vi": "điểm yên ngựa, nút, xoắn, tâm",
+    "en": "saddle, node, spiral, centre"
+   },
+   "text": {
+    "vi": "Với $A$ có $\\det A\\ne0$. Yên ngựa: hai giá trị riêng thực trái dấu. Nút: hai giá trị riêng thực cùng dấu. Xoắn: giá trị riêng phức với phần thực khác $0$. Tâm: giá trị riêng thuần ảo.",
+    "en": "For $A$ with $\\det A\\ne0$. Saddle: two real eigenvalues of opposite sign. Node: two real eigenvalues of the same sign. Spiral: complex eigenvalues with nonzero real part. Centre: purely imaginary eigenvalues."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $A$ là ma trận thực $2\\times2$, $b\\in\\mathbb{R}^2$, $\\det A\\ne0$, và $x^*=-A^{-1}b$. Xét $\\dot x=Ax+b$, $x(0)=x_0$. Gọi $\\lambda_1,\\lambda_2$ là các giá trị riêng của $A$, $T=\\operatorname{tr}A$, $D=\\det A$.\n\n(a) Có đúng một nghiệm trên $\\mathbb{R}$: $x(t)=x^*+e^{At}(x_0-x^*)$.\n\n(b) Nếu $\\lambda_1\\ne\\lambda_2$ thực với véctơ riêng $v_1,v_2$ và $x_0-x^*=c_1v_1+c_2v_2$, thì $x(t)=x^*+c_1e^{\\lambda_1t}v_1+c_2e^{\\lambda_2t}v_2$.\n\n(c) $x(t)\\to x^*$ từ mọi $x_0$ khi và chỉ khi $\\operatorname{Re}\\lambda_1<0$ và $\\operatorname{Re}\\lambda_2<0$, khi và chỉ khi $T<0$ và $D>0$.\n\n(d) $D<0$: yên ngựa. $D>0$ và $T^2\\ge4D$: nút. $D>0$, $T^2<4D$, $T\\ne0$: xoắn. $D>0$, $T=0$: tâm.",
+  "en": "Let $A$ be a real $2\\times2$ matrix, $b\\in\\mathbb{R}^2$, $\\det A\\ne0$, and $x^*=-A^{-1}b$. Consider $\\dot x=Ax+b$, $x(0)=x_0$. Let $\\lambda_1,\\lambda_2$ be the eigenvalues of $A$, $T=\\operatorname{tr}A$, $D=\\det A$.\n\n(a) There is exactly one solution on $\\mathbb{R}$: $x(t)=x^*+e^{At}(x_0-x^*)$.\n\n(b) If $\\lambda_1\\ne\\lambda_2$ are real with eigenvectors $v_1,v_2$ and $x_0-x^*=c_1v_1+c_2v_2$, then $x(t)=x^*+c_1e^{\\lambda_1t}v_1+c_2e^{\\lambda_2t}v_2$.\n\n(c) $x(t)\\to x^*$ from every $x_0$ if and only if $\\operatorname{Re}\\lambda_1<0$ and $\\operatorname{Re}\\lambda_2<0$, if and only if $T<0$ and $D>0$.\n\n(d) $D<0$: saddle. $D>0$ and $T^2\\ge4D$: node. $D>0$, $T^2<4D$, $T\\ne0$: spiral. $D>0$, $T=0$: centre."
+ },
+ "conditions": [
+  {
+   "viz_key": "trace",
+   "cond": {
+    "vi": "$T<0$ (cho ổn định trong (c))",
+    "en": "$T<0$ (for stability in (c))"
+   },
+   "role": {
+    "vi": "Khi $D>0$, hai phần thực cùng dấu với $T$. $T<0$ làm cả hai âm.",
+    "en": "When $D>0$, both real parts have the sign of $T$. $T<0$ makes both negative."
+   },
+   "counterexample": {
+    "vi": "$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$: $T=0$, $D=1$, giá trị riêng $\\pm i$. $\\|x(t)\\|$ không đổi, nên nghiệm quay mãi quanh $0$ mà không tới gần.",
+    "en": "$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$: $T=0$, $D=1$, eigenvalues $\\pm i$. $\\|x(t)\\|$ is constant, so solutions rotate around $0$ forever without approaching it."
+   },
+   "weaker": {
+    "vi": "Với $T=0$, $D>0$, $x^*$ vẫn ổn định theo nghĩa nghiệm bắt đầu gần thì ở lại gần, nhưng không hội tụ.",
+    "en": "With $T=0$, $D>0$, $x^*$ is still stable in the sense that solutions starting nearby stay nearby, but they do not converge."
+   }
+  },
+  {
+   "viz_key": "det",
+   "cond": {
+    "vi": "$D>0$ (cho ổn định trong (c))",
+    "en": "$D>0$ (for stability in (c))"
+   },
+   "role": {
+    "vi": "Loại trường hợp hai giá trị riêng thực trái dấu.",
+    "en": "It rules out two real eigenvalues of opposite sign."
+   },
+   "counterexample": {
+    "vi": "$A=\\begin{pmatrix}-1&1\\\\2&-1\\end{pmatrix}$: $T=-2<0$ nhưng $D=-1$, giá trị riêng $-1\\pm\\sqrt2$, một dương. Từ $x_0=(1,\\sqrt2)$, $x(t)=e^{(\\sqrt2-1)t}(1,\\sqrt2)\\to\\infty$.",
+    "en": "$A=\\begin{pmatrix}-1&1\\\\2&-1\\end{pmatrix}$: $T=-2<0$ but $D=-1$, with eigenvalues $-1\\pm\\sqrt2$, one of them positive. From $x_0=(1,\\sqrt2)$, $x(t)=e^{(\\sqrt2-1)t}(1,\\sqrt2)\\to\\infty$."
+   },
+   "weaker": {
+    "vi": "Khi $D<0$, sự hội tụ vẫn xảy ra với $x_0$ trên đường thẳng qua $x^*$ theo véctơ riêng có $\\lambda<0$. Xem thẻ đường yên ngựa.",
+    "en": "When $D<0$, convergence still occurs for $x_0$ on the line through $x^*$ along the eigenvector with $\\lambda<0$. See the saddle path card."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$A$ không phụ thuộc $t$",
+    "en": "$A$ does not depend on $t$"
+   },
+   "role": {
+    "vi": "Để $e^{At}$ giải phương trình và dấu của giá trị riêng quyết định tính ổn định.",
+    "en": "So that $e^{At}$ solves the equation and the sign of the eigenvalues decides stability."
+   },
+   "counterexample": {
+    "vi": "$A(t)=\\begin{pmatrix}-1+\\frac32\\cos^2t&1-\\frac32\\sin t\\cos t\\\\-1-\\frac32\\sin t\\cos t&-1+\\frac32\\sin^2t\\end{pmatrix}$. Với mọi $t$, $T=-\\tfrac12$ và $D=\\tfrac12$. Nhưng $x(t)=e^{t/2}(-\\cos t,\\sin t)$ là nghiệm và tăng ra vô hạn.",
+    "en": "$A(t)=\\begin{pmatrix}-1+\\frac32\\cos^2t&1-\\frac32\\sin t\\cos t\\\\-1-\\frac32\\sin t\\cos t&-1+\\frac32\\sin^2t\\end{pmatrix}$. For every $t$, $T=-\\tfrac12$ and $D=\\tfrac12$. Yet $x(t)=e^{t/2}(-\\cos t,\\sin t)$ is a solution and grows without bound."
+   },
+   "weaker": {
+    "vi": "Nếu $A(t)\\to A$ khi $t\\to\\infty$ và $A$ có mọi phần thực âm, kết luận hội tụ của hệ thuần nhất vẫn đúng. Kết quả này không chứng minh ở đây.",
+    "en": "If $A(t)\\to A$ as $t\\to\\infty$ and all real parts of $A$ are negative, convergence of the homogeneous system still holds. This is not proved here."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Đặt $y=x-x^*$ thì $\\dot y=Ay$. Chuỗi mũ hội tụ và đạo hàm từng số hạng được, nên $e^{At}y_0$ là nghiệm; nhân một nghiệm bất kỳ với $e^{-At}$ cho hằng số, nên nó duy nhất. Có ba dạng của $e^{At}$ theo giá trị riêng, và mỗi dạng cho thấy trực tiếp khi nào nó về $0$. Tổng và tích hai giá trị riêng là $T$ và $D$.",
+  "en": "Put $y=x-x^*$, so $\\dot y=Ay$. The exponential series converges and can be differentiated term by term, so $e^{At}y_0$ is a solution; multiplying any solution by $e^{-At}$ gives a constant, so it is unique. There are three forms of $e^{At}$ according to the eigenvalues, and each shows directly when it tends to $0$. The eigenvalues have sum $T$ and product $D$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) và (b).",
+    "en": "(a) and (b)."
+   },
+   "argument": {
+    "vi": "Đặt $y=x-x^*$; $Ax^*+b=0$ nên $\\dot y=Ay$. Với chuẩn toán tử, $\\big\\|\\frac{t^k}{k!}A^k\\big\\|\\le\\frac{|t|^k\\|A\\|^k}{k!}$, nên chuỗi hội tụ đều trên mỗi đoạn bị chặn, và chuỗi đạo hàm cũng vậy. Do đó $\\frac d{dt}e^{At}=Ae^{At}=e^{At}A$, dùng $A$ hằng (điều kiện 3). $y=e^{At}y_0$ là nghiệm. Nếu $y$ là nghiệm bất kỳ, $\\frac d{dt}\\big[e^{-At}y\\big]=-e^{-At}Ay+e^{-At}Ay=0$, nên $e^{-At}y(t)=y_0$, và $e^{At}e^{-At}=I$ cho $y=e^{At}y_0$. (b): $Av_i=\\lambda_iv_i$ cho $e^{At}v_i=e^{\\lambda_it}v_i$; cộng tuyến tính.",
+    "en": "Put $y=x-x^*$; since $Ax^*+b=0$, $\\dot y=Ay$. In the operator norm $\\big\\|\\frac{t^k}{k!}A^k\\big\\|\\le\\frac{|t|^k\\|A\\|^k}{k!}$, so the series converges uniformly on bounded intervals, and so does the differentiated series. Hence $\\frac d{dt}e^{At}=Ae^{At}=e^{At}A$, using that $A$ is constant (condition 3). $y=e^{At}y_0$ is a solution. If $y$ is any solution, $\\frac d{dt}\\big[e^{-At}y\\big]=-e^{-At}Ay+e^{-At}Ay=0$, so $e^{-At}y(t)=y_0$, and $e^{At}e^{-At}=I$ gives $y=e^{At}y_0$. (b): $Av_i=\\lambda_iv_i$ gives $e^{At}v_i=e^{\\lambda_it}v_i$; add linearly."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "Ba dạng của $e^{At}$.",
+    "en": "The three forms of $e^{At}$."
+   },
+   "argument": {
+    "vi": "Hai giá trị riêng thực khác nhau: (b). Giá trị riêng kép $\\lambda$: định lý Cayley–Hamilton cho $(A-\\lambda I)^2=0$, nên $e^{At}=e^{\\lambda t}e^{(A-\\lambda I)t}=e^{\\lambda t}\\big(I+t(A-\\lambda I)\\big)$. Phức $\\alpha\\pm i\\beta$, $\\beta>0$: đặt $J=(A-\\alpha I)/\\beta$; Cayley–Hamilton cho $(A-\\alpha I)^2=-\\beta^2I$, nên $J^2=-I$ và $e^{At}=e^{\\alpha t}\\big(\\cos(\\beta t)I+\\sin(\\beta t)J\\big)$.",
+    "en": "Two distinct real eigenvalues: (b). A double eigenvalue $\\lambda$: the Cayley–Hamilton theorem gives $(A-\\lambda I)^2=0$, so $e^{At}=e^{\\lambda t}e^{(A-\\lambda I)t}=e^{\\lambda t}\\big(I+t(A-\\lambda I)\\big)$. Complex $\\alpha\\pm i\\beta$, $\\beta>0$: put $J=(A-\\alpha I)/\\beta$; Cayley–Hamilton gives $(A-\\alpha I)^2=-\\beta^2I$, so $J^2=-I$ and $e^{At}=e^{\\alpha t}\\big(\\cos(\\beta t)I+\\sin(\\beta t)J\\big)$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(c) Ổn định.",
+    "en": "(c) Stability."
+   },
+   "argument": {
+    "vi": "Nếu cả hai phần thực âm, trong cả ba dạng $e^{At}\\to0$, vì $te^{\\lambda t}\\to0$ khi $\\lambda<0$. Ngược lại, giả sử có $\\operatorname{Re}\\lambda\\ge0$. Nếu $\\lambda$ thực, $y_0=v$ cho $\\|y(t)\\|=e^{\\lambda t}\\|v\\|\\not\\to0$. Nếu phức với $\\alpha\\ge0$, tại $t=2\\pi k/\\beta$ có $e^{At}=e^{\\alpha t}I$, nên $\\|y(t)\\|\\ge\\|y_0\\|$.\n\n$\\lambda_1+\\lambda_2=T$, $\\lambda_1\\lambda_2=D$. Nếu cả hai thực: cùng âm khi và chỉ khi tổng âm và tích dương. Nếu phức liên hợp: $D=|\\lambda|^2>0$ và $T=2\\alpha$, nên phần thực âm khi và chỉ khi $T<0$.",
+    "en": "If both real parts are negative, $e^{At}\\to0$ in all three forms, because $te^{\\lambda t}\\to0$ when $\\lambda<0$. Conversely, suppose some $\\operatorname{Re}\\lambda\\ge0$. If $\\lambda$ is real, $y_0=v$ gives $\\|y(t)\\|=e^{\\lambda t}\\|v\\|\\not\\to0$. If it is complex with $\\alpha\\ge0$, at $t=2\\pi k/\\beta$ the formula gives $e^{At}=e^{\\alpha t}I$, so $\\|y(t)\\|\\ge\\|y_0\\|$.\n\n$\\lambda_1+\\lambda_2=T$, $\\lambda_1\\lambda_2=D$. If both are real: both negative if and only if the sum is negative and the product positive. If complex conjugates: $D=|\\lambda|^2>0$ and $T=2\\alpha$, so the real part is negative if and only if $T<0$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Phân loại.",
+    "en": "(d) Classification."
+   },
+   "argument": {
+    "vi": "$\\lambda=\\tfrac12\\big(T\\pm\\sqrt{T^2-4D}\\big)$. $D<0$: căn lớn hơn $|T|$, hai số thực trái dấu. $D>0$, $T^2\\ge4D$: hai số thực với tích dương, cùng dấu. $T^2<4D$: phức với phần thực $T/2$.",
+    "en": "$\\lambda=\\tfrac12\\big(T\\pm\\sqrt{T^2-4D}\\big)$. $D<0$: the root exceeds $|T|$, so there are two real numbers of opposite sign. $D>0$, $T^2\\ge4D$: two real numbers with positive product, hence the same sign. $T^2<4D$: complex with real part $T/2$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Điều chỉnh giá trên hai thị trường",
+    "en": "Price adjustment in two markets"
+   },
+   "where": {
+    "vi": "Tốc độ thay đổi của mỗi giá tỷ lệ với cầu vượt. Điều kiện $T<0$, $D>0$ nói rằng tác động của giá lên chính thị trường của nó đủ mạnh so với tác động chéo. Xem bài tập 2.",
+    "en": "Each price changes in proportion to excess demand. The conditions $T<0$, $D>0$ say that own-price effects are strong enough relative to cross effects. See exercise 2."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Acemoglu (2009), mục 2.5 và 8.5",
+    "en": "Acemoglu (2009), sections 2.5 and 8.5"
+   },
+   "where": {
+    "vi": "Mô hình tăng trưởng tối ưu quanh trạng thái dừng là một hệ hai chiều với $D<0$, tức yên ngựa.",
+    "en": "The optimal growth model near its steady state is a two-dimensional system with $D<0$, a saddle."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Kết luận ổn định chỉ từ các phần tử đường chéo âm.** Phản ví dụ của điều kiện $D>0$ có cả hai phần tử đường chéo bằng $-1$.",
+   "en": "**Concluding stability from negative diagonal entries.** The counterexample to $D>0$ has both diagonal entries equal to $-1$."
+  },
+  {
+   "vi": "**Dùng quy tắc này cho hệ sai phân.** Với $x_{t+1}=Ax_t$, điều kiện là $|\\lambda_i|<1$, tương đương $|T|<1+D$ và $D<1$.",
+   "en": "**Using this rule for difference equations.** For $x_{t+1}=Ax_t$ the condition is $|\\lambda_i|<1$, equivalent to $|T|<1+D$ and $D<1$."
+  },
+  {
+   "vi": "**Nhầm véctơ riêng với đường $\\dot x_i=0$.** Trong sơ đồ pha, đường yên ngựa đi theo véctơ riêng, không đi theo đường triệt tiêu.",
+   "en": "**Confusing eigenvectors with the loci $\\dot x_i=0$.** In a phase diagram the saddle path follows an eigenvector, not a nullcline."
+  }
+ ],
+ "prereqs": [
+  "linear-ode"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Giải $\\dot x=Ax$ với $A=\\begin{pmatrix}-2&1\\\\1&-2\\end{pmatrix}$, $x(0)=(2,0)$. Quỹ đạo tiếp cận $0$ theo hướng nào?",
+    "en": "Solve $\\dot x=Ax$ with $A=\\begin{pmatrix}-2&1\\\\1&-2\\end{pmatrix}$, $x(0)=(2,0)$. Along which direction does the path approach $0$?"
+   },
+   "hints": [
+    {
+     "vi": "$T=-4$, $D=3$.",
+     "en": "$T=-4$, $D=3$."
+    },
+    {
+     "vi": "Véctơ riêng là $(1,1)$ và $(1,-1)$.",
+     "en": "The eigenvectors are $(1,1)$ and $(1,-1)$."
+    }
+   ],
+   "solution": {
+    "vi": "$\\lambda^2+4\\lambda+3=0$ cho $-1$ và $-3$, với $v_1=(1,1)$, $v_2=(1,-1)$. $(2,0)=v_1+v_2$, nên $x(t)=(e^{-t}+e^{-3t},\\ e^{-t}-e^{-3t})$. Khi $t$ lớn, $e^{-3t}$ nhỏ hơn nhiều so với $e^{-t}$, nên $x(t)/e^{-t}\\to(1,1)$: tiếp cận theo hướng $(1,1)$, hướng co chậm.",
+    "en": "$\\lambda^2+4\\lambda+3=0$ gives $-1$ and $-3$, with $v_1=(1,1)$, $v_2=(1,-1)$. $(2,0)=v_1+v_2$, so $x(t)=(e^{-t}+e^{-3t},\\ e^{-t}-e^{-3t})$. For large $t$, $e^{-3t}$ is much smaller than $e^{-t}$, so $x(t)/e^{-t}\\to(1,1)$: the approach is along $(1,1)$, the slow direction."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Độ lệch của hai giá so với cân bằng thỏa $\\dot p_1=-ap_1+bp_2$, $\\dot p_2=cp_1-dp_2$ với $a,b,c,d>0$ (hai hàng hóa thay thế nhau). Khi nào cân bằng ổn định? Giá có thể dao động không?",
+    "en": "Deviations of two prices from equilibrium satisfy $\\dot p_1=-ap_1+bp_2$, $\\dot p_2=cp_1-dp_2$ with $a,b,c,d>0$ (the goods are substitutes). When is the equilibrium stable? Can prices oscillate?"
+   },
+   "hints": [
+    {
+     "vi": "Tính $T$, $D$ và $T^2-4D$.",
+     "en": "Compute $T$, $D$ and $T^2-4D$."
+    },
+    {
+     "vi": "$(a+d)^2-4(ad-bc)=(a-d)^2+4bc$.",
+     "en": "$(a+d)^2-4(ad-bc)=(a-d)^2+4bc$."
+    }
+   ],
+   "solution": {
+    "vi": "$T=-(a+d)<0$ luôn đúng, $D=ad-bc$. Với $D\\ne0$, ổn định khi và chỉ khi $ad>bc$: tích các tác động riêng lớn hơn tích các tác động chéo. $T^2-4D=(a-d)^2+4bc>0$, nên giá trị riêng luôn thực và không có dao động. Khi $ad<bc$, cân bằng là yên ngựa.",
+    "en": "$T=-(a+d)<0$ always, and $D=ad-bc$. For $D\\ne0$, the equilibrium is stable if and only if $ad>bc$: the product of own effects exceeds the product of cross effects. $T^2-4D=(a-d)^2+4bc>0$, so the eigenvalues are always real and there are no oscillations. When $ad<bc$ the equilibrium is a saddle."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Mô hình Ramsey tuyến tính hóa có dạng $\\dot k=\\rho k-c$, $\\dot c=-mk$ (độ lệch so với trạng thái dừng), $\\rho,m>0$. (a) Chứng minh đây là yên ngựa. (b) Tìm giá trị riêng âm và đường thẳng các điểm đầu cho hội tụ. (c) Tính với $\\rho=0.04$, $m=0.01$.",
+    "en": "A linearized Ramsey model has the form $\\dot k=\\rho k-c$, $\\dot c=-mk$ (deviations from the steady state), $\\rho,m>0$. (a) Show that this is a saddle. (b) Find the negative eigenvalue and the line of starting points that converge. (c) Compute with $\\rho=0.04$, $m=0.01$."
+   },
+   "hints": [
+    {
+     "vi": "$A=\\begin{pmatrix}\\rho&-1\\\\-m&0\\end{pmatrix}$.",
+     "en": "$A=\\begin{pmatrix}\\rho&-1\\\\-m&0\\end{pmatrix}$."
+    },
+    {
+     "vi": "Hàng thứ nhất của $Av=\\lambda v$ với $v=(1,\\theta)$.",
+     "en": "Use the first row of $Av=\\lambda v$ with $v=(1,\\theta)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $D=-m<0$. (b) $\\lambda^2-\\rho\\lambda-m=0$, $\\lambda_-=\\tfrac12\\big(\\rho-\\sqrt{\\rho^2+4m}\\big)<0$. Với $v=(1,\\theta)$: $\\rho-\\theta=\\lambda_-$, $\\theta=\\rho-\\lambda_->0$. Theo (b) của định lý, nghiệm hội tụ khi và chỉ khi hệ số của hướng kia bằng $0$, tức $c(0)=(\\rho-\\lambda_-)k(0)$. (c) $\\sqrt{0.0016+0.04}\\approx0.2040$, $\\lambda_-\\approx-0.082$, $\\theta\\approx0.122$.",
+    "en": "(a) $D=-m<0$. (b) $\\lambda^2-\\rho\\lambda-m=0$, $\\lambda_-=\\tfrac12\\big(\\rho-\\sqrt{\\rho^2+4m}\\big)<0$. With $v=(1,\\theta)$: $\\rho-\\theta=\\lambda_-$, $\\theta=\\rho-\\lambda_->0$. By part (b) of the theorem a solution converges if and only if the coefficient on the other direction is $0$, that is $c(0)=(\\rho-\\lambda_-)k(0)$. (c) $\\sqrt{0.0016+0.04}\\approx0.2040$, $\\lambda_-\\approx-0.082$, $\\theta\\approx0.122$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "teschl",
+   "ch": "",
+   "section": "3.2",
+   "result": "Section 3.2, trace–determinant classification",
+   "pdf_page": 84,
+   "printed_page": 73,
+   "status": "verified"
+  },
+  {
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.4",
+   "pdf_page": 85,
+   "printed_page": 71,
+   "status": "verified"
+  },
+  {
+   "source_id": "osborne-53",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 8.7.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$T,\\ D$",
+   "meaning": {
+    "vi": "vết và định thức của $A$",
+    "en": "trace and determinant of $A$"
+   }
+  }
+ ],
+ "viz": "linear-systems-2d"
+}

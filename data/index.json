@@ -876,10 +876,24 @@
         "vi": "Phương trình vi phân tuyến tính bậc nhất",
         "en": "First-order linear differential equations"
        },
+       "hook": {
+        "vi": "Nợ công lớn lên theo lãi suất và co lại theo tăng trưởng. Tỷ lệ nợ trên GDP sẽ ổn định hay nổ ra, và mất bao lâu để đi được nửa đường?",
+        "en": "Public debt grows with the interest rate and shrinks with economic growth. Will the debt ratio settle or explode, and how long does it take to cover half the distance?"
+       },
        "prereqs": [
         "linear-difference"
        ],
-       "ready": false
+       "viz": "linear-ode",
+       "notation": [
+        {
+         "symbol": "$\\dot x$",
+         "meaning": {
+          "vi": "đạo hàm theo thời gian",
+          "en": "derivative with respect to time"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "linear-systems-2d",
@@ -888,10 +902,24 @@
         "vi": "Hệ tuyến tính hai chiều",
         "en": "Linear systems in two dimensions"
        },
+       "hook": {
+        "vi": "Hai giá điều chỉnh cùng lúc, giá này kéo giá kia. Chỉ với hai con số tính từ ma trận, vết và định thức, có thể biết thị trường về cân bằng, dao động hay nổ ra.",
+        "en": "Two prices adjust at the same time and pull on each other. Two numbers computed from the matrix, the trace and the determinant, tell whether the market returns to equilibrium, oscillates or explodes."
+       },
        "prereqs": [
         "linear-ode"
        ],
-       "ready": false
+       "viz": "linear-systems-2d",
+       "notation": [
+        {
+         "symbol": "$T,\\ D$",
+         "meaning": {
+          "vi": "vết và định thức của $A$",
+          "en": "trace and determinant of $A$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "linearization",
@@ -900,10 +928,24 @@
         "vi": "Tuyến tính hóa",
         "en": "Linearization"
        },
+       "hook": {
+        "vi": "Mô hình phi tuyến hiếm khi giải được. Vì sao các bài báo vĩ mô vẫn dám thay nó bằng một hệ tuyến tính quanh trạng thái dừng, và khi nào điều đó sai?",
+        "en": "Nonlinear models can rarely be solved. Why do macroeconomic papers replace them by a linear system around the steady state, and when is this wrong?"
+       },
        "prereqs": [
         "linear-systems-2d"
        ],
-       "ready": false
+       "viz": "linearization",
+       "notation": [
+        {
+         "symbol": "$DF(x^*)$",
+         "meaning": {
+          "vi": "ma trận Jacobi của $F$ tại $x^*$",
+          "en": "Jacobian matrix of $F$ at $x^*$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "stable-manifold",
@@ -912,10 +954,31 @@
         "vi": "Đường yên ngựa và đa tạp ổn định",
         "en": "Saddle paths and the stable manifold"
        },
+       "hook": {
+        "vi": "Vốn hôm nay là di sản của quá khứ. Tiêu dùng hôm nay thì được chọn tự do. Vì sao trong vô số mức tiêu dùng có thể chọn, chỉ một mức dẫn nền kinh tế tới trạng thái dừng?",
+        "en": "Capital today is inherited from the past. Consumption today can be chosen freely. Why, among infinitely many possible levels of consumption, does only one lead the economy to its steady state?"
+       },
        "prereqs": [
         "linearization"
        ],
-       "ready": false
+       "viz": "stable-manifold",
+       "notation": [
+        {
+         "symbol": "$E^s,E^u$",
+         "meaning": {
+          "vi": "không gian con ổn định và không ổn định",
+          "en": "stable and unstable subspaces"
+         }
+        },
+        {
+         "symbol": "$m,\\ p$",
+         "meaning": {
+          "vi": "số hướng ổn định, số biến định trước",
+          "en": "number of stable directions, number of predetermined variables"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "phase-diagram",
@@ -924,10 +987,24 @@
         "vi": "Dựng sơ đồ pha",
         "en": "Building a phase diagram"
        },
+       "hook": {
+        "vi": "Thuế vốn giảm từ hôm nay. Giá cổ phiếu nhảy ngay, còn vốn tăng dần. Có thể thấy cả câu chuyện này trên một hình vẽ, không cần giải phương trình nào.",
+        "en": "Capital taxes fall today. Share prices jump at once, while capital rises slowly. The whole story can be read from one drawing, without solving any equation."
+       },
        "prereqs": [
         "stable-manifold"
        ],
-       "ready": false
+       "viz": "phase-diagram",
+       "notation": [
+        {
+         "symbol": "$s_F,\\ s_G$",
+         "meaning": {
+          "vi": "độ dốc của đường $\\dot x=0$ và $\\dot y=0$",
+          "en": "slopes of the loci $\\dot x=0$ and $\\dot y=0$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "ramsey-phase",
@@ -2437,6 +2514,116 @@
    "status": "verified"
   },
   {
+   "card": "linear-ode",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "15.1",
+   "result": "",
+   "pdf_page": 488,
+   "printed_page": 475,
+   "status": "verified"
+  },
+  {
+   "card": "linear-ode",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Corollary 2.2",
+   "pdf_page": 86,
+   "printed_page": 72,
+   "status": "verified"
+  },
+  {
+   "card": "linear-ode",
+   "source_id": "border-diffeq",
+   "ch": "",
+   "section": "",
+   "result": "The economics of first-order",
+   "pdf_page": 1,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "linear-ode",
+   "source_id": "osborne-50",
+   "ch": "",
+   "section": "",
+   "result": "Linear first-order",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "linear-systems-2d",
+   "source_id": "teschl",
+   "ch": "",
+   "section": "3.2",
+   "result": "Section 3.2, trace–determinant classification",
+   "pdf_page": 84,
+   "printed_page": 73,
+   "status": "verified"
+  },
+  {
+   "card": "linear-systems-2d",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.4",
+   "pdf_page": 85,
+   "printed_page": 71,
+   "status": "verified"
+  },
+  {
+   "card": "linear-systems-2d",
+   "source_id": "osborne-53",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 8.7.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "linearization",
+   "source_id": "teschl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 9.9",
+   "pdf_page": 275,
+   "printed_page": 264,
+   "status": "verified"
+  },
+  {
+   "card": "linearization",
+   "source_id": "teschl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.10",
+   "pdf_page": 210,
+   "printed_page": 199,
+   "status": "verified"
+  },
+  {
+   "card": "linearization",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.5",
+   "pdf_page": 86,
+   "printed_page": 72,
+   "status": "verified"
+  },
+  {
+   "card": "linearization",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "19.6",
+   "result": "",
+   "pdf_page": 636,
+   "printed_page": 623,
+   "status": "verified"
+  },
+  {
    "card": "metric-open-closed",
    "source_id": "lebl",
    "ch": "",
@@ -2534,6 +2721,36 @@
    "result": "Proposition 23.D.2",
    "pdf_page": 894,
    "printed_page": 888,
+   "status": "verified"
+  },
+  {
+   "card": "phase-diagram",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "19.5",
+   "result": "",
+   "pdf_page": 627,
+   "printed_page": 614,
+   "status": "verified"
+  },
+  {
+   "card": "phase-diagram",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "8.5",
+   "result": "",
+   "pdf_page": 401,
+   "printed_page": 387,
+   "status": "verified"
+  },
+  {
+   "card": "phase-diagram",
+   "source_id": "osborne-51",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 8.5.1",
+   "pdf_page": null,
+   "printed_page": null,
    "status": "verified"
   },
   {
@@ -2694,6 +2911,36 @@
    "result": "Theorem 6",
    "pdf_page": 2,
    "printed_page": 2,
+   "status": "verified"
+  },
+  {
+   "card": "stable-manifold",
+   "source_id": "teschl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 9.4",
+   "pdf_page": 270,
+   "printed_page": 259,
+   "status": "verified"
+  },
+  {
+   "card": "stable-manifold",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.17",
+   "pdf_page": 369,
+   "printed_page": 355,
+   "status": "verified"
+  },
+  {
+   "card": "stable-manifold",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 7.18",
+   "pdf_page": 370,
+   "printed_page": 356,
    "status": "verified"
   },
   {

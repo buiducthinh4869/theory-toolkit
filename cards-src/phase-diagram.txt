@@ -1,0 +1,183 @@
+@@ id phase-diagram | phase-diagram
+@@ title
+Dựng sơ đồ pha
+===
+Building a phase diagram
+@@ hook
+Thuế vốn giảm từ hôm nay. Giá cổ phiếu nhảy ngay, còn vốn tăng dần. Có thể thấy cả câu chuyện này trên một hình vẽ, không cần giải phương trình nào.
+===
+Capital taxes fall today. Share prices jump at once, while capital rises slowly. The whole story can be read from one drawing, without solving any equation.
+@@ intuition
+Mặt phẳng được chia bởi hai đường: nơi $x$ đứng yên và nơi $y$ đứng yên. Trong mỗi vùng, hướng ngang và hướng dọc của chuyển động không đổi dấu, nên chỉ cần một mũi tên cho mỗi vùng.
+
+Giao điểm của hai đường là trạng thái dừng. Khi một tham số đổi, thường chỉ một đường dịch chuyển. Vẽ lại đường đó, tìm đường yên ngựa mới, và cho biến nhảy nhảy lên nó.
+===
+Two curves divide the plane: where $x$ stands still and where $y$ stands still. Inside each region the horizontal and vertical directions of motion do not change sign, so one arrow per region is enough.
+
+The curves cross at the steady state. When a parameter changes, often only one curve shifts. Redraw that curve, find the new saddle path, and let the jump variable jump to it.
+@@ def đường triệt tiêu (nullcline) | nullcline
+Với $\dot x=F(x,y)$, $\dot y=G(x,y)$: đường $\dot x=0$ là $\{F=0\}$, đường $\dot y=0$ là $\{G=0\}$.
+===
+For $\dot x=F(x,y)$, $\dot y=G(x,y)$: the locus $\dot x=0$ is $\{F=0\}$ and the locus $\dot y=0$ is $\{G=0\}$.
+@@ def hệ tự trị (autonomous) | autonomous system
+Hệ mà $F,G$ không phụ thuộc trực tiếp vào $t$.
+===
+A system in which $F,G$ do not depend directly on $t$.
+@@ statement
+Cho $F,G$ khả vi liên tục trên một hình chữ nhật mở $U\subseteq\mathbb{R}^2$ và xét hệ tự trị $\dot x=F(x,y)$, $\dot y=G(x,y)$.
+
+(a) Trạng thái dừng là các giao điểm của hai đường triệt tiêu. Nghiệm cắt $\dot x=0$ theo phương thẳng đứng và cắt $\dot y=0$ theo phương nằm ngang, trừ tại trạng thái dừng.
+
+(b) **Mũi tên.** Nếu $F_y<0$ trên $U$ thì mỗi $x$ có nhiều nhất một $y$ với $F=0$; ở phía trên đường $\dot x=0$ thì $\dot x<0$, ở phía dưới thì $\dot x>0$. Nếu $F_y>0$ thì ngược lại. Tương tự cho $G$.
+
+(c) **Độ dốc và loại điểm dừng.** Tại trạng thái dừng có $F_y,G_y\ne0$, gọi $s_F=-F_x/F_y$, $s_G=-G_x/G_y$ là độ dốc của hai đường. Khi đó $D=\det DF^*=F_yG_y(s_G-s_F)$. Điểm dừng là yên ngựa khi và chỉ khi $D<0$.
+
+(d) Hai quỹ đạo khác nhau không cắt nhau.
+===
+Let $F,G$ be continuously differentiable on an open rectangle $U\subseteq\mathbb{R}^2$ and consider the autonomous system $\dot x=F(x,y)$, $\dot y=G(x,y)$.
+
+(a) Steady states are the intersections of the two nullclines. Solutions cross $\dot x=0$ vertically and $\dot y=0$ horizontally, except at a steady state.
+
+(b) **Arrows.** If $F_y<0$ on $U$, each $x$ has at most one $y$ with $F=0$; above the locus $\dot x=0$, $\dot x<0$, and below it $\dot x>0$. If $F_y>0$ the signs are reversed. Likewise for $G$.
+
+(c) **Slopes and type of steady state.** At a steady state with $F_y,G_y\ne0$, let $s_F=-F_x/F_y$, $s_G=-G_x/G_y$ be the slopes of the two loci. Then $D=\det DF^*=F_yG_y(s_G-s_F)$. The steady state is a saddle if and only if $D<0$.
+
+(d) Two different paths do not cross.
+@@ cond mono | $F_y$ không đổi dấu trên $U$ (trong (b)) | $F_y$ does not change sign on $U$ (in (b))
+@@ role
+Để đường $\dot x=0$ là một đồ thị và mỗi phía của nó có một mũi tên duy nhất.
+===
+So that the locus $\dot x=0$ is a graph and each side of it has a single arrow.
+@@ counter
+$F(x,y)=x-y^2$. $F_y=-2y$ đổi dấu tại $y=0$. Với $x=1$, $\dot x=0$ tại $y=1$ và $y=-1$; $\dot x>0$ ở giữa và $\dot x<0$ ở cả hai phía ngoài. Quy tắc trên dưới không áp dụng: ngay trên nhánh dưới, $\dot x>0$.
+===
+$F(x,y)=x-y^2$. $F_y=-2y$ changes sign at $y=0$. For $x=1$, $\dot x=0$ at $y=1$ and $y=-1$; $\dot x>0$ between them and $\dot x<0$ outside on both sides. The above-below rule fails: just above the lower branch, $\dot x>0$.
+@@ weaker
+Có thể dùng dấu của $F_x$ thay cho $F_y$, và nói trái phải thay cho trên dưới. Nếu cả hai đổi dấu, thử dấu của $F$ tại một điểm trong mỗi vùng.
+===
+The sign of $F_x$ can be used instead of $F_y$, speaking of left and right rather than above and below. If both change sign, test the sign of $F$ at one point of each region.
+@@ cond auto | Hệ tự trị | The system is autonomous
+@@ role
+Để mỗi điểm có một mũi tên cố định, và (d) đúng.
+===
+So that every point has one fixed arrow, and (d) holds.
+@@ counter
+$\dot x=1$, $\dot y=2t$. Nghiệm qua $(0,0)$ tại $t=0$ là $y=x^2$. Nghiệm qua $(0,0)$ tại $t=1$ là $y=x^2+2x$. Hai quỹ đạo khác nhau đi qua cùng một điểm theo hai hướng khác nhau.
+===
+$\dot x=1$, $\dot y=2t$. The solution through $(0,0)$ at $t=0$ is $y=x^2$. The solution through $(0,0)$ at $t=1$ is $y=x^2+2x$. Two different paths pass through the same point in different directions.
+@@ weaker
+Nhiều mô hình tăng trưởng trở thành tự trị sau khi chia các biến cho xu thế của chúng, ví dụ vốn trên một đơn vị lao động hiệu quả.
+===
+Many growth models become autonomous once variables are divided by their trends, for example capital per unit of effective labour.
+@@ sketch
+(a) đọc trực tiếp từ phương trình. (b) là tính đơn điệu của $F$ theo $y$. (c) là định lý hàm ẩn cho độ dốc rồi thay vào định thức. (d) là tính duy nhất nghiệm: tại một điểm chung, hai nghiệm chỉ khác nhau một phép dịch thời gian.
+===
+(a) is read off the equations. (b) is monotonicity of $F$ in $y$. (c) uses the implicit function theorem for the slopes and substitutes into the determinant. (d) is uniqueness of solutions: at a common point, two solutions differ only by a shift of time.
+@@ step 1
+(a) và (b).
+--
+(a) $\dot x=\dot y=0$ khi và chỉ khi $F=G=0$. Trên $\{F=0\}$ ngoài điểm dừng, véctơ vận tốc là $(0,G)$ với $G\ne0$: thẳng đứng. Tương tự với $\{G=0\}$. (b) $U$ là hình chữ nhật, nên với $x$ cố định tập các $y$ là một khoảng, và $F(x,\cdot)$ giảm chặt trên đó khi $F_y<0$ (điều kiện 1). Vậy nó có nhiều nhất một nghiệm $y_0$, âm khi $y>y_0$ và dương khi $y<y_0$.
+===
+(a) and (b).
+--
+(a) $\dot x=\dot y=0$ if and only if $F=G=0$. On $\{F=0\}$ away from steady states the velocity vector is $(0,G)$ with $G\ne0$: vertical. Likewise for $\{G=0\}$. (b) $U$ is a rectangle, so for fixed $x$ the set of $y$ is an interval, and $F(x,\cdot)$ is strictly decreasing on it when $F_y<0$ (condition 1). So it has at most one zero $y_0$, is negative for $y>y_0$ and positive for $y<y_0$.
+@@ step
+(c) Định thức và độ dốc.
+--
+$F_y\ne0$, nên theo định lý hàm ẩn $\{F=0\}$ gần điểm dừng là đồ thị $y(x)$ với độ dốc $s_F=-F_x/F_y$; tương tự $s_G$. $F_yG_y(s_G-s_F)=-F_yG_x+F_xG_y=D$. Với hệ hai chiều, $D<0$ khi và chỉ khi hai giá trị riêng thực trái dấu, tức yên ngựa.
+===
+(c) Determinant and slopes.
+--
+$F_y\ne0$, so by the implicit function theorem $\{F=0\}$ near the steady state is a graph $y(x)$ with slope $s_F=-F_x/F_y$; likewise $s_G$. $F_yG_y(s_G-s_F)=-F_yG_x+F_xG_y=D$. In two dimensions $D<0$ if and only if there are two real eigenvalues of opposite sign, a saddle.
+@@ step 2
+(d) Quỹ đạo không cắt nhau.
+--
+Giả sử hai nghiệm $u,v$ có $u(t_1)=v(t_2)$. Hệ tự trị (điều kiện 2), nên $w(t)=v(t+t_2-t_1)$ cũng là nghiệm, và $w(t_1)=u(t_1)$. $F,G$ khả vi liên tục nên Lipschitz địa phương, và nghiệm của bài toán giá trị đầu là duy nhất: $w=u$. Vậy $u$ và $v$ vẽ cùng một quỹ đạo.
+===
+(d) Paths do not cross.
+--
+Suppose two solutions $u,v$ have $u(t_1)=v(t_2)$. The system is autonomous (condition 2), so $w(t)=v(t+t_2-t_1)$ is also a solution, and $w(t_1)=u(t_1)$. $F,G$ are continuously differentiable, hence locally Lipschitz, and the solution of an initial value problem is unique: $w=u$. So $u$ and $v$ trace the same path.
+@@ use Acemoglu (2009), mục 8.5 | Acemoglu (2009), section 8.5
+Sơ đồ pha của mô hình tăng trưởng tân cổ điển: $\dot c=0$ là đường thẳng đứng, $\dot k=0$ có hình bướu. Thẻ tiếp theo dựng hình này.
+===
+The phase diagram of the neoclassical growth model: $\dot c=0$ is a vertical line and $\dot k=0$ is hump-shaped. The next card builds this figure.
+@@ use Lý thuyết q của đầu tư | The q-theory of investment
+Mô phỏng ở trên: $K$ là vốn, $q$ là giá của một đơn vị vốn. Tin tốt về năng suất làm $q$ nhảy lên ngay, rồi giảm dần khi vốn tích lũy.
+===
+The simulation above: $K$ is capital, $q$ the price of a unit of capital. Good news about productivity makes $q$ jump at once and then decline as capital accumulates.
+@@ pit
+**Vẽ quỹ đạo đi dọc theo đường triệt tiêu.** Quỹ đạo cắt đường triệt tiêu, không đi theo nó, trừ khi đường đó tình cờ là một quỹ đạo.
+===
+**Drawing a path along a nullcline.** Paths cross nullclines and do not follow them, unless the locus happens to be a path itself.
+@@ pit
+**Cho biến định trước nhảy.** Khi có cú sốc, chỉ biến nhảy đổi tức thời. Điểm trên sơ đồ di chuyển theo phương của trục biến nhảy.
+===
+**Letting a predetermined variable jump.** After a shock only the jump variable changes instantly. The point in the diagram moves parallel to the axis of the jump variable.
+@@ pit
+**Kết luận kiểu điểm dừng chỉ từ mũi tên.** Mũi tên có thể khớp với cả xoắn vào, xoắn ra và tâm. Khi $D>0$ phải tính vết.
+===
+**Reading the type of steady state from arrows alone.** The same arrows can fit an inward spiral, an outward spiral and a centre. When $D>0$, compute the trace.
+@@ ex 1
+Trong mô phỏng, $\dot K=q-1$ và $\dot q=rq-(a-K)$ với $r=0.5$. (a) Tìm trạng thái dừng và chứng minh nó là yên ngựa. (b) Kinh tế đang ở trạng thái dừng với $a=1.5$. Năng suất tăng bất ngờ và vĩnh viễn lên $a=2$. Đường nào dịch chuyển? $q$ nhảy tới đâu?
+===
+In the simulation, $\dot K=q-1$ and $\dot q=rq-(a-K)$ with $r=0.5$. (a) Find the steady state and show that it is a saddle. (b) The economy is at the steady state with $a=1.5$. Productivity rises unexpectedly and permanently to $a=2$. Which locus shifts? Where does $q$ jump?
+@@ hint
+Đường yên ngựa: $q-1=\lambda(K-K^*)$ với $\lambda<0$.
+===
+Saddle path: $q-1=\lambda(K-K^*)$ with $\lambda<0$.
+@@ hint
+$\lambda^2-r\lambda-1=0$.
+===
+$\lambda^2-r\lambda-1=0$.
+@@ sol
+(a) $q^*=1$, $K^*=a-r$. $DF=\begin{pmatrix}0&1\\1&r\end{pmatrix}$, $D=-1<0$. $\lambda=\tfrac12(0.5-\sqrt{4.25})\approx-0.781$. Dọc véctơ riêng, $\dot K=\lambda(K-K^*)$ và $\dot K=q-1$.
+
+(b) Chỉ $\dot q=0$ dịch lên. $K^*$ từ $1$ lên $1.5$. $K$ chưa đổi, nên $q$ nhảy từ $1$ lên $1+\lambda(1-1.5)\approx1.39$. Sau đó $K$ tăng dần tới $1.5$ và $q$ giảm về $1$.
+===
+(a) $q^*=1$, $K^*=a-r$. $DF=\begin{pmatrix}0&1\\1&r\end{pmatrix}$, $D=-1<0$. $\lambda=\tfrac12(0.5-\sqrt{4.25})\approx-0.781$. Along the eigenvector, $\dot K=\lambda(K-K^*)$ and $\dot K=q-1$.
+
+(b) Only $\dot q=0$ shifts, upwards. $K^*$ goes from $1$ to $1.5$. $K$ has not moved, so $q$ jumps from $1$ to $1+\lambda(1-1.5)\approx1.39$. Afterwards $K$ rises gradually to $1.5$ and $q$ falls back to $1$.
+@@ ex 2
+Với $\dot x=x(1-x-\tfrac y2)$, $\dot y=y(1-y-\tfrac x2)$, $x,y>0$: vẽ hai đường triệt tiêu, gắn mũi tên vào bốn vùng, và dùng (c) để kiểm tra trạng thái dừng $(\tfrac23,\tfrac23)$ không phải yên ngựa.
+===
+For $\dot x=x(1-x-\tfrac y2)$, $\dot y=y(1-y-\tfrac x2)$, $x,y>0$: draw the two nullclines, attach arrows to the four regions, and use (c) to check that the steady state $(\tfrac23,\tfrac23)$ is not a saddle.
+@@ hint
+$F_y=-\tfrac x2$ và $G_y=1-2y-\tfrac x2$.
+===
+$F_y=-\tfrac x2$ and $G_y=1-2y-\tfrac x2$.
+@@ hint
+Hai đường là $y=2-2x$ và $y=1-\tfrac x2$.
+===
+The loci are $y=2-2x$ and $y=1-\tfrac x2$.
+@@ sol
+$F_y=-\tfrac x2<0$: trên đường $y=2-2x$ thì $\dot x<0$, dưới thì $\dot x>0$. $G=y(1-y-\tfrac x2)$ âm khi $y>1-\tfrac x2$ và dương khi $y<1-\tfrac x2$. Dưới cả hai đường: mũi tên sang phải và lên. Trên cả hai: sang trái và xuống. Hai vùng còn lại: mũi tên chỉ về phía điểm dừng.
+
+Tại $(\tfrac23,\tfrac23)$: $F_y=-\tfrac13$, $G_y=1-\tfrac43-\tfrac13=-\tfrac23$, $s_F=-2$, $s_G=-\tfrac12$. $D=\tfrac29\cdot\tfrac32=\tfrac13>0$: không phải yên ngựa. $T=-\tfrac43<0$, nên ổn định.
+===
+$F_y=-\tfrac x2<0$: above $y=2-2x$, $\dot x<0$, below it $\dot x>0$. $G=y(1-y-\tfrac x2)$ is negative for $y>1-\tfrac x2$ and positive for $y<1-\tfrac x2$. Below both loci: arrows right and up. Above both: left and down. In the other two regions the arrows point towards the steady state.
+
+At $(\tfrac23,\tfrac23)$: $F_y=-\tfrac13$, $G_y=1-\tfrac43-\tfrac13=-\tfrac23$, $s_F=-2$, $s_G=-\tfrac12$. $D=\tfrac29\cdot\tfrac32=\tfrac13>0$: not a saddle. $T=-\tfrac43<0$, so it is stable.
+@@ ex 3
+Trong bài tập 1, giả sử tại $t=0$ có thông báo rằng $a$ sẽ tăng thêm $\Delta$ tại thời điểm $S>0$. $q$ không thể nhảy tại $S$ vì ai cũng biết trước. Tìm bước nhảy của $q$ tại $t=0$ theo $\lambda_-<0<\lambda_+$, $\Delta$ và $S$. Mô tả quỹ đạo trên sơ đồ pha.
+===
+In exercise 1, suppose it is announced at $t=0$ that $a$ will rise by $\Delta$ at time $S>0$. $q$ cannot jump at $S$, because everyone knows about it. Find the jump of $q$ at $t=0$ in terms of $\lambda_-<0<\lambda_+$, $\Delta$ and $S$. Describe the path in the phase diagram.
+@@ hint
+Trên $[0,S]$ hệ cũ còn hiệu lực. Với $K(0)$ ở điểm dừng cũ, độ lệch là $c(e^{\lambda_+t}-e^{\lambda_-t})$ cho $K$.
+===
+On $[0,S]$ the old system applies. With $K(0)$ at the old steady state, the deviation of $K$ is $c(e^{\lambda_+t}-e^{\lambda_-t})$.
+@@ hint
+Tại $S$, điểm phải nằm trên đường yên ngựa mới.
+===
+At $S$ the point must lie on the new saddle path.
+@@ sol
+Độ lệch so với điểm dừng cũ: $\hat K=c(e^{\lambda_+t}-e^{\lambda_-t})$, và $\hat q=\dot K=c(\lambda_+e^{\lambda_+t}-\lambda_-e^{\lambda_-t})$. Điểm dừng mới có $K$ lớn hơn $\Delta$, nên tại $S$: $\hat q=\lambda_-(\hat K-\Delta)$. Thay vào, các số hạng $e^{\lambda_-S}$ triệt tiêu: $c(\lambda_+-\lambda_-)e^{\lambda_+S}=-\lambda_-\Delta$. Bước nhảy là $\hat q(0)=c(\lambda_+-\lambda_-)=-\lambda_-\Delta e^{-\lambda_+S}>0$.
+
+Khi $S\to0$ được kết quả của bài tập 1, và bước nhảy giảm dần khi tin tức ở xa hơn. Trên sơ đồ: $q$ nhảy lên nhưng thấp hơn đường yên ngựa mới, đi theo mũi tên của hệ cũ lên trên và sang phải, chạm đường yên ngựa mới đúng tại $S$, rồi đi dọc nó.
+===
+Deviations from the old steady state: $\hat K=c(e^{\lambda_+t}-e^{\lambda_-t})$ and $\hat q=\dot K=c(\lambda_+e^{\lambda_+t}-\lambda_-e^{\lambda_-t})$. The new steady state has $K$ larger by $\Delta$, so at $S$: $\hat q=\lambda_-(\hat K-\Delta)$. Substituting, the terms in $e^{\lambda_-S}$ cancel: $c(\lambda_+-\lambda_-)e^{\lambda_+S}=-\lambda_-\Delta$. The jump is $\hat q(0)=c(\lambda_+-\lambda_-)=-\lambda_-\Delta e^{-\lambda_+S}>0$.
+
+As $S\to0$ this gives the result of exercise 1, and the jump shrinks when the news is further away. In the diagram: $q$ jumps up but stays below the new saddle path, follows the arrows of the old system up and to the right, reaches the new saddle path exactly at $S$, and then moves along it.
+@@ note $s_F,\ s_G$
+độ dốc của đường $\dot x=0$ và $\dot y=0$
+===
+slopes of the loci $\dot x=0$ and $\dot y=0$

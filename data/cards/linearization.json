@@ -1,0 +1,312 @@
+{
+ "id": "linearization",
+ "layer": 1,
+ "module": "1.5",
+ "order": 3,
+ "title": {
+  "vi": "Tuyến tính hóa",
+  "en": "Linearization"
+ },
+ "hook": {
+  "vi": "Mô hình phi tuyến hiếm khi giải được. Vì sao các bài báo vĩ mô vẫn dám thay nó bằng một hệ tuyến tính quanh trạng thái dừng, và khi nào điều đó sai?",
+  "en": "Nonlinear models can rarely be solved. Why do macroeconomic papers replace them by a linear system around the steady state, and when is this wrong?"
+ },
+ "intuition": {
+  "vi": "Phóng to quanh trạng thái dừng, phần cong của hệ nhỏ hơn nhiều so với phần tuyến tính. Nếu phần tuyến tính đẩy mọi thứ vào trong với một tốc độ dương, phần cong không đủ sức chống lại.\n\nNếu phần tuyến tính không đẩy vào cũng không đẩy ra, như ở một tâm, thì phần cong quyết định. Khi đó hệ tuyến tính không nói được gì về tính ổn định.",
+  "en": "Zoom in on the steady state and the curved part of the system becomes much smaller than the linear part. If the linear part pushes everything inward at a positive rate, the curved part is too weak to resist.\n\nIf the linear part pushes neither in nor out, as at a centre, the curved part decides. The linear system then says nothing about stability."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hệ tuyến tính hóa",
+    "en": "linearized system"
+   },
+   "text": {
+    "vi": "Với $\\dot x=F(x)$, $F(x^*)=0$ và $A=DF(x^*)$, hệ tuyến tính hóa là $\\dot z=Az$, trong đó $z=x-x^*$.",
+    "en": "For $\\dot x=F(x)$ with $F(x^*)=0$ and $A=DF(x^*)$, the linearized system is $\\dot z=Az$, where $z=x-x^*$."
+   }
+  },
+  {
+   "term": {
+    "vi": "ổn định",
+    "en": "stability"
+   },
+   "text": {
+    "vi": "$x^*$ ổn định nếu với mọi $\\varepsilon>0$ có $\\delta>0$ sao cho $\\|x(0)-x^*\\|<\\delta$ kéo theo $\\|x(t)-x^*\\|<\\varepsilon$ với mọi $t\\ge0$. $x^*$ ổn định tiệm cận địa phương nếu thêm vào đó $x(t)\\to x^*$ với mọi $x(0)$ đủ gần $x^*$.",
+    "en": "$x^*$ is stable if for every $\\varepsilon>0$ there is $\\delta>0$ such that $\\|x(0)-x^*\\|<\\delta$ implies $\\|x(t)-x^*\\|<\\varepsilon$ for all $t\\ge0$. $x^*$ is locally asymptotically stable if in addition $x(t)\\to x^*$ for every $x(0)$ close enough to $x^*$."
+   }
+  },
+  {
+   "term": {
+    "vi": "điểm hyperbolic",
+    "en": "hyperbolic point"
+   },
+   "text": {
+    "vi": "$x^*$ là hyperbolic nếu không giá trị riêng nào của $A$ có phần thực bằng $0$.",
+    "en": "$x^*$ is hyperbolic if no eigenvalue of $A$ has zero real part."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $U\\subseteq\\mathbb{R}^n$ mở, $F:U\\to\\mathbb{R}^n$ khả vi liên tục, $F(x^*)=0$, $A=DF(x^*)$.\n\n(a) Nếu mọi giá trị riêng của $A$ có phần thực âm, $x^*$ ổn định tiệm cận địa phương. Hơn nữa có $C,\\eta,r>0$ với $\\|x(t)-x^*\\|\\le Ce^{-\\eta t}\\|x(0)-x^*\\|$ khi $\\|x(0)-x^*\\|<r$.\n\n(b) Nếu $A$ có một giá trị riêng với phần thực dương, $x^*$ không ổn định.\n\n(c) **(Hartman–Grobman)** Nếu $x^*$ là hyperbolic, có một phép đồng phôi từ một lân cận của $0$ lên một lân cận của $x^*$, đưa quỹ đạo của $\\dot z=Az$ thành quỹ đạo của $\\dot x=F(x)$ và giữ nguyên tham số thời gian.\n\nKhi mọi phần thực $\\le0$ và có phần thực bằng $0$, tuyến tính hóa không kết luận được.",
+  "en": "Let $U\\subseteq\\mathbb{R}^n$ be open, $F:U\\to\\mathbb{R}^n$ continuously differentiable, $F(x^*)=0$, $A=DF(x^*)$.\n\n(a) If every eigenvalue of $A$ has negative real part, $x^*$ is locally asymptotically stable. Moreover there are $C,\\eta,r>0$ with $\\|x(t)-x^*\\|\\le Ce^{-\\eta t}\\|x(0)-x^*\\|$ whenever $\\|x(0)-x^*\\|<r$.\n\n(b) If some eigenvalue of $A$ has positive real part, $x^*$ is not stable.\n\n(c) **(Hartman–Grobman)** If $x^*$ is hyperbolic, a homeomorphism from a neighbourhood of $0$ onto a neighbourhood of $x^*$ takes the paths of $\\dot z=Az$ to the paths of $\\dot x=F(x)$ and preserves the time parameter.\n\nWhen all real parts are $\\le0$ and some are $0$, linearization is inconclusive."
+ },
+ "conditions": [
+  {
+   "viz_key": "hyper",
+   "cond": {
+    "vi": "Không giá trị riêng nào có phần thực bằng $0$",
+    "en": "No eigenvalue has zero real part"
+   },
+   "role": {
+    "vi": "Phần tuyến tính có tốc độ co hoặc giãn thật sự, thắng được phần dư bậc cao.",
+    "en": "The linear part has a genuine rate of contraction or expansion, which dominates the higher-order remainder."
+   },
+   "counterexample": {
+    "vi": "$\\dot x=-y+\\mu x(x^2+y^2)$, $\\dot y=x+\\mu y(x^2+y^2)$. Với mọi $\\mu$, $A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ là một tâm. Nhưng $\\rho=x^2+y^2$ thỏa $\\dot\\rho=2\\mu\\rho^2$: $\\mu<0$ thì xoắn vào $0$, $\\mu>0$ thì xoắn ra. Cùng một hệ tuyến tính hóa, hai kết luận trái ngược.",
+    "en": "$\\dot x=-y+\\mu x(x^2+y^2)$, $\\dot y=x+\\mu y(x^2+y^2)$. For every $\\mu$, $A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ is a centre. Yet $\\rho=x^2+y^2$ satisfies $\\dot\\rho=2\\mu\\rho^2$: for $\\mu<0$ paths spiral into $0$, for $\\mu>0$ they spiral out. One linearized system, two opposite conclusions."
+   },
+   "weaker": {
+    "vi": "Khi không hyperbolic, tìm một hàm Lyapunov hoặc một đại lượng bảo toàn. Xem bài tập 2.",
+    "en": "Without hyperbolicity, look for a Lyapunov function or a conserved quantity. See exercise 2."
+   }
+  },
+  {
+   "viz_key": "near",
+   "cond": {
+    "vi": "Điểm đầu đủ gần $x^*$",
+    "en": "The starting point is close enough to $x^*$"
+   },
+   "role": {
+    "vi": "Phần dư chỉ nhỏ so với phần tuyến tính ở gần $x^*$.",
+    "en": "The remainder is small relative to the linear part only near $x^*$."
+   },
+   "counterexample": {
+    "vi": "Con lắc có ma sát $\\dot x=y$, $\\dot y=-\\sin x-\\tfrac12y$. $A=\\begin{pmatrix}0&1\\\\-1&-\\frac12\\end{pmatrix}$ có $T<0$, $D>0$. Từ $(0,1)$ quỹ đạo về $(0,0)$. Từ $(0,3.5)$ con lắc quay trọn một vòng và về $(2\\pi,0)$. Hệ tuyến tính hóa thì về $0$ từ mọi điểm.",
+    "en": "A damped pendulum $\\dot x=y$, $\\dot y=-\\sin x-\\tfrac12y$. $A=\\begin{pmatrix}0&1\\\\-1&-\\frac12\\end{pmatrix}$ has $T<0$, $D>0$. From $(0,1)$ the path goes to $(0,0)$. From $(0,3.5)$ the pendulum makes a full turn and goes to $(2\\pi,0)$. The linearized system goes to $0$ from everywhere."
+   },
+   "weaker": {
+    "vi": "Kết luận toàn cục cần một hàm Lyapunov trên cả miền, không lấy được từ $A$.",
+    "en": "A global conclusion needs a Lyapunov function on the whole domain. It cannot be read from $A$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$F$ khả vi tại $x^*$",
+    "en": "$F$ differentiable at $x^*$"
+   },
+   "role": {
+    "vi": "Để có $A$, và để phần dư nhỏ hơn bậc nhất.",
+    "en": "So that $A$ exists and the remainder is of smaller than first order."
+   },
+   "counterexample": {
+    "vi": "$\\dot x=|x|$ có trạng thái dừng $0$, nhưng $F$ không khả vi tại đó. Từ $x(0)<0$, $x(t)=x(0)e^{-t}\\to0$; từ $x(0)>0$, $x(t)=x(0)e^t\\to\\infty$. Không hệ tuyến tính nào mô tả được cả hai phía.",
+    "en": "$\\dot x=|x|$ has the steady state $0$, but $F$ is not differentiable there. From $x(0)<0$, $x(t)=x(0)e^{-t}\\to0$; from $x(0)>0$, $x(t)=x(0)e^t\\to\\infty$. No linear system describes both sides."
+   },
+   "weaker": {
+    "vi": "Cho (a), khả vi tại $x^*$ và Lipschitz địa phương là đủ: chứng minh chỉ dùng phần dư tại $x^*$.",
+    "en": "For (a), differentiability at $x^*$ and local Lipschitz continuity are enough: the proof uses only the remainder at $x^*$."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Khi $A$ ổn định, tích phân $P=\\int_0^\\infty e^{A^\\top t}e^{At}dt$ cho một dạng toàn phương $V(z)=z^\\top Pz$ giảm dọc mọi nghiệm tuyến tính với tốc độ $\\|z\\|^2$. Dọc nghiệm phi tuyến, phần dư chỉ thêm một sai số nhỏ hơn $\\tfrac12\\|z\\|^2$ khi $z$ nhỏ. Vậy $V$ vẫn giảm theo cấp số mũ. (b) và (c) dựa vào các định lý trong Teschl.",
+  "en": "(a) When $A$ is stable, the integral $P=\\int_0^\\infty e^{A^\\top t}e^{At}dt$ gives a quadratic form $V(z)=z^\\top Pz$ that falls along every linear solution at rate $\\|z\\|^2$. Along a nonlinear solution the remainder adds an error below $\\tfrac12\\|z\\|^2$ when $z$ is small. So $V$ still falls exponentially. (b) and (c) rely on theorems in Teschl."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Bước 1: có $P$ đối xứng xác định dương với $A^\\top P+PA=-I$.",
+    "en": "(a) Step 1: there is a symmetric positive definite $P$ with $A^\\top P+PA=-I$."
+   },
+   "argument": {
+    "vi": "Mọi phần thực âm (điều kiện 1) nên có $K,\\kappa>0$ với $\\|e^{At}\\|\\le Ke^{-\\kappa t}$, $t\\ge0$: các phần tử của $e^{At}$ là tổng các số hạng $t^je^{\\lambda t}$. Vậy $P=\\int_0^\\infty e^{A^\\top t}e^{At}\\,dt$ hội tụ, đối xứng, và $z^\\top Pz=\\int_0^\\infty\\|e^{At}z\\|^2dt>0$ với $z\\ne0$. $A^\\top P+PA=\\int_0^\\infty\\frac d{dt}\\big[e^{A^\\top t}e^{At}\\big]dt=0-I$.",
+    "en": "All real parts are negative (condition 1), so there are $K,\\kappa>0$ with $\\|e^{At}\\|\\le Ke^{-\\kappa t}$, $t\\ge0$: the entries of $e^{At}$ are sums of terms $t^je^{\\lambda t}$. Hence $P=\\int_0^\\infty e^{A^\\top t}e^{At}\\,dt$ converges, is symmetric, and $z^\\top Pz=\\int_0^\\infty\\|e^{At}z\\|^2dt>0$ for $z\\ne0$. $A^\\top P+PA=\\int_0^\\infty\\frac d{dt}\\big[e^{A^\\top t}e^{At}\\big]dt=0-I$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(a) Bước 2: $V(z)=z^\\top Pz$ giảm theo cấp số mũ gần $0$.",
+    "en": "(a) Step 2: $V(z)=z^\\top Pz$ falls exponentially near $0$."
+   },
+   "argument": {
+    "vi": "Khả vi tại $x^*$ (điều kiện 3) cho $F(x^*+z)=Az+R(z)$ với $\\|R(z)\\|/\\|z\\|\\to0$. Chọn $r_0>0$ sao cho $\\|R(z)\\|\\le\\frac{\\|z\\|}{4\\|P\\|}$ khi $\\|z\\|\\le r_0$ (điều kiện 2). Dọc nghiệm, $\\dot V=z^\\top(A^\\top P+PA)z+2z^\\top PR(z)\\le-\\|z\\|^2+\\tfrac12\\|z\\|^2=-\\tfrac12\\|z\\|^2\\le-\\frac1{2\\|P\\|}V$, vì $V\\le\\|P\\|\\|z\\|^2$. Gọi $p>0$ là giá trị riêng nhỏ nhất của $P$, nên $V\\ge p\\|z\\|^2$. Nếu $\\|z(0)\\|<r=r_0\\sqrt{p/\\|P\\|}$ thì $V(z(0))<pr_0^2$. $V$ không tăng chừng nào $\\|z\\|\\le r_0$, nên $\\|z(t)\\|<r_0$ mãi; nghiệm bị chặn trong một tập compact nên tồn tại với mọi $t\\ge0$. Do đó $V(z(t))\\le V(z(0))e^{-t/(2\\|P\\|)}$ và $\\|z(t)\\|\\le\\sqrt{\\|P\\|/p}\\,e^{-t/(4\\|P\\|)}\\|z(0)\\|$.",
+    "en": "Differentiability at $x^*$ (condition 3) gives $F(x^*+z)=Az+R(z)$ with $\\|R(z)\\|/\\|z\\|\\to0$. Choose $r_0>0$ such that $\\|R(z)\\|\\le\\frac{\\|z\\|}{4\\|P\\|}$ for $\\|z\\|\\le r_0$ (condition 2). Along a solution, $\\dot V=z^\\top(A^\\top P+PA)z+2z^\\top PR(z)\\le-\\|z\\|^2+\\tfrac12\\|z\\|^2=-\\tfrac12\\|z\\|^2\\le-\\frac1{2\\|P\\|}V$, because $V\\le\\|P\\|\\|z\\|^2$. Let $p>0$ be the smallest eigenvalue of $P$, so $V\\ge p\\|z\\|^2$. If $\\|z(0)\\|<r=r_0\\sqrt{p/\\|P\\|}$, then $V(z(0))<pr_0^2$. $V$ does not increase as long as $\\|z\\|\\le r_0$, so $\\|z(t)\\|<r_0$ forever; the solution stays in a compact set and exists for all $t\\ge0$. Hence $V(z(t))\\le V(z(0))e^{-t/(2\\|P\\|)}$ and $\\|z(t)\\|\\le\\sqrt{\\|P\\|/p}\\,e^{-t/(4\\|P\\|)}\\|z(0)\\|$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) và (c).",
+    "en": "(b) and (c)."
+   },
+   "argument": {
+    "vi": "(b) Theo định lý đa tạp không ổn định (Teschl, Theorem 9.4, dấu trừ), khi $A$ có giá trị riêng với phần thực dương, có điểm $q\\ne x^*$ với nghiệm qua $q$ tiến về $x^*$ khi $t\\to-\\infty$. Vậy có các điểm gần $x^*$ tùy ý mà nghiệm đi từ đó tới $q$ sau một thời gian hữu hạn, và $x^*$ không ổn định. (c) là Theorem 9.9 trong Teschl; chứng minh dài và không trình bày ở đây. Điều kiện 1 là giả thiết của định lý đó.",
+    "en": "(b) By the unstable manifold theorem (Teschl, Theorem 9.4, minus sign), when $A$ has an eigenvalue with positive real part there is a point $q\\ne x^*$ whose solution tends to $x^*$ as $t\\to-\\infty$. So points arbitrarily close to $x^*$ reach $q$ in finite time, and $x^*$ is not stable. (c) is Theorem 9.9 in Teschl; the proof is long and is not given here. Condition 1 is the hypothesis of that theorem."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Tốc độ hội tụ trong mô hình tăng trưởng",
+    "en": "Speed of convergence in growth models"
+   },
+   "where": {
+    "vi": "Gần trạng thái dừng, giá trị riêng âm là tốc độ hội tụ. Trong mô hình Solow, đó là $(1-\\alpha)\\delta$ khi không có tăng dân số và công nghệ. Xem bài tập 1.",
+    "en": "Near the steady state the negative eigenvalue is the speed of convergence. In the Solow model it is $(1-\\alpha)\\delta$ without population or productivity growth. See exercise 1."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Mô hình vĩ mô log tuyến tính",
+    "en": "Log-linear macroeconomic models"
+   },
+   "where": {
+    "vi": "Mô hình chu kỳ kinh doanh được giải bằng xấp xỉ quanh trạng thái dừng. Kết quả chỉ đáng tin khi cú sốc nhỏ và điểm dừng là hyperbolic.",
+    "en": "Business cycle models are solved by approximation around the steady state. The results are reliable only when shocks are small and the steady state is hyperbolic."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Tuyến tính hóa tại một điểm không phải trạng thái dừng.** Khi $F(\\bar x)\\ne0$ còn số hạng hằng, và dấu giá trị riêng không nói gì về hội tụ.",
+   "en": "**Linearizing at a point that is not a steady state.** When $F(\\bar x)\\ne0$ a constant term remains, and the signs of the eigenvalues say nothing about convergence."
+  },
+  {
+   "vi": "**Thấy tâm trong hệ tuyến tính rồi kết luận có chu kỳ.** Tâm không hyperbolic. Hệ phi tuyến có thể có chu kỳ, xoắn vào hoặc xoắn ra.",
+   "en": "**Seeing a centre in the linear system and concluding that cycles exist.** A centre is not hyperbolic. The nonlinear system may have cycles, spiral in or spiral out."
+  },
+  {
+   "vi": "**Dùng tốc độ hội tụ địa phương ở xa trạng thái dừng.** Nước có vốn rất thấp trong mô hình Solow tăng trưởng nhanh hơn nhiều so với tốc độ tuyến tính hóa dự báo.",
+   "en": "**Using the local speed of convergence far from the steady state.** A country with very little capital grows much faster in the Solow model than the linearized speed predicts."
+  }
+ ],
+ "prereqs": [
+  "linear-systems-2d"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Tuyến tính hóa $\\dot k=sk^\\alpha-\\delta k$ quanh $k^*>0$, $\\alpha\\in(0,1)$. Tính tốc độ hội tụ và thời gian đi nửa đường khi $\\alpha=\\tfrac13$, $\\delta=0.06$.",
+    "en": "Linearize $\\dot k=sk^\\alpha-\\delta k$ around $k^*>0$, $\\alpha\\in(0,1)$. Compute the speed of convergence and the half-life when $\\alpha=\\tfrac13$, $\\delta=0.06$."
+   },
+   "hints": [
+    {
+     "vi": "$s(k^*)^{\\alpha-1}=\\delta$.",
+     "en": "$s(k^*)^{\\alpha-1}=\\delta$."
+    },
+    {
+     "vi": "Đạo hàm của vế phải tại $k^*$.",
+     "en": "Differentiate the right side at $k^*$."
+    }
+   ],
+   "solution": {
+    "vi": "$F'(k^*)=\\alpha s(k^*)^{\\alpha-1}-\\delta=(\\alpha-1)\\delta<0$. Tốc độ là $(1-\\alpha)\\delta=0.04$, thời gian đi nửa đường $\\ln2/0.04\\approx17.3$. $s$ không có mặt trong tốc độ. (a) cho ổn định tiệm cận địa phương.",
+    "en": "$F'(k^*)=\\alpha s(k^*)^{\\alpha-1}-\\delta=(\\alpha-1)\\delta<0$. The speed is $(1-\\alpha)\\delta=0.04$ and the half-life $\\ln2/0.04\\approx17.3$. $s$ does not appear in the speed. (a) gives local asymptotic stability."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Mô hình săn mồi: $\\dot x=x(1-y)$, $\\dot y=y(x-1)$ với $x,y>0$. (a) Tuyến tính hóa tại $(1,1)$. Kết luận được gì? (b) Chứng minh $H(x,y)=x-\\ln x+y-\\ln y$ không đổi dọc nghiệm. (c) Suy ra $(1,1)$ ổn định nhưng không ổn định tiệm cận.",
+    "en": "A predator-prey model: $\\dot x=x(1-y)$, $\\dot y=y(x-1)$ with $x,y>0$. (a) Linearize at $(1,1)$. What follows? (b) Show that $H(x,y)=x-\\ln x+y-\\ln y$ is constant along solutions. (c) Deduce that $(1,1)$ is stable but not asymptotically stable."
+   },
+   "hints": [
+    {
+     "vi": "$\\dot H=(1-1/x)\\dot x+(1-1/y)\\dot y$.",
+     "en": "$\\dot H=(1-1/x)\\dot x+(1-1/y)\\dot y$."
+    },
+    {
+     "vi": "$H$ lồi chặt với cực tiểu tại $(1,1)$.",
+     "en": "$H$ is strictly convex with its minimum at $(1,1)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$, giá trị riêng $\\pm i$: không hyperbolic, không kết luận được.\n\n(b) $\\dot H=(x-1)(1-y)+(y-1)(x-1)=0$.\n\n(c) $H$ lồi chặt vì $-\\ln$ lồi chặt, có cực tiểu duy nhất $H(1,1)=2$. Cho $\\varepsilon>0$ nhỏ, gọi $m>2$ là giá trị nhỏ nhất của $H$ trên đường tròn bán kính $\\varepsilon$ quanh $(1,1)$. Có $\\delta$ sao cho $H<m$ trong đĩa bán kính $\\delta$. Nghiệm bắt đầu ở đó giữ $H<m$ nên không cắt được đường tròn: ổn định. Nếu $x(0)\\ne(1,1)$ thì $H=H(x(0))>2$ mãi, nên nghiệm không tiến về $(1,1)$.",
+    "en": "(a) $A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$, eigenvalues $\\pm i$: not hyperbolic, so inconclusive.\n\n(b) $\\dot H=(x-1)(1-y)+(y-1)(x-1)=0$.\n\n(c) $H$ is strictly convex because $-\\ln$ is, with unique minimum $H(1,1)=2$. For small $\\varepsilon>0$ let $m>2$ be the minimum of $H$ on the circle of radius $\\varepsilon$ around $(1,1)$. Some $\\delta$ has $H<m$ in the disc of radius $\\delta$. A solution starting there keeps $H<m$ and cannot cross the circle: stable. If $x(0)\\ne(1,1)$, then $H=H(x(0))>2$ forever, so the solution does not tend to $(1,1)$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Hai hãng cạnh tranh quy mô: $\\dot x=x(1-x-\\tfrac y2)$, $\\dot y=y(1-y-\\tfrac x2)$. Tìm mọi trạng thái dừng với $x,y\\ge0$ và phân loại chúng.",
+    "en": "Two firms compete in size: $\\dot x=x(1-x-\\tfrac y2)$, $\\dot y=y(1-y-\\tfrac x2)$. Find all steady states with $x,y\\ge0$ and classify them."
+   },
+   "hints": [
+    {
+     "vi": "Có bốn trạng thái dừng.",
+     "en": "There are four steady states."
+    },
+    {
+     "vi": "$DF=\\begin{pmatrix}1-2x-\\frac y2&-\\frac x2\\\\-\\frac y2&1-2y-\\frac x2\\end{pmatrix}$.",
+     "en": "$DF=\\begin{pmatrix}1-2x-\\frac y2&-\\frac x2\\\\-\\frac y2&1-2y-\\frac x2\\end{pmatrix}$."
+    }
+   ],
+   "solution": {
+    "vi": "$(0,0)$: $DF=I$, nút không ổn định. $(1,0)$: $DF=\\begin{pmatrix}-1&-\\frac12\\\\0&\\frac12\\end{pmatrix}$, giá trị riêng $-1,\\tfrac12$: yên ngựa. $(0,1)$: tương tự. Trong: $x+\\tfrac y2=1$, $y+\\tfrac x2=1$ cho $(\\tfrac23,\\tfrac23)$, $DF=-\\tfrac23\\begin{pmatrix}1&\\frac12\\\\\\frac12&1\\end{pmatrix}$ với giá trị riêng $-1$ và $-\\tfrac13$: nút ổn định. Mọi điểm hyperbolic, nên kết luận chuyển sang hệ phi tuyến. Hai hãng cùng tồn tại.",
+    "en": "$(0,0)$: $DF=I$, an unstable node. $(1,0)$: $DF=\\begin{pmatrix}-1&-\\frac12\\\\0&\\frac12\\end{pmatrix}$, eigenvalues $-1,\\tfrac12$: a saddle. $(0,1)$: likewise. Interior: $x+\\tfrac y2=1$, $y+\\tfrac x2=1$ give $(\\tfrac23,\\tfrac23)$, $DF=-\\tfrac23\\begin{pmatrix}1&\\frac12\\\\\\frac12&1\\end{pmatrix}$ with eigenvalues $-1$ and $-\\tfrac13$: a stable node. All points are hyperbolic, so the conclusions carry over to the nonlinear system. The two firms coexist."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "teschl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 9.9",
+   "pdf_page": 275,
+   "printed_page": 264,
+   "status": "verified"
+  },
+  {
+   "source_id": "teschl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6.10",
+   "pdf_page": 210,
+   "printed_page": 199,
+   "status": "verified"
+  },
+  {
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.5",
+   "pdf_page": 86,
+   "printed_page": 72,
+   "status": "verified"
+  },
+  {
+   "source_id": "chiang",
+   "ch": "",
+   "section": "19.6",
+   "result": "",
+   "pdf_page": 636,
+   "printed_page": 623,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$DF(x^*)$",
+   "meaning": {
+    "vi": "ma trận Jacobi của $F$ tại $x^*$",
+    "en": "Jacobian matrix of $F$ at $x^*$"
+   }
+  }
+ ],
+ "viz": "linearization"
+}

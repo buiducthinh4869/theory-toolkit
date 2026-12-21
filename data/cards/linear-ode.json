@@ -1,0 +1,282 @@
+{
+ "id": "linear-ode",
+ "layer": 1,
+ "module": "1.5",
+ "order": 1,
+ "title": {
+  "vi": "Phương trình vi phân tuyến tính bậc nhất",
+  "en": "First-order linear differential equations"
+ },
+ "hook": {
+  "vi": "Nợ công lớn lên theo lãi suất và co lại theo tăng trưởng. Tỷ lệ nợ trên GDP sẽ ổn định hay nổ ra, và mất bao lâu để đi được nửa đường?",
+  "en": "Public debt grows with the interest rate and shrinks with economic growth. Will the debt ratio settle or explode, and how long does it take to cover half the distance?"
+ },
+ "intuition": {
+  "vi": "Khi $\\dot x=ax+b$, khoảng cách tới trạng thái dừng thay đổi với tốc độ tỷ lệ với chính nó. Vì vậy khoảng cách đó là một hàm mũ. $a<0$ thì nó co lại, $a>0$ thì nó phình ra.\n\nKhi hệ số phụ thuộc thời gian, nhân hai vế với một thừa số tích phân sẽ gộp vế trái thành đạo hàm của một tích. Nghiệm là giá trị ban đầu được tích lũy, cộng mọi dòng $b(s)$ được tích lũy từ lúc nó tới.",
+  "en": "When $\\dot x=ax+b$, the distance to the steady state changes at a rate proportional to itself. So that distance is an exponential. If $a<0$ it shrinks, if $a>0$ it grows.\n\nWhen the coefficients depend on time, multiplying by an integrating factor turns the left side into the derivative of a product. The solution is the compounded initial value plus every inflow $b(s)$ compounded from its arrival."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "bài toán giá trị đầu",
+    "en": "initial value problem"
+   },
+   "text": {
+    "vi": "$\\dot x(t)=a(t)x(t)+b(t)$ với $t\\in I$ và $x(t_0)=x_0$, trong đó $\\dot x=dx/dt$.",
+    "en": "$\\dot x(t)=a(t)x(t)+b(t)$ for $t\\in I$ with $x(t_0)=x_0$, where $\\dot x=dx/dt$."
+   }
+  },
+  {
+   "term": {
+    "vi": "trạng thái dừng",
+    "en": "steady state"
+   },
+   "text": {
+    "vi": "Với $a,b$ hằng, điểm $x^*$ với $ax^*+b=0$. Nó ổn định tiệm cận toàn cục nếu $x(t)\\to x^*$ từ mọi $x_0$.",
+    "en": "For constant $a,b$, the point $x^*$ with $ax^*+b=0$. It is globally asymptotically stable if $x(t)\\to x^*$ from every $x_0$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $I$ là khoảng mở, $a,b:I\\to\\mathbb{R}$ liên tục, $t_0\\in I$, $x_0\\in\\mathbb{R}$, và $A(t)=\\int_{t_0}^ta(s)\\,ds$.\n\n(a) Bài toán giá trị đầu có đúng một nghiệm trên $I$:\n\n$$x(t)=e^{A(t)}x_0+\\int_{t_0}^te^{A(t)-A(s)}b(s)\\,ds.$$\n\n(b) Nếu $a\\ne0$ và $b$ là hằng số, $x(t)=x^*+(x_0-x^*)e^{a(t-t_0)}$ với $x^*=-b/a$. $x^*$ ổn định tiệm cận toàn cục khi và chỉ khi $a<0$.\n\n(c) **Nghiệm tiến (forward solution).** Nếu $a>0$ là hằng số và $b$ liên tục, bị chặn trên $\\mathbb{R}$, phương trình có đúng một nghiệm bị chặn trên $[t_0,\\infty)$: $x(t)=-\\int_t^\\infty e^{-a(s-t)}b(s)\\,ds$.",
+  "en": "Let $I$ be an open interval, $a,b:I\\to\\mathbb{R}$ continuous, $t_0\\in I$, $x_0\\in\\mathbb{R}$, and $A(t)=\\int_{t_0}^ta(s)\\,ds$.\n\n(a) The initial value problem has exactly one solution on $I$:\n\n$$x(t)=e^{A(t)}x_0+\\int_{t_0}^te^{A(t)-A(s)}b(s)\\,ds.$$\n\n(b) If $a\\ne0$ and $b$ are constants, $x(t)=x^*+(x_0-x^*)e^{a(t-t_0)}$ with $x^*=-b/a$. $x^*$ is globally asymptotically stable if and only if $a<0$.\n\n(c) **Forward solution.** If $a>0$ is constant and $b$ is continuous and bounded on $\\mathbb{R}$, the equation has exactly one solution that is bounded on $[t_0,\\infty)$: $x(t)=-\\int_t^\\infty e^{-a(s-t)}b(s)\\,ds$."
+ },
+ "conditions": [
+  {
+   "viz_key": "stable",
+   "cond": {
+    "vi": "$a<0$ (cho tính ổn định trong (b))",
+    "en": "$a<0$ (for stability in (b))"
+   },
+   "role": {
+    "vi": "Làm khoảng cách $|x(t)-x^*|=|x_0-x^*|e^{a(t-t_0)}$ co về $0$.",
+    "en": "It makes the distance $|x(t)-x^*|=|x_0-x^*|e^{a(t-t_0)}$ shrink to $0$."
+   },
+   "counterexample": {
+    "vi": "$\\dot x=0.5x-0.5$ có $x^*=1$. Từ $x_0=1.1$, $x(t)=1+0.1e^{0.5t}\\to\\infty$. Chỉ $x_0=1$ mới ở lại.",
+    "en": "$\\dot x=0.5x-0.5$ has $x^*=1$. From $x_0=1.1$, $x(t)=1+0.1e^{0.5t}\\to\\infty$. Only $x_0=1$ stays."
+   },
+   "weaker": {
+    "vi": "Với $a(t)$ thay đổi, hiệu của hai nghiệm tiến về $0$ khi và chỉ khi $\\int_{t_0}^ta(s)\\,ds\\to-\\infty$. $a(t)<0$ với mọi $t$ là chưa đủ: $a(t)=-1/(1+t)^2$ cho $\\int_0^\\infty a=-1$.",
+    "en": "With varying $a(t)$, the difference of two solutions tends to $0$ if and only if $\\int_{t_0}^ta(s)\\,ds\\to-\\infty$. $a(t)<0$ for all $t$ is not enough: $a(t)=-1/(1+t)^2$ gives $\\int_0^\\infty a=-1$."
+   }
+  },
+  {
+   "viz_key": "cont",
+   "cond": {
+    "vi": "$a$ và $b$ liên tục trên $I$",
+    "en": "$a$ and $b$ continuous on $I$"
+   },
+   "role": {
+    "vi": "Bảo đảm $A$ và tích phân trong công thức tồn tại, và là nghiệm khả vi trên cả $I$.",
+    "en": "It ensures that $A$ and the integral in the formula exist and give a differentiable solution on all of $I$."
+   },
+   "counterexample": {
+    "vi": "$t\\dot x=2x$, tức $a(t)=2/t$, không liên tục tại $0$. Với $x(0)=0$, mọi hàm $x(t)=Ct^2$ là nghiệm của $t\\dot x=2x$: vô số nghiệm. Với $x(0)=1$ không có nghiệm nào, vì tại $t=0$ phương trình buộc $x(0)=0$.",
+    "en": "$t\\dot x=2x$, that is $a(t)=2/t$, discontinuous at $0$. With $x(0)=0$, every $x(t)=Ct^2$ solves $t\\dot x=2x$: infinitely many solutions. With $x(0)=1$ there is none, since at $t=0$ the equation forces $x(0)=0$."
+   },
+   "weaker": {
+    "vi": "$a,b$ liên tục từng khúc, hoặc khả tích địa phương, là đủ nếu nghiệm được hiểu là hàm liên tục thỏa phương trình tại hầu hết mọi $t$.",
+    "en": "Piecewise continuous, or locally integrable, $a,b$ are enough if a solution means a continuous function satisfying the equation at almost every $t$."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Nhân phương trình với $e^{-A(t)}$: vế trái thành $\\frac{d}{dt}\\big[e^{-A}x\\big]$, vế phải là $e^{-A}b$. Lấy tích phân từ $t_0$ tới $t$. Mọi bước đều đảo lại được, nên công thức vừa là nghiệm vừa là nghiệm duy nhất. (b) và (c) đọc trực tiếp từ công thức.",
+  "en": "Multiply the equation by $e^{-A(t)}$: the left side becomes $\\frac{d}{dt}\\big[e^{-A}x\\big]$ and the right side is $e^{-A}b$. Integrate from $t_0$ to $t$. Every step can be reversed, so the formula is a solution and the only one. (b) and (c) are read off from the formula."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Tồn tại và duy nhất.",
+    "en": "(a) Existence and uniqueness."
+   },
+   "argument": {
+    "vi": "$a$ liên tục nên $A$ khả vi với $A'=a$ (điều kiện 2). Với mọi hàm khả vi $x$, $\\frac d{dt}\\big[e^{-A(t)}x(t)\\big]=e^{-A(t)}\\big(\\dot x(t)-a(t)x(t)\\big)$. Vì $e^{-A}\\ne0$, $x$ thỏa phương trình khi và chỉ khi $\\frac d{dt}[e^{-A}x]=e^{-A}b$ trên $I$. Vế phải liên tục, và $A(t_0)=0$, nên điều này cùng $x(t_0)=x_0$ tương đương với $e^{-A(t)}x(t)=x_0+\\int_{t_0}^te^{-A(s)}b(s)\\,ds$. Nhân với $e^{A(t)}$.",
+    "en": "$a$ is continuous, so $A$ is differentiable with $A'=a$ (condition 2). For any differentiable $x$, $\\frac d{dt}\\big[e^{-A(t)}x(t)\\big]=e^{-A(t)}\\big(\\dot x(t)-a(t)x(t)\\big)$. Since $e^{-A}\\ne0$, $x$ satisfies the equation if and only if $\\frac d{dt}[e^{-A}x]=e^{-A}b$ on $I$. The right side is continuous and $A(t_0)=0$, so this together with $x(t_0)=x_0$ is equivalent to $e^{-A(t)}x(t)=x_0+\\int_{t_0}^te^{-A(s)}b(s)\\,ds$. Multiply by $e^{A(t)}$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Hệ số hằng.",
+    "en": "(b) Constant coefficients."
+   },
+   "argument": {
+    "vi": "Thay $A(t)=a(t-t_0)$: $\\int_{t_0}^te^{a(t-s)}b\\,ds=\\frac ba\\big(e^{a(t-t_0)}-1\\big)$, nên $x(t)=x^*+(x_0-x^*)e^{a(t-t_0)}$. Nếu $a<0$ (điều kiện 1), $e^{a(t-t_0)}\\to0$ nên $x(t)\\to x^*$ từ mọi $x_0$. Nếu $a>0$ và $x_0\\ne x^*$, $|x(t)-x^*|\\to\\infty$.",
+    "en": "Substitute $A(t)=a(t-t_0)$: $\\int_{t_0}^te^{a(t-s)}b\\,ds=\\frac ba\\big(e^{a(t-t_0)}-1\\big)$, so $x(t)=x^*+(x_0-x^*)e^{a(t-t_0)}$. If $a<0$ (condition 1), $e^{a(t-t_0)}\\to0$ and $x(t)\\to x^*$ from every $x_0$. If $a>0$ and $x_0\\ne x^*$, $|x(t)-x^*|\\to\\infty$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Nghiệm bị chặn duy nhất.",
+    "en": "(c) The unique bounded solution."
+   },
+   "argument": {
+    "vi": "Gọi $|b|\\le B$. Tích phân $z(t)=-\\int_t^\\infty e^{-a(s-t)}b(s)\\,ds$ hội tụ và $|z(t)|\\le B/a$. Viết $z(t)=-e^{at}\\int_t^\\infty e^{-as}b(s)\\,ds$; đạo hàm: $\\dot z=az+e^{at}e^{-at}b(t)=az+b$. Vậy $z$ là một nghiệm bị chặn. Nếu $x$ là nghiệm bất kỳ thì $x-z$ thỏa $\\dot w=aw$, nên $x-z=Ce^{at}$ theo (a). $a>0$, nên $x$ bị chặn trên $[t_0,\\infty)$ chỉ khi $C=0$.",
+    "en": "Let $|b|\\le B$. The integral $z(t)=-\\int_t^\\infty e^{-a(s-t)}b(s)\\,ds$ converges and $|z(t)|\\le B/a$. Write $z(t)=-e^{at}\\int_t^\\infty e^{-as}b(s)\\,ds$; differentiating, $\\dot z=az+e^{at}e^{-at}b(t)=az+b$. So $z$ is a bounded solution. If $x$ is any solution, $x-z$ satisfies $\\dot w=aw$, so $x-z=Ce^{at}$ by (a). Since $a>0$, $x$ is bounded on $[t_0,\\infty)$ only if $C=0$."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Border, The economics of first-order linear differential equations",
+    "en": "Border, The economics of first-order linear differential equations"
+   },
+   "where": {
+    "vi": "$x$ là số dư tài khoản, $a$ là lãi suất, $b$ là dòng gửi vào. Công thức (a) là tổng giá trị tương lai của số dư đầu và mọi khoản gửi.",
+    "en": "$x$ is an account balance, $a$ the interest rate, $b$ the flow of deposits. Formula (a) is the future value of the initial balance and of every deposit."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Acemoglu (2009), chương 7",
+    "en": "Acemoglu (2009), chapter 7"
+   },
+   "where": {
+    "vi": "Phương trình costate là tuyến tính với $a>0$. Nghiệm tiến (c) đọc giá bóng của vốn là giá trị chiết khấu của mọi lợi ích biên trong tương lai.",
+    "en": "The costate equation is linear with $a>0$. The forward solution (c) reads the shadow price of capital as the discounted value of all future marginal returns."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Chọn nghiệm lùi khi $a>0$.** Với giá tài sản, giá trị ban đầu không cho trước. Điều kiện không có bong bóng chọn nghiệm tiến, không phải công thức (a) với một $x_0$ tùy ý.",
+   "en": "**Using the backward solution when $a>0$.** For an asset price the initial value is not given. The no-bubble condition selects the forward solution, not formula (a) with an arbitrary $x_0$."
+  },
+  {
+   "vi": "**Quên hằng số tích phân nằm trong $e^{A}$.** $x(t)=e^{A(t)}x_0+\\int b$ sai: dòng $b(s)$ phải được tích lũy từ $s$ tới $t$.",
+   "en": "**Forgetting to compound the inflow.** $x(t)=e^{A(t)}x_0+\\int b$ is wrong: the inflow $b(s)$ must be compounded from $s$ to $t$."
+  },
+  {
+   "vi": "**Lẫn với phương trình sai phân.** Với $x_{t+1}=ax_t+b$ điều kiện ổn định là $|a|<1$, không phải $a<0$.",
+   "en": "**Confusing this with a difference equation.** For $x_{t+1}=ax_t+b$ the stability condition is $|a|<1$, not $a<0$."
+  }
+ ],
+ "prereqs": [
+  "linear-difference"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Tỷ lệ nợ trên GDP thỏa $\\dot d=(r-g)d+\\delta$, với $r$ là lãi suất, $g$ là tăng trưởng và $\\delta$ là thâm hụt cơ bản. (a) Với $r=0.03$, $g=0.05$, $\\delta=0.02$, $d(0)=0.6$, tìm $d(t)$, giới hạn và thời gian đi nửa đường. (b) Điều gì xảy ra khi $r=0.05$, $g=0.03$?",
+    "en": "The debt-to-GDP ratio satisfies $\\dot d=(r-g)d+\\delta$, where $r$ is the interest rate, $g$ the growth rate and $\\delta$ the primary deficit. (a) With $r=0.03$, $g=0.05$, $\\delta=0.02$, $d(0)=0.6$, find $d(t)$, its limit and the half-life. (b) What happens when $r=0.05$, $g=0.03$?"
+   },
+   "hints": [
+    {
+     "vi": "Dùng (b) của định lý với $a=r-g$.",
+     "en": "Use part (b) of the theorem with $a=r-g$."
+    },
+    {
+     "vi": "Nửa đường: $e^{at}=\\tfrac12$.",
+     "en": "Half-life: $e^{at}=\\tfrac12$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $a=-0.02$, $d^*=0.02/0.02=1$. $d(t)=1-0.4e^{-0.02t}\\to1$. $t=\\ln2/0.02\\approx34.7$ năm.\n\n(b) $a=0.02$, $d^*=-1$. $d(t)=-1+1.6e^{0.02t}\\to\\infty$. Trạng thái dừng $-1$ (nhà nước là chủ nợ) tồn tại nhưng không ổn định.",
+    "en": "(a) $a=-0.02$, $d^*=0.02/0.02=1$. $d(t)=1-0.4e^{-0.02t}\\to1$. $t=\\ln2/0.02\\approx34.7$ years.\n\n(b) $a=0.02$, $d^*=-1$. $d(t)=-1+1.6e^{0.02t}\\to\\infty$. The steady state $-1$ (the state is a net creditor) exists but is unstable."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Mô hình Solow: $\\dot k=sk^\\alpha-\\delta k$, $k(0)=k_0>0$, $\\alpha\\in(0,1)$, $s,\\delta>0$. Đặt $z=k^{1-\\alpha}$ và tìm $k(t)$ dưới dạng đóng.",
+    "en": "The Solow model: $\\dot k=sk^\\alpha-\\delta k$, $k(0)=k_0>0$, $\\alpha\\in(0,1)$, $s,\\delta>0$. Put $z=k^{1-\\alpha}$ and find $k(t)$ in closed form."
+   },
+   "hints": [
+    {
+     "vi": "$\\dot z=(1-\\alpha)k^{-\\alpha}\\dot k$.",
+     "en": "$\\dot z=(1-\\alpha)k^{-\\alpha}\\dot k$."
+    },
+    {
+     "vi": "Phương trình của $z$ tuyến tính với hệ số hằng.",
+     "en": "The equation for $z$ is linear with constant coefficients."
+    }
+   ],
+   "solution": {
+    "vi": "$\\dot z=(1-\\alpha)k^{-\\alpha}(sk^\\alpha-\\delta k)=(1-\\alpha)(s-\\delta z)$. $a=-(1-\\alpha)\\delta<0$ và $z^*=s/\\delta$. $z(t)=\\frac s\\delta+\\left(k_0^{1-\\alpha}-\\frac s\\delta\\right)e^{-(1-\\alpha)\\delta t}$, và $k(t)=z(t)^{1/(1-\\alpha)}\\to(s/\\delta)^{1/(1-\\alpha)}$. $z(t)$ nằm giữa hai số dương nên luôn dương và phép đổi biến hợp lệ. Với $\\alpha=\\tfrac13$, $s=0.3$, $\\delta=0.1$: $k^*=3^{1.5}\\approx5.196$.",
+    "en": "$\\dot z=(1-\\alpha)k^{-\\alpha}(sk^\\alpha-\\delta k)=(1-\\alpha)(s-\\delta z)$. $a=-(1-\\alpha)\\delta<0$ and $z^*=s/\\delta$. $z(t)=\\frac s\\delta+\\left(k_0^{1-\\alpha}-\\frac s\\delta\\right)e^{-(1-\\alpha)\\delta t}$, and $k(t)=z(t)^{1/(1-\\alpha)}\\to(s/\\delta)^{1/(1-\\alpha)}$. $z(t)$ lies between two positive numbers, so it stays positive and the change of variable is valid. With $\\alpha=\\tfrac13$, $s=0.3$, $\\delta=0.1$: $k^*=3^{1.5}\\approx5.196$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Giá cổ phiếu thỏa $\\dot p=rp-D(t)$ (không có cơ hội kinh doanh chênh lệch), $r>0$, cổ tức $D(t)=D_0e^{gt}$, $g<r$, $D_0>0$. (a) Tìm mọi nghiệm. (b) Nghiệm nào có $e^{-rt}p(t)\\to0$? (c) Vì sao (c) của định lý không áp dụng trực tiếp khi $g>0$, và đổi biến nào sửa được?",
+    "en": "A stock price satisfies $\\dot p=rp-D(t)$ (no arbitrage), $r>0$, with dividends $D(t)=D_0e^{gt}$, $g<r$, $D_0>0$. (a) Find all solutions. (b) Which one has $e^{-rt}p(t)\\to0$? (c) Why does part (c) of the theorem not apply directly when $g>0$, and which change of variable repairs this?"
+   },
+   "hints": [
+    {
+     "vi": "Thử $p=Ke^{gt}$.",
+     "en": "Try $p=Ke^{gt}$."
+    },
+    {
+     "vi": "Xét tỷ số giá trên cổ tức $q=p/D$.",
+     "en": "Consider the price-dividend ratio $q=p/D$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $p=Ke^{gt}$ cho $gK=rK-D_0$, $K=\\frac{D_0}{r-g}$. Mọi nghiệm: $p(t)=\\frac{D_0e^{gt}}{r-g}+Ce^{rt}$.\n\n(b) $e^{-rt}p(t)=\\frac{D_0}{r-g}e^{-(r-g)t}+C\\to C$, nên cần $C=0$. $Ce^{rt}$ là bong bóng, và nghiệm với $C=0$ là công thức Gordon.\n\n(c) $D$ không bị chặn trên $[t_0,\\infty)$ khi $g>0$, và nghiệm Gordon cũng vậy. $q=p/D$ thỏa $\\dot q=(r-g)q-1$, có $a=r-g>0$ và $b=-1$ bị chặn. Định lý cho nghiệm bị chặn duy nhất $q=\\frac1{r-g}$.",
+    "en": "(a) $p=Ke^{gt}$ gives $gK=rK-D_0$, $K=\\frac{D_0}{r-g}$. All solutions: $p(t)=\\frac{D_0e^{gt}}{r-g}+Ce^{rt}$.\n\n(b) $e^{-rt}p(t)=\\frac{D_0}{r-g}e^{-(r-g)t}+C\\to C$, so $C=0$. $Ce^{rt}$ is a bubble, and the solution with $C=0$ is the Gordon formula.\n\n(c) $D$ is unbounded on $[t_0,\\infty)$ when $g>0$, and so is the Gordon solution. $q=p/D$ satisfies $\\dot q=(r-g)q-1$, with $a=r-g>0$ and bounded $b=-1$. The theorem gives the unique bounded solution $q=\\frac1{r-g}$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "chiang",
+   "ch": "",
+   "section": "15.1",
+   "result": "",
+   "pdf_page": 488,
+   "printed_page": 475,
+   "status": "verified"
+  },
+  {
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Corollary 2.2",
+   "pdf_page": 86,
+   "printed_page": 72,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-diffeq",
+   "ch": "",
+   "section": "",
+   "result": "The economics of first-order",
+   "pdf_page": 1,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "osborne-50",
+   "ch": "",
+   "section": "",
+   "result": "Linear first-order",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\dot x$",
+   "meaning": {
+    "vi": "đạo hàm theo thời gian",
+    "en": "derivative with respect to time"
+   }
+  }
+ ],
+ "viz": "linear-ode"
+}

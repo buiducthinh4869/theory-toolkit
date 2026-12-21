@@ -1,0 +1,192 @@
+@@ id stable-manifold | stable-manifold
+@@ title
+Đường yên ngựa và đa tạp ổn định
+===
+Saddle paths and the stable manifold
+@@ hook
+Vốn hôm nay là di sản của quá khứ. Tiêu dùng hôm nay thì được chọn tự do. Vì sao trong vô số mức tiêu dùng có thể chọn, chỉ một mức dẫn nền kinh tế tới trạng thái dừng?
+===
+Capital today is inherited from the past. Consumption today can be chosen freely. Why, among infinitely many possible levels of consumption, does only one lead the economy to its steady state?
+@@ intuition
+Tại một điểm yên ngựa có hướng hút vào và hướng đẩy ra. Chỉ các điểm nằm đúng trên hướng hút vào mới về được trạng thái dừng. Tập các điểm đó là đa tạp ổn định; trong mặt phẳng nó là một đường cong.
+
+Điều kiện đầu cố định một số tọa độ. Các tọa độ còn lại được chọn để rơi vào đa tạp ổn định. Có đúng một cách chọn khi số hướng hút vào bằng số biến đã được cho trước.
+===
+At a saddle some directions pull in and others push out. Only points exactly on the attracting directions reach the steady state. The set of these points is the stable manifold; in the plane it is a curve.
+
+Initial conditions fix some coordinates. The others are chosen to land on the stable manifold. There is exactly one way to do so when the number of attracting directions equals the number of variables given in advance.
+@@ def biến định trước và biến nhảy | predetermined and jump variables
+Viết $x=(k,c)$ với $k\in\mathbb{R}^p$ định trước, tức $k(0)=k_0$ cho sẵn, và $c\in\mathbb{R}^{n-p}$ là biến nhảy, tức $c(0)$ được chọn tự do.
+===
+Write $x=(k,c)$ with $k\in\mathbb{R}^p$ predetermined, that is $k(0)=k_0$ given, and $c\in\mathbb{R}^{n-p}$ jump variables, that is $c(0)$ chosen freely.
+@@ def không gian con ổn định | stable subspace
+$E^s$ là không gian sinh bởi (phần thực và ảo của) các véctơ riêng suy rộng của $A$ ứng với giá trị riêng có phần thực âm. $\dim E^s=m$, số giá trị riêng đó tính cả bội.
+===
+$E^s$ is the span of (real and imaginary parts of) the generalized eigenvectors of $A$ whose eigenvalues have negative real part. $\dim E^s=m$, the number of such eigenvalues counted with multiplicity.
+@@ statement
+Cho $A$ là ma trận thực $n\times n$ không có giá trị riêng với phần thực bằng $0$, $m=\dim E^s$, và hệ $\dot x=A(x-x^*)$.
+
+(a) $x(t)\to x^*$ khi và chỉ khi $x(0)-x^*\in E^s$. Mọi nghiệm khác có $\|x(t)\|\to\infty$.
+
+(b) **Đếm nghiệm.** Cho $k(0)=k_0$, và gọi $\pi(k,c)=k$. Tập các $c(0)$ làm $x(t)\to x^*$:
+
+- có đúng một phần tử với mọi $k_0$ khi và chỉ khi $m=p$ và $\pi:E^s\to\mathbb{R}^p$ khả nghịch;
+- rỗng với hầu hết $k_0$ nếu $m<p$;
+- nếu $m>p$: rỗng hoặc là một tập affine có số chiều ít nhất $m-p\ge1$, tức vô số cách chọn.
+
+(c) **Hệ phi tuyến.** Nếu $\dot x=F(x)$, $F$ khả vi liên tục, $F(x^*)=0$, $A=DF(x^*)$, thì gần $x^*$ các điểm có nghiệm ở lại gần và tiến về $x^*$ lập thành một mặt khả vi liên tục $m$ chiều đi qua $x^*$ và tiếp xúc với $x^*+E^s$ tại đó.
+===
+Let $A$ be a real $n\times n$ matrix with no eigenvalue of zero real part, $m=\dim E^s$, and consider $\dot x=A(x-x^*)$.
+
+(a) $x(t)\to x^*$ if and only if $x(0)-x^*\in E^s$. Every other solution has $\|x(t)\|\to\infty$.
+
+(b) **Counting solutions.** Let $k(0)=k_0$, and let $\pi(k,c)=k$. The set of $c(0)$ for which $x(t)\to x^*$:
+
+- has exactly one element for every $k_0$ if and only if $m=p$ and $\pi:E^s\to\mathbb{R}^p$ is invertible;
+- is empty for almost every $k_0$ if $m<p$;
+- if $m>p$: is empty or an affine set of dimension at least $m-p\ge1$, so there are infinitely many choices.
+
+(c) **Nonlinear systems.** If $\dot x=F(x)$, $F$ continuously differentiable, $F(x^*)=0$, $A=DF(x^*)$, then near $x^*$ the points whose solutions stay close and tend to $x^*$ form a continuously differentiable $m$-dimensional surface through $x^*$, tangent there to $x^*+E^s$.
+@@ cond few | Đủ hướng ổn định: $m\ge p$ | Enough stable directions: $m\ge p$
+@@ role
+Để tập hội tụ đủ lớn và gặp được mọi giá trị đầu $k_0$.
+===
+So that the convergent set is large enough to meet every initial value $k_0$.
+@@ counter
+$\dot k=0.5k-c$, $\dot c=k+0.3c$: $T=0.8$, $D=1.15$, cả hai phần thực dương nên $m=0<p=1$. Với $k_0\ne0$ mọi $c(0)$ đều cho nghiệm phân kỳ.
+===
+$\dot k=0.5k-c$, $\dot c=k+0.3c$: $T=0.8$, $D=1.15$, both real parts are positive, so $m=0<p=1$. For $k_0\ne0$ every $c(0)$ gives a divergent solution.
+@@ weaker
+Khi $m<p$ vẫn có nghiệm nếu $k_0$ ngẫu nhiên nằm trong ảnh $\pi(x^*+E^s)$.
+===
+When $m<p$ a solution still exists if $k_0$ happens to lie in the image $\pi(x^*+E^s)$.
+@@ cond many | Không thừa hướng ổn định: $m\le p$ | No surplus of stable directions: $m\le p$
+@@ role
+Để điều kiện hội tụ xác định duy nhất biến nhảy.
+===
+So that convergence determines the jump variable uniquely.
+@@ counter
+$\dot k=-0.5k-c$, $\dot c=k-0.3c$: $T=-0.8$, $D=1.15$, cả hai phần thực âm nên $m=2>p=1$. Mọi $c(0)$ đều cho nghiệm về $0$: cân bằng không xác định (indeterminacy).
+===
+$\dot k=-0.5k-c$, $\dot c=k-0.3c$: $T=-0.8$, $D=1.15$, both real parts are negative, so $m=2>p=1$. Every $c(0)$ gives a solution that goes to $0$: the equilibrium is indeterminate.
+@@ weaker
+Có thể thêm một điều kiện chọn, ví dụ chính sách làm một giá trị riêng đổi dấu. Xem bài tập 2.
+===
+A further selection condition can be added, for example a policy that changes the sign of one eigenvalue. See exercise 2.
+@@ cond - | $\pi:E^s\to\mathbb{R}^p$ khả nghịch | $\pi:E^s\to\mathbb{R}^p$ invertible
+@@ role
+Đếm số chiều chưa đủ: $E^s$ phải nghiêng về phía các biến định trước.
+===
+Counting dimensions is not enough: $E^s$ must be tilted towards the predetermined variables.
+@@ counter
+$\dot k=k$, $\dot c=-c$ với $k$ định trước. $m=p=1$, nhưng $E^s=\{(0,c)\}$ và $\pi(E^s)=\{0\}$. Với $k_0\ne0$, $k(t)=k_0e^t\to\infty$ với mọi $c(0)$.
+===
+$\dot k=k$, $\dot c=-c$ with $k$ predetermined. $m=p=1$, but $E^s=\{(0,c)\}$ and $\pi(E^s)=\{0\}$. For $k_0\ne0$, $k(t)=k_0e^t\to\infty$ for every $c(0)$.
+@@ weaker
+Không bỏ được. Khi $n=2$, $p=1$, chỉ cần véctơ riêng ổn định có thành phần $k$ khác $0$.
+===
+It cannot be dropped. When $n=2$, $p=1$, it is enough that the stable eigenvector has a nonzero $k$ component.
+@@ sketch
+Không gian tách thành phần ổn định và phần không ổn định, cả hai bất biến. Phần ổn định luôn co về $0$, phần không ổn định luôn nổ ra trừ khi bằng $0$. Vậy hội tụ nghĩa là phần không ổn định bằng $0$. Phần (b) là đếm số nghiệm của một hệ tuyến tính. Phần (c) là định lý đa tạp ổn định.
+===
+The space splits into a stable and an unstable part, both invariant. The stable part always shrinks to $0$, the unstable part always explodes unless it is $0$. So convergence means that the unstable part is $0$. Part (b) counts the solutions of a linear system. Part (c) is the stable manifold theorem.
+@@ step
+(a) Hội tụ khi và chỉ khi thành phần không ổn định bằng $0$.
+--
+Đặt $z=x-x^*$. Không có phần thực bằng $0$, nên $\mathbb{R}^n=E^s\oplus E^u$, với $E^s,E^u$ bất biến qua $A$ và do đó qua $e^{At}$. Viết $z(0)=z_s+z_u$. Trên $E^s$, các phần tử của $e^{At}$ là tổng các số hạng $t^je^{\lambda t}$ (nhân $\cos$, $\sin$) với $\operatorname{Re}\lambda<0$, nên $e^{At}z_s\to0$. Trên $E^u$, áp dụng điều đó cho $-A$: $\|e^{-At}w\|\le\varepsilon(t)\|w\|$ với $\varepsilon(t)\to0$, $w\in E^u$. Lấy $w=e^{At}z_u$: $\|z_u\|\le\varepsilon(t)\|e^{At}z_u\|$, nên $\|e^{At}z_u\|\to\infty$ nếu $z_u\ne0$. Vậy $z(t)\to0$ khi và chỉ khi $z_u=0$, và nếu $z_u\ne0$ thì $\|z(t)\|\to\infty$.
+===
+(a) Convergence holds if and only if the unstable component is $0$.
+--
+Put $z=x-x^*$. With no zero real parts, $\mathbb{R}^n=E^s\oplus E^u$, where $E^s,E^u$ are invariant under $A$ and hence under $e^{At}$. Write $z(0)=z_s+z_u$. On $E^s$ the entries of $e^{At}$ are sums of terms $t^je^{\lambda t}$ (times $\cos$, $\sin$) with $\operatorname{Re}\lambda<0$, so $e^{At}z_s\to0$. On $E^u$ apply this to $-A$: $\|e^{-At}w\|\le\varepsilon(t)\|w\|$ with $\varepsilon(t)\to0$, $w\in E^u$. Take $w=e^{At}z_u$: $\|z_u\|\le\varepsilon(t)\|e^{At}z_u\|$, so $\|e^{At}z_u\|\to\infty$ if $z_u\ne0$. Hence $z(t)\to0$ if and only if $z_u=0$, and if $z_u\ne0$ then $\|z(t)\|\to\infty$.
+@@ step 1,2,3
+(b) Đếm nghiệm.
+--
+Theo (a), cần các $w\in E^s$ với $\pi(w)=k_0-k^*$; mỗi $w$ cho đúng một $c(0)$. Có đúng một $w$ với mọi vế phải khi và chỉ khi $\pi|_{E^s}$ là song ánh tuyến tính, điều này buộc $m=p$ (điều kiện 1, 2) và là điều kiện 3. Nếu $m<p$, $\pi(E^s)$ là không gian con có số chiều nhỏ hơn $p$, nên có độ đo $0$ trong $\mathbb{R}^p$. Nếu $m>p$, hạt nhân của $\pi|_{E^s}$ có số chiều ít nhất $m-p$, và tập nghiệm, nếu khác rỗng, là một điểm cộng hạt nhân.
+===
+(b) Counting solutions.
+--
+By (a), the task is to find $w\in E^s$ with $\pi(w)=k_0-k^*$; each $w$ gives exactly one $c(0)$. There is exactly one $w$ for every right-hand side if and only if $\pi|_{E^s}$ is a linear bijection, which forces $m=p$ (conditions 1, 2) and is condition 3. If $m<p$, $\pi(E^s)$ is a subspace of dimension below $p$, hence of measure $0$ in $\mathbb{R}^p$. If $m>p$, the kernel of $\pi|_{E^s}$ has dimension at least $m-p$, and the solution set, if nonempty, is a point plus the kernel.
+@@ step
+(c) Hệ phi tuyến.
+--
+Đây là định lý đa tạp ổn định: Teschl, Theorem 9.4 cho mặt cong và tính tiếp xúc, Theorem 9.5 cho điều rằng ở lại gần $x^*$ đồng nghĩa với nằm trên mặt đó khi $x^*$ là hyperbolic. Chứng minh không trình bày ở đây. Khi $m=p$ và $\pi|_{E^s}$ khả nghịch, tính tiếp xúc và định lý hàm ẩn cho mặt đó là đồ thị $c=h(k)$ gần $k^*$: mỗi $k_0$ gần $k^*$ có đúng một $c(0)=h(k_0)$ mà nghiệm ở lại gần và hội tụ.
+===
+(c) Nonlinear systems.
+--
+This is the stable manifold theorem: Teschl, Theorem 9.4 for the surface and its tangency, Theorem 9.5 for the fact that staying near $x^*$ is the same as lying on the surface when $x^*$ is hyperbolic. The proof is not given here. When $m=p$ and $\pi|_{E^s}$ is invertible, tangency and the implicit function theorem make the surface a graph $c=h(k)$ near $k^*$: every $k_0$ near $k^*$ has exactly one $c(0)=h(k_0)$ whose solution stays close and converges.
+@@ use Blanchard và Kahn (1980), Econometrica 48(5) | Blanchard and Kahn (1980), Econometrica 48(5)
+Cùng phép đếm cho hệ sai phân tuyến tính có kỳ vọng hợp lý: nghiệm bị chặn duy nhất khi số giá trị riêng ngoài đường tròn đơn vị bằng số biến nhảy.
+===
+The same count for linear difference systems with rational expectations: the bounded solution is unique when the number of eigenvalues outside the unit circle equals the number of jump variables.
+@@ use Acemoglu (2009), mục 7.8: lý thuyết q | Acemoglu (2009), section 7.8: q-theory
+Vốn định trước, đầu tư là biến nhảy, và trạng thái dừng là yên ngựa. Đầu tư nhảy lên nhánh ổn định ngay khi có tin mới.
+===
+Capital is predetermined, investment jumps, and the steady state is a saddle. Investment jumps to the stable arm as soon as news arrives.
+@@ pit
+**Coi yên ngựa là không ổn định nên vô nghĩa.** Khi một biến được chọn tự do, yên ngựa chính là trường hợp cho lời giải duy nhất. Nút ổn định mới là trường hợp có vấn đề.
+===
+**Dismissing a saddle as unstable.** When one variable is free to jump, the saddle is exactly the case with a unique solution. A stable node is the problematic one.
+@@ pit
+**Quên lý do kinh tế để loại các đường khác.** Toán chỉ nói chúng rời xa. Phải có điều kiện khả thi hoặc transversality để loại chúng.
+===
+**Forgetting the economic reason for ruling out the other paths.** The mathematics only says that they move away. Feasibility or transversality is needed to exclude them.
+@@ pit
+**Dùng đường thẳng $x^*+E^s$ làm đường yên ngựa ở xa $x^*$.** Đường thật chỉ tiếp xúc với nó tại $x^*$. Xem bài tập 3.
+===
+**Using the line $x^*+E^s$ as the saddle path far from $x^*$.** The true path is only tangent to it at $x^*$. See exercise 3.
+@@ ex 1
+$\dot k=k-c$, $\dot c=-2k$, $k(0)=3$. Tìm $c(0)$ để nghiệm hội tụ, và viết nghiệm.
+===
+$\dot k=k-c$, $\dot c=-2k$, $k(0)=3$. Find the $c(0)$ for which the solution converges, and write the solution.
+@@ hint
+$\lambda^2-\lambda-2=0$.
+===
+$\lambda^2-\lambda-2=0$.
+@@ hint
+Véctơ riêng của $\lambda=-1$.
+===
+Eigenvector for $\lambda=-1$.
+@@ sol
+$\lambda=2$ và $-1$. Với $\lambda=-1$: $k-c=-k$, $c=2k$, nên $E^s$ sinh bởi $(1,2)$. $c(0)=6$ và $(k,c)(t)=e^{-t}(3,6)$. Với $c(0)\ne6$ có thành phần theo $e^{2t}$ và nghiệm phân kỳ.
+===
+$\lambda=2$ and $-1$. For $\lambda=-1$: $k-c=-k$, $c=2k$, so $E^s$ is spanned by $(1,2)$. $c(0)=6$ and $(k,c)(t)=e^{-t}(3,6)$. If $c(0)\ne6$ there is a component along $e^{2t}$ and the solution diverges.
+@@ ex 2
+Mô hình New Keynes thời gian liên tục, độ lệch so với trạng thái dừng: $\dot\pi=\rho\pi-\kappa y$, $\dot y=(\phi-1)\pi$, với $\rho,\kappa>0$, $\phi\ne1$ là phản ứng của lãi suất với lạm phát. Cả $\pi$ và $y$ đều là biến nhảy. Khi nào nghiệm bị chặn là duy nhất?
+===
+A continuous-time New Keynesian model in deviations from steady state: $\dot\pi=\rho\pi-\kappa y$, $\dot y=(\phi-1)\pi$, with $\rho,\kappa>0$ and $\phi\ne1$ the response of the interest rate to inflation. Both $\pi$ and $y$ are jump variables. When is the bounded solution unique?
+@@ hint
+$p=0$, nên cần $m=0$.
+===
+$p=0$, so $m=0$ is needed.
+@@ hint
+Tính $T$ và $D$.
+===
+Compute $T$ and $D$.
+@@ sol
+$A=\begin{pmatrix}\rho&-\kappa\\\phi-1&0\end{pmatrix}$, $T=\rho>0$, $D=\kappa(\phi-1)$. Nếu $\phi>1$: $D>0$, $T>0$, cả hai phần thực dương, $m=0=p$, và nghiệm bị chặn duy nhất là $(0,0)$. Nếu $\phi<1$: $D<0$, yên ngựa, $m=1>p=0$: mọi điểm đầu trên $E^s$ cho một nghiệm bị chặn, vô số cân bằng. Đây là nguyên lý Taylor: lãi suất phải tăng nhiều hơn một đổi một theo lạm phát.
+===
+$A=\begin{pmatrix}\rho&-\kappa\\\phi-1&0\end{pmatrix}$, $T=\rho>0$, $D=\kappa(\phi-1)$. If $\phi>1$: $D>0$, $T>0$, both real parts are positive, $m=0=p$, and the unique bounded solution is $(0,0)$. If $\phi<1$: $D<0$, a saddle, $m=1>p=0$: every starting point on $E^s$ gives a bounded solution, so there are infinitely many equilibria. This is the Taylor principle: the interest rate must respond more than one for one to inflation.
+@@ ex 3
+$\dot x=-x$, $\dot y=y+x^2$. (a) Tìm $E^s$ tại $(0,0)$. (b) Tìm đa tạp ổn định dưới dạng $y=h(x)$ và kiểm tra tính tiếp xúc. (c) Từ $x(0)=1$, điều gì xảy ra nếu chọn $y(0)$ theo $E^s$ thay vì theo $h$?
+===
+$\dot x=-x$, $\dot y=y+x^2$. (a) Find $E^s$ at $(0,0)$. (b) Find the stable manifold in the form $y=h(x)$ and check tangency. (c) From $x(0)=1$, what happens if $y(0)$ is chosen on $E^s$ rather than on $h$?
+@@ hint
+Giải $x(t)$ trước, rồi giải phương trình tuyến tính của $y$ bằng nghiệm tiến.
+===
+Solve for $x(t)$ first, then solve the linear equation for $y$ forward.
+@@ hint
+$y(t)=e^t\big(y_0+\int_0^te^{-s}x(s)^2ds\big)$.
+===
+$y(t)=e^t\big(y_0+\int_0^te^{-s}x(s)^2ds\big)$.
+@@ sol
+(a) $A=\operatorname{diag}(-1,1)$, $E^s=\{y=0\}$. (b) $x(t)=x_0e^{-t}$, và $\int_0^te^{-s}x_0^2e^{-2s}ds=\tfrac{x_0^2}3(1-e^{-3t})$. $y(t)=e^t\big(y_0+\tfrac{x_0^2}3\big)-\tfrac{x_0^2}3e^{-2t}$, hội tụ khi và chỉ khi $y_0=-\tfrac{x_0^2}3$. $h(x)=-x^2/3$, $h(0)=h'(0)=0$: tiếp xúc với $E^s$. (c) $y_0=0$ cho $y(t)=\tfrac13e^t-\tfrac13e^{-2t}\to\infty$. Sai số ban đầu $\tfrac13$ được khuếch đại theo cấp số mũ.
+===
+(a) $A=\operatorname{diag}(-1,1)$, $E^s=\{y=0\}$. (b) $x(t)=x_0e^{-t}$, and $\int_0^te^{-s}x_0^2e^{-2s}ds=\tfrac{x_0^2}3(1-e^{-3t})$. $y(t)=e^t\big(y_0+\tfrac{x_0^2}3\big)-\tfrac{x_0^2}3e^{-2t}$, which converges if and only if $y_0=-\tfrac{x_0^2}3$. $h(x)=-x^2/3$, $h(0)=h'(0)=0$: tangent to $E^s$. (c) $y_0=0$ gives $y(t)=\tfrac13e^t-\tfrac13e^{-2t}\to\infty$. The initial error $\tfrac13$ is amplified exponentially.
+@@ note $E^s,E^u$
+không gian con ổn định và không ổn định
+===
+stable and unstable subspaces
+@@ note $m,\ p$
+số hướng ổn định, số biến định trước
+===
+number of stable directions, number of predetermined variables
