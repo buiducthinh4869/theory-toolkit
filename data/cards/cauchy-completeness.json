@@ -1,0 +1,311 @@
+{
+ "id": "cauchy-completeness",
+ "layer": 1,
+ "module": "1.1",
+ "order": 3,
+ "title": {
+  "vi": "Dãy Cauchy và tính đầy đủ",
+  "en": "Cauchy sequences and completeness"
+ },
+ "hook": {
+  "vi": "Thuật toán lặp hàm giá trị dừng khi hai vòng lặp liên tiếp gần như trùng nhau. Không biết nghiệm thật, làm sao biết dãy đã hội tụ?",
+  "en": "Value function iteration stops when two consecutive iterates nearly coincide. Without knowing the true solution, how can one tell that the sequence converges?"
+ },
+ "intuition": {
+  "vi": "Định nghĩa hội tụ cần biết trước giới hạn. Tiêu chuẩn Cauchy chỉ nhìn vào chính dãy: từ một lúc nào đó, mọi số hạng nằm gần nhau. Trong $\\mathbb{R}^m$ hai điều này là một.\n\nTrong một không gian có lỗ, như $\\mathbb{Q}$, một dãy có thể co cụm lại quanh đúng chỗ có lỗ. Không gian đầy đủ (complete) là không gian không có lỗ như vậy.",
+  "en": "The definition of convergence needs the limit in advance. The Cauchy criterion looks only at the sequence itself: from some point on, all terms are close to each other. In $\\mathbb{R}^m$ the two are the same.\n\nIn a space with holes, such as $\\mathbb{Q}$, a sequence can cluster exactly around a hole. A complete space is one without such holes."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "dãy Cauchy",
+    "en": "Cauchy sequence"
+   },
+   "text": {
+    "vi": "Trong không gian metric $(X,d)$, dãy $(x_n)$ là dãy Cauchy nếu với mọi $\\varepsilon>0$ có $N$ sao cho $d(x_n,x_k)<\\varepsilon$ với mọi $n,k\\ge N$. Điều kiện áp dụng cho mọi cặp chỉ số, không chỉ cặp liền nhau.",
+    "en": "In a metric space $(X,d)$, $(x_n)$ is a Cauchy sequence if for every $\\varepsilon>0$ there is $N$ with $d(x_n,x_k)<\\varepsilon$ for all $n,k\\ge N$. The condition covers every pair of indices, not only consecutive ones."
+   }
+  },
+  {
+   "term": {
+    "vi": "không gian đầy đủ",
+    "en": "complete space"
+   },
+   "text": {
+    "vi": "$(X,d)$ đầy đủ nếu mọi dãy Cauchy trong $X$ hội tụ về một điểm của $X$. Một không gian định chuẩn đầy đủ gọi là không gian Banach (Banach space).",
+    "en": "$(X,d)$ is complete if every Cauchy sequence in $X$ converges to a point of $X$. A complete normed space is called a Banach space."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $(X,d)$ là một không gian metric và $(x_n)$ là một dãy trong $X$.\n\n(a) Nếu $(x_n)$ hội tụ thì nó là dãy Cauchy.\n\n(b) Mọi dãy Cauchy đều bị chặn. Nếu một dãy Cauchy có một dãy con hội tụ về $x$, thì cả dãy hội tụ về $x$.\n\n(c) $\\mathbb{R}^m$ với khoảng cách Euclid là đầy đủ: một dãy trong $\\mathbb{R}^m$ hội tụ khi và chỉ khi nó là dãy Cauchy.\n\nCác không gian đầy đủ khác hay gặp: mọi không gian định chuẩn hữu hạn chiều; một tập con đóng của một không gian đầy đủ; $C[a,b]$ và không gian các hàm liên tục bị chặn trên một tập, với chuẩn sup.",
+  "en": "Let $(X,d)$ be a metric space and $(x_n)$ a sequence in $X$.\n\n(a) If $(x_n)$ converges, it is a Cauchy sequence.\n\n(b) Every Cauchy sequence is bounded. If a Cauchy sequence has a subsequence converging to $x$, the whole sequence converges to $x$.\n\n(c) $\\mathbb{R}^m$ with the Euclidean distance is complete: a sequence in $\\mathbb{R}^m$ converges if and only if it is a Cauchy sequence.\n\nOther complete spaces that come up often: every finite-dimensional normed space; a closed subset of a complete space; $C[a,b]$ and the space of bounded continuous functions on a set, with the sup norm."
+ },
+ "conditions": [
+  {
+   "viz_key": "complete",
+   "cond": {
+    "vi": "Không gian đầy đủ",
+    "en": "The space is complete"
+   },
+   "role": {
+    "vi": "Cho phép đi từ dãy Cauchy tới giới hạn. Phần (a) và (b) đúng trong mọi không gian metric; chỉ chiều ngược lại ở (c) cần điều kiện này.",
+    "en": "It allows the step from a Cauchy sequence to a limit. Parts (a) and (b) hold in every metric space; only the converse in (c) needs this condition."
+   },
+   "counterexample": {
+    "vi": "Trong $\\mathbb{Q}$, phép lặp Newton $x_{n+1}=\\tfrac12(x_n+2/x_n)$ từ $x_0=1$ cho $1,\\ \\tfrac32,\\ \\tfrac{17}{12},\\ \\tfrac{577}{408},\\dots$ Mọi số hạng hữu tỉ và dãy là dãy Cauchy. Viết $x_n=p_n/q_n$ thì $p_n^2-2q_n^2=1$ với mọi $n\\ge1$. Giới hạn trong $\\mathbb{R}$ là $\\sqrt2\\notin\\mathbb{Q}$, nên trong $\\mathbb{Q}$ dãy không hội tụ.",
+    "en": "In $\\mathbb{Q}$, the Newton iteration $x_{n+1}=\\tfrac12(x_n+2/x_n)$ from $x_0=1$ gives $1,\\ \\tfrac32,\\ \\tfrac{17}{12},\\ \\tfrac{577}{408},\\dots$ Every term is rational and the sequence is Cauchy. Writing $x_n=p_n/q_n$, $p_n^2-2q_n^2=1$ for all $n\\ge1$. The limit in $\\mathbb{R}$ is $\\sqrt2\\notin\\mathbb{Q}$, so in $\\mathbb{Q}$ the sequence does not converge."
+   },
+   "weaker": {
+    "vi": "Không bỏ được, nhưng thường chỉ cần một tập con đóng của một không gian đầy đủ. Ví dụ $[a,b]\\subseteq\\mathbb{R}$, hoặc tập các hàm liên tục, bị chặn và lõm trong không gian hàm bị chặn với chuẩn sup.",
+    "en": "It cannot be dropped, but a closed subset of a complete space is usually enough. Examples: $[a,b]\\subseteq\\mathbb{R}$, or the set of bounded continuous concave functions inside the space of bounded functions with the sup norm."
+   }
+  },
+  {
+   "viz_key": "cauchy",
+   "cond": {
+    "vi": "Dãy Cauchy (mọi cặp số hạng, không chỉ cặp liền nhau)",
+    "en": "Cauchy sequence (all pairs of terms, not only consecutive ones)"
+   },
+   "role": {
+    "vi": "Đây là giả thiết đặt lên dãy. Nó không nhắc tới giới hạn, nên kiểm tra được trên máy.",
+    "en": "This is the hypothesis on the sequence. It does not mention the limit, so it can be checked on a computer."
+   },
+   "counterexample": {
+    "vi": "Tổng riêng của chuỗi điều hòa $x_n=\\sum_{k=1}^n1/k$: $x_{n+1}-x_n=1/(n+1)\\to0$, nhưng $x_{2n}-x_n\\ge\\tfrac12$ với mọi $n$. Dãy không phải dãy Cauchy và tăng ra vô cùng.",
+    "en": "Partial sums of the harmonic series $x_n=\\sum_{k=1}^n1/k$: $x_{n+1}-x_n=1/(n+1)\\to0$, yet $x_{2n}-x_n\\ge\\tfrac12$ for all $n$. The sequence is not Cauchy and increases to infinity."
+   },
+   "weaker": {
+    "vi": "Một điều kiện đủ dễ kiểm tra: $\\sum_n d(x_n,x_{n+1})<\\infty$. Khi đó $d(x_n,x_k)\\le\\sum_{j\\ge n}d(x_j,x_{j+1})\\to0$. Đặc biệt, nếu $d(x_n,x_{n+1})\\le cr^n$ với $r<1$, dãy là Cauchy.",
+    "en": "A sufficient condition that is easy to check: $\\sum_n d(x_n,x_{n+1})<\\infty$. Then $d(x_n,x_k)\\le\\sum_{j\\ge n}d(x_j,x_{j+1})\\to0$. In particular, if $d(x_n,x_{n+1})\\le cr^n$ with $r<1$, the sequence is Cauchy."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Chiều hội tụ suy ra Cauchy chỉ là bất đẳng thức tam giác. Chiều ngược lại trên $\\mathbb{R}^m$: một dãy Cauchy bị chặn, nên theo Bolzano–Weierstrass có một dãy con hội tụ. Các số hạng còn lại ở gần các số hạng của dãy con, nên cũng tiến về cùng giới hạn.",
+  "en": "Convergent implies Cauchy is just the triangle inequality. The converse on $\\mathbb{R}^m$: a Cauchy sequence is bounded, so by Bolzano–Weierstrass it has a convergent subsequence. The other terms stay close to the terms of that subsequence, so they tend to the same limit."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Dãy hội tụ là dãy Cauchy.",
+    "en": "(a) A convergent sequence is Cauchy."
+   },
+   "argument": {
+    "vi": "Giả sử $x_n\\to x$ và cho $\\varepsilon>0$. Có $N$ với $d(x_n,x)<\\varepsilon/2$ khi $n\\ge N$. Với $n,k\\ge N$: $d(x_n,x_k)\\le d(x_n,x)+d(x,x_k)<\\varepsilon$. Bước này đúng trong mọi không gian metric.",
+    "en": "Suppose $x_n\\to x$ and let $\\varepsilon>0$. There is $N$ with $d(x_n,x)<\\varepsilon/2$ for $n\\ge N$. For $n,k\\ge N$: $d(x_n,x_k)\\le d(x_n,x)+d(x,x_k)<\\varepsilon$. This holds in every metric space."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Dãy Cauchy thì bị chặn.",
+    "en": "(b) A Cauchy sequence is bounded."
+   },
+   "argument": {
+    "vi": "Lấy $\\varepsilon=1$ trong định nghĩa dãy Cauchy (điều kiện 2): có $N$ với $d(x_n,x_N)<1$ khi $n\\ge N$. Vậy mọi $x_n$ nằm trong quả cầu tâm $x_N$ bán kính $1+\\max_{n<N}d(x_n,x_N)$.",
+    "en": "Take $\\varepsilon=1$ in the definition of a Cauchy sequence (condition 2): there is $N$ with $d(x_n,x_N)<1$ for $n\\ge N$. So every $x_n$ lies in the ball around $x_N$ with radius $1+\\max_{n<N}d(x_n,x_N)$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Dãy Cauchy có dãy con hội tụ về $x$ thì cả dãy hội tụ về $x$.",
+    "en": "(b) A Cauchy sequence with a subsequence converging to $x$ converges to $x$."
+   },
+   "argument": {
+    "vi": "Cho $\\varepsilon>0$. Có $N$ với $d(x_n,x_k)<\\varepsilon/2$ khi $n,k\\ge N$ (điều kiện 2), và có $K$ với $n_K\\ge N$ và $d(x_{n_K},x)<\\varepsilon/2$. Với $n\\ge N$:\n$$d(x_n,x)\\le d(x_n,x_{n_K})+d(x_{n_K},x)<\\varepsilon.$$",
+    "en": "Let $\\varepsilon>0$. There is $N$ with $d(x_n,x_k)<\\varepsilon/2$ for $n,k\\ge N$ (condition 2), and there is $K$ with $n_K\\ge N$ and $d(x_{n_K},x)<\\varepsilon/2$. For $n\\ge N$:\n$$d(x_n,x)\\le d(x_n,x_{n_K})+d(x_{n_K},x)<\\varepsilon.$$"
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) $\\mathbb{R}^m$ đầy đủ.",
+    "en": "(c) $\\mathbb{R}^m$ is complete."
+   },
+   "argument": {
+    "vi": "Cho $(x_n)$ là dãy Cauchy trong $\\mathbb{R}^m$. Theo Bước 2 nó bị chặn. Theo Bolzano–Weierstrass nó có một dãy con hội tụ về một $x\\in\\mathbb{R}^m$; Bolzano–Weierstrass dựa trên tính đầy đủ của $\\mathbb{R}$ (điều kiện 1). Theo Bước 3, $x_n\\to x$.\n\nTrong $\\mathbb{Q}$, Bolzano–Weierstrass cho dãy con hội tụ trong $\\mathbb{R}$, nhưng giới hạn có thể không thuộc $\\mathbb{Q}$. Lập luận dừng ở đúng chỗ đó.",
+    "en": "Let $(x_n)$ be Cauchy in $\\mathbb{R}^m$. By Step 2 it is bounded. By Bolzano–Weierstrass it has a subsequence converging to some $x\\in\\mathbb{R}^m$; Bolzano–Weierstrass rests on the completeness of $\\mathbb{R}$ (condition 1). By Step 3, $x_n\\to x$.\n\nIn $\\mathbb{Q}$, Bolzano–Weierstrass gives a subsequence converging in $\\mathbb{R}$, but the limit may lie outside $\\mathbb{Q}$. The argument stops exactly there."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Stokey, Lucas và Prescott (1989), Recursive Methods in Economic Dynamics, Harvard University Press",
+    "en": "Stokey, Lucas and Prescott (1989), Recursive Methods in Economic Dynamics, Harvard University Press"
+   },
+   "where": {
+    "vi": "Định lý ánh xạ co cần một không gian đầy đủ. Không gian các hàm liên tục bị chặn với chuẩn sup là đầy đủ, nên phương trình Bellman có đúng một nghiệm trong đó.",
+    "en": "The contraction mapping theorem needs a complete space. The space of bounded continuous functions with the sup norm is complete, so the Bellman equation has exactly one solution in it."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Judd (1998), Numerical Methods in Economics, MIT Press",
+    "en": "Judd (1998), Numerical Methods in Economics, MIT Press"
+   },
+   "where": {
+    "vi": "Quy tắc dừng của các thuật toán lặp so sánh hai vòng lặp liên tiếp. Với ánh xạ co hệ số $\\beta$, sai số tới nghiệm bị chặn bởi $\\beta/(1-\\beta)$ nhân khoảng cách giữa hai vòng cuối. Chỉ khoảng cách liền nhau là không đủ nếu không có cận đó.",
+    "en": "Stopping rules for iterative algorithms compare two consecutive iterates. For a contraction with modulus $\\beta$, the error to the solution is at most $\\beta/(1-\\beta)$ times the distance between the last two iterates. Without that bound, consecutive distances alone are not enough."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Brockwell và Davis (1991), Time Series: Theory and Methods, Springer",
+    "en": "Brockwell and Davis (1991), Time Series: Theory and Methods, Springer"
+   },
+   "where": {
+    "vi": "Không gian các biến ngẫu nhiên có phương sai hữu hạn là đầy đủ. Nhờ đó phép chiếu lên một không gian con đóng tồn tại, và từ đó có dự báo tuyến tính tốt nhất và phân tích Wold.",
+    "en": "The space of random variables with finite variance is complete. This makes projections onto closed subspaces exist, which gives best linear predictors and the Wold decomposition."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Chỉ kiểm tra hai số hạng liền nhau.** $|x_{n+1}-x_n|\\to0$ không kéo theo dãy Cauchy. Tổng riêng của chuỗi điều hòa và $\\sqrt n$ là hai phản ví dụ.",
+   "en": "**Checking only consecutive terms.** $|x_{n+1}-x_n|\\to0$ does not make a sequence Cauchy. Partial sums of the harmonic series and $\\sqrt n$ are two counterexamples."
+  },
+  {
+   "vi": "**Quên không gian đang xét.** Dãy $1/n$ là Cauchy trong $(0,1]$ nhưng không hội tụ trong $(0,1]$. Tính đầy đủ là tính chất của không gian, không của dãy.",
+   "en": "**Forgetting which space is meant.** The sequence $1/n$ is Cauchy in $(0,1]$ but does not converge in $(0,1]$. Completeness is a property of the space, not of the sequence."
+  },
+  {
+   "vi": "**Chọn sai chuẩn trên không gian hàm.** Với chuẩn tích phân, các hàm liên tục trên $[0,1]$ không tạo thành không gian đầy đủ: các hàm dốc dần tới một bước nhảy là dãy Cauchy mà giới hạn không liên tục. Lặp hàm giá trị dùng chuẩn sup vì lý do này.",
+   "en": "**Choosing the wrong norm on a function space.** With the integral norm, continuous functions on $[0,1]$ do not form a complete space: functions that steepen towards a jump form a Cauchy sequence whose limit is discontinuous. Value function iteration uses the sup norm for this reason."
+  }
+ ],
+ "prereqs": [
+  "bolzano-weierstrass"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Chứng minh $x_n=\\sum_{k=1}^n1/k^2$ là dãy Cauchy, rồi suy ra nó hội tụ.",
+    "en": "Prove that $x_n=\\sum_{k=1}^n1/k^2$ is a Cauchy sequence and conclude that it converges."
+   },
+   "hints": [
+    {
+     "vi": "Với $k\\ge2$, $1/k^2\\le1/(k-1)-1/k$.",
+     "en": "For $k\\ge2$, $1/k^2\\le1/(k-1)-1/k$."
+    },
+    {
+     "vi": "Tổng của vế phải từ $n+1$ tới $m$ rút gọn được.",
+     "en": "The sum of the right-hand side from $n+1$ to $m$ telescopes."
+    }
+   ],
+   "solution": {
+    "vi": "Với $m>n\\ge1$:\n$$0<x_m-x_n=\\sum_{k=n+1}^m\\frac1{k^2}\\le\\sum_{k=n+1}^m\\Big(\\frac1{k-1}-\\frac1k\\Big)=\\frac1n-\\frac1m<\\frac1n.$$\nCho $\\varepsilon>0$, lấy $N>1/\\varepsilon$. Khi $m>n\\ge N$, $|x_m-x_n|<\\varepsilon$. Vậy dãy là Cauchy, và vì $\\mathbb{R}$ đầy đủ nên nó hội tụ. Giới hạn là $\\pi^2/6$, nhưng chứng minh hội tụ không cần biết điều đó.",
+    "en": "For $m>n\\ge1$:\n$$0<x_m-x_n=\\sum_{k=n+1}^m\\frac1{k^2}\\le\\sum_{k=n+1}^m\\Big(\\frac1{k-1}-\\frac1k\\Big)=\\frac1n-\\frac1m<\\frac1n.$$\nGiven $\\varepsilon>0$, take $N>1/\\varepsilon$. For $m>n\\ge N$, $|x_m-x_n|<\\varepsilon$. So the sequence is Cauchy, and since $\\mathbb{R}$ is complete it converges. The limit is $\\pi^2/6$, but the convergence proof does not need it."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Cho $a_n\\to a$ và $b_n\\to b$. Chứng minh $\\max\\{a_n,b_n\\}\\to\\max\\{a,b\\}$ theo hai cách: (i) dùng $\\max\\{x,y\\}=\\tfrac12(x+y)+\\tfrac12|x-y|$; (ii) chứng minh $(\\max\\{a_n,b_n\\})$ là dãy Cauchy mà không biết trước giới hạn, rồi tìm giới hạn.",
+    "en": "Let $a_n\\to a$ and $b_n\\to b$. Prove $\\max\\{a_n,b_n\\}\\to\\max\\{a,b\\}$ in two ways: (i) using $\\max\\{x,y\\}=\\tfrac12(x+y)+\\tfrac12|x-y|$; (ii) by showing that $(\\max\\{a_n,b_n\\})$ is Cauchy without knowing the limit, and then finding the limit."
+   },
+   "hints": [
+    {
+     "vi": "Với (i): $\\big||u|-|v|\\big|\\le|u-v|$.",
+     "en": "For (i): $\\big||u|-|v|\\big|\\le|u-v|$."
+    },
+    {
+     "vi": "Với (ii): chứng minh $|\\max\\{x,y\\}-\\max\\{x',y'\\}|\\le\\max\\{|x-x'|,|y-y'|\\}$.",
+     "en": "For (ii): prove $|\\max\\{x,y\\}-\\max\\{x',y'\\}|\\le\\max\\{|x-x'|,|y-y'|\\}$."
+    }
+   ],
+   "solution": {
+    "vi": "(i) $a_n-b_n\\to a-b$, và $\\big||a_n-b_n|-|a-b|\\big|\\le|(a_n-b_n)-(a-b)|\\to0$. Cộng các giới hạn: $\\max\\{a_n,b_n\\}=\\tfrac12(a_n+b_n)+\\tfrac12|a_n-b_n|\\to\\tfrac12(a+b)+\\tfrac12|a-b|=\\max\\{a,b\\}$.\n\n(ii) Giả sử $\\max\\{x,y\\}=x$ (trường hợp kia đối xứng). Khi đó $\\max\\{x,y\\}-\\max\\{x',y'\\}\\le x-x'\\le|x-x'|$, và $\\max\\{x',y'\\}-\\max\\{x,y\\}\\le\\max\\{x'-x,\\ y'-y\\}$ vì $x\\ge y$. Vậy bất đẳng thức trong gợi ý đúng. Áp dụng với $x=a_n$, $x'=a_k$, $y=b_n$, $y'=b_k$: $(a_n)$ và $(b_n)$ hội tụ nên là dãy Cauchy, do đó $(\\max\\{a_n,b_n\\})$ là dãy Cauchy và hội tụ về một $c$. Lấy giới hạn trong $|\\max\\{a_n,b_n\\}-\\max\\{a,b\\}|\\le\\max\\{|a_n-a|,|b_n-b|\\}$ cho $c=\\max\\{a,b\\}$.",
+    "en": "(i) $a_n-b_n\\to a-b$, and $\\big||a_n-b_n|-|a-b|\\big|\\le|(a_n-b_n)-(a-b)|\\to0$. Adding limits: $\\max\\{a_n,b_n\\}=\\tfrac12(a_n+b_n)+\\tfrac12|a_n-b_n|\\to\\tfrac12(a+b)+\\tfrac12|a-b|=\\max\\{a,b\\}$.\n\n(ii) Suppose $\\max\\{x,y\\}=x$ (the other case is symmetric). Then $\\max\\{x,y\\}-\\max\\{x',y'\\}\\le x-x'\\le|x-x'|$, and $\\max\\{x',y'\\}-\\max\\{x,y\\}\\le\\max\\{x'-x,\\ y'-y\\}$ because $x\\ge y$. So the inequality in the hint holds. Apply it with $x=a_n$, $x'=a_k$, $y=b_n$, $y'=b_k$: $(a_n)$ and $(b_n)$ converge, so they are Cauchy, hence $(\\max\\{a_n,b_n\\})$ is Cauchy and converges to some $c$. Taking limits in $|\\max\\{a_n,b_n\\}-\\max\\{a,b\\}|\\le\\max\\{|a_n-a|,|b_n-b|\\}$ gives $c=\\max\\{a,b\\}$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Giả sử $|x_{n+1}-x_n|\\le cr^n$ với mọi $n$, trong đó $c>0$ và $0<r<1$. Chứng minh $(x_n)$ là dãy Cauchy và $|x_k-x_n|\\le cr^n/(1-r)$ với $k>n$. Sau đó chỉ ra rằng chỉ riêng $|x_{n+1}-x_n|\\to0$ là không đủ, kể cả khi $|x_{n+1}-x_n|$ giảm.",
+    "en": "Suppose $|x_{n+1}-x_n|\\le cr^n$ for all $n$, with $c>0$ and $0<r<1$. Prove that $(x_n)$ is Cauchy and $|x_k-x_n|\\le cr^n/(1-r)$ for $k>n$. Then show that $|x_{n+1}-x_n|\\to0$ alone is not enough, even when $|x_{n+1}-x_n|$ decreases."
+   },
+   "hints": [
+    {
+     "vi": "Viết $x_k-x_n$ thành tổng các bước liền nhau và dùng bất đẳng thức tam giác.",
+     "en": "Write $x_k-x_n$ as a sum of consecutive steps and use the triangle inequality."
+    },
+    {
+     "vi": "Với phần sau, thử $x_n=\\sqrt n$ hoặc $x_n=\\ln n$.",
+     "en": "For the second part, try $x_n=\\sqrt n$ or $x_n=\\ln n$."
+    }
+   ],
+   "solution": {
+    "vi": "Với $k>n$:\n$$|x_k-x_n|\\le\\sum_{j=n}^{k-1}|x_{j+1}-x_j|\\le c\\sum_{j=n}^{\\infty}r^j=\\frac{cr^n}{1-r}.$$\nVế phải tiến về $0$ khi $n\\to\\infty$ và không phụ thuộc $k$, nên dãy là Cauchy.\n\nPhần sau: $x_n=\\ln n$ cho $x_{n+1}-x_n=\\ln(1+1/n)$, giảm và tiến về $0$, nhưng $x_n\\to\\infty$. Cận hình học $cr^n$ là điều ánh xạ co cung cấp, với $r$ là hệ số co.",
+    "en": "For $k>n$:\n$$|x_k-x_n|\\le\\sum_{j=n}^{k-1}|x_{j+1}-x_j|\\le c\\sum_{j=n}^{\\infty}r^j=\\frac{cr^n}{1-r}.$$\nThe right-hand side tends to $0$ as $n\\to\\infty$ and does not depend on $k$, so the sequence is Cauchy.\n\nSecond part: $x_n=\\ln n$ gives $x_{n+1}-x_n=\\ln(1+1/n)$, which decreases to $0$, yet $x_n\\to\\infty$. The geometric bound $cr^n$ is what a contraction provides, with $r$ its modulus."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.4.5",
+   "pdf_page": 85,
+   "printed_page": 85,
+   "status": "verified"
+  },
+  {
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.4.4",
+   "pdf_page": 279,
+   "printed_page": 279,
+   "status": "verified"
+  },
+  {
+   "source_id": "ok-topology-3",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1.8",
+   "pdf_page": 9,
+   "printed_page": 9,
+   "status": "verified"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Giới hạn của max của hai dãy",
+    "en": "Limit of the maximum of two sequences"
+   },
+   "exercise": 2
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$d(x,y)$",
+   "meaning": {
+    "vi": "khoảng cách giữa $x$ và $y$",
+    "en": "distance between $x$ and $y$"
+   }
+  },
+  {
+   "symbol": "$\\|f\\|_\\infty=\\sup_x|f(x)|$",
+   "meaning": {
+    "vi": "chuẩn sup trên không gian hàm",
+    "en": "sup norm on a space of functions"
+   }
+  }
+ ],
+ "viz": "cauchy-completeness"
+}

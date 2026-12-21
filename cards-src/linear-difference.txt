@@ -1,0 +1,237 @@
+@@ id linear-difference | linear-difference
+@@ title
+Phương trình sai phân tuyến tính
+===
+Linear difference equations
+@@ hook
+Chi tiêu chính phủ tăng một lần. Sản lượng tiến dần tới mức mới, dao động quanh nó rồi tắt dần, hay dao động ngày càng mạnh?
+===
+Government spending rises once. Does output move smoothly to its new level, oscillate around it and settle, or oscillate ever more strongly?
+@@ intuition
+Lấy độ lệch khỏi trạng thái dừng. Với phương trình bậc nhất, mỗi kỳ độ lệch bị nhân với cùng một số $a$. Nếu $|a|<1$ độ lệch co lại; nếu $a<0$ nó đổi dấu mỗi kỳ.
+
+Với hệ hoặc phương trình bậc cao, độ lệch là tổ hợp của các lũy thừa $\lambda^t$, mỗi nghiệm đặc trưng một lũy thừa. Nghiệm có trị tuyệt đối lớn nhất quyết định số phận của đường đi. Nghiệm phức cho dao động, và mô đun của nó cho biết dao động tắt hay nổ.
+===
+Take the deviation from the steady state. In a first-order equation the deviation is multiplied by the same number $a$ every period. If $|a|<1$ it shrinks; if $a<0$ it changes sign every period.
+
+In a system or a higher-order equation the deviation is a combination of powers $\lambda^t$, one for each characteristic root. The root with the largest modulus decides the fate of the path. Complex roots give oscillations, and their modulus says whether the oscillations die out or explode.
+@@ def trạng thái dừng | steady state
+$x^*$ là trạng thái dừng của $x_{t+1}=Ax_t+b$ nếu $x^*=Ax^*+b$. Nó ổn định tiệm cận toàn cục (globally asymptotically stable) nếu $x_t\to x^*$ với mọi $x_0$.
+===
+$x^*$ is a steady state of $x_{t+1}=Ax_t+b$ if $x^*=Ax^*+b$. It is globally asymptotically stable if $x_t\to x^*$ for every $x_0$.
+@@ def bán kính phổ | spectral radius
+$\rho(A)=\max\{|\lambda|:\lambda$ là giá trị riêng của $A\}$, với giá trị riêng lấy trong $\mathbb{C}$. Mọi giá trị riêng nằm trong hình tròn đơn vị khi và chỉ khi $\rho(A)<1$.
+===
+$\rho(A)=\max\{|\lambda|:\lambda$ an eigenvalue of $A\}$, with eigenvalues taken in $\mathbb{C}$. All eigenvalues lie strictly inside the unit circle if and only if $\rho(A)<1$.
+@@ def phương trình đặc trưng | characteristic equation
+Với $y_{t+2}+a_1y_{t+1}+a_2y_t=c$, phương trình đặc trưng là $\lambda^2+a_1\lambda+a_2=0$. Nghiệm của nó là giá trị riêng của ma trận đồng hành $\begin{pmatrix}-a_1&-a_2\\1&0\end{pmatrix}$.
+===
+For $y_{t+2}+a_1y_{t+1}+a_2y_t=c$ the characteristic equation is $\lambda^2+a_1\lambda+a_2=0$. Its roots are the eigenvalues of the companion matrix $\begin{pmatrix}-a_1&-a_2\\1&0\end{pmatrix}$.
+@@ statement
+**(a) Bậc nhất.** Cho $x_{t+1}=ax_t+b$ với $a\ne1$. Trạng thái dừng duy nhất là $x^*=b/(1-a)$ và
+$$x_t=x^*+a^t(x_0-x^*).$$
+$x_t\to x^*$ với mọi $x_0$ khi và chỉ khi $|a|<1$. Nếu $0<a<1$ đường đi đơn điệu; nếu $-1<a<0$ nó đổi dấu quanh $x^*$ mỗi kỳ.
+
+**(b) Hệ.** Cho $x_{t+1}=Ax_t+b$ với $x_t\in\mathbb{R}^n$ và $1$ không là giá trị riêng của $A$. Trạng thái dừng duy nhất là $x^*=(I-A)^{-1}b$. $x_t\to x^*$ với mọi $x_0$ khi và chỉ khi $\rho(A)<1$.
+
+**(c) Bậc hai.** $y_{t+2}+a_1y_{t+1}+a_2y_t=c$ với $1+a_1+a_2\ne0$ có trạng thái dừng $y^*=c/(1+a_1+a_2)$. Gọi $\lambda_1,\lambda_2$ là hai nghiệm đặc trưng. Khi đó:
+
+hai nghiệm thực khác nhau: $y_t=y^*+A_1\lambda_1^t+A_2\lambda_2^t$;
+
+nghiệm kép $\lambda$: $y_t=y^*+(A_1+A_2t)\lambda^t$;
+
+nghiệm phức $re^{\pm i\theta}$: $y_t=y^*+r^t(B_1\cos\theta t+B_2\sin\theta t)$,
+
+với các hằng số xác định từ $y_0,y_1$. Theo (b), $y_t\to y^*$ với mọi $(y_0,y_1)$ khi và chỉ khi $|\lambda_1|,|\lambda_2|<1$.
+===
+**(a) First order.** Let $x_{t+1}=ax_t+b$ with $a\ne1$. The unique steady state is $x^*=b/(1-a)$ and
+$$x_t=x^*+a^t(x_0-x^*).$$
+$x_t\to x^*$ for every $x_0$ if and only if $|a|<1$. If $0<a<1$ the path is monotone; if $-1<a<0$ it changes side around $x^*$ every period.
+
+**(b) Systems.** Let $x_{t+1}=Ax_t+b$ with $x_t\in\mathbb{R}^n$ and $1$ not an eigenvalue of $A$. The unique steady state is $x^*=(I-A)^{-1}b$. $x_t\to x^*$ for every $x_0$ if and only if $\rho(A)<1$.
+
+**(c) Second order.** $y_{t+2}+a_1y_{t+1}+a_2y_t=c$ with $1+a_1+a_2\ne0$ has the steady state $y^*=c/(1+a_1+a_2)$. Let $\lambda_1,\lambda_2$ be the characteristic roots. Then:
+
+two distinct real roots: $y_t=y^*+A_1\lambda_1^t+A_2\lambda_2^t$;
+
+a double root $\lambda$: $y_t=y^*+(A_1+A_2t)\lambda^t$;
+
+complex roots $re^{\pm i\theta}$: $y_t=y^*+r^t(B_1\cos\theta t+B_2\sin\theta t)$,
+
+with constants determined by $y_0,y_1$. By (b), $y_t\to y^*$ for every $(y_0,y_1)$ if and only if $|\lambda_1|,|\lambda_2|<1$.
+@@ cond inside | Mọi nghiệm đặc trưng nằm trong hình tròn đơn vị | All characteristic roots inside the unit circle
+@@ role
+Làm mọi lũy thừa $\lambda^t$ co về $0$, nên độ lệch khỏi trạng thái dừng biến mất. Với ổn định toàn cục của hệ tuyến tính, điều kiện này vừa cần vừa đủ.
+===
+It makes every power $\lambda^t$ shrink to $0$, so the deviation from the steady state vanishes. For global stability of a linear system the condition is both necessary and sufficient.
+@@ counter
+$y_{t+2}-1{,}3y_{t+1}+0{,}845y_t=0$ có nghiệm $0{,}65\pm0{,}65i$, mô đun $\approx0{,}92$: dao động tắt dần. Đổi thành $y_{t+2}-1{,}6y_{t+1}+1{,}28y_t=0$: nghiệm $0{,}8\pm0{,}8i$, mô đun $\approx1{,}13$, dao động nổ. Với bậc nhất: $a=-1$ cho $x_t$ nhảy giữa hai giá trị mãi mãi.
+===
+$y_{t+2}-1.3y_{t+1}+0.845y_t=0$ has roots $0.65\pm0.65i$ with modulus $\approx0.92$: damped oscillations. Change it to $y_{t+2}-1.6y_{t+1}+1.28y_t=0$: roots $0.8\pm0.8i$, modulus $\approx1.13$, explosive oscillations. First order: $a=-1$ makes $x_t$ alternate between two values forever.
+@@ weaker
+Nếu chỉ cần hội tụ từ một số điểm xuất phát, chỉ cần $x_0-x^*$ nằm trong không gian con sinh bởi các véctơ riêng (và véctơ riêng suy rộng) của các nghiệm có mô đun nhỏ hơn $1$. Đây là không gian con ổn định, cơ sở của nghiệm điểm yên ngựa.
+===
+If convergence is needed only from some starting points, it suffices that $x_0-x^*$ lies in the subspace spanned by the eigenvectors (and generalized eigenvectors) of roots with modulus below $1$. This is the stable subspace, the basis of saddle-path solutions.
+@@ cond - | $1$ không là nghiệm đặc trưng ($a\ne1$) | $1$ is not a characteristic root ($a\ne1$)
+@@ role
+Bảo đảm trạng thái dừng tồn tại và duy nhất, vì $I-A$ khả nghịch. Khi đó có thể viết phương trình theo độ lệch.
+===
+It makes the steady state exist and be unique, since $I-A$ is invertible. The equation can then be written in deviations.
+@@ counter
+$x_{t+1}=x_t+b$ với $b\ne0$: không có trạng thái dừng, và $x_t=x_0+bt$ tăng hoặc giảm tuyến tính. Với $b=0$, mọi điểm đều là trạng thái dừng, và không điểm nào hút các điểm khác.
+===
+$x_{t+1}=x_t+b$ with $b\ne0$: no steady state exists, and $x_t=x_0+bt$ moves linearly. With $b=0$ every point is a steady state, and none attracts the others.
+@@ weaker
+Khi $1$ là nghiệm, thử nghiệm riêng dạng $kt$ (hoặc $kt^2$ nếu là nghiệm kép). Phương pháp này giống trường hợp cộng hưởng trong phương trình vi phân.
+===
+When $1$ is a root, try a particular solution of the form $kt$ (or $kt^2$ for a double root). This mirrors the resonance case of differential equations.
+@@ sketch
+Đổi sang độ lệch $z_t=x_t-x^*$ thì $z_{t+1}=Az_t$ và $z_t=A^tz_0$. Với $\rho(A)<1$, dạng Jordan cho thấy mọi phần tử của $A^t$ là đa thức theo $t$ nhân với $\lambda^t$, và tiến về $0$. Với một giá trị riêng có $|\lambda|\ge1$, xuất phát dọc theo véctơ riêng của nó không bao giờ về $0$. Phương trình bậc hai là hệ hai chiều với ma trận đồng hành.
+===
+In deviations $z_t=x_t-x^*$, $z_{t+1}=Az_t$ and $z_t=A^tz_0$. When $\rho(A)<1$, the Jordan form shows that every entry of $A^t$ is a polynomial in $t$ times $\lambda^t$, and tends to $0$. When some eigenvalue has $|\lambda|\ge1$, starting along its eigenvector never returns to $0$. A second-order equation is a two-dimensional system with the companion matrix.
+@@ step 2
+Trạng thái dừng duy nhất và phương trình theo độ lệch.
+--
+$x^*=Ax^*+b$ tương đương $(I-A)x^*=b$. Vì $1$ không là giá trị riêng (điều kiện 2), $I-A$ khả nghịch và $x^*=(I-A)^{-1}b$ là nghiệm duy nhất. Trừ hai phương trình: $z_{t+1}=x_{t+1}-x^*=A(x_t-x^*)=Az_t$, nên $z_t=A^tz_0$. Với $n=1$: $z_t=a^tz_0$, cho công thức (a). $a^t\to0$ khi và chỉ khi $|a|<1$, và dấu của $a^t$ đổi mỗi kỳ khi $a<0$.
+===
+The unique steady state and the equation in deviations.
+--
+$x^*=Ax^*+b$ is equivalent to $(I-A)x^*=b$. Since $1$ is not an eigenvalue (condition 2), $I-A$ is invertible and $x^*=(I-A)^{-1}b$ is the unique solution. Subtracting the two equations, $z_{t+1}=x_{t+1}-x^*=A(x_t-x^*)=Az_t$, so $z_t=A^tz_0$. For $n=1$: $z_t=a^tz_0$, which gives formula (a). $a^t\to0$ if and only if $|a|<1$, and the sign of $a^t$ alternates when $a<0$.
+@@ step 1
+Nếu $\rho(A)<1$ thì $A^t\to0$, nên $x_t\to x^*$ với mọi $x_0$.
+--
+Viết $A=PJP^{-1}$ với $J$ dạng Jordan (trên $\mathbb{C}$). Khi đó $A^t=PJ^tP^{-1}$. Một khối Jordan cỡ $m$ với giá trị riêng $\lambda$ là $\lambda I+N$ với $N^m=0$, và
+$$(\lambda I+N)^t=\sum_{k=0}^{m-1}\binom tk\lambda^{t-k}N^k.$$
+Vì $|\lambda|<1$ (điều kiện 1) và $\binom tk\le t^k$, mỗi số hạng có trị tuyệt đối không quá $t^k|\lambda|^{t-k}\|N^k\|\to0$: lũy thừa thắng đa thức. Vậy $J^t\to0$, $A^t\to0$ và $z_t=A^tz_0\to0$.
+===
+If $\rho(A)<1$, then $A^t\to0$, so $x_t\to x^*$ for every $x_0$.
+--
+Write $A=PJP^{-1}$ with $J$ in Jordan form (over $\mathbb{C}$). Then $A^t=PJ^tP^{-1}$. A Jordan block of size $m$ with eigenvalue $\lambda$ is $\lambda I+N$ with $N^m=0$, and
+$$(\lambda I+N)^t=\sum_{k=0}^{m-1}\binom tk\lambda^{t-k}N^k.$$
+Since $|\lambda|<1$ (condition 1) and $\binom tk\le t^k$, each term has absolute value at most $t^k|\lambda|^{t-k}\|N^k\|\to0$: the geometric factor beats the polynomial. So $J^t\to0$, $A^t\to0$ and $z_t=A^tz_0\to0$.
+@@ step 1
+Nếu có giá trị riêng $|\lambda|\ge1$, có một $x_0$ thực với $x_t\not\to x^*$.
+--
+Lấy véctơ riêng $v=p+iq\ne0$ với $p,q\in\mathbb{R}^n$. Khi đó $A^tv=\lambda^tv$ và $\|A^tv\|=|\lambda|^t\|v\|\ge\|v\|>0$, nên $A^tv\not\to0$. Vì $A$ thực, $A^tv=A^tp+iA^tq$. Nếu cả $A^tp\to0$ và $A^tq\to0$ thì $A^tv\to0$, mâu thuẫn. Vậy với $z_0=p$ hoặc $z_0=q$, độ lệch không về $0$. Bước này cho thấy điều kiện 1 là cần.
+===
+If some eigenvalue has $|\lambda|\ge1$, there is a real $x_0$ with $x_t\not\to x^*$.
+--
+Take an eigenvector $v=p+iq\ne0$ with $p,q\in\mathbb{R}^n$. Then $A^tv=\lambda^tv$ and $\|A^tv\|=|\lambda|^t\|v\|\ge\|v\|>0$, so $A^tv\not\to0$. Since $A$ is real, $A^tv=A^tp+iA^tq$. If both $A^tp\to0$ and $A^tq\to0$, then $A^tv\to0$, a contradiction. So with $z_0=p$ or $z_0=q$ the deviation does not vanish. This step shows that condition 1 is necessary.
+@@ step 1,2
+Phương trình bậc hai.
+--
+Đặt $w_t=(y_{t+1},y_t)$. Khi đó $w_{t+1}=Cw_t+(c,0)$ với $C$ là ma trận đồng hành, và $\det(\lambda I-C)=\lambda^2+a_1\lambda+a_2$. $1$ không là nghiệm khi $1+a_1+a_2\ne0$ (điều kiện 2), cho $y^*$. Với hai nghiệm phân biệt, $\lambda_i^t$ là nghiệm của phương trình thuần nhất vì $\lambda_i^{t+2}+a_1\lambda_i^{t+1}+a_2\lambda_i^t=\lambda_i^tp(\lambda_i)=0$. Với nghiệm kép, $t\lambda^t$ cũng là nghiệm vì $p(\lambda)=p'(\lambda)=0$. Với nghiệm phức liên hợp, lấy phần thực và phần ảo của $\lambda^t=r^te^{i\theta t}$. Hai nghiệm cơ bản độc lập, nên khớp được mọi $(y_0,y_1)$. Ổn định là phần (b) với $A=C$ (điều kiện 1).
+===
+Second-order equations.
+--
+Put $w_t=(y_{t+1},y_t)$. Then $w_{t+1}=Cw_t+(c,0)$ with $C$ the companion matrix, and $\det(\lambda I-C)=\lambda^2+a_1\lambda+a_2$. $1$ is not a root when $1+a_1+a_2\ne0$ (condition 2), which gives $y^*$. With distinct roots, $\lambda_i^t$ solves the homogeneous equation because $\lambda_i^{t+2}+a_1\lambda_i^{t+1}+a_2\lambda_i^t=\lambda_i^tp(\lambda_i)=0$. With a double root, $t\lambda^t$ is also a solution because $p(\lambda)=p'(\lambda)=0$. With complex conjugate roots, take real and imaginary parts of $\lambda^t=r^te^{i\theta t}$. The two basic solutions are independent, so they fit any $(y_0,y_1)$. Stability is part (b) with $A=C$ (condition 1).
+@@ use Samuelson (1939), Interactions between the Multiplier Analysis and the Principle of Acceleration, Review of Economic Statistics 21(2) | Samuelson (1939), Interactions between the Multiplier Analysis and the Principle of Acceleration, Review of Economic Statistics 21(2)
+Mô hình số nhân và gia tốc cho một phương trình bậc hai theo sản lượng. Nghiệm phức sinh ra chu kỳ kinh doanh; mô đun $\sqrt{cv}$ quyết định chu kỳ tắt hay nổ (bài tập 3).
+===
+The multiplier–accelerator model gives a second-order equation in output. Complex roots produce business cycles; the modulus $\sqrt{cv}$ decides whether they die out or explode (exercise 3).
+@@ use Blanchard và Kahn (1980), The Solution of Linear Difference Models under Rational Expectations, Econometrica 48(5) | Blanchard and Kahn (1980), The Solution of Linear Difference Models under Rational Expectations, Econometrica 48(5)
+Trong mô hình kỳ vọng hợp lý, đếm số nghiệm ngoài hình tròn đơn vị và so với số biến nhảy. Nghiệm ổn định duy nhất khi hai số bằng nhau.
+===
+In rational expectations models, count the roots outside the unit circle and compare with the number of jump variables. The stable solution is unique when the two numbers match.
+@@ use Hamilton (1994), Time Series Analysis, Princeton University Press | Hamilton (1994), Time Series Analysis, Princeton University Press
+Một quá trình AR($p$) dừng khi các nghiệm của phương trình đặc trưng ứng với phương trình sai phân của nó nằm trong hình tròn đơn vị. Tương đương: nghiệm của đa thức trễ nằm ngoài hình tròn đơn vị.
+===
+An AR($p$) process is stationary when the roots of the characteristic equation of its difference equation lie inside the unit circle. Equivalently, the roots of the lag polynomial lie outside the unit circle.
+@@ pit
+**Nhầm hai quy ước về hình tròn đơn vị.** Nghiệm của $\lambda^2+a_1\lambda+a_2$ phải nằm trong; nghiệm của đa thức trễ $1+a_1z+a_2z^2$ là nghịch đảo của chúng, nên phải nằm ngoài.
+===
+**Mixing up the two unit-circle conventions.** The roots of $\lambda^2+a_1\lambda+a_2$ must lie inside; the roots of the lag polynomial $1+a_1z+a_2z^2$ are their reciprocals, so they must lie outside.
+@@ pit
+**Chỉ xem phần thực của nghiệm phức.** $0{,}8\pm0{,}8i$ có phần thực $0{,}8<1$ nhưng mô đun $\approx1{,}13>1$. Điều quyết định là mô đun.
+===
+**Looking only at the real part of complex roots.** $0.8\pm0.8i$ has real part $0.8<1$ but modulus $\approx1.13>1$. The modulus is what matters.
+@@ pit
+**Kết luận từ các phần tử của $A$.** Một ma trận với mọi phần tử nhỏ hơn $1$ vẫn có thể có $\rho(A)>1$, ví dụ $\begin{pmatrix}0{,}9&0{,}9\\0{,}9&0{,}9\end{pmatrix}$ có giá trị riêng $1{,}8$.
+===
+**Judging from the entries of $A$.** A matrix whose entries are all below $1$ can still have $\rho(A)>1$; for example $\begin{pmatrix}0.9&0.9\\0.9&0.9\end{pmatrix}$ has eigenvalue $1.8$.
+@@ pit
+**Quên điều kiện đầu khi tìm hằng số.** $A_1,A_2$ được xác định từ $y_0,y_1$ sau khi đã cộng $y^*$, không phải trước.
+===
+**Fitting constants before adding the steady state.** $A_1,A_2$ come from $y_0,y_1$ after $y^*$ has been added, not before.
+@@ ex 1
+Cho $Y_t=C_t+I_t$, $C_t=aY_{t-1}+b$, $I_t=sY_t$, nên $(1-s)Y_t=aY_{t-1}+b$. (a) Với $a=0{,}6$, $b=50$, $s=0{,}2$, $Y_0=100$: tìm $Y_t$, chứng minh dãy tăng và tìm giới hạn. (b) Với $a,b>0$, $s\in(0,1)$, $a+s>1$, $Y_0>0$: chứng minh $Y_t$ tăng ra vô cùng.
+===
+Let $Y_t=C_t+I_t$, $C_t=aY_{t-1}+b$, $I_t=sY_t$, so $(1-s)Y_t=aY_{t-1}+b$. (a) With $a=0.6$, $b=50$, $s=0.2$, $Y_0=100$: find $Y_t$, prove that it increases, and find its limit. (b) With $a,b>0$, $s\in(0,1)$, $a+s>1$, $Y_0>0$: prove that $Y_t$ increases to infinity.
+@@ hint
+Chia cho $1-s$ để có dạng $Y_t=\alpha Y_{t-1}+\beta$.
+===
+Divide by $1-s$ to get the form $Y_t=\alpha Y_{t-1}+\beta$.
+@@ hint
+Trong (b), trạng thái dừng âm. $Y_0$ nằm ở phía nào của nó?
+===
+In (b) the steady state is negative. On which side of it is $Y_0$?
+@@ sol
+(a) $Y_t=0{,}75Y_{t-1}+62{,}5$. Trạng thái dừng $Y^*=62{,}5/0{,}25=250$, và $Y_t=250-150\cdot0{,}75^t$. Vì $0{,}75^t$ giảm ngặt, $Y_t$ tăng ngặt, và $Y_t\to250$. Ý nghĩa: số nhân là $1/(1-s-a)=5$, nên mức tự định $b=50$ cho sản lượng dài hạn $250$.
+
+(b) $Y_t=\alpha Y_{t-1}+\beta$ với $\alpha=a/(1-s)>1$ (vì $a+s>1$) và $\beta=b/(1-s)>0$. $Y^*=\beta/(1-\alpha)<0<Y_0$. Vậy $Y_t=Y^*+\alpha^t(Y_0-Y^*)$ với $Y_0-Y^*>0$ và $\alpha^t$ tăng ra vô cùng. Dãy tăng ngặt và $Y_t\to+\infty$.
+===
+(a) $Y_t=0.75Y_{t-1}+62.5$. The steady state is $Y^*=62.5/0.25=250$, and $Y_t=250-150\cdot0.75^t$. Since $0.75^t$ strictly decreases, $Y_t$ strictly increases, and $Y_t\to250$. Interpretation: the multiplier is $1/(1-s-a)=5$, so autonomous spending $b=50$ gives long-run output $250$.
+
+(b) $Y_t=\alpha Y_{t-1}+\beta$ with $\alpha=a/(1-s)>1$ (because $a+s>1$) and $\beta=b/(1-s)>0$. $Y^*=\beta/(1-\alpha)<0<Y_0$. So $Y_t=Y^*+\alpha^t(Y_0-Y^*)$ with $Y_0-Y^*>0$ and $\alpha^t$ increasing to infinity. The sequence strictly increases and $Y_t\to+\infty$.
+@@ ex 2
+Mô hình Harrod–Domar: $S_t=\alpha Y_t$, $I_t=\beta(Y_t-Y_{t-1})$, $I_t=S_t$, với $\alpha,\beta>0$ và $Y_0>0$. (a) Viết $Y_t$ theo $Y_{t-1}$. (b) Khi $\beta>\alpha$, tìm $Y_t$ và giới hạn. (c) Điều gì xảy ra khi $\beta<\alpha$?
+===
+Harrod–Domar model: $S_t=\alpha Y_t$, $I_t=\beta(Y_t-Y_{t-1})$, $I_t=S_t$, with $\alpha,\beta>0$ and $Y_0>0$. (a) Write $Y_t$ in terms of $Y_{t-1}$. (b) When $\beta>\alpha$, find $Y_t$ and its limit. (c) What happens when $\beta<\alpha$?
+@@ hint
+Hệ số của $Y_{t-1}$ là $\beta/(\beta-\alpha)$. So nó với $1$ và với $0$.
+===
+The coefficient on $Y_{t-1}$ is $\beta/(\beta-\alpha)$. Compare it with $1$ and with $0$.
+@@ sol
+(a) $\beta(Y_t-Y_{t-1})=\alpha Y_t$ cho $(\beta-\alpha)Y_t=\beta Y_{t-1}$, tức $Y_t=\frac{\beta}{\beta-\alpha}Y_{t-1}$ khi $\beta\ne\alpha$. Trạng thái dừng là $0$.
+
+(b) $\beta>\alpha$: hệ số $g=\beta/(\beta-\alpha)>1$, nên $Y_t=g^tY_0$ tăng ngặt và tiến ra vô cùng. Tốc độ tăng trưởng là $g-1=\alpha/(\beta-\alpha)$. Không có trạng thái dừng dương; nền kinh tế tăng trưởng theo cấp số nhân.
+
+(c) $\beta<\alpha$: $g=\beta/(\beta-\alpha)<0$, nên $Y_t$ đổi dấu mỗi kỳ. Sản lượng âm không có nghĩa kinh tế, nên mô hình cần $\beta>\alpha$. Về toán học: $|g|<1$ khi $\alpha>2\beta$ (dao động tắt về $0$), $|g|>1$ khi $\beta<\alpha<2\beta$ (dao động nổ), và $g=-1$ khi $\alpha=2\beta$.
+===
+(a) $\beta(Y_t-Y_{t-1})=\alpha Y_t$ gives $(\beta-\alpha)Y_t=\beta Y_{t-1}$, that is $Y_t=\frac{\beta}{\beta-\alpha}Y_{t-1}$ when $\beta\ne\alpha$. The steady state is $0$.
+
+(b) $\beta>\alpha$: the coefficient $g=\beta/(\beta-\alpha)>1$, so $Y_t=g^tY_0$ strictly increases to infinity. The growth rate is $g-1=\alpha/(\beta-\alpha)$. There is no positive steady state; the economy grows geometrically.
+
+(c) $\beta<\alpha$: $g=\beta/(\beta-\alpha)<0$, so $Y_t$ changes sign every period. Negative output has no economic meaning, so the model needs $\beta>\alpha$. Mathematically, $|g|<1$ when $\alpha>2\beta$ (damped oscillation to $0$), $|g|>1$ when $\beta<\alpha<2\beta$ (explosive oscillation), and $g=-1$ when $\alpha=2\beta$.
+@@ ex 3
+(a) Chứng minh: hai nghiệm của $\lambda^2+a_1\lambda+a_2=0$ (hệ số thực) đều có mô đun nhỏ hơn $1$ khi và chỉ khi $a_2<1$ và $|a_1|<1+a_2$. (b) Áp dụng cho mô hình Samuelson $Y_t=c(1+v)Y_{t-1}-cvY_{t-2}+G$ với $c\in(0,1)$, $v>0$. Khi nào sản lượng hội tụ? Khi nào nó dao động?
+===
+(a) Prove that both roots of $\lambda^2+a_1\lambda+a_2=0$ (real coefficients) have modulus below $1$ if and only if $a_2<1$ and $|a_1|<1+a_2$. (b) Apply it to the Samuelson model $Y_t=c(1+v)Y_{t-1}-cvY_{t-2}+G$ with $c\in(0,1)$, $v>0$. When does output converge? When does it oscillate?
+@@ hint
+Tách hai trường hợp: nghiệm phức ($a_1^2<4a_2$) và nghiệm thực.
+===
+Split two cases: complex roots ($a_1^2<4a_2$) and real roots.
+@@ hint
+Với nghiệm phức, $|\lambda|^2=\lambda\bar\lambda=a_2$. Với nghiệm thực, xét dấu của $p(1)$ và $p(-1)$.
+===
+For complex roots, $|\lambda|^2=\lambda\bar\lambda=a_2$. For real roots, look at the signs of $p(1)$ and $p(-1)$.
+@@ hint
+Trong (b), $a_1=-c(1+v)$ và $a_2=cv$.
+===
+In (b), $a_1=-c(1+v)$ and $a_2=cv$.
+@@ sol
+(a) Đặt $p(\lambda)=\lambda^2+a_1\lambda+a_2$.
+
+*Nghiệm phức*, $a_1^2<4a_2$: hai nghiệm liên hợp nên $|\lambda|^2=\lambda\bar\lambda=a_2$. Mô đun nhỏ hơn $1$ khi và chỉ khi $a_2<1$. Khi đó $|a_1|<2\sqrt{a_2}\le1+a_2$ theo bất đẳng thức AM–GM, nên điều kiện thứ hai tự thỏa.
+
+*Nghiệm thực* $\lambda_1\le\lambda_2$. Chiều thuận: nếu $\lambda_1,\lambda_2\in(-1,1)$ thì $a_2=\lambda_1\lambda_2<1$ và $p(\pm1)=(1\mp\lambda_1)(1\mp\lambda_2)>0$, tức $1+a_1+a_2>0$ và $1-a_1+a_2>0$, hay $|a_1|<1+a_2$. Chiều ngược: từ $|a_1|<1+a_2<2$, đỉnh parabol $-a_1/2$ nằm trong $(-1,1)$. $p$ dương tại $1$ và $1$ nằm bên phải đỉnh, nên $1>\lambda_2$. Tương tự $-1<\lambda_1$.
+
+(b) $a_1=-c(1+v)$, $a_2=cv$. $1+a_1+a_2=1-c>0$ và $1-a_1+a_2=1+c+2cv>0$. Vậy điều kiện chỉ còn $a_2<1$: sản lượng hội tụ về $Y^*=G/(1-c)$ khi và chỉ khi $cv<1$. Nghiệm phức, tức dao động, khi $c^2(1+v)^2<4cv$, hay $c(1+v)^2<4v$. Khi đó mô đun là $\sqrt{cv}$.
+===
+(a) Let $p(\lambda)=\lambda^2+a_1\lambda+a_2$.
+
+*Complex roots*, $a_1^2<4a_2$: the roots are conjugate, so $|\lambda|^2=\lambda\bar\lambda=a_2$. The modulus is below $1$ if and only if $a_2<1$. Then $|a_1|<2\sqrt{a_2}\le1+a_2$ by the AM–GM inequality, so the second condition holds automatically.
+
+*Real roots* $\lambda_1\le\lambda_2$. Forward: if $\lambda_1,\lambda_2\in(-1,1)$, then $a_2=\lambda_1\lambda_2<1$ and $p(\pm1)=(1\mp\lambda_1)(1\mp\lambda_2)>0$, that is $1+a_1+a_2>0$ and $1-a_1+a_2>0$, or $|a_1|<1+a_2$. Converse: from $|a_1|<1+a_2<2$ the vertex $-a_1/2$ lies in $(-1,1)$. $p$ is positive at $1$ and $1$ lies to the right of the vertex, so $1>\lambda_2$. Likewise $-1<\lambda_1$.
+
+(b) $a_1=-c(1+v)$, $a_2=cv$. $1+a_1+a_2=1-c>0$ and $1-a_1+a_2=1+c+2cv>0$. So only $a_2<1$ remains: output converges to $Y^*=G/(1-c)$ if and only if $cv<1$. The roots are complex, which means oscillation, when $c^2(1+v)^2<4cv$, that is $c(1+v)^2<4v$. Their modulus is then $\sqrt{cv}$.
+@@ cased CASED Optimization K13 | 1 | Mô hình hai khu vực bậc nhất | First-order two-sector model
+@@ cased CASED Optimization K6 | 2 | Mô hình Harrod–Domar | Harrod–Domar model
+@@ note $\rho(A)$
+bán kính phổ của $A$
+===
+spectral radius of $A$
+@@ note $z_t=x_t-x^*$
+độ lệch khỏi trạng thái dừng
+===
+deviation from the steady state

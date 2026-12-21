@@ -1,0 +1,237 @@
+@@ id fixed-point-stability-1d | fixed-point-stability-1d
+@@ title
+Ổn định của trạng thái dừng một chiều
+===
+Stability of a one-dimensional steady state
+@@ hook
+Giá cả điều chỉnh theo dư cầu. Nếu thị trường phản ứng quá mạnh, giá có còn về cân bằng không?
+===
+Prices adjust to excess demand. If the market reacts too strongly, does the price still return to equilibrium?
+@@ intuition
+Gần trạng thái dừng, một hàm khả vi gần như là một đường thẳng với độ dốc $g'(x^*)$. Mỗi kỳ, độ lệch nhân với khoảng $g'(x^*)$. Nếu $|g'(x^*)|<1$ độ lệch co lại, như trong phương trình tuyến tính.
+
+Tính tuyến tính hóa chỉ đúng gần $x^*$, nên kết luận là cục bộ. Khi $|g'(x^*)|=1$, phần bậc cao quyết định, và phép thử im lặng.
+===
+Near the steady state a differentiable map is almost a straight line with slope $g'(x^*)$. Each period the deviation is multiplied by roughly $g'(x^*)$. If $|g'(x^*)|<1$ the deviation shrinks, as in a linear equation.
+
+The linear approximation is good only near $x^*$, so the conclusion is local. When $|g'(x^*)|=1$ the higher-order terms decide, and the test is silent.
+@@ def ổn định tiệm cận cục bộ | locally asymptotically stable
+Điểm bất động $x^*$ của $x_{t+1}=g(x_t)$ ổn định tiệm cận cục bộ nếu có $\delta>0$ sao cho $|x_0-x^*|<\delta$ kéo theo $x_t\to x^*$, và với mọi $\varepsilon>0$ có $\eta>0$ sao cho $|x_0-x^*|<\eta$ kéo theo $|x_t-x^*|<\varepsilon$ với mọi $t$.
+===
+A fixed point $x^*$ of $x_{t+1}=g(x_t)$ is locally asymptotically stable if there is $\delta>0$ such that $|x_0-x^*|<\delta$ implies $x_t\to x^*$, and for every $\varepsilon>0$ there is $\eta>0$ such that $|x_0-x^*|<\eta$ implies $|x_t-x^*|<\varepsilon$ for all $t$.
+@@ def không ổn định | unstable
+$x^*$ không ổn định (unstable) nếu có $\varepsilon>0$ sao cho mọi lân cận của $x^*$ chứa một $x_0$ mà quỹ đạo của nó có lúc cách $x^*$ ít nhất $\varepsilon$.
+===
+$x^*$ is unstable if there is $\varepsilon>0$ such that every neighbourhood of $x^*$ contains some $x_0$ whose orbit at some time is at least $\varepsilon$ away from $x^*$.
+@@ def chu kỳ hai | two-cycle
+Hai điểm $p\ne q$ với $g(p)=q$ và $g(q)=p$. Quỹ đạo từ $p$ nhảy qua lại mãi giữa $p$ và $q$.
+===
+Two points $p\ne q$ with $g(p)=q$ and $g(q)=p$. The orbit from $p$ alternates between $p$ and $q$ forever.
+@@ statement
+Cho $I\subseteq\mathbb{R}$ là một khoảng, $g:I\to I$, và $x^*$ là điểm trong của $I$ với $g(x^*)=x^*$.
+
+(a) Nếu $g$ khả vi tại $x^*$ và $|g'(x^*)|<1$, thì $x^*$ ổn định tiệm cận cục bộ. Với mọi $q\in(|g'(x^*)|,1)$ có $\delta>0$ sao cho $|x_t-x^*|\le q^t|x_0-x^*|$ khi $|x_0-x^*|<\delta$.
+
+(b) Nếu $g$ khả vi tại $x^*$ và $|g'(x^*)|>1$, thì $x^*$ không ổn định: mọi quỹ đạo xuất phát đủ gần nhưng khác $x^*$ đều rời một lân cận cố định của $x^*$.
+
+(c) Nếu $|g'(x^*)|=1$, phép thử không kết luận được.
+
+(d) Ổn định toàn cục. Nếu thêm $I$ đóng, $g$ khả vi trên $I$ và $|g'(x)|<1$ với mọi $x\in I$, thì $x_t\to x^*$ với mọi $x_0\in I$.
+
+Nếu $0<g'(x^*)<1$ quỹ đạo gần $x^*$ đơn điệu; nếu $-1<g'(x^*)<0$ nó đổi phía quanh $x^*$ mỗi kỳ.
+===
+Let $I\subseteq\mathbb{R}$ be an interval, $g:I\to I$, and $x^*$ an interior point of $I$ with $g(x^*)=x^*$.
+
+(a) If $g$ is differentiable at $x^*$ and $|g'(x^*)|<1$, then $x^*$ is locally asymptotically stable. For every $q\in(|g'(x^*)|,1)$ there is $\delta>0$ such that $|x_t-x^*|\le q^t|x_0-x^*|$ whenever $|x_0-x^*|<\delta$.
+
+(b) If $g$ is differentiable at $x^*$ and $|g'(x^*)|>1$, then $x^*$ is unstable: every orbit that starts close enough to, but not at, $x^*$ leaves a fixed neighbourhood of $x^*$.
+
+(c) If $|g'(x^*)|=1$, the test is inconclusive.
+
+(d) Global stability. If in addition $I$ is closed, $g$ is differentiable on $I$ and $|g'(x)|<1$ for all $x\in I$, then $x_t\to x^*$ for every $x_0\in I$.
+
+If $0<g'(x^*)<1$, orbits near $x^*$ are monotone; if $-1<g'(x^*)<0$, they change side around $x^*$ every period.
+@@ cond slope | $|g'(x^*)|<1$ | $|g'(x^*)|<1$
+@@ role
+Làm cho độ lệch co lại theo một tỉ lệ $q<1$ ở gần $x^*$. Đây là đối tác một chiều của điều kiện mọi giá trị riêng nằm trong hình tròn đơn vị.
+===
+It makes the deviation shrink by a factor $q<1$ near $x^*$. It is the one-dimensional counterpart of all eigenvalues inside the unit circle.
+@@ counter
+$g(x)=(1+r)x-rx^2$ có $x^*=1$ và $g'(1)=1-r$. Với $r=2{,}3$, $g'(1)=-1{,}3$. Quỹ đạo rời $x^*$ và tiến tới chu kỳ hai $\{0{,}688;\ 1{,}182\}$.
+===
+$g(x)=(1+r)x-rx^2$ has $x^*=1$ and $g'(1)=1-r$. With $r=2.3$, $g'(1)=-1.3$. Orbits leave $x^*$ and approach the two-cycle $\{0.688,\ 1.182\}$.
+@@ weaker
+Không cần đạo hàm: chỉ cần có $q<1$ và $\delta>0$ với $|g(x)-x^*|\le q|x-x^*|$ khi $|x-x^*|<\delta$. Với $|g'(x^*)|=1$, xét bậc cao hơn: $g(x)=x-x^3$ hội tụ về $0$, còn $g(x)=x+x^3$ đi ra xa, dù cả hai có $g'(0)=1$.
+===
+No derivative is needed: it suffices that there are $q<1$ and $\delta>0$ with $|g(x)-x^*|\le q|x-x^*|$ for $|x-x^*|<\delta$. With $|g'(x^*)|=1$, look at higher orders: $g(x)=x-x^3$ converges to $0$, while $g(x)=x+x^3$ moves away, although both have $g'(0)=1$.
+@@ cond - | $g$ khả vi tại $x^*$ | $g$ is differentiable at $x^*$
+@@ role
+Cho phép thay $g$ bằng đường tiếp tuyến ở gần $x^*$, với sai số nhỏ hơn mọi bội của $|x-x^*|$.
+===
+It allows $g$ to be replaced by its tangent line near $x^*$, with an error smaller than any multiple of $|x-x^*|$.
+@@ counter
+$g(x)=x^*+\tfrac12(x-x^*)$ khi $x<x^*$ và $g(x)=x^*+2(x-x^*)$ khi $x\ge x^*$. Độ dốc bên trái là $\tfrac12<1$, nhưng mọi quỹ đạo xuất phát bên phải $x^*$ đi ra xa: $x_t-x^*=2^t(x_0-x^*)$.
+===
+$g(x)=x^*+\tfrac12(x-x^*)$ for $x<x^*$ and $g(x)=x^*+2(x-x^*)$ for $x\ge x^*$. The left slope is $\tfrac12<1$, yet every orbit starting to the right of $x^*$ moves away: $x_t-x^*=2^t(x_0-x^*)$.
+@@ weaker
+Điều kiện Lipschitz một phía ở trên (với $q<1$) thay được cho khả vi. Với hàm có đạo hàm hai phía khác nhau, cả hai độ dốc một phía phải có trị tuyệt đối nhỏ hơn $1$.
+===
+The one-sided Lipschitz condition above (with $q<1$) can replace differentiability. For a map with different one-sided derivatives, both one-sided slopes must have absolute value below $1$.
+@@ sketch
+Khả vi tại $x^*$ cho $|g(x)-x^*|\le(|g'(x^*)|+\varepsilon)|x-x^*|$ khi $x$ đủ gần $x^*$. Chọn $\varepsilon$ để hệ số nhỏ hơn $1$, rồi lặp lại: độ lệch giảm theo cấp số nhân và quỹ đạo không rời khoảng gần đó. Trường hợp $|g'(x^*)|>1$ dùng bất đẳng thức ngược chiều. Ổn định toàn cục dùng định lý giá trị trung bình và Bolzano–Weierstrass.
+===
+Differentiability at $x^*$ gives $|g(x)-x^*|\le(|g'(x^*)|+\varepsilon)|x-x^*|$ for $x$ close enough to $x^*$. Choose $\varepsilon$ so that the factor is below $1$, then iterate: the deviation shrinks geometrically and the orbit never leaves that neighbourhood. The case $|g'(x^*)|>1$ uses the reverse inequality. Global stability uses the mean value theorem and Bolzano–Weierstrass.
+@@ step 1,2
+(a) Co cục bộ.
+--
+Cho $q\in(|g'(x^*)|,1)$, có được vì $|g'(x^*)|<1$ (điều kiện 1). Đặt $\varepsilon=q-|g'(x^*)|>0$. Vì $g$ khả vi tại $x^*$ (điều kiện 2), có $\delta>0$ với
+$$|g(x)-x^*-g'(x^*)(x-x^*)|\le\varepsilon|x-x^*|\quad\text{khi }|x-x^*|<\delta.$$
+Bất đẳng thức tam giác cho $|g(x)-x^*|\le q|x-x^*|$ trên khoảng đó. Nếu $|x_0-x^*|<\delta$, quy nạp cho $|x_t-x^*|\le q^t|x_0-x^*|<\delta$: mỗi bước ở lại trong khoảng và độ lệch co lại. Vậy $x_t\to x^*$, và với $\eta=\min\{\delta,\varepsilon'\}$ quỹ đạo không rời khoảng bán kính $\varepsilon'$.
+===
+(a) Local contraction.
+--
+Let $q\in(|g'(x^*)|,1)$, which exists because $|g'(x^*)|<1$ (condition 1). Put $\varepsilon=q-|g'(x^*)|>0$. Since $g$ is differentiable at $x^*$ (condition 2), there is $\delta>0$ with
+$$|g(x)-x^*-g'(x^*)(x-x^*)|\le\varepsilon|x-x^*|\quad\text{for }|x-x^*|<\delta.$$
+The triangle inequality gives $|g(x)-x^*|\le q|x-x^*|$ on that interval. If $|x_0-x^*|<\delta$, induction gives $|x_t-x^*|\le q^t|x_0-x^*|<\delta$: each step stays in the interval and the deviation shrinks. So $x_t\to x^*$, and with $\eta=\min\{\delta,\varepsilon'\}$ the orbit never leaves the interval of radius $\varepsilon'$.
+@@ step 2
+(b) Đẩy ra cục bộ.
+--
+Lấy $q\in(1,|g'(x^*)|)$ và $\varepsilon=|g'(x^*)|-q$. Khả vi (điều kiện 2) cho $\delta>0$ với $|g(x)-x^*|\ge q|x-x^*|$ khi $|x-x^*|<\delta$. Nếu $0<|x_0-x^*|<\delta$ và quỹ đạo ở trong khoảng tới thời điểm $t$, thì $|x_t-x^*|\ge q^t|x_0-x^*|$. Vế phải vượt $\delta$ khi $t$ đủ lớn, nên quỹ đạo phải rời khoảng bán kính $\delta$.
+===
+(b) Local repulsion.
+--
+Take $q\in(1,|g'(x^*)|)$ and $\varepsilon=|g'(x^*)|-q$. Differentiability (condition 2) gives $\delta>0$ with $|g(x)-x^*|\ge q|x-x^*|$ for $|x-x^*|<\delta$. If $0<|x_0-x^*|<\delta$ and the orbit stays in the interval up to time $t$, then $|x_t-x^*|\ge q^t|x_0-x^*|$. The right-hand side exceeds $\delta$ for large $t$, so the orbit must leave the interval of radius $\delta$.
+@@ step
+(c) Hai ví dụ với $g'(0)=1$.
+--
+$g(x)=x-x^3$, $x_0\in(0,1)$: $0<x_{t+1}<x_t$, nên dãy giảm và bị chặn dưới bởi $0$, hội tụ về $L$ với $L=L-L^3$, tức $L=0$. $g(x)=x+x^3$, $x_0>0$: dãy tăng. Nếu nó bị chặn, giới hạn $L\ge x_0>0$ thỏa $L=L+L^3$, mâu thuẫn. Vậy $x_t\to\infty$. Cả hai có $g'(0)=1$, nên đạo hàm bậc nhất không phân biệt được.
+===
+(c) Two examples with $g'(0)=1$.
+--
+$g(x)=x-x^3$, $x_0\in(0,1)$: $0<x_{t+1}<x_t$, so the sequence decreases, is bounded below by $0$, and converges to some $L$ with $L=L-L^3$, that is $L=0$. $g(x)=x+x^3$, $x_0>0$: the sequence increases. If it were bounded, its limit $L\ge x_0>0$ would satisfy $L=L+L^3$, a contradiction. So $x_t\to\infty$. Both have $g'(0)=1$, so the first derivative cannot tell them apart.
+@@ step 1
+(d) Ổn định toàn cục.
+--
+Đặt $d_t=|x_t-x^*|$. Định lý giá trị trung bình cho $\xi$ giữa $x_t$ và $x^*$ với $d_{t+1}=|g'(\xi)|d_t$, nên $d_{t+1}<d_t$ khi $d_t>0$. Dãy $(d_t)$ giảm và không âm, nên $d_t\to d\ge0$. Giả sử $d>0$. Quỹ đạo bị chặn, nên theo Bolzano–Weierstrass có dãy con $x_{t_k}\to y$, với $y\in I$ vì $I$ đóng, và $|y-x^*|=d$. $g$ liên tục, nên $x_{t_k+1}=g(x_{t_k})\to g(y)$ và $|g(y)-x^*|=\lim d_{t_k+1}=d$. Nhưng $y\ne x^*$ và $|g'|<1$ trên $I$, nên $|g(y)-x^*|<|y-x^*|=d$, mâu thuẫn. Vậy $d=0$.
+
+Không thể chỉ nói $d_{t+1}<d_t$ nên $d_t\to0$: tỉ lệ co $|g'(\xi)|$ có thể tiến về $1$.
+===
+(d) Global stability.
+--
+Let $d_t=|x_t-x^*|$. The mean value theorem gives $\xi$ between $x_t$ and $x^*$ with $d_{t+1}=|g'(\xi)|d_t$, so $d_{t+1}<d_t$ when $d_t>0$. The sequence $(d_t)$ decreases and is nonnegative, so $d_t\to d\ge0$. Suppose $d>0$. The orbit is bounded, so by Bolzano–Weierstrass there is a subsequence $x_{t_k}\to y$, with $y\in I$ because $I$ is closed, and $|y-x^*|=d$. $g$ is continuous, so $x_{t_k+1}=g(x_{t_k})\to g(y)$ and $|g(y)-x^*|=\lim d_{t_k+1}=d$. But $y\ne x^*$ and $|g'|<1$ on $I$, so $|g(y)-x^*|<|y-x^*|=d$, a contradiction. Hence $d=0$.
+
+It is not enough to say that $d_{t+1}<d_t$ and so $d_t\to0$: the contraction factor $|g'(\xi)|$ may approach $1$.
+@@ use Samuelson (1947), Foundations of Economic Analysis, Harvard University Press | Samuelson (1947), Foundations of Economic Analysis, Harvard University Press
+Điều chỉnh giá $p_{t+1}=p_t+\kappa z(p_t)$ theo dư cầu $z$. Ổn định khi $|1+\kappa z'(p^*)|<1$: phản ứng quá mạnh làm giá dao động ra xa cân bằng (bài tập 3).
+===
+Price adjustment $p_{t+1}=p_t+\kappa z(p_t)$ to excess demand $z$. It is stable when $|1+\kappa z'(p^*)|<1$: an overly strong reaction makes the price oscillate away from equilibrium (exercise 3).
+@@ use Evans và Honkapohja (2001), Learning and Expectations in Macroeconomics, Princeton University Press | Evans and Honkapohja (2001), Learning and Expectations in Macroeconomics, Princeton University Press
+Với học tập lặp, kỳ vọng mới bằng $T$ của kỳ vọng cũ. Cân bằng kỳ vọng hợp lý ổn định theo nghĩa lặp khi $|T'|<1$ tại đó.
+===
+Under iterative learning, the new expectation is $T$ of the old one. A rational expectations equilibrium is iteratively stable when $|T'|<1$ there.
+@@ use Benhabib và Day (1982), A Characterization of Erratic Dynamics in the Overlapping Generations Model, Journal of Economic Dynamics and Control 4 | Benhabib and Day (1982), A Characterization of Erratic Dynamics in the Overlapping Generations Model, Journal of Economic Dynamics and Control 4
+Trong mô hình thế hệ gối nhau, khi độ dốc tại trạng thái dừng vượt qua $-1$, chu kỳ hai xuất hiện, rồi các chu kỳ dài hơn.
+===
+In the overlapping generations model, once the slope at the steady state passes $-1$, a two-cycle appears, followed by longer cycles.
+@@ pit
+**Đọc kết quả cục bộ thành toàn cục.** $|g'(x^*)|<1$ chỉ nói về các điểm gần $x^*$. Với $g(x)=(1+r)x-rx^2$ và $r=\tfrac12$, mọi $x_0>3$ cho $x_1<0$, ra khỏi miền có ý nghĩa.
+===
+**Reading a local result as a global one.** $|g'(x^*)|<1$ is only about points near $x^*$. With $g(x)=(1+r)x-rx^2$ and $r=\tfrac12$, every $x_0>3$ gives $x_1<0$, outside the meaningful range.
+@@ pit
+**Coi $|g'|<1$ là một ánh xạ co.** $g(x)=\sqrt{1+x^2}$ có $|g'(x)|<1$ trên cả $\mathbb{R}$ nhưng không có điểm bất động, và $x_t\to\infty$. Phần (d) giả sử sẵn điểm bất động; nó không chứng minh sự tồn tại.
+===
+**Treating $|g'|<1$ as a contraction.** $g(x)=\sqrt{1+x^2}$ has $|g'(x)|<1$ on all of $\mathbb{R}$ but no fixed point, and $x_t\to\infty$. Part (d) assumes a fixed point; it does not prove one exists.
+@@ pit
+**Quên điểm bất động tầm thường.** Nhiều mô hình có cả $0$ và $x^*>0$ là điểm bất động. Ổn định phải được kiểm tra riêng tại từng điểm.
+===
+**Forgetting the trivial fixed point.** Many models have both $0$ and some $x^*>0$ as fixed points. Stability must be checked at each of them separately.
+@@ pit
+**Kết luận từ trường hợp $|g'(x^*)|=1$.** Không có kết luận nào từ đạo hàm bậc nhất. Phải xét bậc cao hơn hoặc lập luận trực tiếp.
+===
+**Concluding anything when $|g'(x^*)|=1$.** The first derivative gives no conclusion. Higher orders or a direct argument are needed.
+@@ ex 1
+Cho $x_{t+1}=f(x_t)$ với $f(x)=(1+r)x-rx^2$, $r\in(0,1)$. (a) Với $r=\tfrac12$, chứng minh $f$ tăng trên $(0,1)$ và $f(x)\in(0,1)$ khi $x\in(0,1)$. (b) Suy ra rằng với $x_0\in(0,1)$, dãy tăng và hội tụ về $1$. (c) Kiểm tra lại bằng phép thử đạo hàm, với mọi $r\in(0,1)$.
+===
+Let $x_{t+1}=f(x_t)$ with $f(x)=(1+r)x-rx^2$, $r\in(0,1)$. (a) For $r=\tfrac12$, prove that $f$ is increasing on $(0,1)$ and that $f(x)\in(0,1)$ for $x\in(0,1)$. (b) Deduce that for $x_0\in(0,1)$ the sequence increases and converges to $1$. (c) Check this with the derivative test, for every $r\in(0,1)$.
+@@ hint
+$f(x)-x=rx(1-x)$.
+===
+$f(x)-x=rx(1-x)$.
+@@ hint
+Các điểm bất động là $0$ và $1$. Giới hạn nào có thể xảy ra?
+===
+The fixed points are $0$ and $1$. Which limit is possible?
+@@ sol
+(a) $f'(x)=\tfrac32-x>0$ trên $(0,1)$. $f$ liên tục và tăng, $f(0)=0$, $f(1)=1$, nên $f$ ánh xạ $(0,1)$ vào $(0,1)$.
+
+(b) $f(x)-x=\tfrac12x(1-x)>0$ trên $(0,1)$, nên $x_{t+1}>x_t$. Dãy tăng và bị chặn trên bởi $1$, nên hội tụ về $L\in(x_0,1]$ với $f(L)=L$. Các điểm bất động là $0$ và $1$, và $L>x_0>0$, nên $L=1$.
+
+(c) $f'(1)=1-r\in(0,1)$ khi $r\in(0,1)$. Theo (a) của định lý, $x^*=1$ ổn định tiệm cận cục bộ, và vì $f'(1)>0$ quỹ đạo gần $1$ đơn điệu. Còn $f'(0)=1+r>1$, nên $0$ không ổn định: dân số nhỏ không ở lại gần $0$.
+===
+(a) $f'(x)=\tfrac32-x>0$ on $(0,1)$. $f$ is continuous and increasing, $f(0)=0$ and $f(1)=1$, so $f$ maps $(0,1)$ into $(0,1)$.
+
+(b) $f(x)-x=\tfrac12x(1-x)>0$ on $(0,1)$, so $x_{t+1}>x_t$. The sequence increases and is bounded above by $1$, so it converges to some $L\in(x_0,1]$ with $f(L)=L$. The fixed points are $0$ and $1$, and $L>x_0>0$, so $L=1$.
+
+(c) $f'(1)=1-r\in(0,1)$ for $r\in(0,1)$. By part (a) of the theorem, $x^*=1$ is locally asymptotically stable, and since $f'(1)>0$ orbits near $1$ are monotone. Also $f'(0)=1+r>1$, so $0$ is unstable: a small population does not stay near $0$.
+@@ ex 2
+Mô hình Malthus: $N_{t+1}=f(N_t)$ với $f(x)=x(1+a-b\sqrt x)$, $a\in(0,1)$, $b>0$. (a) Tìm các điểm bất động. (b) Dùng phép thử đạo hàm để phân loại chúng. (c) Chứng minh rằng với $N_0\in(0,x^*)$ dãy tăng và hội tụ về $x^*$. (d) Điều gì xảy ra khi $N_0>x^*$?
+===
+Malthusian model: $N_{t+1}=f(N_t)$ with $f(x)=x(1+a-b\sqrt x)$, $a\in(0,1)$, $b>0$. (a) Find the fixed points. (b) Classify them with the derivative test. (c) Prove that for $N_0\in(0,x^*)$ the sequence increases and converges to $x^*$. (d) What happens when $N_0>x^*$?
+@@ hint
+$f(x)-x=x(a-b\sqrt x)$ và $f'(x)=1+a-\tfrac32b\sqrt x$.
+===
+$f(x)-x=x(a-b\sqrt x)$ and $f'(x)=1+a-\tfrac32b\sqrt x$.
+@@ hint
+$f$ tăng trên $[0,\hat x]$ với $\sqrt{\hat x}=2(1+a)/(3b)$. So sánh $\hat x$ với $x^*$, và giá trị lớn nhất $f(\hat x)$ với $\hat x$.
+===
+$f$ is increasing on $[0,\hat x]$ with $\sqrt{\hat x}=2(1+a)/(3b)$. Compare $\hat x$ with $x^*$, and the maximum $f(\hat x)$ with $\hat x$.
+@@ sol
+(a) $f(x)=x$ khi và chỉ khi $x(a-b\sqrt x)=0$: $x=0$ hoặc $x^*=(a/b)^2$.
+
+(b) $f'(0)=1+a>1$: $0$ không ổn định. $f'(x^*)=1+a-\tfrac32a=1-\tfrac a2\in(\tfrac12,1)$: $x^*$ ổn định tiệm cận cục bộ và quỹ đạo gần nó đơn điệu.
+
+(c) $\sqrt{\hat x}=\tfrac{2(1+a)}{3b}>\tfrac ab=\sqrt{x^*}$ vì $2+2a>3a$. Vậy $f$ tăng trên $[0,x^*]$, và $f$ ánh xạ $(0,x^*)$ vào $(0,x^*)$ vì $f(x)>0$ ở đó và $f(x)<f(x^*)=x^*$. Trên $(0,x^*)$, $f(x)-x>0$, nên dãy tăng, bị chặn bởi $x^*$, và hội tụ về một điểm bất động $L\in(N_0,x^*]$, tức $L=x^*$.
+
+(d) $f(x)>0$ khi và chỉ khi $\sqrt x<(1+a)/b$. Giá trị lớn nhất của $f$ trên $[0,\infty)$ là $f(\hat x)=\hat x\cdot\tfrac{1+a}3<\hat x$. Nếu $x^*<N_0\le\hat x$: $f$ tăng nên $N_1\in(x^*,N_0)$ và dãy giảm về $x^*$. Nếu $\hat x<N_0<((1+a)/b)^2$: $N_1\in(0,\hat x)$, và từ đó dãy đơn điệu về $x^*$ theo (c) hoặc theo trường hợp trước. Nếu $N_0=((1+a)/b)^2$ thì $N_1=0$ và dân số tuyệt chủng; nếu $N_0$ lớn hơn nữa, $N_1<0$ và mô hình mất ý nghĩa.
+===
+(a) $f(x)=x$ if and only if $x(a-b\sqrt x)=0$: $x=0$ or $x^*=(a/b)^2$.
+
+(b) $f'(0)=1+a>1$: $0$ is unstable. $f'(x^*)=1+a-\tfrac32a=1-\tfrac a2\in(\tfrac12,1)$: $x^*$ is locally asymptotically stable and orbits near it are monotone.
+
+(c) $\sqrt{\hat x}=\tfrac{2(1+a)}{3b}>\tfrac ab=\sqrt{x^*}$ because $2+2a>3a$. So $f$ is increasing on $[0,x^*]$, and it maps $(0,x^*)$ into $(0,x^*)$, because $f(x)>0$ there and $f(x)<f(x^*)=x^*$. On $(0,x^*)$, $f(x)-x>0$, so the sequence increases, is bounded by $x^*$, and converges to a fixed point $L\in(N_0,x^*]$, that is $L=x^*$.
+
+(d) $f(x)>0$ if and only if $\sqrt x<(1+a)/b$. The maximum of $f$ on $[0,\infty)$ is $f(\hat x)=\hat x\cdot\tfrac{1+a}3<\hat x$. If $x^*<N_0\le\hat x$: $f$ is increasing, so $N_1\in(x^*,N_0)$ and the sequence decreases to $x^*$. If $\hat x<N_0<((1+a)/b)^2$: $N_1\in(0,\hat x)$, and from there the sequence moves monotonically to $x^*$ by (c) or by the previous case. If $N_0=((1+a)/b)^2$, then $N_1=0$ and the population dies out; if $N_0$ is larger still, $N_1<0$ and the model loses its meaning.
+@@ ex 3
+Giá điều chỉnh theo $p_{t+1}=p_t+\kappa z(p_t)$ với dư cầu $z(p)=1/p-1$ và tốc độ $\kappa>0$. (a) Tìm giá cân bằng $p^*$. (b) Với giá trị nào của $\kappa$, $p^*$ ổn định tiệm cận cục bộ? Không ổn định? (c) Khi nào giá gần $p^*$ tiến về đơn điệu? (d) Với $\kappa=1$, chứng minh $p_t\to1$ với mọi $p_0>0$.
+===
+The price adjusts by $p_{t+1}=p_t+\kappa z(p_t)$ with excess demand $z(p)=1/p-1$ and speed $\kappa>0$. (a) Find the equilibrium price $p^*$. (b) For which $\kappa$ is $p^*$ locally asymptotically stable? Unstable? (c) When does the price near $p^*$ move monotonically? (d) With $\kappa=1$, prove that $p_t\to1$ for every $p_0>0$.
+@@ hint
+$g(p)=p+\kappa(1/p-1)$, nên $g'(p)=1-\kappa/p^2$.
+===
+$g(p)=p+\kappa(1/p-1)$, so $g'(p)=1-\kappa/p^2$.
+@@ hint
+Với $\kappa=1$: $g(p)-1=(p-1)^2/p\ge0$. Sau một bước, giá không dưới $1$.
+===
+With $\kappa=1$: $g(p)-1=(p-1)^2/p\ge0$. After one step the price is at least $1$.
+@@ sol
+(a) $z(p^*)=0$ cho $p^*=1$.
+
+(b) $g'(1)=1-\kappa$. $|1-\kappa|<1$ khi và chỉ khi $0<\kappa<2$: ổn định tiệm cận cục bộ. $\kappa>2$: $g'(1)<-1$, không ổn định. $\kappa=2$: phép thử không kết luận.
+
+(c) Đơn điệu gần $p^*$ khi $g'(1)\ge0$, tức $\kappa\le1$; với $1<\kappa<2$ giá dao động quanh $1$ và tắt dần.
+
+(d) $g(p)=p+1/p-1$, nên $g(p)-1=(p-1)^2/p\ge0$: $p_1\ge1$. Trên $[1,\infty)$, $g'(p)=1-1/p^2\in[0,1)$ và $g(p)-p=1/p-1\le0$. Vậy từ $p_1$ trở đi dãy giảm, bị chặn dưới bởi $1$, hội tụ về một điểm bất động trong $[1,\infty)$, tức về $1$. Ý nghĩa: định lý ổn định cục bộ không cấm giá ban đầu xa cân bằng; ở đây một bước đã đưa giá về phía trên cân bằng.
+===
+(a) $z(p^*)=0$ gives $p^*=1$.
+
+(b) $g'(1)=1-\kappa$. $|1-\kappa|<1$ if and only if $0<\kappa<2$: locally asymptotically stable. $\kappa>2$: $g'(1)<-1$, unstable. $\kappa=2$: the test is inconclusive.
+
+(c) Monotone near $p^*$ when $g'(1)\ge0$, that is $\kappa\le1$; for $1<\kappa<2$ the price oscillates around $1$ with shrinking swings.
+
+(d) $g(p)=p+1/p-1$, so $g(p)-1=(p-1)^2/p\ge0$: $p_1\ge1$. On $[1,\infty)$, $g'(p)=1-1/p^2\in[0,1)$ and $g(p)-p=1/p-1\le0$. So from $p_1$ on the sequence decreases, is bounded below by $1$, and converges to a fixed point in $[1,\infty)$, that is to $1$. Interpretation: the local theorem does not rule out starting far from equilibrium; here one step already brings the price above equilibrium.
+@@ cased CASED Optimization K12 | 1 | Dãy truy hồi bậc hai với tham số r | Quadratic recursion with parameter r
+@@ cased CASED Optimization K10 | 2 | Mô hình tăng trưởng Malthus | Malthusian growth model
+@@ note $g'(x^*)$
+độ dốc tại trạng thái dừng; quyết định ổn định cục bộ khi $|g'(x^*)|\ne1$
+===
+slope at the steady state; decides local stability when $|g'(x^*)|\ne1$

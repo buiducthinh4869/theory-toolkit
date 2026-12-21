@@ -33,20 +33,62 @@
         "vi": "Hội tụ đơn điệu",
         "en": "Monotone convergence"
        },
+       "hook": {
+        "vi": "Một nền kinh tế bắt đầu với ít vốn, và năm nào vốn cũng tăng. Vốn có tăng mãi không, hay dừng lại ở một mức nào đó?",
+        "en": "An economy starts with little capital, and capital rises every year. Does it rise forever, or does it settle at some level?"
+       },
        "prereqs": [],
-       "ready": false
+       "viz": "monotone-convergence",
+       "notation": [
+        {
+         "symbol": "$x_n\\uparrow x$",
+         "meaning": {
+          "vi": "dãy tăng và hội tụ về $x$",
+          "en": "increasing and converging to $x$"
+         }
+        },
+        {
+         "symbol": "$\\sup S,\\ \\inf S$",
+         "meaning": {
+          "vi": "cận trên nhỏ nhất, cận dưới lớn nhất của $S$",
+          "en": "least upper bound and greatest lower bound of $S$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "bolzano-weierstrass",
        "order": 2,
        "title": {
-        "vi": "Bolzano–Weierstrass",
-        "en": "Bolzano–Weierstrass"
+        "vi": "Định lý Bolzano–Weierstrass",
+        "en": "The Bolzano–Weierstrass theorem"
+       },
+       "hook": {
+        "vi": "Một dãy kế hoạch tiêu dùng nằm trong ngân sách nhưng không hội tụ. Có thể rút ra một dãy con hội tụ để lấy giới hạn làm ứng viên tối ưu không?",
+        "en": "A sequence of consumption plans stays inside the budget but does not converge. Can a convergent subsequence be extracted, so that its limit becomes a candidate optimum?"
        },
        "prereqs": [
         "monotone-convergence"
        ],
-       "ready": false
+       "viz": "bolzano-weierstrass",
+       "notation": [
+        {
+         "symbol": "$(x_{n_k})$",
+         "meaning": {
+          "vi": "dãy con theo các chỉ số $n_1<n_2<\\cdots$",
+          "en": "subsequence along indices $n_1<n_2<\\cdots$"
+         }
+        },
+        {
+         "symbol": "$e_n$",
+         "meaning": {
+          "vi": "véctơ đơn vị thứ $n$ trong $\\ell^2$",
+          "en": "unit vector number $n$ in $\\ell^2$"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "cauchy-completeness",
@@ -55,10 +97,31 @@
         "vi": "Dãy Cauchy và tính đầy đủ",
         "en": "Cauchy sequences and completeness"
        },
+       "hook": {
+        "vi": "Thuật toán lặp hàm giá trị dừng khi hai vòng lặp liên tiếp gần như trùng nhau. Không biết nghiệm thật, làm sao biết dãy đã hội tụ?",
+        "en": "Value function iteration stops when two consecutive iterates nearly coincide. Without knowing the true solution, how can one tell that the sequence converges?"
+       },
        "prereqs": [
         "bolzano-weierstrass"
        ],
-       "ready": false
+       "viz": "cauchy-completeness",
+       "notation": [
+        {
+         "symbol": "$d(x,y)$",
+         "meaning": {
+          "vi": "khoảng cách giữa $x$ và $y$",
+          "en": "distance between $x$ and $y$"
+         }
+        },
+        {
+         "symbol": "$\\|f\\|_\\infty=\\sup_x|f(x)|$",
+         "meaning": {
+          "vi": "chuẩn sup trên không gian hàm",
+          "en": "sup norm on a space of functions"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "linear-difference",
@@ -67,22 +130,57 @@
         "vi": "Phương trình sai phân tuyến tính",
         "en": "Linear difference equations"
        },
+       "hook": {
+        "vi": "Chi tiêu chính phủ tăng một lần. Sản lượng tiến dần tới mức mới, dao động quanh nó rồi tắt dần, hay dao động ngày càng mạnh?",
+        "en": "Government spending rises once. Does output move smoothly to its new level, oscillate around it and settle, or oscillate ever more strongly?"
+       },
        "prereqs": [
         "monotone-convergence"
        ],
-       "ready": false
+       "viz": "linear-difference",
+       "notation": [
+        {
+         "symbol": "$\\rho(A)$",
+         "meaning": {
+          "vi": "bán kính phổ của $A$",
+          "en": "spectral radius of $A$"
+         }
+        },
+        {
+         "symbol": "$z_t=x_t-x^*$",
+         "meaning": {
+          "vi": "độ lệch khỏi trạng thái dừng",
+          "en": "deviation from the steady state"
+         }
+        }
+       ],
+       "ready": true
       },
       {
        "id": "fixed-point-stability-1d",
        "order": 5,
        "title": {
-        "vi": "Ổn định của điểm dừng một chiều",
+        "vi": "Ổn định của trạng thái dừng một chiều",
         "en": "Stability of a one-dimensional steady state"
+       },
+       "hook": {
+        "vi": "Giá cả điều chỉnh theo dư cầu. Nếu thị trường phản ứng quá mạnh, giá có còn về cân bằng không?",
+        "en": "Prices adjust to excess demand. If the market reacts too strongly, does the price still return to equilibrium?"
        },
        "prereqs": [
         "linear-difference"
        ],
-       "ready": false
+       "viz": "fixed-point-stability-1d",
+       "notation": [
+        {
+         "symbol": "$g'(x^*)$",
+         "meaning": {
+          "vi": "độ dốc tại trạng thái dừng; quyết định ổn định cục bộ khi $|g'(x^*)|\\ne1$",
+          "en": "slope at the steady state; decides local stability when $|g'(x^*)|\\ne1$"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -1260,6 +1358,26 @@
    "status": "verified"
   },
   {
+   "card": "bolzano-weierstrass",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.3.8",
+   "pdf_page": 78,
+   "printed_page": 78,
+   "status": "verified"
+  },
+  {
+   "card": "bolzano-weierstrass",
+   "source_id": "ok-raea-a",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 9",
+   "pdf_page": 49,
+   "printed_page": 43,
+   "status": "verified"
+  },
+  {
    "card": "brouwer-kakutani",
    "source_id": "mwg",
    "ch": "",
@@ -1287,6 +1405,36 @@
    "result": "Theorem 3.2 and Corollary 3.7",
    "pdf_page": 6,
    "printed_page": 6,
+   "status": "verified"
+  },
+  {
+   "card": "cauchy-completeness",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.4.5",
+   "pdf_page": 85,
+   "printed_page": 85,
+   "status": "verified"
+  },
+  {
+   "card": "cauchy-completeness",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 7.4.4",
+   "pdf_page": 279,
+   "printed_page": 279,
+   "status": "verified"
+  },
+  {
+   "card": "cauchy-completeness",
+   "source_id": "ok-topology-3",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1.8",
+   "pdf_page": 9,
+   "printed_page": 9,
    "status": "verified"
   },
   {
@@ -1370,6 +1518,46 @@
    "status": "verified"
   },
   {
+   "card": "fixed-point-stability-1d",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.3",
+   "pdf_page": 77,
+   "printed_page": 63,
+   "status": "verified"
+  },
+  {
+   "card": "fixed-point-stability-1d",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Corollary 2.1",
+   "pdf_page": 77,
+   "printed_page": 63,
+   "status": "verified"
+  },
+  {
+   "card": "fixed-point-stability-1d",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "17.6",
+   "result": "",
+   "pdf_page": 575,
+   "printed_page": 562,
+   "status": "verified"
+  },
+  {
+   "card": "fixed-point-stability-1d",
+   "source_id": "quantecon-scalar-dynam",
+   "ch": "",
+   "section": "",
+   "result": "Dynamics in One Dimension",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
    "card": "kkt-cq",
    "source_id": "mwg",
    "ch": "",
@@ -1418,6 +1606,76 @@
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"
+  },
+  {
+   "card": "linear-difference",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.2",
+   "pdf_page": 76,
+   "printed_page": 62,
+   "status": "verified"
+  },
+  {
+   "card": "linear-difference",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "17.2",
+   "result": "",
+   "pdf_page": 559,
+   "printed_page": 546,
+   "status": "verified"
+  },
+  {
+   "card": "linear-difference",
+   "source_id": "chiang",
+   "ch": "",
+   "section": "18.1",
+   "result": "",
+   "pdf_page": 582,
+   "printed_page": 569,
+   "status": "verified"
+  },
+  {
+   "card": "linear-difference",
+   "source_id": "osborne-55",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 9.1.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "linear-difference",
+   "source_id": "osborne-56",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 9.2.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "monotone-convergence",
+   "source_id": "lebl",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2.1.10",
+   "pdf_page": 55,
+   "printed_page": 55,
+   "status": "verified"
+  },
+  {
+   "card": "monotone-convergence",
+   "source_id": "ok-raea-a",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 8",
+   "pdf_page": 49,
+   "printed_page": 43,
+   "status": "verified"
   },
   {
    "card": "myerson-ironing",

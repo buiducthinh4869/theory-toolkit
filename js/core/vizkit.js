@@ -135,7 +135,7 @@ export function frame(g, w, H, { x, y, sx, sy, xl = '', yl = '', left = 34 }) {
   seg(g, 'axis', X(x[0]), Y(at0(y)), X(x[1]), Y(at0(y)));
   seg(g, 'axis', X(at0(x)), Y(y[0]), X(at0(x)), Y(y[1]));
   const label = (to, cls, px, py, s, anchor = 'start') => to.append('text').attr('class', `halo ${cls}`).attr('x', px).attr('y', py).attr('text-anchor', anchor).text(s);
-  for (const k of ticks(x, sx)) if (X(k * sx) < w - (xl ? 26 : 0)) label(g, '', X(k * sx), H - 7, short(k * sx), 'middle');
+  for (const k of ticks(x, sx)) if (X(k * sx) < w - (xl ? 14 + 7 * xl.length : 0)) label(g, '', X(k * sx), H - 7, short(k * sx), 'middle');
   for (const k of ticks(y, sy)) label(g, '', left - 6, Y(k * sy) + 4, short(k * sy), 'end');
   if (xl) label(g, 'm', w - 8, H - 7, xl, 'end');
   if (yl) label(g, 'm', left + 8, 20, yl);

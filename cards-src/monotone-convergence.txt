@@ -1,0 +1,274 @@
+@@ id monotone-convergence | monotone-convergence
+@@ title
+Hội tụ đơn điệu
+===
+Monotone convergence
+@@ hook
+Một nền kinh tế bắt đầu với ít vốn, và năm nào vốn cũng tăng. Vốn có tăng mãi không, hay dừng lại ở một mức nào đó?
+===
+An economy starts with little capital, and capital rises every year. Does it rise forever, or does it settle at some level?
+@@ intuition
+Một dãy tăng chỉ đi lên. Nếu có một trần chặn nó, dãy dồn dần về trần thấp nhất, tức là cận trên đúng (supremum). Không cần biết trước giới hạn là bao nhiêu.
+
+Điều kiện ẩn là tính đầy đủ của $\mathbb{R}$: mọi tập khác rỗng bị chặn trên có supremum là một số thực. Trong tập số hữu tỉ, trần thấp nhất có thể không tồn tại.
+===
+An increasing sequence can only go up. If some ceiling bounds it, the sequence piles up against the lowest ceiling, the supremum. The value of the limit need not be known in advance.
+
+The hidden condition is the completeness of $\mathbb{R}$: every nonempty set that is bounded above has a supremum that is a real number. Among the rationals the lowest ceiling may not exist.
+@@ def đơn điệu | monotone
+Dãy $(x_n)$ tăng (increasing) nếu $x_{n+1}\ge x_n$ với mọi $n$, và giảm (decreasing) nếu $x_{n+1}\le x_n$ với mọi $n$. Dãy đơn điệu nếu nó tăng hoặc giảm. Ở đây tăng nghĩa là không giảm; nếu cần dấu ngặt thì nói tăng ngặt.
+===
+$(x_n)$ is increasing if $x_{n+1}\ge x_n$ for all $n$, and decreasing if $x_{n+1}\le x_n$ for all $n$. It is monotone if it is increasing or decreasing. Here increasing means nondecreasing; the strict version is called strictly increasing.
+@@ def bị chặn | bounded
+$(x_n)$ bị chặn trên nếu có $B$ với $x_n\le B$ với mọi $n$, bị chặn dưới nếu có $b$ với $x_n\ge b$ với mọi $n$, và bị chặn nếu cả hai, tức là $\sup_n|x_n|<\infty$.
+===
+$(x_n)$ is bounded above if there is $B$ with $x_n\le B$ for all $n$, bounded below if there is $b$ with $x_n\ge b$ for all $n$, and bounded if both hold, that is $\sup_n|x_n|<\infty$.
+@@ def supremum | supremum
+$s=\sup S$ là cận trên nhỏ nhất của $S$: $x\le s$ với mọi $x\in S$, và với mọi $\varepsilon>0$ có $x\in S$ với $x>s-\varepsilon$. Tiên đề đầy đủ (completeness axiom): mọi tập con khác rỗng của $\mathbb{R}$ bị chặn trên có supremum trong $\mathbb{R}$.
+===
+$s=\sup S$ is the least upper bound of $S$: $x\le s$ for all $x\in S$, and for every $\varepsilon>0$ there is $x\in S$ with $x>s-\varepsilon$. Completeness axiom: every nonempty subset of $\mathbb{R}$ that is bounded above has a supremum in $\mathbb{R}$.
+@@ statement
+Cho $(x_n)_{n\ge1}$ là một dãy số thực đơn điệu. Khi đó $(x_n)$ hội tụ khi và chỉ khi nó bị chặn. Cụ thể:
+
+(a) nếu $(x_n)$ tăng và bị chặn trên thì $x_n\to\sup_n x_n$;
+
+(b) nếu $(x_n)$ giảm và bị chặn dưới thì $x_n\to\inf_n x_n$;
+
+(c) nếu $(x_n)$ tăng và không bị chặn trên thì $x_n\to+\infty$.
+
+**Hệ quả cho dãy truy hồi.** Cho $I\subseteq\mathbb{R}$ là một khoảng, $f:I\to I$ không giảm, và $x_{t+1}=f(x_t)$ với $x_0\in I$. Khi đó $(x_t)$ đơn điệu: tăng nếu $x_1\ge x_0$, giảm nếu $x_1\le x_0$. Nếu thêm $(x_t)$ bị chặn, $x_t\to L$, và $f$ liên tục tại $L\in I$, thì $f(L)=L$.
+
+Trong hệ quả, $L$ có thể là đầu mút của $I$ không thuộc $I$. Khi đó phải lập luận riêng.
+===
+Let $(x_n)_{n\ge1}$ be a monotone sequence of real numbers. Then $(x_n)$ converges if and only if it is bounded. More precisely:
+
+(a) if $(x_n)$ is increasing and bounded above, then $x_n\to\sup_n x_n$;
+
+(b) if $(x_n)$ is decreasing and bounded below, then $x_n\to\inf_n x_n$;
+
+(c) if $(x_n)$ is increasing and not bounded above, then $x_n\to+\infty$.
+
+**Corollary for recursive sequences.** Let $I\subseteq\mathbb{R}$ be an interval, $f:I\to I$ nondecreasing, and $x_{t+1}=f(x_t)$ with $x_0\in I$. Then $(x_t)$ is monotone: increasing if $x_1\ge x_0$, decreasing if $x_1\le x_0$. If in addition $(x_t)$ is bounded, $x_t\to L$, and $f$ is continuous at $L\in I$, then $f(L)=L$.
+
+In the corollary, $L$ can be an endpoint of $I$ that does not belong to $I$. That case needs a separate argument.
+@@ cond bounded | Dãy bị chặn | The sequence is bounded
+@@ role
+Cho một trần, nên tập các giá trị của dãy có supremum hữu hạn. Với dãy đơn điệu, điều kiện này vừa cần vừa đủ.
+===
+It provides a ceiling, so the set of values has a finite supremum. For a monotone sequence the condition is both necessary and sufficient.
+@@ counter
+$x_{t+1}=x_t+\lambda x_t^{\alpha}$ với $\lambda>0$, $\alpha\in(0,1)$, $x_0>0$: mô hình Solow không có khấu hao. Dãy tăng, và $x_{t+1}-x_t=\lambda x_t^\alpha\ge\lambda x_0^\alpha>0$, nên $x_t\ge x_0+t\lambda x_0^\alpha\to\infty$.
+===
+$x_{t+1}=x_t+\lambda x_t^{\alpha}$ with $\lambda>0$, $\alpha\in(0,1)$, $x_0>0$: the Solow model without depreciation. The sequence increases, and $x_{t+1}-x_t=\lambda x_t^\alpha\ge\lambda x_0^\alpha>0$, so $x_t\ge x_0+t\lambda x_0^\alpha\to\infty$.
+@@ weaker
+Một dãy tăng chỉ cần bị chặn trên, vì $x_1$ đã là cận dưới. Tương tự, một dãy giảm chỉ cần bị chặn dưới.
+===
+An increasing sequence only needs to be bounded above, since $x_1$ is already a lower bound. Likewise a decreasing sequence only needs to be bounded below.
+@@ cond monotone | Dãy đơn điệu | The sequence is monotone
+@@ role
+Ngăn dãy đi lên rồi quay xuống. Nhờ đó, một khi dãy đã vào gần supremum, nó ở lại đó.
+===
+It stops the sequence from going up and then coming back down. Once the sequence is close to the supremum, it stays there.
+@@ counter
+$x_{t+1}=2c-x_t$ với $x_0\ne c$. Dãy bị chặn, nhưng nhảy qua lại giữa $x_0$ và $2c-x_0$, nên không hội tụ. Ví dụ quen thuộc hơn: $x_n=(-1)^n$.
+===
+$x_{t+1}=2c-x_t$ with $x_0\ne c$. The sequence is bounded, but it alternates between $x_0$ and $2c-x_0$, so it does not converge. A more familiar example: $x_n=(-1)^n$.
+@@ weaker
+Chỉ cần đơn điệu từ một chỉ số $N$ trở đi, vì bỏ đi hữu hạn số hạng không đổi giới hạn. Không có tính đơn điệu, một dãy bị chặn vẫn có dãy con hội tụ (Bolzano–Weierstrass).
+===
+Monotone from some index $N$ on is enough, since dropping finitely many terms does not change the limit. Without monotonicity, a bounded sequence still has a convergent subsequence (Bolzano–Weierstrass).
+@@ cond - | Dãy nằm trong $\mathbb{R}$, một tập đầy đủ | The sequence lies in $\mathbb{R}$, which is complete
+@@ role
+Bảo đảm supremum tồn tại và là một số trong không gian đang xét. Chứng minh không có cách nào khác để chỉ ra giới hạn.
+===
+It guarantees that the supremum exists and is a number in the space under study. The proof has no other way to produce the limit.
+@@ counter
+Trong $\mathbb{Q}$: $1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\dots$ là các số thập phân cắt cụt của $\sqrt2$. Dãy tăng, bị chặn trên bởi $2$, nhưng không có giới hạn trong $\mathbb{Q}$ vì $\sqrt2$ vô tỉ.
+===
+In $\mathbb{Q}$: $1,\ 1.4,\ 1.41,\ 1.414,\dots$ are the truncated decimals of $\sqrt2$. The sequence increases and is bounded above by $2$, but it has no limit in $\mathbb{Q}$ because $\sqrt2$ is irrational.
+@@ weaker
+Kết quả đúng trong mọi tập có thứ tự mà mọi tập con khác rỗng bị chặn trên đều có supremum. Ví dụ $\mathbb{R}$, hoặc một đoạn đóng $[a,b]$.
+===
+The result holds in any ordered set in which every nonempty subset that is bounded above has a supremum, for example $\mathbb{R}$ or a closed interval $[a,b]$.
+@@ sketch
+Đặt $s$ là supremum của các số hạng. Supremum tồn tại nhờ tính đầy đủ. Với mọi $\varepsilon>0$, có một số hạng $x_M$ lớn hơn $s-\varepsilon$, vì nếu không thì $s-\varepsilon$ là một trần nhỏ hơn. Dãy tăng nên mọi số hạng sau $x_M$ nằm giữa $x_M$ và $s$. Chiều ngược lại: một dãy hội tụ luôn bị chặn.
+===
+Let $s$ be the supremum of the terms; it exists by completeness. For every $\varepsilon>0$ some term $x_M$ exceeds $s-\varepsilon$, otherwise $s-\varepsilon$ would be a smaller ceiling. The sequence increases, so every later term lies between $x_M$ and $s$. Conversely, a convergent sequence is always bounded.
+@@ step
+Một dãy hội tụ thì bị chặn.
+--
+Giả sử $x_n\to x$. Lấy $\varepsilon=1$: có $M$ với $|x_n-x|<1$ khi $n\ge M$. Vậy $|x_n|\le\max\{|x_1|,\dots,|x_{M-1}|,|x|+1\}$ với mọi $n$. Chiều này không dùng tính đơn điệu.
+===
+A convergent sequence is bounded.
+--
+Suppose $x_n\to x$. Take $\varepsilon=1$: there is $M$ with $|x_n-x|<1$ for $n\ge M$. Hence $|x_n|\le\max\{|x_1|,\dots,|x_{M-1}|,|x|+1\}$ for all $n$. This direction does not use monotonicity.
+@@ step 1,3
+Nếu $(x_n)$ bị chặn trên thì $s=\sup\{x_n:n\ge1\}$ là một số thực.
+--
+Tập $\{x_n\}$ khác rỗng và bị chặn trên (điều kiện 1). Tiên đề đầy đủ của $\mathbb{R}$ (điều kiện 3) cho $s\in\mathbb{R}$. Trong $\mathbb{Q}$ bước này hỏng.
+===
+If $(x_n)$ is bounded above, then $s=\sup\{x_n:n\ge1\}$ is a real number.
+--
+The set $\{x_n\}$ is nonempty and bounded above (condition 1). The completeness axiom of $\mathbb{R}$ (condition 3) gives $s\in\mathbb{R}$. In $\mathbb{Q}$ this step fails.
+@@ step 2
+Trường hợp (a): $x_n\to s$.
+--
+Cho $\varepsilon>0$. Vì $s$ là cận trên nhỏ nhất, $s-\varepsilon$ không là cận trên, nên có $M$ với $x_M>s-\varepsilon$. Dãy tăng (điều kiện 2), nên theo quy nạp $x_n\ge x_M$ với mọi $n\ge M$. Vậy với $n\ge M$:
+$$s-\varepsilon<x_M\le x_n\le s,$$
+tức $|x_n-s|<\varepsilon$.
+===
+Case (a): $x_n\to s$.
+--
+Let $\varepsilon>0$. Since $s$ is the least upper bound, $s-\varepsilon$ is not an upper bound, so there is $M$ with $x_M>s-\varepsilon$. The sequence increases (condition 2), so by induction $x_n\ge x_M$ for all $n\ge M$. Hence for $n\ge M$:
+$$s-\varepsilon<x_M\le x_n\le s,$$
+that is $|x_n-s|<\varepsilon$.
+@@ step 2
+Trường hợp (b) và (c).
+--
+(b): áp dụng (a) cho dãy tăng $(-x_n)$, bị chặn trên bởi $-\inf_n x_n$; vì $\sup(-x_n)=-\inf x_n$.
+
+(c): cho $B$ bất kỳ. Dãy không bị chặn trên nên có $M$ với $x_M>B$. Dãy tăng, nên $x_n\ge x_M>B$ với mọi $n\ge M$. Đây là định nghĩa của $x_n\to+\infty$.
+===
+Cases (b) and (c).
+--
+(b): apply (a) to the increasing sequence $(-x_n)$, which is bounded above by $-\inf_n x_n$, since $\sup(-x_n)=-\inf x_n$.
+
+(c): let $B$ be arbitrary. The sequence is not bounded above, so there is $M$ with $x_M>B$. It increases, so $x_n\ge x_M>B$ for all $n\ge M$. This is the definition of $x_n\to+\infty$.
+@@ step 2
+Hệ quả: quỹ đạo của một hàm không giảm là đơn điệu, và giới hạn là điểm bất động.
+--
+Giả sử $x_1\ge x_0$. Nếu $x_t\ge x_{t-1}$ thì $x_{t+1}=f(x_t)\ge f(x_{t-1})=x_t$ vì $f$ không giảm. Theo quy nạp, dãy tăng. Trường hợp $x_1\le x_0$ giống hệt. Ở đây cần $f(I)\subseteq I$ để mọi $x_t$ đều nằm trong miền của $f$.
+
+Nếu dãy bị chặn, phần (a) hoặc (b) cho $x_t\to L$. Vì $f$ liên tục tại $L$, $x_{t+1}=f(x_t)\to f(L)$. Nhưng $(x_{t+1})$ cũng hội tụ về $L$, và giới hạn là duy nhất, nên $f(L)=L$.
+===
+Corollary: the orbit of a nondecreasing map is monotone, and the limit is a fixed point.
+--
+Suppose $x_1\ge x_0$. If $x_t\ge x_{t-1}$, then $x_{t+1}=f(x_t)\ge f(x_{t-1})=x_t$ because $f$ is nondecreasing. By induction the sequence increases. The case $x_1\le x_0$ is identical. Here $f(I)\subseteq I$ is needed so that every $x_t$ lies in the domain of $f$.
+
+If the sequence is bounded, part (a) or (b) gives $x_t\to L$. Since $f$ is continuous at $L$, $x_{t+1}=f(x_t)\to f(L)$. But $(x_{t+1})$ also converges to $L$, and limits are unique, so $f(L)=L$.
+@@ use Solow (1956), A Contribution to the Theory of Economic Growth, QJE 70(1) | Solow (1956), A Contribution to the Theory of Economic Growth, QJE 70(1)
+Trong bản rời rạc $k_{t+1}=(1-\delta)k_t+sf(k_t)$, vế phải không giảm theo $k$. Hệ quả cho thấy vốn trên lao động đi đơn điệu về trạng thái dừng, không dao động.
+===
+In the discrete version $k_{t+1}=(1-\delta)k_t+sf(k_t)$ the right-hand side is nondecreasing in $k$. The corollary shows that capital per worker moves monotonically to the steady state, without oscillation.
+@@ use Stokey, Lucas và Prescott (1989), Recursive Methods in Economic Dynamics, Harvard University Press | Stokey, Lucas and Prescott (1989), Recursive Methods in Economic Dynamics, Harvard University Press
+Với lợi ích không âm và bị chặn, lặp toán tử Bellman từ $v_0=0$ cho một dãy hàm tăng theo từng điểm, bị chặn bởi $\sup u/(1-\beta)$. Định lý cho giới hạn tại từng điểm.
+===
+With nonnegative bounded returns, iterating the Bellman operator from $v_0=0$ gives a pointwise increasing sequence of functions, bounded by $\sup u/(1-\beta)$. The theorem gives a pointwise limit.
+@@ use Milgrom và Roberts (1990), Rationalizability, Learning, and Equilibrium in Games with Strategic Complementarities, Econometrica 58(6) | Milgrom and Roberts (1990), Rationalizability, Learning, and Equilibrium in Games with Strategic Complementarities, Econometrica 58(6)
+Trong trò chơi có bổ trợ chiến lược, lặp best response từ hành động thấp nhất cho một dãy tăng. Với các giả thiết liên tục của bài báo, dãy hội tụ về cân bằng nhỏ nhất.
+===
+In games with strategic complements, iterating best responses from the lowest action gives an increasing sequence. Under the continuity assumptions of the paper, it converges to the smallest equilibrium.
+@@ pit
+**Tìm điểm bất động thay cho chứng minh hội tụ.** Giải $f(k)=k$ chỉ cho ứng viên. Phải chứng minh dãy đơn điệu và bị chặn trước, rồi mới nói giới hạn là nghiệm của $f(k)=k$.
+===
+**Finding the fixed point instead of proving convergence.** Solving $f(k)=k$ only gives candidates. Monotonicity and boundedness must be shown first; only then is the limit a solution of $f(k)=k$.
+@@ pit
+**Chọn sai điểm bất động.** Với $f(k)=(1-\delta)k+\lambda k^\alpha$, cả $0$ và $k^*$ đều là điểm bất động. Dãy tăng từ $k_0>0$ có giới hạn $L\ge k_0>0$, nên $L=k^*$. Bước loại $0$ phải viết ra.
+===
+**Picking the wrong fixed point.** For $f(k)=(1-\delta)k+\lambda k^\alpha$, both $0$ and $k^*$ are fixed points. A sequence that increases from $k_0>0$ has a limit $L\ge k_0>0$, so $L=k^*$. The step that rules out $0$ must be written down.
+@@ pit
+**Bước nhảy về $0$ không có nghĩa là hội tụ.** Với $x_n=\sqrt n$, $x_{n+1}-x_n\to0$ nhưng dãy tăng ra vô cùng.
+===
+**Steps shrinking to $0$ do not imply convergence.** For $x_n=\sqrt n$, $x_{n+1}-x_n\to0$, yet the sequence increases to infinity.
+@@ pit
+**Quên rằng $f$ phải không giảm.** Nếu $f$ giảm, quỹ đạo nhảy qua lại quanh điểm bất động. Hệ quả không áp dụng; dùng định lý ổn định của điểm bất động thay thế.
+===
+**Forgetting that $f$ must be nondecreasing.** If $f$ is decreasing, the orbit jumps from one side of the fixed point to the other. The corollary does not apply; use the stability theorem for fixed points instead.
+@@ ex 1
+Cho $x_0=0$ và $x_{n+1}=\sqrt{2+x_n}$. Chứng minh dãy hội tụ và tìm giới hạn.
+===
+Let $x_0=0$ and $x_{n+1}=\sqrt{2+x_n}$. Prove that the sequence converges and find its limit.
+@@ hint
+Chứng minh $0\le x_n\le2$ bằng quy nạp.
+===
+Prove $0\le x_n\le2$ by induction.
+@@ hint
+Xét $x_{n+1}^2-x_n^2$ và phân tích thành nhân tử.
+===
+Look at $x_{n+1}^2-x_n^2$ and factor it.
+@@ sol
+**Bị chặn.** $x_0=0\in[0,2]$. Nếu $x_n\in[0,2]$ thì $x_{n+1}=\sqrt{2+x_n}\in[\sqrt2,2]\subseteq[0,2]$.
+
+**Tăng.** $x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)\ge0$ khi $x_n\in[0,2]$. Hai số không âm có bình phương theo thứ tự đó, nên $x_{n+1}\ge x_n$.
+
+**Giới hạn.** Định lý cho $x_n\to L\in[0,2]$. Hàm $x\mapsto\sqrt{2+x}$ liên tục, nên $L=\sqrt{2+L}$, tức $L^2-L-2=(L-2)(L+1)=0$. Vì $L\ge0$, $L=2$.
+===
+**Bounded.** $x_0=0\in[0,2]$. If $x_n\in[0,2]$, then $x_{n+1}=\sqrt{2+x_n}\in[\sqrt2,2]\subseteq[0,2]$.
+
+**Increasing.** $x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)\ge0$ for $x_n\in[0,2]$. Both numbers are nonnegative, so their squares are ordered the same way, and $x_{n+1}\ge x_n$.
+
+**Limit.** The theorem gives $x_n\to L\in[0,2]$. The map $x\mapsto\sqrt{2+x}$ is continuous, so $L=\sqrt{2+L}$, that is $L^2-L-2=(L-2)(L+1)=0$. Since $L\ge0$, $L=2$.
+@@ ex 2
+Cho $k_{t+1}=f(k_t)$ với $f(k)=(1-\delta)k+\lambda k^\alpha$, trong đó $\alpha,\delta\in(0,1)$, $\lambda>0$ và $k_0>0$. (a) Chứng minh $f$ tăng trên $(0,\infty)$. (b) Chứng minh $(k_t)$ đơn điệu. (c) Chứng minh $(k_t)$ hội tụ và tìm giới hạn $k^*$. (d) $k^*$ thay đổi thế nào theo $\delta$ và $\lambda$?
+===
+Let $k_{t+1}=f(k_t)$ with $f(k)=(1-\delta)k+\lambda k^\alpha$, where $\alpha,\delta\in(0,1)$, $\lambda>0$ and $k_0>0$. (a) Prove that $f$ is increasing on $(0,\infty)$. (b) Prove that $(k_t)$ is monotone. (c) Prove that $(k_t)$ converges and find its limit $k^*$. (d) How does $k^*$ depend on $\delta$ and $\lambda$?
+@@ hint
+Dấu của $k_{t+1}-k_t$ là dấu của $\lambda k_t^{\alpha-1}-\delta$.
+===
+The sign of $k_{t+1}-k_t$ is the sign of $\lambda k_t^{\alpha-1}-\delta$.
+@@ hint
+So sánh $k_0$ với nghiệm dương của $f(k)=k$, rồi dùng quy nạp để chứng minh dãy không vượt qua nghiệm đó.
+===
+Compare $k_0$ with the positive solution of $f(k)=k$, then use induction to show that the sequence never crosses it.
+@@ hint
+Giới hạn phải là điểm bất động. Loại $0$ như thế nào?
+===
+The limit must be a fixed point. How is $0$ ruled out?
+@@ sol
+(a) $f'(k)=1-\delta+\alpha\lambda k^{\alpha-1}>0$ với $k>0$.
+
+(b) $k_{t+1}-k_t=k_t(\lambda k_t^{\alpha-1}-\delta)$. Hàm $k\mapsto\lambda k^{\alpha-1}$ giảm ngặt và bằng $\delta$ tại $k^*=(\lambda/\delta)^{1/(1-\alpha)}$. Vậy $k_{t+1}\ge k_t$ khi $k_t\le k^*$ và $k_{t+1}\le k_t$ khi $k_t\ge k^*$. Nếu $k_0\le k^*$, quy nạp cho $k_t\le k^*$ với mọi $t$, vì $k_{t+1}=f(k_t)\le f(k^*)=k^*$. Do đó dãy tăng. Nếu $k_0\ge k^*$, dãy giảm và luôn $\ge k^*$.
+
+(c) Trường hợp $k_0\le k^*$: dãy tăng, bị chặn trên bởi $k^*$, nên $k_t\to L$ với $k_0\le L\le k^*$. $f$ liên tục trên $(0,\infty)$ và $L>0$, nên $f(L)=L$. Các điểm bất động dương chỉ có $k^*$, nên $L=k^*$. Trường hợp $k_0\ge k^*$: dãy giảm, bị chặn dưới bởi $k^*>0$, và lập luận y hệt cho $L=k^*$.
+
+(d) $k^*=(\lambda/\delta)^{1/(1-\alpha)}$ với số mũ $1/(1-\alpha)>0$. Vậy $k^*$ giảm theo $\delta$ và tăng theo $\lambda$. Khấu hao cao làm hao mòn vốn nhanh hơn; năng suất cao cho mỗi đơn vị vốn nhiều đầu tư hơn.
+===
+(a) $f'(k)=1-\delta+\alpha\lambda k^{\alpha-1}>0$ for $k>0$.
+
+(b) $k_{t+1}-k_t=k_t(\lambda k_t^{\alpha-1}-\delta)$. The map $k\mapsto\lambda k^{\alpha-1}$ is strictly decreasing and equals $\delta$ at $k^*=(\lambda/\delta)^{1/(1-\alpha)}$. So $k_{t+1}\ge k_t$ when $k_t\le k^*$ and $k_{t+1}\le k_t$ when $k_t\ge k^*$. If $k_0\le k^*$, induction gives $k_t\le k^*$ for all $t$, because $k_{t+1}=f(k_t)\le f(k^*)=k^*$. Hence the sequence increases. If $k_0\ge k^*$, it decreases and stays $\ge k^*$.
+
+(c) Case $k_0\le k^*$: the sequence increases and is bounded above by $k^*$, so $k_t\to L$ with $k_0\le L\le k^*$. $f$ is continuous on $(0,\infty)$ and $L>0$, so $f(L)=L$. The only positive fixed point is $k^*$, so $L=k^*$. Case $k_0\ge k^*$: the sequence decreases and is bounded below by $k^*>0$, and the same argument gives $L=k^*$.
+
+(d) $k^*=(\lambda/\delta)^{1/(1-\alpha)}$ with exponent $1/(1-\alpha)>0$. So $k^*$ decreases in $\delta$ and increases in $\lambda$. Higher depreciation wears capital down faster; higher productivity turns each unit of capital into more investment.
+@@ ex 3
+Cho $k_{t+1}=(1-\delta)k_t+sAk_t^\alpha$ với $\delta,s\in(0,1)$, $A>0$, $\alpha>1$ (lợi suất tăng) và $k_0>0$. Tìm điểm bất động dương $k^*$. Chứng minh rằng nếu $k_0<k^*$ thì $k_t\downarrow0$, và nếu $k_0>k^*$ thì $k_t\uparrow+\infty$.
+===
+Let $k_{t+1}=(1-\delta)k_t+sAk_t^\alpha$ with $\delta,s\in(0,1)$, $A>0$, $\alpha>1$ (increasing returns) and $k_0>0$. Find the positive fixed point $k^*$. Prove that $k_t\downarrow0$ if $k_0<k^*$, and $k_t\uparrow+\infty$ if $k_0>k^*$.
+@@ hint
+Bây giờ $k\mapsto sAk^{\alpha-1}$ tăng. Dấu của $k_{t+1}-k_t$ đổi chiều so với bài 2.
+===
+Now $k\mapsto sAk^{\alpha-1}$ is increasing. The sign of $k_{t+1}-k_t$ flips compared with exercise 2.
+@@ hint
+Khi $k_0>k^*$, giả sử dãy bị chặn rồi tìm mâu thuẫn với các điểm bất động.
+===
+When $k_0>k^*$, suppose the sequence is bounded and find a contradiction with the fixed points.
+@@ sol
+$f(k)=k$ với $k>0$ khi và chỉ khi $sAk^{\alpha-1}=\delta$, tức $k^*=(\delta/(sA))^{1/(\alpha-1)}$. Ngoài ra $f(0)=0$. $f$ tăng ngặt trên $[0,\infty)$ vì $f'(k)=1-\delta+\alpha sAk^{\alpha-1}>0$.
+
+$k_{t+1}-k_t=k_t(sAk_t^{\alpha-1}-\delta)$, âm khi $0<k_t<k^*$ và dương khi $k_t>k^*$.
+
+**$k_0<k^*$.** Quy nạp: $0<k_t<k^*$ kéo theo $0<(1-\delta)k_t\le k_{t+1}=f(k_t)<f(k^*)=k^*$. Vậy dãy giảm ngặt, bị chặn dưới bởi $0$, nên $k_t\to L\in[0,k_0)$. $f$ liên tục nên $f(L)=L$. $L<k_0<k^*$ nên $L\ne k^*$, do đó $L=0$.
+
+**$k_0>k^*$.** Tương tự, $k_t>k^*$ với mọi $t$ và dãy tăng ngặt. Nếu dãy bị chặn, nó hội tụ về $L\ge k_0>k^*$ với $f(L)=L$. Nhưng các điểm bất động chỉ là $0$ và $k^*$, mâu thuẫn. Vậy dãy không bị chặn, và phần (c) của định lý cho $k_t\to+\infty$.
+
+Ý nghĩa: với lợi suất tăng, $k^*$ là một ngưỡng. Dưới ngưỡng, đầu tư không bù được khấu hao. Trên ngưỡng, tăng trưởng tự nuôi nó.
+===
+$f(k)=k$ with $k>0$ if and only if $sAk^{\alpha-1}=\delta$, that is $k^*=(\delta/(sA))^{1/(\alpha-1)}$. Also $f(0)=0$. $f$ is strictly increasing on $[0,\infty)$ because $f'(k)=1-\delta+\alpha sAk^{\alpha-1}>0$.
+
+$k_{t+1}-k_t=k_t(sAk_t^{\alpha-1}-\delta)$, which is negative for $0<k_t<k^*$ and positive for $k_t>k^*$.
+
+**$k_0<k^*$.** By induction, $0<k_t<k^*$ implies $0<(1-\delta)k_t\le k_{t+1}=f(k_t)<f(k^*)=k^*$. So the sequence strictly decreases and is bounded below by $0$, hence $k_t\to L\in[0,k_0)$. $f$ is continuous, so $f(L)=L$. Since $L<k_0<k^*$, $L\ne k^*$, so $L=0$.
+
+**$k_0>k^*$.** Likewise $k_t>k^*$ for all $t$ and the sequence strictly increases. If it were bounded, it would converge to some $L\ge k_0>k^*$ with $f(L)=L$. But the only fixed points are $0$ and $k^*$, a contradiction. So the sequence is unbounded, and part (c) of the theorem gives $k_t\to+\infty$.
+
+Interpretation: with increasing returns, $k^*$ is a threshold. Below it, investment does not cover depreciation. Above it, growth feeds on itself.
+@@ cased CASED Optimization K13 | 2 | Dãy vốn trong mô hình Solow rời rạc | Capital sequence in a discrete Solow model
+@@ cased CASED Optimization K13 | 3 | Mô hình Solow với lợi suất tăng | Solow model with increasing returns
+@@ note $x_n\uparrow x$
+dãy tăng và hội tụ về $x$
+===
+increasing and converging to $x$
+@@ note $\sup S,\ \inf S$
+cận trên nhỏ nhất, cận dưới lớn nhất của $S$
+===
+least upper bound and greatest lower bound of $S$

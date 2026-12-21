@@ -1,0 +1,217 @@
+@@ id bolzano-weierstrass | bolzano-weierstrass
+@@ title
+Định lý Bolzano–Weierstrass
+===
+The Bolzano–Weierstrass theorem
+@@ hook
+Một dãy kế hoạch tiêu dùng nằm trong ngân sách nhưng không hội tụ. Có thể rút ra một dãy con hội tụ để lấy giới hạn làm ứng viên tối ưu không?
+===
+A sequence of consumption plans stays inside the budget but does not converge. Can a convergent subsequence be extracted, so that its limit becomes a candidate optimum?
+@@ intuition
+Một dãy bị chặn không nhất thiết hội tụ, nhưng nó không thể trốn đi đâu. Chia đôi đoạn chứa dãy. Một trong hai nửa chứa vô hạn số hạng. Giữ nửa đó và chia tiếp. Các đoạn lồng nhau co về một điểm, và ta chọn mỗi đoạn một số hạng.
+
+Trên $\mathbb{R}^n$ làm từng tọa độ một. Vì chỉ có hữu hạn tọa độ, quá trình dừng sau $n$ lần rút dãy con.
+===
+A bounded sequence need not converge, but it has nowhere to escape. Halve an interval that contains the sequence. One of the halves contains infinitely many terms. Keep that half and halve again. The nested intervals shrink to a point, and one term is picked from each.
+
+In $\mathbb{R}^n$ the coordinates are treated one at a time. There are finitely many coordinates, so the process stops after $n$ extractions.
+@@ def dãy con | subsequence
+Cho $(x_n)$ và một dãy chỉ số tăng ngặt $n_1<n_2<\cdots$. Dãy $(x_{n_k})_{k\ge1}$ là một dãy con (subsequence) của $(x_n)$. Mọi dãy con của một dãy hội tụ đều hội tụ về cùng giới hạn.
+===
+Given $(x_n)$ and strictly increasing indices $n_1<n_2<\cdots$, the sequence $(x_{n_k})_{k\ge1}$ is a subsequence of $(x_n)$. Every subsequence of a convergent sequence converges to the same limit.
+@@ def điểm tụ | limit point of a sequence
+$x$ là điểm tụ (limit point, cluster point) của dãy $(x_n)$ nếu có một dãy con hội tụ về $x$. Tương đương: mọi lân cận của $x$ chứa $x_n$ với vô hạn chỉ số $n$.
+===
+$x$ is a limit point (cluster point) of $(x_n)$ if some subsequence converges to $x$. Equivalently, every neighbourhood of $x$ contains $x_n$ for infinitely many indices $n$.
+@@ statement
+(a) Mọi dãy bị chặn $(x_n)$ trong $\mathbb{R}^m$ có một dãy con hội tụ.
+
+(b) Cho $(x_n)$ bị chặn trong $\mathbb{R}^m$. Nếu mọi dãy con hội tụ của $(x_n)$ đều có cùng giới hạn $x$, thì $x_n\to x$.
+
+Giới hạn ở (a) nằm trong bao đóng của tập các số hạng. Nó nằm trong một tập $S$ chứa mọi $x_n$ chỉ khi $S$ đóng. Định lý không nói gì về việc dãy ban đầu hội tụ.
+===
+(a) Every bounded sequence $(x_n)$ in $\mathbb{R}^m$ has a convergent subsequence.
+
+(b) Let $(x_n)$ be bounded in $\mathbb{R}^m$. If every convergent subsequence of $(x_n)$ has the same limit $x$, then $x_n\to x$.
+
+The limit in (a) lies in the closure of the set of terms. It lies in a set $S$ containing every $x_n$ only when $S$ is closed. The theorem says nothing about convergence of the original sequence.
+@@ cond bounded | Dãy bị chặn | The sequence is bounded
+@@ role
+Giữ mọi số hạng trong một đoạn có độ dài hữu hạn. Phép chia đôi bắt đầu từ đoạn này, và dãy con đơn điệu có một trần.
+===
+It keeps every term inside an interval of finite length. The bisection starts from that interval, and the monotone subsequence has a ceiling.
+@@ counter
+$x_n=n$. Mọi đoạn bị chặn chỉ chứa hữu hạn số hạng, nên không có dãy con nào hội tụ. Ở phần (b): $x_n=n$ khi $n$ lẻ và $x_n=0$ khi $n$ chẵn. Mọi dãy con hội tụ đều về $0$, nhưng dãy không hội tụ.
+===
+$x_n=n$. Every bounded interval contains only finitely many terms, so no subsequence converges. For part (b): $x_n=n$ for odd $n$ and $x_n=0$ for even $n$. Every convergent subsequence tends to $0$, yet the sequence does not converge.
+@@ weaker
+Chỉ cần một dãy con bị chặn: dãy đó có dãy con hội tụ, và đó cũng là dãy con của dãy ban đầu. Nếu dãy không có dãy con bị chặn nào thì $|x_n|\to\infty$.
+===
+A bounded subsequence is enough: it has a convergent subsequence, which is also a subsequence of the original sequence. If no subsequence is bounded, then $|x_n|\to\infty$.
+@@ cond - | Không gian hữu hạn chiều | Finite-dimensional space
+@@ role
+Cho phép rút dãy con từng tọa độ và dừng sau $m$ lần. Hội tụ từng tọa độ khi đó tương đương với hội tụ theo chuẩn.
+===
+It allows one extraction per coordinate and stops after $m$ of them. Convergence coordinate by coordinate is then equivalent to convergence in norm.
+@@ counter
+Trong $\ell^2$ (dãy bình phương khả tổng), lấy $e_n$ là dãy có số $1$ ở vị trí $n$ và $0$ ở các vị trí khác. $\|e_n\|=1$, nhưng $\|e_n-e_k\|=\sqrt2$ khi $n\ne k$. Không dãy con nào là dãy Cauchy, nên không dãy con nào hội tụ.
+===
+In $\ell^2$ (square-summable sequences), let $e_n$ have a $1$ in position $n$ and $0$ elsewhere. $\|e_n\|=1$, but $\|e_n-e_k\|=\sqrt2$ for $n\ne k$. No subsequence is Cauchy, so none converges.
+@@ weaker
+Trong không gian vô hạn chiều, có các phiên bản yếu hơn: một dãy bị chặn trong $\ell^2$ có dãy con hội tụ yếu (weak convergence). Trong $C[a,b]$, định lý Arzelà–Ascoli thêm điều kiện đồng liên tục (equicontinuity).
+===
+In infinite dimensions there are weaker versions: a bounded sequence in $\ell^2$ has a weakly convergent subsequence. In $C[a,b]$, the Arzelà–Ascoli theorem adds equicontinuity.
+@@ cond - | Không gian đầy đủ ($\mathbb{R}$, không phải $\mathbb{Q}$) | A complete space ($\mathbb{R}$, not $\mathbb{Q}$)
+@@ role
+Bảo đảm dãy con đơn điệu bị chặn có giới hạn trong không gian. Tính đầy đủ đi vào qua định lý hội tụ đơn điệu.
+===
+It guarantees that the bounded monotone subsequence has a limit in the space. Completeness enters through the monotone convergence theorem.
+@@ counter
+Trong $\mathbb{Q}$: các số thập phân cắt cụt của $\sqrt2$ tạo thành dãy bị chặn. Mọi dãy con đều hội tụ về $\sqrt2$ trong $\mathbb{R}$, nên không dãy con nào hội tụ trong $\mathbb{Q}$.
+===
+In $\mathbb{Q}$: the truncated decimals of $\sqrt2$ form a bounded sequence. Every subsequence converges to $\sqrt2$ in $\mathbb{R}$, so no subsequence converges in $\mathbb{Q}$.
+@@ weaker
+Trong một không gian metric bất kỳ, kết luận của (a) cho mọi dãy bị chặn tương đương với: bao đóng của mọi tập bị chặn là compact. Không gian đó khi ấy tự động đầy đủ.
+===
+In a general metric space, the conclusion of (a) for every bounded sequence is equivalent to the closure of every bounded set being compact. Such a space is then automatically complete.
+@@ sketch
+Mọi dãy số thực có một dãy con đơn điệu. Nếu dãy bị chặn, dãy con đó bị chặn và hội tụ theo định lý hội tụ đơn điệu. Trên $\mathbb{R}^m$, rút dãy con cho tọa độ thứ nhất, rồi rút tiếp từ đó cho tọa độ thứ hai, và cứ thế $m$ lần. Phần (b): nếu dãy không về $x$, có một dãy con luôn cách $x$ ít nhất $\varepsilon$. Dãy con đó có dãy con hội tụ, và giới hạn của nó khác $x$.
+===
+Every real sequence has a monotone subsequence. If the sequence is bounded, that subsequence is bounded and converges by the monotone convergence theorem. In $\mathbb{R}^m$, extract a subsequence for the first coordinate, then extract from it for the second, and so on $m$ times. Part (b): if the sequence does not tend to $x$, some subsequence stays at least $\varepsilon$ away from $x$. That subsequence has a convergent subsequence, whose limit differs from $x$.
+@@ step
+Mọi dãy số thực có một dãy con đơn điệu.
+--
+Gọi $n$ là một đỉnh (peak) nếu $x_n\ge x_k$ với mọi $k>n$.
+
+Nếu có vô hạn đỉnh $n_1<n_2<\cdots$, thì $x_{n_1}\ge x_{n_2}\ge\cdots$, vì mỗi $n_j$ là đỉnh và $n_{j+1}>n_j$. Đây là một dãy con giảm.
+
+Nếu chỉ có hữu hạn đỉnh, lấy $n_1$ lớn hơn mọi đỉnh. $n_1$ không là đỉnh, nên có $n_2>n_1$ với $x_{n_2}>x_{n_1}$. $n_2$ cũng không là đỉnh, nên có $n_3>n_2$ với $x_{n_3}>x_{n_2}$. Cứ thế ta được một dãy con tăng ngặt. Bước này không dùng giả thiết nào.
+===
+Every real sequence has a monotone subsequence.
+--
+Call $n$ a peak if $x_n\ge x_k$ for all $k>n$.
+
+If there are infinitely many peaks $n_1<n_2<\cdots$, then $x_{n_1}\ge x_{n_2}\ge\cdots$, because each $n_j$ is a peak and $n_{j+1}>n_j$. This is a decreasing subsequence.
+
+If there are finitely many peaks, take $n_1$ larger than all of them. $n_1$ is not a peak, so there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. $n_2$ is not a peak either, so there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$. Continuing gives a strictly increasing subsequence. This step uses no hypothesis.
+@@ step 1,3
+Phần (a) trên $\mathbb{R}$.
+--
+Dãy con đơn điệu ở Bước 1 bị chặn vì cả dãy bị chặn (điều kiện 1). Theo định lý hội tụ đơn điệu, nó hội tụ. Định lý đó dùng tính đầy đủ của $\mathbb{R}$ (điều kiện 3).
+===
+Part (a) on $\mathbb{R}$.
+--
+The monotone subsequence from Step 1 is bounded because the whole sequence is (condition 1). By the monotone convergence theorem it converges. That theorem uses the completeness of $\mathbb{R}$ (condition 3).
+@@ step 1,2
+Phần (a) trên $\mathbb{R}^m$.
+--
+Viết $x_n=(x_n^1,\dots,x_n^m)$. Mỗi dãy tọa độ bị chặn vì $|x_n^i|\le\|x_n\|$. Theo Bước 2, có dãy con theo đó $x^1$ hội tụ. Từ dãy con này rút tiếp một dãy con theo đó $x^2$ hội tụ; $x^1$ vẫn hội tụ vì dãy con của một dãy hội tụ thì hội tụ. Sau $m$ lần (điều kiện 2: $m$ hữu hạn), mọi tọa độ hội tụ, và
+$$\|x_{n_k}-x\|\le\sum_{i=1}^m|x_{n_k}^i-x^i|\to0.$$
+Với vô hạn tọa độ, phép rút đường chéo vẫn cho hội tụ từng tọa độ, nhưng bất đẳng thức trên mất: $e_n\to0$ từng tọa độ trong khi $\|e_n\|=1$.
+===
+Part (a) on $\mathbb{R}^m$.
+--
+Write $x_n=(x_n^1,\dots,x_n^m)$. Each coordinate sequence is bounded because $|x_n^i|\le\|x_n\|$. By Step 2 there is a subsequence along which $x^1$ converges. From it extract a further subsequence along which $x^2$ converges; $x^1$ still converges because a subsequence of a convergent sequence converges. After $m$ extractions (condition 2: $m$ is finite) every coordinate converges, and
+$$\|x_{n_k}-x\|\le\sum_{i=1}^m|x_{n_k}^i-x^i|\to0.$$
+With infinitely many coordinates, a diagonal extraction still gives coordinatewise convergence, but the inequality above is lost: $e_n\to0$ coordinatewise while $\|e_n\|=1$.
+@@ step 1
+Phần (b).
+--
+Giả sử $x_n\not\to x$. Khi đó có $\varepsilon>0$ và các chỉ số $n_1<n_2<\cdots$ với $\|x_{n_k}-x\|\ge\varepsilon$. Dãy con này bị chặn (điều kiện 1), nên theo (a) nó có một dãy con hội tụ về một điểm $y$. Vì mọi số hạng cách $x$ ít nhất $\varepsilon$, $\|y-x\|\ge\varepsilon$. Đây cũng là dãy con hội tụ của $(x_n)$ với giới hạn $y\ne x$, mâu thuẫn.
+===
+Part (b).
+--
+Suppose $x_n\not\to x$. Then there are $\varepsilon>0$ and indices $n_1<n_2<\cdots$ with $\|x_{n_k}-x\|\ge\varepsilon$. This subsequence is bounded (condition 1), so by (a) it has a subsequence converging to some $y$. All its terms are at least $\varepsilon$ from $x$, so $\|y-x\|\ge\varepsilon$. This is also a convergent subsequence of $(x_n)$ with limit $y\ne x$, a contradiction.
+@@ use Debreu (1959), Theory of Value, Yale University Press | Debreu (1959), Theory of Value, Yale University Press
+Chứng minh tồn tại lựa chọn tối ưu: lấy một dãy kế hoạch có giá trị tiến tới cận trên, rút dãy con hội tụ trong tập ngân sách đóng và bị chặn, rồi dùng tính liên tục của sở thích.
+===
+Existence of optimal choices: take a sequence of plans whose values approach the supremum, extract a subsequence that converges in the closed and bounded budget set, then use continuity of preferences.
+@@ use Newey và McFadden (1994), Large Sample Estimation and Hypothesis Testing, Handbook of Econometrics vol. 4 | Newey and McFadden (1994), Large Sample Estimation and Hypothesis Testing, Handbook of Econometrics vol. 4
+Tính nhất quán (consistency) của ước lượng cực trị: không gian tham số compact cho phép rút dãy con từ dãy ước lượng, và phần (b) chuyển kết luận từ dãy con sang cả dãy.
+===
+Consistency of extremum estimators: a compact parameter space allows a subsequence of estimates to be extracted, and part (b) carries the conclusion from subsequences to the whole sequence.
+@@ use Berge (1963), Topological Spaces, Oliver and Boyd | Berge (1963), Topological Spaces, Oliver and Boyd
+Các chứng minh bằng dãy cho định lý cực đại của Berge dùng định lý này để rút một dãy nghiệm hội tụ.
+===
+Sequential proofs of the Berge maximum theorem use this theorem to extract a convergent sequence of maximizers.
+@@ pit
+**Kết luận dãy ban đầu hội tụ.** $(-1)^n$ bị chặn, có dãy con về $1$ và dãy con về $-1$, nhưng không hội tụ.
+===
+**Concluding that the original sequence converges.** $(-1)^n$ is bounded, has a subsequence tending to $1$ and one tending to $-1$, but does not converge.
+@@ pit
+**Quên rằng giới hạn có thể rời tập.** $x_n=1/n$ nằm trong $(0,1]$, nhưng giới hạn $0$ không thuộc $(0,1]$. Muốn giới hạn ở trong tập, tập phải đóng.
+===
+**Forgetting that the limit can leave the set.** $x_n=1/n$ lies in $(0,1]$, but the limit $0$ does not. For the limit to stay in the set, the set must be closed.
+@@ pit
+**Dùng phần (b) cho dãy không bị chặn.** Dãy $1,0,3,0,5,0,\dots$ chỉ có một điểm tụ hữu hạn là $0$, nhưng không hội tụ.
+===
+**Using part (b) for an unbounded sequence.** The sequence $1,0,3,0,5,0,\dots$ has only one finite limit point, $0$, but does not converge.
+@@ pit
+**Rút dãy con cho từng tọa độ một cách độc lập.** Các chỉ số phải được rút lồng nhau. Nếu tọa độ một hội tụ theo $(n_k)$ và tọa độ hai hội tụ theo một dãy chỉ số khác, không có dãy con chung nào được bảo đảm.
+===
+**Extracting subsequences for each coordinate independently.** The indices must be nested. If coordinate one converges along $(n_k)$ and coordinate two along different indices, no common subsequence is guaranteed.
+@@ ex 1
+Cho $a_n\to0$ và $(b_n)$ bị chặn. Chứng minh $a_nb_n\to0$. Chỉ ra rằng giả thiết bị chặn không bỏ được.
+===
+Let $a_n\to0$ and let $(b_n)$ be bounded. Prove that $a_nb_n\to0$. Show that the boundedness assumption cannot be dropped.
+@@ hint
+Có $M$ với $|b_n|\le M$ với mọi $n$. Chặn $|a_nb_n|$.
+===
+There is $M$ with $|b_n|\le M$ for all $n$. Bound $|a_nb_n|$.
+@@ hint
+Thử $a_n=1/n$ và một dãy $b_n$ tăng nhanh.
+===
+Try $a_n=1/n$ and a fast-growing $b_n$.
+@@ sol
+Lấy $M>0$ với $|b_n|\le M$. Cho $\varepsilon>0$, có $N$ với $|a_n|<\varepsilon/M$ khi $n\ge N$. Khi đó $|a_nb_n|\le M|a_n|<\varepsilon$. Vậy $a_nb_n\to0$.
+
+Không có giả thiết bị chặn: $a_n=1/n$, $b_n=n$ cho $a_nb_n=1\not\to0$; $b_n=n^2$ cho $a_nb_n=n\to\infty$.
+===
+Take $M>0$ with $|b_n|\le M$. Given $\varepsilon>0$, there is $N$ with $|a_n|<\varepsilon/M$ for $n\ge N$. Then $|a_nb_n|\le M|a_n|<\varepsilon$. So $a_nb_n\to0$.
+
+Without boundedness: $a_n=1/n$, $b_n=n$ give $a_nb_n=1\not\to0$; $b_n=n^2$ gives $a_nb_n=n\to\infty$.
+@@ ex 2
+Cho $x_n=(-1)^n+1/n$. Tìm mọi điểm tụ của $(x_n)$. Dùng cách chứng minh ở Bước 1 để chỉ ra một dãy con đơn điệu cụ thể.
+===
+Let $x_n=(-1)^n+1/n$. Find all limit points of $(x_n)$. Use the argument of Step 1 to exhibit a specific monotone subsequence.
+@@ hint
+Tách chỉ số chẵn và lẻ.
+===
+Split even and odd indices.
+@@ hint
+Chỉ số chẵn nào là đỉnh?
+===
+Which even indices are peaks?
+@@ sol
+Với $n$ chẵn, $x_n=1+1/n\to1$. Với $n$ lẻ, $x_n=-1+1/n\to-1$. Một dãy con bất kỳ có vô hạn chỉ số chẵn hoặc vô hạn chỉ số lẻ. Nếu nó hội tụ, giới hạn là $1$ hoặc $-1$. Vậy các điểm tụ là $\{-1,1\}$, và dãy không hội tụ.
+
+Mọi chỉ số chẵn $n$ là đỉnh: với $k>n$, $x_k\le1+1/k<1+1/n=x_n$ nếu $k$ chẵn, và $x_k\le0<x_n$ nếu $k$ lẻ. Vậy $x_2>x_4>x_6>\cdots$ là dãy con giảm do Bước 1 tạo ra.
+===
+For even $n$, $x_n=1+1/n\to1$. For odd $n$, $x_n=-1+1/n\to-1$. Any subsequence has infinitely many even indices or infinitely many odd ones. If it converges, its limit is $1$ or $-1$. So the limit points are $\{-1,1\}$, and the sequence does not converge.
+
+Every even index $n$ is a peak: for $k>n$, $x_k\le1+1/k<1+1/n=x_n$ if $k$ is even, and $x_k\le0<x_n$ if $k$ is odd. So $x_2>x_4>x_6>\cdots$ is the decreasing subsequence produced by Step 1.
+@@ ex 3
+Cho $S\subseteq\mathbb{R}^m$ đóng và bị chặn, $g:S\to\mathbb{R}$ liên tục. Chứng minh $g$ đạt giá trị lớn nhất trên $S$, chỉ dùng Bolzano–Weierstrass. Chỉ ra bước nào cần $S$ đóng.
+===
+Let $S\subseteq\mathbb{R}^m$ be closed and bounded, and $g:S\to\mathbb{R}$ continuous. Prove that $g$ attains a maximum on $S$, using only Bolzano–Weierstrass. Point out the step that needs $S$ closed.
+@@ hint
+Đặt $M=\sup_S g$, có thể bằng $+\infty$. Lấy $x_n\in S$ với $g(x_n)\to M$.
+===
+Let $M=\sup_S g$, possibly $+\infty$. Take $x_n\in S$ with $g(x_n)\to M$.
+@@ hint
+Rút dãy con hội tụ về $x$. Vì sao $x\in S$?
+===
+Extract a subsequence converging to $x$. Why is $x\in S$?
+@@ sol
+Đặt $M=\sup_{x\in S}g(x)\in(-\infty,+\infty]$. Theo định nghĩa supremum có $x_n\in S$ với $g(x_n)\to M$ (nếu $M=+\infty$, chọn $g(x_n)>n$). $S$ bị chặn, nên theo (a) có dãy con $x_{n_k}\to x$. $S$ đóng nên $x\in S$; đây là bước cần $S$ đóng. Với $S=(0,1]$ và $g(x)=-x$, giới hạn $0$ rời tập và không có giá trị lớn nhất. $g$ liên tục tại $x$, nên $g(x_{n_k})\to g(x)$. Nhưng $g(x_{n_k})\to M$. Vậy $M=g(x)$ hữu hạn và đạt được tại $x$.
+===
+Let $M=\sup_{x\in S}g(x)\in(-\infty,+\infty]$. By the definition of the supremum there are $x_n\in S$ with $g(x_n)\to M$ (if $M=+\infty$, choose $g(x_n)>n$). $S$ is bounded, so by (a) there is a subsequence $x_{n_k}\to x$. $S$ is closed, so $x\in S$; this is the step that needs $S$ closed. With $S=(0,1]$ and $g(x)=-x$, the limit $0$ leaves the set and no maximum exists. $g$ is continuous at $x$, so $g(x_{n_k})\to g(x)$. But $g(x_{n_k})\to M$. Hence $M=g(x)$ is finite and attained at $x$.
+@@ cased CASED Optimization K13 | 1 | Tích của một dãy tiến về 0 và một dãy bị chặn | Product of a null sequence and a bounded sequence
+@@ note $(x_{n_k})$
+dãy con theo các chỉ số $n_1<n_2<\cdots$
+===
+subsequence along indices $n_1<n_2<\cdots$
+@@ note $e_n$
+véctơ đơn vị thứ $n$ trong $\ell^2$
+===
+unit vector number $n$ in $\ell^2$
