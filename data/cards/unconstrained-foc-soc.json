@@ -1,0 +1,340 @@
+{
+ "id": "unconstrained-foc-soc",
+ "layer": 1,
+ "module": "1.4",
+ "order": 1,
+ "title": {
+  "vi": "Tối ưu không ràng buộc: điều kiện bậc một và bậc hai",
+  "en": "Unconstrained optimization: first- and second-order conditions"
+ },
+ "hook": {
+  "vi": "Doanh nghiệp chọn sản lượng hai mặt hàng để tối đa lợi nhuận. Đạo hàm bằng $0$ cho ứng viên. Khi nào ứng viên đó thật sự là cực đại, và khi nào là cực đại toàn cục?",
+  "en": "A firm chooses the outputs of two goods to maximize profit. Setting derivatives to $0$ gives candidates. When is a candidate actually a maximum, and when a global one?"
+ },
+ "intuition": {
+  "vi": "Tại một cực đại bên trong miền, đi một bước nhỏ theo bất kỳ hướng nào cũng không làm tăng hàm, nên độ dốc theo mọi hướng bằng $0$: $\\nabla f(x^*)=0$. Điều đó chưa đủ: điểm yên ngựa (saddle point) cũng có gradient bằng $0$.\n\nBậc hai đọc độ cong. Nếu hàm cong xuống theo mọi hướng, tức $D^2f(x^*)$ xác định âm, điểm dừng là cực đại địa phương chặt. Chỉ tính lõm trên cả miền mới biến một điểm dừng thành cực đại toàn cục.",
+  "en": "At a maximum inside the domain, a small step in any direction does not raise the function, so the slope in every direction is $0$: $\\nabla f(x^*)=0$. That is not enough: a saddle point also has zero gradient.\n\nThe second order reads curvature. If the function curves down in every direction, that is $D^2f(x^*)$ is negative definite, the critical point is a strict local maximum. Only concavity on the whole domain turns a critical point into a global maximum."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "cực đại địa phương",
+    "en": "local maximizer"
+   },
+   "text": {
+    "vi": "$x^*\\in U$ là cực đại địa phương của $f$ nếu có $r>0$ với $f(x)\\le f(x^*)$ cho mọi $x\\in U$, $\\|x-x^*\\|<r$; chặt nếu $f(x)<f(x^*)$ khi $x\\ne x^*$. Toàn cục nếu bất đẳng thức đúng với mọi $x\\in U$.",
+    "en": "$x^*\\in U$ is a local maximizer of $f$ if there is $r>0$ with $f(x)\\le f(x^*)$ for every $x\\in U$ with $\\|x-x^*\\|<r$; strict if $f(x)<f(x^*)$ for $x\\ne x^*$. Global if the inequality holds for every $x\\in U$."
+   }
+  },
+  {
+   "term": {
+    "vi": "điểm dừng",
+    "en": "critical point"
+   },
+   "text": {
+    "vi": "$x^*$ với $\\nabla f(x^*)=0$. Một điểm dừng không là cực đại hay cực tiểu địa phương là điểm yên ngựa.",
+    "en": "A point $x^*$ with $\\nabla f(x^*)=0$. A critical point that is neither a local maximizer nor a local minimizer is a saddle point."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $U\\subseteq\\mathbb{R}^n$, $f:U\\to\\mathbb{R}$ và $x^*\\in U$.\n\n(a) **Bậc một, cần.** Nếu $x^*$ là điểm trong của $U$, $f$ khả vi tại $x^*$ và $x^*$ là cực đại hoặc cực tiểu địa phương, thì $\\nabla f(x^*)=0$.\n\n(b) **Bậc hai, cần.** Nếu $x^*$ là điểm trong, $f$ khả vi liên tục hai lần quanh $x^*$ và $x^*$ là cực đại địa phương, thì $D^2f(x^*)$ nửa xác định âm.\n\n(c) **Bậc hai, đủ.** Nếu $x^*$ là điểm trong, $f$ khả vi liên tục hai lần quanh $x^*$, $\\nabla f(x^*)=0$ và $D^2f(x^*)$ xác định âm, thì $x^*$ là cực đại địa phương chặt.\n\n(d) **Toàn cục.** Nếu $U$ lồi, $f$ lõm, $x^*$ là điểm trong, $f$ khả vi tại $x^*$ và $\\nabla f(x^*)=0$, thì $x^*$ là cực đại toàn cục.\n\nĐổi âm thành dương và lõm thành lồi cho cực tiểu. Không phát biểu nào đảo được: (a) và (b) chỉ cần, (c) và (d) chỉ đủ.",
+  "en": "Let $U\\subseteq\\mathbb{R}^n$, $f:U\\to\\mathbb{R}$ and $x^*\\in U$.\n\n(a) **First order, necessary.** If $x^*$ is an interior point of $U$, $f$ is differentiable at $x^*$, and $x^*$ is a local maximizer or minimizer, then $\\nabla f(x^*)=0$.\n\n(b) **Second order, necessary.** If $x^*$ is an interior point, $f$ is twice continuously differentiable near $x^*$, and $x^*$ is a local maximizer, then $D^2f(x^*)$ is negative semidefinite.\n\n(c) **Second order, sufficient.** If $x^*$ is an interior point, $f$ is twice continuously differentiable near $x^*$, $\\nabla f(x^*)=0$ and $D^2f(x^*)$ is negative definite, then $x^*$ is a strict local maximizer.\n\n(d) **Global.** If $U$ is convex, $f$ is concave, $x^*$ is an interior point, $f$ is differentiable at $x^*$ and $\\nabla f(x^*)=0$, then $x^*$ is a global maximizer.\n\nReplace negative by positive and concave by convex for minimizers. None of the statements reverses: (a) and (b) are only necessary, (c) and (d) only sufficient."
+ },
+ "conditions": [
+  {
+   "viz_key": "interior",
+   "cond": {
+    "vi": "$x^*$ là điểm trong của $U$",
+    "en": "$x^*$ is an interior point of $U$"
+   },
+   "role": {
+    "vi": "Cho phép đi một bước nhỏ theo mọi hướng, cả $z$ và $-z$, mà vẫn ở trong miền.",
+    "en": "It allows a small step in every direction, both $z$ and $-z$, while staying in the domain."
+   },
+   "counterexample": {
+    "vi": "$z(x,y)=x^3-3x+xy^2$ trên hình vuông $U=[-2,2]^2$. Cực đại trên $U$ đạt tại $(2,\\pm2)$ với giá trị $10$, nằm trên biên, và $\\nabla z(2,2)=(13,8)\\ne0$.",
+    "en": "$z(x,y)=x^3-3x+xy^2$ on the square $U=[-2,2]^2$. The maximum on $U$ is attained at $(2,\\pm2)$ with value $10$, on the boundary, and $\\nabla z(2,2)=(13,8)\\ne0$."
+   },
+   "weaker": {
+    "vi": "Tại một điểm biên chỉ còn điều kiện một phía: $\\nabla f(x^*)\\cdot d\\le0$ cho mọi hướng khả thi $d$. Với ràng buộc dạng bất đẳng thức, đó là điều kiện KKT.",
+    "en": "At a boundary point only a one-sided condition remains: $\\nabla f(x^*)\\cdot d\\le0$ for every feasible direction $d$. With inequality constraints this becomes the KKT conditions."
+   }
+  },
+  {
+   "viz_key": "soc",
+   "cond": {
+    "vi": "$D^2f(x^*)$ xác định âm (trong (c))",
+    "en": "$D^2f(x^*)$ is negative definite (in (c))"
+   },
+   "role": {
+    "vi": "Cho một độ cong âm đều theo mọi hướng, đủ lớn để thắng phần dư của khai triển Taylor gần $x^*$.",
+    "en": "It gives a curvature that is negative uniformly over directions, large enough to dominate the Taylor remainder near $x^*$."
+   },
+   "counterexample": {
+    "vi": "$z=x^3-3x+xy^2$ tại $(0,\\sqrt3)$: $\\nabla z=0$, $D^2z=\\begin{pmatrix}0&2\\sqrt3\\\\2\\sqrt3&0\\end{pmatrix}$ có trị riêng $\\pm2\\sqrt3$. Theo hướng $(1,1)$ hàm tăng, theo hướng $(1,-1)$ hàm giảm: điểm yên ngựa.",
+    "en": "$z=x^3-3x+xy^2$ at $(0,\\sqrt3)$: $\\nabla z=0$, and $D^2z=\\begin{pmatrix}0&2\\sqrt3\\\\2\\sqrt3&0\\end{pmatrix}$ has eigenvalues $\\pm2\\sqrt3$. Along $(1,1)$ the function rises, along $(1,-1)$ it falls: a saddle point."
+   },
+   "weaker": {
+    "vi": "Nửa xác định âm tại riêng $x^*$ không đủ: $x^3$ tại $0$ có $f'=f''=0$ và không là cực trị. Nếu $D^2f$ nửa xác định âm tại mọi điểm của một quả cầu quanh $x^*$, thì $f$ lõm trên quả cầu và $x^*$ là cực đại địa phương, có thể không chặt.",
+    "en": "Negative semidefiniteness at $x^*$ alone is not enough: $x^3$ at $0$ has $f'=f''=0$ and no extremum. If $D^2f$ is negative semidefinite at every point of a ball around $x^*$, then $f$ is concave on the ball and $x^*$ is a local maximizer, possibly not strict."
+   }
+  },
+  {
+   "viz_key": "concave",
+   "cond": {
+    "vi": "$f$ lõm trên $U$ lồi (trong (d))",
+    "en": "$f$ is concave on a convex $U$ (in (d))"
+   },
+   "role": {
+    "vi": "Đặt đồ thị dưới mặt phẳng tiếp xúc tại $x^*$, mặt phẳng đó nằm ngang khi $\\nabla f(x^*)=0$.",
+    "en": "It puts the graph below the tangent plane at $x^*$, which is horizontal when $\\nabla f(x^*)=0$."
+   },
+   "counterexample": {
+    "vi": "$z=x^3-3x+xy^2$ có cực đại địa phương chặt tại $(-1,0)$ với $z=2$, nhưng $z(3,0)=18$. Hàm không lõm: $z_{xx}=6x>0$ khi $x>0$.",
+    "en": "$z=x^3-3x+xy^2$ has a strict local maximum at $(-1,0)$ with $z=2$, but $z(3,0)=18$. The function is not concave: $z_{xx}=6x>0$ for $x>0$."
+   },
+   "weaker": {
+    "vi": "Tựa lõm thì không đủ ($x^3$ tại $0$). Trên $\\mathbb{R}$, một hàm khả vi có duy nhất một điểm dừng và điểm đó là cực đại địa phương thì là cực đại toàn cục; với hai biến điều này sai (bài tập 3).",
+    "en": "Quasiconcavity is not enough ($x^3$ at $0$). On $\\mathbb{R}$, a differentiable function with a single critical point that is a local maximizer has its global maximum there; with two variables this fails (exercise 3)."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Mọi phát biểu địa phương quy về hàm một biến $\\varphi(t)=f(x^*+tz)$. Cực đại tại $t=0$ buộc $\\varphi'(0)=0$ và $\\varphi''(0)\\le0$. Phần đủ cần thêm một độ cong âm đều theo hướng, có được nhờ tính compact của mặt cầu đơn vị. Phần toàn cục dùng bất đẳng thức tiếp tuyến của hàm lõm.",
+  "en": "Every local statement reduces to the one-variable function $\\varphi(t)=f(x^*+tz)$. A maximum at $t=0$ forces $\\varphi'(0)=0$ and $\\varphi''(0)\\le0$. Sufficiency needs, in addition, a curvature that is negative uniformly over directions, which comes from compactness of the unit sphere. The global part uses the tangent inequality of a concave function."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Gradient bằng 0.",
+    "en": "(a) The gradient is zero."
+   },
+   "argument": {
+    "vi": "$x^*$ là điểm trong (điều kiện 1), nên có $r>0$ với $x^*+te_i\\in U$ khi $|t|<r$. Với cực đại địa phương, $f(x^*+te_i)-f(x^*)\\le0$ khi $|t|$ nhỏ. Chia cho $t>0$ rồi cho $t\\to0^+$: $\\partial_if(x^*)\\le0$. Chia cho $t<0$ rồi cho $t\\to0^-$: $\\partial_if(x^*)\\ge0$. Vậy $\\partial_if(x^*)=0$ với mọi $i$. Cực tiểu tương tự.",
+    "en": "$x^*$ is interior (condition 1), so there is $r>0$ with $x^*+te_i\\in U$ for $|t|<r$. At a local maximizer, $f(x^*+te_i)-f(x^*)\\le0$ for small $|t|$. Divide by $t>0$ and let $t\\to0^+$: $\\partial_if(x^*)\\le0$. Divide by $t<0$ and let $t\\to0^-$: $\\partial_if(x^*)\\ge0$. So $\\partial_if(x^*)=0$ for every $i$. Minimizers are analogous."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Hessian nửa xác định âm tại cực đại.",
+    "en": "(b) The Hessian is negative semidefinite at a maximizer."
+   },
+   "argument": {
+    "vi": "Cho $z\\in\\mathbb{R}^n$ và $\\varphi(t)=f(x^*+tz)$, xác định khi $|t|$ nhỏ (điều kiện 1). Theo (a), $\\varphi'(0)=\\nabla f(x^*)\\cdot z=0$, và $\\varphi''(0)=z^\\top D^2f(x^*)z$. Khai triển Taylor: $\\varphi(t)=\\varphi(0)+\\tfrac12t^2\\varphi''(0)+o(t^2)$. Nếu $\\varphi''(0)>0$ thì $\\varphi(t)>\\varphi(0)$ với $t\\ne0$ nhỏ, trái với cực đại địa phương. Vậy $z^\\top D^2f(x^*)z\\le0$.",
+    "en": "Let $z\\in\\mathbb{R}^n$ and $\\varphi(t)=f(x^*+tz)$, defined for small $|t|$ (condition 1). By (a), $\\varphi'(0)=\\nabla f(x^*)\\cdot z=0$, and $\\varphi''(0)=z^\\top D^2f(x^*)z$. By Taylor: $\\varphi(t)=\\varphi(0)+\\tfrac12t^2\\varphi''(0)+o(t^2)$. If $\\varphi''(0)>0$, then $\\varphi(t)>\\varphi(0)$ for small $t\\ne0$, contradicting a local maximum. So $z^\\top D^2f(x^*)z\\le0$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Điều kiện đủ.",
+    "en": "(c) The sufficient condition."
+   },
+   "argument": {
+    "vi": "Đặt $H=D^2f(x^*)$. Hàm $z\\mapsto z^\\top Hz$ liên tục trên mặt cầu đơn vị, compact, nên đạt max, và max đó âm vì $H$ xác định âm (điều kiện 2); gọi nó là $-2m<0$. Vậy $z^\\top Hz\\le-2m\\|z\\|^2$ với mọi $z$. Vì $D^2f$ liên tục và $x^*$ là điểm trong (điều kiện 1), có $r>0$ với quả cầu $B(x^*,r)\\subseteq U$ và $\\|D^2f(x)-H\\|\\le m$ trên đó. Với $0<\\|z\\|<r$, Taylor dạng Lagrange cho $\\xi$ trên đoạn $[x^*,x^*+z]$ với\n$$f(x^*+z)=f(x^*)+\\tfrac12z^\\top D^2f(\\xi)z\\le f(x^*)+\\tfrac12(-2m+m)\\|z\\|^2<f(x^*).$$",
+    "en": "Put $H=D^2f(x^*)$. The map $z\\mapsto z^\\top Hz$ is continuous on the unit sphere, which is compact, so it attains a maximum, which is negative because $H$ is negative definite (condition 2); call it $-2m<0$. So $z^\\top Hz\\le-2m\\|z\\|^2$ for every $z$. Since $D^2f$ is continuous and $x^*$ is interior (condition 1), there is $r>0$ with the ball $B(x^*,r)\\subseteq U$ and $\\|D^2f(x)-H\\|\\le m$ on it. For $0<\\|z\\|<r$, Taylor's theorem in Lagrange form gives $\\xi$ on the segment $[x^*,x^*+z]$ with\n$$f(x^*+z)=f(x^*)+\\tfrac12z^\\top D^2f(\\xi)z\\le f(x^*)+\\tfrac12(-2m+m)\\|z\\|^2<f(x^*).$$"
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Cực đại toàn cục.",
+    "en": "(d) The global maximum."
+   },
+   "argument": {
+    "vi": "$f$ lõm trên $U$ lồi (điều kiện 3) và khả vi tại điểm trong $x^*$ (điều kiện 1), nên $f(x)\\le f(x^*)+\\nabla f(x^*)\\cdot(x-x^*)$ với mọi $x\\in U$: với $t\\in(0,1]$, $f(x^*+t(x-x^*))\\ge f(x^*)+t(f(x)-f(x^*))$; trừ $f(x^*)$, chia cho $t$ và cho $t\\to0^+$. Với $\\nabla f(x^*)=0$, $f(x)\\le f(x^*)$.",
+    "en": "$f$ is concave on the convex set $U$ (condition 3) and differentiable at the interior point $x^*$ (condition 1), so $f(x)\\le f(x^*)+\\nabla f(x^*)\\cdot(x-x^*)$ for every $x\\in U$: for $t\\in(0,1]$, $f(x^*+t(x-x^*))\\ge f(x^*)+t(f(x)-f(x^*))$; subtract $f(x^*)$, divide by $t$ and let $t\\to0^+$. With $\\nabla f(x^*)=0$, $f(x)\\le f(x^*)$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Varian (1992), Microeconomic Analysis, 3rd ed., chương 2",
+    "en": "Varian (1992), Microeconomic Analysis, 3rd ed., chapter 2"
+   },
+   "where": {
+    "vi": "Doanh nghiệp cạnh tranh chọn đầu vào $x$ để tối đa $pf(x)-w\\cdot x$. Điều kiện bậc một là giá trị sản phẩm biên bằng giá đầu vào; điều kiện bậc hai đòi $D^2f$ nửa xác định âm tại nghiệm, và nếu $f$ lõm thì nghiệm của điều kiện bậc một là toàn cục.",
+    "en": "A competitive firm chooses inputs $x$ to maximize $pf(x)-w\\cdot x$. The first-order condition sets the value of the marginal product equal to the input price; the second-order condition requires $D^2f$ to be negative semidefinite at the solution, and if $f$ is concave every solution of the first-order condition is global."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 5.C",
+    "en": "Mas-Colell, Whinston and Green (1995), Microeconomic Theory, section 5.C"
+   },
+   "where": {
+    "vi": "Với hàm sản xuất có lợi suất tăng, nghiệm của điều kiện bậc một có thể là cực tiểu lợi nhuận; khi đó lợi nhuận không bị chặn hoặc nghiệm ở biên.",
+    "en": "With increasing returns, a solution of the first-order condition can be a profit minimum; then profit is unbounded or the solution is on the boundary."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Coi điểm dừng là cực đại.** Điểm yên ngựa $(0,\\pm\\sqrt3)$ của $x^3-3x+xy^2$ có gradient bằng $0$. Cần kiểm tra bậc hai.",
+   "en": "**Taking a critical point for a maximum.** The saddle points $(0,\\pm\\sqrt3)$ of $x^3-3x+xy^2$ have zero gradient. The second order must be checked."
+  },
+  {
+   "vi": "**Đọc ngược điều kiện cần bậc hai.** $D^2f(x^*)$ nửa xác định âm không kéo theo cực đại: $x^3$ tại $0$.",
+   "en": "**Reading the second-order necessary condition backwards.** A negative semidefinite $D^2f(x^*)$ does not imply a maximum: $x^3$ at $0$."
+  },
+  {
+   "vi": "**Quên biên và vô cực.** Trên miền không compact, cực đại địa phương duy nhất có thể không toàn cục; trên miền compact, cực đại có thể nằm trên biên với gradient khác $0$.",
+   "en": "**Forgetting the boundary and infinity.** On a noncompact domain the only local maximizer may fail to be global; on a compact domain the maximum may sit on the boundary with a nonzero gradient."
+  }
+ ],
+ "prereqs": [
+  "hessian-definiteness"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Tìm mọi cực đại và cực tiểu địa phương của $z(x,y)=x^3-3x+xy^2$ trên $\\mathbb{R}^2$. Có cực trị toàn cục không?",
+    "en": "Find all local maxima and minima of $z(x,y)=x^3-3x+xy^2$ on $\\mathbb{R}^2$. Are there global extrema?"
+   },
+   "hints": [
+    {
+     "vi": "$z_y=2xy=0$ chia thành hai trường hợp $x=0$ và $y=0$.",
+     "en": "$z_y=2xy=0$ splits into the cases $x=0$ and $y=0$."
+    },
+    {
+     "vi": "$D^2z=\\begin{pmatrix}6x&2y\\\\2y&2x\\end{pmatrix}$.",
+     "en": "$D^2z=\\begin{pmatrix}6x&2y\\\\2y&2x\\end{pmatrix}$."
+    }
+   ],
+   "solution": {
+    "vi": "$z_x=3x^2-3+y^2$, $z_y=2xy$. Với $x=0$: $y^2=3$, cho $(0,\\pm\\sqrt3)$. Với $y=0$: $x=\\pm1$. Bốn điểm dừng.\n\nTại $(0,\\pm\\sqrt3)$: $\\det D^2z=0\\cdot0-(2y)^2=-12<0$, trị riêng trái dấu: điểm yên ngựa. Tại $(1,0)$: $D^2z=\\operatorname{diag}(6,2)$ xác định dương: cực tiểu địa phương chặt, $z=-2$. Tại $(-1,0)$: $\\operatorname{diag}(-6,-2)$ xác định âm: cực đại địa phương chặt, $z=2$.\n\nKhông có cực trị toàn cục: $z(x,0)=x^3-3x\\to\\pm\\infty$ khi $x\\to\\pm\\infty$.",
+    "en": "$z_x=3x^2-3+y^2$, $z_y=2xy$. With $x=0$: $y^2=3$, giving $(0,\\pm\\sqrt3)$. With $y=0$: $x=\\pm1$. Four critical points.\n\nAt $(0,\\pm\\sqrt3)$: $\\det D^2z=0\\cdot0-(2y)^2=-12<0$, eigenvalues of opposite signs: saddle points. At $(1,0)$: $D^2z=\\operatorname{diag}(6,2)$ is positive definite: strict local minimum, $z=-2$. At $(-1,0)$: $\\operatorname{diag}(-6,-2)$ is negative definite: strict local maximum, $z=2$.\n\nThere are no global extrema: $z(x,0)=x^3-3x\\to\\pm\\infty$ as $x\\to\\pm\\infty$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Doanh thu tuần từ $x$ và $y$ đơn vị của hai mặt hàng là $R(x,y)=-x^2-xy-y^2+20x+22y-25$. Bỏ qua giới hạn thời gian, tìm $(x,y)$ tối đa $R$, chứng minh đó là cực đại toàn cục, và kiểm tra xem nó có thỏa giới hạn $2x+4y\\le40$ giờ không.",
+    "en": "Weekly revenue from $x$ and $y$ units of two goods is $R(x,y)=-x^2-xy-y^2+20x+22y-25$. Ignoring the time limit, find the $(x,y)$ that maximizes $R$, prove that it is a global maximum, and check whether it meets the limit $2x+4y\\le40$ hours."
+   },
+   "hints": [
+    {
+     "vi": "Hai điều kiện bậc một là một hệ tuyến tính.",
+     "en": "The two first-order conditions form a linear system."
+    },
+    {
+     "vi": "Hessian là hằng số; dùng (d).",
+     "en": "The Hessian is constant; use (d)."
+    }
+   ],
+   "solution": {
+    "vi": "$R_x=-2x-y+20=0$, $R_y=-x-2y+22=0$ cho $x=6$, $y=8$. $D^2R=\\begin{pmatrix}-2&-1\\\\-1&-2\\end{pmatrix}$ có $-2<0$ và $\\det=3>0$: xác định âm tại mọi điểm, nên $R$ lõm chặt và $(6,8)$ là cực đại toàn cục duy nhất, $R(6,8)=123$. Nhưng $2\\cdot6+4\\cdot8=44>40$: giới hạn thời gian bị vi phạm, nên bài toán thật có ràng buộc chặt và cần nhân tử Lagrange.",
+    "en": "$R_x=-2x-y+20=0$ and $R_y=-x-2y+22=0$ give $x=6$, $y=8$. $D^2R=\\begin{pmatrix}-2&-1\\\\-1&-2\\end{pmatrix}$ has $-2<0$ and $\\det=3>0$: negative definite everywhere, so $R$ is strictly concave and $(6,8)$ is the unique global maximizer, with $R(6,8)=123$. But $2\\cdot6+4\\cdot8=44>40$: the time limit is violated, so the real problem has a binding constraint and needs a Lagrange multiplier."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $f(x,y)=x^2+y^2(1-x)^3$ trên $\\mathbb{R}^2$. Chứng minh $(0,0)$ là điểm dừng duy nhất, là cực tiểu địa phương chặt, nhưng không là cực tiểu toàn cục.",
+    "en": "Let $f(x,y)=x^2+y^2(1-x)^3$ on $\\mathbb{R}^2$. Prove that $(0,0)$ is the only critical point, that it is a strict local minimizer, and that it is not a global minimizer."
+   },
+   "hints": [
+    {
+     "vi": "$f_y=2y(1-x)^3=0$ cho $y=0$ hoặc $x=1$.",
+     "en": "$f_y=2y(1-x)^3=0$ gives $y=0$ or $x=1$."
+    },
+    {
+     "vi": "Thử $x=4$.",
+     "en": "Try $x=4$."
+    }
+   ],
+   "solution": {
+    "vi": "$f_x=2x-3y^2(1-x)^2$, $f_y=2y(1-x)^3$. Nếu $x=1$ thì $f_x=2\\ne0$. Vậy $y=0$, rồi $f_x=2x=0$: điểm dừng duy nhất là $(0,0)$. $D^2f(0,0)=\\operatorname{diag}(2,2)$ xác định dương, nên theo (c) cho cực tiểu, $(0,0)$ là cực tiểu địa phương chặt với $f=0$. Nhưng $f(4,1)=16-27=-11<0$, và $f(4,y)=16-27y^2\\to-\\infty$. Trên $\\mathbb{R}$ điều này không thể xảy ra: giữa một cực tiểu địa phương chặt và một điểm thấp hơn phải có một cực đại địa phương, tức một điểm dừng khác.",
+    "en": "$f_x=2x-3y^2(1-x)^2$ and $f_y=2y(1-x)^3$. If $x=1$, then $f_x=2\\ne0$. So $y=0$, and then $f_x=2x=0$: the only critical point is $(0,0)$. $D^2f(0,0)=\\operatorname{diag}(2,2)$ is positive definite, so by (c) for minimizers $(0,0)$ is a strict local minimizer with $f=0$. But $f(4,1)=16-27=-11<0$, and $f(4,y)=16-27y^2\\to-\\infty$. On $\\mathbb{R}$ this cannot happen: between a strict local minimum and a lower point there must be a local maximum, that is, another critical point."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.J",
+   "result": "Theorem M.J.1",
+   "pdf_page": 960,
+   "printed_page": 954,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.J",
+   "result": "Theorem M.J.2",
+   "pdf_page": 961,
+   "printed_page": 955,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.J",
+   "result": "Theorem M.J.3",
+   "pdf_page": 961,
+   "printed_page": 955,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-max1",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 10",
+   "pdf_page": 5,
+   "printed_page": 5,
+   "status": "verified"
+  }
+ ],
+ "cased": [
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Cực trị địa phương của một đa thức bậc ba hai biến",
+    "en": "Local extrema of a cubic polynomial in two variables"
+   },
+   "exercise": 1
+  },
+  {
+   "exam": "CASED Optimization K13",
+   "topic": {
+    "vi": "Doanh thu bậc hai của hai mặt hàng",
+    "en": "Quadratic revenue from two goods"
+   },
+   "exercise": 2
+  }
+ ],
+ "notation": [
+  {
+   "symbol": "$D^2f(x^*)$",
+   "meaning": {
+    "vi": "ma trận Hessian của $f$ tại $x^*$",
+    "en": "the Hessian matrix of $f$ at $x^*$"
+   }
+  },
+  {
+   "symbol": "$B(x^*,r)$",
+   "meaning": {
+    "vi": "quả cầu mở tâm $x^*$ bán kính $r$",
+    "en": "the open ball with centre $x^*$ and radius $r$"
+   }
+  }
+ ],
+ "viz": "unconstrained-foc-soc"
+}
