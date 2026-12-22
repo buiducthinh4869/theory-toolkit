@@ -1,0 +1,259 @@
+{
+ "id": "stochastic-dominance",
+ "layer": 1,
+ "module": "1.10",
+ "order": 7,
+ "title": {
+  "vi": "Trội ngẫu nhiên và tỷ số hợp lý đơn điệu",
+  "en": "Stochastic dominance and monotone likelihood ratios"
+ },
+ "hook": {
+  "vi": "Hai dự án có lợi nhuận ngẫu nhiên. Khi nào mọi nhà đầu tư, dù thích hay sợ rủi ro, đều chọn cùng một dự án?",
+  "en": "Two projects have random returns. When does every investor, whether fond or afraid of risk, choose the same one?"
+ },
+ "intuition": {
+  "vi": "So sánh trung bình là chưa đủ, vì người sợ rủi ro có thể thích dự án trung bình thấp hơn. Trội bậc nhất đòi hỏi nhiều hơn: ở mọi ngưỡng, dự án $F$ có xác suất vượt ngưỡng cao hơn. Khi đó có thể ghép hai dự án sao cho $F$ luôn trả ít nhất bằng $G$.\n\nTrội bậc hai chỉ so sánh cho người sợ rủi ro: $G$ là $F$ cộng thêm nhiễu.",
+  "en": "Comparing means is not enough, because a risk-averse person may prefer the project with the lower mean. First-order dominance asks for more: at every threshold, $F$ is more likely to exceed it. The two projects can then be paired so that $F$ always pays at least as much as $G$.\n\nSecond-order dominance compares only for the risk-averse: $G$ is $F$ plus noise."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trội bậc nhất, bậc hai",
+    "en": "first-order, second-order dominance"
+   },
+   "text": {
+    "vi": "Cho $F,G$ là hàm phân phối trên $[0,b]$. $F$ trội bậc nhất $G$ nếu $F(x)\\le G(x)$ với mọi $x$. $F$ trội bậc hai $G$ nếu $\\int_0^xF(s)ds\\le\\int_0^xG(s)ds$ với mọi $x$.",
+    "en": "Let $F,G$ be distribution functions on $[0,b]$. $F$ first-order dominates $G$ if $F(x)\\le G(x)$ for all $x$. $F$ second-order dominates $G$ if $\\int_0^xF(s)ds\\le\\int_0^xG(s)ds$ for all $x$."
+   }
+  },
+  {
+   "term": {
+    "vi": "MLRP",
+    "en": "MLRP"
+   },
+   "text": {
+    "vi": "Mật độ $f,g>0$ trên $(0,b)$ có tỷ số hợp lý đơn điệu nếu $f(x)/g(x)$ không giảm theo $x$.",
+    "en": "Densities $f,g>0$ on $(0,b)$ have a monotone likelihood ratio if $f(x)/g(x)$ is nondecreasing in $x$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $F,G$ là hàm phân phối trên $[0,b]$.\n\n(a) $F$ trội bậc nhất $G$ khi và chỉ khi $\\int u\\,dF\\ge\\int u\\,dG$ với mọi hàm $u$ không giảm, bị chặn.\n\n(b) $F$ trội bậc hai $G$ khi và chỉ khi $\\int u\\,dF\\ge\\int u\\,dG$ với mọi hàm $u$ liên tục, không giảm và lõm trên $[0,b]$. Nếu thêm hai trung bình bằng nhau thì không cần $u$ không giảm.\n\n(c) MLRP kéo theo $F$ trội bậc nhất $G$, và trội bậc nhất kéo theo trội bậc hai. Hai chiều ngược đều sai.",
+  "en": "Let $F,G$ be distribution functions on $[0,b]$.\n\n(a) $F$ first-order dominates $G$ if and only if $\\int u\\,dF\\ge\\int u\\,dG$ for every nondecreasing bounded $u$.\n\n(b) $F$ second-order dominates $G$ if and only if $\\int u\\,dF\\ge\\int u\\,dG$ for every continuous, nondecreasing, concave $u$ on $[0,b]$. If the means are also equal, $u$ need not be nondecreasing.\n\n(c) MLRP implies that $F$ first-order dominates $G$, and first-order dominance implies second-order dominance. Both converses fail."
+ },
+ "conditions": [
+  {
+   "viz_key": "cross",
+   "cond": {
+    "vi": "$F(x)\\le G(x)$ tại mọi $x$ (trong (a))",
+    "en": "$F(x)\\le G(x)$ at every $x$ (in (a))"
+   },
+   "role": {
+    "vi": "Loại mọi ngưỡng mà $G$ hấp dẫn hơn.",
+    "en": "It rules out every threshold at which $G$ is more attractive."
+   },
+   "counterexample": {
+    "vi": "$F$ trả $0$ hoặc $3$ với xác suất bằng nhau, $G$ trả chắc chắn $1$. Trung bình của $F$ là $1.5>1$, nhưng $F(0)=\\tfrac12>0=G(0)$. Người có $u(x)=\\min\\{x,1\\}$ được $\\tfrac12$ từ $F$ và $1$ từ $G$.",
+    "en": "$F$ pays $0$ or $3$ with equal probability, $G$ pays $1$ for sure. The mean of $F$ is $1.5>1$, but $F(0)=\\tfrac12>0=G(0)$. A person with $u(x)=\\min\\{x,1\\}$ gets $\\tfrac12$ from $F$ and $1$ from $G$."
+   },
+   "weaker": {
+    "vi": "Nếu chỉ quan tâm người sợ rủi ro, (b) cho phép hai hàm phân phối cắt nhau.",
+    "en": "If only risk-averse people matter, (b) allows the distribution functions to cross."
+   }
+  },
+  {
+   "viz_key": "incr",
+   "cond": {
+    "vi": "$u$ không giảm",
+    "en": "$u$ is nondecreasing"
+   },
+   "role": {
+    "vi": "Khớp với hướng dịch chuyển khối lượng về phía giá trị cao.",
+    "en": "It matches the direction in which mass is moved, toward higher values."
+   },
+   "counterexample": {
+    "vi": "$u(x)=-(x-1)^2$ là lõm nhưng giảm khi $x>1$. $F$ trả chắc chắn $2$, trội bậc nhất $G$ trả chắc chắn $1$. $\\int u\\,dF=-1<0=\\int u\\,dG$.",
+    "en": "$u(x)=-(x-1)^2$ is concave but decreasing for $x>1$. $F$ pays $2$ for sure and first-order dominates $G$, which pays $1$ for sure. $\\int u\\,dF=-1<0=\\int u\\,dG$."
+   },
+   "weaker": {
+    "vi": "Với trung bình bằng nhau, (b) đúng cho mọi $u$ lõm liên tục: chỉ còn lại so sánh rủi ro.",
+    "en": "With equal means, (b) holds for every continuous concave $u$: only the comparison of risk remains."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$f/g$ không giảm (trong (c))",
+    "en": "$f/g$ is nondecreasing (in (c))"
+   },
+   "role": {
+    "vi": "Làm $f-g$ đổi dấu đúng một lần, từ âm sang dương.",
+    "en": "It makes $f-g$ change sign once, from negative to positive."
+   },
+   "counterexample": {
+    "vi": "Trội bậc nhất không cho MLRP. Trên ba giá trị $1,2,3$: $g=(\\tfrac13,\\tfrac13,\\tfrac13)$, $f=(\\tfrac16,\\tfrac12,\\tfrac13)$. Hàm phân phối của $f$ là $(\\tfrac16,\\tfrac23,1)\\le(\\tfrac13,\\tfrac23,1)$, nhưng tỷ số $(\\tfrac12,\\tfrac32,1)$ không đơn điệu.",
+    "en": "First-order dominance does not give MLRP. On the values $1,2,3$: $g=(\\tfrac13,\\tfrac13,\\tfrac13)$, $f=(\\tfrac16,\\tfrac12,\\tfrac13)$. The distribution function of $f$ is $(\\tfrac16,\\tfrac23,1)\\le(\\tfrac13,\\tfrac23,1)$, but the ratio $(\\tfrac12,\\tfrac32,1)$ is not monotone."
+   },
+   "weaker": {
+    "vi": "Cho trội bậc nhất chỉ cần $f-g$ đổi dấu một lần từ âm sang dương.",
+    "en": "For first-order dominance it is enough that $f-g$ changes sign once from negative to positive."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Hàm chỉ thị của $\\{x>t\\}$ kiểm tra từng ngưỡng; chiều ngược dùng cùng một biến đều để sinh cả hai phân phối. (b) là tích phân từng phần hai lần. (c) là đếm số lần đổi dấu.",
+  "en": "(a) The indicator of $\\{x>t\\}$ tests each threshold; the other direction generates both distributions from one uniform variable. (b) is integration by parts twice. (c) counts sign changes."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Trội bậc nhất.",
+    "en": "(a) First-order dominance."
+   },
+   "argument": {
+    "vi": "*Đủ cho trội.* Lấy $u=1_{\\{x>t\\}}$, không giảm: $1-F(t)\\ge1-G(t)$.\n\n*Chiều kia.* Đặt $X(v)=\\inf\\{x:F(x)\\ge v\\}$, $Y(v)=\\inf\\{x:G(x)\\ge v\\}$ với $v$ đều trên $(0,1)$ (thẻ không gian xác suất, phần (c)). Vì $F\\le G$ (điều kiện 1), $\\{x:F(x)\\ge v\\}\\subseteq\\{x:G(x)\\ge v\\}$, nên $X(v)\\ge Y(v)$ với mọi $v$. $u$ không giảm (điều kiện 2) cho $u(X)\\ge u(Y)$; lấy kỳ vọng.",
+    "en": "*Expected utility implies dominance.* Take $u=1_{\\{x>t\\}}$, nondecreasing: $1-F(t)\\ge1-G(t)$.\n\n*The other direction.* Put $X(v)=\\inf\\{x:F(x)\\ge v\\}$, $Y(v)=\\inf\\{x:G(x)\\ge v\\}$ with $v$ uniform on $(0,1)$ (probability spaces card, part (c)). Since $F\\le G$ (condition 1), $\\{x:F(x)\\ge v\\}\\subseteq\\{x:G(x)\\ge v\\}$, so $X(v)\\ge Y(v)$ for every $v$. $u$ nondecreasing (condition 2) gives $u(X)\\ge u(Y)$; take expectations."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Trội bậc hai.",
+    "en": "(b) Second-order dominance."
+   },
+   "argument": {
+    "vi": "Đặt $S_F(x)=\\int_0^xF$. Với $u$ khả vi liên tục hai lần, tích phân từng phần hai lần:\n$$\\int u\\,dF=u(b)-\\int_0^bu'F\\,dx=u(b)-u'(b)S_F(b)+\\int_0^bu''S_F\\,dx.$$\nVậy $\\int u\\,dF-\\int u\\,dG=-u'(b)\\big(S_F(b)-S_G(b)\\big)+\\int_0^bu''(S_F-S_G)dx$. Nếu $S_F\\le S_G$, $u'\\ge0$ (điều kiện 2) và $u''\\le0$, cả hai số hạng $\\ge0$. Hàm $u$ liên tục, không giảm, lõm là giới hạn đều của các hàm trơn như thế.\n\nVì trung bình của $F$ là $b-S_F(b)$, trung bình bằng nhau làm số hạng đầu bằng $0$ và không cần $u'\\ge0$.\n\n*Chiều ngược.* $u(x)=\\min\\{x,t\\}$ lõm, không giảm, và $\\int\\min\\{x,t\\}dF=t-S_F(t)$.",
+    "en": "Put $S_F(x)=\\int_0^xF$. For twice continuously differentiable $u$, integrate by parts twice:\n$$\\int u\\,dF=u(b)-\\int_0^bu'F\\,dx=u(b)-u'(b)S_F(b)+\\int_0^bu''S_F\\,dx.$$\nSo $\\int u\\,dF-\\int u\\,dG=-u'(b)\\big(S_F(b)-S_G(b)\\big)+\\int_0^bu''(S_F-S_G)dx$. If $S_F\\le S_G$, $u'\\ge0$ (condition 2) and $u''\\le0$, both terms are $\\ge0$. A continuous, nondecreasing, concave $u$ is a uniform limit of such smooth functions.\n\nSince the mean of $F$ is $b-S_F(b)$, equal means make the first term $0$, and $u'\\ge0$ is not needed.\n\n*Converse.* $u(x)=\\min\\{x,t\\}$ is concave and nondecreasing, and $\\int\\min\\{x,t\\}dF=t-S_F(t)$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) MLRP kéo theo trội bậc nhất.",
+    "en": "(c) MLRP implies first-order dominance."
+   },
+   "argument": {
+    "vi": "Vì $f/g$ không giảm (điều kiện 3) và $\\int f=\\int g=1$, có $x_0$ với $f\\le g$ bên trái $x_0$ và $f\\ge g$ bên phải. Vậy $F-G$ bắt đầu từ $0$, giảm tới $x_0$, rồi tăng về $0$ tại $b$. Nên $F-G\\le0$. $F\\le G$ cho $S_F\\le S_G$ ngay.",
+    "en": "Since $f/g$ is nondecreasing (condition 3) and $\\int f=\\int g=1$, some $x_0$ has $f\\le g$ to its left and $f\\ge g$ to its right. So $F-G$ starts at $0$, falls until $x_0$, then rises back to $0$ at $b$. Hence $F-G\\le0$. $F\\le G$ gives $S_F\\le S_G$ at once."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Rủi ro đạo đức",
+    "en": "Moral hazard"
+   },
+   "where": {
+    "vi": "MLRP giữa nỗ lực cao và thấp làm lương tối ưu tăng theo sản lượng: kết quả cao là tin tốt về nỗ lực.",
+    "en": "MLRP between high and low effort makes the optimal wage increase in output: a high result is good news about effort."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Atkinson (1970), Journal of Economic Theory 2(3)",
+    "en": "Atkinson (1970), Journal of Economic Theory 2(3)"
+   },
+   "where": {
+    "vi": "So sánh phân phối thu nhập có cùng trung bình bằng đường Lorenz chính là trội bậc hai. Một đường Lorenz nằm trên có nghĩa là mọi hàm phúc lợi lõm đều xếp phân phối ấy cao hơn.",
+    "en": "Ranking income distributions with equal means by Lorenz curves is second-order dominance. A Lorenz curve that lies above means that every concave welfare function ranks that distribution higher."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Kết luận từ trung bình và phương sai.** Phương sai thấp hơn với cùng trung bình không cho trội bậc hai nói chung. Phải kiểm tra mọi $x$.",
+   "en": "**Concluding from mean and variance.** A lower variance with the same mean does not give second-order dominance in general. Every $x$ must be checked."
+  },
+  {
+   "vi": "**Nghĩ rằng trội là một thứ tự đầy đủ.** Phần lớn các cặp phân phối không so sánh được.",
+   "en": "**Treating dominance as a complete order.** Most pairs of distributions cannot be ranked."
+  }
+ ],
+ "prereqs": [
+  "integral-convergence"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "So sánh theo bậc nhất và bậc hai: (a) đều trên $[1,3]$ và đều trên $[0,2]$; (b) đều trên $[1,2]$ và đều trên $[0,3]$.",
+    "en": "Compare by first and second order: (a) uniform on $[1,3]$ and uniform on $[0,2]$; (b) uniform on $[1,2]$ and uniform on $[0,3]$."
+   },
+   "hints": [
+    {
+     "vi": "Vẽ hai hàm phân phối.",
+     "en": "Draw both distribution functions."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Phân phối đầu là phân phối sau cộng $1$: trội bậc nhất, nên cả bậc hai. (b) Hai hàm cắt nhau tại $1.5$: không có trội bậc nhất. Trung bình bằng nhau; $F-G<0$ trên $(0,1.5)$ và $>0$ trên $(1.5,3)$, nên $S_F-S_G$ giảm rồi tăng về $0$, tức $\\le0$: đều trên $[1,2]$ trội bậc hai.",
+    "en": "(a) The first is the second plus $1$: first-order dominance, hence also second-order. (b) The functions cross at $1.5$: no first-order dominance. The means are equal; $F-G<0$ on $(0,1.5)$ and $>0$ on $(1.5,3)$, so $S_F-S_G$ falls and then rises back to $0$, hence is $\\le0$: uniform on $[1,2]$ dominates by second order."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Năng suất $\\theta$ có tiên nghiệm $P(H)=p\\in(0,1)$. Tín hiệu $s$ có mật độ $f_H(s)$, $f_L(s)>0$. Chứng minh $P(H|s)$ không giảm theo $s$ khi và chỉ khi $f_H/f_L$ không giảm.",
+    "en": "Productivity $\\theta$ has prior $P(H)=p\\in(0,1)$. The signal $s$ has densities $f_H(s)$, $f_L(s)>0$. Prove that $P(H|s)$ is nondecreasing in $s$ if and only if $f_H/f_L$ is nondecreasing."
+   },
+   "hints": [
+    {
+     "vi": "Viết hậu nghiệm theo tỷ số $r(s)=f_H/f_L$.",
+     "en": "Write the posterior in terms of $r(s)=f_H/f_L$."
+    }
+   ],
+   "solution": {
+    "vi": "$P(H|s)=\\frac{pf_H}{pf_H+(1-p)f_L}=\\frac{pr(s)}{pr(s)+1-p}$, một hàm tăng ngặt của $r(s)$ vì $0<p<1$. Vậy hai tính đơn điệu tương đương.",
+    "en": "$P(H|s)=\\frac{pf_H}{pf_H+(1-p)f_L}=\\frac{pr(s)}{pr(s)+1-p}$, a strictly increasing function of $r(s)$ because $0<p<1$. So the two monotonicities are equivalent."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Tiết kiệm phòng ngừa.** $\\max_{s\\in[0,w]}u(w-s)+E[v(s+\\tilde y)]$, $u,v$ lõm ngặt, khả vi liên tục ba lần, $v'''>0$, $\\tilde y\\ge0$ bị chặn, nghiệm bên trong. Chứng minh rằng thay $\\tilde y$ bằng một phân phối cùng trung bình nhưng bị trội bậc hai thì $s$ không giảm.",
+    "en": "**Precautionary saving.** $\\max_{s\\in[0,w]}u(w-s)+E[v(s+\\tilde y)]$, $u,v$ strictly concave and three times continuously differentiable, $v'''>0$, $\\tilde y\\ge0$ bounded, interior solution. Prove that replacing $\\tilde y$ by a distribution with the same mean that is second-order dominated does not lower $s$."
+   },
+   "hints": [
+    {
+     "vi": "$-v'$ lõm; dùng (b) với trung bình bằng nhau.",
+     "en": "$-v'$ is concave; use (b) with equal means."
+    }
+   ],
+   "solution": {
+    "vi": "Điều kiện bậc nhất: $u'(w-s)=E[v'(s+\\tilde y)]$. $y\\mapsto-v'(s+y)$ lõm vì $v'''>0$. Theo (b), phân phối rủi ro hơn có $E[-v'(s+\\tilde y)]$ thấp hơn, tức $E[v'(s+\\tilde y)]$ cao hơn với mọi $s$. Tại nghiệm cũ, đạo hàm của mục tiêu là $E[v']-u'\\ge0$. Mục tiêu lõm ngặt theo $s$, nên nghiệm mới không nhỏ hơn.",
+    "en": "First-order condition: $u'(w-s)=E[v'(s+\\tilde y)]$. $y\\mapsto-v'(s+y)$ is concave because $v'''>0$. By (b) the riskier distribution has a lower $E[-v'(s+\\tilde y)]$, that is a higher $E[v'(s+\\tilde y)]$ for every $s$. At the old solution the derivative of the objective is $E[v']-u'\\ge0$. The objective is strictly concave in $s$, so the new solution is not smaller."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "6.D",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$S_F(x)$",
+   "meaning": {
+    "vi": "$\\int_0^xF(s)\\,ds$",
+    "en": "$\\int_0^xF(s)\\,ds$"
+   }
+  }
+ ],
+ "viz": "stochastic-dominance"
+}

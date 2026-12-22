@@ -18,6 +18,10 @@ Mở http://localhost:8000. Mở thẳng file bằng `file://` sẽ không tải
 
 `index.html` bản đồ, `roadmap.html` lộ trình và tiêu chí “đủ”, `card.html?id=` công cụ, `reading.html?ch=` đọc kèm giáo trình, `review.html` ôn tập, `exercise.html?id=` bài tập, `sources.html` nguồn.
 
+## Nội dung tầng 1
+
+61 thẻ trong 11 module: 1.0 chứng minh và giải tích cơ bản, 1.1 đến 1.8 như cũ, 1.9 đại số tuyến tính, 1.10 độ đo và xác suất. Nguồn viết của mỗi thẻ là `cards-src/<id>.txt`. Mô phỏng ngắn dùng `js/core/simple.js`.
+
 ## Thêm nội dung
 
 1. Đặt file vào đúng chỗ:

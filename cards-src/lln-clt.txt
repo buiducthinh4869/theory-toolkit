@@ -1,0 +1,182 @@
+@@ id lln-clt | lln-clt | 1 | 1.10 | 4 | integral-convergence taylor-mvt
+@@ title
+Luật số lớn, định lý giới hạn trung tâm và phương pháp delta
+===
+Laws of large numbers, the central limit theorem and the delta method
+@@ hook
+Khảo sát một nghìn hộ. Trung bình mẫu gần trung bình thật đến đâu, và vì sao công thức sai số chuẩn không cần biết phân phối thu nhập?
+===
+A survey covers a thousand households. How close is the sample mean to the true mean, and why does the standard error formula not need the income distribution?
+@@ intuition
+Khi cộng nhiều cú sốc độc lập, các cú sốc triệt tiêu lẫn nhau: phương sai của trung bình giảm như $1/n$. Đó là luật số lớn.
+
+Phóng to phần sai lệch còn lại lên $\sqrt n$ lần, hình dạng của từng cú sốc biến mất và chỉ còn phương sai. Phân phối giới hạn luôn là chuẩn.
+===
+When many independent shocks are added, they offset each other: the variance of the average falls like $1/n$. That is the law of large numbers.
+
+Magnify the remaining deviation by $\sqrt n$ and the shape of the individual shocks disappears; only the variance remains. The limit is always normal.
+@@ def hội tụ theo xác suất, theo phân phối | convergence in probability, in distribution
+$X_n\to_pX$ nếu $P(|X_n-X|>\varepsilon)\to0$ với mọi $\varepsilon>0$. $X_n\to_dX$ nếu $P(X_n\le x)\to P(X\le x)$ tại mọi $x$ mà hàm phân phối của $X$ liên tục.
+===
+$X_n\to_pX$ if $P(|X_n-X|>\varepsilon)\to0$ for all $\varepsilon>0$. $X_n\to_dX$ if $P(X_n\le x)\to P(X\le x)$ at every $x$ where the distribution function of $X$ is continuous.
+@@ statement
+Cho $X_1,X_2,\dots$ độc lập, cùng phân phối, $\bar X_n=\tfrac1n\sum_{i\le n}X_i$.
+
+(a) **Luật số lớn.** Nếu $E|X_1|<\infty$ và $\mu=E[X_1]$, thì $\bar X_n\to\mu$ hầu chắc chắn, nên cũng theo xác suất.
+
+(b) **Giới hạn trung tâm.** Nếu $\sigma^2=\operatorname{Var}X_1\in(0,\infty)$, thì $\sqrt n(\bar X_n-\mu)/\sigma\to_dN(0,1)$.
+
+(c) **Phương pháp delta.** Nếu $\sqrt n(T_n-\mu)\to_dN(0,\sigma^2)$ và $g$ khả vi tại $\mu$, thì $\sqrt n(g(T_n)-g(\mu))\to_dN(0,g'(\mu)^2\sigma^2)$.
+
+(d) **Slutsky.** Nếu $X_n\to_dX$ và $Y_n\to_pc$ với $c$ là hằng số, thì $X_nY_n\to_dcX$ và $X_n+Y_n\to_dX+c$. Nên $\sigma$ trong (b) thay được bằng một ước lượng vững.
+===
+Let $X_1,X_2,\dots$ be independent and identically distributed, $\bar X_n=\tfrac1n\sum_{i\le n}X_i$.
+
+(a) **Law of large numbers.** If $E|X_1|<\infty$ and $\mu=E[X_1]$, then $\bar X_n\to\mu$ almost surely, hence in probability.
+
+(b) **Central limit theorem.** If $\sigma^2=\operatorname{Var}X_1\in(0,\infty)$, then $\sqrt n(\bar X_n-\mu)/\sigma\to_dN(0,1)$.
+
+(c) **Delta method.** If $\sqrt n(T_n-\mu)\to_dN(0,\sigma^2)$ and $g$ is differentiable at $\mu$, then $\sqrt n(g(T_n)-g(\mu))\to_dN(0,g'(\mu)^2\sigma^2)$.
+
+(d) **Slutsky.** If $X_n\to_dX$ and $Y_n\to_pc$ with $c$ constant, then $X_nY_n\to_dcX$ and $X_n+Y_n\to_dX+c$. So $\sigma$ in (b) can be replaced by a consistent estimate.
+@@ cond mean | $E|X_1|<\infty$ (trong (a)) | $E|X_1|<\infty$ (in (a))
+@@ role
+Làm đuôi đủ mỏng để một quan sát không thể áp đảo trung bình.
+===
+It makes the tails thin enough that no single observation dominates the average.
+@@ counter
+Phân phối Cauchy, mật độ $\tfrac1{\pi(1+x^2)}$: $\bar X_n$ có đúng phân phối của $X_1$ với mọi $n$. Mẫu lớn không giúp gì.
+===
+The Cauchy distribution, density $\tfrac1{\pi(1+x^2)}$: $\bar X_n$ has exactly the distribution of $X_1$ for every $n$. A larger sample does not help.
+@@ weaker
+Nếu $E[X_1^+]=\infty$ và $E[X_1^-]<\infty$, $\bar X_n\to\infty$. Trung vị mẫu vẫn vững dưới điều kiện yếu hơn nhiều.
+===
+If $E[X_1^+]=\infty$ and $E[X_1^-]<\infty$, then $\bar X_n\to\infty$. The sample median is consistent under much weaker conditions.
+@@ cond indep | Các quan sát độc lập | The observations are independent
+@@ role
+Làm hiệp phương sai bằng $0$, nên phương sai của tổng chỉ tăng như $n$.
+===
+It makes covariances $0$, so the variance of the sum grows only like $n$.
+@@ counter
+Mọi hộ cùng chịu một cú sốc: $X_i=Z$ với mọi $i$. $\bar X_n=Z$ không hội tụ về $\mu$ với mọi $n$.
+===
+All households share one shock: $X_i=Z$ for every $i$. $\bar X_n=Z$ does not approach $\mu$ for any $n$.
+@@ weaker
+Chỉ cần $\operatorname{Var}(\bar X_n)\to0$ cho hội tụ theo xác suất. Với dữ liệu phụ thuộc theo thời gian có định lý ergodic; với dữ liệu theo cụm, số cụm phải tăng.
+===
+For convergence in probability $\operatorname{Var}(\bar X_n)\to0$ is enough. For time-dependent data there are ergodic theorems; for clustered data the number of clusters must grow.
+@@ cond - | $\sigma^2<\infty$ (trong (b)) | $\sigma^2<\infty$ (in (b))
+@@ role
+Làm $\sqrt n$ là tốc độ đúng.
+===
+It makes $\sqrt n$ the right scale.
+@@ counter
+Pareto với $P(X>x)=x^{-3/2}$, $x\ge1$: $\mu=3$ hữu hạn, phương sai vô hạn. $\sqrt n(\bar X_n-\mu)$ không hội tụ theo phân phối: sai số có cỡ $n^{-1/3}$, và giới hạn sau khi chuẩn hóa đúng là một phân phối ổn định lệch, không phải chuẩn.
+===
+Pareto with $P(X>x)=x^{-3/2}$, $x\ge1$: $\mu=3$ is finite, the variance is infinite. $\sqrt n(\bar X_n-\mu)$ does not converge in distribution: the error is of order $n^{-1/3}$, and the limit under the right scaling is a skewed stable law, not a normal.
+@@ weaker
+Các quan sát không cần cùng phân phối: điều kiện Lindeberg thay cho nó. Với phụ thuộc yếu, thay $\sigma^2$ bằng phương sai dài hạn.
+===
+Identical distributions are not needed: the Lindeberg condition replaces them. Under weak dependence replace $\sigma^2$ by the long-run variance.
+@@ sketch
+Với phương sai hữu hạn, luật số lớn là bất đẳng thức Chebyshev. Giới hạn trung tâm đi qua hàm đặc trưng: của một tổng độc lập là một tích, và khai triển Taylor bậc hai chỉ giữ lại trung bình và phương sai. Delta là khai triển bậc nhất của $g$.
+===
+With finite variance the law of large numbers is Chebyshev's inequality. The central limit theorem goes through characteristic functions: for an independent sum it is a product, and a second-order Taylor expansion keeps only the mean and the variance. Delta is a first-order expansion of $g$.
+@@ step 1,2
+(a) Luật số lớn, khi phương sai hữu hạn.
+--
+Với $Z\ge0$ và $c>0$, $c1_{\{Z\ge c\}}\le Z$ cho $P(Z\ge c)\le E[Z]/c$ (Markov). Với $Z=(\bar X_n-\mu)^2$, $c=\varepsilon^2$: $P(|\bar X_n-\mu|\ge\varepsilon)\le\frac{\operatorname{Var}\bar X_n}{\varepsilon^2}=\frac{\sigma^2}{n\varepsilon^2}\to0$, vì độc lập cho $\operatorname{Var}\sum X_i=n\sigma^2$ (điều kiện 2).
+
+Trường hợp chỉ có $E|X_1|<\infty$ và hội tụ hầu chắc chắn là luật mạnh (Durrett, mục 2.4), trích dẫn, không chứng minh ở đây.
+===
+(a) Law of large numbers, with finite variance.
+--
+For $Z\ge0$ and $c>0$, $c1_{\{Z\ge c\}}\le Z$ gives $P(Z\ge c)\le E[Z]/c$ (Markov). With $Z=(\bar X_n-\mu)^2$, $c=\varepsilon^2$: $P(|\bar X_n-\mu|\ge\varepsilon)\le\frac{\operatorname{Var}\bar X_n}{\varepsilon^2}=\frac{\sigma^2}{n\varepsilon^2}\to0$, because independence gives $\operatorname{Var}\sum X_i=n\sigma^2$ (condition 2).
+
+The case with only $E|X_1|<\infty$, and almost sure convergence, is the strong law (Durrett, section 2.4), cited and not proved here.
+@@ step 2,3
+(b) Giới hạn trung tâm.
+--
+Đặt $Z_i=(X_i-\mu)/\sigma$, $\varphi(t)=E[e^{itZ_1}]$. Vì $E[Z_1]=0$, $E[Z_1^2]=1$ (điều kiện 3), $\varphi(t)=1-\tfrac{t^2}2+o(t^2)$ khi $t\to0$. Độc lập (điều kiện 2) cho hàm đặc trưng của $\tfrac1{\sqrt n}\sum Z_i$:
+$$\varphi\big(\tfrac t{\sqrt n}\big)^n=\Big(1-\frac{t^2}{2n}+o\big(\tfrac1n\big)\Big)^n\to e^{-t^2/2},$$
+hàm đặc trưng của $N(0,1)$. Định lý liên tục Lévy (Durrett, chương 3, trích dẫn) biến hội tụ này thành hội tụ theo phân phối.
+===
+(b) Central limit theorem.
+--
+Put $Z_i=(X_i-\mu)/\sigma$, $\varphi(t)=E[e^{itZ_1}]$. Since $E[Z_1]=0$, $E[Z_1^2]=1$ (condition 3), $\varphi(t)=1-\tfrac{t^2}2+o(t^2)$ as $t\to0$. Independence (condition 2) gives the characteristic function of $\tfrac1{\sqrt n}\sum Z_i$:
+$$\varphi\big(\tfrac t{\sqrt n}\big)^n=\Big(1-\frac{t^2}{2n}+o\big(\tfrac1n\big)\Big)^n\to e^{-t^2/2},$$
+the characteristic function of $N(0,1)$. Lévy's continuity theorem (Durrett, chapter 3, cited) turns this into convergence in distribution.
+@@ step
+(c) Delta từ Slutsky.
+--
+Đặt $\psi(t)=\frac{g(t)-g(\mu)}{t-\mu}$ với $t\ne\mu$ và $\psi(\mu)=g'(\mu)$; $\psi$ liên tục tại $\mu$ vì $g$ khả vi tại đó. $T_n\to_p\mu$, vì $T_n-\mu$ là $\tfrac1{\sqrt n}$ nhân một biến hội tụ theo phân phối. Vậy $\psi(T_n)\to_pg'(\mu)$, và $\sqrt n(g(T_n)-g(\mu))=\psi(T_n)\cdot\sqrt n(T_n-\mu)\to_dg'(\mu)N(0,\sigma^2)$ theo Slutsky. (d) là kết quả chuẩn, được dùng mà không chứng minh ở đây.
+===
+(c) Delta from Slutsky.
+--
+Put $\psi(t)=\frac{g(t)-g(\mu)}{t-\mu}$ for $t\ne\mu$ and $\psi(\mu)=g'(\mu)$; $\psi$ is continuous at $\mu$ because $g$ is differentiable there. $T_n\to_p\mu$, since $T_n-\mu$ is $\tfrac1{\sqrt n}$ times a variable that converges in distribution. So $\psi(T_n)\to_pg'(\mu)$, and $\sqrt n(g(T_n)-g(\mu))=\psi(T_n)\cdot\sqrt n(T_n-\mu)\to_dg'(\mu)N(0,\sigma^2)$ by Slutsky. (d) is standard and is used without proof here.
+@@ use Suy diễn trong kinh tế lượng | Inference in econometrics
+$\sqrt n(\hat\beta-\beta)=\big(\tfrac1nX^\top X\big)^{-1}\tfrac1{\sqrt n}X^\top u$: luật số lớn cho thừa số đầu, giới hạn trung tâm cho thừa số sau, Slutsky ghép lại.
+===
+$\sqrt n(\hat\beta-\beta)=\big(\tfrac1nX^\top X\big)^{-1}\tfrac1{\sqrt n}X^\top u$: the law of large numbers handles the first factor, the central limit theorem the second, and Slutsky joins them.
+@@ use Gabaix (2011), Econometrica 79(3) | Gabaix (2011), Econometrica 79(3)
+Quy mô doanh nghiệp có đuôi rất dày, nên cú sốc riêng của các hãng lớn không triệt tiêu theo $1/\sqrt n$ và có thể tạo biến động tổng thể.
+===
+Firm sizes have very fat tails, so the idiosyncratic shocks of large firms do not average out at rate $1/\sqrt n$ and can generate aggregate fluctuations.
+@@ pit
+**Nghĩ rằng dữ liệu trở nên chuẩn khi $n$ lớn.** Chỉ trung bình (đã chuẩn hóa) gần chuẩn. Phân phối thu nhập vẫn lệch với mọi $n$.
+===
+**Thinking that the data become normal for large $n$.** Only the standardized mean does. Income stays skewed for every $n$.
+@@ pit
+**Dùng delta khi $g'(\mu)=0$.** Giới hạn là $0$, không phải phân phối hữu ích. Cần khai triển bậc hai; xem bài tập 2.
+===
+**Using delta when $g'(\mu)=0$.** The limit is $0$, not a useful distribution. A second-order expansion is needed; see exercise 2.
+@@ ex 1
+Ước lượng tỷ lệ $p$ với sai số không quá $0.03$ và xác suất ít nhất $0.95$. Tìm $n$ theo Chebyshev và theo giới hạn trung tâm, không biết trước $p$.
+===
+Estimate a share $p$ within $0.03$ with probability at least $0.95$. Find $n$ by Chebyshev and by the central limit theorem, without knowing $p$.
+@@ hint
+$p(1-p)\le\tfrac14$.
+===
+$p(1-p)\le\tfrac14$.
+@@ sol
+Chebyshev: $\frac{1/4}{n\cdot0.0009}\le0.05$ cho $n\ge5556$. Giới hạn trung tâm: $1.96\cdot\frac{0.5}{\sqrt n}\le0.03$ cho $n\ge1068$. Chebyshev đúng với mọi $n$ nhưng thận trọng; cách sau là xấp xỉ.
+===
+Chebyshev: $\frac{1/4}{n\cdot0.0009}\le0.05$ gives $n\ge5556$. Central limit theorem: $1.96\cdot\frac{0.5}{\sqrt n}\le0.03$ gives $n\ge1068$. Chebyshev is valid for every $n$ but conservative; the second is an approximation.
+@@ ex 2
+(a) $X_i>0$ có trung bình $\mu>0$, phương sai $\sigma^2$. Tìm phân phối giới hạn của $\sqrt n(\ln\bar X_n-\ln\mu)$. (b) Khi $\mu=0$, tìm giới hạn của $n\bar X_n^2/\sigma^2$.
+===
+(a) $X_i>0$ with mean $\mu>0$ and variance $\sigma^2$. Find the limit distribution of $\sqrt n(\ln\bar X_n-\ln\mu)$. (b) When $\mu=0$, find the limit of $n\bar X_n^2/\sigma^2$.
+@@ hint
+(b) Bình phương là hàm liên tục, và hội tụ theo phân phối được hàm liên tục giữ.
+===
+(b) Squaring is continuous, and continuous functions preserve convergence in distribution.
+@@ sol
+(a) $g=\ln$, $g'(\mu)=1/\mu$: $N(0,\sigma^2/\mu^2)$. Sai số chuẩn của log là hệ số biến thiên chia $\sqrt n$. (b) $\sqrt n\bar X_n/\sigma\to_dZ\sim N(0,1)$, nên $n\bar X_n^2/\sigma^2\to_dZ^2$, phân phối $\chi^2_1$: tốc độ $n$, không phải $\sqrt n$.
+===
+(a) $g=\ln$, $g'(\mu)=1/\mu$: $N(0,\sigma^2/\mu^2)$. The standard error of the log is the coefficient of variation over $\sqrt n$. (b) $\sqrt n\bar X_n/\sigma\to_dZ\sim N(0,1)$, so $n\bar X_n^2/\sigma^2\to_dZ^2$, the $\chi^2_1$ distribution: the rate is $n$, not $\sqrt n$.
+@@ ex 3
+Có $G$ làng, mỗi làng $m$ hộ. $X_{gi}=\mu+a_g+e_{gi}$ với $a_g$, $e_{gi}$ độc lập, trung bình $0$, phương sai $\sigma_a^2$, $\sigma_e^2$. (a) Tính $\operatorname{Var}\bar X$. (b) Chứng minh trung bình mẫu không vững khi $m\to\infty$ và $G$ cố định, nếu $\sigma_a^2>0$. (c) Tính tỷ số so với công thức coi mọi hộ độc lập.
+===
+There are $G$ villages with $m$ households each. $X_{gi}=\mu+a_g+e_{gi}$ with independent $a_g$, $e_{gi}$ of mean $0$ and variances $\sigma_a^2$, $\sigma_e^2$. (a) Compute $\operatorname{Var}\bar X$. (b) Prove that the sample mean is not consistent as $m\to\infty$ with $G$ fixed when $\sigma_a^2>0$. (c) Compute the ratio to the formula that treats all households as independent.
+@@ hint
+$\bar X=\mu+\bar a+\bar e$.
+===
+$\bar X=\mu+\bar a+\bar e$.
+@@ sol
+(a) $\operatorname{Var}\bar X=\frac{\sigma_a^2}G+\frac{\sigma_e^2}{Gm}$.
+
+(b) $\bar e\to_p0$ khi $m\to\infty$, nên $\bar X\to_p\mu+\bar a$, với $\operatorname{Var}\bar a=\sigma_a^2/G>0$: giới hạn không phải là $\mu$.
+
+(c) Công thức ngây thơ là $\frac{\sigma_a^2+\sigma_e^2}{Gm}$. Tỷ số là $1+(m-1)c$ với $c=\frac{\sigma_a^2}{\sigma_a^2+\sigma_e^2}$ là tương quan trong cụm. Với $c=0.1$, $m=21$, phương sai thật gấp ba.
+===
+(a) $\operatorname{Var}\bar X=\frac{\sigma_a^2}G+\frac{\sigma_e^2}{Gm}$.
+
+(b) $\bar e\to_p0$ as $m\to\infty$, so $\bar X\to_p\mu+\bar a$, with $\operatorname{Var}\bar a=\sigma_a^2/G>0$: the limit is not $\mu$.
+
+(c) The naive formula is $\frac{\sigma_a^2+\sigma_e^2}{Gm}$. The ratio is $1+(m-1)c$ with $c=\frac{\sigma_a^2}{\sigma_a^2+\sigma_e^2}$ the intracluster correlation. With $c=0.1$, $m=21$ the true variance is three times larger.
+@@ note $\to_p,\ \to_d$
+hội tụ theo xác suất, theo phân phối
+===
+convergence in probability, in distribution
+@@ src durrett | - | - | 76 | 2.4 Strong Law of Large Numbers | verified
+@@ src durrett | - | - | 113 | Chapter 3, Central Limit Theorems | verified

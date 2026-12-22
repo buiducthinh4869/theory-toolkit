@@ -743,7 +743,8 @@
     "en": "Hessian and definiteness"
    },
    "prereqs": [
-    "convex-sets-functions"
+    "convex-sets-functions",
+    "spectral-theorem"
    ],
    "viz_plan": "Quadratic form with three draggable entries: surface contours, eigenvalues and leading minors together.",
    "breaks": "semidefinite case: leading minors >= 0 do not suffice; x^4 is strictly convex with a zero second derivative",
@@ -989,7 +990,8 @@
     "en": "Unconstrained optimization"
    },
    "prereqs": [
-    "hessian-definiteness"
+    "hessian-definiteness",
+    "taylor-mvt"
    ],
    "viz_plan": "Contours of z = x^3 - 3x + x y^2 with a draggable point, its gradient and local quadratic form.",
    "breaks": "interior point; second-order condition: saddle; concavity: a local maximum that is not global",
@@ -1053,7 +1055,9 @@
     "en": "Implicit function theorem"
    },
    "prereqs": [
-    "unconstrained-foc-soc"
+    "unconstrained-foc-soc",
+    "banach-fixed-point",
+    "taylor-mvt"
    ],
    "viz_plan": "Level curve F(x, a) = 0 with a draggable point and its tangent slope -F_a / F_x.",
    "breaks": "F_x = 0: vertical tangent, two branches",
@@ -1554,7 +1558,8 @@
     "en": "Linear systems in two dimensions"
    },
    "prereqs": [
-    "linear-ode"
+    "linear-ode",
+    "eigen-diagonalization"
    ],
    "viz_plan": "Phase portrait with a matrix set by dragging its point in the trace–determinant plane; eigenvectors drawn.",
    "breaks": "negative real parts: saddle, source, centre",

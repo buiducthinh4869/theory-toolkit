@@ -1,0 +1,180 @@
+@@ id taylor-mvt | taylor-mvt | 1 | 1.0 | 2 | quantifiers-proof weierstrass
+@@ title
+Định lý giá trị trung bình và Taylor
+===
+The mean value theorem and Taylor's theorem
+@@ hook
+Lãi suất tăng nửa điểm phần trăm. Đạo hàm cho biết thay đổi xấp xỉ của giá trái phiếu. Sai số của phép xấp xỉ ấy lớn đến đâu?
+===
+The interest rate rises by half a point. The derivative gives the approximate change in a bond price. How large can the error of that approximation be?
+@@ intuition
+Đi 100 km trong hai giờ thì có lúc đồng hồ chỉ đúng 50 km/h: độ dốc trung bình bằng độ dốc tức thời tại một điểm nào đó. Taylor lặp lại ý này. Sai số của đa thức xấp xỉ bậc $n$ có dạng của số hạng kế tiếp, với đạo hàm lấy tại một điểm ở giữa.
+
+Vì thế một cận trên của đạo hàm bậc hai cho ngay cận trên của sai số tuyến tính hóa.
+===
+Drive 100 km in two hours and at some moment the speedometer reads exactly 50 km/h: the average slope equals the slope at some point in between. Taylor repeats the idea. The error of the polynomial of degree $n$ has the form of the next term, with the derivative taken at a point in between.
+
+So a bound on the second derivative gives at once a bound on the error of linearization.
+@@ def đoạn thẳng nối hai điểm | segment between two points
+$[x,x+h]=\{x+th:t\in[0,1]\}\subseteq\mathbb{R}^n$.
+===
+$[x,x+h]=\{x+th:t\in[0,1]\}\subseteq\mathbb{R}^n$.
+@@ statement
+(a) **Giá trị trung bình.** Nếu $f:[a,b]\to\mathbb{R}$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$, có $\xi\in(a,b)$ với $f(b)-f(a)=f'(\xi)(b-a)$.
+
+(b) **Taylor, phần dư Lagrange.** Nếu $f^{(n)}$ liên tục trên $[a,b]$ và $f^{(n+1)}$ tồn tại trên $(a,b)$, có $\xi\in(a,b)$ với
+$$f(b)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(b-a)^k+\frac{f^{(n+1)}(\xi)}{(n+1)!}(b-a)^{n+1}.$$
+
+(c) **Nhiều biến.** Cho $U\subseteq\mathbb{R}^n$ mở, $f:U\to\mathbb{R}$ khả vi liên tục hai lần và $[x,x+h]\subseteq U$. Có $\theta\in(0,1)$ với $f(x+h)=f(x)+\nabla f(x)\cdot h+\tfrac12h^\top D^2f(x+\theta h)h$.
+
+(d) **Hàm nhận giá trị véctơ.** Nếu $F:U\to\mathbb{R}^m$ khả vi liên tục và $[x,y]\subseteq U$, thì $\|F(y)-F(x)\|\le\max_{z\in[x,y]}\|DF(z)\|\,\|y-x\|$. Đẳng thức như ở (a) có thể sai.
+===
+(a) **Mean value.** If $f:[a,b]\to\mathbb{R}$ is continuous on $[a,b]$ and differentiable on $(a,b)$, there is $\xi\in(a,b)$ with $f(b)-f(a)=f'(\xi)(b-a)$.
+
+(b) **Taylor, Lagrange remainder.** If $f^{(n)}$ is continuous on $[a,b]$ and $f^{(n+1)}$ exists on $(a,b)$, there is $\xi\in(a,b)$ with
+$$f(b)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(b-a)^k+\frac{f^{(n+1)}(\xi)}{(n+1)!}(b-a)^{n+1}.$$
+
+(c) **Several variables.** Let $U\subseteq\mathbb{R}^n$ be open, $f:U\to\mathbb{R}$ twice continuously differentiable and $[x,x+h]\subseteq U$. There is $\theta\in(0,1)$ with $f(x+h)=f(x)+\nabla f(x)\cdot h+\tfrac12h^\top D^2f(x+\theta h)h$.
+
+(d) **Vector values.** If $F:U\to\mathbb{R}^m$ is continuously differentiable and $[x,y]\subseteq U$, then $\|F(y)-F(x)\|\le\max_{z\in[x,y]}\|DF(z)\|\,\|y-x\|$. An equality like (a) can fail.
+@@ cond diff | $f$ khả vi trên $(a,b)$ | $f$ is differentiable on $(a,b)$
+@@ role
+Tại cực trị bên trong, đạo hàm phải tồn tại để bằng $0$.
+===
+At an interior extremum the derivative must exist in order to be $0$.
+@@ counter
+$f(x)=|x|$ trên $[-1,1]$: độ dốc trung bình là $0$, nhưng $f'=\pm1$ ở mọi điểm khả vi.
+===
+$f(x)=|x|$ on $[-1,1]$: the average slope is $0$, but $f'=\pm1$ wherever it exists.
+@@ weaker
+Đạo hàm được phép bằng $\pm\infty$ tại vài điểm. Với hàm lồi, có $\xi$ mà độ dốc trung bình là một subgradient tại $\xi$.
+===
+The derivative may be $\pm\infty$ at some points. For a convex function there is $\xi$ at which the average slope is a subgradient.
+@@ cond cont | $f$ liên tục tại hai đầu mút | $f$ is continuous at the endpoints
+@@ role
+Nối giá trị ở biên với giá trị bên trong, và cho $f$ đạt cực trị trên $[a,b]$.
+===
+It links the boundary values to the interior and lets $f$ attain its extrema on $[a,b]$.
+@@ counter
+$f(x)=x$ trên $[0,1)$, $f(1)=0$. Độ dốc trung bình là $0$ nhưng $f'=1$ trên $(0,1)$.
+===
+$f(x)=x$ on $[0,1)$, $f(1)=0$. The average slope is $0$ but $f'=1$ on $(0,1)$.
+@@ weaker
+Không cần khả vi tại đầu mút: $\sqrt x$ trên $[0,1]$ vẫn áp dụng được, với $\xi=\tfrac14$.
+===
+Differentiability at the endpoints is not needed: $\sqrt x$ on $[0,1]$ is covered, with $\xi=\tfrac14$.
+@@ cond - | $f$ nhận giá trị thực (cho đẳng thức ở (a)) | $f$ is real-valued (for the equality in (a))
+@@ role
+Mỗi tọa độ có điểm $\xi$ riêng; với một tọa độ thì không có xung đột.
+===
+Each coordinate has its own $\xi$; with one coordinate there is no conflict.
+@@ counter
+$F(t)=(\cos t,\sin t)$ trên $[0,2\pi]$: $F(2\pi)-F(0)=0$ nhưng $\|F'(t)\|=1$ với mọi $t$.
+===
+$F(t)=(\cos t,\sin t)$ on $[0,2\pi]$: $F(2\pi)-F(0)=0$ but $\|F'(t)\|=1$ for every $t$.
+@@ weaker
+Dạng tích phân luôn đúng: $F(y)-F(x)=\int_0^1DF(x+t(y-x))(y-x)\,dt$.
+===
+The integral form always holds: $F(y)-F(x)=\int_0^1DF(x+t(y-x))(y-x)\,dt$.
+@@ sketch
+Trừ đi đường thẳng hoặc đa thức để được một hàm bằng nhau ở hai đầu. Hàm ấy có cực trị bên trong, nơi đạo hàm bằng $0$. Trường hợp nhiều biến là trường hợp một biến dọc đoạn thẳng.
+===
+Subtract a line or a polynomial to get a function with equal values at both ends. It has an interior extremum, where the derivative is $0$. Several variables reduce to one variable along the segment.
+@@ step 1,2
+Rolle: nếu thêm $f(a)=f(b)$ thì có $\xi\in(a,b)$ với $f'(\xi)=0$. Từ đó có (a).
+--
+Theo định lý Weierstrass, $f$ liên tục trên $[a,b]$ (điều kiện 2) đạt max và min. Nếu cả hai ở đầu mút thì $f$ là hằng số và mọi $\xi$ dùng được. Nếu không, một cực trị $\xi$ nằm trong $(a,b)$. Tại đó thương sai phân hai phía có dấu ngược nhau, và vì $f'(\xi)$ tồn tại (điều kiện 1) nó bằng $0$.
+
+Với (a), áp dụng cho $g(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)$, có $g(a)=g(b)=f(a)$.
+===
+Rolle: if in addition $f(a)=f(b)$, there is $\xi\in(a,b)$ with $f'(\xi)=0$. This gives (a).
+--
+By the Weierstrass theorem $f$, continuous on $[a,b]$ (condition 2), attains a maximum and a minimum. If both are at endpoints, $f$ is constant and every $\xi$ works. Otherwise an extremum $\xi$ lies in $(a,b)$. There the one-sided difference quotients have opposite signs, and since $f'(\xi)$ exists (condition 1) it is $0$.
+
+For (a), apply this to $g(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)$, which has $g(a)=g(b)=f(a)$.
+@@ step 1
+(b) Phần dư Lagrange.
+--
+Chọn số $M$ sao cho $g(t)=f(b)-\sum_{k=0}^n\frac{f^{(k)}(t)}{k!}(b-t)^k-M(b-t)^{n+1}$ có $g(a)=0$. Cũng có $g(b)=0$. Khi lấy đạo hàm, các số hạng của tổng triệt tiêu từng cặp:
+$$g'(t)=-\frac{f^{(n+1)}(t)}{n!}(b-t)^n+(n+1)M(b-t)^n.$$
+Rolle cho $\xi\in(a,b)$ với $g'(\xi)=0$, tức $M=\frac{f^{(n+1)}(\xi)}{(n+1)!}$. Điều kiện $g(a)=0$ là công thức cần chứng minh.
+===
+(b) The Lagrange remainder.
+--
+Choose the number $M$ so that $g(t)=f(b)-\sum_{k=0}^n\frac{f^{(k)}(t)}{k!}(b-t)^k-M(b-t)^{n+1}$ has $g(a)=0$. Also $g(b)=0$. In the derivative the terms of the sum cancel in pairs:
+$$g'(t)=-\frac{f^{(n+1)}(t)}{n!}(b-t)^n+(n+1)M(b-t)^n.$$
+Rolle gives $\xi\in(a,b)$ with $g'(\xi)=0$, that is $M=\frac{f^{(n+1)}(\xi)}{(n+1)!}$. The equation $g(a)=0$ is the claimed formula.
+@@ step 3
+(c) và (d).
+--
+(c) $\varphi(t)=f(x+th)$ có $\varphi'(t)=\nabla f(x+th)\cdot h$ và $\varphi''(t)=h^\top D^2f(x+th)h$. Dùng (b) trên $[0,1]$ với $n=1$.
+
+(d) Nếu $F(y)=F(x)$ thì xong. Nếu không, đặt $v=\frac{F(y)-F(x)}{\|F(y)-F(x)\|}$ và $\varphi(t)=v\cdot F(x+t(y-x))$, một hàm thực (điều kiện 3). (a) cho $\|F(y)-F(x)\|=\varphi(1)-\varphi(0)=v\cdot DF(z)(y-x)\le\|DF(z)\|\,\|y-x\|$ với một $z\in[x,y]$.
+===
+(c) and (d).
+--
+(c) $\varphi(t)=f(x+th)$ has $\varphi'(t)=\nabla f(x+th)\cdot h$ and $\varphi''(t)=h^\top D^2f(x+th)h$. Use (b) on $[0,1]$ with $n=1$.
+
+(d) If $F(y)=F(x)$ there is nothing to prove. Otherwise put $v=\frac{F(y)-F(x)}{\|F(y)-F(x)\|}$ and $\varphi(t)=v\cdot F(x+t(y-x))$, a real function (condition 3). (a) gives $\|F(y)-F(x)\|=\varphi(1)-\varphi(0)=v\cdot DF(z)(y-x)\le\|DF(z)\|\,\|y-x\|$ for some $z\in[x,y]$.
+@@ use Điều kiện bậc hai và phương pháp delta | Second-order conditions and the delta method
+Dấu của $D^2f$ quyết định cực trị vì số hạng bậc hai của (c) trội khi $\nabla f=0$. Phân phối tiệm cận của $g(\bar X_n)$ cũng đến từ khai triển bậc nhất.
+===
+The sign of $D^2f$ decides an extremum because the second-order term of (c) dominates when $\nabla f=0$. The asymptotic distribution of $g(\bar X_n)$ also comes from a first-order expansion.
+@@ use Phần bù rủi ro Arrow–Pratt | The Arrow–Pratt risk premium
+Với rủi ro nhỏ có trung bình $0$ và phương sai $\sigma^2$, khai triển hai vế của $Eu(w+\varepsilon)=u(w-\pi)$ cho $\pi\approx-\tfrac12\sigma^2u''(w)/u'(w)$.
+===
+For a small risk with mean $0$ and variance $\sigma^2$, expanding both sides of $Eu(w+\varepsilon)=u(w-\pi)$ gives $\pi\approx-\tfrac12\sigma^2u''(w)/u'(w)$.
+@@ pit
+**Dùng một $\xi$ chung cho nhiều tọa độ.** Khi tuyến tính hóa một hệ phương trình, mỗi hàng có điểm trung gian riêng.
+===
+**Using one $\xi$ for several coordinates.** When a system of equations is linearized, each row has its own intermediate point.
+@@ pit
+**Nghĩ rằng chuỗi Taylor luôn hội tụ về hàm.** $f(x)=e^{-1/x^2}$, $f(0)=0$, có mọi đạo hàm tại $0$ bằng $0$ nhưng $f\ne0$.
+===
+**Thinking that a Taylor series always converges to the function.** $f(x)=e^{-1/x^2}$, $f(0)=0$, has all derivatives $0$ at $0$, yet $f\ne0$.
+@@ ex 1
+Tìm $\xi$ của (a) cho $f(x)=x^2$ trên $[a,b]$ và cho $f(x)=\ln x$ trên $[1,e]$.
+===
+Find the $\xi$ of (a) for $f(x)=x^2$ on $[a,b]$ and for $f(x)=\ln x$ on $[1,e]$.
+@@ hint
+Giải $f'(\xi)$ bằng độ dốc trung bình.
+===
+Set $f'(\xi)$ equal to the average slope.
+@@ sol
+$2\xi=\frac{b^2-a^2}{b-a}=a+b$, nên $\xi=\frac{a+b}2$. Với $\ln$: $\frac1\xi=\frac1{e-1}$, nên $\xi=e-1\approx1.718\in(1,e)$.
+===
+$2\xi=\frac{b^2-a^2}{b-a}=a+b$, so $\xi=\frac{a+b}2$. For $\ln$: $\frac1\xi=\frac1{e-1}$, so $\xi=e-1\approx1.718\in(1,e)$.
+@@ ex 2
+Chứng minh $x-\tfrac{x^2}2\le\ln(1+x)\le x$ với $x\ge0$. Khi tăng trưởng là $8\%$, dùng $\ln(1+x)\approx x$ sai nhiều nhất bao nhiêu?
+===
+Prove $x-\tfrac{x^2}2\le\ln(1+x)\le x$ for $x\ge0$. With growth of $8\%$, how large can the error of $\ln(1+x)\approx x$ be?
+@@ hint
+Dùng (b) với $n=1$ tại $a=0$.
+===
+Use (b) with $n=1$ at $a=0$.
+@@ sol
+Với $x>0$: $\ln(1+x)=x-\frac{x^2}{2(1+\xi)^2}$, $\xi\in(0,x)$. Vì $0<\frac1{(1+\xi)^2}<1$, có cả hai bất đẳng thức. Với $x=0.08$ sai số không quá $0.0032$. Giá trị đúng là $\ln1.08\approx0.0770$, sai số $0.0030$.
+===
+For $x>0$: $\ln(1+x)=x-\frac{x^2}{2(1+\xi)^2}$, $\xi\in(0,x)$. Since $0<\frac1{(1+\xi)^2}<1$, both inequalities follow. At $x=0.08$ the error is at most $0.0032$. The true value is $\ln1.08\approx0.0770$, an error of $0.0030$.
+@@ ex 3
+Cho $f:\mathbb{R}^n\to\mathbb{R}$ khả vi liên tục hai lần với $\|D^2f(x)\|\le L$ với mọi $x$. (a) Chứng minh $f(y)\le f(x)+\nabla f(x)\cdot(y-x)+\tfrac L2\|y-x\|^2$. (b) Suy ra bước gradient $y=x-\tfrac1L\nabla f(x)$ làm $f$ giảm ít nhất $\tfrac1{2L}\|\nabla f(x)\|^2$.
+===
+Let $f:\mathbb{R}^n\to\mathbb{R}$ be twice continuously differentiable with $\|D^2f(x)\|\le L$ for all $x$. (a) Prove $f(y)\le f(x)+\nabla f(x)\cdot(y-x)+\tfrac L2\|y-x\|^2$. (b) Deduce that the gradient step $y=x-\tfrac1L\nabla f(x)$ lowers $f$ by at least $\tfrac1{2L}\|\nabla f(x)\|^2$.
+@@ hint
+$h^\top Ah\le\|A\|\,\|h\|^2$.
+===
+$h^\top Ah\le\|A\|\,\|h\|^2$.
+@@ sol
+(a) Là (c) với $h=y-x$ và $h^\top D^2f(x+\theta h)h\le L\|h\|^2$.
+
+(b) $\nabla f(x)\cdot(y-x)=-\tfrac1L\|\nabla f(x)\|^2$ và $\tfrac L2\|y-x\|^2=\tfrac1{2L}\|\nabla f(x)\|^2$. Cộng lại: $f(y)\le f(x)-\tfrac1{2L}\|\nabla f(x)\|^2$.
+===
+(a) This is (c) with $h=y-x$ and $h^\top D^2f(x+\theta h)h\le L\|h\|^2$.
+
+(b) $\nabla f(x)\cdot(y-x)=-\tfrac1L\|\nabla f(x)\|^2$ and $\tfrac L2\|y-x\|^2=\tfrac1{2L}\|\nabla f(x)\|^2$. Adding: $f(y)\le f(x)-\tfrac1{2L}\|\nabla f(x)\|^2$.
+@@ note $f^{(k)}$
+đạo hàm bậc $k$, với $f^{(0)}=f$
+===
+the derivative of order $k$, with $f^{(0)}=f$
+@@ src lebl-web | - | - | - | 4.2 Mean value theorem | verified
+@@ src lebl-web | - | - | - | 4.3 Taylor's theorem | verified

@@ -49,6 +49,10 @@ export const D = {
   }),
   mcs: plot(m => axes(m) + ink(curve(m, x => 0.85 - 3.2 * (x - 0.33) ** 2), 0, 'thin') + ink(curve(m, x => 0.85 - 3.2 * (x - 0.66) ** 2), 1) + arrow(m, [0.33, 0.96], [0.64, 0.96])),
 
+  taylor: plot(m => axes(m) + ink(curve(m, x => 0.18 + 0.75 * x ** 2.2), 0) + ink(poly(m, [[0.34, 0.02], [0.94, 0.7]]), 1, 'thin') + dot(m, 0.6, 0.424)),
+  linalg: plot(m => axes(m) + arrow(m, [0, 0], [0.75, 0.28]) + arrow(m, [0, 0], [0.25, 0.62]) + dash(poly(m, [[0.75, 0.28], [1, 0.9]])) + dash(poly(m, [[0.25, 0.62], [1, 0.9]])) + ink(poly(m, [[0, 0], [1, 0.9]]), 1) + dot(m, 1, 0.9)),
+  bell: plot(m => axes(m) + ink(curve(m, x => 0.86 * Math.exp(-((x - 0.5) ** 2) / 0.035)), 0) + ink(curve(m, x => 0.5 * Math.exp(-((x - 0.5) ** 2) / 0.1)), 1, 'thin') + dash(poly(m, [[0.5, 0], [0.5, 0.9]]))),
+
   /* Tầng 2 */
   budget: plot(m => axes(m) + dash(poly(m, [[0, 0.8], [0.95, 0]])) + ink(curve(m, x => 0.19 / x, 0.05, 1), 0) + ink(curve(m, x => 0.32 / x, 0.05, 1), 1, 'thin') + arrow(m, [0.55, 0.42], [0.72, 0.62]) + dot(m, 0.475, 0.4)),
   edge: plot(m => {

@@ -1,0 +1,177 @@
+@@ id eigen-diagonalization | eigen-diagonalization | 1 | 1.9 | 2 | rank-nullity
+@@ title
+Trị riêng và chéo hóa
+===
+Eigenvalues and diagonalization
+@@ hook
+Mỗi tháng một phần người thất nghiệp có việc và một phần người có việc mất việc. Sau hai năm tỷ lệ thất nghiệp là bao nhiêu, mà không phải nhân ma trận hai mươi bốn lần?
+===
+Each month some unemployed workers find jobs and some employed workers lose theirs. What is the unemployment rate after two years, without multiplying the matrix twenty-four times?
+@@ intuition
+Dọc một véctơ riêng, ma trận chỉ là phép nhân với một số. Nếu có đủ véctơ riêng để làm cơ sở, cả hệ tách thành $n$ phương trình một biến độc lập. Lũy thừa của ma trận trở thành lũy thừa của các số.
+
+Trị riêng lớn nhất về độ lớn quyết định dài hạn. Nếu nó nhỏ hơn $1$, mọi thứ tắt dần.
+===
+Along an eigenvector a matrix is just multiplication by a number. With enough eigenvectors to form a basis, the system splits into $n$ separate one-variable equations. Powers of the matrix become powers of numbers.
+
+The eigenvalue largest in modulus decides the long run. If it is below $1$, everything dies out.
+@@ def trị riêng, véctơ riêng | eigenvalue, eigenvector
+$\lambda\in\mathbb{C}$ là trị riêng của $A$ ($n\times n$) nếu có $v\ne0$ với $Av=\lambda v$. Tương đương $\det(A-\lambda I)=0$.
+===
+$\lambda\in\mathbb{C}$ is an eigenvalue of $A$ ($n\times n$) if some $v\ne0$ has $Av=\lambda v$. Equivalently $\det(A-\lambda I)=0$.
+@@ def chéo hóa được, bán kính phổ | diagonalizable, spectral radius
+$A$ chéo hóa được nếu $A=P\Lambda P^{-1}$ với $\Lambda$ chéo. $\rho(A)=\max|\lambda|$ trên mọi trị riêng.
+===
+$A$ is diagonalizable if $A=P\Lambda P^{-1}$ with $\Lambda$ diagonal. $\rho(A)=\max|\lambda|$ over all eigenvalues.
+@@ statement
+Cho $A$ là ma trận $n\times n$.
+
+(a) Các véctơ riêng ứng với những trị riêng khác nhau thì độc lập tuyến tính.
+
+(b) $A$ chéo hóa được (trên $\mathbb{C}$) khi và chỉ khi có $n$ véctơ riêng độc lập; chúng là các cột của $P$. Có $n$ trị riêng khác nhau là đủ. Khi đó $A^t=P\Lambda^tP^{-1}$.
+
+(c) $A^t\to0$ khi và chỉ khi $\rho(A)<1$, dù $A$ có chéo hóa được hay không. Khi đó $(I-A)^{-1}=\sum_{t=0}^\infty A^t$.
+
+(d) $\operatorname{tr}A=\sum\lambda_i$ và $\det A=\prod\lambda_i$, tính cả bội.
+===
+Let $A$ be an $n\times n$ matrix.
+
+(a) Eigenvectors that belong to different eigenvalues are linearly independent.
+
+(b) $A$ is diagonalizable (over $\mathbb{C}$) if and only if it has $n$ independent eigenvectors; they are the columns of $P$. Having $n$ different eigenvalues is sufficient. Then $A^t=P\Lambda^tP^{-1}$.
+
+(c) $A^t\to0$ if and only if $\rho(A)<1$, whether or not $A$ is diagonalizable. Then $(I-A)^{-1}=\sum_{t=0}^\infty A^t$.
+
+(d) $\operatorname{tr}A=\sum\lambda_i$ and $\det A=\prod\lambda_i$, counted with multiplicity.
+@@ cond basis | Có $n$ véctơ riêng độc lập (trong (b)) | There are $n$ independent eigenvectors (in (b))
+@@ role
+Làm cho $P$ khả nghịch, để mọi điểm đầu phân tích được theo véctơ riêng.
+===
+It makes $P$ invertible, so that every starting point decomposes along eigenvectors.
+@@ counter
+$A=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$ chỉ có véctơ riêng theo hướng $(1,0)$. $A^t=\begin{pmatrix}\lambda^t&t\lambda^{t-1}\\0&\lambda^t\end{pmatrix}$ có thừa số $t$, không lũy thừa chéo nào cho được. Với $\lambda=0.9$ đường đi phình lên trước khi tắt.
+===
+$A=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$ has eigenvectors only in the direction $(1,0)$. $A^t=\begin{pmatrix}\lambda^t&t\lambda^{t-1}\\0&\lambda^t\end{pmatrix}$ has a factor $t$ that no diagonal power can produce. With $\lambda=0.9$ the path swells before it dies out.
+@@ weaker
+Mọi ma trận đồng dạng với một ma trận tam giác trên. Dạng Jordan cho công thức đầy đủ của $A^t$, với các thừa số đa thức theo $t$.
+===
+Every matrix is similar to an upper triangular one. The Jordan form gives the full formula for $A^t$, with polynomial factors in $t$.
+@@ cond rho | $\rho(A)<1$ (trong (c)) | $\rho(A)<1$ (in (c))
+@@ role
+Làm mọi thành phần co lại theo cấp số nhân.
+===
+It makes every component shrink geometrically.
+@@ counter
+$A=\begin{pmatrix}1.05&0\\0&0.5\end{pmatrix}$: từ $(1,1)$, tọa độ đầu là $1.05^t\to\infty$ và chuỗi $\sum A^t$ phân kỳ. $I-A$ vẫn khả nghịch, nhưng nghịch đảo có phần tử âm $-20$, không phải tổng của các số dương.
+===
+$A=\begin{pmatrix}1.05&0\\0&0.5\end{pmatrix}$: from $(1,1)$ the first coordinate is $1.05^t\to\infty$ and $\sum A^t$ diverges. $I-A$ is still invertible, but the inverse has the negative entry $-20$ and is not a sum of positive numbers.
+@@ weaker
+$A^tx_0\to0$ vẫn đúng với $x_0$ trong không gian con sinh bởi các véctơ riêng (suy rộng) có $|\lambda|<1$.
+===
+$A^tx_0\to0$ still holds for $x_0$ in the span of the (generalized) eigenvectors with $|\lambda|<1$.
+@@ sketch
+(a) bằng quy nạp, dùng $A$ để khử một véctơ. (b) là viết $AP=P\Lambda$ theo cột. (c) đưa $A$ về dạng tam giác rồi đổi thang các tọa độ để phần ngoài đường chéo nhỏ tùy ý.
+===
+(a) by induction, using $A$ to eliminate one vector. (b) writes $AP=P\Lambda$ column by column. (c) brings $A$ to triangular form and rescales coordinates to make the off-diagonal part arbitrarily small.
+@@ step 1
+(a) và (b).
+--
+(a) Giả sử $v_1,\dots,v_{k-1}$ độc lập và $\sum_{i\le k}c_iv_i=0$. Áp dụng $A$ rồi trừ $\lambda_k$ lần đẳng thức gốc: $\sum_{i<k}c_i(\lambda_i-\lambda_k)v_i=0$. Các $\lambda_i-\lambda_k\ne0$, nên $c_i=0$ với $i<k$, rồi $c_kv_k=0$ cho $c_k=0$.
+
+(b) $AP=P\Lambda$ nói rằng cột $i$ của $P$ thỏa $Av_i=\lambda_iv_i$. $P$ khả nghịch khi và chỉ khi các cột độc lập (điều kiện 1). Với $n$ trị riêng khác nhau, (a) cho điều đó. $A^t=P\Lambda P^{-1}P\Lambda P^{-1}\cdots=P\Lambda^tP^{-1}$.
+===
+(a) and (b).
+--
+(a) Suppose $v_1,\dots,v_{k-1}$ are independent and $\sum_{i\le k}c_iv_i=0$. Apply $A$ and subtract $\lambda_k$ times the original equation: $\sum_{i<k}c_i(\lambda_i-\lambda_k)v_i=0$. Since $\lambda_i-\lambda_k\ne0$, $c_i=0$ for $i<k$, and then $c_kv_k=0$ gives $c_k=0$.
+
+(b) $AP=P\Lambda$ says that column $i$ of $P$ satisfies $Av_i=\lambda_iv_i$. $P$ is invertible if and only if its columns are independent (condition 1). With $n$ different eigenvalues, (a) gives this. $A^t=P\Lambda P^{-1}P\Lambda P^{-1}\cdots=P\Lambda^tP^{-1}$.
+@@ step 2
+(c) Hội tụ và chuỗi Neumann.
+--
+Nếu $|\lambda|\ge1$ là một trị riêng với véctơ riêng $v$, $\|A^tv\|=|\lambda|^t\|v\|\not\to0$.
+
+Ngược lại, cho $\rho(A)<1$ (điều kiện 2). $A=STS^{-1}$ với $T$ tam giác trên (Axler, mục 5C), đường chéo gồm các trị riêng. Với $D=\operatorname{diag}(1,\varepsilon,\dots,\varepsilon^{n-1})$, phần tử $(i,j)$ của $D^{-1}TD$ là $T_{ij}\varepsilon^{j-i}$. Với $\varepsilon$ nhỏ, tổng độ lớn mỗi hàng không quá một số $q<1$, nên $\|(D^{-1}TD)^t\|_\infty\le q^t$ và $\|A^t\|\le Cq^t\to0$.
+
+Chuỗi $\sum A^t$ hội tụ vì $\sum Cq^t<\infty$, và $(I-A)\sum_{t=0}^NA^t=I-A^{N+1}\to I$.
+===
+(c) Convergence and the Neumann series.
+--
+If $|\lambda|\ge1$ is an eigenvalue with eigenvector $v$, $\|A^tv\|=|\lambda|^t\|v\|\not\to0$.
+
+Conversely let $\rho(A)<1$ (condition 2). $A=STS^{-1}$ with $T$ upper triangular (Axler, section 5C) and the eigenvalues on its diagonal. With $D=\operatorname{diag}(1,\varepsilon,\dots,\varepsilon^{n-1})$, entry $(i,j)$ of $D^{-1}TD$ is $T_{ij}\varepsilon^{j-i}$. For small $\varepsilon$ the sum of absolute values in every row is at most some $q<1$, so $\|(D^{-1}TD)^t\|_\infty\le q^t$ and $\|A^t\|\le Cq^t\to0$.
+
+$\sum A^t$ converges because $\sum Cq^t<\infty$, and $(I-A)\sum_{t=0}^NA^t=I-A^{N+1}\to I$.
+@@ step
+(d) Vết và định thức.
+--
+$\det(\lambda I-A)=\prod(\lambda-\lambda_i)$. Hệ số của $\lambda^{n-1}$ ở vế trái là $-\operatorname{tr}A$, ở vế phải là $-\sum\lambda_i$. Tại $\lambda=0$: $(-1)^n\det A=(-1)^n\prod\lambda_i$.
+===
+(d) Trace and determinant.
+--
+$\det(\lambda I-A)=\prod(\lambda-\lambda_i)$. The coefficient of $\lambda^{n-1}$ is $-\operatorname{tr}A$ on the left and $-\sum\lambda_i$ on the right. At $\lambda=0$: $(-1)^n\det A=(-1)^n\prod\lambda_i$.
+@@ use Mô hình đầu vào đầu ra Leontief | The Leontief input-output model
+$x=Ax+d$ có nghiệm $x=\sum A^td$: nhu cầu cuối, cộng đầu vào để làm ra nó, cộng đầu vào của đầu vào.
+===
+$x=Ax+d$ has the solution $x=\sum A^td$: final demand, plus the inputs that make it, plus the inputs of the inputs.
+@@ use VAR và mô hình DSGE đã tuyến tính hóa | VARs and linearized DSGE models
+$y_t=Ay_{t-1}+e_t$ dừng khi $\rho(A)<1$, và phản ứng xung ở kỳ $h$ là $A^h$.
+===
+$y_t=Ay_{t-1}+e_t$ is stationary when $\rho(A)<1$, and the impulse response at horizon $h$ is $A^h$.
+@@ pit
+**Đọc ổn định từ các phần tử của $A$.** $\begin{pmatrix}0.5&2\\0.5&0.5\end{pmatrix}$ có đường chéo nhỏ nhưng $\rho=1.5$.
+===
+**Reading stability from the entries of $A$.** $\begin{pmatrix}0.5&2\\0.5&0.5\end{pmatrix}$ has a small diagonal but $\rho=1.5$.
+@@ pit
+**Nghĩ rằng $\rho(A)<1$ làm $\|x_t\|$ giảm mỗi kỳ.** Khi các véctơ riêng gần song song, đường đi có thể phình lên rất lâu trước khi giảm.
+===
+**Thinking that $\rho(A)<1$ makes $\|x_t\|$ fall every period.** When eigenvectors are nearly parallel the path can swell for a long time before it falls.
+@@ ex 1
+$A=\begin{pmatrix}0.8&0.3\\0.2&0.7\end{pmatrix}$ mô tả tỷ lệ (có việc, thất nghiệp). Chéo hóa $A$ và tính $A^t(1,0)^\top$.
+===
+$A=\begin{pmatrix}0.8&0.3\\0.2&0.7\end{pmatrix}$ moves the shares (employed, unemployed). Diagonalize $A$ and compute $A^t(1,0)^\top$.
+@@ hint
+Vết $1.5$, định thức $0.5$.
+===
+The trace is $1.5$ and the determinant $0.5$.
+@@ sol
+$\lambda^2-1.5\lambda+0.5=0$: $\lambda=1,\ 0.5$, với véctơ riêng $(3,2)$ và $(1,-1)$. $(1,0)=\tfrac15(3,2)+\tfrac25(1,-1)$. Vậy $A^t(1,0)=(0.6+0.4\cdot0.5^t,\ 0.4-0.4\cdot0.5^t)\to(0.6,0.4)$.
+===
+$\lambda^2-1.5\lambda+0.5=0$: $\lambda=1,\ 0.5$, with eigenvectors $(3,2)$ and $(1,-1)$. $(1,0)=\tfrac15(3,2)+\tfrac25(1,-1)$. So $A^t(1,0)=(0.6+0.4\cdot0.5^t,\ 0.4-0.4\cdot0.5^t)\to(0.6,0.4)$.
+@@ ex 2
+Hai ngành có $A=\begin{pmatrix}0.2&0.4\\0.3&0.1\end{pmatrix}$ và nhu cầu cuối $d=(10,20)$. Tìm sản lượng $x$, và kiểm tra chuỗi Neumann hội tụ.
+===
+Two industries have $A=\begin{pmatrix}0.2&0.4\\0.3&0.1\end{pmatrix}$ and final demand $d=(10,20)$. Find output $x$ and check that the Neumann series converges.
+@@ hint
+Giải $(I-A)x=d$.
+===
+Solve $(I-A)x=d$.
+@@ sol
+$\lambda^2-0.3\lambda-0.1=0$ cho $0.5$ và $-0.2$: $\rho=0.5<1$. $\det(I-A)=0.8\cdot0.9-0.4\cdot0.3=0.6$, $(I-A)^{-1}=\frac1{0.6}\begin{pmatrix}0.9&0.4\\0.3&0.8\end{pmatrix}$, nên $x=\big(\tfrac{17}{0.6},\tfrac{19}{0.6}\big)\approx(28.3,31.7)$.
+===
+$\lambda^2-0.3\lambda-0.1=0$ gives $0.5$ and $-0.2$: $\rho=0.5<1$. $\det(I-A)=0.8\cdot0.9-0.4\cdot0.3=0.6$, $(I-A)^{-1}=\frac1{0.6}\begin{pmatrix}0.9&0.4\\0.3&0.8\end{pmatrix}$, so $x=\big(\tfrac{17}{0.6},\tfrac{19}{0.6}\big)\approx(28.3,31.7)$.
+@@ ex 3
+Cho $A=\lambda I+N$ cỡ $n\times n$ với $N^2=0$, $N\ne0$, $0<\lambda<1$. (a) Tính $A^t$. (b) Chứng minh $A$ không chéo hóa được. (c) Chứng minh $A^t\to0$ và tìm $t$ (coi là số thực) làm $t\lambda^{t-1}$ lớn nhất.
+===
+Let $A=\lambda I+N$ be $n\times n$ with $N^2=0$, $N\ne0$, $0<\lambda<1$. (a) Compute $A^t$. (b) Prove that $A$ is not diagonalizable. (c) Prove $A^t\to0$ and find the real $t$ that maximizes $t\lambda^{t-1}$.
+@@ hint
+$I$ và $N$ giao hoán, nên dùng được nhị thức.
+===
+$I$ and $N$ commute, so the binomial formula applies.
+@@ sol
+(a) $A^t=\lambda^tI+t\lambda^{t-1}N$.
+
+(b) Trị riêng của $N$ đều bằng $0$ vì $Nv=\mu v$ cho $0=N^2v=\mu^2v$. Vậy mọi trị riêng của $A$ là $\lambda$. Nếu $A=P\Lambda P^{-1}$ thì $\Lambda=\lambda I$ và $A=\lambda I$, mâu thuẫn với $N\ne0$.
+
+(c) $t\lambda^{t-1}\to0$ vì hàm mũ thắng $t$. Đạo hàm của $\ln t+(t-1)\ln\lambda$ bằng $0$ tại $t=-1/\ln\lambda$. Với $\lambda=0.9$, $t\approx9.5$ và giá trị khoảng $3.9$.
+===
+(a) $A^t=\lambda^tI+t\lambda^{t-1}N$.
+
+(b) Every eigenvalue of $N$ is $0$, since $Nv=\mu v$ gives $0=N^2v=\mu^2v$. So every eigenvalue of $A$ is $\lambda$. If $A=P\Lambda P^{-1}$, then $\Lambda=\lambda I$ and $A=\lambda I$, contradicting $N\ne0$.
+
+(c) $t\lambda^{t-1}\to0$ because the exponential beats $t$. The derivative of $\ln t+(t-1)\ln\lambda$ vanishes at $t=-1/\ln\lambda$. For $\lambda=0.9$, $t\approx9.5$ and the value is about $3.9$.
+@@ note $\rho(A)$
+bán kính phổ
+===
+the spectral radius
+@@ src axler | - | - | 163 | 5D Diagonalizable Operators | verified
+@@ src axler | - | - | 154 | 5C Upper-Triangular Matrices | verified

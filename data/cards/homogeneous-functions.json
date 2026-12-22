@@ -1,0 +1,260 @@
+{
+ "id": "homogeneous-functions",
+ "layer": 1,
+ "module": "1.0",
+ "order": 3,
+ "title": {
+  "vi": "Hàm thuần nhất và định lý Euler",
+  "en": "Homogeneous functions and Euler's theorem"
+ },
+ "hook": {
+  "vi": "Trả cho mỗi yếu tố đúng sản phẩm biên của nó. Tổng tiền trả có vừa hết sản lượng không?",
+  "en": "Pay each factor exactly its marginal product. Do the payments add up to output?"
+ },
+ "intuition": {
+  "vi": "Hàm thuần nhất bậc $k$ chỉ cần biết trên một mặt cắt: dọc mỗi tia từ gốc, nó là $t^k$ nhân một hằng số. Vì vậy độ dốc theo hướng của tia được xác định bởi giá trị của hàm. Đó là định lý Euler.\n\nĐộ dốc của đường đồng mức không đổi dọc một tia, nên với sản xuất hiệu suất không đổi, tỷ lệ vốn trên lao động quyết định mọi giá tương đối.",
+  "en": "A function homogeneous of degree $k$ is known once it is known on one cross-section: along each ray from the origin it is $t^k$ times a constant. So the slope in the direction of the ray is pinned down by the value of the function. That is Euler's theorem.\n\nThe slope of a level curve is constant along a ray, so with constant returns to scale the capital-labour ratio determines every relative price."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "thuần nhất bậc $k$",
+    "en": "homogeneous of degree $k$"
+   },
+   "text": {
+    "vi": "$f:X\\to\\mathbb{R}$, với $X\\subseteq\\mathbb{R}^n$ là một nón, thuần nhất bậc $k$ nếu $f(tx)=t^kf(x)$ với mọi $x\\in X$, $t>0$.",
+    "en": "$f:X\\to\\mathbb{R}$, with $X\\subseteq\\mathbb{R}^n$ a cone, is homogeneous of degree $k$ if $f(tx)=t^kf(x)$ for all $x\\in X$, $t>0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "homothetic",
+    "en": "homothetic"
+   },
+   "text": {
+    "vi": "$f=g\\circ h$ với $h$ thuần nhất bậc $1$ và $g$ tăng ngặt.",
+    "en": "$f=g\\circ h$ with $h$ homogeneous of degree $1$ and $g$ strictly increasing."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $X=\\mathbb{R}^n_{++}$ và $f:X\\to\\mathbb{R}$.\n\n(a) **Euler.** Nếu $f$ khả vi, $f$ thuần nhất bậc $k$ khi và chỉ khi $\\nabla f(x)\\cdot x=kf(x)$ với mọi $x\\in X$.\n\n(b) Nếu $f$ khả vi và thuần nhất bậc $k$, mỗi $\\partial_if$ thuần nhất bậc $k-1$.\n\n(c) Nếu $f$ thuần nhất bậc $1$, tựa lõm và $f>0$ trên $X$, thì $f$ lõm.\n\n(d) Nếu $f=g\\circ h$ homothetic với $g$, $h$ khả vi và $g'>0$, thì $\\partial_if/\\partial_jf$ không đổi dọc mỗi tia, ở nơi $\\partial_jf\\ne0$.",
+  "en": "Let $X=\\mathbb{R}^n_{++}$ and $f:X\\to\\mathbb{R}$.\n\n(a) **Euler.** If $f$ is differentiable, $f$ is homogeneous of degree $k$ if and only if $\\nabla f(x)\\cdot x=kf(x)$ for all $x\\in X$.\n\n(b) If $f$ is differentiable and homogeneous of degree $k$, each $\\partial_if$ is homogeneous of degree $k-1$.\n\n(c) If $f$ is homogeneous of degree $1$, quasiconcave and $f>0$ on $X$, then $f$ is concave.\n\n(d) If $f=g\\circ h$ is homothetic with $g$, $h$ differentiable and $g'>0$, then $\\partial_if/\\partial_jf$ is constant along each ray, wherever $\\partial_jf\\ne0$."
+ },
+ "conditions": [
+  {
+   "viz_key": "homog",
+   "cond": {
+    "vi": "$f$ thuần nhất bậc $k$",
+    "en": "$f$ is homogeneous of degree $k$"
+   },
+   "role": {
+    "vi": "Biến thông tin trên một mặt cắt thành thông tin trên cả nón.",
+    "en": "It turns information on one cross-section into information on the whole cone."
+   },
+   "counterexample": {
+    "vi": "$f(K,L)=\\sqrt{KL}-1$ (một chi phí cố định): $\\nabla f\\cdot(K,L)=\\sqrt{KL}\\ne f$. Trả sản phẩm biên thì trả nhiều hơn sản lượng đúng $1$ đơn vị.",
+    "en": "$f(K,L)=\\sqrt{KL}-1$ (a fixed cost): $\\nabla f\\cdot(K,L)=\\sqrt{KL}\\ne f$. Paying marginal products pays out exactly $1$ unit more than output."
+   },
+   "weaker": {
+    "vi": "Cho (d) chỉ cần homothetic. Thuần nhất địa phương theo $t$ gần $1$ tại mọi điểm cũng đủ cho đẳng thức Euler.",
+    "en": "For (d) homotheticity is enough. Homogeneity for $t$ near $1$ at every point is also enough for the Euler equation."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Đẳng thức Euler đúng tại mọi $x$ (chiều đủ của (a))",
+    "en": "The Euler equation holds at every $x$ (sufficiency in (a))"
+   },
+   "role": {
+    "vi": "Cho đạo hàm dọc cả tia, không chỉ tại một điểm.",
+    "en": "It gives the derivative along the whole ray, not at one point."
+   },
+   "counterexample": {
+    "vi": "$f(x)=1+x^2$, $k=1$: $xf'(x)=2x^2=1+x^2$ chỉ tại $x=1$. $f(2)=5\\ne2f(1)=4$.",
+    "en": "$f(x)=1+x^2$, $k=1$: $xf'(x)=2x^2=1+x^2$ only at $x=1$. $f(2)=5\\ne2f(1)=4$."
+   },
+   "weaker": {
+    "vi": "Nếu đẳng thức đúng trên một tia, $f(tx)=t^kf(x)$ đúng trên tia ấy.",
+    "en": "If the equation holds along one ray, $f(tx)=t^kf(x)$ holds on that ray."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$f>0$ (trong (c))",
+    "en": "$f>0$ (in (c))"
+   },
+   "role": {
+    "vi": "Cho phép chia mỗi điểm cho giá trị của nó để đưa về cùng một đường đồng mức.",
+    "en": "It lets each point be divided by its value, which moves it to a common level set."
+   },
+   "counterexample": {
+    "vi": "$f(x,y)=\\phi(x-y)$ với $\\phi(s)=2s$ khi $s>0$ và $\\phi(s)=s$ khi $s\\le0$. $f$ thuần nhất bậc $1$ và tựa lõm (hàm tăng của một hàm tuyến tính), nhưng lồi và không lõm.",
+    "en": "$f(x,y)=\\phi(x-y)$ with $\\phi(s)=2s$ for $s>0$ and $\\phi(s)=s$ for $s\\le0$. $f$ is homogeneous of degree $1$ and quasiconcave (an increasing function of a linear one), but it is convex and not concave."
+   },
+   "weaker": {
+    "vi": "Với $f\\ge0$ liên tục trên $\\mathbb{R}^n_+$, kết luận mở rộng ra biên theo tính liên tục khi $f>0$ ở phần trong.",
+    "en": "For continuous $f\\ge0$ on $\\mathbb{R}^n_+$ the conclusion extends to the boundary by continuity when $f>0$ in the interior."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Xét $f$ dọc tia $t\\mapsto tx$. Thuần nhất nói $t^{-k}f(tx)$ là hằng số; lấy đạo hàm theo $t$ được Euler, và ngược lại. Với (c), chuẩn hóa hai điểm về mức $1$, dùng tập mức trên lồi, rồi nhân trả lại.",
+  "en": "Look at $f$ along the ray $t\\mapsto tx$. Homogeneity says $t^{-k}f(tx)$ is constant; differentiating in $t$ gives Euler, and conversely. For (c), scale two points to level $1$, use the convex upper level set, then scale back."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Euler.",
+    "en": "(a) Euler."
+   },
+   "argument": {
+    "vi": "Đặt $\\varphi(t)=t^{-k}f(tx)$, $t>0$. Khi đó $\\varphi'(t)=t^{-k-1}\\big[\\nabla f(tx)\\cdot(tx)-kf(tx)\\big]$.\n\n*Cần.* Nếu $f$ thuần nhất (điều kiện 1), $\\varphi$ là hằng số, $\\varphi'(1)=0$, là đẳng thức Euler tại $x$.\n\n*Đủ.* Nếu đẳng thức đúng tại mọi điểm $tx$ (điều kiện 2), $\\varphi'=0$ trên $(0,\\infty)$, nên $\\varphi(t)=\\varphi(1)$ theo định lý giá trị trung bình: $f(tx)=t^kf(x)$.",
+    "en": "Put $\\varphi(t)=t^{-k}f(tx)$, $t>0$. Then $\\varphi'(t)=t^{-k-1}\\big[\\nabla f(tx)\\cdot(tx)-kf(tx)\\big]$.\n\n*Necessity.* If $f$ is homogeneous (condition 1), $\\varphi$ is constant and $\\varphi'(1)=0$, which is the Euler equation at $x$.\n\n*Sufficiency.* If the equation holds at every point $tx$ (condition 2), $\\varphi'=0$ on $(0,\\infty)$, so $\\varphi(t)=\\varphi(1)$ by the mean value theorem: $f(tx)=t^kf(x)$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) và (d).",
+    "en": "(b) and (d)."
+   },
+   "argument": {
+    "vi": "(b) Lấy đạo hàm riêng theo $x_i$ của $f(tx)=t^kf(x)$: $t\\,\\partial_if(tx)=t^k\\partial_if(x)$. Chia cho $t$.\n\n(d) $\\partial_if=g'(h)\\,\\partial_ih$, nên $\\partial_if/\\partial_jf=\\partial_ih/\\partial_jh$. Theo (b), tử và mẫu đều thuần nhất bậc $0$.",
+    "en": "(b) Differentiate $f(tx)=t^kf(x)$ in $x_i$: $t\\,\\partial_if(tx)=t^k\\partial_if(x)$. Divide by $t$.\n\n(d) $\\partial_if=g'(h)\\,\\partial_ih$, so $\\partial_if/\\partial_jf=\\partial_ih/\\partial_jh$. By (b) the numerator and the denominator are both homogeneous of degree $0$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Tựa lõm, bậc $1$ và dương kéo theo lõm.",
+    "en": "(c) Quasiconcave, degree $1$ and positive imply concave."
+   },
+   "argument": {
+    "vi": "Cho $x,y\\in X$, $a=f(x)>0$, $b=f(y)>0$ (điều kiện 3). $f(x/a)=f(y/b)=1$. Tập $\\{f\\ge1\\}$ lồi, nên với trọng số $\\frac a{a+b}$ và $\\frac b{a+b}$:\n$$1\\le f\\Big(\\frac a{a+b}\\cdot\\frac xa+\\frac b{a+b}\\cdot\\frac yb\\Big)=f\\Big(\\frac{x+y}{a+b}\\Big)=\\frac{f(x+y)}{a+b}.$$\nVậy $f(x+y)\\ge f(x)+f(y)$. Thay $x$ bởi $\\lambda x$, $y$ bởi $(1-\\lambda)y$ và dùng bậc $1$: $f(\\lambda x+(1-\\lambda)y)\\ge\\lambda f(x)+(1-\\lambda)f(y)$.",
+    "en": "Let $x,y\\in X$, $a=f(x)>0$, $b=f(y)>0$ (condition 3). $f(x/a)=f(y/b)=1$. The set $\\{f\\ge1\\}$ is convex, so with weights $\\frac a{a+b}$ and $\\frac b{a+b}$:\n$$1\\le f\\Big(\\frac a{a+b}\\cdot\\frac xa+\\frac b{a+b}\\cdot\\frac yb\\Big)=f\\Big(\\frac{x+y}{a+b}\\Big)=\\frac{f(x+y)}{a+b}.$$\nSo $f(x+y)\\ge f(x)+f(y)$. Replace $x$ by $\\lambda x$ and $y$ by $(1-\\lambda)y$ and use degree $1$: $f(\\lambda x+(1-\\lambda)y)\\ge\\lambda f(x)+(1-\\lambda)f(y)$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mas-Colell, Whinston và Green (1995), Microeconomic Theory, mục 3.D và 3.E",
+    "en": "Mas-Colell, Whinston and Green (1995), Microeconomic Theory, sections 3.D and 3.E"
+   },
+   "where": {
+    "vi": "Cầu Walras thuần nhất bậc $0$ theo giá và thu nhập; hàm chi tiêu thuần nhất bậc $1$ theo giá. Euler cho quan hệ giữa các độ co giãn.",
+    "en": "Walrasian demand is homogeneous of degree $0$ in prices and wealth; the expenditure function is homogeneous of degree $1$ in prices. Euler gives relations among elasticities."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Hạch toán tăng trưởng",
+    "en": "Growth accounting"
+   },
+   "where": {
+    "vi": "Với hiệu suất không đổi và cạnh tranh, $rK+wL=Y$, nên tỷ phần thu nhập cộng lại bằng $1$ và dùng được làm trọng số.",
+    "en": "With constant returns and competition, $rK+wL=Y$, so income shares add up to $1$ and can serve as weights."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Dùng (c) cho hiệu suất tăng.** $f(x,y)=xy$ thuần nhất bậc $2$ và tựa lõm nhưng không lõm.",
+   "en": "**Using (c) with increasing returns.** $f(x,y)=xy$ is homogeneous of degree $2$ and quasiconcave but not concave."
+  },
+  {
+   "vi": "**Nhầm homothetic với thuần nhất.** $\\ln x+\\ln y$ homothetic nhưng không thuần nhất bậc nào.",
+   "en": "**Confusing homothetic with homogeneous.** $\\ln x+\\ln y$ is homothetic but not homogeneous of any degree."
+  }
+ ],
+ "prereqs": [
+  "taylor-mvt"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Tìm bậc thuần nhất, nếu có, trên $\\mathbb{R}^2_{++}$: (a) $x^ay^b$; (b) $(x^\\rho+y^\\rho)^{\\nu/\\rho}$, $\\rho\\ne0$; (c) $x+\\ln y$; (d) $\\min\\{x,2y\\}$.",
+    "en": "Find the degree of homogeneity, if any, on $\\mathbb{R}^2_{++}$: (a) $x^ay^b$; (b) $(x^\\rho+y^\\rho)^{\\nu/\\rho}$, $\\rho\\ne0$; (c) $x+\\ln y$; (d) $\\min\\{x,2y\\}$."
+   },
+   "hints": [
+    {
+     "vi": "Thay $(x,y)$ bằng $(tx,ty)$.",
+     "en": "Replace $(x,y)$ by $(tx,ty)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $a+b$. (b) $\\nu$. (c) $tx+\\ln t+\\ln y$ không có dạng $t^k(x+\\ln y)$: không thuần nhất. Kiểm tra bằng Euler: $x+1=k(x+\\ln y)$ không thể đúng với mọi $y$. (d) $1$, dù không khả vi ở $x=2y$.",
+    "en": "(a) $a+b$. (b) $\\nu$. (c) $tx+\\ln t+\\ln y$ is not of the form $t^k(x+\\ln y)$: not homogeneous. By Euler: $x+1=k(x+\\ln y)$ cannot hold for every $y$. (d) $1$, although it is not differentiable at $x=2y$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Cho $F(K,L)$ khả vi liên tục hai lần, thuần nhất bậc $1$, và $f(k)=F(k,1)$, $k=K/L$. (a) Chứng minh $F_K=f'(k)$, $F_L=f(k)-kf'(k)$. (b) Chứng minh $F_{KL}=-kf''(k)/L$. Vì sao vốn và lao động là bổ sung khi $f''<0$?",
+    "en": "Let $F(K,L)$ be twice continuously differentiable and homogeneous of degree $1$, and $f(k)=F(k,1)$, $k=K/L$. (a) Prove $F_K=f'(k)$ and $F_L=f(k)-kf'(k)$. (b) Prove $F_{KL}=-kf''(k)/L$. Why are capital and labour complements when $f''<0$?"
+   },
+   "hints": [
+    {
+     "vi": "$F(K,L)=Lf(K/L)$.",
+     "en": "$F(K,L)=Lf(K/L)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $F_K=Lf'(k)\\tfrac1L=f'(k)$. $F_L=f(k)+Lf'(k)\\cdot(-K/L^2)=f(k)-kf'(k)$. Tổng $KF_K+LF_L=Lf(k)=F$, đúng Euler.\n\n(b) $F_{KL}=f''(k)\\cdot(-K/L^2)=-kf''(k)/L>0$ khi $f''<0$: thêm lao động làm sản phẩm biên của vốn tăng.",
+    "en": "(a) $F_K=Lf'(k)\\tfrac1L=f'(k)$. $F_L=f(k)+Lf'(k)\\cdot(-K/L^2)=f(k)-kf'(k)$. The sum $KF_K+LF_L=Lf(k)=F$, as Euler says.\n\n(b) $F_{KL}=f''(k)\\cdot(-K/L^2)=-kf''(k)/L>0$ when $f''<0$: more labour raises the marginal product of capital."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cầu $x_i(p,w)>0$ khả vi, thuần nhất bậc $0$ theo $(p,w)$. (a) Chứng minh tổng các độ co giãn theo mọi giá và theo thu nhập bằng $0$. (b) Chứng minh $u(x,y)=x^ay^{1-a}$, $a\\in(0,1)$, lõm mà không tính ma trận Hess.",
+    "en": "Demand $x_i(p,w)>0$ is differentiable and homogeneous of degree $0$ in $(p,w)$. (a) Prove that the elasticities with respect to all prices and to wealth sum to $0$. (b) Prove that $u(x,y)=x^ay^{1-a}$, $a\\in(0,1)$, is concave without computing the Hessian."
+   },
+   "hints": [
+    {
+     "vi": "(a) Euler với $k=0$ rồi chia cho $x_i$. (b) $\\ln u$ lõm.",
+     "en": "(a) Euler with $k=0$, then divide by $x_i$. (b) $\\ln u$ is concave."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\sum_jp_j\\frac{\\partial x_i}{\\partial p_j}+w\\frac{\\partial x_i}{\\partial w}=0$. Chia cho $x_i$: $\\sum_j\\varepsilon_{ij}+\\eta_i=0$.\n\n(b) $\\ln u=a\\ln x+(1-a)\\ln y$ lõm, nên $u=\\exp(\\ln u)$ tựa lõm. $u$ thuần nhất bậc $1$ và dương. (c) cho $u$ lõm.",
+    "en": "(a) $\\sum_jp_j\\frac{\\partial x_i}{\\partial p_j}+w\\frac{\\partial x_i}{\\partial w}=0$. Divide by $x_i$: $\\sum_j\\varepsilon_{ij}+\\eta_i=0$.\n\n(b) $\\ln u=a\\ln x+(1-a)\\ln y$ is concave, so $u=\\exp(\\ln u)$ is quasiconcave. $u$ is homogeneous of degree $1$ and positive. (c) makes $u$ concave."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.B",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\partial_if$",
+   "meaning": {
+    "vi": "đạo hàm riêng theo $x_i$",
+    "en": "the partial derivative in $x_i$"
+   }
+  }
+ ],
+ "viz": "homogeneous-functions"
+}

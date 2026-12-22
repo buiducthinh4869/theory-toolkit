@@ -192,7 +192,8 @@
   }
  ],
  "prereqs": [
-  "convex-sets-functions"
+  "convex-sets-functions",
+  "spectral-theorem"
  ],
  "exercises": [
   {

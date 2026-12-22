@@ -1,0 +1,170 @@
+@@ id integral-convergence | integral-convergence | 1 | 1.10 | 2 | probability-measure taylor-mvt
+@@ title
+Kỳ vọng và các định lý hội tụ
+===
+Expectation and the convergence theorems
+@@ hook
+Đạo hàm của lợi nhuận kỳ vọng có bằng kỳ vọng của đạo hàm không? Gần như mọi mô hình có rủi ro đều dùng điều này mà không nói ra.
+===
+Is the derivative of expected profit equal to the expected derivative? Almost every model with risk uses this without saying so.
+@@ intuition
+Kỳ vọng là trung bình có trọng số. Hội tụ tại từng điểm chưa đủ để trung bình hội tụ, vì một chút xác suất có thể mang theo một giá trị khổng lồ và chạy trốn ra vô cùng.
+
+Hai cách chặn việc đó: mọi thứ chỉ tăng, hoặc có một biến khả tích duy nhất chặn cả dãy.
+===
+Expectation is a weighted average. Convergence at each point is not enough for averages to converge, because a little probability can carry an enormous value and escape to infinity.
+
+Two things prevent this: everything only increases, or a single integrable variable bounds the whole sequence.
+@@ def kỳ vọng | expectation
+Với $X\ge0$, $E[X]=\sup E[s]$ trên mọi biến đơn giản $0\le s\le X$, với $E\big[\sum_ka_k1_{A_k}\big]=\sum_ka_kP(A_k)$. $X$ khả tích nếu $E|X|<\infty$; khi đó $E[X]=E[X^+]-E[X^-]$.
+===
+For $X\ge0$, $E[X]=\sup E[s]$ over all simple $0\le s\le X$, with $E\big[\sum_ka_k1_{A_k}\big]=\sum_ka_kP(A_k)$. $X$ is integrable if $E|X|<\infty$; then $E[X]=E[X^+]-E[X^-]$.
+@@ statement
+(a) **Hội tụ đơn điệu.** Nếu $0\le X_1\le X_2\le\cdots$ và $X_n\to X$, thì $E[X_n]\to E[X]$ (có thể bằng $\infty$).
+
+(b) **Bổ đề Fatou.** Nếu $X_n\ge0$ thì $E[\liminf X_n]\le\liminf E[X_n]$.
+
+(c) **Hội tụ bị chặn trội.** Nếu $X_n\to X$ hầu chắc chắn và $|X_n|\le Y$ với $E[Y]<\infty$, thì $E|X_n-X|\to0$ và $E[X_n]\to E[X]$.
+
+(d) **Đạo hàm dưới dấu kỳ vọng.** Cho $f(\theta,\omega)$ khả tích theo $\omega$ với mỗi $\theta$ trong một khoảng mở $I$, khả vi theo $\theta$, và $|\partial_\theta f(\theta,\omega)|\le Y(\omega)$ với mọi $\theta\in I$, $E[Y]<\infty$. Khi đó $\frac d{d\theta}E[f(\theta)]=E[\partial_\theta f(\theta)]$.
+===
+(a) **Monotone convergence.** If $0\le X_1\le X_2\le\cdots$ and $X_n\to X$, then $E[X_n]\to E[X]$ (possibly $\infty$).
+
+(b) **Fatou's lemma.** If $X_n\ge0$, then $E[\liminf X_n]\le\liminf E[X_n]$.
+
+(c) **Dominated convergence.** If $X_n\to X$ almost surely and $|X_n|\le Y$ with $E[Y]<\infty$, then $E|X_n-X|\to0$ and $E[X_n]\to E[X]$.
+
+(d) **Differentiation under the expectation.** Let $f(\theta,\omega)$ be integrable in $\omega$ for each $\theta$ in an open interval $I$, differentiable in $\theta$, with $|\partial_\theta f(\theta,\omega)|\le Y(\omega)$ for all $\theta\in I$ and $E[Y]<\infty$. Then $\frac d{d\theta}E[f(\theta)]=E[\partial_\theta f(\theta)]$.
+@@ cond dom | Một $Y$ khả tích chặn cả dãy (trong (c), (d)) | One integrable $Y$ bounds the whole sequence (in (c), (d))
+@@ role
+Không cho khối lượng chạy ra vô cùng.
+===
+It keeps mass from escaping to infinity.
+@@ counter
+$U$ đều trên $(0,1)$, $X_n=n1_{\{U<1/n\}}$. $X_n\to0$ tại mọi điểm, nhưng $E[X_n]=1$ với mọi $n$. Biến nhỏ nhất chặn cả dãy là $\sup_nX_n$, cỡ $1/U$, có kỳ vọng vô hạn.
+===
+$U$ uniform on $(0,1)$, $X_n=n1_{\{U<1/n\}}$. $X_n\to0$ at every point, but $E[X_n]=1$ for all $n$. The smallest bound is $\sup_nX_n$, of order $1/U$, which has infinite expectation.
+@@ weaker
+Khả tích đều là điều kiện vừa đủ: khi $X_n\to X$ hầu chắc chắn và $E|X_n|<\infty$, $E|X_n-X|\to0$ khi và chỉ khi dãy khả tích đều. Một cận $\sup_nE|X_n|^{1+\varepsilon}<\infty$ là đủ.
+===
+Uniform integrability is exactly what is needed: when $X_n\to X$ almost surely and $E|X_n|<\infty$, $E|X_n-X|\to0$ if and only if the sequence is uniformly integrable. A bound $\sup_nE|X_n|^{1+\varepsilon}<\infty$ suffices.
+@@ cond nonneg | $X_n\ge0$ (trong (a), (b)) | $X_n\ge0$ (in (a), (b))
+@@ role
+Cho phép bỏ bớt một phần của $\Omega$ mà chỉ làm kỳ vọng giảm.
+===
+It allows part of $\Omega$ to be dropped while only lowering the expectation.
+@@ counter
+$X_n=-n1_{\{U<1/n\}}\to0$. $E[\liminf X_n]=0>-1=\liminf E[X_n]$: bất đẳng thức Fatou đảo chiều.
+===
+$X_n=-n1_{\{U<1/n\}}\to0$. $E[\liminf X_n]=0>-1=\liminf E[X_n]$: Fatou's inequality is reversed.
+@@ weaker
+Chỉ cần $X_n\ge-Y$ với $E[Y]<\infty$: áp dụng cho $X_n+Y$.
+===
+It is enough that $X_n\ge-Y$ with $E[Y]<\infty$: apply the result to $X_n+Y$.
+@@ cond - | Dãy tăng (trong (a)) | The sequence is increasing (in (a))
+@@ role
+Cho $E[X_n]$ có giới hạn và không vượt quá $E[X]$.
+===
+It gives $E[X_n]$ a limit that does not exceed $E[X]$.
+@@ counter
+Dãy giảm với độ đo vô hạn: $f_n=1_{[n,\infty)}\downarrow0$ trên $\mathbb{R}$, mà $\int f_n=\infty$ với mọi $n$. Với xác suất: $X_n=\tfrac1nZ\downarrow0$, $Z\ge0$ và $E[Z]=\infty$, cho $E[X_n]=\infty$.
+===
+A decreasing sequence with infinite measure: $f_n=1_{[n,\infty)}\downarrow0$ on $\mathbb{R}$, yet $\int f_n=\infty$ for every $n$. With a probability: $X_n=\tfrac1nZ\downarrow0$, $Z\ge0$ and $E[Z]=\infty$, gives $E[X_n]=\infty$.
+@@ weaker
+Dãy giảm dùng được nếu $E[X_1]<\infty$, theo (c) với $Y=X_1$.
+===
+Decreasing sequences work if $E[X_1]<\infty$, by (c) with $Y=X_1$.
+@@ sketch
+Đơn điệu cho Fatou, Fatou cho hội tụ trội. Trong đạo hàm, thương sai phân bị chặn bởi $Y$ nhờ định lý giá trị trung bình, rồi dùng hội tụ trội.
+===
+Monotone convergence gives Fatou, Fatou gives dominated convergence. For derivatives, the mean value theorem bounds the difference quotient by $Y$, and dominated convergence finishes.
+@@ step 2,3
+(a) Hội tụ đơn điệu.
+--
+$E[X_n]$ tăng và $\le E[X]$ (điều kiện 3). Ngược lại lấy $s=\sum_ka_k1_{A_k}$ đơn giản, $0\le s\le X$, và $c\in(0,1)$. Các tập $D_n=\{X_n\ge cs\}$ tăng lên $\Omega$. Vì $X_n\ge0$ (điều kiện 2), $E[X_n]\ge E[cs1_{D_n}]=c\sum_ka_kP(A_k\cap D_n)\to cE[s]$ theo tính liên tục của $P$. Cho $c\uparrow1$ rồi lấy sup theo $s$: $\lim E[X_n]\ge E[X]$.
+===
+(a) Monotone convergence.
+--
+$E[X_n]$ increases and is $\le E[X]$ (condition 3). Conversely take a simple $s=\sum_ka_k1_{A_k}$ with $0\le s\le X$, and $c\in(0,1)$. The sets $D_n=\{X_n\ge cs\}$ increase to $\Omega$. Since $X_n\ge0$ (condition 2), $E[X_n]\ge E[cs1_{D_n}]=c\sum_ka_kP(A_k\cap D_n)\to cE[s]$ by continuity of $P$. Let $c\uparrow1$ and take the supremum over $s$: $\lim E[X_n]\ge E[X]$.
+@@ step 1,2
+(b) và (c).
+--
+(b) $Z_n=\inf_{k\ge n}X_k\ge0$ tăng về $\liminf X_n$, và $E[Z_n]\le E[X_n]$. Dùng (a).
+
+(c) $|X|\le Y$ hầu chắc chắn, nên $2Y-|X_n-X|\ge0$. Fatou cho $E[2Y]\le E[2Y]-\limsup E|X_n-X|$. Vì $E[Y]<\infty$ (điều kiện 1), trừ được: $\limsup E|X_n-X|\le0$.
+===
+(b) and (c).
+--
+(b) $Z_n=\inf_{k\ge n}X_k\ge0$ increases to $\liminf X_n$, and $E[Z_n]\le E[X_n]$. Use (a).
+
+(c) $|X|\le Y$ almost surely, so $2Y-|X_n-X|\ge0$. Fatou gives $E[2Y]\le E[2Y]-\limsup E|X_n-X|$. Since $E[Y]<\infty$ (condition 1), it can be subtracted: $\limsup E|X_n-X|\le0$.
+@@ step 1
+(d) Đạo hàm dưới dấu kỳ vọng.
+--
+Cho $h_n\to0$, $h_n\ne0$. $\frac{E[f(\theta+h_n)]-E[f(\theta)]}{h_n}=E\Big[\frac{f(\theta+h_n)-f(\theta)}{h_n}\Big]$. Theo định lý giá trị trung bình, biến trong ngoặc bằng $\partial_\theta f$ tại một điểm giữa $\theta$ và $\theta+h_n$, nên bị chặn bởi $Y$ (điều kiện 1). Nó hội tụ về $\partial_\theta f(\theta)$ tại mỗi $\omega$. Dùng (c).
+===
+(d) Differentiation under the expectation.
+--
+Let $h_n\to0$, $h_n\ne0$. $\frac{E[f(\theta+h_n)]-E[f(\theta)]}{h_n}=E\Big[\frac{f(\theta+h_n)-f(\theta)}{h_n}\Big]$. By the mean value theorem the variable in brackets equals $\partial_\theta f$ at a point between $\theta$ and $\theta+h_n$, so it is bounded by $Y$ (condition 1). It converges to $\partial_\theta f(\theta)$ for each $\omega$. Use (c).
+@@ use Điều kiện bậc nhất dưới rủi ro | First-order conditions under risk
+$\max_sE[u(w-s)+\beta u(Rs)]$: viết $u'(w-s)=\beta E[Ru'(Rs)]$ là dùng (d). Cần một cận khả tích cho $Ru'(Rs)$ quanh nghiệm.
+===
+$\max_sE[u(w-s)+\beta u(Rs)]$: writing $u'(w-s)=\beta E[Ru'(Rs)]$ uses (d). It needs an integrable bound on $Ru'(Rs)$ near the solution.
+@@ use Hợp lý cực đại | Maximum likelihood
+Điểm số có kỳ vọng $0$ vì đổi được đạo hàm và tích phân. Khi giá đỡ phụ thuộc tham số, điều này hỏng. Xem bài tập 3.
+===
+The score has mean $0$ because derivative and integral can be exchanged. When the support depends on the parameter this fails. See exercise 3.
+@@ pit
+**Chặn từng $X_n$ bằng một $Y_n$ riêng.** $Y$ phải là một biến dùng chung cho mọi $n$.
+===
+**Bounding each $X_n$ by its own $Y_n$.** One $Y$ must serve every $n$.
+@@ pit
+**Đổi tổng vô hạn và kỳ vọng mà không kiểm tra.** Với số hạng không âm luôn được, theo (a). Với dấu bất kỳ cần $\sum E|X_t|<\infty$.
+===
+**Exchanging an infinite sum and an expectation without a check.** For nonnegative terms it always works, by (a). For arbitrary signs it needs $\sum E|X_t|<\infty$.
+@@ ex 1
+$U$ đều trên $(0,1)$, $X_n=\sqrt n\,1_{\{U<1/n\}}$. (a) Tìm giới hạn của $X_n$ và của $E[X_n]$. (b) Tìm một biến chặn khả tích.
+===
+$U$ uniform on $(0,1)$, $X_n=\sqrt n\,1_{\{U<1/n\}}$. (a) Find the limits of $X_n$ and $E[X_n]$. (b) Find an integrable bound.
+@@ hint
+Trên $\{U<1/n\}$, $n<1/U$.
+===
+On $\{U<1/n\}$, $n<1/U$.
+@@ sol
+(a) $X_n\to0$ vì với $U=u>0$, $X_n=0$ khi $n\ge1/u$. $E[X_n]=\sqrt n/n=1/\sqrt n\to0$. (b) $X_n\le U^{-1/2}$, và $E[U^{-1/2}]=\int_0^1u^{-1/2}du=2$.
+===
+(a) $X_n\to0$ because for $U=u>0$, $X_n=0$ once $n\ge1/u$. $E[X_n]=\sqrt n/n=1/\sqrt n\to0$. (b) $X_n\le U^{-1/2}$, and $E[U^{-1/2}]=\int_0^1u^{-1/2}du=2$.
+@@ ex 2
+Lợi ích trọn đời là $\sum_{t\ge0}\beta^tu(c_t)$ với $0<\beta<1$, $|u|\le M$. (a) Chứng minh $E\sum_t\beta^tu(c_t)=\sum_t\beta^tE[u(c_t)]$. (b) Nếu $u\ge0$ không bị chặn thì sao? (c) Cho ví dụ hai vế khác nhau khi số hạng có dấu bất kỳ.
+===
+Lifetime utility is $\sum_{t\ge0}\beta^tu(c_t)$ with $0<\beta<1$, $|u|\le M$. (a) Prove $E\sum_t\beta^tu(c_t)=\sum_t\beta^tE[u(c_t)]$. (b) What if $u\ge0$ is unbounded? (c) Give an example where the two sides differ for terms of arbitrary sign.
+@@ hint
+(c) Dùng $Z_t=X_{t+1}-X_t$ với $X_t$ của phản ví dụ.
+===
+(c) Use $Z_t=X_{t+1}-X_t$ with the $X_t$ of the counterexample.
+@@ sol
+(a) Tổng riêng bị chặn bởi $M/(1-\beta)$; dùng (c). (b) Tổng riêng tăng; dùng (a), hai vế có thể cùng bằng $\infty$. (c) $Z_t=X_{t+1}-X_t$, $t\ge1$, $X_t=t1_{\{U<1/t\}}$. $E[Z_t]=0$ nên tổng các kỳ vọng là $0$. Nhưng $\sum_{t\ge1}Z_t=\lim X_T-X_1=-1$.
+===
+(a) Partial sums are bounded by $M/(1-\beta)$; use (c). (b) Partial sums increase; use (a), and both sides may be $\infty$. (c) $Z_t=X_{t+1}-X_t$, $t\ge1$, $X_t=t1_{\{U<1/t\}}$. $E[Z_t]=0$, so the sum of expectations is $0$. But $\sum_{t\ge1}Z_t=\lim X_T-X_1=-1$.
+@@ ex 3
+Điểm số là $s(\theta,x)=\partial_\theta\ln f(x;\theta)$. (a) Với mật độ mũ $f=\theta e^{-\theta x}$, chứng minh $E_\theta[s]=0$, trực tiếp và bằng (d). (b) Với $f=1/\theta$ trên $(0,\theta)$, tính $E_\theta[s]$. Giả thiết nào hỏng?
+===
+The score is $s(\theta,x)=\partial_\theta\ln f(x;\theta)$. (a) For the exponential density $f=\theta e^{-\theta x}$, prove $E_\theta[s]=0$ directly and through (d). (b) For $f=1/\theta$ on $(0,\theta)$ compute $E_\theta[s]$. Which hypothesis fails?
+@@ hint
+$\int\partial_\theta f\,dx$ so với $\partial_\theta\int f\,dx=0$.
+===
+Compare $\int\partial_\theta f\,dx$ with $\partial_\theta\int f\,dx=0$.
+@@ sol
+(a) $s=\tfrac1\theta-x$ và $E_\theta[X]=\tfrac1\theta$, nên $E[s]=0$. Bằng (d): $E_\theta[s]=\int\partial_\theta f\,dx$, và $|\partial_\theta f|=|1-\theta x|e^{-\theta x}\le(1+2\theta_0x)e^{-\theta_0x/2}$ với $\theta\in(\theta_0/2,2\theta_0)$, khả tích, nên bằng $\partial_\theta1=0$.
+
+(b) $s=-1/\theta$, nên $E_\theta[s]=-1/\theta\ne0$. Với $x$ cố định, $\theta\mapsto f(x;\theta)=\tfrac1\theta1_{\{x<\theta\}}$ nhảy tại $\theta=x$: không khả vi, nên (d) không áp dụng.
+===
+(a) $s=\tfrac1\theta-x$ and $E_\theta[X]=\tfrac1\theta$, so $E[s]=0$. Through (d): $E_\theta[s]=\int\partial_\theta f\,dx$, and $|\partial_\theta f|=|1-\theta x|e^{-\theta x}\le(1+2\theta_0x)e^{-\theta_0x/2}$ for $\theta\in(\theta_0/2,2\theta_0)$, which is integrable, so it equals $\partial_\theta1=0$.
+
+(b) $s=-1/\theta$, so $E_\theta[s]=-1/\theta\ne0$. For fixed $x$, $\theta\mapsto f(x;\theta)=\tfrac1\theta1_{\{x<\theta\}}$ jumps at $\theta=x$: it is not differentiable, so (d) does not apply.
+@@ note $1_A$
+biến bằng $1$ trên $A$ và $0$ ngoài $A$
+===
+the variable equal to $1$ on $A$ and $0$ outside $A$
+@@ src durrett | Theorems 1.5.5, 1.5.7, 1.5.8 | - | 24 | 1.5 | verified
+@@ src durrett | Theorem 1.6.7 | - | 28 | 1.6 | verified

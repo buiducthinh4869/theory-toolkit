@@ -1,0 +1,245 @@
+{
+ "id": "connectedness",
+ "layer": 1,
+ "module": "1.2",
+ "order": 6,
+ "title": {
+  "vi": "Tính liên thông và định lý giá trị trung gian",
+  "en": "Connectedness and the intermediate value theorem"
+ },
+ "hook": {
+  "vi": "Ở giá rất thấp có dư cầu, ở giá rất cao có dư cung. Có chắc là có một mức giá làm thị trường cân bằng không?",
+  "en": "At a very low price there is excess demand, at a very high price excess supply. Must some price clear the market?"
+ },
+ "intuition": {
+  "vi": "Một tập liên thông là một mảnh: không cắt được thành hai phần mở rời nhau. Hàm liên tục không xé được một mảnh thành hai. Vậy ảnh của một khoảng là một khoảng, và hàm phải đi qua mọi giá trị ở giữa.\n\nĐây là lập luận tồn tại đơn giản nhất trong kinh tế học. Với một thị trường nó thay được định lý điểm bất động.",
+  "en": "A connected set is in one piece: it cannot be cut into two disjoint open parts. A continuous function cannot tear one piece into two. So the image of an interval is an interval, and the function must pass through every value in between.\n\nThis is the simplest existence argument in economics. For a single market it replaces a fixed-point theorem."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "liên thông",
+    "en": "connected"
+   },
+   "text": {
+    "vi": "Không gian metric $X$ liên thông nếu không có hai tập mở $A,B\\subseteq X$ rời nhau, khác rỗng, với $X=A\\cup B$. Tập con được xét như một không gian riêng.",
+    "en": "A metric space $X$ is connected if there are no disjoint nonempty open sets $A,B\\subseteq X$ with $X=A\\cup B$. A subset is treated as a space of its own."
+   }
+  },
+  {
+   "term": {
+    "vi": "liên thông đường",
+    "en": "path-connected"
+   },
+   "text": {
+    "vi": "Với mọi $x,y\\in X$ có $\\gamma:[0,1]\\to X$ liên tục, $\\gamma(0)=x$, $\\gamma(1)=y$.",
+    "en": "For all $x,y\\in X$ there is a continuous $\\gamma:[0,1]\\to X$ with $\\gamma(0)=x$, $\\gamma(1)=y$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) $S\\subseteq\\mathbb{R}$ liên thông khi và chỉ khi $S$ là một khoảng (chứa mọi điểm nằm giữa hai điểm của nó).\n\n(b) Nếu $X$ liên thông và $f:X\\to Y$ liên tục, $f(X)$ liên thông.\n\n(c) **Giá trị trung gian.** Nếu $X$ liên thông, $f:X\\to\\mathbb{R}$ liên tục và $f(x)<c<f(y)$, có $z\\in X$ với $f(z)=c$.\n\n(d) Liên thông đường kéo theo liên thông. Nói riêng, mọi tập lồi trong $\\mathbb{R}^n$ liên thông. Chiều ngược lại sai.",
+  "en": "(a) $S\\subseteq\\mathbb{R}$ is connected if and only if $S$ is an interval (it contains every point between two of its points).\n\n(b) If $X$ is connected and $f:X\\to Y$ is continuous, $f(X)$ is connected.\n\n(c) **Intermediate values.** If $X$ is connected, $f:X\\to\\mathbb{R}$ is continuous and $f(x)<c<f(y)$, some $z\\in X$ has $f(z)=c$.\n\n(d) Path-connected implies connected. In particular every convex set in $\\mathbb{R}^n$ is connected. The converse is false."
+ },
+ "conditions": [
+  {
+   "viz_key": "dom",
+   "cond": {
+    "vi": "Miền $X$ liên thông",
+    "en": "The domain $X$ is connected"
+   },
+   "role": {
+    "vi": "Không cho hàm nhảy qua một khe của miền.",
+    "en": "It keeps the function from jumping across a gap in the domain."
+   },
+   "counterexample": {
+    "vi": "$X=[0,1]\\cup[2,3]$, $f=0$ trên $[0,1]$ và $f=1$ trên $[2,3]$. $f$ liên tục trên $X$ nhưng không bao giờ bằng $\\tfrac12$.",
+    "en": "$X=[0,1]\\cup[2,3]$, $f=0$ on $[0,1]$ and $f=1$ on $[2,3]$. $f$ is continuous on $X$ but never equals $\\tfrac12$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần $x$ và $y$ nằm trong cùng một tập con liên thông của $X$.",
+    "en": "It is enough that $x$ and $y$ lie in one connected subset of $X$."
+   }
+  },
+  {
+   "viz_key": "cont",
+   "cond": {
+    "vi": "$f$ liên tục",
+    "en": "$f$ is continuous"
+   },
+   "role": {
+    "vi": "Làm $\\{f<c\\}$ và $\\{f>c\\}$ là các tập mở.",
+    "en": "It makes $\\{f<c\\}$ and $\\{f>c\\}$ open."
+   },
+   "counterexample": {
+    "vi": "Dư cầu của một hàng hóa mà mọi người mua đúng một đơn vị khi $p\\le1$ và không mua khi $p>1$, với cung $\\tfrac12$ mỗi người: $z(p)=\\tfrac12$ rồi $-\\tfrac12$. Không giá nào cho $z=0$.",
+    "en": "Excess demand for a good that everyone buys in one unit when $p\\le1$ and not at all when $p>1$, with supply $\\tfrac12$ per person: $z(p)=\\tfrac12$, then $-\\tfrac12$. No price gives $z=0$."
+   },
+   "weaker": {
+    "vi": "Một ánh xạ đa trị uhc với giá trị là khoảng vẫn có tính chất trung gian. Ở trên, nếu tại $p=1$ người mua bàng quan và một nửa mua, thị trường cân bằng. Với nhiều người khác nhau, tổng làm mượt bước nhảy.",
+    "en": "A uhc correspondence whose values are intervals still has the intermediate value property. Above, if buyers are indifferent at $p=1$ and half of them buy, the market clears. With many different people, aggregation smooths the jump."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Nếu $c$ bị bỏ qua, $\\{f<c\\}$ và $\\{f>c\\}$ cắt miền thành hai phần mở. Với một khoảng trên $\\mathbb{R}$, đi từ phần này sang phần kia phải qua một điểm sup, và điểm ấy không thuộc phần nào.",
+  "en": "If $c$ is skipped, $\\{f<c\\}$ and $\\{f>c\\}$ cut the domain into two open parts. For an interval in $\\mathbb{R}$, moving from one part to the other must pass a supremum, and that point fits in neither."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Khoảng và liên thông.",
+    "en": "(a) Intervals and connectedness."
+   },
+   "argument": {
+    "vi": "Nếu $S$ không là khoảng, có $a<c<b$ với $a,b\\in S$, $c\\notin S$; $S\\cap(-\\infty,c)$ và $S\\cap(c,\\infty)$ tách $S$.\n\nCho $S$ là khoảng và giả sử $S=A\\cup B$, $A,B$ mở trong $S$, rời nhau, khác rỗng. Lấy $a\\in A$, $b\\in B$, giả sử $a<b$; $[a,b]\\subseteq S$. Đặt $s=\\sup(A\\cap[a,b])$. Nếu $s\\in A$ thì $s<b$ và vì $A$ mở, $A$ chứa điểm lớn hơn $s$ trong $[a,b]$, mâu thuẫn. Nếu $s\\in B$ thì $s>a$ và $B$ chứa cả một khoảng $(s-\\varepsilon,s]$, nên $s-\\varepsilon$ cũng là cận trên của $A\\cap[a,b]$, mâu thuẫn.",
+    "en": "If $S$ is not an interval, there are $a<c<b$ with $a,b\\in S$, $c\\notin S$; $S\\cap(-\\infty,c)$ and $S\\cap(c,\\infty)$ separate $S$.\n\nLet $S$ be an interval and suppose $S=A\\cup B$ with $A,B$ open in $S$, disjoint and nonempty. Take $a\\in A$, $b\\in B$, say $a<b$; $[a,b]\\subseteq S$. Put $s=\\sup(A\\cap[a,b])$. If $s\\in A$, then $s<b$ and, $A$ being open, $A$ contains points of $[a,b]$ above $s$, a contradiction. If $s\\in B$, then $s>a$ and $B$ contains an interval $(s-\\varepsilon,s]$, so $s-\\varepsilon$ is also an upper bound of $A\\cap[a,b]$, a contradiction."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) và (c).",
+    "en": "(b) and (c)."
+   },
+   "argument": {
+    "vi": "(b) Nếu $f(X)=A\\cup B$ với $A,B$ mở trong $f(X)$, rời nhau, khác rỗng, thì $f^{-1}(A)$ và $f^{-1}(B)$ mở (điều kiện 2), rời nhau, khác rỗng và phủ $X$, mâu thuẫn điều kiện 1.\n\n(c) $f(X)\\subseteq\\mathbb{R}$ liên thông theo (b), nên là khoảng theo (a). Nó chứa $f(x)$ và $f(y)$, nên chứa $c$.",
+    "en": "(b) If $f(X)=A\\cup B$ with $A,B$ open in $f(X)$, disjoint and nonempty, then $f^{-1}(A)$ and $f^{-1}(B)$ are open (condition 2), disjoint, nonempty and cover $X$, contradicting condition 1.\n\n(c) $f(X)\\subseteq\\mathbb{R}$ is connected by (b), hence an interval by (a). It contains $f(x)$ and $f(y)$, so it contains $c$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Liên thông đường.",
+    "en": "(d) Path-connectedness."
+   },
+   "argument": {
+    "vi": "Giả sử $X=A\\cup B$ là một phép tách, $x\\in A$, $y\\in B$, $\\gamma$ nối $x$ với $y$. $\\gamma^{-1}(A)$ và $\\gamma^{-1}(B)$ tách $[0,1]$, mâu thuẫn (a). Trong tập lồi, $\\gamma(t)=(1-t)x+ty$. Phản ví dụ cho chiều ngược: $\\{(x,\\sin\\tfrac1x):x>0\\}\\cup\\{(0,y):|y|\\le1\\}$ liên thông nhưng không liên thông đường (trích dẫn, một ví dụ chuẩn).",
+    "en": "Suppose $X=A\\cup B$ is a separation, $x\\in A$, $y\\in B$, and $\\gamma$ joins $x$ to $y$. $\\gamma^{-1}(A)$ and $\\gamma^{-1}(B)$ separate $[0,1]$, contradicting (a). In a convex set take $\\gamma(t)=(1-t)x+ty$. For the converse the standard counterexample is $\\{(x,\\sin\\tfrac1x):x>0\\}\\cup\\{(0,y):|y|\\le1\\}$, connected but not path-connected (cited)."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mas-Colell, Whinston và Green (1995), Microeconomic Theory, Mệnh đề 3.C.1",
+    "en": "Mas-Colell, Whinston and Green (1995), Microeconomic Theory, Proposition 3.C.1"
+   },
+   "where": {
+    "vi": "Sở thích hợp lý, đơn điệu và liên tục có hàm lợi ích liên tục. Bước then chốt là tìm điểm bàng quan trên đường chéo bằng tính liên thông. Xem bài tập 3.",
+    "en": "Rational, monotone and continuous preferences have a continuous utility function. The key step finds an indifferent point on the diagonal by connectedness. See exercise 3."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Thuật toán chia đôi",
+    "en": "Bisection"
+   },
+   "where": {
+    "vi": "Khi $f$ liên tục và đổi dấu trên $[a,b]$, chia đôi luôn tìm được nghiệm. Nó chậm hơn Newton nhưng không thể thất bại.",
+    "en": "When $f$ is continuous and changes sign on $[a,b]$, bisection always finds a root. It is slower than Newton's method but cannot fail."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Kết luận nghiệm duy nhất.** Định lý chỉ cho ít nhất một nghiệm. Duy nhất cần thêm tính đơn điệu.",
+   "en": "**Concluding uniqueness.** The theorem gives at least one solution. Uniqueness needs monotonicity as well."
+  },
+  {
+   "vi": "**Dùng cho hàm nhận giá trị véctơ.** $f:\\mathbb{R}^2\\to\\mathbb{R}^2$ có mọi tọa độ đổi dấu vẫn có thể không có nghiệm. Khi đó cần Brouwer.",
+   "en": "**Using it for vector values.** A map $f:\\mathbb{R}^2\\to\\mathbb{R}^2$ whose coordinates all change sign can still have no zero. Brouwer is then needed."
+  }
+ ],
+ "prereqs": [
+  "continuity-metric"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Chứng minh mọi $f:[0,1]\\to[0,1]$ liên tục có điểm bất động.",
+    "en": "Prove that every continuous $f:[0,1]\\to[0,1]$ has a fixed point."
+   },
+   "hints": [
+    {
+     "vi": "$g(x)=f(x)-x$.",
+     "en": "$g(x)=f(x)-x$."
+    }
+   ],
+   "solution": {
+    "vi": "$g(0)=f(0)\\ge0$, $g(1)=f(1)-1\\le0$. Nếu một trong hai bằng $0$, đầu mút ấy là điểm bất động. Nếu không, $g(1)<0<g(0)$ và (c) cho $z$ với $g(z)=0$.",
+    "en": "$g(0)=f(0)\\ge0$, $g(1)=f(1)-1\\le0$. If either is $0$, that endpoint is a fixed point. Otherwise $g(1)<0<g(0)$ and (c) gives $z$ with $g(z)=0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Kinh tế trao đổi hai hàng hóa, $p_2=1$, $p_1=p>0$. Dư cầu hàng $1$ là $z(p)$, liên tục trên $(0,\\infty)$, $z(p)\\to\\infty$ khi $p\\to0$. Dư cầu hàng $2$ là $z_2(p)\\to\\infty$ khi $p\\to\\infty$, và định luật Walras $pz(p)+z_2(p)=0$. Chứng minh có giá cân bằng. Khi nào nó duy nhất?",
+    "en": "An exchange economy with two goods, $p_2=1$, $p_1=p>0$. Excess demand for good $1$ is $z(p)$, continuous on $(0,\\infty)$, with $z(p)\\to\\infty$ as $p\\to0$. Excess demand for good $2$ has $z_2(p)\\to\\infty$ as $p\\to\\infty$, and Walras' law $pz(p)+z_2(p)=0$ holds. Prove that an equilibrium price exists. When is it unique?"
+   },
+   "hints": [
+    {
+     "vi": "Khi $p$ lớn, $z(p)=-z_2(p)/p<0$.",
+     "en": "For large $p$, $z(p)=-z_2(p)/p<0$."
+    }
+   ],
+   "solution": {
+    "vi": "$z>0$ với $p$ nhỏ, và $z=-z_2/p<0$ với $p$ lớn. $(0,\\infty)$ liên thông và $z$ liên tục, nên có $p^*$ với $z(p^*)=0$; Walras cho $z_2(p^*)=0$. Nếu $z$ giảm ngặt, như khi hai hàng thay thế thô, $p^*$ duy nhất.",
+    "en": "$z>0$ for small $p$, and $z=-z_2/p<0$ for large $p$. $(0,\\infty)$ is connected and $z$ is continuous, so some $p^*$ has $z(p^*)=0$; Walras' law gives $z_2(p^*)=0$. If $z$ is strictly decreasing, as under gross substitutes, $p^*$ is unique."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Sở thích $\\succsim$ trên $\\mathbb{R}^n_+$ đầy đủ, bắc cầu, đơn điệu ($x\\gg y$ kéo theo $x\\succ y$) và liên tục (các tập $\\{y:y\\succsim x\\}$, $\\{y:x\\succsim y\\}$ đóng). Với $e=(1,\\dots,1)$, chứng minh mỗi $x$ có đúng một $u(x)\\ge0$ với $u(x)e\\sim x$, và $u$ biểu diễn $\\succsim$.",
+    "en": "A preference $\\succsim$ on $\\mathbb{R}^n_+$ is complete, transitive, monotone ($x\\gg y$ implies $x\\succ y$) and continuous (the sets $\\{y:y\\succsim x\\}$, $\\{y:x\\succsim y\\}$ are closed). With $e=(1,\\dots,1)$, prove that each $x$ has exactly one $u(x)\\ge0$ with $u(x)e\\sim x$, and that $u$ represents $\\succsim$."
+   },
+   "hints": [
+    {
+     "vi": "$\\{t\\ge0:te\\succsim x\\}$ và $\\{t\\ge0:x\\succsim te\\}$ đóng và phủ $[0,\\infty)$.",
+     "en": "$\\{t\\ge0:te\\succsim x\\}$ and $\\{t\\ge0:x\\succsim te\\}$ are closed and cover $[0,\\infty)$."
+    }
+   ],
+   "solution": {
+    "vi": "Gọi $T^+$ và $T^-$ là hai tập ấy. Chúng đóng theo tính liên tục. $T^+\\ne\\varnothing$: lấy $t$ lớn hơn mọi tọa độ của $x$. $0\\in T^-$: với $\\varepsilon>0$, $x+\\varepsilon e\\succ0$; cho $\\varepsilon\\to0$, tính liên tục cho $x\\succsim0$. Đầy đủ cho $T^+\\cup T^-=[0,\\infty)$. Nếu $T^+\\cap T^-=\\varnothing$, mỗi tập là phần bù của tập kia nên cũng mở, tách $[0,\\infty)$: mâu thuẫn. Vậy có $t$ với $te\\sim x$. Duy nhất: $t>t'$ cho $te\\succ t'e$.\n\n$x\\succsim y$ khi và chỉ khi $u(x)e\\succsim u(y)e$ (bắc cầu), khi và chỉ khi $u(x)\\ge u(y)$ (đơn điệu).",
+    "en": "Call the two sets $T^+$ and $T^-$. They are closed by continuity. $T^+\\ne\\varnothing$: take $t$ above every coordinate of $x$. $0\\in T^-$: for $\\varepsilon>0$, $x+\\varepsilon e\\succ0$; let $\\varepsilon\\to0$ and continuity gives $x\\succsim0$. Completeness gives $T^+\\cup T^-=[0,\\infty)$. If $T^+\\cap T^-=\\varnothing$, each is the complement of the other, hence also open, and they separate $[0,\\infty)$: a contradiction. So some $t$ has $te\\sim x$. Uniqueness: $t>t'$ gives $te\\succ t'e$.\n\n$x\\succsim y$ if and only if $u(x)e\\succsim u(y)e$ (transitivity), if and only if $u(x)\\ge u(y)$ (monotonicity)."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "7.2 Open and closed sets",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "3.3 Extreme and intermediate value theorems",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\succsim,\\ \\succ,\\ \\sim$",
+   "meaning": {
+    "vi": "ưa thích yếu, ưa thích ngặt, bàng quan",
+    "en": "weak preference, strict preference, indifference"
+   }
+  }
+ ],
+ "viz": "connectedness"
+}

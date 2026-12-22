@@ -1,0 +1,173 @@
+@@ id martingales | martingales | 1 | 1.10 | 6 | conditional-expectation
+@@ title
+Martingale và dừng tùy chọn
+===
+Martingales and optional stopping
+@@ hook
+Có chiến lược dừng nào biến một trò chơi công bằng thành trò chơi có lãi không?
+===
+Is there a stopping rule that turns a fair game into a profitable one?
+@@ intuition
+Martingale là một quá trình mà dự đoán tốt nhất cho ngày mai là giá trị hôm nay. Giá tài sản đã chiết khấu dưới xác suất trung hòa rủi ro, niềm tin Bayes, và tiêu dùng trong mô hình thu nhập thường xuyên đều có dạng này.
+
+Chọn lúc dừng không tạo ra lợi thế, miễn là không được nhìn trước tương lai và không được gánh lỗ vô hạn trong khi chờ.
+===
+A martingale is a process whose best forecast for tomorrow is its value today. Discounted asset prices under the risk-neutral probability, Bayesian beliefs, and consumption in the permanent income model all have this form.
+
+Choosing when to stop creates no advantage, as long as the future cannot be seen and unlimited losses cannot be carried while waiting.
+@@ def martingale | martingale
+$(M_t)$ đo được theo $\mathcal F_t$ (với $\mathcal F_0\subseteq\mathcal F_1\subseteq\cdots$), $E|M_t|<\infty$, và $E[M_{t+1}|\mathcal F_t]=M_t$. Submartingale: thay bằng $\ge$.
+===
+$(M_t)$ is measurable with respect to $\mathcal F_t$ (with $\mathcal F_0\subseteq\mathcal F_1\subseteq\cdots$), $E|M_t|<\infty$, and $E[M_{t+1}|\mathcal F_t]=M_t$. Submartingale: replace by $\ge$.
+@@ def thời điểm dừng | stopping time
+$\tau\in\{0,1,\dots,\infty\}$ với $\{\tau\le t\}\in\mathcal F_t$ với mọi $t$: đến lúc $t$ thì biết đã dừng hay chưa. $t\wedge\tau=\min\{t,\tau\}$.
+===
+$\tau\in\{0,1,\dots,\infty\}$ with $\{\tau\le t\}\in\mathcal F_t$ for every $t$: at date $t$ it is known whether one has stopped. $t\wedge\tau=\min\{t,\tau\}$.
+@@ statement
+Cho $(M_t)$ là một martingale và $\tau$ là một thời điểm dừng.
+
+(a) $E[M_t]=E[M_0]$, và quá trình dừng $M_{t\wedge\tau}$ cũng là martingale.
+
+(b) **Dừng tùy chọn.** $E[M_\tau]=E[M_0]$ nếu một trong hai điều sau đúng: $\tau\le T$ với một hằng số $T$; hoặc $P(\tau<\infty)=1$ và $|M_{t\wedge\tau}|\le Y$ với mọi $t$, $E[Y]<\infty$.
+
+(c) **Hội tụ.** Nếu $\sup_tE|M_t|<\infty$, $M_t$ hội tụ hầu chắc chắn về một biến hữu hạn. (Trích dẫn.)
+===
+Let $(M_t)$ be a martingale and $\tau$ a stopping time.
+
+(a) $E[M_t]=E[M_0]$, and the stopped process $M_{t\wedge\tau}$ is also a martingale.
+
+(b) **Optional stopping.** $E[M_\tau]=E[M_0]$ if one of the following holds: $\tau\le T$ for a constant $T$; or $P(\tau<\infty)=1$ and $|M_{t\wedge\tau}|\le Y$ for all $t$ with $E[Y]<\infty$.
+
+(c) **Convergence.** If $\sup_tE|M_t|<\infty$, $M_t$ converges almost surely to a finite variable. (Cited.)
+@@ cond bound | $\tau$ bị chặn, hoặc $M_{t\wedge\tau}$ bị chặn bởi một biến khả tích | $\tau$ is bounded, or $M_{t\wedge\tau}$ is bounded by an integrable variable
+@@ role
+Cho phép đổi giới hạn $t\to\infty$ và kỳ vọng.
+===
+It allows the limit $t\to\infty$ and the expectation to be exchanged.
+@@ counter
+Tung đồng xu công bằng, thắng hoặc thua $1$ mỗi lần, dừng khi lãi đúng $1$. $\tau<\infty$ hầu chắc chắn và $M_\tau=1$, nên $E[M_\tau]=1\ne0$. Nhưng khoản lỗ trong khi chờ không bị chặn, và $E[\tau]=\infty$.
+===
+Toss a fair coin, winning or losing $1$ each time, and stop when ahead by exactly $1$. $\tau<\infty$ almost surely and $M_\tau=1$, so $E[M_\tau]=1\ne0$. But the loss while waiting is unbounded, and $E[\tau]=\infty$.
+@@ weaker
+Khả tích đều của $M_{t\wedge\tau}$ là đủ. $E[\tau]<\infty$ cùng với bước nhảy bị chặn cũng đủ.
+===
+Uniform integrability of $M_{t\wedge\tau}$ is enough. $E[\tau]<\infty$ together with bounded increments is also enough.
+@@ cond fair | $E[M_{t+1}|\mathcal F_t]=M_t$ | $E[M_{t+1}|\mathcal F_t]=M_t$
+@@ role
+Trò chơi công bằng ở mỗi bước, dù quá khứ thế nào.
+===
+The game is fair at each step, whatever the past.
+@@ counter
+Mỗi lần thắng $1$ với xác suất $0.45$, thua $1$ với $0.55$. $E[M_t]=-0.1t$. Từ $0$, xác suất chạm $5$ trước $-5$ chỉ còn khoảng $0.27$, không phải $\tfrac12$.
+===
+Each round wins $1$ with probability $0.45$ and loses $1$ with $0.55$. $E[M_t]=-0.1t$. From $0$, the probability of hitting $5$ before $-5$ is only about $0.27$, not $\tfrac12$.
+@@ weaker
+Với submartingale, (b) cho $E[M_\tau]\ge E[M_0]$.
+===
+For a submartingale (b) gives $E[M_\tau]\ge E[M_0]$.
+@@ cond - | $\tau$ không nhìn trước tương lai | $\tau$ does not look ahead
+@@ role
+Làm $\{\tau\ge t\}$ thuộc $\mathcal F_{t-1}$.
+===
+It puts $\{\tau\ge t\}$ in $\mathcal F_{t-1}$.
+@@ counter
+Hai lần tung công bằng, dừng đúng lúc $M$ đạt đỉnh trong $\{0,M_1,M_2\}$. Bốn đường đi cho đỉnh $2,1,0,0$, trung bình $\tfrac34>0$. Muốn dừng ở đỉnh phải biết lần tung kế tiếp.
+===
+Two fair tosses, stopping exactly at the maximum of $\{0,M_1,M_2\}$. The four paths have maxima $2,1,0,0$, with mean $\tfrac34>0$. Stopping at the peak requires knowing the next toss.
+@@ weaker
+Không bỏ được. Giao dịch nội gián chính là vi phạm điều kiện này.
+===
+It cannot be dropped. Insider trading is precisely a violation of this condition.
+@@ sketch
+Quá trình dừng chỉ thêm bước tăng $M_t-M_{t-1}$ khi chưa dừng, và việc chưa dừng đã biết ở $t-1$. Vậy mỗi bước tăng vẫn có trung bình $0$. Cho $t\to\infty$ bằng hội tụ trội.
+===
+The stopped process adds the increment $M_t-M_{t-1}$ only if one has not stopped, and that is known at $t-1$. So each increment still has mean $0$. Let $t\to\infty$ by dominated convergence.
+@@ step 2,3
+(a) Quá trình dừng.
+--
+Kỳ vọng lặp cho $E[M_{t+1}]=E\big[E[M_{t+1}|\mathcal F_t]\big]=E[M_t]$ (điều kiện 2).
+
+$M_{t\wedge\tau}-M_{(t-1)\wedge\tau}=1_{\{\tau\ge t\}}(M_t-M_{t-1})$. $\{\tau\ge t\}=\{\tau\le t-1\}^c\in\mathcal F_{t-1}$ (điều kiện 3), nên lấy ra ngoài được: kỳ vọng có điều kiện theo $\mathcal F_{t-1}$ là $1_{\{\tau\ge t\}}E[M_t-M_{t-1}|\mathcal F_{t-1}]=0$. Tính khả tích từ $|M_{t\wedge\tau}|\le\sum_{s\le t}|M_s|$.
+===
+(a) The stopped process.
+--
+Iterated expectations give $E[M_{t+1}]=E\big[E[M_{t+1}|\mathcal F_t]\big]=E[M_t]$ (condition 2).
+
+$M_{t\wedge\tau}-M_{(t-1)\wedge\tau}=1_{\{\tau\ge t\}}(M_t-M_{t-1})$. $\{\tau\ge t\}=\{\tau\le t-1\}^c\in\mathcal F_{t-1}$ (condition 3), so it can be taken out: the conditional expectation given $\mathcal F_{t-1}$ is $1_{\{\tau\ge t\}}E[M_t-M_{t-1}|\mathcal F_{t-1}]=0$. Integrability follows from $|M_{t\wedge\tau}|\le\sum_{s\le t}|M_s|$.
+@@ step 1
+(b) Dừng tùy chọn.
+--
+Theo (a), $E[M_{t\wedge\tau}]=E[M_0]$ với mọi $t$. Nếu $\tau\le T$, lấy $t=T$. Nếu không, $M_{t\wedge\tau}\to M_\tau$ hầu chắc chắn vì $\tau<\infty$, và cận $Y$ (điều kiện 1) cho phép dùng hội tụ trội: $E[M_\tau]=\lim E[M_{t\wedge\tau}]=E[M_0]$.
+===
+(b) Optional stopping.
+--
+By (a), $E[M_{t\wedge\tau}]=E[M_0]$ for every $t$. If $\tau\le T$, take $t=T$. Otherwise $M_{t\wedge\tau}\to M_\tau$ almost surely because $\tau<\infty$, and the bound $Y$ (condition 1) allows dominated convergence: $E[M_\tau]=\lim E[M_{t\wedge\tau}]=E[M_0]$.
+@@ step
+(c) Hội tụ (trích dẫn).
+--
+Đây là định lý hội tụ martingale của Doob, chứng minh qua bất đẳng thức đếm số lần cắt lên; xem Durrett, chương 4.
+===
+(c) Convergence (cited).
+--
+This is Doob's martingale convergence theorem, proved through the upcrossing inequality; see Durrett, chapter 4.
+@@ use Hall (1978), Journal of Political Economy 86(6) | Hall (1978), Journal of Political Economy 86(6)
+Với lợi ích bậc hai và $\beta R=1$, tiêu dùng là martingale: thay đổi tiêu dùng không dự đoán được từ thông tin cũ.
+===
+With quadratic utility and $\beta R=1$, consumption is a martingale: its changes cannot be predicted from past information.
+@@ use Thiết kế thông tin | Information design
+Trung bình của niềm tin hậu nghiệm bằng niềm tin tiên nghiệm. Đó là ràng buộc duy nhất lên phân phối niềm tin mà một người gửi tín hiệu tạo ra được khi trạng thái hữu hạn.
+===
+The mean of posterior beliefs equals the prior. With finitely many states this is the only constraint on the distribution of beliefs a sender can induce.
+@@ pit
+**Kết luận $E[M_\tau]=E[M_0]$ chỉ vì $\tau<\infty$.** Trò chơi dừng khi lãi $1$ là phản ví dụ. Phải kiểm tra điều kiện 1.
+===
+**Concluding $E[M_\tau]=E[M_0]$ just because $\tau<\infty$.** Stopping when ahead by $1$ is a counterexample. Condition 1 must be checked.
+@@ pit
+**Nhầm martingale với bước ngẫu nhiên độc lập.** Độ lớn của bước nhảy có thể dự đoán được, như biến động theo cụm; chỉ trung bình của bước là $0$.
+===
+**Confusing martingales with independent random walks.** The size of the increments may be predictable, as with volatility clustering; only their mean is $0$.
+@@ ex 1
+Bước ngẫu nhiên công bằng từ $0$, dừng khi chạm $b>0$ hoặc $-a<0$ ($a,b$ nguyên). (a) Tính xác suất chạm $b$ trước. (b) Chứng minh $M_t^2-t$ là martingale và tính $E[\tau]$.
+===
+A fair random walk from $0$ stops on hitting $b>0$ or $-a<0$ ($a,b$ integers). (a) Find the probability of hitting $b$ first. (b) Prove that $M_t^2-t$ is a martingale and compute $E[\tau]$.
+@@ hint
+(b) Áp dụng tại $t\wedge\tau$ rồi cho $t\to\infty$.
+===
+(b) Apply it at $t\wedge\tau$ and let $t\to\infty$.
+@@ sol
+(a) $\tau<\infty$ hầu chắc chắn: từ mọi vị trí, $a+b$ bước lên liên tiếp có xác suất dương cố định. $|M_{t\wedge\tau}|\le a+b$. Vậy $0=pb-(1-p)a$, $p=\frac a{a+b}$.
+
+(b) $E[(M_t+\xi)^2-(t+1)|\mathcal F_t]=M_t^2+1-t-1$, với $\xi=\pm1$. Vậy $E[t\wedge\tau]=E[M_{t\wedge\tau}^2]$. Vế trái tăng về $E[\tau]$ (hội tụ đơn điệu), vế phải tới $E[M_\tau^2]=pb^2+(1-p)a^2=ab$.
+===
+(a) $\tau<\infty$ almost surely: from every position, $a+b$ steps up in a row have a fixed positive probability. $|M_{t\wedge\tau}|\le a+b$. So $0=pb-(1-p)a$, $p=\frac a{a+b}$.
+
+(b) $E[(M_t+\xi)^2-(t+1)|\mathcal F_t]=M_t^2+1-t-1$, with $\xi=\pm1$. So $E[t\wedge\tau]=E[M_{t\wedge\tau}^2]$. The left side increases to $E[\tau]$ (monotone convergence), the right side tends to $E[M_\tau^2]=pb^2+(1-p)a^2=ab$.
+@@ ex 2
+Trạng thái là $H$ hoặc $L$, niềm tin ban đầu $p_0=P(H)$. Mỗi kỳ quan sát thêm một tín hiệu; $p_t=P(H|\mathcal F_t)$. (a) Chứng minh $p_t$ là martingale. (b) Một công tố viên có thể tạo ra thí nghiệm làm $p$ luôn tăng không? (c) Chứng minh xác suất để $p_t$ có lúc $\ge2p_0$ không quá $\tfrac12$.
+===
+The state is $H$ or $L$ with prior $p_0=P(H)$. Each period one more signal is observed; $p_t=P(H|\mathcal F_t)$. (a) Prove that $p_t$ is a martingale. (b) Can a prosecutor design an experiment that always raises $p$? (c) Prove that the probability that $p_t$ ever reaches $2p_0$ or more is at most $\tfrac12$.
+@@ hint
+(c) Dừng khi $p_t\ge2p_0$ lần đầu.
+===
+(c) Stop the first time $p_t\ge2p_0$.
+@@ sol
+(a) $p_t=E[1_H|\mathcal F_t]$, dùng kỳ vọng lặp. (b) Không: $E[p_1]=p_0$, nên nếu $p_1\ge p_0$ luôn đúng thì $p_1=p_0$ hầu chắc chắn. (c) Cho $\tau$ là lần đầu $p_t\ge2p_0$. $p_0=E[p_{T\wedge\tau}]\ge2p_0P(\tau\le T)$, vì $p\ge0$. Cho $T\to\infty$.
+===
+(a) $p_t=E[1_H|\mathcal F_t]$; use iterated expectations. (b) No: $E[p_1]=p_0$, so if $p_1\ge p_0$ always, then $p_1=p_0$ almost surely. (c) Let $\tau$ be the first time $p_t\ge2p_0$. $p_0=E[p_{T\wedge\tau}]\ge2p_0P(\tau\le T)$, because $p\ge0$. Let $T\to\infty$.
+@@ ex 3
+Trò chơi có xác suất thắng $p\ne\tfrac12$, mỗi lần thắng hoặc thua $1$, $q=1-p$. (a) Chứng minh $(q/p)^{S_t}$ là martingale, $S_t$ là tổng lãi. (b) Tính xác suất chạm $b$ trước $-a$. (c) Kiểm tra số $0.27$ của phản ví dụ.
+===
+A game is won with probability $p\ne\tfrac12$, paying or costing $1$ each time, $q=1-p$. (a) Prove that $(q/p)^{S_t}$ is a martingale, with $S_t$ the total gain. (b) Compute the probability of hitting $b$ before $-a$. (c) Check the $0.27$ of the counterexample.
+@@ hint
+$p\cdot\tfrac qp+q\cdot\tfrac pq=1$.
+===
+$p\cdot\tfrac qp+q\cdot\tfrac pq=1$.
+@@ sol
+(a) $E[(q/p)^{S_{t+1}}|\mathcal F_t]=(q/p)^{S_t}\big(p\tfrac qp+q\tfrac pq\big)=(q/p)^{S_t}$. (b) Quá trình dừng bị chặn. Với $\rho=q/p$: $1=\theta\rho^b+(1-\theta)\rho^{-a}$, $\theta=\frac{1-\rho^{-a}}{\rho^b-\rho^{-a}}$. (c) $\rho=0.55/0.45\approx1.222$, $a=b=5$: $\theta=\frac1{1+\rho^5}\approx\frac1{3.727}\approx0.268$.
+===
+(a) $E[(q/p)^{S_{t+1}}|\mathcal F_t]=(q/p)^{S_t}\big(p\tfrac qp+q\tfrac pq\big)=(q/p)^{S_t}$. (b) The stopped process is bounded. With $\rho=q/p$: $1=\theta\rho^b+(1-\theta)\rho^{-a}$, $\theta=\frac{1-\rho^{-a}}{\rho^b-\rho^{-a}}$. (c) $\rho=0.55/0.45\approx1.222$, $a=b=5$: $\theta=\frac1{1+\rho^5}\approx\frac1{3.727}\approx0.268$.
+@@ note $t\wedge\tau$
+số nhỏ hơn trong $t$ và $\tau$
+===
+the smaller of $t$ and $\tau$
+@@ src durrett | - | - | 205 | Chapter 4, Martingales | verified

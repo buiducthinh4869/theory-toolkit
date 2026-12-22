@@ -1,0 +1,184 @@
+@@ id perron-frobenius | perron-frobenius | 1 | 1.9 | 5 | eigen-diagonalization weierstrass
+@@ title
+Định lý Perron–Frobenius
+===
+The Perron–Frobenius theorem
+@@ hook
+Mỗi ngành mua đầu vào từ các ngành khác. Ngành nào trung tâm nhất, và nền kinh tế có tự nuôi được mình không? Một trị riêng trả lời cả hai.
+===
+Each industry buys inputs from the others. Which industry is the most central, and can the economy sustain itself? One eigenvalue answers both.
+@@ intuition
+Ma trận không âm đẩy mọi véctơ không âm vào bên trong góc dương. Lặp lại nhiều lần, mọi véctơ dương quay về cùng một hướng. Hướng đó là véctơ riêng Perron, và tốc độ tăng dọc theo nó là trị riêng lớn nhất.
+
+Tính dương đảm bảo không có thành phần nào triệt tiêu thành phần khác, nên trị riêng này là số thực và trội hẳn.
+===
+A nonnegative matrix pushes every nonnegative vector into the positive orthant. After many rounds all positive vectors line up in one direction. That direction is the Perron eigenvector, and the growth rate along it is the largest eigenvalue.
+
+Positivity means that no component cancels another, so this eigenvalue is real and dominates the rest.
+@@ def ma trận nguyên thủy | primitive matrix
+$A\ge0$ vuông là nguyên thủy nếu có $m\ge1$ mà mọi phần tử của $A^m$ đều dương.
+===
+A square $A\ge0$ is primitive if for some $m\ge1$ every entry of $A^m$ is positive.
+@@ statement
+Cho $A\ge0$ cỡ $n\times n$ và nguyên thủy.
+
+(a) $r=\rho(A)$ là một trị riêng, $r>0$, có véctơ riêng $x\gg0$.
+
+(b) Mọi véctơ riêng của $r$ là bội của $x$. Mọi véctơ riêng không âm của $A$ đều ứng với $r$.
+
+(c) Mọi trị riêng khác $\lambda$ có $|\lambda|<r$.
+
+(d) Với mọi $z\gg0$: $\min_i\frac{(Az)_i}{z_i}\le r\le\max_i\frac{(Az)_i}{z_i}$. Nói riêng, $r$ nằm giữa tổng hàng nhỏ nhất và lớn nhất.
+===
+Let $A\ge0$ be $n\times n$ and primitive.
+
+(a) $r=\rho(A)$ is an eigenvalue, $r>0$, with an eigenvector $x\gg0$.
+
+(b) Every eigenvector for $r$ is a multiple of $x$. Every nonnegative eigenvector of $A$ belongs to $r$.
+
+(c) Every other eigenvalue $\lambda$ has $|\lambda|<r$.
+
+(d) For every $z\gg0$: $\min_i\frac{(Az)_i}{z_i}\le r\le\max_i\frac{(Az)_i}{z_i}$. In particular $r$ lies between the smallest and the largest row sum.
+@@ cond nonneg | $A\ge0$ | $A\ge0$
+@@ role
+Giữ góc không âm bất biến, và cho $|Az|\le A|z|$.
+===
+It keeps the nonnegative orthant invariant and gives $|Az|\le A|z|$.
+@@ counter
+$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ là phép quay $90°$: trị riêng $\pm i$, không có trị riêng thực nào, và hướng của $A^tz$ quay mãi.
+===
+$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ is a rotation by $90°$: the eigenvalues are $\pm i$, none is real, and the direction of $A^tz$ turns forever.
+@@ weaker
+Nếu chỉ đường chéo của $A$ có thể âm, áp dụng định lý cho $A+cI$ với $c$ lớn: véctơ riêng giữ nguyên.
+===
+If only the diagonal of $A$ may be negative, apply the theorem to $A+cI$ with large $c$: the eigenvectors do not change.
+@@ cond prim | $A$ nguyên thủy | $A$ is primitive
+@@ role
+Làm mọi tọa độ trộn với nhau sau $m$ bước, nên bất đẳng thức yếu trở thành ngặt.
+===
+It mixes all coordinates after $m$ steps, so weak inequalities become strict.
+@@ counter
+$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ có trị riêng $1$ và $-1$, cùng độ lớn: (c) sai và $A^tz$ dao động mãi. Với $A=I$, mọi véctơ là véctơ riêng của $1$: (b) sai.
+===
+$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ has eigenvalues $1$ and $-1$ of equal modulus: (c) fails and $A^tz$ oscillates forever. With $A=I$ every vector is an eigenvector for $1$: (b) fails.
+@@ weaker
+Nếu $A$ bất khả quy (từ mỗi $j$ đi tới được mỗi $i$ sau một số bước), (a), (b), (d) vẫn đúng; chỉ (c) cần nguyên thủy. Với $A\ge0$ bất kỳ, $\rho(A)$ vẫn là trị riêng có véctơ riêng $\ge0$.
+===
+If $A$ is irreducible (each $i$ can be reached from each $j$ in some number of steps), (a), (b), (d) still hold; only (c) needs primitivity. For any $A\ge0$, $\rho(A)$ is still an eigenvalue with an eigenvector $\ge0$.
+@@ sketch
+Tìm tốc độ $\lambda$ lớn nhất mà một véctơ không âm có thể tăng ở mọi tọa độ cùng lúc: $Ax\ge\lambda x$. Compact cho cực đại. Nếu có tọa độ tăng nhanh hơn ngặt, nhân với $A^m$ sẽ chia phần dư ra cho mọi tọa độ và tăng được $\lambda$, mâu thuẫn.
+===
+Look for the largest rate $\lambda$ at which some nonnegative vector grows in every coordinate at once: $Ax\ge\lambda x$. Compactness gives a maximum. If one coordinate grew strictly faster, multiplying by $A^m$ would share the surplus among all coordinates and raise $\lambda$, a contradiction.
+@@ step 1,2
+(a) Tồn tại $r>0$ và $x\gg0$ với $Ax=rx$.
+--
+Đặt $\Delta=\{x\ge0:\sum x_i=1\}$, $B=A^m\gg0$, và $L=\{\lambda\ge0:Ax\ge\lambda x\exists x\in\Delta\}$. Cộng các tọa độ cho $\lambda\le\sum_i(Ax)_i$, bị chặn, nên $L$ bị chặn; $\Delta$ compact nên $L$ đóng. Gọi $r=\max L$, đạt tại $x$. $A$ không có hàng bằng $0$ (nếu có thì $A^m$ cũng có), nên $z=\tfrac1n\mathbf1$ cho $r\ge\min_i\sum_jA_{ij}>0$.
+
+Nếu $Ax\ne rx$ thì $Ax-rx\ge0$ và khác $0$, nên $B(Ax-rx)\gg0$ (điều kiện 1, 2). Với $y=Bx\gg0$: $Ay\gg ry$, và một $\lambda>r$ nhỏ hơn thuộc $L$, mâu thuẫn. Vậy $Ax=rx$, và $r^mx=Bx\gg0$ cho $x\gg0$.
+===
+(a) There are $r>0$ and $x\gg0$ with $Ax=rx$.
+--
+Put $\Delta=\{x\ge0:\sum x_i=1\}$, $B=A^m\gg0$, and $L=\{\lambda\ge0:Ax\ge\lambda x\text{ for some }x\in\Delta\}$. Adding coordinates gives $\lambda\le\sum_i(Ax)_i$, which is bounded, so $L$ is bounded; $\Delta$ is compact, so $L$ is closed. Let $r=\max L$, attained at $x$. $A$ has no zero row (otherwise $A^m$ would have one), so $z=\tfrac1n\mathbf1$ gives $r\ge\min_i\sum_jA_{ij}>0$.
+
+If $Ax\ne rx$, then $Ax-rx\ge0$ is nonzero, so $B(Ax-rx)\gg0$ (conditions 1, 2). With $y=Bx\gg0$: $Ay\gg ry$, and some $\lambda>r$ belongs to $L$, a contradiction. So $Ax=rx$, and $r^mx=Bx\gg0$ gives $x\gg0$.
+@@ step 1,2
+(c) và $r=\rho(A)$.
+--
+Cho $Az=\lambda z$, $z\ne0$ có thể phức. $|\lambda||z|=|Az|\le A|z|$ theo tọa độ (điều kiện 1), nên $|\lambda|\in L$ sau khi chuẩn hóa $|z|$, và $|\lambda|\le r$. Vậy $r=\rho(A)$.
+
+Nếu $|\lambda|=r$, $A|z|\ge r|z|$, và lập luận ở bước trên cho $A|z|=r|z|$. Khi đó $B|z|=r^m|z|=|\lambda^mz|=|Bz|$: $\sum_jB_{1j}|z_j|=\big|\sum_jB_{1j}z_j\big|$ với mọi $B_{1j}>0$. Dấu bằng trong bất đẳng thức tam giác buộc mọi $z_j$ cùng góc pha: $z=e^{i\theta}|z|$. Vậy $\lambda=r$.
+===
+(c) and $r=\rho(A)$.
+--
+Let $Az=\lambda z$, $z\ne0$ possibly complex. $|\lambda||z|=|Az|\le A|z|$ coordinatewise (condition 1), so $|\lambda|\in L$ after normalizing $|z|$, and $|\lambda|\le r$. So $r=\rho(A)$.
+
+If $|\lambda|=r$, then $A|z|\ge r|z|$, and the argument of the previous step gives $A|z|=r|z|$. Then $B|z|=r^m|z|=|\lambda^mz|=|Bz|$: $\sum_jB_{1j}|z_j|=\big|\sum_jB_{1j}z_j\big|$ with all $B_{1j}>0$. Equality in the triangle inequality forces all $z_j$ to have the same phase: $z=e^{i\theta}|z|$. So $\lambda=r$.
+@@ step 1,2
+(b) và (d).
+--
+(b) Phần thực và phần ảo của một véctơ riêng ứng với $r$ cũng thỏa $Az=rz$, nên lấy $z$ thực và, đổi dấu nếu cần, có tọa độ dương. Lấy $t>0$ lớn nhất để $x-tz\ge0$. Véctơ này có một tọa độ bằng $0$. Nếu nó khác $0$ thì $r^m(x-tz)=B(x-tz)\gg0$, mâu thuẫn. Vậy $z=x/t$.
+
+$A^\top$ cũng nguyên thủy, có cùng trị riêng, nên có $p\gg0$ với $p^\top A=rp^\top$. Nếu $Az=\mu z$, $z\ge0$, $z\ne0$: $rp\cdot z=p^\top Az=\mu p\cdot z$ và $p\cdot z>0$, nên $\mu=r$.
+
+(d) Đặt $a=\min_i(Az)_i/z_i$. $Az\ge az$, nhân với $p$: $rp\cdot z\ge ap\cdot z$. Tương tự với max. Lấy $z=\mathbf1$ được tổng hàng.
+===
+(b) and (d).
+--
+(b) The real and imaginary parts of an eigenvector for $r$ also satisfy $Az=rz$, so take $z$ real and, after a change of sign, with a positive coordinate. Take the largest $t>0$ with $x-tz\ge0$. This vector has a zero coordinate. If it were nonzero, $r^m(x-tz)=B(x-tz)\gg0$, a contradiction. So $z=x/t$.
+
+$A^\top$ is also primitive with the same eigenvalues, so some $p\gg0$ has $p^\top A=rp^\top$. If $Az=\mu z$, $z\ge0$, $z\ne0$: $rp\cdot z=p^\top Az=\mu p\cdot z$ and $p\cdot z>0$, so $\mu=r$.
+
+(d) Put $a=\min_i(Az)_i/z_i$. $Az\ge az$; multiply by $p$: $rp\cdot z\ge ap\cdot z$. The maximum is similar. Taking $z=\mathbf1$ gives row sums.
+@@ use Mạng lưới sản xuất và độ trung tâm | Production networks and centrality
+Độ trung tâm véctơ riêng và Katz–Bonacich dựa trên $x$ và $r$. Chuỗi $\sum\delta^tA^t$ hội tụ khi và chỉ khi $\delta<1/r$.
+===
+Eigenvector and Katz–Bonacich centrality rest on $x$ and $r$. The series $\sum\delta^tA^t$ converges if and only if $\delta<1/r$.
+@@ use Chuỗi Markov | Markov chains
+Ma trận chuyển có tổng hàng bằng $1$, nên $r=1$ theo (d). Véctơ riêng trái dương là phân phối dừng.
+===
+A transition matrix has row sums $1$, so $r=1$ by (d). The positive left eigenvector is the stationary distribution.
+@@ pit
+**Nhầm hàng với cột.** Phân phối dừng là véctơ riêng trái. Véctơ riêng phải của ma trận chuyển chỉ là $\mathbf1$.
+===
+**Mixing up rows and columns.** The stationary distribution is a left eigenvector. The right eigenvector of a transition matrix is just $\mathbf1$.
+@@ pit
+**Cho rằng $A\ge0$ là đủ cho (c).** Chu kỳ, như nông dân và công nhân thay nhau đúng mỗi mùa, làm $A^t$ không hội tụ.
+===
+**Taking $A\ge0$ as enough for (c).** Cycles, such as farmers and workers switching exactly every season, keep $A^t$ from converging.
+@@ ex 1
+$A=\begin{pmatrix}1&2\\3&2\end{pmatrix}$. Tìm $r$, $x$, trị riêng còn lại, và kiểm tra (d) với $z=(1,1)$.
+===
+$A=\begin{pmatrix}1&2\\3&2\end{pmatrix}$. Find $r$, $x$ and the other eigenvalue, and check (d) with $z=(1,1)$.
+@@ hint
+Vết $3$, định thức $-4$.
+===
+The trace is $3$ and the determinant $-4$.
+@@ sol
+$\lambda^2-3\lambda-4=0$: $r=4$ và $-1$. $(1-4)x_1+2x_2=0$ cho $x=(2,3)\gg0$. Tổng hàng là $3$ và $5$, và $3\le4\le5$. $|-1|<4$.
+===
+$\lambda^2-3\lambda-4=0$: $r=4$ and $-1$. $(1-4)x_1+2x_2=0$ gives $x=(2,3)\gg0$. The row sums are $3$ and $5$, and $3\le4\le5$. $|-1|<4$.
+@@ ex 2
+$A\ge0$ nguyên thủy là ma trận hệ số Leontief. Chứng minh ba điều tương đương: (i) có $x\gg0$ với $x\gg Ax$; (ii) $r<1$; (iii) với mọi $d\ge0$, $x=Ax+d$ có nghiệm $x\ge0$.
+===
+A primitive $A\ge0$ is a Leontief coefficient matrix. Prove that these are equivalent: (i) some $x\gg0$ has $x\gg Ax$; (ii) $r<1$; (iii) for every $d\ge0$, $x=Ax+d$ has a solution $x\ge0$.
+@@ hint
+(i) sang (ii): dùng (d). (iii) sang (i): lấy $d=\mathbf1$.
+===
+(i) to (ii): use (d). (iii) to (i): take $d=\mathbf1$.
+@@ sol
+(i)$\Rightarrow$(ii): $(Ax)_i/x_i<1$ với mọi $i$, nên $r\le\max_i(Ax)_i/x_i<1$.
+
+(ii)$\Rightarrow$(iii): $\rho(A)<1$, nên $x=\sum_tA^td\ge0$ là nghiệm.
+
+(iii)$\Rightarrow$(i): với $d=\mathbf1$, $x=Ax+\mathbf1\ge\mathbf1\gg0$ và $x-Ax=\mathbf1\gg0$.
+===
+(i)$\Rightarrow$(ii): $(Ax)_i/x_i<1$ for every $i$, so $r\le\max_i(Ax)_i/x_i<1$.
+
+(ii)$\Rightarrow$(iii): $\rho(A)<1$, so $x=\sum_tA^td\ge0$ is a solution.
+
+(iii)$\Rightarrow$(i): with $d=\mathbf1$, $x=Ax+\mathbf1\ge\mathbf1\gg0$ and $x-Ax=\mathbf1\gg0$.
+@@ ex 3
+Trong một mạng, nỗ lực thỏa $x_i=1+\delta\sum_jA_{ij}x_j$. (a) Với ba người nối đôi một, tìm $r$ và $x$ khi $\delta=\tfrac14$. (b) Điều gì xảy ra khi $\delta\ge\tfrac12$? (c) Chứng minh với $A$ nguyên thủy bất kỳ, thêm một liên kết mà ma trận mới vẫn nguyên thủy làm $r$ tăng ngặt.
+===
+In a network, effort satisfies $x_i=1+\delta\sum_jA_{ij}x_j$. (a) With three people all linked pairwise, find $r$ and $x$ when $\delta=\tfrac14$. (b) What happens when $\delta\ge\tfrac12$? (c) Prove that for any primitive $A$, adding a link such that the new matrix is still primitive strictly raises $r$.
+@@ hint
+(c) Dùng véctơ Perron trái của ma trận mới và véctơ Perron phải của ma trận cũ.
+===
+(c) Use the left Perron vector of the new matrix and the right Perron vector of the old one.
+@@ sol
+(a) Tổng hàng bằng $2$, nên $r=2$. Đối xứng: $x=1+\tfrac14\cdot2x$, $x=2$.
+
+(b) $\delta r\ge1$. Nếu có nghiệm $x\ge0$, nhân với $p\gg0$: $p\cdot x=p\cdot\mathbf1+\delta r\,p\cdot x>p\cdot x$, vô lý. Không có nghiệm không âm: các bổ trợ chiến lược khuếch đại vô hạn.
+
+(c) $A'\ge A$, $A'\ne A$, $Ax=rx$, $p'^\top A'=r'p'^\top$, $p'\gg0$. $r'p'\cdot x=p'^\top A'x>p'^\top Ax=rp'\cdot x$, vì $(A'-A)x\ge0$ và khác $0$. Vậy $r'>r$.
+===
+(a) The row sums are $2$, so $r=2$. By symmetry $x=1+\tfrac14\cdot2x$, $x=2$.
+
+(b) $\delta r\ge1$. If a solution $x\ge0$ existed, multiply by $p\gg0$: $p\cdot x=p\cdot\mathbf1+\delta r\,p\cdot x>p\cdot x$, impossible. There is no nonnegative solution: strategic complements amplify without limit.
+
+(c) $A'\ge A$, $A'\ne A$, $Ax=rx$, $p'^\top A'=r'p'^\top$, $p'\gg0$. $r'p'\cdot x=p'^\top A'x>p'^\top Ax=rp'\cdot x$, because $(A'-A)x\ge0$ is nonzero. So $r'>r$.
+@@ note $|z|$
+véctơ các độ lớn $(|z_1|,\dots,|z_n|)$
+===
+the vector of moduli $(|z_1|,\dots,|z_n|)$
+@@ src qe-eigen-2 | Theorem 47.1 | - | - | 47.1.3 | verified

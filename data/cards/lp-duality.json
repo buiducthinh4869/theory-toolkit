@@ -1,0 +1,236 @@
+{
+ "id": "lp-duality",
+ "layer": 1,
+ "module": "1.4",
+ "order": 9,
+ "title": {
+  "vi": "Đối ngẫu trong quy hoạch tuyến tính",
+  "en": "Linear programming duality"
+ },
+ "hook": {
+  "vi": "Một xưởng có giờ máy và giờ công giới hạn. Một người khác muốn thuê toàn bộ năng lực ấy. Giá thuê thấp nhất mà chủ xưởng chấp nhận là bao nhiêu?",
+  "en": "A workshop has limited machine and labour hours. Someone offers to rent the entire capacity. What is the lowest rent the owner would accept?"
+ },
+ "intuition": {
+  "vi": "Bài toán gốc chọn sản lượng để lãi nhiều nhất. Bài toán đối ngẫu chọn giá cho từng nguồn lực, sao cho không sản phẩm nào sinh lãi trên giá ấy, và tổng giá trị nguồn lực nhỏ nhất.\n\nMọi hệ giá như vậy cho một cận trên của lãi. Định lý nói cận tốt nhất đạt đúng bằng lãi tối đa.",
+  "en": "The primal problem chooses outputs to earn the most. The dual problem chooses a price for each resource so that no product makes a profit at those prices, and the total value of the resources is as small as possible.\n\nEvery such price system gives an upper bound on profit. The theorem says that the best bound equals the maximum profit exactly."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "bài toán gốc và đối ngẫu",
+    "en": "primal and dual"
+   },
+   "text": {
+    "vi": "$A$ cỡ $m\\times n$, $b\\in\\mathbb{R}^m$, $c\\in\\mathbb{R}^n$. Gốc (P): $\\max c\\cdot x$ với $Ax\\le b$, $x\\ge0$. Đối ngẫu (D): $\\min b\\cdot y$ với $A^\\top y\\ge c$, $y\\ge0$.",
+    "en": "$A$ is $m\\times n$, $b\\in\\mathbb{R}^m$, $c\\in\\mathbb{R}^n$. Primal (P): $\\max c\\cdot x$ subject to $Ax\\le b$, $x\\ge0$. Dual (D): $\\min b\\cdot y$ subject to $A^\\top y\\ge c$, $y\\ge0$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Đối ngẫu yếu.** Nếu $x$ khả thi cho (P) và $y$ khả thi cho (D), $c\\cdot x\\le b\\cdot y$.\n\n(b) **Đối ngẫu mạnh.** Nếu (P) có điểm khả thi và $\\sup c\\cdot x<\\infty$, thì cả (P) và (D) có nghiệm và hai giá trị bằng nhau.\n\n(c) **Bù trừ.** Cho $x,y$ khả thi. Cả hai tối ưu khi và chỉ khi $y_i(b-Ax)_i=0$ với mọi $i$ và $x_j(A^\\top y-c)_j=0$ với mọi $j$.\n\n(d) Nếu (P) không bị chặn, (D) không có điểm khả thi. Nếu (D) không bị chặn, (P) không có điểm khả thi.",
+  "en": "(a) **Weak duality.** If $x$ is feasible for (P) and $y$ is feasible for (D), $c\\cdot x\\le b\\cdot y$.\n\n(b) **Strong duality.** If (P) has a feasible point and $\\sup c\\cdot x<\\infty$, then (P) and (D) both have solutions and the two values are equal.\n\n(c) **Complementary slackness.** Let $x,y$ be feasible. Both are optimal if and only if $y_i(b-Ax)_i=0$ for every $i$ and $x_j(A^\\top y-c)_j=0$ for every $j$.\n\n(d) If (P) is unbounded, (D) has no feasible point. If (D) is unbounded, (P) has no feasible point."
+ },
+ "conditions": [
+  {
+   "viz_key": "feas",
+   "cond": {
+    "vi": "(P) có điểm khả thi (trong (b))",
+    "en": "(P) has a feasible point (in (b))"
+   },
+   "role": {
+    "vi": "Cho một giá trị hữu hạn từ dưới.",
+    "en": "It gives a finite value from below."
+   },
+   "counterexample": {
+    "vi": "$\\max x_1+x_2$ với $x_1-x_2\\le-1$, $-x_1+x_2\\le-1$, $x\\ge0$. Cộng hai ràng buộc: $0\\le-2$, không khả thi. Đối ngẫu cần $y_1-y_2\\ge1$ và $-y_1+y_2\\ge1$, cộng lại $0\\ge2$: cũng không khả thi. Không có hai giá trị để so sánh.",
+    "en": "$\\max x_1+x_2$ subject to $x_1-x_2\\le-1$, $-x_1+x_2\\le-1$, $x\\ge0$. Adding the constraints gives $0\\le-2$: infeasible. The dual needs $y_1-y_2\\ge1$ and $-y_1+y_2\\ge1$, which add to $0\\ge2$: also infeasible. There are no two values to compare."
+   },
+   "weaker": {
+    "vi": "Chỉ cần một trong hai bài toán có giá trị tối ưu hữu hạn: đối ngẫu của (D) là (P).",
+    "en": "It is enough that one of the two problems has a finite optimal value: the dual of (D) is (P)."
+   }
+  },
+  {
+   "viz_key": "bdd",
+   "cond": {
+    "vi": "Mục tiêu bị chặn trên (trong (b))",
+    "en": "The objective is bounded above (in (b))"
+   },
+   "role": {
+    "vi": "Loại các tia khả thi mà mục tiêu tăng mãi.",
+    "en": "It rules out feasible rays along which the objective grows forever."
+   },
+   "counterexample": {
+    "vi": "$\\max x_1+x_2$ với $x_1-x_2\\le1$, $x\\ge0$. Đi theo $(t,t)$, giá trị là $2t\\to\\infty$. Đối ngẫu cần $y\\ge1$ và $-y\\ge1$: không khả thi, đúng như (d).",
+    "en": "$\\max x_1+x_2$ subject to $x_1-x_2\\le1$, $x\\ge0$. Along $(t,t)$ the value is $2t\\to\\infty$. The dual needs $y\\ge1$ and $-y\\ge1$: infeasible, as (d) says."
+   },
+   "weaker": {
+    "vi": "Không bỏ được, nhưng dễ kiểm tra: một điểm khả thi của (D) là bằng chứng cho cận trên.",
+    "en": "It cannot be dropped, but it is easy to certify: one feasible point of (D) proves an upper bound."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mục tiêu và ràng buộc tuyến tính",
+    "en": "Linear objective and constraints"
+   },
+   "role": {
+    "vi": "Làm nón trong bổ đề Farkas sinh bởi hữu hạn véctơ, nên đóng.",
+    "en": "It makes the cone in the Farkas lemma finitely generated, hence closed."
+   },
+   "counterexample": {
+    "vi": "$\\max x$ với $x^2\\le0$: lồi, khả thi, bị chặn, nhưng không có nhân tử nào đạt giá trị đối ngẫu (thẻ điều kiện Slater).",
+    "en": "$\\max x$ subject to $x^2\\le0$: convex, feasible and bounded, but no multiplier attains the dual value (Slater condition card)."
+   },
+   "weaker": {
+    "vi": "Với bài toán lồi, điều kiện Slater thay cho tính tuyến tính.",
+    "en": "For convex problems the Slater condition replaces linearity."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Đối ngẫu yếu là nhân ràng buộc với giá rồi cộng. Đối ngẫu mạnh hỏi: có hệ giá nào cho cận đúng bằng giá trị $v^*$ của (P) không? Farkas nói nếu không thì có một phương án sản xuất vượt $v^*$, mâu thuẫn.",
+  "en": "Weak duality multiplies the constraints by prices and adds. Strong duality asks whether some price system gives a bound equal to the value $v^*$ of (P). Farkas says that if none does, some production plan beats $v^*$, a contradiction."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a), (c) và (d).",
+    "en": "(a), (c) and (d)."
+   },
+   "argument": {
+    "vi": "$c\\cdot x\\le(A^\\top y)\\cdot x=y\\cdot Ax\\le y\\cdot b$, bước đầu dùng $x\\ge0$, bước sau dùng $y\\ge0$. Đó là (a). Hiệu của hai đầu là $x\\cdot(A^\\top y-c)+y\\cdot(b-Ax)$, một tổng các số không âm. Nếu hiệu bằng $0$, (a) cho cả hai tối ưu. Nếu cả hai tối ưu, (b) cho hiệu bằng $0$. Tổng các số không âm bằng $0$ khi và chỉ khi mọi số hạng bằng $0$: (c). (d) là (a): một $y$ khả thi sẽ chặn (P).",
+    "en": "$c\\cdot x\\le(A^\\top y)\\cdot x=y\\cdot Ax\\le y\\cdot b$, where the first step uses $x\\ge0$ and the last uses $y\\ge0$. This is (a). The difference of the two ends is $x\\cdot(A^\\top y-c)+y\\cdot(b-Ax)$, a sum of nonnegative numbers. If it is $0$, (a) makes both optimal. If both are optimal, (b) makes it $0$. A sum of nonnegative numbers is $0$ if and only if every term is: (c). (d) follows from (a): a feasible $y$ would bound (P)."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Đối ngẫu mạnh.",
+    "en": "(b) Strong duality."
+   },
+   "argument": {
+    "vi": "$v^*=\\sup\\{c\\cdot x:Ax\\le b,x\\ge0\\}$ hữu hạn (điều kiện 1, 2). Tìm $y\\ge0$ với $-A^\\top y\\le-c$ và $b\\cdot y\\le v^*$. Nếu không có, dạng bất đẳng thức của bổ đề Farkas (thẻ Farkas, phần (b); dùng điều kiện 3) cho $x\\ge0$, $s\\ge0$ với\n$$-Ax+sb\\ge0,\\qquad-c\\cdot x+sv^*<0.$$\n*$s>0$:* $x/s$ khả thi và $c\\cdot(x/s)>v^*$, mâu thuẫn. *$s=0$:* $Ax\\le0$, $x\\ge0$, $c\\cdot x>0$. Với $\\bar x$ khả thi, $\\bar x+tx$ khả thi với mọi $t\\ge0$ và mục tiêu tới $\\infty$, mâu thuẫn điều kiện 2.\n\nVậy có $y^*$ khả thi với $b\\cdot y^*\\le v^*$. Đối ngẫu yếu cho $b\\cdot y\\ge v^*$ với mọi $y$ khả thi, nên $y^*$ tối ưu và $b\\cdot y^*=v^*$. Viết (D) dưới dạng $\\max-b\\cdot y$, $-A^\\top y\\le-c$, $y\\ge0$: đối ngẫu của nó là (P). Lập luận vừa rồi cho (P) có nghiệm.",
+    "en": "$v^*=\\sup\\{c\\cdot x:Ax\\le b,x\\ge0\\}$ is finite (conditions 1, 2). Look for $y\\ge0$ with $-A^\\top y\\le-c$ and $b\\cdot y\\le v^*$. If there is none, the inequality form of the Farkas lemma (Farkas card, part (b); this uses condition 3) gives $x\\ge0$, $s\\ge0$ with\n$$-Ax+sb\\ge0,\\qquad-c\\cdot x+sv^*<0.$$\n*$s>0$:* $x/s$ is feasible and $c\\cdot(x/s)>v^*$, a contradiction. *$s=0$:* $Ax\\le0$, $x\\ge0$, $c\\cdot x>0$. For a feasible $\\bar x$, $\\bar x+tx$ is feasible for every $t\\ge0$ and the objective tends to $\\infty$, contradicting condition 2.\n\nSo some feasible $y^*$ has $b\\cdot y^*\\le v^*$. Weak duality gives $b\\cdot y\\ge v^*$ for every feasible $y$, so $y^*$ is optimal and $b\\cdot y^*=v^*$. Write (D) as $\\max-b\\cdot y$, $-A^\\top y\\le-c$, $y\\ge0$: its dual is (P). The argument just given shows that (P) has a solution."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Ghép cặp có chuyển nhượng",
+    "en": "Matching with transfers"
+   },
+   "where": {
+    "vi": "Shapley và Shubik (1971): phân bổ hiệu quả là một bài toán tuyến tính, và biến đối ngẫu là tiền lương và lợi nhuận trong một cân bằng cạnh tranh. Xem bài tập 3.",
+    "en": "Shapley and Shubik (1971): the efficient assignment is a linear program, and the dual variables are wages and profits in a competitive equilibrium. See exercise 3."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Hồi quy phân vị và vận tải tối ưu",
+    "en": "Quantile regression and optimal transport"
+   },
+   "where": {
+    "vi": "Cả hai được tính bằng quy hoạch tuyến tính; đối ngẫu cho suy diễn ở bài thứ nhất và giá ở bài thứ hai.",
+    "en": "Both are computed by linear programming; the dual gives inference in the first and prices in the second."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Quên dấu khi ràng buộc là đẳng thức.** Biến đối ngẫu của một đẳng thức không bị ràng buộc dấu.",
+   "en": "**Forgetting signs with equality constraints.** The dual variable of an equality is free in sign."
+  },
+  {
+   "vi": "**Đọc giá bóng cho thay đổi lớn.** $y_i$ là giá trị của thêm một đơn vị $b_i$ chỉ trong khoảng mà cơ sở tối ưu không đổi.",
+   "en": "**Using shadow prices for large changes.** $y_i$ values one more unit of $b_i$ only within the range where the optimal basis does not change."
+  }
+ ],
+ "prereqs": [
+  "farkas-lemma",
+  "slater-saddlepoint"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Giải $\\max3x_1+5x_2$ với $x_1\\le4$, $2x_2\\le12$, $3x_1+2x_2\\le18$, $x\\ge0$ và bài toán đối ngẫu. Nguồn lực nào có giá $0$?",
+    "en": "Solve $\\max3x_1+5x_2$ subject to $x_1\\le4$, $2x_2\\le12$, $3x_1+2x_2\\le18$, $x\\ge0$, and its dual. Which resource has price $0$?"
+   },
+   "hints": [
+    {
+     "vi": "Thử đỉnh $(2,6)$ rồi dùng bù trừ.",
+     "en": "Try the vertex $(2,6)$ and use complementary slackness."
+    }
+   ],
+   "solution": {
+    "vi": "Tại $(2,6)$: giá trị $36$. Ràng buộc 1 lỏng, nên $y_1=0$. $x_1,x_2>0$ cho $y_1+3y_3=3$, $2y_2+2y_3=5$: $y_3=1$, $y_2=\\tfrac32$. Khả thi, và $b\\cdot y=12\\cdot\\tfrac32+18=36$. Hai giá trị bằng nhau, nên cả hai tối ưu. Nguồn lực 1 có giá $0$ vì còn dư.",
+    "en": "At $(2,6)$ the value is $36$. Constraint 1 is slack, so $y_1=0$. $x_1,x_2>0$ give $y_1+3y_3=3$, $2y_2+2y_3=5$: $y_3=1$, $y_2=\\tfrac32$. This is feasible, and $b\\cdot y=12\\cdot\\tfrac32+18=36$. The values are equal, so both are optimal. Resource 1 has price $0$ because some of it is left over."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Minimax.** Trò chơi tổng bằng $0$ với ma trận $M>0$ cỡ $m\\times n$ (người 1 chọn hàng và nhận $M_{ij}$). Dùng đối ngẫu để chứng minh $\\max_p\\min_jp\\cdot M_j=\\min_q\\max_i(Mq)_i$, với $p,q$ là chiến lược hỗn hợp và $M_j$ là cột $j$.",
+    "en": "**Minimax.** A zero-sum game with matrix $M>0$ of size $m\\times n$ (player 1 picks the row and receives $M_{ij}$). Use duality to prove $\\max_p\\min_jp\\cdot M_j=\\min_q\\max_i(Mq)_i$, with $p,q$ mixed strategies and $M_j$ column $j$."
+   },
+   "hints": [
+    {
+     "vi": "Xét $\\max\\mathbf1\\cdot x$ với $Mx\\le\\mathbf1$, $x\\ge0$, và chuẩn hóa.",
+     "en": "Consider $\\max\\mathbf1\\cdot x$ subject to $Mx\\le\\mathbf1$, $x\\ge0$, and normalize."
+    }
+   ],
+   "solution": {
+    "vi": "(P): $\\max\\mathbf1\\cdot x$, $Mx\\le\\mathbf1$, $x\\ge0$. (D): $\\min\\mathbf1\\cdot y$, $M^\\top y\\ge\\mathbf1$, $y\\ge0$. (P) khả thi ($x=0$) và bị chặn vì $M>0$. Gọi $s>0$ là giá trị chung, $q=x^*/s$, $p=y^*/s$: hai chiến lược hỗn hợp. $(Mq)_i\\le1/s$ với mọi $i$ và $p\\cdot M_j\\ge1/s$ với mọi $j$. Vậy $\\min_q\\max_i(Mq)_i\\le\\tfrac1s\\le\\max_p\\min_jp\\cdot M_j$. Chiều $\\max\\min\\le\\min\\max$ luôn đúng, nên có đẳng thức. $M>0$ không làm mất tổng quát: cộng một hằng số vào mọi phần tử.",
+    "en": "(P): $\\max\\mathbf1\\cdot x$, $Mx\\le\\mathbf1$, $x\\ge0$. (D): $\\min\\mathbf1\\cdot y$, $M^\\top y\\ge\\mathbf1$, $y\\ge0$. (P) is feasible ($x=0$) and bounded because $M>0$. Let $s>0$ be the common value, $q=x^*/s$, $p=y^*/s$: two mixed strategies. $(Mq)_i\\le1/s$ for all $i$ and $p\\cdot M_j\\ge1/s$ for all $j$. So $\\min_q\\max_i(Mq)_i\\le\\tfrac1s\\le\\max_p\\min_jp\\cdot M_j$. The inequality $\\max\\min\\le\\min\\max$ always holds, so there is equality. $M>0$ is without loss of generality: add a constant to every entry."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Hai công nhân, hai hãng, giá trị cặp $\\Phi=\\begin{pmatrix}4&2\\\\2&1\\end{pmatrix}$. (a) Tìm cách ghép hiệu quả. (b) Viết đối ngẫu và tìm một nghiệm $(w,\\pi)$. (c) Vì sao ở mức giá này không cặp nào muốn tách ra?",
+    "en": "Two workers and two firms produce pair values $\\Phi=\\begin{pmatrix}4&2\\\\2&1\\end{pmatrix}$. (a) Find the efficient matching. (b) Write the dual and find a solution $(w,\\pi)$. (c) Why does no pair want to break away at these prices?"
+   },
+   "hints": [
+    {
+     "vi": "Ràng buộc đối ngẫu: $w_i+\\pi_j\\ge\\Phi_{ij}$.",
+     "en": "Dual constraints: $w_i+\\pi_j\\ge\\Phi_{ij}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đường chéo cho $5$, đường chéo phụ cho $4$: ghép $1$ với $1$, $2$ với $2$. (b) $\\min\\sum w_i+\\sum\\pi_j$ với $w_i+\\pi_j\\ge\\Phi_{ij}$, $w,\\pi\\ge0$. Lấy $w=(2,\\tfrac12)$, $\\pi=(2,\\tfrac12)$: $4\\ge4$, $\\tfrac52\\ge2$, $\\tfrac52\\ge2$, $1\\ge1$, tổng $5$. Bằng giá trị gốc nên tối ưu. (c) Cặp $(i,j)$ tách ra chia nhau $\\Phi_{ij}\\le w_i+\\pi_j$, không thể làm cả hai cùng khá hơn.",
+    "en": "(a) The diagonal yields $5$, the off-diagonal $4$: match $1$ with $1$ and $2$ with $2$. (b) $\\min\\sum w_i+\\sum\\pi_j$ subject to $w_i+\\pi_j\\ge\\Phi_{ij}$, $w,\\pi\\ge0$. Take $w=(2,\\tfrac12)$, $\\pi=(2,\\tfrac12)$: $4\\ge4$, $\\tfrac52\\ge2$, $\\tfrac52\\ge2$, $1\\ge1$, total $5$. It equals the primal value, so it is optimal. (c) A pair $(i,j)$ that breaks away shares $\\Phi_{ij}\\le w_i+\\pi_j$, which cannot make both better off."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "qe-lp",
+   "ch": "",
+   "section": "45.6 Duality",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$v^*$",
+   "meaning": {
+    "vi": "giá trị tối ưu của (P)",
+    "en": "the optimal value of (P)"
+   }
+  }
+ ],
+ "viz": "lp-duality"
+}

@@ -679,5 +679,125 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "axler",
+  "title": "Linear Algebra Done Right, 4th ed.",
+  "author": "Sheldon Axler",
+  "year": 2024,
+  "url": "https://linear.axler.net/LADR4e.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hammack",
+  "title": "Book of Proof, 3rd ed.",
+  "author": "Richard Hammack",
+  "year": 2018,
+  "url": "https://richardhammack.github.io/BookOfProof/Main.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "durrett",
+  "title": "Probability: Theory and Examples, 5th ed.",
+  "author": "Rick Durrett",
+  "year": 2019,
+  "url": "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "lebl-web",
+  "title": "Basic Analysis I & II (web edition)",
+  "author": "Jiri Lebl",
+  "year": null,
+  "url": "https://www.jirka.org/ra/html/ra.html",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "qe-eigen-2",
+  "title": "47. The Perron-Frobenius Theorem",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://intro.quantecon.org/eigen_II.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "qe-markov-1",
+  "title": "40. Markov Chains: Basic Concepts",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://intro.quantecon.org/markov_chains_I.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "qe-orth-proj",
+  "title": "1. Orthogonal Projections and Their Applications",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://python-advanced.quantecon.org/orth_proj.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "qe-lp",
+  "title": "45. Linear Programming",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://intro.quantecon.org/lp_intro.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "qe-os-stochastic",
+  "title": "78. Optimal Savings: Stochastic returns",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://python.quantecon.org/os_stochastic.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "benveniste-scheinkman-1979",
+  "title": "On the Differentiability of the Value Function in Dynamic Models of Economics, Econometrica 47(3)",
+  "author": "Lawrence M. Benveniste, Jose A. Scheinkman",
+  "year": 1979,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

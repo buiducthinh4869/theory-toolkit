@@ -8,10 +8,103 @@
    },
    "drawing": "tang",
    "desc": {
-    "vi": "Ngôn ngữ chung để đọc và viết kinh tế học hiện đại: dãy số, topo, giải tích lồi, tối ưu tĩnh và động, điểm bất động.",
-    "en": "The shared language of modern economics: sequences, topology, convexity, static and dynamic optimization, fixed points."
+    "vi": "Ngôn ngữ chung để đọc và viết kinh tế học hiện đại: chứng minh, topo, đại số tuyến tính, xác suất, giải tích lồi, tối ưu tĩnh và động, điểm bất động.",
+    "en": "The shared language of modern economics: proof, topology, linear algebra, probability, convexity, static and dynamic optimization, fixed points."
    },
    "modules": [
+    {
+     "id": "1.0",
+     "title": {
+      "vi": "Chứng minh và giải tích cơ bản",
+      "en": "Proof and basic calculus"
+     },
+     "desc": {
+      "vi": "Lượng từ, quy nạp, giá trị trung bình, Taylor, hàm thuần nhất.",
+      "en": "Quantifiers, induction, mean values, Taylor, homogeneous functions."
+     },
+     "prereqs": [],
+     "drawing": "taylor",
+     "status": "open",
+     "cards": [
+      {
+       "id": "quantifiers-proof",
+       "order": 1,
+       "title": {
+        "vi": "Lượng từ và cách chứng minh",
+        "en": "Quantifiers and proof"
+       },
+       "hook": {
+        "vi": "Mỗi người tiêu dùng đều có một mức giá làm họ hài lòng. Có một mức giá làm mọi người hài lòng không? Hai câu chỉ khác thứ tự của hai từ.",
+        "en": "Every consumer has a price that satisfies them. Is there a price that satisfies everyone? The two sentences differ only in the order of two words."
+       },
+       "prereqs": [],
+       "viz": "quantifiers-proof",
+       "notation": [
+        {
+         "symbol": "$\\forall,\\ \\exists,\\ \\neg$",
+         "meaning": {
+          "vi": "với mọi, tồn tại, phủ định",
+          "en": "for all, there exists, not"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "taylor-mvt",
+       "order": 2,
+       "title": {
+        "vi": "Định lý giá trị trung bình và Taylor",
+        "en": "The mean value theorem and Taylor's theorem"
+       },
+       "hook": {
+        "vi": "Lãi suất tăng nửa điểm phần trăm. Đạo hàm cho biết thay đổi xấp xỉ của giá trái phiếu. Sai số của phép xấp xỉ ấy lớn đến đâu?",
+        "en": "The interest rate rises by half a point. The derivative gives the approximate change in a bond price. How large can the error of that approximation be?"
+       },
+       "prereqs": [
+        "quantifiers-proof",
+        "weierstrass"
+       ],
+       "viz": "taylor-mvt",
+       "notation": [
+        {
+         "symbol": "$f^{(k)}$",
+         "meaning": {
+          "vi": "đạo hàm bậc $k$, với $f^{(0)}=f$",
+          "en": "the derivative of order $k$, with $f^{(0)}=f$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "homogeneous-functions",
+       "order": 3,
+       "title": {
+        "vi": "Hàm thuần nhất và định lý Euler",
+        "en": "Homogeneous functions and Euler's theorem"
+       },
+       "hook": {
+        "vi": "Trả cho mỗi yếu tố đúng sản phẩm biên của nó. Tổng tiền trả có vừa hết sản lượng không?",
+        "en": "Pay each factor exactly its marginal product. Do the payments add up to output?"
+       },
+       "prereqs": [
+        "taylor-mvt"
+       ],
+       "viz": "homogeneous-functions",
+       "notation": [
+        {
+         "symbol": "$\\partial_if$",
+         "meaning": {
+          "vi": "đạo hàm riêng theo $x_i$",
+          "en": "the partial derivative in $x_i$"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
+    },
     {
      "id": "1.1",
      "title": {
@@ -22,7 +115,9 @@
       "vi": "Hội tụ đơn điệu, dãy Cauchy, ổn định của điểm dừng.",
       "en": "Monotone convergence, Cauchy sequences, stability of steady states."
      },
-     "prereqs": [],
+     "prereqs": [
+      "1.0"
+     ],
      "drawing": "cob",
      "status": "open",
      "cards": [
@@ -191,8 +286,8 @@
       "en": "Metric spaces and topology"
      },
      "desc": {
-      "vi": "Tập mở và đóng, tính compact, liên tục, định lý Weierstrass, ánh xạ đa trị.",
-      "en": "Open and closed sets, compactness, continuity, the Weierstrass theorem, correspondences."
+      "vi": "Tập mở và đóng, tính compact, liên tục, định lý Weierstrass, ánh xạ đa trị, tính liên thông.",
+      "en": "Open and closed sets, compactness, continuity, the Weierstrass theorem, correspondences, connectedness."
      },
      "prereqs": [
       "1.1"
@@ -360,6 +455,32 @@
         }
        ],
        "ready": true
+      },
+      {
+       "id": "connectedness",
+       "order": 6,
+       "title": {
+        "vi": "Tính liên thông và định lý giá trị trung gian",
+        "en": "Connectedness and the intermediate value theorem"
+       },
+       "hook": {
+        "vi": "Ở giá rất thấp có dư cầu, ở giá rất cao có dư cung. Có chắc là có một mức giá làm thị trường cân bằng không?",
+        "en": "At a very low price there is excess demand, at a very high price excess supply. Must some price clear the market?"
+       },
+       "prereqs": [
+        "continuity-metric"
+       ],
+       "viz": "connectedness",
+       "notation": [
+        {
+         "symbol": "$\\succsim,\\ \\succ,\\ \\sim$",
+         "meaning": {
+          "vi": "ưa thích yếu, ưa thích ngặt, bàng quan",
+          "en": "weak preference, strict preference, indifference"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -374,7 +495,8 @@
       "en": "Convex sets, convex and quasiconcave functions, the Hessian, separating hyperplanes, the Farkas lemma."
      },
      "prereqs": [
-      "1.2"
+      "1.2",
+      "1.9"
      ],
      "drawing": "convex",
      "status": "open",
@@ -422,7 +544,8 @@
         "en": "How can a production or utility function be checked for concavity without testing every chord?"
        },
        "prereqs": [
-        "convex-sets-functions"
+        "convex-sets-functions",
+        "spectral-theorem"
        ],
        "viz": "hessian-definiteness",
        "notation": [
@@ -566,11 +689,12 @@
       "en": "Static optimization"
      },
      "desc": {
-      "vi": "Lagrange, KKT, điều kiện đủ, hàm ẩn, định lý bao, định lý Berge.",
-      "en": "Lagrange, KKT, sufficiency, implicit functions, the envelope theorem, the maximum theorem."
+      "vi": "Lagrange, KKT, điều kiện đủ, hàm ẩn, định lý bao, định lý Berge, đối ngẫu tuyến tính.",
+      "en": "Lagrange, KKT, sufficiency, implicit functions, the envelope theorem, the maximum theorem, linear duality."
      },
      "prereqs": [
-      "1.3"
+      "1.3",
+      "1.7"
      ],
      "drawing": "tang",
      "status": "open",
@@ -587,7 +711,8 @@
         "en": "A firm chooses the outputs of two goods to maximize profit. Setting derivatives to $0$ gives candidates. When is a candidate actually a maximum, and when a global one?"
        },
        "prereqs": [
-        "hessian-definiteness"
+        "hessian-definiteness",
+        "taylor-mvt"
        ],
        "viz": "unconstrained-foc-soc",
        "notation": [
@@ -620,7 +745,9 @@
         "en": "If a tax rises by one unit, how much does the equilibrium price change? This comparative statics question only makes sense if the equilibrium price is a differentiable function of the tax."
        },
        "prereqs": [
-        "unconstrained-foc-soc"
+        "unconstrained-foc-soc",
+        "banach-fixed-point",
+        "taylor-mvt"
        ],
        "viz": "implicit-function",
        "notation": [
@@ -850,6 +977,33 @@
         }
        ],
        "ready": true
+      },
+      {
+       "id": "lp-duality",
+       "order": 9,
+       "title": {
+        "vi": "Đối ngẫu trong quy hoạch tuyến tính",
+        "en": "Linear programming duality"
+       },
+       "hook": {
+        "vi": "Một xưởng có giờ máy và giờ công giới hạn. Một người khác muốn thuê toàn bộ năng lực ấy. Giá thuê thấp nhất mà chủ xưởng chấp nhận là bao nhiêu?",
+        "en": "A workshop has limited machine and labour hours. Someone offers to rent the entire capacity. What is the lowest rent the owner would accept?"
+       },
+       "prereqs": [
+        "farkas-lemma",
+        "slater-saddlepoint"
+       ],
+       "viz": "lp-duality",
+       "notation": [
+        {
+         "symbol": "$v^*$",
+         "meaning": {
+          "vi": "giá trị tối ưu của (P)",
+          "en": "the optimal value of (P)"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -864,7 +1018,8 @@
       "en": "Linear systems, linearization, saddle paths, phase diagrams."
      },
      "prereqs": [
-      "1.1"
+      "1.1",
+      "1.9"
      ],
      "drawing": "phase",
      "status": "open",
@@ -907,7 +1062,8 @@
         "en": "Two prices adjust at the same time and pull on each other. Two numbers computed from the matrix, the trace and the determinant, tell whether the market returns to equilibrium, oscillates or explodes."
        },
        "prereqs": [
-        "linear-ode"
+        "linear-ode",
+        "eigen-diagonalization"
        ],
        "viz": "linear-systems-2d",
        "notation": [
@@ -1048,13 +1204,14 @@
       "en": "Dynamic optimization"
      },
      "desc": {
-      "vi": "Phương trình Bellman, Euler, transversality, nguyên lý cực đại.",
-      "en": "Bellman equations, Euler equations, transversality, the maximum principle."
+      "vi": "Bellman tất định và ngẫu nhiên, Euler, transversality, nguyên lý cực đại, HJB, công thức Itô.",
+      "en": "Deterministic and stochastic Bellman equations, Euler, transversality, the maximum principle, HJB, Itô's formula."
      },
      "prereqs": [
       "1.4",
       "1.5",
-      "1.7"
+      "1.7",
+      "1.10"
      ],
      "drawing": "vfi",
      "status": "open",
@@ -1173,6 +1330,116 @@
         }
        ],
        "ready": true
+      },
+      {
+       "id": "stochastic-bellman",
+       "order": 5,
+       "title": {
+        "vi": "Quy hoạch động ngẫu nhiên",
+        "en": "Stochastic dynamic programming"
+       },
+       "hook": {
+        "vi": "Thu nhập năm sau là ngẫu nhiên. Phải lập kế hoạch cho mọi kịch bản có thể, hay chỉ cần một quy tắc dựa vào tài sản và thu nhập hôm nay?",
+        "en": "Next year's income is random. Must a plan cover every possible history, or is a rule based on today's assets and income enough?"
+       },
+       "prereqs": [
+        "contraction-vfi",
+        "markov-chains"
+       ],
+       "viz": "stochastic-bellman",
+       "notation": [
+        {
+         "symbol": "$Q(z,z')$",
+         "meaning": {
+          "vi": "xác suất chuyển từ $z$ sang $z'$",
+          "en": "the probability of moving from $z$ to $z'$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "value-differentiability",
+       "order": 6,
+       "title": {
+        "vi": "Tính khả vi của hàm giá trị (Benveniste–Scheinkman)",
+        "en": "Differentiability of the value function (Benveniste–Scheinkman)"
+       },
+       "hook": {
+        "vi": "Phương trình Euler đến từ việc lấy đạo hàm hàm giá trị. Nhưng hàm giá trị chỉ được biết qua một phương trình. Ai cho phép lấy đạo hàm nó?",
+        "en": "The Euler equation comes from differentiating the value function. But the value function is known only through an equation. What permits taking its derivative?"
+       },
+       "prereqs": [
+        "bellman-principle",
+        "envelope",
+        "separating-hyperplane"
+       ],
+       "viz": "value-differentiability",
+       "notation": [
+        {
+         "symbol": "$U_1$",
+         "meaning": {
+          "vi": "gradient của $U$ theo biến thứ nhất",
+          "en": "the gradient of $U$ in its first argument"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "hjb",
+       "order": 7,
+       "title": {
+        "vi": "Phương trình Hamilton–Jacobi–Bellman",
+        "en": "The Hamilton–Jacobi–Bellman equation"
+       },
+       "hook": {
+        "vi": "Phương trình Bellman trông thế nào khi mỗi kỳ dài một giây, rồi ngắn hơn nữa?",
+        "en": "What does the Bellman equation look like when a period lasts one second, and then even less?"
+       },
+       "prereqs": [
+        "pontryagin",
+        "value-differentiability"
+       ],
+       "viz": "hjb",
+       "notation": [
+        {
+         "symbol": "$\\rho V=\\dots$",
+         "meaning": {
+          "vi": "lợi tức đòi hỏi bằng cổ tức cộng lãi vốn",
+          "en": "required return equals dividend plus capital gain"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "ito-brownian",
+       "order": 8,
+       "title": {
+        "vi": "Chuyển động Brown và công thức Itô",
+        "en": "Brownian motion and Itô's formula"
+       },
+       "hook": {
+        "vi": "Một cổ phiếu có lợi suất trung bình $5\\%$ mỗi năm nhưng rất biến động. Vì sao tài sản của phần lớn người nắm giữ tăng chậm hơn $5\\%$?",
+        "en": "A stock has a mean return of $5\\%$ a year but is very volatile. Why does the wealth of most holders grow more slowly than $5\\%$?"
+       },
+       "prereqs": [
+        "hjb",
+        "lln-clt",
+        "martingales"
+       ],
+       "viz": "ito-brownian",
+       "notation": [
+        {
+         "symbol": "$\\Delta W_i$",
+         "meaning": {
+          "vi": "$W_{t_{i+1}}-W_{t_i}$",
+          "en": "$W_{t_{i+1}}-W_{t_i}$"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -1183,8 +1450,8 @@
       "en": "Fixed-point theorems"
      },
      "desc": {
-      "vi": "Ánh xạ co, Brouwer, Kakutani, Tarski.",
-      "en": "Contraction mappings, Brouwer, Kakutani, Tarski."
+      "vi": "Ánh xạ co, Brouwer, Kakutani, Tarski, Schauder.",
+      "en": "Contraction mappings, Brouwer, Kakutani, Tarski, Schauder."
      },
      "prereqs": [
       "1.2",
@@ -1282,6 +1549,33 @@
          "meaning": {
           "vi": "tập điểm bất động của $f$",
           "en": "set of fixed points of $f$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "arzela-schauder",
+       "order": 4,
+       "title": {
+        "vi": "Arzelà–Ascoli và điểm bất động Schauder",
+        "en": "Arzelà–Ascoli and the Schauder fixed point theorem"
+       },
+       "hook": {
+        "vi": "Trong một cân bằng đệ quy, ẩn số là cả một hàm: quy tắc tiết kiệm của nền kinh tế. Làm sao chứng minh có một hàm như vậy?",
+        "en": "In a recursive equilibrium the unknown is a whole function: the savings rule of the economy. How can its existence be proved?"
+       },
+       "prereqs": [
+        "brouwer-kakutani",
+        "compactness"
+       ],
+       "viz": "arzela-schauder",
+       "notation": [
+        {
+         "symbol": "$C(K)$",
+         "meaning": {
+          "vi": "các hàm liên tục trên $K$ với chuẩn sup",
+          "en": "the continuous functions on $K$ with the sup norm"
          }
         }
        ],
@@ -1394,6 +1688,364 @@
          "meaning": {
           "vi": "thứ tự tập mạnh",
           "en": "strong set order"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
+    },
+    {
+     "id": "1.9",
+     "title": {
+      "vi": "Đại số tuyến tính",
+      "en": "Linear algebra"
+     },
+     "desc": {
+      "vi": "Hạng và hạt nhân, trị riêng, định lý phổ, phép chiếu và OLS, Perron–Frobenius.",
+      "en": "Rank and kernel, eigenvalues, the spectral theorem, projection and OLS, Perron–Frobenius."
+     },
+     "prereqs": [
+      "1.0",
+      "1.2"
+     ],
+     "drawing": "linalg",
+     "status": "open",
+     "cards": [
+      {
+       "id": "rank-nullity",
+       "order": 1,
+       "title": {
+        "vi": "Hạng, hạt nhân và hệ phương trình tuyến tính",
+        "en": "Rank, kernel and linear systems"
+       },
+       "hook": {
+        "vi": "Một mô hình có ba tham số và ba phương trình. Vì sao vẫn có thể có vô số bộ tham số khớp dữ liệu như nhau?",
+        "en": "A model has three parameters and three equations. Why can infinitely many parameter values still fit the data equally well?"
+       },
+       "prereqs": [
+        "quantifiers-proof"
+       ],
+       "viz": "rank-nullity",
+       "notation": [
+        {
+         "symbol": "$\\ker A,\\ \\operatorname{im}A$",
+         "meaning": {
+          "vi": "hạt nhân và ảnh của $A$",
+          "en": "the kernel and the image of $A$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "eigen-diagonalization",
+       "order": 2,
+       "title": {
+        "vi": "Trị riêng và chéo hóa",
+        "en": "Eigenvalues and diagonalization"
+       },
+       "hook": {
+        "vi": "Mỗi tháng một phần người thất nghiệp có việc và một phần người có việc mất việc. Sau hai năm tỷ lệ thất nghiệp là bao nhiêu, mà không phải nhân ma trận hai mươi bốn lần?",
+        "en": "Each month some unemployed workers find jobs and some employed workers lose theirs. What is the unemployment rate after two years, without multiplying the matrix twenty-four times?"
+       },
+       "prereqs": [
+        "rank-nullity"
+       ],
+       "viz": "eigen-diagonalization",
+       "notation": [
+        {
+         "symbol": "$\\rho(A)$",
+         "meaning": {
+          "vi": "bán kính phổ",
+          "en": "the spectral radius"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "spectral-theorem",
+       "order": 3,
+       "title": {
+        "vi": "Định lý phổ và phân tích SVD",
+        "en": "The spectral theorem and the SVD"
+       },
+       "hook": {
+        "vi": "Một trăm chuỗi vĩ mô cùng lên xuống. Có thể tóm chúng bằng một hoặc hai chỉ số không, và mất bao nhiêu thông tin?",
+        "en": "A hundred macro series move together. Can one or two indices summarize them, and how much is lost?"
+       },
+       "prereqs": [
+        "eigen-diagonalization",
+        "weierstrass"
+       ],
+       "viz": "spectral-theorem",
+       "notation": [
+        {
+         "symbol": "$\\sigma_i$",
+         "meaning": {
+          "vi": "giá trị kỳ dị của $X$",
+          "en": "the singular values of $X$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "projection-ols",
+       "order": 4,
+       "title": {
+        "vi": "Phép chiếu trực giao, OLS và Frisch–Waugh–Lovell",
+        "en": "Orthogonal projection, OLS and Frisch–Waugh–Lovell"
+       },
+       "hook": {
+        "vi": "Hệ số học vấn sau khi kiểm soát kinh nghiệm nghĩa là gì, chính xác? Dữ liệu nào đã bị bỏ đi?",
+        "en": "What exactly does the coefficient on schooling mean after controlling for experience? Which part of the data was removed?"
+       },
+       "prereqs": [
+        "rank-nullity"
+       ],
+       "viz": "projection-ols",
+       "notation": [
+        {
+         "symbol": "$P,\\ M$",
+         "meaning": {
+          "vi": "phép chiếu lên $\\operatorname{im}X$ và phép lấy phần dư",
+          "en": "the projection on $\\operatorname{im}X$ and the residual maker"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "perron-frobenius",
+       "order": 5,
+       "title": {
+        "vi": "Định lý Perron–Frobenius",
+        "en": "The Perron–Frobenius theorem"
+       },
+       "hook": {
+        "vi": "Mỗi ngành mua đầu vào từ các ngành khác. Ngành nào trung tâm nhất, và nền kinh tế có tự nuôi được mình không? Một trị riêng trả lời cả hai.",
+        "en": "Each industry buys inputs from the others. Which industry is the most central, and can the economy sustain itself? One eigenvalue answers both."
+       },
+       "prereqs": [
+        "eigen-diagonalization",
+        "weierstrass"
+       ],
+       "viz": "perron-frobenius",
+       "notation": [
+        {
+         "symbol": "$|z|$",
+         "meaning": {
+          "vi": "véctơ các độ lớn $(|z_1|,\\dots,|z_n|)$",
+          "en": "the vector of moduli $(|z_1|,\\dots,|z_n|)$"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
+    },
+    {
+     "id": "1.10",
+     "title": {
+      "vi": "Độ đo và xác suất",
+      "en": "Measure and probability"
+     },
+     "desc": {
+      "vi": "Không gian xác suất, hội tụ, kỳ vọng có điều kiện, giới hạn trung tâm, Markov, martingale, trội ngẫu nhiên.",
+      "en": "Probability spaces, convergence, conditional expectation, limit theorems, Markov chains, martingales, stochastic dominance."
+     },
+     "prereqs": [
+      "1.2",
+      "1.9"
+     ],
+     "drawing": "bell",
+     "status": "open",
+     "cards": [
+      {
+       "id": "probability-measure",
+       "order": 1,
+       "title": {
+        "vi": "Không gian xác suất và biến ngẫu nhiên",
+        "en": "Probability spaces and random variables"
+       },
+       "hook": {
+        "vi": "Hai nhà phân tích gán cùng xác suất cho từng sự kiện họ được hỏi. Họ có chắc chắn đồng ý về mọi sự kiện khác không?",
+        "en": "Two analysts give the same probability to every event they are asked about. Must they agree on all other events?"
+       },
+       "prereqs": [
+        "quantifiers-proof",
+        "monotone-convergence"
+       ],
+       "viz": "probability-measure",
+       "notation": [
+        {
+         "symbol": "$A_n\\uparrow A,\\ A_n\\downarrow A$",
+         "meaning": {
+          "vi": "dãy tập tăng có hợp là $A$, dãy tập giảm có giao là $A$",
+          "en": "an increasing sequence of sets with union $A$, a decreasing one with intersection $A$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "integral-convergence",
+       "order": 2,
+       "title": {
+        "vi": "Kỳ vọng và các định lý hội tụ",
+        "en": "Expectation and the convergence theorems"
+       },
+       "hook": {
+        "vi": "Đạo hàm của lợi nhuận kỳ vọng có bằng kỳ vọng của đạo hàm không? Gần như mọi mô hình có rủi ro đều dùng điều này mà không nói ra.",
+        "en": "Is the derivative of expected profit equal to the expected derivative? Almost every model with risk uses this without saying so."
+       },
+       "prereqs": [
+        "probability-measure",
+        "taylor-mvt"
+       ],
+       "viz": "integral-convergence",
+       "notation": [
+        {
+         "symbol": "$1_A$",
+         "meaning": {
+          "vi": "biến bằng $1$ trên $A$ và $0$ ngoài $A$",
+          "en": "the variable equal to $1$ on $A$ and $0$ outside $A$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "conditional-expectation",
+       "order": 3,
+       "title": {
+        "vi": "Kỳ vọng có điều kiện",
+        "en": "Conditional expectation"
+       },
+       "hook": {
+        "vi": "Người thuê thấy điểm thi nhưng không thấy năng lực. Dự đoán tốt nhất về năng lực là gì, và tốt nhất theo nghĩa nào?",
+        "en": "An employer sees a test score but not ability. What is the best prediction of ability, and best in which sense?"
+       },
+       "prereqs": [
+        "integral-convergence",
+        "projection-ols"
+       ],
+       "viz": "conditional-expectation",
+       "notation": [
+        {
+         "symbol": "$\\mathcal G,\\ \\mathcal F_t$",
+         "meaning": {
+          "vi": "thông tin, viết thành một $\\sigma$-đại số",
+          "en": "information, written as a $\\sigma$-algebra"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "lln-clt",
+       "order": 4,
+       "title": {
+        "vi": "Luật số lớn, định lý giới hạn trung tâm và phương pháp delta",
+        "en": "Laws of large numbers, the central limit theorem and the delta method"
+       },
+       "hook": {
+        "vi": "Khảo sát một nghìn hộ. Trung bình mẫu gần trung bình thật đến đâu, và vì sao công thức sai số chuẩn không cần biết phân phối thu nhập?",
+        "en": "A survey covers a thousand households. How close is the sample mean to the true mean, and why does the standard error formula not need the income distribution?"
+       },
+       "prereqs": [
+        "integral-convergence",
+        "taylor-mvt"
+       ],
+       "viz": "lln-clt",
+       "notation": [
+        {
+         "symbol": "$\\to_p,\\ \\to_d$",
+         "meaning": {
+          "vi": "hội tụ theo xác suất, theo phân phối",
+          "en": "convergence in probability, in distribution"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "markov-chains",
+       "order": 5,
+       "title": {
+        "vi": "Chuỗi Markov hữu hạn",
+        "en": "Finite Markov chains"
+       },
+       "hook": {
+        "vi": "Con của gia đình nghèo có thể thành giàu và ngược lại. Sau nhiều thế hệ, phân phối thu nhập có quên điểm xuất phát không?",
+        "en": "Children of poor families can become rich and the reverse. After many generations, does the income distribution forget where it started?"
+       },
+       "prereqs": [
+        "conditional-expectation",
+        "banach-fixed-point",
+        "perron-frobenius"
+       ],
+       "viz": "markov-chains",
+       "notation": [
+        {
+         "symbol": "$\\|v\\|_1$",
+         "meaning": {
+          "vi": "$\\sum_i|v_i|$",
+          "en": "$\\sum_i|v_i|$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "martingales",
+       "order": 6,
+       "title": {
+        "vi": "Martingale và dừng tùy chọn",
+        "en": "Martingales and optional stopping"
+       },
+       "hook": {
+        "vi": "Có chiến lược dừng nào biến một trò chơi công bằng thành trò chơi có lãi không?",
+        "en": "Is there a stopping rule that turns a fair game into a profitable one?"
+       },
+       "prereqs": [
+        "conditional-expectation"
+       ],
+       "viz": "martingales",
+       "notation": [
+        {
+         "symbol": "$t\\wedge\\tau$",
+         "meaning": {
+          "vi": "số nhỏ hơn trong $t$ và $\\tau$",
+          "en": "the smaller of $t$ and $\\tau$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "stochastic-dominance",
+       "order": 7,
+       "title": {
+        "vi": "Trội ngẫu nhiên và tỷ số hợp lý đơn điệu",
+        "en": "Stochastic dominance and monotone likelihood ratios"
+       },
+       "hook": {
+        "vi": "Hai dự án có lợi nhuận ngẫu nhiên. Khi nào mọi nhà đầu tư, dù thích hay sợ rủi ro, đều chọn cùng một dự án?",
+        "en": "Two projects have random returns. When does every investor, whether fond or afraid of risk, choose the same one?"
+       },
+       "prereqs": [
+        "integral-convergence"
+       ],
+       "viz": "stochastic-dominance",
+       "notation": [
+        {
+         "symbol": "$S_F(x)$",
+         "meaning": {
+          "vi": "$\\int_0^xF(s)\\,ds$",
+          "en": "$\\int_0^xF(s)\\,ds$"
          }
         }
        ],
@@ -1856,6 +2508,26 @@
  ],
  "citations": [
   {
+   "card": "arzela-schauder",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "11.6 Equicontinuity and the Arzelà–Ascoli theorem",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "arzela-schauder",
+   "source_id": "slp",
+   "ch": "",
+   "section": "Chapter 17",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "banach-fixed-point",
    "source_id": "lebl",
    "ch": "",
@@ -2066,6 +2738,36 @@
    "status": "verified"
   },
   {
+   "card": "conditional-expectation",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "Chapter 4, Martingales (opens with conditional expectation)",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 205,
+   "status": "verified"
+  },
+  {
+   "card": "connectedness",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "7.2 Open and closed sets",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "connectedness",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "3.3 Extreme and intermediate value theorems",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
    "card": "continuity-metric",
    "source_id": "lebl",
    "ch": "",
@@ -2236,6 +2938,26 @@
    "status": "verified"
   },
   {
+   "card": "eigen-diagonalization",
+   "source_id": "axler",
+   "ch": "",
+   "section": "5D Diagonalizable Operators",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 163,
+   "status": "verified"
+  },
+  {
+   "card": "eigen-diagonalization",
+   "source_id": "axler",
+   "ch": "",
+   "section": "5C Upper-Triangular Matrices",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 154,
+   "status": "verified"
+  },
+  {
    "card": "envelope",
    "source_id": "milgrom-segal-2002",
    "ch": "",
@@ -2376,6 +3098,36 @@
    "status": "verified"
   },
   {
+   "card": "hjb",
+   "source_id": "liberzon",
+   "ch": "",
+   "section": "5.1.3 HJB equation",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 129,
+   "status": "verified"
+  },
+  {
+   "card": "hjb",
+   "source_id": "liberzon",
+   "ch": "",
+   "section": "5.1.4 Sufficient condition for optimality",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 132,
+   "status": "verified"
+  },
+  {
+   "card": "homogeneous-functions",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "M.B",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "implicit-function",
    "source_id": "mwg",
    "ch": "",
@@ -2403,6 +3155,36 @@
    "result": "Theorem 3 (Implicit Function Theorem 1a)",
    "pdf_page": 2,
    "printed_page": 2,
+   "status": "verified"
+  },
+  {
+   "card": "integral-convergence",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "1.5",
+   "result": "Theorems 1.5.5, 1.5.7, 1.5.8",
+   "pdf_page": null,
+   "printed_page": 24,
+   "status": "verified"
+  },
+  {
+   "card": "integral-convergence",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "1.6",
+   "result": "Theorem 1.6.7",
+   "pdf_page": null,
+   "printed_page": 28,
+   "status": "verified"
+  },
+  {
+   "card": "ito-brownian",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "Chapter 7, Brownian Motion",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 353,
    "status": "verified"
   },
   {
@@ -2716,6 +3498,76 @@
    "status": "verified"
   },
   {
+   "card": "lln-clt",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "2.4 Strong Law of Large Numbers",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 76,
+   "status": "verified"
+  },
+  {
+   "card": "lln-clt",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "Chapter 3, Central Limit Theorems",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 113,
+   "status": "verified"
+  },
+  {
+   "card": "lp-duality",
+   "source_id": "qe-lp",
+   "ch": "",
+   "section": "45.6 Duality",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "markov-chains",
+   "source_id": "qe-markov-1",
+   "ch": "",
+   "section": "40.5",
+   "result": "Theorem 40.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "markov-chains",
+   "source_id": "qe-markov-1",
+   "ch": "",
+   "section": "40.5.2",
+   "result": "Theorem 40.3",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "markov-chains",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "Chapter 5, Markov Chains",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 269,
+   "status": "verified"
+  },
+  {
+   "card": "martingales",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "Chapter 4, Martingales",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 205,
+   "status": "verified"
+  },
+  {
    "card": "metric-open-closed",
    "source_id": "lebl",
    "ch": "",
@@ -2816,6 +3668,16 @@
    "status": "verified"
   },
   {
+   "card": "perron-frobenius",
+   "source_id": "qe-eigen-2",
+   "ch": "",
+   "section": "47.1.3",
+   "result": "Theorem 47.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
    "card": "phase-diagram",
    "source_id": "chiang",
    "ch": "",
@@ -2883,6 +3745,76 @@
    "result": "",
    "pdf_page": 91,
    "printed_page": 81,
+   "status": "verified"
+  },
+  {
+   "card": "probability-measure",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "1.1 Probability Spaces",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "probability-measure",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "2.1",
+   "result": "Theorem 2.1.6",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "projection-ols",
+   "source_id": "qe-orth-proj",
+   "ch": "",
+   "section": "1.3",
+   "result": "Theorem 1.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "projection-ols",
+   "source_id": "qe-orth-proj",
+   "ch": "",
+   "section": "1.6",
+   "result": "Theorem 1.5",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "projection-ols",
+   "source_id": "axler",
+   "ch": "",
+   "section": "6C Orthogonal Complements and Minimization Problems",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 211,
+   "status": "verified"
+  },
+  {
+   "card": "quantifiers-proof",
+   "source_id": "hammack",
+   "ch": "",
+   "section": "Chapter 2, Logic",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 34,
+   "status": "verified"
+  },
+  {
+   "card": "quantifiers-proof",
+   "source_id": "hammack",
+   "ch": "",
+   "section": "Chapter 10, Mathematical Induction",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 180,
    "status": "verified"
   },
   {
@@ -2976,6 +3908,16 @@
    "status": "verified"
   },
   {
+   "card": "rank-nullity",
+   "source_id": "axler",
+   "ch": "",
+   "section": "3B",
+   "result": "Theorem 3.21",
+   "pdf_page": null,
+   "printed_page": 62,
+   "status": "verified"
+  },
+  {
    "card": "separating-hyperplane",
    "source_id": "mwg",
    "ch": "",
@@ -3046,6 +3988,26 @@
    "status": "verified"
   },
   {
+   "card": "spectral-theorem",
+   "source_id": "axler",
+   "ch": "",
+   "section": "7B Spectral Theorem",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 243,
+   "status": "verified"
+  },
+  {
+   "card": "spectral-theorem",
+   "source_id": "axler",
+   "ch": "",
+   "section": "7E Singular Value Decomposition",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 270,
+   "status": "verified"
+  },
+  {
    "card": "stable-manifold",
    "source_id": "teschl",
    "ch": "",
@@ -3074,6 +4036,46 @@
    "pdf_page": 370,
    "printed_page": 356,
    "status": "verified"
+  },
+  {
+   "card": "stochastic-bellman",
+   "source_id": "qe-os-stochastic",
+   "ch": "",
+   "section": "78.2",
+   "result": "Theorem 78.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "stochastic-bellman",
+   "source_id": "slp",
+   "ch": "",
+   "section": "Chapter 9",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "stochastic-bellman",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "Chapter 16",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "stochastic-dominance",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "6.D",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "supermodularity",
@@ -3133,6 +4135,26 @@
    "result": "Theorem M.I.3",
    "pdf_page": 959,
    "printed_page": 953,
+   "status": "verified"
+  },
+  {
+   "card": "taylor-mvt",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "4.2 Mean value theorem",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "taylor-mvt",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "4.3 Taylor's theorem",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
    "status": "verified"
   },
   {
@@ -3214,6 +4236,26 @@
    "pdf_page": 5,
    "printed_page": 5,
    "status": "verified"
+  },
+  {
+   "card": "value-differentiability",
+   "source_id": "benveniste-scheinkman-1979",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "value-differentiability",
+   "source_id": "slp",
+   "ch": "",
+   "section": "Chapter 4",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "weierstrass",

@@ -28,8 +28,8 @@
   }
  ],
  "statement": {
-  "vi": "Cho $X\\subseteq\\mathbb{R}^n$ và $P\\subseteq\\mathbb{R}^m$ mở, $F:X\\times P\\to\\mathbb{R}^n$ khả vi liên tục, và $F(\\bar x,\\bar a)=0$. Nếu $D_xF(\\bar x,\\bar a)$ khả nghịch, thì:\n\n(a) có lân cận mở $V\\ni\\bar x$, $W\\ni\\bar a$ và một hàm duy nhất $\\xi:W\\to V$ với $F(\\xi(a),a)=0$ và $\\xi(\\bar a)=\\bar x$; với mỗi $a\\in W$, $\\xi(a)$ là nghiệm duy nhất trong $V$;\n\n(b) $\\xi$ khả vi liên tục, và $D\\xi(a)=-[D_xF(\\xi(a),a)]^{-1}D_aF(\\xi(a),a)$.\n\nKhi $n=m=1$: $\\xi'(a)=-F_a/F_x$. Định lý chỉ đủ: $D_xF$ suy biến không loại trừ một hàm nghiệm, nhưng hàm đó không thể khả vi nếu $D_aF$ có hạng đầy đủ.",
-  "en": "Let $X\\subseteq\\mathbb{R}^n$ and $P\\subseteq\\mathbb{R}^m$ be open, $F:X\\times P\\to\\mathbb{R}^n$ continuously differentiable, and $F(\\bar x,\\bar a)=0$. If $D_xF(\\bar x,\\bar a)$ is invertible, then:\n\n(a) there are open neighbourhoods $V\\ni\\bar x$, $W\\ni\\bar a$ and a unique function $\\xi:W\\to V$ with $F(\\xi(a),a)=0$ and $\\xi(\\bar a)=\\bar x$; for each $a\\in W$, $\\xi(a)$ is the unique solution in $V$;\n\n(b) $\\xi$ is continuously differentiable, and $D\\xi(a)=-[D_xF(\\xi(a),a)]^{-1}D_aF(\\xi(a),a)$.\n\nWhen $n=m=1$: $\\xi'(a)=-F_a/F_x$. The theorem is only sufficient: a singular $D_xF$ does not rule out a solution function, but that function cannot be differentiable if $D_aF$ has full rank."
+  "vi": "Cho $X\\subseteq\\mathbb{R}^n$ và $P\\subseteq\\mathbb{R}^m$ mở, $F:X\\times P\\to\\mathbb{R}^n$ khả vi liên tục, và $F(\\bar x,\\bar a)=0$. Nếu $D_xF(\\bar x,\\bar a)$ khả nghịch, thì:\n\n(a) có lân cận mở $V\\ni\\bar x$, $W\\ni\\bar a$ và một hàm duy nhất $\\xi:W\\to V$ với $F(\\xi(a),a)=0$ và $\\xi(\\bar a)=\\bar x$; với mỗi $a\\in W$, $\\xi(a)$ là nghiệm duy nhất trong $V$;\n\n(b) $\\xi$ khả vi liên tục, và $D\\xi(a)=-[D_xF(\\xi(a),a)]^{-1}D_aF(\\xi(a),a)$.\n\nKhi $n=m=1$: $\\xi'(a)=-F_a/F_x$. Định lý chỉ đủ: $D_xF$ suy biến không loại trừ một hàm nghiệm, nhưng hàm đó không thể khả vi tại $\\bar a$ nếu $D_aF(\\bar x,\\bar a)$ có hạng $n$.",
+  "en": "Let $X\\subseteq\\mathbb{R}^n$ and $P\\subseteq\\mathbb{R}^m$ be open, $F:X\\times P\\to\\mathbb{R}^n$ continuously differentiable, and $F(\\bar x,\\bar a)=0$. If $D_xF(\\bar x,\\bar a)$ is invertible, then:\n\n(a) there are open neighbourhoods $V\\ni\\bar x$, $W\\ni\\bar a$ and a unique function $\\xi:W\\to V$ with $F(\\xi(a),a)=0$ and $\\xi(\\bar a)=\\bar x$; for each $a\\in W$, $\\xi(a)$ is the unique solution in $V$;\n\n(b) $\\xi$ is continuously differentiable, and $D\\xi(a)=-[D_xF(\\xi(a),a)]^{-1}D_aF(\\xi(a),a)$.\n\nWhen $n=m=1$: $\\xi'(a)=-F_a/F_x$. The theorem is only sufficient: a singular $D_xF$ does not rule out a solution function, but that function cannot be differentiable at $\\bar a$ if $D_aF(\\bar x,\\bar a)$ has rank $n$."
  },
  "conditions": [
   {
@@ -120,12 +120,12 @@
   },
   {
    "claim": {
-    "vi": "Khi $D_xF$ suy biến, hàm nghiệm không khả vi.",
-    "en": "When $D_xF$ is singular, no solution function is differentiable."
+    "vi": "Khi $D_xF(\\bar x,\\bar a)$ suy biến và $D_aF(\\bar x,\\bar a)$ có hạng $n$, không hàm nghiệm nào khả vi tại $\\bar a$.",
+    "en": "When $D_xF(\\bar x,\\bar a)$ is singular and $D_aF(\\bar x,\\bar a)$ has rank $n$, no solution function is differentiable at $\\bar a$."
    },
    "argument": {
-    "vi": "Với $n=m=1$: nếu một hàm nghiệm $\\xi$ khả vi tại $\\bar a$, lấy đạo hàm $F(\\xi(a),a)=0$ cho $F_x\\xi'(\\bar a)+F_a=0$. Nếu $F_x=0$ thì $F_a=0$. Vậy khi $F_x(\\bar x,\\bar a)=0\\ne F_a(\\bar x,\\bar a)$, không hàm nghiệm nào khả vi tại $\\bar a$, như $a^{1/3}$ của $x^3-a$.",
-    "en": "With $n=m=1$: if a solution function $\\xi$ is differentiable at $\\bar a$, differentiating $F(\\xi(a),a)=0$ gives $F_x\\xi'(\\bar a)+F_a=0$. If $F_x=0$, then $F_a=0$. So when $F_x(\\bar x,\\bar a)=0\\ne F_a(\\bar x,\\bar a)$, no solution function is differentiable at $\\bar a$, like $a^{1/3}$ for $x^3-a$."
+    "vi": "Nếu một hàm nghiệm $\\xi$ khả vi tại $\\bar a$, lấy đạo hàm $F(\\xi(a),a)=0$ cho $D_aF=-D_xF\\,D\\xi(\\bar a)$. Hạng của vế phải không quá hạng của $D_xF$, nhỏ hơn $n$. Vậy $D_aF$ không thể có hạng $n$. Khi $n=m=1$: $F_x=0\\ne F_a$ loại tính khả vi, như $a^{1/3}$ của $x^3-a$.\n\nHạng $n$ là cần: $F(x,a)=(x_1-a,\\ x_2^3)$ tại gốc có $D_xF$ suy biến và $D_aF=(-1,0)^\\top$ có hạng cột đầy đủ bằng $1$, nhưng $\\xi(a)=(a,0)$ khả vi.",
+    "en": "If a solution function $\\xi$ is differentiable at $\\bar a$, differentiating $F(\\xi(a),a)=0$ gives $D_aF=-D_xF\\,D\\xi(\\bar a)$. The rank of the right side is at most the rank of $D_xF$, which is below $n$. So $D_aF$ cannot have rank $n$. When $n=m=1$, $F_x=0\\ne F_a$ excludes differentiability, like $a^{1/3}$ for $x^3-a$.\n\nRank $n$ is needed: $F(x,a)=(x_1-a,\\ x_2^3)$ at the origin has singular $D_xF$, and $D_aF=(-1,0)^\\top$ has full column rank $1$, yet $\\xi(a)=(a,0)$ is differentiable."
    },
    "uses": []
   }
@@ -167,7 +167,9 @@
   }
  ],
  "prereqs": [
-  "unconstrained-foc-soc"
+  "unconstrained-foc-soc",
+  "banach-fixed-point",
+  "taylor-mvt"
  ],
  "exercises": [
   {

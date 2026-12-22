@@ -1,0 +1,181 @@
+@@ id stochastic-bellman | stochastic-bellman | 1 | 1.6 | 5 | contraction-vfi markov-chains
+@@ title
+Quy hoạch động ngẫu nhiên
+===
+Stochastic dynamic programming
+@@ hook
+Thu nhập năm sau là ngẫu nhiên. Phải lập kế hoạch cho mọi kịch bản có thể, hay chỉ cần một quy tắc dựa vào tài sản và thu nhập hôm nay?
+===
+Next year's income is random. Must a plan cover every possible history, or is a rule based on today's assets and income enough?
+@@ intuition
+Nếu cú sốc là Markov, thu nhập hôm nay chứa mọi điều quá khứ nói được về tương lai. Vậy hai lịch sử dẫn tới cùng một (tài sản, thu nhập) đối mặt cùng một bài toán, và một quy tắc theo trạng thái là đủ.
+
+Phương trình Bellman chỉ thay giá trị ngày mai bằng giá trị kỳ vọng ngày mai. Kỳ vọng là một trung bình, nên không làm mất tính co.
+===
+If the shock is Markov, today's income contains everything the past can say about the future. So two histories that lead to the same (assets, income) face the same problem, and a rule based on the state is enough.
+
+The Bellman equation only replaces tomorrow's value by its expectation. An expectation is an average, so the contraction property survives.
+@@ def bài toán | problem
+Trạng thái $(x,z)$, $x\in X\subseteq\mathbb{R}^l$, $z\in Z$ hữu hạn với ma trận chuyển $Q$. Tập chọn $\Gamma(x,z)\subseteq X$, lợi ích $U(x,y,z)$, $\beta\in(0,1)$. Kế hoạch chọn $x_{t+1}=y_t(z_0,\dots,z_t)\in\Gamma(x_t,z_t)$. $V^*(x_0,z_0)$ là sup của $E\sum_t\beta^tU(x_t,x_{t+1},z_t)$.
+===
+State $(x,z)$, $x\in X\subseteq\mathbb{R}^l$, $z\in Z$ finite with transition matrix $Q$. Choice set $\Gamma(x,z)\subseteq X$, payoff $U(x,y,z)$, $\beta\in(0,1)$. A plan chooses $x_{t+1}=y_t(z_0,\dots,z_t)\in\Gamma(x_t,z_t)$. $V^*(x_0,z_0)$ is the supremum of $E\sum_t\beta^tU(x_t,x_{t+1},z_t)$.
+@@ statement
+Giả sử $U$ liên tục và bị chặn, $\Gamma(\cdot,z)$ liên tục với giá trị compact, khác rỗng, và $z_t$ là chuỗi Markov với ma trận $Q$. Đặt
+$$(TV)(x,z)=\max_{y\in\Gamma(x,z)}\Big\{U(x,y,z)+\beta\sum_{z'}Q(z,z')V(y,z')\Big\}.$$
+
+(a) $T$ là ánh xạ co với modulus $\beta$ trên các hàm liên tục bị chặn. Có đúng một $V$ với $TV=V$.
+
+(b) $V=V^*$, và mọi quy tắc $g(x,z)$ đạt max sinh ra một kế hoạch tối ưu trong mọi kế hoạch phụ thuộc lịch sử.
+
+(c) Nếu $U$ không giảm theo $x$ và $\Gamma(x,z)\subseteq\Gamma(x',z)$ khi $x\le x'$, $V$ không giảm theo $x$. Nếu $X$ lồi, $U(\cdot,\cdot,z)$ lõm và đồ thị của $\Gamma(\cdot,z)$ lồi, $V(\cdot,z)$ lõm.
+===
+Suppose $U$ is continuous and bounded, $\Gamma(\cdot,z)$ is continuous with nonempty compact values, and $z_t$ is a Markov chain with matrix $Q$. Put
+$$(TV)(x,z)=\max_{y\in\Gamma(x,z)}\Big\{U(x,y,z)+\beta\sum_{z'}Q(z,z')V(y,z')\Big\}.$$
+
+(a) $T$ is a contraction with modulus $\beta$ on the bounded continuous functions. Exactly one $V$ has $TV=V$.
+
+(b) $V=V^*$, and any rule $g(x,z)$ that attains the maximum generates a plan that is optimal among all history-dependent plans.
+
+(c) If $U$ is nondecreasing in $x$ and $\Gamma(x,z)\subseteq\Gamma(x',z)$ for $x\le x'$, $V$ is nondecreasing in $x$. If $X$ is convex, $U(\cdot,\cdot,z)$ is concave and the graph of $\Gamma(\cdot,z)$ is convex, $V(\cdot,z)$ is concave.
+@@ cond beta | $\beta<1$ | $\beta<1$
+@@ role
+Làm $T$ co, và làm phần tương lai xa không đáng kể.
+===
+It makes $T$ a contraction and makes the distant future negligible.
+@@ counter
+$U\equiv1$, $\beta=1$: $TV=1+E[V]$ không có điểm bất động bị chặn, và phép lặp tăng thêm $1$ mỗi bước.
+===
+$U\equiv1$, $\beta=1$: $TV=1+E[V]$ has no bounded fixed point, and the iteration grows by $1$ each step.
+@@ weaker
+$\beta$ có thể phụ thuộc trạng thái và đôi khi vượt $1$, miễn là bán kính phổ của ma trận $\beta(z)Q(z,z')$ nhỏ hơn $1$.
+===
+$\beta$ may depend on the state and sometimes exceed $1$, provided the spectral radius of the matrix $\beta(z)Q(z,z')$ is below $1$.
+@@ cond markov | $z_t$ là Markov | $z_t$ is Markov
+@@ role
+Làm $(x,z)$ chứa đủ thông tin để dự đoán tương lai.
+===
+It makes $(x,z)$ contain all information relevant for the future.
+@@ counter
+$z_{t+1}=z_{t-1}$, với $z_0,z_1$ là hai đồng xu công bằng độc lập. Bỏ ra $0.5$ hôm nay để nhận $z_{t+1}$ ngày mai, $\beta=0.9$. Quy tắc dùng $z_{t-1}$ đầu tư khi $z_{t-1}=1$ và lãi $0.4$ mỗi lần như vậy. Quy tắc chỉ dùng $z_t$ thấy lãi kỳ vọng $0.45-0.5<0$ và không bao giờ đầu tư.
+===
+$z_{t+1}=z_{t-1}$, with $z_0,z_1$ two independent fair coins. Pay $0.5$ today to receive $z_{t+1}$ tomorrow, $\beta=0.9$. A rule that uses $z_{t-1}$ invests when $z_{t-1}=1$ and gains $0.4$ each such time. A rule that uses only $z_t$ sees the expected gain $0.45-0.5<0$ and never invests.
+@@ weaker
+Đưa thêm biến trễ vào trạng thái: ở trên, $(z_t,z_{t-1})$ là Markov.
+===
+Add lags to the state: above, $(z_t,z_{t-1})$ is Markov.
+@@ cond - | $U$ bị chặn | $U$ is bounded
+@@ role
+Làm $\beta^TE[V(x_T,z_T)]\to0$ dọc mọi kế hoạch.
+===
+It makes $\beta^TE[V(x_T,z_T)]\to0$ along every plan.
+@@ counter
+$X=[0,\infty)$, $\Gamma(x)=[0,x/\beta]$, $U(x,y)=x-\beta y$, không có rủi ro. $V^*(x)=x$. Quy tắc $y=x/\beta$ đạt max ở mọi trạng thái, vì mục tiêu $x-\beta y+\beta y$ không phụ thuộc $y$. Nhưng nó hoãn mãi mãi và nhận $0$: kết luận về quy tắc trong (b) hỏng.
+===
+$X=[0,\infty)$, $\Gamma(x)=[0,x/\beta]$, $U(x,y)=x-\beta y$, with no risk. $V^*(x)=x$. The rule $y=x/\beta$ attains the maximum in every state, because the objective $x-\beta y+\beta y$ does not depend on $y$. Yet it postpones forever and earns $0$: the claim about rules in (b) fails.
+@@ weaker
+Kiểm tra trực tiếp $\lim\beta^TE[V(x_T,z_T)]=0$, hoặc dùng chuẩn sup có trọng số.
+===
+Check $\lim\beta^TE[V(x_T,z_T)]=0$ directly, or use a weighted sup norm.
+@@ sketch
+Berge cho $TV$ liên tục, Blackwell cho tính co. Để thấy $V=V^*$, so sánh một kế hoạch bất kỳ với $V$ từng kỳ một, dùng tính Markov để thay kỳ vọng theo cả lịch sử bằng kỳ vọng theo $z_t$, rồi cho phần đuôi về $0$.
+===
+Berge makes $TV$ continuous and Blackwell gives the contraction. For $V=V^*$, compare an arbitrary plan with $V$ one period at a time, use the Markov property to replace expectations given the whole history by expectations given $z_t$, and let the tail go to $0$.
+@@ step 1,3
+(a) Ánh xạ co.
+--
+Với $V$ liên tục bị chặn, $\sum_{z'}Q(z,z')V(y,z')$ là tổng hữu hạn các hàm liên tục theo $y$. Định lý Berge cho $TV$ liên tục, và $|TV|\le\sup|U|+\beta\sup|V|$ (điều kiện 3).
+
+Đơn điệu: $V\le W$ cho $TV\le TW$ vì $Q\ge0$. Chiết khấu: $T(V+a)=TV+\beta a$ vì hàng của $Q$ có tổng $1$. Blackwell và $\beta<1$ (điều kiện 1) cho ánh xạ co. Không gian các hàm liên tục bị chặn đầy đủ, nên định lý Banach cho $V$ duy nhất.
+===
+(a) A contraction.
+--
+For bounded continuous $V$, $\sum_{z'}Q(z,z')V(y,z')$ is a finite sum of functions continuous in $y$. The Berge theorem makes $TV$ continuous, and $|TV|\le\sup|U|+\beta\sup|V|$ (condition 3).
+
+Monotone: $V\le W$ gives $TV\le TW$ because $Q\ge0$. Discounting: $T(V+a)=TV+\beta a$ because the rows of $Q$ sum to $1$. Blackwell and $\beta<1$ (condition 1) give a contraction. The space of bounded continuous functions is complete, so the Banach theorem gives a unique $V$.
+@@ step 1,2,3
+(b) $V=V^*$.
+--
+Lấy một kế hoạch bất kỳ. Tại mỗi lịch sử, tính Markov (điều kiện 2) cho $E[V(x_{t+1},z_{t+1})|z_0,\dots,z_t]=\sum_{z'}Q(z_t,z')V(x_{t+1},z')$, nên
+$$V(x_t,z_t)\ge U(x_t,x_{t+1},z_t)+\beta E[V(x_{t+1},z_{t+1})|z_0,\dots,z_t].$$
+Nhân $\beta^t$, lấy kỳ vọng, cộng từ $0$ tới $T-1$: $V(x_0,z_0)\ge E\sum_{t<T}\beta^tU+\beta^TE[V(x_T,z_T)]$. Số hạng cuối về $0$ (điều kiện 1, 3). Vậy $V\ge V^*$. Với kế hoạch sinh bởi $g$, mọi bất đẳng thức là đẳng thức, nên kế hoạch ấy đạt $V$ và $V=V^*$.
+===
+(b) $V=V^*$.
+--
+Take any plan. At each history the Markov property (condition 2) gives $E[V(x_{t+1},z_{t+1})|z_0,\dots,z_t]=\sum_{z'}Q(z_t,z')V(x_{t+1},z')$, so
+$$V(x_t,z_t)\ge U(x_t,x_{t+1},z_t)+\beta E[V(x_{t+1},z_{t+1})|z_0,\dots,z_t].$$
+Multiply by $\beta^t$, take expectations and add from $0$ to $T-1$: $V(x_0,z_0)\ge E\sum_{t<T}\beta^tU+\beta^TE[V(x_T,z_T)]$. The last term goes to $0$ (conditions 1, 3). So $V\ge V^*$. For the plan generated by $g$ every inequality is an equality, so that plan attains $V$ and $V=V^*$.
+@@ step
+(c) Đơn điệu và lõm.
+--
+Các hàm liên tục, bị chặn, không giảm theo $x$ là một tập đóng và $T$ biến nó vào chính nó: với $x\le x'$, mọi $y\in\Gamma(x,z)$ cũng thuộc $\Gamma(x',z)$ và cho giá trị không nhỏ hơn. Điểm bất động nằm trong tập đóng ấy (thẻ Banach, phần (c)).
+
+Với tính lõm: nếu $V(\cdot,z')$ lõm, mục tiêu lõm theo $(x,y)$. Lấy $y_i$ tối ưu tại $x_i$; tổ hợp lồi của $y_1,y_2$ khả thi tại tổ hợp lồi của $x_1,x_2$ vì đồ thị lồi, và cho giá trị ít nhất bằng tổ hợp lồi của $TV(x_1,z)$, $TV(x_2,z)$. Tập các hàm lõm cũng đóng.
+===
+(c) Monotone and concave.
+--
+Bounded continuous functions that are nondecreasing in $x$ form a closed set, and $T$ maps it into itself: for $x\le x'$ every $y\in\Gamma(x,z)$ also lies in $\Gamma(x',z)$ and yields at least as much. The fixed point lies in that closed set (Banach card, part (c)).
+
+For concavity: if $V(\cdot,z')$ is concave, the objective is concave in $(x,y)$. Take $y_i$ optimal at $x_i$; a convex combination of $y_1,y_2$ is feasible at the convex combination of $x_1,x_2$ because the graph is convex, and yields at least the convex combination of $TV(x_1,z)$, $TV(x_2,z)$. The set of concave functions is also closed.
+@@ use Brock và Mirman (1972), Journal of Economic Theory 4(3) | Brock and Mirman (1972), Journal of Economic Theory 4(3)
+Tăng trưởng tối ưu với năng suất ngẫu nhiên, nền của mô hình chu kỳ kinh doanh thực. Xem bài tập 2.
+===
+Optimal growth with random productivity, the base of real business cycle models. See exercise 2.
+@@ use Tiết kiệm với thu nhập rủi ro | Saving with risky income
+Trạng thái là (tài sản, thu nhập). Giải bài toán này rồi tìm phân phối dừng là hai bước của mô hình Bewley, Huggett và Aiyagari.
+===
+The state is (assets, income). Solving this problem and then finding the stationary distribution are the two steps of Bewley, Huggett and Aiyagari models.
+@@ pit
+**Sai thứ tự max và kỳ vọng.** $\max_yE[\cdot]$ là chọn trước khi biết $z'$. $E[\max_y(\cdot)]$ là chọn sau khi biết, và luôn lớn hơn hoặc bằng.
+===
+**Swapping max and expectation.** $\max_yE[\cdot]$ chooses before $z'$ is known. $E[\max_y(\cdot)]$ chooses after, and is always at least as large.
+@@ pit
+**Thay cú sốc bằng trung bình của nó.** Bài toán với $z'$ thay bằng $E[z']$ bỏ mất tiết kiệm phòng ngừa, trừ khi mục tiêu là bậc hai và ràng buộc tuyến tính.
+===
+**Replacing the shock by its mean.** The problem with $z'$ replaced by $E[z']$ loses precautionary saving, unless the objective is quadratic and the constraints linear.
+@@ ex 1
+Một hộ có tài sản $a\ge0$, thu nhập $y\in\{y_L,y_H\}$ Markov, lãi suất gộp $R$, $a'=Ra+y-c\ge0$. (a) Viết phương trình Bellman. (b) Nếu $y$ độc lập theo thời gian, chỉ ra một trạng thái một chiều. (c) Vì sao (b) không dùng được khi $y$ là Markov?
+===
+A household has assets $a\ge0$, Markov income $y\in\{y_L,y_H\}$, gross interest rate $R$, $a'=Ra+y-c\ge0$. (a) Write the Bellman equation. (b) If $y$ is independent over time, find a one-dimensional state. (c) Why does (b) fail when $y$ is Markov?
+@@ hint
+Tiền mặt trong tay $m=Ra+y$.
+===
+Cash on hand $m=Ra+y$.
+@@ sol
+(a) $V(a,y)=\max_{0\le a'\le Ra+y}u(Ra+y-a')+\beta E[V(a',y')|y]$. (b) $W(m)=\max_{0\le a'\le m}u(m-a')+\beta E[W(Ra'+y')]$. (c) Phân phối của $y'$ phụ thuộc $y$; hai hộ có cùng $m$ nhưng khác $y$ kỳ vọng khác nhau, nên trạng thái là $(m,y)$.
+===
+(a) $V(a,y)=\max_{0\le a'\le Ra+y}u(Ra+y-a')+\beta E[V(a',y')|y]$. (b) $W(m)=\max_{0\le a'\le m}u(m-a')+\beta E[W(Ra'+y')]$. (c) The distribution of $y'$ depends on $y$; two households with the same $m$ but different $y$ expect different incomes, so the state is $(m,y)$.
+@@ ex 2
+$u=\ln c$, $c+k'=zk^\alpha$, $\alpha\in(0,1)$, $z>0$ Markov hữu hạn. (a) Chứng minh $k'=\alpha\beta zk^\alpha$ thỏa phương trình Euler. (b) Vì sao quy tắc không phụ thuộc $Q$? (c) Viết động học của $\ln k$.
+===
+$u=\ln c$, $c+k'=zk^\alpha$, $\alpha\in(0,1)$, $z>0$ a finite Markov chain. (a) Prove that $k'=\alpha\beta zk^\alpha$ satisfies the Euler equation. (b) Why does the rule not depend on $Q$? (c) Write the dynamics of $\ln k$.
+@@ hint
+$\frac1c=\beta E\Big[\frac{\alpha z'k'^{\alpha-1}}{c'}\Big]$.
+===
+$\frac1c=\beta E\Big[\frac{\alpha z'k'^{\alpha-1}}{c'}\Big]$.
+@@ sol
+(a) $c'=(1-\alpha\beta)z'k'^\alpha$, nên vế phải là $\frac{\alpha\beta}{(1-\alpha\beta)k'}$, trong đó $z'$ đã triệt tiêu. Với $k'=\alpha\beta zk^\alpha$ nó bằng $\frac1{(1-\alpha\beta)zk^\alpha}=\frac1c$.
+
+(b) Hiệu ứng thu nhập và thay thế của năng suất ngày mai triệt tiêu nhau với log. (c) $\ln k_{t+1}=\ln(\alpha\beta)+\alpha\ln k_t+\ln z_t$: một AR(1) hệ số $\alpha$ khi $z$ độc lập theo thời gian.
+===
+(a) $c'=(1-\alpha\beta)z'k'^\alpha$, so the right side is $\frac{\alpha\beta}{(1-\alpha\beta)k'}$, in which $z'$ has cancelled. With $k'=\alpha\beta zk^\alpha$ it equals $\frac1{(1-\alpha\beta)zk^\alpha}=\frac1c$.
+
+(b) Income and substitution effects of tomorrow's productivity cancel with log utility. (c) $\ln k_{t+1}=\ln(\alpha\beta)+\alpha\ln k_t+\ln z_t$: an AR(1) with coefficient $\alpha$ when $z$ is independent over time.
+@@ ex 3
+**Giá trị của việc chờ.** Một dự án tốn $I$, trả giá trị $z$ một lần khi thực hiện. $z\in\{z_L,z_H\}$ độc lập theo thời gian, $P(z_H)=q$, $0<z_L-I<z_H-I$. Mỗi kỳ có thể đầu tư hoặc chờ. (a) Viết Bellman. (b) Khi nào nên từ chối $z_L$ dù $z_L>I$?
+===
+**The value of waiting.** A project costs $I$ and pays $z$ once when undertaken. $z\in\{z_L,z_H\}$ is independent over time, $P(z_H)=q$, $0<z_L-I<z_H-I$. Each period one may invest or wait. (a) Write the Bellman equation. (b) When should $z_L$ be refused although $z_L>I$?
+@@ hint
+Giá trị chờ $W=\beta E[V]$ là một hằng số.
+===
+The value of waiting $W=\beta E[V]$ is a constant.
+@@ sol
+(a) $V(z)=\max\{z-I,\ \beta E[V(z')]\}$. (b) Nếu từ chối $z_L$ và nhận $z_H$: $W=\beta\big(q(z_H-I)+(1-q)W\big)$, $W=\frac{\beta q(z_H-I)}{1-\beta(1-q)}$. Quy tắc này nhất quán khi $W\ge z_L-I$; $W<z_H-I$ luôn đúng vì $\beta q<1-\beta(1-q)$. Vậy từ chối khi $\frac{\beta q}{1-\beta(1-q)}\ge\frac{z_L-I}{z_H-I}$: giá trị hiện tại ròng dương chưa đủ để đầu tư ngay.
+===
+(a) $V(z)=\max\{z-I,\ \beta E[V(z')]\}$. (b) If $z_L$ is refused and $z_H$ accepted: $W=\beta\big(q(z_H-I)+(1-q)W\big)$, $W=\frac{\beta q(z_H-I)}{1-\beta(1-q)}$. The rule is consistent when $W\ge z_L-I$; $W<z_H-I$ always holds because $\beta q<1-\beta(1-q)$. So refuse when $\frac{\beta q}{1-\beta(1-q)}\ge\frac{z_L-I}{z_H-I}$: a positive net present value is not enough to invest now.
+@@ note $Q(z,z')$
+xác suất chuyển từ $z$ sang $z'$
+===
+the probability of moving from $z$ to $z'$
+@@ src qe-os-stochastic | Theorem 78.1 | - | - | 78.2 | verified
+@@ src slp | - | - | - | Chapter 9 | to_check
+@@ src acemoglu-2007 | - | - | - | Chapter 16 | to_check

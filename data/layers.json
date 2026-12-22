@@ -7,10 +7,24 @@
   },
   "drawing": "tang",
   "desc": {
-   "vi": "Ngôn ngữ chung để đọc và viết kinh tế học hiện đại: dãy số, topo, giải tích lồi, tối ưu tĩnh và động, điểm bất động.",
-   "en": "The shared language of modern economics: sequences, topology, convexity, static and dynamic optimization, fixed points."
+   "vi": "Ngôn ngữ chung để đọc và viết kinh tế học hiện đại: chứng minh, topo, đại số tuyến tính, xác suất, giải tích lồi, tối ưu tĩnh và động, điểm bất động.",
+   "en": "The shared language of modern economics: proof, topology, linear algebra, probability, convexity, static and dynamic optimization, fixed points."
   },
   "modules": [
+   {
+    "id": "1.0",
+    "title": {
+     "vi": "Chứng minh và giải tích cơ bản",
+     "en": "Proof and basic calculus"
+    },
+    "desc": {
+     "vi": "Lượng từ, quy nạp, giá trị trung bình, Taylor, hàm thuần nhất.",
+     "en": "Quantifiers, induction, mean values, Taylor, homogeneous functions."
+    },
+    "prereqs": [],
+    "drawing": "taylor",
+    "status": "open"
+   },
    {
     "id": "1.1",
     "title": {
@@ -21,7 +35,9 @@
      "vi": "Hội tụ đơn điệu, dãy Cauchy, ổn định của điểm dừng.",
      "en": "Monotone convergence, Cauchy sequences, stability of steady states."
     },
-    "prereqs": [],
+    "prereqs": [
+     "1.0"
+    ],
     "drawing": "cob",
     "status": "open"
    },
@@ -32,8 +48,8 @@
      "en": "Metric spaces and topology"
     },
     "desc": {
-     "vi": "Tập mở và đóng, tính compact, liên tục, định lý Weierstrass, ánh xạ đa trị.",
-     "en": "Open and closed sets, compactness, continuity, the Weierstrass theorem, correspondences."
+     "vi": "Tập mở và đóng, tính compact, liên tục, định lý Weierstrass, ánh xạ đa trị, tính liên thông.",
+     "en": "Open and closed sets, compactness, continuity, the Weierstrass theorem, correspondences, connectedness."
     },
     "prereqs": [
      "1.1"
@@ -52,7 +68,8 @@
      "en": "Convex sets, convex and quasiconcave functions, the Hessian, separating hyperplanes, the Farkas lemma."
     },
     "prereqs": [
-     "1.2"
+     "1.2",
+     "1.9"
     ],
     "drawing": "convex",
     "status": "open"
@@ -64,11 +81,12 @@
      "en": "Static optimization"
     },
     "desc": {
-     "vi": "Lagrange, KKT, điều kiện đủ, hàm ẩn, định lý bao, định lý Berge.",
-     "en": "Lagrange, KKT, sufficiency, implicit functions, the envelope theorem, the maximum theorem."
+     "vi": "Lagrange, KKT, điều kiện đủ, hàm ẩn, định lý bao, định lý Berge, đối ngẫu tuyến tính.",
+     "en": "Lagrange, KKT, sufficiency, implicit functions, the envelope theorem, the maximum theorem, linear duality."
     },
     "prereqs": [
-     "1.3"
+     "1.3",
+     "1.7"
     ],
     "drawing": "tang",
     "status": "open"
@@ -84,7 +102,8 @@
      "en": "Linear systems, linearization, saddle paths, phase diagrams."
     },
     "prereqs": [
-     "1.1"
+     "1.1",
+     "1.9"
     ],
     "drawing": "phase",
     "status": "open"
@@ -96,13 +115,14 @@
      "en": "Dynamic optimization"
     },
     "desc": {
-     "vi": "Phương trình Bellman, Euler, transversality, nguyên lý cực đại.",
-     "en": "Bellman equations, Euler equations, transversality, the maximum principle."
+     "vi": "Bellman tất định và ngẫu nhiên, Euler, transversality, nguyên lý cực đại, HJB, công thức Itô.",
+     "en": "Deterministic and stochastic Bellman equations, Euler, transversality, the maximum principle, HJB, Itô's formula."
     },
     "prereqs": [
      "1.4",
      "1.5",
-     "1.7"
+     "1.7",
+     "1.10"
     ],
     "drawing": "vfi",
     "status": "open"
@@ -114,8 +134,8 @@
      "en": "Fixed-point theorems"
     },
     "desc": {
-     "vi": "Ánh xạ co, Brouwer, Kakutani, Tarski.",
-     "en": "Contraction mappings, Brouwer, Kakutani, Tarski."
+     "vi": "Ánh xạ co, Brouwer, Kakutani, Tarski, Schauder.",
+     "en": "Contraction mappings, Brouwer, Kakutani, Tarski, Schauder."
     },
     "prereqs": [
      "1.2",
@@ -139,6 +159,40 @@
      "1.7"
     ],
     "drawing": "mcs",
+    "status": "open"
+   },
+   {
+    "id": "1.9",
+    "title": {
+     "vi": "Đại số tuyến tính",
+     "en": "Linear algebra"
+    },
+    "desc": {
+     "vi": "Hạng và hạt nhân, trị riêng, định lý phổ, phép chiếu và OLS, Perron–Frobenius.",
+     "en": "Rank and kernel, eigenvalues, the spectral theorem, projection and OLS, Perron–Frobenius."
+    },
+    "prereqs": [
+     "1.0",
+     "1.2"
+    ],
+    "drawing": "linalg",
+    "status": "open"
+   },
+   {
+    "id": "1.10",
+    "title": {
+     "vi": "Độ đo và xác suất",
+     "en": "Measure and probability"
+    },
+    "desc": {
+     "vi": "Không gian xác suất, hội tụ, kỳ vọng có điều kiện, giới hạn trung tâm, Markov, martingale, trội ngẫu nhiên.",
+     "en": "Probability spaces, convergence, conditional expectation, limit theorems, Markov chains, martingales, stochastic dominance."
+    },
+    "prereqs": [
+     "1.2",
+     "1.9"
+    ],
+    "drawing": "bell",
     "status": "open"
    }
   ]

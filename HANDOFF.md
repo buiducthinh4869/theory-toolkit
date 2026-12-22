@@ -4,7 +4,10 @@
 - Layer 1: all 40 cards of the content map are written and published on `main` (39 cards in modules 1.1 to 1.8 plus `myerson-ironing` in 2.4). Each has a proof, counterexamples, exercises at three levels and a simulation, in VI and EN.
 - Last full run before publishing: 308 node tests pass, Python tests OK, validator 40 cards with 0 errors and 0 warnings, 135 of 140 citations verified.
 
+- 2026-12-22: 22 cards added (modules 1.0, 1.9, 1.10; one card each in 1.2, 1.4 and 1.7, four in 1.6), each with a simulation. Numeric tests are in `tests/foundations.test.mjs`. The implicit function card now requires rank n for D_aF.
+
 ## Not done
+0. **Independent reading of the 22 new cards.** They have numeric tests, but their proofs have not been read independently yet.
 1. **Independent math review of modules 1.4 to 1.8.** Only 1.1 to 1.3 were reviewed. Cards in 1.4 to 1.8 were checked by the author's own numeric tests only.
 2. Numeric tests for the exercises of the 8 oldest cards (kkt-cq, envelope, berge-maximum, brouwer-kakutani, topkis, myerson-ironing, ramsey-phase, contraction-vfi).
 3. README still describes the v1 structure. It needs schema v2, `cards-src/`, and how to add a card or a layer.

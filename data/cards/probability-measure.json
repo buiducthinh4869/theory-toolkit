@@ -1,0 +1,279 @@
+{
+ "id": "probability-measure",
+ "layer": 1,
+ "module": "1.10",
+ "order": 1,
+ "title": {
+  "vi": "Không gian xác suất và biến ngẫu nhiên",
+  "en": "Probability spaces and random variables"
+ },
+ "hook": {
+  "vi": "Hai nhà phân tích gán cùng xác suất cho từng sự kiện họ được hỏi. Họ có chắc chắn đồng ý về mọi sự kiện khác không?",
+  "en": "Two analysts give the same probability to every event they are asked about. Must they agree on all other events?"
+ },
+ "intuition": {
+  "vi": "Một $\\sigma$-đại số là danh sách các câu hỏi có hoặc không mà thông tin trả lời được. Một độ đo xác suất gán số cho từng câu hỏi, sao cho các phần rời nhau cộng lại đúng, kể cả khi có vô hạn đếm được phần.\n\nKhông cần nêu xác suất của mọi sự kiện. Với một biến ngẫu nhiên thực, hàm phân phối $F(x)=P(X\\le x)$ là đủ. Lý do là các khoảng $(-\\infty,x]$ đóng với phép giao và sinh ra mọi tập Borel.",
+  "en": "A $\\sigma$-algebra is a list of yes-or-no questions that the information can answer. A probability measure gives each question a number, so that disjoint pieces add up correctly, even countably many of them.\n\nThere is no need to state the probability of every event. For a real random variable the distribution function $F(x)=P(X\\le x)$ is enough, because the intervals $(-\\infty,x]$ are closed under intersection and generate all Borel sets."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "$\\sigma$-đại số, xác suất",
+    "en": "$\\sigma$-algebra, probability"
+   },
+   "text": {
+    "vi": "$\\mathcal F$ là một họ tập con của $\\Omega$ chứa $\\Omega$, đóng với phần bù và hợp đếm được. $P:\\mathcal F\\to[0,1]$ là xác suất nếu $P(\\Omega)=1$ và $P(\\bigcup A_n)=\\sum P(A_n)$ với mọi dãy $A_n$ rời nhau.",
+    "en": "$\\mathcal F$ is a family of subsets of $\\Omega$ that contains $\\Omega$ and is closed under complements and countable unions. $P:\\mathcal F\\to[0,1]$ is a probability if $P(\\Omega)=1$ and $P(\\bigcup A_n)=\\sum P(A_n)$ for every disjoint sequence $A_n$."
+   }
+  },
+  {
+   "term": {
+    "vi": "biến ngẫu nhiên, $\\pi$-hệ",
+    "en": "random variable, $\\pi$-system"
+   },
+   "text": {
+    "vi": "$X:\\Omega\\to\\mathbb{R}$ là biến ngẫu nhiên nếu $\\{X\\in B\\}\\in\\mathcal F$ với mọi tập Borel $B$. $\\pi$-hệ là họ tập đóng với giao hữu hạn. $\\sigma(\\mathcal C)$ là $\\sigma$-đại số nhỏ nhất chứa $\\mathcal C$.",
+    "en": "$X:\\Omega\\to\\mathbb{R}$ is a random variable if $\\{X\\in B\\}\\in\\mathcal F$ for every Borel set $B$. A $\\pi$-system is a family closed under finite intersections. $\\sigma(\\mathcal C)$ is the smallest $\\sigma$-algebra containing $\\mathcal C$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Liên tục.** Nếu $A_n\\uparrow A$ hoặc $A_n\\downarrow A$ trong $\\mathcal F$, thì $P(A_n)\\to P(A)$.\n\n(b) **Duy nhất.** Nếu $P$ và $Q$ là hai xác suất trên $\\sigma(\\mathcal C)$, bằng nhau trên $\\pi$-hệ $\\mathcal C$, thì $P=Q$.\n\n(c) **Hàm phân phối.** $F:\\mathbb{R}\\to[0,1]$ là hàm phân phối của một biến ngẫu nhiên khi và chỉ khi $F$ không giảm, liên tục phải, $F(-\\infty)=0$ và $F(\\infty)=1$. $F$ xác định phân phối của $X$.\n\n(d) $X$ là biến ngẫu nhiên khi và chỉ khi $\\{X\\le a\\}\\in\\mathcal F$ với mọi $a\\in\\mathbb{R}$. Nếu $X_n$ là biến ngẫu nhiên và $X_n\\to X$ tại mọi điểm, $X$ là biến ngẫu nhiên.",
+  "en": "(a) **Continuity.** If $A_n\\uparrow A$ or $A_n\\downarrow A$ in $\\mathcal F$, then $P(A_n)\\to P(A)$.\n\n(b) **Uniqueness.** If $P$ and $Q$ are probabilities on $\\sigma(\\mathcal C)$ that agree on the $\\pi$-system $\\mathcal C$, then $P=Q$.\n\n(c) **Distribution functions.** $F:\\mathbb{R}\\to[0,1]$ is the distribution function of some random variable if and only if $F$ is nondecreasing, right-continuous, $F(-\\infty)=0$ and $F(\\infty)=1$. $F$ determines the distribution of $X$.\n\n(d) $X$ is a random variable if and only if $\\{X\\le a\\}\\in\\mathcal F$ for every $a\\in\\mathbb{R}$. If the $X_n$ are random variables and $X_n\\to X$ at every point, $X$ is a random variable."
+ },
+ "conditions": [
+  {
+   "viz_key": "rc",
+   "cond": {
+    "vi": "$F$ liên tục phải (trong (c))",
+    "en": "$F$ is right-continuous (in (c))"
+   },
+   "role": {
+    "vi": "Là điều (a) đòi hỏi: $\\{X\\le x+\\tfrac1n\\}\\downarrow\\{X\\le x\\}$.",
+    "en": "This is what (a) demands: $\\{X\\le x+\\tfrac1n\\}\\downarrow\\{X\\le x\\}$."
+   },
+   "counterexample": {
+    "vi": "$F(x)=0$ với $x\\le0$ và $F(x)=1$ với $x>0$. Nếu $F(x)=P(X\\le x)$ thì $P(X\\le\\tfrac1n)=1$ với mọi $n$, nên $P(X\\le0)=1$ theo (a), mâu thuẫn với $F(0)=0$.",
+    "en": "$F(x)=0$ for $x\\le0$ and $F(x)=1$ for $x>0$. If $F(x)=P(X\\le x)$, then $P(X\\le\\tfrac1n)=1$ for every $n$, so $P(X\\le0)=1$ by (a), contradicting $F(0)=0$."
+   },
+   "weaker": {
+    "vi": "Nếu định nghĩa $F(x)=P(X<x)$ thì tính chất tương ứng là liên tục trái.",
+    "en": "With the definition $F(x)=P(X<x)$ the matching property is left continuity."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$\\mathcal C$ đóng với phép giao (trong (b))",
+    "en": "$\\mathcal C$ is closed under intersections (in (b))"
+   },
+   "role": {
+    "vi": "Cho phép suy từ $\\mathcal C$ ra cả $\\sigma(\\mathcal C)$ bằng định lý $\\pi$-$\\lambda$.",
+    "en": "It allows the step from $\\mathcal C$ to all of $\\sigma(\\mathcal C)$ by the $\\pi$-$\\lambda$ theorem."
+   },
+   "counterexample": {
+    "vi": "$\\Omega=\\{1,2,3,4\\}$, $\\mathcal C=\\{\\{1,2\\},\\{2,3\\}\\}$. $P=(\\tfrac14,\\tfrac14,\\tfrac14,\\tfrac14)$ và $Q=(0,\\tfrac12,0,\\tfrac12)$ đều cho $\\tfrac12$ trên hai tập ấy, và $\\sigma(\\mathcal C)$ gồm mọi tập con. Nhưng $P(\\{2\\})=\\tfrac14\\ne\\tfrac12=Q(\\{2\\})$.",
+    "en": "$\\Omega=\\{1,2,3,4\\}$, $\\mathcal C=\\{\\{1,2\\},\\{2,3\\}\\}$. $P=(\\tfrac14,\\tfrac14,\\tfrac14,\\tfrac14)$ and $Q=(0,\\tfrac12,0,\\tfrac12)$ both give $\\tfrac12$ to these two sets, and $\\sigma(\\mathcal C)$ contains every subset. But $P(\\{2\\})=\\tfrac14\\ne\\tfrac12=Q(\\{2\\})$."
+   },
+   "weaker": {
+    "vi": "Nếu $\\mathcal C$ không đóng với giao, chỉ cần $P$ và $Q$ cũng bằng nhau trên mọi giao hữu hạn của các tập trong $\\mathcal C$.",
+    "en": "If $\\mathcal C$ is not closed under intersections, it is enough that $P$ and $Q$ also agree on all finite intersections of its sets."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$P$ hữu hạn (cho $A_n\\downarrow A$ trong (a))",
+    "en": "$P$ is finite (for $A_n\\downarrow A$ in (a))"
+   },
+   "role": {
+    "vi": "Cho phép lấy phần bù: $P(A_n)=1-P(A_n^c)$.",
+    "en": "It allows complements: $P(A_n)=1-P(A_n^c)$."
+   },
+   "counterexample": {
+    "vi": "Độ dài (độ đo Lebesgue) trên $\\mathbb{R}$: $A_n=[n,\\infty)\\downarrow\\varnothing$ nhưng mỗi $A_n$ có độ dài $\\infty$.",
+    "en": "Length (Lebesgue measure) on $\\mathbb{R}$: $A_n=[n,\\infty)\\downarrow\\varnothing$ but every $A_n$ has length $\\infty$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần một $A_N$ có độ đo hữu hạn.",
+    "en": "It is enough that one $A_N$ has finite measure."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Tách một dãy tăng thành các phần rời nhau. Để chứng minh hai độ đo bằng nhau, xét họ các tập mà chúng bằng nhau và chỉ ra họ ấy quá lớn. Để dựng $X$ từ $F$, đọc $F$ theo chiều ngược từ một biến đều trên $(0,1)$.",
+  "en": "Split an increasing sequence into disjoint pieces. To show that two measures agree, take the family of sets on which they agree and show that it is large. To build $X$ from $F$, read $F$ backwards from a uniform variable on $(0,1)$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Liên tục.",
+    "en": "(a) Continuity."
+   },
+   "argument": {
+    "vi": "Nếu $A_n\\uparrow A$, đặt $B_1=A_1$, $B_n=A_n\\setminus A_{n-1}$. Các $B_n$ rời nhau, nên $P(A)=\\sum_{k=1}^\\infty P(B_k)=\\lim_n\\sum_{k\\le n}P(B_k)=\\lim P(A_n)$. Nếu $A_n\\downarrow A$ thì $A_n^c\\uparrow A^c$, và $P(A_n)=1-P(A_n^c)\\to1-P(A^c)=P(A)$ (điều kiện 3).",
+    "en": "If $A_n\\uparrow A$, put $B_1=A_1$, $B_n=A_n\\setminus A_{n-1}$. The $B_n$ are disjoint, so $P(A)=\\sum_{k=1}^\\infty P(B_k)=\\lim_n\\sum_{k\\le n}P(B_k)=\\lim P(A_n)$. If $A_n\\downarrow A$, then $A_n^c\\uparrow A^c$ and $P(A_n)=1-P(A_n^c)\\to1-P(A^c)=P(A)$ (condition 3)."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Duy nhất.",
+    "en": "(b) Uniqueness."
+   },
+   "argument": {
+    "vi": "$\\mathcal L=\\{A:P(A)=Q(A)\\}$ chứa $\\Omega$. Nếu $A\\subseteq B$ thuộc $\\mathcal L$ thì $B\\setminus A\\in\\mathcal L$, vì $P(B\\setminus A)=P(B)-P(A)$. Nếu $A_n\\uparrow A$ với $A_n\\in\\mathcal L$ thì $A\\in\\mathcal L$ theo (a). Vậy $\\mathcal L$ là một $\\lambda$-hệ chứa $\\pi$-hệ $\\mathcal C$ (điều kiện 2). Định lý $\\pi$-$\\lambda$ của Dynkin (Durrett, Định lý 2.1.6, trích dẫn) cho $\\sigma(\\mathcal C)\\subseteq\\mathcal L$.",
+    "en": "$\\mathcal L=\\{A:P(A)=Q(A)\\}$ contains $\\Omega$. If $A\\subseteq B$ are in $\\mathcal L$, then $B\\setminus A\\in\\mathcal L$, since $P(B\\setminus A)=P(B)-P(A)$. If $A_n\\uparrow A$ with $A_n\\in\\mathcal L$, then $A\\in\\mathcal L$ by (a). So $\\mathcal L$ is a $\\lambda$-system that contains the $\\pi$-system $\\mathcal C$ (condition 2). Dynkin's $\\pi$-$\\lambda$ theorem (Durrett, Theorem 2.1.6, cited) gives $\\sigma(\\mathcal C)\\subseteq\\mathcal L$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Hàm phân phối.",
+    "en": "(c) Distribution functions."
+   },
+   "argument": {
+    "vi": "*Cần.* Không giảm vì $\\{X\\le x\\}$ tăng theo $x$. Liên tục phải và hai giới hạn từ (a).\n\n*Đủ.* Lấy $\\Omega=(0,1)$ với độ dài (sự tồn tại của độ đo này được trích dẫn, Durrett mục 1.1). Đặt $X(u)=\\inf\\{x:F(x)\\ge u\\}$. Tập $\\{x:F(x)\\ge u\\}$ là một khoảng không bị chặn trên, và vì $F$ liên tục phải (điều kiện 1) nó chứa đầu mút $X(u)$. Vậy $X(u)\\le x$ khi và chỉ khi $u\\le F(x)$, và $P(X\\le x)=F(x)$.\n\n*Xác định phân phối.* Các tập $(-\\infty,x]$ là một $\\pi$-hệ sinh ra tập Borel; dùng (b).",
+    "en": "*Necessity.* $F$ is nondecreasing because $\\{X\\le x\\}$ grows with $x$. Right continuity and the two limits follow from (a).\n\n*Sufficiency.* Take $\\Omega=(0,1)$ with length (the existence of this measure is cited, Durrett section 1.1). Put $X(u)=\\inf\\{x:F(x)\\ge u\\}$. The set $\\{x:F(x)\\ge u\\}$ is an interval unbounded above, and since $F$ is right-continuous (condition 1) it contains its endpoint $X(u)$. So $X(u)\\le x$ if and only if $u\\le F(x)$, and $P(X\\le x)=F(x)$.\n\n*$F$ determines the distribution.* The sets $(-\\infty,x]$ are a $\\pi$-system that generates the Borel sets; use (b)."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Đo được.",
+    "en": "(d) Measurability."
+   },
+   "argument": {
+    "vi": "Họ $\\{B:\\{X\\in B\\}\\in\\mathcal F\\}$ là một $\\sigma$-đại số, vì nghịch ảnh giữ hợp và phần bù. Nếu nó chứa mọi $(-\\infty,a]$ thì nó chứa mọi tập Borel.\n\n$\\{\\sup_nX_n\\le a\\}=\\bigcap_n\\{X_n\\le a\\}\\in\\mathcal F$, và tương tự với $\\inf$. Vậy $\\limsup X_n=\\inf_n\\sup_{k\\ge n}X_k$ đo được, và bằng $X$ khi $X_n\\to X$.",
+    "en": "The family $\\{B:\\{X\\in B\\}\\in\\mathcal F\\}$ is a $\\sigma$-algebra, because preimages preserve unions and complements. If it contains every $(-\\infty,a]$, it contains every Borel set.\n\n$\\{\\sup_nX_n\\le a\\}=\\bigcap_n\\{X_n\\le a\\}\\in\\mathcal F$, and likewise for the infimum. So $\\limsup X_n=\\inf_n\\sup_{k\\ge n}X_k$ is measurable, and it equals $X$ when $X_n\\to X$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Thông tin trong mô hình",
+    "en": "Information in models"
+   },
+   "where": {
+    "vi": "Tập thông tin của một tác nhân ở kỳ $t$ là một $\\sigma$-đại số $\\mathcal F_t$. Kế hoạch khả thi phải đo được theo $\\mathcal F_t$: không được dùng điều chưa biết.",
+    "en": "The information of an agent at date $t$ is a $\\sigma$-algebra $\\mathcal F_t$. A feasible plan must be measurable with respect to $\\mathcal F_t$: it cannot use what is not yet known."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Mô phỏng và mô hình phân vị",
+    "en": "Simulation and quantile models"
+   },
+   "where": {
+    "vi": "$X=F^{-1}(U)$ từ (c) là cách sinh số ngẫu nhiên có phân phối cho trước, và là cách viết hàm phân vị trong kinh tế lượng.",
+    "en": "$X=F^{-1}(U)$ from (c) is how draws from a given distribution are generated, and how quantile functions enter econometrics."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đồng nhất xác suất $0$ với không thể xảy ra.** Với $X$ đều trên $(0,1)$, $P(X=x)=0$ với mọi $x$, nhưng một giá trị nào đó vẫn xảy ra.",
+   "en": "**Equating probability $0$ with impossible.** For $X$ uniform on $(0,1)$, $P(X=x)=0$ for every $x$, yet some value occurs."
+  },
+  {
+   "vi": "**Cộng một số không đếm được các xác suất.** $\\sum_xP(X=x)$ trên mọi $x$ không bằng $P(\\Omega)$. Chỉ cộng được đếm được phần.",
+   "en": "**Adding uncountably many probabilities.** The sum of $P(X=x)$ over all $x$ is not $P(\\Omega)$. Additivity is only countable."
+  }
+ ],
+ "prereqs": [
+  "quantifiers-proof",
+  "monotone-convergence"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$\\Omega=\\{1,\\dots,6\\}$ là kết quả xúc xắc. Một người chỉ biết kết quả chẵn hay lẻ. (a) Viết $\\sigma$-đại số $\\mathcal G$ của họ. (b) $X(\\omega)=\\omega$ có đo được theo $\\mathcal G$ không? (c) Mô tả mọi biến đo được theo $\\mathcal G$.",
+    "en": "$\\Omega=\\{1,\\dots,6\\}$ is the roll of a die. A person only learns whether the result is even or odd. (a) Write their $\\sigma$-algebra $\\mathcal G$. (b) Is $X(\\omega)=\\omega$ measurable with respect to $\\mathcal G$? (c) Describe all $\\mathcal G$-measurable variables."
+   },
+   "hints": [
+    {
+     "vi": "Xét $\\{X\\le1\\}$.",
+     "en": "Look at $\\{X\\le1\\}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\{\\varnothing,\\{2,4,6\\},\\{1,3,5\\},\\Omega\\}$. (b) Không: $\\{X\\le1\\}=\\{1\\}\\notin\\mathcal G$. (c) Các hàm không đổi trên $\\{2,4,6\\}$ và không đổi trên $\\{1,3,5\\}$: hàm của điều họ biết.",
+    "en": "(a) $\\{\\varnothing,\\{2,4,6\\},\\{1,3,5\\},\\Omega\\}$. (b) No: $\\{X\\le1\\}=\\{1\\}\\notin\\mathcal G$. (c) Functions constant on $\\{2,4,6\\}$ and constant on $\\{1,3,5\\}$: functions of what they know."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "(a) Từ $U$ đều trên $(0,1)$, dựng biến có phân phối mũ tham số $\\lambda>0$, và biến Pareto $F(x)=1-x^{-\\alpha}$, $x\\ge1$. (b) Chứng minh nếu $X$ Pareto thì $\\ln X$ có phân phối mũ.",
+    "en": "(a) From $U$ uniform on $(0,1)$, build an exponential variable with parameter $\\lambda>0$ and a Pareto variable $F(x)=1-x^{-\\alpha}$, $x\\ge1$. (b) Prove that if $X$ is Pareto, $\\ln X$ is exponential."
+   },
+   "hints": [
+    {
+     "vi": "Giải $F(x)=u$.",
+     "en": "Solve $F(x)=u$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Mũ: $1-e^{-\\lambda x}=u$ cho $X=-\\ln(1-U)/\\lambda$. Pareto: $X=(1-U)^{-1/\\alpha}$. (b) $P(\\ln X\\le s)=P(X\\le e^s)=1-e^{-\\alpha s}$ với $s\\ge0$: phân phối mũ tham số $\\alpha$.",
+    "en": "(a) Exponential: $1-e^{-\\lambda x}=u$ gives $X=-\\ln(1-U)/\\lambda$. Pareto: $X=(1-U)^{-1/\\alpha}$. (b) $P(\\ln X\\le s)=P(X\\le e^s)=1-e^{-\\alpha s}$ for $s\\ge0$: exponential with parameter $\\alpha$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Borel–Cantelli.** Cho $\\sum P(A_n)<\\infty$. (a) Chứng minh xác suất để vô hạn $A_n$ xảy ra bằng $0$. (b) Một ngân hàng có xác suất vỡ nợ năm $n$ là $1/n^2$. Kết luận gì về số lần vỡ nợ, mà không giả thiết độc lập?",
+    "en": "**Borel–Cantelli.** Let $\\sum P(A_n)<\\infty$. (a) Prove that infinitely many $A_n$ occur with probability $0$. (b) A bank defaults in year $n$ with probability $1/n^2$. What follows about the number of defaults, without assuming independence?"
+   },
+   "hints": [
+    {
+     "vi": "Sự kiện ấy là $\\bigcap_N\\bigcup_{n\\ge N}A_n$.",
+     "en": "The event is $\\bigcap_N\\bigcup_{n\\ge N}A_n$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $C_N=\\bigcup_{n\\ge N}A_n$ giảm theo $N$ và $P(C_N)\\le\\sum_{n\\ge N}P(A_n)\\to0$. Theo (a) của định lý, $P(\\bigcap C_N)=\\lim P(C_N)=0$.\n\n(b) $\\sum1/n^2<\\infty$, nên với xác suất $1$ chỉ có hữu hạn lần vỡ nợ.",
+    "en": "(a) $C_N=\\bigcup_{n\\ge N}A_n$ decreases in $N$ and $P(C_N)\\le\\sum_{n\\ge N}P(A_n)\\to0$. By part (a) of the theorem, $P(\\bigcap C_N)=\\lim P(C_N)=0$.\n\n(b) $\\sum1/n^2<\\infty$, so with probability $1$ there are only finitely many defaults."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "durrett",
+   "ch": "",
+   "section": "1.1 Probability Spaces",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "durrett",
+   "ch": "",
+   "section": "2.1",
+   "result": "Theorem 2.1.6",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$A_n\\uparrow A,\\ A_n\\downarrow A$",
+   "meaning": {
+    "vi": "dãy tập tăng có hợp là $A$, dãy tập giảm có giao là $A$",
+    "en": "an increasing sequence of sets with union $A$, a decreasing one with intersection $A$"
+   }
+  }
+ ],
+ "viz": "probability-measure"
+}

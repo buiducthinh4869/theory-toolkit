@@ -1,0 +1,262 @@
+{
+ "id": "value-differentiability",
+ "layer": 1,
+ "module": "1.6",
+ "order": 6,
+ "title": {
+  "vi": "Tính khả vi của hàm giá trị (Benveniste–Scheinkman)",
+  "en": "Differentiability of the value function (Benveniste–Scheinkman)"
+ },
+ "hook": {
+  "vi": "Phương trình Euler đến từ việc lấy đạo hàm hàm giá trị. Nhưng hàm giá trị chỉ được biết qua một phương trình. Ai cho phép lấy đạo hàm nó?",
+  "en": "The Euler equation comes from differentiating the value function. But the value function is known only through an equation. What permits taking its derivative?"
+ },
+ "intuition": {
+  "vi": "Kẹp hàm giá trị giữa hai hàm. Từ trên là một đường thẳng, vì $V$ lõm. Từ dưới là giá trị của việc giữ nguyên lựa chọn hôm nay khi trạng thái lệch một chút, và hàm này trơn.\n\nHai hàm chạm nhau tại một điểm. Hàm nằm giữa không còn chỗ để có góc nhọn.",
+  "en": "Squeeze the value function between two others. From above there is a straight line, because $V$ is concave. From below there is the value of keeping today's choice when the state moves slightly, and this function is smooth.\n\nThe two touch at one point. The function in between has no room for a kink."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "supergradient",
+    "en": "supergradient"
+   },
+   "text": {
+    "vi": "$p\\in\\mathbb{R}^l$ là supergradient của $V$ tại $x_0$ nếu $V(x)\\le V(x_0)+p\\cdot(x-x_0)$ với mọi $x$ trong miền.",
+    "en": "$p\\in\\mathbb{R}^l$ is a supergradient of $V$ at $x_0$ if $V(x)\\le V(x_0)+p\\cdot(x-x_0)$ for all $x$ in the domain."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Bổ đề kẹp.** Cho $X\\subseteq\\mathbb{R}^l$ lồi, $V:X\\to\\mathbb{R}$ lõm, $x_0$ ở phần trong của $X$. Giả sử có một lân cận $N$ của $x_0$ và $W:N\\to\\mathbb{R}$ khả vi tại $x_0$ với $W(x_0)=V(x_0)$ và $W\\le V$ trên $N$. Khi đó $V$ khả vi tại $x_0$ và $\\nabla V(x_0)=\\nabla W(x_0)$.\n\n(b) **Hàm giá trị.** Cho $V(x)=\\max_{y\\in\\Gamma(x)}\\{U(x,y)+\\beta V(y)\\}$ lõm, $x_0$ ở phần trong của $X$, $y_0$ tối ưu tại $x_0$. Nếu $y_0\\in\\Gamma(x)$ với mọi $x$ gần $x_0$ và $U(\\cdot,y_0)$ khả vi tại $x_0$, thì\n$$\\nabla V(x_0)=U_1(x_0,y_0).$$",
+  "en": "(a) **Squeeze lemma.** Let $X\\subseteq\\mathbb{R}^l$ be convex, $V:X\\to\\mathbb{R}$ concave, $x_0$ in the interior of $X$. Suppose there are a neighbourhood $N$ of $x_0$ and $W:N\\to\\mathbb{R}$ differentiable at $x_0$ with $W(x_0)=V(x_0)$ and $W\\le V$ on $N$. Then $V$ is differentiable at $x_0$ and $\\nabla V(x_0)=\\nabla W(x_0)$.\n\n(b) **Value functions.** Let $V(x)=\\max_{y\\in\\Gamma(x)}\\{U(x,y)+\\beta V(y)\\}$ be concave, $x_0$ in the interior of $X$, $y_0$ optimal at $x_0$. If $y_0\\in\\Gamma(x)$ for all $x$ near $x_0$ and $U(\\cdot,y_0)$ is differentiable at $x_0$, then\n$$\\nabla V(x_0)=U_1(x_0,y_0).$$"
+ },
+ "conditions": [
+  {
+   "viz_key": "concave",
+   "cond": {
+    "vi": "$V$ lõm",
+    "en": "$V$ is concave"
+   },
+   "role": {
+    "vi": "Cho một mặt phẳng nằm trên $V$ và chạm tại $x_0$.",
+    "en": "It provides a plane above $V$ that touches it at $x_0$."
+   },
+   "counterexample": {
+    "vi": "$V(x)=|x|$, $x_0=0$, $W\\equiv0$: $W\\le V$, chạm tại $0$, và $W$ trơn. $V$ lồi và có góc tại $0$.",
+    "en": "$V(x)=|x|$, $x_0=0$, $W\\equiv0$: $W\\le V$, touching at $0$, and $W$ is smooth. $V$ is convex and has a kink at $0$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần có một hàm khả vi tại $x_0$, nằm trên $V$ gần $x_0$ và chạm $V$ tại $x_0$. Trong bài toán có chọn rời rạc, $V$ không lõm, và đạo hàm có thể không tồn tại ở điểm hòa.",
+    "en": "It is enough that some function differentiable at $x_0$ lies above $V$ near $x_0$ and touches it there. In problems with discrete choices $V$ is not concave, and the derivative may fail to exist at points of indifference."
+   }
+  },
+  {
+   "viz_key": "interior",
+   "cond": {
+    "vi": "$y_0$ vẫn khả thi khi $x$ đổi chút ít",
+    "en": "$y_0$ stays feasible when $x$ moves slightly"
+   },
+   "role": {
+    "vi": "Làm $W(x)=U(x,y_0)+\\beta V(y_0)$ xác định quanh $x_0$.",
+    "en": "It makes $W(x)=U(x,y_0)+\\beta V(y_0)$ well defined around $x_0$."
+   },
+   "counterexample": {
+    "vi": "$V(x)=\\max\\{y:0\\le y\\le x,\\ y\\le1\\}=\\min\\{x,1\\}$ trên $[0,2]$. $V$ lõm, mục tiêu trơn, nhưng tại $x_0=1$, $y_0=1$ không khả thi với $x<1$. $V$ có góc tại $1$.",
+    "en": "$V(x)=\\max\\{y:0\\le y\\le x,\\ y\\le1\\}=\\min\\{x,1\\}$ on $[0,2]$. $V$ is concave and the objective smooth, but at $x_0=1$, $y_0=1$ is not feasible for $x<1$. $V$ has a kink at $1$."
+   },
+   "weaker": {
+    "vi": "$y_0$ có thể ở biên của $\\Gamma(x_0)$, miễn là nó không rời $\\Gamma(x)$. Ràng buộc vay $a'\\ge0$ là một ví dụ: $a'=0$ khả thi với mọi $a$. Xem bài tập 3.",
+    "en": "$y_0$ may lie on the boundary of $\\Gamma(x_0)$ as long as it does not leave $\\Gamma(x)$. The borrowing limit $a'\\ge0$ is an example: $a'=0$ is feasible for every $a$. See exercise 3."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$W$ chạm $V$ tại $x_0$ và $W\\le V$",
+    "en": "$W$ touches $V$ at $x_0$ and $W\\le V$"
+   },
+   "role": {
+    "vi": "Kẹp $V$ từ dưới.",
+    "en": "It squeezes $V$ from below."
+   },
+   "counterexample": {
+    "vi": "$V(x)=-|x|$ lõm, $W(x)=-1$ trơn và $\\le V$ gần $0$, nhưng không chạm. $V$ có góc tại $0$.",
+    "en": "$V(x)=-|x|$ is concave and $W(x)=-1$ is smooth and $\\le V$ near $0$, but it does not touch. $V$ has a kink at $0$."
+   },
+   "weaker": {
+    "vi": "Không bỏ được.",
+    "en": "It cannot be dropped."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Từ dưới: $V(x_0+h)-V(x_0)\\ge W(x_0+h)-W(x_0)$. Từ trên: $V(x_0+h)-V(x_0)\\le p\\cdot h$. Hai vế cùng bậc nhất theo $h$, nên phải trùng nhau.",
+  "en": "From below: $V(x_0+h)-V(x_0)\\ge W(x_0+h)-W(x_0)$. From above: $V(x_0+h)-V(x_0)\\le p\\cdot h$. Both sides are of first order in $h$, so they must coincide."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Có supergradient $p$ của $V$ tại $x_0$.",
+    "en": "There is a supergradient $p$ of $V$ at $x_0$."
+   },
+   "argument": {
+    "vi": "Tập $H=\\{(x,t):x\\in X,\\ t\\le V(x)\\}$ lồi vì $V$ lõm (điều kiện 1), và $(x_0,V(x_0))$ không ở phần trong của nó. Định lý siêu phẳng tựa cho $(q,s)\\ne0$ với $q\\cdot x+st\\le q\\cdot x_0+sV(x_0)$ trên $H$. Cho $t\\to-\\infty$: $s\\ge0$. Nếu $s=0$ thì $q\\cdot(x-x_0)\\le0$ với mọi $x\\in X$, mà $x_0$ ở phần trong, nên $q=0$, mâu thuẫn. Vậy $s>0$; lấy $t=V(x)$ và $p=-q/s$.",
+    "en": "The set $H=\\{(x,t):x\\in X,\\ t\\le V(x)\\}$ is convex because $V$ is concave (condition 1), and $(x_0,V(x_0))$ is not in its interior. The supporting hyperplane theorem gives $(q,s)\\ne0$ with $q\\cdot x+st\\le q\\cdot x_0+sV(x_0)$ on $H$. Letting $t\\to-\\infty$: $s\\ge0$. If $s=0$, then $q\\cdot(x-x_0)\\le0$ for all $x\\in X$, and since $x_0$ is interior, $q=0$, a contradiction. So $s>0$; take $t=V(x)$ and $p=-q/s$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(a) Kẹp.",
+    "en": "(a) The squeeze."
+   },
+   "argument": {
+    "vi": "Với $h$ nhỏ (điều kiện 3 và bước 1):\n$$W(x_0+h)-W(x_0)\\le V(x_0+h)-V(x_0)\\le p\\cdot h.$$\n$W$ khả vi: $\\nabla W(x_0)\\cdot h+o(\\|h\\|)\\le p\\cdot h$ với mọi $h$ nhỏ. Thay $h=-\\varepsilon v$ và $h=\\varepsilon v$ rồi chia cho $\\varepsilon\\to0$: $\\nabla W(x_0)\\cdot v=p\\cdot v$ với mọi $v$, nên $p=\\nabla W(x_0)$. Vậy $V(x_0+h)-V(x_0)$ nằm giữa $\\nabla W(x_0)\\cdot h+o(\\|h\\|)$ và $\\nabla W(x_0)\\cdot h$. Đó là định nghĩa của khả vi với gradient $\\nabla W(x_0)$.",
+    "en": "For small $h$ (condition 3 and step 1):\n$$W(x_0+h)-W(x_0)\\le V(x_0+h)-V(x_0)\\le p\\cdot h.$$\n$W$ is differentiable: $\\nabla W(x_0)\\cdot h+o(\\|h\\|)\\le p\\cdot h$ for all small $h$. Put $h=\\varepsilon v$ and $h=-\\varepsilon v$, divide by $\\varepsilon\\to0$: $\\nabla W(x_0)\\cdot v=p\\cdot v$ for every $v$, so $p=\\nabla W(x_0)$. So $V(x_0+h)-V(x_0)$ lies between $\\nabla W(x_0)\\cdot h+o(\\|h\\|)$ and $\\nabla W(x_0)\\cdot h$. This is the definition of differentiability with gradient $\\nabla W(x_0)$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Áp dụng cho hàm giá trị.",
+    "en": "(b) Application to the value function."
+   },
+   "argument": {
+    "vi": "Đặt $W(x)=U(x,y_0)+\\beta V(y_0)$ với $x$ gần $x_0$. $y_0$ khả thi tại $x$ (điều kiện 2), nên $W(x)\\le V(x)$, và $W(x_0)=V(x_0)$ vì $y_0$ tối ưu. $W$ khả vi tại $x_0$ với $\\nabla W(x_0)=U_1(x_0,y_0)$. Dùng (a).",
+    "en": "Put $W(x)=U(x,y_0)+\\beta V(y_0)$ for $x$ near $x_0$. $y_0$ is feasible at $x$ (condition 2), so $W(x)\\le V(x)$, and $W(x_0)=V(x_0)$ because $y_0$ is optimal. $W$ is differentiable at $x_0$ with $\\nabla W(x_0)=U_1(x_0,y_0)$. Use (a)."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Phương trình Euler",
+    "en": "The Euler equation"
+   },
+   "where": {
+    "vi": "Điều kiện bậc nhất $U_2(x,y)+\\beta\\nabla V(y)=0$ cộng với (b) ở kỳ sau cho $U_2(x_t,x_{t+1})+\\beta U_1(x_{t+1},x_{t+2})=0$, không còn $V$.",
+    "en": "The first-order condition $U_2(x,y)+\\beta\\nabla V(y)=0$ together with (b) one period later gives $U_2(x_t,x_{t+1})+\\beta U_1(x_{t+1},x_{t+2})=0$, with no $V$ left."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Phương pháp lưới nội sinh",
+    "en": "The endogenous grid method"
+   },
+   "where": {
+    "vi": "Thuật toán của Carroll lặp trên $u'(c)=\\beta RE[V'(a')]$ thay vì trên $V$. Nó cần $V'$ tồn tại, và (b) cho công thức.",
+    "en": "Carroll's algorithm iterates on $u'(c)=\\beta RE[V'(a')]$ rather than on $V$. It needs $V'$ to exist, and (b) gives the formula."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Lấy đạo hàm cả qua $y(x)$.** Không cần biết quy tắc chọn khả vi. $W$ giữ $y_0$ cố định.",
+   "en": "**Differentiating through $y(x)$ as well.** The policy need not be differentiable. $W$ keeps $y_0$ fixed."
+  },
+  {
+   "vi": "**Dùng công thức trong mô hình có chọn rời rạc.** Khi có đi làm hoặc nghỉ hưu, $V$ là max của vài hàm lõm, có góc lồi, và Euler không còn đủ.",
+   "en": "**Using the formula with discrete choices.** When people choose whether to work or retire, $V$ is a maximum of concave functions with convex kinks, and the Euler equation is no longer sufficient."
+  }
+ ],
+ "prereqs": [
+  "bellman-principle",
+  "envelope",
+  "separating-hyperplane"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Bánh: $V(x)=\\max_{0\\le y\\le x}\\ln(x-y)+\\beta V(y)$, có $V(x)=\\frac{\\ln x}{1-\\beta}+B$ và $y=\\beta x$. Kiểm tra (b).",
+    "en": "A cake: $V(x)=\\max_{0\\le y\\le x}\\ln(x-y)+\\beta V(y)$ has $V(x)=\\frac{\\ln x}{1-\\beta}+B$ and $y=\\beta x$. Check (b)."
+   },
+   "hints": [
+    {
+     "vi": "$U_1=\\frac1{x-y}$.",
+     "en": "$U_1=\\frac1{x-y}$."
+    }
+   ],
+   "solution": {
+    "vi": "$V'(x)=\\frac1{(1-\\beta)x}$. $U_1(x,\\beta x)=\\frac1{x-\\beta x}$, bằng nhau. $y_0=\\beta x_0<x$ với $x$ gần $x_0$, nên điều kiện 2 đúng.",
+    "en": "$V'(x)=\\frac1{(1-\\beta)x}$. $U_1(x,\\beta x)=\\frac1{x-\\beta x}$, the same. $y_0=\\beta x_0<x$ for $x$ near $x_0$, so condition 2 holds."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Mô hình tăng trưởng $V(k)=\\max_{k'}u(f(k)-k')+\\beta V(k')$, $u,f$ khả vi liên tục, tăng, lõm ngặt, nghiệm bên trong. (a) Tìm $V'(k)$. (b) Suy ra Euler. (c) Dùng tính lõm của $V$ để chứng minh $k'(k)$ và $c(k)$ đều không giảm theo $k$.",
+    "en": "Growth model $V(k)=\\max_{k'}u(f(k)-k')+\\beta V(k')$, $u,f$ continuously differentiable, increasing, strictly concave, interior solution. (a) Find $V'(k)$. (b) Derive the Euler equation. (c) Use concavity of $V$ to prove that $k'(k)$ is nondecreasing in $k$ and that $c(k)$ is nondecreasing."
+   },
+   "hints": [
+    {
+     "vi": "(c) $u'(c(k))=\\beta V'(k'(k))$.",
+     "en": "(c) $u'(c(k))=\\beta V'(k'(k))$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $V'(k)=u'(c)f'(k)$. (b) $u'(c_t)=\\beta V'(k_{t+1})=\\beta u'(c_{t+1})f'(k_{t+1})$.\n\n(c) Giả sử $k_1<k_2$ mà $c(k_2)<c(k_1)$. Khi đó $k'(k_2)=f(k_2)-c(k_2)>k'(k_1)$. $V'$ không tăng, nên $u'(c(k_2))=\\beta V'(k'(k_2))\\le\\beta V'(k'(k_1))=u'(c(k_1))$, tức $c(k_2)\\ge c(k_1)$, mâu thuẫn. Tương tự nếu $k'(k_2)<k'(k_1)$ thì $c(k_2)>c(k_1)$, nhưng $u'(c(k_2))=\\beta V'(k'(k_2))\\ge u'(c(k_1))$ cho $c(k_2)\\le c(k_1)$, mâu thuẫn.",
+    "en": "(a) $V'(k)=u'(c)f'(k)$. (b) $u'(c_t)=\\beta V'(k_{t+1})=\\beta u'(c_{t+1})f'(k_{t+1})$.\n\n(c) Suppose $k_1<k_2$ but $c(k_2)<c(k_1)$. Then $k'(k_2)=f(k_2)-c(k_2)>k'(k_1)$. $V'$ is nonincreasing, so $u'(c(k_2))=\\beta V'(k'(k_2))\\le\\beta V'(k'(k_1))=u'(c(k_1))$, that is $c(k_2)\\ge c(k_1)$, a contradiction. Likewise, if $k'(k_2)<k'(k_1)$, then $c(k_2)>c(k_1)$, but $u'(c(k_2))=\\beta V'(k'(k_2))\\ge u'(c(k_1))$ gives $c(k_2)\\le c(k_1)$, a contradiction."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Ràng buộc vay.** $V(a)=\\max_{0\\le a'\\le Ra+w}u(Ra+w-a')+\\beta V(a')$, $w>0$, $V$ lõm, $u$ khả vi liên tục, lõm ngặt, $u'(0^+)=\\infty$. (a) Chứng minh $V'(a)=Ru'(c)$ với mọi $a>0$, kể cả khi $a'=0$. (b) Viết điều kiện Euler, gồm cả trường hợp ràng buộc chặt.",
+    "en": "**A borrowing limit.** $V(a)=\\max_{0\\le a'\\le Ra+w}u(Ra+w-a')+\\beta V(a')$, $w>0$, $V$ concave, $u$ continuously differentiable and strictly concave, $u'(0^+)=\\infty$. (a) Prove $V'(a)=Ru'(c)$ for every $a>0$, also when $a'=0$. (b) Write the Euler condition, including the case of a binding constraint."
+   },
+   "hints": [
+    {
+     "vi": "Khi $a$ thay đổi chút ít, $a'_0=0$ có còn khả thi không?",
+     "en": "When $a$ moves slightly, is $a'_0=0$ still feasible?"
+    }
+   ],
+   "solution": {
+    "vi": "(a) $u'(0^+)=\\infty$ cho $c>0$, nên $a'_0<Ra_0+w$, và $a'_0\\ge0$ không phụ thuộc $a$. Vậy $a'_0\\in\\Gamma(a)$ với $a$ gần $a_0$ và (b) áp dụng: $V'(a_0)=Ru'(c_0)$.\n\n(b) Đạo hàm theo $a'$ tại nghiệm: $-u'(c)+\\beta V'(a')\\le0$, bằng $0$ nếu $a'>0$ (tại $a'=0$ dùng đạo hàm phải của $V$). Khi $a'>0$: $u'(c_t)=\\beta Ru'(c_{t+1})$. Khi $a'=0$: $u'(c_t)\\ge\\beta Ru'(c_{t+1})$, hộ muốn tiêu nhiều hơn hôm nay nhưng không vay được.",
+    "en": "(a) $u'(0^+)=\\infty$ gives $c>0$, so $a'_0<Ra_0+w$, and $a'_0\\ge0$ does not involve $a$. So $a'_0\\in\\Gamma(a)$ for $a$ near $a_0$ and (b) applies: $V'(a_0)=Ru'(c_0)$.\n\n(b) The derivative in $a'$ at the solution: $-u'(c)+\\beta V'(a')\\le0$, with equality if $a'>0$ (at $a'=0$ use the right derivative of $V$). When $a'>0$: $u'(c_t)=\\beta Ru'(c_{t+1})$. When $a'=0$: $u'(c_t)\\ge\\beta Ru'(c_{t+1})$; the household wants to consume more today but cannot borrow."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "benveniste-scheinkman-1979",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "slp",
+   "ch": "",
+   "section": "Chapter 4",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$U_1$",
+   "meaning": {
+    "vi": "gradient của $U$ theo biến thứ nhất",
+    "en": "the gradient of $U$ in its first argument"
+   }
+  }
+ ],
+ "viz": "value-differentiability"
+}

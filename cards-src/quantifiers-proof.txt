@@ -1,0 +1,186 @@
+@@ id quantifiers-proof | quantifiers-proof | 1 | 1.0 | 1
+@@ title
+Lượng từ và cách chứng minh
+===
+Quantifiers and proof
+@@ hook
+Mỗi người tiêu dùng đều có một mức giá làm họ hài lòng. Có một mức giá làm mọi người hài lòng không? Hai câu chỉ khác thứ tự của hai từ.
+===
+Every consumer has a price that satisfies them. Is there a price that satisfies everyone? The two sentences differ only in the order of two words.
+@@ intuition
+Một định lý là một câu có cấu trúc: giả thiết, lượng từ, kết luận. Phần lớn lỗi trong chứng minh không nằm ở tính toán mà ở cấu trúc: đổi chỗ với mọi và tồn tại, chứng minh mệnh đề đảo thay cho mệnh đề cần chứng minh, hoặc phủ định sai.
+
+Quy nạp giống một hàng quân domino. Phải có quân đầu đổ, và mỗi quân phải làm đổ quân kế tiếp. Thiếu một trong hai thì không kết luận được gì.
+===
+A theorem is a sentence with structure: hypotheses, quantifiers, a conclusion. Most errors in proofs are not errors of computation but of structure: swapping for all and there exists, proving the converse instead of the claim, or negating wrongly.
+
+Induction is like a row of dominoes. The first one must fall, and each one must knock over the next. Without either part nothing follows.
+@@ def mệnh đề phản đảo, mệnh đề đảo | contrapositive, converse
+Với $P\Rightarrow Q$: phản đảo là $\neg Q\Rightarrow\neg P$, đảo là $Q\Rightarrow P$.
+===
+For $P\Rightarrow Q$: the contrapositive is $\neg Q\Rightarrow\neg P$, the converse is $Q\Rightarrow P$.
+@@ statement
+Cho $P(x,y)$ là một mệnh đề phụ thuộc $x\in X$, $y\in Y$.
+
+(a) **Phủ định.** $\neg(\forall x\,\exists y\;P(x,y))$ tương đương $\exists x\,\forall y\;\neg P(x,y)$: đổi mỗi lượng từ, rồi phủ định phần trong.
+
+(b) **Phản đảo.** $P\Rightarrow Q$ tương đương $\neg Q\Rightarrow\neg P$, và không tương đương $Q\Rightarrow P$.
+
+(c) **Đổi thứ tự.** $\exists y\,\forall x\;P(x,y)$ kéo theo $\forall x\,\exists y\;P(x,y)$. Chiều ngược lại sai nói chung.
+
+(d) **Quy nạp.** Cho $S(n)$ là mệnh đề với mỗi $n\in\mathbb{N}$. Nếu $S(1)$ đúng, và với mọi $n$, $S(n)\Rightarrow S(n+1)$, thì $S(n)$ đúng với mọi $n$.
+===
+Let $P(x,y)$ be a statement that depends on $x\in X$, $y\in Y$.
+
+(a) **Negation.** $\neg(\forall x\,\exists y\;P(x,y))$ is equivalent to $\exists x\,\forall y\;\neg P(x,y)$: switch each quantifier, then negate the inside.
+
+(b) **Contrapositive.** $P\Rightarrow Q$ is equivalent to $\neg Q\Rightarrow\neg P$, and not to $Q\Rightarrow P$.
+
+(c) **Order.** $\exists y\,\forall x\;P(x,y)$ implies $\forall x\,\exists y\;P(x,y)$. The reverse implication is false in general.
+
+(d) **Induction.** Let $S(n)$ be a statement for each $n\in\mathbb{N}$. If $S(1)$ is true, and $S(n)\Rightarrow S(n+1)$ for every $n$, then $S(n)$ is true for every $n$.
+@@ cond base | $S(1)$ đúng (bước cơ sở) | $S(1)$ is true (base case)
+@@ role
+Cho quân domino đầu tiên đổ.
+===
+It makes the first domino fall.
+@@ counter
+$S(n)$: $1+2+\dots+n=\tfrac{n(n+1)}2+1$. Nếu $S(n)$ đúng thì cộng $n+1$ vào hai vế cho $S(n+1)$, nên bước quy nạp đúng. Nhưng $S(1)$ nói $1=2$, và $S(n)$ sai với mọi $n$.
+===
+$S(n)$: $1+2+\dots+n=\tfrac{n(n+1)}2+1$. If $S(n)$ holds, adding $n+1$ to both sides gives $S(n+1)$, so the inductive step is valid. But $S(1)$ says $1=2$, and $S(n)$ is false for every $n$.
+@@ weaker
+Có thể bắt đầu từ $n_0$ bất kỳ. Khi đó kết luận chỉ đúng với $n\ge n_0$.
+===
+The base can be any $n_0$. The conclusion then holds only for $n\ge n_0$.
+@@ cond step | $S(n)\Rightarrow S(n+1)$ với mọi $n$ | $S(n)\Rightarrow S(n+1)$ for every $n$
+@@ role
+Truyền tính đúng từ mỗi số sang số kế tiếp, không trừ số nào.
+===
+It passes truth from each number to the next, with no exception.
+@@ counter
+$S(n)$: $n^2-n+41$ là số nguyên tố. Đúng với $n=1,\dots,40$. Với $n=41$, giá trị là $41^2$, không nguyên tố. Kiểm tra bốn mươi trường hợp không thay được bước quy nạp.
+===
+$S(n)$: $n^2-n+41$ is prime. It is true for $n=1,\dots,40$. At $n=41$ the value is $41^2$, not prime. Forty checked cases do not replace the inductive step.
+@@ weaker
+Quy nạp mạnh: chỉ cần $S(1),\dots,S(n)$ cùng đúng kéo theo $S(n+1)$.
+===
+Strong induction: it is enough that $S(1),\dots,S(n)$ together imply $S(n+1)$.
+@@ cond - | $y$ không phụ thuộc $x$ (để đổi thứ tự trong (c)) | $y$ does not depend on $x$ (to switch the order in (c))
+@@ role
+Trong $\forall x\,\exists y$, $y$ được chọn sau khi biết $x$. Muốn đưa $\exists y$ ra trước phải có một $y$ dùng chung.
+===
+In $\forall x\,\exists y$, $y$ is chosen after $x$ is known. To move $\exists y$ to the front, one $y$ must serve every $x$.
+@@ counter
+$X=Y=\mathbb{R}$, $P(x,y)$: $y>x$. Với mỗi $x$ có $y=x+1$. Nhưng không có số thực nào lớn hơn mọi số thực.
+===
+$X=Y=\mathbb{R}$, $P(x,y)$: $y>x$. For each $x$ there is $y=x+1$. But no real number exceeds every real number.
+@@ weaker
+Nếu $X$ hữu hạn và $P(x,y)$ vẫn đúng khi tăng $y\in\mathbb{R}$, lấy $y$ lớn nhất trong các $y$ đã chọn. Tính compact đóng vai trò tương tự khi $X$ vô hạn.
+===
+If $X$ is finite and $P(x,y)$ stays true when $y\in\mathbb{R}$ increases, take the largest of the chosen $y$. Compactness plays the same role when $X$ is infinite.
+@@ sketch
+Hai phần đầu đọc từ định nghĩa của lượng từ và của phép kéo theo. Quy nạp dựa vào một tính chất của số tự nhiên: mỗi tập con khác rỗng của $\mathbb{N}$ có phần tử nhỏ nhất. Nếu có một phản ví dụ thì có phản ví dụ nhỏ nhất, và bước quy nạp loại nó.
+===
+The first parts follow from the meaning of the quantifiers and of implication. Induction rests on a property of the natural numbers: every nonempty subset of $\mathbb{N}$ has a least element. If there is a counterexample, there is a least one, and the inductive step rules it out.
+@@ step 3
+(a), (b) và (c).
+--
+(a) Câu $\forall x\,\exists y\,P$ sai đúng khi có một $x$ mà không $y$ nào thỏa $P(x,y)$, tức mọi $y$ thỏa $\neg P(x,y)$.
+
+(b) $P\Rightarrow Q$ chỉ sai khi $P$ đúng và $Q$ sai. $\neg Q\Rightarrow\neg P$ chỉ sai khi $\neg Q$ đúng và $\neg P$ sai, tức cùng trường hợp ấy. $Q\Rightarrow P$ sai khi $Q$ đúng và $P$ sai, một trường hợp khác.
+
+(c) Lấy $y_0$ với $P(x,y_0)$ đúng cho mọi $x$. Với mỗi $x$, chọn $y=y_0$. Chiều ngược đòi một $y$ chung (điều kiện 3).
+===
+(a), (b) and (c).
+--
+(a) $\forall x\,\exists y\,P$ is false exactly when some $x$ has no $y$ with $P(x,y)$, that is, every $y$ satisfies $\neg P(x,y)$.
+
+(b) $P\Rightarrow Q$ is false only when $P$ is true and $Q$ is false. $\neg Q\Rightarrow\neg P$ is false only when $\neg Q$ is true and $\neg P$ is false, which is the same case. $Q\Rightarrow P$ is false when $Q$ is true and $P$ is false, a different case.
+
+(c) Take $y_0$ with $P(x,y_0)$ true for all $x$. For each $x$ choose $y=y_0$. The reverse needs a common $y$ (condition 3).
+@@ step 1,2
+(d) Quy nạp.
+--
+Gọi $B$ là tập các $n$ mà $S(n)$ sai, và giả sử $B$ khác rỗng. $B$ có phần tử nhỏ nhất $m$. Theo điều kiện 1, $m\ne1$, nên $m-1\in\mathbb{N}$ và $m-1\notin B$: $S(m-1)$ đúng. Điều kiện 2 cho $S(m)$ đúng, mâu thuẫn với $m\in B$. Vậy $B$ rỗng.
+===
+(d) Induction.
+--
+Suppose the set $B=\{n:S(n)\text{ is false}\}$ is nonempty. $B$ has a least element $m$. By condition 1, $m\ne1$, so $m-1\in\mathbb{N}$ and $m-1\notin B$: $S(m-1)$ is true. Condition 2 gives $S(m)$, contradicting $m\in B$. So $B$ is empty.
+@@ use Hội tụ từng điểm và hội tụ đều | Pointwise and uniform convergence
+Hội tụ từng điểm: với mọi $x$ và $\varepsilon$ có $N$. Hội tụ đều: với mọi $\varepsilon$ có $N$ dùng chung cho mọi $x$. Value function iteration cần loại thứ hai, và khác biệt chỉ là thứ tự lượng từ.
+===
+Pointwise: for every $x$ and $\varepsilon$ there is $N$. Uniform: for every $\varepsilon$ there is one $N$ for all $x$. Value function iteration needs the second kind, and the only difference is the order of the quantifiers.
+@@ use Trò chơi lặp hữu hạn | Finitely repeated games
+Lập luận lùi là quy nạp theo số giai đoạn còn lại: giai đoạn cuối là bước cơ sở.
+===
+Backward induction is induction on the number of remaining stages: the last stage is the base case.
+@@ pit
+**Chứng minh mệnh đề đảo.** Nghiệm trong của bài toán lõm thỏa điều kiện bậc nhất không cho biết mọi điểm thỏa điều kiện bậc nhất là nghiệm khi bỏ tính lõm.
+===
+**Proving the converse.** That an interior solution satisfies the first-order condition does not say that every point satisfying it is a solution once concavity is dropped.
+@@ pit
+**Phủ định với mọi thành với mọi không.** Phủ định của mọi thị trường đều cân bằng là có một thị trường không cân bằng, không phải mọi thị trường đều mất cân bằng.
+===
+**Negating for all as for none.** The negation of every market clears is some market does not clear, not no market clears.
+@@ pit
+**Lấy $\delta$ phụ thuộc điểm rồi dùng như hằng số.** Đó là lỗi đổi thứ tự lượng từ của (c).
+===
+**Letting $\delta$ depend on the point and then using it as a constant.** This is the quantifier swap of (c).
+@@ ex 1
+Viết phủ định của câu: với mọi $\varepsilon>0$ có $\delta>0$ sao cho với mọi $x$, $|x-c|<\delta$ kéo theo $|f(x)-f(c)|<\varepsilon$. Dùng nó để chứng minh hàm $f(x)=0$ với $x\le0$, $f(x)=1$ với $x>0$ không liên tục tại $0$.
+===
+Write the negation of: for every $\varepsilon>0$ there is $\delta>0$ such that for all $x$, $|x-c|<\delta$ implies $|f(x)-f(c)|<\varepsilon$. Use it to prove that $f(x)=0$ for $x\le0$, $f(x)=1$ for $x>0$ is not continuous at $0$.
+@@ hint
+Phủ định của $P\Rightarrow Q$ là $P$ đúng và $Q$ sai.
+===
+The negation of $P\Rightarrow Q$ is that $P$ is true and $Q$ is false.
+@@ sol
+Phủ định: có $\varepsilon>0$ sao cho với mọi $\delta>0$ có $x$ với $|x-c|<\delta$ và $|f(x)-f(c)|\ge\varepsilon$.
+
+Lấy $\varepsilon=\tfrac12$. Với $\delta>0$ bất kỳ, $x=\delta/2$ có $|x|<\delta$ và $|f(x)-f(0)|=1\ge\tfrac12$.
+===
+Negation: there is $\varepsilon>0$ such that for every $\delta>0$ there is $x$ with $|x-c|<\delta$ and $|f(x)-f(c)|\ge\varepsilon$.
+
+Take $\varepsilon=\tfrac12$. For any $\delta>0$, $x=\delta/2$ has $|x|<\delta$ and $|f(x)-f(0)|=1\ge\tfrac12$.
+@@ ex 2
+Chứng minh bằng quy nạp: với $\beta\ne1$ và $n\ge1$, $\sum_{t=0}^{n-1}\beta^t=\tfrac{1-\beta^n}{1-\beta}$. Suy ra giá trị hiện tại của một dòng trả $1$ mỗi kỳ mãi mãi khi $0<\beta<1$.
+===
+Prove by induction: for $\beta\ne1$ and $n\ge1$, $\sum_{t=0}^{n-1}\beta^t=\tfrac{1-\beta^n}{1-\beta}$. Deduce the present value of a stream that pays $1$ every period forever when $0<\beta<1$.
+@@ hint
+Ở bước quy nạp, cộng $\beta^n$ vào hai vế.
+===
+In the inductive step add $\beta^n$ to both sides.
+@@ sol
+$n=1$: hai vế bằng $1$. Nếu đúng với $n$: $\sum_{t=0}^{n}\beta^t=\tfrac{1-\beta^n}{1-\beta}+\beta^n=\tfrac{1-\beta^n+\beta^n-\beta^{n+1}}{1-\beta}=\tfrac{1-\beta^{n+1}}{1-\beta}$. Khi $0<\beta<1$, $\beta^n\to0$, nên giá trị hiện tại là $\tfrac1{1-\beta}$.
+===
+$n=1$: both sides equal $1$. If it holds for $n$: $\sum_{t=0}^{n}\beta^t=\tfrac{1-\beta^n}{1-\beta}+\beta^n=\tfrac{1-\beta^n+\beta^n-\beta^{n+1}}{1-\beta}=\tfrac{1-\beta^{n+1}}{1-\beta}$. When $0<\beta<1$, $\beta^n\to0$, so the present value is $\tfrac1{1-\beta}$.
+@@ ex 3
+Cho $f_n(x)=x^n$ trên $[0,1)$. (a) Viết hội tụ từng điểm và hội tụ đều về $0$ bằng lượng từ. (b) Chứng minh $f_n\to0$ từng điểm. (c) Chứng minh hội tụ không đều. (d) Trên $[0,a]$ với $a<1$ thì sao?
+===
+Let $f_n(x)=x^n$ on $[0,1)$. (a) Write pointwise and uniform convergence to $0$ with quantifiers. (b) Prove that $f_n\to0$ pointwise. (c) Prove that the convergence is not uniform. (d) What happens on $[0,a]$ with $a<1$?
+@@ hint
+Với (c), với mỗi $n$ hãy tìm $x$ có $x^n=\tfrac12$.
+===
+For (c), for each $n$ find $x$ with $x^n=\tfrac12$.
+@@ sol
+(a) Từng điểm: $\forall x\,\forall\varepsilon\,\exists N\,\forall n\ge N$: $x^n<\varepsilon$. Đều: $\forall\varepsilon\,\exists N\,\forall x\,\forall n\ge N$: $x^n<\varepsilon$.
+
+(b) $x=0$ hiển nhiên. Với $x\in(0,1)$ lấy $N>\ln\varepsilon/\ln x$.
+
+(c) Với $\varepsilon=\tfrac12$ và $N$ bất kỳ, $x=2^{-1/N}\in(0,1)$ có $x^N=\tfrac12$, không nhỏ hơn $\varepsilon$. Vậy phủ định của hội tụ đều đúng.
+
+(d) $x^n\le a^n$ với mọi $x\in[0,a]$, nên $N>\ln\varepsilon/\ln a$ dùng được cho mọi $x$: hội tụ đều.
+===
+(a) Pointwise: $\forall x\,\forall\varepsilon\,\exists N\,\forall n\ge N$: $x^n<\varepsilon$. Uniform: $\forall\varepsilon\,\exists N\,\forall x\,\forall n\ge N$: $x^n<\varepsilon$.
+
+(b) $x=0$ is clear. For $x\in(0,1)$ take $N>\ln\varepsilon/\ln x$.
+
+(c) For $\varepsilon=\tfrac12$ and any $N$, $x=2^{-1/N}\in(0,1)$ has $x^N=\tfrac12$, not below $\varepsilon$. So the negation of uniform convergence holds.
+
+(d) $x^n\le a^n$ for all $x\in[0,a]$, so $N>\ln\varepsilon/\ln a$ works for every $x$: the convergence is uniform.
+@@ note $\forall,\ \exists,\ \neg$
+với mọi, tồn tại, phủ định
+===
+for all, there exists, not
+@@ src hammack | - | - | 34 | Chapter 2, Logic | verified
+@@ src hammack | - | - | 180 | Chapter 10, Mathematical Induction | verified

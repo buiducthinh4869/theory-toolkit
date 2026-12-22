@@ -51,7 +51,7 @@ def opt(check):
     return lambda v: v is None or check(v)
 
 
-CARD = {"id": is_text, "layer": lambda v: is_int(v) and 1 <= v <= 5, "module": lambda v: is_str(v) and bool(re.fullmatch(r"[1-5]\.\d", v)), "order": is_int,
+CARD = {"id": is_text, "layer": lambda v: is_int(v) and 1 <= v <= 5, "module": lambda v: is_str(v) and bool(re.fullmatch(r"[1-5]\.\d{1,2}", v)), "order": is_int,
         "title": is_bi, "hook": is_bi, "intuition": is_bi, "definitions": is_list, "statement": is_bi, "conditions": is_list, "proof_sketch": is_bi, "proof": is_list,
         "econ_use": is_list, "pitfalls": lambda v: is_list(v) and all(map(is_bi, v)), "prereqs": is_texts, "exercises": is_list, "sources": is_list, "cased": is_list,
         "notation": is_list, "viz": is_text}

@@ -197,7 +197,8 @@
   }
  ],
  "prereqs": [
-  "hessian-definiteness"
+  "hessian-definiteness",
+  "taylor-mvt"
  ],
  "exercises": [
   {

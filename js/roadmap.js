@@ -8,11 +8,13 @@ const root = document.getElementById('page');
 // ch: chương Acemoglu (bản nháp 2007); card: id thẻ; m: module
 const LEVELS = [
   { name: { vi: 'A. Bắt buộc trước PhD', en: 'A. Before the PhD' }, items: [
-    { text: { vi: 'Dãy số, topo và giải tích lồi', en: 'Sequences, topology and convex analysis' }, m: ['1.1', '1.2', '1.3'] },
+    { text: { vi: 'Dãy số, topo và giải tích lồi', en: 'Sequences, topology and convex analysis' }, m: ['1.0', '1.1', '1.2', '1.3'] },
+    { text: { vi: 'Đại số tuyến tính, độ đo và xác suất', en: 'Linear algebra, measure and probability' }, m: ['1.9', '1.10'] },
     { text: { vi: 'Tối ưu tĩnh: KKT, envelope, hàm ẩn', en: 'Static optimization: KKT, envelope, implicit functions' }, card: ['kkt-cq', 'envelope', 'implicit-function'] },
-    { text: { vi: 'Quy hoạch động, điều khiển tối ưu, Ramsey', en: 'Dynamic programming, optimal control, Ramsey' }, ch: [6, 7, 8], card: ['contraction-vfi', 'ramsey-phase'] }] },
+    { text: { vi: 'Quy hoạch động, điều khiển tối ưu, Ramsey', en: 'Dynamic programming, optimal control, Ramsey' }, ch: [6, 7, 8], card: ['contraction-vfi', 'ramsey-phase'] },
+    { text: { vi: 'Quy hoạch động ngẫu nhiên', en: 'Stochastic dynamic programming' }, ch: [16, 17], card: ['stochastic-bellman', 'markov-chains'] }] },
   { name: { vi: 'B. Theo lĩnh vực', en: 'B. By field' }, items: [
-    { text: { vi: 'Quy hoạch động ngẫu nhiên', en: 'Stochastic dynamic programming' }, ch: [16, 17] },
+    { text: { vi: 'Thời gian liên tục: HJB và Itô', en: 'Continuous time: HJB and Itô' }, card: ['hjb', 'ito-brownian'] },
     { text: { vi: 'Search và matching (DMP)', en: 'Search and matching (DMP)' }, card: ['dmp'] },
     { text: { vi: 'Monotone comparative statics', en: 'Monotone comparative statics' }, card: ['topkis'] }] },
   { name: { vi: 'C. Theo việc cụ thể', en: 'C. By task' }, items: [

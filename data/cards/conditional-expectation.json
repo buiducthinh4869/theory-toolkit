@@ -1,0 +1,248 @@
+{
+ "id": "conditional-expectation",
+ "layer": 1,
+ "module": "1.10",
+ "order": 3,
+ "title": {
+  "vi": "Kỳ vọng có điều kiện",
+  "en": "Conditional expectation"
+ },
+ "hook": {
+  "vi": "Người thuê thấy điểm thi nhưng không thấy năng lực. Dự đoán tốt nhất về năng lực là gì, và tốt nhất theo nghĩa nào?",
+  "en": "An employer sees a test score but not ability. What is the best prediction of ability, and best in which sense?"
+ },
+ "intuition": {
+  "vi": "$E[X|\\mathcal G]$ là trung bình của $X$ trong mỗi nhóm trạng thái mà thông tin $\\mathcal G$ không phân biệt được. Nó là một biến ngẫu nhiên, vì giá trị phụ thuộc điều quan sát được.\n\nVề hình học, đó là phép chiếu của $X$ lên không gian các biến dùng được thông tin $\\mathcal G$. OLS là cùng phép chiếu ấy nhưng lên một không gian nhỏ hơn, chỉ gồm hàm tuyến tính.",
+  "en": "$E[X|\\mathcal G]$ is the average of $X$ within each group of states that the information $\\mathcal G$ cannot tell apart. It is a random variable, because its value depends on what is observed.\n\nGeometrically it is the projection of $X$ on the space of variables that use only $\\mathcal G$. OLS is the same projection on a smaller space, that of linear functions."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "kỳ vọng có điều kiện",
+    "en": "conditional expectation"
+   },
+   "text": {
+    "vi": "Cho $E|X|<\\infty$ và $\\mathcal G\\subseteq\\mathcal F$ là một $\\sigma$-đại số. $Y=E[X|\\mathcal G]$ là biến khả tích, đo được theo $\\mathcal G$, có $E[Y1_G]=E[X1_G]$ với mọi $G\\in\\mathcal G$. $E[X|Z]$ nghĩa là $E[X|\\sigma(Z)]$.",
+    "en": "Let $E|X|<\\infty$ and let $\\mathcal G\\subseteq\\mathcal F$ be a $\\sigma$-algebra. $Y=E[X|\\mathcal G]$ is an integrable, $\\mathcal G$-measurable variable with $E[Y1_G]=E[X1_G]$ for all $G\\in\\mathcal G$. $E[X|Z]$ means $E[X|\\sigma(Z)]$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $E|X|<\\infty$ và $\\mathcal G\\subseteq\\mathcal F$.\n\n(a) $E[X|\\mathcal G]$ tồn tại, và hai phiên bản bất kỳ bằng nhau hầu chắc chắn.\n\n(b) **Lấy ra ngoài.** Nếu $W$ đo được theo $\\mathcal G$ và $E|WX|<\\infty$, $E[WX|\\mathcal G]=WE[X|\\mathcal G]$.\n\n(c) **Kỳ vọng lặp.** Nếu $\\mathcal H\\subseteq\\mathcal G$, $E\\big[E[X|\\mathcal G]\\,|\\,\\mathcal H\\big]=E[X|\\mathcal H]$. Nói riêng $E\\big[E[X|\\mathcal G]\\big]=E[X]$.\n\n(d) **Dự đoán tốt nhất.** Nếu $E[X^2]<\\infty$, $Y=E[X|\\mathcal G]$ là nghiệm duy nhất (hầu chắc chắn) của $\\min E[(X-Z)^2]$ trên mọi $Z$ đo được theo $\\mathcal G$ có $E[Z^2]<\\infty$. Và $\\operatorname{Var}X=\\operatorname{Var}(Y)+E[(X-Y)^2]$.",
+  "en": "Let $E|X|<\\infty$ and $\\mathcal G\\subseteq\\mathcal F$.\n\n(a) $E[X|\\mathcal G]$ exists, and any two versions are equal almost surely.\n\n(b) **Taking out what is known.** If $W$ is $\\mathcal G$-measurable and $E|WX|<\\infty$, $E[WX|\\mathcal G]=WE[X|\\mathcal G]$.\n\n(c) **Iterated expectations.** If $\\mathcal H\\subseteq\\mathcal G$, $E\\big[E[X|\\mathcal G]\\,|\\,\\mathcal H\\big]=E[X|\\mathcal H]$. In particular $E\\big[E[X|\\mathcal G]\\big]=E[X]$.\n\n(d) **Best prediction.** If $E[X^2]<\\infty$, $Y=E[X|\\mathcal G]$ is the unique solution (almost surely) of $\\min E[(X-Z)^2]$ over all $\\mathcal G$-measurable $Z$ with $E[Z^2]<\\infty$. And $\\operatorname{Var}X=\\operatorname{Var}(Y)+E[(X-Y)^2]$."
+ },
+ "conditions": [
+  {
+   "viz_key": "meas",
+   "cond": {
+    "vi": "$Z$ đo được theo $\\mathcal G$ (trong (d))",
+    "en": "$Z$ is $\\mathcal G$-measurable (in (d))"
+   },
+   "role": {
+    "vi": "Dự đoán chỉ được dùng thông tin có sẵn.",
+    "en": "The prediction may use only the available information."
+   },
+   "counterexample": {
+    "vi": "Bỏ ràng buộc này, $Z=X$ có sai số $0$. Đó là dự đoán của người đã biết đáp án, không phải của người chỉ thấy $\\mathcal G$.",
+    "en": "Without this constraint $Z=X$ has error $0$. That is the prediction of someone who already knows the answer, not of someone who sees only $\\mathcal G$."
+   },
+   "weaker": {
+    "vi": "Có thể thu hẹp thêm lớp dự đoán. Chỉ cho $Z=a+bW$ thì được phép chiếu tuyến tính, với sai số lớn hơn hoặc bằng.",
+    "en": "The class of predictions can be restricted further. Allowing only $Z=a+bW$ gives the linear projection, with an error at least as large."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$\\mathcal H\\subseteq\\mathcal G$ (trong (c))",
+    "en": "$\\mathcal H\\subseteq\\mathcal G$ (in (c))"
+   },
+   "role": {
+    "vi": "Người biết ít hơn dự đoán về dự đoán của người biết nhiều hơn.",
+    "en": "The less informed person predicts the prediction of the better informed one."
+   },
+   "counterexample": {
+    "vi": "$U,V$ là hai đồng xu công bằng độc lập nhận $0$ hoặc $1$, $X=U$, $\\mathcal G=\\sigma(V)$, $\\mathcal H=\\sigma(U)$. $E[X|\\mathcal G]=\\tfrac12$, nên vế trái là $\\tfrac12$. Vế phải là $E[U|U]=U$.",
+    "en": "$U,V$ are independent fair coins with values $0$ or $1$, $X=U$, $\\mathcal G=\\sigma(V)$, $\\mathcal H=\\sigma(U)$. $E[X|\\mathcal G]=\\tfrac12$, so the left side is $\\tfrac12$. The right side is $E[U|U]=U$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần $E[X|\\sigma(\\mathcal G\\cup\\mathcal H)]=E[X|\\mathcal G]$: khi đã biết $\\mathcal G$, $\\mathcal H$ không thêm gì về trung bình của $X$.",
+    "en": "It is enough that $E[X|\\sigma(\\mathcal G\\cup\\mathcal H)]=E[X|\\mathcal G]$: once $\\mathcal G$ is known, $\\mathcal H$ adds nothing about the mean of $X$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$E|X|<\\infty$",
+    "en": "$E|X|<\\infty$"
+   },
+   "role": {
+    "vi": "Làm mọi kỳ vọng trong định nghĩa có nghĩa.",
+    "en": "It makes every expectation in the definition meaningful."
+   },
+   "counterexample": {
+    "vi": "$P(N=n)=2^{-n}$, và cho trước $N=n$, $X=\\pm4^n$ với xác suất bằng nhau. Trong mỗi nhóm trung bình là $0$, nên trung bình của các trung bình là $0$. Nhưng $E|X|=\\sum2^{-n}4^n=\\infty$ và $E[X]$ không tồn tại.",
+    "en": "$P(N=n)=2^{-n}$, and given $N=n$, $X=\\pm4^n$ with equal probability. Within each group the mean is $0$, so the mean of the means is $0$. But $E|X|=\\sum2^{-n}4^n=\\infty$ and $E[X]$ does not exist."
+   },
+   "weaker": {
+    "vi": "Với $X\\ge0$, định nghĩa và (c) vẫn dùng được, cho phép giá trị $\\infty$.",
+    "en": "For $X\\ge0$ the definition and (c) still work, with the value $\\infty$ allowed."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Với phương sai hữu hạn, chiếu $X$ lên không gian con các biến đo được theo $\\mathcal G$; tính vuông góc chính là đẳng thức trong định nghĩa. Với $X\\ge0$ tổng quát, cắt $X$ ở mức $n$ rồi dùng hội tụ đơn điệu.",
+  "en": "With finite variance, project $X$ on the subspace of $\\mathcal G$-measurable variables; orthogonality is exactly the equation in the definition. For general $X\\ge0$, truncate at $n$ and use monotone convergence."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) và (d): tồn tại qua phép chiếu.",
+    "en": "(a) and (d): existence by projection."
+   },
+   "argument": {
+    "vi": "*$E[X^2]<\\infty$.* Tập $S$ các biến đo được theo $\\mathcal G$ có bình phương khả tích là không gian con đóng của $L^2$, và $L^2$ đầy đủ. Chứng minh phép chiếu trên tập lồi đóng (thẻ siêu phẳng tách) dùng tính compact để có điểm gần nhất; trong $L^2$ thay bằng: một dãy cực tiểu là dãy Cauchy theo đẳng thức hình bình hành. Vậy có $Y\\in S$ duy nhất gần $X$ nhất và $E[(X-Y)Z]=0$ với mọi $Z\\in S$. Lấy $Z=1_G$ được định nghĩa. Đây cũng là (d); $Z=Y-E[Y]$ cho đẳng thức phương sai.\n\n*$X\\ge0$ khả tích.* Lấy $Y_n=E[X\\wedge n|\\mathcal G]$. $Y_n$ không giảm hầu chắc chắn, vì $E[(Y_n-Y_{n+1})1_{\\{Y_n>Y_{n+1}\\}}]\\le0$. Hội tụ đơn điệu cho $Y=\\lim Y_n$ thỏa định nghĩa. Với $X$ bất kỳ, tách $X^+-X^-$ (điều kiện 3).",
+    "en": "*$E[X^2]<\\infty$.* The set $S$ of square-integrable $\\mathcal G$-measurable variables is a closed subspace of $L^2$, and $L^2$ is complete. The projection proof on the separating hyperplane card used compactness to find a closest point; in $L^2$ replace this by: a minimizing sequence is Cauchy by the parallelogram identity. So there is a unique $Y\\in S$ closest to $X$, and $E[(X-Y)Z]=0$ for all $Z\\in S$. Taking $Z=1_G$ gives the definition. This is also (d); $Z=Y-E[Y]$ gives the variance identity.\n\n*$X\\ge0$ integrable.* Let $Y_n=E[X\\wedge n|\\mathcal G]$. $Y_n$ is nondecreasing almost surely, since $E[(Y_n-Y_{n+1})1_{\\{Y_n>Y_{n+1}\\}}]\\le0$. Monotone convergence shows that $Y=\\lim Y_n$ satisfies the definition. For general $X$ split $X^+-X^-$ (condition 3)."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(a) Duy nhất.",
+    "en": "(a) Uniqueness."
+   },
+   "argument": {
+    "vi": "Cho $Y,Y'$ là hai phiên bản. $G=\\{Y>Y'\\}\\in\\mathcal G$, nên $E[(Y-Y')1_G]=E[X1_G]-E[X1_G]=0$. Biến $(Y-Y')1_G\\ge0$ có kỳ vọng $0$, nên bằng $0$ hầu chắc chắn, tức $P(Y>Y')=0$. Đổi vai trò.",
+    "en": "Let $Y,Y'$ be two versions. $G=\\{Y>Y'\\}\\in\\mathcal G$, so $E[(Y-Y')1_G]=E[X1_G]-E[X1_G]=0$. The variable $(Y-Y')1_G\\ge0$ has expectation $0$, so it is $0$ almost surely, that is $P(Y>Y')=0$. Exchange the roles."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) và (c).",
+    "en": "(b) and (c)."
+   },
+   "argument": {
+    "vi": "(b) Với $W=1_A$, $A\\in\\mathcal G$: $E[1_AE[X|\\mathcal G]1_G]=E[X1_{A\\cap G}]=E[1_AX1_G]$. Cộng tuyến tính cho $W$ đơn giản; với $W,X\\ge0$ dùng hội tụ đơn điệu; tổng quát tách phần dương và âm.\n\n(c) Vế trái đo được theo $\\mathcal H$. Với $H\\in\\mathcal H\\subseteq\\mathcal G$ (điều kiện 2): $E\\big[E[X|\\mathcal G]1_H\\big]=E[X1_H]$. Vậy nó thỏa định nghĩa của $E[X|\\mathcal H]$. $\\mathcal H=\\{\\varnothing,\\Omega\\}$ cho câu cuối.",
+    "en": "(b) For $W=1_A$, $A\\in\\mathcal G$: $E[1_AE[X|\\mathcal G]1_G]=E[X1_{A\\cap G}]=E[1_AX1_G]$. Linearity covers simple $W$; for $W,X\\ge0$ use monotone convergence; in general split positive and negative parts.\n\n(c) The left side is $\\mathcal H$-measurable. For $H\\in\\mathcal H\\subseteq\\mathcal G$ (condition 2): $E\\big[E[X|\\mathcal G]1_H\\big]=E[X1_H]$. So it satisfies the definition of $E[X|\\mathcal H]$. $\\mathcal H=\\{\\varnothing,\\Omega\\}$ gives the last claim."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Kỳ vọng hợp lý",
+    "en": "Rational expectations"
+   },
+   "where": {
+    "vi": "Sai số dự báo $X_{t+1}-E[X_{t+1}|\\mathcal F_t]$ không tương quan với mọi biến đã biết ở $t$, theo (b) và (c). Đó là cơ sở của ước lượng GMM cho phương trình Euler.",
+    "en": "The forecast error $X_{t+1}-E[X_{t+1}|\\mathcal F_t]$ is uncorrelated with every variable known at $t$, by (b) and (c). This underlies GMM estimation of Euler equations."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Hồi quy",
+    "en": "Regression"
+   },
+   "where": {
+    "vi": "$E[Y|X]$ là dự báo tốt nhất; OLS ước lượng xấp xỉ tuyến tính tốt nhất của nó.",
+    "en": "$E[Y|X]$ is the best predictor; OLS estimates its best linear approximation."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc $E[X|Y=y]$ như một số xác định tại từng $y$.** Khi $P(Y=y)=0$, giá trị tại một điểm riêng lẻ có thể đổi tùy ý mà vẫn là một phiên bản.",
+   "en": "**Reading $E[X|Y=y]$ as a number fixed at each $y$.** When $P(Y=y)=0$, the value at a single point can be changed freely and still give a version."
+  },
+  {
+   "vi": "**Nhầm $E[u|X]=0$ với $E[uX]=0$.** Vế đầu mạnh hơn. $X\\sim N(0,1)$, $u=X^2-1$: $E[uX]=0$ nhưng $E[u|X]\\ne0$.",
+   "en": "**Confusing $E[u|X]=0$ with $E[uX]=0$.** The first is stronger. $X\\sim N(0,1)$, $u=X^2-1$: $E[uX]=0$ but $E[u|X]\\ne0$."
+  }
+ ],
+ "prereqs": [
+  "integral-convergence",
+  "projection-ols"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Xúc xắc công bằng, $X(\\omega)=\\omega$, $\\mathcal G$ là thông tin chẵn hay lẻ. Tính $E[X|\\mathcal G]$, kiểm tra kỳ vọng lặp và đẳng thức phương sai.",
+    "en": "A fair die, $X(\\omega)=\\omega$, $\\mathcal G$ is the information even or odd. Compute $E[X|\\mathcal G]$ and check iterated expectations and the variance identity."
+   },
+   "hints": [
+    {
+     "vi": "Trung bình trong mỗi nhóm.",
+     "en": "Average within each group."
+    }
+   ],
+   "solution": {
+    "vi": "Chẵn: $4$; lẻ: $3$. Trung bình: $3.5=E[X]$. $\\operatorname{Var}X=\\tfrac{35}{12}$. $\\operatorname{Var}(Y)=\\tfrac14$. Trong mỗi nhóm phương sai là $\\tfrac{4+0+4}3=\\tfrac83$. $\\tfrac14+\\tfrac83=\\tfrac{35}{12}$.",
+    "en": "Even: $4$; odd: $3$. The average is $3.5=E[X]$. $\\operatorname{Var}X=\\tfrac{35}{12}$. $\\operatorname{Var}(Y)=\\tfrac14$. Within each group the variance is $\\tfrac{4+0+4}3=\\tfrac83$. $\\tfrac14+\\tfrac83=\\tfrac{35}{12}$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Lọc tín hiệu.** Năng lực $a\\sim N(\\bar a,\\sigma^2)$, điểm $s=a+\\varepsilon$, $\\varepsilon\\sim N(0,\\tau^2)$ độc lập với $a$. Chứng minh $E[a|s]=\\bar a+\\kappa(s-\\bar a)$ với $\\kappa=\\tfrac{\\sigma^2}{\\sigma^2+\\tau^2}$. Điều gì xảy ra khi $\\tau^2\\to\\infty$?",
+    "en": "**Signal extraction.** Ability $a\\sim N(\\bar a,\\sigma^2)$, score $s=a+\\varepsilon$, $\\varepsilon\\sim N(0,\\tau^2)$ independent of $a$. Prove $E[a|s]=\\bar a+\\kappa(s-\\bar a)$ with $\\kappa=\\tfrac{\\sigma^2}{\\sigma^2+\\tau^2}$. What happens as $\\tau^2\\to\\infty$?"
+   },
+   "hints": [
+    {
+     "vi": "Chọn $\\kappa$ để $a-\\kappa s$ không tương quan với $s$; với phân phối chuẩn đồng thời, không tương quan là độc lập.",
+     "en": "Choose $\\kappa$ so that $a-\\kappa s$ is uncorrelated with $s$; under joint normality uncorrelated means independent."
+    }
+   ],
+   "solution": {
+    "vi": "$\\operatorname{Cov}(a-\\kappa s,s)=\\sigma^2-\\kappa(\\sigma^2+\\tau^2)=0$. $(a-\\kappa s,s)$ chuẩn đồng thời, nên $a-\\kappa s$ độc lập với $s$ và $E[a-\\kappa s|s]=\\bar a-\\kappa\\bar a$. Vậy $E[a|s]=\\kappa s+(1-\\kappa)\\bar a$. Khi $\\tau^2\\to\\infty$, $\\kappa\\to0$: người thuê bỏ qua điểm và chỉ dùng trung bình nhóm, tức phân biệt thống kê.",
+    "en": "$\\operatorname{Cov}(a-\\kappa s,s)=\\sigma^2-\\kappa(\\sigma^2+\\tau^2)=0$. $(a-\\kappa s,s)$ is jointly normal, so $a-\\kappa s$ is independent of $s$ and $E[a-\\kappa s|s]=\\bar a-\\kappa\\bar a$. So $E[a|s]=\\kappa s+(1-\\kappa)\\bar a$. As $\\tau^2\\to\\infty$, $\\kappa\\to0$: the employer ignores the score and uses only the group mean, which is statistical discrimination."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "$X\\sim N(0,1)$, $Y=X+X^2$. (a) Tìm $E[Y|X]$ và dự báo tuyến tính tốt nhất. (b) Tính sai số bình phương trung bình của mỗi cách. (c) Chứng minh tổng quát: hệ số OLS của $Y$ lên $X$ bằng hệ số OLS của $E[Y|X]$ lên $X$.",
+    "en": "$X\\sim N(0,1)$, $Y=X+X^2$. (a) Find $E[Y|X]$ and the best linear predictor. (b) Compute the mean squared error of each. (c) Prove in general that the OLS coefficient of $Y$ on $X$ equals that of $E[Y|X]$ on $X$."
+   },
+   "hints": [
+    {
+     "vi": "$E[X^3]=0$, $E[X^4]=3$.",
+     "en": "$E[X^3]=0$, $E[X^4]=3$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $E[Y|X]=X+X^2$. Tuyến tính: độ dốc $\\operatorname{Cov}(X,Y)=E[X^2]+E[X^3]=1$, hằng số $E[Y]=1$: $1+X$.\n\n(b) $0$ và $E[(X^2-1)^2]=3-2+1=2$.\n\n(c) $\\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]$, và theo (b), (c) của định lý $E[XY]=E[XE[Y|X]]$, $E[Y]=E[E[Y|X]]$. Hai tử số bằng nhau, mẫu số cùng là $\\operatorname{Var}X$.",
+    "en": "(a) $E[Y|X]=X+X^2$. Linear: slope $\\operatorname{Cov}(X,Y)=E[X^2]+E[X^3]=1$, constant $E[Y]=1$: $1+X$.\n\n(b) $0$ and $E[(X^2-1)^2]=3-2+1=2$.\n\n(c) $\\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]$, and by (b), (c) of the theorem $E[XY]=E[XE[Y|X]]$, $E[Y]=E[E[Y|X]]$. The numerators are equal and both denominators are $\\operatorname{Var}X$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "durrett",
+   "ch": "",
+   "section": "Chapter 4, Martingales (opens with conditional expectation)",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 205,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\mathcal G,\\ \\mathcal F_t$",
+   "meaning": {
+    "vi": "thông tin, viết thành một $\\sigma$-đại số",
+    "en": "information, written as a $\\sigma$-algebra"
+   }
+  }
+ ],
+ "viz": "conditional-expectation"
+}

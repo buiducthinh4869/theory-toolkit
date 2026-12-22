@@ -1,0 +1,238 @@
+{
+ "id": "hjb",
+ "layer": 1,
+ "module": "1.6",
+ "order": 7,
+ "title": {
+  "vi": "Phương trình Hamilton–Jacobi–Bellman",
+  "en": "The Hamilton–Jacobi–Bellman equation"
+ },
+ "hook": {
+  "vi": "Phương trình Bellman trông thế nào khi mỗi kỳ dài một giây, rồi ngắn hơn nữa?",
+  "en": "What does the Bellman equation look like when a period lasts one second, and then even less?"
+ },
+ "intuition": {
+  "vi": "Xem giá trị $V$ như một tài sản. Lợi tức đòi hỏi $\\rho V$ phải bằng cổ tức hôm nay $f$ cộng lãi vốn $\\dot V=V'(x)\\dot x$, khi chọn điều khiển tốt nhất. Đó là toàn bộ phương trình HJB.\n\nTrong thời gian liên tục, tối ưu trở thành một điều kiện bậc nhất tại từng điểm, không cần kỳ vọng về ngày mai. Đó là lý do nhiều mô hình tác nhân không đồng nhất được giải theo cách này.",
+  "en": "Think of the value $V$ as an asset. Its required return $\\rho V$ must equal today's dividend $f$ plus the capital gain $\\dot V=V'(x)\\dot x$, under the best control. That is the whole HJB equation.\n\nIn continuous time, optimization becomes a first-order condition at each point, with no expectation over tomorrow. This is why many heterogeneous-agent models are solved this way."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "bài toán điều khiển",
+    "en": "control problem"
+   },
+   "text": {
+    "vi": "$V^*(x_0)=\\sup\\int_0^\\infty e^{-\\rho t}f(x,y)\\,dt$ với $\\dot x=g(x,y)$, $x(0)=x_0$, $x(t)\\in X\\subseteq\\mathbb{R}$, $y(t)\\in Y$, $\\rho>0$, trên các đường khả thi mà tích phân xác định (điều khiển liên tục từng khúc).",
+    "en": "$V^*(x_0)=\\sup\\int_0^\\infty e^{-\\rho t}f(x,y)\\,dt$ with $\\dot x=g(x,y)$, $x(0)=x_0$, $x(t)\\in X\\subseteq\\mathbb{R}$, $y(t)\\in Y$, $\\rho>0$, over feasible paths for which the integral is defined (piecewise continuous controls)."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Định lý kiểm chứng.** Cho $V$ khả vi liên tục trên $X$ và thỏa\n$$\\rho V(x)=\\max_{y\\in Y}\\{f(x,y)+V'(x)g(x,y)\\}\\qquad\\text{for all }x\\in X.$$\nNếu $\\liminf_{T\\to\\infty}e^{-\\rho T}V(x(T))\\ge0$ dọc mọi đường khả thi thì $V\\ge V^*$. Nếu thêm nữa $\\hat y(t)$ đạt max tại $\\hat x(t)$ với mọi $t$ và $e^{-\\rho T}V(\\hat x(T))\\to0$, thì $(\\hat x,\\hat y)$ tối ưu và $V(x_0)=V^*(x_0)$.\n\n(b) **Liên hệ với Pontryagin.** Nếu $V$ khả vi liên tục hai lần, $f,g$ khả vi liên tục và $\\hat y(t)$ ở phần trong của $Y$, thì $\\mu(t)=V'(\\hat x(t))$ thỏa phương trình đồng trạng thái $\\dot\\mu=\\rho\\mu-f_x-\\mu g_x$.",
+  "en": "(a) **Verification theorem.** Let $V$ be continuously differentiable on $X$ with\n$$\\rho V(x)=\\max_{y\\in Y}\\{f(x,y)+V'(x)g(x,y)\\}\\qquad\\text{for all }x\\in X.$$\nIf $\\liminf_{T\\to\\infty}e^{-\\rho T}V(x(T))\\ge0$ along every feasible path, then $V\\ge V^*$. If moreover $\\hat y(t)$ attains the maximum at $\\hat x(t)$ for every $t$ and $e^{-\\rho T}V(\\hat x(T))\\to0$, then $(\\hat x,\\hat y)$ is optimal and $V(x_0)=V^*(x_0)$.\n\n(b) **Link to Pontryagin.** If $V$ is twice continuously differentiable, $f,g$ are continuously differentiable and $\\hat y(t)$ lies in the interior of $Y$, then $\\mu(t)=V'(\\hat x(t))$ satisfies the costate equation $\\dot\\mu=\\rho\\mu-f_x-\\mu g_x$."
+ },
+ "conditions": [
+  {
+   "viz_key": "tvc",
+   "cond": {
+    "vi": "$e^{-\\rho T}V(x(T))$ có giới hạn đúng",
+    "en": "$e^{-\\rho T}V(x(T))$ has the right limit"
+   },
+   "role": {
+    "vi": "Bảo đảm $V$ không chứa giá trị ảo ở vô cùng.",
+    "en": "It ensures that $V$ contains no fictitious value at infinity."
+   },
+   "counterexample": {
+    "vi": "$f\\equiv0$, $\\dot x=\\rho x$, $X=[0,\\infty)$. $V^*\\equiv0$. Nhưng $\\rho V=\\rho xV'(x)$ có nghiệm $V(x)=Cx$ với mọi $C$. Dọc đường đi, $e^{-\\rho T}V(x(T))=Cx_0\\not\\to0$.",
+    "en": "$f\\equiv0$, $\\dot x=\\rho x$, $X=[0,\\infty)$. $V^*\\equiv0$. But $\\rho V=\\rho xV'(x)$ has the solutions $V(x)=Cx$ for every $C$. Along the path, $e^{-\\rho T}V(x(T))=Cx_0\\not\\to0$."
+   },
+   "weaker": {
+    "vi": "Khi $V$ bị chặn, điều kiện tự động đúng vì $\\rho>0$.",
+    "en": "When $V$ is bounded the condition holds automatically because $\\rho>0$."
+   }
+  },
+  {
+   "viz_key": "c1",
+   "cond": {
+    "vi": "$V$ khả vi liên tục",
+    "en": "$V$ is continuously differentiable"
+   },
+   "role": {
+    "vi": "Cho quy tắc dây chuyền $\\frac d{dt}V(x(t))=V'(x)\\dot x$ dọc mọi đường.",
+    "en": "It gives the chain rule $\\frac d{dt}V(x(t))=V'(x)\\dot x$ along every path."
+   },
+   "counterexample": {
+    "vi": "Đi từ $x\\in[-1,1]$ tới biên $\\pm1$ nhanh nhất, $|\\dot x|\\le1$, $\\rho=0$, $f=-1$. Phương trình là $|V'|=1$ với $V(\\pm1)=0$. Giá trị đúng là $V^*=-(1-|x|)$, có góc tại $0$. Mọi hàm răng cưa có độ dốc $\\pm1$ và bằng $0$ ở biên cũng thỏa phương trình ở hầu hết các điểm, nên phương trình không chọn được nghiệm đúng.",
+    "en": "Travel from $x\\in[-1,1]$ to the boundary $\\pm1$ in the least time, $|\\dot x|\\le1$, $\\rho=0$, $f=-1$. The equation is $|V'|=1$ with $V(\\pm1)=0$. The true value is $V^*=-(1-|x|)$, with a kink at $0$. Every sawtooth with slopes $\\pm1$ that vanishes at the boundary also satisfies the equation at almost every point, so the equation does not select the right solution."
+   },
+   "weaker": {
+    "vi": "Nghiệm nhớt (viscosity) xử lý góc nhọn và cho tính duy nhất dưới các giả thiết phù hợp; các sơ đồ sai phân đơn điệu hội tụ về nó. Xem Liberzon, mục 5.3.",
+    "en": "Viscosity solutions handle kinks and give uniqueness under suitable assumptions; monotone finite-difference schemes converge to them. See Liberzon, section 5.3."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Lấy đạo hàm $e^{-\\rho t}V(x(t))$ dọc một đường khả thi. HJB nói đạo hàm ấy không vượt quá $-e^{-\\rho t}f$, và bằng đúng khi dùng điều khiển tốt nhất. Lấy tích phân.",
+  "en": "Differentiate $e^{-\\rho t}V(x(t))$ along a feasible path. HJB says that the derivative is at most $-e^{-\\rho t}f$, with equality under the best control. Integrate."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "Vì sao phương trình có dạng này.",
+    "en": "Why the equation has this form."
+   },
+   "argument": {
+    "vi": "Với kỳ dài $\\Delta$: $V(x)=\\max_y\\{f(x,y)\\Delta+e^{-\\rho\\Delta}V(x+g(x,y)\\Delta+o(\\Delta))\\}$. Khai triển $e^{-\\rho\\Delta}=1-\\rho\\Delta+o(\\Delta)$ và $V(x+g\\Delta)=V(x)+V'(x)g\\Delta+o(\\Delta)$. Trừ $V(x)$, chia cho $\\Delta$, cho $\\Delta\\to0$. Đây là lập luận dẫn đường, không phải chứng minh; phần (a) không dựa vào nó.",
+    "en": "With periods of length $\\Delta$: $V(x)=\\max_y\\{f(x,y)\\Delta+e^{-\\rho\\Delta}V(x+g(x,y)\\Delta+o(\\Delta))\\}$. Expand $e^{-\\rho\\Delta}=1-\\rho\\Delta+o(\\Delta)$ and $V(x+g\\Delta)=V(x)+V'(x)g\\Delta+o(\\Delta)$. Subtract $V(x)$, divide by $\\Delta$ and let $\\Delta\\to0$. This is a heuristic, not a proof; part (a) does not rely on it."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(a) Kiểm chứng.",
+    "en": "(a) Verification."
+   },
+   "argument": {
+    "vi": "Cho $(x,y)$ khả thi. $V$ khả vi liên tục (điều kiện 2) và $x$ khả vi từng khúc, nên trừ hữu hạn điểm trên mỗi khoảng bị chặn,\n$$\\frac d{dt}\\big[e^{-\\rho t}V(x)\\big]=e^{-\\rho t}\\big[V'(x)g(x,y)-\\rho V(x)\\big]\\le-e^{-\\rho t}f(x,y),$$\ntheo HJB. Tích phân từ $0$ tới $T$: $V(x_0)\\ge\\int_0^Te^{-\\rho t}f\\,dt+e^{-\\rho T}V(x(T))$. Cho $T\\to\\infty$ với điều kiện 1: $V(x_0)\\ge\\int_0^\\infty e^{-\\rho t}f\\,dt$. Vậy $V\\ge V^*$.\n\nDọc $(\\hat x,\\hat y)$ mọi bất đẳng thức là đẳng thức và số hạng biên về $0$, nên đường này đạt $V(x_0)$.",
+    "en": "Let $(x,y)$ be feasible. $V$ is continuously differentiable (condition 2) and $x$ is piecewise differentiable, so except at finitely many points of each bounded interval,\n$$\\frac d{dt}\\big[e^{-\\rho t}V(x)\\big]=e^{-\\rho t}\\big[V'(x)g(x,y)-\\rho V(x)\\big]\\le-e^{-\\rho t}f(x,y)$$\nby HJB. Integrate from $0$ to $T$: $V(x_0)\\ge\\int_0^Te^{-\\rho t}f\\,dt+e^{-\\rho T}V(x(T))$. Let $T\\to\\infty$ with condition 1: $V(x_0)\\ge\\int_0^\\infty e^{-\\rho t}f\\,dt$. So $V\\ge V^*$.\n\nAlong $(\\hat x,\\hat y)$ all inequalities are equalities and the boundary term goes to $0$, so this path attains $V(x_0)$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Đồng trạng thái là $V'$.",
+    "en": "(b) The costate is $V'$."
+   },
+   "argument": {
+    "vi": "Cố định $t$ và $\\hat y=\\hat y(t)$. Hàm $\\phi(x)=f(x,\\hat y)+V'(x)g(x,\\hat y)-\\rho V(x)$ có $\\phi\\le0$ gần $\\hat x(t)$ và $\\phi(\\hat x(t))=0$ theo HJB. Vậy $\\phi'(\\hat x(t))=0$: $f_x+V''g+V'g_x-\\rho V'=0$ (dùng $V$ khả vi liên tục hai lần). Mà $\\dot\\mu=V''(\\hat x)\\dot{\\hat x}=V''g$. Thay vào được phương trình.",
+    "en": "Fix $t$ and $\\hat y=\\hat y(t)$. The function $\\phi(x)=f(x,\\hat y)+V'(x)g(x,\\hat y)-\\rho V(x)$ has $\\phi\\le0$ near $\\hat x(t)$ and $\\phi(\\hat x(t))=0$ by HJB. So $\\phi'(\\hat x(t))=0$: $f_x+V''g+V'g_x-\\rho V'=0$ (using that $V$ is twice continuously differentiable). And $\\dot\\mu=V''(\\hat x)\\dot{\\hat x}=V''g$. Substituting gives the equation."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mô hình tác nhân không đồng nhất",
+    "en": "Heterogeneous-agent models"
+   },
+   "where": {
+    "vi": "Trong thời gian liên tục, bài toán của hộ là HJB và phân phối tài sản thỏa phương trình Kolmogorov tiến. Ma trận sai phân của phương trình này là chuyển vị của phương trình kia.",
+    "en": "In continuous time the household problem is an HJB equation and the wealth distribution satisfies a Kolmogorov forward equation. The finite-difference matrix of one is the transpose of the other."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Tìm việc và matching",
+    "en": "Search and matching"
+   },
+   "where": {
+    "vi": "Phương trình giá trị $\\rho U=b+f(\\theta)(W-U)$ của mô hình Diamond, Mortensen và Pissarides là HJB với bước nhảy Poisson. Xem bài tập 3.",
+    "en": "The value equation $\\rho U=b+f(\\theta)(W-U)$ of the Diamond, Mortensen and Pissarides model is an HJB equation with Poisson jumps. See exercise 3."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Giải HJB rồi bỏ qua điều kiện biên.** Phương trình có nhiều nghiệm; điều kiện 1 hoặc điều kiện biên chọn nghiệm đúng.",
+   "en": "**Solving HJB and skipping the boundary condition.** The equation has many solutions; condition 1 or a boundary condition selects the right one."
+  },
+  {
+   "vi": "**Dùng sai phân trung tâm khi giải bằng số.** Phải dùng sai phân theo hướng trôi (upwind): sai phân tiến khi $\\dot x>0$, sai phân lùi khi $\\dot x<0$.",
+   "en": "**Using central differences numerically.** Differences must follow the drift (upwind): forward when $\\dot x>0$, backward when $\\dot x<0$."
+  }
+ ],
+ "prereqs": [
+  "pontryagin",
+  "value-differentiability"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$f=\\ln c$, $\\dot a=ra-c$, $a>0$, $c>0$, $r>0$. Thử $V(a)=A\\ln a+B$. Tìm $A,B$, quy tắc $c(a)$ và đường $a(t)$.",
+    "en": "$f=\\ln c$, $\\dot a=ra-c$, $a>0$, $c>0$, $r>0$. Try $V(a)=A\\ln a+B$. Find $A,B$, the rule $c(a)$ and the path $a(t)$."
+   },
+   "hints": [
+    {
+     "vi": "Điều kiện bậc nhất: $\\frac1c=V'(a)$.",
+     "en": "First-order condition: $\\frac1c=V'(a)$."
+    }
+   ],
+   "solution": {
+    "vi": "$c=a/A$. $\\rho A\\ln a+\\rho B=\\ln a-\\ln A+\\frac Aa\\big(ra-\\frac aA\\big)=\\ln a-\\ln A+rA-1$. Hệ số của $\\ln a$: $A=\\tfrac1\\rho$, nên $c=\\rho a$. $B=\\tfrac1\\rho\\big(\\ln\\rho+\\tfrac{r-\\rho}\\rho\\big)$. $a(t)=a_0e^{(r-\\rho)t}$, và $e^{-\\rho T}V(a(T))\\to0$ vì $\\ln a(T)$ tuyến tính theo $T$. Vì $\\ln a$ không bị chặn dưới, điều kiện 1 khó kiểm tra cho mọi đường; dùng điều kiện đủ Arrow của thẻ Pontryagin với $\\mu=V'(a)=\\frac1{\\rho a}$: $M$ tuyến tính theo $a$ và $e^{-\\rho t}\\mu a=\\frac{e^{-\\rho t}}\\rho\\to0$, nên đường này tối ưu.",
+    "en": "$c=a/A$. $\\rho A\\ln a+\\rho B=\\ln a-\\ln A+\\frac Aa\\big(ra-\\frac aA\\big)=\\ln a-\\ln A+rA-1$. The coefficient of $\\ln a$: $A=\\tfrac1\\rho$, so $c=\\rho a$. $B=\\tfrac1\\rho\\big(\\ln\\rho+\\tfrac{r-\\rho}\\rho\\big)$. $a(t)=a_0e^{(r-\\rho)t}$, and $e^{-\\rho T}V(a(T))\\to0$ because $\\ln a(T)$ is linear in $T$. Since $\\ln a$ is unbounded below, condition 1 is hard to check for every path; use Arrow's sufficient condition from the Pontryagin card with $\\mu=V'(a)=\\frac1{\\rho a}$: $M$ is linear in $a$ and $e^{-\\rho t}\\mu a=\\frac{e^{-\\rho t}}\\rho\\to0$, so the path is optimal."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Thay $\\ln c$ bằng $\\frac{c^{1-\\sigma}}{1-\\sigma}$, $\\sigma>0$, $\\sigma\\ne1$. Chứng minh $c=\\kappa a$ với $\\kappa=\\frac{\\rho-(1-\\sigma)r}\\sigma$, và điều kiện tham số cần thiết.",
+    "en": "Replace $\\ln c$ by $\\frac{c^{1-\\sigma}}{1-\\sigma}$, $\\sigma>0$, $\\sigma\\ne1$. Prove $c=\\kappa a$ with $\\kappa=\\frac{\\rho-(1-\\sigma)r}\\sigma$, and give the condition on parameters."
+   },
+   "hints": [
+    {
+     "vi": "Thử $V(a)=\\kappa^{-\\sigma}\\frac{a^{1-\\sigma}}{1-\\sigma}$.",
+     "en": "Try $V(a)=\\kappa^{-\\sigma}\\frac{a^{1-\\sigma}}{1-\\sigma}$."
+    }
+   ],
+   "solution": {
+    "vi": "$V'=(\\kappa a)^{-\\sigma}$, nên $c=\\kappa a$. Chia HJB cho $\\kappa^{-\\sigma}a^{1-\\sigma}$: $\\frac\\rho{1-\\sigma}=\\frac\\kappa{1-\\sigma}+r-\\kappa$, tức $\\rho=\\kappa+(1-\\sigma)(r-\\kappa)=(1-\\sigma)r+\\sigma\\kappa$. Cần $\\kappa>0$, tức $\\rho>(1-\\sigma)r$. Dọc đường đi, $a$ tăng theo $r-\\kappa$ và $e^{-\\rho T}V$ thay đổi theo tốc độ $-\\rho+(1-\\sigma)(r-\\kappa)=-\\kappa<0$, nên về $0$. $\\sigma\\to1$ cho lại $\\kappa=\\rho$.",
+    "en": "$V'=(\\kappa a)^{-\\sigma}$, so $c=\\kappa a$. Divide HJB by $\\kappa^{-\\sigma}a^{1-\\sigma}$: $\\frac\\rho{1-\\sigma}=\\frac\\kappa{1-\\sigma}+r-\\kappa$, that is $\\rho=\\kappa+(1-\\sigma)(r-\\kappa)=(1-\\sigma)r+\\sigma\\kappa$. This needs $\\kappa>0$, that is $\\rho>(1-\\sigma)r$. Along the path $a$ grows at $r-\\kappa$ and $e^{-\\rho T}V$ changes at the rate $-\\rho+(1-\\sigma)(r-\\kappa)=-\\kappa<0$, so it goes to $0$. $\\sigma\\to1$ returns $\\kappa=\\rho$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Người thất nghiệp nhận $b$ và gặp một lời mời lương $w\\sim F$ trên $[0,\\bar w]$ với tốc độ Poisson $\\lambda$. Nhận việc thì giữ lương $w$ mãi. (a) Suy ra phương trình cho giá trị $U$. (b) Chứng minh lương bảo lưu $w_r=\\rho U$ thỏa $w_r=b+\\frac\\lambda\\rho\\int_{w_r}^{\\bar w}(w-w_r)dF(w)$ và là duy nhất, khi $0\\le b<\\bar w$. (c) Lương bảo lưu thay đổi thế nào theo $b$ và $\\lambda$?",
+    "en": "An unemployed worker gets $b$ and meets a wage offer $w\\sim F$ on $[0,\\bar w]$ at Poisson rate $\\lambda$. An accepted job pays $w$ forever. (a) Derive the equation for the value $U$. (b) Prove that the reservation wage $w_r=\\rho U$ satisfies $w_r=b+\\frac\\lambda\\rho\\int_{w_r}^{\\bar w}(w-w_r)dF(w)$ and is unique, when $0\\le b<\\bar w$. (c) How does the reservation wage move with $b$ and $\\lambda$?"
+   },
+   "hints": [
+    {
+     "vi": "Trong khoảng $\\Delta$, xác suất gặp lời mời là $\\lambda\\Delta+o(\\Delta)$. Việc làm lương $w$ có giá trị $w/\\rho$.",
+     "en": "In an interval $\\Delta$ the probability of an offer is $\\lambda\\Delta+o(\\Delta)$. A job at $w$ is worth $w/\\rho$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $U=b\\Delta+e^{-\\rho\\Delta}\\big[U+\\lambda\\Delta\\,E\\max\\{w/\\rho-U,0\\}\\big]+o(\\Delta)$. Chia cho $\\Delta\\to0$: $\\rho U=b+\\lambda\\int\\max\\{w/\\rho-U,0\\}dF$.\n\n(b) Nhận khi $w\\ge\\rho U=w_r$; thay $U=w_r/\\rho$ được công thức. Vế trái tăng ngặt theo $w_r$, vế phải không tăng và liên tục. Tại $w_r=b$ vế trái $\\le$ vế phải; tại $\\bar w$ vế trái là $\\bar w$, lớn hơn vế phải là $b$. Vậy có đúng một nghiệm.\n\n(c) Vế phải tăng theo $b$ và không giảm theo $\\lambda$, nên $w_r$ tăng theo $b$ và không giảm theo $\\lambda$.",
+    "en": "(a) $U=b\\Delta+e^{-\\rho\\Delta}\\big[U+\\lambda\\Delta\\,E\\max\\{w/\\rho-U,0\\}\\big]+o(\\Delta)$. Divide by $\\Delta\\to0$: $\\rho U=b+\\lambda\\int\\max\\{w/\\rho-U,0\\}dF$.\n\n(b) Accept when $w\\ge\\rho U=w_r$; put $U=w_r/\\rho$ to get the formula. The left side is strictly increasing in $w_r$, the right side is nonincreasing and continuous. At $w_r=b$ the left side is $\\le$ the right side; at $\\bar w$ the left side $\\bar w$ exceeds the right side $b$. So there is exactly one solution.\n\n(c) The right side increases in $b$ and is nondecreasing in $\\lambda$, so $w_r$ increases in $b$ and is nondecreasing in $\\lambda$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "liberzon",
+   "ch": "",
+   "section": "5.1.3 HJB equation",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 129,
+   "status": "verified"
+  },
+  {
+   "source_id": "liberzon",
+   "ch": "",
+   "section": "5.1.4 Sufficient condition for optimality",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 132,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\rho V=\\dots$",
+   "meaning": {
+    "vi": "lợi tức đòi hỏi bằng cổ tức cộng lãi vốn",
+    "en": "required return equals dividend plus capital gain"
+   }
+  }
+ ],
+ "viz": "hjb"
+}

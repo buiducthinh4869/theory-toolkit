@@ -1,0 +1,267 @@
+{
+ "id": "arzela-schauder",
+ "layer": 1,
+ "module": "1.7",
+ "order": 4,
+ "title": {
+  "vi": "Arzelà–Ascoli và điểm bất động Schauder",
+  "en": "Arzelà–Ascoli and the Schauder fixed point theorem"
+ },
+ "hook": {
+  "vi": "Trong một cân bằng đệ quy, ẩn số là cả một hàm: quy tắc tiết kiệm của nền kinh tế. Làm sao chứng minh có một hàm như vậy?",
+  "en": "In a recursive equilibrium the unknown is a whole function: the savings rule of the economy. How can its existence be proved?"
+ },
+ "intuition": {
+  "vi": "Trong không gian các hàm, đóng và bị chặn không còn đủ cho compact. Một dãy hàm có thể uốn lượn ngày càng nhanh và không có giới hạn. Cần thêm một điều kiện: cả họ phải đổi chậm như nhau, tức đồng liên tục.\n\nCó compact rồi, Schauder đưa bài toán về Brouwer bằng cách xấp xỉ tập các hàm bằng một đa diện hữu hạn chiều.",
+  "en": "In a space of functions, closed and bounded is no longer enough for compactness. A sequence of functions can wiggle faster and faster and have no limit. One more condition is needed: the whole family must change slowly together, that is, be equicontinuous.\n\nWith compactness in hand, Schauder reduces the problem to Brouwer by approximating the set of functions with a finite-dimensional polytope."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "đồng liên tục",
+    "en": "equicontinuous"
+   },
+   "text": {
+    "vi": "Cho $K$ là không gian metric compact, $C(K)$ có chuẩn sup. $S\\subseteq C(K)$ đồng liên tục nếu với mọi $\\varepsilon>0$ có $\\delta>0$ sao cho $d(x,x')<\\delta$ kéo theo $|f(x)-f(x')|<\\varepsilon$ với mọi $f\\in S$ và mọi $x,x'\\in K$.",
+    "en": "Let $K$ be a compact metric space and give $C(K)$ the sup norm. $S\\subseteq C(K)$ is equicontinuous if for every $\\varepsilon>0$ there is $\\delta>0$ such that $d(x,x')<\\delta$ implies $|f(x)-f(x')|<\\varepsilon$ for all $f\\in S$ and all $x,x'\\in K$."
+   }
+  },
+  {
+   "term": {
+    "vi": "compact tương đối",
+    "en": "relatively compact"
+   },
+   "text": {
+    "vi": "Bao đóng là compact; tương đương, mọi dãy trong tập có dãy con hội tụ.",
+    "en": "The closure is compact; equivalently, every sequence in the set has a convergent subsequence."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Arzelà–Ascoli.** Cho $K$ là không gian metric compact. $S\\subseteq C(K)$ compact tương đối khi và chỉ khi $S$ bị chặn và đồng liên tục.\n\n(b) **Schauder.** Cho $C$ là tập con khác rỗng, đóng, lồi, bị chặn của một không gian Banach, và $T:C\\to C$ liên tục với $T(C)$ compact tương đối. Khi đó $T$ có điểm bất động.\n\nHệ quả thường dùng: nếu $C\\subseteq C(K)$ khác rỗng, đóng, lồi, bị chặn, $T:C\\to C$ liên tục và họ $T(C)$ đồng liên tục, thì có $f\\in C$ với $Tf=f$.",
+  "en": "(a) **Arzelà–Ascoli.** Let $K$ be a compact metric space. $S\\subseteq C(K)$ is relatively compact if and only if $S$ is bounded and equicontinuous.\n\n(b) **Schauder.** Let $C$ be a nonempty, closed, convex, bounded subset of a Banach space and $T:C\\to C$ continuous with $T(C)$ relatively compact. Then $T$ has a fixed point.\n\nThe usual corollary: if $C\\subseteq C(K)$ is nonempty, closed, convex and bounded, $T:C\\to C$ is continuous and the family $T(C)$ is equicontinuous, then some $f\\in C$ has $Tf=f$."
+ },
+ "conditions": [
+  {
+   "viz_key": "equi",
+   "cond": {
+    "vi": "$S$ đồng liên tục",
+    "en": "$S$ is equicontinuous"
+   },
+   "role": {
+    "vi": "Cho phép kiểm soát cả hàm qua giá trị tại hữu hạn điểm.",
+    "en": "It lets values at finitely many points control the whole function."
+   },
+   "counterexample": {
+    "vi": "$f_n(x)=x^n$ trên $[0,1]$: bị chặn bởi $1$. Giới hạn từng điểm bằng $0$ trên $[0,1)$ và $1$ tại $1$, không liên tục, nên không dãy con nào hội tụ đều.",
+    "en": "$f_n(x)=x^n$ on $[0,1]$: bounded by $1$. The pointwise limit is $0$ on $[0,1)$ and $1$ at $1$, which is not continuous, so no subsequence converges uniformly."
+   },
+   "weaker": {
+    "vi": "Một hằng số Lipschitz chung là đủ và dễ kiểm tra nhất. Với họ các hàm đơn điệu, định lý chọn Helly cho dãy con hội tụ từng điểm mà không cần đồng liên tục.",
+    "en": "A common Lipschitz constant is sufficient and the easiest to check. For monotone functions, Helly's selection theorem gives a pointwise convergent subsequence without equicontinuity."
+   }
+  },
+  {
+   "viz_key": "bdd",
+   "cond": {
+    "vi": "$S$ bị chặn",
+    "en": "$S$ is bounded"
+   },
+   "role": {
+    "vi": "Cho Bolzano–Weierstrass tại từng điểm.",
+    "en": "It allows Bolzano–Weierstrass at each point."
+   },
+   "counterexample": {
+    "vi": "$f_n\\equiv n$: đồng liên tục, vì mỗi hàm là hằng số, nhưng $\\|f_n-f_m\\|\\ge1$ khi $n\\ne m$.",
+    "en": "$f_n\\equiv n$: equicontinuous, since each function is constant, but $\\|f_n-f_m\\|\\ge1$ for $n\\ne m$."
+   },
+   "weaker": {
+    "vi": "Bị chặn tại từng điểm là đủ khi $S$ đồng liên tục và $K$ compact. Nếu $K$ còn liên thông, bị chặn tại một điểm là đủ.",
+    "en": "Pointwise boundedness is enough when $S$ is equicontinuous and $K$ compact. If $K$ is also connected, boundedness at one point is enough."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$T(C)$ compact tương đối (trong (b))",
+    "en": "$T(C)$ is relatively compact (in (b))"
+   },
+   "role": {
+    "vi": "Cho phép xấp xỉ $T(C)$ bằng hữu hạn điểm.",
+    "en": "It allows $T(C)$ to be approximated by finitely many points."
+   },
+   "counterexample": {
+    "vi": "Trên hình cầu đơn vị đóng của $\\ell^2$, $T(x)=(\\sqrt{1-\\|x\\|^2},x_1,x_2,\\dots)$ liên tục và $\\|T(x)\\|=1$. Nếu $T(x)=x$ thì $\\|x\\|=1$, nên $x_1=0$, $x_2=x_1=0,\\dots$, tức $x=0$, mâu thuẫn.",
+    "en": "On the closed unit ball of $\\ell^2$, $T(x)=(\\sqrt{1-\\|x\\|^2},x_1,x_2,\\dots)$ is continuous and $\\|T(x)\\|=1$. If $T(x)=x$, then $\\|x\\|=1$, so $x_1=0$, $x_2=x_1=0,\\dots$, that is $x=0$, a contradiction."
+   },
+   "weaker": {
+    "vi": "Có thể dùng thứ tự thay cho compact: nếu $T$ đơn điệu trên một dàn đầy đủ các hàm, Tarski cho điểm bất động.",
+    "en": "Order can replace compactness: if $T$ is monotone on a complete lattice of functions, Tarski gives a fixed point."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Chọn dãy con hội tụ tại một tập đếm được trù mật bằng phương pháp đường chéo, rồi dùng đồng liên tục để hội tụ ở mọi nơi, đều. (b) Chiếu $T(C)$ lên bao lồi của một lưới hữu hạn, dùng Brouwer ở đó, rồi cho lưới mịn dần.",
+  "en": "(a) Use a diagonal argument to get convergence on a countable dense set, then equicontinuity to get uniform convergence everywhere. (b) Map $T(C)$ into the convex hull of a finite net, use Brouwer there, and refine the net."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Đủ.",
+    "en": "(a) Sufficiency."
+   },
+   "argument": {
+    "vi": "Cho $(f_n)$ trong $S$. $K$ compact nên có tập đếm được trù mật $\\{q_1,q_2,\\dots\\}$. $(f_n(q_1))$ bị chặn (điều kiện 2), nên có dãy con hội tụ tại $q_1$; từ đó lấy dãy con hội tụ tại $q_2$, và cứ thế. Dãy đường chéo $(g_k)$ hội tụ tại mọi $q_j$.\n\nCho $\\varepsilon>0$ và $\\delta$ từ đồng liên tục (điều kiện 1). Hữu hạn hình cầu bán kính $\\delta$ quanh $q_1,\\dots,q_J$ phủ $K$. Lấy $N$ để $|g_k(q_j)-g_l(q_j)|<\\varepsilon$ với $k,l\\ge N$, $j\\le J$. Với $x\\in K$ chọn $q_j$ gần $x$: $|g_k(x)-g_l(x)|\\le|g_k(x)-g_k(q_j)|+|g_k(q_j)-g_l(q_j)|+|g_l(q_j)-g_l(x)|<3\\varepsilon$. Vậy $(g_k)$ là dãy Cauchy trong $C(K)$, không gian đầy đủ.",
+    "en": "Let $(f_n)$ be in $S$. $K$ is compact, so it has a countable dense set $\\{q_1,q_2,\\dots\\}$. $(f_n(q_1))$ is bounded (condition 2), so some subsequence converges at $q_1$; from it take a subsequence that converges at $q_2$, and so on. The diagonal sequence $(g_k)$ converges at every $q_j$.\n\nLet $\\varepsilon>0$ and take $\\delta$ from equicontinuity (condition 1). Finitely many balls of radius $\\delta$ around $q_1,\\dots,q_J$ cover $K$. Choose $N$ with $|g_k(q_j)-g_l(q_j)|<\\varepsilon$ for $k,l\\ge N$, $j\\le J$. For $x\\in K$ pick $q_j$ near $x$: $|g_k(x)-g_l(x)|\\le|g_k(x)-g_k(q_j)|+|g_k(q_j)-g_l(q_j)|+|g_l(q_j)-g_l(x)|<3\\varepsilon$. So $(g_k)$ is Cauchy in $C(K)$, which is complete."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(a) Cần.",
+    "en": "(a) Necessity."
+   },
+   "argument": {
+    "vi": "Compact tương đối kéo theo bị chặn và bị chặn hoàn toàn: với $\\varepsilon>0$ có $h_1,\\dots,h_J\\in C(K)$ mà mỗi $f\\in S$ cách một $h_j$ dưới $\\varepsilon$. Mỗi $h_j$ liên tục đều vì $K$ compact, nên có $\\delta$ chung cho cả $J$ hàm. Khi $d(x,x')<\\delta$, $|f(x)-f(x')|<3\\varepsilon$.",
+    "en": "Relatively compact implies bounded and totally bounded: for $\\varepsilon>0$ there are $h_1,\\dots,h_J\\in C(K)$ such that each $f\\in S$ is within $\\varepsilon$ of some $h_j$. Each $h_j$ is uniformly continuous because $K$ is compact, so one $\\delta$ serves all $J$ functions. When $d(x,x')<\\delta$, $|f(x)-f(x')|<3\\varepsilon$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Schauder từ Brouwer.",
+    "en": "(b) Schauder from Brouwer."
+   },
+   "argument": {
+    "vi": "Với mỗi $n$, $T(C)$ bị phủ bởi hữu hạn hình cầu bán kính $\\tfrac1n$ quanh $y_1,\\dots,y_J\\in T(C)$ (điều kiện 3). Đặt $\\psi_j(y)=\\max\\{0,\\tfrac1n-\\|y-y_j\\|\\}$ và $\\pi_n(y)=\\frac{\\sum_j\\psi_j(y)y_j}{\\sum_j\\psi_j(y)}$. $\\pi_n$ liên tục trên $T(C)$, nhận giá trị trong $H_n$, bao lồi của $y_1,\\dots,y_J$, và $\\|\\pi_n(y)-y\\|<\\tfrac1n$.\n\n$H_n\\subseteq C$ vì $C$ lồi. $\\pi_n\\circ T:H_n\\to H_n$ liên tục trên một tập compact lồi hữu hạn chiều, nên Brouwer cho $x_n$ với $x_n=\\pi_n(Tx_n)$ và $\\|x_n-Tx_n\\|<\\tfrac1n$. Lấy dãy con $Tx_n\\to x^*$ (điều kiện 3). Khi đó $x_n\\to x^*\\in C$ vì $C$ đóng, và $T$ liên tục cho $Tx_n\\to Tx^*$. Vậy $Tx^*=x^*$.",
+    "en": "For each $n$, $T(C)$ is covered by finitely many balls of radius $\\tfrac1n$ around $y_1,\\dots,y_J\\in T(C)$ (condition 3). Put $\\psi_j(y)=\\max\\{0,\\tfrac1n-\\|y-y_j\\|\\}$ and $\\pi_n(y)=\\frac{\\sum_j\\psi_j(y)y_j}{\\sum_j\\psi_j(y)}$. $\\pi_n$ is continuous on $T(C)$, takes values in $H_n$, the convex hull of $y_1,\\dots,y_J$, and $\\|\\pi_n(y)-y\\|<\\tfrac1n$.\n\n$H_n\\subseteq C$ because $C$ is convex. $\\pi_n\\circ T:H_n\\to H_n$ is continuous on a finite-dimensional compact convex set, so Brouwer gives $x_n$ with $x_n=\\pi_n(Tx_n)$ and $\\|x_n-Tx_n\\|<\\tfrac1n$. Take a subsequence $Tx_n\\to x^*$ (condition 3). Then $x_n\\to x^*\\in C$ because $C$ is closed, and continuity of $T$ gives $Tx_n\\to Tx^*$. So $Tx^*=x^*$."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Coleman (1991), Econometrica 59(4)",
+    "en": "Coleman (1991), Econometrica 59(4)"
+   },
+   "where": {
+    "vi": "Cân bằng của mô hình tăng trưởng có thuế được tìm như điểm bất động của một toán tử trên các hàm tiêu dùng. Tập hàm tăng với tiết kiệm tăng là compact theo Arzelà–Ascoli. Xem bài tập 3.",
+    "en": "Equilibrium in a growth model with taxes is found as a fixed point of an operator on consumption functions. The set of increasing functions with increasing savings is compact by Arzelà–Ascoli. See exercise 3."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Trò chơi với hành động liên tục và thông tin không đầy đủ",
+    "en": "Games with incomplete information"
+   },
+   "where": {
+    "vi": "Tồn tại cân bằng Bayes trong chiến lược liên tục, như đấu giá, thường được chứng minh bằng Schauder trên một họ chiến lược đồng liên tục.",
+    "en": "Existence of Bayesian equilibria in continuous strategies, as in auctions, is often proved by Schauder on an equicontinuous family of strategies."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Quên kiểm tra $T$ biến $C$ vào $C$.** Giống như với Brouwer, đây thường là bước khó nhất.",
+   "en": "**Forgetting to check that $T$ maps $C$ into $C$.** As with Brouwer, this is often the hardest step."
+  },
+  {
+   "vi": "**Đọc từng hàm liên tục đều thành đồng liên tục.** Mỗi $x^n$ liên tục đều trên $[0,1]$, nhưng $\\delta$ co lại khi $n$ tăng.",
+   "en": "**Reading uniform continuity of each function as equicontinuity.** Each $x^n$ is uniformly continuous on $[0,1]$, but $\\delta$ shrinks as $n$ grows."
+  }
+ ],
+ "prereqs": [
+  "brouwer-kakutani",
+  "compactness"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Họ nào compact tương đối trong $C[0,1]$: (a) $f_n(x)=\\tfrac1n\\sin(nx)$; (b) $f_n(x)=\\sin(nx)$; (c) mọi $f$ khả vi với $|f(0)|\\le1$, $|f'|\\le2$?",
+    "en": "Which families are relatively compact in $C[0,1]$: (a) $f_n(x)=\\tfrac1n\\sin(nx)$; (b) $f_n(x)=\\sin(nx)$; (c) all differentiable $f$ with $|f(0)|\\le1$, $|f'|\\le2$?"
+   },
+   "hints": [
+    {
+     "vi": "Tìm hằng số Lipschitz chung.",
+     "en": "Look for a common Lipschitz constant."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $|f_n'|\\le1$ và $|f_n|\\le1$: có, và $f_n\\to0$. (b) Bị chặn nhưng không: $f_n(0)=0$ và $f_n(\\tfrac\\pi{2n})=1$ với $\\tfrac\\pi{2n}\\to0$, nên không đồng liên tục. (c) Có: Lipschitz với hằng số $2$ và $|f|\\le3$. Họ này không đóng: giới hạn có thể không khả vi.",
+    "en": "(a) $|f_n'|\\le1$ and $|f_n|\\le1$: yes, and $f_n\\to0$. (b) Bounded, but no: $f_n(0)=0$ and $f_n(\\tfrac\\pi{2n})=1$ with $\\tfrac\\pi{2n}\\to0$, so it is not equicontinuous. (c) Yes: Lipschitz with constant $2$ and $|f|\\le3$. The family is not closed: limits may fail to be differentiable."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Cho $k:[0,1]^2\\to\\mathbb{R}$ và $\\phi:\\mathbb{R}\\to[-1,1]$ liên tục, $g\\in C[0,1]$. Chứng minh phương trình $f(x)=g(x)+\\int_0^1k(x,s)\\phi(f(s))ds$ có nghiệm trong $C[0,1]$. Vì sao Banach có thể không dùng được?",
+    "en": "Let $k:[0,1]^2\\to\\mathbb{R}$ and $\\phi:\\mathbb{R}\\to[-1,1]$ be continuous, $g\\in C[0,1]$. Prove that $f(x)=g(x)+\\int_0^1k(x,s)\\phi(f(s))ds$ has a solution in $C[0,1]$. Why may Banach not apply?"
+   },
+   "hints": [
+    {
+     "vi": "$k$ liên tục đều trên $[0,1]^2$.",
+     "en": "$k$ is uniformly continuous on $[0,1]^2$."
+    }
+   ],
+   "solution": {
+    "vi": "Gọi $Tf$ là vế phải và $M=\\max|k|$. $C=\\{f:\\|f-g\\|\\le M\\}$ đóng, lồi, bị chặn và $T(C)\\subseteq C$. $|Tf(x)-Tf(x')|\\le|g(x)-g(x')|+\\max_s|k(x,s)-k(x',s)|$, một cận không phụ thuộc $f$ và nhỏ khi $x'$ gần $x$: $T(C)$ đồng liên tục. $T$ liên tục: nếu $f_n\\to f$ đều thì $\\phi(f_n)\\to\\phi(f)$ đều, vì $\\phi$ liên tục đều trên đoạn bị chặn. Schauder cho nghiệm. Banach cần $\\phi$ Lipschitz và $M$ nhân hằng số ấy nhỏ hơn $1$; ở đây không giả thiết điều đó, và nghiệm có thể không duy nhất.",
+    "en": "Call the right side $Tf$ and let $M=\\max|k|$. $C=\\{f:\\|f-g\\|\\le M\\}$ is closed, convex, bounded, and $T(C)\\subseteq C$. $|Tf(x)-Tf(x')|\\le|g(x)-g(x')|+\\max_s|k(x,s)-k(x',s)|$, a bound that does not depend on $f$ and is small when $x'$ is near $x$: $T(C)$ is equicontinuous. $T$ is continuous: if $f_n\\to f$ uniformly, $\\phi(f_n)\\to\\phi(f)$ uniformly, since $\\phi$ is uniformly continuous on bounded intervals. Schauder gives a solution. Banach needs $\\phi$ to be Lipschitz with $M$ times the constant below $1$; this is not assumed, and solutions need not be unique."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $f:[0,\\bar k]\\to\\mathbb{R}_+$ liên tục, tăng. $C$ là tập các hàm $c\\in C[0,\\bar k]$ với $0\\le c(k)\\le f(k)$ và cả $c$ lẫn $f-c$ không giảm. Chứng minh $C$ khác rỗng, lồi và compact. Kết luận gì cho một toán tử liên tục $T:C\\to C$?",
+    "en": "Let $f:[0,\\bar k]\\to\\mathbb{R}_+$ be continuous and increasing. $C$ is the set of $c\\in C[0,\\bar k]$ with $0\\le c(k)\\le f(k)$ and both $c$ and $f-c$ nondecreasing. Prove that $C$ is nonempty, convex and compact. What follows for a continuous operator $T:C\\to C$?"
+   },
+   "hints": [
+    {
+     "vi": "Với $k<k'$: $0\\le c(k')-c(k)\\le f(k')-f(k)$.",
+     "en": "For $k<k'$: $0\\le c(k')-c(k)\\le f(k')-f(k)$."
+    }
+   ],
+   "solution": {
+    "vi": "$c=\\tfrac12f\\in C$. Các ràng buộc là bất đẳng thức yếu, tuyến tính theo $c$, nên $C$ lồi và đóng dưới hội tụ đều. Bị chặn bởi $f(\\bar k)$. Với $k<k'$, $f-c$ không giảm cho $c(k')-c(k)\\le f(k')-f(k)$; $f$ liên tục đều, nên $C$ đồng liên tục. (a) cho $C$ compact. Schauder: mọi $T:C\\to C$ liên tục có điểm bất động. Đây là một quy tắc tiêu dùng cân bằng khi $T$ mã hóa phương trình Euler; phải loại riêng điểm bất động tầm thường $c=0$ nếu nó tồn tại.",
+    "en": "$c=\\tfrac12f\\in C$. The constraints are weak inequalities, linear in $c$, so $C$ is convex and closed under uniform convergence. It is bounded by $f(\\bar k)$. For $k<k'$, $f-c$ nondecreasing gives $c(k')-c(k)\\le f(k')-f(k)$; $f$ is uniformly continuous, so $C$ is equicontinuous. (a) makes $C$ compact. Schauder: every continuous $T:C\\to C$ has a fixed point. When $T$ encodes the Euler equation this is an equilibrium consumption rule; the trivial fixed point $c=0$, if present, must be excluded separately."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "11.6 Equicontinuity and the Arzelà–Ascoli theorem",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "slp",
+   "ch": "",
+   "section": "Chapter 17",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$C(K)$",
+   "meaning": {
+    "vi": "các hàm liên tục trên $K$ với chuẩn sup",
+    "en": "the continuous functions on $K$ with the sup norm"
+   }
+  }
+ ],
+ "viz": "arzela-schauder"
+}

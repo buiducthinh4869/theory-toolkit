@@ -1,0 +1,246 @@
+{
+ "id": "rank-nullity",
+ "layer": 1,
+ "module": "1.9",
+ "order": 1,
+ "title": {
+  "vi": "Hạng, hạt nhân và hệ phương trình tuyến tính",
+  "en": "Rank, kernel and linear systems"
+ },
+ "hook": {
+  "vi": "Một mô hình có ba tham số và ba phương trình. Vì sao vẫn có thể có vô số bộ tham số khớp dữ liệu như nhau?",
+  "en": "A model has three parameters and three equations. Why can infinitely many parameter values still fit the data equally well?"
+ },
+ "intuition": {
+  "vi": "Ma trận $A$ biến véctơ $x$ thành $Ax$. Một số hướng bị ép về $0$: đó là hạt nhân. Các hướng còn lại sống sót và tạo thành ảnh. Số hướng mất cộng số hướng còn bằng số hướng ban đầu.\n\nCó nghiệm hay không là chuyện của ảnh. Nghiệm duy nhất hay không là chuyện của hạt nhân. Hai câu hỏi này tách biệt.",
+  "en": "A matrix $A$ turns a vector $x$ into $Ax$. Some directions are crushed to $0$: they form the kernel. The other directions survive and form the image. Directions lost plus directions kept equal the directions at the start.\n\nWhether a solution exists is a question about the image. Whether it is unique is a question about the kernel. The two questions are separate."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hạt nhân, ảnh, hạng",
+    "en": "kernel, image, rank"
+   },
+   "text": {
+    "vi": "Với $A$ cỡ $m\\times n$: $\\ker A=\\{x:Ax=0\\}\\subseteq\\mathbb{R}^n$, $\\operatorname{im}A=\\{Ax:x\\in\\mathbb{R}^n\\}\\subseteq\\mathbb{R}^m$, $\\operatorname{rank}A=\\dim\\operatorname{im}A$.",
+    "en": "For $A$ of size $m\\times n$: $\\ker A=\\{x:Ax=0\\}\\subseteq\\mathbb{R}^n$, $\\operatorname{im}A=\\{Ax:x\\in\\mathbb{R}^n\\}\\subseteq\\mathbb{R}^m$, $\\operatorname{rank}A=\\dim\\operatorname{im}A$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $A$ là ma trận thực $m\\times n$ và $b\\in\\mathbb{R}^m$.\n\n(a) $\\dim\\ker A+\\operatorname{rank}A=n$.\n\n(b) $\\operatorname{rank}A=\\operatorname{rank}A^\\top$, và $\\operatorname{im}A=\\{b:b\\cdot y=0\\ \\text{for all}\\ y\\in\\ker A^\\top\\}$.\n\n(c) $Ax=b$ có nghiệm khi và chỉ khi $b\\in\\operatorname{im}A$. Nếu $x_p$ là một nghiệm, tập nghiệm là $x_p+\\ker A$. Nghiệm, nếu có, là duy nhất khi và chỉ khi $\\ker A=\\{0\\}$.\n\n(d) Khi $m=n$: $A$ khả nghịch khi và chỉ khi $\\ker A=\\{0\\}$, khi và chỉ khi $\\operatorname{rank}A=n$.\n\n(e) $\\ker A^\\top A=\\ker A$, nên $\\operatorname{rank}A^\\top A=\\operatorname{rank}A$.",
+  "en": "Let $A$ be a real $m\\times n$ matrix and $b\\in\\mathbb{R}^m$.\n\n(a) $\\dim\\ker A+\\operatorname{rank}A=n$.\n\n(b) $\\operatorname{rank}A=\\operatorname{rank}A^\\top$, and $\\operatorname{im}A=\\{b:b\\cdot y=0\\ \\text{for all}\\ y\\in\\ker A^\\top\\}$.\n\n(c) $Ax=b$ has a solution if and only if $b\\in\\operatorname{im}A$. If $x_p$ is a solution, the solution set is $x_p+\\ker A$. A solution, when it exists, is unique if and only if $\\ker A=\\{0\\}$.\n\n(d) When $m=n$: $A$ is invertible if and only if $\\ker A=\\{0\\}$, if and only if $\\operatorname{rank}A=n$.\n\n(e) $\\ker A^\\top A=\\ker A$, so $\\operatorname{rank}A^\\top A=\\operatorname{rank}A$."
+ },
+ "conditions": [
+  {
+   "viz_key": "range",
+   "cond": {
+    "vi": "$b\\in\\operatorname{im}A$ (để có nghiệm)",
+    "en": "$b\\in\\operatorname{im}A$ (for existence)"
+   },
+   "role": {
+    "vi": "$Ax$ là tổ hợp tuyến tính của các cột của $A$, nên $b$ phải nằm trong không gian các cột sinh ra.",
+    "en": "$Ax$ is a linear combination of the columns of $A$, so $b$ must lie in the span of the columns."
+   },
+   "counterexample": {
+    "vi": "$A=\\begin{pmatrix}2\\\\1\\end{pmatrix}$, $b=\\begin{pmatrix}1\\\\2\\end{pmatrix}$. $\\ker A=\\{0\\}$, nhưng $2x=1$ và $x=2$ mâu thuẫn. Có nhiều phương trình hơn ẩn.",
+    "en": "$A=\\begin{pmatrix}2\\\\1\\end{pmatrix}$, $b=\\begin{pmatrix}1\\\\2\\end{pmatrix}$. $\\ker A=\\{0\\}$, but $2x=1$ and $x=2$ contradict each other. There are more equations than unknowns."
+   },
+   "weaker": {
+    "vi": "Khi $b\\notin\\operatorname{im}A$, luôn có $x$ làm $\\|Ax-b\\|$ nhỏ nhất. Xem thẻ phép chiếu và OLS.",
+    "en": "When $b\\notin\\operatorname{im}A$, some $x$ always minimizes $\\|Ax-b\\|$. See the projection and OLS card."
+   }
+  },
+  {
+   "viz_key": "kernel",
+   "cond": {
+    "vi": "$\\ker A=\\{0\\}$ (để nghiệm duy nhất)",
+    "en": "$\\ker A=\\{0\\}$ (for uniqueness)"
+   },
+   "role": {
+    "vi": "Hai nghiệm khác nhau có hiệu nằm trong hạt nhân.",
+    "en": "The difference of two solutions lies in the kernel."
+   },
+   "counterexample": {
+    "vi": "$A=\\begin{pmatrix}2&4\\\\1&2\\end{pmatrix}$, $b=\\begin{pmatrix}6\\\\3\\end{pmatrix}$. $(1,1)$, $(3,0)$ và mọi $(3-2s,s)$ đều là nghiệm, vì $(-2,1)\\in\\ker A$.",
+    "en": "$A=\\begin{pmatrix}2&4\\\\1&2\\end{pmatrix}$, $b=\\begin{pmatrix}6\\\\3\\end{pmatrix}$. $(1,1)$, $(3,0)$ and every $(3-2s,s)$ are solutions, because $(-2,1)\\in\\ker A$."
+   },
+   "weaker": {
+    "vi": "Dù $\\ker A\\ne\\{0\\}$, đại lượng $c\\cdot x$ vẫn xác định duy nhất nếu $c\\cdot z=0$ với mọi $z\\in\\ker A$. Trong kinh tế lượng, đó là một hàm ước lượng được của tham số.",
+    "en": "Even if $\\ker A\\ne\\{0\\}$, the number $c\\cdot x$ is uniquely determined when $c\\cdot z=0$ for all $z\\in\\ker A$. In econometrics this is an estimable function of the parameters."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Số chiều hữu hạn và $m=n$ (trong (d))",
+    "en": "Finite dimension and $m=n$ (in (d))"
+   },
+   "role": {
+    "vi": "Phép đếm số chiều biến đơn ánh thành toàn ánh.",
+    "en": "Counting dimensions turns one-to-one into onto."
+   },
+   "counterexample": {
+    "vi": "Trên không gian các dãy số, phép dịch $(x_1,x_2,\\dots)\\mapsto(0,x_1,x_2,\\dots)$ có hạt nhân $\\{0\\}$ nhưng không toàn ánh: $(1,0,0,\\dots)$ không có nghịch ảnh.",
+    "en": "On the space of sequences, the shift $(x_1,x_2,\\dots)\\mapsto(0,x_1,x_2,\\dots)$ has kernel $\\{0\\}$ but is not onto: $(1,0,0,\\dots)$ has no preimage."
+   },
+   "weaker": {
+    "vi": "Trong vô hạn chiều, toán tử $I-K$ với $K$ compact vẫn có tính chất này (Fredholm). Không chứng minh ở đây.",
+    "en": "In infinite dimensions, operators $I-K$ with $K$ compact keep this property (Fredholm). This is not proved here."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Lấy một cơ sở của hạt nhân và mở rộng thành cơ sở của $\\mathbb{R}^n$. Ảnh của các véctơ thêm vào là một cơ sở của ảnh. Đếm số véctơ được (a). Các phần khác là phép đếm số chiều cộng tính trực giao.",
+  "en": "Take a basis of the kernel and extend it to a basis of $\\mathbb{R}^n$. The images of the added vectors form a basis of the image. Counting gives (a). The other parts combine dimension counts with orthogonality."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Hạng cộng số chiều hạt nhân.",
+    "en": "(a) Rank plus dimension of the kernel."
+   },
+   "argument": {
+    "vi": "Cho $z_1,\\dots,z_k$ là cơ sở của $\\ker A$, mở rộng bằng $w_1,\\dots,w_r$ thành cơ sở của $\\mathbb{R}^n$, $k+r=n$. Với $x=\\sum\\alpha_iz_i+\\sum\\gamma_jw_j$, $Ax=\\sum\\gamma_jAw_j$, nên $Aw_1,\\dots,Aw_r$ sinh ra $\\operatorname{im}A$. Chúng độc lập: nếu $\\sum\\gamma_jAw_j=0$ thì $\\sum\\gamma_jw_j\\in\\ker A$, tức là tổ hợp của các $z_i$; tính độc lập của cả cơ sở cho mọi $\\gamma_j=0$. Vậy $\\operatorname{rank}A=r$.",
+    "en": "Let $z_1,\\dots,z_k$ be a basis of $\\ker A$, extended by $w_1,\\dots,w_r$ to a basis of $\\mathbb{R}^n$, $k+r=n$. For $x=\\sum\\alpha_iz_i+\\sum\\gamma_jw_j$, $Ax=\\sum\\gamma_jAw_j$, so $Aw_1,\\dots,Aw_r$ span $\\operatorname{im}A$. They are independent: if $\\sum\\gamma_jAw_j=0$, then $\\sum\\gamma_jw_j\\in\\ker A$ is a combination of the $z_i$; independence of the whole basis gives $\\gamma_j=0$ for all $j$. So $\\operatorname{rank}A=r$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(e) và (b).",
+    "en": "(e) and (b)."
+   },
+   "argument": {
+    "vi": "(e) $Ax=0$ kéo theo $A^\\top Ax=0$. Ngược lại $A^\\top Ax=0$ cho $0=x^\\top A^\\top Ax=\\|Ax\\|^2$, nên $Ax=0$. Hai hạt nhân bằng nhau; (a) cho hai hạng bằng nhau.\n\n(b) $\\operatorname{im}A^\\top A\\subseteq\\operatorname{im}A^\\top$, nên $\\operatorname{rank}A=\\operatorname{rank}A^\\top A\\le\\operatorname{rank}A^\\top$. Đổi vai $A$ và $A^\\top$ được chiều kia. Đặt $S=\\{b:b\\cdot y=0\\ \\forall y\\in\\ker A^\\top\\}$. $\\operatorname{im}A\\subseteq S$ vì $Ax\\cdot y=x\\cdot A^\\top y=0$. Theo (a) áp dụng cho $A^\\top$, $\\dim\\ker A^\\top=m-\\operatorname{rank}A$, nên $\\dim S=\\operatorname{rank}A$. Không gian con cùng số chiều thì bằng nhau.",
+    "en": "(e) $Ax=0$ implies $A^\\top Ax=0$. Conversely $A^\\top Ax=0$ gives $0=x^\\top A^\\top Ax=\\|Ax\\|^2$, so $Ax=0$. The kernels are equal, and (a) makes the ranks equal.\n\n(b) $\\operatorname{im}A^\\top A\\subseteq\\operatorname{im}A^\\top$, so $\\operatorname{rank}A=\\operatorname{rank}A^\\top A\\le\\operatorname{rank}A^\\top$. Exchanging $A$ and $A^\\top$ gives the other inequality. Put $S=\\{b:b\\cdot y=0\\ \\forall y\\in\\ker A^\\top\\}$. $\\operatorname{im}A\\subseteq S$ because $Ax\\cdot y=x\\cdot A^\\top y=0$. By (a) for $A^\\top$, $\\dim\\ker A^\\top=m-\\operatorname{rank}A$, so $\\dim S=\\operatorname{rank}A$. A subspace of the same dimension is the whole space."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(c) và (d).",
+    "en": "(c) and (d)."
+   },
+   "argument": {
+    "vi": "(c) Có nghiệm nghĩa là $b=Ax$ với một $x$ (điều kiện 1). $Ax=b$ khi và chỉ khi $A(x-x_p)=0$, tức $x-x_p\\in\\ker A$. Tập $x_p+\\ker A$ có một phần tử khi và chỉ khi điều kiện 2 đúng.\n\n(d) Theo (a) với $m=n$ (điều kiện 3), $\\ker A=\\{0\\}$ khi và chỉ khi $\\operatorname{rank}A=n$, tức $\\operatorname{im}A=\\mathbb{R}^n$. Khi đó $x\\mapsto Ax$ là song ánh tuyến tính, và ánh xạ ngược cũng tuyến tính, nên là một ma trận.",
+    "en": "(c) A solution means $b=Ax$ for some $x$ (condition 1). $Ax=b$ if and only if $A(x-x_p)=0$, that is $x-x_p\\in\\ker A$. The set $x_p+\\ker A$ has one element if and only if condition 2 holds.\n\n(d) By (a) with $m=n$ (condition 3), $\\ker A=\\{0\\}$ if and only if $\\operatorname{rank}A=n$, that is $\\operatorname{im}A=\\mathbb{R}^n$. Then $x\\mapsto Ax$ is a linear bijection, and its inverse is linear, hence a matrix."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Đa cộng tuyến và nhận dạng",
+    "en": "Multicollinearity and identification"
+   },
+   "where": {
+    "vi": "OLS xác định $\\beta$ duy nhất khi và chỉ khi $\\ker X=\\{0\\}$. Theo (e), điều đó tương đương $X^\\top X$ khả nghịch.",
+    "en": "OLS determines $\\beta$ uniquely if and only if $\\ker X=\\{0\\}$. By (e), this is equivalent to $X^\\top X$ being invertible."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Thị trường đầy đủ",
+    "en": "Complete markets"
+   },
+   "where": {
+    "vi": "Ma trận lợi suất $R$ có mỗi hàng một trạng thái, mỗi cột một tài sản. Mọi dòng tiền tái tạo được khi và chỉ khi $\\operatorname{rank}R$ bằng số trạng thái.",
+    "en": "The payoff matrix $R$ has a row per state and a column per asset. Every cash flow can be replicated if and only if $\\operatorname{rank}R$ equals the number of states."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đếm số phương trình và số ẩn thay vì hạng.** Hai phương trình tỷ lệ với nhau chỉ là một phương trình.",
+   "en": "**Counting equations and unknowns instead of rank.** Two proportional equations are one equation."
+  },
+  {
+   "vi": "**Kết luận từ định thức nhỏ.** $\\det(0.1\\,I_{10})=10^{-10}$ nhưng ma trận này hoàn toàn ổn định để nghịch đảo. Dùng tỷ số giá trị kỳ dị, không dùng định thức.",
+   "en": "**Reading a small determinant as near singularity.** $\\det(0.1\\,I_{10})=10^{-10}$, yet this matrix is perfectly well behaved. Use the ratio of singular values, not the determinant."
+  }
+ ],
+ "prereqs": [
+  "quantifiers-proof"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Cho $A=\\begin{pmatrix}1&2&3\\\\2&4&6\\\\1&1&1\\end{pmatrix}$. Tìm hạng, hạt nhân, và mọi $b$ để $Ax=b$ có nghiệm.",
+    "en": "Let $A=\\begin{pmatrix}1&2&3\\\\2&4&6\\\\1&1&1\\end{pmatrix}$. Find the rank, the kernel, and all $b$ for which $Ax=b$ has a solution."
+   },
+   "hints": [
+    {
+     "vi": "Hàng hai bằng hai lần hàng một.",
+     "en": "Row two is twice row one."
+    }
+   ],
+   "solution": {
+    "vi": "Hàng $1$ và $3$ độc lập, nên hạng là $2$ và $\\dim\\ker A=1$. $x_1+2x_2+3x_3=0$, $x_1+x_2+x_3=0$ cho $x_2=-2x_3$, $x_1=x_3$: $\\ker A$ sinh bởi $(1,-2,1)$. $\\ker A^\\top$ sinh bởi $(2,-1,0)$, nên có nghiệm khi và chỉ khi $b_2=2b_1$.",
+    "en": "Rows $1$ and $3$ are independent, so the rank is $2$ and $\\dim\\ker A=1$. $x_1+2x_2+3x_3=0$, $x_1+x_2+x_3=0$ give $x_2=-2x_3$, $x_1=x_3$: $\\ker A$ is spanned by $(1,-2,1)$. $\\ker A^\\top$ is spanned by $(2,-1,0)$, so a solution exists if and only if $b_2=2b_1$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Hồi quy có hằng số, biến giả nữ và biến giả nam. (a) Tìm $\\ker X$. (b) Tham số nào xác định được: hằng số, từng hệ số, hay chênh lệch nữ trừ nam?",
+    "en": "A regression contains a constant, a female dummy and a male dummy. (a) Find $\\ker X$. (b) Which are determined: the constant, each coefficient, or the female minus male difference?"
+   },
+   "hints": [
+    {
+     "vi": "Cột hằng số bằng tổng hai cột biến giả.",
+     "en": "The constant column is the sum of the two dummy columns."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\mathbf 1-d_f-d_m=0$, nên khi mẫu có cả hai giới, $\\ker X$ sinh bởi $(1,-1,-1)$.\n\n(b) $c\\cdot\\beta$ xác định được khi và chỉ khi $c\\perp(1,-1,-1)$. Hằng số: $c=(1,0,0)$, không. Từng hệ số: không. Chênh lệch: $c=(0,1,-1)$, có. Trung bình nữ $c=(1,1,0)$, có.",
+    "en": "(a) $\\mathbf 1-d_f-d_m=0$, so when both groups appear in the sample, $\\ker X$ is spanned by $(1,-1,-1)$.\n\n(b) $c\\cdot\\beta$ is determined if and only if $c\\perp(1,-1,-1)$. The constant: $c=(1,0,0)$, no. Each coefficient: no. The difference: $c=(0,1,-1)$, yes. The female mean, $c=(1,1,0)$, yes."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Ba trạng thái. Có trái phiếu trả $(1,1,1)$ và cổ phiếu trả $(3,2,1)$. (a) Thị trường có đầy đủ không? (b) Thêm quyền chọn mua giá thực hiện $2$. Chứng minh thị trường đầy đủ. (c) Tái tạo $(0,1,0)$.",
+    "en": "Three states. There is a bond paying $(1,1,1)$ and a stock paying $(3,2,1)$. (a) Are markets complete? (b) Add a call option with strike $2$. Prove that markets are complete. (c) Replicate $(0,1,0)$."
+   },
+   "hints": [
+    {
+     "vi": "Quyền chọn trả $\\max\\{s-2,0\\}$.",
+     "en": "The option pays $\\max\\{s-2,0\\}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Hạng nhiều nhất là $2<3$: không.\n\n(b) Quyền chọn trả $(1,0,0)$. Nếu $\\alpha(1,1,1)+\\gamma(3,2,1)+\\delta(1,0,0)=0$: hàng $2$ và $3$ cho $\\alpha+2\\gamma=0$, $\\alpha+\\gamma=0$, nên $\\gamma=\\alpha=0$, rồi $\\delta=0$. Hạt nhân bằng $\\{0\\}$, hạng $3$.\n\n(c) $\\alpha+\\gamma=0$, $\\alpha+2\\gamma=1$ cho $\\gamma=1$, $\\alpha=-1$. Trạng thái $1$: $-1+3+\\delta=0$, $\\delta=-2$. Mua một cổ phiếu, vay một trái phiếu, bán hai quyền chọn.",
+    "en": "(a) The rank is at most $2<3$: no.\n\n(b) The option pays $(1,0,0)$. If $\\alpha(1,1,1)+\\gamma(3,2,1)+\\delta(1,0,0)=0$: rows $2$ and $3$ give $\\alpha+2\\gamma=0$, $\\alpha+\\gamma=0$, so $\\gamma=\\alpha=0$, then $\\delta=0$. The kernel is $\\{0\\}$ and the rank is $3$.\n\n(c) $\\alpha+\\gamma=0$, $\\alpha+2\\gamma=1$ give $\\gamma=1$, $\\alpha=-1$. State $1$: $-1+3+\\delta=0$, $\\delta=-2$. Buy one stock, short one bond, sell two options."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "axler",
+   "ch": "",
+   "section": "3B",
+   "result": "Theorem 3.21",
+   "pdf_page": null,
+   "printed_page": 62,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\ker A,\\ \\operatorname{im}A$",
+   "meaning": {
+    "vi": "hạt nhân và ảnh của $A$",
+    "en": "the kernel and the image of $A$"
+   }
+  }
+ ],
+ "viz": "rank-nullity"
+}

@@ -31,8 +31,7 @@ export async function initShell(current) {
   const wrap = h('div', { cls: 'wrap' }, home), header = h('header', { cls: 'site' }, wrap);
   document.body.prepend(header);
   const more = [['method.html', 'Cách viết và kiểm chứng', 'How the site is written and checked'], ['notation.html', 'Ký hiệu', 'Notation'], ['roadmap.html', 'Lộ trình', 'Roadmap'], ['reading.html', 'Đọc kèm giáo trình', 'Reading companion']];
-  document.body.append(h('footer', { cls: 'foot' }, h('div', { cls: 'wrap' }, h('p', { cls: 'links' }, ...more.map(([href, vi, en]) => h('a', { href }, bi({ vi, en })))),
-    h('p', {}, bi({ vi: 'Nội dung hướng dẫn do Gia sư AI soạn, không phải lời của các tác giả được dẫn nguồn. Nguồn ghi "cần đối chiếu" chưa được kiểm tra với bản gốc.', en: 'The tutorial text is written by an AI tutor. It does not quote the cited authors. Sources marked "to check" have not been compared with the original.' })))));
+  document.body.append(h('footer', { cls: 'foot' }, h('div', { cls: 'wrap' }, h('p', { cls: 'links' }, ...more.map(([href, vi, en]) => h('a', { href }, bi({ vi, en })))))));
   const index = await loadIndex().catch(() => null);
   wrap.append(nav(index?.layers ?? [], index && typeof current === 'function' ? current(index) : current));
   return { index, params };

@@ -1,0 +1,185 @@
+@@ id markov-chains | markov-chains | 1 | 1.10 | 5 | conditional-expectation banach-fixed-point perron-frobenius
+@@ title
+Chuỗi Markov hữu hạn
+===
+Finite Markov chains
+@@ hook
+Con của gia đình nghèo có thể thành giàu và ngược lại. Sau nhiều thế hệ, phân phối thu nhập có quên điểm xuất phát không?
+===
+Children of poor families can become rich and the reverse. After many generations, does the income distribution forget where it started?
+@@ intuition
+Trong chuỗi Markov, tương lai chỉ phụ thuộc hiện tại. Mỗi kỳ, phân phối được nhân với ma trận chuyển. Nếu từ mọi trạng thái đều có thể tới mọi trạng thái trong cùng một số bước, phép nhân ấy kéo mọi phân phối lại gần nhau, nên chỉ còn một phân phối dài hạn.
+
+Hai thứ phá điều này: các nhóm không thông nhau, và chu kỳ cố định.
+===
+In a Markov chain the future depends only on the present. Each period the distribution is multiplied by the transition matrix. If every state can be reached from every state in the same number of steps, this multiplication pulls all distributions together, and only one long-run distribution is left.
+
+Two things break this: groups that do not communicate, and fixed cycles.
+@@ def ma trận chuyển, phân phối dừng | transition matrix, stationary distribution
+$P$ cỡ $n\times n$, $P\ge0$, mỗi hàng có tổng $1$; $P_{ij}=P(X_{t+1}=j|X_t=i)$. Phân phối viết thành véctơ hàng: $\mu_{t+1}=\mu_tP$. $\pi$ dừng nếu $\pi P=\pi$.
+===
+$P$ is $n\times n$, $P\ge0$, each row sums to $1$; $P_{ij}=P(X_{t+1}=j|X_t=i)$. Distributions are row vectors: $\mu_{t+1}=\mu_tP$. $\pi$ is stationary if $\pi P=\pi$.
+@@ def bất khả quy, phi chu kỳ | irreducible, aperiodic
+Bất khả quy: với mọi $i,j$ có $t$ với $P^t_{ij}>0$. Phi chu kỳ: với mỗi $i$, ước chung lớn nhất của $\{t\ge1:P^t_{ii}>0\}$ là $1$.
+===
+Irreducible: for all $i,j$ some $t$ has $P^t_{ij}>0$. Aperiodic: for each $i$ the greatest common divisor of $\{t\ge1:P^t_{ii}>0\}$ is $1$.
+@@ statement
+Cho $P$ là ma trận chuyển trên $n$ trạng thái.
+
+(a) Có ít nhất một phân phối dừng.
+
+(b) $P^m\gg0$ với một $m$ nào đó khi và chỉ khi $P$ bất khả quy và phi chu kỳ.
+
+(c) Nếu $P^m\gg0$, đặt $\varepsilon=\sum_j\min_iP^m_{ij}\in(0,1]$. Phân phối dừng $\pi$ là duy nhất, và với mọi $\mu_0$, $t\ge0$:
+$$\|\mu_0P^t-\pi\|_1\le2(1-\varepsilon)^{\lfloor t/m\rfloor}.$$
+
+(d) Nếu $P$ bất khả quy, $\pi$ duy nhất và với mọi $f$, $\tfrac1T\sum_{t<T}f(X_t)\to\sum_i\pi_if(i)$ hầu chắc chắn. (Trích dẫn.)
+===
+Let $P$ be a transition matrix on $n$ states.
+
+(a) There is at least one stationary distribution.
+
+(b) $P^m\gg0$ for some $m$ if and only if $P$ is irreducible and aperiodic.
+
+(c) If $P^m\gg0$, put $\varepsilon=\sum_j\min_iP^m_{ij}\in(0,1]$. The stationary distribution $\pi$ is unique, and for every $\mu_0$ and $t\ge0$:
+$$\|\mu_0P^t-\pi\|_1\le2(1-\varepsilon)^{\lfloor t/m\rfloor}.$$
+
+(d) If $P$ is irreducible, $\pi$ is unique and for every $f$, $\tfrac1T\sum_{t<T}f(X_t)\to\sum_i\pi_if(i)$ almost surely. (Cited.)
+@@ cond irr | Bất khả quy | Irreducible
+@@ role
+Không cho dân số tách thành các nhóm không bao giờ gặp nhau.
+===
+It rules out groups that never meet.
+@@ counter
+$P=I$ trên hai trạng thái: người nghèo luôn nghèo. Mọi phân phối đều dừng, và phân phối đầu được giữ mãi.
+===
+$P=I$ on two states: the poor stay poor. Every distribution is stationary, and the starting one persists forever.
+@@ weaker
+Có thể có trạng thái tạm thời. $\pi$ vẫn duy nhất nếu chỉ có một lớp đóng, tức một trạng thái tới được từ mọi trạng thái.
+===
+Transient states are allowed. $\pi$ is still unique if there is one closed class, that is, some state reachable from every state.
+@@ cond aper | Phi chu kỳ | Aperiodic
+@@ role
+Không cho phân phối dao động theo một nhịp cố định.
+===
+It prevents the distribution from oscillating with a fixed beat.
+@@ counter
+$P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$: $\pi=(\tfrac12,\tfrac12)$ là duy nhất, nhưng từ $(1,0)$ phân phối nhảy giữa $(1,0)$ và $(0,1)$ mãi.
+===
+$P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$: $\pi=(\tfrac12,\tfrac12)$ is unique, but from $(1,0)$ the distribution jumps between $(1,0)$ and $(0,1)$ forever.
+@@ weaker
+Trung bình theo thời gian $\tfrac1T\sum_{t<T}\mu_0P^t$ vẫn hội tụ về $\pi$. Một $P_{ii}>0$ là đủ cho phi chu kỳ khi $P$ bất khả quy.
+===
+The time average $\tfrac1T\sum_{t<T}\mu_0P^t$ still converges to $\pi$. One $P_{ii}>0$ is enough for aperiodicity when $P$ is irreducible.
+@@ cond - | Hữu hạn trạng thái | Finitely many states
+@@ role
+Làm tập các phân phối compact.
+===
+It makes the set of distributions compact.
+@@ counter
+Bước ngẫu nhiên đối xứng trên $\mathbb{Z}$ bất khả quy nhưng không có phân phối dừng: $\pi_i=\tfrac12(\pi_{i-1}+\pi_{i+1})$ buộc $\pi$ là hàm tuyến tính theo $i$, và tổng không thể bằng $1$.
+===
+The symmetric random walk on $\mathbb{Z}$ is irreducible but has no stationary distribution: $\pi_i=\tfrac12(\pi_{i-1}+\pi_{i+1})$ forces $\pi$ to be linear in $i$, and it cannot sum to $1$.
+@@ weaker
+Trên không gian trạng thái liên tục, cần thêm tính Feller và một điều kiện giữ khối lượng trong tập compact; hoặc điều kiện trộn đơn điệu của Hopenhayn và Prescott.
+===
+On continuous state spaces the Feller property and a condition that keeps mass in a compact set are needed, or the monotone mixing condition of Hopenhayn and Prescott.
+@@ sketch
+Tồn tại: lấy trung bình của $\mu P^t$ theo thời gian rồi dùng compact. Duy nhất và hội tụ: $P^m$ có một phần chung cho mọi hàng, phần ấy xóa khác biệt giữa hai điểm đầu, nên $\mu\mapsto\mu P^m$ là một ánh xạ co.
+===
+Existence: average $\mu P^t$ over time and use compactness. Uniqueness and convergence: the rows of $P^m$ share a common part, which erases differences between two starting points, so $\mu\mapsto\mu P^m$ is a contraction.
+@@ step 3
+(a) Tồn tại.
+--
+$\nu_T=\tfrac1T\sum_{t<T}\mu P^t$ thuộc đơn hình, một tập compact (điều kiện 3). Lấy dãy con $\nu_{T_k}\to\pi$. $\nu_TP-\nu_T=\tfrac1T(\mu P^T-\mu)\to0$, và phép nhân với $P$ liên tục, nên $\pi P=\pi$.
+===
+(a) Existence.
+--
+$\nu_T=\tfrac1T\sum_{t<T}\mu P^t$ lies in the simplex, a compact set (condition 3). Take a subsequence $\nu_{T_k}\to\pi$. $\nu_TP-\nu_T=\tfrac1T(\mu P^T-\mu)\to0$, and multiplication by $P$ is continuous, so $\pi P=\pi$.
+@@ step 1,2
+(b) Khi nào $P^m\gg0$.
+--
+*Đủ.* Phi chu kỳ (điều kiện 2): tập $\{t:P^t_{ii}>0\}$ đóng với phép cộng và có ước chung lớn nhất $1$, nên chứa mọi $t$ đủ lớn (một kết quả số học chuẩn). Bất khả quy (điều kiện 1): có $s_{ij}$ với $P^{s_{ij}}_{ij}>0$. Với $m$ đủ lớn, $P^m_{ij}\ge P^{m-s_{ij}}_{ii}P^{s_{ij}}_{ij}>0$ với mọi $i,j$.
+
+*Cần.* $P^m\gg0$ cho bất khả quy. Mỗi cột của $P^m$ dương và các hàng của $P$ có tổng $1$, nên $P^{m+1}=P\,P^m\gg0$; $m$ và $m+1$ có ước chung $1$.
+===
+(b) When $P^m\gg0$.
+--
+*Sufficiency.* Aperiodicity (condition 2): the set $\{t:P^t_{ii}>0\}$ is closed under addition with greatest common divisor $1$, so it contains all large $t$ (a standard fact of arithmetic). Irreducibility (condition 1): some $s_{ij}$ has $P^{s_{ij}}_{ij}>0$. For large $m$, $P^m_{ij}\ge P^{m-s_{ij}}_{ii}P^{s_{ij}}_{ij}>0$ for all $i,j$.
+
+*Necessity.* $P^m\gg0$ gives irreducibility. Every column of $P^m$ is positive and the rows of $P$ sum to $1$, so $P^{m+1}=P\,P^m\gg0$; $m$ and $m+1$ have greatest common divisor $1$.
+@@ step 1,2
+(c) Ánh xạ co.
+--
+Đặt $Q=P^m\gg0$ (có nhờ điều kiện 1, 2) và $\nu_j=\min_iQ_{ij}/\varepsilon$, một phân phối. Nếu $\varepsilon=1$ mọi hàng của $Q$ bằng nhau và kết luận hiển nhiên. Nếu $\varepsilon<1$, $Q=\varepsilon\mathbf1\nu+(1-\varepsilon)R$ với $R$ là một ma trận chuyển. Với $v$ là véctơ hàng có tổng $0$, $v\mathbf1=0$, nên $\|vQ\|_1=(1-\varepsilon)\|vR\|_1\le(1-\varepsilon)\|v\|_1$.
+
+Hiệu của hai phân phối có tổng $0$. Vậy $\mu\mapsto\mu Q$ là ánh xạ co trên đơn hình. Nếu $\pi,\pi'$ đều dừng thì $\|\pi-\pi'\|_1\le(1-\varepsilon)\|\pi-\pi'\|_1$, nên $\pi=\pi'$. Với $t=km+s$, $0\le s<m$: $\|\mu_0P^t-\pi\|_1\le(1-\varepsilon)^k\|\mu_0P^s-\pi\|_1\le2(1-\varepsilon)^k$.
+===
+(c) A contraction.
+--
+Put $Q=P^m\gg0$ (available by conditions 1, 2) and $\nu_j=\min_iQ_{ij}/\varepsilon$, a distribution. If $\varepsilon=1$ all rows of $Q$ are equal and the claim is immediate. If $\varepsilon<1$, $Q=\varepsilon\mathbf1\nu+(1-\varepsilon)R$ with $R$ a transition matrix. For a row vector $v$ summing to $0$, $v\mathbf1=0$, so $\|vQ\|_1=(1-\varepsilon)\|vR\|_1\le(1-\varepsilon)\|v\|_1$.
+
+The difference of two distributions sums to $0$. So $\mu\mapsto\mu Q$ is a contraction on the simplex. If $\pi,\pi'$ are both stationary, $\|\pi-\pi'\|_1\le(1-\varepsilon)\|\pi-\pi'\|_1$, so $\pi=\pi'$. With $t=km+s$, $0\le s<m$: $\|\mu_0P^t-\pi\|_1\le(1-\varepsilon)^k\|\mu_0P^s-\pi\|_1\le2(1-\varepsilon)^k$.
+@@ use Tauchen và Rouwenhorst | Tauchen and Rouwenhorst methods
+Quá trình thu nhập AR(1) được thay bằng một chuỗi Markov hữu hạn để giải mô hình bằng số. Trị riêng thứ hai của $P$ đóng vai hệ số tự tương quan.
+===
+An AR(1) income process is replaced by a finite Markov chain to solve models numerically. The second eigenvalue of $P$ plays the role of the autocorrelation.
+@@ use Aiyagari (1994), Quarterly Journal of Economics 109(3) | Aiyagari (1994), Quarterly Journal of Economics 109(3)
+Phân phối tài sản dừng là phân phối dừng của chuỗi (tài sản, thu nhập) do chính sách tối ưu sinh ra. Cân bằng cần nó tồn tại, và tốt nhất là duy nhất.
+===
+The stationary wealth distribution is the stationary distribution of the chain (assets, income) generated by the optimal policy. Equilibrium needs it to exist and, preferably, to be unique.
+@@ pit
+**Nhầm phân phối dừng với việc cá nhân đứng yên.** Mỗi người vẫn đổi trạng thái; chỉ tỷ lệ là không đổi.
+===
+**Confusing a stationary distribution with individuals standing still.** People keep moving; only the shares are constant.
+@@ pit
+**Dùng Markov khi trạng thái thiếu thông tin.** Nếu xác suất tìm việc phụ thuộc thời gian đã thất nghiệp, phải đưa thời gian đó vào trạng thái.
+===
+**Using a Markov chain with too small a state.** If the job-finding rate depends on how long a person has been unemployed, that duration must be part of the state.
+@@ ex 1
+Mỗi tháng người có việc mất việc với xác suất $s=0.02$, người thất nghiệp tìm được việc với xác suất $f=0.3$. (a) Tìm tỷ lệ thất nghiệp dừng. (b) Khoảng cách tới dài hạn giảm bao nhiêu mỗi tháng?
+===
+Each month an employed person loses the job with probability $s=0.02$ and an unemployed person finds one with probability $f=0.3$. (a) Find the stationary unemployment rate. (b) By how much does the distance to the long run shrink each month?
+@@ hint
+Dòng vào bằng dòng ra.
+===
+Inflow equals outflow.
+@@ sol
+(a) $s(1-u)=fu$, $u=\frac s{s+f}=\frac{0.02}{0.32}=0.0625$. (b) $u_{t+1}-u=(1-s-f)(u_t-u)=0.68(u_t-u)$. Nửa đời: $\ln2/-\ln0.68\approx1.8$ tháng.
+===
+(a) $s(1-u)=fu$, $u=\frac s{s+f}=\frac{0.02}{0.32}=0.0625$. (b) $u_{t+1}-u=(1-s-f)(u_t-u)=0.68(u_t-u)$. Half-life: $\ln2/-\ln0.68\approx1.8$ months.
+@@ ex 2
+Thu nhập là $y=(1,0)$ ở trạng thái (cao, thấp), $P=\begin{pmatrix}0.9&0.1\\0.1&0.9\end{pmatrix}$, $\beta=0.95$. Tính giá trị hiện tại kỳ vọng $v$ của thu nhập từ mỗi trạng thái, và tự tương quan của $y_t$ dưới $\pi$.
+===
+Income is $y=(1,0)$ in states (high, low), $P=\begin{pmatrix}0.9&0.1\\0.1&0.9\end{pmatrix}$, $\beta=0.95$. Compute the expected present value $v$ of income from each state, and the autocorrelation of $y_t$ under $\pi$.
+@@ hint
+$v=y+\beta Pv$. Dùng $v_1+v_2$ và $v_1-v_2$.
+===
+$v=y+\beta Pv$. Use $v_1+v_2$ and $v_1-v_2$.
+@@ sol
+$v_1+v_2=\frac1{1-0.95}=20$. $v_1-v_2=\frac1{1-0.95\cdot0.8}=\frac1{0.24}\approx4.167$. $v\approx(12.08,7.92)$. $\pi=(\tfrac12,\tfrac12)$, $\operatorname{Var}=\tfrac14$, $E[y_ty_{t+1}]=\tfrac12\cdot0.9=0.45$, nên tự tương quan là $\frac{0.45-0.25}{0.25}=0.8$, đúng trị riêng thứ hai.
+===
+$v_1+v_2=\frac1{1-0.95}=20$. $v_1-v_2=\frac1{1-0.95\cdot0.8}=\frac1{0.24}\approx4.167$. $v\approx(12.08,7.92)$. $\pi=(\tfrac12,\tfrac12)$, $\operatorname{Var}=\tfrac14$, $E[y_ty_{t+1}]=\tfrac12\cdot0.9=0.45$, so the autocorrelation is $\frac{0.45-0.25}{0.25}=0.8$, the second eigenvalue.
+@@ ex 3
+Giả sử $P_{ij}\ge\delta>0$ với một cột $j$ cố định và mọi $i$. (a) Chứng minh $\pi$ duy nhất và $\|\mu P^t-\pi\|_1\le2(1-\delta)^t$. (b) Áp dụng: mỗi thế hệ, với xác suất $\delta$ mọi gia đình phải bắt đầu lại từ trạng thái thấp nhất.
+===
+Suppose $P_{ij}\ge\delta>0$ for one fixed column $j$ and every $i$. (a) Prove that $\pi$ is unique and $\|\mu P^t-\pi\|_1\le2(1-\delta)^t$. (b) Apply it: in every generation each family restarts at the lowest state with probability $\delta$.
+@@ hint
+Chứng minh (c) chỉ dùng $\varepsilon>0$, không cần mọi phần tử dương.
+===
+The proof of (c) uses only $\varepsilon>0$, not that every entry is positive.
+@@ sol
+(a) $\varepsilon=\sum_k\min_iP_{ik}\ge\delta>0$ với $m=1$, và phép tách $P=\varepsilon\mathbf1\nu+(1-\varepsilon)R$ vẫn đúng. Lập luận của bước 3 cho hệ số co $1-\varepsilon\le1-\delta$, tính duy nhất và cận.
+
+(b) $P_{i1}\ge\delta$ với mọi $i$. Ảnh hưởng của xuất phát điểm sau $t$ thế hệ không quá $2(1-\delta)^t$, dù phần còn lại của $P$ thế nào.
+===
+(a) $\varepsilon=\sum_k\min_iP_{ik}\ge\delta>0$ with $m=1$, and the split $P=\varepsilon\mathbf1\nu+(1-\varepsilon)R$ still holds. The argument of step 3 gives the contraction factor $1-\varepsilon\le1-\delta$, uniqueness and the bound.
+
+(b) $P_{i1}\ge\delta$ for every $i$. The effect of the starting point after $t$ generations is at most $2(1-\delta)^t$, whatever the rest of $P$ is.
+@@ note $\|v\|_1$
+$\sum_i|v_i|$
+===
+$\sum_i|v_i|$
+@@ src qe-markov-1 | Theorem 40.1 | - | - | 40.5 | verified
+@@ src qe-markov-1 | Theorem 40.3 | - | - | 40.5.2 | verified
+@@ src durrett | - | - | 269 | Chapter 5, Markov Chains | verified

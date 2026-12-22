@@ -1,0 +1,173 @@
+@@ id spectral-theorem | spectral-theorem | 1 | 1.9 | 3 | eigen-diagonalization weierstrass
+@@ title
+Định lý phổ và phân tích SVD
+===
+The spectral theorem and the SVD
+@@ hook
+Một trăm chuỗi vĩ mô cùng lên xuống. Có thể tóm chúng bằng một hoặc hai chỉ số không, và mất bao nhiêu thông tin?
+===
+A hundred macro series move together. Can one or two indices summarize them, and how much is lost?
+@@ intuition
+Ma trận đối xứng chỉ kéo giãn, không xoay: có một hệ trục vuông góc mà theo mỗi trục nó là phép nhân với một số thực. Trục kéo giãn mạnh nhất là nơi $x^\top Ax$ lớn nhất trên mặt cầu đơn vị.
+
+SVD nói rằng mọi ma trận, kể cả chữ nhật, là một phép xoay, rồi kéo giãn theo trục, rồi một phép xoay nữa.
+===
+A symmetric matrix only stretches, it does not rotate: there is a set of perpendicular axes along each of which it multiplies by a real number. The axis of greatest stretch is where $x^\top Ax$ is largest on the unit sphere.
+
+The SVD says that every matrix, even a rectangular one, is a rotation, then a stretch along axes, then another rotation.
+@@ def ma trận trực giao | orthogonal matrix
+$Q$ vuông với $Q^\top Q=I$: các cột có độ dài $1$ và vuông góc từng đôi.
+===
+A square $Q$ with $Q^\top Q=I$: the columns have length $1$ and are pairwise perpendicular.
+@@ statement
+Cho $A$ là ma trận thực đối xứng $n\times n$.
+
+(a) **Định lý phổ.** $A=Q\Lambda Q^\top$ với $Q$ trực giao và $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ thực. Tương đương $A=\sum_i\lambda_iq_iq_i^\top$.
+
+(b) $\lambda_{\max}=\max_{\|x\|=1}x^\top Ax$ và $\lambda_{\min}=\min_{\|x\|=1}x^\top Ax$, đạt tại các véctơ riêng tương ứng.
+
+(c) Nếu $A\succeq0$, có đúng một $B\succeq0$ với $B^2=A$, ký hiệu $A^{1/2}$.
+
+(d) **SVD.** Mọi ma trận thực $X$ cỡ $m\times n$ hạng $r$ viết được $X=\sum_{i=1}^r\sigma_iu_iv_i^\top$, với $\sigma_i>0$, các $u_i$ trực chuẩn, các $v_i$ trực chuẩn. $\sigma_i^2$ là các trị riêng dương của $X^\top X$.
+===
+Let $A$ be a real symmetric $n\times n$ matrix.
+
+(a) **Spectral theorem.** $A=Q\Lambda Q^\top$ with $Q$ orthogonal and $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ real. Equivalently $A=\sum_i\lambda_iq_iq_i^\top$.
+
+(b) $\lambda_{\max}=\max_{\|x\|=1}x^\top Ax$ and $\lambda_{\min}=\min_{\|x\|=1}x^\top Ax$, attained at the corresponding eigenvectors.
+
+(c) If $A\succeq0$, there is exactly one $B\succeq0$ with $B^2=A$, written $A^{1/2}$.
+
+(d) **SVD.** Every real $m\times n$ matrix $X$ of rank $r$ can be written $X=\sum_{i=1}^r\sigma_iu_iv_i^\top$ with $\sigma_i>0$, orthonormal $u_i$ and orthonormal $v_i$. The $\sigma_i^2$ are the positive eigenvalues of $X^\top X$.
+@@ cond sym | $A$ đối xứng | $A$ is symmetric
+@@ role
+Giữ cho phần bù vuông góc của một véctơ riêng bất biến, để lặp lại được lập luận.
+===
+It keeps the orthogonal complement of an eigenvector invariant, so the argument can be repeated.
+@@ counter
+$A=\begin{pmatrix}2&1\\0&1\end{pmatrix}$ có trị riêng $2$ và $1$ với véctơ riêng $(1,0)$ và $(1,-1)$, không vuông góc. $\max_{\|x\|=1}x^\top Ax=\tfrac{3+\sqrt2}2\approx2.21>2$: (b) cũng hỏng.
+===
+$A=\begin{pmatrix}2&1\\0&1\end{pmatrix}$ has eigenvalues $2$ and $1$ with eigenvectors $(1,0)$ and $(1,-1)$, not perpendicular. $\max_{\|x\|=1}x^\top Ax=\tfrac{3+\sqrt2}2\approx2.21>2$: (b) fails too.
+@@ weaker
+Trên $\mathbb{C}$, cơ sở trực chuẩn gồm véctơ riêng tồn tại khi và chỉ khi $A$ giao hoán với chuyển vị liên hợp của nó. SVD không cần giả thiết nào.
+===
+Over $\mathbb{C}$ an orthonormal basis of eigenvectors exists if and only if $A$ commutes with its conjugate transpose. The SVD needs no hypothesis.
+@@ cond - | $A$ có phần tử thực | $A$ has real entries
+@@ role
+Cho $x^\top Ax$ là số thực, để nói được lớn nhất.
+===
+It makes $x^\top Ax$ a real number, so that a largest value makes sense.
+@@ counter
+$A=\begin{pmatrix}1&i\\i&-1\end{pmatrix}$ đối xứng nhưng phức. $A^2=0$ và $A\ne0$, nên mọi trị riêng bằng $0$ và $A$ không chéo hóa được.
+===
+$A=\begin{pmatrix}1&i\\i&-1\end{pmatrix}$ is symmetric but complex. $A^2=0$ and $A\ne0$, so every eigenvalue is $0$ and $A$ is not diagonalizable.
+@@ weaker
+Với ma trận phức, thay đối xứng bằng Hermite: $A$ bằng chuyển vị liên hợp của nó.
+===
+For complex matrices replace symmetric by Hermitian: $A$ equals its conjugate transpose.
+@@ sketch
+Cực đại hóa $x^\top Ax$ trên mặt cầu, một tập compact. Tại điểm cực đại, mọi hướng tiếp tuyến có đạo hàm bằng $0$, và điều đó nói đúng rằng điểm ấy là véctơ riêng. Bỏ trục này đi và lặp lại trên phần còn lại.
+===
+Maximize $x^\top Ax$ on the sphere, a compact set. At the maximizer every tangent direction has zero derivative, which says exactly that the point is an eigenvector. Remove that axis and repeat on the rest.
+@@ step 1,2
+(a) và (b): điểm cực đại trên mặt cầu là một véctơ riêng.
+--
+$x\mapsto x^\top Ax$ là hàm thực (điều kiện 2), liên tục trên mặt cầu compact, nên đạt cực đại tại $q_1$. Cho $z\perp q_1$, $\|z\|=1$, và $\varphi(\theta)=x_\theta^\top Ax_\theta$ với $x_\theta=\cos\theta\,q_1+\sin\theta\,z$. $\varphi'(0)=2z^\top Aq_1$ (dùng điều kiện 1) phải bằng $0$. Vậy $Aq_1$ vuông góc với mọi $z\perp q_1$, tức $Aq_1=\lambda_1q_1$, và $\lambda_1=q_1^\top Aq_1$ là giá trị cực đại.
+
+Nếu $z\perp q_1$ thì $q_1\cdot Az=Aq_1\cdot z=\lambda_1q_1\cdot z=0$ (điều kiện 1): $A$ biến phần bù vuông góc của $q_1$ vào chính nó. Lặp lại trên không gian $n-1$ chiều ấy, sau $n$ bước được cơ sở trực chuẩn $q_1,\dots,q_n$ gồm véctơ riêng, tức $AQ=Q\Lambda$ và $A=Q\Lambda Q^\top$. Phần $\min$ của (b) áp dụng cho $-A$.
+===
+(a) and (b): the maximizer on the sphere is an eigenvector.
+--
+$x\mapsto x^\top Ax$ is real (condition 2) and continuous on the compact sphere, so it attains a maximum at $q_1$. Let $z\perp q_1$, $\|z\|=1$, and $\varphi(\theta)=x_\theta^\top Ax_\theta$ with $x_\theta=\cos\theta\,q_1+\sin\theta\,z$. $\varphi'(0)=2z^\top Aq_1$ (by condition 1) must be $0$. So $Aq_1$ is perpendicular to every $z\perp q_1$, that is $Aq_1=\lambda_1q_1$, and $\lambda_1=q_1^\top Aq_1$ is the maximum value.
+
+If $z\perp q_1$, then $q_1\cdot Az=Aq_1\cdot z=\lambda_1q_1\cdot z=0$ (condition 1): $A$ maps the orthogonal complement of $q_1$ into itself. Repeat on that $(n-1)$-dimensional space. After $n$ steps this gives an orthonormal basis $q_1,\dots,q_n$ of eigenvectors, that is $AQ=Q\Lambda$ and $A=Q\Lambda Q^\top$. The minimum in (b) applies this to $-A$.
+@@ step 1
+(c) Căn bậc hai.
+--
+*Tồn tại.* $A\succeq0$ cho mọi $\lambda_i\ge0$. Lấy $B=Q\Lambda^{1/2}Q^\top$.
+
+*Duy nhất.* Cho $B\succeq0$, $B^2=A$. Theo (a), $B$ có cơ sở trực chuẩn gồm véctơ riêng $Bw_i=\mu_iw_i$, $\mu_i\ge0$. Khi đó $Aw_i=\mu_i^2w_i$. Nên trên mỗi không gian riêng của $A$ ứng với $\lambda$, $B$ là phép nhân với $\sqrt\lambda$. Các không gian riêng này sinh ra $\mathbb{R}^n$, nên $B$ được xác định bởi $A$.
+===
+(c) The square root.
+--
+*Existence.* $A\succeq0$ gives $\lambda_i\ge0$ for all $i$. Take $B=Q\Lambda^{1/2}Q^\top$.
+
+*Uniqueness.* Let $B\succeq0$, $B^2=A$. By (a), $B$ has an orthonormal basis of eigenvectors $Bw_i=\mu_iw_i$, $\mu_i\ge0$. Then $Aw_i=\mu_i^2w_i$. So on each eigenspace of $A$ for $\lambda$, $B$ is multiplication by $\sqrt\lambda$. These eigenspaces span $\mathbb{R}^n$, so $A$ determines $B$.
+@@ step
+(d) SVD.
+--
+$X^\top X$ đối xứng và $\succeq0$, hạng $r$ (thẻ hạng và hạt nhân, phần (e)). Lấy cơ sở trực chuẩn $v_1,\dots,v_n$ gồm véctơ riêng, $X^\top Xv_i=\sigma_i^2v_i$, $\sigma_i>0$ khi và chỉ khi $i\le r$. Đặt $u_i=Xv_i/\sigma_i$ với $i\le r$. $u_i\cdot u_j=\frac{v_i^\top X^\top Xv_j}{\sigma_i\sigma_j}$ bằng $1$ nếu $i=j$ và $0$ nếu không. Với $i>r$, $\|Xv_i\|^2=0$. Hai ma trận $X$ và $\sum_{i\le r}\sigma_iu_iv_i^\top$ trùng nhau trên cơ sở $v_1,\dots,v_n$, nên bằng nhau.
+===
+(d) The SVD.
+--
+$X^\top X$ is symmetric and $\succeq0$, of rank $r$ (rank and kernel card, part (e)). Take an orthonormal basis $v_1,\dots,v_n$ of eigenvectors, $X^\top Xv_i=\sigma_i^2v_i$, with $\sigma_i>0$ if and only if $i\le r$. Put $u_i=Xv_i/\sigma_i$ for $i\le r$. $u_i\cdot u_j=\frac{v_i^\top X^\top Xv_j}{\sigma_i\sigma_j}$ is $1$ if $i=j$ and $0$ otherwise. For $i>r$, $\|Xv_i\|^2=0$. The matrices $X$ and $\sum_{i\le r}\sigma_iu_iv_i^\top$ agree on the basis $v_1,\dots,v_n$, so they are equal.
+@@ use Phân tích thành phần chính | Principal component analysis
+Với $\Sigma$ là ma trận hiệp phương sai, tổ hợp $q_1\cdot x$ có phương sai lớn nhất trong các tổ hợp có trọng số độ dài $1$, và giải thích tỷ phần $\lambda_1/\sum\lambda_i$.
+===
+With $\Sigma$ the covariance matrix, $q_1\cdot x$ has the largest variance among combinations with weights of length $1$, and explains the share $\lambda_1/\sum\lambda_i$.
+@@ use GLS | GLS
+$\Omega^{-1/2}$ biến sai số tương quan thành sai số không tương quan có cùng phương sai. Xem bài tập 3.
+===
+$\Omega^{-1/2}$ turns correlated errors into uncorrelated errors with equal variances. See exercise 3.
+@@ pit
+**Dùng PCA mà không để ý đơn vị đo.** Đổi một chuỗi từ tỷ sang triệu đồng nhân phương sai của nó với $10^6$ và nó chiếm thành phần chính thứ nhất.
+===
+**Running PCA without regard to units.** Changing one series from billions to millions multiplies its variance by $10^6$, and it takes over the first component.
+@@ pit
+**Nhầm giá trị kỳ dị với độ lớn trị riêng.** Chúng bằng nhau khi $A$ đối xứng. $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ có trị riêng $0,0$ và giá trị kỳ dị $1$.
+===
+**Confusing singular values with the moduli of eigenvalues.** They coincide when $A$ is symmetric. $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has eigenvalues $0,0$ and singular value $1$.
+@@ ex 1
+Phân tích phổ của $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ và tính $A^{1/2}$.
+===
+Find the spectral decomposition of $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and compute $A^{1/2}$.
+@@ hint
+Thử $(1,1)$ và $(1,-1)$.
+===
+Try $(1,1)$ and $(1,-1)$.
+@@ sol
+$\lambda=3$ với $q_1=\tfrac1{\sqrt2}(1,1)$; $\lambda=1$ với $q_2=\tfrac1{\sqrt2}(1,-1)$. $A^{1/2}=\sqrt3\,q_1q_1^\top+q_2q_2^\top=\tfrac12\begin{pmatrix}\sqrt3+1&\sqrt3-1\\\sqrt3-1&\sqrt3+1\end{pmatrix}$. Bình phương lại: phần tử $(1,1)$ là $\tfrac14\big((\sqrt3+1)^2+(\sqrt3-1)^2\big)=2$.
+===
+$\lambda=3$ with $q_1=\tfrac1{\sqrt2}(1,1)$; $\lambda=1$ with $q_2=\tfrac1{\sqrt2}(1,-1)$. $A^{1/2}=\sqrt3\,q_1q_1^\top+q_2q_2^\top=\tfrac12\begin{pmatrix}\sqrt3+1&\sqrt3-1\\\sqrt3-1&\sqrt3+1\end{pmatrix}$. Squaring back: entry $(1,1)$ is $\tfrac14\big((\sqrt3+1)^2+(\sqrt3-1)^2\big)=2$.
+@@ ex 2
+$n$ lợi suất có phương sai $1$ và mọi cặp có tương quan $c\in(0,1)$. (a) Tìm các trị riêng của ma trận hiệp phương sai. (b) Thành phần chính thứ nhất là gì và giải thích tỷ phần nào khi $n\to\infty$?
+===
+$n$ returns have variance $1$ and every pair has correlation $c\in(0,1)$. (a) Find the eigenvalues of the covariance matrix. (b) What is the first component, and which share does it explain as $n\to\infty$?
+@@ hint
+$\Sigma=(1-c)I+c\mathbf1\mathbf1^\top$.
+===
+$\Sigma=(1-c)I+c\mathbf1\mathbf1^\top$.
+@@ sol
+(a) $\Sigma\mathbf1=(1-c+cn)\mathbf1$. Với $z\perp\mathbf1$, $\Sigma z=(1-c)z$. Vậy một trị riêng $1+(n-1)c$ và $n-1$ trị riêng $1-c$.
+
+(b) $q_1=\mathbf1/\sqrt n$: trung bình cộng, tức một chỉ số thị trường. Tổng các trị riêng là $n$, nên tỷ phần là $\frac{1+(n-1)c}n\to c$.
+===
+(a) $\Sigma\mathbf1=(1-c+cn)\mathbf1$. For $z\perp\mathbf1$, $\Sigma z=(1-c)z$. So there is one eigenvalue $1+(n-1)c$ and $n-1$ eigenvalues $1-c$.
+
+(b) $q_1=\mathbf1/\sqrt n$: the average, a market index. The eigenvalues sum to $n$, so the share is $\frac{1+(n-1)c}n\to c$.
+@@ ex 3
+$y=X\beta+u$ với $E[u]=0$, $E[uu^\top]=\Omega\succ0$. (a) Chứng minh $\Omega^{-1/2}u$ có hiệp phương sai $I$. (b) Viết ước lượng OLS của mô hình đã biến đổi. (c) Chứng minh phương sai của một tổ hợp $a\cdot u$ với $\|a\|=1$ nằm giữa $\lambda_{\min}(\Omega)$ và $\lambda_{\max}(\Omega)$.
+===
+$y=X\beta+u$ with $E[u]=0$, $E[uu^\top]=\Omega\succ0$. (a) Prove that $\Omega^{-1/2}u$ has covariance $I$. (b) Write the OLS estimator of the transformed model. (c) Prove that the variance of $a\cdot u$ with $\|a\|=1$ lies between $\lambda_{\min}(\Omega)$ and $\lambda_{\max}(\Omega)$.
+@@ hint
+$\Omega^{-1/2}$ đối xứng.
+===
+$\Omega^{-1/2}$ is symmetric.
+@@ sol
+(a) $E[\Omega^{-1/2}uu^\top\Omega^{-1/2}]=\Omega^{-1/2}\Omega\,\Omega^{-1/2}=I$.
+
+(b) Với $\tilde X=\Omega^{-1/2}X$, $\tilde y=\Omega^{-1/2}y$: $\hat\beta=(\tilde X^\top\tilde X)^{-1}\tilde X^\top\tilde y=(X^\top\Omega^{-1}X)^{-1}X^\top\Omega^{-1}y$, khi $X$ có hạng cột đầy đủ.
+
+(c) $\operatorname{Var}(a\cdot u)=a^\top\Omega a$; dùng (b) của định lý.
+===
+(a) $E[\Omega^{-1/2}uu^\top\Omega^{-1/2}]=\Omega^{-1/2}\Omega\,\Omega^{-1/2}=I$.
+
+(b) With $\tilde X=\Omega^{-1/2}X$, $\tilde y=\Omega^{-1/2}y$: $\hat\beta=(\tilde X^\top\tilde X)^{-1}\tilde X^\top\tilde y=(X^\top\Omega^{-1}X)^{-1}X^\top\Omega^{-1}y$, when $X$ has full column rank.
+
+(c) $\operatorname{Var}(a\cdot u)=a^\top\Omega a$; use part (b) of the theorem.
+@@ note $\sigma_i$
+giá trị kỳ dị của $X$
+===
+the singular values of $X$
+@@ src axler | - | - | 243 | 7B Spectral Theorem | verified
+@@ src axler | - | - | 270 | 7E Singular Value Decomposition | verified

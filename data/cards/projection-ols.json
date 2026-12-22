@@ -1,0 +1,235 @@
+{
+ "id": "projection-ols",
+ "layer": 1,
+ "module": "1.9",
+ "order": 4,
+ "title": {
+  "vi": "Phép chiếu trực giao, OLS và Frisch–Waugh–Lovell",
+  "en": "Orthogonal projection, OLS and Frisch–Waugh–Lovell"
+ },
+ "hook": {
+  "vi": "Hệ số học vấn sau khi kiểm soát kinh nghiệm nghĩa là gì, chính xác? Dữ liệu nào đã bị bỏ đi?",
+  "en": "What exactly does the coefficient on schooling mean after controlling for experience? Which part of the data was removed?"
+ },
+ "intuition": {
+  "vi": "Xem $y$ là một điểm trong $\\mathbb{R}^n$ và các cột của $X$ sinh ra một mặt phẳng. OLS thả một đường vuông góc từ $y$ xuống mặt phẳng ấy. Chân đường vuông góc là giá trị dự báo, đoạn vuông góc là phần dư.\n\nKiểm soát một biến nghĩa là chiếu bỏ nó khỏi cả hai vế trước, rồi hồi quy phần còn lại lên phần còn lại.",
+  "en": "Read $y$ as a point in $\\mathbb{R}^n$ and let the columns of $X$ span a plane. OLS drops a perpendicular from $y$ to that plane. The foot is the fitted value, the perpendicular is the residual.\n\nControlling for a variable means projecting it out of both sides first, and then regressing what is left on what is left."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "phép chiếu trực giao",
+    "en": "orthogonal projection"
+   },
+   "text": {
+    "vi": "Với không gian con $S\\subseteq\\mathbb{R}^n$, $\\hat y\\in S$ là chiếu của $y$ lên $S$ nếu $(y-\\hat y)\\cdot s=0$ với mọi $s\\in S$.",
+    "en": "For a subspace $S\\subseteq\\mathbb{R}^n$, $\\hat y\\in S$ is the projection of $y$ on $S$ if $(y-\\hat y)\\cdot s=0$ for all $s\\in S$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $X$ là ma trận $n\\times k$ hạng $k$, $S=\\operatorname{im}X$, $y\\in\\mathbb{R}^n$, $P=X(X^\\top X)^{-1}X^\\top$ và $M=I-P$.\n\n(a) $\\hat y=Py$ là chiếu của $y$ lên $S$, và là điểm duy nhất của $S$ gần $y$ nhất. $P$ đối xứng, $P^2=P$, $\\operatorname{tr}P=k$.\n\n(b) $\\hat\\beta=(X^\\top X)^{-1}X^\\top y$ là nghiệm duy nhất của $\\min_b\\|y-Xb\\|$, và $\\|y\\|^2=\\|Py\\|^2+\\|My\\|^2$.\n\n(c) **Frisch–Waugh–Lovell.** Nếu $X=[X_1\\ X_2]$ và $M_1=I-X_1(X_1^\\top X_1)^{-1}X_1^\\top$, khối thứ hai của $\\hat\\beta$ là\n$$\\hat\\beta_2=(X_2^\\top M_1X_2)^{-1}X_2^\\top M_1y,$$\ntức hệ số khi hồi quy $M_1y$ lên $M_1X_2$, và hai hồi quy có cùng phần dư.",
+  "en": "Let $X$ be an $n\\times k$ matrix of rank $k$, $S=\\operatorname{im}X$, $y\\in\\mathbb{R}^n$, $P=X(X^\\top X)^{-1}X^\\top$ and $M=I-P$.\n\n(a) $\\hat y=Py$ is the projection of $y$ on $S$ and the unique point of $S$ closest to $y$. $P$ is symmetric, $P^2=P$, $\\operatorname{tr}P=k$.\n\n(b) $\\hat\\beta=(X^\\top X)^{-1}X^\\top y$ is the unique solution of $\\min_b\\|y-Xb\\|$, and $\\|y\\|^2=\\|Py\\|^2+\\|My\\|^2$.\n\n(c) **Frisch–Waugh–Lovell.** If $X=[X_1\\ X_2]$ and $M_1=I-X_1(X_1^\\top X_1)^{-1}X_1^\\top$, the second block of $\\hat\\beta$ is\n$$\\hat\\beta_2=(X_2^\\top M_1X_2)^{-1}X_2^\\top M_1y,$$\nthe coefficient from regressing $M_1y$ on $M_1X_2$, and the two regressions have the same residuals."
+ },
+ "conditions": [
+  {
+   "viz_key": "rank",
+   "cond": {
+    "vi": "$X$ có hạng cột đầy đủ $k$",
+    "en": "$X$ has full column rank $k$"
+   },
+   "role": {
+    "vi": "Làm $X^\\top X$ khả nghịch, nên mỗi điểm của $S$ ứng với một $b$ duy nhất.",
+    "en": "It makes $X^\\top X$ invertible, so each point of $S$ comes from a single $b$."
+   },
+   "counterexample": {
+    "vi": "$X=[x\\ \\ x]$ với $x=(2,1)$: mọi $b$ có $b_1+b_2$ bằng cùng một số cho cùng $Xb$. $\\hat y$ vẫn duy nhất, nhưng $\\hat\\beta$ thì không.",
+    "en": "$X=[x\\ \\ x]$ with $x=(2,1)$: all $b$ with the same $b_1+b_2$ give the same $Xb$. $\\hat y$ is still unique, but $\\hat\\beta$ is not."
+   },
+   "weaker": {
+    "vi": "Không cần để có $\\hat y$ và phần dư. Phần mềm bỏ bớt cột trùng hoặc chọn $\\hat\\beta$ có chuẩn nhỏ nhất.",
+    "en": "It is not needed for $\\hat y$ and the residuals. Software drops redundant columns or picks the $\\hat\\beta$ of smallest norm."
+   }
+  },
+  {
+   "viz_key": "orth",
+   "cond": {
+    "vi": "Phần dư vuông góc với $S$ (cùng tích vô hướng dùng để đo khoảng cách)",
+    "en": "The residual is perpendicular to $S$ (in the inner product that measures distance)"
+   },
+   "role": {
+    "vi": "Cho định lý Pythagoras, nhờ đó mọi điểm khác của $S$ đều xa hơn.",
+    "en": "It gives the Pythagorean identity, which makes every other point of $S$ farther away."
+   },
+   "counterexample": {
+    "vi": "$P=\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$ có $P^2=P$ và ảnh là trục hoành, nhưng không đối xứng. Nó đưa $(0,1)$ tới $(1,0)$, cách $\\sqrt2$, trong khi $(0,0)$ chỉ cách $1$.",
+    "en": "$P=\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$ has $P^2=P$ and maps onto the horizontal axis, but is not symmetric. It sends $(0,1)$ to $(1,0)$ at distance $\\sqrt2$, while $(0,0)$ is at distance $1$."
+   },
+   "weaker": {
+    "vi": "GLS dùng khoảng cách $\\sqrt{e^\\top\\Omega^{-1}e}$; phép chiếu khi đó vuông góc theo tích vô hướng $a^\\top\\Omega^{-1}b$. Biến công cụ dùng phép chiếu xiên một cách có chủ đích.",
+    "en": "GLS measures distance by $\\sqrt{e^\\top\\Omega^{-1}e}$; the projection is then perpendicular for the inner product $a^\\top\\Omega^{-1}b$. Instrumental variables use an oblique projection on purpose."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Kiểm tra trực tiếp rằng $y-Py$ vuông góc với mọi cột của $X$, rồi dùng Pythagoras. Với (c), nhân phương trình hồi quy đầy đủ với $M_1$ để xóa $X_1$.",
+  "en": "Check directly that $y-Py$ is perpendicular to every column of $X$, then use Pythagoras. For (c), multiply the full regression equation by $M_1$ to wipe out $X_1$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) và (b).",
+    "en": "(a) and (b)."
+   },
+   "argument": {
+    "vi": "$X^\\top X$ khả nghịch vì hạng của nó là $k$ (điều kiện 1). $X^\\top(y-Py)=X^\\top y-X^\\top y=0$, nên $y-Py$ vuông góc với $S$, và $Py=X\\hat\\beta\\in S$. Với $s\\in S$, $Py-s\\in S$, nên (điều kiện 2)\n$$\\|y-s\\|^2=\\|y-Py\\|^2+\\|Py-s\\|^2\\ge\\|y-Py\\|^2,$$\ndấu bằng chỉ khi $s=Py$. Với $s=0$ được đẳng thức của (b). $X\\hat\\beta=Xb$ kéo theo $b=\\hat\\beta$ theo điều kiện 1.\n\n$P^\\top=P$ và $P^2=X(X^\\top X)^{-1}X^\\top X(X^\\top X)^{-1}X^\\top=P$. $\\operatorname{tr}P=\\operatorname{tr}\\big((X^\\top X)^{-1}X^\\top X\\big)=\\operatorname{tr}I_k=k$.",
+    "en": "$X^\\top X$ is invertible because its rank is $k$ (condition 1). $X^\\top(y-Py)=X^\\top y-X^\\top y=0$, so $y-Py$ is perpendicular to $S$, and $Py=X\\hat\\beta\\in S$. For $s\\in S$, $Py-s\\in S$, so (condition 2)\n$$\\|y-s\\|^2=\\|y-Py\\|^2+\\|Py-s\\|^2\\ge\\|y-Py\\|^2,$$\nwith equality only if $s=Py$. Taking $s=0$ gives the identity in (b). $X\\hat\\beta=Xb$ implies $b=\\hat\\beta$ by condition 1.\n\n$P^\\top=P$ and $P^2=X(X^\\top X)^{-1}X^\\top X(X^\\top X)^{-1}X^\\top=P$. $\\operatorname{tr}P=\\operatorname{tr}\\big((X^\\top X)^{-1}X^\\top X\\big)=\\operatorname{tr}I_k=k$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Frisch–Waugh–Lovell.",
+    "en": "(c) Frisch–Waugh–Lovell."
+   },
+   "argument": {
+    "vi": "Viết $y=X_1\\hat\\beta_1+X_2\\hat\\beta_2+e$ với $X^\\top e=0$. $M_1X_1=0$, và $M_1e=e$ vì $X_1^\\top e=0$. Nhân với $M_1$: $M_1y=M_1X_2\\hat\\beta_2+e$. Hơn nữa $(M_1X_2)^\\top e=X_2^\\top M_1e=X_2^\\top e=0$. Vậy $e$ vuông góc với các cột của $M_1X_2$, và theo (a) đó là phần dư khi hồi quy $M_1y$ lên $M_1X_2$, với hệ số $\\hat\\beta_2$.\n\nHệ số ấy duy nhất: nếu $M_1X_2c=0$ thì $X_2c\\in\\operatorname{im}X_1$, và điều kiện 1 cho $c=0$. Công thức là (b) cho $M_1X_2$, dùng $M_1^\\top M_1=M_1$.",
+    "en": "Write $y=X_1\\hat\\beta_1+X_2\\hat\\beta_2+e$ with $X^\\top e=0$. $M_1X_1=0$, and $M_1e=e$ because $X_1^\\top e=0$. Multiply by $M_1$: $M_1y=M_1X_2\\hat\\beta_2+e$. Also $(M_1X_2)^\\top e=X_2^\\top M_1e=X_2^\\top e=0$. So $e$ is perpendicular to the columns of $M_1X_2$, and by (a) it is the residual from regressing $M_1y$ on $M_1X_2$, with coefficient $\\hat\\beta_2$.\n\nThat coefficient is unique: if $M_1X_2c=0$, then $X_2c\\in\\operatorname{im}X_1$, and condition 1 gives $c=0$. The formula is (b) for $M_1X_2$, using $M_1^\\top M_1=M_1$."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Hiệu ứng cố định",
+    "en": "Fixed effects"
+   },
+   "where": {
+    "vi": "Khi $X_1$ là các biến giả đơn vị, $M_1$ trừ đi trung bình của mỗi đơn vị. FWL nói rằng ước lượng within và ước lượng có biến giả là một.",
+    "en": "When $X_1$ contains unit dummies, $M_1$ subtracts the mean of each unit. FWL says that the within estimator and the dummy variable estimator are the same."
+   }
+  },
+  {
+   "ref": {
+    "vi": "DID với thời điểm can thiệp khác nhau",
+    "en": "Difference-in-differences with staggered timing"
+   },
+   "where": {
+    "vi": "Biến can thiệp sau khi trừ hiệu ứng cố định hai chiều có thể âm ở một số quan sát đã được can thiệp. Vì vậy hệ số TWFE có thể đặt trọng số âm lên vài hiệu ứng.",
+    "en": "Treatment after two-way fixed effects are projected out can be negative for some treated observations. So the TWFE coefficient can put negative weight on some effects."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc phần dư vuông góc với $X$ như bằng chứng của ngoại sinh.** $X^\\top e=0$ đúng theo cách tính, với mọi dữ liệu. Ngoại sinh là giả thiết về sai số $u$, không quan sát được.",
+   "en": "**Reading $X^\\top e=0$ as evidence of exogeneity.** It holds by construction for any data. Exogeneity is an assumption about the unobserved error $u$."
+  },
+  {
+   "vi": "**Dùng sai số chuẩn của hồi quy bước hai mà không chỉnh bậc tự do.** FWL cho đúng hệ số và phần dư, nhưng mẫu số phải là $n-k$, không phải $n-k_2$.",
+   "en": "**Using second-stage standard errors without adjusting degrees of freedom.** FWL gives the right coefficient and residuals, but the denominator must be $n-k$, not $n-k_2$."
+  }
+ ],
+ "prereqs": [
+  "rank-nullity"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$x=(1,2,3)$, $y=(1,2,2)$. Hồi quy $y$ lên hằng số và $x$. Tìm $\\hat\\beta$, phần dư, và kiểm tra tính vuông góc.",
+    "en": "$x=(1,2,3)$, $y=(1,2,2)$. Regress $y$ on a constant and $x$. Find $\\hat\\beta$, the residuals, and check orthogonality."
+   },
+   "hints": [
+    {
+     "vi": "Dùng FWL: trừ trung bình trước.",
+     "en": "Use FWL: subtract means first."
+    }
+   ],
+   "solution": {
+    "vi": "$x-\\bar x=(-1,0,1)$, độ dốc $\\frac{-1+2}{2}=\\tfrac12$, hằng số $\\tfrac53-\\tfrac12\\cdot2=\\tfrac23$. $\\hat y=(\\tfrac76,\\tfrac53,\\tfrac{13}6)$, $e=(-\\tfrac16,\\tfrac13,-\\tfrac16)$. Tổng bằng $0$ và $x\\cdot e=-\\tfrac16+\\tfrac23-\\tfrac12=0$.",
+    "en": "$x-\\bar x=(-1,0,1)$, slope $\\frac{-1+2}{2}=\\tfrac12$, constant $\\tfrac53-\\tfrac12\\cdot2=\\tfrac23$. $\\hat y=(\\tfrac76,\\tfrac53,\\tfrac{13}6)$, $e=(-\\tfrac16,\\tfrac13,-\\tfrac16)$. The sum is $0$ and $x\\cdot e=-\\tfrac16+\\tfrac23-\\tfrac12=0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Biến bị bỏ sót.** Hồi quy dài $y=X_1\\hat\\beta_1+X_2\\hat\\beta_2+e$, hồi quy ngắn $y$ chỉ lên $X_1$ cho $\\tilde\\beta_1$. Chứng minh $\\tilde\\beta_1=\\hat\\beta_1+\\hat\\Pi\\hat\\beta_2$ với $\\hat\\Pi=(X_1^\\top X_1)^{-1}X_1^\\top X_2$. Khi nào hai hệ số bằng nhau?",
+    "en": "**Omitted variables.** The long regression is $y=X_1\\hat\\beta_1+X_2\\hat\\beta_2+e$; the short regression of $y$ on $X_1$ alone gives $\\tilde\\beta_1$. Prove $\\tilde\\beta_1=\\hat\\beta_1+\\hat\\Pi\\hat\\beta_2$ with $\\hat\\Pi=(X_1^\\top X_1)^{-1}X_1^\\top X_2$. When are the two equal?"
+   },
+   "hints": [
+    {
+     "vi": "Nhân hồi quy dài với $(X_1^\\top X_1)^{-1}X_1^\\top$.",
+     "en": "Multiply the long regression by $(X_1^\\top X_1)^{-1}X_1^\\top$."
+    }
+   ],
+   "solution": {
+    "vi": "$X_1^\\top e=0$, nên $\\tilde\\beta_1=(X_1^\\top X_1)^{-1}X_1^\\top y=\\hat\\beta_1+\\hat\\Pi\\hat\\beta_2+0$. Đây là đồng nhất thức đại số, không cần giả thiết xác suất. Chúng bằng nhau khi và chỉ khi $\\hat\\Pi\\hat\\beta_2=0$; hai trường hợp quen thuộc là $\\hat\\beta_2=0$ và $X_1^\\top X_2=0$.",
+    "en": "$X_1^\\top e=0$, so $\\tilde\\beta_1=(X_1^\\top X_1)^{-1}X_1^\\top y=\\hat\\beta_1+\\hat\\Pi\\hat\\beta_2+0$. This is an algebraic identity and needs no probability. They are equal if and only if $\\hat\\Pi\\hat\\beta_2=0$; the two familiar cases are $\\hat\\beta_2=0$ and $X_1^\\top X_2=0$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Đòn bẩy.** Cho $h_i=P_{ii}$. (a) Chứng minh $0\\le h_i\\le1$ và $\\sum h_i=k$. (b) Chứng minh nếu $h_i=1$ thì phần dư $e_i=0$ với mọi $y$. (c) Cho ví dụ có $h_i=1$.",
+    "en": "**Leverage.** Let $h_i=P_{ii}$. (a) Prove $0\\le h_i\\le1$ and $\\sum h_i=k$. (b) Prove that $h_i=1$ makes the residual $e_i=0$ for every $y$. (c) Give an example with $h_i=1$."
+   },
+   "hints": [
+    {
+     "vi": "$P=P^\\top P$, đọc phần tử $(i,i)$.",
+     "en": "$P=P^\\top P$; read entry $(i,i)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $h_i=\\sum_jP_{ij}^2\\ge h_i^2$, nên $h_i\\ge0$ và $h_i(1-h_i)\\ge0$. $\\sum h_i=\\operatorname{tr}P=k$.\n\n(b) $h_i=1$ cho $\\sum_{j\\ne i}P_{ij}^2=h_i-h_i^2=0$, nên hàng $i$ của $P$ là véctơ đơn vị và $\\hat y_i=y_i$.\n\n(c) Một biến giả chỉ bằng $1$ ở quan sát $i$: quan sát ấy được khớp hoàn toàn.",
+    "en": "(a) $h_i=\\sum_jP_{ij}^2\\ge h_i^2$, so $h_i\\ge0$ and $h_i(1-h_i)\\ge0$. $\\sum h_i=\\operatorname{tr}P=k$.\n\n(b) $h_i=1$ gives $\\sum_{j\\ne i}P_{ij}^2=h_i-h_i^2=0$, so row $i$ of $P$ is a unit vector and $\\hat y_i=y_i$.\n\n(c) A dummy equal to $1$ only for observation $i$: that observation is fitted exactly."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "qe-orth-proj",
+   "ch": "",
+   "section": "1.3",
+   "result": "Theorem 1.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "qe-orth-proj",
+   "ch": "",
+   "section": "1.6",
+   "result": "Theorem 1.5",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "axler",
+   "ch": "",
+   "section": "6C Orthogonal Complements and Minimization Problems",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 211,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$P,\\ M$",
+   "meaning": {
+    "vi": "phép chiếu lên $\\operatorname{im}X$ và phép lấy phần dư",
+    "en": "the projection on $\\operatorname{im}X$ and the residual maker"
+   }
+  }
+ ],
+ "viz": "projection-ols"
+}

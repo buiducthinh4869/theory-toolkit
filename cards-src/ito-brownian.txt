@@ -1,0 +1,179 @@
+@@ id ito-brownian | ito-brownian | 1 | 1.6 | 8 | hjb lln-clt martingales
+@@ title
+Chuyển động Brown và công thức Itô
+===
+Brownian motion and Itô's formula
+@@ hook
+Một cổ phiếu có lợi suất trung bình $5\%$ mỗi năm nhưng rất biến động. Vì sao tài sản của phần lớn người nắm giữ tăng chậm hơn $5\%$?
+===
+A stock has a mean return of $5\%$ a year but is very volatile. Why does the wealth of most holders grow more slowly than $5\%$?
+@@ intuition
+Trong một khoảng $dt$, chuyển động Brown thay đổi cỡ $\sqrt{dt}$, lớn hơn $dt$ rất nhiều. Vì vậy bình phương của thay đổi có cỡ $dt$ và không bỏ qua được như trong giải tích thường.
+
+Công thức Itô là khai triển Taylor bậc hai với quy tắc $(dW)^2=dt$. Số hạng thêm $\tfrac12\sigma^2f''$ là hiệu ứng Jensen tích lũy theo thời gian.
+===
+Over an interval $dt$, Brownian motion moves by about $\sqrt{dt}$, much more than $dt$. So the square of the change is of order $dt$ and cannot be ignored as in ordinary calculus.
+
+Itô's formula is a second-order Taylor expansion with the rule $(dW)^2=dt$. The extra term $\tfrac12\sigma^2f''$ is the Jensen effect accumulated over time.
+@@ def chuyển động Brown | Brownian motion
+$W_0=0$; các bước tăng trên những khoảng rời nhau độc lập; $W_t-W_s\sim N(0,t-s)$ với $s<t$; đường đi liên tục.
+===
+$W_0=0$; increments over disjoint intervals are independent; $W_t-W_s\sim N(0,t-s)$ for $s<t$; paths are continuous.
+@@ def quá trình Itô | Itô process
+$dX=a_t\,dt+b_t\,dW$ nghĩa là $X_t=X_0+\int_0^ta_s\,ds+\int_0^tb_s\,dW_s$, với $a,b$ không nhìn trước tương lai. Tích phân $\int b\,dW$ là giới hạn của $\sum b_{t_i}(W_{t_{i+1}}-W_{t_i})$, lấy $b$ ở đầu trái.
+===
+$dX=a_t\,dt+b_t\,dW$ means $X_t=X_0+\int_0^ta_s\,ds+\int_0^tb_s\,dW_s$, with $a,b$ not anticipating the future. The integral $\int b\,dW$ is the limit of $\sum b_{t_i}(W_{t_{i+1}}-W_{t_i})$, with $b$ at the left endpoint.
+@@ statement
+(a) **Biến phân bậc hai.** Với phân hoạch đều $t_i=it/n$, $\sum_{i<n}(W_{t_{i+1}}-W_{t_i})^2\to t$ trong $L^2$.
+
+(b) **Công thức Itô.** Nếu $dX=a\,dt+b\,dW$ và $f(t,x)$ có $f_t$, $f_x$, $f_{xx}$ liên tục, thì
+$$df(t,X_t)=\big(f_t+af_x+\tfrac12b^2f_{xx}\big)dt+bf_x\,dW.$$
+
+(c) Nếu $E\int_0^Tb_s^2ds<\infty$, $\int_0^tb_s\,dW_s$ là martingale trên $[0,T]$, nên có kỳ vọng $0$.
+
+(d) **HJB ngẫu nhiên.** Với $dx=g(x,y)dt+s(x,y)dW$, phương trình HJB là $\rho V=\max_y\{f(x,y)+V'(x)g(x,y)+\tfrac12s(x,y)^2V''(x)\}$. Nếu $V$ khả vi liên tục hai lần thỏa phương trình này và các điều kiện khả tích, biên đúng, thì $V$ là hàm giá trị.
+===
+(a) **Quadratic variation.** With the even partition $t_i=it/n$, $\sum_{i<n}(W_{t_{i+1}}-W_{t_i})^2\to t$ in $L^2$.
+
+(b) **Itô's formula.** If $dX=a\,dt+b\,dW$ and $f(t,x)$ has continuous $f_t$, $f_x$, $f_{xx}$, then
+$$df(t,X_t)=\big(f_t+af_x+\tfrac12b^2f_{xx}\big)dt+bf_x\,dW.$$
+
+(c) If $E\int_0^Tb_s^2ds<\infty$, $\int_0^tb_s\,dW_s$ is a martingale on $[0,T]$, so it has expectation $0$.
+
+(d) **Stochastic HJB.** With $dx=g(x,y)dt+s(x,y)dW$ the HJB equation is $\rho V=\max_y\{f(x,y)+V'(x)g(x,y)+\tfrac12s(x,y)^2V''(x)\}$. If a twice continuously differentiable $V$ satisfies it, and the integrability and boundary conditions hold, then $V$ is the value function.
+@@ cond qv | $W$ có biến phân bậc hai $t$ | $W$ has quadratic variation $t$
+@@ role
+Sinh ra số hạng $\tfrac12b^2f_{xx}$.
+===
+It produces the term $\tfrac12b^2f_{xx}$.
+@@ counter
+Thay $W$ bằng một đường trơn $w_t$ với $w_0=0$: $\sum(\Delta w)^2\to0$, và $d(w^2)=2w\,dw$ không có số hạng thêm. Dùng quy tắc ấy cho $W$ cho $E[W_t^2]=0$, trong khi giá trị đúng là $t$.
+===
+Replace $W$ by a smooth path $w_t$ with $w_0=0$: $\sum(\Delta w)^2\to0$, and $d(w^2)=2w\,dw$ has no extra term. Applying that rule to $W$ gives $E[W_t^2]=0$, while the true value is $t$.
+@@ weaker
+Với một martingale liên tục bất kỳ, thay $b^2dt$ bằng vi phân của biến phân bậc hai của nó.
+===
+For any continuous martingale replace $b^2dt$ by the differential of its quadratic variation.
+@@ cond c2 | $f$ khả vi liên tục hai lần theo $x$ | $f$ is twice continuously differentiable in $x$
+@@ role
+Cho phép dừng Taylor ở bậc hai.
+===
+It allows Taylor's expansion to stop at order two.
+@@ counter
+$f(x)=|x|$: $f''=0$ ở mọi $x\ne0$, nên công thức ngây thơ nói $|W_t|$ không có xu hướng. Nhưng $E|W_t|=\sqrt{2t/\pi}>0$. Phần thiếu tích lũy tại $0$, nơi $f$ có góc.
+===
+$f(x)=|x|$: $f''=0$ for every $x\ne0$, so the naive formula says $|W_t|$ has no drift. But $E|W_t|=\sqrt{2t/\pi}>0$. The missing part accumulates at $0$, where $f$ has a kink.
+@@ weaker
+$f'$ liên tục và $f''$ liên tục từng khúc là đủ. Đó là trường hợp của hàm giá trị khi nối trơn ở ngưỡng đầu tư.
+===
+Continuous $f'$ with piecewise continuous $f''$ is enough. This is the case of a value function that pastes smoothly at an investment threshold.
+@@ cond - | Lấy $b$ ở đầu trái, không nhìn trước | $b$ is taken at the left endpoint, without anticipation
+@@ role
+Làm mỗi số hạng $b_{t_i}\Delta W$ có trung bình $0$.
+===
+It gives each term $b_{t_i}\Delta W$ mean $0$.
+@@ counter
+Lấy ở đầu phải: $\sum W_{t_{i+1}}\Delta W_i-\sum W_{t_i}\Delta W_i=\sum(\Delta W_i)^2\to t$. Cùng tích phân $\int W\,dW$ được hai giá trị cách nhau $t$, và lợi nhuận kỳ vọng dương đến từ việc biết trước bước giá.
+===
+At the right endpoint: $\sum W_{t_{i+1}}\Delta W_i-\sum W_{t_i}\Delta W_i=\sum(\Delta W_i)^2\to t$. The same integral $\int W\,dW$ takes two values that differ by $t$, and the positive expected gain comes from knowing the price step in advance.
+@@ weaker
+Lấy trung điểm được tích phân Stratonovich, theo quy tắc dây chuyền thường nhưng không là martingale.
+===
+Midpoints give the Stratonovich integral, which follows the ordinary chain rule but is not a martingale.
+@@ sketch
+Viết $f(W_t)-f(0)$ thành tổng các bước nhỏ và khai triển Taylor. Bậc một thành tích phân Itô. Bậc hai thành $\tfrac12\int f''dt$ vì $(\Delta W)^2$ trung bình đúng bằng $\Delta t$ và dao động của nó triệt tiêu. Bậc ba về $0$.
+===
+Write $f(W_t)-f(0)$ as a sum of small steps and expand by Taylor. The first order becomes the Itô integral. The second becomes $\tfrac12\int f''dt$ because $(\Delta W)^2$ averages exactly $\Delta t$ and its fluctuations cancel. The third order vanishes.
+@@ step 1
+(a) Biến phân bậc hai.
+--
+$\Delta W_i\sim N(0,\Delta)$, $\Delta=t/n$, độc lập. $E\sum(\Delta W_i)^2=t$. $\operatorname{Var}(\Delta W_i^2)=E[\Delta W_i^4]-\Delta^2=3\Delta^2-\Delta^2=2\Delta^2$. Vậy $E\big[(\sum(\Delta W_i)^2-t)^2\big]=2n\Delta^2=2t^2/n\to0$.
+===
+(a) Quadratic variation.
+--
+$\Delta W_i\sim N(0,\Delta)$, $\Delta=t/n$, independent. $E\sum(\Delta W_i)^2=t$. $\operatorname{Var}(\Delta W_i^2)=E[\Delta W_i^4]-\Delta^2=3\Delta^2-\Delta^2=2\Delta^2$. So $E\big[(\sum(\Delta W_i)^2-t)^2\big]=2n\Delta^2=2t^2/n\to0$.
+@@ step 1,2,3
+(b) Công thức Itô cho $f(W_t)$, với $f$ có ba đạo hàm liên tục và bị chặn.
+--
+Taylor tại $W_i=W_{t_i}$ (điều kiện 3 cho biết lấy đầu trái):
+$$f(W_t)-f(0)=\sum f'(W_i)\Delta W_i+\tfrac12\sum f''(W_i)(\Delta W_i)^2+R_n,\quad|R_n|\le C\sum|\Delta W_i|^3.$$
+$E|R_n|\le C'n\Delta^{3/2}\to0$. Tổng đầu tới $\int f'(W)dW$ theo định nghĩa. Với tổng thứ hai, đặt $\eta_i=(\Delta W_i)^2-\Delta$, có trung bình $0$ và độc lập với $W_i$ cùng các $\eta_j$, $j<i$. Các số hạng chéo có kỳ vọng $0$, nên $E\big[(\sum f''(W_i)\eta_i)^2\big]=\sum E[f''(W_i)^2]\,2\Delta^2\le C''n\Delta^2\to0$ (điều kiện 1, 2). Và $\sum f''(W_i)\Delta\to\int_0^tf''(W_s)ds$ vì đường đi liên tục.
+
+Trường hợp chung (quá trình Itô, $f$ chỉ khả vi liên tục hai lần) dùng xấp xỉ và dừng quá trình; trích dẫn từ Durrett, chương 7.
+===
+(b) Itô's formula for $f(W_t)$, with $f$ having three bounded continuous derivatives.
+--
+Taylor at $W_i=W_{t_i}$ (condition 3 says to use the left endpoint):
+$$f(W_t)-f(0)=\sum f'(W_i)\Delta W_i+\tfrac12\sum f''(W_i)(\Delta W_i)^2+R_n,\quad|R_n|\le C\sum|\Delta W_i|^3.$$
+$E|R_n|\le C'n\Delta^{3/2}\to0$. The first sum tends to $\int f'(W)dW$ by definition. For the second, put $\eta_i=(\Delta W_i)^2-\Delta$, which has mean $0$ and is independent of $W_i$ and of $\eta_j$, $j<i$. Cross terms have expectation $0$, so $E\big[(\sum f''(W_i)\eta_i)^2\big]=\sum E[f''(W_i)^2]\,2\Delta^2\le C''n\Delta^2\to0$ (conditions 1, 2). And $\sum f''(W_i)\Delta\to\int_0^tf''(W_s)ds$ because paths are continuous.
+
+The general case (Itô processes, $f$ only twice continuously differentiable) uses approximation and stopping; it is cited from Durrett, chapter 7.
+@@ step 3
+(c) và (d).
+--
+(c) Với tổng xấp xỉ, $E[b_{t_i}\Delta W_i|\mathcal F_{t_i}]=b_{t_i}\cdot0$ (điều kiện 3): một martingale rời rạc. Điều kiện bình phương khả tích giữ tính chất này khi qua giới hạn trong $L^2$ (trích dẫn).
+
+(d) Áp dụng (b) cho $e^{-\rho t}V(x_t)$: xu hướng là $e^{-\rho t}\big(V'g+\tfrac12s^2V''-\rho V\big)\le-e^{-\rho t}f$. Lấy kỳ vọng, số hạng $dW$ biến mất theo (c), và lập luận của định lý kiểm chứng trong thẻ HJB dùng lại nguyên vẹn.
+===
+(c) and (d).
+--
+(c) For the approximating sums $E[b_{t_i}\Delta W_i|\mathcal F_{t_i}]=b_{t_i}\cdot0$ (condition 3): a discrete martingale. Square integrability preserves this in the $L^2$ limit (cited).
+
+(d) Apply (b) to $e^{-\rho t}V(x_t)$: the drift is $e^{-\rho t}\big(V'g+\tfrac12s^2V''-\rho V\big)\le-e^{-\rho t}f$. In expectation the $dW$ term vanishes by (c), and the verification argument of the HJB card carries over unchanged.
+@@ use Merton (1969), Review of Economics and Statistics 51(3) | Merton (1969), Review of Economics and Statistics 51(3)
+Tỷ trọng cổ phiếu tối ưu là một hằng số: phần bù rủi ro chia cho phương sai và hệ số sợ rủi ro. Xem bài tập 3.
+===
+The optimal stock share is a constant: the risk premium divided by the variance and by risk aversion. See exercise 3.
+@@ use Black và Scholes (1973), Journal of Political Economy 81(3) | Black and Scholes (1973), Journal of Political Economy 81(3)
+Itô cho giá quyền chọn, rồi chọn danh mục để số hạng $dW$ triệt tiêu, để lại một phương trình đạo hàm riêng.
+===
+Apply Itô to the option price, choose a portfolio that cancels the $dW$ term, and a partial differential equation remains.
+@@ pit
+**Đọc $\ln S$ như có xu hướng $\mu$.** Xu hướng của $\ln S$ là $\mu-\tfrac12\sigma^2$. Đây là câu trả lời cho câu hỏi mở đầu.
+===
+**Reading $\ln S$ as having drift $\mu$.** The drift of $\ln S$ is $\mu-\tfrac12\sigma^2$. This answers the opening question.
+@@ pit
+**Coi $dW/dt$ là một hàm.** Đường đi của $W$ không khả vi tại bất kỳ điểm nào, với xác suất $1$. $dW$ chỉ có nghĩa bên trong tích phân.
+===
+**Treating $dW/dt$ as a function.** Paths of $W$ are nowhere differentiable with probability $1$. $dW$ has meaning only inside an integral.
+@@ ex 1
+$dS=\mu S\,dt+\sigma S\,dW$, $S_0>0$. (a) Tìm $d\ln S$ và $S_t$. (b) Tính $E[S_t]$ và trung vị của $S_t$. (c) Với $\mu=0.05$, $\sigma=0.4$, so sánh sau $10$ năm.
+===
+$dS=\mu S\,dt+\sigma S\,dW$, $S_0>0$. (a) Find $d\ln S$ and $S_t$. (b) Compute $E[S_t]$ and the median of $S_t$. (c) With $\mu=0.05$, $\sigma=0.4$ compare them after $10$ years.
+@@ hint
+$f=\ln x$, $f''=-1/x^2$. $E[e^{\sigma W_t}]=e^{\sigma^2t/2}$.
+===
+$f=\ln x$, $f''=-1/x^2$. $E[e^{\sigma W_t}]=e^{\sigma^2t/2}$.
+@@ sol
+(a) $d\ln S=(\mu-\tfrac12\sigma^2)dt+\sigma\,dW$, $S_t=S_0e^{(\mu-\sigma^2/2)t+\sigma W_t}$. (b) $E[S_t]=S_0e^{\mu t}$; trung vị $S_0e^{(\mu-\sigma^2/2)t}$. (c) $\mu-\tfrac12\sigma^2=-0.03$. Trung bình tăng $e^{0.5}\approx1.65$ lần, trung vị còn $e^{-0.3}\approx0.74$: hơn một nửa số người bị lỗ dù trung bình có lãi.
+===
+(a) $d\ln S=(\mu-\tfrac12\sigma^2)dt+\sigma\,dW$, $S_t=S_0e^{(\mu-\sigma^2/2)t+\sigma W_t}$. (b) $E[S_t]=S_0e^{\mu t}$; the median is $S_0e^{(\mu-\sigma^2/2)t}$. (c) $\mu-\tfrac12\sigma^2=-0.03$. The mean grows by a factor $e^{0.5}\approx1.65$, the median falls to $e^{-0.3}\approx0.74$: more than half of the holders lose although the mean gains.
+@@ ex 2
+**Ornstein–Uhlenbeck.** $dX=-\theta X\,dt+\sigma\,dW$, $\theta>0$, $X_0=x_0$. (a) Dùng $f=e^{\theta t}x$ để giải. (b) Tìm trung bình và phương sai, và giới hạn khi $t\to\infty$. (c) Liên hệ với AR(1).
+===
+**Ornstein–Uhlenbeck.** $dX=-\theta X\,dt+\sigma\,dW$, $\theta>0$, $X_0=x_0$. (a) Solve it with $f=e^{\theta t}x$. (b) Find the mean and the variance, and their limits as $t\to\infty$. (c) Relate it to an AR(1).
+@@ hint
+$\operatorname{Var}\int_0^tb_s\,dW_s=\int_0^tb_s^2ds$ khi $b$ không ngẫu nhiên.
+===
+$\operatorname{Var}\int_0^tb_s\,dW_s=\int_0^tb_s^2ds$ for nonrandom $b$.
+@@ sol
+(a) $d(e^{\theta t}X)=\sigma e^{\theta t}dW$, nên $X_t=e^{-\theta t}x_0+\sigma\int_0^te^{-\theta(t-s)}dW_s$. (b) Trung bình $e^{-\theta t}x_0\to0$; phương sai $\sigma^2\frac{1-e^{-2\theta t}}{2\theta}\to\frac{\sigma^2}{2\theta}$. (c) Quan sát cách nhau $1$ đơn vị: AR(1) với hệ số $e^{-\theta}$ và phương sai nhiễu $\sigma^2\frac{1-e^{-2\theta}}{2\theta}$.
+===
+(a) $d(e^{\theta t}X)=\sigma e^{\theta t}dW$, so $X_t=e^{-\theta t}x_0+\sigma\int_0^te^{-\theta(t-s)}dW_s$. (b) The mean $e^{-\theta t}x_0\to0$; the variance $\sigma^2\frac{1-e^{-2\theta t}}{2\theta}\to\frac{\sigma^2}{2\theta}$. (c) Observed one unit apart it is an AR(1) with coefficient $e^{-\theta}$ and innovation variance $\sigma^2\frac{1-e^{-2\theta}}{2\theta}$.
+@@ ex 3
+**Merton.** $dw=[(r+\pi(\alpha-r))w-c]dt+\pi\sigma w\,dW$, tối đa hóa $E\int_0^\infty e^{-\rho t}\ln c\,dt$. Thử $V=A\ln w+B$. Tìm $\pi$, $c$ và $A$.
+===
+**Merton.** $dw=[(r+\pi(\alpha-r))w-c]dt+\pi\sigma w\,dW$, maximizing $E\int_0^\infty e^{-\rho t}\ln c\,dt$. Try $V=A\ln w+B$. Find $\pi$, $c$ and $A$.
+@@ hint
+$V'=A/w$, $V''=-A/w^2$.
+===
+$V'=A/w$, $V''=-A/w^2$.
+@@ sol
+HJB: $\rho V=\max_{c,\pi}\ln c+\frac Aw\big[(r+\pi(\alpha-r))w-c\big]-\frac A2\pi^2\sigma^2$. Điều kiện bậc nhất: $c=w/A$; $A(\alpha-r)-A\pi\sigma^2=0$, $\pi=\frac{\alpha-r}{\sigma^2}$. Hệ số của $\ln w$: $\rho A=1$, nên $c=\rho w$. Tỷ trọng không phụ thuộc của cải hay thời gian. Đây là nghiệm của HJB; tính tối ưu còn cần các điều kiện của (d).
+===
+HJB: $\rho V=\max_{c,\pi}\ln c+\frac Aw\big[(r+\pi(\alpha-r))w-c\big]-\frac A2\pi^2\sigma^2$. First-order conditions: $c=w/A$; $A(\alpha-r)-A\pi\sigma^2=0$, $\pi=\frac{\alpha-r}{\sigma^2}$. The coefficient of $\ln w$: $\rho A=1$, so $c=\rho w$. The share does not depend on wealth or time. This solves HJB; optimality also needs the conditions in (d).
+@@ note $\Delta W_i$
+$W_{t_{i+1}}-W_{t_i}$
+===
+$W_{t_{i+1}}-W_{t_i}$
+@@ src durrett | - | - | 353 | Chapter 7, Brownian Motion | verified
