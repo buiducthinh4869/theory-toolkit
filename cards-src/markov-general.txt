@@ -1,0 +1,197 @@
+@@ id markov-general | markov-general | 1 | 1.10 | 9 | markov-chains cauchy-completeness fubini-radon-nikodym
+@@ title
+Chuỗi Markov trên không gian trạng thái liên tục
+===
+Markov chains on a continuous state space
+@@ hook
+Hàng triệu hộ tiết kiệm và gặp cú sốc thu nhập. Phân phối tài sản có ổn định về dài hạn không, và có phụ thuộc điểm xuất phát không?
+===
+Millions of households save and face income shocks. Does the wealth distribution settle down in the long run, and does it depend on where it started?
+@@ intuition
+Từng hộ luôn di chuyển, nhưng phân phối của cả dân số có thể đứng yên. Phân phối dừng là điểm bất động của ánh xạ đưa phân phối hôm nay sang ngày mai.
+
+Có hai câu hỏi tách biệt. Tồn tại cần dân số không trôi ra vô hạn. Duy nhất và hội tụ cần các hộ xuất phát khác nhau có cơ hội gặp nhau.
+===
+Each household keeps moving, but the distribution of the whole population can stand still. A stationary distribution is a fixed point of the map from today's distribution to tomorrow's.
+
+There are two separate questions. Existence needs the population not to drift to infinity. Uniqueness and convergence need households with different starting points to have a chance to meet.
+@@ def nhân chuyển, $T$, $T^*$ | transition kernel, $T$, $T^*$
+$Q(x,\cdot)$ là một xác suất trên $X$ với mỗi $x$, và $Q(\cdot,A)$ đo được với mỗi $A$. $(Tf)(x)=\int f(y)Q(x,dy)$ là kỳ vọng ngày mai của $f$. $(T^*\mu)(A)=\int Q(x,A)\mu(dx)$ là phân phối ngày mai. $\int Tf\,d\mu=\int f\,d(T^*\mu)$.
+===
+$Q(x,\cdot)$ is a probability on $X$ for each $x$, and $Q(\cdot,A)$ is measurable for each $A$. $(Tf)(x)=\int f(y)Q(x,dy)$ is tomorrow's expectation of $f$. $(T^*\mu)(A)=\int Q(x,A)\mu(dx)$ is tomorrow's distribution. $\int Tf\,d\mu=\int f\,d(T^*\mu)$.
+@@ def phân phối dừng | stationary distribution
+Xác suất $\pi$ với $T^*\pi=\pi$.
+===
+A probability $\pi$ with $T^*\pi=\pi$.
+@@ def Feller, đơn điệu | Feller, monotone
+$Q$ là Feller nếu $Tf$ liên tục với mọi $f$ liên tục bị chặn. $Q$ đơn điệu nếu $Tf$ không giảm với mọi $f$ không giảm, bị chặn.
+===
+$Q$ is Feller if $Tf$ is continuous for every continuous bounded $f$. $Q$ is monotone if $Tf$ is nondecreasing for every nondecreasing bounded $f$.
+@@ def khoảng cách biến phân | total variation distance
+$\|\mu-\nu\|=\sup_A|\mu(A)-\nu(A)|$.
+===
+$\|\mu-\nu\|=\sup_A|\mu(A)-\nu(A)|$.
+@@ statement
+Cho $X\subseteq\mathbb{R}^n$ là tập Borel và $Q$ là một nhân chuyển trên $X$.
+
+(a) **Tồn tại.** Nếu $X$ khác rỗng, compact và $Q$ là Feller, có ít nhất một phân phối dừng.
+
+(b) **Doeblin.** Nếu có $m\ge1$, $\varepsilon\in(0,1]$ và một xác suất $\varphi$ với $Q^m(x,A)\ge\varepsilon\varphi(A)$ với mọi $x$ và $A$, thì có đúng một phân phối dừng $\pi$, và với mọi $\mu_0$:
+$$\|T^{*t}\mu_0-\pi\|\le(1-\varepsilon)^{\lfloor t/m\rfloor}.$$
+
+(c) **Đơn điệu và trộn** (Hopenhayn và Prescott). Cho $X=[a,b]$ và $Q$ đơn điệu. Nếu có $c\in[a,b]$, $\varepsilon>0$ và $m$ với $Q^m(a,[c,b])\ge\varepsilon$ và $Q^m(b,[a,c])\ge\varepsilon$, thì có đúng một phân phối dừng $\pi$, và $T^{*t}\mu_0\to_d\pi$ với mọi $\mu_0$. (Trích dẫn.)
+===
+Let $X\subseteq\mathbb{R}^n$ be a Borel set and $Q$ a transition kernel on $X$.
+
+(a) **Existence.** If $X$ is nonempty and compact and $Q$ is Feller, there is at least one stationary distribution.
+
+(b) **Doeblin.** If there are $m\ge1$, $\varepsilon\in(0,1]$ and a probability $\varphi$ with $Q^m(x,A)\ge\varepsilon\varphi(A)$ for all $x$ and $A$, then there is exactly one stationary distribution $\pi$, and for every $\mu_0$:
+$$\|T^{*t}\mu_0-\pi\|\le(1-\varepsilon)^{\lfloor t/m\rfloor}.$$
+
+(c) **Monotone and mixing** (Hopenhayn and Prescott). Let $X=[a,b]$ and $Q$ be monotone. If there are $c\in[a,b]$, $\varepsilon>0$ and $m$ with $Q^m(a,[c,b])\ge\varepsilon$ and $Q^m(b,[a,c])\ge\varepsilon$, then there is exactly one stationary distribution $\pi$, and $T^{*t}\mu_0\to_d\pi$ for every $\mu_0$. (Cited.)
+@@ cond compact | $X$ compact (trong (a)) | $X$ is compact (in (a))
+@@ role
+Giữ cho xác suất không thoát ra vô hạn.
+===
+It keeps probability from escaping to infinity.
+@@ counter
+$X=[0,\infty)$, $x_{t+1}=x_t+1$. $Q$ là Feller. Nếu $\pi$ dừng thì $\pi([0,1))=\pi(x+1<1)=0$, rồi $\pi([1,2))=\pi([0,1))=0$, và cứ thế, nên $\pi=0$.
+===
+$X=[0,\infty)$, $x_{t+1}=x_t+1$. $Q$ is Feller. If $\pi$ is stationary, then $\pi([0,1))=\pi(x+1<1)=0$, then $\pi([1,2))=\pi([0,1))=0$, and so on, so $\pi=0$.
+@@ weaker
+$X$ đóng là đủ nếu có hàm $V\ge0$ liên tục với các tập $\{V\le c\}$ compact và $TV\le\lambda V+k$, $\lambda<1$: khi ở xa, chuỗi trung bình bị kéo về.
+===
+A closed $X$ is enough if there is a continuous $V\ge0$ with compact sets $\{V\le c\}$ and $TV\le\lambda V+k$, $\lambda<1$: far out, the chain is pulled back on average.
+@@ cond mix | Điều kiện Doeblin (trong (b)) | The Doeblin condition (in (b))
+@@ role
+Sau $m$ kỳ, mọi điểm xuất phát có chung một phần phân phối $\varepsilon\varphi$. Phần chung này xóa dần ký ức về điểm xuất phát.
+===
+After $m$ periods all starting points share a part $\varepsilon\varphi$ of the distribution. This common part gradually erases the memory of the start.
+@@ counter
+Bẫy nghèo: hộ bắt đầu dưới ngưỡng ở mãi dưới ngưỡng, hộ trên ngưỡng ở mãi trên ngưỡng. Mỗi vùng có một phân phối dừng riêng, và mọi trung bình có trọng số của hai phân phối đó cũng dừng.
+===
+A poverty trap: households that start below the threshold stay below, and those above stay above. Each region has its own stationary distribution, and every weighted average of the two is stationary as well.
+@@ weaker
+(c) chỉ cần người nghèo nhất có cơ hội vượt mức $c$ và người giàu nhất có cơ hội rơi xuống dưới $c$, miễn là chuỗi đơn điệu. Bài tập 2 thỏa (c) nhưng không thỏa (b).
+===
+(c) needs only that the poorest have a chance to rise above $c$ and the richest a chance to fall below $c$, provided the chain is monotone. Exercise 2 satisfies (c) but not (b).
+@@ cond - | $Q$ là Feller (trong (a)) | $Q$ is Feller (in (a))
+@@ role
+Để giới hạn của các phân phối gần dừng cũng là phân phối dừng.
+===
+So that the limit of almost stationary distributions is stationary.
+@@ counter
+$X=[0,1]$, $x_{t+1}=x_t/2$ nếu $x_t>0$, và $x_{t+1}=1$ nếu $x_t=0$. Phân phối dừng phải đặt toàn bộ khối lượng tại $0$, vì $x>0$ giảm dần về $0$. Nhưng $0$ lập tức nhảy lên $1$. Không có phân phối dừng.
+===
+$X=[0,1]$, $x_{t+1}=x_t/2$ if $x_t>0$, and $x_{t+1}=1$ if $x_t=0$. A stationary distribution would have to put all mass at $0$, since any $x>0$ falls towards $0$. But $0$ jumps to $1$ at once. There is no stationary distribution.
+@@ weaker
+(b) và (c) không cần tính Feller.
+===
+(b) and (c) do not need the Feller property.
+@@ sketch
+(a) Lấy trung bình theo thời gian của các phân phối. Trung bình này gần như không đổi sau một kỳ, và tính compact cho một giới hạn. (b) Phần chung $\varepsilon\varphi$ triệt tiêu khi trừ hai phân phối, nên khoảng cách co lại theo hệ số $1-\varepsilon$.
+===
+(a) Take time averages of the distributions. Such an average barely changes in one period, and compactness gives a limit. (b) The common part $\varepsilon\varphi$ cancels when two distributions are subtracted, so the distance shrinks by the factor $1-\varepsilon$.
+@@ step 1,3
+(a) Trung bình theo thời gian (Krylov–Bogoliubov).
+--
+Chọn $\mu_0$ và đặt $\mu_n=\frac1n\sum_{t<n}T^{*t}\mu_0$. $T^*\mu_n-\mu_n=\frac1n(T^{*n}\mu_0-\mu_0)$, nên với mọi $f$ bị chặn, $\big|\int f\,d(T^*\mu_n)-\int f\,d\mu_n\big|\le\frac2n\sup|f|$. Vì $X$ compact (điều kiện 1), có dãy con $\mu_{n_j}\to_d\pi$ với $\pi$ là một xác suất trên $X$ (định lý Prokhorov, trích dẫn). Với $f$ liên tục, $Tf$ liên tục (điều kiện 3), nên
+$$\int f\,d(T^*\pi)=\int Tf\,d\pi=\lim_j\int Tf\,d\mu_{n_j}=\lim_j\int f\,d(T^*\mu_{n_j})=\lim_j\int f\,d\mu_{n_j}=\int f\,d\pi.$$
+Hai xác suất cho cùng tích phân với mọi $f$ liên tục thì bằng nhau: $T^*\pi=\pi$.
+===
+(a) Time averages (Krylov–Bogoliubov).
+--
+Choose $\mu_0$ and put $\mu_n=\frac1n\sum_{t<n}T^{*t}\mu_0$. $T^*\mu_n-\mu_n=\frac1n(T^{*n}\mu_0-\mu_0)$, so for every bounded $f$, $\big|\int f\,d(T^*\mu_n)-\int f\,d\mu_n\big|\le\frac2n\sup|f|$. Since $X$ is compact (condition 1), a subsequence $\mu_{n_j}\to_d\pi$ with $\pi$ a probability on $X$ (Prokhorov's theorem, cited). For continuous $f$, $Tf$ is continuous (condition 3), so
+$$\int f\,d(T^*\pi)=\int Tf\,d\pi=\lim_j\int Tf\,d\mu_{n_j}=\lim_j\int f\,d(T^*\mu_{n_j})=\lim_j\int f\,d\mu_{n_j}=\int f\,d\pi.$$
+Two probabilities with the same integral for every continuous $f$ are equal: $T^*\pi=\pi$.
+@@ step 2
+(b) Khoảng cách co lại sau $m$ kỳ.
+--
+Với mọi nhân $R$, $\big|\int R(x,A)\,d(\mu-\nu)\big|\le\|\mu-\nu\|$, vì $0\le R(x,A)\le1$. Vậy áp dụng một nhân không làm tăng khoảng cách. Nếu $\varepsilon<1$, viết $Q^m=\varepsilon\varphi+(1-\varepsilon)R$, với $R$ cũng là một nhân theo điều kiện 2. Phần $\varepsilon\varphi$ không phụ thuộc $x$ nên triệt tiêu:
+$$\|T^{*m}\mu-T^{*m}\nu\|=(1-\varepsilon)\|R^*\mu-R^*\nu\|\le(1-\varepsilon)\|\mu-\nu\|.$$
+Nếu $\varepsilon=1$, $Q^m(x,\cdot)=\varphi$ và khoảng cách bằng $0$.
+===
+(b) The distance shrinks after $m$ periods.
+--
+For any kernel $R$, $\big|\int R(x,A)\,d(\mu-\nu)\big|\le\|\mu-\nu\|$, because $0\le R(x,A)\le1$. So applying a kernel never raises the distance. If $\varepsilon<1$, write $Q^m=\varepsilon\varphi+(1-\varepsilon)R$, where $R$ is again a kernel by condition 2. The part $\varepsilon\varphi$ does not depend on $x$ and cancels:
+$$\|T^{*m}\mu-T^{*m}\nu\|=(1-\varepsilon)\|R^*\mu-R^*\nu\|\le(1-\varepsilon)\|\mu-\nu\|.$$
+If $\varepsilon=1$, $Q^m(x,\cdot)=\varphi$ and the distance is $0$.
+@@ step 2
+(b) Tồn tại, duy nhất và tốc độ.
+--
+Đặt $\mu_t=T^{*t}\mu_0$. Với $s\ge t$: $\|\mu_s-\mu_t\|=\|T^{*t}\mu_{s-t}-T^{*t}\mu_0\|\le(1-\varepsilon)^{\lfloor t/m\rfloor}$, vì khoảng cách không quá $1$. Dãy $\mu_t(A)$ là Cauchy, đều theo $A$, nên hội tụ về một hàm tập $\pi$; hội tụ đều giữ tính cộng đếm được, nên $\pi$ là một xác suất. $\|T^*\pi-\pi\|\le\|T^*\pi-\mu_{t+1}\|+\|\mu_{t+1}-\pi\|\to0$, nên $\pi$ dừng. Hai phân phối dừng có khoảng cách $d\le(1-\varepsilon)d$, nên $d=0$. Cho $s\to\infty$ được cận trong phát biểu.
+===
+(b) Existence, uniqueness and rate.
+--
+Put $\mu_t=T^{*t}\mu_0$. For $s\ge t$: $\|\mu_s-\mu_t\|=\|T^{*t}\mu_{s-t}-T^{*t}\mu_0\|\le(1-\varepsilon)^{\lfloor t/m\rfloor}$, since distances are at most $1$. The sequence $\mu_t(A)$ is Cauchy, uniformly in $A$, so it converges to a set function $\pi$; uniform convergence preserves countable additivity, so $\pi$ is a probability. $\|T^*\pi-\pi\|\le\|T^*\pi-\mu_{t+1}\|+\|\mu_{t+1}-\pi\|\to0$, so $\pi$ is stationary. Two stationary distributions at distance $d$ satisfy $d\le(1-\varepsilon)d$, so $d=0$. Letting $s\to\infty$ gives the bound in the statement.
+@@ use Mô hình Aiyagari và Huggett | The Aiyagari and Huggett models
+Quy tắc tiết kiệm và chuỗi thu nhập xác định $Q$ trên các cặp tài sản và thu nhập. Cân bằng dừng cần phân phối dừng của $Q$, và lãi suất làm tổng tài sản theo phân phối đó bằng tổng vốn.
+===
+The savings rule and the income process define $Q$ on pairs of wealth and income. A stationary equilibrium needs the stationary distribution of $Q$, and an interest rate at which total wealth under it equals the capital stock.
+@@ use Động học ngành | Industry dynamics
+Trong mô hình của Hopenhayn, trạng thái là năng suất của doanh nghiệp. Gia nhập và rút lui là phần trộn làm phân phối quy mô doanh nghiệp ổn định.
+===
+In Hopenhayn's model the state is firm productivity. Entry and exit provide the mixing that makes the size distribution of firms settle down.
+@@ pit
+**Coi tồn tại là hội tụ.** Tính compact và Feller cho tồn tại. Hộ ở bẫy nghèo của phản ví dụ 2 cho nhiều phân phối dừng, và dài hạn phụ thuộc điểm xuất phát.
+===
+**Taking existence as convergence.** Compactness and the Feller property give existence. The poverty trap in counterexample 2 has many stationary distributions, and the long run depends on the start.
+@@ pit
+**Coi phân phối dừng là không ai di chuyển.** Bất bình đẳng không đổi có thể đi cùng dịch chuyển cao hoặc thấp giữa các bậc.
+===
+**Reading a stationary distribution as no one moving.** Constant inequality can come with high or low mobility between ranks.
+@@ ex 1
+$x_{t+1}=ax_t+z_{t+1}$, $|a|<1$, $z_t\sim N(0,\sigma^2)$ độc lập. Chứng minh $N\big(0,\tfrac{\sigma^2}{1-a^2}\big)$ là phân phối dừng. Bắt đầu từ $x_0=x$ cố định, tìm phân phối của $x_t$ và giới hạn của nó.
+===
+$x_{t+1}=ax_t+z_{t+1}$, $|a|<1$, $z_t\sim N(0,\sigma^2)$ independent. Show that $N\big(0,\tfrac{\sigma^2}{1-a^2}\big)$ is stationary. Starting from a fixed $x_0=x$, find the law of $x_t$ and its limit.
+@@ hint
+Tổng của hai biến chuẩn độc lập là chuẩn, phương sai cộng lại.
+===
+A sum of independent normal variables is normal and the variances add.
+@@ sol
+Nếu $x_t\sim N(0,v)$ thì $x_{t+1}\sim N(0,a^2v+\sigma^2)$, và $a^2v+\sigma^2=v$ khi $v=\frac{\sigma^2}{1-a^2}$. Từ $x_0=x$: $x_t\sim N\big(a^tx,\ \sigma^2\tfrac{1-a^{2t}}{1-a^2}\big)$. Trung bình về $0$, phương sai về $v$, với mọi $x$.
+===
+If $x_t\sim N(0,v)$, then $x_{t+1}\sim N(0,a^2v+\sigma^2)$, and $a^2v+\sigma^2=v$ when $v=\frac{\sigma^2}{1-a^2}$. From $x_0=x$: $x_t\sim N\big(a^tx,\ \sigma^2\tfrac{1-a^{2t}}{1-a^2}\big)$. The mean goes to $0$ and the variance to $v$, for every $x$.
+@@ ex 2
+$X=[0,1]$, $x_{t+1}=\tfrac12x_t+\tfrac12b_{t+1}$, $b_t\in\{0,1\}$ độc lập với xác suất $\tfrac12$. (a) Chứng minh phân phối đều là phân phối dừng. (b) Chứng minh điều kiện Doeblin không thỏa. (c) Kiểm tra điều kiện ở phần (c) của định lý.
+===
+$X=[0,1]$, $x_{t+1}=\tfrac12x_t+\tfrac12b_{t+1}$, $b_t\in\{0,1\}$ independent with probability $\tfrac12$. (a) Show that the uniform distribution is stationary. (b) Show that the Doeblin condition fails. (c) Check the conditions of part (c) of the theorem.
+@@ hint
+(b) Từ $x$, sau $m$ kỳ chuỗi nằm trong tập hữu hạn $\{2^{-m}(x+k)\}$. So hai điểm xuất phát $0$ và $\sqrt2/2$.
+===
+(b) From $x$, after $m$ periods the chain lies in the finite set $\{2^{-m}(x+k)\}$. Compare the starting points $0$ and $\sqrt2/2$.
+@@ sol
+(a) Nếu $x_t$ đều trên $[0,1]$, $\tfrac12x_t+\tfrac12b$ đều trên $[0,\tfrac12]$ hoặc $[\tfrac12,1]$ với xác suất $\tfrac12$ mỗi khoảng, tức đều trên $[0,1]$.
+
+(b) Từ $0$, giá đỡ sau $m$ kỳ là các số $2^{-m}k$, hữu tỷ. Từ $\sqrt2/2$ là các số $2^{-m}(\sqrt2/2+k)$, vô tỷ. Hai giá đỡ rời nhau, nên $\varepsilon\varphi$ phải tập trung trên cả hai, và $\varphi=0$. Mâu thuẫn.
+
+(c) $x_{t+1}$ tăng theo $x_t$ với mỗi $b$, nên $Q$ đơn điệu. Với $m=1$, $c=\tfrac12$: $Q(0,[\tfrac12,1])=\tfrac12$ và $Q(1,[0,\tfrac12])=\tfrac12$. Vậy $x_t$ hội tụ theo phân phối về phân phối đều từ mọi điểm xuất phát, dù khoảng cách biến phân tới nó luôn bằng $1$ khi $x_0$ cố định.
+===
+(a) If $x_t$ is uniform on $[0,1]$, $\tfrac12x_t+\tfrac12b$ is uniform on $[0,\tfrac12]$ or $[\tfrac12,1]$ with probability $\tfrac12$ each, hence uniform on $[0,1]$.
+
+(b) From $0$ the support after $m$ periods consists of the rational numbers $2^{-m}k$. From $\sqrt2/2$ it consists of the irrational numbers $2^{-m}(\sqrt2/2+k)$. The supports are disjoint, so $\varepsilon\varphi$ would have to be concentrated on both, and $\varphi=0$. A contradiction.
+
+(c) $x_{t+1}$ increases in $x_t$ for each $b$, so $Q$ is monotone. With $m=1$, $c=\tfrac12$: $Q(0,[\tfrac12,1])=\tfrac12$ and $Q(1,[0,\tfrac12])=\tfrac12$. So $x_t$ converges in distribution to the uniform law from every start, even though the total variation distance to it is always $1$ when $x_0$ is fixed.
+@@ ex 3
+**Phân phối tài sản.** Tài sản $a\in[0,\bar a]$, thu nhập $y\in\{y_L,y_H\}$ độc lập theo thời gian với xác suất $p_L,p_H>0$. Quy tắc tiết kiệm $a'=g(a,y)\in[0,\bar a]$ liên tục và không giảm theo $a$, với $g(a,y_L)<a$ khi $a>0$ và $g(a,y_H)>a$ khi $a<\bar a$. Chứng minh có đúng một phân phối tài sản dừng, và phân phối hội tụ về đó từ mọi điểm xuất phát.
+===
+**The wealth distribution.** Wealth is $a\in[0,\bar a]$ and income $y\in\{y_L,y_H\}$ is independent over time with probabilities $p_L,p_H>0$. The savings rule $a'=g(a,y)\in[0,\bar a]$ is continuous and nondecreasing in $a$, with $g(a,y_L)<a$ for $a>0$ and $g(a,y_H)>a$ for $a<\bar a$. Prove that there is exactly one stationary wealth distribution and that the distribution converges to it from every start.
+@@ hint
+Xem điều gì xảy ra với người giàu nhất sau một chuỗi dài thu nhập thấp, và người nghèo nhất sau một chuỗi dài thu nhập cao.
+===
+Look at the richest household after a long run of low income and the poorest after a long run of high income.
+@@ sol
+*Đơn điệu.* $Tf(a)=p_Lf(g(a,y_L))+p_Hf(g(a,y_H))$ không giảm khi $f$ không giảm.
+
+*Trộn.* Từ $\bar a$, lặp $a\mapsto g(a,y_L)$ cho một dãy không tăng, hội tụ về một điểm $a^*$ với $g(a^*,y_L)=a^*$ do liên tục. Vì $g(a,y_L)<a$ khi $a>0$, $a^*=0$. Tương tự, từ $0$, lặp với $y_H$ hội tụ về $\bar a$. Lấy $c=\bar a/2$ và $m$ đủ lớn để cả hai dãy đã qua $c$. Khi đó $Q^m(\bar a,[0,c])\ge p_L^m$ và $Q^m(0,[c,\bar a])\ge p_H^m$. Phần (c) với $\varepsilon=\min(p_L^m,p_H^m)$ cho kết luận.
+===
+*Monotone.* $Tf(a)=p_Lf(g(a,y_L))+p_Hf(g(a,y_H))$ is nondecreasing when $f$ is.
+
+*Mixing.* From $\bar a$, iterating $a\mapsto g(a,y_L)$ gives a nonincreasing sequence that converges to a point $a^*$ with $g(a^*,y_L)=a^*$ by continuity. Since $g(a,y_L)<a$ for $a>0$, $a^*=0$. In the same way, from $0$, iterating with $y_H$ converges to $\bar a$. Take $c=\bar a/2$ and $m$ large enough for both sequences to have passed $c$. Then $Q^m(\bar a,[0,c])\ge p_L^m$ and $Q^m(0,[c,\bar a])\ge p_H^m$. Part (c) with $\varepsilon=\min(p_L^m,p_H^m)$ gives the conclusion.
+@@ note $Q^m(x,A)$
+xác suất ở trong $A$ sau $m$ kỳ khi xuất phát từ $x$
+===
+the probability of being in $A$ after $m$ periods when starting from $x$
+@@ src durrett | - | - | 322 | 5.8 General State Space | verified
+@@ src hopenhayn-prescott-1992 | - | - | - | - | to_check
+@@ src slp | - | - | - | Chapters 11 and 12 | to_check

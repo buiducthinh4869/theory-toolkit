@@ -1,4 +1,4 @@
-@@ id martingales | martingales | 1 | 1.10 | 6 | conditional-expectation
+@@ id martingales | martingales | 1 | 1.10 | 11 | conditional-expectation
 @@ title
 Martingale và dừng tùy chọn
 ===

@@ -1,4 +1,4 @@
-// Dựng DOM an toàn từ văn bản trong thẻ: $...$, $$...$$, **đậm**, dòng trống = đoạn mới.
+// Dựng DOM an toàn từ văn bản trong thẻ: $...$, $$...$$, **đậm**, *nghiêng*, dòng trống = đoạn mới.
 // Không đưa dữ liệu thẻ vào innerHTML. Chỉ KaTeX (trust mặc định tắt) sinh HTML.
 
 export function h(tag, attrs = {}, ...kids) {
@@ -12,16 +12,16 @@ export function h(tag, attrs = {}, ...kids) {
   return el;
 }
 
-// Tách chuỗi thành các mảnh {type: text|bold|inline|block, value}. Hàm thuần, test được bằng node.
+// Tách chuỗi thành các mảnh {type: text|bold|em|inline|block, value}. Hàm thuần, test được bằng node.
 export function tokenize(text) {
   const out = [];
-  const re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$|\*\*([\s\S]+?)\*\*/g;
+  const re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$|\*\*([\s\S]+?)\*\*|\*((?:\$[^$]+\$|[^*$\n])+)\*/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push({ type: 'text', value: text.slice(last, m.index) });
     out.push(m[1] != null ? { type: 'block', value: m[1].trim() }
       : m[2] != null ? { type: 'inline', value: m[2] }
-      : { type: 'bold', value: m[3] });
+      : m[3] != null ? { type: 'bold', value: m[3] } : { type: 'em', value: m[4] });
     last = re.lastIndex;
   }
   if (last < text.length) out.push({ type: 'text', value: text.slice(last) });
@@ -41,7 +41,7 @@ function math(tex, displayMode) {
 
 export function inline(text) {
   return tokenize(text).map(t =>
-    t.type === 'bold' ? h('strong', {}, ...inline(t.value))
+    t.type === 'bold' || t.type === 'em' ? h(t.type === 'em' ? 'em' : 'strong', {}, ...inline(t.value))
       : t.type === 'text' ? document.createTextNode(t.value)
         : math(t.value, t.type === 'block'));
 }

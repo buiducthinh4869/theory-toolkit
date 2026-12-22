@@ -2,7 +2,7 @@
  "id": "martingales",
  "layer": 1,
  "module": "1.10",
- "order": 6,
+ "order": 11,
  "title": {
   "vi": "Martingale và dừng tùy chọn",
   "en": "Martingales and optional stopping"

@@ -1,0 +1,301 @@
+{
+ "id": "gaussian-bayes",
+ "layer": 1,
+ "module": "1.10",
+ "order": 5,
+ "title": {
+  "vi": "Phân phối chuẩn nhiều chiều và cập nhật Bayes",
+  "en": "The multivariate normal and Bayesian updating"
+ },
+ "hook": {
+  "vi": "Lạm phát tháng này tăng. Bao nhiêu phần là xu hướng thật và bao nhiêu phần là nhiễu?",
+  "en": "Inflation rose this month. How much of the rise is the true trend and how much is noise?"
+ },
+ "intuition": {
+  "vi": "Với phân phối chuẩn, niềm tin sau khi thấy tín hiệu là trung bình có trọng số của niềm tin cũ và tín hiệu. Trọng số là độ chính xác, tức nghịch đảo của phương sai.\n\nĐộ chính xác cộng dồn. Mỗi tín hiệu độc lập làm niềm tin chắc hơn một lượng cố định, dù tín hiệu nói gì.",
+  "en": "With normal distributions the belief after a signal is a weighted average of the old belief and the signal. The weights are precisions, the inverses of variances.\n\nPrecisions add up. Each independent signal makes the belief firmer by a fixed amount, whatever the signal says."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "chuẩn nhiều chiều",
+    "en": "multivariate normal"
+   },
+   "text": {
+    "vi": "$X\\in\\mathbb{R}^n$ là chuẩn, viết $X\\sim N(\\mu,\\Sigma)$, nếu $t^\\top X$ có phân phối chuẩn một chiều với mọi $t\\in\\mathbb{R}^n$ (cho phép phương sai $0$), với $\\mu=E[X]$ và $\\Sigma=\\operatorname{Var}X$.",
+    "en": "$X\\in\\mathbb{R}^n$ is normal, written $X\\sim N(\\mu,\\Sigma)$, if $t^\\top X$ is a one-dimensional normal variable for every $t\\in\\mathbb{R}^n$ (variance $0$ allowed), with $\\mu=E[X]$ and $\\Sigma=\\operatorname{Var}X$."
+   }
+  },
+  {
+   "term": {
+    "vi": "độ chính xác",
+    "en": "precision"
+   },
+   "text": {
+    "vi": "$\\tau=1/\\sigma^2$ với biến có phương sai $\\sigma^2$.",
+    "en": "$\\tau=1/\\sigma^2$ for a variable with variance $\\sigma^2$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) $\\mu$ và $\\Sigma$ xác định phân phối của $X\\sim N(\\mu,\\Sigma)$, và $AX+b\\sim N(A\\mu+b,A\\Sigma A^\\top)$.\n\n(b) Nếu $(X,S)$ chuẩn đồng thời, $X$ và $S$ độc lập khi và chỉ khi $\\operatorname{Cov}(X,S)=0$.\n\n(c) **Phân phối có điều kiện.** Nếu $(X,S)$ chuẩn đồng thời và $\\Sigma_{SS}$ khả nghịch, đặt $K=\\Sigma_{XS}\\Sigma_{SS}^{-1}$. Khi biết $S$, $X$ có phân phối\n$$N\\big(\\mu_X+K(S-\\mu_S),\\ \\Sigma_{XX}-K\\Sigma_{SX}\\big).$$\n\n(d) **Cập nhật.** Cho $\\theta\\sim N(m,1/\\tau_0)$ và $s_i=\\theta+\\varepsilon_i$, $\\varepsilon_i\\sim N(0,1/\\tau_i)$, với $\\theta,\\varepsilon_1,\\dots,\\varepsilon_n$ độc lập. Khi biết $s_1,\\dots,s_n$, $\\theta$ có phân phối chuẩn với độ chính xác $\\tau=\\tau_0+\\sum_i\\tau_i$ và trung bình $\\big(\\tau_0m+\\sum_i\\tau_is_i\\big)/\\tau$.\n\n(e) **Bộ lọc Kalman, một chiều.** Cho $x_{t+1}=\\rho x_t+w_{t+1}$, $y_t=x_t+v_t$, với $w_t\\sim N(0,q)$, $v_t\\sim N(0,r)$, $r>0$, và $x_0$ chuẩn, tất cả độc lập. Nếu $x_t\\sim N(m_t,p_t)$ khi biết $y_0,\\dots,y_{t-1}$, thì với $k_t=\\frac{p_t}{p_t+r}$:\n$$m_{t+1}=\\rho\\big(m_t+k_t(y_t-m_t)\\big),\\qquad p_{t+1}=\\rho^2(1-k_t)p_t+q.$$",
+  "en": "(a) $\\mu$ and $\\Sigma$ determine the law of $X\\sim N(\\mu,\\Sigma)$, and $AX+b\\sim N(A\\mu+b,A\\Sigma A^\\top)$.\n\n(b) If $(X,S)$ is jointly normal, $X$ and $S$ are independent if and only if $\\operatorname{Cov}(X,S)=0$.\n\n(c) **Conditional law.** If $(X,S)$ is jointly normal and $\\Sigma_{SS}$ is invertible, put $K=\\Sigma_{XS}\\Sigma_{SS}^{-1}$. Given $S$, $X$ has the law\n$$N\\big(\\mu_X+K(S-\\mu_S),\\ \\Sigma_{XX}-K\\Sigma_{SX}\\big).$$\n\n(d) **Updating.** Let $\\theta\\sim N(m,1/\\tau_0)$ and $s_i=\\theta+\\varepsilon_i$, $\\varepsilon_i\\sim N(0,1/\\tau_i)$, with $\\theta,\\varepsilon_1,\\dots,\\varepsilon_n$ independent. Given $s_1,\\dots,s_n$, $\\theta$ is normal with precision $\\tau=\\tau_0+\\sum_i\\tau_i$ and mean $\\big(\\tau_0m+\\sum_i\\tau_is_i\\big)/\\tau$.\n\n(e) **The Kalman filter, scalar case.** Let $x_{t+1}=\\rho x_t+w_{t+1}$, $y_t=x_t+v_t$, with $w_t\\sim N(0,q)$, $v_t\\sim N(0,r)$, $r>0$, and $x_0$ normal, all independent. If $x_t\\sim N(m_t,p_t)$ given $y_0,\\dots,y_{t-1}$, then with $k_t=\\frac{p_t}{p_t+r}$:\n$$m_{t+1}=\\rho\\big(m_t+k_t(y_t-m_t)\\big),\\qquad p_{t+1}=\\rho^2(1-k_t)p_t+q.$$"
+ },
+ "conditions": [
+  {
+   "viz_key": "normal",
+   "cond": {
+    "vi": "$(X,S)$ chuẩn đồng thời",
+    "en": "$(X,S)$ is jointly normal"
+   },
+   "role": {
+    "vi": "Làm cho không tương quan bằng độc lập, nên kỳ vọng có điều kiện là tuyến tính và phương sai có điều kiện không phụ thuộc tín hiệu.",
+    "en": "It makes uncorrelated the same as independent, so the conditional mean is linear and the conditional variance does not depend on the signal."
+   },
+   "counterexample": {
+    "vi": "$X\\sim N(0,1)$, $W=\\pm1$ với xác suất bằng nhau và độc lập với $X$, $S=WX$. $S$ cũng là $N(0,1)$ và $\\operatorname{Cov}(X,S)=E[W]E[X^2]=0$. Nhưng $|S|=|X|$, nên hai biến không độc lập. $X+S$ bằng $0$ với xác suất $\\tfrac12$, nên $(X,S)$ không chuẩn đồng thời.",
+    "en": "$X\\sim N(0,1)$, $W=\\pm1$ with equal probability and independent of $X$, $S=WX$. $S$ is also $N(0,1)$ and $\\operatorname{Cov}(X,S)=E[W]E[X^2]=0$. But $|S|=|X|$, so the two are not independent. $X+S$ equals $0$ with probability $\\tfrac12$, so $(X,S)$ is not jointly normal."
+   },
+   "weaker": {
+    "vi": "Không có tính chuẩn, công thức trung bình trong (c) vẫn là dự báo tuyến tính tốt nhất, chỉ không còn là kỳ vọng có điều kiện.",
+    "en": "Without normality the mean formula in (c) is still the best linear predictor, but no longer the conditional expectation."
+   }
+  },
+  {
+   "viz_key": "indep",
+   "cond": {
+    "vi": "Các sai số $\\varepsilon_i$ độc lập (trong (d))",
+    "en": "The errors $\\varepsilon_i$ are independent (in (d))"
+   },
+   "role": {
+    "vi": "Mỗi tín hiệu đem thông tin mới, nên độ chính xác cộng được.",
+    "en": "Each signal brings new information, so precisions add."
+   },
+   "counterexample": {
+    "vi": "Hai tờ báo chép cùng một nguồn: $s_1=s_2=\\theta+\\varepsilon$. Độ chính xác đúng là $\\tau_0+\\tau_1$. Người cộng hai lần được $\\tau_0+2\\tau_1$ và quá tự tin.",
+    "en": "Two newspapers copy the same source: $s_1=s_2=\\theta+\\varepsilon$. The correct precision is $\\tau_0+\\tau_1$. Someone who counts it twice gets $\\tau_0+2\\tau_1$ and is overconfident."
+   },
+   "weaker": {
+    "vi": "Dùng (c) với ma trận hiệp phương sai thật. Nếu $n$ sai số cùng độ chính xác $\\tau_\\varepsilon$ và tương quan $c\\ge0$ từng đôi, chúng tương đương một tín hiệu có độ chính xác $\\frac{n\\tau_\\varepsilon}{1+(n-1)c}$, không vượt quá $\\tau_\\varepsilon/c$.",
+    "en": "Use (c) with the true covariance matrix. If $n$ errors have the same precision $\\tau_\\varepsilon$ and pairwise correlation $c\\ge0$, they are worth one signal of precision $\\frac{n\\tau_\\varepsilon}{1+(n-1)c}$, which never exceeds $\\tau_\\varepsilon/c$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$\\Sigma_{SS}$ khả nghịch (trong (c))",
+    "en": "$\\Sigma_{SS}$ is invertible (in (c))"
+   },
+   "role": {
+    "vi": "Không có tín hiệu nào là tổ hợp tuyến tính của các tín hiệu khác.",
+    "en": "No signal is a linear combination of the others."
+   },
+   "counterexample": {
+    "vi": "$S=(s,s)$: $\\Sigma_{SS}$ có hai hàng giống nhau và không nghịch đảo được, nên $K$ không xác định.",
+    "en": "$S=(s,s)$: $\\Sigma_{SS}$ has two equal rows and no inverse, so $K$ is not defined."
+   },
+   "weaker": {
+    "vi": "Bỏ các tín hiệu thừa, hoặc dùng bất kỳ nghiệm $K$ nào của $K\\Sigma_{SS}=\\Sigma_{XS}$. Phân phối có điều kiện vẫn như cũ.",
+    "en": "Drop the redundant signals, or use any solution $K$ of $K\\Sigma_{SS}=\\Sigma_{XS}$. The conditional law is the same."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Trừ khỏi $X$ phần tuyến tính theo $S$ sao cho phần còn lại không tương quan với $S$. Với phân phối chuẩn, phần còn lại độc lập với $S$. Phần (d) và (e) là lặp lại phép tính này.",
+  "en": "Subtract from $X$ the linear part in $S$ so that the remainder is uncorrelated with $S$. Under normality the remainder is independent of $S$. Parts (d) and (e) repeat this calculation."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Hai mômen xác định phân phối.",
+    "en": "(a) Two moments determine the law."
+   },
+   "argument": {
+    "vi": "$t^\\top X\\sim N(t^\\top\\mu,t^\\top\\Sigma t)$, nên hàm đặc trưng là $E[e^{it^\\top X}]=e^{it^\\top\\mu-\\frac12t^\\top\\Sigma t}$. Hàm đặc trưng xác định phân phối (trích dẫn). Với $Y=AX+b$, $t^\\top Y=(A^\\top t)^\\top X+t^\\top b$ là chuẩn với mọi $t$.",
+    "en": "$t^\\top X\\sim N(t^\\top\\mu,t^\\top\\Sigma t)$, so the characteristic function is $E[e^{it^\\top X}]=e^{it^\\top\\mu-\\frac12t^\\top\\Sigma t}$. The characteristic function determines the law (cited). For $Y=AX+b$, $t^\\top Y=(A^\\top t)^\\top X+t^\\top b$ is normal for every $t$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Không tương quan suy ra độc lập.",
+    "en": "(b) Uncorrelated implies independent."
+   },
+   "argument": {
+    "vi": "Nếu $\\operatorname{Cov}(X,S)=0$, $\\operatorname{Var}(t^\\top X+u^\\top S)=t^\\top\\Sigma_{XX}t+u^\\top\\Sigma_{SS}u$. Hàm đặc trưng của $(X,S)$ là tích hai hàm đặc trưng, tức bằng của phân phối tích. Vậy $(X,S)$ có phân phối tích và hai biến độc lập. Chiều ngược lại là (d) của thẻ Fubini.",
+    "en": "If $\\operatorname{Cov}(X,S)=0$, $\\operatorname{Var}(t^\\top X+u^\\top S)=t^\\top\\Sigma_{XX}t+u^\\top\\Sigma_{SS}u$. The characteristic function of $(X,S)$ is the product of the two, which is that of the product law. So $(X,S)$ has the product law and the variables are independent. The converse is (d) of the Fubini card."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Phân phối có điều kiện.",
+    "en": "(c) The conditional law."
+   },
+   "argument": {
+    "vi": "Đặt $e=X-\\mu_X-K(S-\\mu_S)$. $(e,S)$ là hàm tuyến tính của $(X,S)$ nên chuẩn đồng thời, và $\\operatorname{Cov}(e,S)=\\Sigma_{XS}-K\\Sigma_{SS}=0$. Theo (b), $e$ độc lập với $S$. Vậy khi biết $S$, $X=\\mu_X+K(S-\\mu_S)+e$ là một số đã biết cộng $e\\sim N(0,\\operatorname{Var}e)$. Vì $e$ không tương quan với $S$, $\\operatorname{Var}e=\\operatorname{Cov}(e,X)=\\Sigma_{XX}-K\\Sigma_{SX}$.",
+    "en": "Put $e=X-\\mu_X-K(S-\\mu_S)$. $(e,S)$ is a linear function of $(X,S)$, so it is jointly normal, and $\\operatorname{Cov}(e,S)=\\Sigma_{XS}-K\\Sigma_{SS}=0$. By (b), $e$ is independent of $S$. So given $S$, $X=\\mu_X+K(S-\\mu_S)+e$ is a known number plus $e\\sim N(0,\\operatorname{Var}e)$. Since $e$ is uncorrelated with $S$, $\\operatorname{Var}e=\\operatorname{Cov}(e,X)=\\Sigma_{XX}-K\\Sigma_{SX}$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Độ chính xác cộng dồn.",
+    "en": "(d) Precisions add."
+   },
+   "argument": {
+    "vi": "Một tín hiệu: $K=\\frac{1/\\tau_0}{1/\\tau_0+1/\\tau_1}=\\frac{\\tau_1}{\\tau_0+\\tau_1}$. Trung bình là $m+K(s_1-m)=\\frac{\\tau_0m+\\tau_1s_1}{\\tau_0+\\tau_1}$, phương sai $\\frac1{\\tau_0}(1-K)=\\frac1{\\tau_0+\\tau_1}$. Vì $\\varepsilon_2$ độc lập với $(\\theta,s_1)$ (điều kiện 2), khi biết $s_1$ bài toán với $s_2$ có cùng dạng, với niềm tin ban đầu là niềm tin vừa cập nhật. Quy nạp theo $n$.",
+    "en": "One signal: $K=\\frac{1/\\tau_0}{1/\\tau_0+1/\\tau_1}=\\frac{\\tau_1}{\\tau_0+\\tau_1}$. The mean is $m+K(s_1-m)=\\frac{\\tau_0m+\\tau_1s_1}{\\tau_0+\\tau_1}$ and the variance $\\frac1{\\tau_0}(1-K)=\\frac1{\\tau_0+\\tau_1}$. Since $\\varepsilon_2$ is independent of $(\\theta,s_1)$ (condition 2), given $s_1$ the problem with $s_2$ has the same form, with the updated belief as the prior. Induction on $n$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Lọc rồi dự báo.",
+    "en": "(e) Filter, then forecast."
+   },
+   "argument": {
+    "vi": "*Lọc.* Khi biết quá khứ, $x_t\\sim N(m_t,p_t)$ và $v_t$ độc lập, nên (d) cho $x_t\\sim N(m_t+k_t(y_t-m_t),(1-k_t)p_t)$ sau khi thấy $y_t$. *Dự báo.* $x_{t+1}=\\rho x_t+w_{t+1}$ với $w_{t+1}$ độc lập, nên nhân trung bình với $\\rho$, nhân phương sai với $\\rho^2$ rồi cộng $q$.",
+    "en": "*Filter.* Given the past, $x_t\\sim N(m_t,p_t)$ and $v_t$ is independent, so (d) gives $x_t\\sim N(m_t+k_t(y_t-m_t),(1-k_t)p_t)$ after $y_t$ is seen. *Forecast.* $x_{t+1}=\\rho x_t+w_{t+1}$ with $w_{t+1}$ independent, so multiply the mean by $\\rho$, multiply the variance by $\\rho^2$ and add $q$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Tách tín hiệu",
+    "en": "Signal extraction"
+   },
+   "where": {
+    "vi": "Trong mô hình đảo của Lucas, người bán thấy giá của mình tăng và phải đoán bao nhiêu là giá tương đối, bao nhiêu là mức giá chung. Độ dốc đường cung tổng hợp ngắn hạn là hệ số $K$.",
+    "en": "In the Lucas islands model a seller sees its own price rise and must guess how much is a relative price and how much the general price level. The slope of the short-run aggregate supply curve comes from the coefficient $K$."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Ước lượng mô hình DSGE",
+    "en": "Estimating DSGE models"
+   },
+   "where": {
+    "vi": "Mô hình tuyến tính hóa có dạng trong (e) với véctơ trạng thái. Bộ lọc Kalman cho sai số dự báo từng kỳ, và từ đó hàm hợp lý.",
+    "en": "A linearized model has the form in (e) with a state vector. The Kalman filter gives the forecast error of each period, and from these the likelihood."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Suy ra chuẩn đồng thời từ từng biến chuẩn.** Phản ví dụ 1 cho hai biến $N(0,1)$ mà tổng không chuẩn.",
+   "en": "**Inferring joint normality from normal marginals.** Counterexample 1 gives two $N(0,1)$ variables whose sum is not normal."
+  },
+  {
+   "vi": "**Nghĩ rằng tín hiệu bất ngờ làm niềm tin lung lay.** Với phân phối chuẩn, phương sai sau không phụ thuộc giá trị tín hiệu. Đó là đặc điểm của phân phối chuẩn, không phải của cập nhật Bayes nói chung.",
+   "en": "**Thinking that a surprising signal makes the belief less firm.** Under normality the posterior variance does not depend on the value of the signal. This is a feature of the normal distribution, not of Bayesian updating in general."
+  }
+ ],
+ "prereqs": [
+  "conditional-expectation",
+  "spectral-theorem",
+  "fubini-radon-nikodym"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$\\theta\\sim N(0,4)$, $s=\\theta+\\varepsilon$, $\\varepsilon\\sim N(0,1)$ độc lập với $\\theta$. Tìm phân phối của $\\theta$ khi $s=5$.",
+    "en": "$\\theta\\sim N(0,4)$, $s=\\theta+\\varepsilon$, $\\varepsilon\\sim N(0,1)$ independent of $\\theta$. Find the law of $\\theta$ given $s=5$."
+   },
+   "hints": [
+    {
+     "vi": "Đổi phương sai sang độ chính xác: $\\tau_0=\\tfrac14$, $\\tau_1=1$.",
+     "en": "Turn variances into precisions: $\\tau_0=\\tfrac14$, $\\tau_1=1$."
+    }
+   ],
+   "solution": {
+    "vi": "$\\tau=\\tfrac54$, phương sai $0.8$, trung bình $\\frac{0+1\\cdot5}{5/4}=4$. Vậy $N(4,0.8)$.",
+    "en": "$\\tau=\\tfrac54$, variance $0.8$, mean $\\frac{0+1\\cdot5}{5/4}=4$. So $N(4,0.8)$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Tín hiệu công khai.** Người $i$ thấy tín hiệu công khai $y=\\theta+\\eta$ độ chính xác $\\alpha$ và tín hiệu riêng $x_i=\\theta+\\varepsilon_i$ độ chính xác $\\beta$, sai số độc lập, niềm tin ban đầu về $\\theta$ gần như phẳng ($\\tau_0\\to0$). Tính $E_i[\\theta]$ và $E_i\\big[E_j[\\theta]\\big]$. So sánh trọng số của $y$.",
+    "en": "**Public signals.** Person $i$ sees a public signal $y=\\theta+\\eta$ of precision $\\alpha$ and a private signal $x_i=\\theta+\\varepsilon_i$ of precision $\\beta$, with independent errors and an almost flat prior on $\\theta$ ($\\tau_0\\to0$). Compute $E_i[\\theta]$ and $E_i\\big[E_j[\\theta]\\big]$. Compare the weights on $y$."
+   },
+   "hints": [
+    {
+     "vi": "$E_i[x_j]=E_i[\\theta]$.",
+     "en": "$E_i[x_j]=E_i[\\theta]$."
+    }
+   ],
+   "solution": {
+    "vi": "Đặt $\\lambda=\\frac\\beta{\\alpha+\\beta}$. $E_i[\\theta]=(1-\\lambda)y+\\lambda x_i$. $E_i[E_j[\\theta]]=(1-\\lambda)y+\\lambda E_i[x_j]=(1-\\lambda^2)y+\\lambda^2x_i$. Trọng số của $y$ tăng từ $1-\\lambda$ lên $1-\\lambda^2$. Lặp $k$ lần được $1-\\lambda^k\\to1$: khi mọi người quan tâm người khác nghĩ gì, tín hiệu công khai có ảnh hưởng vượt quá độ chính xác của nó.",
+    "en": "Put $\\lambda=\\frac\\beta{\\alpha+\\beta}$. $E_i[\\theta]=(1-\\lambda)y+\\lambda x_i$. $E_i[E_j[\\theta]]=(1-\\lambda)y+\\lambda E_i[x_j]=(1-\\lambda^2)y+\\lambda^2x_i$. The weight on $y$ rises from $1-\\lambda$ to $1-\\lambda^2$. After $k$ rounds it is $1-\\lambda^k\\to1$: when people care about what others think, a public signal has more influence than its precision warrants."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Trong (e) cho $\\rho=1$, $q>0$. (a) Tìm $p$ dừng và hệ số $k$. Tính với $q=1$, $r=2$. (b) Viết dự báo $m_{t+1}$ theo các quan sát cũ khi $k$ đã dừng. (c) Chứng minh $p_t$ hội tụ về $p$ từ mọi $p_0\\ge0$.",
+    "en": "In (e) let $\\rho=1$, $q>0$. (a) Find the stationary $p$ and the coefficient $k$. Compute them for $q=1$, $r=2$. (b) Write the forecast $m_{t+1}$ in terms of past observations when $k$ is stationary. (c) Prove that $p_t$ converges to $p$ from every $p_0\\ge0$."
+   },
+   "hints": [
+    {
+     "vi": "$p_{t+1}=\\varphi(p_t)$ với $\\varphi(p)=\\frac{pr}{p+r}+q$. Tính $\\varphi'$ trên $[q,\\infty)$.",
+     "en": "$p_{t+1}=\\varphi(p_t)$ with $\\varphi(p)=\\frac{pr}{p+r}+q$. Compute $\\varphi'$ on $[q,\\infty)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $p=\\frac{pr}{p+r}+q$ cho $p^2-qp-qr=0$, $p=\\frac{q+\\sqrt{q^2+4qr}}2$. Với $q=1,r=2$: $p=2$, $k=\\tfrac12$.\n\n(b) $m_{t+1}=(1-k)m_t+ky_t=k\\sum_{j\\ge0}(1-k)^jy_{t-j}$: san mũ. Tín hiệu càng nhiễu, $k$ càng nhỏ và quá khứ càng quan trọng.\n\n(c) $\\varphi$ đưa $[0,\\infty)$ vào $[q,\\infty)$, và trên $[q,\\infty)$ có $0<\\varphi'(p)=\\big(\\frac r{p+r}\\big)^2\\le\\big(\\frac r{q+r}\\big)^2<1$. Vậy $\\varphi$ là ánh xạ co trên $[q,\\infty)$ và $p_t$ hội tụ về điểm bất động duy nhất.",
+    "en": "(a) $p=\\frac{pr}{p+r}+q$ gives $p^2-qp-qr=0$, $p=\\frac{q+\\sqrt{q^2+4qr}}2$. For $q=1,r=2$: $p=2$, $k=\\tfrac12$.\n\n(b) $m_{t+1}=(1-k)m_t+ky_t=k\\sum_{j\\ge0}(1-k)^jy_{t-j}$: exponential smoothing. The noisier the signal, the smaller $k$ and the more the past matters.\n\n(c) $\\varphi$ maps $[0,\\infty)$ into $[q,\\infty)$, and on $[q,\\infty)$ one has $0<\\varphi'(p)=\\big(\\frac r{p+r}\\big)^2\\le\\big(\\frac r{q+r}\\big)^2<1$. So $\\varphi$ is a contraction on $[q,\\infty)$ and $p_t$ converges to the unique fixed point."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "qe-kalman",
+   "ch": "",
+   "section": "59.2 The basic idea",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "qe-kalman",
+   "ch": "",
+   "section": "59.3 Convergence",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "durrett",
+   "ch": "",
+   "section": "3.10 Limit Theorems in R^d",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 196,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\tau$",
+   "meaning": {
+    "vi": "độ chính xác, $1/$phương sai",
+    "en": "precision, $1/$variance"
+   }
+  }
+ ],
+ "viz": "gaussian-bayes"
+}

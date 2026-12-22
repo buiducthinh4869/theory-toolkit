@@ -1,4 +1,4 @@
-@@ id stochastic-dominance | stochastic-dominance | 1 | 1.10 | 7 | integral-convergence
+@@ id stochastic-dominance | stochastic-dominance | 1 | 1.10 | 12 | integral-convergence
 @@ title
 Trội ngẫu nhiên và tỷ số hợp lý đơn điệu
 ===

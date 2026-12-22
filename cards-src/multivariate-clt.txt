@@ -1,0 +1,211 @@
+@@ id multivariate-clt | multivariate-clt | 1 | 1.10 | 7 | lln-clt gaussian-bayes multivariable-derivative
+@@ title
+Các kiểu hội tụ và giới hạn trung tâm nhiều chiều
+===
+Modes of convergence and the multivariate central limit theorem
+@@ hook
+Một bảng hồi quy báo cáo năm hệ số từ cùng một mẫu. Khi mẫu lớn, sai số của chúng đi cùng nhau thế nào?
+===
+A regression table reports five coefficients from one sample. In a large sample, how do their errors move together?
+@@ intuition
+Kiểm định một hệ số chỉ cần sai số của hệ số đó. Kiểm định nhiều hệ số cùng lúc cần cả hiệp phương sai giữa chúng, tức cần phân phối đồng thời.
+
+Cách làm là quy về một chiều: nếu mọi tổ hợp tuyến tính $t^\top X_n$ có giới hạn đúng thì cả véctơ có giới hạn đúng.
+===
+A test of one coefficient needs only the error of that coefficient. A test of several at once also needs their covariances, so it needs the joint distribution.
+
+The method is to reduce to one dimension: if every linear combination $t^\top X_n$ has the right limit, the whole vector has the right limit.
+@@ def hội tụ hầu chắc chắn, theo xác suất, trong $L^r$ | convergence almost surely, in probability, in $L^r$
+$X_n\to X$ hầu chắc chắn: $P(X_n\to X)=1$. Theo xác suất, $X_n\to_pX$: $P(\|X_n-X\|>\varepsilon)\to0$ với mọi $\varepsilon>0$. Trong $L^r$, $r\ge1$: $E\|X_n-X\|^r\to0$.
+===
+$X_n\to X$ almost surely: $P(X_n\to X)=1$. In probability, $X_n\to_pX$: $P(\|X_n-X\|>\varepsilon)\to0$ for every $\varepsilon>0$. In $L^r$, $r\ge1$: $E\|X_n-X\|^r\to0$.
+@@ def hội tụ theo phân phối, $X_n\to_dX$ | convergence in distribution, $X_n\to_dX$
+$E[f(X_n)]\to E[f(X)]$ với mọi $f:\mathbb{R}^k\to\mathbb{R}$ liên tục và bị chặn.
+===
+$E[f(X_n)]\to E[f(X)]$ for every continuous and bounded $f:\mathbb{R}^k\to\mathbb{R}$.
+@@ statement
+Cho các véctơ ngẫu nhiên trong $\mathbb{R}^k$.
+
+(a) Hội tụ hầu chắc chắn, hoặc trong $L^r$, suy ra hội tụ theo xác suất, và hội tụ theo xác suất suy ra hội tụ theo phân phối. Nếu $X_n\to_dc$ với $c$ là hằng số thì $X_n\to_pc$.
+
+(b) **Cramér–Wold.** $X_n\to_dX$ khi và chỉ khi $t^\top X_n\to_dt^\top X$ với mọi $t\in\mathbb{R}^k$.
+
+(c) **Giới hạn trung tâm.** Nếu $X_1,X_2,\dots$ độc lập, cùng phân phối, $E\|X_1\|^2<\infty$, $\mu=E[X_1]$, $\Sigma=\operatorname{Var}X_1$, thì $\sqrt n(\bar X_n-\mu)\to_dN(0,\Sigma)$.
+
+(d) **Phương pháp delta.** Nếu $\sqrt n(T_n-\mu)\to_dN(0,\Sigma)$ và $g:\mathbb{R}^k\to\mathbb{R}^m$ khả vi tại $\mu$ với $G=Dg(\mu)$, thì $\sqrt n(g(T_n)-g(\mu))\to_dN(0,G\Sigma G^\top)$.
+
+(e) **OLS.** Cho $y_i=x_i^\top\beta+u_i$, $(x_i,u_i)$ độc lập cùng phân phối, $E[x_iu_i]=0$, $Q=E[x_ix_i^\top]$ hữu hạn và khả nghịch, $\Omega=E[u_i^2x_ix_i^\top]$ hữu hạn. Khi đó $\sqrt n(\hat\beta-\beta)\to_dN(0,Q^{-1}\Omega Q^{-1})$.
+===
+Take random vectors in $\mathbb{R}^k$.
+
+(a) Convergence almost surely, or in $L^r$, implies convergence in probability, which implies convergence in distribution. If $X_n\to_dc$ with $c$ constant, then $X_n\to_pc$.
+
+(b) **Cramér–Wold.** $X_n\to_dX$ if and only if $t^\top X_n\to_dt^\top X$ for every $t\in\mathbb{R}^k$.
+
+(c) **Central limit theorem.** If $X_1,X_2,\dots$ are independent and identically distributed, $E\|X_1\|^2<\infty$, $\mu=E[X_1]$, $\Sigma=\operatorname{Var}X_1$, then $\sqrt n(\bar X_n-\mu)\to_dN(0,\Sigma)$.
+
+(d) **Delta method.** If $\sqrt n(T_n-\mu)\to_dN(0,\Sigma)$ and $g:\mathbb{R}^k\to\mathbb{R}^m$ is differentiable at $\mu$ with $G=Dg(\mu)$, then $\sqrt n(g(T_n)-g(\mu))\to_dN(0,G\Sigma G^\top)$.
+
+(e) **OLS.** Let $y_i=x_i^\top\beta+u_i$, $(x_i,u_i)$ independent and identically distributed, $E[x_iu_i]=0$, $Q=E[x_ix_i^\top]$ finite and invertible, $\Omega=E[u_i^2x_ix_i^\top]$ finite. Then $\sqrt n(\hat\beta-\beta)\to_dN(0,Q^{-1}\Omega Q^{-1})$.
+@@ cond moment | $E\|X_1\|^2<\infty$ (trong (c)) | $E\|X_1\|^2<\infty$ (in (c))
+@@ role
+Không quan sát nào lớn tới mức chi phối cả tổng.
+===
+No single observation is large enough to dominate the sum.
+@@ counter
+$X_i$ có phân phối Cauchy. $\bar X_n$ có đúng phân phối Cauchy đó với mọi $n$, nên $\sqrt n\bar X_n$ phân tán ra vô hạn.
+===
+$X_i$ is Cauchy. $\bar X_n$ has exactly the same Cauchy law for every $n$, so $\sqrt n\bar X_n$ spreads out without bound.
+@@ weaker
+Quan sát không cần cùng phân phối. Định lý Lindeberg chỉ cần phần đóng góp của các giá trị rất lớn vào phương sai tiến về $0$.
+===
+Observations need not be identically distributed. The Lindeberg theorem needs only that the contribution of very large values to the variance goes to $0$.
+@@ cond joint | Hội tụ với mọi $t$ (trong (b)) | Convergence for every $t$ (in (b))
+@@ role
+Hội tụ của từng tọa độ không nói gì về cách chúng phụ thuộc nhau.
+===
+Convergence of each coordinate says nothing about how they depend on each other.
+@@ counter
+$Z\sim N(0,1)$, $X_n=(Z,(-1)^nZ)$. Mỗi tọa độ luôn là $N(0,1)$. Nhưng tổng hai tọa độ là $2Z$ khi $n$ chẵn và $0$ khi $n$ lẻ, nên $X_n$ không hội tụ theo phân phối.
+===
+$Z\sim N(0,1)$, $X_n=(Z,(-1)^nZ)$. Each coordinate is always $N(0,1)$. But the sum of the coordinates is $2Z$ for even $n$ and $0$ for odd $n$, so $X_n$ does not converge in distribution.
+@@ weaker
+Nếu một tọa độ hội tụ về hằng số, hội tụ từng tọa độ là đủ. Đó là định lý Slutsky.
+===
+If one coordinate converges to a constant, coordinatewise convergence is enough. That is the Slutsky theorem.
+@@ cond - | Các quan sát độc lập (trong (c)) | Independent observations (in (c))
+@@ role
+Để $n$ quan sát đem lại $n$ phần thông tin.
+===
+So that $n$ observations carry $n$ pieces of information.
+@@ counter
+$X_i=X$ với mọi $i$, $\operatorname{Var}X>0$. $\sqrt n(\bar X_n-\mu)=\sqrt n(X-\mu)$ không hội tụ.
+===
+$X_i=X$ for all $i$, $\operatorname{Var}X>0$. $\sqrt n(\bar X_n-\mu)=\sqrt n(X-\mu)$ does not converge.
+@@ weaker
+Với chuỗi thời gian dừng phụ thuộc yếu, định lý vẫn đúng khi thay $\Sigma$ bằng phương sai dài hạn. Xem thẻ Quá trình dừng.
+===
+For stationary time series with weak dependence the theorem still holds with the long-run variance in place of $\Sigma$. See the card on stationary processes.
+@@ sketch
+Hàm đặc trưng của véctơ tại $t$ là hàm đặc trưng của biến một chiều $t^\top X_n$. Vì vậy định lý nhiều chiều là định lý một chiều áp dụng cho mọi $t$. (d) và (e) thay hàm số bằng xấp xỉ tuyến tính rồi dùng Slutsky.
+===
+The characteristic function of the vector at $t$ is that of the scalar $t^\top X_n$. So the multivariate theorem is the scalar theorem applied for every $t$. (d) and (e) replace functions by linear approximations and use Slutsky.
+@@ step
+(a) Thứ tự giữa các kiểu hội tụ.
+--
+*Hầu chắc chắn suy ra xác suất.* $P(\|X_n-X\|>\varepsilon)\le P(\sup_{m\ge n}\|X_m-X\|>\varepsilon)\to0$ theo tính liên tục của xác suất. *$L^r$ suy ra xác suất.* $P(\|X_n-X\|>\varepsilon)\le E\|X_n-X\|^r/\varepsilon^r$ (Markov).
+
+*Xác suất suy ra phân phối.* Giả sử $E[f(X_n)]\not\to E[f(X)]$. Có dãy con mà hiệu luôn lớn hơn một $\delta>0$. Từ dãy con đó chọn dãy con $n_j$ với $P(\|X_{n_j}-X\|>1/j)\le2^{-j}$. Vì $\sum2^{-j}<\infty$, hầu chắc chắn chỉ hữu hạn biến cố trong số này xảy ra (Borel–Cantelli), nên $X_{n_j}\to X$ hầu chắc chắn. Hội tụ bị chặn cho $E[f(X_{n_j})]\to E[f(X)]$, mâu thuẫn.
+
+*Hằng số.* Với $f(x)=\min(1,\|x-c\|/\varepsilon)$: $P(\|X_n-c\|>\varepsilon)\le E[f(X_n)]\to f(c)=0$.
+===
+(a) The ordering of the modes.
+--
+*Almost surely implies in probability.* $P(\|X_n-X\|>\varepsilon)\le P(\sup_{m\ge n}\|X_m-X\|>\varepsilon)\to0$ by continuity of probability. *$L^r$ implies in probability.* $P(\|X_n-X\|>\varepsilon)\le E\|X_n-X\|^r/\varepsilon^r$ (Markov).
+
+*In probability implies in distribution.* Suppose $E[f(X_n)]\not\to E[f(X)]$. Along a subsequence the gap stays above some $\delta>0$. From it choose a further subsequence $n_j$ with $P(\|X_{n_j}-X\|>1/j)\le2^{-j}$. Since $\sum2^{-j}<\infty$, almost surely only finitely many of these events occur (Borel–Cantelli), so $X_{n_j}\to X$ almost surely. Bounded convergence gives $E[f(X_{n_j})]\to E[f(X)]$, a contradiction.
+
+*Constants.* With $f(x)=\min(1,\|x-c\|/\varepsilon)$: $P(\|X_n-c\|>\varepsilon)\le E[f(X_n)]\to f(c)=0$.
+@@ step 2
+(b) Cramér–Wold.
+--
+Nếu $X_n\to_dX$ và $f$ liên tục bị chặn trên $\mathbb{R}$, $x\mapsto f(t^\top x)$ liên tục bị chặn, nên $t^\top X_n\to_dt^\top X$. Ngược lại, hội tụ của $t^\top X_n$ với mọi $t$ cho $E[e^{it^\top X_n}]\to E[e^{it^\top X}]$ với mọi $t$. Định lý liên tục Lévy (trích dẫn) cho $X_n\to_dX$.
+===
+(b) Cramér–Wold.
+--
+If $X_n\to_dX$ and $f$ is continuous and bounded on $\mathbb{R}$, $x\mapsto f(t^\top x)$ is continuous and bounded, so $t^\top X_n\to_dt^\top X$. Conversely, convergence of $t^\top X_n$ for every $t$ gives $E[e^{it^\top X_n}]\to E[e^{it^\top X}]$ for every $t$. The Lévy continuity theorem (cited) gives $X_n\to_dX$.
+@@ step 1,3
+(c) Giới hạn trung tâm nhiều chiều.
+--
+Cố định $t$. $t^\top X_i$ độc lập, cùng phân phối, trung bình $t^\top\mu$, phương sai $t^\top\Sigma t<\infty$ (điều kiện 1). Định lý một chiều cho $\sqrt n\,t^\top(\bar X_n-\mu)\to_dN(0,t^\top\Sigma t)$; nếu $t^\top\Sigma t=0$ thì vế trái bằng $0$. Giới hạn là phân phối của $t^\top W$ với $W\sim N(0,\Sigma)$. Dùng (b).
+===
+(c) The multivariate central limit theorem.
+--
+Fix $t$. The $t^\top X_i$ are independent and identically distributed with mean $t^\top\mu$ and variance $t^\top\Sigma t<\infty$ (condition 1). The scalar theorem gives $\sqrt n\,t^\top(\bar X_n-\mu)\to_dN(0,t^\top\Sigma t)$; if $t^\top\Sigma t=0$ the left side is $0$. The limit is the law of $t^\top W$ with $W\sim N(0,\Sigma)$. Use (b).
+@@ step
+(d) Phương pháp delta.
+--
+$g(T_n)-g(\mu)=G(T_n-\mu)+r(T_n-\mu)$ với $\|r(h)\|/\|h\|\to0$. $\sqrt n\|T_n-\mu\|$ hội tụ theo phân phối nên bị chặn theo xác suất, và $T_n\to_p\mu$. Vậy $\sqrt n\,r(T_n-\mu)=\sqrt n\|T_n-\mu\|\cdot\frac{r(T_n-\mu)}{\|T_n-\mu\|}\to_p0$. Số hạng đầu hội tụ về $GW\sim N(0,G\Sigma G^\top)$. Cộng lại theo Slutsky.
+===
+(d) The delta method.
+--
+$g(T_n)-g(\mu)=G(T_n-\mu)+r(T_n-\mu)$ with $\|r(h)\|/\|h\|\to0$. $\sqrt n\|T_n-\mu\|$ converges in distribution, so it is bounded in probability, and $T_n\to_p\mu$. So $\sqrt n\,r(T_n-\mu)=\sqrt n\|T_n-\mu\|\cdot\frac{r(T_n-\mu)}{\|T_n-\mu\|}\to_p0$. The first term converges to $GW\sim N(0,G\Sigma G^\top)$. Add by Slutsky.
+@@ step
+(e) OLS.
+--
+$\sqrt n(\hat\beta-\beta)=\big(\tfrac1n\sum x_ix_i^\top\big)^{-1}\tfrac1{\sqrt n}\sum x_iu_i$. Luật số lớn cho ma trận đầu hội tụ về $Q$, và phép nghịch đảo liên tục tại $Q$. (c) áp dụng cho $x_iu_i$, có trung bình $0$ và phương sai $\Omega$. Slutsky cho giới hạn $Q^{-1}N(0,\Omega)=N(0,Q^{-1}\Omega Q^{-1})$.
+===
+(e) OLS.
+--
+$\sqrt n(\hat\beta-\beta)=\big(\tfrac1n\sum x_ix_i^\top\big)^{-1}\tfrac1{\sqrt n}\sum x_iu_i$. The law of large numbers sends the first matrix to $Q$, and inversion is continuous at $Q$. (c) applies to $x_iu_i$, with mean $0$ and variance $\Omega$. Slutsky gives the limit $Q^{-1}N(0,\Omega)=N(0,Q^{-1}\Omega Q^{-1})$.
+@@ use Sai số chuẩn vững với phương sai thay đổi | Heteroskedasticity-consistent standard errors
+$Q^{-1}\Omega Q^{-1}$ là công thức bánh kẹp của White. Khi $E[u^2|x]=\sigma^2$, $\Omega=\sigma^2Q$ và công thức rút về $\sigma^2Q^{-1}$.
+===
+$Q^{-1}\Omega Q^{-1}$ is White's sandwich formula. When $E[u^2|x]=\sigma^2$, $\Omega=\sigma^2Q$ and it reduces to $\sigma^2Q^{-1}$.
+@@ use GMM và MLE | GMM and MLE
+Ước lượng thỏa một hệ điều kiện mẫu $\frac1n\sum\psi(z_i,\hat\theta)=0$. Khai triển bậc nhất quanh $\theta$ rồi dùng (c) cho phân phối giới hạn theo cùng cách như (e).
+===
+The estimator solves sample conditions $\frac1n\sum\psi(z_i,\hat\theta)=0$. A first-order expansion around $\theta$ and (c) give the limit law in the same way as (e).
+@@ pit
+**Suy ra hội tụ của kỳ vọng từ hội tụ theo phân phối.** $X_n=n$ với xác suất $\tfrac1n$, còn lại $0$. $X_n\to_p0$ nhưng $E[X_n]=1$ với mọi $n$.
+===
+**Inferring convergence of expectations from convergence in distribution.** $X_n=n$ with probability $\tfrac1n$ and $0$ otherwise. $X_n\to_p0$ but $E[X_n]=1$ for every $n$.
+@@ pit
+**Dùng phương pháp delta khi $Dg(\mu)=0$.** Kết quả vẫn đúng nhưng cho phương sai $0$, tức tỷ lệ $\sqrt n$ không phù hợp. Xem bài tập 3.
+===
+**Using the delta method when $Dg(\mu)=0$.** The result is still true but gives variance $0$, so the rate $\sqrt n$ is the wrong scale. See exercise 3.
+@@ ex 1
+$\sqrt n(T_n-\mu)\to_dN(0,\Sigma)$ với $\mu=(2,4)$, $\Sigma=\operatorname{diag}(1,4)$. Tìm phân phối giới hạn của $\sqrt n\big(\tfrac{T_{1n}}{T_{2n}}-\tfrac12\big)$.
+===
+$\sqrt n(T_n-\mu)\to_dN(0,\Sigma)$ with $\mu=(2,4)$, $\Sigma=\operatorname{diag}(1,4)$. Find the limit law of $\sqrt n\big(\tfrac{T_{1n}}{T_{2n}}-\tfrac12\big)$.
+@@ hint
+$g(a,b)=a/b$, $Dg=(1/b,-a/b^2)$.
+===
+$g(a,b)=a/b$, $Dg=(1/b,-a/b^2)$.
+@@ sol
+$G=(\tfrac14,-\tfrac18)$. $G\Sigma G^\top=\tfrac1{16}\cdot1+\tfrac1{64}\cdot4=\tfrac18$. Giới hạn là $N(0,\tfrac18)$.
+===
+$G=(\tfrac14,-\tfrac18)$. $G\Sigma G^\top=\tfrac1{16}\cdot1+\tfrac1{64}\cdot4=\tfrac18$. The limit is $N(0,\tfrac18)$.
+@@ ex 2
+Trên $\Omega=(0,1)$ với xác suất đều, cho ví dụ dãy (a) hội tụ hầu chắc chắn nhưng không hội tụ trong $L^1$; (b) hội tụ trong $L^1$ nhưng không hội tụ hầu chắc chắn; (c) hội tụ theo phân phối nhưng không theo xác suất.
+===
+On $\Omega=(0,1)$ with the uniform probability, give a sequence that converges (a) almost surely but not in $L^1$; (b) in $L^1$ but not almost surely; (c) in distribution but not in probability.
+@@ hint
+(b) Cho một khoảng ngày càng ngắn chạy qua chạy lại trên $(0,1)$.
+===
+(b) Let a shrinking interval sweep back and forth over $(0,1)$.
+@@ sol
+(a) $X_n=n1_{(0,1/n)}$: với mỗi $\omega$, $X_n(\omega)=0$ khi $n\ge1/\omega$, nhưng $E|X_n|=1$.
+
+(b) Với $n=2^k+j$, $0\le j<2^k$, lấy $X_n=1_{[j2^{-k},(j+1)2^{-k})}$. $E|X_n|=2^{-k}\to0$, nhưng mỗi $\omega$ nằm trong đúng một khoảng ở mỗi vòng $k$, nên $X_n(\omega)=1$ vô số lần.
+
+(c) $X_n(\omega)=1-\omega$ và $X(\omega)=\omega$. Cùng phân phối đều với mọi $n$, nhưng $|X_n-X|=|1-2\omega|$ không đổi theo $n$.
+===
+(a) $X_n=n1_{(0,1/n)}$: for each $\omega$, $X_n(\omega)=0$ once $n\ge1/\omega$, but $E|X_n|=1$.
+
+(b) For $n=2^k+j$, $0\le j<2^k$, take $X_n=1_{[j2^{-k},(j+1)2^{-k})}$. $E|X_n|=2^{-k}\to0$, but each $\omega$ lies in exactly one interval of each round $k$, so $X_n(\omega)=1$ infinitely often.
+
+(c) $X_n(\omega)=1-\omega$ and $X(\omega)=\omega$. All have the uniform law, but $|X_n-X|=|1-2\omega|$ does not change with $n$.
+@@ ex 3
+(a) **Thống kê Wald.** $\sqrt n(\hat\beta-\beta)\to_dN(0,V)$, $V$ khả nghịch, $\hat V\to_pV$, $R$ là ma trận $q\times k$ hạng $q$, và $R\beta=r$. Chứng minh $W_n=n(R\hat\beta-r)^\top(R\hat VR^\top)^{-1}(R\hat\beta-r)\to_d\chi^2_q$. (b) $\sqrt nT_n\to_dN(0,\sigma^2)$. Tìm giới hạn của $nT_n^2$ và so với phương pháp delta cho $g(x)=x^2$.
+===
+(a) **The Wald statistic.** $\sqrt n(\hat\beta-\beta)\to_dN(0,V)$, $V$ invertible, $\hat V\to_pV$, $R$ is a $q\times k$ matrix of rank $q$, and $R\beta=r$. Prove $W_n=n(R\hat\beta-r)^\top(R\hat VR^\top)^{-1}(R\hat\beta-r)\to_d\chi^2_q$. (b) $\sqrt nT_n\to_dN(0,\sigma^2)$. Find the limit of $nT_n^2$ and compare with the delta method for $g(x)=x^2$.
+@@ hint
+Nếu $W\sim N(0,A)$ với $A$ xác định dương, $A^{-1/2}W\sim N(0,I)$.
+===
+If $W\sim N(0,A)$ with $A$ positive definite, $A^{-1/2}W\sim N(0,I)$.
+@@ sol
+(a) $\sqrt n(R\hat\beta-r)=R\sqrt n(\hat\beta-\beta)\to_dW\sim N(0,A)$ với $A=RVR^\top$, xác định dương vì $R$ có hạng $q$. $R\hat VR^\top\to_pA$, và $(w,B)\mapsto w^\top B^{-1}w$ liên tục tại $B=A$. Vậy $W_n\to_dW^\top A^{-1}W=\|A^{-1/2}W\|^2$, tổng bình phương của $q$ biến $N(0,1)$ độc lập.
+
+(b) $nT_n^2=(\sqrt nT_n)^2\to_d\sigma^2\chi^2_1$. Phương pháp delta với $\mu=0$ có $g'(0)=0$ và chỉ nói $\sqrt nT_n^2\to_p0$. Tốc độ đúng là $n$, và giới hạn không chuẩn.
+===
+(a) $\sqrt n(R\hat\beta-r)=R\sqrt n(\hat\beta-\beta)\to_dW\sim N(0,A)$ with $A=RVR^\top$, positive definite because $R$ has rank $q$. $R\hat VR^\top\to_pA$, and $(w,B)\mapsto w^\top B^{-1}w$ is continuous at $B=A$. So $W_n\to_dW^\top A^{-1}W=\|A^{-1/2}W\|^2$, the sum of squares of $q$ independent $N(0,1)$ variables.
+
+(b) $nT_n^2=(\sqrt nT_n)^2\to_d\sigma^2\chi^2_1$. The delta method at $\mu=0$ has $g'(0)=0$ and says only $\sqrt nT_n^2\to_p0$. The right rate is $n$, and the limit is not normal.
+@@ note $\to_p,\ \to_d$
+hội tụ theo xác suất, theo phân phối
+===
+convergence in probability, in distribution
+@@ src durrett | - | - | 116 | 3.2 Weak Convergence | verified
+@@ src durrett | - | - | 196 | 3.10 Limit Theorems in R^d | verified
+@@ src durrett | - | - | 56 | 2.2 Weak Laws of Large Numbers | verified

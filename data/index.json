@@ -491,8 +491,8 @@
       "en": "Convex analysis"
      },
      "desc": {
-      "vi": "Tập lồi, hàm lồi và tựa lõm, Hessian, siêu phẳng tách, bổ đề Farkas.",
-      "en": "Convex sets, convex and quasiconcave functions, the Hessian, separating hyperplanes, the Farkas lemma."
+      "vi": "Tập lồi, hàm lồi và tựa lõm, Hessian, siêu phẳng tách, bổ đề Farkas, hàm liên hợp.",
+      "en": "Convex sets, convex and quasiconcave functions, the Hessian, separating hyperplanes, the Farkas lemma, conjugates."
      },
      "prereqs": [
       "1.2",
@@ -679,6 +679,32 @@
         }
        ],
        "ready": true
+      },
+      {
+       "id": "convex-conjugate",
+       "order": 6,
+       "title": {
+        "vi": "Hàm giá đỡ, hàm liên hợp và đối ngẫu lồi",
+        "en": "Support functions, conjugates and convex duality"
+       },
+       "hook": {
+        "vi": "Kế toán chỉ thấy chi phí và lợi nhuận ở từng mức giá, không thấy công nghệ. Có khôi phục được công nghệ từ các con số đó không?",
+        "en": "An accountant sees costs and profits at each price but not the technology. Can the technology be recovered from those numbers?"
+       },
+       "prereqs": [
+        "separating-hyperplane"
+       ],
+       "viz": "convex-conjugate",
+       "notation": [
+        {
+         "symbol": "$f^*,\\ h_C$",
+         "meaning": {
+          "vi": "hàm liên hợp, hàm giá đỡ",
+          "en": "the conjugate, the support function"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -747,7 +773,8 @@
        "prereqs": [
         "unconstrained-foc-soc",
         "banach-fixed-point",
-        "taylor-mvt"
+        "taylor-mvt",
+        "multivariable-derivative"
        ],
        "viz": "implicit-function",
        "notation": [
@@ -1204,8 +1231,8 @@
       "en": "Dynamic optimization"
      },
      "desc": {
-      "vi": "Bellman tất định và ngẫu nhiên, Euler, transversality, nguyên lý cực đại, HJB, công thức Itô.",
-      "en": "Deterministic and stochastic Bellman equations, Euler, transversality, the maximum principle, HJB, Itô's formula."
+      "vi": "Bellman tất định và ngẫu nhiên, Euler, transversality, nguyên lý cực đại, HJB, công thức Itô, Kolmogorov tiến.",
+      "en": "Deterministic and stochastic Bellman equations, Euler, transversality, the maximum principle, HJB, Itô's formula, the Kolmogorov forward equation."
      },
      "prereqs": [
       "1.4",
@@ -1436,6 +1463,41 @@
          "meaning": {
           "vi": "$W_{t_{i+1}}-W_{t_i}$",
           "en": "$W_{t_{i+1}}-W_{t_i}$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "kolmogorov-forward",
+       "order": 9,
+       "title": {
+        "vi": "Phương trình Kolmogorov tiến và quá trình Poisson",
+        "en": "The Kolmogorov forward equation and Poisson processes"
+       },
+       "hook": {
+        "vi": "Mỗi hộ mất việc hay tìm được việc một cách ngẫu nhiên và tiết kiệm theo quy tắc của mình. Phân phối của cả nền kinh tế dịch chuyển thế nào?",
+        "en": "Each household loses or finds a job at random and saves by its own rule. How does the distribution of the whole economy move?"
+       },
+       "prereqs": [
+        "hjb",
+        "ito-brownian",
+        "markov-chains"
+       ],
+       "viz": "kolmogorov-forward",
+       "notation": [
+        {
+         "symbol": "$\\Lambda$",
+         "meaning": {
+          "vi": "ma trận cường độ chuyển trạng thái",
+          "en": "the matrix of transition intensities"
+         }
+        },
+        {
+         "symbol": "$g(x,t)$",
+         "meaning": {
+          "vi": "mật độ của phân phối tại thời điểm $t$",
+          "en": "the density of the distribution at time $t$"
          }
         }
        ],
@@ -1698,12 +1760,12 @@
     {
      "id": "1.9",
      "title": {
-      "vi": "Đại số tuyến tính",
-      "en": "Linear algebra"
+      "vi": "Đại số tuyến tính và đạo hàm nhiều biến",
+      "en": "Linear algebra and multivariable derivatives"
      },
      "desc": {
-      "vi": "Hạng và hạt nhân, trị riêng, định lý phổ, phép chiếu và OLS, Perron–Frobenius.",
-      "en": "Rank and kernel, eigenvalues, the spectral theorem, projection and OLS, Perron–Frobenius."
+      "vi": "Hạng và hạt nhân, trị riêng, định lý phổ, phép chiếu và OLS, Perron–Frobenius, đạo hàm nhiều biến.",
+      "en": "Rank and kernel, eigenvalues, the spectral theorem, projection and OLS, Perron–Frobenius, derivatives in several variables."
      },
      "prereqs": [
       "1.0",
@@ -1843,6 +1905,33 @@
         }
        ],
        "ready": true
+      },
+      {
+       "id": "multivariable-derivative",
+       "order": 6,
+       "title": {
+        "vi": "Đạo hàm nhiều biến, quy tắc chuỗi và quy tắc Leibniz",
+        "en": "The derivative in several variables, the chain rule and the Leibniz rule"
+       },
+       "hook": {
+        "vi": "Giá dầu tăng làm doanh thu tăng, nhưng sản lượng và chi phí cũng đổi theo. Làm sao cộng mọi kênh tác động thành một con số?",
+        "en": "A higher oil price raises revenue, but output and costs change too. How do all the channels add up to one number?"
+       },
+       "prereqs": [
+        "rank-nullity",
+        "taylor-mvt"
+       ],
+       "viz": "multivariable-derivative",
+       "notation": [
+        {
+         "symbol": "$Df(x)$",
+         "meaning": {
+          "vi": "đạo hàm của $f$ tại $x$, một ma trận $m\\times n$",
+          "en": "the derivative of $f$ at $x$, an $m\\times n$ matrix"
+         }
+        }
+       ],
+       "ready": true
       }
      ]
     },
@@ -1853,8 +1942,8 @@
       "en": "Measure and probability"
      },
      "desc": {
-      "vi": "Không gian xác suất, hội tụ, kỳ vọng có điều kiện, giới hạn trung tâm, Markov, martingale, trội ngẫu nhiên.",
-      "en": "Probability spaces, convergence, conditional expectation, limit theorems, Markov chains, martingales, stochastic dominance."
+      "vi": "Không gian xác suất, hội tụ, Fubini, kỳ vọng có điều kiện, cập nhật Bayes, định lý giới hạn, Markov, chuỗi dừng, martingale, trội ngẫu nhiên.",
+      "en": "Probability spaces, convergence, Fubini, conditional expectation, Bayesian updating, limit theorems, Markov chains, stationary processes, martingales, stochastic dominance."
      },
      "prereqs": [
       "1.2",
@@ -1918,8 +2007,34 @@
        "ready": true
       },
       {
-       "id": "conditional-expectation",
+       "id": "fubini-radon-nikodym",
        "order": 3,
+       "title": {
+        "vi": "Độc lập, Fubini và Radon–Nikodym",
+        "en": "Independence, Fubini and Radon–Nikodym"
+       },
+       "hook": {
+        "vi": "Thị trường định giá một rủi ro như thể xác suất xấu cao hơn xác suất thật. Khi nào hai bộ xác suất đổi được sang nhau?",
+        "en": "A market prices a risk as if bad outcomes were more likely than they are. When can one set of probabilities be converted into the other?"
+       },
+       "prereqs": [
+        "integral-convergence"
+       ],
+       "viz": "fubini-radon-nikodym",
+       "notation": [
+        {
+         "symbol": "$dQ/dP$",
+         "meaning": {
+          "vi": "đạo hàm Radon–Nikodym, trọng số đổi $P$ thành $Q$",
+          "en": "the Radon–Nikodym derivative, the weights that turn $P$ into $Q$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "conditional-expectation",
+       "order": 4,
        "title": {
         "vi": "Kỳ vọng có điều kiện",
         "en": "Conditional expectation"
@@ -1945,8 +2060,36 @@
        "ready": true
       },
       {
+       "id": "gaussian-bayes",
+       "order": 5,
+       "title": {
+        "vi": "Phân phối chuẩn nhiều chiều và cập nhật Bayes",
+        "en": "The multivariate normal and Bayesian updating"
+       },
+       "hook": {
+        "vi": "Lạm phát tháng này tăng. Bao nhiêu phần là xu hướng thật và bao nhiêu phần là nhiễu?",
+        "en": "Inflation rose this month. How much of the rise is the true trend and how much is noise?"
+       },
+       "prereqs": [
+        "conditional-expectation",
+        "spectral-theorem",
+        "fubini-radon-nikodym"
+       ],
+       "viz": "gaussian-bayes",
+       "notation": [
+        {
+         "symbol": "$\\tau$",
+         "meaning": {
+          "vi": "độ chính xác, $1/$phương sai",
+          "en": "precision, $1/$variance"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
        "id": "lln-clt",
-       "order": 4,
+       "order": 6,
        "title": {
         "vi": "Luật số lớn, định lý giới hạn trung tâm và phương pháp delta",
         "en": "Laws of large numbers, the central limit theorem and the delta method"
@@ -1972,8 +2115,36 @@
        "ready": true
       },
       {
+       "id": "multivariate-clt",
+       "order": 7,
+       "title": {
+        "vi": "Các kiểu hội tụ và giới hạn trung tâm nhiều chiều",
+        "en": "Modes of convergence and the multivariate central limit theorem"
+       },
+       "hook": {
+        "vi": "Một bảng hồi quy báo cáo năm hệ số từ cùng một mẫu. Khi mẫu lớn, sai số của chúng đi cùng nhau thế nào?",
+        "en": "A regression table reports five coefficients from one sample. In a large sample, how do their errors move together?"
+       },
+       "prereqs": [
+        "lln-clt",
+        "gaussian-bayes",
+        "multivariable-derivative"
+       ],
+       "viz": "multivariate-clt",
+       "notation": [
+        {
+         "symbol": "$\\to_p,\\ \\to_d$",
+         "meaning": {
+          "vi": "hội tụ theo xác suất, theo phân phối",
+          "en": "convergence in probability, in distribution"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
        "id": "markov-chains",
-       "order": 5,
+       "order": 8,
        "title": {
         "vi": "Chuỗi Markov hữu hạn",
         "en": "Finite Markov chains"
@@ -2000,8 +2171,71 @@
        "ready": true
       },
       {
+       "id": "markov-general",
+       "order": 9,
+       "title": {
+        "vi": "Chuỗi Markov trên không gian trạng thái liên tục",
+        "en": "Markov chains on a continuous state space"
+       },
+       "hook": {
+        "vi": "Hàng triệu hộ tiết kiệm và gặp cú sốc thu nhập. Phân phối tài sản có ổn định về dài hạn không, và có phụ thuộc điểm xuất phát không?",
+        "en": "Millions of households save and face income shocks. Does the wealth distribution settle down in the long run, and does it depend on where it started?"
+       },
+       "prereqs": [
+        "markov-chains",
+        "cauchy-completeness",
+        "fubini-radon-nikodym"
+       ],
+       "viz": "markov-general",
+       "notation": [
+        {
+         "symbol": "$Q^m(x,A)$",
+         "meaning": {
+          "vi": "xác suất ở trong $A$ sau $m$ kỳ khi xuất phát từ $x$",
+          "en": "the probability of being in $A$ after $m$ periods when starting from $x$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "stationary-ergodic",
+       "order": 10,
+       "title": {
+        "vi": "Quá trình dừng, tính ergodic, AR và VAR",
+        "en": "Stationary processes, ergodicity, AR and VAR"
+       },
+       "hook": {
+        "vi": "Chỉ có một Việt Nam và một chuỗi GDP. Khi nào trung bình theo thời gian của một chuỗi duy nhất cho biết phân phối sinh ra nó?",
+        "en": "There is only one Vietnam and one GDP series. When does the time average of a single series reveal the distribution that generated it?"
+       },
+       "prereqs": [
+        "conditional-expectation",
+        "linear-difference",
+        "markov-chains"
+       ],
+       "viz": "stationary-ergodic",
+       "notation": [
+        {
+         "symbol": "$\\rho(A)$",
+         "meaning": {
+          "vi": "bán kính phổ, $\\max|\\lambda|$",
+          "en": "the spectral radius, $\\max|\\lambda|$"
+         }
+        },
+        {
+         "symbol": "$\\gamma(j),\\ \\Gamma_j$",
+         "meaning": {
+          "vi": "hiệp phương sai ở trễ $j$",
+          "en": "the covariance at lag $j$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
        "id": "martingales",
-       "order": 6,
+       "order": 11,
        "title": {
         "vi": "Martingale và dừng tùy chọn",
         "en": "Martingales and optional stopping"
@@ -2027,7 +2261,7 @@
       },
       {
        "id": "stochastic-dominance",
-       "order": 7,
+       "order": 12,
        "title": {
         "vi": "Trội ngẫu nhiên và tỷ số hợp lý đơn điệu",
         "en": "Stochastic dominance and monotone likelihood ratios"
@@ -2046,6 +2280,87 @@
          "meaning": {
           "vi": "$\\int_0^xF(s)\\,ds$",
           "en": "$\\int_0^xF(s)\\,ds$"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
+    },
+    {
+     "id": "1.11",
+     "title": {
+      "vi": "Giải tích hàm",
+      "en": "Functional analysis"
+     },
+     "desc": {
+      "vi": "Không gian Hilbert, phép chiếu trong L², Riesz, Hahn–Banach, không gian đối ngẫu.",
+      "en": "Hilbert spaces, projection in L², Riesz, Hahn–Banach, dual spaces."
+     },
+     "prereqs": [
+      "1.3",
+      "1.10"
+     ],
+     "drawing": "funcan",
+     "status": "open",
+     "cards": [
+      {
+       "id": "hilbert-projection",
+       "order": 1,
+       "title": {
+        "vi": "Không gian Hilbert và phép chiếu trong $L^2$",
+        "en": "Hilbert spaces and projection in $L^2$"
+       },
+       "hook": {
+        "vi": "Hồi quy OLS, kỳ vọng có điều kiện và nhân tử chiết khấu trong định giá tài sản có gì chung?",
+        "en": "What do an OLS regression, a conditional expectation and the discount factor in asset pricing have in common?"
+       },
+       "prereqs": [
+        "projection-ols",
+        "conditional-expectation",
+        "cauchy-completeness"
+       ],
+       "viz": "hilbert-projection",
+       "notation": [
+        {
+         "symbol": "$\\langle x,y\\rangle$",
+         "meaning": {
+          "vi": "tích trong; trong $L^2$ là $E[XY]$",
+          "en": "the inner product; in $L^2$ it is $E[XY]$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "hahn-banach-dual",
+       "order": 2,
+       "title": {
+        "vi": "Hahn–Banach và không gian đối ngẫu",
+        "en": "Hahn–Banach and dual spaces"
+       },
+       "hook": {
+        "vi": "Một nền kinh tế có hàng hóa ở mọi ngày trong tương lai vô hạn. Có luôn tìm được một giá cho mỗi ngày để định giá mọi dòng tiêu dùng không?",
+        "en": "An economy has goods at every date of an infinite future. Is there always one price for each date that values every consumption stream?"
+       },
+       "prereqs": [
+        "hilbert-projection",
+        "separating-hyperplane"
+       ],
+       "viz": "hahn-banach-dual",
+       "notation": [
+        {
+         "symbol": "$X^*$",
+         "meaning": {
+          "vi": "không gian đối ngẫu, các hàm tuyến tính liên tục trên $X$",
+          "en": "the dual space, the continuous linear functions on $X$"
+         }
+        },
+        {
+         "symbol": "$e_t$",
+         "meaning": {
+          "vi": "dãy bằng $1$ ở ngày $t$ và $0$ ở các ngày khác",
+          "en": "the sequence equal to $1$ at date $t$ and $0$ at other dates"
          }
         }
        ],
@@ -2848,6 +3163,36 @@
    "status": "to_check"
   },
   {
+   "card": "convex-conjugate",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.3 The conjugate function",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 90,
+   "status": "verified"
+  },
+  {
+   "card": "convex-conjugate",
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "2.5 Separating and supporting hyperplanes",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 46,
+   "status": "verified"
+  },
+  {
+   "card": "convex-conjugate",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.F",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "convex-sets-functions",
    "source_id": "mwg",
    "ch": "",
@@ -3068,6 +3413,96 @@
    "status": "verified"
   },
   {
+   "card": "fubini-radon-nikodym",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "1.7 Product Measures, Fubini's Theorem",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 37,
+   "status": "verified"
+  },
+  {
+   "card": "fubini-radon-nikodym",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "2.1 Independence",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 43,
+   "status": "verified"
+  },
+  {
+   "card": "fubini-radon-nikodym",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "A.4 Radon-Nikodym Theorem",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 466,
+   "status": "verified"
+  },
+  {
+   "card": "gaussian-bayes",
+   "source_id": "qe-kalman",
+   "ch": "",
+   "section": "59.2 The basic idea",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "gaussian-bayes",
+   "source_id": "qe-kalman",
+   "ch": "",
+   "section": "59.3 Convergence",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "gaussian-bayes",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "3.10 Limit Theorems in R^d",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 196,
+   "status": "verified"
+  },
+  {
+   "card": "hahn-banach-dual",
+   "source_id": "kehle-18102",
+   "ch": "",
+   "section": "2.2 Hahn–Banach theorem",
+   "result": "Theorem 2.22",
+   "pdf_page": null,
+   "printed_page": 19,
+   "status": "verified"
+  },
+  {
+   "card": "hahn-banach-dual",
+   "source_id": "kehle-18102",
+   "ch": "",
+   "section": "4.3 Riesz representation for L^p spaces",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 45,
+   "status": "verified"
+  },
+  {
+   "card": "hahn-banach-dual",
+   "source_id": "bewley-1972",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "hessian-definiteness",
    "source_id": "mwg",
    "ch": "",
@@ -3095,6 +3530,36 @@
    "result": "Theorem 11",
    "pdf_page": 14,
    "printed_page": 14,
+   "status": "verified"
+  },
+  {
+   "card": "hilbert-projection",
+   "source_id": "kehle-18102",
+   "ch": "",
+   "section": "5.1 Orthogonality and projection in Hilbert spaces",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 50,
+   "status": "verified"
+  },
+  {
+   "card": "hilbert-projection",
+   "source_id": "kehle-18102",
+   "ch": "",
+   "section": "5.2 Riesz representation for Hilbert spaces",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 53,
+   "status": "verified"
+  },
+  {
+   "card": "hilbert-projection",
+   "source_id": "qe-orth-proj",
+   "ch": "",
+   "section": "1.3",
+   "result": "Theorem 1.1",
+   "pdf_page": null,
+   "printed_page": null,
    "status": "verified"
   },
   {
@@ -3286,6 +3751,26 @@
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"
+  },
+  {
+   "card": "kolmogorov-forward",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "3.7 Poisson Processes",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 174,
+   "status": "verified"
+  },
+  {
+   "card": "kolmogorov-forward",
+   "source_id": "achdou-et-al-2022",
+   "ch": "",
+   "section": "1.2 Stationary Equilibrium (NBER WP 23732)",
+   "result": "Equation (8), stationary Kolmogorov forward equation",
+   "pdf_page": null,
+   "printed_page": 9,
+   "status": "verified"
   },
   {
    "card": "lagrange-equality",
@@ -3558,6 +4043,36 @@
    "status": "verified"
   },
   {
+   "card": "markov-general",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "5.8 General State Space",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 322,
+   "status": "verified"
+  },
+  {
+   "card": "markov-general",
+   "source_id": "hopenhayn-prescott-1992",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "markov-general",
+   "source_id": "slp",
+   "ch": "",
+   "section": "Chapters 11 and 12",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "martingales",
    "source_id": "durrett",
    "ch": "",
@@ -3635,6 +4150,76 @@
    "result": "Proposition 8",
    "pdf_page": 49,
    "printed_page": 51,
+   "status": "verified"
+  },
+  {
+   "card": "multivariable-derivative",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "8.3 The derivative",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "multivariable-derivative",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "8.4 Continuity and the derivative",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "multivariable-derivative",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "9.1 Differentiation under the integral",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "multivariable-derivative",
+   "source_id": "lebl-web",
+   "ch": "",
+   "section": "10.7 Change of variables",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "multivariate-clt",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "3.2 Weak Convergence",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 116,
+   "status": "verified"
+  },
+  {
+   "card": "multivariate-clt",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "3.10 Limit Theorems in R^d",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 196,
+   "status": "verified"
+  },
+  {
+   "card": "multivariate-clt",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "2.2 Weak Laws of Large Numbers",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 56,
    "status": "verified"
   },
   {
@@ -4035,6 +4620,56 @@
    "result": "Theorem 7.18",
    "pdf_page": 370,
    "printed_page": 356,
+   "status": "verified"
+  },
+  {
+   "card": "stationary-ergodic",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "6.1 Definitions and Examples",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 331,
+   "status": "verified"
+  },
+  {
+   "card": "stationary-ergodic",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "6.2 Birkhoff's Ergodic Theorem",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 335,
+   "status": "verified"
+  },
+  {
+   "card": "stationary-ergodic",
+   "source_id": "durrett",
+   "ch": "",
+   "section": "8.3 CLTs for Stationary Sequences",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 402,
+   "status": "verified"
+  },
+  {
+   "card": "stationary-ergodic",
+   "source_id": "qe-ar1",
+   "ch": "",
+   "section": "39.3 Stationarity and asymptotic stability",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "stationary-ergodic",
+   "source_id": "qe-ar1",
+   "ch": "",
+   "section": "39.4 Ergodicity",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
    "status": "verified"
   },
   {

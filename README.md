@@ -20,7 +20,7 @@ Mở http://localhost:8000. Mở thẳng file bằng `file://` sẽ không tải
 
 ## Nội dung tầng 1
 
-61 thẻ trong 11 module: 1.0 chứng minh và giải tích cơ bản, 1.1 đến 1.8 như cũ, 1.9 đại số tuyến tính, 1.10 độ đo và xác suất. Nguồn viết của mỗi thẻ là `cards-src/<id>.txt`. Mô phỏng ngắn dùng `js/core/simple.js`.
+71 thẻ trong 12 module: 1.0 chứng minh và giải tích cơ bản, 1.1 đến 1.8 như cũ, 1.9 đại số tuyến tính và đạo hàm nhiều biến, 1.10 độ đo và xác suất, 1.11 giải tích hàm. Nguồn viết của mỗi thẻ là `cards-src/<id>.txt`. Mô phỏng ngắn dùng `js/core/simple.js`.
 
 ## Thêm nội dung
 

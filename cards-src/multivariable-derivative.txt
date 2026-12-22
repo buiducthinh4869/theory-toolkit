@@ -1,0 +1,185 @@
+@@ id multivariable-derivative | multivariable-derivative | 1 | 1.9 | 6 | rank-nullity taylor-mvt
+@@ title
+Đạo hàm nhiều biến, quy tắc chuỗi và quy tắc Leibniz
+===
+The derivative in several variables, the chain rule and the Leibniz rule
+@@ hook
+Giá dầu tăng làm doanh thu tăng, nhưng sản lượng và chi phí cũng đổi theo. Làm sao cộng mọi kênh tác động thành một con số?
+===
+A higher oil price raises revenue, but output and costs change too. How do all the channels add up to one number?
+@@ intuition
+Đạo hàm tại một điểm là ánh xạ tuyến tính xấp xỉ hàm số tốt nhất ở gần điểm đó. Ma trận của nó là ma trận Jacobi.
+
+Hợp hai hàm thì hợp hai xấp xỉ, tức nhân hai ma trận. Quy tắc chuỗi và phép cộng các kênh tác động đều là phép nhân này.
+===
+The derivative at a point is the linear map that best approximates the function near that point. Its matrix is the Jacobian.
+
+Composing two functions composes the two approximations, which multiplies the matrices. The chain rule and the adding up of channels are both this product.
+@@ def khả vi, $Df(x)$ | differentiable, $Df(x)$
+Cho $U\subseteq\mathbb{R}^n$ mở. $f:U\to\mathbb{R}^m$ khả vi tại $x$ nếu có ánh xạ tuyến tính $Df(x):\mathbb{R}^n\to\mathbb{R}^m$ với $\|f(x+h)-f(x)-Df(x)h\|/\|h\|\to0$ khi $h\to0$, $h\ne0$.
+===
+Let $U\subseteq\mathbb{R}^n$ be open. $f:U\to\mathbb{R}^m$ is differentiable at $x$ if there is a linear map $Df(x):\mathbb{R}^n\to\mathbb{R}^m$ with $\|f(x+h)-f(x)-Df(x)h\|/\|h\|\to0$ as $h\to0$, $h\ne0$.
+@@ def đạo hàm theo hướng | directional derivative
+$f'(x;v)=\lim_{t\to0}\frac{f(x+tv)-f(x)}t$. Với $v=e_j$ đó là đạo hàm riêng $\partial_jf(x)$.
+===
+$f'(x;v)=\lim_{t\to0}\frac{f(x+tv)-f(x)}t$. For $v=e_j$ it is the partial derivative $\partial_jf(x)$.
+@@ statement
+(a) Nếu $f$ khả vi tại $x$ thì $f$ liên tục tại $x$, $Df(x)$ là duy nhất, ma trận của nó là $(\partial_jf_i(x))$, và $f'(x;v)=Df(x)v$ với mọi $v$.
+
+(b) Nếu mọi đạo hàm riêng tồn tại ở gần $x$ và liên tục tại $x$, thì $f$ khả vi tại $x$.
+
+(c) **Quy tắc chuỗi.** Nếu $g$ khả vi tại $x$ và $f$ khả vi tại $g(x)$, thì $D(f\circ g)(x)=Df(g(x))\,Dg(x)$.
+
+(d) **Quy tắc Leibniz.** Cho $f$ và $f_\theta$ liên tục trên $[c,d]\times\Theta$, $\Theta$ là khoảng mở, và $a,b:\Theta\to(c,d)$ khả vi liên tục. Khi đó
+$$\frac d{d\theta}\int_{a(\theta)}^{b(\theta)}f(x,\theta)\,dx=f(b(\theta),\theta)b'(\theta)-f(a(\theta),\theta)a'(\theta)+\int_{a(\theta)}^{b(\theta)}f_\theta(x,\theta)\,dx.$$
+
+(e) **Đổi biến.** Nếu $T:U\to V$ là song ánh giữa hai tập mở của $\mathbb{R}^n$, $T$ và $T^{-1}$ khả vi liên tục, thì $\int_Vh(y)\,dy=\int_Uh(T(x))\,|\det DT(x)|\,dx$ với mọi $h\ge0$ đo được. (Trích dẫn.)
+===
+(a) If $f$ is differentiable at $x$, then $f$ is continuous at $x$, $Df(x)$ is unique, its matrix is $(\partial_jf_i(x))$, and $f'(x;v)=Df(x)v$ for all $v$.
+
+(b) If all partial derivatives exist near $x$ and are continuous at $x$, then $f$ is differentiable at $x$.
+
+(c) **Chain rule.** If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then $D(f\circ g)(x)=Df(g(x))\,Dg(x)$.
+
+(d) **Leibniz rule.** Let $f$ and $f_\theta$ be continuous on $[c,d]\times\Theta$, $\Theta$ an open interval, and $a,b:\Theta\to(c,d)$ continuously differentiable. Then
+$$\frac d{d\theta}\int_{a(\theta)}^{b(\theta)}f(x,\theta)\,dx=f(b(\theta),\theta)b'(\theta)-f(a(\theta),\theta)a'(\theta)+\int_{a(\theta)}^{b(\theta)}f_\theta(x,\theta)\,dx.$$
+
+(e) **Change of variables.** If $T:U\to V$ is a bijection between open sets of $\mathbb{R}^n$, with $T$ and $T^{-1}$ continuously differentiable, then $\int_Vh(y)\,dy=\int_Uh(T(x))\,|\det DT(x)|\,dx$ for all measurable $h\ge0$. (Cited.)
+@@ cond partials | Đạo hàm riêng liên tục tại $x$ (trong (b)) | Partial derivatives continuous at $x$ (in (b))
+@@ role
+Bảo đảm các đạo hàm riêng ghép lại thành một xấp xỉ đúng cho mọi hướng, không chỉ dọc các trục.
+===
+It makes the partial derivatives combine into an approximation that is right in every direction, not only along the axes.
+@@ counter
+$f(x,y)=\frac{x^2y}{x^2+y^2}$, $f(0,0)=0$. Cả hai đạo hàm riêng tại gốc bằng $0$, nên quy tắc chuỗi dự báo đạo hàm $0$ dọc đường $(t,t)$. Nhưng $f(t,t)=t/2$ có đạo hàm $\tfrac12$. $f$ không khả vi tại gốc.
+===
+$f(x,y)=\frac{x^2y}{x^2+y^2}$, $f(0,0)=0$. Both partial derivatives at the origin are $0$, so the chain rule predicts derivative $0$ along $(t,t)$. But $f(t,t)=t/2$ has derivative $\tfrac12$. $f$ is not differentiable at the origin.
+@@ weaker
+Điều kiện chỉ đủ. $f(x)=x^2\sin(1/x)$, $f(0)=0$, khả vi tại $0$ nhưng $f'$ không liên tục tại đó.
+===
+The condition is only sufficient. $f(x)=x^2\sin(1/x)$, $f(0)=0$, is differentiable at $0$, but $f'$ is not continuous there.
+@@ cond - | $f$ và $f_\theta$ liên tục trên $[c,d]\times\Theta$ (trong (d)) | $f$ and $f_\theta$ continuous on $[c,d]\times\Theta$ (in (d))
+@@ role
+Cho phép đưa giới hạn vào trong tích phân.
+===
+It allows the limit to pass inside the integral.
+@@ counter
+$f(x,\theta)=\frac{\theta^3}{x^2}e^{-\theta^2/x}$ với $x\in(0,1]$ và $f(0,\theta)=0$. Đặt $u=1/x$: $\int_0^1f\,dx=\int_1^\infty\theta^3e^{-\theta^2u}du=\theta e^{-\theta^2}$, có đạo hàm $1$ tại $\theta=0$. Nhưng $f_\theta(x,0)=0$ với mọi $x$, nên tích phân của đạo hàm bằng $0$. $f$ không liên tục tại $(0,0)$.
+===
+$f(x,\theta)=\frac{\theta^3}{x^2}e^{-\theta^2/x}$ for $x\in(0,1]$ and $f(0,\theta)=0$. Put $u=1/x$: $\int_0^1f\,dx=\int_1^\infty\theta^3e^{-\theta^2u}du=\theta e^{-\theta^2}$, with derivative $1$ at $\theta=0$. But $f_\theta(x,0)=0$ for every $x$, so the integral of the derivative is $0$. $f$ is not continuous at $(0,0)$.
+@@ weaker
+Với cận cố định, kể cả vô hạn, chỉ cần $|f_\theta(x,\theta)|\le Y(x)$ với $Y$ khả tích. Xem thẻ Kỳ vọng và các định lý hội tụ.
+===
+With fixed limits, infinite ones included, it is enough that $|f_\theta(x,\theta)|\le Y(x)$ with $Y$ integrable. See the card on expectation and the convergence theorems.
+@@ sketch
+(b) đi từ $x$ tới $x+h$ từng tọa độ một, mỗi đoạn dùng định lý giá trị trung bình. (c) thay từng hàm bằng xấp xỉ tuyến tính cộng sai số nhỏ. (d) coi tích phân là hàm ba biến $(a,b,\theta)$ rồi dùng (b) và (c).
+===
+(b) goes from $x$ to $x+h$ one coordinate at a time and uses the mean value theorem on each segment. (c) replaces each function by its linear approximation plus a small error. (d) treats the integral as a function of three variables $(a,b,\theta)$ and applies (b) and (c).
+@@ step
+(a) Khả vi suy ra liên tục, có đạo hàm theo mọi hướng, và $Df(x)$ duy nhất.
+--
+Lấy $h=tv$ trong định nghĩa: $\big\|\tfrac{f(x+tv)-f(x)}t-Df(x)v\big\|\to0$, nên $f'(x;v)=Df(x)v$. Với $v=e_j$, cột $j$ của ma trận là $\partial_jf(x)$, vậy ma trận được xác định duy nhất. Liên tục: $\|f(x+h)-f(x)\|\le\|Df(x)h\|+\|h\|\cdot o(1)\to0$.
+===
+(a) Differentiability implies continuity, directional derivatives in every direction, and a unique $Df(x)$.
+--
+Take $h=tv$ in the definition: $\big\|\tfrac{f(x+tv)-f(x)}t-Df(x)v\big\|\to0$, so $f'(x;v)=Df(x)v$. For $v=e_j$, column $j$ of the matrix is $\partial_jf(x)$, so the matrix is determined. Continuity: $\|f(x+h)-f(x)\|\le\|Df(x)h\|+\|h\|\cdot o(1)\to0$.
+@@ step 1
+(b) Đạo hàm riêng liên tục suy ra khả vi.
+--
+Đủ xét $m=1$. Với $n=2$:
+$$f(x+h)-f(x)=[f(x_1+h_1,x_2+h_2)-f(x_1,x_2+h_2)]+[f(x_1,x_2+h_2)-f(x_1,x_2)]=\partial_1f(\xi)h_1+\partial_2f(\eta)h_2$$
+theo định lý giá trị trung bình, với $\xi,\eta$ cách $x$ không quá $\|h\|$. Sai số so với $\partial_1f(x)h_1+\partial_2f(x)h_2$ không quá $(|\partial_1f(\xi)-\partial_1f(x)|+|\partial_2f(\eta)-\partial_2f(x)|)\|h\|$. Ngoặc tiến về $0$ theo điều kiện 1. Với $n$ tọa độ, dùng $n$ đoạn.
+===
+(b) Continuous partial derivatives imply differentiability.
+--
+It is enough to take $m=1$. For $n=2$:
+$$f(x+h)-f(x)=[f(x_1+h_1,x_2+h_2)-f(x_1,x_2+h_2)]+[f(x_1,x_2+h_2)-f(x_1,x_2)]=\partial_1f(\xi)h_1+\partial_2f(\eta)h_2$$
+by the mean value theorem, with $\xi,\eta$ within $\|h\|$ of $x$. The error relative to $\partial_1f(x)h_1+\partial_2f(x)h_2$ is at most $(|\partial_1f(\xi)-\partial_1f(x)|+|\partial_2f(\eta)-\partial_2f(x)|)\|h\|$. The bracket goes to $0$ by condition 1. With $n$ coordinates use $n$ segments.
+@@ step
+(c) Quy tắc chuỗi.
+--
+Đặt $B=Dg(x)$, $A=Df(g(x))$, $k=g(x+h)-g(x)=Bh+r(h)$ với $\|r(h)\|/\|h\|\to0$. Vậy $\|k\|\le(\|B\|+1)\|h\|$ khi $h$ nhỏ. Và $f(g(x)+k)-f(g(x))=Ak+s(k)$ với $s(0)=0$, $\|s(k)\|/\|k\|\to0$. Cộng lại:
+$$f(g(x+h))-f(g(x))=ABh+Ar(h)+s(k).$$
+Hai số hạng cuối chia cho $\|h\|$ đều tiến về $0$.
+===
+(c) Chain rule.
+--
+Put $B=Dg(x)$, $A=Df(g(x))$, $k=g(x+h)-g(x)=Bh+r(h)$ with $\|r(h)\|/\|h\|\to0$. So $\|k\|\le(\|B\|+1)\|h\|$ for small $h$. And $f(g(x)+k)-f(g(x))=Ak+s(k)$ with $s(0)=0$, $\|s(k)\|/\|k\|\to0$. Together:
+$$f(g(x+h))-f(g(x))=ABh+Ar(h)+s(k).$$
+The last two terms divided by $\|h\|$ both go to $0$.
+@@ step 2
+(d) Quy tắc Leibniz.
+--
+Đặt $G(a,b,\theta)=\int_a^bf(x,\theta)dx$. Định lý cơ bản của giải tích cho $G_b=f(b,\theta)$, $G_a=-f(a,\theta)$. Theo định lý giá trị trung bình, thương sai phân theo $\theta$ là $\int_a^bf_\theta(x,\theta+\zeta_x)dx$ với $|\zeta_x|$ không quá bước sai phân. Trên tập compact, $f_\theta$ liên tục đều (điều kiện 2), nên giới hạn là $G_\theta=\int_a^bf_\theta(x,\theta)dx$. Ba đạo hàm riêng này liên tục, nên $G$ khả vi theo (b). Áp dụng (c) cho $G(a(\theta),b(\theta),\theta)$.
+===
+(d) Leibniz rule.
+--
+Put $G(a,b,\theta)=\int_a^bf(x,\theta)dx$. The fundamental theorem of calculus gives $G_b=f(b,\theta)$, $G_a=-f(a,\theta)$. By the mean value theorem the difference quotient in $\theta$ is $\int_a^bf_\theta(x,\theta+\zeta_x)dx$ with $|\zeta_x|$ at most the step. On a compact set $f_\theta$ is uniformly continuous (condition 2), so the limit is $G_\theta=\int_a^bf_\theta(x,\theta)dx$. These three partial derivatives are continuous, so $G$ is differentiable by (b). Apply (c) to $G(a(\theta),b(\theta),\theta)$.
+@@ use Lương bảo lưu | The reservation wage
+Người tìm việc chỉ nhận lương trên $R$, nên $R$ vừa là cận tích phân vừa nằm trong hàm lấy tích phân. Quy tắc Leibniz cho biết $R$ đổi thế nào theo trợ cấp. Xem bài tập 2.
+===
+A job seeker accepts only wages above $R$, so $R$ is both a limit of integration and part of the integrand. The Leibniz rule shows how $R$ responds to benefits. See exercise 2.
+@@ use Mật độ của biến biến đổi | The density of a transformed variable
+Nếu $Y=T(X)$, (e) cho $f_Y(y)=f_X(T^{-1}(y))\,|\det DT^{-1}(y)|$. Đấu giá thực nghiệm dùng công thức này để đi từ phân phối giá đặt tới phân phối giá trị.
+===
+If $Y=T(X)$, (e) gives $f_Y(y)=f_X(T^{-1}(y))\,|\det DT^{-1}(y)|$. Empirical work on auctions uses this formula to go from the distribution of bids to the distribution of values.
+@@ pit
+**Coi có đủ đạo hàm riêng là khả vi.** Hàm trong phản ví dụ 1 có đạo hàm theo mọi hướng tại gốc mà vẫn không khả vi.
+===
+**Taking the existence of partial derivatives as differentiability.** The function in counterexample 1 has a derivative in every direction at the origin and is still not differentiable.
+@@ pit
+**Quên số hạng ở cận tích phân.** Khi cận phụ thuộc $\theta$, đạo hàm có thêm hai số hạng biên. Chúng chỉ biến mất nếu hàm bằng $0$ tại cận hoặc cận cố định.
+===
+**Forgetting the terms at the limits of integration.** When the limits depend on $\theta$, the derivative has two extra boundary terms. They vanish only if the integrand is $0$ at the limit or the limit is fixed.
+@@ ex 1
+$Y(t)=A(t)K(t)^\alpha L(t)^{1-\alpha}$. Dùng quy tắc chuỗi để viết tốc độ tăng trưởng $g_Y=\dot Y/Y$ theo $g_A,g_K,g_L$. Tính $g_Y$ khi $\alpha=0.4$, $g_A=0.01$, $g_K=0.05$, $g_L=0.02$.
+===
+$Y(t)=A(t)K(t)^\alpha L(t)^{1-\alpha}$. Use the chain rule to write the growth rate $g_Y=\dot Y/Y$ in terms of $g_A,g_K,g_L$. Compute $g_Y$ when $\alpha=0.4$, $g_A=0.01$, $g_K=0.05$, $g_L=0.02$.
+@@ hint
+$\dot Y=F_A\dot A+F_K\dot K+F_L\dot L$, và $F_KK=\alpha Y$.
+===
+$\dot Y=F_A\dot A+F_K\dot K+F_L\dot L$, and $F_KK=\alpha Y$.
+@@ sol
+$F_AA=Y$, $F_KK=\alpha Y$, $F_LL=(1-\alpha)Y$. Chia cho $Y$: $g_Y=g_A+\alpha g_K+(1-\alpha)g_L=0.01+0.02+0.012=0.042$.
+===
+$F_AA=Y$, $F_KK=\alpha Y$, $F_LL=(1-\alpha)Y$. Divide by $Y$: $g_Y=g_A+\alpha g_K+(1-\alpha)g_L=0.01+0.02+0.012=0.042$.
+@@ ex 2
+**Lương bảo lưu.** Lời mời việc đến với tốc độ $\lambda$, lương có mật độ $f$ liên tục trên $[0,\bar w]$ với hàm phân phối $F$, trợ cấp $b$, lãi suất $\rho$. Lương bảo lưu thỏa
+$$R=b+\frac\lambda\rho\int_R^{\bar w}(w-R)f(w)\,dw.$$
+Tính $dR/db$ và $dR/d\lambda$, rồi xác định dấu.
+===
+**The reservation wage.** Offers arrive at rate $\lambda$, wages have a continuous density $f$ on $[0,\bar w]$ with distribution function $F$, the benefit is $b$ and the interest rate $\rho$. The reservation wage satisfies
+$$R=b+\frac\lambda\rho\int_R^{\bar w}(w-R)f(w)\,dw.$$
+Compute $dR/db$ and $dR/d\lambda$ and sign them.
+@@ hint
+Đạo hàm của tích phân theo $R$: số hạng biên bằng $0$ vì $w-R=0$ tại $w=R$.
+===
+The derivative of the integral in $R$: the boundary term is $0$ because $w-R=0$ at $w=R$.
+@@ sol
+Theo Leibniz, $\frac d{dR}\int_R^{\bar w}(w-R)f\,dw=-(1-F(R))$. Đặt $h=R-b-\frac\lambda\rho\int_R^{\bar w}(w-R)f\,dw$, $h_R=1+\frac\lambda\rho(1-F(R))>0$. Hàm ẩn cho
+$$\frac{dR}{db}=\frac{\rho}{\rho+\lambda(1-F(R))}\in(0,1],\qquad\frac{dR}{d\lambda}=\frac{\int_R^{\bar w}(w-R)f\,dw}{\rho+\lambda(1-F(R))}\ge0.$$
+Trợ cấp tăng một đồng làm lương bảo lưu tăng ít hơn một đồng, vì chờ đợi cũng có giá trị từ lời mời tương lai.
+===
+By Leibniz, $\frac d{dR}\int_R^{\bar w}(w-R)f\,dw=-(1-F(R))$. Put $h=R-b-\frac\lambda\rho\int_R^{\bar w}(w-R)f\,dw$, $h_R=1+\frac\lambda\rho(1-F(R))>0$. Implicit differentiation gives
+$$\frac{dR}{db}=\frac{\rho}{\rho+\lambda(1-F(R))}\in(0,1],\qquad\frac{dR}{d\lambda}=\frac{\int_R^{\bar w}(w-R)f\,dw}{\rho+\lambda(1-F(R))}\ge0.$$
+One more unit of benefit raises the reservation wage by less than one unit whenever acceptable offers exist, because part of the value of waiting comes from future offers.
+@@ ex 3
+$X_1,X_2$ độc lập, cùng mật độ $e^{-x}$ trên $x>0$. Tìm mật độ đồng thời của $S=X_1+X_2$ và $R=X_1/S$. $S$ và $R$ có độc lập không?
+===
+$X_1,X_2$ are independent with density $e^{-x}$ on $x>0$. Find the joint density of $S=X_1+X_2$ and $R=X_1/S$. Are $S$ and $R$ independent?
+@@ hint
+Viết $(x_1,x_2)$ theo $(s,r)$ rồi tính định thức.
+===
+Write $(x_1,x_2)$ in terms of $(s,r)$ and compute the determinant.
+@@ sol
+$(x_1,x_2)=(sr,\,s(1-r))$, với $s>0$, $r\in(0,1)$. Ma trận Jacobi là $\begin{pmatrix}r&s\\1-r&-s\end{pmatrix}$, định thức $-rs-s(1-r)=-s$. Mật độ đồng thời: $e^{-sr-s(1-r)}\cdot s=se^{-s}$. Nó là tích của $se^{-s}$ và $1$, nên $S$ và $R$ độc lập, $R$ phân phối đều trên $(0,1)$.
+===
+$(x_1,x_2)=(sr,\,s(1-r))$ with $s>0$, $r\in(0,1)$. The Jacobian matrix is $\begin{pmatrix}r&s\\1-r&-s\end{pmatrix}$, with determinant $-rs-s(1-r)=-s$. The joint density is $e^{-sr-s(1-r)}\cdot s=se^{-s}$. It is the product of $se^{-s}$ and $1$, so $S$ and $R$ are independent and $R$ is uniform on $(0,1)$.
+@@ note $Df(x)$
+đạo hàm của $f$ tại $x$, một ma trận $m\times n$
+===
+the derivative of $f$ at $x$, an $m\times n$ matrix
+@@ src lebl-web | - | - | - | 8.3 The derivative | verified
+@@ src lebl-web | - | - | - | 8.4 Continuity and the derivative | verified
+@@ src lebl-web | - | - | - | 9.1 Differentiation under the integral | verified
+@@ src lebl-web | - | - | - | 10.7 Change of variables | verified

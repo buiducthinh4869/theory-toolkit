@@ -1,0 +1,310 @@
+{
+ "id": "convex-conjugate",
+ "layer": 1,
+ "module": "1.3",
+ "order": 6,
+ "title": {
+  "vi": "Hàm giá đỡ, hàm liên hợp và đối ngẫu lồi",
+  "en": "Support functions, conjugates and convex duality"
+ },
+ "hook": {
+  "vi": "Kế toán chỉ thấy chi phí và lợi nhuận ở từng mức giá, không thấy công nghệ. Có khôi phục được công nghệ từ các con số đó không?",
+  "en": "An accountant sees costs and profits at each price but not the technology. Can the technology be recovered from those numbers?"
+ },
+ "intuition": {
+  "vi": "Một tập lồi đóng được mô tả bằng hai cách tương đương: liệt kê các điểm của nó, hoặc liệt kê các nửa không gian chứa nó. Hàm giá đỡ là cách thứ hai.\n\nTrong kinh tế học, cách thứ nhất là công nghệ, cách thứ hai là lợi nhuận hoặc chi phí theo giá. Đối ngẫu nói hai cách chứa cùng thông tin, miễn là tập lồi và đóng.",
+  "en": "A closed convex set can be described in two equivalent ways: by listing its points, or by listing the half-spaces that contain it. The support function is the second way.\n\nIn economics the first is the technology and the second is profit or cost as a function of prices. Duality says that both carry the same information, provided the set is convex and closed."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hàm giá đỡ",
+    "en": "support function"
+   },
+   "text": {
+    "vi": "Với $C\\subseteq\\mathbb{R}^n$ khác rỗng: $h_C(p)=\\sup_{y\\in C}p\\cdot y$.",
+    "en": "For nonempty $C\\subseteq\\mathbb{R}^n$: $h_C(p)=\\sup_{y\\in C}p\\cdot y$."
+   }
+  },
+  {
+   "term": {
+    "vi": "hàm liên hợp $f^*$",
+    "en": "conjugate $f^*$"
+   },
+   "text": {
+    "vi": "Với $f:\\mathbb{R}^n\\to(-\\infty,\\infty]$ hữu hạn tại ít nhất một điểm: $f^*(p)=\\sup_x\\{p\\cdot x-f(x)\\}$. $f^{**}=(f^*)^*$.",
+    "en": "For $f:\\mathbb{R}^n\\to(-\\infty,\\infty]$ finite at some point: $f^*(p)=\\sup_x\\{p\\cdot x-f(x)\\}$. $f^{**}=(f^*)^*$."
+   }
+  },
+  {
+   "term": {
+    "vi": "hàm lồi đóng, dưới gradient",
+    "en": "closed convex function, subgradient"
+   },
+   "text": {
+    "vi": "$f$ lồi đóng nếu $\\operatorname{epi}f=\\{(x,r):r\\ge f(x)\\}$ là tập lồi đóng. $p\\in\\partial f(x)$ nếu $f(z)\\ge f(x)+p\\cdot(z-x)$ với mọi $z$.",
+    "en": "$f$ is closed and convex if $\\operatorname{epi}f=\\{(x,r):r\\ge f(x)\\}$ is a closed convex set. $p\\in\\partial f(x)$ if $f(z)\\ge f(x)+p\\cdot(z-x)$ for all $z$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) $h_C$ và $f^*$ luôn lồi đóng, kể cả khi $C$ và $f$ không lồi. $h_C(\\lambda p)=\\lambda h_C(p)$ với $\\lambda>0$.\n\n(b) **Khôi phục tập.** Nếu $C$ lồi và đóng: $C=\\{y:p\\cdot y\\le h_C(p)\\text{ for all }p\\}$.\n\n(c) **Fenchel–Young.** $f(x)+f^*(p)\\ge p\\cdot x$. Khi $f(x)<\\infty$, dấu bằng xảy ra khi và chỉ khi $p\\in\\partial f(x)$.\n\n(d) **Fenchel–Moreau.** Nếu $f$ lồi đóng thì $f^{**}=f$.\n\n(e) **Đạo hàm là lựa chọn tối ưu.** Cho $C$ đóng, $h_C$ hữu hạn ở gần $p$ và khả vi tại $p$. Khi đó $\\max_{y\\in C}p\\cdot y$ có đúng một nghiệm, và nghiệm đó là $\\nabla h_C(p)$.",
+  "en": "(a) $h_C$ and $f^*$ are always closed and convex, even when $C$ and $f$ are not convex. $h_C(\\lambda p)=\\lambda h_C(p)$ for $\\lambda>0$.\n\n(b) **Recovering the set.** If $C$ is convex and closed: $C=\\{y:p\\cdot y\\le h_C(p)\\text{ for all }p\\}$.\n\n(c) **Fenchel–Young.** $f(x)+f^*(p)\\ge p\\cdot x$. When $f(x)<\\infty$, equality holds if and only if $p\\in\\partial f(x)$.\n\n(d) **Fenchel–Moreau.** If $f$ is closed and convex, then $f^{**}=f$.\n\n(e) **The derivative is the optimal choice.** Let $C$ be closed, and $h_C$ finite near $p$ and differentiable at $p$. Then $\\max_{y\\in C}p\\cdot y$ has exactly one solution, and it is $\\nabla h_C(p)$."
+ },
+ "conditions": [
+  {
+   "viz_key": "convex",
+   "cond": {
+    "vi": "$C$ lồi, $f$ lồi (trong (b), (d))",
+    "en": "$C$ convex, $f$ convex (in (b), (d))"
+   },
+   "role": {
+    "vi": "Giá chỉ thấy các điểm nằm trên một siêu phẳng tựa. Điểm lõm vào trong không bao giờ là lựa chọn tối ưu ở mức giá nào.",
+    "en": "Prices see only points on a supporting hyperplane. A point in a dent is never the optimal choice at any price."
+   },
+   "counterexample": {
+    "vi": "$C=\\{0,1\\}\\subset\\mathbb{R}$: $h_C(p)=\\max(0,p)$, giống hệt của $[0,1]$. Công thức (b) cho $[0,1]\\ne C$.",
+    "en": "$C=\\{0,1\\}\\subset\\mathbb{R}$: $h_C(p)=\\max(0,p)$, the same as for $[0,1]$. Formula (b) returns $[0,1]\\ne C$."
+   },
+   "weaker": {
+    "vi": "Nói chung (b) cho bao lồi đóng của $C$. Nếu $f$ có một cận dưới affine, $f^{**}$ là hàm lồi đóng lớn nhất nằm dưới $f$.",
+    "en": "In general (b) returns the closed convex hull of $C$. If $f$ has an affine lower bound, $f^{**}$ is the largest closed convex function below $f$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$C$ đóng, $f$ đóng (trong (b), (d))",
+    "en": "$C$ closed, $f$ closed (in (b), (d))"
+   },
+   "role": {
+    "vi": "Hàm giá đỡ là một cận trên đúng, và cận này không phân biệt điểm biên có thuộc tập hay không.",
+    "en": "The support function is a supremum, and a supremum does not tell whether a boundary point belongs to the set."
+   },
+   "counterexample": {
+    "vi": "$C=(0,1)$ có cùng hàm giá đỡ với $[0,1]$.",
+    "en": "$C=(0,1)$ has the same support function as $[0,1]$."
+   },
+   "weaker": {
+    "vi": "Hàm lồi hữu hạn trên cả $\\mathbb{R}^n$ luôn liên tục nên luôn đóng.",
+    "en": "A convex function that is finite on all of $\\mathbb{R}^n$ is continuous, hence closed."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$h_C$ khả vi tại $p$ (trong (e))",
+    "en": "$h_C$ differentiable at $p$ (in (e))"
+   },
+   "role": {
+    "vi": "Tương ứng với việc có đúng một lựa chọn tối ưu tại $p$.",
+    "en": "It corresponds to having exactly one optimal choice at $p$."
+   },
+   "counterexample": {
+    "vi": "$C=[0,1]$, $p=0$: mọi $y\\in C$ đều tối ưu, và $h_C(p)=\\max(0,p)$ gãy tại $0$.",
+    "en": "$C=[0,1]$, $p=0$: every $y\\in C$ is optimal, and $h_C(p)=\\max(0,p)$ has a kink at $0$."
+   },
+   "weaker": {
+    "vi": "Không khả vi, $\\partial h_C(p)$ vẫn đúng bằng tập các lựa chọn tối ưu, nếu $C$ lồi đóng.",
+    "en": "Without differentiability $\\partial h_C(p)$ still equals the set of optimal choices, if $C$ is closed and convex."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Mọi thứ đến từ siêu phẳng tách. Một điểm nằm ngoài tập lồi đóng bị tách khỏi tập bởi một mức giá, và mức giá đó làm lộ sự khác biệt trong hàm giá đỡ.",
+  "en": "Everything comes from separating hyperplanes. A point outside a closed convex set is separated from it by some price, and that price reveals the difference in the support function."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Cận trên đúng của các hàm affine.",
+    "en": "(a) A supremum of affine functions."
+   },
+   "argument": {
+    "vi": "Với mỗi $y$ (hoặc $x$) cố định, $p\\mapsto p\\cdot y$ (hoặc $p\\cdot x-f(x)$) là affine, có epigraph là một nửa không gian đóng. Epigraph của cận trên đúng là giao của chúng, nên lồi và đóng. Tính thuần nhất đọc từ định nghĩa.",
+    "en": "For each fixed $y$ (or $x$), $p\\mapsto p\\cdot y$ (or $p\\cdot x-f(x)$) is affine and its epigraph is a closed half-space. The epigraph of the supremum is their intersection, so it is convex and closed. Homogeneity is read off the definition."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Khôi phục tập.",
+    "en": "(b) Recovering the set."
+   },
+   "argument": {
+    "vi": "Chiều $\\subseteq$ là định nghĩa. Nếu $y\\notin C$, vì $C$ lồi và đóng, định lý tách mạnh cho $p$ với $p\\cdot y>\\sup_{z\\in C}p\\cdot z=h_C(p)$. Vậy $y$ không thuộc vế phải.",
+    "en": "The inclusion $\\subseteq$ is the definition. If $y\\notin C$, since $C$ is convex and closed, strong separation gives $p$ with $p\\cdot y>\\sup_{z\\in C}p\\cdot z=h_C(p)$. So $y$ is not in the right side."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Fenchel–Young.",
+    "en": "(c) Fenchel–Young."
+   },
+   "argument": {
+    "vi": "$f^*(p)\\ge p\\cdot x-f(x)$ theo định nghĩa. Dấu bằng nghĩa là $p\\cdot x-f(x)\\ge p\\cdot z-f(z)$ với mọi $z$, tức $f(z)\\ge f(x)+p\\cdot(z-x)$, đúng là $p\\in\\partial f(x)$.",
+    "en": "$f^*(p)\\ge p\\cdot x-f(x)$ by definition. Equality means $p\\cdot x-f(x)\\ge p\\cdot z-f(z)$ for all $z$, that is $f(z)\\ge f(x)+p\\cdot(z-x)$, which is $p\\in\\partial f(x)$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(d) Fenchel–Moreau.",
+    "en": "(d) Fenchel–Moreau."
+   },
+   "argument": {
+    "vi": "Từ (c), $f^{**}\\le f$. Giả sử $f^{**}(x_0)<f(x_0)$. Khi đó $(x_0,f^{**}(x_0))\\notin\\operatorname{epi}f$, tập lồi đóng, nên có $(p,-s)$ với\n$$p\\cdot x_0-sf^{**}(x_0)>\\sup\\{p\\cdot x-sr:\\ r\\ge f(x)\\}.$$\n$s\\ge0$, vì $r$ lớn tùy ý.\n\n*$s>0$.* Chia cho $s$, coi $s=1$: $p\\cdot x_0-f^{**}(x_0)>f^*(p)$. Trái với (c) áp dụng cho $f^*$.\n\n*$s=0$.* $\\delta=p\\cdot x_0-\\sup_{f(x)<\\infty}p\\cdot x>0$. Chọn $q$ với $f^*(q)<\\infty$: tách một điểm nằm dưới đồ thị, tại nơi $f$ hữu hạn, khỏi $\\operatorname{epi}f$ thì được $s>0$, nên có $q$ như vậy. Với $\\lambda>0$: $f^*(q+\\lambda p)\\le f^*(q)+\\lambda(p\\cdot x_0-\\delta)$, nên $f^{**}(x_0)\\ge(q+\\lambda p)\\cdot x_0-f^*(q+\\lambda p)\\ge q\\cdot x_0-f^*(q)+\\lambda\\delta\\to\\infty$. Trái với $f^{**}(x_0)<f(x_0)$.",
+    "en": "By (c), $f^{**}\\le f$. Suppose $f^{**}(x_0)<f(x_0)$. Then $(x_0,f^{**}(x_0))\\notin\\operatorname{epi}f$, a closed convex set, so there is $(p,-s)$ with\n$$p\\cdot x_0-sf^{**}(x_0)>\\sup\\{p\\cdot x-sr:\\ r\\ge f(x)\\}.$$\n$s\\ge0$, because $r$ can be arbitrarily large.\n\n*$s>0$.* Divide by $s$ and take $s=1$: $p\\cdot x_0-f^{**}(x_0)>f^*(p)$. This contradicts (c) applied to $f^*$.\n\n*$s=0$.* $\\delta=p\\cdot x_0-\\sup_{f(x)<\\infty}p\\cdot x>0$. Choose $q$ with $f^*(q)<\\infty$: separating from $\\operatorname{epi}f$ a point below the graph, where $f$ is finite, gives $s>0$, so such a $q$ exists. For $\\lambda>0$: $f^*(q+\\lambda p)\\le f^*(q)+\\lambda(p\\cdot x_0-\\delta)$, so $f^{**}(x_0)\\ge(q+\\lambda p)\\cdot x_0-f^*(q+\\lambda p)\\ge q\\cdot x_0-f^*(q)+\\lambda\\delta\\to\\infty$. This contradicts $f^{**}(x_0)<f(x_0)$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Đạo hàm của hàm giá đỡ.",
+    "en": "(e) The derivative of the support function."
+   },
+   "argument": {
+    "vi": "*Có nghiệm.* Lấy $y_k\\in C$ với $p\\cdot y_k\\to h_C(p)$. Vì $h_C$ hữu hạn ở gần $p$, với $\\eta$ nhỏ và mỗi $j$, $(p\\pm\\eta e_j)\\cdot y_k\\le h_C(p\\pm\\eta e_j)<\\infty$, nên mọi tọa độ của $y_k$ bị chặn. Một dãy con hội tụ về $y\\in C$, và $p\\cdot y=h_C(p)$. *Duy nhất.* Nếu $y$ là một nghiệm, $h_C(p')\\ge p'\\cdot y=h_C(p)+y\\cdot(p'-p)$ với mọi $p'$. Hàm $p'\\mapsto h_C(p')-y\\cdot p'$ đạt cực tiểu tại $p$ và khả vi tại đó, nên $\\nabla h_C(p)=y$.",
+    "en": "*A solution exists.* Take $y_k\\in C$ with $p\\cdot y_k\\to h_C(p)$. Since $h_C$ is finite near $p$, for small $\\eta$ and each $j$, $(p\\pm\\eta e_j)\\cdot y_k\\le h_C(p\\pm\\eta e_j)<\\infty$, so every coordinate of $y_k$ is bounded. A subsequence converges to $y\\in C$, and $p\\cdot y=h_C(p)$. *Uniqueness.* If $y$ is a solution, $h_C(p')\\ge p'\\cdot y=h_C(p)+y\\cdot(p'-p)$ for all $p'$. The function $p'\\mapsto h_C(p')-y\\cdot p'$ has a minimum at $p$ and is differentiable there, so $\\nabla h_C(p)=y$."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Bổ đề Hotelling và Shephard",
+    "en": "The Hotelling and Shephard lemmas"
+   },
+   "where": {
+    "vi": "Lợi nhuận $\\pi(p)=h_Y(p)$ với $Y$ là tập sản xuất, nên $\\nabla\\pi(p)$ là cung ròng. Chi phí $c(w,q)=\\min_{x\\in V(q)}w\\cdot x=-h_{V(q)}(-w)$, nên $\\nabla_wc$ là cầu đầu vào. Hàm chi tiêu của người tiêu dùng là cùng công thức với $V$ là tập trên của lợi ích.",
+    "en": "Profit is $\\pi(p)=h_Y(p)$ with $Y$ the production set, so $\\nabla\\pi(p)$ is net supply. Cost is $c(w,q)=\\min_{x\\in V(q)}w\\cdot x=-h_{V(q)}(-w)$, so $\\nabla_wc$ is input demand. The consumer's expenditure function is the same formula with $V$ an upper contour set of utility."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Logit và entropy",
+    "en": "Logit and entropy"
+   },
+   "where": {
+    "vi": "Hàm $\\ln\\sum_ie^{u_i}$ là liên hợp của $\\sum_i\\pi_i\\ln\\pi_i$ trên các phân phối $\\pi$. Đạo hàm của nó là xác suất chọn logit. Xem bài tập 3.",
+    "en": "The function $\\ln\\sum_ie^{u_i}$ is the conjugate of $\\sum_i\\pi_i\\ln\\pi_i$ over distributions $\\pi$. Its derivative is the logit choice probability. See exercise 3."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nghĩ rằng số liệu chi phí cho thấy công nghệ không lồi.** Hàm chi phí luôn lõm theo giá đầu vào, kể cả khi công nghệ không lồi. Nó chỉ cho biết bao lồi.",
+   "en": "**Thinking that cost data reveal a nonconvex technology.** The cost function is always concave in input prices, even when the technology is not convex. It reveals only the convex hull."
+  },
+  {
+   "vi": "**Dùng bổ đề Shephard tại điểm gãy.** Khi hai cách sản xuất cùng rẻ nhất, hàm chi phí gãy và không có một cầu đầu vào duy nhất.",
+   "en": "**Using Shephard's lemma at a kink.** When two production methods are equally cheap, the cost function has a kink and there is no single input demand."
+  }
+ ],
+ "prereqs": [
+  "separating-hyperplane"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Tìm $f^*$ và $f^{**}$ của (a) $f(x)=\\tfrac a2x^2$, $a>0$; (b) $f(x)=|x|$; (c) $f(x)=\\min(|x-1|,|x+1|)$.",
+    "en": "Find $f^*$ and $f^{**}$ for (a) $f(x)=\\tfrac a2x^2$, $a>0$; (b) $f(x)=|x|$; (c) $f(x)=\\min(|x-1|,|x+1|)$."
+   },
+   "hints": [
+    {
+     "vi": "(c) Liên hợp của $\\min(f_1,f_2)$ là $\\max(f_1^*,f_2^*)$.",
+     "en": "(c) The conjugate of $\\min(f_1,f_2)$ is $\\max(f_1^*,f_2^*)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $f^*(p)=\\tfrac{p^2}{2a}$, $f^{**}=f$.\n\n(b) $f^*(p)=0$ nếu $|p|\\le1$, $\\infty$ nếu không. $f^{**}=f$.\n\n(c) $f^*(p)=|p|$ nếu $|p|\\le1$, $\\infty$ nếu không. $f^{**}(x)=\\max_{|p|\\le1}\\{px-|p|\\}=\\max(0,|x|-1)$. $f$ không lồi, và $f^{**}$ thay phần nhô lên giữa $-1$ và $1$ bằng đoạn phẳng.",
+    "en": "(a) $f^*(p)=\\tfrac{p^2}{2a}$, $f^{**}=f$.\n\n(b) $f^*(p)=0$ if $|p|\\le1$ and $\\infty$ otherwise. $f^{**}=f$.\n\n(c) $f^*(p)=|p|$ if $|p|\\le1$ and $\\infty$ otherwise. $f^{**}(x)=\\max_{|p|\\le1}\\{px-|p|\\}=\\max(0,|x|-1)$. $f$ is not convex, and $f^{**}$ replaces the hump between $-1$ and $1$ by a flat segment."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Sản lượng $\\sqrt{x_1x_2}$, giá đầu vào $w_1,w_2>0$. (a) Tìm hàm chi phí. (b) Kiểm tra bổ đề Shephard. (c) Chỉ từ hàm chi phí, khôi phục tập đầu vào $V(q)$.",
+    "en": "Output is $\\sqrt{x_1x_2}$ and input prices are $w_1,w_2>0$. (a) Find the cost function. (b) Check Shephard's lemma. (c) From the cost function alone, recover the input set $V(q)$."
+   },
+   "hints": [
+    {
+     "vi": "(c) $V(q)=\\{x\\ge0:w\\cdot x\\ge c(w,q)\\text{ for all }w>0\\}$.",
+     "en": "(c) $V(q)=\\{x\\ge0:w\\cdot x\\ge c(w,q)\\text{ for all }w>0\\}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Điều kiện $w_1/w_2=x_2/x_1$ và $x_1x_2=q^2$ cho $x_1=q\\sqrt{w_2/w_1}$, $x_2=q\\sqrt{w_1/w_2}$, $c=2q\\sqrt{w_1w_2}$.\n\n(b) $\\partial c/\\partial w_1=q\\sqrt{w_2/w_1}=x_1$.\n\n(c) Cần $w_1x_1+w_2x_2\\ge2q\\sqrt{w_1w_2}$ với mọi $w>0$. Khi $x>0$, vế trái chia $\\sqrt{w_1w_2}$ nhỏ nhất tại $w_1x_1=w_2x_2$ và bằng $2\\sqrt{x_1x_2}$. Vậy điều kiện là $\\sqrt{x_1x_2}\\ge q$: đúng công nghệ ban đầu.",
+    "en": "(a) The conditions $w_1/w_2=x_2/x_1$ and $x_1x_2=q^2$ give $x_1=q\\sqrt{w_2/w_1}$, $x_2=q\\sqrt{w_1/w_2}$, $c=2q\\sqrt{w_1w_2}$.\n\n(b) $\\partial c/\\partial w_1=q\\sqrt{w_2/w_1}=x_1$.\n\n(c) The requirement is $w_1x_1+w_2x_2\\ge2q\\sqrt{w_1w_2}$ for all $w>0$. For $x>0$ the left side divided by $\\sqrt{w_1w_2}$ is smallest at $w_1x_1=w_2x_2$, where it equals $2\\sqrt{x_1x_2}$. So the condition is $\\sqrt{x_1x_2}\\ge q$: the original technology."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $\\Delta$ là tập các phân phối trên $n$ lựa chọn, và $f(\\pi)=\\sum_i\\pi_i\\ln\\pi_i$ trên $\\Delta$ (với $0\\ln0=0$), $f=\\infty$ ngoài $\\Delta$. (a) Chứng minh $f^*(u)=\\ln\\sum_ie^{u_i}$. (b) Tính $\\nabla f^*(u)$ và giải thích theo (e). (c) Dùng (d) để viết $f(\\pi)$ theo $u$. Ý nghĩa với ước lượng mô hình lựa chọn rời rạc là gì?",
+    "en": "Let $\\Delta$ be the set of distributions on $n$ options, $f(\\pi)=\\sum_i\\pi_i\\ln\\pi_i$ on $\\Delta$ (with $0\\ln0=0$) and $f=\\infty$ outside $\\Delta$. (a) Prove $f^*(u)=\\ln\\sum_ie^{u_i}$. (b) Compute $\\nabla f^*(u)$ and interpret it through (e). (c) Use (d) to write $f(\\pi)$ in terms of $u$. What does this mean for estimating discrete choice models?"
+   },
+   "hints": [
+    {
+     "vi": "Đặt $q_i=e^{u_i}/\\sum_je^{u_j}$ và dùng $\\sum_i\\pi_i\\ln(\\pi_i/q_i)\\ge0$.",
+     "en": "Put $q_i=e^{u_i}/\\sum_je^{u_j}$ and use $\\sum_i\\pi_i\\ln(\\pi_i/q_i)\\ge0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $u_i=\\ln q_i+\\ln\\sum_je^{u_j}$, nên $\\sum_i\\pi_iu_i-f(\\pi)=\\ln\\sum_je^{u_j}-\\sum_i\\pi_i\\ln(\\pi_i/q_i)$. Số hạng cuối không âm theo Jensen và bằng $0$ khi $\\pi=q$.\n\n(b) $\\partial f^*/\\partial u_i=e^{u_i}/\\sum_je^{u_j}=q_i$. Đạo hàm là lựa chọn tối ưu, tức xác suất logit.\n\n(c) $f$ lồi đóng, nên $f(\\pi)=\\sup_u\\{\\pi\\cdot u-\\ln\\sum_je^{u_j}\\}$. Với $\\pi>0$, nghiệm là $u_i=\\ln\\pi_i$ cộng một hằng số. Từ xác suất chọn quan sát được, lợi ích được xác định sai khác một hằng số: đó là phép nghịch đảo của Hotz và Miller cho trường hợp logit.",
+    "en": "(a) $u_i=\\ln q_i+\\ln\\sum_je^{u_j}$, so $\\sum_i\\pi_iu_i-f(\\pi)=\\ln\\sum_je^{u_j}-\\sum_i\\pi_i\\ln(\\pi_i/q_i)$. The last term is nonnegative by Jensen and is $0$ at $\\pi=q$.\n\n(b) $\\partial f^*/\\partial u_i=e^{u_i}/\\sum_je^{u_j}=q_i$. The derivative is the optimal choice, the logit probability.\n\n(c) $f$ is closed and convex, so $f(\\pi)=\\sup_u\\{\\pi\\cdot u-\\ln\\sum_je^{u_j}\\}$. For $\\pi>0$ the solution is $u_i=\\ln\\pi_i$ plus a constant. Observed choice probabilities identify utilities up to a constant: this is the Hotz–Miller inversion in the logit case."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "3.3 The conjugate function",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 90,
+   "status": "verified"
+  },
+  {
+   "source_id": "boyd-vandenberghe",
+   "ch": "",
+   "section": "2.5 Separating and supporting hyperplanes",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 46,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.F",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$f^*,\\ h_C$",
+   "meaning": {
+    "vi": "hàm liên hợp, hàm giá đỡ",
+    "en": "the conjugate, the support function"
+   }
+  }
+ ],
+ "viz": "convex-conjugate"
+}

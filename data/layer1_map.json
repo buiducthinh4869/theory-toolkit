@@ -1057,7 +1057,8 @@
    "prereqs": [
     "unconstrained-foc-soc",
     "banach-fixed-point",
-    "taylor-mvt"
+    "taylor-mvt",
+    "multivariable-derivative"
    ],
    "viz_plan": "Level curve F(x, a) = 0 with a draggable point and its tangent slope -F_a / F_x.",
    "breaks": "F_x = 0: vertical tangent, two branches",

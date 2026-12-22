@@ -2,7 +2,7 @@
  "id": "stochastic-dominance",
  "layer": 1,
  "module": "1.10",
- "order": 7,
+ "order": 12,
  "title": {
   "vi": "Trội ngẫu nhiên và tỷ số hợp lý đơn điệu",
   "en": "Stochastic dominance and monotone likelihood ratios"

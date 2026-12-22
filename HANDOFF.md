@@ -5,6 +5,7 @@
 - Last full run before publishing: 308 node tests pass, Python tests OK, validator 40 cards with 0 errors and 0 warnings, 135 of 140 citations verified.
 
 - 2026-12-22: 22 cards added (modules 1.0, 1.9, 1.10; one card each in 1.2, 1.4 and 1.7, four in 1.6), each with a simulation. Numeric tests are in `tests/foundations.test.mjs`. The implicit function card now requires rank n for D_aF.
+- 2026-12-22: 10 more cards (multivariable derivative, Fubini and Radon–Nikodym, Gaussian updating, multivariate CLT, stationary processes, general state Markov chains, convex conjugates, Hilbert projection, Hahn–Banach, Kolmogorov forward) and module 1.11. Tests in `tests/layer1-additions.test.mjs`. Proofs have not had an independent review. New `to_check` citations: Hopenhayn and Prescott 1992, Bewley 1972, SLP ch. 11 and 12, MWG 3.F.
 
 ## Not done
 0. **Independent reading of the 22 new cards.** They have numeric tests, but their proofs have not been read independently yet.

@@ -1,0 +1,284 @@
+{
+ "id": "hahn-banach-dual",
+ "layer": 1,
+ "module": "1.11",
+ "order": 2,
+ "title": {
+  "vi": "Hahn–Banach và không gian đối ngẫu",
+  "en": "Hahn–Banach and dual spaces"
+ },
+ "hook": {
+  "vi": "Một nền kinh tế có hàng hóa ở mọi ngày trong tương lai vô hạn. Có luôn tìm được một giá cho mỗi ngày để định giá mọi dòng tiêu dùng không?",
+  "en": "An economy has goods at every date of an infinite future. Is there always one price for each date that values every consumption stream?"
+ },
+ "intuition": {
+  "vi": "Một hệ giá là một hàm tuyến tính gán giá trị cho mỗi giỏ hàng. Hahn–Banach nói rằng hệ giá xác định trên một phần không gian luôn mở rộng được ra cả không gian mà không làm nó lớn thêm.\n\nTrong $\\mathbb{R}^n$, mọi hàm tuyến tính là một véctơ giá. Khi có vô hạn hàng hóa, một hàm tuyến tính có thể định giá thứ nằm ở vô cực và không thuộc về ngày nào.",
+  "en": "A price system is a linear function that assigns a value to each bundle. Hahn–Banach says that a price system defined on part of the space always extends to the whole space without becoming larger.\n\nIn $\\mathbb{R}^n$ every linear function is a price vector. With infinitely many goods, a linear function can assign value to something at infinity that belongs to no date."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "không gian đối ngẫu $X^*$",
+    "en": "dual space $X^*$"
+   },
+   "text": {
+    "vi": "Cho $X$ là không gian véctơ thực có chuẩn. $X^*$ là tập các hàm tuyến tính liên tục $\\varphi:X\\to\\mathbb{R}$, với chuẩn $\\|\\varphi\\|=\\sup_{\\|x\\|\\le1}|\\varphi(x)|$.",
+    "en": "Let $X$ be a real normed vector space. $X^*$ is the set of continuous linear functions $\\varphi:X\\to\\mathbb{R}$, with norm $\\|\\varphi\\|=\\sup_{\\|x\\|\\le1}|\\varphi(x)|$."
+   }
+  },
+  {
+   "term": {
+    "vi": "dưới tuyến tính",
+    "en": "sublinear"
+   },
+   "text": {
+    "vi": "$p:X\\to\\mathbb{R}$ với $p(x+y)\\le p(x)+p(y)$ và $p(\\lambda x)=\\lambda p(x)$ khi $\\lambda\\ge0$.",
+    "en": "$p:X\\to\\mathbb{R}$ with $p(x+y)\\le p(x)+p(y)$ and $p(\\lambda x)=\\lambda p(x)$ for $\\lambda\\ge0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "$\\ell^p$, $\\ell^\\infty$",
+    "en": "$\\ell^p$, $\\ell^\\infty$"
+   },
+   "text": {
+    "vi": "$\\ell^p$: các dãy có $\\|x\\|_p=(\\sum_t|x_t|^p)^{1/p}<\\infty$, $1\\le p<\\infty$. $\\ell^\\infty$: các dãy bị chặn, $\\|x\\|_\\infty=\\sup_t|x_t|$.",
+    "en": "$\\ell^p$: sequences with $\\|x\\|_p=(\\sum_t|x_t|^p)^{1/p}<\\infty$, $1\\le p<\\infty$. $\\ell^\\infty$: bounded sequences, $\\|x\\|_\\infty=\\sup_t|x_t|$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Hahn–Banach.** Cho $p$ dưới tuyến tính trên không gian véctơ thực $X$, và $\\varphi$ tuyến tính trên không gian con $M$ với $\\varphi\\le p$ trên $M$. Khi đó $\\varphi$ mở rộng được thành hàm tuyến tính $\\Phi$ trên $X$ với $\\Phi\\le p$.\n\n(b) Nếu $X$ có chuẩn, mọi hàm tuyến tính liên tục trên không gian con mở rộng được ra $X$ với cùng chuẩn. Với mỗi $x\\ne0$ có $\\varphi\\in X^*$ với $\\|\\varphi\\|=1$ và $\\varphi(x)=\\|x\\|$.\n\n(c) **Tách.** Nếu $A,B\\subseteq X$ khác rỗng, lồi, rời nhau và $A$ có điểm trong, thì có $\\varphi\\in X^*$, $\\varphi\\ne0$, và $c\\in\\mathbb{R}$ với $\\varphi(a)\\le c\\le\\varphi(b)$ với mọi $a\\in A$, $b\\in B$.\n\n(d) **Đối ngẫu của $\\ell^p$.** Nếu $1\\le p<\\infty$, mỗi $\\varphi\\in(\\ell^p)^*$ có dạng $\\varphi(x)=\\sum_tq_tx_t$ với đúng một $q\\in\\ell^{p'}$, $\\tfrac1p+\\tfrac1{p'}=1$ ($p'=\\infty$ khi $p=1$). Với $\\ell^\\infty$ thì không: $(\\ell^\\infty)^*$ chứa các hàm không có dạng này.",
+  "en": "(a) **Hahn–Banach.** Let $p$ be sublinear on a real vector space $X$, and $\\varphi$ linear on a subspace $M$ with $\\varphi\\le p$ on $M$. Then $\\varphi$ extends to a linear function $\\Phi$ on $X$ with $\\Phi\\le p$.\n\n(b) If $X$ is normed, every continuous linear function on a subspace extends to $X$ with the same norm. For each $x\\ne0$ there is $\\varphi\\in X^*$ with $\\|\\varphi\\|=1$ and $\\varphi(x)=\\|x\\|$.\n\n(c) **Separation.** If $A,B\\subseteq X$ are nonempty, convex and disjoint and $A$ has an interior point, there are $\\varphi\\in X^*$, $\\varphi\\ne0$, and $c\\in\\mathbb{R}$ with $\\varphi(a)\\le c\\le\\varphi(b)$ for all $a\\in A$, $b\\in B$.\n\n(d) **The dual of $\\ell^p$.** If $1\\le p<\\infty$, every $\\varphi\\in(\\ell^p)^*$ has the form $\\varphi(x)=\\sum_tq_tx_t$ for exactly one $q\\in\\ell^{p'}$, $\\tfrac1p+\\tfrac1{p'}=1$ ($p'=\\infty$ when $p=1$). For $\\ell^\\infty$ this fails: $(\\ell^\\infty)^*$ contains functions that are not of this form."
+ },
+ "conditions": [
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$A$ có điểm trong (trong (c))",
+    "en": "$A$ has an interior point (in (c))"
+   },
+   "role": {
+    "vi": "Bảo đảm hàm tách là liên tục và khác $0$. Trong không gian vô hạn chiều, hai tập lồi rời nhau có thể quấn vào nhau.",
+    "en": "It makes the separating function continuous and nonzero. In infinite dimensions two disjoint convex sets can be intertwined."
+   },
+   "counterexample": {
+    "vi": "Trong $\\ell^2$, $A$ là tập các dãy khác $0$ có hữu hạn số hạng khác $0$ và số hạng khác $0$ cuối cùng dương. $A$ lồi và $0\\notin A$. Giả sử $\\varphi(x)=\\sum q_tx_t$ tách $A$ và $\\{0\\}$. Vì $A$ là nón, $\\varphi$ không đổi dấu trên $A$. Với mọi $s\\in\\mathbb{R}$, $se_t+e_{t+1}\\in A$, và $sq_t+q_{t+1}$ không đổi dấu với mọi $s$ chỉ khi $q_t=0$. Đúng với mọi $t$, nên $\\varphi=0$.",
+    "en": "In $\\ell^2$ let $A$ be the nonzero sequences with finitely many nonzero terms whose last nonzero term is positive. $A$ is convex and $0\\notin A$. Suppose $\\varphi(x)=\\sum q_tx_t$ separates $A$ and $\\{0\\}$. Since $A$ is a cone, $\\varphi$ does not change sign on $A$. For every $s\\in\\mathbb{R}$, $se_t+e_{t+1}\\in A$, and $sq_t+q_{t+1}$ keeps one sign for all $s$ only if $q_t=0$. This holds for every $t$, so $\\varphi=0$."
+   },
+   "weaker": {
+    "vi": "Trong $\\mathbb{R}^n$ không cần điều kiện này. Trong không gian có chuẩn, nếu $A$ compact và $B$ đóng thì luôn tách mạnh được.",
+    "en": "In $\\mathbb{R}^n$ the condition is not needed. In a normed space, a compact $A$ and a closed $B$ can always be strongly separated."
+   }
+  },
+  {
+   "viz_key": "dual",
+   "cond": {
+    "vi": "$p<\\infty$ (trong (d)): mỗi ngày có một giá",
+    "en": "$p<\\infty$ (in (d)): one price per date"
+   },
+   "role": {
+    "vi": "Trong $\\ell^p$, phần đuôi của mỗi dãy có chuẩn tiến về $0$, nên giá trị của cả dòng là tổng giá trị từng ngày.",
+    "en": "In $\\ell^p$ the tail of each sequence has norm going to $0$, so the value of the stream is the sum of the values of its dates."
+   },
+   "counterexample": {
+    "vi": "Trên không gian con các dãy hội tụ trong $\\ell^\\infty$, $\\varphi(x)=\\lim_tx_t$ có chuẩn $1$. (b) mở rộng nó thành $\\Phi\\in(\\ell^\\infty)^*$. $\\Phi(e_t)=0$ với mọi $t$, nên nếu $\\Phi(x)=\\sum q_tx_t$ thì $q=0$. Nhưng $\\Phi(1,1,\\dots)=1$.",
+    "en": "On the subspace of convergent sequences in $\\ell^\\infty$, $\\varphi(x)=\\lim_tx_t$ has norm $1$. (b) extends it to $\\Phi\\in(\\ell^\\infty)^*$. $\\Phi(e_t)=0$ for every $t$, so if $\\Phi(x)=\\sum q_tx_t$ then $q=0$. But $\\Phi(1,1,\\dots)=1$."
+   },
+   "weaker": {
+    "vi": "Người tiêu dùng thiếu kiên nhẫn loại các hệ giá kiểu này. Bài tập 3 chứng minh điều đó cho lợi ích chiết khấu.",
+    "en": "Impatient consumers rule out price systems of this kind. Exercise 3 proves it for discounted utility."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Mở rộng thêm một chiều: luôn còn chỗ cho giá trị mới giữa hai cận do $p$ đặt ra. Lặp lại bằng bổ đề Zorn. (c) Lấy $p$ là hàm đo xem phải phóng to tập bao nhiêu lần để chứa $x$. (d) Đọc giá của từng ngày từ các dãy đơn vị $e_t$.",
+  "en": "(a) Extend by one dimension: there is always room for the new value between two bounds set by $p$. Repeat by Zorn's lemma. (c) Let $p$ measure by how much a set must be enlarged to contain $x$. (d) Read the price of each date from the unit sequences $e_t$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Thêm một chiều, rồi Zorn.",
+    "en": "(a) One more dimension, then Zorn."
+   },
+   "argument": {
+    "vi": "Lấy $x_0\\notin M$. Với $m,m'\\in M$: $\\varphi(m)+\\varphi(m')\\le p(m+m')\\le p(m-x_0)+p(m'+x_0)$, nên\n$$\\sup_{m}\\{\\varphi(m)-p(m-x_0)\\}\\le\\inf_{m'}\\{p(m'+x_0)-\\varphi(m')\\}.$$\nChọn $\\alpha$ ở giữa và đặt $\\Phi(m+sx_0)=\\varphi(m)+s\\alpha$. Với $s>0$: $\\Phi(m+sx_0)=s[\\varphi(m/s)+\\alpha]\\le s\\,p(m/s+x_0)=p(m+sx_0)$; $s<0$ tương tự với cận dưới. Xét mọi mở rộng thỏa $\\le p$, sắp thứ tự theo bao hàm. Hợp của một chuỗi là một mở rộng, nên bổ đề Zorn cho một mở rộng tối đại. Miền của nó là $X$, vì nếu không thì thêm được một chiều nữa.",
+    "en": "Take $x_0\\notin M$. For $m,m'\\in M$: $\\varphi(m)+\\varphi(m')\\le p(m+m')\\le p(m-x_0)+p(m'+x_0)$, so\n$$\\sup_{m}\\{\\varphi(m)-p(m-x_0)\\}\\le\\inf_{m'}\\{p(m'+x_0)-\\varphi(m')\\}.$$\nChoose $\\alpha$ in between and put $\\Phi(m+sx_0)=\\varphi(m)+s\\alpha$. For $s>0$: $\\Phi(m+sx_0)=s[\\varphi(m/s)+\\alpha]\\le s\\,p(m/s+x_0)=p(m+sx_0)$; $s<0$ is similar with the lower bound. Order all extensions with $\\le p$ by inclusion. The union of a chain is an extension, so Zorn's lemma gives a maximal one. Its domain is $X$, since otherwise one more dimension could be added."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Giữ nguyên chuẩn.",
+    "en": "(b) Keeping the norm."
+   },
+   "argument": {
+    "vi": "Dùng (a) với $p(x)=\\|\\varphi\\|\\|x\\|$. $\\Phi(x)\\le p(x)$ và $-\\Phi(x)=\\Phi(-x)\\le p(x)$, nên $\\|\\Phi\\|\\le\\|\\varphi\\|$. Với câu thứ hai, mở rộng $\\varphi(sx)=s\\|x\\|$ từ đường thẳng qua $x$.",
+    "en": "Use (a) with $p(x)=\\|\\varphi\\|\\|x\\|$. $\\Phi(x)\\le p(x)$ and $-\\Phi(x)=\\Phi(-x)\\le p(x)$, so $\\|\\Phi\\|\\le\\|\\varphi\\|$. For the second claim extend $\\varphi(sx)=s\\|x\\|$ from the line through $x$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(c) Tách.",
+    "en": "(c) Separation."
+   },
+   "argument": {
+    "vi": "$C=A-B$ lồi, $0\\notin C$, và có điểm trong $c_0$ (điều kiện 1). $D=C-c_0$ lồi và chứa một quả cầu tâm $0$. Đặt $p(x)=\\inf\\{s>0:x/s\\in D\\}$. $p$ dưới tuyến tính, $p\\le1$ trên $D$, và $p(x)\\le k\\|x\\|$ với một $k$. Vì $-c_0\\notin D$, $p(-c_0)\\ge1$. Hàm $\\varphi(-sc_0)=s$ trên đường thẳng qua $c_0$ thỏa $\\varphi\\le p$. Mở rộng thành $\\Phi\\le p$; $|\\Phi(x)|\\le k\\|x\\|$ nên $\\Phi$ liên tục, và $\\Phi(c_0)=-1$. Với $x\\in C$: $\\Phi(x)=\\Phi(x-c_0)+\\Phi(c_0)\\le1-1=0$. Vậy $\\Phi(a)\\le\\Phi(b)$ với mọi $a,b$. Lấy $c=\\sup_A\\Phi$.",
+    "en": "$C=A-B$ is convex, $0\\notin C$, and it has an interior point $c_0$ (condition 1). $D=C-c_0$ is convex and contains a ball around $0$. Put $p(x)=\\inf\\{s>0:x/s\\in D\\}$. $p$ is sublinear, $p\\le1$ on $D$, and $p(x)\\le k\\|x\\|$ for some $k$. Since $-c_0\\notin D$, $p(-c_0)\\ge1$. The function $\\varphi(-sc_0)=s$ on the line through $c_0$ satisfies $\\varphi\\le p$. Extend it to $\\Phi\\le p$; $|\\Phi(x)|\\le k\\|x\\|$, so $\\Phi$ is continuous, and $\\Phi(c_0)=-1$. For $x\\in C$: $\\Phi(x)=\\Phi(x-c_0)+\\Phi(c_0)\\le1-1=0$. So $\\Phi(a)\\le\\Phi(b)$ for all $a,b$. Take $c=\\sup_A\\Phi$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Giá của từng ngày.",
+    "en": "(d) The price of each date."
+   },
+   "argument": {
+    "vi": "Đặt $q_t=\\varphi(e_t)$. Với $x\\in\\ell^p$, $p<\\infty$, $\\big\\|x-\\sum_{t\\le T}x_te_t\\big\\|_p\\to0$ (điều kiện 2), nên $\\varphi(x)=\\lim_T\\sum_{t\\le T}q_tx_t$. *$q\\in\\ell^{p'}$.* Nếu $p=1$: $|q_t|\\le\\|\\varphi\\|\\|e_t\\|_1=\\|\\varphi\\|$. Nếu $p>1$: lấy $x_t=\\operatorname{sign}(q_t)|q_t|^{p'-1}$ với $t\\le T$, $0$ sau đó. $|x_t|^p=|q_t|^{p'}$, nên $\\sum_{t\\le T}|q_t|^{p'}=\\varphi(x)\\le\\|\\varphi\\|\\big(\\sum_{t\\le T}|q_t|^{p'}\\big)^{1/p}$, tức $\\big(\\sum_{t\\le T}|q_t|^{p'}\\big)^{1/p'}\\le\\|\\varphi\\|$ với mọi $T$. Phần về $\\ell^\\infty$ là phản ví dụ 2.",
+    "en": "Put $q_t=\\varphi(e_t)$. For $x\\in\\ell^p$, $p<\\infty$, $\\big\\|x-\\sum_{t\\le T}x_te_t\\big\\|_p\\to0$ (condition 2), so $\\varphi(x)=\\lim_T\\sum_{t\\le T}q_tx_t$. *$q\\in\\ell^{p'}$.* If $p=1$: $|q_t|\\le\\|\\varphi\\|\\|e_t\\|_1=\\|\\varphi\\|$. If $p>1$: take $x_t=\\operatorname{sign}(q_t)|q_t|^{p'-1}$ for $t\\le T$ and $0$ after. $|x_t|^p=|q_t|^{p'}$, so $\\sum_{t\\le T}|q_t|^{p'}=\\varphi(x)\\le\\|\\varphi\\|\\big(\\sum_{t\\le T}|q_t|^{p'}\\big)^{1/p}$, that is $\\big(\\sum_{t\\le T}|q_t|^{p'}\\big)^{1/p'}\\le\\|\\varphi\\|$ for every $T$. The claim about $\\ell^\\infty$ is counterexample 2."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Định lý phúc lợi thứ hai",
+    "en": "The second welfare theorem"
+   },
+   "where": {
+    "vi": "Với vô hạn hàng hóa, giá cân bằng đến từ (c): tách tập phân bổ được ưa thích khỏi tập khả thi. $\\ell^\\infty$ hay được chọn làm không gian hàng hóa vì tập các dãy không âm ở đó có điểm trong. Cái giá phải trả là giá có thể nằm ngoài $\\ell^1$ (Bewley).",
+    "en": "With infinitely many goods, supporting prices come from (c): separate the preferred set from the feasible set. $\\ell^\\infty$ is a common commodity space because its set of nonnegative sequences has an interior. The cost is that prices may lie outside $\\ell^1$ (Bewley)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Bong bóng",
+    "en": "Bubbles"
+   },
+   "where": {
+    "vi": "Giá của một tài sản bằng giá trị cổ tức từng ngày cộng một phần ở vô cực. Phần thứ hai là bong bóng, và phản ví dụ 2 là dạng thuần túy của nó.",
+    "en": "The price of an asset is the value of its dated dividends plus a part at infinity. The second part is a bubble, and counterexample 2 is its pure form."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Tách trong $\\ell^p$ như trong $\\mathbb{R}^n$.** Tập các dãy không âm trong $\\ell^p$, $p<\\infty$, không có điểm trong. Xem bài tập 2.",
+   "en": "**Separating in $\\ell^p$ as in $\\mathbb{R}^n$.** The set of nonnegative sequences in $\\ell^p$, $p<\\infty$, has no interior point. See exercise 2."
+  },
+  {
+   "vi": "**Coi mở rộng là duy nhất.** Hahn–Banach chỉ nói tồn tại. Trong thị trường không đầy đủ, nhiều hệ giá cùng khớp với giá quan sát được. Xem bài tập 1.",
+   "en": "**Taking the extension as unique.** Hahn–Banach only says that one exists. In incomplete markets many price systems fit the observed prices. See exercise 1."
+  }
+ ],
+ "prereqs": [
+  "hilbert-projection",
+  "separating-hyperplane"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$X=\\mathbb{R}^2$, $M=\\{(s,0)\\}$, $\\varphi(s,0)=s$. Tìm mọi mở rộng có chuẩn $1$ khi $\\mathbb{R}^2$ có (a) chuẩn Euclid; (b) chuẩn $|x_1|+|x_2|$.",
+    "en": "$X=\\mathbb{R}^2$, $M=\\{(s,0)\\}$, $\\varphi(s,0)=s$. Find all extensions of norm $1$ when $\\mathbb{R}^2$ has (a) the Euclidean norm; (b) the norm $|x_1|+|x_2|$."
+   },
+   "hints": [
+    {
+     "vi": "Mọi mở rộng là $\\Phi(x)=x_1+bx_2$. Chuẩn đối ngẫu của (b) là $\\max(1,|b|)$.",
+     "en": "Every extension is $\\Phi(x)=x_1+bx_2$. The dual norm in (b) is $\\max(1,|b|)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\|\\Phi\\|=\\sqrt{1+b^2}=1$ chỉ khi $b=0$: duy nhất. (b) $\\|\\Phi\\|=\\max(1,|b|)=1$ với mọi $|b|\\le1$: vô số.",
+    "en": "(a) $\\|\\Phi\\|=\\sqrt{1+b^2}=1$ only for $b=0$: unique. (b) $\\|\\Phi\\|=\\max(1,|b|)=1$ for every $|b|\\le1$: infinitely many."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Chứng minh (a) $\\ell^\\infty_+=\\{x\\in\\ell^\\infty:x\\ge0\\}$ có điểm trong; (b) $\\ell^2_+$ không có điểm trong.",
+    "en": "Prove that (a) $\\ell^\\infty_+=\\{x\\in\\ell^\\infty:x\\ge0\\}$ has an interior point; (b) $\\ell^2_+$ has none."
+   },
+   "hints": [
+    {
+     "vi": "(b) Với $x\\in\\ell^2$, $x_t\\to0$.",
+     "en": "(b) For $x\\in\\ell^2$, $x_t\\to0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Nếu $\\|x-(1,1,\\dots)\\|_\\infty<\\tfrac12$ thì $x_t>\\tfrac12$ với mọi $t$. Vậy $(1,1,\\dots)$ là điểm trong.\n\n(b) Cho $x\\in\\ell^2_+$ và $\\varepsilon>0$. Có $t$ với $x_t<\\varepsilon/2$. $y=x-\\tfrac\\varepsilon2e_t$ có $\\|y-x\\|_2=\\varepsilon/2<\\varepsilon$ và $y_t<0$. Mọi quả cầu quanh $x$ đều chứa điểm ngoài $\\ell^2_+$.",
+    "en": "(a) If $\\|x-(1,1,\\dots)\\|_\\infty<\\tfrac12$, then $x_t>\\tfrac12$ for all $t$. So $(1,1,\\dots)$ is an interior point.\n\n(b) Let $x\\in\\ell^2_+$ and $\\varepsilon>0$. There is $t$ with $x_t<\\varepsilon/2$. $y=x-\\tfrac\\varepsilon2e_t$ has $\\|y-x\\|_2=\\varepsilon/2<\\varepsilon$ and $y_t<0$. Every ball around $x$ contains points outside $\\ell^2_+$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Thiếu kiên nhẫn loại bong bóng.** $U(x)=\\sum_{t\\ge0}\\beta^tu(x_t)$ trên $\\ell^\\infty_+$, $0<\\beta<1$, $u$ liên tục và tăng chặt. $\\varphi\\in(\\ell^\\infty)^*$, $\\varphi(x)\\ge0$ với $x\\ge0$, và $\\varphi$ đỡ dòng hằng $\\bar x=(c,c,\\dots)$, $c>0$: $U(x)\\ge U(\\bar x)$ kéo theo $\\varphi(x)\\ge\\varphi(\\bar x)$. Chứng minh $\\varphi(x)=\\sum_tq_tx_t$ với $q\\in\\ell^1$.",
+    "en": "**Impatience rules out bubbles.** $U(x)=\\sum_{t\\ge0}\\beta^tu(x_t)$ on $\\ell^\\infty_+$, $0<\\beta<1$, $u$ continuous and strictly increasing. $\\varphi\\in(\\ell^\\infty)^*$, $\\varphi(x)\\ge0$ for $x\\ge0$, and $\\varphi$ supports the constant stream $\\bar x=(c,c,\\dots)$, $c>0$: $U(x)\\ge U(\\bar x)$ implies $\\varphi(x)\\ge\\varphi(\\bar x)$. Prove $\\varphi(x)=\\sum_tq_tx_t$ with $q\\in\\ell^1$."
+   },
+   "hints": [
+    {
+     "vi": "Lấy đi toàn bộ tiêu dùng sau ngày $T$ và bù thêm $\\delta$ ở ngày $0$. Khi $T$ lớn, người tiêu dùng chấp nhận.",
+     "en": "Take away all consumption after date $T$ and add $\\delta$ at date $0$. For large $T$ the consumer accepts."
+    }
+   ],
+   "solution": {
+    "vi": "Đặt $1_{>T}$ là dãy bằng $1$ sau ngày $T$, $0$ trước đó. Cho $\\delta>0$. Dòng $x=\\bar x+\\delta e_0-c1_{>T}$ được thêm $u(c+\\delta)-u(c)>0$ và mất $\\frac{\\beta^{T+1}}{1-\\beta}(u(c)-u(0))\\to0$. Với $T$ lớn, $U(x)\\ge U(\\bar x)$, nên $\\varphi(x)\\ge\\varphi(\\bar x)$, tức $c\\,\\varphi(1_{>T})\\le\\delta\\varphi(e_0)$. $\\varphi(1_{>T})\\ge0$ và không tăng theo $T$, còn $\\delta$ tùy ý, nên $\\varphi(1_{>T})\\to0$.\n\nĐặt $q_t=\\varphi(e_t)\\ge0$. $\\sum_{t\\le T}q_t\\le\\varphi(1,1,\\dots)$, nên $q\\in\\ell^1$. Với $x\\in\\ell^\\infty$: $\\big|\\varphi(x)-\\sum_{t\\le T}q_tx_t\\big|=|\\varphi(x1_{>T})|\\le\\|x\\|_\\infty\\varphi(1_{>T})\\to0$.",
+    "en": "Let $1_{>T}$ be the sequence equal to $1$ after date $T$ and $0$ before. Let $\\delta>0$. The stream $x=\\bar x+\\delta e_0-c1_{>T}$ gains $u(c+\\delta)-u(c)>0$ and loses $\\frac{\\beta^{T+1}}{1-\\beta}(u(c)-u(0))\\to0$. For large $T$, $U(x)\\ge U(\\bar x)$, so $\\varphi(x)\\ge\\varphi(\\bar x)$, that is $c\\,\\varphi(1_{>T})\\le\\delta\\varphi(e_0)$. $\\varphi(1_{>T})\\ge0$ is nonincreasing in $T$ and $\\delta$ is arbitrary, so $\\varphi(1_{>T})\\to0$.\n\nPut $q_t=\\varphi(e_t)\\ge0$. $\\sum_{t\\le T}q_t\\le\\varphi(1,1,\\dots)$, so $q\\in\\ell^1$. For $x\\in\\ell^\\infty$: $\\big|\\varphi(x)-\\sum_{t\\le T}q_tx_t\\big|=|\\varphi(x1_{>T})|\\le\\|x\\|_\\infty\\varphi(1_{>T})\\to0$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "kehle-18102",
+   "ch": "",
+   "section": "2.2 Hahn–Banach theorem",
+   "result": "Theorem 2.22",
+   "pdf_page": null,
+   "printed_page": 19,
+   "status": "verified"
+  },
+  {
+   "source_id": "kehle-18102",
+   "ch": "",
+   "section": "4.3 Riesz representation for L^p spaces",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 45,
+   "status": "verified"
+  },
+  {
+   "source_id": "bewley-1972",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$X^*$",
+   "meaning": {
+    "vi": "không gian đối ngẫu, các hàm tuyến tính liên tục trên $X$",
+    "en": "the dual space, the continuous linear functions on $X$"
+   }
+  },
+  {
+   "symbol": "$e_t$",
+   "meaning": {
+    "vi": "dãy bằng $1$ ở ngày $t$ và $0$ ở các ngày khác",
+    "en": "the sequence equal to $1$ at date $t$ and $0$ at other dates"
+   }
+  }
+ ],
+ "viz": "hahn-banach-dual"
+}

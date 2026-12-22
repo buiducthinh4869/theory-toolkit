@@ -2,7 +2,7 @@
  "id": "conditional-expectation",
  "layer": 1,
  "module": "1.10",
- "order": 3,
+ "order": 4,
  "title": {
   "vi": "Kỳ vọng có điều kiện",
   "en": "Conditional expectation"

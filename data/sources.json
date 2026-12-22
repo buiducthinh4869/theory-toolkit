@@ -799,5 +799,77 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "qe-kalman",
+  "title": "59. A First Look at the Kalman Filter",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://python.quantecon.org/kalman.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "qe-ar1",
+  "title": "39. AR(1) Processes",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://intro.quantecon.org/ar1_processes.html",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kehle-18102",
+  "title": "Introduction to Functional Analysis, lecture notes for MIT 18.102",
+  "author": "Christoph Kehle",
+  "year": 2025,
+  "url": "https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "achdou-et-al-2022",
+  "title": "Income and Wealth Distribution in Macroeconomics: A Continuous-Time Approach, Review of Economic Studies 89(1)",
+  "author": "Yves Achdou, Jiequn Han, Jean-Michel Lasry, Pierre-Louis Lions, Benjamin Moll",
+  "year": 2022,
+  "url": "https://www.nber.org/papers/w23732.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hopenhayn-prescott-1992",
+  "title": "Stochastic Monotonicity and Stationary Distributions for Dynamic Economies, Econometrica 60(6)",
+  "author": "Hugo A. Hopenhayn, Edward C. Prescott",
+  "year": 1992,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bewley-1972",
+  "title": "Existence of Equilibria in Economies with Infinitely Many Commodities, Journal of Economic Theory 4(3)",
+  "author": "Truman F. Bewley",
+  "year": 1972,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

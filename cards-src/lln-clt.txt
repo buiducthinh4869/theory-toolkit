@@ -1,4 +1,4 @@
-@@ id lln-clt | lln-clt | 1 | 1.10 | 4 | integral-convergence taylor-mvt
+@@ id lln-clt | lln-clt | 1 | 1.10 | 6 | integral-convergence taylor-mvt
 @@ title
 Luật số lớn, định lý giới hạn trung tâm và phương pháp delta
 ===

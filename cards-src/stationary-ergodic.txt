@@ -1,0 +1,205 @@
+@@ id stationary-ergodic | stationary-ergodic | 1 | 1.10 | 10 | conditional-expectation linear-difference markov-chains
+@@ title
+Quá trình dừng, tính ergodic, AR và VAR
+===
+Stationary processes, ergodicity, AR and VAR
+@@ hook
+Chỉ có một Việt Nam và một chuỗi GDP. Khi nào trung bình theo thời gian của một chuỗi duy nhất cho biết phân phối sinh ra nó?
+===
+There is only one Vietnam and one GDP series. When does the time average of a single series reveal the distribution that generated it?
+@@ intuition
+Dừng nghĩa là quy luật xác suất không đổi theo thời gian. Ergodic nghĩa là một đường đi đủ dài sẽ ghé qua mọi khả năng theo đúng tần suất.
+
+Cần cả hai. Dừng mà không ergodic thì một đường đi chỉ kể câu chuyện của riêng nó.
+===
+Stationary means that the probability law does not change over time. Ergodic means that a long enough path visits all possibilities with the right frequencies.
+
+Both are needed. With stationarity but no ergodicity, a path tells only its own story.
+@@ def dừng chặt | strictly stationary
+Phân phối đồng thời của $(x_{t},\dots,x_{t+m})$ không phụ thuộc $t$, với mọi $m$.
+===
+The joint law of $(x_{t},\dots,x_{t+m})$ does not depend on $t$, for every $m$.
+@@ def dừng theo hiệp phương sai | covariance stationary
+$E[x_t]=\mu$ và $\Gamma_j=E[(x_t-\mu)(x_{t-j}-\mu)^\top]$ tồn tại và không phụ thuộc $t$. Với chuỗi một chiều viết $\gamma(j)$.
+===
+$E[x_t]=\mu$ and $\Gamma_j=E[(x_t-\mu)(x_{t-j}-\mu)^\top]$ exist and do not depend on $t$. For a scalar series write $\gamma(j)$.
+@@ def ergodic | ergodic
+Quá trình dừng chặt là ergodic nếu mọi biến cố không đổi khi dịch thời gian có xác suất $0$ hoặc $1$.
+===
+A strictly stationary process is ergodic if every event that is unchanged by a shift of time has probability $0$ or $1$.
+@@ statement
+Cho $x_t=c+Ax_{t-1}+\varepsilon_t$, $t\in\mathbb Z$, trong $\mathbb{R}^n$, với $\varepsilon_t$ độc lập cùng phân phối, $E[\varepsilon_t]=0$, $\operatorname{Var}\varepsilon_t=\Omega$ hữu hạn.
+
+(a) Nếu $\rho(A)<1$, có đúng một nghiệm dừng chặt với $E\|x_t\|^2<\infty$: $x_t=\mu+\sum_{j\ge0}A^j\varepsilon_{t-j}$, $\mu=(I-A)^{-1}c$.
+
+(b) Với nghiệm đó, $\Gamma_0=A\Gamma_0A^\top+\Omega$ và $\Gamma_j=A^j\Gamma_0$ với $j\ge0$. Với AR(1) hệ số $a$: $\gamma(0)=\frac{\sigma^2}{1-a^2}$, và tương quan ở trễ $j$ là $a^j$.
+
+(c) **Định lý ergodic của Birkhoff.** Nếu $(x_t)$ dừng chặt, ergodic và $E|f(x_t,\dots,x_{t+m})|<\infty$, thì $\frac1T\sum_{t=1}^Tf(x_t,\dots,x_{t+m})\to E[f(x_0,\dots,x_m)]$ hầu chắc chắn. Nghiệm trong (a) là ergodic. (Trích dẫn.)
+
+(d) Cho $(x_t)$ một chiều và dừng theo hiệp phương sai. Nếu $\gamma(j)\to0$ thì $E[(\bar x_T-\mu)^2]\to0$. Nếu $\sum_j|\gamma(j)|<\infty$ thì $T\operatorname{Var}(\bar x_T)\to\sum_{j=-\infty}^\infty\gamma(j)$, gọi là phương sai dài hạn.
+===
+Let $x_t=c+Ax_{t-1}+\varepsilon_t$, $t\in\mathbb Z$, in $\mathbb{R}^n$, with $\varepsilon_t$ independent and identically distributed, $E[\varepsilon_t]=0$, $\operatorname{Var}\varepsilon_t=\Omega$ finite.
+
+(a) If $\rho(A)<1$, there is exactly one strictly stationary solution with $E\|x_t\|^2<\infty$: $x_t=\mu+\sum_{j\ge0}A^j\varepsilon_{t-j}$, $\mu=(I-A)^{-1}c$.
+
+(b) For this solution $\Gamma_0=A\Gamma_0A^\top+\Omega$ and $\Gamma_j=A^j\Gamma_0$ for $j\ge0$. For an AR(1) with coefficient $a$: $\gamma(0)=\frac{\sigma^2}{1-a^2}$, and the correlation at lag $j$ is $a^j$.
+
+(c) **Birkhoff's ergodic theorem.** If $(x_t)$ is strictly stationary and ergodic and $E|f(x_t,\dots,x_{t+m})|<\infty$, then $\frac1T\sum_{t=1}^Tf(x_t,\dots,x_{t+m})\to E[f(x_0,\dots,x_m)]$ almost surely. The solution in (a) is ergodic. (Cited.)
+
+(d) Let $(x_t)$ be scalar and covariance stationary. If $\gamma(j)\to0$, then $E[(\bar x_T-\mu)^2]\to0$. If $\sum_j|\gamma(j)|<\infty$, then $T\operatorname{Var}(\bar x_T)\to\sum_{j=-\infty}^\infty\gamma(j)$, the long-run variance.
+@@ cond root | $\rho(A)<1$ (trong (a)) | $\rho(A)<1$ (in (a))
+@@ role
+Cú sốc cũ phai dần, nên quá khứ xa không còn ảnh hưởng.
+===
+Old shocks fade, so the distant past stops mattering.
+@@ counter
+Bước ngẫu nhiên $x_t=x_{t-1}+\varepsilon_t$ với $\sigma^2>0$: $\operatorname{Var}(x_t-x_0)=t\sigma^2\to\infty$. Nếu có nghiệm dừng với phương sai $v$ thì $\operatorname{Var}(x_t-x_0)\le4v$, mâu thuẫn.
+===
+The random walk $x_t=x_{t-1}+\varepsilon_t$ with $\sigma^2>0$: $\operatorname{Var}(x_t-x_0)=t\sigma^2\to\infty$. A stationary solution with variance $v$ would have $\operatorname{Var}(x_t-x_0)\le4v$, a contradiction.
+@@ weaker
+Với nghiệm đơn vị, sai phân $\Delta x_t$ có thể dừng, và một tổ hợp tuyến tính của nhiều chuỗi có thể dừng dù từng chuỗi thì không. Đó là đồng tích hợp.
+===
+With a unit root the difference $\Delta x_t$ can be stationary, and a linear combination of several series can be stationary even though each is not. That is cointegration.
+@@ cond ergodic | Ergodic (trong (c)) | Ergodic (in (c))
+@@ role
+Loại các khác biệt vĩnh viễn giữa các đường đi.
+===
+It rules out permanent differences between paths.
+@@ counter
+$x_t=Z$ với mọi $t$, $Z=\pm1$ với xác suất bằng nhau. Dừng chặt, $E[x_t]=0$, nhưng trung bình theo thời gian là $Z$, không bao giờ bằng $0$.
+===
+$x_t=Z$ for all $t$, $Z=\pm1$ with equal probability. Strictly stationary with $E[x_t]=0$, but the time average is $Z$ and never $0$.
+@@ weaker
+Không có tính ergodic, trung bình theo thời gian vẫn hội tụ, nhưng về kỳ vọng có điều kiện theo các biến cố không đổi khi dịch thời gian. Trong ví dụ trên đó là $Z$.
+===
+Without ergodicity time averages still converge, but to the conditional expectation given the shift-invariant events. In the example that is $Z$.
+@@ cond - | $\varepsilon_t$ không tương quan với $x_{t-1}$ (trong (b)) | $\varepsilon_t$ is uncorrelated with $x_{t-1}$ (in (b))
+@@ role
+Để $A$ đọc được từ hiệp phương sai: $\Gamma_1=A\Gamma_0$.
+===
+It lets $A$ be read from covariances: $\Gamma_1=A\Gamma_0$.
+@@ counter
+AR(1) với sai số $\varepsilon_t=u_t+\theta u_{t-1}$, $u_t$ độc lập phương sai $\sigma_u^2$. $\operatorname{Cov}(x_{t-1},\varepsilon_t)=\theta\sigma_u^2\ne0$, nên $\gamma(1)/\gamma(0)=a+\theta\sigma_u^2/\gamma(0)\ne a$.
+===
+An AR(1) with errors $\varepsilon_t=u_t+\theta u_{t-1}$, $u_t$ independent with variance $\sigma_u^2$. $\operatorname{Cov}(x_{t-1},\varepsilon_t)=\theta\sigma_u^2\ne0$, so $\gamma(1)/\gamma(0)=a+\theta\sigma_u^2/\gamma(0)\ne a$.
+@@ weaker
+(b) không cần sai số độc lập, chỉ cần chúng không tương quan theo thời gian và có cùng phương sai.
+===
+(b) does not need independent errors, only errors that are uncorrelated over time with a common variance.
+@@ sketch
+Thế ngược phương trình: $x_t$ là tổng các cú sốc cũ có trọng số $A^j$, và $\rho(A)<1$ làm tổng hội tụ. (d) là đếm: $\operatorname{Var}(\bar x_T)$ là trung bình của các $\gamma(j)$.
+===
+Substitute backwards: $x_t$ is a sum of past shocks with weights $A^j$, and $\rho(A)<1$ makes the sum converge. (d) is counting: $\operatorname{Var}(\bar x_T)$ is an average of the $\gamma(j)$.
+@@ step 1
+(a) Tồn tại và duy nhất.
+--
+Vì $\rho(A)<1$, có $C$ và $r<1$ với $\|A^j\|\le Cr^j$. Các tổng riêng của $\sum A^j\varepsilon_{t-j}$ là dãy Cauchy trong $L^2$ nên hội tụ, và thế vào thấy phương trình thỏa. Nghiệm là cùng một hàm của $(\varepsilon_t,\varepsilon_{t-1},\dots)$ với mọi $t$, nên dừng chặt.
+
+*Duy nhất.* Hiệu $d_t$ của hai nghiệm như vậy thỏa $d_t=Ad_{t-1}=A^kd_{t-k}$, nên $E\|d_t\|\le Cr^k\sup_sE\|d_s\|$. Cận trên hữu hạn vì mỗi nghiệm dừng. Cho $k\to\infty$: $d_t=0$ hầu chắc chắn.
+===
+(a) Existence and uniqueness.
+--
+Since $\rho(A)<1$ there are $C$ and $r<1$ with $\|A^j\|\le Cr^j$. The partial sums of $\sum A^j\varepsilon_{t-j}$ are Cauchy in $L^2$, so they converge, and substitution shows that the equation holds. The solution is the same function of $(\varepsilon_t,\varepsilon_{t-1},\dots)$ for every $t$, so it is strictly stationary.
+
+*Uniqueness.* The difference $d_t$ of two such solutions satisfies $d_t=Ad_{t-1}=A^kd_{t-k}$, so $E\|d_t\|\le Cr^k\sup_sE\|d_s\|$. The supremum is finite because each solution is stationary. Let $k\to\infty$: $d_t=0$ almost surely.
+@@ step 3
+(b) Hiệp phương sai.
+--
+$x_{t-1}$ chỉ phụ thuộc cú sốc tới $t-1$ nên không tương quan với $\varepsilon_t$. Lấy phương sai hai vế của $x_t-\mu=A(x_{t-1}-\mu)+\varepsilon_t$ được phương trình đầu. Nhân với $(x_{t-j}-\mu)^\top$, $j\ge1$, rồi lấy kỳ vọng: $\Gamma_j=A\Gamma_{j-1}$. Trong một chiều: $\gamma(0)=a^2\gamma(0)+\sigma^2$.
+===
+(b) Covariances.
+--
+$x_{t-1}$ depends only on shocks up to $t-1$, so it is uncorrelated with $\varepsilon_t$. The variance of both sides of $x_t-\mu=A(x_{t-1}-\mu)+\varepsilon_t$ gives the first equation. Multiply by $(x_{t-j}-\mu)^\top$, $j\ge1$, and take expectations: $\Gamma_j=A\Gamma_{j-1}$. In one dimension: $\gamma(0)=a^2\gamma(0)+\sigma^2$.
+@@ step
+(d) Phương sai của trung bình mẫu.
+--
+Có $T-|j|$ cặp $(s,t)$ trong $\{1,\dots,T\}$ với $t-s=j$, nên
+$$\operatorname{Var}(\bar x_T)=\frac1T\sum_{|j|<T}\Big(1-\frac{|j|}T\Big)\gamma(j)\le\frac2T\sum_{j=0}^{T-1}|\gamma(j)|.$$
+Nếu $\gamma(j)\to0$, trung bình bên phải tiến về $0$. Nếu $\sum|\gamma(j)|<\infty$, nhân với $T$: mỗi số hạng $(1-|j|/T)\gamma(j)$ tiến về $\gamma(j)$ và bị chặn bởi $|\gamma(j)|$, nên tổng tiến về $\sum_j\gamma(j)$ theo hội tụ bị chặn trội.
+===
+(d) The variance of the sample mean.
+--
+There are $T-|j|$ pairs $(s,t)$ in $\{1,\dots,T\}$ with $t-s=j$, so
+$$\operatorname{Var}(\bar x_T)=\frac1T\sum_{|j|<T}\Big(1-\frac{|j|}T\Big)\gamma(j)\le\frac2T\sum_{j=0}^{T-1}|\gamma(j)|.$$
+If $\gamma(j)\to0$, the average on the right goes to $0$. If $\sum|\gamma(j)|<\infty$, multiply by $T$: each term $(1-|j|/T)\gamma(j)$ goes to $\gamma(j)$ and is bounded by $|\gamma(j)|$, so the sum goes to $\sum_j\gamma(j)$ by dominated convergence.
+@@ step 2
+Hệ quả của (c): OLS cho AR(1) là vững.
+--
+Cho $c=0$, $\sigma^2>0$. $\hat a=\frac{\frac1T\sum x_tx_{t-1}}{\frac1T\sum x_{t-1}^2}$. (c) áp dụng cho $f(x_0,x_1)=x_1x_0$ và $f(x_0)=x_0^2$ cho $\hat a\to\gamma(1)/\gamma(0)=a$ hầu chắc chắn. Không có tính ergodic (điều kiện 2), hai trung bình này có thể hội tụ về các giới hạn ngẫu nhiên.
+===
+A consequence of (c): OLS for an AR(1) is consistent.
+--
+Let $c=0$, $\sigma^2>0$. $\hat a=\frac{\frac1T\sum x_tx_{t-1}}{\frac1T\sum x_{t-1}^2}$. (c) applied to $f(x_0,x_1)=x_1x_0$ and $f(x_0)=x_0^2$ gives $\hat a\to\gamma(1)/\gamma(0)=a$ almost surely. Without ergodicity (condition 2) the two averages may converge to random limits.
+@@ use Hàm phản ứng | Impulse responses
+Trong VAR, tác động của cú sốc $\varepsilon_t$ lên $x_{t+j}$ là $A^j$. $\rho(A)<1$ bảo đảm mọi phản ứng tắt dần.
+===
+In a VAR the effect of a shock $\varepsilon_t$ on $x_{t+j}$ is $A^j$. $\rho(A)<1$ makes every response die out.
+@@ use Sai số chuẩn HAC | HAC standard errors
+Newey–West ước lượng phương sai dài hạn trong (d). Bỏ qua tự tương quan dương làm sai số chuẩn quá nhỏ. Xem bài tập 2.
+===
+Newey–West estimates the long-run variance in (d). Ignoring positive autocorrelation makes standard errors too small. See exercise 2.
+@@ pit
+**Coi dừng là đủ để học từ một chuỗi.** Phản ví dụ 2 dừng chặt nhưng một đường đi dài vô hạn vẫn không cho biết trung bình.
+===
+**Taking stationarity as enough to learn from one series.** Counterexample 2 is strictly stationary, yet even an infinitely long path does not reveal the mean.
+@@ pit
+**Coi vững là không chệch.** $\hat a$ hội tụ về $a$ nhưng trong mẫu nhỏ thường thấp hơn $a$ khi $a>0$, vì $\varepsilon_t$ tương quan với các $x_s$ tương lai trong mẫu số.
+===
+**Taking consistent as unbiased.** $\hat a$ converges to $a$, but in small samples it tends to lie below $a$ when $a>0$, because $\varepsilon_t$ is correlated with the future $x_s$ in the denominator.
+@@ ex 1
+$x_t=1+0.8x_{t-1}+\varepsilon_t$, $\sigma^2=0.36$. Tính trung bình, phương sai, tương quan ở trễ $3$, và số kỳ để một cú sốc còn một nửa.
+===
+$x_t=1+0.8x_{t-1}+\varepsilon_t$, $\sigma^2=0.36$. Compute the mean, the variance, the correlation at lag $3$, and the number of periods for a shock to halve.
+@@ hint
+Nửa đời $h$ thỏa $0.8^h=0.5$.
+===
+The half-life $h$ satisfies $0.8^h=0.5$.
+@@ sol
+$\mu=\frac1{0.2}=5$. $\gamma(0)=\frac{0.36}{1-0.64}=1$. Tương quan $0.8^3=0.512$. $h=\frac{\ln0.5}{\ln0.8}\approx3.11$ kỳ.
+===
+$\mu=\frac1{0.2}=5$. $\gamma(0)=\frac{0.36}{1-0.64}=1$. Correlation $0.8^3=0.512$. $h=\frac{\ln0.5}{\ln0.8}\approx3.11$ periods.
+@@ ex 2
+Tính phương sai dài hạn của AR(1) hệ số $a\in(-1,1)$. Người nghiên cứu dùng $\gamma(0)/T$ làm phương sai của $\bar x_T$. Với $a=0.9$ và $T$ lớn, sai số chuẩn của họ nhỏ hơn đúng bao nhiêu lần?
+===
+Compute the long-run variance of an AR(1) with coefficient $a\in(-1,1)$. A researcher uses $\gamma(0)/T$ as the variance of $\bar x_T$. With $a=0.9$ and large $T$, by what factor is the standard error too small?
+@@ hint
+$\sum_{j=-\infty}^\infty a^{|j|}=1+\frac{2a}{1-a}$.
+===
+$\sum_{j=-\infty}^\infty a^{|j|}=1+\frac{2a}{1-a}$.
+@@ sol
+$\sum_j\gamma(j)=\gamma(0)\frac{1+a}{1-a}=\frac{\sigma^2}{(1-a)^2}$. Tỷ số với $\gamma(0)$ là $\frac{1+a}{1-a}=19$. Sai số chuẩn nhỏ đi $\sqrt{19}\approx4.36$ lần. Một mẫu $T$ kỳ chỉ đáng giá khoảng $T/19$ quan sát độc lập.
+===
+$\sum_j\gamma(j)=\gamma(0)\frac{1+a}{1-a}=\frac{\sigma^2}{(1-a)^2}$. The ratio to $\gamma(0)$ is $\frac{1+a}{1-a}=19$. The standard error is too small by a factor $\sqrt{19}\approx4.36$. A sample of $T$ periods is worth about $T/19$ independent observations.
+@@ ex 3
+$y_t=1.2y_{t-1}-0.5y_{t-2}+\varepsilon_t$. (a) Viết thành VAR(1) và kiểm tra tính dừng. (b) Tính hai tương quan đầu. (c) Phản ứng với cú sốc dao động với chu kỳ bao nhiêu kỳ?
+===
+$y_t=1.2y_{t-1}-0.5y_{t-2}+\varepsilon_t$. (a) Write it as a VAR(1) and check stationarity. (b) Compute the first two correlations. (c) The response to a shock oscillates with what period?
+@@ hint
+Giá trị riêng của ma trận bạn đồng hành là nghiệm của $\lambda^2-1.2\lambda+0.5=0$. Viết chúng dạng $re^{\pm i\omega}$.
+===
+The eigenvalues of the companion matrix solve $\lambda^2-1.2\lambda+0.5=0$. Write them as $re^{\pm i\omega}$.
+@@ sol
+(a) $x_t=(y_t,y_{t-1})^\top$, $A=\begin{pmatrix}1.2&-0.5\\1&0\end{pmatrix}$. $\lambda=0.6\pm i\sqrt{0.14}$, $|\lambda|=\sqrt{0.5}\approx0.707<1$: dừng.
+
+(b) Nhân với $y_{t-1}$, lấy kỳ vọng, chia cho $\gamma(0)$: $r_1=1.2-0.5r_1$, $r_1=0.8$. $r_2=1.2\cdot0.8-0.5=0.46$.
+
+(c) $\cos\omega=\frac{0.6}{0.707}\approx0.849$, $\omega\approx0.558$, chu kỳ $2\pi/\omega\approx11.3$ kỳ. Với số liệu quý, đó là chu kỳ gần ba năm.
+===
+(a) $x_t=(y_t,y_{t-1})^\top$, $A=\begin{pmatrix}1.2&-0.5\\1&0\end{pmatrix}$. $\lambda=0.6\pm i\sqrt{0.14}$, $|\lambda|=\sqrt{0.5}\approx0.707<1$: stationary.
+
+(b) Multiply by $y_{t-1}$, take expectations and divide by $\gamma(0)$: $r_1=1.2-0.5r_1$, $r_1=0.8$. $r_2=1.2\cdot0.8-0.5=0.46$.
+
+(c) $\cos\omega=\frac{0.6}{0.707}\approx0.849$, $\omega\approx0.558$, period $2\pi/\omega\approx11.3$. With quarterly data that is a cycle of almost three years.
+@@ note $\rho(A)$
+bán kính phổ, $\max|\lambda|$
+===
+the spectral radius, $\max|\lambda|$
+@@ note $\gamma(j),\ \Gamma_j$
+hiệp phương sai ở trễ $j$
+===
+the covariance at lag $j$
+@@ src durrett | - | - | 331 | 6.1 Definitions and Examples | verified
+@@ src durrett | - | - | 335 | 6.2 Birkhoff's Ergodic Theorem | verified
+@@ src durrett | - | - | 402 | 8.3 CLTs for Stationary Sequences | verified
+@@ src qe-ar1 | - | - | - | 39.3 Stationarity and asymptotic stability | verified
+@@ src qe-ar1 | - | - | - | 39.4 Ergodicity | verified

@@ -1,0 +1,299 @@
+{
+ "id": "hilbert-projection",
+ "layer": 1,
+ "module": "1.11",
+ "order": 1,
+ "title": {
+  "vi": "Không gian Hilbert và phép chiếu trong $L^2$",
+  "en": "Hilbert spaces and projection in $L^2$"
+ },
+ "hook": {
+  "vi": "Hồi quy OLS, kỳ vọng có điều kiện và nhân tử chiết khấu trong định giá tài sản có gì chung?",
+  "en": "What do an OLS regression, a conditional expectation and the discount factor in asset pricing have in common?"
+ },
+ "intuition": {
+  "vi": "Trong $L^2$, biến ngẫu nhiên là véctơ, hiệp phương sai cho góc, và sai số bình phương trung bình là khoảng cách. Dự đoán tốt nhất là chân đường vuông góc.\n\nKhác với $\\mathbb{R}^n$, tập đóng và bị chặn ở đây không còn compact. Sự tồn tại của điểm gần nhất phải dựa vào tính lồi và tính đầy đủ.",
+  "en": "In $L^2$ random variables are vectors, covariances give angles, and mean squared error is a distance. The best prediction is the foot of the perpendicular.\n\nUnlike in $\\mathbb{R}^n$, closed and bounded sets are no longer compact here. The existence of a nearest point has to come from convexity and completeness."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "không gian Hilbert",
+    "en": "Hilbert space"
+   },
+   "text": {
+    "vi": "Không gian véctơ thực $H$ có tích trong $\\langle x,y\\rangle$ và đầy đủ theo chuẩn $\\|x\\|=\\sqrt{\\langle x,x\\rangle}$.",
+    "en": "A real vector space $H$ with an inner product $\\langle x,y\\rangle$ that is complete in the norm $\\|x\\|=\\sqrt{\\langle x,x\\rangle}$."
+   }
+  },
+  {
+   "term": {
+    "vi": "$L^2$",
+    "en": "$L^2$"
+   },
+   "text": {
+    "vi": "Các biến ngẫu nhiên có $E[X^2]<\\infty$, coi hai biến bằng nhau hầu chắc chắn là một, với $\\langle X,Y\\rangle=E[XY]$. $L^2$ là không gian Hilbert.",
+    "en": "Random variables with $E[X^2]<\\infty$, with variables that are equal almost surely identified, and $\\langle X,Y\\rangle=E[XY]$. $L^2$ is a Hilbert space."
+   }
+  },
+  {
+   "term": {
+    "vi": "phần bù trực giao $M^\\perp$",
+    "en": "orthogonal complement $M^\\perp$"
+   },
+   "text": {
+    "vi": "$M^\\perp=\\{x:\\langle x,m\\rangle=0\\text{ for all }m\\in M\\}$.",
+    "en": "$M^\\perp=\\{x:\\langle x,m\\rangle=0\\text{ for all }m\\in M\\}$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $H$ là không gian Hilbert và $x\\in H$.\n\n(a) **Điểm gần nhất.** Nếu $M\\subseteq H$ khác rỗng, đóng và lồi, có đúng một $\\hat x\\in M$ với $\\|x-\\hat x\\|=\\inf_{m\\in M}\\|x-m\\|$, và $\\langle x-\\hat x,m-\\hat x\\rangle\\le0$ với mọi $m\\in M$.\n\n(b) **Phép chiếu.** Nếu $M$ là không gian con đóng, $\\hat x=P_Mx$ là điểm duy nhất của $M$ có $x-\\hat x\\in M^\\perp$. $P_M$ tuyến tính, và $\\|x\\|^2=\\|P_Mx\\|^2+\\|x-P_Mx\\|^2$.\n\n(c) **Riesz.** Nếu $\\varphi:H\\to\\mathbb{R}$ tuyến tính và liên tục, có đúng một $z\\in H$ với $\\varphi(x)=\\langle x,z\\rangle$ với mọi $x$, và $\\|z\\|=\\sup_{\\|x\\|\\le1}|\\varphi(x)|$.\n\n(d) **Chiếu lặp.** Nếu $M_1\\subseteq M_2$ là hai không gian con đóng, $P_{M_1}P_{M_2}=P_{M_1}$.",
+  "en": "Let $H$ be a Hilbert space and $x\\in H$.\n\n(a) **Nearest point.** If $M\\subseteq H$ is nonempty, closed and convex, there is exactly one $\\hat x\\in M$ with $\\|x-\\hat x\\|=\\inf_{m\\in M}\\|x-m\\|$, and $\\langle x-\\hat x,m-\\hat x\\rangle\\le0$ for all $m\\in M$.\n\n(b) **Projection.** If $M$ is a closed subspace, $\\hat x=P_Mx$ is the only point of $M$ with $x-\\hat x\\in M^\\perp$. $P_M$ is linear, and $\\|x\\|^2=\\|P_Mx\\|^2+\\|x-P_Mx\\|^2$.\n\n(c) **Riesz.** If $\\varphi:H\\to\\mathbb{R}$ is linear and continuous, there is exactly one $z\\in H$ with $\\varphi(x)=\\langle x,z\\rangle$ for all $x$, and $\\|z\\|=\\sup_{\\|x\\|\\le1}|\\varphi(x)|$.\n\n(d) **Iterated projection.** If $M_1\\subseteq M_2$ are closed subspaces, $P_{M_1}P_{M_2}=P_{M_1}$."
+ },
+ "conditions": [
+  {
+   "viz_key": "closed",
+   "cond": {
+    "vi": "$M$ đóng (trong (a), (b))",
+    "en": "$M$ is closed (in (a), (b))"
+   },
+   "role": {
+    "vi": "Giới hạn của các xấp xỉ ngày càng tốt vẫn nằm trong $M$.",
+    "en": "The limit of better and better approximations stays in $M$."
+   },
+   "counterexample": {
+    "vi": "$H=L^2(0,1)$, $M$ là tập mọi đa thức, $x$ là một hàm liên tục không phải đa thức. Đa thức xấp xỉ $x$ tốt tùy ý (Weierstrass), nên $\\inf=0$, nhưng không đa thức nào bằng $x$. Không có điểm gần nhất.",
+    "en": "$H=L^2(0,1)$, $M$ the set of all polynomials, $x$ a continuous function that is not a polynomial. Polynomials approximate $x$ as well as desired (Weierstrass), so $\\inf=0$, but no polynomial equals $x$. There is no nearest point."
+   },
+   "weaker": {
+    "vi": "Không gian con hữu hạn chiều luôn đóng. Vì vậy OLS với hữu hạn biến giải thích không bao giờ gặp vấn đề này. Hồi quy phi tham số thì có.",
+    "en": "Finite-dimensional subspaces are always closed. So OLS with finitely many regressors never meets this problem. Nonparametric regression does."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$H$ đầy đủ",
+    "en": "$H$ is complete"
+   },
+   "role": {
+    "vi": "Dãy Cauchy các xấp xỉ có giới hạn.",
+    "en": "Cauchy sequences of approximations have limits."
+   },
+   "counterexample": {
+    "vi": "Các hàm liên tục trên $[0,1]$ với $\\langle f,g\\rangle=\\int fg$ không đầy đủ. $\\varphi(f)=\\int_0^{1/2}f$ tuyến tính, liên tục, nhưng hàm biểu diễn phải là $1$ trên $[0,\\tfrac12)$ và $0$ trên $(\\tfrac12,1]$, không liên tục. (c) hỏng.",
+    "en": "Continuous functions on $[0,1]$ with $\\langle f,g\\rangle=\\int fg$ are not complete. $\\varphi(f)=\\int_0^{1/2}f$ is linear and continuous, but the function representing it would have to be $1$ on $[0,\\tfrac12)$ and $0$ on $(\\tfrac12,1]$, which is not continuous. (c) fails."
+   },
+   "weaker": {
+    "vi": "Không gian có tích trong nào cũng thêm giới hạn vào để thành không gian Hilbert được. Ở ví dụ trên, kết quả là $L^2(0,1)$.",
+    "en": "Any inner product space can be completed to a Hilbert space by adding limits. In the example the result is $L^2(0,1)$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$M$ lồi (trong (a))",
+    "en": "$M$ is convex (in (a))"
+   },
+   "role": {
+    "vi": "Trung điểm của hai điểm gần nhất cũng thuộc $M$, và nó gần hơn.",
+    "en": "The midpoint of two nearest points is also in $M$, and it is closer."
+   },
+   "counterexample": {
+    "vi": "$M=\\{-1,1\\}\\subset\\mathbb{R}$, $x=0$: hai điểm gần nhất.",
+    "en": "$M=\\{-1,1\\}\\subset\\mathbb{R}$, $x=0$: two nearest points."
+   },
+   "weaker": {
+    "vi": "Trong $\\mathbb{R}^n$, tập đóng không lồi vẫn có điểm gần nhất, chỉ mất tính duy nhất. Trong không gian vô hạn chiều có thể mất cả tồn tại.",
+    "en": "In $\\mathbb{R}^n$ a closed nonconvex set still has a nearest point and only uniqueness is lost. In infinite dimensions existence can be lost too."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Lấy dãy điểm trong $M$ có khoảng cách tới $x$ tiến về cận dưới đúng. Đẳng thức hình bình hành buộc dãy này là Cauchy. Tính đầy đủ và tính đóng cho giới hạn trong $M$. Riesz: $z$ vuông góc với hạt nhân của $\\varphi$.",
+  "en": "Take points in $M$ whose distance to $x$ goes to the infimum. The parallelogram identity forces the sequence to be Cauchy. Completeness and closedness give a limit in $M$. Riesz: $z$ is orthogonal to the kernel of $\\varphi$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Điểm gần nhất.",
+    "en": "(a) Nearest point."
+   },
+   "argument": {
+    "vi": "Đặt $d=\\inf_M\\|x-m\\|$, $m_k\\in M$, $\\|x-m_k\\|\\to d$. Trung điểm $\\frac{m_k+m_l}2\\in M$ vì $M$ lồi. Đẳng thức hình bình hành cho $x-m_k$ và $x-m_l$:\n$$\\|m_k-m_l\\|^2=2\\|x-m_k\\|^2+2\\|x-m_l\\|^2-4\\Big\\|x-\\frac{m_k+m_l}2\\Big\\|^2\\le2\\|x-m_k\\|^2+2\\|x-m_l\\|^2-4d^2\\to0.$$\nDãy là Cauchy, nên hội tụ (đầy đủ) về $\\hat x\\in M$ (đóng), và $\\|x-\\hat x\\|=d$. Cùng bất đẳng thức với hai điểm gần nhất cho khoảng cách $0$, nên duy nhất. Với $m\\in M$ và $t\\in(0,1]$, $\\|x-\\hat x-t(m-\\hat x)\\|^2\\ge\\|x-\\hat x\\|^2$. Khai triển, chia cho $t$, cho $t\\to0$ được $\\langle x-\\hat x,m-\\hat x\\rangle\\le0$.",
+    "en": "Put $d=\\inf_M\\|x-m\\|$, $m_k\\in M$, $\\|x-m_k\\|\\to d$. The midpoint $\\frac{m_k+m_l}2$ is in $M$ since $M$ is convex. The parallelogram identity for $x-m_k$ and $x-m_l$:\n$$\\|m_k-m_l\\|^2=2\\|x-m_k\\|^2+2\\|x-m_l\\|^2-4\\Big\\|x-\\frac{m_k+m_l}2\\Big\\|^2\\le2\\|x-m_k\\|^2+2\\|x-m_l\\|^2-4d^2\\to0.$$\nThe sequence is Cauchy, so it converges (completeness) to some $\\hat x\\in M$ (closedness), and $\\|x-\\hat x\\|=d$. The same inequality for two nearest points gives distance $0$, so the point is unique. For $m\\in M$ and $t\\in(0,1]$, $\\|x-\\hat x-t(m-\\hat x)\\|^2\\ge\\|x-\\hat x\\|^2$. Expand, divide by $t$ and let $t\\to0$ to get $\\langle x-\\hat x,m-\\hat x\\rangle\\le0$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Phép chiếu lên không gian con.",
+    "en": "(b) Projection on a subspace."
+   },
+   "argument": {
+    "vi": "Với $u\\in M$, $m=\\hat x\\pm u\\in M$, nên (a) cho $\\pm\\langle x-\\hat x,u\\rangle\\le0$, tức bằng $0$. Ngược lại, nếu $y\\in M$ và $x-y\\in M^\\perp$, thì với mọi $m\\in M$, $\\|x-m\\|^2=\\|x-y\\|^2+\\|y-m\\|^2$, nên $y$ là điểm gần nhất. $aP_Mx+bP_My$ thuộc $M$ và $ax+by$ trừ nó vuông góc với $M$, nên $P_M$ tuyến tính. Lấy $m=0$ được đẳng thức Pythagoras.",
+    "en": "For $u\\in M$, $m=\\hat x\\pm u\\in M$, so (a) gives $\\pm\\langle x-\\hat x,u\\rangle\\le0$, hence $0$. Conversely, if $y\\in M$ and $x-y\\in M^\\perp$, then for all $m\\in M$, $\\|x-m\\|^2=\\|x-y\\|^2+\\|y-m\\|^2$, so $y$ is the nearest point. $aP_Mx+bP_My$ is in $M$ and $ax+by$ minus it is orthogonal to $M$, so $P_M$ is linear. Taking $m=0$ gives the Pythagorean identity."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(c) Riesz.",
+    "en": "(c) Riesz."
+   },
+   "argument": {
+    "vi": "Nếu $\\varphi=0$, $z=0$. Nếu không, $N=\\ker\\varphi$ là không gian con đóng (vì $\\varphi$ liên tục), khác $H$. Lấy $x\\notin N$: $x-P_Nx\\ne0$ thuộc $N^\\perp$. Chuẩn hóa thành $w$, $\\|w\\|=1$, $\\varphi(w)\\ne0$. Với mọi $x$, $x-\\frac{\\varphi(x)}{\\varphi(w)}w\\in N$, nên $\\langle x,w\\rangle=\\frac{\\varphi(x)}{\\varphi(w)}$. Vậy $z=\\varphi(w)w$. Duy nhất: nếu $\\langle x,z-z'\\rangle=0$ với mọi $x$, lấy $x=z-z'$. Cauchy–Schwarz cho $|\\varphi(x)|\\le\\|z\\|\\|x\\|$, với dấu bằng tại $x=z$.",
+    "en": "If $\\varphi=0$, $z=0$. Otherwise $N=\\ker\\varphi$ is a closed subspace (since $\\varphi$ is continuous) different from $H$. Take $x\\notin N$: $x-P_Nx\\ne0$ is in $N^\\perp$. Normalize it to $w$, $\\|w\\|=1$, $\\varphi(w)\\ne0$. For every $x$, $x-\\frac{\\varphi(x)}{\\varphi(w)}w\\in N$, so $\\langle x,w\\rangle=\\frac{\\varphi(x)}{\\varphi(w)}$. So $z=\\varphi(w)w$. Uniqueness: if $\\langle x,z-z'\\rangle=0$ for all $x$, take $x=z-z'$. Cauchy–Schwarz gives $|\\varphi(x)|\\le\\|z\\|\\|x\\|$, with equality at $x=z$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Chiếu lặp.",
+    "en": "(d) Iterated projection."
+   },
+   "argument": {
+    "vi": "$x-P_{M_2}x$ vuông góc với $M_2\\supseteq M_1$, nên $P_{M_1}(x-P_{M_2}x)=0$ theo (b). Dùng tính tuyến tính.",
+    "en": "$x-P_{M_2}x$ is orthogonal to $M_2\\supseteq M_1$, so $P_{M_1}(x-P_{M_2}x)=0$ by (b). Use linearity."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Ba phép chiếu trong kinh tế lượng",
+    "en": "Three projections in econometrics"
+   },
+   "where": {
+    "vi": "Chiếu $Y$ lên các hàm tuyến tính của $X$ được hồi quy OLS tổng thể. Chiếu lên mọi hàm của $X$ được $E[Y|X]$. Kỳ vọng lặp là (d). Vì tập thứ nhất nằm trong tập thứ hai, OLS cũng là xấp xỉ tuyến tính tốt nhất của $E[Y|X]$.",
+    "en": "Projecting $Y$ on linear functions of $X$ gives the population OLS regression. Projecting on all functions of $X$ gives $E[Y|X]$. Iterated expectations are (d). Since the first set is inside the second, OLS is also the best linear approximation of $E[Y|X]$."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Nhân tử chiết khấu ngẫu nhiên",
+    "en": "The stochastic discount factor"
+   },
+   "where": {
+    "vi": "Nếu giá là hàm tuyến tính liên tục trên không gian đóng $M$ các lợi tức mua được, Riesz cho đúng một $x^*\\in M$ với giá $p(x)=E[x^*x]$. Mọi nhân tử chiết khấu khác có dạng $x^*+e$ với $e\\perp M$ (Hansen và Richard).",
+    "en": "If the price is a continuous linear function on a closed space $M$ of traded payoffs, Riesz gives exactly one $x^*\\in M$ with price $p(x)=E[x^*x]$. Every other discount factor has the form $x^*+e$ with $e\\perp M$ (Hansen and Richard)."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Dùng tính compact như trong $\\mathbb{R}^n$.** Trong không gian vô hạn chiều, một dãy trực chuẩn $e_1,e_2,\\dots$ bị chặn nhưng $\\|e_i-e_j\\|=\\sqrt2$, nên không có dãy con hội tụ.",
+   "en": "**Using compactness as in $\\mathbb{R}^n$.** In infinite dimensions an orthonormal sequence $e_1,e_2,\\dots$ is bounded, but $\\|e_i-e_j\\|=\\sqrt2$, so no subsequence converges."
+  },
+  {
+   "vi": "**Coi trực giao là không tương quan.** $\\langle X,Y\\rangle=E[XY]$. Chỉ khi một biến có trung bình $0$, nó mới bằng hiệp phương sai. Vì vậy hồi quy cần hằng số.",
+   "en": "**Taking orthogonal as uncorrelated.** $\\langle X,Y\\rangle=E[XY]$ equals the covariance only when one variable has mean $0$. That is why a regression needs a constant."
+  }
+ ],
+ "prereqs": [
+  "projection-ols",
+  "conditional-expectation",
+  "cauchy-completeness"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$X$ phân phối đều trên $[0,1]$. Chiếu $X^2$ lên không gian sinh bởi $1$ và $X$, và tính bình phương khoảng cách.",
+    "en": "$X$ is uniform on $[0,1]$. Project $X^2$ on the span of $1$ and $X$, and compute the squared distance."
+   },
+   "hints": [
+    {
+     "vi": "Độ dốc là $\\operatorname{Cov}(X^2,X)/\\operatorname{Var}X$, với $E[X^k]=\\frac1{k+1}$.",
+     "en": "The slope is $\\operatorname{Cov}(X^2,X)/\\operatorname{Var}X$, with $E[X^k]=\\frac1{k+1}$."
+    }
+   ],
+   "solution": {
+    "vi": "Độ dốc $\\frac{1/4-1/6}{1/12}=1$. Hằng số $\\tfrac13-\\tfrac12=-\\tfrac16$. Phép chiếu: $X-\\tfrac16$. Bình phương khoảng cách: $\\operatorname{Var}(X^2)-1^2\\cdot\\operatorname{Var}X=\\tfrac4{45}-\\tfrac1{12}=\\tfrac1{180}$.",
+    "en": "Slope $\\frac{1/4-1/6}{1/12}=1$. Constant $\\tfrac13-\\tfrac12=-\\tfrac16$. The projection is $X-\\tfrac16$. Squared distance: $\\operatorname{Var}(X^2)-1^2\\cdot\\operatorname{Var}X=\\tfrac4{45}-\\tfrac1{12}=\\tfrac1{180}$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Hai trạng thái có xác suất $\\tfrac12$. Trái phiếu trả $(1,1)$ giá $0.9$. Cổ phiếu trả $(2,0)$ giá $0.8$. (a) Tìm nhân tử chiết khấu $m$ khi cả hai được giao dịch. (b) Tìm $x^*$ khi chỉ có cổ phiếu được giao dịch, và kiểm tra $x^*$ là chiếu của $m$.",
+    "en": "Two states with probability $\\tfrac12$. A bond pays $(1,1)$ at price $0.9$. A stock pays $(2,0)$ at price $0.8$. (a) Find the discount factor $m$ when both are traded. (b) Find $x^*$ when only the stock is traded, and check that $x^*$ is the projection of $m$."
+   },
+   "hints": [
+    {
+     "vi": "(b) $x^*=c(2,0)$ với $E[x^*x]=0.8$.",
+     "en": "(b) $x^*=c(2,0)$ with $E[x^*x]=0.8$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\tfrac12\\cdot2m_1=0.8$ cho $m_1=0.8$. $\\tfrac12(m_1+m_2)=0.9$ cho $m_2=1$.\n\n(b) $E[c(2,0)\\cdot(2,0)]=2c=0.8$, $c=0.4$, $x^*=(0.8,0)$. $m-x^*=(0,1)$ vuông góc với $(2,0)$. Vậy $x^*=P_Mm$, và nó có chuẩn nhỏ nhất trong các nhân tử định giá đúng cổ phiếu.",
+    "en": "(a) $\\tfrac12\\cdot2m_1=0.8$ gives $m_1=0.8$. $\\tfrac12(m_1+m_2)=0.9$ gives $m_2=1$.\n\n(b) $E[c(2,0)\\cdot(2,0)]=2c=0.8$, $c=0.4$, $x^*=(0.8,0)$. $m-x^*=(0,1)$ is orthogonal to $(2,0)$. So $x^*=P_Mm$, and it has the smallest norm among discount factors that price the stock."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Cận Hansen–Jagannathan.** Lợi suất vượt trội $R^e$ có $E[mR^e]=0$, $\\sigma(R^e)>0$, và $E[m]>0$. (a) Chứng minh $\\frac{\\sigma(m)}{E[m]}\\ge\\frac{|E[R^e]|}{\\sigma(R^e)}$. (b) Tỷ số Sharpe theo năm khoảng $0.4$, và $m\\approx\\beta(1-\\gamma\\Delta c)$ với $\\sigma(\\Delta c)=0.02$. Cận cho $\\gamma$ là bao nhiêu? (c) Khi nào (a) có dấu bằng?",
+    "en": "**The Hansen–Jagannathan bound.** An excess return $R^e$ has $E[mR^e]=0$, $\\sigma(R^e)>0$, and $E[m]>0$. (a) Prove $\\frac{\\sigma(m)}{E[m]}\\ge\\frac{|E[R^e]|}{\\sigma(R^e)}$. (b) The annual Sharpe ratio is about $0.4$, and $m\\approx\\beta(1-\\gamma\\Delta c)$ with $\\sigma(\\Delta c)=0.02$. What is the bound on $\\gamma$? (c) When does (a) hold with equality?"
+   },
+   "hints": [
+    {
+     "vi": "$0=E[m]E[R^e]+\\operatorname{Cov}(m,R^e)$, rồi Cauchy–Schwarz.",
+     "en": "$0=E[m]E[R^e]+\\operatorname{Cov}(m,R^e)$, then Cauchy–Schwarz."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $E[m]|E[R^e]|=|\\operatorname{Cov}(m,R^e)|\\le\\sigma(m)\\sigma(R^e)$. Chia hai vế.\n\n(b) Với $E[\\Delta c]$ nhỏ, $\\sigma(m)/E[m]\\approx0.02\\gamma\\ge0.4$, nên $\\gamma\\ge20$. Đây là câu đố phần bù cổ phiếu: mức ngại rủi ro cần thiết lớn hơn nhiều so với các ước lượng thông thường.\n\n(c) Khi $m$ là hàm tuyến tính của $R^e$, tức tương quan bằng $\\pm1$. Về hình học, $m$ nằm trong không gian sinh bởi $1$ và $R^e$.",
+    "en": "(a) $E[m]|E[R^e]|=|\\operatorname{Cov}(m,R^e)|\\le\\sigma(m)\\sigma(R^e)$. Divide.\n\n(b) With $E[\\Delta c]$ small, $\\sigma(m)/E[m]\\approx0.02\\gamma\\ge0.4$, so $\\gamma\\ge20$. This is the equity premium puzzle: the required risk aversion is far above usual estimates.\n\n(c) When $m$ is a linear function of $R^e$, that is a correlation of $\\pm1$. Geometrically $m$ lies in the span of $1$ and $R^e$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "kehle-18102",
+   "ch": "",
+   "section": "5.1 Orthogonality and projection in Hilbert spaces",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 50,
+   "status": "verified"
+  },
+  {
+   "source_id": "kehle-18102",
+   "ch": "",
+   "section": "5.2 Riesz representation for Hilbert spaces",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 53,
+   "status": "verified"
+  },
+  {
+   "source_id": "qe-orth-proj",
+   "ch": "",
+   "section": "1.3",
+   "result": "Theorem 1.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\langle x,y\\rangle$",
+   "meaning": {
+    "vi": "tích trong; trong $L^2$ là $E[XY]$",
+    "en": "the inner product; in $L^2$ it is $E[XY]$"
+   }
+  }
+ ],
+ "viz": "hilbert-projection"
+}

@@ -2,7 +2,7 @@
  "id": "lln-clt",
  "layer": 1,
  "module": "1.10",
- "order": 4,
+ "order": 6,
  "title": {
   "vi": "Luật số lớn, định lý giới hạn trung tâm và phương pháp delta",
   "en": "Laws of large numbers, the central limit theorem and the delta method"

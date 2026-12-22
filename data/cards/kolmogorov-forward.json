@@ -1,0 +1,300 @@
+{
+ "id": "kolmogorov-forward",
+ "layer": 1,
+ "module": "1.6",
+ "order": 9,
+ "title": {
+  "vi": "Phương trình Kolmogorov tiến và quá trình Poisson",
+  "en": "The Kolmogorov forward equation and Poisson processes"
+ },
+ "hook": {
+  "vi": "Mỗi hộ mất việc hay tìm được việc một cách ngẫu nhiên và tiết kiệm theo quy tắc của mình. Phân phối của cả nền kinh tế dịch chuyển thế nào?",
+  "en": "Each household loses or finds a job at random and saves by its own rule. How does the distribution of the whole economy move?"
+ },
+ "intuition": {
+  "vi": "Phương trình Kolmogorov tiến là phép đếm người. Số người ở một trạng thái thay đổi bằng số người vào trừ số người ra.\n\nHJB nhìn từ một người về phía trước và cho quyết định. Kolmogorov tiến lấy quyết định đó và cho phân phối. Hai phương trình dùng cùng một toán tử, một bên là chuyển vị của bên kia.",
+  "en": "The Kolmogorov forward equation counts people. The number in a state changes by the number who enter minus the number who leave.\n\nThe HJB equation looks forward from one person and gives decisions. The forward equation takes those decisions and gives the distribution. The two use the same operator, one the transpose of the other."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "quá trình Poisson",
+    "en": "Poisson process"
+   },
+   "text": {
+    "vi": "$N_t$ với $N_0=0$, số gia trên các khoảng rời nhau độc lập, và $N_{t+s}-N_s$ có phân phối Poisson trung bình $\\lambda t$. $\\lambda>0$ là cường độ.",
+    "en": "$N_t$ with $N_0=0$, independent increments over disjoint intervals, and $N_{t+s}-N_s$ Poisson with mean $\\lambda t$. $\\lambda>0$ is the intensity."
+   }
+  },
+  {
+   "term": {
+    "vi": "ma trận cường độ $\\Lambda$",
+    "en": "intensity matrix $\\Lambda$"
+   },
+   "text": {
+    "vi": "Trên hữu hạn trạng thái, $\\Lambda_{ij}\\ge0$ với $i\\ne j$ là tốc độ chuyển từ $i$ sang $j$, và $\\Lambda_{ii}=-\\sum_{j\\ne i}\\Lambda_{ij}$. Khi $h\\to0$: $P(x_{t+h}=j\\,|\\,x_t=i)=1_{\\{i=j\\}}+h\\Lambda_{ij}+o(h)$.",
+    "en": "On finitely many states $\\Lambda_{ij}\\ge0$ for $i\\ne j$ is the rate of moving from $i$ to $j$, and $\\Lambda_{ii}=-\\sum_{j\\ne i}\\Lambda_{ij}$. As $h\\to0$: $P(x_{t+h}=j\\,|\\,x_t=i)=1_{\\{i=j\\}}+h\\Lambda_{ij}+o(h)$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Thời gian chờ.** Lần nhảy đầu tiên $\\tau$ của quá trình Poisson có $P(\\tau>t)=e^{-\\lambda t}$, $E[\\tau]=1/\\lambda$, và $P(\\tau>t+s\\,|\\,\\tau>s)=P(\\tau>t)$.\n\n(b) **Hữu hạn trạng thái.** Phân phối $\\pi(t)$, viết thành hàng, thỏa $\\dot\\pi=\\pi\\Lambda$, nên $\\pi(t)=\\pi(0)e^{t\\Lambda}$. Nếu $\\Lambda$ bất khả quy, có đúng một phân phối $\\bar\\pi$ với $\\bar\\pi\\Lambda=0$, và $\\pi(t)\\to\\bar\\pi$ từ mọi $\\pi(0)$.\n\n(c) **Khuếch tán.** Cho $dx=s(x)dt+\\sigma(x)dW$, với $s$ khả vi liên tục, $\\sigma^2$ khả vi liên tục hai lần. Nếu $x_t$ có mật độ $g(x,t)$ trơn thì ở phần trong của miền trạng thái\n$$\\partial_tg=-\\partial_x\\big[s(x)g\\big]+\\tfrac12\\partial_{xx}\\big[\\sigma^2(x)g\\big].$$\n\n(d) **Mật độ dừng.** Trên một khoảng với $\\sigma^2>0$ và không có dòng ròng qua các đầu mút, mật độ dừng là $g(x)=\\frac K{\\sigma^2(x)}\\exp\\Big(\\int^x\\frac{2s(z)}{\\sigma^2(z)}dz\\Big)$, miễn là hàm này khả tích; $K$ làm tích phân bằng $1$.\n\n(e) **Hai mức thu nhập.** Nếu tài sản đổi theo $\\dot a=s_j(a)$ và thu nhập rời mức $j$ với cường độ $\\lambda_j$, mật độ dừng thỏa $0=-(s_jg_j)'-\\lambda_jg_j+\\lambda_{-j}g_{-j}$, $j=1,2$, ở phần trong.",
+  "en": "(a) **Waiting times.** The first jump $\\tau$ of a Poisson process has $P(\\tau>t)=e^{-\\lambda t}$, $E[\\tau]=1/\\lambda$, and $P(\\tau>t+s\\,|\\,\\tau>s)=P(\\tau>t)$.\n\n(b) **Finitely many states.** The distribution $\\pi(t)$, written as a row, satisfies $\\dot\\pi=\\pi\\Lambda$, so $\\pi(t)=\\pi(0)e^{t\\Lambda}$. If $\\Lambda$ is irreducible, there is exactly one distribution $\\bar\\pi$ with $\\bar\\pi\\Lambda=0$, and $\\pi(t)\\to\\bar\\pi$ from every $\\pi(0)$.\n\n(c) **Diffusions.** Let $dx=s(x)dt+\\sigma(x)dW$ with $s$ continuously differentiable and $\\sigma^2$ twice continuously differentiable. If $x_t$ has a smooth density $g(x,t)$, then in the interior of the state space\n$$\\partial_tg=-\\partial_x\\big[s(x)g\\big]+\\tfrac12\\partial_{xx}\\big[\\sigma^2(x)g\\big].$$\n\n(d) **Stationary density.** On an interval with $\\sigma^2>0$ and no net flow through the endpoints, the stationary density is $g(x)=\\frac K{\\sigma^2(x)}\\exp\\Big(\\int^x\\frac{2s(z)}{\\sigma^2(z)}dz\\Big)$, provided this function is integrable; $K$ makes the integral $1$.\n\n(e) **Two income levels.** If wealth moves by $\\dot a=s_j(a)$ and income leaves level $j$ at rate $\\lambda_j$, the stationary density satisfies $0=-(s_jg_j)'-\\lambda_jg_j+\\lambda_{-j}g_{-j}$, $j=1,2$, in the interior."
+ },
+ "conditions": [
+  {
+   "viz_key": "irr",
+   "cond": {
+    "vi": "$\\Lambda$ bất khả quy (trong (b))",
+    "en": "$\\Lambda$ is irreducible (in (b))"
+   },
+   "role": {
+    "vi": "Từ mỗi trạng thái có đường tới mọi trạng thái khác, nên điểm xuất phát bị quên dần.",
+    "en": "Every state can be reached from every other, so the starting point is gradually forgotten."
+   },
+   "counterexample": {
+    "vi": "$\\Lambda=0$ trên hai trạng thái: không ai chuyển, và mọi phân phối đều dừng.",
+    "en": "$\\Lambda=0$ on two states: no one moves, and every distribution is stationary."
+   },
+   "weaker": {
+    "vi": "Chỉ cần từ mọi trạng thái đi tới được một trạng thái chung nào đó. Các trạng thái không quay lại được sẽ có xác suất dài hạn bằng $0$.",
+    "en": "It is enough that some common state can be reached from every state. States that are never revisited get long-run probability $0$."
+   }
+  },
+  {
+   "viz_key": "revert",
+   "cond": {
+    "vi": "Hàm ở (d) khả tích",
+    "en": "The function in (d) is integrable"
+   },
+   "role": {
+    "vi": "Độ dời phải kéo về đủ mạnh so với khuếch tán, nếu không thì khối lượng trải ra vô hạn.",
+    "en": "The drift must pull back strongly enough relative to diffusion, or the mass spreads out without limit."
+   },
+   "counterexample": {
+    "vi": "Chuyển động Brown $dx=\\sigma dW$ trên $\\mathbb{R}$: hàm ở (d) là hằng số, không khả tích. $x_t\\sim N(x_0,\\sigma^2t)$ phẳng dần và không có phân phối dừng.",
+    "en": "Brownian motion $dx=\\sigma dW$ on $\\mathbb{R}$: the function in (d) is constant and not integrable. $x_t\\sim N(x_0,\\sigma^2t)$ flattens and there is no stationary distribution."
+   },
+   "weaker": {
+    "vi": "Một rào cản phản xạ, hoặc việc người chết được thay bằng người mới ở mức thấp, cũng tạo ra phân phối dừng dù không có lực kéo về. Xem bài tập 3.",
+    "en": "A reflecting barrier, or deaths replaced by newcomers at a low level, also creates a stationary distribution without any pull back. See exercise 3."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Ở phần trong của miền trạng thái (trong (c), (e))",
+    "en": "In the interior of the state space (in (c), (e))"
+   },
+   "role": {
+    "vi": "Phương trình chỉ mô tả nơi phân phối có mật độ.",
+    "en": "The equation describes only the region where the distribution has a density."
+   },
+   "counterexample": {
+    "vi": "Người thu nhập thấp có $s_1(a)\\le-\\eta<0$ khi $a$ gần giới hạn vay $\\underline a$ sẽ chạm giới hạn trong thời gian hữu hạn và dừng ở đó. Phân phối có một khối lượng dương tại đúng điểm $\\underline a$, mà không mật độ nào mô tả được.",
+    "en": "Low-income households with $s_1(a)\\le-\\eta<0$ near the borrowing limit $\\underline a$ reach the limit in finite time and stay there. The distribution has positive mass at the single point $\\underline a$, which no density can describe."
+   },
+   "weaker": {
+    "vi": "Giữ phương trình ở phần trong và thêm một phương trình cân bằng dòng cho khối lượng tại $\\underline a$.",
+    "en": "Keep the equation in the interior and add a flow balance equation for the mass at $\\underline a$."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Trong thời gian ngắn, tính ai đi ai đến rồi cho khoảng thời gian về $0$. Với khuếch tán, lấy một hàm thử $f$, tính tốc độ thay đổi của $E[f(x_t)]$ bằng công thức Itô, rồi chuyển đạo hàm từ $f$ sang mật độ bằng tích phân từng phần.",
+  "en": "Over a short time count who leaves and who arrives, then let the time go to $0$. For diffusions take a test function $f$, compute the rate of change of $E[f(x_t)]$ by Itô's formula, and move the derivatives from $f$ to the density by integration by parts."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Thời gian chờ.",
+    "en": "(a) Waiting times."
+   },
+   "argument": {
+    "vi": "$\\{\\tau>t\\}=\\{N_t=0\\}$, có xác suất $e^{-\\lambda t}$. $E[\\tau]=\\int_0^\\infty e^{-\\lambda t}dt=1/\\lambda$. $P(\\tau>t+s\\,|\\,\\tau>s)=e^{-\\lambda(t+s)}/e^{-\\lambda s}=e^{-\\lambda t}$.",
+    "en": "$\\{\\tau>t\\}=\\{N_t=0\\}$ has probability $e^{-\\lambda t}$. $E[\\tau]=\\int_0^\\infty e^{-\\lambda t}dt=1/\\lambda$. $P(\\tau>t+s\\,|\\,\\tau>s)=e^{-\\lambda(t+s)}/e^{-\\lambda s}=e^{-\\lambda t}$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Hữu hạn trạng thái.",
+    "en": "(b) Finitely many states."
+   },
+   "argument": {
+    "vi": "$\\pi_j(t+h)=\\sum_i\\pi_i(t)\\big(1_{\\{i=j\\}}+h\\Lambda_{ij}+o(h)\\big)$. Trừ $\\pi_j(t)$, chia cho $h$, cho $h\\to0$ được $\\dot\\pi=\\pi\\Lambda$, một hệ tuyến tính có nghiệm $\\pi(0)e^{t\\Lambda}$.\n\nNếu $\\Lambda$ bất khả quy, chọn $c$ với $\\Lambda+cI\\ge0$. $e^{h\\Lambda}=e^{-ch}e^{h(\\Lambda+cI)}$, và chuỗi mũ của ma trận không âm bất khả quy có mọi phần tử dương. Vậy $P=e^{h\\Lambda}\\gg0$ với mỗi $h>0$. Thẻ Chuỗi Markov, phần (c), cho đúng một $\\bar\\pi$ với $\\bar\\pi e^{h\\Lambda}=\\bar\\pi$ và $\\pi(nh)\\to\\bar\\pi$. $\\bar\\pi e^{t\\Lambda}$ cũng dừng với $e^{h\\Lambda}$, nên bằng $\\bar\\pi$ với mọi $t$; đạo hàm tại $0$ cho $\\bar\\pi\\Lambda=0$. Ngược lại, $\\pi\\Lambda=0$ kéo theo $\\pi e^{h\\Lambda}=\\pi$, nên $\\pi=\\bar\\pi$. Giữa các mốc $nh$, khoảng cách tới $\\bar\\pi$ không tăng, nên $\\pi(t)\\to\\bar\\pi$.",
+    "en": "$\\pi_j(t+h)=\\sum_i\\pi_i(t)\\big(1_{\\{i=j\\}}+h\\Lambda_{ij}+o(h)\\big)$. Subtract $\\pi_j(t)$, divide by $h$ and let $h\\to0$ to get $\\dot\\pi=\\pi\\Lambda$, a linear system with solution $\\pi(0)e^{t\\Lambda}$.\n\nIf $\\Lambda$ is irreducible, choose $c$ with $\\Lambda+cI\\ge0$. $e^{h\\Lambda}=e^{-ch}e^{h(\\Lambda+cI)}$, and the exponential series of an irreducible nonnegative matrix has all entries positive. So $P=e^{h\\Lambda}\\gg0$ for each $h>0$. The Markov chains card, part (c), gives exactly one $\\bar\\pi$ with $\\bar\\pi e^{h\\Lambda}=\\bar\\pi$, and $\\pi(nh)\\to\\bar\\pi$. $\\bar\\pi e^{t\\Lambda}$ is also stationary for $e^{h\\Lambda}$, so it equals $\\bar\\pi$ for all $t$; the derivative at $0$ gives $\\bar\\pi\\Lambda=0$. Conversely $\\pi\\Lambda=0$ implies $\\pi e^{h\\Lambda}=\\pi$, so $\\pi=\\bar\\pi$. Between the dates $nh$ the distance to $\\bar\\pi$ does not rise, so $\\pi(t)\\to\\bar\\pi$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Phương trình tiến của khuếch tán.",
+    "en": "(c) The forward equation of a diffusion."
+   },
+   "argument": {
+    "vi": "Lấy $f$ trơn, bằng $0$ ngoài một đoạn nằm trong phần trong. Công thức Itô, lấy kỳ vọng: $\\frac d{dt}E[f(x_t)]=E\\big[s(x_t)f'(x_t)+\\tfrac12\\sigma^2(x_t)f''(x_t)\\big]$, tức\n$$\\int f\\,\\partial_tg\\,dx=\\int\\Big(sf'+\\tfrac12\\sigma^2f''\\Big)g\\,dx=\\int f\\Big(-\\partial_x[sg]+\\tfrac12\\partial_{xx}[\\sigma^2g]\\Big)dx.$$\nBước cuối là tích phân từng phần, một lần cho số hạng đầu và hai lần cho số hạng sau. Các số hạng biên bằng $0$ vì $f$ bằng $0$ ở gần đầu mút. Đẳng thức đúng với mọi $f$ như vậy, nên hai hàm liên tục nhân với $f$ bằng nhau.",
+    "en": "Take $f$ smooth and equal to $0$ outside a segment in the interior. Itô's formula in expectation: $\\frac d{dt}E[f(x_t)]=E\\big[s(x_t)f'(x_t)+\\tfrac12\\sigma^2(x_t)f''(x_t)\\big]$, that is\n$$\\int f\\,\\partial_tg\\,dx=\\int\\Big(sf'+\\tfrac12\\sigma^2f''\\Big)g\\,dx=\\int f\\Big(-\\partial_x[sg]+\\tfrac12\\partial_{xx}[\\sigma^2g]\\Big)dx.$$\nThe last step is integration by parts, once for the first term and twice for the second. Boundary terms are $0$ because $f$ is $0$ near the endpoints. The equality holds for every such $f$, so the two continuous functions multiplying $f$ are equal."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Mật độ dừng.",
+    "en": "(d) The stationary density."
+   },
+   "argument": {
+    "vi": "Khi $\\partial_tg=0$, dòng $J=sg-\\tfrac12(\\sigma^2g)'$ là hằng số, và bằng $0$ vì không có dòng ròng qua đầu mút. Đặt $G=\\sigma^2g$: $G'=\\frac{2s}{\\sigma^2}G$, nên $G=K\\exp\\big(\\int\\frac{2s}{\\sigma^2}\\big)$. Tích phân bằng $1$ chỉ khi hàm này khả tích (điều kiện 2).",
+    "en": "When $\\partial_tg=0$ the flow $J=sg-\\tfrac12(\\sigma^2g)'$ is constant, and it is $0$ because no net flow crosses the endpoints. Put $G=\\sigma^2g$: $G'=\\frac{2s}{\\sigma^2}G$, so $G=K\\exp\\big(\\int\\frac{2s}{\\sigma^2}\\big)$. The integral can be $1$ only if this function is integrable (condition 2)."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Hai mức thu nhập.",
+    "en": "(e) Two income levels."
+   },
+   "argument": {
+    "vi": "Với $f_1,f_2$ trơn, bằng $0$ ở gần biên, tốc độ thay đổi của $E[f_j(a)]$ là $E[s_jf_j'+\\lambda_j(f_{-j}-f_j)]$: tài sản trôi theo $s_j$, và thu nhập nhảy với cường độ $\\lambda_j$. Khi dừng, tốc độ này bằng $0$. Tích phân từng phần và gom các số hạng nhân với $f_j$ được phương trình.",
+    "en": "For smooth $f_1,f_2$ equal to $0$ near the boundary, the rate of change of $E[f_j(a)]$ is $E[s_jf_j'+\\lambda_j(f_{-j}-f_j)]$: wealth drifts by $s_j$ and income jumps at rate $\\lambda_j$. In a stationary state this rate is $0$. Integrate by parts and collect the terms that multiply $f_j$ to get the equation."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mô hình Aiyagari thời gian liên tục",
+    "en": "The Aiyagari model in continuous time"
+   },
+   "where": {
+    "vi": "Hộ giải HJB được $s_j(a)$, rồi (e) cho phân phối tài sản. Sau khi rời rạc hóa, HJB dùng ma trận $\\mathbf A$ và phương trình tiến dùng $\\mathbf A^\\top$, nên có phân phối chỉ sau một lần giải hệ tuyến tính (Achdou và các tác giả).",
+    "en": "Households solve an HJB equation for $s_j(a)$, and (e) then gives the wealth distribution. After discretization the HJB equation uses a matrix $\\mathbf A$ and the forward equation uses $\\mathbf A^\\top$, so the distribution takes one more linear solve (Achdou and coauthors)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Đuôi Pareto",
+    "en": "Pareto tails"
+   },
+   "where": {
+    "vi": "Tăng trưởng tỷ lệ ngẫu nhiên cùng một rào cản dưới hoặc tỷ lệ chết cho phân phối dừng có đuôi lũy thừa. Đó là cách giải thích chuẩn cho phân phối của cải và quy mô thành phố.",
+    "en": "Random proportional growth with a lower barrier or a death rate gives a stationary distribution with a power-law tail. This is the standard explanation of the distributions of wealth and of city sizes."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đặt $s$ ra ngoài đạo hàm.** HJB có $s(x)V'(x)$, còn phương trình tiến có $[s(x)g(x)]'$. Khi $s$ đổi theo $x$, hai cách viết khác nhau, và chỉ cách thứ hai giữ tổng khối lượng bằng $1$.",
+   "en": "**Putting $s$ outside the derivative.** The HJB equation has $s(x)V'(x)$, the forward equation has $[s(x)g(x)]'$. When $s$ varies with $x$ the two differ, and only the second keeps total mass equal to $1$."
+  },
+  {
+   "vi": "**Nhầm cường độ với xác suất.** $\\lambda$ có thể lớn hơn $1$. Xác suất nhảy ít nhất một lần trong thời gian $t$ là $1-e^{-\\lambda t}$.",
+   "en": "**Confusing a rate with a probability.** $\\lambda$ can exceed $1$. The probability of at least one jump within time $t$ is $1-e^{-\\lambda t}$."
+  }
+ ],
+ "prereqs": [
+  "hjb",
+  "ito-brownian",
+  "markov-chains"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "**Thất nghiệp.** Người có việc mất việc với cường độ $\\delta=0.02$ mỗi tháng, người thất nghiệp tìm được việc với cường độ $f=0.38$. Viết phương trình cho tỷ lệ thất nghiệp $u(t)$, tìm mức dừng và thời gian để khoảng cách tới mức dừng giảm một nửa.",
+    "en": "**Unemployment.** The employed lose jobs at rate $\\delta=0.02$ per month and the unemployed find jobs at rate $f=0.38$. Write the equation for the unemployment rate $u(t)$, find the stationary level and the time for the gap to halve."
+   },
+   "hints": [
+    {
+     "vi": "$\\dot u=\\delta(1-u)-fu$.",
+     "en": "$\\dot u=\\delta(1-u)-fu$."
+    }
+   ],
+   "solution": {
+    "vi": "$\\dot u=\\delta-(\\delta+f)u$, mức dừng $\\bar u=\\frac\\delta{\\delta+f}=0.05$. $u(t)-\\bar u=e^{-(\\delta+f)t}(u(0)-\\bar u)$. Thời gian giảm một nửa: $\\frac{\\ln2}{0.4}\\approx1.73$ tháng.",
+    "en": "$\\dot u=\\delta-(\\delta+f)u$, stationary level $\\bar u=\\frac\\delta{\\delta+f}=0.05$. $u(t)-\\bar u=e^{-(\\delta+f)t}(u(0)-\\bar u)$. Half-life: $\\frac{\\ln2}{0.4}\\approx1.73$ months."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Ornstein–Uhlenbeck.** $dx=-\\kappa x\\,dt+\\sigma dW$, $\\kappa>0$. (a) Dùng (d) tìm phân phối dừng. (b) Quan sát ở các thời điểm nguyên, $x$ là AR(1) với hệ số $a=e^{-\\kappa}$ và phương sai cú sốc $\\sigma^2\\frac{1-e^{-2\\kappa}}{2\\kappa}$. Kiểm tra phương sai dừng khớp nhau.",
+    "en": "**Ornstein–Uhlenbeck.** $dx=-\\kappa x\\,dt+\\sigma dW$, $\\kappa>0$. (a) Use (d) to find the stationary law. (b) Observed at integer dates, $x$ is an AR(1) with coefficient $a=e^{-\\kappa}$ and shock variance $\\sigma^2\\frac{1-e^{-2\\kappa}}{2\\kappa}$. Check that the stationary variances agree."
+   },
+   "hints": [
+    {
+     "vi": "$\\int\\frac{2s}{\\sigma^2}dx=-\\frac{\\kappa x^2}{\\sigma^2}$.",
+     "en": "$\\int\\frac{2s}{\\sigma^2}dx=-\\frac{\\kappa x^2}{\\sigma^2}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $g\\propto e^{-\\kappa x^2/\\sigma^2}$, tức $N\\big(0,\\tfrac{\\sigma^2}{2\\kappa}\\big)$.\n\n(b) AR(1): $\\frac{\\sigma^2(1-e^{-2\\kappa})/(2\\kappa)}{1-e^{-2\\kappa}}=\\frac{\\sigma^2}{2\\kappa}$. Khớp.",
+    "en": "(a) $g\\propto e^{-\\kappa x^2/\\sigma^2}$, that is $N\\big(0,\\tfrac{\\sigma^2}{2\\kappa}\\big)$.\n\n(b) AR(1): $\\frac{\\sigma^2(1-e^{-2\\kappa})/(2\\kappa)}{1-e^{-2\\kappa}}=\\frac{\\sigma^2}{2\\kappa}$. They agree."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Đuôi Pareto.** Log thu nhập $x$ bắt đầu từ $0$ và theo $dx=\\mu\\,dt+\\sigma dW$. Mỗi người chết với cường độ $\\delta$ và được thay bằng một người mới tại $x=0$. (a) Tìm mật độ dừng với $x>0$ dạng $Ce^{-\\zeta x}$, và suy ra thu nhập $y=e^x$ có đuôi Pareto số mũ $\\zeta$. (b) Tính $\\zeta$ khi $\\mu=0.02$, $\\delta=0.03$ với $\\sigma=0$ và với $\\sigma=0.1$. (c) Trong phân phối Pareto với $\\zeta>1$, phần thu nhập của nhóm $1\\%$ cao nhất là $0.01^{1-1/\\zeta}$. So sánh hai trường hợp.",
+    "en": "**Pareto tails.** Log income $x$ starts at $0$ and follows $dx=\\mu\\,dt+\\sigma dW$. Each person dies at rate $\\delta$ and is replaced by a newcomer at $x=0$. (a) Find the stationary density for $x>0$ in the form $Ce^{-\\zeta x}$, and deduce that income $y=e^x$ has a Pareto tail with exponent $\\zeta$. (b) Compute $\\zeta$ when $\\mu=0.02$, $\\delta=0.03$ with $\\sigma=0$ and with $\\sigma=0.1$. (c) In a Pareto distribution with $\\zeta>1$ the income share of the top $1\\%$ is $0.01^{1-1/\\zeta}$. Compare the two cases."
+   },
+   "hints": [
+    {
+     "vi": "Với $x>0$: $0=-\\mu g'+\\tfrac12\\sigma^2g''-\\delta g$. Lấy nghiệm $\\zeta>0$.",
+     "en": "For $x>0$: $0=-\\mu g'+\\tfrac12\\sigma^2g''-\\delta g$. Take the root $\\zeta>0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Thế $g=Ce^{-\\zeta x}$: $\\tfrac12\\sigma^2\\zeta^2+\\mu\\zeta-\\delta=0$. Phương trình có đúng một nghiệm dương khi $\\delta>0$. $P(x>z)\\propto e^{-\\zeta z}$ với $z>0$, nên $P(y>w)\\propto w^{-\\zeta}$ với $w>1$.\n\n(b) $\\sigma=0$: $\\zeta=\\delta/\\mu=1.5$. $\\sigma=0.1$: $\\zeta^2+4\\zeta-6=0$, $\\zeta=\\sqrt{10}-2\\approx1.16$.\n\n(c) $0.01^{1/3}\\approx21.5\\%$ và $0.01^{0.140}\\approx52.6\\%$. Rủi ro lớn hơn làm đuôi dày hơn nhiều, dù trung bình của $x$ tăng với cùng tốc độ.",
+    "en": "(a) Substitute $g=Ce^{-\\zeta x}$: $\\tfrac12\\sigma^2\\zeta^2+\\mu\\zeta-\\delta=0$. The equation has exactly one positive root when $\\delta>0$. $P(x>z)\\propto e^{-\\zeta z}$ for $z>0$, so $P(y>w)\\propto w^{-\\zeta}$ for $w>1$.\n\n(b) $\\sigma=0$: $\\zeta=\\delta/\\mu=1.5$. $\\sigma=0.1$: $\\zeta^2+4\\zeta-6=0$, $\\zeta=\\sqrt{10}-2\\approx1.16$.\n\n(c) $0.01^{1/3}\\approx21.5\\%$ and $0.01^{0.140}\\approx52.6\\%$. More risk makes the tail much thicker, even though the mean of $x$ grows at the same speed."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "durrett",
+   "ch": "",
+   "section": "3.7 Poisson Processes",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 174,
+   "status": "verified"
+  },
+  {
+   "source_id": "achdou-et-al-2022",
+   "ch": "",
+   "section": "1.2 Stationary Equilibrium (NBER WP 23732)",
+   "result": "Equation (8), stationary Kolmogorov forward equation",
+   "pdf_page": null,
+   "printed_page": 9,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\Lambda$",
+   "meaning": {
+    "vi": "ma trận cường độ chuyển trạng thái",
+    "en": "the matrix of transition intensities"
+   }
+  },
+  {
+   "symbol": "$g(x,t)$",
+   "meaning": {
+    "vi": "mật độ của phân phối tại thời điểm $t$",
+    "en": "the density of the distribution at time $t$"
+   }
+  }
+ ],
+ "viz": "kolmogorov-forward"
+}

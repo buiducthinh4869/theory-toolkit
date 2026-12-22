@@ -1,4 +1,4 @@
-@@ id markov-chains | markov-chains | 1 | 1.10 | 5 | conditional-expectation banach-fixed-point perron-frobenius
+@@ id markov-chains | markov-chains | 1 | 1.10 | 8 | conditional-expectation banach-fixed-point perron-frobenius
 @@ title
 Chuỗi Markov hữu hạn
 ===

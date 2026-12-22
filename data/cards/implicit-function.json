@@ -169,7 +169,8 @@
  "prereqs": [
   "unconstrained-foc-soc",
   "banach-fixed-point",
-  "taylor-mvt"
+  "taylor-mvt",
+  "multivariable-derivative"
  ],
  "exercises": [
   {

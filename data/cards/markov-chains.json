@@ -2,7 +2,7 @@
  "id": "markov-chains",
  "layer": 1,
  "module": "1.10",
- "order": 5,
+ "order": 8,
  "title": {
   "vi": "Chuỗi Markov hữu hạn",
   "en": "Finite Markov chains"
