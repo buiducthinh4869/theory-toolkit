@@ -1,4 +1,4 @@
-import { allCards, findModule, loadCard, loadSources, safeUrl } from './core/cards.js';
+import { allCards, findModule, loadCard, moduleHue, loadSources, safeUrl } from './core/cards.js';
 import { mountViz } from './core/viz.js';
 import { bi, biRich, h } from './core/render.js';
 import { initShell } from './core/shell.js';
@@ -77,6 +77,7 @@ export function sourceRow(s, src) {
 (async () => {
   const id = new URLSearchParams(location.search).get('id');
   const [{ index }, card, sources] = await Promise.all([initShell(i => allCards(i).find(c => c.id === id)?.layer), loadCard(id), loadSources().catch(() => [])]);
+  root.dataset.hue = moduleHue(index, card.module);
   setTitle(card.title);
   const m = index && findModule(index, card.module), every = Object.fromEntries((index ? allCards(index) : []).map(c => [c.id, c])), src = Object.fromEntries(sources.map(s => [s.id, s]));
   let viz = null;

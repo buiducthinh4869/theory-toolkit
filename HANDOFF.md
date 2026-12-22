@@ -28,3 +28,8 @@ python -m unittest discover tests
 python -m http.server
 ```
 On Windows set `PYTHONUTF8=1`. Publish: push `layer1`, then `git push origin layer1:main`.
+
+## Màu
+- Năm màu phụ `--h1..--h5` khai báo trong `css/base.css` (cặp sáng, tối). Gắn `data-hue="1..5"` lên một phần tử để mọi thứ bên trong dùng `--hue`, `--hue-s` (nền nhạt), `--hue-l` (viền).
+- Tầng n dùng màu n. Module lấy màu từ `moduleHue` trong `js/core/cards.js`; module mới tự có màu.
+- Trên thẻ: trực giác `--h2`, ứng dụng `--h3`, bẫy `--h4`. Đỏ `--broken` chỉ dành cho điều kiện bị phá và trích dẫn chưa đối chiếu.

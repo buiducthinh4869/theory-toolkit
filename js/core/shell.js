@@ -9,7 +9,7 @@ const params = new URLSearchParams(location.search);
 const page = location.pathname.split('/').pop() || 'index.html';
 
 function nav(layers, current) {
-  const group = l => h('div', { cls: 'ng' },
+  const group = l => h('div', { cls: 'ng', 'data-hue': l.n },
     h('a', { href: `layer.html?l=${l.n}`, 'aria-current': current === l.n ? 'true' : null }, h('small', {}, bi(UI.layer), ` ${l.n}`), bi(l.title)),
     h('div', { cls: 'menu' }, ...l.modules.map(m => h('a', { cls: m.status === 'planned' ? 'w' : null, href: m.status === 'planned' ? `layer.html?l=${l.n}` : `module.html?m=${m.id}` }, h('i', {}, m.id), bi(m.title)))));
   const link = (href, label) => h('a', { cls: 'plain', href, 'aria-current': page === href ? 'page' : null }, bi(label));

@@ -71,3 +71,18 @@
 }
 .viz svg .thin2 { stroke-width: 2.4; }
 .viz svg .mini { fill: var(--ink-2); stroke: none; }
+
+/* Màu trong mô phỏng, giống nhau ở mọi thẻ: nét chính là mực, điểm và vùng tô xanh cửa, đường so sánh xanh rêu, đỏ là điều kiện bị phá. */
+.viz svg .dot { fill: var(--h1); stroke: var(--h1); }
+.viz svg .hole { stroke: var(--h1); }
+.viz svg .dot.red { fill: var(--broken); stroke: var(--broken); } .viz svg .hole.red { stroke: var(--broken); }
+.viz svg path.faint:not(.head) { stroke: var(--h3); stroke-width: 2; }
+.viz svg path.faint.red:not(.head) { stroke: var(--broken); stroke-width: 1.4; }
+.viz svg path.faint.thin2 { stroke-width: 2.4; }
+.viz svg .area { fill: color-mix(in oklab, var(--h1) 15%, transparent); }
+.viz input[type=range]::-webkit-slider-runnable-track { background: var(--hue-l); }
+.viz input[type=range]::-moz-range-track { background: var(--hue-l); }
+.viz input[type=range]::-webkit-slider-thumb { background: var(--h1); box-shadow: 0 0 0 1.5px var(--h1); }
+.viz input[type=range]::-moz-range-thumb { background: var(--h1); box-shadow: 0 0 0 1.5px var(--h1); }
+.viz-conds button:not(.is-broken) .mark, .viz-concl li:not(.is-broken) > :first-child { color: var(--h3); }
+.viz { border-color: var(--hue-l); }

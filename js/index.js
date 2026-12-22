@@ -27,13 +27,13 @@ function side(ready, recs) {
       'Five layers in the training of an economist, from mathematics to research craft. Each card opens with an economic question. Break one condition at a time in the simulation and see how the conclusion fails.')),
     h('p', { cls: 'stat' }, h('b', {}, String(n)), both('thẻ cần ôn hôm nay', n === 1 ? 'card to review today' : 'cards to review today')),
     h('a', { cls: 'button', href: 'review.html' }, both('Ôn tập', 'Review')),
-    h('p', { cls: 'key' }, h('span', {}, both('Ô càng đậm mực, thẻ càng ở hộp ôn cao:', 'The darker the box, the higher its review box:')), h('span', { cls: 'scale', 'aria-hidden': 'true' }, ...[0, 1, 2, 3, 4, 5].map(b => boxCell(b))))];
+    h('p', { cls: 'key' }, h('span', {}, both('Ô càng đậm màu, thẻ càng ở hộp ôn cao:', 'The darker the box, the higher its review box:')), h('span', { cls: 'scale', 'aria-hidden': 'true' }, ...[0, 1, 2, 3, 4, 5].map(b => boxCell(b))))];
 }
 
 function layerRow(l, recs) {
   const cards = l.modules.flatMap(m => m.cards), ready = cards.filter(c => c.ready), open = l.modules.filter(m => m.status === 'open').length;
   const ink = ready.reduce((s, c) => s + (recs[`card/${c.id}`]?.box ?? 0), 0) / (5 * Math.max(1, ready.length));
-  return h('li', {}, h('a', { href: `layer.html?l=${l.n}`, tabindex: -1, 'aria-hidden': 'true' }, picture(l.drawing)), h('div', {},
+  return h('li', { 'data-hue': l.n }, h('a', { href: `layer.html?l=${l.n}`, tabindex: -1, 'aria-hidden': 'true' }, picture(l.drawing)), h('div', {},
     h('a', { cls: 't', href: `layer.html?l=${l.n}` }, `${l.n}. `, bi(l.title)), h('p', {}, bi(l.desc)),
     ready.length > 0 && h('div', { cls: 'bar', role: 'img', 'aria-label': L(`Tiến độ ôn ${Math.round(ink * 100)}%`, `Review progress ${Math.round(ink * 100)}%`) }, h('i', { style: `width:${ink * 100}%` })),
     h('p', { cls: 'meta' }, ready.length ? both(`${l.modules.length} module, ${ready.length} thẻ đã viết`, `${l.modules.length} modules, ${ready.length} cards written`)

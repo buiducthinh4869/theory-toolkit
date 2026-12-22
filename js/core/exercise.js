@@ -27,6 +27,6 @@ export function exerciseView(ex, number, { best = 0, onHint } = {}) {
   });
   sync();
   return h('article', { cls: 'exercise', id: `bai-${number}` },
-    h('h3', {}, both(`Bài ${number}`, `Exercise ${number}`), h('span', { cls: 'level' }, bi(UI.level[ex.level]))), biRich(ex.prompt), shown,
+    h('h3', {}, both(`Bài ${number}`, `Exercise ${number}`), h('span', { cls: 'level', 'data-hue': { 1: 3, 2: 4, 3: 5 }[ex.level] }, bi(UI.level[ex.level]))), biRich(ex.prompt), shown,
     h('div', { cls: 'hint-bar' }, btn, count));
 }

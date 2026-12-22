@@ -10,13 +10,13 @@
 .checks li { padding: 12px 0; border-top: 1px solid var(--line); }
 .checks { margin-top: 12px; }
 .checks label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 8px 0; min-height: var(--tap); cursor: pointer; }
-.checks input { width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--ink); }
+.checks input { width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--h1); }
 .checks .go { margin-left: 42px; }
 
 progress { display: block; width: min(100%, 30rem); height: 12px; margin: 22px 0 8px; appearance: none; -webkit-appearance: none; background: var(--sheet); border: 1px solid var(--ink-2); }
 progress::-webkit-progress-bar { background: var(--sheet); }
-progress::-webkit-progress-value { background: var(--ink); }
-progress::-moz-progress-bar { background: var(--ink); }
+progress::-webkit-progress-value { background: var(--h1); }
+progress::-moz-progress-bar { background: var(--h1); }
 .plan li { display: grid; grid-template-columns: 6rem 5.5rem minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
 .plan .mode { font: 500 15px/1.7 var(--sans); }
 .reading-section { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }

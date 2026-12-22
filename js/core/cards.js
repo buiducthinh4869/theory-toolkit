@@ -27,3 +27,6 @@ export const findModule = (index, id) => { for (const layer of index.layers) for
 export const safeUrl = u => (/^https:\/\//.test(u ?? '') ? u : null);
 // "6.3" trong chương 6 → ch6.3
 export const sectionId = (ch, s, i) => `ch${ch}.${(s.section.match(/\d+(?:\.[0-9a-z]+)+/gi)?.at(-1) ?? String(i + 1)).toLowerCase().replace(new RegExp(`^${ch}\\.`), '')}`;
+
+// Màu (1..5) của một module: theo thứ tự trong tầng, bắt đầu từ màu của tầng, nên hai module kề nhau luôn khác màu.
+export const moduleHue = (index, id) => { const f = index && findModule(index, id); return f ? (f.layer.modules.indexOf(f.module) + f.layer.n - 1) % 5 + 1 : 1; };

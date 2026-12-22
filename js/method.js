@@ -21,7 +21,7 @@ const root = document.getElementById('page');
   P({ vi: 'Kiểm tra bằng số', en: 'Numerical checks' },
     'Phần toán của mỗi mô phỏng là hàm thuần, tách khỏi phần vẽ. Các bài test chạy những hàm đó và so với vét lưới, sai phân hoặc nghiệm đóng. Phần lớn phản ví dụ và con số trong lời giải cũng có test riêng. Test bằng số không thay chứng minh.',
     'The mathematics of each simulation is a set of pure functions, separate from the drawing. The tests run these functions and compare them with grid search, finite differences or closed forms. Most counterexamples and numbers in solutions also have a test of their own. A numerical test does not replace a proof.'),
-  P({ vi: 'Mô phỏng và màu mực', en: 'Simulations and ink' },
-    'Mô phỏng là ví dụ minh họa, không phải chứng minh. Mực đỏ dùng cho hai việc: một điều kiện đang bị phá, và một trích dẫn chưa đối chiếu.',
-    'A simulation is an illustration, not a proof. Red ink has two uses: a condition that is broken, and a citation that has not been checked.'));
+  P({ vi: 'Mô phỏng và màu sắc', en: 'Simulations and colour' },
+    'Mô phỏng là ví dụ minh họa, không phải chứng minh. Màu đỏ dùng cho hai việc: một điều kiện đang bị phá, và một trích dẫn chưa đối chiếu.\n\nMỗi tầng có một màu, và trong một tầng mỗi module có màu riêng. Trên trang thẻ, trực giác luôn ở nền nâu, ứng dụng ở nền xanh rêu, bẫy thường gặp ở nền vàng đất.',
+    'A simulation is an illustration, not a proof. Red has two uses: a condition that is broken, and a citation that has not been checked.\n\nEach layer has a colour, and within a layer each module has its own. On a card, intuition is always on brown, applications on sage green and common pitfalls on ochre.'));
 })().catch(fail(root));

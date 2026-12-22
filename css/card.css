@@ -55,3 +55,18 @@
 .go a { display: inline-flex; align-items: center; min-height: var(--tap); font: 500 15px/1.4 var(--sans); }
 
 @media (max-width: 720px) { .cond { grid-template-columns: minmax(0, 1fr); } .notes { grid-template-columns: minmax(4.5rem, 36%) minmax(0, 1fr); gap: 0 14px; } }
+
+/* Màu: mỗi loại mục một nền. Phát biểu theo màu module; trực giác, ứng dụng và bẫy có màu riêng, giống nhau trên mọi thẻ. */
+#statement .body, #intuition .body, #uses .body, #pitfalls .body { padding: 18px clamp(16px, 2.4vw, 24px) 20px; }
+#statement .body { background: var(--hue-s); border: 1px solid var(--hue-l); }
+#intuition { --hue: var(--h2); --hue-s: color-mix(in oklab, var(--h2) 11%, var(--sheet)); } #intuition .body { background: var(--hue-s); }
+#uses { --hue: var(--h3); --hue-s: color-mix(in oklab, var(--h3) 12%, var(--sheet)); } #uses .body { background: var(--hue-s); }
+#pitfalls { --hue: var(--h4); --hue-s: color-mix(in oklab, var(--h4) 13%, var(--sheet)); } #pitfalls .body { background: var(--hue-s); }
+.uses .ref { color: var(--h3); }
+.defs dt { color: var(--hue); }
+.cond dt { color: var(--hue); }
+.cond.is-broken dt { color: inherit; }
+#steps li::marker { color: var(--hue); }
+.idea, .hint { border-left-color: var(--hue-l); }
+.idea b, .hint b { color: var(--hue); }
+.exercise .level span { padding: 3px 10px; border-radius: 999px; color: var(--hue); background: var(--hue-s); font-weight: 500; }

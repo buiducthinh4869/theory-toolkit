@@ -7,6 +7,13 @@
   --ink: light-dark(#173f57, #f3e7da);          /* mực xanh cửa gỗ */
   --ink-2: light-dark(#4d6b7e, #a9c6d8);        /* mực loãng: chữ phụ, trục */
   --accent: light-dark(#a8704a, #e8b48e);       /* nâu gỗ / đào: nhấn nhẹ */
+  /* Năm màu phụ. Tầng n dùng --hn. Trong một tầng, mỗi module một màu (moduleHue trong js/core/cards.js), thẻ theo module.
+     Mỗi màu đủ tương phản để làm chữ. Nền nhạt --hue-s pha từ chính màu đó. Màu đỏ --broken không nằm trong nhóm này. */
+  --h1: light-dark(#0f6a96, #86c5e6);           /* xanh cửa */
+  --h2: light-dark(#8c5a2e, #ecb98f);           /* nâu gỗ */
+  --h3: light-dark(#4a7050, #a9d0a4);           /* xanh rêu */
+  --h4: light-dark(#866510, #e3c87c);           /* vàng đất */
+  --h5: light-dark(#774f80, #d5b0da);           /* tím mận */
   --line: light-dark(#e4e1d8, #44606f);         /* nét kẻ, viền (be đào) */
   --grid-1: light-dark(#e9e5db, #3a5463);       /* ô ly lớn */
   --grid-2: light-dark(#f2f0e9, #2e4756);       /* ô ly nhỏ */
@@ -146,3 +153,31 @@ details > .rich { padding-bottom: 12px; }
 }
 @media (max-width: 760px) { .nav { gap: 2px 14px; } }
 @media (max-width: 500px) { body { font-size: 16px; } }
+
+/* Màu theo tầng hoặc module: đặt data-hue="1..5" trên một phần tử, mọi thứ bên trong theo màu đó */
+:root, [data-hue="1"] { --hue: var(--h1); }
+[data-hue="2"] { --hue: var(--h2); } [data-hue="3"] { --hue: var(--h3); } [data-hue="4"] { --hue: var(--h4); } [data-hue="5"] { --hue: var(--h5); }
+:root, [data-hue] { --hue-s: color-mix(in oklab, var(--hue) 13%, var(--sheet)); --hue-l: color-mix(in oklab, var(--hue) 38%, var(--sheet)); }
+
+.site::before { content: ""; display: block; height: 5px; background: linear-gradient(90deg, var(--h1) 0 20%, var(--h2) 0 40%, var(--h3) 0 60%, var(--h4) 0 80%, var(--h5) 0); }
+.ng > a small { color: var(--hue); font-weight: 500; }
+.ng > a:hover { color: var(--hue); }
+.ng > a[aria-current] { border-bottom-color: var(--hue); }
+.menu { border-top: 2px solid var(--hue); }
+.menu i { color: var(--hue); font-weight: 500; }
+.menu a:hover { background: var(--hue-s); }
+.pill button[aria-pressed="true"] { background: var(--h1); }
+button.solid, a.button { background: var(--h1); border-color: var(--h1); }
+button.solid:hover, a.button:hover { background: var(--ink); border-color: var(--ink); }
+.foot { background: color-mix(in oklab, var(--h2) 7%, var(--paper)); margin-top: 24px; }
+
+.crumb { color: var(--hue); }
+.shead { border-bottom: 2px solid var(--hue-l); }
+.part .rail h2::before { content: ""; display: block; width: 28px; height: 4px; background: var(--hue); margin-bottom: 12px; }
+.box { border-color: var(--hue); background: color-mix(in oklab, var(--hue) var(--f, 0%), var(--sheet)); }
+
+.pic { border-color: var(--hue-l); }
+.draw > rect:first-child { fill: var(--hue-s); }
+.draw .ink { stroke: var(--hue); }
+.draw .dot, .draw .m { fill: var(--hue); }
+.draw .wash { fill: color-mix(in oklab, var(--hue) 18%, transparent); }

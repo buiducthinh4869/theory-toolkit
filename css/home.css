@@ -46,3 +46,12 @@ a.t:hover { text-decoration: underline; }
 @media (max-width: 800px) { .th { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .tl li { grid-template-columns: minmax(0, 1fr); } .tl .pic { max-width: 240px; } }
 @media (max-width: 560px) { .ml li { grid-template-columns: 84px minmax(0, 1fr); gap: 8px 14px; } .ml .box { display: none; } }
+
+/* Màu */
+.stat b { color: var(--h1); }
+.bar { border-color: var(--hue-l); } .bar i { background: var(--hue); }
+.tl li, .ml li { transition: background .2s; }
+.tl a.t:hover, .ml a.t:hover, .cl a.t:hover { color: var(--hue); }
+.ml .t i, .th .num { color: var(--hue); }
+.th { background: var(--hue-s); padding: clamp(20px, 3vw, 36px); }
+.tl a.t::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--hue); flex: none; margin-right: .2em; }

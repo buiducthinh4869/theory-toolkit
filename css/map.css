@@ -25,3 +25,12 @@ a.node:hover { outline: 2px solid var(--ink); outline-offset: 2px; }
   .nodes { grid-template-columns: minmax(0, 1fr); padding: 0; }
 }
 @media (min-width: 701px) and (max-width: 960px) { .tier { grid-template-columns: 8.5rem minmax(0, 1fr); } .nodes { gap: 14px 16px; } }
+
+/* Màu: ô theo màu module của thẻ */
+.node { border-color: var(--hue-l); border-top: 4px solid var(--hue); background: color-mix(in oklab, var(--hue) var(--fill), var(--sheet)); }
+.node i { color: var(--hue); opacity: 1; }
+a.node:hover { outline-color: var(--hue); }
+.node.waiting { border: 1.5px dashed var(--line); }
+.box-3 { --fill: 30% !important; } .box-4 { --fill: 94% !important; }
+.node.box-4, .node.box-5 { color: var(--sheet); }
+.node.box-2 i, .node.box-3 i { color: inherit; } .node.box-4 i, .node.box-5 i { color: inherit; }
