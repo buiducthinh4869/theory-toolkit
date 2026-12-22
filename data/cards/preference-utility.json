@@ -88,8 +88,8 @@
     "en": "$\\succsim$ continuous (in (c), (d))"
    },
    "role": {
-    "vi": "Làm cho $\\{y:x\\succ y\\}$ và $\\{y:y\\succ x\\}$ mở. Nhờ vậy giữa hai bậc luôn có bậc trung gian, và một tập đếm được là đủ để phân biệt mọi bậc.",
-    "en": "It makes $\\{y:x\\succ y\\}$ and $\\{y:y\\succ x\\}$ open. So between two ranks there is always an intermediate one, and a countable set is enough to tell all ranks apart."
+    "vi": "Làm cho $\\{y:x\\succ y\\}$ và $\\{y:y\\succ x\\}$ mở. Cùng với tính liên thông của $X$, điều này cho một bậc trung gian giữa hai bậc bất kỳ, và một tập đếm được là đủ để phân biệt mọi bậc.",
+    "en": "It makes $\\{y:x\\succ y\\}$ and $\\{y:y\\succ x\\}$ open. Together with connectedness of $X$, this puts an intermediate rank between any two, and a countable set is enough to tell all ranks apart."
    },
    "counterexample": {
     "vi": "Thứ tự từ điển: $x_n=(1+\\tfrac1n,0)\\succ(1,1)$ với mọi $n$, nhưng giới hạn $(1,0)\\prec(1,1)$. Phần (e) chứng minh nó không có hàm lợi ích.",
@@ -117,6 +117,25 @@
    "weaker": {
     "vi": "Kết luận (c) đúng với mọi $X\\subseteq\\mathbb{R}^n$, không cần liên thông. Chứng minh cần thêm bổ đề khoảng trống của Debreu. (Trích dẫn.)",
     "en": "Conclusion (c) holds for every $X\\subseteq\\mathbb{R}^n$, connected or not. The proof needs Debreu's gap lemma in addition. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$\\succsim$ đơn điệu mạnh (trong (d))",
+    "en": "$\\succsim$ strongly monotone (in (d))"
+   },
+   "role": {
+    "vi": "Làm cho đường chéo cắt mỗi lớp bàng quan đúng một lần.",
+    "en": "It makes the diagonal meet each indifference class exactly once."
+   },
+   "counterexample": {
+    "vi": "Bàng quan hoàn toàn trên $\\mathbb{R}^n_+$: đầy đủ, bắc cầu, liên tục, nhưng mọi $\\alpha\\ge0$ đều thỏa $x\\sim\\alpha\\mathbf 1$.",
+    "en": "Complete indifference on $\\mathbb{R}^n_+$ is complete, transitive and continuous, but every $\\alpha\\ge0$ satisfies $x\\sim\\alpha\\mathbf 1$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần $x\\ge y\\Rightarrow x\\succsim y$ và $\\alpha>\\alpha'\\Rightarrow\\alpha\\mathbf 1\\succ\\alpha'\\mathbf 1$. Xem bài tập 1.",
+    "en": "It is enough that $x\\ge y\\Rightarrow x\\succsim y$ and $\\alpha>\\alpha'\\Rightarrow\\alpha\\mathbf 1\\succ\\alpha'\\mathbf 1$. See exercise 1."
    }
   }
  ],
@@ -191,6 +210,7 @@
     "en": "Let $q=\\varphi(d)$ be rational in $(0,1)$. If $x\\succ d$, there is $d''\\in D'$ with $x\\succ d''\\succ d$, so $u(x)\\ge\\varphi(d'')>q$. If $d\\succsim x$, every $d''\\precsim x$ has $\\varphi(d'')\\le q$, so $u(x)\\le q$. Hence $\\{u>q\\}=\\{x:x\\succ d\\}$, an open set. In the same way $\\{u<q\\}=\\{x:d\\succ x\\}$ is open. For any real $a$, the sets $\\{u>a\\}$ and $\\{u<a\\}$ are $\\varnothing$, $X$, or unions of sets of this kind with $q>a$ or $q<a$, so they are open too."
    },
    "uses": [
+    1,
     2,
     3
    ]
@@ -206,7 +226,8 @@
    },
    "uses": [
     1,
-    2
+    2,
+    4
    ]
   },
   {
@@ -245,8 +266,8 @@
  ],
  "pitfalls": [
   {
-   "vi": "**Đọc hiệu lợi ích như cường độ sở thích.** Theo (a), $u$ và $e^u$ ghi cùng một thứ tự. Câu nói lợi ích biên giảm dần không có nội dung nếu chỉ biết $\\succsim$. Tỷ lệ thay thế biên thì có, vì nó không đổi qua $\\phi$.",
-   "en": "**Reading utility differences as intensity.** By (a), $u$ and $e^u$ record the same order. Diminishing marginal utility has no content if only $\\succsim$ is known. The marginal rate of substitution does, because it is unchanged by $\\phi$."
+   "vi": "**Đọc hiệu lợi ích như cường độ sở thích.** Theo (a), $u$ và $e^u$ ghi cùng một thứ tự. Câu nói lợi ích biên giảm dần không có nội dung nếu chỉ biết $\\succsim$. Tỷ lệ thay thế biên thì có, vì nó không đổi khi $\\phi$ khả vi với $\\phi'>0$.",
+   "en": "**Reading utility differences as intensity.** By (a), $u$ and $e^u$ record the same order. Diminishing marginal utility has no content if only $\\succsim$ is known. The marginal rate of substitution does, because it is unchanged by a differentiable $\\phi$ with $\\phi'>0$."
   },
   {
    "vi": "**Tưởng rằng sở thích liên tục thì mọi hàm lợi ích đều liên tục.** Định lý chỉ cho một hàm liên tục. Ghép với một $\\phi$ có bước nhảy thì được hàm khác, không liên tục, vẫn biểu diễn cùng sở thích.",
@@ -315,25 +336,43 @@
    "source_id": "rubinstein-lnmt",
    "ch": "",
    "section": "Lecture 2",
-   "result": "Utility representation, lexicographic preferences, Debreu",
-   "pdf_page": null,
-   "printed_page": null,
+   "result": "Lexicographic preferences have no utility representation",
+   "pdf_page": 30,
+   "printed_page": 16,
+   "status": "verified"
+  },
+  {
+   "source_id": "rubinstein-lnmt",
+   "ch": "",
+   "section": "Lecture 2",
+   "result": "Proposition (Debreu)",
+   "pdf_page": 33,
+   "printed_page": 19,
    "status": "verified"
   },
   {
    "source_id": "levin-milgrom-choice",
    "ch": "",
-   "section": "",
-   "result": "Propositions 3 and 4",
-   "pdf_page": null,
+   "section": "4 Utility",
+   "result": "Proposition 3",
+   "pdf_page": 9,
    "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-milgrom-choice",
+   "ch": "",
+   "section": "4 Utility",
+   "result": "Proposition 4",
+   "pdf_page": 11,
+   "printed_page": 11,
    "status": "verified"
   },
   {
    "source_id": "mwg",
    "ch": "",
    "section": "3.C",
-   "result": "Propositions 3.C.1",
+   "result": "Proposition 3.C.1",
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"

@@ -8,8 +8,8 @@
   "en": "Expenditure, Hicksian demand and duality"
  },
  "hook": {
-  "vi": "Giá điện tăng 21%. Cần bù cho một hộ bao nhiêu tiền để hộ đó sống như cũ, và vì sao con số này luôn nhỏ hơn 21% tiền điện cũ?",
-  "en": "The price of electricity rises by 21%. How much money keeps a household as well off as before, and why is it always less than 21% of the old bill?"
+  "vi": "Giá điện tăng 21%. Cần bù cho một hộ bao nhiêu tiền để hộ đó sống như cũ, và vì sao con số này không bao giờ vượt quá 21% tiền điện cũ?",
+  "en": "The price of electricity rises by 21%. How much money keeps a household as well off as before, and why is it never more than 21% of the old bill?"
  },
  "intuition": {
   "vi": "Bài toán của người tiêu dùng có thể đọc ngược: thay vì sống tốt nhất với số tiền cho trước, hãy tìm cách rẻ nhất để đạt một mức sống cho trước. Hai bài toán có cùng nghiệm khi không có tiền bị bỏ phí và không có mức sống bị nhảy cóc.\n\nBài toán thứ hai dễ phân tích hơn, vì giá nằm trong hàm mục tiêu chứ không nằm trong ràng buộc. Nếu giữ nguyên rổ cũ, chi phí tăng tuyến tính theo giá. Được phép thay rổ, chi phí chỉ có thể thấp hơn. Đó là toàn bộ lý do hàm chi tiêu lõm.",
@@ -22,14 +22,14 @@
     "en": "expenditure function, Hicksian demand"
    },
    "text": {
-    "vi": "Với $p\\gg0$ và mức lợi ích $\\bar u$ đạt được: $e(p,\\bar u)=\\min\\{p\\cdot x:x\\in\\mathbb{R}^L_+,\\ u(x)\\ge\\bar u\\}$. $h(p,\\bar u)$ là tập nghiệm.",
-    "en": "For $p\\gg0$ and an attainable utility level $\\bar u$: $e(p,\\bar u)=\\min\\{p\\cdot x:x\\in\\mathbb{R}^L_+,\\ u(x)\\ge\\bar u\\}$. $h(p,\\bar u)$ is the set of solutions."
+    "vi": "Với $p\\gg0$ và mức $\\bar u$ sao cho $u(\\hat x)\\ge\\bar u$ với một $\\hat x$ nào đó: $e(p,\\bar u)=\\min\\{p\\cdot x:x\\in\\mathbb{R}^L_+,\\ u(x)\\ge\\bar u\\}$. $h(p,\\bar u)$ là tập nghiệm.",
+    "en": "For $p\\gg0$ and a level $\\bar u$ such that $u(\\hat x)\\ge\\bar u$ for some $\\hat x$: $e(p,\\bar u)=\\min\\{p\\cdot x:x\\in\\mathbb{R}^L_+,\\ u(x)\\ge\\bar u\\}$. $h(p,\\bar u)$ is the set of solutions."
    }
   }
  ],
  "statement": {
-  "vi": "Cho $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ liên tục, $p\\gg0$, $\\bar u=u(\\hat x)$ với một $\\hat x$ nào đó, và $\\bar u\\ge u(0)$.\n\n(a) $h(p,\\bar u)$ khác rỗng và compact, và $u(x)=\\bar u$ với mọi $x\\in h(p,\\bar u)$.\n\n(b) Theo $p$: $e$ thuần nhất bậc $1$, không giảm, **lõm**, liên tục. Theo $\\bar u$: $e$ tăng ngặt.\n\n(c) **Đối ngẫu.** Cho thêm $u$ không bão hòa địa phương. Với $w>0$: $e(p,v(p,w))=w$ và $x(p,w)=h(p,v(p,w))$. Với $\\bar u>u(0)$: $v(p,e(p,\\bar u))=\\bar u$ và $h(p,\\bar u)=x(p,e(p,\\bar u))$.\n\n(d) **Shephard.** $e(\\cdot,\\bar u)$ khả vi tại $p$ khi và chỉ khi $h(p,\\bar u)$ có đúng một phần tử, và khi đó $\\nabla_pe(p,\\bar u)=h(p,\\bar u)$.\n\n(e) **Luật cầu có bù.** $(p'-p)\\cdot(h'-h)\\le0$ với mọi $h\\in h(p,\\bar u)$, $h'\\in h(p',\\bar u)$.",
-  "en": "Let $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ be continuous, $p\\gg0$, $\\bar u=u(\\hat x)$ for some $\\hat x$, and $\\bar u\\ge u(0)$.\n\n(a) $h(p,\\bar u)$ is nonempty and compact, and $u(x)=\\bar u$ for every $x\\in h(p,\\bar u)$.\n\n(b) In $p$, $e$ is homogeneous of degree $1$, nondecreasing, **concave** and continuous. In $\\bar u$, $e$ is strictly increasing.\n\n(c) **Duality.** Let $u$ also be locally nonsatiated. For $w>0$: $e(p,v(p,w))=w$ and $x(p,w)=h(p,v(p,w))$. For $\\bar u>u(0)$: $v(p,e(p,\\bar u))=\\bar u$ and $h(p,\\bar u)=x(p,e(p,\\bar u))$.\n\n(d) **Shephard.** $e(\\cdot,\\bar u)$ is differentiable at $p$ if and only if $h(p,\\bar u)$ has exactly one element, and then $\\nabla_pe(p,\\bar u)=h(p,\\bar u)$.\n\n(e) **Compensated law of demand.** $(p'-p)\\cdot(h'-h)\\le0$ for all $h\\in h(p,\\bar u)$, $h'\\in h(p',\\bar u)$."
+  "vi": "Cho $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ liên tục, $p\\gg0$, $\\bar u\\ge u(0)$, và $u(\\hat x)\\ge\\bar u$ với một $\\hat x$ nào đó.\n\n(a) $h(p,\\bar u)$ khác rỗng và compact, và $u(x)=\\bar u$ với mọi $x\\in h(p,\\bar u)$.\n\n(b) Theo $p$: $e$ thuần nhất bậc $1$, không giảm, **lõm**, liên tục. Theo $\\bar u$: $e$ tăng ngặt.\n\n(c) **Đối ngẫu.** Cho thêm $u$ không bão hòa địa phương. Với $w>0$: $e(p,v(p,w))=w$ và $x(p,w)=h(p,v(p,w))$. Với $\\bar u>u(0)$: $v(p,e(p,\\bar u))=\\bar u$ và $h(p,\\bar u)=x(p,e(p,\\bar u))$.\n\n(d) **Shephard.** $e(\\cdot,\\bar u)$ khả vi tại $p$ khi và chỉ khi $h(p,\\bar u)$ có đúng một phần tử, và khi đó $\\nabla_pe(p,\\bar u)=h(p,\\bar u)$.\n\n(e) **Luật cầu có bù.** $(p'-p)\\cdot(h'-h)\\le0$ với mọi $h\\in h(p,\\bar u)$, $h'\\in h(p',\\bar u)$.",
+  "en": "Let $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ be continuous, $p\\gg0$, $\\bar u\\ge u(0)$, and $u(\\hat x)\\ge\\bar u$ for some $\\hat x$.\n\n(a) $h(p,\\bar u)$ is nonempty and compact, and $u(x)=\\bar u$ for every $x\\in h(p,\\bar u)$.\n\n(b) In $p$, $e$ is homogeneous of degree $1$, nondecreasing, **concave** and continuous. In $\\bar u$, $e$ is strictly increasing.\n\n(c) **Duality.** Let $u$ also be locally nonsatiated. For $w>0$: $e(p,v(p,w))=w$ and $x(p,w)=h(p,v(p,w))$. For $\\bar u>u(0)$: $v(p,e(p,\\bar u))=\\bar u$ and $h(p,\\bar u)=x(p,e(p,\\bar u))$.\n\n(d) **Shephard.** $e(\\cdot,\\bar u)$ is differentiable at $p$ if and only if $h(p,\\bar u)$ has exactly one element, and then $\\nabla_pe(p,\\bar u)=h(p,\\bar u)$.\n\n(e) **Compensated law of demand.** $(p'-p)\\cdot(h'-h)\\le0$ for all $h\\in h(p,\\bar u)$, $h'\\in h(p',\\bar u)$."
  },
  "conditions": [
   {
@@ -252,9 +252,18 @@
    "source_id": "levin-milgrom-consumer",
    "ch": "",
    "section": "5 Hicksian Demand",
-   "result": "Propositions 11 to 15",
-   "pdf_page": null,
+   "result": "Proposition 11",
+   "pdf_page": 12,
    "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "5 Hicksian Demand",
+   "result": "Propositions 13, 14",
+   "pdf_page": 15,
+   "printed_page": 15,
    "status": "verified"
   },
   {
@@ -262,17 +271,17 @@
    "ch": "",
    "section": "7 The Slutsky Equation",
    "result": "Proposition 17",
-   "pdf_page": null,
+   "pdf_page": 19,
    "printed_page": 19,
    "status": "verified"
   },
   {
    "source_id": "border-profit-cost",
    "ch": "",
-   "section": "",
-   "result": "Cost functions are concave; unique minimizer and derivative",
-   "pdf_page": null,
-   "printed_page": 1,
+   "section": "Comparative statics",
+   "result": "Unique minimizer and derivative",
+   "pdf_page": 4,
+   "printed_page": 4,
    "status": "verified"
   },
   {

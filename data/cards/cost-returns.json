@@ -38,8 +38,8 @@
   }
  ],
  "statement": {
-  "vi": "(a) $c$ thuần nhất bậc $1$ và lõm theo $w$, tăng ngặt theo $q\\ge0$. $c(\\cdot,q)$ khả vi tại $w$ khi và chỉ khi $z(w,q)$ có một phần tử, và khi đó $\\nabla_wc(w,q)=z(w,q)$ (Shephard).\n\n(b) **Thuần nhất.** Nếu $f$ thuần nhất bậc $k>0$ thì $c(w,q)=q^{1/k}c(w,1)$ và $z(w,q)=q^{1/k}z(w,1)$ với $q>0$. Chi phí trung bình giảm, không đổi, tăng theo $q$ ứng với $k>1$, $=1$, $<1$.\n\n(c) **Lồi.** Nếu $f$ lõm thì $c(w,\\cdot)$ lồi. Khi đó $q$ tối đa hóa $pq-c(w,q)$ nếu $p=\\partial_qc(w,q)$.\n\n(d) **Chi phí biên và quy mô.** Cho $f$ khả vi liên tục, và $z(w,\\cdot)$ là hàm khả vi ở gần $q>0$ với $z^*=z(w,q)\\gg0$, $\\nabla f(z^*)\\ne0$. Khi đó\n$$\\frac{\\text{AC}}{\\text{MC}}=\\frac{c(w,q)/q}{\\partial_qc(w,q)}=\\varepsilon(z^*).$$\n\n(e) **Gộp.** Cho $Y_1,\\dots,Y_J$ và $Y=\\sum_jY_j$. Với mọi $p$: $\\pi(p)=\\sum_j\\pi_j(p)$, và khi $\\pi(p)<\\infty$, $y(p)=\\sum_jy_j(p)$.",
-  "en": "(a) $c$ is homogeneous of degree $1$ and concave in $w$, and strictly increasing in $q\\ge0$. $c(\\cdot,q)$ is differentiable at $w$ if and only if $z(w,q)$ is a singleton, and then $\\nabla_wc(w,q)=z(w,q)$ (Shephard).\n\n(b) **Homogeneity.** If $f$ is homogeneous of degree $k>0$, then $c(w,q)=q^{1/k}c(w,1)$ and $z(w,q)=q^{1/k}z(w,1)$ for $q>0$. Average cost is decreasing, constant or increasing in $q$ as $k>1$, $=1$, $<1$.\n\n(c) **Convexity.** If $f$ is concave, $c(w,\\cdot)$ is convex. Then $q$ maximizes $pq-c(w,q)$ whenever $p=\\partial_qc(w,q)$.\n\n(d) **Marginal cost and scale.** Let $f$ be continuously differentiable, and let $z(w,\\cdot)$ be a differentiable function near $q>0$ with $z^*=z(w,q)\\gg0$ and $\\nabla f(z^*)\\ne0$. Then\n$$\\frac{\\text{AC}}{\\text{MC}}=\\frac{c(w,q)/q}{\\partial_qc(w,q)}=\\varepsilon(z^*).$$\n\n(e) **Aggregation.** Let $Y_1,\\dots,Y_J$ be given and $Y=\\sum_jY_j$. For every $p$: $\\pi(p)=\\sum_j\\pi_j(p)$, and when $\\pi(p)<\\infty$, $y(p)=\\sum_jy_j(p)$."
+  "vi": "(a) $c$ thuần nhất bậc $1$ và lõm theo $w$, tăng ngặt theo $q\\ge0$ đạt được. $c(\\cdot,q)$ khả vi tại $w$ khi và chỉ khi $z(w,q)$ có một phần tử, và khi đó $\\nabla_wc(w,q)=z(w,q)$ (Shephard).\n\n(b) **Thuần nhất.** Nếu $f$ thuần nhất bậc $k>0$ thì $c(w,q)=q^{1/k}c(w,1)$ và $z(w,q)=q^{1/k}z(w,1)$ với $q>0$. Chi phí trung bình giảm, không đổi, tăng theo $q$ ứng với $k>1$, $=1$, $<1$.\n\n(c) **Lồi.** Nếu $f$ lõm thì $c(w,\\cdot)$ lồi. Khi đó $q$ tối đa hóa $pq-c(w,q)$ nếu $p=\\partial_qc(w,q)$.\n\n(d) **Chi phí biên và quy mô.** Cho $f$ khả vi liên tục, và $z(w,\\cdot)$ là hàm khả vi ở gần $q>0$ với $z^*=z(w,q)\\gg0$, $\\nabla f(z^*)\\ne0$. Khi đó\n$$\\frac{\\text{AC}}{\\text{MC}}=\\frac{c(w,q)/q}{\\partial_qc(w,q)}=\\varepsilon(z^*).$$\n\n(e) **Gộp.** Cho $Y_1,\\dots,Y_J$ và $Y=\\sum_jY_j$. Với mọi $p$: $\\pi(p)=\\sum_j\\pi_j(p)$, và khi $\\pi(p)<\\infty$, $y(p)=\\sum_jy_j(p)$.",
+  "en": "(a) $c$ is homogeneous of degree $1$ and concave in $w$, and strictly increasing in attainable $q\\ge0$. $c(\\cdot,q)$ is differentiable at $w$ if and only if $z(w,q)$ is a singleton, and then $\\nabla_wc(w,q)=z(w,q)$ (Shephard).\n\n(b) **Homogeneity.** If $f$ is homogeneous of degree $k>0$, then $c(w,q)=q^{1/k}c(w,1)$ and $z(w,q)=q^{1/k}z(w,1)$ for $q>0$. Average cost is decreasing, constant or increasing in $q$ as $k>1$, $=1$, $<1$.\n\n(c) **Convexity.** If $f$ is concave, $c(w,\\cdot)$ is convex. Then $q$ maximizes $pq-c(w,q)$ whenever $p=\\partial_qc(w,q)$.\n\n(d) **Marginal cost and scale.** Let $f$ be continuously differentiable, and let $z(w,\\cdot)$ be a differentiable function near $q>0$ with $z^*=z(w,q)\\gg0$ and $\\nabla f(z^*)\\ne0$. Then\n$$\\frac{\\text{AC}}{\\text{MC}}=\\frac{c(w,q)/q}{\\partial_qc(w,q)}=\\varepsilon(z^*).$$\n\n(e) **Aggregation.** Let $Y_1,\\dots,Y_J$ be given and $Y=\\sum_jY_j$. For every $p$: $\\pi(p)=\\sum_j\\pi_j(p)$, and when $\\pi(p)<\\infty$, $y(p)=\\sum_jy_j(p)$."
  },
  "conditions": [
   {
@@ -49,16 +49,16 @@
     "en": "$f$ concave (in (c))"
    },
    "role": {
-    "vi": "Làm cho giá bằng chi phí biên là điều kiện đủ, và cung của doanh nghiệp liên tục theo giá.",
-    "en": "It makes price equal to marginal cost sufficient, and the firm's supply continuous in price."
+    "vi": "Làm cho giá bằng chi phí biên là điều kiện đủ. Nếu $c$ còn lồi chặt theo $q$, cung đơn trị và liên tục theo giá ở nơi nó tồn tại.",
+    "en": "It makes price equal to marginal cost sufficient. If $c$ is also strictly convex in $q$, supply is single-valued and continuous in price where it exists."
    },
    "counterexample": {
-    "vi": "$f(z)=z^2$: $c=w\\sqrt q$ lõm. Tại $q$ có $p=\\dfrac{w}{2\\sqrt q}$, lợi nhuận $pq-w\\sqrt q=-\\tfrac w2\\sqrt q$ là **nhỏ nhất**. Có chi phí cố định $F$ để hoạt động thì cung nhảy từ $0$ lên quy mô hiệu quả.",
-    "en": "$f(z)=z^2$: $c=w\\sqrt q$ is concave. At $q$ with $p=\\dfrac{w}{2\\sqrt q}$, profit $pq-w\\sqrt q=-\\tfrac w2\\sqrt q$ is a **minimum**. With a fixed operating cost $F$, supply jumps from $0$ to the efficient scale."
+    "vi": "$f(z)=z^2$: $c=w\\sqrt q$ lõm. Tại $q$ có $p=\\dfrac{w}{2\\sqrt q}$, lợi nhuận $pq-w\\sqrt q=-\\tfrac w2\\sqrt q$ là **nhỏ nhất**. Một ví dụ khác: chi phí biến đổi lồi cộng chi phí cố định $F$ để hoạt động. Khi đó cung nhảy từ $0$ lên quy mô hiệu quả.",
+    "en": "$f(z)=z^2$: $c=w\\sqrt q$ is concave. At $q$ with $p=\\dfrac{w}{2\\sqrt q}$, profit $pq-w\\sqrt q=-\\tfrac w2\\sqrt q$ is a **minimum**. Another example is a convex variable cost plus a fixed operating cost $F$: supply jumps from $0$ to the efficient scale."
    },
    "weaker": {
-    "vi": "Khi có nhiều nhà máy nhỏ, chi phí trung bình của cả ngành gần lồi dù từng nhà máy thì không. Mô phỏng cho thấy điều này khi tăng $N$.",
-    "en": "With many small plants the average cost of the industry is nearly convex even if each plant's is not. The simulation shows this as $N$ grows."
+    "vi": "Khi có nhiều nhà máy nhỏ, chi phí ngành tính trên mỗi nhà máy, $C(Q)/N$ theo $Q/N$, gần lồi dù hàm chi phí của từng nhà máy không lồi. Mô phỏng cho thấy điều này khi tăng $N$.",
+    "en": "With many small plants, industry cost per plant, $C(Q)/N$ as a function of $Q/N$, is nearly convex even though each plant's cost function is not. The simulation shows this as $N$ grows."
    }
   },
   {
@@ -145,8 +145,8 @@
     "en": "(d) Average over marginal cost."
    },
    "argument": {
-    "vi": "Theo thẻ Hàm chi tiêu, phần (a), $f(z(w,s))=s$ với mọi $s$ gần $q$. Vì $z^*\\gg0$ và $\\nabla f(z^*)\\ne0$, định lý Lagrange cho $w=\\mu\\nabla f(z^*)$. Lấy đạo hàm $f(z(w,s))=s$ theo $s$: $\\nabla f(z^*)\\cdot\\partial_qz=1$. Vậy $\\partial_qc=w\\cdot\\partial_qz=\\mu$, và $c=w\\cdot z^*=\\mu\\nabla f(z^*)\\cdot z^*=\\partial_qc\\cdot q\\,\\varepsilon(z^*)$, vì $f(z^*)=q$.",
-    "en": "By the expenditure card, part (a), $f(z(w,s))=s$ for all $s$ near $q$. Since $z^*\\gg0$ and $\\nabla f(z^*)\\ne0$, the Lagrange theorem gives $w=\\mu\\nabla f(z^*)$. Differentiate $f(z(w,s))=s$ in $s$: $\\nabla f(z^*)\\cdot\\partial_qz=1$. So $\\partial_qc=w\\cdot\\partial_qz=\\mu$, and $c=w\\cdot z^*=\\mu\\nabla f(z^*)\\cdot z^*=\\partial_qc\\cdot q\\,\\varepsilon(z^*)$, because $f(z^*)=q$."
+    "vi": "Theo thẻ Hàm chi tiêu, phần (a), $f(z(w,s))=s$ với mọi $s$ gần $q$. Vì $z^*\\gg0$ và $\\nabla f(z^*)\\ne0$, định lý Lagrange cho $w=\\mu\\nabla f(z^*)$ (khi chỉ có một đầu vào, lấy $\\mu=w/f'(z^*)$). Lấy đạo hàm $f(z(w,s))=s$ theo $s$: $\\nabla f(z^*)\\cdot\\partial_qz=1$. Vậy $\\partial_qc=w\\cdot\\partial_qz=\\mu$, và $c=w\\cdot z^*=\\mu\\nabla f(z^*)\\cdot z^*=\\partial_qc\\cdot q\\,\\varepsilon(z^*)$, vì $f(z^*)=q$.",
+    "en": "By the expenditure card, part (a), $f(z(w,s))=s$ for all $s$ near $q$. Since $z^*\\gg0$ and $\\nabla f(z^*)\\ne0$, the Lagrange theorem gives $w=\\mu\\nabla f(z^*)$ (with a single input, take $\\mu=w/f'(z^*)$). Differentiate $f(z(w,s))=s$ in $s$: $\\nabla f(z^*)\\cdot\\partial_qz=1$. So $\\partial_qc=w\\cdot\\partial_qz=\\mu$, and $c=w\\cdot z^*=\\mu\\nabla f(z^*)\\cdot z^*=\\partial_qc\\cdot q\\,\\varepsilon(z^*)$, because $f(z^*)=q$."
    },
    "uses": []
   },
@@ -192,8 +192,8 @@
    "en": "**Confusing decreasing returns with diminishing marginal products.** The Cobb–Douglas $\\sqrt{z_1z_2}$ has diminishing marginal products of each input but constant returns to scale."
   },
   {
-   "vi": "**Dùng $p=\\text{MC}$ khi chi phí biên giảm.** Điểm đó có thể là lợi nhuận nhỏ nhất. Luôn kiểm tra (c), hoặc so với phương án không sản xuất.",
-   "en": "**Using $p=\\text{MC}$ when marginal cost is falling.** That point may be a profit minimum. Always check (c), or compare with producing nothing."
+   "vi": "**Dùng $p=\\text{MC}$ khi chi phí biên giảm.** Điểm đó có thể là lợi nhuận nhỏ nhất. Kiểm tra (c). Nếu chi phí không lồi, so lợi nhuận ở mọi điểm có $p=\\text{MC}$ và ở $q=0$.",
+   "en": "**Using $p=\\text{MC}$ when marginal cost is falling.** That point may be a profit minimum. Check (c). If cost is not convex, compare profit at all points with $p=\\text{MC}$ and at $q=0$."
   }
  ],
  "prereqs": [
@@ -261,7 +261,7 @@
    "ch": "",
    "section": "",
    "result": "Proposition 4",
-   "pdf_page": null,
+   "pdf_page": 11,
    "printed_page": 11,
    "status": "verified"
   },
@@ -269,9 +269,18 @@
    "source_id": "border-profit-cost",
    "ch": "",
    "section": "",
-   "result": "Cost function concave; unique minimizer and derivative",
-   "pdf_page": null,
+   "result": "Cost function concave",
+   "pdf_page": 1,
    "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "hsieh-klenow-2009",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Potential gains from reallocation",
+   "pdf_page": null,
+   "printed_page": 1403,
    "status": "verified"
   },
   {

@@ -11,16 +11,16 @@ export function demand(k, p, w) {
   return [w / (2 * p), w / (2 * p)];
 }
 const D = 1e-5, dp = (k, p, w, s) => (v(k, p + s * D, w) - v(k, p, w)) / (s * D);
-export const roy = (k, p, w) => { const vw = (v(k, p, w + D) - v(k, p, w - D)) / (2 * D), a = -dp(k, p, w, -1), b = -dp(k, p, w, 1); return Math.abs(vw) < 1e-9 ? null : [b / vw, a / vw]; };
+export const roy = (k, p, w) => { const vl = (v(k, p, w) - v(k, p, w - D)) / D, vw = (v(k, p, w + D) - v(k, p, w)) / D; if (Math.abs(vl - vw) > 1e-3) return null; const a = -dp(k, p, w, -1), b = -dp(k, p, w, 1); return Math.abs(vw) < 1e-9 ? null : [b / vw, a / vw]; };
 export const mount = simple({
   labels: { lns: { vi: 'Không bão hòa địa phương', en: 'Local nonsatiation' }, diff: { vi: 'v khả vi', en: 'v is differentiable' } },
   init: { p: 1, w: 3 },
   sliders: [['p', { vi: 'Giá p₁', en: 'Price p₁' }, s => `p₁ = ${num(s.p, 2)}`, 0.5, 2, 0.05], ['w', { vi: 'Thu nhập w', en: 'Income w' }, s => `w = ${num(s.w, 1)}`, 1.5, 4, 0.5]],
   say(s) {
     const r = roy(s.k, s.p, s.w), [a, b] = demand(s.k, s.p, s.w), one = b - a < 1e-9, same = r && Math.abs(r[0] - r[1]) < 0.01;
-    return [`v = ${num(v(s.k, s.p, s.w), 3)}. ${L('Cầu trực tiếp', 'Direct demand')}: ${one ? num(a, 3) : `[${num(a, 2)}; ${num(b, 2)}]`}. Roy: ${!r ? '0/0' : same ? num(r[1], 3) : L(`độ dốc trái cho ${num(r[1], 2)}, phải cho ${num(r[0], 2)}`, `left slope gives ${num(r[1], 2)}, right slope ${num(r[0], 2)}`)}.`,
+    return [`v = ${num(v(s.k, s.p, s.w), 3)}. ${L('Cầu trực tiếp', 'Direct demand')}: ${one ? num(a, 3) : `[${num(a, 2)}; ${num(b, 2)}]`}. Roy: ${!r ? L('không xác định', 'undefined') : same ? num(r[1], 3) : L(`độ dốc trái cho ${num(r[1], 2)}, phải cho ${num(r[0], 2)}`, `left slope gives ${num(r[1], 2)}, right slope ${num(r[0], 2)}`)}.`,
       s.k === 'lns' ? L('Mức sống bị chặn ở 1. Khi đã đạt mức đó, thêm tiền hay đổi giá chút ít không thay đổi v, nên v không còn nói gì về lượng mua.', 'Utility is capped at 1. Once the cap is reached, a little more money or a small price change leaves v unchanged, so v says nothing about quantities.') : s.k ? L('Hai hàng thay thế hoàn hảo. Tại p₁ = 1, mọi cách chia tiền đều tối ưu, và v gãy: mỗi đầu của tập cầu ứng với một độ dốc.', 'The goods are perfect substitutes. At p₁ = 1 every split is optimal and v has a kink: each end of the demand set matches one slope.') : L('Độ dốc của v theo giá, chia cho giá trị của một đồng thu nhập, đổi dấu, đúng bằng lượng mua.', 'Minus the slope of v in the price, divided by the value of one unit of income, equals the quantity bought.'),
-      [[!!r, L('v tăng ngặt theo thu nhập', 'v is strictly increasing in income'), L('v không đổi khi thu nhập tăng', 'v does not rise with income')], [!!r && same && one, L('Roy cho đúng lượng cầu', 'Roy gives the exact demand'), L('Roy không xác định được cầu', 'Roy does not pin down demand')]]];
+      [[!!r, L('v tăng ngặt theo thu nhập ở gần (p, w)', 'v is strictly increasing in income near (p, w)'), L('v không đổi khi thu nhập tăng', 'v does not rise with income')], [!!r && same && one, L('Roy cho đúng lượng cầu', 'Roy gives the exact demand'), L('Roy không xác định được cầu', 'Roy does not pin down demand')]]];
   },
   plots: [[{ vi: 'v(p₁) và độ dốc tại giá đang chọn', en: 'v(p₁) and its slope at the chosen price' }, (s, F) => {
     const top = s.k === 'diff' ? 8 : s.k ? 1.5 : 3, P = F({ x: [0.4, 2.1], y: [0, top], sx: 0.5, sy: s.k === 'diff' ? 2 : 0.5, xl: 'p₁', yl: 'v' }), y = v(s.k, s.p, s.w);

@@ -922,9 +922,9 @@
  },
  {
   "id": "border-choice",
-  "title": "Rational choice",
+  "title": "Preference and Rational Choice",
   "author": "Kim C. Border",
-  "year": null,
+  "year": 2020,
   "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Choice.pdf",
   "type": {
    "vi": "ghi chú bài giảng",
@@ -946,9 +946,9 @@
  },
  {
   "id": "border-profit-cost",
-  "title": "Profit and cost functions",
+  "title": "Convex analysis and profit/cost/support functions",
   "author": "Kim C. Border",
-  "year": null,
+  "year": 2009,
   "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Profit-Cost.pdf",
   "type": {
    "vi": "ghi chú bài giảng",
@@ -981,18 +981,6 @@
   "chapters": []
  },
  {
-  "id": "oyama-aggregate",
-  "title": "Microeconomics I: 4. Aggregate Demand",
-  "author": "Daisuke Oyama",
-  "year": 2025,
-  "url": "https://www.oyama.e.u-tokyo.ac.jp/advMicro25/advMicro25aggregate_demand.pdf",
-  "type": {
-   "vi": "ghi chú bài giảng",
-   "en": "lecture notes"
-  },
-  "chapters": []
- },
- {
   "id": "echenique-repcon",
   "title": "Representative consumer",
   "author": "Federico Echenique",
@@ -1001,6 +989,102 @@
   "type": {
    "vi": "ghi chú bài giảng",
    "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "manzini-mariotti-2007",
+  "title": "Sequentially Rationalizable Choice, American Economic Review 97(5)",
+  "author": "Paola Manzini, Marco Mariotti",
+  "year": 2007,
+  "url": "https://doi.org/10.1257/aer.97.5.1824",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "jensen-miller-2008",
+  "title": "Giffen Behavior and Subsistence Consumption, American Economic Review 98(4)",
+  "author": "Robert T. Jensen, Nolan H. Miller",
+  "year": 2008,
+  "url": "https://nmiller.web.illinois.edu/documents/research/giffen_subsistence.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "deaton-muellbauer-1980",
+  "title": "An Almost Ideal Demand System, American Economic Review 70(3)",
+  "author": "Angus Deaton, John Muellbauer",
+  "year": 1980,
+  "url": "https://deaton.scholar.princeton.edu/publications/almost-ideal-demand-system",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hausman-1981",
+  "title": "Exact Consumer's Surplus and Deadweight Loss, American Economic Review 71(4)",
+  "author": "Jerry A. Hausman",
+  "year": 1981,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "choi-kariv-muller-silverman-2014",
+  "title": "Who Is (More) Rational?, American Economic Review 104(6)",
+  "author": "Syngjoo Choi, Shachar Kariv, Wieland Müller, Dan Silverman",
+  "year": 2014,
+  "url": "https://eml.berkeley.edu/~kariv/CKMS_I_AER.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "willig-1976",
+  "title": "Consumer's Surplus Without Apology, American Economic Review 66(4)",
+  "author": "Robert D. Willig",
+  "year": 1976,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hanemann-1991",
+  "title": "Willingness to Pay and Willingness to Accept: How Much Can They Differ?, American Economic Review 81(3)",
+  "author": "W. Michael Hanemann",
+  "year": 1991,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hsieh-klenow-2009",
+  "title": "Misallocation and Manufacturing TFP in China and India, Quarterly Journal of Economics 124(4)",
+  "author": "Chang-Tai Hsieh, Peter J. Klenow",
+  "year": 2009,
+  "url": "https://www.nber.org/papers/w13290",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
   },
   "chapters": []
  }

@@ -2529,8 +2529,8 @@
         "en": "Expenditure, Hicksian demand and duality"
        },
        "hook": {
-        "vi": "Giá điện tăng 21%. Cần bù cho một hộ bao nhiêu tiền để hộ đó sống như cũ, và vì sao con số này luôn nhỏ hơn 21% tiền điện cũ?",
-        "en": "The price of electricity rises by 21%. How much money keeps a household as well off as before, and why is it always less than 21% of the old bill?"
+        "vi": "Giá điện tăng 21%. Cần bù cho một hộ bao nhiêu tiền để hộ đó sống như cũ, và vì sao con số này không bao giờ vượt quá 21% tiền điện cũ?",
+        "en": "The price of electricity rises by 21%. How much money keeps a household as well off as before, and why is it never more than 21% of the old bill?"
        },
        "prereqs": [
         "marshallian-demand",
@@ -3368,9 +3368,19 @@
    "source_id": "rubinstein-lnmt",
    "ch": "",
    "section": "Lecture 3",
-   "result": "Rationalization with two- and three-element sets; the weak axiom",
-   "pdf_page": null,
-   "printed_page": null,
+   "result": "Proposition on the weak axiom with sets of size 2 and 3",
+   "pdf_page": 46,
+   "printed_page": 32,
+   "status": "verified"
+  },
+  {
+   "card": "choice-warp",
+   "source_id": "border-choice",
+   "ch": "",
+   "section": "11",
+   "result": "Theorem 30 and note 7",
+   "pdf_page": 14,
+   "printed_page": 14,
    "status": "verified"
   },
   {
@@ -3378,19 +3388,29 @@
    "source_id": "border-choice",
    "ch": "",
    "section": "",
-   "result": "Theorem 30, Definition 18 (congruence), Proposition 24",
-   "pdf_page": null,
-   "printed_page": 14,
+   "result": "Definition 18 (Congruence Axiom)",
+   "pdf_page": 11,
+   "printed_page": 11,
    "status": "verified"
   },
   {
    "card": "choice-warp",
    "source_id": "levin-milgrom-choice",
    "ch": "",
-   "section": "",
+   "section": "3 Choice and Revealed Preferences",
    "result": "Proposition 2",
-   "pdf_page": null,
+   "pdf_page": 7,
    "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "card": "choice-warp",
+   "source_id": "manzini-mariotti-2007",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1824,
    "status": "verified"
   },
   {
@@ -3669,7 +3689,7 @@
    "ch": "",
    "section": "",
    "result": "Proposition 4",
-   "pdf_page": null,
+   "pdf_page": 11,
    "printed_page": 11,
    "status": "verified"
   },
@@ -3678,9 +3698,19 @@
    "source_id": "border-profit-cost",
    "ch": "",
    "section": "",
-   "result": "Cost function concave; unique minimizer and derivative",
-   "pdf_page": null,
+   "result": "Cost function concave",
+   "pdf_page": 1,
    "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "cost-returns",
+   "source_id": "hsieh-klenow-2009",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Potential gains from reallocation",
+   "pdf_page": null,
+   "printed_page": 1403,
    "status": "verified"
   },
   {
@@ -3768,9 +3798,19 @@
    "source_id": "levin-milgrom-consumer",
    "ch": "",
    "section": "5 Hicksian Demand",
-   "result": "Propositions 11 to 15",
-   "pdf_page": null,
+   "result": "Proposition 11",
+   "pdf_page": 12,
    "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "card": "expenditure-hicksian",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "5 Hicksian Demand",
+   "result": "Propositions 13, 14",
+   "pdf_page": 15,
+   "printed_page": 15,
    "status": "verified"
   },
   {
@@ -3779,7 +3819,7 @@
    "ch": "",
    "section": "7 The Slutsky Equation",
    "result": "Proposition 17",
-   "pdf_page": null,
+   "pdf_page": 19,
    "printed_page": 19,
    "status": "verified"
   },
@@ -3787,10 +3827,10 @@
    "card": "expenditure-hicksian",
    "source_id": "border-profit-cost",
    "ch": "",
-   "section": "",
-   "result": "Cost functions are concave; unique minimizer and derivative",
-   "pdf_page": null,
-   "printed_page": 1,
+   "section": "Comparative statics",
+   "result": "Unique minimizer and derivative",
+   "pdf_page": 4,
+   "printed_page": 4,
    "status": "verified"
   },
   {
@@ -3927,20 +3967,10 @@
    "card": "gorman-aggregation",
    "source_id": "ocw-14121-l5",
    "ch": "",
-   "section": "Lecture 5: Demand Aggregation",
-   "result": "Slides 24 to 29",
-   "pdf_page": null,
-   "printed_page": null,
-   "status": "verified"
-  },
-  {
-   "card": "gorman-aggregation",
-   "source_id": "oyama-aggregate",
-   "ch": "",
-   "section": "4. Aggregate Demand",
-   "result": "Slides 2, 3, 12, 13; Definitions 4.1, 4.2",
-   "pdf_page": null,
-   "printed_page": null,
+   "section": "Lecture 5",
+   "result": "Theorem on Gorman form",
+   "pdf_page": 24,
+   "printed_page": 24,
    "status": "verified"
   },
   {
@@ -3949,7 +3979,7 @@
    "ch": "",
    "section": "Representative consumer",
    "result": "Antonelli's Theorem",
-   "pdf_page": null,
+   "pdf_page": 7,
    "printed_page": null,
    "status": "verified"
   },
@@ -4129,7 +4159,7 @@
    "ch": "",
    "section": "3 Indirect Utility",
    "result": "Proposition 7",
-   "pdf_page": null,
+   "pdf_page": 6,
    "printed_page": 6,
    "status": "verified"
   },
@@ -4137,9 +4167,9 @@
    "card": "indirect-utility-roy",
    "source_id": "levin-milgrom-consumer",
    "ch": "",
-   "section": "4 Demand with Derivatives",
-   "result": "Proposition 10 (Roy)",
-   "pdf_page": null,
+   "section": "4",
+   "result": "Proposition 10 (Roy's Identity)",
+   "pdf_page": 12,
    "printed_page": 12,
    "status": "verified"
   },
@@ -4157,11 +4187,21 @@
    "card": "integrability",
    "source_id": "border-integrability",
    "ch": "",
-   "section": "",
-   "result": "Theorem 1 (Hurwicz–Uzawa), Lemmas 7 to 11",
-   "pdf_page": null,
+   "section": "1",
+   "result": "Theorem 1 (Hurwicz–Uzawa)",
+   "pdf_page": 1,
    "printed_page": 1,
    "status": "verified"
+  },
+  {
+   "card": "integrability",
+   "source_id": "hausman-1981",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 662,
+   "status": "to_check"
   },
   {
    "card": "integrability",
@@ -4628,18 +4668,18 @@
    "source_id": "levin-milgrom-consumer",
    "ch": "",
    "section": "2 Marshallian Demand",
-   "result": "Propositions 1 to 5",
-   "pdf_page": null,
-   "printed_page": 3,
+   "result": "Propositions 2 to 4",
+   "pdf_page": 4,
+   "printed_page": 4,
    "status": "verified"
   },
   {
    "card": "marshallian-demand",
    "source_id": "levin-milgrom-consumer",
    "ch": "",
-   "section": "4 Demand with Derivatives",
-   "result": "Proposition 8",
-   "pdf_page": null,
+   "section": "4",
+   "result": "Proposition 8 (Kuhn-Tucker)",
+   "pdf_page": 9,
    "printed_page": 9,
    "status": "verified"
   },
@@ -4918,19 +4958,39 @@
    "source_id": "rubinstein-lnmt",
    "ch": "",
    "section": "Lecture 2",
-   "result": "Utility representation, lexicographic preferences, Debreu",
-   "pdf_page": null,
-   "printed_page": null,
+   "result": "Lexicographic preferences have no utility representation",
+   "pdf_page": 30,
+   "printed_page": 16,
+   "status": "verified"
+  },
+  {
+   "card": "preference-utility",
+   "source_id": "rubinstein-lnmt",
+   "ch": "",
+   "section": "Lecture 2",
+   "result": "Proposition (Debreu)",
+   "pdf_page": 33,
+   "printed_page": 19,
    "status": "verified"
   },
   {
    "card": "preference-utility",
    "source_id": "levin-milgrom-choice",
    "ch": "",
-   "section": "",
-   "result": "Propositions 3 and 4",
-   "pdf_page": null,
+   "section": "4 Utility",
+   "result": "Proposition 3",
+   "pdf_page": 9,
    "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "card": "preference-utility",
+   "source_id": "levin-milgrom-choice",
+   "ch": "",
+   "section": "4 Utility",
+   "result": "Proposition 4",
+   "pdf_page": 11,
+   "printed_page": 11,
    "status": "verified"
   },
   {
@@ -4938,7 +4998,7 @@
    "source_id": "mwg",
    "ch": "",
    "section": "3.C",
-   "result": "Propositions 3.C.1",
+   "result": "Proposition 3.C.1",
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"
@@ -4968,8 +5028,8 @@
    "source_id": "levin-milgrom-producer",
    "ch": "",
    "section": "",
-   "result": "Propositions 1 to 3",
-   "pdf_page": null,
+   "result": "Proposition 1",
+   "pdf_page": 7,
    "printed_page": 7,
    "status": "verified"
   },
@@ -4978,9 +5038,19 @@
    "source_id": "border-profit-cost",
    "ch": "",
    "section": "",
-   "result": "Profit function convex; recoverability",
-   "pdf_page": null,
+   "result": "Profit function convex",
+   "pdf_page": 1,
    "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "production-profit",
+   "source_id": "border-profit-cost",
+   "ch": "",
+   "section": "Comparative statics",
+   "result": "Unique maximizer and derivative",
+   "pdf_page": 4,
+   "printed_page": 4,
    "status": "verified"
   },
   {
@@ -5148,9 +5218,19 @@
    "source_id": "dziewulski-lanier-quah-2024",
    "ch": "",
    "section": "2.1",
-   "result": "Theorem 1 (Afriat), Definition 1 (GARP)",
-   "pdf_page": null,
-   "printed_page": null,
+   "result": "Definition 1 (GARP), Theorem 1 (Afriat)",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "card": "revealed-preference-afriat",
+   "source_id": "choi-kariv-muller-silverman-2014",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Consistency scores and household wealth",
+   "pdf_page": 1,
+   "printed_page": 1518,
    "status": "verified"
   },
   {
@@ -5239,7 +5319,7 @@
    "ch": "",
    "section": "7 The Slutsky Equation",
    "result": "Proposition 18 (Slutsky Equation)",
-   "pdf_page": null,
+   "pdf_page": 20,
    "printed_page": 20,
    "status": "verified"
   },
@@ -5247,11 +5327,31 @@
    "card": "slutsky",
    "source_id": "levin-milgrom-consumer",
    "ch": "",
-   "section": "6 Hicksian Comparative Statics",
+   "section": "6",
    "result": "Proposition 16",
-   "pdf_page": null,
+   "pdf_page": 18,
    "printed_page": 18,
    "status": "verified"
+  },
+  {
+   "card": "slutsky",
+   "source_id": "jensen-miller-2008",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Giffen behavior for rice in Hunan",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "slutsky",
+   "source_id": "deaton-muellbauer-1980",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 312,
+   "status": "to_check"
   },
   {
    "card": "slutsky",
@@ -5627,10 +5727,10 @@
    "card": "welfare-cv-ev",
    "source_id": "ocw-14121-l5",
    "ch": "",
-   "section": "Lecture 5: Applications of Consumer Theory",
-   "result": "Slides 7 to 11",
-   "pdf_page": null,
-   "printed_page": null,
+   "section": "Lecture 5",
+   "result": "Marshallian consumer surplus",
+   "pdf_page": 11,
+   "printed_page": 11,
    "status": "verified"
   },
   {
@@ -5638,10 +5738,30 @@
    "source_id": "levin-milgrom-consumer",
    "ch": "",
    "section": "8",
+   "result": "Compensating and equivalent variation",
+   "pdf_page": 25,
+   "printed_page": 25,
+   "status": "verified"
+  },
+  {
+   "card": "welfare-cv-ev",
+   "source_id": "willig-1976",
+   "ch": "",
+   "section": "",
    "result": "",
    "pdf_page": null,
-   "printed_page": 24,
-   "status": "verified"
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "welfare-cv-ev",
+   "source_id": "hanemann-1991",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 635,
+   "status": "to_check"
   },
   {
    "card": "welfare-cv-ev",

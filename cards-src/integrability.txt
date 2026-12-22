@@ -35,7 +35,7 @@ Cho $\xi:\mathbb{R}^L_{++}\times(0,\infty)\to\mathbb{R}^L_+$ khả vi liên tụ
 (c) **Khôi phục sở thích.** Giả sử $\sigma$ đối xứng và nửa xác định âm tại mọi điểm. Đặt $X=\{\xi(p,w)\}$ là tập các rổ được chọn. Có $u:X\to\mathbb{R}$ sao cho với mọi $(p,w)$, $\xi(p,w)$ là nghiệm **duy nhất** của
 $$\max u(x)\quad\text{s.t. }x\in X,\ p\cdot x\le w.$$
 
-(d) Hurwicz và Uzawa (1971) chứng minh (c) khi $\xi$ chỉ khả vi và xác định cả tại $w=0$, với thêm điều kiện $\partial_w\xi$ bị chặn trên mỗi hộp giá compact trong $\mathbb{R}^L_{++}$. (Trích dẫn.)
+(d) Hurwicz và Uzawa (1971) chứng minh (c) khi $\xi$ chỉ khả vi và xác định cả tại $w=0$, với thêm điều kiện $\partial_w\xi$ bị chặn trên mỗi hộp giá compact trong $\mathbb{R}^L_{++}$, đều theo mọi $w\ge0$. (Trích dẫn.)
 ===
 Let $\xi:\mathbb{R}^L_{++}\times(0,\infty)\to\mathbb{R}^L_+$ be continuously differentiable with $p\cdot\xi(p,w)=w$ for all $(p,w)$.
 
@@ -46,25 +46,29 @@ Let $\xi:\mathbb{R}^L_{++}\times(0,\infty)\to\mathbb{R}^L_+$ be continuously dif
 (c) **Recovering preferences.** Suppose $\sigma$ is symmetric and negative semidefinite everywhere. Let $X=\{\xi(p,w)\}$ be the set of chosen bundles. There is $u:X\to\mathbb{R}$ such that for every $(p,w)$, $\xi(p,w)$ is the **unique** solution of
 $$\max u(x)\quad\text{s.t. }x\in X,\ p\cdot x\le w.$$
 
-(d) Hurwicz and Uzawa (1971) prove (c) when $\xi$ is only differentiable and is defined also at $w=0$, under the additional condition that $\partial_w\xi$ is bounded on each compact price box in $\mathbb{R}^L_{++}$. (Cited.)
+(d) Hurwicz and Uzawa (1971) prove (c) when $\xi$ is only differentiable and is defined also at $w=0$, under the additional condition that $\partial_w\xi$ is bounded on each compact price box in $\mathbb{R}^L_{++}$, uniformly in $w\ge0$. (Cited.)
 @@ cond sym | $\sigma$ đối xứng | $\sigma$ symmetric
 @@ role
 Làm cho số tiền bù cộng dồn không phụ thuộc đường đi trong không gian giá.
 ===
 It makes accumulated compensation independent of the path taken through prices.
 @@ counter
-Ở gần $(1,1)$, lấy giá hàng thứ ba bằng $1$, $\xi_1=4-p_1+\tfrac12p_2$, $\xi_2=4-p_2-\tfrac12p_1$, không phụ thuộc thu nhập. $\sigma_{12}=\tfrac12$, $\sigma_{21}=-\tfrac12$. Đi từ $(1,1)$ tới $(2,2)$: tăng $p_1$ trước cần bù $3$ rồi $1{,}5$, tổng $4{,}5$. Tăng $p_2$ trước cần bù $2$ rồi $3{,}5$, tổng $5{,}5$.
+**Ví dụ cục bộ** (dùng trong mô phỏng). Ở gần $(1,1)$, lấy giá hàng thứ ba bằng $1$, $\xi_1=4-p_1+\tfrac12p_2$, $\xi_2=4-p_2-\tfrac12p_1$, không phụ thuộc thu nhập. $\sigma_{12}=\tfrac12$, $\sigma_{21}=-\tfrac12$. Đi từ $(1,1)$ tới $(2,2)$: tăng $p_1$ trước cần bù $3$ rồi $1{,}5$, tổng $4{,}5$. Tăng $p_2$ trước cần bù $2$ rồi $3{,}5$, tổng $5{,}5$.
+
+**Ví dụ toàn cục,** $L=3$: $\xi_\ell=ws_\ell/p_\ell$ với $s_1=\tfrac13+\tfrac16\tfrac{p_2-p_3}{p_2+p_3}$, $s_2=\tfrac13$, $s_3=\tfrac23-s_1$. $\xi$ trơn, dương, thỏa luật Walras, nhưng $\frac{p_1p_2}w(\sigma_{12}-\sigma_{21})=\frac{p_2p_3}{3(p_2+p_3)^2}\ne0$. Từ $(1,1,1)$ tới $(2,2,1)$ với $w^0=100$: tăng $p_1$ trước đưa thu nhập cần có lên $100\cdot2^{2/3}\approx158{,}7$, tăng $p_2$ trước đưa lên $100\cdot2^{13/18}\approx165{,}0$.
 ===
-Near $(1,1)$, with the price of a third good equal to $1$, take $\xi_1=4-p_1+\tfrac12p_2$ and $\xi_2=4-p_2-\tfrac12p_1$, with no income effects. $\sigma_{12}=\tfrac12$ and $\sigma_{21}=-\tfrac12$. Go from $(1,1)$ to $(2,2)$: raising $p_1$ first requires $3$ and then $1.5$, in total $4.5$. Raising $p_2$ first requires $2$ and then $3.5$, in total $5.5$.
+**A local example** (used in the simulation). Near $(1,1)$, with the price of a third good equal to $1$, take $\xi_1=4-p_1+\tfrac12p_2$ and $\xi_2=4-p_2-\tfrac12p_1$, with no income effects. $\sigma_{12}=\tfrac12$ and $\sigma_{21}=-\tfrac12$. Go from $(1,1)$ to $(2,2)$: raising $p_1$ first requires $3$ and then $1.5$, in total $4.5$. Raising $p_2$ first requires $2$ and then $3.5$, in total $5.5$.
+
+**A global example,** $L=3$: $\xi_\ell=ws_\ell/p_\ell$ with $s_1=\tfrac13+\tfrac16\tfrac{p_2-p_3}{p_2+p_3}$, $s_2=\tfrac13$, $s_3=\tfrac23-s_1$. $\xi$ is smooth, positive and satisfies Walras' law, but $\frac{p_1p_2}w(\sigma_{12}-\sigma_{21})=\frac{p_2p_3}{3(p_2+p_3)^2}\ne0$. From $(1,1,1)$ to $(2,2,1)$ with $w^0=100$: raising $p_1$ first takes required income to $100\cdot2^{2/3}\approx158.7$, raising $p_2$ first to $100\cdot2^{13/18}\approx165.0$.
 @@ weaker
 Khi $L=2$, luật Walras và tính thuần nhất bậc $0$ đã cho đối xứng (thẻ Slutsky, bài tập 2).
 ===
 When $L=2$, Walras' law and homogeneity of degree $0$ already give symmetry (Slutsky card, exercise 2).
 @@ cond nsd | $\sigma$ nửa xác định âm | $\sigma$ negative semidefinite
 @@ role
-Làm cho nghiệm của (I) lõm, tức rổ được chọn thật sự là cách rẻ nhất để giữ mức sống, không phải cách đắt nhất.
+Làm cho nghiệm của (I) lõm, tức rổ được chọn thật sự là cách rẻ nhất để giữ mức sống.
 ===
-It makes solutions of (I) concave, so the chosen bundle is truly the cheapest way to keep the standard of living and not the dearest.
+It makes solutions of (I) concave, so the chosen bundle is truly the cheapest way to keep the standard of living.
 @@ counter
 $\xi_\ell=\dfrac{w\,p_\ell}{p_1^2+p_2^2}$: đối xứng, và (I) có nghiệm $e(p)=c\sqrt{p_1^2+p_2^2}$. Nhưng $e$ lồi, không phải hàm chi tiêu.
 ===
@@ -84,9 +88,9 @@ Cho phương trình vi phân dọc theo một đoạn giá có nghiệm duy nh�
 ===
 It gives the differential equation along a price segment a unique solution that depends smoothly on the endpoint.
 @@ counter
-Phương trình $\dot y=2\sqrt{y}$, với vế phải liên tục nhưng không Lipschitz tại $0$, có hai nghiệm từ $y(0)=0$: $y=0$ và $y=t^2$. Hai đường như vậy cắt nhau, và (c) mất tính xác định tốt.
+$L=2$, $\xi=\Big(\dfrac{2w+r}{4p_1},\dfrac{2w-r}{4p_2}\Big)$ với $r=\sqrt{\max\{0,w^2-4p_1p_2\}}$. $\xi$ liên tục, dương, thỏa luật Walras, và $\sigma$ đối xứng, nửa xác định âm ở mọi nơi $\xi$ khả vi. Nhưng $\xi$ không khả vi liên tục tại $w^2=4p_1p_2$. Từ $p^0=(1,1)$, $w^0=2$, (I) có nhiều hơn một nghiệm, chẳng hạn $2\sqrt{p_1p_2}$, và một nghiệm bằng $p_1^{3/4}p_2^{1/4}+p_1^{1/4}p_2^{3/4}$ khi $p_1\ge p_2$ (bằng $2\sqrt{p_1p_2}$ khi $p_1\le p_2$). Tại $p=(16,1)$ chúng bằng $8$ và $10$. Tính duy nhất ở (a) hỏng, và hàm $u$ dựng ở bước (c2) không xác định tốt. Ví dụ này không loại trừ một hàm $u$ dựng theo cách khác.
 ===
-The equation $\dot y=2\sqrt{y}$, whose right side is continuous but not Lipschitz at $0$, has two solutions from $y(0)=0$: $y=0$ and $y=t^2$. Such curves meet, and (c) is no longer well defined.
+$L=2$, $\xi=\Big(\dfrac{2w+r}{4p_1},\dfrac{2w-r}{4p_2}\Big)$ with $r=\sqrt{\max\{0,w^2-4p_1p_2\}}$. $\xi$ is continuous, positive, satisfies Walras' law, and $\sigma$ is symmetric and negative semidefinite wherever $\xi$ is differentiable. But $\xi$ is not continuously differentiable where $w^2=4p_1p_2$. From $p^0=(1,1)$, $w^0=2$, (I) has more than one solution, for example $2\sqrt{p_1p_2}$, and one equal to $p_1^{3/4}p_2^{1/4}+p_1^{1/4}p_2^{3/4}$ when $p_1\ge p_2$ (and to $2\sqrt{p_1p_2}$ when $p_1\le p_2$). At $p=(16,1)$ they equal $8$ and $10$. Uniqueness in (a) fails, and the $u$ built in step (c2) is not well defined. The example does not rule out a $u$ built in another way.
 @@ weaker
 Xem (d).
 ===
@@ -119,7 +123,7 @@ $$\dot y=\xi(p^0+tq,\,y)\cdot q,\qquad y(0)=w^0.$$
 Let $q=p-p^0$ and consider the differential equation in $t\in[0,1]$:
 $$\dot y=\xi(p^0+tq,\,y)\cdot q,\qquad y(0)=w^0.$$
 The price segment stays in $\mathbb{R}^L_{++}$ and $0\le\xi_\ell\le y/p_\ell$, so $|\dot y|\le Ky$ for some constant $K$. Hence $w^0e^{-Kt}\le y(t)\le w^0e^{Kt}$, and a unique solution exists on all of $[0,1]$. Put $e(p)=y(1)$. The solution is continuously differentiable in $q$ (the standard theorem on parameters, cited).
-@@ step 1,4
+@@ step 1,3,4
 (a3) Đối xứng cho $\nabla e=\xi$.
 --
 Đặt $\eta_\ell=\partial y/\partial q_\ell$ và $z_\ell(t)=\eta_\ell(t)-t\,\xi_\ell(p^0+tq,y(t))$. Lấy đạo hàm phương trình ở (a2) theo $q_\ell$:
@@ -143,7 +147,7 @@ Mọi nghiệm của (I), hạn chế lên đoạn nối hai mức giá, thỏa 
 (a4) Uniqueness and no crossing.
 --
 Every solution of (I), restricted to a segment between two prices, satisfies the equation of (a2). So two solutions that agree at one point agree everywhere. If $e_1(p)<e_2(p)$ at some $p$ and $e_1(p')\ge e_2(p')$ at some $p'$, the intermediate value theorem on $[p,p']$ gives a point of equality: impossible.
-@@ step 1,2
+@@ step 1,2,4
 (b) Nghiệm lõm.
 --
 Theo (a1), $D^2e(p)=\sigma(p,e(p))$, nửa xác định âm trên tập lồi $\mathbb{R}^L_{++}$. Thẻ Hessian, phần (a), cho $e$ lõm.
@@ -151,7 +155,7 @@ Theo (a1), $D^2e(p)=\sigma(p,e(p))$, nửa xác định âm trên tập lồi $\
 (b) Solutions are concave.
 --
 By (a1), $D^2e(p)=\sigma(p,e(p))$ is negative semidefinite on the convex set $\mathbb{R}^L_{++}$. The Hessian card, part (a), gives concavity.
-@@ step 1,2,3
+@@ step 1,2,3,4
 (c1) Bất đẳng thức chính. Gọi $e_i$ là nghiệm của (I) qua $(p^i,w^i)$ và $x^i=\xi(p^i,w^i)$. Khi đó $e_i(p)\le p\cdot x^i$ với mọi $p$, dấu bằng tại $p^i$.
 --
 $e_i$ lõm và $\nabla e_i(p^i)=x^i$, nên $e_i(p)\le e_i(p^i)+(p-p^i)\cdot x^i=w^i-p^i\cdot x^i+p\cdot x^i=p\cdot x^i$, vì $p^i\cdot x^i=w^i$ theo luật Walras.
@@ -159,7 +163,7 @@ $e_i$ lõm và $\nabla e_i(p^i)=x^i$, nên $e_i(p)\le e_i(p^i)+(p-p^i)\cdot x^i=
 (c1) The key inequality. Let $e_i$ be the solution of (I) through $(p^i,w^i)$ and $x^i=\xi(p^i,w^i)$. Then $e_i(p)\le p\cdot x^i$ for all $p$, with equality at $p^i$.
 --
 $e_i$ is concave and $\nabla e_i(p^i)=x^i$, so $e_i(p)\le e_i(p^i)+(p-p^i)\cdot x^i=w^i-p^i\cdot x^i+p\cdot x^i=p\cdot x^i$, because $p^i\cdot x^i=w^i$ by Walras' law.
-@@ step 1,2,3
+@@ step 1,2,3,4
 (c2) Định nghĩa $u$ và kiểm tra tối ưu.
 --
 Cố định $p^*$ và đặt $u(x^i)=e_i(p^*)$. *Xác định tốt:* nếu $x^0=x^1=x$ thì (c1) cho $e_1(p^0)\le p^0\cdot x=w^0=e_0(p^0)$ và $e_0(p^1)\le e_1(p^1)$. Hai đường không cắt nhau nên trùng nhau.
@@ -184,9 +188,9 @@ Khi ước lượng AIDS hay translog, tính đối xứng thường được á
 ===
 In estimating AIDS or translog, symmetry is usually imposed as linear restrictions. The sign of $\sigma$ has to be checked at each data point. Where it fails, welfare numbers have no consumer behind them.
 @@ pit
-**Cho rằng nghiệm của (I) là đủ.** Đối xứng cho một hàm $e$, nhưng nếu $e$ không lõm thì rổ được chọn là rổ đắt nhất để giữ mức sống, không phải rẻ nhất.
+**Cho rằng nghiệm của (I) là đủ.** Đối xứng cho một hàm $e$, nhưng nếu $e$ không lõm thì rổ được chọn không còn chắc là cách rẻ nhất để giữ mức sống. Khi $e$ lồi, nó là cách đắt nhất.
 ===
-**Believing that solving (I) is enough.** Symmetry yields a function $e$, but if $e$ is not concave the chosen bundle is the dearest way to keep the standard of living and not the cheapest.
+**Believing that solving (I) is enough.** Symmetry yields a function $e$, but if $e$ is not concave the chosen bundle need not be the cheapest way to keep the standard of living. When $e$ is convex it is the dearest.
 @@ pit
 **Kết luận về sở thích trên cả $\mathbb{R}^L_+$.** (c) chỉ xác định $u$ trên các rổ từng được chọn. Cầu không nói gì về các rổ không bao giờ tối ưu ở mức giá nào.
 ===
@@ -255,5 +259,6 @@ The equation separates: $e^{-\delta}\,de=Ap^{-\alpha}\,dp$.
 hàm cầu cho trước và ma trận Slutsky của nó
 ===
 the given demand function and its Slutsky matrix
-@@ src border-integrability | Theorem 1 (Hurwicz–Uzawa), Lemmas 7 to 11 | - | 1 | - | verified
+@@ src border-integrability | Theorem 1 (Hurwicz–Uzawa) | 1 | 1 | 1 | verified
+@@ src hausman-1981 | - | - | 662 | - | to_check
 @@ src mwg | - | - | - | 3.H | to_check

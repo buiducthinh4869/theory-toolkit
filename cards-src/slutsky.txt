@@ -10,11 +10,11 @@ The price of rice rises and a poor household buys more rice. Does that contradic
 @@ intuition
 Một thay đổi giá làm hai việc cùng lúc. Nó đổi tỷ giá giữa các hàng, và nó làm người mua nghèo đi hay giàu lên. Phương trình Slutsky tách hai việc này.
 
-Phần thứ nhất, khi được bù tiền để không nghèo đi, luôn đẩy lượng mua ngược chiều giá. Phần thứ hai có thể đi theo chiều nào cũng được. Hàng Giffen là khi phần thứ hai thắng: hàng đó phải là hàng cấp thấp và chiếm phần lớn chi tiêu.
+Phần thứ nhất, khi được bù tiền để không nghèo đi, luôn đẩy lượng mua ngược chiều giá. Phần thứ hai có thể đi theo chiều nào cũng được. Hàng Giffen là khi phần thứ hai thắng: hàng đó phải là hàng cấp thấp. Điều này dễ xảy ra hơn khi nó chiếm tỷ trọng chi tiêu đáng kể và có ít hàng thay thế.
 ===
 A price change does two things at once. It changes the rate of exchange between goods, and it makes the buyer poorer or richer. The Slutsky equation separates the two.
 
-The first part, when money is handed over so that the buyer is not poorer, always pushes the quantity against the price. The second part can go either way. A Giffen good is one for which the second part wins: the good must be inferior and take a large share of spending.
+The first part, when money is handed over so that the buyer is not poorer, always pushes the quantity against the price. The second part can go either way. A Giffen good is one for which the second part wins: the good must be inferior. This is more likely when it takes a sizeable share of spending and has few substitutes.
 @@ def ma trận Slutsky $S(p,w)$ | Slutsky matrix $S(p,w)$
 $S_{\ell k}(p,w)=\dfrac{\partial x_\ell(p,w)}{\partial p_k}+x_k(p,w)\dfrac{\partial x_\ell(p,w)}{\partial w}$, tức $S=D_px+D_wx\,x^\top$.
 ===
@@ -24,7 +24,7 @@ Tại $(p,w)$, hàng $\ell$ là hàng thường nếu $\partial x_\ell/\partial 
 ===
 At $(p,w)$ good $\ell$ is normal if $\partial x_\ell/\partial w\ge0$, inferior if $\partial x_\ell/\partial w<0$, and Giffen if $\partial x_\ell/\partial p_\ell>0$.
 @@ statement
-Cho $u:\mathbb{R}^L_+\to\mathbb{R}$ liên tục, không bão hòa địa phương, tựa lõm chặt. Cho $p\gg0$, $w>0$, $\bar u=v(p,w)>u(0)$, và $x(\cdot,\cdot)$ khả vi liên tục ở gần $(p,w)$.
+Cho $u:\mathbb{R}^L_+\to\mathbb{R}$ liên tục và không bão hòa địa phương. Cho $p\gg0$, $w>0$, $\bar u=v(p,w)$, và $x(\cdot,\cdot)$ đơn trị và khả vi liên tục ở gần $(p,w)$. (Tựa lõm chặt là đủ để có tính đơn trị.)
 
 (a) **Slutsky.** Với mọi $\ell,k$, các đạo hàm lấy tại $(p,w)$ và $(p,\bar u)$:
 $$\frac{\partial x_\ell}{\partial p_k}=\underbrace{\frac{\partial h_\ell}{\partial p_k}}_{\text{substitution}}-\underbrace{x_k\frac{\partial x_\ell}{\partial w}}_{\text{income}}.$$
@@ -35,7 +35,7 @@ $$\frac{\partial x_\ell}{\partial p_k}=\underbrace{\frac{\partial h_\ell}{\parti
 
 (d) **Các ràng buộc cộng tính** (chỉ cần luật Walras và tính thuần nhất): $p\cdot D_wx=1$, $p^\top D_px=-x^\top$, $D_px\,p+w\,D_wx=0$.
 ===
-Let $u:\mathbb{R}^L_+\to\mathbb{R}$ be continuous, locally nonsatiated and strictly quasiconcave. Let $p\gg0$, $w>0$, $\bar u=v(p,w)>u(0)$, and let $x(\cdot,\cdot)$ be continuously differentiable near $(p,w)$.
+Let $u:\mathbb{R}^L_+\to\mathbb{R}$ be continuous and locally nonsatiated. Let $p\gg0$, $w>0$, $\bar u=v(p,w)$, and let $x(\cdot,\cdot)$ be single-valued and continuously differentiable near $(p,w)$. (Strict quasiconcavity is sufficient for single-valuedness.)
 
 (a) **Slutsky.** For all $\ell,k$, with derivatives at $(p,w)$ and $(p,\bar u)$:
 $$\frac{\partial x_\ell}{\partial p_k}=\underbrace{\frac{\partial h_\ell}{\partial p_k}}_{\text{substitution}}-\underbrace{x_k\frac{\partial x_\ell}{\partial w}}_{\text{income}}.$$
@@ -55,31 +55,31 @@ $x_\ell=\dfrac{w\,p_\ell}{p_1^2+p_2^2}$ thỏa luật Walras và thuần nhất 
 ===
 $x_\ell=\dfrac{w\,p_\ell}{p_1^2+p_2^2}$ satisfies Walras' law and homogeneity of degree $0$, but $S_{11}=\dfrac{w\,p_2^2}{(p_1^2+p_2^2)^2}>0$. At $p=(1,1)$, $w=4$: $S_{11}=1$. No utility function generates it.
 @@ weaker
-Riêng tính nửa xác định âm chỉ cần WARP (thẻ WARP, phần (d)). Tính đối xứng thì cần tối đa hóa sở thích bắc cầu khi $L\ge3$.
+Riêng tính nửa xác định âm chỉ cần WARP (thẻ WARP, phần (d)). (Khi $S$ chưa biết là đối xứng, điều này đọc là $z^\top Sz\le0$ với mọi $z$.) Khi $L\ge3$, WARP không kéo theo đối xứng; tối đa hóa sở thích bắc cầu thì có.
 ===
-Negative semidefiniteness alone needs only WARP (WARP card, part (d)). Symmetry requires maximizing a transitive preference when $L\ge3$.
+Negative semidefiniteness alone needs only WARP (WARP card, part (d)). (When $S$ is not known to be symmetric, read this as $z^\top Sz\le0$ for all $z$.) When $L\ge3$, WARP does not imply symmetry; maximizing a transitive preference does.
 @@ cond normal | Hàng $\ell$ là hàng thường (cho luật cầu Marshall ở (c)) | Good $\ell$ is normal (for the Marshallian law of demand in (c))
 @@ role
 Làm cho hiệu ứng thu nhập cùng chiều với hiệu ứng thay thế.
 ===
 It makes the income effect work in the same direction as the substitution effect.
 @@ counter
-$u=\ln(x_1-1)-2\ln(5-x_2)$ trên $x_1>1$, $0\le x_2<5$. Với $p_2=1$: $x_1=2+\dfrac{5-w}{p_1}$. Tại $w=5{,}5$, $p_1$ tăng từ $1$ lên $2$ làm $x_1$ tăng từ $1{,}5$ lên $1{,}75$.
+$u(x)=\min_{1/2\le t\le3}\{t^2(x_1-1)-t(5-x_2)\}$ trên $\mathbb{R}^2_+$. Đây là cực tiểu của các hàm affine có hệ số dương, nên liên tục, lõm và tăng ngặt theo từng hàng. Với $p_2=1$, lấy $t=p_1$ cho $u(x)\le p_1w-p_1^2-5p_1$ trên đường ngân sách, và khi $\tfrac12<p_1<3$, $w<5+p_1$, dấu bằng chỉ xảy ra tại $x_1=2+\dfrac{5-w}{p_1}$ (khi $x_2=2w-5-2p_1\ge0$). Tại $w=5{,}5$, $p_1$ tăng từ $1$ lên $2$ làm $x_1$ tăng từ $1{,}5$ lên $1{,}75$.
 ===
-$u=\ln(x_1-1)-2\ln(5-x_2)$ on $x_1>1$, $0\le x_2<5$. With $p_2=1$: $x_1=2+\dfrac{5-w}{p_1}$. At $w=5.5$, raising $p_1$ from $1$ to $2$ raises $x_1$ from $1.5$ to $1.75$.
+$u(x)=\min_{1/2\le t\le3}\{t^2(x_1-1)-t(5-x_2)\}$ on $\mathbb{R}^2_+$. It is a minimum of affine functions with positive coefficients, so it is continuous, concave and strictly increasing in each good. With $p_2=1$, taking $t=p_1$ gives $u(x)\le p_1w-p_1^2-5p_1$ on the budget line, and for $\tfrac12<p_1<3$, $w<5+p_1$, equality holds only at $x_1=2+\dfrac{5-w}{p_1}$ (when $x_2=2w-5-2p_1\ge0$). At $w=5.5$, raising $p_1$ from $1$ to $2$ raises $x_1$ from $1.5$ to $1.75$.
 @@ weaker
 Chỉ cần $x_\ell\,\partial x_\ell/\partial w\ge S_{\ell\ell}$: hàng cấp thấp với hiệu ứng thu nhập nhỏ vẫn có cầu dốc xuống.
 ===
 It is enough that $x_\ell\,\partial x_\ell/\partial w\ge S_{\ell\ell}$: an inferior good with a small income effect still has a downward-sloping demand.
-@@ cond - | $x(p,w)$ khả vi liên tục ở gần $(p,w)$ | $x(p,w)$ continuously differentiable near $(p,w)$
+@@ cond - | $x(p,w)$ đơn trị và khả vi liên tục ở gần $(p,w)$ | $x(p,w)$ single-valued and continuously differentiable near $(p,w)$
 @@ role
 Để lấy đạo hàm và để $e$ khả vi liên tục hai lần, từ đó có tính đối xứng.
 ===
 It allows differentiation and makes $e$ twice continuously differentiable, which gives symmetry.
 @@ counter
-$u=\ln x_1+x_2$ tại $w=p_2$: $\partial x_2/\partial w$ bằng $0$ từ bên trái và $1/p_2$ từ bên phải. $S$ không xác định tại điểm góc này.
+$u=\ln(1+x_1)+x_2$, $p=(1,2)$, $w=1$: cầu là $(1,0)$, và $\partial x_2/\partial w$ bằng $0$ từ bên trái, $1/p_2=\tfrac12$ từ bên phải. $S$ không xác định tại điểm góc này.
 ===
-$u=\ln x_1+x_2$ at $w=p_2$: $\partial x_2/\partial w$ is $0$ from the left and $1/p_2$ from the right. $S$ is not defined at this corner.
+$u=\ln(1+x_1)+x_2$, $p=(1,2)$, $w=1$: demand is $(1,0)$, and $\partial x_2/\partial w$ is $0$ from the left and $1/p_2=\tfrac12$ from the right. $S$ is not defined at this corner.
 @@ weaker
 Không có đạo hàm, bất đẳng thức hữu hạn $(p'-p)\cdot(h'-h)\le0$ vẫn đúng.
 ===
@@ -91,13 +91,13 @@ Write duality as $h(p,\bar u)=x(p,e(p,\bar u))$ and differentiate in prices. She
 @@ step 1,3
 (a) Lấy đạo hàm của đẳng thức đối ngẫu.
 --
-Vì $u$ tựa lõm chặt, cầu Marshall đơn trị. $\bar u>u(0)$, nên theo đối ngẫu $h(q,\bar u)=x(q,e(q,\bar u))$ đơn trị với mọi $q\gg0$. Theo Shephard, $e(\cdot,\bar u)$ khả vi với gradient $h(\cdot,\bar u)$, và gradient này liên tục vì $x$ và $e$ liên tục. Vậy vế phải khả vi liên tục ở gần $p$, và theo quy tắc dây chuyền
+Vì $w>0$ và $u$ không bão hòa, $\bar u=v(p,w)>u(0)$. $e(\cdot,\bar u)$ liên tục và $e(p,\bar u)=w$, nên khi $q$ gần $p$ thì $(q,e(q,\bar u))$ gần $(p,w)$. Theo đối ngẫu, $h(q,\bar u)=x(q,e(q,\bar u))$ đơn trị và liên tục theo $q$ ở gần $p$. Theo Shephard, $e(\cdot,\bar u)$ khả vi ở đó với gradient $h(\cdot,\bar u)$. Vậy vế phải khả vi liên tục ở gần $p$, và theo quy tắc dây chuyền
 $$\frac{\partial h_\ell}{\partial p_k}(p,\bar u)=\frac{\partial x_\ell}{\partial p_k}(p,w)+\frac{\partial x_\ell}{\partial w}(p,w)\,\frac{\partial e}{\partial p_k}(p,\bar u),\qquad\frac{\partial e}{\partial p_k}(p,\bar u)=h_k(p,\bar u)=x_k(p,w),$$
 với $e(p,\bar u)=w$.
 ===
 (a) Differentiate the duality identity.
 --
-Since $u$ is strictly quasiconcave, Marshallian demand is single-valued. As $\bar u>u(0)$, duality gives $h(q,\bar u)=x(q,e(q,\bar u))$, single-valued for all $q\gg0$. By Shephard, $e(\cdot,\bar u)$ is differentiable with gradient $h(\cdot,\bar u)$, which is continuous because $x$ and $e$ are. So the right side is continuously differentiable near $p$, and by the chain rule
+Since $w>0$ and $u$ is nonsatiated, $\bar u=v(p,w)>u(0)$. $e(\cdot,\bar u)$ is continuous and $e(p,\bar u)=w$, so for $q$ near $p$ the point $(q,e(q,\bar u))$ is near $(p,w)$. By duality $h(q,\bar u)=x(q,e(q,\bar u))$ is single-valued and continuous in $q$ near $p$. By Shephard, $e(\cdot,\bar u)$ is differentiable there with gradient $h(\cdot,\bar u)$. So the right side is continuously differentiable near $p$, and by the chain rule
 $$\frac{\partial h_\ell}{\partial p_k}(p,\bar u)=\frac{\partial x_\ell}{\partial p_k}(p,w)+\frac{\partial x_\ell}{\partial w}(p,w)\,\frac{\partial e}{\partial p_k}(p,\bar u),\qquad\frac{\partial e}{\partial p_k}(p,\bar u)=h_k(p,\bar u)=x_k(p,w),$$
 with $e(p,\bar u)=w$.
 @@ step 1,3
@@ -125,9 +125,9 @@ Lấy đạo hàm $p\cdot x(p,w)=w$ theo $w$ và theo $p_k$: $p\cdot D_wx=1$ và
 --
 Differentiate $p\cdot x(p,w)=w$ in $w$ and in $p_k$: $p\cdot D_wx=1$ and $x_k+\sum_\ell p_\ell\,\partial x_\ell/\partial p_k=0$. The third identity is Euler's theorem for a function homogeneous of degree $0$ in $(p,w)$.
 @@ use Hàng Giffen ngoài thực địa | Giffen goods in the field
-Jensen và Miller (2008, *American Economic Review*) trợ giá gạo cho các hộ nghèo ở Hồ Nam và thấy một số hộ mua ít gạo hơn khi giá giảm. Phần (c) nói nên tìm ở đâu: hàng cấp thấp, tỷ trọng chi tiêu lớn, ít hàng thay thế.
+Jensen và Miller (2008, *American Economic Review*) trợ giá gạo cho các hộ rất nghèo ở Hồ Nam và thấy nhiều hộ mua ít gạo hơn khi giá giảm. Hiện tượng này xuất hiện ở nhóm nghèo nhưng chưa nghèo nhất. Nhóm nghèo nhất, lấy hầu hết calo từ gạo, thì không. Phần (c) nói nên tìm ở đâu: hàng cấp thấp, tỷ trọng chi tiêu lớn, ít hàng thay thế.
 ===
-Jensen and Miller (2008, *American Economic Review*) subsidized rice for poor households in Hunan and found some households buying less rice when it became cheaper. Part (c) says where to look: an inferior good with a large budget share and few substitutes.
+Jensen and Miller (2008, *American Economic Review*) subsidized rice for extremely poor households in Hunan and found many of them eating less rice when it became cheaper. The pattern appears among households that are poor but not the poorest. The poorest, who take most of their calories from rice, do not show it. Part (c) says where to look: an inferior good with a large budget share and few substitutes.
 @@ use Kiểm định lý thuyết bằng hệ cầu | Testing theory with demand systems
 Deaton và Muellbauer (1980) ước lượng hệ AIDS rồi kiểm định tính thuần nhất và tính đối xứng của $S$. Đó là các ràng buộc (b) và (d) viết thành giả thuyết về hệ số.
 ===
@@ -204,6 +204,8 @@ $R(\omega,m)=\tilde R(\omega,\omega T+m)$. A higher wage also raises full income
 ma trận Slutsky, $D_px+D_wx\,x^\top$
 ===
 the Slutsky matrix, $D_px+D_wx\,x^\top$
-@@ src levin-milgrom-consumer | Proposition 18 (Slutsky Equation) | - | 20 | 7 The Slutsky Equation | verified
-@@ src levin-milgrom-consumer | Proposition 16 | - | 18 | 6 Hicksian Comparative Statics | verified
+@@ src levin-milgrom-consumer | Proposition 18 (Slutsky Equation) | 20 | 20 | 7 The Slutsky Equation | verified
+@@ src levin-milgrom-consumer | Proposition 16 | 18 | 18 | 6 | verified
+@@ src jensen-miller-2008 | Giffen behavior for rice in Hunan | - | - | Abstract | verified
+@@ src deaton-muellbauer-1980 | - | - | 312 | - | to_check
 @@ src mwg | Propositions 3.G.2, 3.G.3 | - | - | 3.G | to_check

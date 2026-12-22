@@ -67,8 +67,8 @@
     "en": "$p^1=(1,2)$, $x^1=(1,2)$; $p^2=(2,1)$, $x^2=(2,1)$. $p^1\\cdot x^2=4<5=p^1\\cdot x^1$ and $p^2\\cdot x^1=4<5=p^2\\cdot x^2$. Each bundle is strictly better than the other."
    },
    "weaker": {
-    "vi": "GARP với mức hiệu quả $\\epsilon\\le1$: chỉ tính $x^t\\,R^0\\,x^s$ khi $p^t\\cdot x^s\\le\\epsilon\\,p^t\\cdot x^t$. $\\epsilon$ lớn nhất còn thỏa là chỉ số hiệu quả của Afriat. Xem bài tập 3.",
-    "en": "GARP at efficiency level $\\epsilon\\le1$: count $x^t\\,R^0\\,x^s$ only when $p^t\\cdot x^s\\le\\epsilon\\,p^t\\cdot x^t$. The largest $\\epsilon$ that still passes is Afriat's efficiency index. See exercise 3."
+    "vi": "GARP với mức hiệu quả $\\epsilon\\le1$: chỉ tính $x^t\\,R^0\\,x^s$ khi $p^t\\cdot x^s\\le\\epsilon\\,p^t\\cdot x^t$, và $P^0$ khi dấu là $<$. Cận trên đúng của các $\\epsilon$ còn thỏa là chỉ số hiệu quả của Afriat. Xem bài tập 3.",
+    "en": "GARP at efficiency level $\\epsilon\\le1$: count $x^t\\,R^0\\,x^s$ only when $p^t\\cdot x^s\\le\\epsilon\\,p^t\\cdot x^t$, and $P^0$ when the inequality is strict. The supremum of the $\\epsilon$ that pass is Afriat's efficiency index. See exercise 3."
    }
   },
   {
@@ -122,7 +122,6 @@
     "en": "$x^t\\,R^0\\,x^s$ implies $U(x^t)\\ge U(x^s)$. If $x^s\\,P^0\\,x^t$, then $U(x^s)>U(x^t)$: a neighbourhood of $x^t$ in $\\mathbb{R}^L_+$ is still affordable in observation $s$, nonsatiation provides $y$ in it with $U(y)>U(x^t)$, and $U(x^s)\\ge U(y)$. So $x^t\\,R\\,x^s$ and $x^s\\,P^0\\,x^t$ would give $U(x^t)\\ge U(x^s)>U(x^t)$: impossible."
    },
    "uses": [
-    1,
     2
    ]
   },
@@ -173,8 +172,8 @@
     "en": "Experiments on rationality"
    },
    "where": {
-    "vi": "Choi, Kariv, Müller và Silverman (2014, *American Economic Review*) cho hơn một nghìn hộ chọn trên nhiều đường ngân sách, tính chỉ số hiệu quả cho từng người, và liên hệ nó với tài sản của hộ. Không cần giả định dạng hàm lợi ích nào.",
-    "en": "Choi, Kariv, Müller and Silverman (2014, *American Economic Review*) let more than a thousand households choose from many budget lines, compute the efficiency index of each person, and relate it to household wealth. No functional form of utility is assumed."
+    "vi": "Choi, Kariv, Müller và Silverman (2014, *American Economic Review*) cho hơn một nghìn người lớn ở Hà Lan chọn trên 25 đường ngân sách, tính chỉ số hiệu quả cho từng người, và thấy chỉ số này có tương quan dương với tài sản của hộ. Không cần giả định dạng hàm lợi ích nào.",
+    "en": "Choi, Kariv, Müller and Silverman (2014, *American Economic Review*) let more than a thousand adults in the Netherlands choose from 25 budget lines, compute the efficiency index of each person, and find that it is positively related to household wealth. No functional form of utility is assumed."
    }
   },
   {
@@ -251,8 +250,8 @@
     }
    ],
    "solution": {
-    "vi": "(a) Cả hai tỷ số là $\\tfrac45$, nên $\\epsilon^*=0{,}8$.\n\n(b) Cần chú ý rằng với $\\epsilon<1$ thì $x^t\\,R^0_\\epsilon\\,x^t$ không đúng, nên vòng duy nhất có thể có là $1,2,1$. Vi phạm xảy ra khi $r_1\\le\\epsilon$, $r_2\\le\\epsilon$ và ít nhất một dấu là $<$. Nếu $\\epsilon<\\max r$ thì một bước mất và GARP đúng. Nếu $\\epsilon>\\max r$ thì cả hai bước là $P^0_\\epsilon$ và GARP sai. Vậy $\\epsilon^*=\\max\\{r_1,r_2\\}$, nhỏ hơn hoặc bằng $1$ vì dữ liệu gốc vi phạm.\n\n(c) Người này hành xử như thể bỏ phí tới $1-\\epsilon^*$ ngân sách: ở (a) là $20\\%$. Có cách chọn đạt mức sống như vậy với không quá $\\epsilon^*$ số tiền đã chi.",
-    "en": "(a) Both ratios are $\\tfrac45$, so $\\epsilon^*=0.8$.\n\n(b) Note that for $\\epsilon<1$ the relation $x^t\\,R^0_\\epsilon\\,x^t$ fails, so the only possible cycle is $1,2,1$. A violation occurs when $r_1\\le\\epsilon$, $r_2\\le\\epsilon$ and at least one is strict. If $\\epsilon<\\max r$, one step is lost and GARP holds. If $\\epsilon>\\max r$, both steps are $P^0_\\epsilon$ and GARP fails. So $\\epsilon^*=\\max\\{r_1,r_2\\}$, at most $1$ because the original data violate GARP.\n\n(c) The person behaves as if wasting up to $1-\\epsilon^*$ of the budget: in (a), $20\\%$. The same standard of living could be reached with no more than $\\epsilon^*$ of the money spent."
+    "vi": "(a) Cả hai tỷ số là $\\tfrac45$, nên $\\epsilon^*=0{,}8$.\n\n(b) Cần chú ý rằng với $\\epsilon<1$ thì $x^t\\,R^0_\\epsilon\\,x^t$ không đúng, nên vòng duy nhất có thể có là $1,2,1$. Vi phạm xảy ra khi $r_1\\le\\epsilon$, $r_2\\le\\epsilon$ và ít nhất một dấu là $<$. Nếu $\\epsilon<\\max r$ thì một bước mất và GARP đúng. Nếu $\\epsilon>\\max r$ thì cả hai bước là $P^0_\\epsilon$ và GARP sai. Vậy $\\epsilon^*=\\max\\{r_1,r_2\\}$, nhỏ hơn hoặc bằng $1$ vì dữ liệu gốc vi phạm.\n\n(c) Người này hành xử như thể bỏ phí tới $1-\\epsilon^*$ ngân sách: ở (a) là $20\\%$. Dù người này có hàm lợi ích không bão hòa địa phương nào, có ít nhất một lần mua mà một rổ tốt ít nhất bằng rổ đã mua có giá không quá tỷ lệ $\\epsilon^*$ của số tiền đã chi.",
+    "en": "(a) Both ratios are $\\tfrac45$, so $\\epsilon^*=0.8$.\n\n(b) Note that for $\\epsilon<1$ the relation $x^t\\,R^0_\\epsilon\\,x^t$ fails, so the only possible cycle is $1,2,1$. A violation occurs when $r_1\\le\\epsilon$, $r_2\\le\\epsilon$ and at least one is strict. If $\\epsilon<\\max r$, one step is lost and GARP holds. If $\\epsilon>\\max r$, both steps are $P^0_\\epsilon$ and GARP fails. So $\\epsilon^*=\\max\\{r_1,r_2\\}$, at most $1$ because the original data violate GARP.\n\n(c) The person behaves as if wasting up to $1-\\epsilon^*$ of the budget: in (a), $20\\%$. Whatever locally nonsatiated utility the person has, in at least one purchase a bundle at least as good as the one bought cost at most the share $\\epsilon^*$ of the money spent."
    }
   }
  ],
@@ -261,9 +260,18 @@
    "source_id": "dziewulski-lanier-quah-2024",
    "ch": "",
    "section": "2.1",
-   "result": "Theorem 1 (Afriat), Definition 1 (GARP)",
-   "pdf_page": null,
-   "printed_page": null,
+   "result": "Definition 1 (GARP), Theorem 1 (Afriat)",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "choi-kariv-muller-silverman-2014",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Consistency scores and household wealth",
+   "pdf_page": 1,
+   "printed_page": 1518,
    "status": "verified"
   },
   {

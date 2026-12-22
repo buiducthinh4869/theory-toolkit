@@ -59,9 +59,9 @@ $p^1=(1,2)$, $x^1=(1,2)$; $p^2=(2,1)$, $x^2=(2,1)$. $p^1\cdot x^2=4<5=p^1\cdot x
 ===
 $p^1=(1,2)$, $x^1=(1,2)$; $p^2=(2,1)$, $x^2=(2,1)$. $p^1\cdot x^2=4<5=p^1\cdot x^1$ and $p^2\cdot x^1=4<5=p^2\cdot x^2$. Each bundle is strictly better than the other.
 @@ weaker
-GARP với mức hiệu quả $\epsilon\le1$: chỉ tính $x^t\,R^0\,x^s$ khi $p^t\cdot x^s\le\epsilon\,p^t\cdot x^t$. $\epsilon$ lớn nhất còn thỏa là chỉ số hiệu quả của Afriat. Xem bài tập 3.
+GARP với mức hiệu quả $\epsilon\le1$: chỉ tính $x^t\,R^0\,x^s$ khi $p^t\cdot x^s\le\epsilon\,p^t\cdot x^t$, và $P^0$ khi dấu là $<$. Cận trên đúng của các $\epsilon$ còn thỏa là chỉ số hiệu quả của Afriat. Xem bài tập 3.
 ===
-GARP at efficiency level $\epsilon\le1$: count $x^t\,R^0\,x^s$ only when $p^t\cdot x^s\le\epsilon\,p^t\cdot x^t$. The largest $\epsilon$ that still passes is Afriat's efficiency index. See exercise 3.
+GARP at efficiency level $\epsilon\le1$: count $x^t\,R^0\,x^s$ only when $p^t\cdot x^s\le\epsilon\,p^t\cdot x^t$, and $P^0$ when the inequality is strict. The supremum of the $\epsilon$ that pass is Afriat's efficiency index. See exercise 3.
 @@ cond - | $U$ không bão hòa địa phương (trong (1)) | $U$ locally nonsatiated (in (1))
 @@ role
 Chuyển một rổ rẻ hơn hẳn thành một rổ kém hơn hẳn.
@@ -88,7 +88,7 @@ With $p^t\ge0$, $p^t\ne0$, there is still a continuous, concave, nondecreasing a
 Hai bước dễ là (1) kéo theo (2), và (3) kéo theo (4), nơi hàm lợi ích được viết ra bằng tay. Bước khó là tìm các số ở (3). Làm từ trên xuống: gán số cho lớp tốt nhất, rồi lớp kế tiếp, mỗi lần chọn mức lợi ích đủ thấp và hệ số $\lambda$ đủ lớn.
 ===
 The easy steps are (1) implies (2), and (3) implies (4), where the utility function is written down by hand. The hard step is to find the numbers in (3). Work from the top: assign numbers to the best layer, then to the next, each time taking utility low enough and $\lambda$ large enough.
-@@ step 1,2
+@@ step 2
 (1) kéo theo (2).
 --
 $x^t\,R^0\,x^s$ kéo theo $U(x^t)\ge U(x^s)$. Nếu $x^s\,P^0\,x^t$ thì $U(x^s)>U(x^t)$: một lân cận của $x^t$ trong $\mathbb{R}^L_+$ vẫn mua được ở lần $s$, và tính không bão hòa cho $y$ trong đó với $U(y)>U(x^t)$, mà $U(x^s)\ge U(y)$. Vậy $x^t\,R\,x^s$ và $x^s\,P^0\,x^t$ cho $U(x^t)\ge U(x^s)>U(x^t)$: vô lý.
@@ -133,9 +133,9 @@ $U(x)=\min_t\{U_t+\lambda_tp^t\cdot(x-x^t)\}$ là cực tiểu của hữu hạn
 --
 $U(x)=\min_t\{U_t+\lambda_tp^t\cdot(x-x^t)\}$ is a minimum of finitely many strictly increasing affine functions, so it is continuous, concave (convex sets and functions card) and strictly increasing. $U(x^s)=U_s$: $\le$ by taking $t=s$, $\ge$ by the Afriat inequalities. If $p^t\cdot x\le p^t\cdot x^t$, then $U(x)\le U_t+\lambda_tp^t\cdot(x-x^t)\le U_t=U(x^t)$. A strictly increasing function is locally nonsatiated.
 @@ use Thí nghiệm về tính hợp lý | Experiments on rationality
-Choi, Kariv, Müller và Silverman (2014, *American Economic Review*) cho hơn một nghìn hộ chọn trên nhiều đường ngân sách, tính chỉ số hiệu quả cho từng người, và liên hệ nó với tài sản của hộ. Không cần giả định dạng hàm lợi ích nào.
+Choi, Kariv, Müller và Silverman (2014, *American Economic Review*) cho hơn một nghìn người lớn ở Hà Lan chọn trên 25 đường ngân sách, tính chỉ số hiệu quả cho từng người, và thấy chỉ số này có tương quan dương với tài sản của hộ. Không cần giả định dạng hàm lợi ích nào.
 ===
-Choi, Kariv, Müller and Silverman (2014, *American Economic Review*) let more than a thousand households choose from many budget lines, compute the efficiency index of each person, and relate it to household wealth. No functional form of utility is assumed.
+Choi, Kariv, Müller and Silverman (2014, *American Economic Review*) let more than a thousand adults in the Netherlands choose from 25 budget lines, compute the efficiency index of each person, and find that it is positively related to household wealth. No functional form of utility is assumed.
 @@ use Kiểm tra bằng máy tính | Computation
 (2) kiểm tra được bằng thuật toán tìm đường đi trên đồ thị $T$ đỉnh. (3) là một hệ bất phương trình tuyến tính theo $(U_t,\lambda_t)$, nên cũng giải được bằng quy hoạch tuyến tính, và bổ đề Farkas cho một chứng minh khác.
 ===
@@ -205,16 +205,17 @@ Call the two ratios $r_1,r_2$. $x^1\,R^0_\epsilon\,x^2$ if and only if $r_1\le\e
 
 (b) Cần chú ý rằng với $\epsilon<1$ thì $x^t\,R^0_\epsilon\,x^t$ không đúng, nên vòng duy nhất có thể có là $1,2,1$. Vi phạm xảy ra khi $r_1\le\epsilon$, $r_2\le\epsilon$ và ít nhất một dấu là $<$. Nếu $\epsilon<\max r$ thì một bước mất và GARP đúng. Nếu $\epsilon>\max r$ thì cả hai bước là $P^0_\epsilon$ và GARP sai. Vậy $\epsilon^*=\max\{r_1,r_2\}$, nhỏ hơn hoặc bằng $1$ vì dữ liệu gốc vi phạm.
 
-(c) Người này hành xử như thể bỏ phí tới $1-\epsilon^*$ ngân sách: ở (a) là $20\%$. Có cách chọn đạt mức sống như vậy với không quá $\epsilon^*$ số tiền đã chi.
+(c) Người này hành xử như thể bỏ phí tới $1-\epsilon^*$ ngân sách: ở (a) là $20\%$. Dù người này có hàm lợi ích không bão hòa địa phương nào, có ít nhất một lần mua mà một rổ tốt ít nhất bằng rổ đã mua có giá không quá tỷ lệ $\epsilon^*$ của số tiền đã chi.
 ===
 (a) Both ratios are $\tfrac45$, so $\epsilon^*=0.8$.
 
 (b) Note that for $\epsilon<1$ the relation $x^t\,R^0_\epsilon\,x^t$ fails, so the only possible cycle is $1,2,1$. A violation occurs when $r_1\le\epsilon$, $r_2\le\epsilon$ and at least one is strict. If $\epsilon<\max r$, one step is lost and GARP holds. If $\epsilon>\max r$, both steps are $P^0_\epsilon$ and GARP fails. So $\epsilon^*=\max\{r_1,r_2\}$, at most $1$ because the original data violate GARP.
 
-(c) The person behaves as if wasting up to $1-\epsilon^*$ of the budget: in (a), $20\%$. The same standard of living could be reached with no more than $\epsilon^*$ of the money spent.
+(c) The person behaves as if wasting up to $1-\epsilon^*$ of the budget: in (a), $20\%$. Whatever locally nonsatiated utility the person has, in at least one purchase a bundle at least as good as the one bought cost at most the share $\epsilon^*$ of the money spent.
 @@ note $R^0,\ P^0,\ R$
 bộc lộ trực tiếp, bộc lộ chặt trực tiếp, bộc lộ gián tiếp
 ===
 directly revealed, strictly directly revealed, indirectly revealed preferred
-@@ src dziewulski-lanier-quah-2024 | Theorem 1 (Afriat), Definition 1 (GARP) | - | - | 2.1 | verified
+@@ src dziewulski-lanier-quah-2024 | Definition 1 (GARP), Theorem 1 (Afriat) | 7 | 7 | 2.1 | verified
+@@ src choi-kariv-muller-silverman-2014 | Consistency scores and household wealth | 1 | 1518 | Abstract | verified
 @@ src mwg | - | - | - | 3.J | to_check

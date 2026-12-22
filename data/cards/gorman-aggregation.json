@@ -38,8 +38,8 @@
   }
  ],
  "statement": {
-  "vi": "Cho $I\\ge2$ hộ với hàm lợi ích liên tục và không bão hòa địa phương, cầu đơn trị $x_i(p,w_i)$.\n\n(a) **Đủ.** Nếu trên một miền mở các hộ có dạng Gorman với $a_i$, $b$ khả vi, thì\n$$x_i(p,w_i)=\\alpha_i(p)+\\beta(p)\\,w_i,\\qquad\\alpha_i=-\\frac{\\nabla a_i}{b},\\quad\\beta=-\\frac{\\nabla b}{b},$$\nvà tổng cầu $\\sum_ix_i=\\sum_i\\alpha_i(p)+\\beta(p)\\sum_iw_i$ chỉ phụ thuộc $\\sum_iw_i$.\n\n(b) **Cần.** Cho giá $p$ cố định và các khoảng thu nhập mở $J_1,\\dots,J_I$, với $x_i(p,\\cdot)$ khả vi. Nếu $\\sum_ix_i(p,w_i)$ chỉ phụ thuộc $\\sum_iw_i$ khi $w_i\\in J_i$, thì có $\\beta(p)$ chung sao cho $\\partial_wx_i(p,w_i)=\\beta(p)$ với mọi $i$ và mọi $w_i\\in J_i$.\n\n(c) **Dạng Gorman.** Nếu $x_i(p,w_i)=\\alpha_i(p)+\\beta(p)w_i$ với $\\alpha_i,\\beta$ khả vi liên tục khi $p$ gần $\\hat p$ và $w_i$ gần $\\hat w_i$, thì ở gần $(\\hat p,\\hat w_i)$ sở thích của hộ $i$ có hàm lợi ích gián tiếp dạng Gorman, với cùng $b$ cho mọi hộ.\n\n(d) **Người đại diện.** Cho hộ $i$ có tập tiêu dùng $X_i$ và lợi ích $u_i$ sao cho dạng Gorman đúng với **mọi** thu nhập mà tập ngân sách khác rỗng. Khi đó $V(p,W)=\\sum_ia_i(p)+b(p)W$ là hàm lợi ích gián tiếp của\n$$U(X)=\\max\\Big\\{\\sum_iu_i(x_i):\\ x_i\\in X_i,\\ \\sum_ix_i\\le X\\Big\\},$$\nvà tối đa hóa $U$ cho đúng tổng cầu, với mọi cách chia thu nhập.\n\n(e) **Antonelli.** Nếu $X_i=\\mathbb{R}^L_+$ và tổng cầu chỉ phụ thuộc tổng thu nhập với **mọi** phân phối $w_i\\ge0$, thì mọi hộ có cùng một hàm cầu, và hàm đó tuyến tính theo thu nhập: $x_i(p,w)=\\beta(p)w$.",
-  "en": "Let there be $I\\ge2$ households with continuous, locally nonsatiated utilities and single-valued demand $x_i(p,w_i)$.\n\n(a) **Sufficiency.** If on an open domain the households have the Gorman form with $a_i$, $b$ differentiable, then\n$$x_i(p,w_i)=\\alpha_i(p)+\\beta(p)\\,w_i,\\qquad\\alpha_i=-\\frac{\\nabla a_i}{b},\\quad\\beta=-\\frac{\\nabla b}{b},$$\nand aggregate demand $\\sum_ix_i=\\sum_i\\alpha_i(p)+\\beta(p)\\sum_iw_i$ depends only on $\\sum_iw_i$.\n\n(b) **Necessity.** Fix $p$ and open income intervals $J_1,\\dots,J_I$, with $x_i(p,\\cdot)$ differentiable. If $\\sum_ix_i(p,w_i)$ depends only on $\\sum_iw_i$ for $w_i\\in J_i$, there is a common $\\beta(p)$ with $\\partial_wx_i(p,w_i)=\\beta(p)$ for all $i$ and all $w_i\\in J_i$.\n\n(c) **The Gorman form.** If $x_i(p,w_i)=\\alpha_i(p)+\\beta(p)w_i$ with $\\alpha_i,\\beta$ continuously differentiable for $p$ near $\\hat p$ and $w_i$ near $\\hat w_i$, then near $(\\hat p,\\hat w_i)$ the preference of household $i$ has an indirect utility of the Gorman form, with the same $b$ for all households.\n\n(d) **The representative.** Let household $i$ have consumption set $X_i$ and utility $u_i$ such that the Gorman form holds at **every** income for which the budget set is nonempty. Then $V(p,W)=\\sum_ia_i(p)+b(p)W$ is the indirect utility of\n$$U(X)=\\max\\Big\\{\\sum_iu_i(x_i):\\ x_i\\in X_i,\\ \\sum_ix_i\\le X\\Big\\},$$\nand maximizing $U$ yields aggregate demand for every distribution of income.\n\n(e) **Antonelli.** If $X_i=\\mathbb{R}^L_+$ and aggregate demand depends only on total income for **every** distribution $w_i\\ge0$, then all households have the same demand function, and it is linear in income: $x_i(p,w)=\\beta(p)w$."
+  "vi": "Cho $I\\ge2$ hộ với hàm lợi ích liên tục và không bão hòa địa phương, cầu đơn trị $x_i(p,w_i)$. Trong (a) đến (c), tập tiêu dùng là $X_i=\\gamma_i+\\mathbb{R}^L_+$ với $\\gamma_i\\in\\mathbb{R}^L$ và $w_i>p\\cdot\\gamma_i$. Trường hợp $\\gamma_i=0$ là quen thuộc, và phép tịnh tiến $x\\mapsto x-\\gamma_i$ đưa mọi trường hợp về đó.\n\n(a) **Đủ.** Nếu trên một miền mở các hộ có dạng Gorman với $a_i$, $b$ khả vi, thì\n$$x_i(p,w_i)=\\alpha_i(p)+\\beta(p)\\,w_i,\\qquad\\alpha_i=-\\frac{\\nabla a_i}{b},\\quad\\beta=-\\frac{\\nabla b}{b},$$\nvà tổng cầu $\\sum_ix_i=\\sum_i\\alpha_i(p)+\\beta(p)\\sum_iw_i$ chỉ phụ thuộc $\\sum_iw_i$.\n\n(b) **Cần.** Cho giá $p$ cố định và các khoảng thu nhập mở $J_1,\\dots,J_I$, với $x_i(p,\\cdot)$ khả vi. Nếu $\\sum_ix_i(p,w_i)$ chỉ phụ thuộc $\\sum_iw_i$ khi $w_i\\in J_i$, thì có $\\beta(p)$ chung sao cho $\\partial_wx_i(p,w_i)=\\beta(p)$ với mọi $i$ và mọi $w_i\\in J_i$.\n\n(c) **Dạng Gorman.** Nếu $x_i(p,w_i)=\\alpha_i(p)+\\beta(p)w_i$ với $\\alpha_i,\\beta$ khả vi liên tục khi $p$ gần $\\hat p$ và $w_i$ gần $\\hat w_i$, thì ở gần $(\\hat p,\\hat w_i)$ sở thích của hộ $i$ có hàm lợi ích gián tiếp dạng Gorman, với cùng $b$ cho mọi hộ.\n\n(d) **Người đại diện.** Cho $X_i$ đóng và bị chặn dưới, $a_i$ và $b$ khả vi, và $u_i$ là hàm lợi ích có $v_i=a_i+bw_i$ với **mọi** thu nhập mà tập ngân sách của hộ $i$ khác rỗng. Khi đó $V(p,W)=\\sum_ia_i(p)+b(p)W$ là hàm lợi ích gián tiếp của\n$$U(X)=\\max\\Big\\{\\sum_iu_i(x_i):\\ x_i\\in X_i,\\ \\sum_ix_i\\le X\\Big\\},$$\nxác định trên các $X$ có ít nhất một cách chia như vậy. Tối đa hóa $U$ cho đúng tổng cầu, với mọi cách chia thu nhập mà mọi tập ngân sách đều khác rỗng.\n\n(e) **Antonelli.** Nếu $X_i=\\mathbb{R}^L_+$ và tổng cầu chỉ phụ thuộc tổng thu nhập với **mọi** phân phối $w_i\\ge0$, thì mọi hộ có cùng một hàm cầu, và hàm đó tuyến tính theo thu nhập: $x_i(p,w)=\\beta(p)w$.",
+  "en": "Let there be $I\\ge2$ households with continuous, locally nonsatiated utilities and single-valued demand $x_i(p,w_i)$. In (a) to (c) consumption sets are $X_i=\\gamma_i+\\mathbb{R}^L_+$ with $\\gamma_i\\in\\mathbb{R}^L$ and $w_i>p\\cdot\\gamma_i$. The case $\\gamma_i=0$ is the usual one, and the translation $x\\mapsto x-\\gamma_i$ reduces every case to it.\n\n(a) **Sufficiency.** If on an open domain the households have the Gorman form with $a_i$, $b$ differentiable, then\n$$x_i(p,w_i)=\\alpha_i(p)+\\beta(p)\\,w_i,\\qquad\\alpha_i=-\\frac{\\nabla a_i}{b},\\quad\\beta=-\\frac{\\nabla b}{b},$$\nand aggregate demand $\\sum_ix_i=\\sum_i\\alpha_i(p)+\\beta(p)\\sum_iw_i$ depends only on $\\sum_iw_i$.\n\n(b) **Necessity.** Fix $p$ and open income intervals $J_1,\\dots,J_I$, with $x_i(p,\\cdot)$ differentiable. If $\\sum_ix_i(p,w_i)$ depends only on $\\sum_iw_i$ for $w_i\\in J_i$, there is a common $\\beta(p)$ with $\\partial_wx_i(p,w_i)=\\beta(p)$ for all $i$ and all $w_i\\in J_i$.\n\n(c) **The Gorman form.** If $x_i(p,w_i)=\\alpha_i(p)+\\beta(p)w_i$ with $\\alpha_i,\\beta$ continuously differentiable for $p$ near $\\hat p$ and $w_i$ near $\\hat w_i$, then near $(\\hat p,\\hat w_i)$ the preference of household $i$ has an indirect utility of the Gorman form, with the same $b$ for all households.\n\n(d) **The representative.** Let $X_i$ be closed and bounded below, $a_i$ and $b$ differentiable, and $u_i$ the utility with $v_i=a_i+bw_i$ at **every** income for which the budget set of household $i$ is nonempty. Then $V(p,W)=\\sum_ia_i(p)+b(p)W$ is the indirect utility of\n$$U(X)=\\max\\Big\\{\\sum_iu_i(x_i):\\ x_i\\in X_i,\\ \\sum_ix_i\\le X\\Big\\},$$\ndefined on those $X$ for which some such division exists. Maximizing $U$ yields aggregate demand for every distribution of income in which each budget set is nonempty.\n\n(e) **Antonelli.** If $X_i=\\mathbb{R}^L_+$ and aggregate demand depends only on total income for **every** distribution $w_i\\ge0$, then all households have the same demand function, and it is linear in income: $x_i(p,w)=\\beta(p)w$."
  },
  "conditions": [
   {
@@ -53,11 +53,11 @@
     "en": "It makes a transfer between two households cancel out in the aggregate."
    },
    "counterexample": {
-    "vi": "Hai hộ Cobb–Douglas với tỷ trọng hàng $1$ là $\\tfrac14$ và $\\tfrac34$, $p=(1,1)$, tổng thu nhập $8$. Chia $(4,4)$: $X_1=4$. Chia $(8,0)$: $X_1=2$.",
-    "en": "Two Cobb–Douglas households with shares of good $1$ equal to $\\tfrac14$ and $\\tfrac34$, $p=(1,1)$, total income $8$. Split $(4,4)$: $X_1=4$. Split $(8,0)$: $X_1=2$."
+    "vi": "Hai hộ Cobb–Douglas với tỷ trọng hàng $1$ là $\\tfrac14$ và $\\tfrac34$, $p=(1,1)$, tổng thu nhập $8$. Chia $(4,4)$: $X_1=4$. Chia $(6,2)$: $X_1=3$.",
+    "en": "Two Cobb–Douglas households with shares of good $1$ equal to $\\tfrac14$ and $\\tfrac34$, $p=(1,1)$, total income $8$. Split $(4,4)$: $X_1=4$. Split $(6,2)$: $X_1=3$."
    },
    "weaker": {
-    "vi": "Nếu phân phối thu nhập được cố định theo quy tắc $w_i=\\theta_iW$ và mọi hộ có sở thích vị tự (không cần giống nhau), tổng cầu vẫn đến từ một người đại diện (Eisenberg, trích dẫn). Tổng cầu khi đó phụ thuộc các $\\theta_i$.",
+    "vi": "Nếu phân phối thu nhập được cố định theo quy tắc $w_i=\\theta_iW$ và mọi hộ có sở thích vị tự (homothetic, không cần giống nhau), tổng cầu vẫn đến từ một người đại diện (Eisenberg, trích dẫn). Tổng cầu khi đó phụ thuộc các $\\theta_i$.",
     "en": "If the distribution follows a fixed rule $w_i=\\theta_iW$ and every household is homothetic (not necessarily identical), aggregate demand still comes from a representative consumer (Eisenberg, cited). It then depends on the $\\theta_i$."
    }
   },
@@ -72,8 +72,8 @@
     "en": "The Gorman form usually holds only at high enough incomes. Below that a household is at a corner and the slope changes."
    },
    "counterexample": {
-    "vi": "Hai hộ giống nhau, $u=\\ln x_1+x_2$ trên $\\mathbb{R}^2_+$, $p=(1,1)$, tổng thu nhập $4$. Chia $(2,2)$: $X_1=2$. Chia $(3{,}5;0{,}5)$: hộ hai ở góc, $X_1=1{,}5$.",
-    "en": "Two identical households, $u=\\ln x_1+x_2$ on $\\mathbb{R}^2_+$, $p=(1,1)$, total income $4$. Split $(2,2)$: $X_1=2$. Split $(3.5,0.5)$: household two is at a corner and $X_1=1.5$."
+    "vi": "Hai hộ giống nhau, $u=\\ln x_1+x_2$ (cùng sở thích với $x_1e^{x_2}$, liên tục trên $\\mathbb{R}^2_+$), $p=(1,1)$, tổng thu nhập $4$. Chia $(2,2)$: $X_1=2$. Chia $(3{,}5;0{,}5)$: hộ hai ở góc, $X_1=1{,}5$.",
+    "en": "Two identical households, $u=\\ln x_1+x_2$ (the same preference as $x_1e^{x_2}$, continuous on $\\mathbb{R}^2_+$), $p=(1,1)$, total income $4$. Split $(2,2)$: $X_1=2$. Split $(3.5,0.5)$: household two is at a corner and $X_1=1.5$."
    },
    "weaker": {
     "vi": "Nếu dạng Gorman phải đúng tới tận thu nhập $0$ trên $\\mathbb{R}^L_+$, phần (e) cho thấy chỉ còn trường hợp vị tự và giống hệt nhau.",
@@ -132,8 +132,8 @@
     "en": "(d) Interchange the two maximizations."
    },
    "argument": {
-    "vi": "Chọn $X$ với $p\\cdot X\\le W$ rồi chia $X$ cho các hộ, cũng như chọn các $x_i\\in X_i$ với $\\sum_ip\\cdot x_i\\le W$, cũng như chia $W=\\sum_iw_i$ rồi để mỗi hộ tối ưu:\n$$\\max_{p\\cdot X\\le W}U(X)=\\max_{\\sum_iw_i=W}\\sum_iv_i(p,w_i)=\\sum_ia_i(p)+b(p)W.$$\nDấu bằng cuối dùng dạng Gorman ở mọi thu nhập có ngân sách khác rỗng, và cho thấy mọi cách chia đều đạt giá trị lớn nhất. Vậy với mọi cách chia, $X=\\sum_ix_i(p,w_i)$ tối đa hóa $U$. Nó là nghiệm duy nhất, vì nghiệm nào cũng là tổng cầu của một cách chia, mà tổng cầu không phụ thuộc cách chia.",
-    "en": "Choosing $X$ with $p\\cdot X\\le W$ and dividing $X$ among households is the same as choosing $x_i\\in X_i$ with $\\sum_ip\\cdot x_i\\le W$, and the same as dividing $W=\\sum_iw_i$ and letting each household optimize:\n$$\\max_{p\\cdot X\\le W}U(X)=\\max_{\\sum_iw_i=W}\\sum_iv_i(p,w_i)=\\sum_ia_i(p)+b(p)W.$$\nThe last equality uses the Gorman form at every income with a nonempty budget set, and it shows that every division attains the maximum. So for every division $X=\\sum_ix_i(p,w_i)$ maximizes $U$. It is the only solution, because each solution is the aggregate demand of some division, and aggregate demand does not depend on the division."
+    "vi": "$U$ xác định tốt: tập $\\{(x_i):x_i\\in X_i,\\ \\sum_ix_i\\le X\\}$ đóng và bị chặn (các $X_i$ bị chặn dưới), nên cực đại đạt được khi tập này khác rỗng. Chọn $X$ với $p\\cdot X\\le W$ rồi chia $X$ cho các hộ, cũng như chọn các $x_i\\in X_i$ với $\\sum_ip\\cdot x_i\\le W$, cũng như chia $W=\\sum_iw_i$ rồi để mỗi hộ tối ưu:\n$$\\max_{p\\cdot X\\le W}U(X)=\\max_{\\sum_iw_i=W}\\sum_iv_i(p,w_i)=\\sum_ia_i(p)+b(p)W.$$\nDấu bằng cuối dùng dạng Gorman ở mọi thu nhập có ngân sách khác rỗng, và cho thấy mọi cách chia đều đạt giá trị lớn nhất. Vậy với mọi cách chia, $X=\\sum_ix_i(p,w_i)$ tối đa hóa $U$. \n\n*Nghiệm duy nhất.* Cho $\\bar X$ là một nghiệm tại $(\\bar p,W)$. $V$ tăng ngặt theo $W$, nên $\\bar p\\cdot\\bar X=W$. Với $p$ gần $\\bar p$, $V(p,p\\cdot\\bar X)\\ge U(\\bar X)=V(\\bar p,W)$, dấu bằng tại $\\bar p$. Đạo hàm theo $p$ bằng $0$ tại $\\bar p$, như trong chứng minh Roy: $\\sum_i\\nabla a_i+W\\nabla b+b\\bar X=0$. Đẳng thức này xác định $\\bar X$.",
+    "en": "$U$ is well defined: the set $\\{(x_i):x_i\\in X_i,\\ \\sum_ix_i\\le X\\}$ is closed and bounded (the $X_i$ are bounded below), so the maximum is attained when the set is nonempty. Choosing $X$ with $p\\cdot X\\le W$ and dividing $X$ among households is the same as choosing $x_i\\in X_i$ with $\\sum_ip\\cdot x_i\\le W$, and the same as dividing $W=\\sum_iw_i$ and letting each household optimize:\n$$\\max_{p\\cdot X\\le W}U(X)=\\max_{\\sum_iw_i=W}\\sum_iv_i(p,w_i)=\\sum_ia_i(p)+b(p)W.$$\nThe last equality uses the Gorman form at every income with a nonempty budget set, and it shows that every division attains the maximum. So for every division $X=\\sum_ix_i(p,w_i)$ maximizes $U$. \n\n*Uniqueness.* Let $\\bar X$ be a solution at $(\\bar p,W)$. $V$ is strictly increasing in $W$, so $\\bar p\\cdot\\bar X=W$. For $p$ near $\\bar p$, $V(p,p\\cdot\\bar X)\\ge U(\\bar X)=V(\\bar p,W)$, with equality at $\\bar p$. The derivative in $p$ vanishes at $\\bar p$, as in the proof of Roy's identity: $\\sum_i\\nabla a_i+W\\nabla b+b\\bar X=0$. This equation determines $\\bar X$."
    },
    "uses": [
     1,
@@ -204,8 +204,8 @@
     }
    ],
    "solution": {
-    "vi": "(a) $x_{i1}=\\gamma_{i1}+\\dfrac{\\beta(w_i-p\\cdot\\gamma_i)}{p_1}$, $x_{i2}=\\gamma_{i2}+\\dfrac{(1-\\beta)(w_i-p\\cdot\\gamma_i)}{p_2}$.\n\n(b) $e^{u_i}$ tại nghiệm là $\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}(w_i-p\\cdot\\gamma_i)$. Vậy $b(p)=\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}$, $a_i(p)=-b(p)\\,p\\cdot\\gamma_i$.\n\n(c) $X=\\sum\\gamma_i+\\tfrac12(8-2)(1,1)=(1,1)+(3,3)=(4,4)$, với mọi cách chia có $w_i>1$.",
-    "en": "(a) $x_{i1}=\\gamma_{i1}+\\dfrac{\\beta(w_i-p\\cdot\\gamma_i)}{p_1}$, $x_{i2}=\\gamma_{i2}+\\dfrac{(1-\\beta)(w_i-p\\cdot\\gamma_i)}{p_2}$.\n\n(b) $e^{u_i}$ at the solution is $\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}(w_i-p\\cdot\\gamma_i)$. So $b(p)=\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}$ and $a_i(p)=-b(p)\\,p\\cdot\\gamma_i$.\n\n(c) $X=\\sum\\gamma_i+\\tfrac12(8-2)(1,1)=(1,1)+(3,3)=(4,4)$ for every split with $w_i>1$."
+    "vi": "(a) $x_{i1}=\\gamma_{i1}+\\dfrac{\\beta(w_i-p\\cdot\\gamma_i)}{p_1}$, $x_{i2}=\\gamma_{i2}+\\dfrac{(1-\\beta)(w_i-p\\cdot\\gamma_i)}{p_2}$.\n\n(b) $e^{u_i}$ biểu diễn cùng sở thích và mở rộng liên tục tới $\\{x\\ge\\gamma_i\\}$. Giá trị của nó tại nghiệm là $\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}(w_i-p\\cdot\\gamma_i)$. Vậy $b(p)=\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}$, $a_i(p)=-b(p)\\,p\\cdot\\gamma_i$.\n\n(c) $X=\\sum\\gamma_i+\\tfrac12(8-2)(1,1)=(1,1)+(3,3)=(4,4)$, với mọi cách chia có $w_i>1$.",
+    "en": "(a) $x_{i1}=\\gamma_{i1}+\\dfrac{\\beta(w_i-p\\cdot\\gamma_i)}{p_1}$, $x_{i2}=\\gamma_{i2}+\\dfrac{(1-\\beta)(w_i-p\\cdot\\gamma_i)}{p_2}$.\n\n(b) $e^{u_i}$ represents the same preference and extends continuously to $\\{x\\ge\\gamma_i\\}$. Its value at the solution is $\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}(w_i-p\\cdot\\gamma_i)$. So $b(p)=\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}$ and $a_i(p)=-b(p)\\,p\\cdot\\gamma_i$.\n\n(c) $X=\\sum\\gamma_i+\\tfrac12(8-2)(1,1)=(1,1)+(3,3)=(4,4)$ for every split with $w_i>1$."
    }
   },
   {
@@ -247,19 +247,10 @@
   {
    "source_id": "ocw-14121-l5",
    "ch": "",
-   "section": "Lecture 5: Demand Aggregation",
-   "result": "Slides 24 to 29",
-   "pdf_page": null,
-   "printed_page": null,
-   "status": "verified"
-  },
-  {
-   "source_id": "oyama-aggregate",
-   "ch": "",
-   "section": "4. Aggregate Demand",
-   "result": "Slides 2, 3, 12, 13; Definitions 4.1, 4.2",
-   "pdf_page": null,
-   "printed_page": null,
+   "section": "Lecture 5",
+   "result": "Theorem on Gorman form",
+   "pdf_page": 24,
+   "printed_page": 24,
    "status": "verified"
   },
   {
@@ -267,7 +258,7 @@
    "ch": "",
    "section": "Representative consumer",
    "result": "Antonelli's Theorem",
-   "pdf_page": null,
+   "pdf_page": 7,
    "printed_page": null,
    "status": "verified"
   },

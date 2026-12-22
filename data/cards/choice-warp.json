@@ -58,15 +58,15 @@
   }
  ],
  "statement": {
-  "vi": "(a) Nếu $(\\mathcal B,C)$ hợp lý hóa được thì WARP đúng.\n\n(b) **Đủ thực đơn.** Nếu WARP đúng và $\\mathcal B$ chứa mọi tập con khác rỗng của $X$ có không quá ba phần tử, thì có đúng một sở thích đầy đủ và bắc cầu hợp lý hóa $C$, và đó là $\\succsim^*$.\n\n(c) **Tách WARP.** Xét hai tính chất cho $A\\subseteq B$ trong $\\mathcal B$:\n($\\alpha$) $x\\in A$ và $x\\in C(B)$ kéo theo $x\\in C(A)$;\n($\\beta$) $x,y\\in C(A)$ và $y\\in C(B)$ kéo theo $x\\in C(B)$.\nWARP kéo theo $\\alpha$ và $\\beta$. Nếu $\\mathcal B$ đóng với phép giao khác rỗng, chiều ngược lại cũng đúng.\n\n(d) **Trường hợp cầu.** Cho hàm cầu đơn trị $x(p,w)$ với $p\\cdot x(p,w)=w$, thỏa WARP trên các tập ngân sách. Nếu giá đổi từ $p$ sang $p'$ và thu nhập được bù thành $w'=p'\\cdot x(p,w)$, thì\n$$(p'-p)\\cdot\\big(x(p',w')-x(p,w)\\big)\\le0,$$\nvà dấu là $<$ khi $x(p',w')\\ne x(p,w)$.",
-  "en": "(a) If $(\\mathcal B,C)$ is rationalizable, WARP holds.\n\n(b) **Enough menus.** If WARP holds and $\\mathcal B$ contains every nonempty subset of $X$ with at most three elements, then exactly one complete and transitive preference rationalizes $C$, and it is $\\succsim^*$.\n\n(c) **Splitting WARP.** Consider two properties for $A\\subseteq B$ in $\\mathcal B$:\n($\\alpha$) $x\\in A$ and $x\\in C(B)$ imply $x\\in C(A)$;\n($\\beta$) $x,y\\in C(A)$ and $y\\in C(B)$ imply $x\\in C(B)$.\nWARP implies $\\alpha$ and $\\beta$. If $\\mathcal B$ is closed under nonempty intersections, the converse also holds.\n\n(d) **The case of demand.** Let $x(p,w)$ be a single-valued demand function with $p\\cdot x(p,w)=w$ that satisfies WARP on budget sets. If prices change from $p$ to $p'$ and income is compensated to $w'=p'\\cdot x(p,w)$, then\n$$(p'-p)\\cdot\\big(x(p',w')-x(p,w)\\big)\\le0,$$\nwith strict inequality when $x(p',w')\\ne x(p,w)$."
+  "vi": "(a) Nếu $(\\mathcal B,C)$ hợp lý hóa được thì WARP đúng.\n\n(b) **Đủ thực đơn.** Nếu WARP đúng và $\\mathcal B$ chứa mọi tập con khác rỗng của $X$ có không quá ba phần tử, thì có đúng một sở thích đầy đủ và bắc cầu hợp lý hóa $C$, và đó là $\\succsim^*$.\n\n(c) **Tách WARP.** Xét hai tính chất cho $A\\subseteq B$ trong $\\mathcal B$:\n($\\alpha$) $x\\in A$ và $x\\in C(B)$ kéo theo $x\\in C(A)$;\n($\\beta$) $x,y\\in C(A)$ và $y\\in C(B)$ kéo theo $x\\in C(B)$.\nWARP kéo theo $\\alpha$ và $\\beta$. Nếu $\\mathcal B$ đóng với phép giao khác rỗng, chiều ngược lại cũng đúng.\n\n(d) **Trường hợp cầu.** Cho hàm cầu đơn trị $x(p,w)$, $p\\gg0$, $w>0$, với $p\\cdot x(p,w)=w$, thỏa WARP trên các tập ngân sách $\\{x\\in\\mathbb{R}^L_+:p\\cdot x\\le w\\}$. Cho $p'\\gg0$. Nếu giá đổi từ $p$ sang $p'$ và thu nhập được bù thành $w'=p'\\cdot x(p,w)$, thì\n$$(p'-p)\\cdot\\big(x(p',w')-x(p,w)\\big)\\le0,$$\nvà dấu là $<$ khi $x(p',w')\\ne x(p,w)$.",
+  "en": "(a) If $(\\mathcal B,C)$ is rationalizable, WARP holds.\n\n(b) **Enough menus.** If WARP holds and $\\mathcal B$ contains every nonempty subset of $X$ with at most three elements, then exactly one complete and transitive preference rationalizes $C$, and it is $\\succsim^*$.\n\n(c) **Splitting WARP.** Consider two properties for $A\\subseteq B$ in $\\mathcal B$:\n($\\alpha$) $x\\in A$ and $x\\in C(B)$ imply $x\\in C(A)$;\n($\\beta$) $x,y\\in C(A)$ and $y\\in C(B)$ imply $x\\in C(B)$.\nWARP implies $\\alpha$ and $\\beta$. If $\\mathcal B$ is closed under nonempty intersections, the converse also holds.\n\n(d) **The case of demand.** Let $x(p,w)$, $p\\gg0$, $w>0$, be a single-valued demand function with $p\\cdot x(p,w)=w$ that satisfies WARP on the budget sets $\\{x\\in\\mathbb{R}^L_+:p\\cdot x\\le w\\}$. Let $p'\\gg0$. If prices change from $p$ to $p'$ and income is compensated to $w'=p'\\cdot x(p,w)$, then\n$$(p'-p)\\cdot\\big(x(p',w')-x(p,w)\\big)\\le0,$$\nwith strict inequality when $x(p',w')\\ne x(p,w)$."
  },
  "conditions": [
   {
    "viz_key": "triples",
    "cond": {
-    "vi": "$\\mathcal B$ chứa mọi tập có không quá ba phần tử (trong (b))",
-    "en": "$\\mathcal B$ contains every set with at most three elements (in (b))"
+    "vi": "$\\mathcal B$ chứa mọi tập khác rỗng có không quá ba phần tử (trong (b))",
+    "en": "$\\mathcal B$ contains every nonempty set with at most three elements (in (b))"
    },
    "role": {
     "vi": "Cặp cho tính đầy đủ của $\\succsim^*$. Bộ ba cho tính bắc cầu.",
@@ -77,8 +77,8 @@
     "en": "$X=\\{a,b,c\\}$, $\\mathcal B=\\{\\{a,b\\},\\{b,c\\},\\{a,c\\}\\}$, $C(\\{a,b\\})=\\{a\\}$, $C(\\{b,c\\})=\\{b\\}$, $C(\\{a,c\\})=\\{c\\}$. No two menus share two elements, so WARP holds. But $a\\succ^*b\\succ^*c\\succ^*a$, which no transitive preference rationalizes."
    },
    "weaker": {
-    "vi": "Với họ $\\mathcal B$ bất kỳ, điều kiện cần và đủ là tiên đề congruence của Richter: nếu $x$ được bộc lộ gián tiếp là tốt ít nhất bằng $y$ (qua một chuỗi hữu hạn) và $y\\in C(B)$, $x\\in B$, thì $x\\in C(B)$. (Trích dẫn.) Với tập ngân sách tuyến tính, đó là SARP. Xem thẻ Afriat.",
-    "en": "For an arbitrary family $\\mathcal B$ the necessary and sufficient condition is Richter's congruence axiom: if $x$ is indirectly revealed at least as good as $y$ (through a finite chain) and $y\\in C(B)$, $x\\in B$, then $x\\in C(B)$. (Cited.) For linear budget sets this is SARP. See the Afriat card."
+    "vi": "Với họ $\\mathcal B$ bất kỳ, điều kiện cần và đủ là tiên đề congruence của Richter: nếu $x$ được bộc lộ gián tiếp là tốt ít nhất bằng $y$ (qua một chuỗi hữu hạn) và $y\\in C(B)$, $x\\in B$, thì $x\\in C(B)$. (Trích dẫn.) Với tập ngân sách tuyến tính và cầu đơn trị, đó là SARP. Xem thẻ Afriat.",
+    "en": "For an arbitrary family $\\mathcal B$ the necessary and sufficient condition is Richter's congruence axiom: if $x$ is indirectly revealed at least as good as $y$ (through a finite chain) and $y\\in C(B)$, $x\\in B$, then $x\\in C(B)$. (Cited.) For linear budget sets and single-valued demand this is SARP. See the Afriat card."
    }
   },
   {
@@ -88,8 +88,8 @@
     "en": "WARP"
    },
    "role": {
-    "vi": "Là điều kiện nhất quán duy nhất đặt lên dữ liệu. Nó được dùng ở cả ba chỗ của chứng minh (b): bắc cầu, và hai chiều của đẳng thức $C(B)=C^*(B)$.",
-    "en": "It is the only consistency requirement on the data. The proof of (b) uses it for transitivity and for the equality $C(B)=C^*(B)$."
+    "vi": "Là điều kiện nhất quán duy nhất đặt lên dữ liệu. Chứng minh (b) dùng nó hai lần: cho tính bắc cầu của $\\succsim^*$, và để thấy rằng nếu $x\\in B$ và $x\\succsim^*y$ với mọi $y\\in B$ thì $x\\in C(B)$.",
+    "en": "It is the only consistency requirement on the data. The proof of (b) uses it twice: for transitivity of $\\succsim^*$, and to show that $x\\in B$ with $x\\succsim^*y$ for all $y\\in B$ implies $x\\in C(B)$."
    },
    "counterexample": {
     "vi": "$C(\\{a,b\\})=\\{a\\}$, $C(\\{a,b,c\\})=\\{b\\}$ (hiệu ứng mồi nhử: $c$ làm $b$ trông hấp dẫn hơn). $\\alpha$ hỏng: $b$ được chọn từ tập lớn nhưng không từ tập con chứa nó.",
@@ -108,8 +108,8 @@
     "en": "Facing three options, the chooser must choose. If choosing nothing is allowed, a cycle can hide."
    },
    "counterexample": {
-    "vi": "Thêm $\\{a,b,c\\}$ vào ví dụ có vòng ở trên với $C(\\{a,b,c\\})=\\varnothing$. WARP vẫn đúng một cách tầm thường, $\\mathcal B$ có đủ bộ ba, và vẫn không có sở thích bắc cầu nào.",
-    "en": "Add $\\{a,b,c\\}$ to the cyclic example above with $C(\\{a,b,c\\})=\\varnothing$. WARP still holds trivially, $\\mathcal B$ has all triples, and still no transitive preference exists."
+    "vi": "Thêm vào ví dụ có vòng ở trên tập $\\{a,b,c\\}$ với $C(\\{a,b,c\\})=\\varnothing$ và các tập một phần tử với $C(\\{x\\})=\\{x\\}$. $\\mathcal B$ giờ chứa mọi tập khác rỗng, WARP vẫn đúng, và vẫn không có sở thích bắc cầu nào.",
+    "en": "Add to the cyclic example above the set $\\{a,b,c\\}$ with $C(\\{a,b,c\\})=\\varnothing$ and the singletons with $C(\\{x\\})=\\{x\\}$. Now $\\mathcal B$ contains every nonempty set, WARP still holds, and still no transitive preference exists."
    },
    "weaker": null
   }
@@ -155,6 +155,7 @@
     "en": "If $x\\in C(B)$, then $x\\succsim^*y$ for all $y\\in B$ by definition. Conversely, let $x\\in B$ and $x\\succsim^*y$ for all $y\\in B$. Take $y\\in C(B)$. $x$ is chosen from a set containing $y$, and $y\\in C(B)$, so WARP gives $x\\in C(B)$. *Uniqueness:* if $\\succsim$ rationalizes $C$, then $x\\succsim y\\iff x\\in C(\\{x,y\\})$, so pairs determine $\\succsim$."
    },
    "uses": [
+    1,
     2,
     3
    ]
@@ -204,8 +205,8 @@
     "en": "Behavioral economics"
    },
    "where": {
-    "vi": "Các mô hình như lựa chọn hai bước của Manzini và Mariotti (2007) được mô tả bằng cách chỉ ra chúng vi phạm phần nào của WARP: $\\alpha$, $\\beta$, hay chỉ tính bắc cầu trên các cặp. Xem bài tập 3.",
-    "en": "Models such as the two-stage choice of Manzini and Mariotti (2007) are described by the part of WARP they violate: $\\alpha$, $\\beta$, or only transitivity on pairs. See exercise 3."
+    "vi": "Các mô hình như lựa chọn hai bước của Manzini và Mariotti (2007) được mô tả bằng cách chỉ ra chúng vi phạm tính nhất quán nào: $\\alpha$, $\\beta$, hay tính bắc cầu trên các cặp. Xem bài tập 3.",
+    "en": "Models such as the two-stage choice of Manzini and Mariotti (2007) are described by the consistency property they violate: $\\alpha$, $\\beta$, or transitivity on pairs. See exercise 3."
    }
   }
  ],
@@ -280,27 +281,45 @@
    "source_id": "rubinstein-lnmt",
    "ch": "",
    "section": "Lecture 3",
-   "result": "Rationalization with two- and three-element sets; the weak axiom",
-   "pdf_page": null,
-   "printed_page": null,
+   "result": "Proposition on the weak axiom with sets of size 2 and 3",
+   "pdf_page": 46,
+   "printed_page": 32,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-choice",
+   "ch": "",
+   "section": "11",
+   "result": "Theorem 30 and note 7",
+   "pdf_page": 14,
+   "printed_page": 14,
    "status": "verified"
   },
   {
    "source_id": "border-choice",
    "ch": "",
    "section": "",
-   "result": "Theorem 30, Definition 18 (congruence), Proposition 24",
-   "pdf_page": null,
-   "printed_page": 14,
+   "result": "Definition 18 (Congruence Axiom)",
+   "pdf_page": 11,
+   "printed_page": 11,
    "status": "verified"
   },
   {
    "source_id": "levin-milgrom-choice",
    "ch": "",
-   "section": "",
+   "section": "3 Choice and Revealed Preferences",
    "result": "Proposition 2",
-   "pdf_page": null,
+   "pdf_page": 7,
    "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "manzini-mariotti-2007",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1824,
    "status": "verified"
   },
   {

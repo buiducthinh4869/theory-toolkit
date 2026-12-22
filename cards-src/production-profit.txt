@@ -75,11 +75,11 @@ Lồi để mọi điểm ngoài $Y$ bị tách bởi một mức giá. Tự do 
 ===
 Convexity separates every point outside $Y$ by some price. Free disposal makes that price nonnegative.
 @@ counter
-$Y=\{y\le(0,0)\}\cup\{y\le(-1,1)\}$: chỉ có hai lựa chọn, không làm gì hoặc xây một nhà máy. $\pi(p)=\max\{0,p_2-p_1\}$, giống hệt khi cho phép mọi quy mô ở giữa. Điểm $(-\tfrac12,\tfrac12)$ nằm trong tập khôi phục nhưng không thuộc $Y$.
+$Y=\{y\le(0,0)\}\cup\{y\le(-1,1)\}$: chỉ có hai lựa chọn, không làm gì hoặc xây một nhà máy. $\pi(p)=\max\{0,p_2-p_1\}$, giống hệt khi cho phép mọi quy mô ở giữa. Điểm $(-\tfrac12,\tfrac12)$ nằm trong tập khôi phục nhưng không thuộc $Y$. Thiếu tự do vứt bỏ: $Y=\{0\}$ đóng, lồi, $\pi\equiv0$, và tập khôi phục là $-\mathbb{R}^L_+\ne Y$.
 ===
-$Y=\{y\le(0,0)\}\cup\{y\le(-1,1)\}$: do nothing or build one plant. $\pi(p)=\max\{0,p_2-p_1\}$, the same as when every scale in between is allowed. The point $(-\tfrac12,\tfrac12)$ is in the recovered set but not in $Y$.
+$Y=\{y\le(0,0)\}\cup\{y\le(-1,1)\}$: do nothing or build one plant. $\pi(p)=\max\{0,p_2-p_1\}$, the same as when every scale in between is allowed. The point $(-\tfrac12,\tfrac12)$ is in the recovered set but not in $Y$. Without free disposal: $Y=\{0\}$ is closed and convex, $\pi\equiv0$, and the recovered set is $-\mathbb{R}^L_+\ne Y$.
 @@ weaker
-Nói chung công thức (d) cho bao lồi đóng của $Y$ cộng với $-\mathbb{R}^L_+$, và với mục đích dự đoán cung ở giá cho trước thì hai tập cho cùng lợi nhuận.
+Nói chung công thức (d) cho bao lồi đóng của tập $Y-\mathbb{R}^L_+$, và với mục đích dự đoán cung ở giá cho trước thì hai tập cho cùng lợi nhuận.
 ===
 In general formula (d) returns the closed convex hull of $Y-\mathbb{R}^L_+$, and both sets give the same profit at given prices.
 @@ sketch
@@ -130,7 +130,7 @@ Chiều $\subseteq$ là định nghĩa. Nếu $y^0\notin Y$, định lý tách m
 (d) Recovering the technology.
 --
 The inclusion $\subseteq$ is the definition. If $y^0\notin Y$, strong separation gives $p\ne0$ with $p\cdot y^0>\sup_{y\in Y}p\cdot y=\pi(p)$. If $p_\ell<0$, take $y\in Y$ and lower $y_\ell$ without limit (free disposal): $p\cdot y\to\infty$, against a finite supremum. So $p\ge0$, and $y^0$ is not in the right side.
-@@ step 1
+@@ step
 (e) Lợi suất không giảm.
 --
 Nếu có $y\in Y$ với $p\cdot y>0$ thì $\alpha y\in Y$ với mọi $\alpha>1$ và $p\cdot\alpha y\to\infty$. Nếu không có, $\pi(p)\le0$, và bằng $0$ khi $0\in Y$.
@@ -185,13 +185,13 @@ The cheapest cost of one unit is $2\sqrt{w_1w_2}$.
 @@ sol
 (a) Lợi suất không đổi, nên lợi nhuận lớn nhất ở sản lượng $q$ là $(p-2\sqrt{w_1w_2})q$. $\pi=0$ khi $p\le2\sqrt{w_1w_2}$, $\pi=\infty$ khi $p>2\sqrt{w_1w_2}$.
 
-(b) Mọi bội của kế hoạch $\big(-\sqrt{w_2/w_1},-\sqrt{w_1/w_2},1\big)$, kể cả $0$: $y(p)$ là một tia, và $\pi$ gãy ở đó.
+(b) Mọi bội không âm của kế hoạch $\big(-\sqrt{w_2/w_1},-\sqrt{w_1/w_2},1\big)$, kể cả $0$: $y(p)$ là một tia. $\pi$ nhảy từ $0$ lên $\infty$ khi qua giá này, nên (c) không áp dụng.
 
 (c) Giá cao hơn thì không có cung hữu hạn. Giá thấp hơn thì cung bằng $0$.
 ===
 (a) Returns are constant, so the largest profit at output $q$ is $(p-2\sqrt{w_1w_2})q$. $\pi=0$ when $p\le2\sqrt{w_1w_2}$ and $\pi=\infty$ when $p>2\sqrt{w_1w_2}$.
 
-(b) Every multiple of the plan $\big(-\sqrt{w_2/w_1},-\sqrt{w_1/w_2},1\big)$, including $0$: $y(p)$ is a ray, and $\pi$ has a kink there.
+(b) Every nonnegative multiple of the plan $\big(-\sqrt{w_2/w_1},-\sqrt{w_1/w_2},1\big)$, including $0$: $y(p)$ is a ray. $\pi$ jumps from $0$ to $\infty$ across this price, so (c) does not apply.
 
 (c) At a higher price there is no finite supply. At a lower price supply is $0$.
 @@ ex 3
@@ -218,6 +218,7 @@ Try $Y=\operatorname{co}\{y^1,\dots,y^T\}-\mathbb{R}^L_+$.
 tập sản xuất, hàm lợi nhuận, cung ròng
 ===
 production set, profit function, net supply
-@@ src levin-milgrom-producer | Propositions 1 to 3 | - | 7 | - | verified
-@@ src border-profit-cost | Profit function convex; recoverability | - | 1 | - | verified
+@@ src levin-milgrom-producer | Proposition 1 | 7 | 7 | - | verified
+@@ src border-profit-cost | Profit function convex | 1 | 1 | - | verified
+@@ src border-profit-cost | Unique maximizer and derivative | 4 | 4 | Comparative statics | verified
 @@ src mwg | Propositions 5.B.1, 5.C.1 | - | - | 5.B, 5.C | to_check

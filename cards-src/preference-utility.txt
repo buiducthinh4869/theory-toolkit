@@ -66,9 +66,9 @@ Thiếu đầy đủ, có thể dùng một họ hàm: $x\succsim y$ khi $u_i(x)
 Without completeness a family of functions can be used: $x\succsim y$ when $u_i(x)\ge u_i(y)$ for all $i$.
 @@ cond cont | $\succsim$ liên tục (trong (c), (d)) | $\succsim$ continuous (in (c), (d))
 @@ role
-Làm cho $\{y:x\succ y\}$ và $\{y:y\succ x\}$ mở. Nhờ vậy giữa hai bậc luôn có bậc trung gian, và một tập đếm được là đủ để phân biệt mọi bậc.
+Làm cho $\{y:x\succ y\}$ và $\{y:y\succ x\}$ mở. Cùng với tính liên thông của $X$, điều này cho một bậc trung gian giữa hai bậc bất kỳ, và một tập đếm được là đủ để phân biệt mọi bậc.
 ===
-It makes $\{y:x\succ y\}$ and $\{y:y\succ x\}$ open. So between two ranks there is always an intermediate one, and a countable set is enough to tell all ranks apart.
+It makes $\{y:x\succ y\}$ and $\{y:y\succ x\}$ open. Together with connectedness of $X$, this puts an intermediate rank between any two, and a countable set is enough to tell all ranks apart.
 @@ counter
 Thứ tự từ điển: $x_n=(1+\tfrac1n,0)\succ(1,1)$ với mọi $n$, nhưng giới hạn $(1,0)\prec(1,1)$. Phần (e) chứng minh nó không có hàm lợi ích.
 ===
@@ -90,6 +90,19 @@ $X=[0,1]\cup[2,3]$ with the usual order: $2\succ1$ but nothing lies between them
 Kết luận (c) đúng với mọi $X\subseteq\mathbb{R}^n$, không cần liên thông. Chứng minh cần thêm bổ đề khoảng trống của Debreu. (Trích dẫn.)
 ===
 Conclusion (c) holds for every $X\subseteq\mathbb{R}^n$, connected or not. The proof needs Debreu's gap lemma in addition. (Cited.)
+@@ cond - | $\succsim$ đơn điệu mạnh (trong (d)) | $\succsim$ strongly monotone (in (d))
+@@ role
+Làm cho đường chéo cắt mỗi lớp bàng quan đúng một lần.
+===
+It makes the diagonal meet each indifference class exactly once.
+@@ counter
+Bàng quan hoàn toàn trên $\mathbb{R}^n_+$: đầy đủ, bắc cầu, liên tục, nhưng mọi $\alpha\ge0$ đều thỏa $x\sim\alpha\mathbf 1$.
+===
+Complete indifference on $\mathbb{R}^n_+$ is complete, transitive and continuous, but every $\alpha\ge0$ satisfies $x\sim\alpha\mathbf 1$.
+@@ weaker
+Chỉ cần $x\ge y\Rightarrow x\succsim y$ và $\alpha>\alpha'\Rightarrow\alpha\mathbf 1\succ\alpha'\mathbf 1$. Xem bài tập 1.
+===
+It is enough that $x\ge y\Rightarrow x\succsim y$ and $\alpha>\alpha'\Rightarrow\alpha\mathbf 1\succ\alpha'\mathbf 1$. See exercise 1.
 @@ sketch
 Chọn một tập đếm được trù mật, gán số cho tập đó trước, rồi điền phần còn lại bằng cận trên đúng. Tính liên thông và liên tục cho biết giữa hai bậc bất kỳ luôn có một phần tử của tập đếm được, nên hàm điền vào vừa đúng thứ tự vừa không nhảy.
 ===
@@ -130,7 +143,7 @@ Nếu $x\succsim y$ thì $u(x)\ge u(y)$ theo bắc cầu. Nếu $x\succ y$, dùn
 If all points are indifferent, take $u$ constant. Otherwise remove from $D$ the best and worst points of $X$ (if any) and merge indifferent points. Call the result $D'$. By (c1), $D'$ is nonempty, between two elements there is always a third, and $D'$ has no greatest or least element. By Cantor's theorem every countable total order of this kind is isomorphic to $\mathbb{Q}\cap(0,1)$: there is an order-preserving bijection $\varphi:D'\to\mathbb{Q}\cap(0,1)$. Put
 $$u(x)=\sup\{\varphi(d):d\in D',\ x\succsim d\},\qquad\sup\varnothing=0.$$
 If $x\succsim y$, then $u(x)\ge u(y)$ by transitivity. If $x\succ y$, apply (c1) twice to get $x\succ d\succ d'\succ y$. Then $u(x)\ge\varphi(d)>\varphi(d')\ge u(y)$.
-@@ step 2,3
+@@ step 1,2,3
 (c3) $u$ liên tục.
 --
 Cho $q=\varphi(d)$ hữu tỷ trong $(0,1)$. Nếu $x\succ d$, có $d''\in D'$ với $x\succ d''\succ d$, nên $u(x)\ge\varphi(d'')>q$. Nếu $d\succsim x$, mọi $d''\precsim x$ có $\varphi(d'')\le q$, nên $u(x)\le q$. Vậy $\{u>q\}=\{x:x\succ d\}$, là tập mở. Tương tự $\{u<q\}=\{x:d\succ x\}$ mở. Với số thực $a$ bất kỳ, $\{u>a\}$ và $\{u<a\}$ là $\varnothing$, $X$, hoặc hợp của các tập như trên với $q>a$ hoặc $q<a$, nên cũng mở.
@@ -138,7 +151,7 @@ Cho $q=\varphi(d)$ hữu tỷ trong $(0,1)$. Nếu $x\succ d$, có $d''\in D'$ v
 (c3) $u$ is continuous.
 --
 Let $q=\varphi(d)$ be rational in $(0,1)$. If $x\succ d$, there is $d''\in D'$ with $x\succ d''\succ d$, so $u(x)\ge\varphi(d'')>q$. If $d\succsim x$, every $d''\precsim x$ has $\varphi(d'')\le q$, so $u(x)\le q$. Hence $\{u>q\}=\{x:x\succ d\}$, an open set. In the same way $\{u<q\}=\{x:d\succ x\}$ is open. For any real $a$, the sets $\{u>a\}$ and $\{u<a\}$ are $\varnothing$, $X$, or unions of sets of this kind with $q>a$ or $q<a$, so they are open too.
-@@ step 1,2
+@@ step 1,2,4
 (d) Dựng trực tiếp trên đường chéo.
 --
 Đặt $A^+=\{\alpha\ge0:\alpha\mathbf 1\succsim x\}$, $A^-=\{\alpha\ge0:x\succsim\alpha\mathbf 1\}$. Cả hai đóng vì $\succsim$ liên tục, và khác rỗng: $1+\max_ix_i\in A^+$, $0\in A^-$ theo đơn điệu. Theo tính đầy đủ $A^+\cup A^-=[0,\infty)$, một tập liên thông, nên $A^+\cap A^-\ne\varnothing$. Phần tử chung là duy nhất vì $\alpha>\alpha'$ kéo theo $\alpha\mathbf 1\succ\alpha'\mathbf 1$. Đơn điệu và bắc cầu cho $x\succsim y\iff u(x)\mathbf 1\succsim u(y)\mathbf 1\iff u(x)\ge u(y)$. Cuối cùng $\{u\ge a\}=\{x:x\succsim a\mathbf 1\}$ và $\{u\le a\}=\{x:a\mathbf 1\succsim x\}$ đóng với mọi $a\ge0$, nên $u$ liên tục.
@@ -163,9 +176,9 @@ Bài gốc chỉ ra thứ tự từ điển không biểu diễn được, và t
 ===
 The original paper shows that the lexicographic order cannot be represented and finds topological conditions for a continuous function. The result underlies existence of general equilibrium.
 @@ pit
-**Đọc hiệu lợi ích như cường độ sở thích.** Theo (a), $u$ và $e^u$ ghi cùng một thứ tự. Câu nói lợi ích biên giảm dần không có nội dung nếu chỉ biết $\succsim$. Tỷ lệ thay thế biên thì có, vì nó không đổi qua $\phi$.
+**Đọc hiệu lợi ích như cường độ sở thích.** Theo (a), $u$ và $e^u$ ghi cùng một thứ tự. Câu nói lợi ích biên giảm dần không có nội dung nếu chỉ biết $\succsim$. Tỷ lệ thay thế biên thì có, vì nó không đổi khi $\phi$ khả vi với $\phi'>0$.
 ===
-**Reading utility differences as intensity.** By (a), $u$ and $e^u$ record the same order. Diminishing marginal utility has no content if only $\succsim$ is known. The marginal rate of substitution does, because it is unchanged by $\phi$.
+**Reading utility differences as intensity.** By (a), $u$ and $e^u$ record the same order. Diminishing marginal utility has no content if only $\succsim$ is known. The marginal rate of substitution does, because it is unchanged by a differentiable $\phi$ with $\phi'>0$.
 @@ pit
 **Tưởng rằng sở thích liên tục thì mọi hàm lợi ích đều liên tục.** Định lý chỉ cho một hàm liên tục. Ghép với một $\phi$ có bước nhảy thì được hàm khác, không liên tục, vẫn biểu diễn cùng sở thích.
 ===
@@ -234,6 +247,8 @@ Apply homotheticity to $x\sim u(x)\mathbf 1$.
 được thích ít nhất bằng, được thích hơn hẳn, bàng quan
 ===
 at least as good as, strictly preferred to, indifferent to
-@@ src rubinstein-lnmt | Utility representation, lexicographic preferences, Debreu | - | - | Lecture 2 | verified
-@@ src levin-milgrom-choice | Propositions 3 and 4 | - | 9 | - | verified
-@@ src mwg | Propositions 3.C.1 | - | - | 3.C | to_check
+@@ src rubinstein-lnmt | Lexicographic preferences have no utility representation | 30 | 16 | Lecture 2 | verified
+@@ src rubinstein-lnmt | Proposition (Debreu) | 33 | 19 | Lecture 2 | verified
+@@ src levin-milgrom-choice | Proposition 3 | 9 | 9 | 4 Utility | verified
+@@ src levin-milgrom-choice | Proposition 4 | 11 | 11 | 4 Utility | verified
+@@ src mwg | Proposition 3.C.1 | - | - | 3.C | to_check

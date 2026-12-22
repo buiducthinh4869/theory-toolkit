@@ -92,8 +92,8 @@
     "en": "$u=-(x_1-2)^2-(x_2-2)^2$, $p=(1,1)$, $w=6$. The best bundle is $(2,2)$, which costs $4<6$."
    },
    "weaker": {
-    "vi": "Yếu hơn tính đơn điệu: vẫn đúng khi vài hàng gây hại, miễn là luôn có hướng làm người đó khá hơn.",
-    "en": "It is weaker than monotonicity: it allows some goods to be bads, as long as some direction always improves matters."
+    "vi": "Yếu hơn tính đơn điệu mạnh: vẫn đúng khi vài hàng gây hại, miễn là luôn có hướng làm người đó khá hơn.",
+    "en": "It is weaker than strong monotonicity: it allows some goods to be bads, as long as some direction always improves matters."
    }
   },
   {
@@ -111,8 +111,27 @@
     "en": "$u=x_1^2+x_2^2$, $p_2=1$. If $p_1<1$, demand is $(w/p_1,0)$. If $p_1>1$, it is $(0,w)$. At $p_1=1$ both are optimal but their midpoint is not: demand jumps."
    },
    "weaker": {
-    "vi": "Chỉ tựa lõm thì $x(p,w)$ vẫn là tập lồi và uhc, đủ cho Kakutani ở thẻ tồn tại cân bằng.",
-    "en": "With quasiconcavity alone $x(p,w)$ is still convex-valued and uhc, which is enough for Kakutani in the existence of equilibrium."
+    "vi": "Dưới LNS, chỉ cần bất đẳng thức chặt đúng cho các rổ có $u>u(0)$, vì $v(p,w)>u(0)$ khi $w>0$. Nhờ vậy Cobb–Douglas, vốn bằng $0$ trên biên, cũng được tính. Chỉ tựa lõm thì $x(p,w)$ vẫn là tập lồi và uhc, đủ cho Kakutani ở thẻ tồn tại cân bằng.",
+    "en": "Under LNS the strict inequality is needed only for bundles with $u>u(0)$, because $v(p,w)>u(0)$ when $w>0$. This covers Cobb–Douglas, which is $0$ on the boundary. With quasiconcavity alone $x(p,w)$ is still convex-valued and uhc, which is enough for Kakutani in the existence of equilibrium."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$\\nabla u(x^*)\\ne0$ (chiều đủ của (e))",
+    "en": "$\\nabla u(x^*)\\ne0$ (sufficiency in (e))"
+   },
+   "role": {
+    "vi": "Loại các điểm mà điều kiện bậc nhất đúng một cách tầm thường với $\\lambda=0$.",
+    "en": "It rules out points where the first-order conditions hold trivially with $\\lambda=0$."
+   },
+   "counterexample": {
+    "vi": "Một hàng, $u=(x-1)^3$, $p=1$, $w=2$. $x^*=1$ thỏa các điều kiện với $\\lambda=0$, nhưng cầu là $2$.",
+    "en": "One good, $u=(x-1)^3$, $p=1$, $w=2$. $x^*=1$ satisfies the conditions with $\\lambda=0$, but demand is $2$."
+   },
+   "weaker": {
+    "vi": "Không cần khi $u$ lõm.",
+    "en": "It is not needed when $u$ is concave."
    }
   }
  ],
@@ -158,6 +177,8 @@
     "en": "Let $x,x'\\in x(p,w)$, $t\\in(0,1)$ and $z=tx+(1-t)x'$. $z\\in B(p,w)$ because the set is convex. Quasiconcavity gives $u(z)\\ge\\min\\{u(x),u(x')\\}=v(p,w)$, so $z$ is optimal. If $u$ is strictly quasiconcave and $x\\ne x'$, then $u(z)>v(p,w)$, which is impossible."
    },
    "uses": [
+    1,
+    2,
     4
    ]
   },
@@ -186,8 +207,8 @@
     "en": "The constraints $p\\cdot x-w\\le0$ and $-x_\\ell\\le0$ are linear, so KKT is necessary (the KKT and constraint qualification card). With $\\mu_\\ell\\ge0$ the multiplier of $-x_\\ell\\le0$: $\\nabla u(x^*)=\\lambda p-\\mu$ and $\\mu_\\ell x^*_\\ell=0$, which is the stated condition. The converse is part (b) of the card on when KKT is sufficient (Arrow and Enthoven): $u$ quasiconcave, linear constraints, $\\nabla u(x^*)\\ne0$."
    },
    "uses": [
-    1,
-    2
+    2,
+    5
    ]
   }
  ],
@@ -219,8 +240,8 @@
    "en": "**Setting $\\partial_1u/\\partial_2u=p_1/p_2$ without checking corners.** For $u=\\ln x_1+x_2$ and low income, the solution of this equation has $x_2<0$. The form with inequalities is required. See exercise 2."
   },
   {
-   "vi": "**Nghĩ rằng không bão hòa địa phương nghĩa là mọi hàng đều tốt.** Nó chỉ nói luôn có một điểm gần kề tốt hơn. Rác thải có thể nằm trong rổ.",
-   "en": "**Thinking that local nonsatiation means every good is desirable.** It says only that some nearby point is better. Garbage can be in the bundle."
+   "vi": "**Nghĩ rằng không bão hòa địa phương nghĩa là mọi hàng đều tốt.** Nó chỉ nói luôn có một điểm gần kề tốt hơn. Một trong $L$ hàng có thể là rác thải, và khi đó người ta mua lượng $0$.",
+   "en": "**Thinking that local nonsatiation means every good is desirable.** It says only that some nearby point is better. One of the $L$ goods may be garbage, and then the amount bought is $0$."
   }
  ],
  "prereqs": [
@@ -259,8 +280,8 @@
     }
    ],
    "solution": {
-    "vi": "$1/x_1=\\lambda p_1$ vì $x_1>0$.\n\n*$x_2>0$:* $\\lambda=1/p_2$, $x_1=p_2/p_1$, $x_2=w/p_2-1$. Cần $w>p_2$.\n\n*$x_2=0$:* $x_1=w/p_1$, $\\lambda=1/w$, và $1\\le p_2/w$, tức $w\\le p_2$.\n\n(c) Không khi $w>p_2$, có khi $w\\le p_2$. Đây là lý do phát biểu không có hiệu ứng thu nhập luôn kèm điều kiện thu nhập đủ cao. $u$ không xác định tại $x_1=0$, nhưng điểm đó không bao giờ được chọn.",
-    "en": "$1/x_1=\\lambda p_1$ because $x_1>0$.\n\n*$x_2>0$:* $\\lambda=1/p_2$, $x_1=p_2/p_1$, $x_2=w/p_2-1$. This requires $w>p_2$.\n\n*$x_2=0$:* $x_1=w/p_1$, $\\lambda=1/w$, and $1\\le p_2/w$, that is $w\\le p_2$.\n\n(c) Not when $w>p_2$; it does when $w\\le p_2$. This is why the absence of income effects always comes with the condition that income is high enough. $u$ is undefined at $x_1=0$, but that point is never chosen."
+    "vi": "$u$ lõm trên tập mở lồi $\\{x_1>0\\}$ và các ràng buộc tuyến tính, nên mọi điểm KKT là cực đại toàn cục (thẻ Khi nào KKT là đủ, phần (a)). $1/x_1=\\lambda p_1$ vì $x_1>0$.\n\n*$x_2>0$:* $\\lambda=1/p_2$, $x_1=p_2/p_1$, $x_2=w/p_2-1$. Cần $w>p_2$.\n\n*$x_2=0$:* $x_1=w/p_1$, $\\lambda=1/w$, và $1\\le p_2/w$, tức $w\\le p_2$.\n\n(c) Không khi $w>p_2$, có khi $w\\le p_2$. Đây là lý do phát biểu không có hiệu ứng thu nhập luôn kèm điều kiện thu nhập đủ cao. $u$ không xác định tại $x_1=0$, nhưng điểm đó không bao giờ được chọn.",
+    "en": "$u$ is concave on the open convex set $\\{x_1>0\\}$ and the constraints are linear, so every KKT point is a global maximizer (card on when KKT is sufficient, part (a)). $1/x_1=\\lambda p_1$ because $x_1>0$.\n\n*$x_2>0$:* $\\lambda=1/p_2$, $x_1=p_2/p_1$, $x_2=w/p_2-1$. This requires $w>p_2$.\n\n*$x_2=0$:* $x_1=w/p_1$, $\\lambda=1/w$, and $1\\le p_2/w$, that is $w\\le p_2$.\n\n(c) Not when $w>p_2$; it does when $w\\le p_2$. This is why the absence of income effects always comes with the condition that income is high enough. $u$ is undefined at $x_1=0$, but that point is never chosen."
    }
   },
   {
@@ -286,17 +307,17 @@
    "source_id": "levin-milgrom-consumer",
    "ch": "",
    "section": "2 Marshallian Demand",
-   "result": "Propositions 1 to 5",
-   "pdf_page": null,
-   "printed_page": 3,
+   "result": "Propositions 2 to 4",
+   "pdf_page": 4,
+   "printed_page": 4,
    "status": "verified"
   },
   {
    "source_id": "levin-milgrom-consumer",
    "ch": "",
-   "section": "4 Demand with Derivatives",
-   "result": "Proposition 8",
-   "pdf_page": null,
+   "section": "4",
+   "result": "Proposition 8 (Kuhn-Tucker)",
+   "pdf_page": 9,
    "printed_page": 9,
    "status": "verified"
   },

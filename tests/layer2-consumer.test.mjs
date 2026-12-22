@@ -56,7 +56,7 @@ test('Cầu Marshall: mô phỏng so với vét lưới, bài tập 1 và 2', ()
 
 test('Roy: độ dốc cho đúng cầu, điểm gãy, bài tập 2 và 3', () => {
   for (const p of [0.6, 1, 1.7]) for (const w of [1.5, 3]) { const r = RY.roy(null, p, w); near(r[0], w / (2 * p), 1e-4); near(r[1], w / (2 * p), 1e-4); }
-  const r = RY.roy('diff', 1, 3); near(r[0], 0, 1e-4); near(r[1], 3, 1e-3); assert.equal(RY.roy('lns', 1, 3), null);
+  const r = RY.roy('diff', 1, 3); near(r[0], 0, 1e-4); near(r[1], 3, 1e-3); assert.equal(RY.roy('lns', 1, 3), null); assert.equal(RY.roy('lns', 1, 2), null);
   const [a, b] = RY.demand('lns', 1, 4); near(a * (4 - a), 1, 1e-9); near(b * (4 - b), 1, 1e-9);
   for (const [p1, p2] of [[1, 1], [2, 1], [1, 3]]) { const { v, at } = best((x, y) => (Math.sqrt(x) + Math.sqrt(y)) ** 2, p1, p2, 5); near(v, 5 * (1 / p1 + 1 / p2), 1e-4); near(at[0], 5 * p2 / (p1 * (p1 + p2)), 2e-2); }
   const u = (x, y) => Math.sqrt(x * y), x = [2, 3]; near(Math.min(...grid(0.05, 5, 20000).map(p => (p * x[0] + x[1]) / (2 * Math.sqrt(p)))), u(...x), 1e-6);
@@ -109,7 +109,7 @@ test('Afriat: cách dựng trong chứng minh thỏa mọi bất đẳng thức,
 });
 
 test('CV, EV, ΔCS: diện tích, thứ tự, thuế, xếp hạng sai', () => {
-  for (const k of [null, 'quasi']) for (const p of [0.6, 1.5, 3]) {
+  for (const k of [null, 'quasi']) for (const p of [0.7, 1.5, 3]) {
     near(WF.EV(k, p), -int(q => WF.h1(k, q, WF.v(k, p)), 1, p), 1e-5); near(WF.CV(k, p), -int(q => WF.h1(k, q, WF.v(k, 1)), 1, p), 1e-5); near(WF.cs(k, p), -int(q => WF.x1(k, q), 1, p), 1e-5);
     assert.ok(WF.CV(k, p) <= WF.cs(k, p) + 1e-9 && WF.cs(k, p) <= WF.EV(k, p) + 1e-9); if (!k) near(WF.CV(k, p), WF.EV(k, p), 1e-9);
   }
@@ -121,7 +121,7 @@ test('CV, EV, ΔCS: diện tích, thứ tự, thuế, xếp hạng sai', () => {
 
 test('Gorman: tổng cầu phẳng khi cùng độ dốc, phản ví dụ, bài tập 3', () => {
   for (const s of [0.15, 0.4, 0.85]) near(GO.aggregate(null, s), 4, 1e-12);
-  near(GO.aggregate('slope', 0.5), 4); near(GO.engel('slope', 0, 8) + GO.engel('slope', 1, 0), 2); near(GO.aggregate('interior', 0.5), 2); near(GO.aggregate('interior', 0.875), 1.5);
+  near(GO.aggregate('slope', 0.5), 4); near(GO.engel('slope', 0, 6) + GO.engel('slope', 1, 2), 3); near(GO.aggregate('interior', 0.5), 2); near(GO.aggregate('interior', 0.875), 1.5);
   const sh = [0.2, 0.5, 0.9], Di = i => (p, w) => [sh[i] * w / p[0], (1 - sh[i]) * w / p[1]], X = (p, w) => [0, 1].map(l => sh.reduce((s, _, i) => s + Di(i)(p, w / 3)[l], 0)), p = [1, 2], w = 6, S = slutsky(X, p, w), Si = sh.map((_, i) => slutsky(Di(i), p, w / 3)), xb = X(p, w).map(v => v / 3);
   for (const l of [0, 1]) for (const k of [0, 1]) near(S[l][k], Si.reduce((s, M) => s + M[l][k], 0) - 3 / w * sh.reduce((s, _, i) => s + (Di(i)(p, w / 3)[l] - xb[l]) * (Di(i)(p, w / 3)[k] - xb[k]), 0), 1e-5);
 });
@@ -141,4 +141,16 @@ test('Chi phí: dạng lũy thừa, AC/MC, hai nhà máy, gộp và phân bổ s
   const gapN = N => Math.max(...grid(0.001, 1, 500).map(x => CR.perPlant('convex', N, x) - CR.hull('convex', x))); assert.ok(gapN(1) > 0.4 && gapN(20) < 0.03 && grid(0.01, 2, 50).every(x => CR.perPlant('convex', 7, x) >= CR.hull('convex', x) - 1e-9));
   for (const x of [0.2, 0.7, 1.4]) near(CR.perPlant(null, 5, x), x * x / 2, 1e-12);
   near(3 / Math.sqrt(2) / Math.sqrt(5), 1 - 0.051, 1e-3); near(9 / 4, 2.25); near(25 / 9, 2.78, 0.003);
+});
+
+test('Phản ví dụ sửa sau phản biện: Giffen trên cả ℝ²₊, hai nghiệm khi cầu không khả vi liên tục, ví dụ toàn cục không đối xứng', () => {
+  const T = grid(0.5, 3, 2500), u = (x, y) => T.reduce((m, t) => Math.min(m, t * t * (x - 1) - t * (5 - y)), Infinity);
+  for (const [p, w] of [[1, 5.5], [2, 5.5], [1.9, 6.85]]) near(best(u, p, 1, w, 3000).at[0], 2 + (5 - w) / p, 4e-3);
+  const xi = (a, b, w) => { const r = Math.sqrt(Math.max(0, w * w - 4 * a * b)); return [(2 * w + r) / (4 * a), (2 * w - r) / (4 * b)]; }, e = (a, b) => a ** 0.75 * b ** 0.25 + a ** 0.25 * b ** 0.75, c = (a, b) => 2 * Math.sqrt(a * b);
+  for (const [a, b] of [[2, 1], [5, 3], [16, 1]]) for (const f of [e, c]) { const [x, y] = xi(a, b, f(a, b)); near(d1(q => f(q, b), a), x, 1e-6); near(d1(q => f(a, q), b), y, 1e-6); near(a * x + b * y, f(a, b), 1e-12); }
+  near(e(16, 1), 10, 1e-12); near(c(16, 1), 8, 1e-12); near(e(1, 1), 2, 1e-12);
+  const D = (p, w) => { const s = 1 / 3 + (p[1] - p[2]) / (p[1] + p[2]) / 6; return [w * s / p[0], w / 3 / p[1], w * (2 / 3 - s) / p[2]]; };
+  for (const p of [[1, 1, 1], [2, 0.5, 3]]) { const S = slutsky(D, p, 5); near(p[0] * p[1] * (S[0][1] - S[1][0]) / 5, p[1] * p[2] / (3 * (p[1] + p[2]) ** 2), 1e-5); for (const z of [[1, 0, 0], [1, -1, 0], [1, 1, -2], [0.3, -2, 1]]) { const y = z.map((v, i) => v * p[i]); assert.ok(dot(y, S.map(r => dot(r, y))) <= 1e-6); } }
+  near(100 * Math.exp(int(t => D([t, 1, 1], 1)[0], 1, 2) + int(t => D([2, t, 1], 1)[1], 1, 2)), 158.74, 0.01); near(100 * Math.exp(int(t => D([1, t, 1], 1)[1], 1, 2) + int(t => D([t, 2, 1], 1)[0], 1, 2)), 164.97, 0.01);
+  near(best((x, y) => Math.log(1 + x) + y, 1, 2, 1).at[0], 1, 1e-3); near(best((x, y) => Math.log(1 + x) + y, 1, 2, 1.5).at[0], 1, 1e-3);
 });

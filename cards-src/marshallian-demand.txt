@@ -85,9 +85,9 @@ $u=-(x_1-2)^2-(x_2-2)^2$, $p=(1,1)$, $w=6$. Rổ tốt nhất là $(2,2)$, giá 
 ===
 $u=-(x_1-2)^2-(x_2-2)^2$, $p=(1,1)$, $w=6$. The best bundle is $(2,2)$, which costs $4<6$.
 @@ weaker
-Yếu hơn tính đơn điệu: vẫn đúng khi vài hàng gây hại, miễn là luôn có hướng làm người đó khá hơn.
+Yếu hơn tính đơn điệu mạnh: vẫn đúng khi vài hàng gây hại, miễn là luôn có hướng làm người đó khá hơn.
 ===
-It is weaker than monotonicity: it allows some goods to be bads, as long as some direction always improves matters.
+It is weaker than strong monotonicity: it allows some goods to be bads, as long as some direction always improves matters.
 @@ cond quasi | $u$ tựa lõm chặt (cho đơn trị và liên tục) | $u$ strictly quasiconcave (for a single-valued, continuous demand)
 @@ role
 Hai nghiệm khác nhau thì điểm giữa vẫn mua được và tốt hơn hẳn, nên không thể có hai nghiệm.
@@ -98,9 +98,22 @@ $u=x_1^2+x_2^2$, $p_2=1$. Nếu $p_1<1$, cầu là $(w/p_1,0)$. Nếu $p_1>1$, c
 ===
 $u=x_1^2+x_2^2$, $p_2=1$. If $p_1<1$, demand is $(w/p_1,0)$. If $p_1>1$, it is $(0,w)$. At $p_1=1$ both are optimal but their midpoint is not: demand jumps.
 @@ weaker
-Chỉ tựa lõm thì $x(p,w)$ vẫn là tập lồi và uhc, đủ cho Kakutani ở thẻ tồn tại cân bằng.
+Dưới LNS, chỉ cần bất đẳng thức chặt đúng cho các rổ có $u>u(0)$, vì $v(p,w)>u(0)$ khi $w>0$. Nhờ vậy Cobb–Douglas, vốn bằng $0$ trên biên, cũng được tính. Chỉ tựa lõm thì $x(p,w)$ vẫn là tập lồi và uhc, đủ cho Kakutani ở thẻ tồn tại cân bằng.
 ===
-With quasiconcavity alone $x(p,w)$ is still convex-valued and uhc, which is enough for Kakutani in the existence of equilibrium.
+Under LNS the strict inequality is needed only for bundles with $u>u(0)$, because $v(p,w)>u(0)$ when $w>0$. This covers Cobb–Douglas, which is $0$ on the boundary. With quasiconcavity alone $x(p,w)$ is still convex-valued and uhc, which is enough for Kakutani in the existence of equilibrium.
+@@ cond - | $\nabla u(x^*)\ne0$ (chiều đủ của (e)) | $\nabla u(x^*)\ne0$ (sufficiency in (e))
+@@ role
+Loại các điểm mà điều kiện bậc nhất đúng một cách tầm thường với $\lambda=0$.
+===
+It rules out points where the first-order conditions hold trivially with $\lambda=0$.
+@@ counter
+Một hàng, $u=(x-1)^3$, $p=1$, $w=2$. $x^*=1$ thỏa các điều kiện với $\lambda=0$, nhưng cầu là $2$.
+===
+One good, $u=(x-1)^3$, $p=1$, $w=2$. $x^*=1$ satisfies the conditions with $\lambda=0$, but demand is $2$.
+@@ weaker
+Không cần khi $u$ lõm.
+===
+It is not needed when $u$ is concave.
 @@ sketch
 Phần (a) là Weierstrass, (d) là Berge, (e) là KKT. Phần mới là luật Walras và tính duy nhất, mỗi điều cần một câu.
 ===
@@ -121,7 +134,7 @@ Giả sử $x\in x(p,w)$ và $p\cdot x<w$. Với $\varepsilon=(w-p\cdot x)/|p|$,
 (b) Walras' law.
 --
 Suppose $x\in x(p,w)$ and $p\cdot x<w$. With $\varepsilon=(w-p\cdot x)/|p|$, every $y\in\mathbb{R}^L_+$ with $|y-x|<\varepsilon$ satisfies $p\cdot y\le p\cdot x+|p||y-x|<w$. Nonsatiation provides such a $y$ with $u(y)>u(x)$, contradicting optimality.
-@@ step 4
+@@ step 1,2,4
 (c) Lồi và duy nhất.
 --
 Cho $x,x'\in x(p,w)$, $t\in(0,1)$, $z=tx+(1-t)x'$. $z\in B(p,w)$ vì tập này lồi. Tựa lõm cho $u(z)\ge\min\{u(x),u(x')\}=v(p,w)$, nên $z$ tối ưu. Nếu tựa lõm chặt và $x\ne x'$ thì $u(z)>v(p,w)$, vô lý.
@@ -137,7 +150,7 @@ Thẻ Correspondence, phần (d), cho $B$ liên tục với giá trị compact k
 (d) Continuity.
 --
 Part (d) of the Correspondences card shows that $B$ is continuous with nonempty compact values on $p\gg0$, $w\ge0$. $u$ is continuous. The Berge theorem gives both conclusions, and a single-valued uhc correspondence is a continuous function.
-@@ step 1,2
+@@ step 2,5
 (e) Điều kiện bậc nhất.
 --
 Các ràng buộc $p\cdot x-w\le0$ và $-x_\ell\le0$ tuyến tính, nên KKT là điều kiện cần (thẻ KKT và CQ). Với $\mu_\ell\ge0$ là nhân tử của $-x_\ell\le0$: $\nabla u(x^*)=\lambda p-\mu$ và $\mu_\ell x^*_\ell=0$, đúng là điều kiện đã nêu. Chiều ngược lại là phần (b) của thẻ Khi nào KKT là đủ (Arrow và Enthoven): $u$ tựa lõm, ràng buộc tuyến tính, $\nabla u(x^*)\ne0$.
@@ -158,9 +171,9 @@ The Euler equation is (e) when goods are consumption at different dates and pric
 ===
 **Setting $\partial_1u/\partial_2u=p_1/p_2$ without checking corners.** For $u=\ln x_1+x_2$ and low income, the solution of this equation has $x_2<0$. The form with inequalities is required. See exercise 2.
 @@ pit
-**Nghĩ rằng không bão hòa địa phương nghĩa là mọi hàng đều tốt.** Nó chỉ nói luôn có một điểm gần kề tốt hơn. Rác thải có thể nằm trong rổ.
+**Nghĩ rằng không bão hòa địa phương nghĩa là mọi hàng đều tốt.** Nó chỉ nói luôn có một điểm gần kề tốt hơn. Một trong $L$ hàng có thể là rác thải, và khi đó người ta mua lượng $0$.
 ===
-**Thinking that local nonsatiation means every good is desirable.** It says only that some nearby point is better. Garbage can be in the bundle.
+**Thinking that local nonsatiation means every good is desirable.** It says only that some nearby point is better. One of the $L$ goods may be garbage, and then the amount bought is $0$.
 @@ ex 1
 Tính cầu với $p\gg0$, $w>0$: (a) $u=x_1^{a}x_2^{1-a}$, $0<a<1$; (b) $u=\min\{x_1,2x_2\}$. Kiểm tra luật Walras và tính thuần nhất.
 ===
@@ -190,7 +203,7 @@ $u(x)=\ln x_1+x_2$, $p\gg0$, $w>0$. (a) Find demand, including the corner soluti
 ===
 The condition for $x_2$ is $1\le\lambda p_2$, with equality when $x_2>0$.
 @@ sol
-$1/x_1=\lambda p_1$ vì $x_1>0$.
+$u$ lõm trên tập mở lồi $\{x_1>0\}$ và các ràng buộc tuyến tính, nên mọi điểm KKT là cực đại toàn cục (thẻ Khi nào KKT là đủ, phần (a)). $1/x_1=\lambda p_1$ vì $x_1>0$.
 
 *$x_2>0$:* $\lambda=1/p_2$, $x_1=p_2/p_1$, $x_2=w/p_2-1$. Cần $w>p_2$.
 
@@ -198,7 +211,7 @@ $1/x_1=\lambda p_1$ vì $x_1>0$.
 
 (c) Không khi $w>p_2$, có khi $w\le p_2$. Đây là lý do phát biểu không có hiệu ứng thu nhập luôn kèm điều kiện thu nhập đủ cao. $u$ không xác định tại $x_1=0$, nhưng điểm đó không bao giờ được chọn.
 ===
-$1/x_1=\lambda p_1$ because $x_1>0$.
+$u$ is concave on the open convex set $\{x_1>0\}$ and the constraints are linear, so every KKT point is a global maximizer (card on when KKT is sufficient, part (a)). $1/x_1=\lambda p_1$ because $x_1>0$.
 
 *$x_2>0$:* $\lambda=1/p_2$, $x_1=p_2/p_1$, $x_2=w/p_2-1$. This requires $w>p_2$.
 
@@ -233,6 +246,6 @@ Marshallian demand at prices $p$ and income $w$
 tập ngân sách $\{x\in\mathbb{R}^L_+:p\cdot x\le w\}$
 ===
 the budget set $\{x\in\mathbb{R}^L_+:p\cdot x\le w\}$
-@@ src levin-milgrom-consumer | Propositions 1 to 5 | - | 3 | 2 Marshallian Demand | verified
-@@ src levin-milgrom-consumer | Proposition 8 | - | 9 | 4 Demand with Derivatives | verified
+@@ src levin-milgrom-consumer | Propositions 2 to 4 | 4 | 4 | 2 Marshallian Demand | verified
+@@ src levin-milgrom-consumer | Proposition 8 (Kuhn-Tucker) | 9 | 9 | 4 | verified
 @@ src mwg | Proposition 3.D.2 | - | - | 3.D | to_check

@@ -38,8 +38,8 @@
   }
  ],
  "statement": {
-  "vi": "Cho $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ liên tục, không bão hòa địa phương, tựa lõm chặt, $w>0$, và $u^0,u^1>u(0)$.\n\n(a) $EV\\ge0\\iff CV\\ge0\\iff u^1\\ge u^0$. Hơn nữa, với $p^0$ cố định, $EV$ xếp hạng **mọi** mức giá $p^1$ đúng như $v(p^1,w)$. $CV$ nói chung không làm được điều này.\n\n(b) **Diện tích.** Nếu chỉ giá hàng $1$ đổi:\n$$EV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)\\,dp_1,\\qquad CV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^0)\\,dp_1.$$\n\n(c) **Thứ tự.** Nếu ngoài ra $x_1$ không giảm theo thu nhập, thì $CV\\le\\Delta CS\\le EV$, dù giá tăng hay giảm. Với hàng cấp thấp, chiều đảo lại.\n\n(d) **Khi nào bằng nhau.** Nếu $x_1$ không phụ thuộc thu nhập ở mọi mức giá giữa $p^0$ và $p^1$, và ở mọi thu nhập nằm giữa $w$ và các mức chi tiêu liên quan, thì $CV=\\Delta CS=EV$.\n\n(e) **Mất mát vô ích.** Thuế $t>0$ trên hàng $1$ đưa giá lên $p_1^1=p_1^0+t$ và thu $T=t\\,x_1(p^1,w)$. Khi đó $-EV-T=\\int_{p_1^0}^{p_1^1}\\big[h_1(p_1,p_{-1},u^1)-h_1(p^1,u^1)\\big]dp_1\\ge0$.",
-  "en": "Let $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ be continuous, locally nonsatiated and strictly quasiconcave, $w>0$, and $u^0,u^1>u(0)$.\n\n(a) $EV\\ge0\\iff CV\\ge0\\iff u^1\\ge u^0$. Moreover, for fixed $p^0$, $EV$ ranks **all** price vectors $p^1$ exactly as $v(p^1,w)$ does. $CV$ does not in general.\n\n(b) **Areas.** If only the price of good $1$ changes,\n$$EV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)\\,dp_1,\\qquad CV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^0)\\,dp_1.$$\n\n(c) **Ordering.** If in addition $x_1$ is nondecreasing in income, then $CV\\le\\Delta CS\\le EV$, whether the price rises or falls. For an inferior good the order is reversed.\n\n(d) **When they agree.** If $x_1$ does not depend on income at any price between $p^0$ and $p^1$ and any income between $w$ and the expenditure levels involved, then $CV=\\Delta CS=EV$.\n\n(e) **Deadweight loss.** A tax $t>0$ on good $1$ raises its price to $p_1^1=p_1^0+t$ and collects $T=t\\,x_1(p^1,w)$. Then $-EV-T=\\int_{p_1^0}^{p_1^1}\\big[h_1(p_1,p_{-1},u^1)-h_1(p^1,u^1)\\big]dp_1\\ge0$."
+  "vi": "Cho $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ liên tục, không bão hòa địa phương, và tựa lõm chặt trên các rổ có $u>u(0)$ (nghĩa là $u(tx+(1-t)y)>\\min\\{u(x),u(y)\\}$ khi $x\\ne y$, $0<t<1$ và $\\min\\{u(x),u(y)\\}>u(0)$). Cho $p^0,p^1\\gg0$, $w>0$. Khi đó $u^0,u^1>u(0)$.\n\n(a) $EV\\ge0\\iff CV\\ge0\\iff u^1\\ge u^0$. Hơn nữa, với $p^0$ cố định, $EV$ xếp hạng **mọi** mức giá $p^1$ đúng như $v(p^1,w)$. $CV$ nói chung không làm được điều này.\n\n(b) **Diện tích.** Nếu chỉ giá hàng $1$ đổi:\n$$EV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)\\,dp_1,\\qquad CV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^0)\\,dp_1.$$\n\n(c) **Thứ tự.** Nếu ngoài ra $x_1$ không giảm theo thu nhập, thì $CV\\le\\Delta CS\\le EV$, dù giá tăng hay giảm. Nếu $x_1$ không tăng theo thu nhập ở các mức giá giữa $p^0$ và $p^1$ và các thu nhập giữa $w$ và $e(p,u^0)$, $e(p,u^1)$, chiều đảo lại.\n\n(d) **Khi nào bằng nhau.** Nếu chỉ giá hàng $1$ đổi và $x_1$ không phụ thuộc thu nhập ở mọi mức giá giữa $p^0$ và $p^1$, và ở mọi thu nhập nằm giữa $w$ và các mức chi tiêu liên quan, thì $CV=\\Delta CS=EV$.\n\n(e) **Mất mát vô ích.** Thuế $t>0$ trên hàng $1$ đưa giá lên $p_1^1=p_1^0+t$ và thu $T=t\\,x_1(p^1,w)$. Khi đó $-EV-T=\\int_{p_1^0}^{p_1^1}\\big[h_1(p_1,p_{-1},u^1)-h_1(p^1,u^1)\\big]dp_1\\ge0$.",
+  "en": "Let $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ be continuous, locally nonsatiated, and strictly quasiconcave on bundles with $u>u(0)$ (that is, $u(tx+(1-t)y)>\\min\\{u(x),u(y)\\}$ when $x\\ne y$, $0<t<1$ and $\\min\\{u(x),u(y)\\}>u(0)$). Let $p^0,p^1\\gg0$ and $w>0$. Then $u^0,u^1>u(0)$.\n\n(a) $EV\\ge0\\iff CV\\ge0\\iff u^1\\ge u^0$. Moreover, for fixed $p^0$, $EV$ ranks **all** price vectors $p^1$ exactly as $v(p^1,w)$ does. $CV$ does not in general.\n\n(b) **Areas.** If only the price of good $1$ changes,\n$$EV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)\\,dp_1,\\qquad CV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^0)\\,dp_1.$$\n\n(c) **Ordering.** If in addition $x_1$ is nondecreasing in income, then $CV\\le\\Delta CS\\le EV$, whether the price rises or falls. If instead $x_1$ is nonincreasing in income at the prices between $p^0$ and $p^1$ and the incomes between $w$ and $e(p,u^0)$, $e(p,u^1)$, the order is reversed.\n\n(d) **When they agree.** If only the price of good $1$ changes and $x_1$ does not depend on income at any price between $p^0$ and $p^1$ and any income between $w$ and the expenditure levels involved, then $CV=\\Delta CS=EV$.\n\n(e) **Deadweight loss.** A tax $t>0$ on good $1$ raises its price to $p_1^1=p_1^0+t$ and collects $T=t\\,x_1(p^1,w)$. Then $-EV-T=\\int_{p_1^0}^{p_1^1}\\big[h_1(p_1,p_{-1},u^1)-h_1(p^1,u^1)\\big]dp_1\\ge0$."
  },
  "conditions": [
   {
@@ -72,8 +72,8 @@
     "en": "It gives $e(p^0,u^0)=w$, so that without a price change $EV=CV=0$."
    },
    "counterexample": {
-    "vi": "$u=\\min\\{\\sqrt{x_1x_2},1\\}$, $p^0=p^1=(1,1)$, $w=4$: không có gì đổi, nhưng $e(p^0,u^1)-w=2-4=-2$.",
-    "en": "$u=\\min\\{\\sqrt{x_1x_2},1\\}$, $p^0=p^1=(1,1)$, $w=4$: nothing changes, but $e(p^0,u^1)-w=2-4=-2$."
+    "vi": "$u=-(x_1-1)^2-(x_2-1)^2$, $p^0=p^1=(1,1)$, $w=4$: $u^1=0$ đạt tại $(1,1)$ với giá $2$. Không có gì đổi, nhưng $e(p^0,u^1)-w=2-4=-2$.",
+    "en": "$u=-(x_1-1)^2-(x_2-1)^2$, $p^0=p^1=(1,1)$, $w=4$: $u^1=0$ is reached at $(1,1)$, which costs $2$. Nothing changes, but $e(p^0,u^1)-w=2-4=-2$."
    },
    "weaker": null
   },
@@ -88,8 +88,8 @@
     "en": "When several prices change, $\\Delta CS$ is a line integral and may depend on the order of the changes. $EV$ and $CV$ do not."
    },
    "counterexample": {
-    "vi": "$u=x_1+\\ln x_2$, $w=4$, giá từ $(1,1)$ lên $(2,2)$. $x_2=p_1/p_2$, $x_1=w/p_1-1$. Tăng $p_1$ trước rồi $p_2$: mất $(4\\ln2-1)+2\\ln2\\approx3{,}16$. Tăng $p_2$ trước rồi $p_1$: mất $\\ln2+(4\\ln2-1)\\approx2{,}47$.",
-    "en": "$u=x_1+\\ln x_2$, $w=4$, prices from $(1,1)$ to $(2,2)$. $x_2=p_1/p_2$, $x_1=w/p_1-1$. Raising $p_1$ first and then $p_2$ costs $(4\\ln2-1)+2\\ln2\\approx3.16$. Raising $p_2$ first and then $p_1$ costs $\\ln2+(4\\ln2-1)\\approx2.47$."
+    "vi": "$u=x_1+\\ln x_2$ (cùng sở thích với $x_2e^{x_1}$, liên tục trên $\\mathbb{R}^2_+$), $w=4$, giá từ $(1,1)$ lên $(2,2)$. $x_2=p_1/p_2$, $x_1=w/p_1-1$. Tăng $p_1$ trước rồi $p_2$: mất $(4\\ln2-1)+2\\ln2\\approx3{,}16$. Tăng $p_2$ trước rồi $p_1$: mất $\\ln2+(4\\ln2-1)\\approx2{,}47$.",
+    "en": "$u=x_1+\\ln x_2$ (the same preference as $x_2e^{x_1}$, continuous on $\\mathbb{R}^2_+$), $w=4$, prices from $(1,1)$ to $(2,2)$. $x_2=p_1/p_2$, $x_1=w/p_1-1$. Raising $p_1$ first and then $p_2$ costs $(4\\ln2-1)+2\\ln2\\approx3.16$. Raising $p_2$ first and then $p_1$ costs $\\ln2+(4\\ln2-1)\\approx2.47$."
    },
    "weaker": {
     "vi": "Không phụ thuộc lối đi khi $\\partial x_\\ell/\\partial p_k=\\partial x_k/\\partial p_\\ell$ với các giá thay đổi. Theo Slutsky, điều này đúng khi các hàng đó có cùng độ co giãn thu nhập.",
@@ -121,11 +121,12 @@
     "en": "(b) Areas under Hicksian demand."
    },
    "argument": {
-    "vi": "Tựa lõm chặt và $u^i>u(0)$ làm $h(\\cdot,u^i)$ đơn trị và liên tục, nên $\\partial e/\\partial p_1=h_1$ (Shephard). Dùng $w=e(p^1,u^1)$: $EV=e(p^0,u^1)-e(p^1,u^1)=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)dp_1$. Dùng $w=e(p^0,u^0)$: $CV=e(p^0,u^0)-e(p^1,u^0)$, và tương tự.",
-    "en": "Strict quasiconcavity and $u^i>u(0)$ make $h(\\cdot,u^i)$ single-valued and continuous, so $\\partial e/\\partial p_1=h_1$ (Shephard). Using $w=e(p^1,u^1)$, $EV=e(p^0,u^1)-e(p^1,u^1)=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)dp_1$. Using $w=e(p^0,u^0)$, $CV=e(p^0,u^0)-e(p^1,u^0)$, and the same argument applies."
+    "vi": "Tựa lõm chặt trên $\\{u>u(0)\\}$ và $u^i>u(0)$ làm $h(\\cdot,u^i)$ đơn trị và liên tục, nên $\\partial e/\\partial p_1=h_1$ (Shephard). Dùng $w=e(p^1,u^1)$: $EV=e(p^0,u^1)-e(p^1,u^1)=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)dp_1$. Dùng $w=e(p^0,u^0)$: $CV=e(p^0,u^0)-e(p^1,u^0)$, và tương tự.",
+    "en": "Strict quasiconcavity on $\\{u>u(0)\\}$ and $u^i>u(0)$ make $h(\\cdot,u^i)$ single-valued and continuous, so $\\partial e/\\partial p_1=h_1$ (Shephard). Using $w=e(p^1,u^1)$, $EV=e(p^0,u^1)-e(p^1,u^1)=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)dp_1$. Using $w=e(p^0,u^0)$, $CV=e(p^0,u^0)-e(p^1,u^0)$, and the same argument applies."
    },
    "uses": [
-    2
+    2,
+    3
    ]
   },
   {
@@ -175,8 +176,8 @@
     "en": "WTP and WTA in environmental valuation"
    },
    "where": {
-    "vi": "Sẵn lòng trả để tránh giá tăng là $-EV$, và số tiền tối thiểu chịu nhận để chấp nhận giá tăng là $-CV$. (c) cho WTP không lớn hơn WTA với hàng thường. Hanemann (1991) chỉ ra chênh lệch có thể rất lớn khi hàng khó thay thế, dù không có yếu tố hành vi.",
-    "en": "Willingness to pay to avoid a price increase is $-EV$, and the least compensation accepted to bear it is $-CV$. Part (c) says that WTP does not exceed WTA for a normal good. Hanemann (1991) shows that the gap can be very large when the good has few substitutes, with no behavioral element."
+    "vi": "Sẵn lòng trả để tránh giá tăng là $-EV$, và số tiền tối thiểu chịu nhận để chấp nhận giá tăng là $-CV$. (c) cho WTP không lớn hơn WTA với hàng thường. Với thay đổi về lượng của một hàng công, Hanemann (1991) chỉ ra chênh lệch có thể rất lớn khi hàng đó khó thay thế, dù không có yếu tố hành vi.",
+    "en": "Willingness to pay to avoid a price increase is $-EV$, and the least compensation accepted to bear it is $-CV$. Part (c) says that WTP does not exceed WTA for a normal good. For changes in the quantity of a public good, Hanemann (1991) shows that the gap can be very large when the good has few substitutes, with no behavioral element."
    }
   }
  ],
@@ -186,8 +187,8 @@
    "en": "**Ranking several projects by $CV$.** Each project is measured at its own prices. Use $EV$, or fix one reference price vector for all."
   },
   {
-   "vi": "**Cộng $CV$ qua các hộ rồi gọi đó là phúc lợi xã hội.** Tổng dương nghĩa là người được lợi có thể bù cho người thiệt. Nó không nói việc bù có xảy ra, và ngầm coi một đồng của mọi hộ như nhau.",
-   "en": "**Summing $CV$ across households and calling it social welfare.** A positive sum means that winners could compensate losers. It does not say that they do, and it implicitly weighs a unit of money equally for all."
+   "vi": "**Cộng $CV$ qua các hộ rồi gọi đó là phúc lợi xã hội.** Tổng dương nghĩa là người được lợi có thể bù cho người thiệt, nếu việc chuyển tiền không làm đổi giá $p^1$. Nó không nói việc bù có xảy ra, và ngầm coi một đồng của mọi hộ như nhau.",
+   "en": "**Summing $CV$ across households and calling it social welfare.** A positive sum means that winners could compensate losers, provided the transfers do not change the prices $p^1$. It does not say that they do, and it implicitly weighs a unit of money equally for all."
   }
  ],
  "prereqs": [
@@ -250,20 +251,38 @@
   {
    "source_id": "ocw-14121-l5",
    "ch": "",
-   "section": "Lecture 5: Applications of Consumer Theory",
-   "result": "Slides 7 to 11",
-   "pdf_page": null,
-   "printed_page": null,
+   "section": "Lecture 5",
+   "result": "Marshallian consumer surplus",
+   "pdf_page": 11,
+   "printed_page": 11,
    "status": "verified"
   },
   {
    "source_id": "levin-milgrom-consumer",
    "ch": "",
    "section": "8",
+   "result": "Compensating and equivalent variation",
+   "pdf_page": 25,
+   "printed_page": 25,
+   "status": "verified"
+  },
+  {
+   "source_id": "willig-1976",
+   "ch": "",
+   "section": "",
    "result": "",
    "pdf_page": null,
-   "printed_page": 24,
-   "status": "verified"
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "hanemann-1991",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 635,
+   "status": "to_check"
   },
   {
    "source_id": "mwg",

@@ -12,7 +12,7 @@ export const cs = (k, p) => (k ? -W / 2 * Math.log(p) : A * A * (1 / p - 1));
 export const EV = (k, p) => e(k, 1, v(k, p)) - W, CV = (k, p) => W - e(k, p, v(k, 1));
 export const mount = simple({
   labels: { quasi: { vi: 'Cầu hàng 1 không phụ thuộc thu nhập', en: 'Demand for good 1 does not depend on income' } }, init: { p: 2 }, broken: { quasi: { p: 3 } },
-  sliders: [['p', { vi: 'Giá mới p₁', en: 'New price p₁' }, s => L(`Giá p₁ từ 1 thành ${num(s.p, 1)}`, `Price p₁ from 1 to ${num(s.p, 1)}`), 0.6, 4, 0.1]],
+  sliders: [['p', { vi: 'Giá mới p₁', en: 'New price p₁' }, s => L(`Giá p₁ từ 1 thành ${num(s.p, 1)}`, `Price p₁ from 1 to ${num(s.p, 1)}`), 0.7, 4, 0.1]],
   say(s) {
     const a = CV(s.k, s.p), b = cs(s.k, s.p), c = EV(s.k, s.p), eq = Math.abs(a - c) < 1e-9, T = (s.p - 1) * x1(s.k, s.p);
     return [`CV = ${num(a)}, ΔCS = ${num(b)}, EV = ${num(c)}.` + (s.p > 1 ? L(` Nếu là thuế: thu ${num(T)}, mất mát vô ích ${num(-c - T)}.`, ` If this is a tax: revenue ${num(T)}, deadweight loss ${num(-c - T)}.`) : ''),
@@ -25,7 +25,7 @@ export const mount = simple({
     if (s.k) { P.curve('dash', X.map(p => [p, h1(s.k, p, u0)])); P.curve('main red', X.map(p => [p, h1(s.k, p, u1)])); P.text('', 3.9, h1(s.k, 3.9, u0), 'h(u⁰)', { anchor: 'end', dy: -8 }); P.text('', 0.5, h1(s.k, 0.5, u1), 'h(u¹)', { dx: 0, dy: 34 }); }
     P.curve('main', X.map(p => [p, x1(s.k, p)])); P.line('faint', 1, 0, 1, 9); P.line('faint', s.p, 0, s.p, 9); P.dot('hole', 1, x1(s.k, 1), 5); P.dot('dot', s.p, x1(s.k, s.p), 5);
   }], [{ vi: 'Ba thước đo theo giá mới', en: 'The three measures against the new price' }, (s, F) => {
-    const P = F({ x: [0.4, 4.2], y: [-9, 5], sx: 1, sy: 2, xl: 'p₁', yl: '' }), X = range(0.6, 4, 140);
+    const P = F({ x: [0.4, 4.2], y: [-9, 5], sx: 1, sy: 2, xl: 'p₁', yl: '' }), X = range(0.7, 4, 140);
     if (s.k) { P.curve('dash', X.map(p => [p, CV(s.k, p)])); P.curve('main red', X.map(p => [p, EV(s.k, p)])); P.text('', 3.9, CV(s.k, 3.9), 'CV', { anchor: 'end', dy: 18 }); P.text('', 3.9, EV(s.k, 3.9), 'EV', { anchor: 'end', dy: -8 }); P.dot('hole', s.p, CV(s.k, s.p), 5); P.dot('dot red', s.p, EV(s.k, s.p), 5); }
     P.curve('main', X.map(p => [p, cs(s.k, p)])); P.dot('dot', s.p, cs(s.k, s.p), 5);
   }]],

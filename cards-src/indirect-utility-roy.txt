@@ -29,7 +29,7 @@ Cho $u:\mathbb{R}^L_+\to\mathbb{R}$ liên tục và không bão hòa địa phư
 (c) **Roy.** Nếu $v$ khả vi tại $(p,w)$ và $\partial_wv(p,w)>0$, thì $x(p,w)$ có đúng một phần tử và
 $$x_\ell(p,w)=-\frac{\partial v(p,w)/\partial p_\ell}{\partial v(p,w)/\partial w},\qquad\ell=1,\dots,L.$$
 
-(d) **Khi nào khả vi.** Cho thêm $u$ tựa lõm chặt và khả vi liên tục trên một tập mở chứa $\mathbb{R}^L_+$, và $x^*=x(p,w)$ có $x^*_k>0$ với một $k$ nào đó. Khi đó $v$ khả vi liên tục ở gần $(p,w)$, với
+(d) **Khi nào khả vi.** Cho thêm cầu đơn trị ở gần $(p,w)$, và ở gần $x^*=x(p,w)$, $u$ trùng với một hàm khả vi liên tục trên một lân cận mở của $x^*$ trong $\mathbb{R}^L$. Chọn $k$ với $x^*_k>0$ (có, vì $p\cdot x^*=w>0$). Khi đó $v$ khả vi liên tục ở gần $(p,w)$, với
 $$\partial_wv=\lambda,\qquad\partial_{p_\ell}v=-\lambda x^*_\ell,\qquad\lambda=\partial_ku(x^*)/p_k.$$
 ===
 Let $u:\mathbb{R}^L_+\to\mathbb{R}$ be continuous and locally nonsatiated, $p\gg0$, $w>0$.
@@ -41,7 +41,7 @@ Let $u:\mathbb{R}^L_+\to\mathbb{R}$ be continuous and locally nonsatiated, $p\gg
 (c) **Roy.** If $v$ is differentiable at $(p,w)$ and $\partial_wv(p,w)>0$, then $x(p,w)$ has exactly one element and
 $$x_\ell(p,w)=-\frac{\partial v(p,w)/\partial p_\ell}{\partial v(p,w)/\partial w},\qquad\ell=1,\dots,L.$$
 
-(d) **When it is differentiable.** Suppose also that $u$ is strictly quasiconcave and continuously differentiable on an open set containing $\mathbb{R}^L_+$, and that $x^*=x(p,w)$ has $x^*_k>0$ for some $k$. Then $v$ is continuously differentiable near $(p,w)$, with
+(d) **When it is differentiable.** Suppose also that demand is single-valued near $(p,w)$, and that near $x^*=x(p,w)$ the function $u$ coincides with one that is continuously differentiable on an open neighbourhood of $x^*$ in $\mathbb{R}^L$. Choose $k$ with $x^*_k>0$ (one exists because $p\cdot x^*=w>0$). Then $v$ is continuously differentiable near $(p,w)$, with
 $$\partial_wv=\lambda,\qquad\partial_{p_\ell}v=-\lambda x^*_\ell,\qquad\lambda=\partial_ku(x^*)/p_k.$$
 @@ cond lns | $u$ không bão hòa địa phương | $u$ locally nonsatiated
 @@ role
@@ -52,11 +52,15 @@ It gives Walras' law, and hence $v$ strictly increasing in $w$. If extra income 
 $u=\min\{\sqrt{x_1x_2},1\}$, $p=(1,1)$, $w=4$: $v=1$ ở mọi điểm gần $(p,w)$, nên tỷ số là $0/0$. Cầu là cả tập $\{x:x_1x_2\ge1,\ x_1+x_2\le4\}$.
 ===
 $u=\min\{\sqrt{x_1x_2},1\}$, $p=(1,1)$, $w=4$: $v=1$ near $(p,w)$, so the ratio is $0/0$. Demand is the whole set $\{x:x_1x_2\ge1,\ x_1+x_2\le4\}$.
+@@ weaker
+Trong (c), riêng $\partial_wv(p,w)>0$ đã kéo theo $p\cdot x=w$: nếu còn tiền thừa, $v(p,\cdot)$ không đổi trên một đoạn bên trái $w$. Tính không bão hòa cần cho (a).
+===
+In (c), $\partial_wv(p,w)>0$ alone implies $p\cdot x=w$: if money is left over, $v(p,\cdot)$ is constant on an interval to the left of $w$. Nonsatiation is needed for (a).
 @@ cond diff | $v$ khả vi tại $(p,w)$ (trong (c)) | $v$ differentiable at $(p,w)$ (in (c))
 @@ role
-Tương ứng với việc có đúng một rổ tối ưu. Mỗi rổ tối ưu cho một độ dốc, nên nhiều rổ cho một điểm gãy.
+Khi $\partial_wv>0$, điều kiện này buộc rổ tối ưu là duy nhất: mỗi rổ tối ưu cho một độ dốc, nên nhiều rổ cho một điểm gãy. Chiều ngược lại cần $u$ trơn: nghiệm duy nhất cho tính khả vi trong trường hợp (d), nhưng không phải luôn luôn.
 ===
-It corresponds to having exactly one optimal bundle. Each optimal bundle provides one slope, so several bundles produce a kink.
+When $\partial_wv>0$ it forces the optimal bundle to be unique: each optimal bundle provides one slope, so several bundles produce a kink. The converse needs a smooth $u$: uniqueness gives differentiability in the case of (d), but not always.
 @@ counter
 $u=x_1+x_2$: $v=w/\min\{p_1,p_2\}$ gãy tại $p_1=p_2$, nơi mọi rổ trên đường ngân sách đều tối ưu.
 ===
@@ -113,17 +117,17 @@ Divide by $\partial_wv>0$. The resulting expression does not depend on which $\b
 @@ step 1
 (d) Khả vi qua định lý bao.
 --
-Cầu là hàm liên tục (tựa lõm chặt), nên ở gần $(p,w)$ vẫn có $x_k>0$. Dùng luật Walras để khử hàng $k$: ở gần $(p,w)$,
+Cầu đơn trị nên là hàm liên tục ở gần $(p,w)$. Vì vậy nó ở lại gần $x^*$, và vẫn có $x_k>0$. Dùng luật Walras để khử hàng $k$: ở gần $(p,w)$,
 $$v(p,w)=\max_{x_{-k}\in K}u\Big(x_{-k},\ \tfrac1{p_k}\big(w-\textstyle\sum_{\ell\ne k}p_\ell x_\ell\big)\Big),$$
-với $K$ là một lân cận compact cố định của $x^*_{-k}$ trong $\mathbb{R}^{L-1}_+$, đủ nhỏ để tọa độ $k$ luôn dương. Tập chọn không còn phụ thuộc tham số và nghiệm duy nhất, nên định lý bao áp dụng cho từng tham số:
+với $K$ là một lân cận compact cố định của $x^*_{-k}$ trong $\mathbb{R}^{L-1}_+$, đủ nhỏ để tọa độ $k$ luôn dương và rổ hàng nằm trong lân cận nơi $u$ khả vi liên tục. Tập chọn không còn phụ thuộc tham số và nghiệm duy nhất, nên định lý bao áp dụng cho từng tham số:
 $$\partial_wv=\frac{\partial_ku}{p_k}=\lambda,\qquad\partial_{p_\ell}v=-\frac{\partial_ku}{p_k}x^*_\ell\ (\ell\ne k),\qquad\partial_{p_k}v=-\frac{\partial_ku}{p_k^2}\Big(w-\sum_{\ell\ne k}p_\ell x^*_\ell\Big)=-\lambda x^*_k.$$
 Các đạo hàm riêng này liên tục theo $(p,w)$ vì cầu liên tục, nên $v$ khả vi liên tục (thẻ Đạo hàm nhiều biến, phần (b)).
 ===
 (d) Differentiability from the envelope theorem.
 --
-Demand is a continuous function (strict quasiconcavity), so $x_k>0$ still holds near $(p,w)$. Use Walras' law to eliminate good $k$: near $(p,w)$,
+Single-valued demand is a continuous function near $(p,w)$. So it stays close to $x^*$, and $x_k>0$ still holds. Use Walras' law to eliminate good $k$: near $(p,w)$,
 $$v(p,w)=\max_{x_{-k}\in K}u\Big(x_{-k},\ \tfrac1{p_k}\big(w-\textstyle\sum_{\ell\ne k}p_\ell x_\ell\big)\Big),$$
-where $K$ is a fixed compact neighbourhood of $x^*_{-k}$ in $\mathbb{R}^{L-1}_+$, small enough for coordinate $k$ to stay positive. The choice set no longer depends on the parameters and the solution is unique, so the envelope theorem applies to each parameter:
+where $K$ is a fixed compact neighbourhood of $x^*_{-k}$ in $\mathbb{R}^{L-1}_+$, small enough for coordinate $k$ to stay positive and for the bundle to stay where $u$ is continuously differentiable. The choice set no longer depends on the parameters and the solution is unique, so the envelope theorem applies to each parameter:
 $$\partial_wv=\frac{\partial_ku}{p_k}=\lambda,\qquad\partial_{p_\ell}v=-\frac{\partial_ku}{p_k}x^*_\ell\ (\ell\ne k),\qquad\partial_{p_k}v=-\frac{\partial_ku}{p_k^2}\Big(w-\sum_{\ell\ne k}p_\ell x^*_\ell\Big)=-\lambda x^*_k.$$
 These partial derivatives are continuous in $(p,w)$ because demand is continuous, so $v$ is continuously differentiable (the card on derivatives in several variables, part (b)).
 @@ use Ước lượng hệ cầu | Estimating demand systems
@@ -171,13 +175,13 @@ Let $v(p,w)=w\Big(\dfrac1{p_1}+\dfrac1{p_2}\Big)$. (a) Check homogeneity and qua
 ===
 (a) For $w>0$, $v\le c$ if and only if $\frac1{p_1}+\frac1{p_2}\le\frac cw$. Consider $g(p)=\big(\frac1{p_1}+\frac1{p_2}\big)^{-1}$.
 @@ sol
-(a) Thuần nhất bậc $0$: rõ. $v\le c\iff w\le c\,g(p)$. $g(p)=\dfrac{p_1p_2}{p_1+p_2}$ thuần nhất bậc $1$ và tựa lõm (vì $\frac1{p_1}+\frac1{p_2}$ lồi), nên lõm (thẻ Hàm thuần nhất, phần (c)). Tập $\{(p,w):w\le c\,g(p)\}$ lồi với $c>0$.
+(a) Thuần nhất bậc $0$: rõ. $v\le c\iff w\le c\,g(p)$. $g(p)=\dfrac{p_1p_2}{p_1+p_2}$ thuần nhất bậc $1$ và tựa lõm (vì $\frac1{p_1}+\frac1{p_2}$ lồi), nên lõm (thẻ Hàm thuần nhất, phần (c)). Tập $\{(p,w):w\le c\,g(p)\}$ lồi với $c>0$. Với $c\le0$ tập này rỗng.
 
 (b) $\partial_{p_1}v=-w/p_1^2$, $\partial_wv=\dfrac{p_1+p_2}{p_1p_2}$, nên $x_1=\dfrac{w\,p_2}{p_1(p_1+p_2)}$, và đối xứng cho $x_2$. Tổng chi tiêu: $\dfrac{w(p_2+p_1)}{p_1+p_2}=w$.
 
 (c) Theo Cauchy–Schwarz, $\sqrt{x_1}+\sqrt{x_2}=\sum\sqrt{p_\ell x_\ell}\,\frac1{\sqrt{p_\ell}}\le\sqrt{w}\sqrt{\tfrac1{p_1}+\tfrac1{p_2}}$, dấu bằng khi $p_\ell x_\ell$ tỷ lệ với $1/p_\ell$, đúng là cầu ở (b). Bình phương hai vế.
 ===
-(a) Homogeneity of degree $0$ is clear. $v\le c\iff w\le c\,g(p)$. $g(p)=\dfrac{p_1p_2}{p_1+p_2}$ is homogeneous of degree $1$ and quasiconcave (because $\frac1{p_1}+\frac1{p_2}$ is convex), hence concave (homogeneous functions card, part (c)). The set $\{(p,w):w\le c\,g(p)\}$ is convex for $c>0$.
+(a) Homogeneity of degree $0$ is clear. $v\le c\iff w\le c\,g(p)$. $g(p)=\dfrac{p_1p_2}{p_1+p_2}$ is homogeneous of degree $1$ and quasiconcave (because $\frac1{p_1}+\frac1{p_2}$ is convex), hence concave (homogeneous functions card, part (c)). The set $\{(p,w):w\le c\,g(p)\}$ is convex for $c>0$. For $c\le0$ it is empty.
 
 (b) $\partial_{p_1}v=-w/p_1^2$, $\partial_wv=\dfrac{p_1+p_2}{p_1p_2}$, so $x_1=\dfrac{w\,p_2}{p_1(p_1+p_2)}$, and symmetrically for $x_2$. Total spending: $\dfrac{w(p_2+p_1)}{p_1+p_2}=w$.
 
@@ -201,7 +205,7 @@ The inequality $\le$ is the definition. For equality, separate $x$ from $\{y:u(y
 
 *$p\gg0$.* Nếu $p_\ell=0$ thì $x+e_\ell\in U$ có $p\cdot(x+e_\ell)=p\cdot x$, trái với điều vừa chứng minh.
 
-Vậy ở $(p,p\cdot x)$ không rổ nào mua được mà tốt hơn $x$, tức $v(p,p\cdot x)=u(x)$. Người tiêu dùng chọn giá xấu nhất cho mình thì đọc lại được $u$.
+Vậy ở $(p,p\cdot x)$ không rổ nào mua được mà tốt hơn $x$, tức $v(p,p\cdot x)=u(x)$. Chọn mức giá xấu nhất cho người tiêu dùng thì đọc lại được $u$.
 ===
 *Inequality $\le$.* $x$ is affordable at $(p,p\cdot x)$, so $u(x)\le v(p,p\cdot x)$ for all $p\gg0$.
 
@@ -220,6 +224,6 @@ indirect utility
 giá trị biên của thu nhập, bằng $\partial_wv$
 ===
 the marginal value of income, equal to $\partial_wv$
-@@ src levin-milgrom-consumer | Proposition 7 | - | 6 | 3 Indirect Utility | verified
-@@ src levin-milgrom-consumer | Proposition 10 (Roy) | - | 12 | 4 Demand with Derivatives | verified
+@@ src levin-milgrom-consumer | Proposition 7 | 6 | 6 | 3 Indirect Utility | verified
+@@ src levin-milgrom-consumer | Proposition 10 (Roy's Identity) | 12 | 12 | 4 | verified
 @@ src mwg | Propositions 3.D.3, 3.G.4 | - | - | 3.D, 3.G | to_check

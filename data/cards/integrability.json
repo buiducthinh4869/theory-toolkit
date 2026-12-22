@@ -38,8 +38,8 @@
   }
  ],
  "statement": {
-  "vi": "Cho $\\xi:\\mathbb{R}^L_{++}\\times(0,\\infty)\\to\\mathbb{R}^L_+$ khả vi liên tục và $p\\cdot\\xi(p,w)=w$ với mọi $(p,w)$.\n\n(a) **Đối xứng là điều kiện khả tích.** (I) có nghiệm với mọi điều kiện đầu $(p^0,w^0)$ khi và chỉ khi $\\sigma(p,w)$ đối xứng tại mọi $(p,w)$. Khi đó nghiệm là duy nhất, và đồ thị của hai nghiệm khác nhau không cắt nhau.\n\n(b) **Lõm.** Nếu $\\sigma$ đối xứng và nửa xác định âm tại mọi điểm, mọi nghiệm của (I) lõm.\n\n(c) **Khôi phục sở thích.** Giả sử $\\sigma$ đối xứng và nửa xác định âm tại mọi điểm. Đặt $X=\\{\\xi(p,w)\\}$ là tập các rổ được chọn. Có $u:X\\to\\mathbb{R}$ sao cho với mọi $(p,w)$, $\\xi(p,w)$ là nghiệm **duy nhất** của\n$$\\max u(x)\\quad\\text{s.t. }x\\in X,\\ p\\cdot x\\le w.$$\n\n(d) Hurwicz và Uzawa (1971) chứng minh (c) khi $\\xi$ chỉ khả vi và xác định cả tại $w=0$, với thêm điều kiện $\\partial_w\\xi$ bị chặn trên mỗi hộp giá compact trong $\\mathbb{R}^L_{++}$. (Trích dẫn.)",
-  "en": "Let $\\xi:\\mathbb{R}^L_{++}\\times(0,\\infty)\\to\\mathbb{R}^L_+$ be continuously differentiable with $p\\cdot\\xi(p,w)=w$ for all $(p,w)$.\n\n(a) **Symmetry is the integrability condition.** (I) has a solution for every initial condition $(p^0,w^0)$ if and only if $\\sigma(p,w)$ is symmetric at every $(p,w)$. The solution is then unique, and the graphs of two different solutions do not cross.\n\n(b) **Concavity.** If $\\sigma$ is symmetric and negative semidefinite everywhere, every solution of (I) is concave.\n\n(c) **Recovering preferences.** Suppose $\\sigma$ is symmetric and negative semidefinite everywhere. Let $X=\\{\\xi(p,w)\\}$ be the set of chosen bundles. There is $u:X\\to\\mathbb{R}$ such that for every $(p,w)$, $\\xi(p,w)$ is the **unique** solution of\n$$\\max u(x)\\quad\\text{s.t. }x\\in X,\\ p\\cdot x\\le w.$$\n\n(d) Hurwicz and Uzawa (1971) prove (c) when $\\xi$ is only differentiable and is defined also at $w=0$, under the additional condition that $\\partial_w\\xi$ is bounded on each compact price box in $\\mathbb{R}^L_{++}$. (Cited.)"
+  "vi": "Cho $\\xi:\\mathbb{R}^L_{++}\\times(0,\\infty)\\to\\mathbb{R}^L_+$ khả vi liên tục và $p\\cdot\\xi(p,w)=w$ với mọi $(p,w)$.\n\n(a) **Đối xứng là điều kiện khả tích.** (I) có nghiệm với mọi điều kiện đầu $(p^0,w^0)$ khi và chỉ khi $\\sigma(p,w)$ đối xứng tại mọi $(p,w)$. Khi đó nghiệm là duy nhất, và đồ thị của hai nghiệm khác nhau không cắt nhau.\n\n(b) **Lõm.** Nếu $\\sigma$ đối xứng và nửa xác định âm tại mọi điểm, mọi nghiệm của (I) lõm.\n\n(c) **Khôi phục sở thích.** Giả sử $\\sigma$ đối xứng và nửa xác định âm tại mọi điểm. Đặt $X=\\{\\xi(p,w)\\}$ là tập các rổ được chọn. Có $u:X\\to\\mathbb{R}$ sao cho với mọi $(p,w)$, $\\xi(p,w)$ là nghiệm **duy nhất** của\n$$\\max u(x)\\quad\\text{s.t. }x\\in X,\\ p\\cdot x\\le w.$$\n\n(d) Hurwicz và Uzawa (1971) chứng minh (c) khi $\\xi$ chỉ khả vi và xác định cả tại $w=0$, với thêm điều kiện $\\partial_w\\xi$ bị chặn trên mỗi hộp giá compact trong $\\mathbb{R}^L_{++}$, đều theo mọi $w\\ge0$. (Trích dẫn.)",
+  "en": "Let $\\xi:\\mathbb{R}^L_{++}\\times(0,\\infty)\\to\\mathbb{R}^L_+$ be continuously differentiable with $p\\cdot\\xi(p,w)=w$ for all $(p,w)$.\n\n(a) **Symmetry is the integrability condition.** (I) has a solution for every initial condition $(p^0,w^0)$ if and only if $\\sigma(p,w)$ is symmetric at every $(p,w)$. The solution is then unique, and the graphs of two different solutions do not cross.\n\n(b) **Concavity.** If $\\sigma$ is symmetric and negative semidefinite everywhere, every solution of (I) is concave.\n\n(c) **Recovering preferences.** Suppose $\\sigma$ is symmetric and negative semidefinite everywhere. Let $X=\\{\\xi(p,w)\\}$ be the set of chosen bundles. There is $u:X\\to\\mathbb{R}$ such that for every $(p,w)$, $\\xi(p,w)$ is the **unique** solution of\n$$\\max u(x)\\quad\\text{s.t. }x\\in X,\\ p\\cdot x\\le w.$$\n\n(d) Hurwicz and Uzawa (1971) prove (c) when $\\xi$ is only differentiable and is defined also at $w=0$, under the additional condition that $\\partial_w\\xi$ is bounded on each compact price box in $\\mathbb{R}^L_{++}$, uniformly in $w\\ge0$. (Cited.)"
  },
  "conditions": [
   {
@@ -53,8 +53,8 @@
     "en": "It makes accumulated compensation independent of the path taken through prices."
    },
    "counterexample": {
-    "vi": "Ở gần $(1,1)$, lấy giá hàng thứ ba bằng $1$, $\\xi_1=4-p_1+\\tfrac12p_2$, $\\xi_2=4-p_2-\\tfrac12p_1$, không phụ thuộc thu nhập. $\\sigma_{12}=\\tfrac12$, $\\sigma_{21}=-\\tfrac12$. Đi từ $(1,1)$ tới $(2,2)$: tăng $p_1$ trước cần bù $3$ rồi $1{,}5$, tổng $4{,}5$. Tăng $p_2$ trước cần bù $2$ rồi $3{,}5$, tổng $5{,}5$.",
-    "en": "Near $(1,1)$, with the price of a third good equal to $1$, take $\\xi_1=4-p_1+\\tfrac12p_2$ and $\\xi_2=4-p_2-\\tfrac12p_1$, with no income effects. $\\sigma_{12}=\\tfrac12$ and $\\sigma_{21}=-\\tfrac12$. Go from $(1,1)$ to $(2,2)$: raising $p_1$ first requires $3$ and then $1.5$, in total $4.5$. Raising $p_2$ first requires $2$ and then $3.5$, in total $5.5$."
+    "vi": "**Ví dụ cục bộ** (dùng trong mô phỏng). Ở gần $(1,1)$, lấy giá hàng thứ ba bằng $1$, $\\xi_1=4-p_1+\\tfrac12p_2$, $\\xi_2=4-p_2-\\tfrac12p_1$, không phụ thuộc thu nhập. $\\sigma_{12}=\\tfrac12$, $\\sigma_{21}=-\\tfrac12$. Đi từ $(1,1)$ tới $(2,2)$: tăng $p_1$ trước cần bù $3$ rồi $1{,}5$, tổng $4{,}5$. Tăng $p_2$ trước cần bù $2$ rồi $3{,}5$, tổng $5{,}5$.\n\n**Ví dụ toàn cục,** $L=3$: $\\xi_\\ell=ws_\\ell/p_\\ell$ với $s_1=\\tfrac13+\\tfrac16\\tfrac{p_2-p_3}{p_2+p_3}$, $s_2=\\tfrac13$, $s_3=\\tfrac23-s_1$. $\\xi$ trơn, dương, thỏa luật Walras, nhưng $\\frac{p_1p_2}w(\\sigma_{12}-\\sigma_{21})=\\frac{p_2p_3}{3(p_2+p_3)^2}\\ne0$. Từ $(1,1,1)$ tới $(2,2,1)$ với $w^0=100$: tăng $p_1$ trước đưa thu nhập cần có lên $100\\cdot2^{2/3}\\approx158{,}7$, tăng $p_2$ trước đưa lên $100\\cdot2^{13/18}\\approx165{,}0$.",
+    "en": "**A local example** (used in the simulation). Near $(1,1)$, with the price of a third good equal to $1$, take $\\xi_1=4-p_1+\\tfrac12p_2$ and $\\xi_2=4-p_2-\\tfrac12p_1$, with no income effects. $\\sigma_{12}=\\tfrac12$ and $\\sigma_{21}=-\\tfrac12$. Go from $(1,1)$ to $(2,2)$: raising $p_1$ first requires $3$ and then $1.5$, in total $4.5$. Raising $p_2$ first requires $2$ and then $3.5$, in total $5.5$.\n\n**A global example,** $L=3$: $\\xi_\\ell=ws_\\ell/p_\\ell$ with $s_1=\\tfrac13+\\tfrac16\\tfrac{p_2-p_3}{p_2+p_3}$, $s_2=\\tfrac13$, $s_3=\\tfrac23-s_1$. $\\xi$ is smooth, positive and satisfies Walras' law, but $\\frac{p_1p_2}w(\\sigma_{12}-\\sigma_{21})=\\frac{p_2p_3}{3(p_2+p_3)^2}\\ne0$. From $(1,1,1)$ to $(2,2,1)$ with $w^0=100$: raising $p_1$ first takes required income to $100\\cdot2^{2/3}\\approx158.7$, raising $p_2$ first to $100\\cdot2^{13/18}\\approx165.0$."
    },
    "weaker": {
     "vi": "Khi $L=2$, luật Walras và tính thuần nhất bậc $0$ đã cho đối xứng (thẻ Slutsky, bài tập 2).",
@@ -68,8 +68,8 @@
     "en": "$\\sigma$ negative semidefinite"
    },
    "role": {
-    "vi": "Làm cho nghiệm của (I) lõm, tức rổ được chọn thật sự là cách rẻ nhất để giữ mức sống, không phải cách đắt nhất.",
-    "en": "It makes solutions of (I) concave, so the chosen bundle is truly the cheapest way to keep the standard of living and not the dearest."
+    "vi": "Làm cho nghiệm của (I) lõm, tức rổ được chọn thật sự là cách rẻ nhất để giữ mức sống.",
+    "en": "It makes solutions of (I) concave, so the chosen bundle is truly the cheapest way to keep the standard of living."
    },
    "counterexample": {
     "vi": "$\\xi_\\ell=\\dfrac{w\\,p_\\ell}{p_1^2+p_2^2}$: đối xứng, và (I) có nghiệm $e(p)=c\\sqrt{p_1^2+p_2^2}$. Nhưng $e$ lồi, không phải hàm chi tiêu.",
@@ -104,8 +104,8 @@
     "en": "It gives the differential equation along a price segment a unique solution that depends smoothly on the endpoint."
    },
    "counterexample": {
-    "vi": "Phương trình $\\dot y=2\\sqrt{y}$, với vế phải liên tục nhưng không Lipschitz tại $0$, có hai nghiệm từ $y(0)=0$: $y=0$ và $y=t^2$. Hai đường như vậy cắt nhau, và (c) mất tính xác định tốt.",
-    "en": "The equation $\\dot y=2\\sqrt{y}$, whose right side is continuous but not Lipschitz at $0$, has two solutions from $y(0)=0$: $y=0$ and $y=t^2$. Such curves meet, and (c) is no longer well defined."
+    "vi": "$L=2$, $\\xi=\\Big(\\dfrac{2w+r}{4p_1},\\dfrac{2w-r}{4p_2}\\Big)$ với $r=\\sqrt{\\max\\{0,w^2-4p_1p_2\\}}$. $\\xi$ liên tục, dương, thỏa luật Walras, và $\\sigma$ đối xứng, nửa xác định âm ở mọi nơi $\\xi$ khả vi. Nhưng $\\xi$ không khả vi liên tục tại $w^2=4p_1p_2$. Từ $p^0=(1,1)$, $w^0=2$, (I) có nhiều hơn một nghiệm, chẳng hạn $2\\sqrt{p_1p_2}$, và một nghiệm bằng $p_1^{3/4}p_2^{1/4}+p_1^{1/4}p_2^{3/4}$ khi $p_1\\ge p_2$ (bằng $2\\sqrt{p_1p_2}$ khi $p_1\\le p_2$). Tại $p=(16,1)$ chúng bằng $8$ và $10$. Tính duy nhất ở (a) hỏng, và hàm $u$ dựng ở bước (c2) không xác định tốt. Ví dụ này không loại trừ một hàm $u$ dựng theo cách khác.",
+    "en": "$L=2$, $\\xi=\\Big(\\dfrac{2w+r}{4p_1},\\dfrac{2w-r}{4p_2}\\Big)$ with $r=\\sqrt{\\max\\{0,w^2-4p_1p_2\\}}$. $\\xi$ is continuous, positive, satisfies Walras' law, and $\\sigma$ is symmetric and negative semidefinite wherever $\\xi$ is differentiable. But $\\xi$ is not continuously differentiable where $w^2=4p_1p_2$. From $p^0=(1,1)$, $w^0=2$, (I) has more than one solution, for example $2\\sqrt{p_1p_2}$, and one equal to $p_1^{3/4}p_2^{1/4}+p_1^{1/4}p_2^{3/4}$ when $p_1\\ge p_2$ (and to $2\\sqrt{p_1p_2}$ when $p_1\\le p_2$). At $p=(16,1)$ they equal $8$ and $10$. Uniqueness in (a) fails, and the $u$ built in step (c2) is not well defined. The example does not rule out a $u$ built in another way."
    },
    "weaker": {
     "vi": "Xem (d).",
@@ -156,6 +156,7 @@
    },
    "uses": [
     1,
+    3,
     4
    ]
   },
@@ -183,7 +184,8 @@
    },
    "uses": [
     1,
-    2
+    2,
+    4
    ]
   },
   {
@@ -198,7 +200,8 @@
    "uses": [
     1,
     2,
-    3
+    3,
+    4
    ]
   },
   {
@@ -213,7 +216,8 @@
    "uses": [
     1,
     2,
-    3
+    3,
+    4
    ]
   }
  ],
@@ -241,8 +245,8 @@
  ],
  "pitfalls": [
   {
-   "vi": "**Cho rằng nghiệm của (I) là đủ.** Đối xứng cho một hàm $e$, nhưng nếu $e$ không lõm thì rổ được chọn là rổ đắt nhất để giữ mức sống, không phải rẻ nhất.",
-   "en": "**Believing that solving (I) is enough.** Symmetry yields a function $e$, but if $e$ is not concave the chosen bundle is the dearest way to keep the standard of living and not the cheapest."
+   "vi": "**Cho rằng nghiệm của (I) là đủ.** Đối xứng cho một hàm $e$, nhưng nếu $e$ không lõm thì rổ được chọn không còn chắc là cách rẻ nhất để giữ mức sống. Khi $e$ lồi, nó là cách đắt nhất.",
+   "en": "**Believing that solving (I) is enough.** Symmetry yields a function $e$, but if $e$ is not concave the chosen bundle need not be the cheapest way to keep the standard of living. When $e$ is convex it is the dearest."
   },
   {
    "vi": "**Kết luận về sở thích trên cả $\\mathbb{R}^L_+$.** (c) chỉ xác định $u$ trên các rổ từng được chọn. Cầu không nói gì về các rổ không bao giờ tối ưu ở mức giá nào.",
@@ -310,11 +314,20 @@
   {
    "source_id": "border-integrability",
    "ch": "",
-   "section": "",
-   "result": "Theorem 1 (Hurwicz–Uzawa), Lemmas 7 to 11",
-   "pdf_page": null,
+   "section": "1",
+   "result": "Theorem 1 (Hurwicz–Uzawa)",
+   "pdf_page": 1,
    "printed_page": 1,
    "status": "verified"
+  },
+  {
+   "source_id": "hausman-1981",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 662,
+   "status": "to_check"
   },
   {
    "source_id": "mwg",
