@@ -1,0 +1,299 @@
+{
+ "id": "expenditure-hicksian",
+ "layer": 2,
+ "module": "2.1",
+ "order": 5,
+ "title": {
+  "vi": "Hàm chi tiêu, cầu Hicks và đối ngẫu",
+  "en": "Expenditure, Hicksian demand and duality"
+ },
+ "hook": {
+  "vi": "Giá điện tăng 21%. Cần bù cho một hộ bao nhiêu tiền để hộ đó sống như cũ, và vì sao con số này luôn nhỏ hơn 21% tiền điện cũ?",
+  "en": "The price of electricity rises by 21%. How much money keeps a household as well off as before, and why is it always less than 21% of the old bill?"
+ },
+ "intuition": {
+  "vi": "Bài toán của người tiêu dùng có thể đọc ngược: thay vì sống tốt nhất với số tiền cho trước, hãy tìm cách rẻ nhất để đạt một mức sống cho trước. Hai bài toán có cùng nghiệm khi không có tiền bị bỏ phí và không có mức sống bị nhảy cóc.\n\nBài toán thứ hai dễ phân tích hơn, vì giá nằm trong hàm mục tiêu chứ không nằm trong ràng buộc. Nếu giữ nguyên rổ cũ, chi phí tăng tuyến tính theo giá. Được phép thay rổ, chi phí chỉ có thể thấp hơn. Đó là toàn bộ lý do hàm chi tiêu lõm.",
+  "en": "The consumer's problem can be read backwards: instead of living as well as possible on a given sum, find the cheapest way to reach a given standard of living. The two problems have the same solutions when no money is wasted and no utility level is skipped.\n\nThe second problem is easier to analyze, because prices enter the objective and not the constraint. If the old bundle is kept, its cost rises linearly in prices. If it can be changed, the cost can only be lower. That is the whole reason why expenditure is concave."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hàm chi tiêu, cầu Hicks",
+    "en": "expenditure function, Hicksian demand"
+   },
+   "text": {
+    "vi": "Với $p\\gg0$ và mức lợi ích $\\bar u$ đạt được: $e(p,\\bar u)=\\min\\{p\\cdot x:x\\in\\mathbb{R}^L_+,\\ u(x)\\ge\\bar u\\}$. $h(p,\\bar u)$ là tập nghiệm.",
+    "en": "For $p\\gg0$ and an attainable utility level $\\bar u$: $e(p,\\bar u)=\\min\\{p\\cdot x:x\\in\\mathbb{R}^L_+,\\ u(x)\\ge\\bar u\\}$. $h(p,\\bar u)$ is the set of solutions."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ liên tục, $p\\gg0$, $\\bar u=u(\\hat x)$ với một $\\hat x$ nào đó, và $\\bar u\\ge u(0)$.\n\n(a) $h(p,\\bar u)$ khác rỗng và compact, và $u(x)=\\bar u$ với mọi $x\\in h(p,\\bar u)$.\n\n(b) Theo $p$: $e$ thuần nhất bậc $1$, không giảm, **lõm**, liên tục. Theo $\\bar u$: $e$ tăng ngặt.\n\n(c) **Đối ngẫu.** Cho thêm $u$ không bão hòa địa phương. Với $w>0$: $e(p,v(p,w))=w$ và $x(p,w)=h(p,v(p,w))$. Với $\\bar u>u(0)$: $v(p,e(p,\\bar u))=\\bar u$ và $h(p,\\bar u)=x(p,e(p,\\bar u))$.\n\n(d) **Shephard.** $e(\\cdot,\\bar u)$ khả vi tại $p$ khi và chỉ khi $h(p,\\bar u)$ có đúng một phần tử, và khi đó $\\nabla_pe(p,\\bar u)=h(p,\\bar u)$.\n\n(e) **Luật cầu có bù.** $(p'-p)\\cdot(h'-h)\\le0$ với mọi $h\\in h(p,\\bar u)$, $h'\\in h(p',\\bar u)$.",
+  "en": "Let $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ be continuous, $p\\gg0$, $\\bar u=u(\\hat x)$ for some $\\hat x$, and $\\bar u\\ge u(0)$.\n\n(a) $h(p,\\bar u)$ is nonempty and compact, and $u(x)=\\bar u$ for every $x\\in h(p,\\bar u)$.\n\n(b) In $p$, $e$ is homogeneous of degree $1$, nondecreasing, **concave** and continuous. In $\\bar u$, $e$ is strictly increasing.\n\n(c) **Duality.** Let $u$ also be locally nonsatiated. For $w>0$: $e(p,v(p,w))=w$ and $x(p,w)=h(p,v(p,w))$. For $\\bar u>u(0)$: $v(p,e(p,\\bar u))=\\bar u$ and $h(p,\\bar u)=x(p,e(p,\\bar u))$.\n\n(d) **Shephard.** $e(\\cdot,\\bar u)$ is differentiable at $p$ if and only if $h(p,\\bar u)$ has exactly one element, and then $\\nabla_pe(p,\\bar u)=h(p,\\bar u)$.\n\n(e) **Compensated law of demand.** $(p'-p)\\cdot(h'-h)\\le0$ for all $h\\in h(p,\\bar u)$, $h'\\in h(p',\\bar u)$."
+ },
+ "conditions": [
+  {
+   "viz_key": "cont",
+   "cond": {
+    "vi": "$u$ liên tục",
+    "en": "$u$ continuous"
+   },
+   "role": {
+    "vi": "Không cho mức lợi ích nhảy cóc. Nhờ vậy cách rẻ nhất để đạt ít nhất $\\bar u$ cho đúng $\\bar u$.",
+    "en": "It rules out skipped utility levels. So the cheapest way to reach at least $\\bar u$ yields exactly $\\bar u$."
+   },
+   "counterexample": {
+    "vi": "Một hàng, $p=1$: $u(x)=x$ nếu $x<1$, $u(x)=x+1$ nếu $x\\ge1$. Để đạt $\\bar u=1{,}5$ phải mua $x=1$ và nhận lợi ích $2$. Vậy $v(1,e(1,\\bar u))=2\\ne\\bar u$, và $e(1,\\cdot)$ không đổi trên $(1,2]$.",
+    "en": "One good, $p=1$: $u(x)=x$ if $x<1$, $u(x)=x+1$ if $x\\ge1$. Reaching $\\bar u=1.5$ requires $x=1$, which yields utility $2$. So $v(1,e(1,\\bar u))=2\\ne\\bar u$, and $e(1,\\cdot)$ is constant on $(1,2]$."
+   },
+   "weaker": {
+    "vi": "Tính lõm theo giá, thuần nhất và luật cầu có bù không dùng tính liên tục, chỉ cần cực tiểu đạt được.",
+    "en": "Concavity in prices, homogeneity and the compensated law of demand do not use continuity, only that the minimum is attained."
+   }
+  },
+  {
+   "viz_key": "lns",
+   "cond": {
+    "vi": "$u$ không bão hòa địa phương (trong (c))",
+    "en": "$u$ locally nonsatiated (in (c))"
+   },
+   "role": {
+    "vi": "Bảo đảm người tối đa lợi ích tiêu hết tiền, nên không có cách rẻ hơn để đạt cùng mức sống.",
+    "en": "It ensures that a utility maximizer spends everything, so there is no cheaper way to reach the same standard of living."
+   },
+   "counterexample": {
+    "vi": "$u=\\min\\{\\sqrt{x_1x_2},1\\}$, $p=(1,1)$, $w=4$: $v=1$ nhưng $e(p,1)=2<4$. Rổ $(2,2)$ tối đa lợi ích mà không tối thiểu chi phí.",
+    "en": "$u=\\min\\{\\sqrt{x_1x_2},1\\}$, $p=(1,1)$, $w=4$: $v=1$ but $e(p,1)=2<4$. The bundle $(2,2)$ maximizes utility without minimizing cost."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$p\\gg0$",
+    "en": "$p\\gg0$"
+   },
+   "role": {
+    "vi": "Để cực tiểu đạt được: tập $\\{x\\ge0:p\\cdot x\\le c\\}$ bị chặn.",
+    "en": "So that the minimum is attained: the set $\\{x\\ge0:p\\cdot x\\le c\\}$ is bounded."
+   },
+   "counterexample": {
+    "vi": "$u=\\sqrt{x_1x_2}$, $\\bar u=1$, $p=(1,0)$: chi phí $x_1$ gần $0$ tùy ý (lấy $x_2=1/x_1$) nhưng không bao giờ bằng $0$.",
+    "en": "$u=\\sqrt{x_1x_2}$, $\\bar u=1$, $p=(1,0)$: the cost $x_1$ can be made arbitrarily close to $0$ (take $x_2=1/x_1$) but never equals $0$."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Hàm chi tiêu là cực tiểu của các hàm tuyến tính theo giá, một cho mỗi rổ đạt mức sống $\\bar u$. Tính lõm, luật cầu có bù và bổ đề Shephard đều đọc từ câu này. Đối ngẫu cần thêm hai lập luận ngắn về tiền thừa và lợi ích thừa.",
+  "en": "Expenditure is a minimum of functions that are linear in prices, one for each bundle reaching $\\bar u$. Concavity, the compensated law of demand and Shephard's lemma are all read off this sentence. Duality needs two short arguments about leftover money and leftover utility."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Tồn tại và không thừa lợi ích.",
+    "en": "(a) Existence and no excess utility."
+   },
+   "argument": {
+    "vi": "Chỉ cần xét $\\{x\\ge0:p\\cdot x\\le p\\cdot\\hat x,\\ u(x)\\ge\\bar u\\}$, tập đóng vì $u$ liên tục, bị chặn vì $p\\gg0$, chứa $\\hat x$. Weierstrass cho nghiệm, và tập nghiệm đóng. Giả sử $x\\in h(p,\\bar u)$ có $u(x)>\\bar u\\ge u(0)$. Khi đó $x\\ne0$, $p\\cdot x>0$. Theo liên tục, $u(tx)\\ge\\bar u$ với $t<1$ gần $1$, mà $p\\cdot tx<p\\cdot x$: vô lý.",
+    "en": "It is enough to consider $\\{x\\ge0:p\\cdot x\\le p\\cdot\\hat x,\\ u(x)\\ge\\bar u\\}$, which is closed because $u$ is continuous, bounded because $p\\gg0$, and contains $\\hat x$. Weierstrass gives a solution, and the set of solutions is closed. Suppose $x\\in h(p,\\bar u)$ has $u(x)>\\bar u\\ge u(0)$. Then $x\\ne0$ and $p\\cdot x>0$. By continuity $u(tx)\\ge\\bar u$ for $t<1$ close to $1$, while $p\\cdot tx<p\\cdot x$: impossible."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Tính chất theo giá và theo mức lợi ích.",
+    "en": "(b) Properties in prices and in utility."
+   },
+   "argument": {
+    "vi": "Đặt $V=\\{x\\ge0:u(x)\\ge\\bar u\\}$, không phụ thuộc giá. $e(p,\\bar u)=\\min_{x\\in V}p\\cdot x=-h_V(-p)$ với $h_V$ là hàm giá đỡ (thẻ Hàm giá đỡ, phần (a)), nên lõm và thuần nhất bậc $1$. Trực tiếp: nếu $p''=tp+(1-t)p'$ và $x''\\in h(p'',\\bar u)$ thì $e(p'',\\bar u)=tp\\cdot x''+(1-t)p'\\cdot x''\\ge te(p,\\bar u)+(1-t)e(p',\\bar u)$. Hàm lõm hữu hạn trên tập mở $\\mathbb{R}^L_{++}$ thì liên tục. Không giảm vì $V\\subseteq\\mathbb{R}^L_+$.\n\n*Theo $\\bar u$.* Cho $u'>\\bar u\\ge u(0)$ và $x'\\in h(p,u')$. $x'\\ne0$. Theo liên tục có $t<1$ với $u(tx')\\ge\\bar u$, nên $e(p,\\bar u)\\le tp\\cdot x'<e(p,u')$.",
+    "en": "Put $V=\\{x\\ge0:u(x)\\ge\\bar u\\}$, which does not depend on prices. $e(p,\\bar u)=\\min_{x\\in V}p\\cdot x=-h_V(-p)$ with $h_V$ the support function (support function card, part (a)), hence concave and homogeneous of degree $1$. Directly: if $p''=tp+(1-t)p'$ and $x''\\in h(p'',\\bar u)$, then $e(p'',\\bar u)=tp\\cdot x''+(1-t)p'\\cdot x''\\ge te(p,\\bar u)+(1-t)e(p',\\bar u)$. A finite concave function on the open set $\\mathbb{R}^L_{++}$ is continuous. It is nondecreasing because $V\\subseteq\\mathbb{R}^L_+$.\n\n*In $\\bar u$.* Let $u'>\\bar u\\ge u(0)$ and $x'\\in h(p,u')$. $x'\\ne0$. By continuity some $t<1$ has $u(tx')\\ge\\bar u$, so $e(p,\\bar u)\\le tp\\cdot x'<e(p,u')$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Đối ngẫu.",
+    "en": "(c) Duality."
+   },
+   "argument": {
+    "vi": "*Từ tối đa lợi ích sang tối thiểu chi phí.* Cho $x\\in x(p,w)$, $\\bar u=v(p,w)$. Nếu có $y$ với $u(y)\\ge\\bar u$ và $p\\cdot y<w$ thì $y$ cũng tối ưu ở $(p,w)$ mà không tiêu hết tiền, trái luật Walras. Vậy $e(p,\\bar u)=w$ và $x\\in h(p,\\bar u)$. Ngược lại, $y\\in h(p,\\bar u)$ có giá $w$ và lợi ích ít nhất $v(p,w)$, nên $y\\in x(p,w)$.\n\n*Từ tối thiểu chi phí sang tối đa lợi ích.* Cho $x\\in h(p,\\bar u)$, $\\bar u>u(0)$, $w=p\\cdot x>0$. Nếu $p\\cdot y\\le w$ và $u(y)>\\bar u$ thì $y\\ne0$, và $ty$ với $t<1$ gần $1$ vẫn có $u(ty)>\\bar u$ mà rẻ hơn $w$: vô lý. Vậy $x\\in x(p,w)$ và $v(p,w)=u(x)=\\bar u$ theo (a). Ngược lại, $y\\in x(p,w)$ có $u(y)=\\bar u$ và $p\\cdot y\\le w=e(p,\\bar u)$, nên $y\\in h(p,\\bar u)$.",
+    "en": "*From utility maximization to cost minimization.* Let $x\\in x(p,w)$ and $\\bar u=v(p,w)$. If some $y$ had $u(y)\\ge\\bar u$ and $p\\cdot y<w$, $y$ would also be optimal at $(p,w)$ without spending everything, against Walras' law. So $e(p,\\bar u)=w$ and $x\\in h(p,\\bar u)$. Conversely, $y\\in h(p,\\bar u)$ costs $w$ and yields at least $v(p,w)$, so $y\\in x(p,w)$.\n\n*From cost minimization to utility maximization.* Let $x\\in h(p,\\bar u)$, $\\bar u>u(0)$ and $w=p\\cdot x>0$. If $p\\cdot y\\le w$ and $u(y)>\\bar u$, then $y\\ne0$, and $ty$ for $t<1$ close to $1$ still has $u(ty)>\\bar u$ and costs less than $w$: impossible. So $x\\in x(p,w)$, and $v(p,w)=u(x)=\\bar u$ by (a). Conversely, $y\\in x(p,w)$ has $u(y)=\\bar u$ and $p\\cdot y\\le w=e(p,\\bar u)$, so $y\\in h(p,\\bar u)$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Bổ đề Shephard.",
+    "en": "(d) Shephard's lemma."
+   },
+   "argument": {
+    "vi": "*Khả vi kéo theo duy nhất.* Cho $x\\in h(p,\\bar u)$. $q\\mapsto e(q,\\bar u)-q\\cdot x$ không dương và bằng $0$ tại $p$, nên đạt cực đại tại $p$. Đạo hàm bằng $0$: $\\nabla_pe(p,\\bar u)=x$, với mọi $x\\in h(p,\\bar u)$.\n\n*Duy nhất kéo theo khả vi.* Gọi $h$ là nghiệm duy nhất tại $p$. Cho $q\\to p$ và $h_q\\in h(q,\\bar u)$. Từ $e(q,\\bar u)\\le q\\cdot h$ và $e(p,\\bar u)\\le p\\cdot h_q$:\n$$(q-p)\\cdot h_q\\le e(q,\\bar u)-e(p,\\bar u)\\le(q-p)\\cdot h.$$\n$h_q$ bị chặn vì $q\\cdot h_q\\le q\\cdot\\hat x$ và $q$ gần $p\\gg0$. Mọi điểm giới hạn $x$ của $h_q$ có $u(x)\\ge\\bar u$ và $p\\cdot x=e(p,\\bar u)$ ($e$ liên tục), nên $x=h$. Vậy $h_q\\to h$, và hai vế ngoài đều bằng $(q-p)\\cdot h+o(|q-p|)$.",
+    "en": "*Differentiable implies unique.* Let $x\\in h(p,\\bar u)$. The function $q\\mapsto e(q,\\bar u)-q\\cdot x$ is nonpositive and equals $0$ at $p$, so it has a maximum at $p$. The derivative is zero: $\\nabla_pe(p,\\bar u)=x$ for every $x\\in h(p,\\bar u)$.\n\n*Unique implies differentiable.* Let $h$ be the only solution at $p$. Let $q\\to p$ and $h_q\\in h(q,\\bar u)$. From $e(q,\\bar u)\\le q\\cdot h$ and $e(p,\\bar u)\\le p\\cdot h_q$,\n$$(q-p)\\cdot h_q\\le e(q,\\bar u)-e(p,\\bar u)\\le(q-p)\\cdot h.$$\n$h_q$ is bounded because $q\\cdot h_q\\le q\\cdot\\hat x$ and $q$ is close to $p\\gg0$. Every limit point $x$ of $h_q$ has $u(x)\\ge\\bar u$ and $p\\cdot x=e(p,\\bar u)$ ($e$ is continuous), so $x=h$. Hence $h_q\\to h$, and both outer terms equal $(q-p)\\cdot h+o(|q-p|)$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Luật cầu có bù.",
+    "en": "(e) The compensated law of demand."
+   },
+   "argument": {
+    "vi": "$p\\cdot h\\le p\\cdot h'$ và $p'\\cdot h'\\le p'\\cdot h$, vì cả hai rổ đều đạt $\\bar u$. Cộng lại: $(p'-p)\\cdot h'\\le(p'-p)\\cdot h$.",
+    "en": "$p\\cdot h\\le p\\cdot h'$ and $p'\\cdot h'\\le p'\\cdot h$, because both bundles reach $\\bar u$. Adding, $(p'-p)\\cdot h'\\le(p'-p)\\cdot h$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Chỉ số giá sinh hoạt",
+    "en": "Cost-of-living indices"
+   },
+   "where": {
+    "vi": "Chỉ số Konüs $e(p^1,\\bar u)/e(p^0,\\bar u)$ là định nghĩa của chi phí sinh hoạt. CPI dùng rổ cố định, nên là cận trên của nó tại mức sống ban đầu, vì $e$ lõm theo giá. Xem bài tập 3.",
+    "en": "The Konüs index $e(p^1,\\bar u)/e(p^0,\\bar u)$ defines the cost of living. A fixed-basket CPI is an upper bound at the initial standard of living, because $e$ is concave in prices. See exercise 3."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Chỉ số giá CES trong thương mại và vĩ mô",
+    "en": "The CES price index in trade and macro"
+   },
+   "where": {
+    "vi": "Với CES, $e(p,\\bar u)=P(p)\\,\\bar u$, $P=\\big(\\sum_\\ell a_\\ell p_\\ell^{1-\\sigma}\\big)^{1/(1-\\sigma)}$. Bổ đề Shephard cho ngay tỷ trọng chi tiêu $a_\\ell(p_\\ell/P)^{1-\\sigma}$, xuất hiện trong phương trình gravity và mô hình New Keynesian.",
+    "en": "For CES, $e(p,\\bar u)=P(p)\\,\\bar u$ with $P=\\big(\\sum_\\ell a_\\ell p_\\ell^{1-\\sigma}\\big)^{1/(1-\\sigma)}$. Shephard's lemma gives at once the budget shares $a_\\ell(p_\\ell/P)^{1-\\sigma}$ used in gravity equations and New Keynesian models."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nghĩ rằng $e$ lõm vì sở thích lồi.** Tính lõm theo giá không dùng gì về sở thích. Nó chỉ dùng việc tối thiểu hóa.",
+   "en": "**Thinking that $e$ is concave because preferences are convex.** Concavity in prices uses nothing about preferences. It uses only minimization."
+  },
+  {
+   "vi": "**Dùng $h$ như một đường cầu quan sát được.** Cầu Hicks giữ lợi ích cố định, thứ không ai quan sát. Nó được tính từ cầu Marshall qua phương trình Slutsky.",
+   "en": "**Treating $h$ as an observed demand curve.** Hicksian demand holds utility fixed, which nobody observes. It is computed from Marshallian demand through the Slutsky equation."
+  }
+ ],
+ "prereqs": [
+  "marshallian-demand",
+  "convex-conjugate"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$u=\\sqrt{x_1x_2}$. (a) Tìm $h(p,\\bar u)$ và $e(p,\\bar u)$. (b) Kiểm tra Shephard. (c) Với $p=(4,1)$, $w=8$: tính $v$, rồi $e(p,v)$ và $h(p,v)$.",
+    "en": "$u=\\sqrt{x_1x_2}$. (a) Find $h(p,\\bar u)$ and $e(p,\\bar u)$. (b) Check Shephard's lemma. (c) For $p=(4,1)$, $w=8$: compute $v$, then $e(p,v)$ and $h(p,v)$."
+   },
+   "hints": [
+    {
+     "vi": "Tại nghiệm $p_1x_1=p_2x_2$ và $x_1x_2=\\bar u^2$.",
+     "en": "At the solution $p_1x_1=p_2x_2$ and $x_1x_2=\\bar u^2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $h=\\big(\\bar u\\sqrt{p_2/p_1},\\ \\bar u\\sqrt{p_1/p_2}\\big)$, $e=2\\bar u\\sqrt{p_1p_2}$.\n\n(b) $\\partial e/\\partial p_1=\\bar u\\sqrt{p_2/p_1}=h_1$.\n\n(c) $x(p,w)=(1,4)$, $v=2$. $e(p,2)=2\\cdot2\\cdot2=8=w$. $h(p,2)=(2\\cdot\\tfrac12,\\ 2\\cdot2)=(1,4)$.",
+    "en": "(a) $h=\\big(\\bar u\\sqrt{p_2/p_1},\\ \\bar u\\sqrt{p_1/p_2}\\big)$, $e=2\\bar u\\sqrt{p_1p_2}$.\n\n(b) $\\partial e/\\partial p_1=\\bar u\\sqrt{p_2/p_1}=h_1$.\n\n(c) $x(p,w)=(1,4)$ and $v=2$. $e(p,2)=2\\cdot2\\cdot2=8=w$. $h(p,2)=(2\\cdot\\tfrac12,\\ 2\\cdot2)=(1,4)$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Cho $e(p,\\bar u)=\\big(p_1^{1-\\sigma}+p_2^{1-\\sigma}\\big)^{1/(1-\\sigma)}\\bar u$, $\\sigma>0$, $\\sigma\\ne1$. (a) Tìm $h$, $v$ và $x(p,w)$. (b) Tính độ co giãn theo giá riêng của $h_1$ theo tỷ trọng $s_1=p_1h_1/e$. (c) Khi $\\sigma\\to0$, $h$ trở thành gì?",
+    "en": "Let $e(p,\\bar u)=\\big(p_1^{1-\\sigma}+p_2^{1-\\sigma}\\big)^{1/(1-\\sigma)}\\bar u$, $\\sigma>0$, $\\sigma\\ne1$. (a) Find $h$, $v$ and $x(p,w)$. (b) Compute the own-price elasticity of $h_1$ in terms of the share $s_1=p_1h_1/e$. (c) What does $h$ become as $\\sigma\\to0$?"
+   },
+   "hints": [
+    {
+     "vi": "Viết $P=e/\\bar u$. $\\partial P/\\partial p_1=(P/p_1)^\\sigma$.",
+     "en": "Write $P=e/\\bar u$. $\\partial P/\\partial p_1=(P/p_1)^\\sigma$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Shephard: $h_1=(P/p_1)^\\sigma\\bar u$. Đối ngẫu: $v=w/P$. $x_1(p,w)=h_1(p,w/P)=p_1^{-\\sigma}P^{\\sigma-1}w$.\n\n(b) $\\ln h_1=\\sigma\\ln P-\\sigma\\ln p_1+\\ln\\bar u$ và $\\partial\\ln P/\\partial\\ln p_1=s_1$, nên độ co giãn là $-\\sigma(1-s_1)\\le0$.\n\n(c) $h_1\\to\\bar u$, $h_2\\to\\bar u$: tỷ lệ cố định, $e\\to(p_1+p_2)\\bar u$, tuyến tính theo giá. Không thay thế được thì hàm chi tiêu không còn cong.",
+    "en": "(a) Shephard: $h_1=(P/p_1)^\\sigma\\bar u$. Duality: $v=w/P$. $x_1(p,w)=h_1(p,w/P)=p_1^{-\\sigma}P^{\\sigma-1}w$.\n\n(b) $\\ln h_1=\\sigma\\ln P-\\sigma\\ln p_1+\\ln\\bar u$ and $\\partial\\ln P/\\partial\\ln p_1=s_1$, so the elasticity is $-\\sigma(1-s_1)\\le0$.\n\n(c) $h_1\\to\\bar u$ and $h_2\\to\\bar u$: fixed proportions, $e\\to(p_1+p_2)\\bar u$, linear in prices. Without substitution the expenditure function has no curvature."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $x^0$ tối ưu ở $(p^0,w^0)$, $u^0=u(x^0)$, và $x^1$ tối ưu ở $(p^1,w^1)$, $u^1=u(x^1)$. Chỉ số Laspeyres là $L=\\frac{p^1\\cdot x^0}{p^0\\cdot x^0}$, Paasche là $\\Pi=\\frac{p^1\\cdot x^1}{p^0\\cdot x^1}$. (a) Chứng minh $\\frac{e(p^1,u^0)}{e(p^0,u^0)}\\le L$ và $\\frac{e(p^1,u^1)}{e(p^0,u^1)}\\ge\\Pi$. (b) Với $u=\\sqrt{x_1x_2}$, $p^0=(1,1)$, $p^1=(1{,}21;1)$, tính $L$ và chỉ số đúng. (c) Chứng minh sai lệch là bậc hai: $p^1\\cdot x^0-e(p^1,u^0)\\approx-\\tfrac12\\Delta p^\\top D^2_pe(p^0,u^0)\\Delta p$ khi $e$ khả vi hai lần.",
+    "en": "Let $x^0$ be optimal at $(p^0,w^0)$ with $u^0=u(x^0)$, and $x^1$ optimal at $(p^1,w^1)$ with $u^1=u(x^1)$. The Laspeyres index is $L=\\frac{p^1\\cdot x^0}{p^0\\cdot x^0}$ and the Paasche index is $\\Pi=\\frac{p^1\\cdot x^1}{p^0\\cdot x^1}$. (a) Prove $\\frac{e(p^1,u^0)}{e(p^0,u^0)}\\le L$ and $\\frac{e(p^1,u^1)}{e(p^0,u^1)}\\ge\\Pi$. (b) For $u=\\sqrt{x_1x_2}$, $p^0=(1,1)$, $p^1=(1.21,1)$, compute $L$ and the true index. (c) Show that the bias is of second order: $p^1\\cdot x^0-e(p^1,u^0)\\approx-\\tfrac12\\Delta p^\\top D^2_pe(p^0,u^0)\\Delta p$ when $e$ is twice differentiable."
+   },
+   "hints": [
+    {
+     "vi": "$e(p,u(x))\\le p\\cdot x$ với mọi $x$, dấu bằng khi $x$ tối ưu ở $p$.",
+     "en": "$e(p,u(x))\\le p\\cdot x$ for all $x$, with equality when $x$ is optimal at $p$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $e(p^0,u^0)=p^0\\cdot x^0$ (đối ngẫu) và $e(p^1,u^0)\\le p^1\\cdot x^0$: chia cho nhau. Tương tự $e(p^1,u^1)=p^1\\cdot x^1$ và $e(p^0,u^1)\\le p^0\\cdot x^1$.\n\n(b) $x^0$ có hai lượng bằng nhau, nên $L=(1{,}21+1)/2=1{,}105$. Chỉ số đúng là $\\sqrt{1{,}21}=1{,}1$. Sai lệch $0{,}005$.\n\n(c) Taylor quanh $p^0$: $e(p^1,u^0)=p^0\\cdot x^0+\\Delta p\\cdot x^0+\\tfrac12\\Delta p^\\top D^2_pe\\,\\Delta p+o(|\\Delta p|^2)$, dùng $\\nabla_pe=x^0$. Hai số hạng đầu cộng lại là $p^1\\cdot x^0$. Ở (b): $D^2_{11}e=-\\tfrac12\\bar u$ với $p^0=(1,1)$, và $e(p^0,u^0)=2\\bar u$, nên sai lệch tương đối là $\\tfrac12\\cdot\\tfrac12(0{,}21)^2/2\\approx0{,}0055$.",
+    "en": "(a) $e(p^0,u^0)=p^0\\cdot x^0$ (duality) and $e(p^1,u^0)\\le p^1\\cdot x^0$: take the ratio. Likewise $e(p^1,u^1)=p^1\\cdot x^1$ and $e(p^0,u^1)\\le p^0\\cdot x^1$.\n\n(b) $x^0$ has two equal quantities, so $L=(1.21+1)/2=1.105$. The true index is $\\sqrt{1.21}=1.1$. The bias is $0.005$.\n\n(c) Taylor around $p^0$: $e(p^1,u^0)=p^0\\cdot x^0+\\Delta p\\cdot x^0+\\tfrac12\\Delta p^\\top D^2_pe\\,\\Delta p+o(|\\Delta p|^2)$, using $\\nabla_pe=x^0$. The first two terms add up to $p^1\\cdot x^0$. In (b), $D^2_{11}e=-\\tfrac12\\bar u$ at $p^0=(1,1)$ and $e(p^0,u^0)=2\\bar u$, so the relative bias is $\\tfrac12\\cdot\\tfrac12(0.21)^2/2\\approx0.0055$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "5 Hicksian Demand",
+   "result": "Propositions 11 to 15",
+   "pdf_page": null,
+   "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "7 The Slutsky Equation",
+   "result": "Proposition 17",
+   "pdf_page": null,
+   "printed_page": 19,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-profit-cost",
+   "ch": "",
+   "section": "",
+   "result": "Cost functions are concave; unique minimizer and derivative",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.E, 3.G",
+   "result": "Propositions 3.E.1 to 3.E.4, 3.G.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$e(p,\\bar u),\\ h(p,\\bar u)$",
+   "meaning": {
+    "vi": "hàm chi tiêu, cầu Hicks (có bù)",
+    "en": "expenditure function, Hicksian (compensated) demand"
+   }
+  }
+ ],
+ "viz": "expenditure-hicksian"
+}

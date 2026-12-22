@@ -1,0 +1,289 @@
+{
+ "id": "welfare-cv-ev",
+ "layer": 2,
+ "module": "2.1",
+ "order": 9,
+ "title": {
+  "vi": "Đo phúc lợi: CV, EV và thặng dư tiêu dùng",
+  "en": "Measuring welfare: CV, EV and consumer surplus"
+ },
+ "hook": {
+  "vi": "Một loại thuế làm giá xăng tăng gấp đôi. Nên hỏi hộ gia đình cần bù bao nhiêu, hay họ sẵn lòng trả bao nhiêu để tránh thuế? Hai câu trả lời có bằng nhau không?",
+  "en": "A tax doubles the price of fuel. Should one ask how much a household must be compensated, or how much it would pay to avoid the tax? Are the two answers equal?"
+ },
+ "intuition": {
+  "vi": "Lợi ích không có đơn vị, nên phúc lợi được đổi ra tiền. Có hai mốc tự nhiên: giữ mức sống cũ và tính tiền theo giá mới (CV), hoặc giữ mức sống mới và tính tiền theo giá cũ (EV). Mỗi con số là diện tích dưới một đường cầu Hicks khác nhau.\n\nĐường cầu quan sát được, tức cầu Marshall, nằm giữa hai đường đó. Khi thu nhập không ảnh hưởng tới lượng mua, ba đường trùng nhau và mọi cách đo cho cùng một kết quả.",
+  "en": "Utility has no units, so welfare is expressed in money. There are two natural benchmarks: hold the old standard of living and count money at new prices (CV), or hold the new standard of living and count at old prices (EV). Each number is an area under a different Hicksian demand curve.\n\nThe observable Marshallian demand lies between the two. When income does not affect the quantity bought, the three curves coincide and all measures agree."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "EV và CV",
+    "en": "EV and CV"
+   },
+   "text": {
+    "vi": "Giá đổi từ $p^0$ sang $p^1$, thu nhập $w$ giữ nguyên, $u^i=v(p^i,w)$.\n$$EV=e(p^0,u^1)-w,\\qquad CV=w-e(p^1,u^0).$$\nCả hai dương khi người tiêu dùng được lợi. $EV$ là số tiền nhận ở giá cũ có tác dụng như thay đổi giá. $-CV$ là số tiền cần bù ở giá mới để sống như cũ.",
+    "en": "Prices change from $p^0$ to $p^1$, income $w$ is fixed, and $u^i=v(p^i,w)$.\n$$EV=e(p^0,u^1)-w,\\qquad CV=w-e(p^1,u^0).$$\nBoth are positive when the consumer gains. $EV$ is the transfer at old prices that is equivalent to the price change. $-CV$ is the compensation at new prices that restores the old standard of living."
+   }
+  },
+  {
+   "term": {
+    "vi": "thay đổi thặng dư tiêu dùng $\\Delta CS$",
+    "en": "change in consumer surplus $\\Delta CS$"
+   },
+   "text": {
+    "vi": "Khi chỉ giá hàng $1$ đổi: $\\Delta CS=\\displaystyle\\int_{p_1^1}^{p_1^0}x_1(p_1,p_{-1},w)\\,dp_1$.",
+    "en": "When only the price of good $1$ changes: $\\Delta CS=\\displaystyle\\int_{p_1^1}^{p_1^0}x_1(p_1,p_{-1},w)\\,dp_1$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ liên tục, không bão hòa địa phương, tựa lõm chặt, $w>0$, và $u^0,u^1>u(0)$.\n\n(a) $EV\\ge0\\iff CV\\ge0\\iff u^1\\ge u^0$. Hơn nữa, với $p^0$ cố định, $EV$ xếp hạng **mọi** mức giá $p^1$ đúng như $v(p^1,w)$. $CV$ nói chung không làm được điều này.\n\n(b) **Diện tích.** Nếu chỉ giá hàng $1$ đổi:\n$$EV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)\\,dp_1,\\qquad CV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^0)\\,dp_1.$$\n\n(c) **Thứ tự.** Nếu ngoài ra $x_1$ không giảm theo thu nhập, thì $CV\\le\\Delta CS\\le EV$, dù giá tăng hay giảm. Với hàng cấp thấp, chiều đảo lại.\n\n(d) **Khi nào bằng nhau.** Nếu $x_1$ không phụ thuộc thu nhập ở mọi mức giá giữa $p^0$ và $p^1$, và ở mọi thu nhập nằm giữa $w$ và các mức chi tiêu liên quan, thì $CV=\\Delta CS=EV$.\n\n(e) **Mất mát vô ích.** Thuế $t>0$ trên hàng $1$ đưa giá lên $p_1^1=p_1^0+t$ và thu $T=t\\,x_1(p^1,w)$. Khi đó $-EV-T=\\int_{p_1^0}^{p_1^1}\\big[h_1(p_1,p_{-1},u^1)-h_1(p^1,u^1)\\big]dp_1\\ge0$.",
+  "en": "Let $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ be continuous, locally nonsatiated and strictly quasiconcave, $w>0$, and $u^0,u^1>u(0)$.\n\n(a) $EV\\ge0\\iff CV\\ge0\\iff u^1\\ge u^0$. Moreover, for fixed $p^0$, $EV$ ranks **all** price vectors $p^1$ exactly as $v(p^1,w)$ does. $CV$ does not in general.\n\n(b) **Areas.** If only the price of good $1$ changes,\n$$EV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)\\,dp_1,\\qquad CV=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^0)\\,dp_1.$$\n\n(c) **Ordering.** If in addition $x_1$ is nondecreasing in income, then $CV\\le\\Delta CS\\le EV$, whether the price rises or falls. For an inferior good the order is reversed.\n\n(d) **When they agree.** If $x_1$ does not depend on income at any price between $p^0$ and $p^1$ and any income between $w$ and the expenditure levels involved, then $CV=\\Delta CS=EV$.\n\n(e) **Deadweight loss.** A tax $t>0$ on good $1$ raises its price to $p_1^1=p_1^0+t$ and collects $T=t\\,x_1(p^1,w)$. Then $-EV-T=\\int_{p_1^0}^{p_1^1}\\big[h_1(p_1,p_{-1},u^1)-h_1(p^1,u^1)\\big]dp_1\\ge0$."
+ },
+ "conditions": [
+  {
+   "viz_key": "quasi",
+   "cond": {
+    "vi": "$x_1$ không phụ thuộc thu nhập (trong (d))",
+    "en": "$x_1$ does not depend on income (in (d))"
+   },
+   "role": {
+    "vi": "Làm hai đường Hicks và đường Marshall trùng nhau trên đoạn giá đang xét.",
+    "en": "It makes the two Hicksian curves and the Marshallian curve coincide on the price range."
+   },
+   "counterexample": {
+    "vi": "$u=\\sqrt{x_1x_2}$, $w=100$, $p_2=1$, $p_1$ từ $1$ lên $4$: $CV=-100$, $\\Delta CS=-50\\ln4\\approx-69{,}3$, $EV=-50$.",
+    "en": "$u=\\sqrt{x_1x_2}$, $w=100$, $p_2=1$, $p_1$ from $1$ to $4$: $CV=-100$, $\\Delta CS=-50\\ln4\\approx-69.3$, $EV=-50$."
+   },
+   "weaker": {
+    "vi": "Willig (1976) cho cận của sai lệch theo độ co giãn thu nhập và tỷ trọng của $\\Delta CS$ trong thu nhập. Khi cả hai nhỏ, ba số gần bằng nhau. (Trích dẫn.)",
+    "en": "Willig (1976) bounds the gap in terms of the income elasticity and the ratio of $\\Delta CS$ to income. When both are small the three numbers are close. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$u$ không bão hòa địa phương",
+    "en": "$u$ locally nonsatiated"
+   },
+   "role": {
+    "vi": "Cho $e(p^0,u^0)=w$, nên không có thay đổi giá thì $EV=CV=0$.",
+    "en": "It gives $e(p^0,u^0)=w$, so that without a price change $EV=CV=0$."
+   },
+   "counterexample": {
+    "vi": "$u=\\min\\{\\sqrt{x_1x_2},1\\}$, $p^0=p^1=(1,1)$, $w=4$: không có gì đổi, nhưng $e(p^0,u^1)-w=2-4=-2$.",
+    "en": "$u=\\min\\{\\sqrt{x_1x_2},1\\}$, $p^0=p^1=(1,1)$, $w=4$: nothing changes, but $e(p^0,u^1)-w=2-4=-2$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Chỉ một giá thay đổi (cho $\\Delta CS$)",
+    "en": "Only one price changes (for $\\Delta CS$)"
+   },
+   "role": {
+    "vi": "Khi nhiều giá đổi, $\\Delta CS$ là tích phân đường và có thể phụ thuộc thứ tự đổi giá. $EV$ và $CV$ thì không.",
+    "en": "When several prices change, $\\Delta CS$ is a line integral and may depend on the order of the changes. $EV$ and $CV$ do not."
+   },
+   "counterexample": {
+    "vi": "$u=x_1+\\ln x_2$, $w=4$, giá từ $(1,1)$ lên $(2,2)$. $x_2=p_1/p_2$, $x_1=w/p_1-1$. Tăng $p_1$ trước rồi $p_2$: mất $(4\\ln2-1)+2\\ln2\\approx3{,}16$. Tăng $p_2$ trước rồi $p_1$: mất $\\ln2+(4\\ln2-1)\\approx2{,}47$.",
+    "en": "$u=x_1+\\ln x_2$, $w=4$, prices from $(1,1)$ to $(2,2)$. $x_2=p_1/p_2$, $x_1=w/p_1-1$. Raising $p_1$ first and then $p_2$ costs $(4\\ln2-1)+2\\ln2\\approx3.16$. Raising $p_2$ first and then $p_1$ costs $\\ln2+(4\\ln2-1)\\approx2.47$."
+   },
+   "weaker": {
+    "vi": "Không phụ thuộc lối đi khi $\\partial x_\\ell/\\partial p_k=\\partial x_k/\\partial p_\\ell$ với các giá thay đổi. Theo Slutsky, điều này đúng khi các hàng đó có cùng độ co giãn thu nhập.",
+    "en": "Path independence holds when $\\partial x_\\ell/\\partial p_k=\\partial x_k/\\partial p_\\ell$ for the prices that change. By Slutsky this is the case when those goods have the same income elasticity."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "$EV$ và $CV$ là hiệu của hàm chi tiêu tại hai mức giá, giữ một mức lợi ích. Shephard biến hiệu đó thành tích phân của cầu Hicks. Mọi so sánh còn lại là so sánh hai hàm dưới dấu tích phân.",
+  "en": "$EV$ and $CV$ are differences of the expenditure function between two prices at one utility level. Shephard turns the difference into an integral of Hicksian demand. All remaining comparisons compare integrands."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Dấu và xếp hạng.",
+    "en": "(a) Sign and ranking."
+   },
+   "argument": {
+    "vi": "Theo đối ngẫu $w=e(p^0,u^0)=e(p^1,u^1)$. Vậy $EV=e(p^0,u^1)-e(p^0,u^0)$ và $CV=e(p^1,u^1)-e(p^1,u^0)$. $e$ tăng ngặt theo mức lợi ích, nên cả hai cùng dấu với $u^1-u^0$. Với $p^0$ cố định, $EV$ là hàm tăng ngặt của $u^1=v(p^1,w)$. Ở $CV$, mức giá dùng để quy đổi là $p^1$, thay đổi theo phương án, nên hai phương án không được đo cùng thước. Bài tập 3 cho ví dụ xếp hạng sai.",
+    "en": "By duality $w=e(p^0,u^0)=e(p^1,u^1)$. So $EV=e(p^0,u^1)-e(p^0,u^0)$ and $CV=e(p^1,u^1)-e(p^1,u^0)$. Expenditure is strictly increasing in utility, so both have the sign of $u^1-u^0$. For fixed $p^0$, $EV$ is a strictly increasing function of $u^1=v(p^1,w)$. In $CV$ the prices used for conversion are $p^1$, which vary with the option, so two options are not measured with the same yardstick. Exercise 3 gives an example of a wrong ranking."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Diện tích dưới cầu Hicks.",
+    "en": "(b) Areas under Hicksian demand."
+   },
+   "argument": {
+    "vi": "Tựa lõm chặt và $u^i>u(0)$ làm $h(\\cdot,u^i)$ đơn trị và liên tục, nên $\\partial e/\\partial p_1=h_1$ (Shephard). Dùng $w=e(p^1,u^1)$: $EV=e(p^0,u^1)-e(p^1,u^1)=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)dp_1$. Dùng $w=e(p^0,u^0)$: $CV=e(p^0,u^0)-e(p^1,u^0)$, và tương tự.",
+    "en": "Strict quasiconcavity and $u^i>u(0)$ make $h(\\cdot,u^i)$ single-valued and continuous, so $\\partial e/\\partial p_1=h_1$ (Shephard). Using $w=e(p^1,u^1)$, $EV=e(p^0,u^1)-e(p^1,u^1)=\\int_{p_1^1}^{p_1^0}h_1(p_1,p_{-1},u^1)dp_1$. Using $w=e(p^0,u^0)$, $CV=e(p^0,u^0)-e(p^1,u^0)$, and the same argument applies."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c), (d) So sánh ba hàm dưới dấu tích phân.",
+    "en": "(c), (d) Compare the three integrands."
+   },
+   "argument": {
+    "vi": "Theo đối ngẫu, $h_1(p,\\bar u)=x_1(p,e(p,\\bar u))$ và $x_1(p,w)=h_1(p,v(p,w))$. Nếu $x_1$ không giảm theo thu nhập thì $h_1$ không giảm theo $\\bar u$.\n\n*Giá giảm*, $p_1^1<p_1^0$: với $p_1$ ở giữa, $u^0\\le v(p,w)\\le u^1$, nên $h_1(p,u^0)\\le x_1(p,w)\\le h_1(p,u^1)$. Tích phân từ $p_1^1$ tới $p_1^0$ giữ chiều: $CV\\le\\Delta CS\\le EV$.\n\n*Giá tăng*, $p_1^1>p_1^0$: $u^1\\le v(p,w)\\le u^0$, chiều của ba hàm đảo lại, nhưng cận tích phân cũng đảo, nên vẫn $CV\\le\\Delta CS\\le EV$.\n\nVới (d), $x_1(p,e(p,u^0))=x_1(p,w)=x_1(p,e(p,u^1))$, nên ba hàm bằng nhau.",
+    "en": "By duality, $h_1(p,\\bar u)=x_1(p,e(p,\\bar u))$ and $x_1(p,w)=h_1(p,v(p,w))$. If $x_1$ is nondecreasing in income, $h_1$ is nondecreasing in $\\bar u$.\n\n*Price fall*, $p_1^1<p_1^0$: for $p_1$ in between, $u^0\\le v(p,w)\\le u^1$, so $h_1(p,u^0)\\le x_1(p,w)\\le h_1(p,u^1)$. Integrating from $p_1^1$ to $p_1^0$ keeps the order: $CV\\le\\Delta CS\\le EV$.\n\n*Price rise*, $p_1^1>p_1^0$: $u^1\\le v(p,w)\\le u^0$ and the integrands are in the opposite order, but so are the limits of integration, so again $CV\\le\\Delta CS\\le EV$.\n\nFor (d), $x_1(p,e(p,u^0))=x_1(p,w)=x_1(p,e(p,u^1))$, so the three integrands are equal."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Mất mát vô ích.",
+    "en": "(e) Deadweight loss."
+   },
+   "argument": {
+    "vi": "Theo (b), $-EV=\\int_{p_1^0}^{p_1^1}h_1(p_1,p_{-1},u^1)dp_1$. Theo đối ngẫu $x_1(p^1,w)=h_1(p^1,u^1)$, nên $T=\\int_{p_1^0}^{p_1^1}h_1(p^1,u^1)dp_1$. $h_1$ không tăng theo giá của chính nó (luật cầu có bù), nên hiệu không âm.",
+    "en": "By (b), $-EV=\\int_{p_1^0}^{p_1^1}h_1(p_1,p_{-1},u^1)dp_1$. By duality $x_1(p^1,w)=h_1(p^1,u^1)$, so $T=\\int_{p_1^0}^{p_1^1}h_1(p^1,u^1)dp_1$. $h_1$ is nonincreasing in its own price (compensated law of demand), so the difference is nonnegative."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Tam giác Harberger",
+    "en": "The Harberger triangle"
+   },
+   "where": {
+    "vi": "Khai triển (e) quanh $t=0$ khi $h_1$ khả vi: mất mát vô ích xấp xỉ $-\\tfrac12t^2\\,\\partial h_1/\\partial p_1$. Nó tăng theo bình phương thuế suất và theo độ dốc có bù, không phải độ dốc Marshall. Đây là điểm xuất phát của thuế tối ưu Ramsey.",
+    "en": "Expanding (e) around $t=0$ when $h_1$ is differentiable, deadweight loss is about $-\\tfrac12t^2\\,\\partial h_1/\\partial p_1$. It grows with the square of the tax and with the compensated slope, not the Marshallian one. This is the starting point of Ramsey taxation."
+   }
+  },
+  {
+   "ref": {
+    "vi": "WTP và WTA trong định giá môi trường",
+    "en": "WTP and WTA in environmental valuation"
+   },
+   "where": {
+    "vi": "Sẵn lòng trả để tránh giá tăng là $-EV$, và số tiền tối thiểu chịu nhận để chấp nhận giá tăng là $-CV$. (c) cho WTP không lớn hơn WTA với hàng thường. Hanemann (1991) chỉ ra chênh lệch có thể rất lớn khi hàng khó thay thế, dù không có yếu tố hành vi.",
+    "en": "Willingness to pay to avoid a price increase is $-EV$, and the least compensation accepted to bear it is $-CV$. Part (c) says that WTP does not exceed WTA for a normal good. Hanemann (1991) shows that the gap can be very large when the good has few substitutes, with no behavioral element."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Dùng $CV$ để xếp hạng nhiều dự án.** Mỗi dự án được đo ở giá của chính nó. Dùng $EV$, hoặc cố định một mức giá tham chiếu chung.",
+   "en": "**Ranking several projects by $CV$.** Each project is measured at its own prices. Use $EV$, or fix one reference price vector for all."
+  },
+  {
+   "vi": "**Cộng $CV$ qua các hộ rồi gọi đó là phúc lợi xã hội.** Tổng dương nghĩa là người được lợi có thể bù cho người thiệt. Nó không nói việc bù có xảy ra, và ngầm coi một đồng của mọi hộ như nhau.",
+   "en": "**Summing $CV$ across households and calling it social welfare.** A positive sum means that winners could compensate losers. It does not say that they do, and it implicitly weighs a unit of money equally for all."
+  }
+ ],
+ "prereqs": [
+  "slutsky"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$u=\\sqrt{x_1x_2}$, $w=100$, $p_2=1$, $p_1$ tăng từ $1$ lên $4$. Tính $u^0,u^1$, $CV$, $EV$, $\\Delta CS$.",
+    "en": "$u=\\sqrt{x_1x_2}$, $w=100$, $p_2=1$, $p_1$ rises from $1$ to $4$. Compute $u^0,u^1$, $CV$, $EV$ and $\\Delta CS$."
+   },
+   "hints": [
+    {
+     "vi": "$v=\\dfrac{w}{2\\sqrt{p_1p_2}}$, $e=2\\bar u\\sqrt{p_1p_2}$.",
+     "en": "$v=\\dfrac{w}{2\\sqrt{p_1p_2}}$, $e=2\\bar u\\sqrt{p_1p_2}$."
+    }
+   ],
+   "solution": {
+    "vi": "$u^0=50$, $u^1=25$. $CV=100-2\\cdot50\\cdot2=-100$. $EV=2\\cdot25\\cdot1-100=-50$. $\\Delta CS=-\\int_1^4\\frac{50}{p}dp=-50\\ln4\\approx-69{,}3$. Đúng thứ tự $CV\\le\\Delta CS\\le EV$.",
+    "en": "$u^0=50$, $u^1=25$. $CV=100-2\\cdot50\\cdot2=-100$. $EV=2\\cdot25\\cdot1-100=-50$. $\\Delta CS=-\\int_1^4\\frac{50}{p}dp=-50\\ln4\\approx-69.3$. The order $CV\\le\\Delta CS\\le EV$ holds."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "$u=\\sqrt{x_1x_2}$, $p^0=(1,1)$, $w=100$. Nhà nước cần thu một khoản từ hộ này. (a) Thuế $t=0{,}44$ trên hàng $1$ thu được bao nhiêu? (b) Tính $-EV$ và mất mát vô ích. (c) Thuế khoán thu cùng số tiền để lại hộ với mức lợi ích nào? So với thuế hàng hóa.",
+    "en": "$u=\\sqrt{x_1x_2}$, $p^0=(1,1)$, $w=100$. The state needs revenue from this household. (a) How much does a tax $t=0.44$ on good $1$ collect? (b) Compute $-EV$ and the deadweight loss. (c) What utility does a lump-sum tax with the same revenue leave? Compare with the commodity tax."
+   },
+   "hints": [
+    {
+     "vi": "$\\sqrt{1{,}44}=1{,}2$.",
+     "en": "$\\sqrt{1.44}=1.2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $x_1=\\dfrac{100}{2\\cdot1{,}44}=34{,}72$, $T=15{,}28$.\n\n(b) $u^1=\\dfrac{100}{2\\cdot1{,}2}=41{,}67$. $EV=2u^1-100=-16{,}67$. Mất mát vô ích $16{,}67-15{,}28=1{,}39$. Công thức Harberger với $\\partial h_1/\\partial p_1=-\\tfrac12u^1$ tại $p^0$ cho $\\tfrac12(0{,}44)^2\\cdot20{,}8\\approx2{,}0$: đúng bậc, chưa chính xác vì thuế lớn.\n\n(c) $\\dfrac{100-15{,}28}{2}=42{,}36>41{,}67$. Thuế khoán cùng số thu để lại hộ khá hơn. Quy ra tiền ở giá cũ, chênh lệch là $2(42{,}36-41{,}67)=1{,}39$, đúng bằng mất mát vô ích.",
+    "en": "(a) $x_1=\\dfrac{100}{2\\cdot1.44}=34.72$, $T=15.28$.\n\n(b) $u^1=\\dfrac{100}{2\\cdot1.2}=41.67$. $EV=2u^1-100=-16.67$. The deadweight loss is $16.67-15.28=1.39$. The Harberger formula with $\\partial h_1/\\partial p_1=-\\tfrac12u^1$ at $p^0$ gives $\\tfrac12(0.44)^2\\cdot20.8\\approx2.0$: the right order of magnitude, but not exact because the tax is large.\n\n(c) $\\dfrac{100-15.28}{2}=42.36>41.67$. A lump-sum tax with the same revenue leaves the household better off. In money at old prices the difference is $2(42.36-41.67)=1.39$, exactly the deadweight loss."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**CV xếp hạng sai.** $u=x_1+\\ln x_2$, $w=4$, $p^0=(1,1)$. Dự án $a$ đưa giá về $(0{,}8;1)$. Dự án $b$ đưa giá về $(1,e^{-0{,}7})$. (a) Tính $v$ và $e$. (b) Tính $EV$ và $CV$ của hai dự án. (c) Hộ thích dự án nào, và mỗi thước đo chọn dự án nào?",
+    "en": "**CV can misrank.** $u=x_1+\\ln x_2$, $w=4$, $p^0=(1,1)$. Project $a$ moves prices to $(0.8,1)$. Project $b$ moves them to $(1,e^{-0.7})$. (a) Compute $v$ and $e$. (b) Compute $EV$ and $CV$ for both projects. (c) Which project does the household prefer, and which one does each measure select?"
+   },
+   "hints": [
+    {
+     "vi": "$x_2=p_1/p_2$ khi $w\\ge p_1$.",
+     "en": "$x_2=p_1/p_2$ when $w\\ge p_1$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $v=\\dfrac w{p_1}-1+\\ln\\dfrac{p_1}{p_2}$, $e=p_1\\Big(\\bar u+1-\\ln\\dfrac{p_1}{p_2}\\Big)$. $u^0=3$.\n\n(b) Dự án $a$: $v=5-1+\\ln0{,}8=3{,}777$. $EV=e(p^0,3{,}777)-4=0{,}777$. $CV=4-0{,}8(4-\\ln0{,}8)=0{,}621$.\n\nDự án $b$: $v=3+0{,}7=3{,}7$. $EV=0{,}7$. $CV=4-(4-0{,}7)=0{,}7$.\n\n(c) Hộ thích $a$ ($3{,}777>3{,}7$). $EV$ chọn $a$. $CV$ chọn $b$, vì $CV$ của $a$ được tính bằng những đồng tiền ở giá $p_1=0{,}8$, khi mỗi đồng mua được nhiều hơn.",
+    "en": "(a) $v=\\dfrac w{p_1}-1+\\ln\\dfrac{p_1}{p_2}$, $e=p_1\\Big(\\bar u+1-\\ln\\dfrac{p_1}{p_2}\\Big)$. $u^0=3$.\n\n(b) Project $a$: $v=5-1+\\ln0.8=3.777$. $EV=e(p^0,3.777)-4=0.777$. $CV=4-0.8(4-\\ln0.8)=0.621$.\n\nProject $b$: $v=3+0.7=3.7$. $EV=0.7$. $CV=4-(4-0.7)=0.7$.\n\n(c) The household prefers $a$ ($3.777>3.7$). $EV$ selects $a$. $CV$ selects $b$, because the $CV$ of $a$ is counted in money at the price $p_1=0.8$, when each unit of money buys more."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "ocw-14121-l5",
+   "ch": "",
+   "section": "Lecture 5: Applications of Consumer Theory",
+   "result": "Slides 7 to 11",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "8",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 24,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.I",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$EV,\\ CV,\\ \\Delta CS$",
+   "meaning": {
+    "vi": "biến thiên tương đương, biến thiên bù đắp, thay đổi thặng dư tiêu dùng",
+    "en": "equivalent variation, compensating variation, change in consumer surplus"
+   }
+  }
+ ],
+ "viz": "welfare-cv-ev"
+}

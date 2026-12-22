@@ -1,0 +1,304 @@
+{
+ "id": "gorman-aggregation",
+ "layer": 2,
+ "module": "2.1",
+ "order": 10,
+ "title": {
+  "vi": "Gộp cầu và dạng Gorman",
+  "en": "Aggregation and the Gorman form"
+ },
+ "hook": {
+  "vi": "Nhiều mô hình vĩ mô thay cả nền kinh tế bằng một hộ đại diện. Khi nào chuyển một nghìn đồng từ người giàu sang người nghèo thật sự không làm đổi tổng cầu?",
+  "en": "Many macro models replace the whole economy by one representative household. When does moving money from rich to poor truly leave aggregate demand unchanged?"
+ },
+ "intuition": {
+  "vi": "Tổng cầu chỉ phụ thuộc tổng thu nhập nếu đồng thu nhập cuối cùng được chi giống nhau bởi mọi người. Khi đó lấy một đồng của người này đưa cho người kia, phần cầu mất đi và phần cầu thêm vào bằng nhau.\n\nNói bằng hình: đường Engel của mọi hộ là đường thẳng và song song. Các hộ có thể khác nhau ở điểm xuất phát, tức nhu cầu cơ bản, nhưng không được khác nhau ở độ dốc.",
+  "en": "Aggregate demand depends only on total income if everyone spends the marginal unit of income in the same way. Then taking one unit from one person and giving it to another removes and adds the same demand.\n\nIn a picture: all households have straight and parallel Engel curves. They may differ in the starting point, their basic needs, but not in the slope."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "dạng Gorman",
+    "en": "Gorman form"
+   },
+   "text": {
+    "vi": "Các hộ $i=1,\\dots,I$ có $v_i(p,w_i)=a_i(p)+b(p)\\,w_i$ với cùng một hàm $b(p)>0$.",
+    "en": "Households $i=1,\\dots,I$ have $v_i(p,w_i)=a_i(p)+b(p)\\,w_i$ with the same function $b(p)>0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "người tiêu dùng đại diện",
+    "en": "representative consumer"
+   },
+   "text": {
+    "vi": "*Thực chứng:* một sở thích mà tối đa hóa nó với ngân sách $p\\cdot X\\le W$ cho đúng tổng cầu $X(p,W)$. *Chuẩn tắc:* ngoài ra, lợi ích của người đại diện bằng giá trị lớn nhất của một hàm phúc lợi xã hội.",
+    "en": "*Positive:* a preference whose maximization subject to $p\\cdot X\\le W$ yields aggregate demand $X(p,W)$. *Normative:* in addition, the utility of the representative equals the maximum of a social welfare function."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $I\\ge2$ hộ với hàm lợi ích liên tục và không bão hòa địa phương, cầu đơn trị $x_i(p,w_i)$.\n\n(a) **Đủ.** Nếu trên một miền mở các hộ có dạng Gorman với $a_i$, $b$ khả vi, thì\n$$x_i(p,w_i)=\\alpha_i(p)+\\beta(p)\\,w_i,\\qquad\\alpha_i=-\\frac{\\nabla a_i}{b},\\quad\\beta=-\\frac{\\nabla b}{b},$$\nvà tổng cầu $\\sum_ix_i=\\sum_i\\alpha_i(p)+\\beta(p)\\sum_iw_i$ chỉ phụ thuộc $\\sum_iw_i$.\n\n(b) **Cần.** Cho giá $p$ cố định và các khoảng thu nhập mở $J_1,\\dots,J_I$, với $x_i(p,\\cdot)$ khả vi. Nếu $\\sum_ix_i(p,w_i)$ chỉ phụ thuộc $\\sum_iw_i$ khi $w_i\\in J_i$, thì có $\\beta(p)$ chung sao cho $\\partial_wx_i(p,w_i)=\\beta(p)$ với mọi $i$ và mọi $w_i\\in J_i$.\n\n(c) **Dạng Gorman.** Nếu $x_i(p,w_i)=\\alpha_i(p)+\\beta(p)w_i$ với $\\alpha_i,\\beta$ khả vi liên tục khi $p$ gần $\\hat p$ và $w_i$ gần $\\hat w_i$, thì ở gần $(\\hat p,\\hat w_i)$ sở thích của hộ $i$ có hàm lợi ích gián tiếp dạng Gorman, với cùng $b$ cho mọi hộ.\n\n(d) **Người đại diện.** Cho hộ $i$ có tập tiêu dùng $X_i$ và lợi ích $u_i$ sao cho dạng Gorman đúng với **mọi** thu nhập mà tập ngân sách khác rỗng. Khi đó $V(p,W)=\\sum_ia_i(p)+b(p)W$ là hàm lợi ích gián tiếp của\n$$U(X)=\\max\\Big\\{\\sum_iu_i(x_i):\\ x_i\\in X_i,\\ \\sum_ix_i\\le X\\Big\\},$$\nvà tối đa hóa $U$ cho đúng tổng cầu, với mọi cách chia thu nhập.\n\n(e) **Antonelli.** Nếu $X_i=\\mathbb{R}^L_+$ và tổng cầu chỉ phụ thuộc tổng thu nhập với **mọi** phân phối $w_i\\ge0$, thì mọi hộ có cùng một hàm cầu, và hàm đó tuyến tính theo thu nhập: $x_i(p,w)=\\beta(p)w$.",
+  "en": "Let there be $I\\ge2$ households with continuous, locally nonsatiated utilities and single-valued demand $x_i(p,w_i)$.\n\n(a) **Sufficiency.** If on an open domain the households have the Gorman form with $a_i$, $b$ differentiable, then\n$$x_i(p,w_i)=\\alpha_i(p)+\\beta(p)\\,w_i,\\qquad\\alpha_i=-\\frac{\\nabla a_i}{b},\\quad\\beta=-\\frac{\\nabla b}{b},$$\nand aggregate demand $\\sum_ix_i=\\sum_i\\alpha_i(p)+\\beta(p)\\sum_iw_i$ depends only on $\\sum_iw_i$.\n\n(b) **Necessity.** Fix $p$ and open income intervals $J_1,\\dots,J_I$, with $x_i(p,\\cdot)$ differentiable. If $\\sum_ix_i(p,w_i)$ depends only on $\\sum_iw_i$ for $w_i\\in J_i$, there is a common $\\beta(p)$ with $\\partial_wx_i(p,w_i)=\\beta(p)$ for all $i$ and all $w_i\\in J_i$.\n\n(c) **The Gorman form.** If $x_i(p,w_i)=\\alpha_i(p)+\\beta(p)w_i$ with $\\alpha_i,\\beta$ continuously differentiable for $p$ near $\\hat p$ and $w_i$ near $\\hat w_i$, then near $(\\hat p,\\hat w_i)$ the preference of household $i$ has an indirect utility of the Gorman form, with the same $b$ for all households.\n\n(d) **The representative.** Let household $i$ have consumption set $X_i$ and utility $u_i$ such that the Gorman form holds at **every** income for which the budget set is nonempty. Then $V(p,W)=\\sum_ia_i(p)+b(p)W$ is the indirect utility of\n$$U(X)=\\max\\Big\\{\\sum_iu_i(x_i):\\ x_i\\in X_i,\\ \\sum_ix_i\\le X\\Big\\},$$\nand maximizing $U$ yields aggregate demand for every distribution of income.\n\n(e) **Antonelli.** If $X_i=\\mathbb{R}^L_+$ and aggregate demand depends only on total income for **every** distribution $w_i\\ge0$, then all households have the same demand function, and it is linear in income: $x_i(p,w)=\\beta(p)w$."
+ },
+ "conditions": [
+  {
+   "viz_key": "slope",
+   "cond": {
+    "vi": "Đường Engel tuyến tính, cùng độ dốc",
+    "en": "Linear Engel curves with a common slope"
+   },
+   "role": {
+    "vi": "Làm cho một chuyển nhượng giữa hai hộ triệt tiêu trong tổng cầu.",
+    "en": "It makes a transfer between two households cancel out in the aggregate."
+   },
+   "counterexample": {
+    "vi": "Hai hộ Cobb–Douglas với tỷ trọng hàng $1$ là $\\tfrac14$ và $\\tfrac34$, $p=(1,1)$, tổng thu nhập $8$. Chia $(4,4)$: $X_1=4$. Chia $(8,0)$: $X_1=2$.",
+    "en": "Two Cobb–Douglas households with shares of good $1$ equal to $\\tfrac14$ and $\\tfrac34$, $p=(1,1)$, total income $8$. Split $(4,4)$: $X_1=4$. Split $(8,0)$: $X_1=2$."
+   },
+   "weaker": {
+    "vi": "Nếu phân phối thu nhập được cố định theo quy tắc $w_i=\\theta_iW$ và mọi hộ có sở thích vị tự (không cần giống nhau), tổng cầu vẫn đến từ một người đại diện (Eisenberg, trích dẫn). Tổng cầu khi đó phụ thuộc các $\\theta_i$.",
+    "en": "If the distribution follows a fixed rule $w_i=\\theta_iW$ and every household is homothetic (not necessarily identical), aggregate demand still comes from a representative consumer (Eisenberg, cited). It then depends on the $\\theta_i$."
+   }
+  },
+  {
+   "viz_key": "interior",
+   "cond": {
+    "vi": "Mọi hộ có thu nhập trong miền dạng Gorman đúng",
+    "en": "All incomes lie where the Gorman form holds"
+   },
+   "role": {
+    "vi": "Dạng Gorman thường chỉ đúng khi thu nhập đủ cao. Dưới mức đó hộ rơi vào nghiệm góc và độ dốc đổi.",
+    "en": "The Gorman form usually holds only at high enough incomes. Below that a household is at a corner and the slope changes."
+   },
+   "counterexample": {
+    "vi": "Hai hộ giống nhau, $u=\\ln x_1+x_2$ trên $\\mathbb{R}^2_+$, $p=(1,1)$, tổng thu nhập $4$. Chia $(2,2)$: $X_1=2$. Chia $(3{,}5;0{,}5)$: hộ hai ở góc, $X_1=1{,}5$.",
+    "en": "Two identical households, $u=\\ln x_1+x_2$ on $\\mathbb{R}^2_+$, $p=(1,1)$, total income $4$. Split $(2,2)$: $X_1=2$. Split $(3.5,0.5)$: household two is at a corner and $X_1=1.5$."
+   },
+   "weaker": {
+    "vi": "Nếu dạng Gorman phải đúng tới tận thu nhập $0$ trên $\\mathbb{R}^L_+$, phần (e) cho thấy chỉ còn trường hợp vị tự và giống hệt nhau.",
+    "en": "If the Gorman form must hold down to income $0$ on $\\mathbb{R}^L_+$, part (e) shows that only identical homothetic preferences remain."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) là Roy. (b) là chuyển một lượng nhỏ thu nhập giữa hai hộ. (c) dùng bài toán khả tích: khi cầu tuyến tính theo thu nhập, hàm chi tiêu giải một phương trình vi phân tuyến tính, và phần thuần nhất của nó giống nhau cho mọi hộ. (d) đổi thứ tự hai phép tối đa hóa.",
+  "en": "(a) is Roy. (b) moves a small amount of income between two households. (c) uses integrability: when demand is linear in income, expenditure solves a linear differential equation whose homogeneous part is the same for all households. (d) interchanges two maximizations."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Từ dạng Gorman tới cầu.",
+    "en": "(a) From the Gorman form to demand."
+   },
+   "argument": {
+    "vi": "$\\partial_wv_i=b>0$, nên đồng nhất thức Roy cho $x_i=-(\\nabla a_i+w_i\\nabla b)/b$. Cộng theo $i$.",
+    "en": "$\\partial_wv_i=b>0$, so Roy's identity gives $x_i=-(\\nabla a_i+w_i\\nabla b)/b$. Sum over $i$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Chuyển thu nhập giữa hai hộ.",
+    "en": "(b) Move income between two households."
+   },
+   "argument": {
+    "vi": "Cho $w_i\\in J_i$, $w_j\\in J_j$ và $\\varepsilon$ nhỏ. Tổng thu nhập không đổi khi chuyển $\\varepsilon$ từ $j$ sang $i$, nên $x_i(p,w_i+\\varepsilon)+x_j(p,w_j-\\varepsilon)$ không phụ thuộc $\\varepsilon$. Lấy đạo hàm tại $0$: $\\partial_wx_i(p,w_i)=\\partial_wx_j(p,w_j)$. Đẳng thức đúng với mọi $w_i\\in J_i$ và mọi $w_j\\in J_j$, nên cả hai vế là cùng một hằng số $\\beta(p)$.",
+    "en": "Let $w_i\\in J_i$, $w_j\\in J_j$ and $\\varepsilon$ be small. Total income is unchanged when $\\varepsilon$ moves from $j$ to $i$, so $x_i(p,w_i+\\varepsilon)+x_j(p,w_j-\\varepsilon)$ does not depend on $\\varepsilon$. Differentiate at $0$: $\\partial_wx_i(p,w_i)=\\partial_wx_j(p,w_j)$. This holds for all $w_i\\in J_i$ and all $w_j\\in J_j$, so both sides equal one constant $\\beta(p)$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Giải phương trình của hàm chi tiêu.",
+    "en": "(c) Solve the equation of the expenditure function."
+   },
+   "argument": {
+    "vi": "Đi theo đoạn thẳng từ $p$ tới $\\hat p$, $q=\\hat p-p$. Chi tiêu $y(t)$ cần để giữ mức sống của $(p,w_i)$ thỏa $\\dot y=\\xi_i\\cdot q=\\alpha_i(p+tq)\\cdot q+\\big(\\beta(p+tq)\\cdot q\\big)y$, $y(0)=w_i$ (Shephard và đối ngẫu). Khi $p$ gần $\\hat p$ và $w_i$ gần $\\hat w_i$, nghiệm ở lại trong miền dạng tuyến tính đúng. Đây là phương trình vi phân tuyến tính, nên $y(1)=\\tilde a_i(p)+\\tilde b(p)w_i$ với\n$$\\tilde b(p)=\\exp\\int_0^1\\beta(p+tq)\\cdot q\\,dt,$$\nchỉ phụ thuộc $\\beta$, tức chung cho mọi hộ. $y(1)=e_i(\\hat p,v_i(p,w_i))$ là một biến đổi tăng ngặt của $v_i(p,w_i)$, nên là một hàm lợi ích gián tiếp của cùng sở thích.",
+    "en": "Move along the segment from $p$ to $\\hat p$, $q=\\hat p-p$. The expenditure $y(t)$ needed to keep the standard of living of $(p,w_i)$ satisfies $\\dot y=\\xi_i\\cdot q=\\alpha_i(p+tq)\\cdot q+\\big(\\beta(p+tq)\\cdot q\\big)y$, $y(0)=w_i$ (Shephard and duality). For $p$ near $\\hat p$ and $w_i$ near $\\hat w_i$ the solution stays where the linear form holds. This is a linear differential equation, so $y(1)=\\tilde a_i(p)+\\tilde b(p)w_i$ with\n$$\\tilde b(p)=\\exp\\int_0^1\\beta(p+tq)\\cdot q\\,dt,$$\nwhich depends only on $\\beta$ and is common to all households. $y(1)=e_i(\\hat p,v_i(p,w_i))$ is a strictly increasing transformation of $v_i(p,w_i)$, so it is an indirect utility for the same preference."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Đổi thứ tự hai phép tối đa.",
+    "en": "(d) Interchange the two maximizations."
+   },
+   "argument": {
+    "vi": "Chọn $X$ với $p\\cdot X\\le W$ rồi chia $X$ cho các hộ, cũng như chọn các $x_i\\in X_i$ với $\\sum_ip\\cdot x_i\\le W$, cũng như chia $W=\\sum_iw_i$ rồi để mỗi hộ tối ưu:\n$$\\max_{p\\cdot X\\le W}U(X)=\\max_{\\sum_iw_i=W}\\sum_iv_i(p,w_i)=\\sum_ia_i(p)+b(p)W.$$\nDấu bằng cuối dùng dạng Gorman ở mọi thu nhập có ngân sách khác rỗng, và cho thấy mọi cách chia đều đạt giá trị lớn nhất. Vậy với mọi cách chia, $X=\\sum_ix_i(p,w_i)$ tối đa hóa $U$. Nó là nghiệm duy nhất, vì nghiệm nào cũng là tổng cầu của một cách chia, mà tổng cầu không phụ thuộc cách chia.",
+    "en": "Choosing $X$ with $p\\cdot X\\le W$ and dividing $X$ among households is the same as choosing $x_i\\in X_i$ with $\\sum_ip\\cdot x_i\\le W$, and the same as dividing $W=\\sum_iw_i$ and letting each household optimize:\n$$\\max_{p\\cdot X\\le W}U(X)=\\max_{\\sum_iw_i=W}\\sum_iv_i(p,w_i)=\\sum_ia_i(p)+b(p)W.$$\nThe last equality uses the Gorman form at every income with a nonempty budget set, and it shows that every division attains the maximum. So for every division $X=\\sum_ix_i(p,w_i)$ maximizes $U$. It is the only solution, because each solution is the aggregate demand of some division, and aggregate demand does not depend on the division."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Antonelli.",
+    "en": "(e) Antonelli."
+   },
+   "argument": {
+    "vi": "Với $w_j=0$, rổ duy nhất mua được là $0$, nên $x_j(p,0)=0$. Cho hộ $i$ toàn bộ thu nhập: $X(p,W)=x_i(p,W)$, với mọi $i$. Vậy mọi hộ có cùng hàm cầu $X(p,\\cdot)$. Chia $W=w+w'$ cho hai hộ: $X(p,w+w')=X(p,w)+X(p,w')$. Một hàm cộng tính và không âm trên $[0,\\infty)$ là tuyến tính, nên $X(p,W)=\\beta(p)W$.",
+    "en": "With $w_j=0$ the only affordable bundle is $0$, so $x_j(p,0)=0$. Give all income to household $i$: $X(p,W)=x_i(p,W)$ for every $i$. So all households share the demand function $X(p,\\cdot)$. Split $W=w+w'$ between two households: $X(p,w+w')=X(p,w)+X(p,w')$. An additive nonnegative function on $[0,\\infty)$ is linear, so $X(p,W)=\\beta(p)W$."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Hộ đại diện trong mô hình tăng trưởng",
+    "en": "The representative household in growth models"
+   },
+   "where": {
+    "vi": "Acemoglu (chương 5) dùng định lý Gorman để biện minh cho hộ đại diện. Với lợi ích CRRA, cùng $\\beta$ và $\\sigma$, tiêu dùng mỗi kỳ tỷ lệ với tổng của cải, nên phân phối của cải không ảnh hưởng tổng tiêu dùng. Xem bài tập 2.",
+    "en": "Acemoglu (chapter 5) uses Gorman's theorem to justify the representative household. With CRRA utility and common $\\beta$ and $\\sigma$, consumption in each period is proportional to total wealth, so the distribution of wealth does not affect aggregate consumption. See exercise 2."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Vì sao cần mô hình tác nhân không đồng nhất",
+    "en": "Why heterogeneous agent models are needed"
+   },
+   "where": {
+    "vi": "Giới hạn vay làm xu hướng tiêu dùng biên khác nhau giữa các hộ. Điều kiện độ dốc chung bị phá, và tác động của một khoản chuyển nhượng phụ thuộc ai nhận. Đó là xuất phát điểm của Aiyagari và HANK.",
+    "en": "Borrowing limits make the marginal propensity to consume differ across households. The common slope fails, and the effect of a transfer depends on who receives it. This is the starting point of Aiyagari and HANK."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Suy từ các hộ hợp lý ra tổng cầu hợp lý.** Tổng của các ma trận Slutsky thì đối xứng và nửa xác định âm, nhưng ma trận Slutsky của tổng cầu khác tổng đó một lượng do hiệu ứng thu nhập. Xem bài tập 3.",
+   "en": "**Inferring rational aggregate demand from rational households.** The sum of Slutsky matrices is symmetric and negative semidefinite, but the Slutsky matrix of aggregate demand differs from it by an income-effect term. See exercise 3."
+  },
+  {
+   "vi": "**Dùng người đại diện để kết luận về phúc lợi khi chỉ biết tổng cầu.** Người đại diện thực chứng có thể thích một chính sách làm mọi hộ thiệt. Kết luận chuẩn tắc cần thêm (d).",
+   "en": "**Using the representative for welfare when only aggregate demand is known.** A positive representative may prefer a policy that hurts every household. Normative conclusions need (d) as well."
+  }
+ ],
+ "prereqs": [
+  "indirect-utility-roy",
+  "integrability"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Hộ $i$ có $u_i=\\beta\\ln(x_1-\\gamma_{i1})+(1-\\beta)\\ln(x_2-\\gamma_{i2})$ (Stone–Geary), $x\\gg\\gamma_i$. (a) Tìm cầu khi $w_i>p\\cdot\\gamma_i$. (b) Viết hàm lợi ích gián tiếp dạng Gorman. (c) Hai hộ có $\\gamma_1=(1,0)$, $\\gamma_2=(0,1)$, $\\beta=\\tfrac12$, $p=(1,1)$, tổng thu nhập $8$. Tính tổng cầu.",
+    "en": "Household $i$ has $u_i=\\beta\\ln(x_1-\\gamma_{i1})+(1-\\beta)\\ln(x_2-\\gamma_{i2})$ (Stone–Geary), $x\\gg\\gamma_i$. (a) Find demand when $w_i>p\\cdot\\gamma_i$. (b) Write a Gorman-form indirect utility. (c) Two households have $\\gamma_1=(1,0)$, $\\gamma_2=(0,1)$, $\\beta=\\tfrac12$, $p=(1,1)$ and total income $8$. Compute aggregate demand."
+   },
+   "hints": [
+    {
+     "vi": "Đặt $z=x-\\gamma_i$: bài toán Cobb–Douglas với thu nhập $w_i-p\\cdot\\gamma_i$.",
+     "en": "Put $z=x-\\gamma_i$: a Cobb–Douglas problem with income $w_i-p\\cdot\\gamma_i$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $x_{i1}=\\gamma_{i1}+\\dfrac{\\beta(w_i-p\\cdot\\gamma_i)}{p_1}$, $x_{i2}=\\gamma_{i2}+\\dfrac{(1-\\beta)(w_i-p\\cdot\\gamma_i)}{p_2}$.\n\n(b) $e^{u_i}$ tại nghiệm là $\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}(w_i-p\\cdot\\gamma_i)$. Vậy $b(p)=\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}$, $a_i(p)=-b(p)\\,p\\cdot\\gamma_i$.\n\n(c) $X=\\sum\\gamma_i+\\tfrac12(8-2)(1,1)=(1,1)+(3,3)=(4,4)$, với mọi cách chia có $w_i>1$.",
+    "en": "(a) $x_{i1}=\\gamma_{i1}+\\dfrac{\\beta(w_i-p\\cdot\\gamma_i)}{p_1}$, $x_{i2}=\\gamma_{i2}+\\dfrac{(1-\\beta)(w_i-p\\cdot\\gamma_i)}{p_2}$.\n\n(b) $e^{u_i}$ at the solution is $\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}(w_i-p\\cdot\\gamma_i)$. So $b(p)=\\Big(\\dfrac\\beta{p_1}\\Big)^\\beta\\Big(\\dfrac{1-\\beta}{p_2}\\Big)^{1-\\beta}$ and $a_i(p)=-b(p)\\,p\\cdot\\gamma_i$.\n\n(c) $X=\\sum\\gamma_i+\\tfrac12(8-2)(1,1)=(1,1)+(3,3)=(4,4)$ for every split with $w_i>1$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Các hộ tối đa hóa $\\sum_{t=0}^\\infty\\beta^t\\dfrac{c_{it}^{1-\\sigma}}{1-\\sigma}$ với $\\sum_tq_tc_{it}\\le W_i$, $q_0=1$, $q_t>0$, $\\sigma>0$, $\\sigma\\ne1$, và $\\sum_t\\beta^{t/\\sigma}q_t^{1-1/\\sigma}<\\infty$. (a) Chứng minh $c_{i0}=\\kappa W_i$ với $\\kappa$ chung. (b) Tổng tiêu dùng có phụ thuộc phân phối của cải không? (c) Hai loại hộ có $\\beta$ khác nhau thì sao?",
+    "en": "Households maximize $\\sum_{t=0}^\\infty\\beta^t\\dfrac{c_{it}^{1-\\sigma}}{1-\\sigma}$ subject to $\\sum_tq_tc_{it}\\le W_i$, with $q_0=1$, $q_t>0$, $\\sigma>0$, $\\sigma\\ne1$ and $\\sum_t\\beta^{t/\\sigma}q_t^{1-1/\\sigma}<\\infty$. (a) Show that $c_{i0}=\\kappa W_i$ with a common $\\kappa$. (b) Does aggregate consumption depend on the distribution of wealth? (c) What if two types have different $\\beta$?"
+   },
+   "hints": [
+    {
+     "vi": "$\\beta^tc_{it}^{-\\sigma}=\\lambda_iq_t$.",
+     "en": "$\\beta^tc_{it}^{-\\sigma}=\\lambda_iq_t$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $c_{it}=c_{i0}(\\beta^t/q_t)^{1/\\sigma}$. Thay vào ngân sách: $c_{i0}\\sum_t\\beta^{t/\\sigma}q_t^{1-1/\\sigma}=W_i$. $\\kappa$ là nghịch đảo của tổng này, không phụ thuộc $i$.\n\n(b) Không: $C_t=(\\beta^t/q_t)^{1/\\sigma}\\kappa\\sum_iW_i$. Hàng hóa ở đây là tiêu dùng các ngày khác nhau, và sở thích là vị tự và giống nhau: trường hợp (e).\n\n(c) $\\kappa_i$ khác nhau, đường Engel vẫn thẳng nhưng khác độ dốc. Chuyển của cải từ hộ kiên nhẫn sang hộ thiếu kiên nhẫn làm $C_0$ tăng. Không còn hộ đại diện độc lập với phân phối.",
+    "en": "(a) $c_{it}=c_{i0}(\\beta^t/q_t)^{1/\\sigma}$. Substitute into the budget: $c_{i0}\\sum_t\\beta^{t/\\sigma}q_t^{1-1/\\sigma}=W_i$. $\\kappa$ is the reciprocal of this sum and does not depend on $i$.\n\n(b) No: $C_t=(\\beta^t/q_t)^{1/\\sigma}\\kappa\\sum_iW_i$. Goods here are consumption at different dates, and preferences are homothetic and identical: the case of (e).\n\n(c) $\\kappa_i$ differs, so Engel curves are straight but with different slopes. Moving wealth from a patient to an impatient household raises $C_0$. A representative household independent of the distribution no longer exists."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Thu nhập chia theo $w_i=\\theta_iw$, $\\theta_i>0$, $\\sum\\theta_i=1$, và $X(p,w)=\\sum_ix_i(p,\\theta_iw)$ khả vi. Gọi $S_i$ là ma trận Slutsky của hộ $i$ và $S$ là ma trận tính từ $X$. (a) Chứng minh\n$$S=\\sum_iS_i-\\sum_iD_wx_i\\,(x_i-\\theta_iX)^\\top.$$\n(b) Với dạng Gorman, số hạng cuối bằng bao nhiêu? (c) Khi mọi hộ có sở thích vị tự và cùng $\\theta_i$, chứng minh số hạng cuối là một ma trận nửa xác định dương, nên luật cầu có bù vẫn đúng ở mức tổng.",
+    "en": "Income is divided by $w_i=\\theta_iw$, $\\theta_i>0$, $\\sum\\theta_i=1$, and $X(p,w)=\\sum_ix_i(p,\\theta_iw)$ is differentiable. Let $S_i$ be the Slutsky matrix of household $i$ and $S$ the matrix computed from $X$. (a) Prove\n$$S=\\sum_iS_i-\\sum_iD_wx_i\\,(x_i-\\theta_iX)^\\top.$$\n(b) What is the last term under the Gorman form? (c) When all households are homothetic with equal $\\theta_i$, show that the last term is a positive semidefinite matrix, so the compensated law of demand survives aggregation."
+   },
+   "hints": [
+    {
+     "vi": "$D_wX=\\sum_i\\theta_iD_wx_i$. (c) $D_wx_i=x_i/(\\theta_iw)$.",
+     "en": "$D_wX=\\sum_i\\theta_iD_wx_i$. (c) $D_wx_i=x_i/(\\theta_iw)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $S=D_pX+D_wX\\,X^\\top=\\sum_iD_px_i+\\sum_i\\theta_iD_wx_i\\,X^\\top$, và $\\sum_iS_i=\\sum_iD_px_i+\\sum_iD_wx_i\\,x_i^\\top$. Trừ nhau.\n\n(b) $D_wx_i=\\beta$ chung, và $\\sum_i(x_i-\\theta_iX)=X-X=0$. Số hạng cuối bằng $0$.\n\n(c) $\\theta_i=1/I$, $D_wx_i=\\dfrac{I}{w}x_i$. Số hạng là $\\dfrac Iw\\sum_ix_i(x_i-\\bar x)^\\top=\\dfrac Iw\\sum_i(x_i-\\bar x)(x_i-\\bar x)^\\top$ với $\\bar x=X/I$: một ma trận hiệp phương sai, nửa xác định dương. $S$ là tổng các ma trận nửa xác định âm trừ đi nó, nên nửa xác định âm.",
+    "en": "(a) $S=D_pX+D_wX\\,X^\\top=\\sum_iD_px_i+\\sum_i\\theta_iD_wx_i\\,X^\\top$ and $\\sum_iS_i=\\sum_iD_px_i+\\sum_iD_wx_i\\,x_i^\\top$. Subtract.\n\n(b) $D_wx_i=\\beta$ is common and $\\sum_i(x_i-\\theta_iX)=X-X=0$. The last term is $0$.\n\n(c) $\\theta_i=1/I$ and $D_wx_i=\\dfrac{I}{w}x_i$. The term is $\\dfrac Iw\\sum_ix_i(x_i-\\bar x)^\\top=\\dfrac Iw\\sum_i(x_i-\\bar x)(x_i-\\bar x)^\\top$ with $\\bar x=X/I$: a covariance matrix, positive semidefinite. $S$ is a sum of negative semidefinite matrices minus it, hence negative semidefinite."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "ocw-14121-l5",
+   "ch": "",
+   "section": "Lecture 5: Demand Aggregation",
+   "result": "Slides 24 to 29",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "oyama-aggregate",
+   "ch": "",
+   "section": "4. Aggregate Demand",
+   "result": "Slides 2, 3, 12, 13; Definitions 4.1, 4.2",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "echenique-repcon",
+   "ch": "",
+   "section": "Representative consumer",
+   "result": "Antonelli's Theorem",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "Chapter 5",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "4.B, 4.D",
+   "result": "Proposition 4.B.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$X(p,W)$",
+   "meaning": {
+    "vi": "tổng cầu ở tổng thu nhập $W$",
+    "en": "aggregate demand at total income $W$"
+   }
+  }
+ ],
+ "viz": "gorman-aggregation"
+}

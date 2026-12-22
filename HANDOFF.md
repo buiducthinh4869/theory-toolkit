@@ -1,4 +1,4 @@
-# Handoff (2026-12-21)
+# Handoff (2026-12-22)
 
 ## Done
 - Layer 1: all 40 cards of the content map are written and published on `main` (39 cards in modules 1.1 to 1.8 plus `myerson-ironing` in 2.4). Each has a proof, counterexamples, exercises at three levels and a simulation, in VI and EN.
@@ -7,8 +7,20 @@
 - 2026-12-22: 22 cards added (modules 1.0, 1.9, 1.10; one card each in 1.2, 1.4 and 1.7, four in 1.6), each with a simulation. Numeric tests are in `tests/foundations.test.mjs`. The implicit function card now requires rank n for D_aF.
 - 2026-12-22: 10 more cards (multivariable derivative, Fubini and Radon–Nikodym, Gaussian updating, multivariate CLT, stationary processes, general state Markov chains, convex conjugates, Hilbert projection, Hahn–Banach, Kolmogorov forward) and module 1.11. Tests in `tests/layer1-additions.test.mjs`. Proofs have not had an independent review. New `to_check` citations: Hopenhayn and Prescott 1992, Bewley 1972, SLP ch. 11 and 12, MWG 3.F.
 
-## Not done
-0. **Independent reading of the 22 new cards.** They have numeric tests, but their proofs have not been read independently yet.
+## Layer 2
+Order of work: 2.1, 2.7, 2.2, 2.3, 2.4, 2.8, 2.5, 2.6, 2.9, 2.10, 2.11. Module ids 2.1 to 2.6 are fixed; 2.7 to 2.11 are new and go in `layers.json` in study order, each with a drawing in `js/core/drawings.js`.
+
+- **2.1 done (12 cards):** preference-utility, choice-warp, marshallian-demand, indirect-utility-roy, expenditure-hicksian, slutsky, integrability, revealed-preference-afriat, welfare-cv-ev, gorman-aggregation, production-profit, cost-returns. Tests in `tests/layer2-consumer.test.mjs`. Checked in the browser at 1280 light VI and 375 dark EN.
+- **Next: 2.7** choice under uncertainty (expected-utility, risk-aversion, portfolio-insurance, prudence-saving, subjective-ambiguity, blackwell-information).
+- The proofs of 2.1 have not been read independently. Read first: `integrability` (steps a2 to c2 give a direct proof for C1 demand on w > 0, which differs from Border's proof), `gorman-aggregation` (steps c and d), `preference-utility` (steps c1 to c3).
+- Cited without proof in 2.1: Hurwicz and Uzawa 1971 for merely differentiable demand; smooth dependence of ODE solutions on parameters; Cantor's isomorphism theorem; Debreu's gap lemma; Richter's congruence theorem; Willig 1976 bounds; Eisenberg's aggregation theorem.
+- `to_check` in 2.1: the 12 MWG references (ch. 1, 2, 3, 4, 5) and Acemoglu ch. 5. `verified` entries were opened as text; page numbers come from page breaks in the extracted text.
+- Prerequisites that differ from the plan: Afriat uses `choice-warp` and `convex-sets-functions` instead of `farkas-lemma` (constructive proof); `welfare-cv-ev` uses `slutsky`; `gorman-aggregation` adds `integrability`; `cost-returns` adds `expenditure-hicksian` and `lagrange-equality`.
+
+## Not done (layer 1)
+- **Layer 1 has no synthesis problem set** that combines several cards.
+- 16 layer 1 citations are still `to_check`.
+0. **Independent reading of the 32 cards added on 2026-12-22.** They have numeric tests, but their proofs have not been read independently yet.
 1. **Independent math review of modules 1.4 to 1.8.** Only 1.1 to 1.3 were reviewed. Cards in 1.4 to 1.8 were checked by the author's own numeric tests only.
 2. Numeric tests for the exercises of the 8 oldest cards (kkt-cq, envelope, berge-maximum, brouwer-kakutani, topkis, myerson-ironing, ramsey-phase, contraction-vfi).
 3. README still describes the v1 structure. It needs schema v2, `cards-src/`, and how to add a card or a layer.

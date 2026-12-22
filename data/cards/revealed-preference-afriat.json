@@ -1,0 +1,290 @@
+{
+ "id": "revealed-preference-afriat",
+ "layer": 2,
+ "module": "2.1",
+ "order": 8,
+ "title": {
+  "vi": "Định lý Afriat",
+  "en": "Afriat's theorem"
+ },
+ "hook": {
+  "vi": "Có 50 lần đi chợ của một hộ, gồm giá và lượng. Có thể kiểm tra hộ đó có tối đa hóa một hàm lợi ích nào không, mà không giả định dạng hàm?",
+  "en": "There are 50 shopping trips of one household, with prices and quantities. Can one test whether the household maximizes some utility function, without assuming a functional form?"
+ },
+ "intuition": {
+  "vi": "Nếu rổ $x^s$ mua được khi rổ $x^t$ được chọn, thì $x^t$ tốt ít nhất bằng $x^s$. Nếu $x^s$ còn rẻ hơn hẳn, thì $x^t$ tốt hơn hẳn. Nối các so sánh này lại, chúng không được tạo thành vòng có một bước tốt hơn hẳn.\n\nĐịnh lý Afriat nói đó là toàn bộ nội dung của lý thuyết. Khi không có vòng như vậy, không những có một hàm lợi ích giải thích dữ liệu, mà còn có một hàm liên tục, tăng và lõm. Vì vậy tính lõm không kiểm định được bằng dữ liệu hữu hạn với ngân sách tuyến tính.",
+  "en": "If bundle $x^s$ was affordable when $x^t$ was chosen, $x^t$ is at least as good as $x^s$. If $x^s$ was strictly cheaper, $x^t$ is strictly better. Chained together, these comparisons must not form a cycle with a strict step.\n\nAfriat's theorem says that this is the entire content of the theory. Without such a cycle, not only does some utility function explain the data, but a continuous, increasing and concave one does. So concavity cannot be tested with finitely many linear budgets."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "dữ liệu và quan hệ bộc lộ",
+    "en": "data and revealed relations"
+   },
+   "text": {
+    "vi": "Dữ liệu là $(p^t,x^t)$, $t=1,\\dots,T$, $p^t\\gg0$, $x^t\\in\\mathbb{R}^L_+$. Đặt $a_{ts}=p^t\\cdot(x^s-x^t)$. Viết $x^t\\,R^0\\,x^s$ nếu $a_{ts}\\le0$, $x^t\\,P^0\\,x^s$ nếu $a_{ts}<0$. $R$ là bao đóng bắc cầu của $R^0$: $x^t\\,R\\,x^s$ nếu có chuỗi hữu hạn các bước $R^0$ từ $t$ tới $s$.",
+    "en": "Data are $(p^t,x^t)$, $t=1,\\dots,T$, with $p^t\\gg0$ and $x^t\\in\\mathbb{R}^L_+$. Put $a_{ts}=p^t\\cdot(x^s-x^t)$. Write $x^t\\,R^0\\,x^s$ if $a_{ts}\\le0$ and $x^t\\,P^0\\,x^s$ if $a_{ts}<0$. $R$ is the transitive closure of $R^0$: $x^t\\,R\\,x^s$ if a finite chain of $R^0$ steps leads from $t$ to $s$."
+   }
+  },
+  {
+   "term": {
+    "vi": "GARP",
+    "en": "GARP"
+   },
+   "text": {
+    "vi": "Không có $t,s$ với $x^t\\,R\\,x^s$ và $x^s\\,P^0\\,x^t$.",
+    "en": "There are no $t,s$ with $x^t\\,R\\,x^s$ and $x^s\\,P^0\\,x^t$."
+   }
+  },
+  {
+   "term": {
+    "vi": "hợp lý hóa dữ liệu",
+    "en": "rationalizing the data"
+   },
+   "text": {
+    "vi": "$U:\\mathbb{R}^L_+\\to\\mathbb{R}$ hợp lý hóa dữ liệu nếu với mọi $t$: $p^t\\cdot x\\le p^t\\cdot x^t$ kéo theo $U(x)\\le U(x^t)$.",
+    "en": "$U:\\mathbb{R}^L_+\\to\\mathbb{R}$ rationalizes the data if for every $t$: $p^t\\cdot x\\le p^t\\cdot x^t$ implies $U(x)\\le U(x^t)$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "**Định lý (Afriat, dạng của Varian).** Các điều sau tương đương:\n\n(1) Có hàm $U$ không bão hòa địa phương hợp lý hóa dữ liệu.\n\n(2) Dữ liệu thỏa GARP.\n\n(3) Có các số $U_1,\\dots,U_T$ và $\\lambda_1,\\dots,\\lambda_T>0$ thỏa **các bất đẳng thức Afriat**\n$$U_s\\le U_t+\\lambda_t\\,p^t\\cdot(x^s-x^t)\\qquad\\text{for all }s,t.$$\n\n(4) Có hàm $U$ liên tục, lõm và tăng ngặt theo từng hàng hợp lý hóa dữ liệu. Cụ thể là $U(x)=\\min_t\\{U_t+\\lambda_tp^t\\cdot(x-x^t)\\}$.",
+  "en": "**Theorem (Afriat, in Varian's form).** The following are equivalent:\n\n(1) Some locally nonsatiated $U$ rationalizes the data.\n\n(2) The data satisfy GARP.\n\n(3) There are numbers $U_1,\\dots,U_T$ and $\\lambda_1,\\dots,\\lambda_T>0$ satisfying the **Afriat inequalities**\n$$U_s\\le U_t+\\lambda_t\\,p^t\\cdot(x^s-x^t)\\qquad\\text{for all }s,t.$$\n\n(4) Some $U$ that is continuous, concave and strictly increasing in each good rationalizes the data. Explicitly, $U(x)=\\min_t\\{U_t+\\lambda_tp^t\\cdot(x-x^t)\\}$."
+ },
+ "conditions": [
+  {
+   "viz_key": "garp",
+   "cond": {
+    "vi": "GARP",
+    "en": "GARP"
+   },
+   "role": {
+    "vi": "Là toàn bộ nội dung kiểm định được. Nó cho phép xếp các quan sát thành từng lớp từ trên xuống mà không có mâu thuẫn trong lớp.",
+    "en": "It is the whole testable content. It allows observations to be sorted into layers from the top down with no conflict inside a layer."
+   },
+   "counterexample": {
+    "vi": "$p^1=(1,2)$, $x^1=(1,2)$; $p^2=(2,1)$, $x^2=(2,1)$. $p^1\\cdot x^2=4<5=p^1\\cdot x^1$ và $p^2\\cdot x^1=4<5=p^2\\cdot x^2$. Mỗi rổ tốt hơn hẳn rổ kia.",
+    "en": "$p^1=(1,2)$, $x^1=(1,2)$; $p^2=(2,1)$, $x^2=(2,1)$. $p^1\\cdot x^2=4<5=p^1\\cdot x^1$ and $p^2\\cdot x^1=4<5=p^2\\cdot x^2$. Each bundle is strictly better than the other."
+   },
+   "weaker": {
+    "vi": "GARP với mức hiệu quả $\\epsilon\\le1$: chỉ tính $x^t\\,R^0\\,x^s$ khi $p^t\\cdot x^s\\le\\epsilon\\,p^t\\cdot x^t$. $\\epsilon$ lớn nhất còn thỏa là chỉ số hiệu quả của Afriat. Xem bài tập 3.",
+    "en": "GARP at efficiency level $\\epsilon\\le1$: count $x^t\\,R^0\\,x^s$ only when $p^t\\cdot x^s\\le\\epsilon\\,p^t\\cdot x^t$. The largest $\\epsilon$ that still passes is Afriat's efficiency index. See exercise 3."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$U$ không bão hòa địa phương (trong (1))",
+    "en": "$U$ locally nonsatiated (in (1))"
+   },
+   "role": {
+    "vi": "Chuyển một rổ rẻ hơn hẳn thành một rổ kém hơn hẳn.",
+    "en": "It turns a strictly cheaper bundle into a strictly worse one."
+   },
+   "counterexample": {
+    "vi": "Hàm hằng $U=0$ hợp lý hóa mọi dữ liệu, kể cả dữ liệu vi phạm GARP ở trên.",
+    "en": "The constant $U=0$ rationalizes any data, including the data above that violate GARP."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$p^t\\gg0$",
+    "en": "$p^t\\gg0$"
+   },
+   "role": {
+    "vi": "Làm cho mỗi hàm affine $U_t+\\lambda_tp^t\\cdot(x-x^t)$ tăng ngặt theo từng hàng, nên cực tiểu của chúng cũng vậy.",
+    "en": "It makes each affine function $U_t+\\lambda_tp^t\\cdot(x-x^t)$ strictly increasing in every good, and hence their minimum."
+   },
+   "counterexample": {
+    "vi": "Một quan sát $p=(1,0)$, $x=(1,0)$ thỏa GARP. Nhưng $(1,1)$ có cùng giá, nên mọi hàm tăng ngặt theo từng hàng đều thích $(1,1)$ hơn.",
+    "en": "The single observation $p=(1,0)$, $x=(1,0)$ satisfies GARP. But $(1,1)$ costs the same, so every function that is strictly increasing in each good prefers $(1,1)$."
+   },
+   "weaker": {
+    "vi": "Với $p^t\\ge0$, $p^t\\ne0$, vẫn có hàm liên tục, lõm, không giảm và không bão hòa địa phương.",
+    "en": "With $p^t\\ge0$, $p^t\\ne0$, there is still a continuous, concave, nondecreasing and locally nonsatiated function."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Hai bước dễ là (1) kéo theo (2), và (3) kéo theo (4), nơi hàm lợi ích được viết ra bằng tay. Bước khó là tìm các số ở (3). Làm từ trên xuống: gán số cho lớp tốt nhất, rồi lớp kế tiếp, mỗi lần chọn mức lợi ích đủ thấp và hệ số $\\lambda$ đủ lớn.",
+  "en": "The easy steps are (1) implies (2), and (3) implies (4), where the utility function is written down by hand. The hard step is to find the numbers in (3). Work from the top: assign numbers to the best layer, then to the next, each time taking utility low enough and $\\lambda$ large enough."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(1) kéo theo (2).",
+    "en": "(1) implies (2)."
+   },
+   "argument": {
+    "vi": "$x^t\\,R^0\\,x^s$ kéo theo $U(x^t)\\ge U(x^s)$. Nếu $x^s\\,P^0\\,x^t$ thì $U(x^s)>U(x^t)$: một lân cận của $x^t$ trong $\\mathbb{R}^L_+$ vẫn mua được ở lần $s$, và tính không bão hòa cho $y$ trong đó với $U(y)>U(x^t)$, mà $U(x^s)\\ge U(y)$. Vậy $x^t\\,R\\,x^s$ và $x^s\\,P^0\\,x^t$ cho $U(x^t)\\ge U(x^s)>U(x^t)$: vô lý.",
+    "en": "$x^t\\,R^0\\,x^s$ implies $U(x^t)\\ge U(x^s)$. If $x^s\\,P^0\\,x^t$, then $U(x^s)>U(x^t)$: a neighbourhood of $x^t$ in $\\mathbb{R}^L_+$ is still affordable in observation $s$, nonsatiation provides $y$ in it with $U(y)>U(x^t)$, and $U(x^s)\\ge U(y)$. So $x^t\\,R\\,x^s$ and $x^s\\,P^0\\,x^t$ would give $U(x^t)\\ge U(x^s)>U(x^t)$: impossible."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(2) kéo theo (3), phần 1: xếp lớp.",
+    "en": "(2) implies (3), part 1: layers."
+   },
+   "argument": {
+    "vi": "Gọi $I$ là tập các quan sát chưa xếp. Vì $R$ bắc cầu và $I$ hữu hạn, có $m\\in I$ cực đại: nếu $s\\in I$ và $x^s\\,R\\,x^m$ thì $x^m\\,R\\,x^s$. Lấy lớp $J=\\{m\\}\\cup\\{s\\in I:x^s\\,R\\,x^m\\}$, bỏ nó khỏi $I$ và lặp lại. Hai tính chất:\n\n*Trong một lớp*, $a_{st}\\ge0$ với mọi $s,t\\in J$: khi $s\\ne t$, $x^t\\,R\\,x^m\\,R\\,x^s$ (bỏ bước thừa nếu $t$ hoặc $s$ là $m$), nên theo GARP không có $x^s\\,P^0\\,x^t$.\n\n*Từ lớp sau lên lớp trước*, $a_{ji}>0$ khi $i$ thuộc lớp được chọn trước $j$: nếu $a_{ji}\\le0$ thì $x^j\\,R^0\\,x^i\\,R\\,x^m$, và $j$ đã được xếp vào lớp của $i$.",
+    "en": "Let $I$ be the set of observations not yet sorted. Since $R$ is transitive and $I$ is finite, there is a maximal $m\\in I$: if $s\\in I$ and $x^s\\,R\\,x^m$, then $x^m\\,R\\,x^s$. Take the layer $J=\\{m\\}\\cup\\{s\\in I:x^s\\,R\\,x^m\\}$, remove it from $I$ and repeat. Two properties follow.\n\n*Within a layer*, $a_{st}\\ge0$ for all $s,t\\in J$: when $s\\ne t$, $x^t\\,R\\,x^m\\,R\\,x^s$ (drop the redundant step if $t$ or $s$ is $m$), so by GARP $x^s\\,P^0\\,x^t$ fails.\n\n*From a later layer to an earlier one*, $a_{ji}>0$ when $i$ was sorted before $j$: if $a_{ji}\\le0$, then $x^j\\,R^0\\,x^i\\,R\\,x^m$, and $j$ would have been placed in the layer of $i$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(2) kéo theo (3), phần 2: gán số.",
+    "en": "(2) implies (3), part 2: numbers."
+   },
+   "argument": {
+    "vi": "Lớp đầu: $U_t=0$, $\\lambda_t=1$. Giả sử đã gán xong cho tập $B$ các lớp trước, và $J$ là lớp kế tiếp. Với mọi $j\\in J$ đặt cùng một mức\n$$U_j=\\bar U:=\\min_{i\\in B,\\ j\\in J}\\ \\min\\{U_i,\\ U_i+\\lambda_ia_{ij}\\},\\qquad\\lambda_j=\\max\\Big\\{1,\\ \\max_{i\\in B}\\frac{U_i-\\bar U}{a_{ji}}\\Big\\}.$$\nKiểm tra bất đẳng thức $U_s\\le U_t+\\lambda_ta_{ts}$. *$t,s\\in J$:* $U_s=U_t$ và $a_{ts}\\ge0$. *$t\\in B$, $s\\in J$:* theo cách chọn $\\bar U$. *$t\\in J$, $s\\in B$:* $a_{ts}>0$ và $\\lambda_ta_{ts}\\ge U_s-\\bar U$ theo cách chọn $\\lambda_t$.",
+    "en": "First layer: $U_t=0$, $\\lambda_t=1$. Suppose numbers are assigned on the set $B$ of earlier layers, and $J$ is the next layer. For all $j\\in J$ use the same level\n$$U_j=\\bar U:=\\min_{i\\in B,\\ j\\in J}\\ \\min\\{U_i,\\ U_i+\\lambda_ia_{ij}\\},\\qquad\\lambda_j=\\max\\Big\\{1,\\ \\max_{i\\in B}\\frac{U_i-\\bar U}{a_{ji}}\\Big\\}.$$\nCheck $U_s\\le U_t+\\lambda_ta_{ts}$. *$t,s\\in J$:* $U_s=U_t$ and $a_{ts}\\ge0$. *$t\\in B$, $s\\in J$:* by the choice of $\\bar U$. *$t\\in J$, $s\\in B$:* $a_{ts}>0$ and $\\lambda_ta_{ts}\\ge U_s-\\bar U$ by the choice of $\\lambda_t$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(3) kéo theo (4), và (4) kéo theo (1).",
+    "en": "(3) implies (4), and (4) implies (1)."
+   },
+   "argument": {
+    "vi": "$U(x)=\\min_t\\{U_t+\\lambda_tp^t\\cdot(x-x^t)\\}$ là cực tiểu của hữu hạn hàm affine tăng ngặt, nên liên tục, lõm (thẻ Tập lồi và hàm lồi) và tăng ngặt. $U(x^s)=U_s$: $\\le$ khi lấy $t=s$, $\\ge$ theo bất đẳng thức Afriat. Nếu $p^t\\cdot x\\le p^t\\cdot x^t$ thì $U(x)\\le U_t+\\lambda_tp^t\\cdot(x-x^t)\\le U_t=U(x^t)$. Hàm tăng ngặt thì không bão hòa địa phương.",
+    "en": "$U(x)=\\min_t\\{U_t+\\lambda_tp^t\\cdot(x-x^t)\\}$ is a minimum of finitely many strictly increasing affine functions, so it is continuous, concave (convex sets and functions card) and strictly increasing. $U(x^s)=U_s$: $\\le$ by taking $t=s$, $\\ge$ by the Afriat inequalities. If $p^t\\cdot x\\le p^t\\cdot x^t$, then $U(x)\\le U_t+\\lambda_tp^t\\cdot(x-x^t)\\le U_t=U(x^t)$. A strictly increasing function is locally nonsatiated."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Thí nghiệm về tính hợp lý",
+    "en": "Experiments on rationality"
+   },
+   "where": {
+    "vi": "Choi, Kariv, Müller và Silverman (2014, *American Economic Review*) cho hơn một nghìn hộ chọn trên nhiều đường ngân sách, tính chỉ số hiệu quả cho từng người, và liên hệ nó với tài sản của hộ. Không cần giả định dạng hàm lợi ích nào.",
+    "en": "Choi, Kariv, Müller and Silverman (2014, *American Economic Review*) let more than a thousand households choose from many budget lines, compute the efficiency index of each person, and relate it to household wealth. No functional form of utility is assumed."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Kiểm tra bằng máy tính",
+    "en": "Computation"
+   },
+   "where": {
+    "vi": "(2) kiểm tra được bằng thuật toán tìm đường đi trên đồ thị $T$ đỉnh. (3) là một hệ bất phương trình tuyến tính theo $(U_t,\\lambda_t)$, nên cũng giải được bằng quy hoạch tuyến tính, và bổ đề Farkas cho một chứng minh khác.",
+    "en": "(2) can be checked by a path algorithm on a graph with $T$ nodes. (3) is a system of linear inequalities in $(U_t,\\lambda_t)$, so it can also be solved by linear programming, and the Farkas lemma offers another proof."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Coi việc qua được GARP là bằng chứng mạnh.** Nếu các đường ngân sách hầu như không cắt nhau, chẳng hạn khi thu nhập thay đổi nhiều hơn giá tương đối, thì gần như mọi lựa chọn đều qua. Phải so với tỷ lệ qua của người chọn ngẫu nhiên.",
+   "en": "**Treating a pass as strong evidence.** If budget lines hardly cross, for instance when income varies more than relative prices, almost any choices pass. The pass rate of random choices is the benchmark."
+  },
+  {
+   "vi": "**Lẫn GARP với SARP.** SARP cấm mọi vòng giữa các rổ khác nhau, kể cả vòng toàn dấu bằng, và ứng với cầu đơn trị. GARP cho phép bàng quan. Xem bài tập 2.",
+   "en": "**Confusing GARP with SARP.** SARP forbids every cycle among distinct bundles, including cycles of equalities, and corresponds to single-valued demand. GARP allows indifference. See exercise 2."
+  }
+ ],
+ "prereqs": [
+  "choice-warp",
+  "marshallian-demand",
+  "convex-sets-functions"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$p^1=(1,1)$, $x^1=(2,2)$; $p^2=(1,2)$, $x^2=(3,0)$. (a) Tính $a_{12}$, $a_{21}$ và kiểm tra GARP. (b) Tìm $U_t,\\lambda_t$ theo cách dựng trong chứng minh. (c) Viết $U(x)$ và kiểm tra tại $x^1$, $x^2$.",
+    "en": "$p^1=(1,1)$, $x^1=(2,2)$; $p^2=(1,2)$, $x^2=(3,0)$. (a) Compute $a_{12}$, $a_{21}$ and check GARP. (b) Find $U_t,\\lambda_t$ by the construction in the proof. (c) Write $U(x)$ and check it at $x^1$, $x^2$."
+   },
+   "hints": [
+    {
+     "vi": "$a_{12}=p^1\\cdot x^2-p^1\\cdot x^1$.",
+     "en": "$a_{12}=p^1\\cdot x^2-p^1\\cdot x^1$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $a_{12}=3-4=-1$, $a_{21}=6-3=3$. $x^1\\,P^0\\,x^2$, và $x^2$ không bộc lộ gì về $x^1$. GARP đúng.\n\n(b) Lớp đầu $\\{1\\}$: $U_1=0$, $\\lambda_1=1$. Lớp sau $\\{2\\}$: $\\bar U=\\min\\{0,0-1\\}=-1$, $\\lambda_2=\\max\\{1,\\tfrac{0+1}3\\}=1$.\n\n(c) $U(x)=\\min\\{x_1+x_2-4,\\ x_1+2x_2-4\\}$. Vì $x_2\\ge0$, $U(x)=x_1+x_2-4$. $U(x^1)=0$, $U(x^2)=-1$. Ở lần 2, $x^2=(3,0)$ là rổ tốt nhất với hàm này vì $p^2$ làm hàng $2$ đắt gấp đôi.",
+    "en": "(a) $a_{12}=3-4=-1$, $a_{21}=6-3=3$. $x^1\\,P^0\\,x^2$, and $x^2$ reveals nothing about $x^1$. GARP holds.\n\n(b) First layer $\\{1\\}$: $U_1=0$, $\\lambda_1=1$. Next layer $\\{2\\}$: $\\bar U=\\min\\{0,0-1\\}=-1$, $\\lambda_2=\\max\\{1,\\tfrac{0+1}3\\}=1$.\n\n(c) $U(x)=\\min\\{x_1+x_2-4,\\ x_1+2x_2-4\\}$. Since $x_2\\ge0$, $U(x)=x_1+x_2-4$. $U(x^1)=0$, $U(x^2)=-1$. In observation 2, $x^2=(3,0)$ is best for this function because $p^2$ makes good $2$ twice as expensive."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Lấy lại dữ liệu ở bài tập 2 của thẻ WARP: $p^1=(2,1,2)$, $x^1=(1,2,2)$; $p^2=(2,2,1)$, $x^2=(2,1,2)$; $p^3=(1,2,2)$, $x^3=(2,2,1)$. (a) Lập ma trận $a_{ts}$. (b) Dữ liệu có thỏa GARP không? SARP không? (c) Tìm một hàm lõm hợp lý hóa dữ liệu. (d) Vì sao điều này không trái với kết luận ở thẻ WARP?",
+    "en": "Take the data of exercise 2 of the WARP card: $p^1=(2,1,2)$, $x^1=(1,2,2)$; $p^2=(2,2,1)$, $x^2=(2,1,2)$; $p^3=(1,2,2)$, $x^3=(2,2,1)$. (a) Write the matrix $a_{ts}$. (b) Do the data satisfy GARP? SARP? (c) Find a concave function that rationalizes the data. (d) Why does this not contradict the WARP card?"
+   },
+   "hints": [
+    {
+     "vi": "Mọi $p^t\\cdot x^t=8$.",
+     "en": "All $p^t\\cdot x^t=8$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $a=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{pmatrix}$.\n\n(b) GARP đúng vì không có $a_{ts}<0$, nên không có $P^0$. SARP sai: $x^1\\,R^0\\,x^3\\,R^0\\,x^2\\,R^0\\,x^1$ với ba rổ khác nhau.\n\n(c) $U_t=0$, $\\lambda_t=1$ thỏa mọi bất đẳng thức vì $a_{ts}\\ge0$. $U(x)=\\min_t\\{p^t\\cdot x\\}-8$, và ba rổ cùng có lợi ích $0$.\n\n(d) Ở thẻ WARP, cầu được giả định đơn trị, nên mỗi lần chọn là tốt hơn hẳn. Ở đây cho phép bàng quan. Dữ liệu hữu hạn với một rổ mỗi lần không phân biệt được hai cách đọc.",
+    "en": "(a) $a=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{pmatrix}$.\n\n(b) GARP holds because no $a_{ts}<0$, so $P^0$ is empty. SARP fails: $x^1\\,R^0\\,x^3\\,R^0\\,x^2\\,R^0\\,x^1$ with three distinct bundles.\n\n(c) $U_t=0$, $\\lambda_t=1$ satisfy all inequalities because $a_{ts}\\ge0$. $U(x)=\\min_t\\{p^t\\cdot x\\}-8$, and the three bundles all have utility $0$.\n\n(d) On the WARP card demand is assumed single-valued, so each choice is strictly better. Here indifference is allowed. Finite data with one bundle per trip cannot tell the two readings apart."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Chỉ số hiệu quả.** Với $\\epsilon\\in[0,1]$, định nghĩa $R^0_\\epsilon$: $p^t\\cdot x^s\\le\\epsilon\\,p^t\\cdot x^t$, và $P^0_\\epsilon$ với dấu $<$. Gọi $\\epsilon^*$ là cận trên đúng của các $\\epsilon$ mà dữ liệu thỏa GARP theo $R_\\epsilon,P^0_\\epsilon$. (a) Tính $\\epsilon^*$ cho phản ví dụ của GARP ở trên. (b) Chứng minh với hai quan sát vi phạm GARP, $\\epsilon^*=\\max\\Big\\{\\dfrac{p^1\\cdot x^2}{p^1\\cdot x^1},\\dfrac{p^2\\cdot x^1}{p^2\\cdot x^2}\\Big\\}$. (c) Diễn giải $1-\\epsilon^*$.",
+    "en": "**The efficiency index.** For $\\epsilon\\in[0,1]$ define $R^0_\\epsilon$ by $p^t\\cdot x^s\\le\\epsilon\\,p^t\\cdot x^t$, and $P^0_\\epsilon$ with strict inequality. Let $\\epsilon^*$ be the supremum of the $\\epsilon$ for which the data satisfy GARP under $R_\\epsilon,P^0_\\epsilon$. (a) Compute $\\epsilon^*$ for the GARP counterexample above. (b) Prove that for two observations that violate GARP, $\\epsilon^*=\\max\\Big\\{\\dfrac{p^1\\cdot x^2}{p^1\\cdot x^1},\\dfrac{p^2\\cdot x^1}{p^2\\cdot x^2}\\Big\\}$. (c) Interpret $1-\\epsilon^*$."
+   },
+   "hints": [
+    {
+     "vi": "Gọi hai tỷ số là $r_1,r_2$. $x^1\\,R^0_\\epsilon\\,x^2$ khi và chỉ khi $r_1\\le\\epsilon$.",
+     "en": "Call the two ratios $r_1,r_2$. $x^1\\,R^0_\\epsilon\\,x^2$ if and only if $r_1\\le\\epsilon$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Cả hai tỷ số là $\\tfrac45$, nên $\\epsilon^*=0{,}8$.\n\n(b) Cần chú ý rằng với $\\epsilon<1$ thì $x^t\\,R^0_\\epsilon\\,x^t$ không đúng, nên vòng duy nhất có thể có là $1,2,1$. Vi phạm xảy ra khi $r_1\\le\\epsilon$, $r_2\\le\\epsilon$ và ít nhất một dấu là $<$. Nếu $\\epsilon<\\max r$ thì một bước mất và GARP đúng. Nếu $\\epsilon>\\max r$ thì cả hai bước là $P^0_\\epsilon$ và GARP sai. Vậy $\\epsilon^*=\\max\\{r_1,r_2\\}$, nhỏ hơn hoặc bằng $1$ vì dữ liệu gốc vi phạm.\n\n(c) Người này hành xử như thể bỏ phí tới $1-\\epsilon^*$ ngân sách: ở (a) là $20\\%$. Có cách chọn đạt mức sống như vậy với không quá $\\epsilon^*$ số tiền đã chi.",
+    "en": "(a) Both ratios are $\\tfrac45$, so $\\epsilon^*=0.8$.\n\n(b) Note that for $\\epsilon<1$ the relation $x^t\\,R^0_\\epsilon\\,x^t$ fails, so the only possible cycle is $1,2,1$. A violation occurs when $r_1\\le\\epsilon$, $r_2\\le\\epsilon$ and at least one is strict. If $\\epsilon<\\max r$, one step is lost and GARP holds. If $\\epsilon>\\max r$, both steps are $P^0_\\epsilon$ and GARP fails. So $\\epsilon^*=\\max\\{r_1,r_2\\}$, at most $1$ because the original data violate GARP.\n\n(c) The person behaves as if wasting up to $1-\\epsilon^*$ of the budget: in (a), $20\\%$. The same standard of living could be reached with no more than $\\epsilon^*$ of the money spent."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "dziewulski-lanier-quah-2024",
+   "ch": "",
+   "section": "2.1",
+   "result": "Theorem 1 (Afriat), Definition 1 (GARP)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.J",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$R^0,\\ P^0,\\ R$",
+   "meaning": {
+    "vi": "bộc lộ trực tiếp, bộc lộ chặt trực tiếp, bộc lộ gián tiếp",
+    "en": "directly revealed, strictly directly revealed, indirectly revealed preferred"
+   }
+  }
+ ],
+ "viz": "revealed-preference-afriat"
+}

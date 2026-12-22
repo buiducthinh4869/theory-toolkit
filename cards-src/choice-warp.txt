@@ -1,0 +1,220 @@
+@@ id choice-warp | choice-warp | 2 | 2.1 | 2 | preference-utility
+@@ title
+Lựa chọn quan sát được và WARP
+===
+Observed choice and WARP
+@@ hook
+Một khách hàng chọn gói rẻ khi chỉ có hai gói, nhưng chọn gói đắt khi quán thêm một gói thứ ba mà không ai mua. Có sở thích nào giải thích được cả hai lần chọn không?
+===
+A customer picks the cheap plan when there are two plans, but the expensive one after the seller adds a third plan that nobody buys. Can any preference explain both choices?
+@@ intuition
+Sở thích không quan sát được, lựa chọn thì có. WARP là yêu cầu nhất quán tối thiểu: nếu $x$ từng được chọn khi có $y$, thì ở nơi khác có cả hai, chọn được $y$ thì cũng phải chọn được $x$.
+
+WARP chỉ so sánh từng cặp lần chọn. Để loại được vòng dài, dữ liệu phải có đủ thực đơn. Thực đơn ba món là vừa đủ: nó buộc người chọn đối diện với một vòng ba.
+===
+Preferences are not observed; choices are. WARP is the minimal consistency requirement: if $x$ was once chosen when $y$ was available, then wherever both are available and $y$ is chosen, $x$ must be chosen too.
+
+WARP compares only two choices at a time. To rule out longer cycles the data must contain enough menus. Menus of three are just enough: they make the chooser face a cycle of three.
+@@ def cấu trúc lựa chọn $(\mathcal B,C)$ | choice structure $(\mathcal B,C)$
+$\mathcal B$ là một họ các tập con khác rỗng của $X$ (các thực đơn). $C$ gán cho mỗi $B\in\mathcal B$ một tập $C(B)\subseteq B$ **khác rỗng**, gồm những phương án được chọn.
+===
+$\mathcal B$ is a family of nonempty subsets of $X$ (menus). $C$ assigns to each $B\in\mathcal B$ a **nonempty** set $C(B)\subseteq B$, the chosen alternatives.
+@@ def hợp lý hóa được | rationalizable
+Có $\succsim$ đầy đủ, bắc cầu trên $X$ với $C(B)=\{x\in B:x\succsim y\text{ for all }y\in B\}$ cho mọi $B\in\mathcal B$.
+===
+There is a complete and transitive $\succsim$ on $X$ with $C(B)=\{x\in B:x\succsim y\text{ for all }y\in B\}$ for every $B\in\mathcal B$.
+@@ def WARP | WARP
+Nếu $x,y\in A\cap B$ với $A,B\in\mathcal B$, $x\in C(A)$ và $y\in C(B)$, thì $x\in C(B)$.
+===
+If $x,y\in A\cap B$ with $A,B\in\mathcal B$, $x\in C(A)$ and $y\in C(B)$, then $x\in C(B)$.
+@@ def sở thích bộc lộ $\succsim^*$ | revealed preference $\succsim^*$
+$x\succsim^*y$ nếu có $B\in\mathcal B$ với $x,y\in B$ và $x\in C(B)$.
+===
+$x\succsim^*y$ if some $B\in\mathcal B$ has $x,y\in B$ and $x\in C(B)$.
+@@ statement
+(a) Nếu $(\mathcal B,C)$ hợp lý hóa được thì WARP đúng.
+
+(b) **Đủ thực đơn.** Nếu WARP đúng và $\mathcal B$ chứa mọi tập con khác rỗng của $X$ có không quá ba phần tử, thì có đúng một sở thích đầy đủ và bắc cầu hợp lý hóa $C$, và đó là $\succsim^*$.
+
+(c) **Tách WARP.** Xét hai tính chất cho $A\subseteq B$ trong $\mathcal B$:
+($\alpha$) $x\in A$ và $x\in C(B)$ kéo theo $x\in C(A)$;
+($\beta$) $x,y\in C(A)$ và $y\in C(B)$ kéo theo $x\in C(B)$.
+WARP kéo theo $\alpha$ và $\beta$. Nếu $\mathcal B$ đóng với phép giao khác rỗng, chiều ngược lại cũng đúng.
+
+(d) **Trường hợp cầu.** Cho hàm cầu đơn trị $x(p,w)$ với $p\cdot x(p,w)=w$, thỏa WARP trên các tập ngân sách. Nếu giá đổi từ $p$ sang $p'$ và thu nhập được bù thành $w'=p'\cdot x(p,w)$, thì
+$$(p'-p)\cdot\big(x(p',w')-x(p,w)\big)\le0,$$
+và dấu là $<$ khi $x(p',w')\ne x(p,w)$.
+===
+(a) If $(\mathcal B,C)$ is rationalizable, WARP holds.
+
+(b) **Enough menus.** If WARP holds and $\mathcal B$ contains every nonempty subset of $X$ with at most three elements, then exactly one complete and transitive preference rationalizes $C$, and it is $\succsim^*$.
+
+(c) **Splitting WARP.** Consider two properties for $A\subseteq B$ in $\mathcal B$:
+($\alpha$) $x\in A$ and $x\in C(B)$ imply $x\in C(A)$;
+($\beta$) $x,y\in C(A)$ and $y\in C(B)$ imply $x\in C(B)$.
+WARP implies $\alpha$ and $\beta$. If $\mathcal B$ is closed under nonempty intersections, the converse also holds.
+
+(d) **The case of demand.** Let $x(p,w)$ be a single-valued demand function with $p\cdot x(p,w)=w$ that satisfies WARP on budget sets. If prices change from $p$ to $p'$ and income is compensated to $w'=p'\cdot x(p,w)$, then
+$$(p'-p)\cdot\big(x(p',w')-x(p,w)\big)\le0,$$
+with strict inequality when $x(p',w')\ne x(p,w)$.
+@@ cond triples | $\mathcal B$ chứa mọi tập có không quá ba phần tử (trong (b)) | $\mathcal B$ contains every set with at most three elements (in (b))
+@@ role
+Cặp cho tính đầy đủ của $\succsim^*$. Bộ ba cho tính bắc cầu.
+===
+Pairs give completeness of $\succsim^*$. Triples give transitivity.
+@@ counter
+$X=\{a,b,c\}$, $\mathcal B=\{\{a,b\},\{b,c\},\{a,c\}\}$, $C(\{a,b\})=\{a\}$, $C(\{b,c\})=\{b\}$, $C(\{a,c\})=\{c\}$. Không có hai thực đơn nào chung hai phần tử, nên WARP đúng. Nhưng $a\succ^*b\succ^*c\succ^*a$, không sở thích bắc cầu nào hợp lý hóa được.
+===
+$X=\{a,b,c\}$, $\mathcal B=\{\{a,b\},\{b,c\},\{a,c\}\}$, $C(\{a,b\})=\{a\}$, $C(\{b,c\})=\{b\}$, $C(\{a,c\})=\{c\}$. No two menus share two elements, so WARP holds. But $a\succ^*b\succ^*c\succ^*a$, which no transitive preference rationalizes.
+@@ weaker
+Với họ $\mathcal B$ bất kỳ, điều kiện cần và đủ là tiên đề congruence của Richter: nếu $x$ được bộc lộ gián tiếp là tốt ít nhất bằng $y$ (qua một chuỗi hữu hạn) và $y\in C(B)$, $x\in B$, thì $x\in C(B)$. (Trích dẫn.) Với tập ngân sách tuyến tính, đó là SARP. Xem thẻ Afriat.
+===
+For an arbitrary family $\mathcal B$ the necessary and sufficient condition is Richter's congruence axiom: if $x$ is indirectly revealed at least as good as $y$ (through a finite chain) and $y\in C(B)$, $x\in B$, then $x\in C(B)$. (Cited.) For linear budget sets this is SARP. See the Afriat card.
+@@ cond warp | WARP | WARP
+@@ role
+Là điều kiện nhất quán duy nhất đặt lên dữ liệu. Nó được dùng ở cả ba chỗ của chứng minh (b): bắc cầu, và hai chiều của đẳng thức $C(B)=C^*(B)$.
+===
+It is the only consistency requirement on the data. The proof of (b) uses it for transitivity and for the equality $C(B)=C^*(B)$.
+@@ counter
+$C(\{a,b\})=\{a\}$, $C(\{a,b,c\})=\{b\}$ (hiệu ứng mồi nhử: $c$ làm $b$ trông hấp dẫn hơn). $\alpha$ hỏng: $b$ được chọn từ tập lớn nhưng không từ tập con chứa nó.
+===
+$C(\{a,b\})=\{a\}$, $C(\{a,b,c\})=\{b\}$ (a decoy effect: $c$ makes $b$ look better). Property $\alpha$ fails: $b$ is chosen from the larger set but not from the subset that contains it.
+@@ cond - | $C(B)\ne\varnothing$ | $C(B)\ne\varnothing$
+@@ role
+Khi đối diện với ba món, người chọn phải chọn. Nếu được phép không chọn, vòng có thể ẩn đi.
+===
+Facing three options, the chooser must choose. If choosing nothing is allowed, a cycle can hide.
+@@ counter
+Thêm $\{a,b,c\}$ vào ví dụ có vòng ở trên với $C(\{a,b,c\})=\varnothing$. WARP vẫn đúng một cách tầm thường, $\mathcal B$ có đủ bộ ba, và vẫn không có sở thích bắc cầu nào.
+===
+Add $\{a,b,c\}$ to the cyclic example above with $C(\{a,b,c\})=\varnothing$. WARP still holds trivially, $\mathcal B$ has all triples, and still no transitive preference exists.
+@@ sketch
+Đọc sở thích từ lựa chọn trên các cặp. Thực đơn ba món buộc sở thích đó bắc cầu, và WARP bảo đảm các thực đơn lớn hơn không nói điều gì khác với các cặp.
+===
+Read the preference off choices from pairs. Menus of three force it to be transitive, and WARP ensures that larger menus say nothing different from pairs.
+@@ step
+(a) Hợp lý hóa được kéo theo WARP.
+--
+Cho $x\in C(A)$, $y\in C(B)$, $x,y\in A\cap B$. Khi đó $x\succsim y$ vì $y\in A$, và $y\succsim z$ với mọi $z\in B$. Bắc cầu cho $x\succsim z$ với mọi $z\in B$, nên $x\in C(B)$.
+===
+(a) Rationalizable implies WARP.
+--
+Let $x\in C(A)$, $y\in C(B)$ and $x,y\in A\cap B$. Then $x\succsim y$ because $y\in A$, and $y\succsim z$ for all $z\in B$. Transitivity gives $x\succsim z$ for all $z\in B$, so $x\in C(B)$.
+@@ step 1,2,3
+(b1) $\succsim^*$ đầy đủ và bắc cầu.
+--
+*Đầy đủ.* $\{x,y\}\in\mathcal B$ và $C(\{x,y\})\ne\varnothing$. *Bắc cầu.* Cho $x\succsim^*y$ và $y\succsim^*z$ và đặt $T=\{x,y,z\}\in\mathcal B$. $C(T)\ne\varnothing$. Nếu $z\in C(T)$: vì $y\succsim^*z$, $y$ được chọn ở một tập có chứa $z$, nên WARP cho $y\in C(T)$. Nếu $y\in C(T)$: vì $x\succsim^*y$, WARP cho $x\in C(T)$. Trong mọi trường hợp $x\in C(T)$, và $z\in T$, nên $x\succsim^*z$.
+===
+(b1) $\succsim^*$ is complete and transitive.
+--
+*Complete.* $\{x,y\}\in\mathcal B$ and $C(\{x,y\})\ne\varnothing$. *Transitive.* Let $x\succsim^*y$ and $y\succsim^*z$, and put $T=\{x,y,z\}\in\mathcal B$. $C(T)\ne\varnothing$. If $z\in C(T)$: since $y\succsim^*z$, $y$ is chosen from a set containing $z$, so WARP gives $y\in C(T)$. If $y\in C(T)$: since $x\succsim^*y$, WARP gives $x\in C(T)$. In every case $x\in C(T)$ and $z\in T$, so $x\succsim^*z$.
+@@ step 2,3
+(b2) $\succsim^*$ hợp lý hóa $C$, và là sở thích duy nhất làm được.
+--
+Nếu $x\in C(B)$ thì $x\succsim^*y$ với mọi $y\in B$ theo định nghĩa. Ngược lại, giả sử $x\in B$ và $x\succsim^*y$ với mọi $y\in B$. Lấy $y\in C(B)$. $x$ được chọn ở một tập có $y$, và $y\in C(B)$, nên WARP cho $x\in C(B)$. *Duy nhất:* nếu $\succsim$ hợp lý hóa $C$ thì $x\succsim y\iff x\in C(\{x,y\})$, nên $\succsim$ được xác định bởi các cặp.
+===
+(b2) $\succsim^*$ rationalizes $C$ and is the only preference that does.
+--
+If $x\in C(B)$, then $x\succsim^*y$ for all $y\in B$ by definition. Conversely, let $x\in B$ and $x\succsim^*y$ for all $y\in B$. Take $y\in C(B)$. $x$ is chosen from a set containing $y$, and $y\in C(B)$, so WARP gives $x\in C(B)$. *Uniqueness:* if $\succsim$ rationalizes $C$, then $x\succsim y\iff x\in C(\{x,y\})$, so pairs determine $\succsim$.
+@@ step 2,3
+(c) WARP tương đương với $\alpha$ và $\beta$.
+--
+*WARP $\Rightarrow\alpha$.* Cho $x\in A\subseteq B$, $x\in C(B)$. Lấy $y\in C(A)$. Khi đó $x,y\in A\cap B$, $x\in C(B)$, $y\in C(A)$, nên $x\in C(A)$. *WARP $\Rightarrow\beta$.* $x\in C(A)$, $y\in C(B)$, $x,y\in A$, nên $x\in C(B)$. *Ngược lại.* Cho $x\in C(A)$, $y\in C(B)$, $x,y\in A\cap B=:D\in\mathcal B$. $\alpha$ cho $x,y\in C(D)$. $\beta$ áp dụng cho $D\subseteq B$ và $y\in C(B)$ cho $x\in C(B)$.
+===
+(c) WARP is equivalent to $\alpha$ and $\beta$.
+--
+*WARP $\Rightarrow\alpha$.* Let $x\in A\subseteq B$ and $x\in C(B)$. Take $y\in C(A)$. Then $x,y\in A\cap B$, $x\in C(B)$, $y\in C(A)$, so $x\in C(A)$. *WARP $\Rightarrow\beta$.* $x\in C(A)$, $y\in C(B)$ and $x,y\in A$, so $x\in C(B)$. *Converse.* Let $x\in C(A)$, $y\in C(B)$ and $x,y\in A\cap B=:D\in\mathcal B$. By $\alpha$, $x,y\in C(D)$. Property $\beta$ applied to $D\subseteq B$ and $y\in C(B)$ gives $x\in C(B)$.
+@@ step 2
+(d) Luật cầu có bù.
+--
+Viết $x=x(p,w)$, $x'=x(p',w')$. Nếu $x'=x$ thì vế trái bằng $0$. Nếu $x'\ne x$: $x$ mua được ở $(p',w')$ vì $p'\cdot x=w'$, mà $x'$ được chọn. Theo WARP và tính đơn trị, $x'$ không thể mua được ở $(p,w)$, nơi $x$ được chọn. Vậy $p\cdot x'>w$. Khai triển:
+$$(p'-p)\cdot(x'-x)=\underbrace{p'\cdot x'-p'\cdot x}_{w'-w'=0}-(p\cdot x'-w)<0.$$
+===
+(d) The compensated law of demand.
+--
+Write $x=x(p,w)$, $x'=x(p',w')$. If $x'=x$ the left side is $0$. If $x'\ne x$: $x$ is affordable at $(p',w')$ because $p'\cdot x=w'$, yet $x'$ is chosen. By WARP and single-valuedness $x'$ cannot be affordable at $(p,w)$, where $x$ is chosen. So $p\cdot x'>w$. Expanding,
+$$(p'-p)\cdot(x'-x)=\underbrace{p'\cdot x'-p'\cdot x}_{w'-w'=0}-(p\cdot x'-w)<0.$$
+@@ use Luật cầu không cần hàm lợi ích | The law of demand without utility
+Phần (d) là lập luận của Samuelson: hiệu ứng thay thế không dương suy thẳng từ tính nhất quán của lựa chọn. Thẻ Slutsky cho cùng kết quả qua hàm chi tiêu, và thêm tính đối xứng mà WARP không cho.
+===
+Part (d) is Samuelson's argument: a nonpositive substitution effect follows directly from consistent choice. The Slutsky card obtains the same result through the expenditure function, and adds symmetry, which WARP does not deliver.
+@@ use Kinh tế học hành vi | Behavioral economics
+Các mô hình như lựa chọn hai bước của Manzini và Mariotti (2007) được mô tả bằng cách chỉ ra chúng vi phạm phần nào của WARP: $\alpha$, $\beta$, hay chỉ tính bắc cầu trên các cặp. Xem bài tập 3.
+===
+Models such as the two-stage choice of Manzini and Mariotti (2007) are described by the part of WARP they violate: $\alpha$, $\beta$, or only transitivity on pairs. See exercise 3.
+@@ pit
+**Nói WARP tương đương với tối đa hóa sở thích.** Chỉ đúng khi có đủ thực đơn. Dữ liệu mua hàng gồm các tập ngân sách, không chứa tập hai hay ba phần tử, nên WARP không đủ khi có từ ba hàng hóa. Xem bài tập 2.
+===
+**Saying that WARP is equivalent to preference maximization.** That needs enough menus. Purchase data consist of budget sets, not sets of two or three elements, so WARP is not sufficient with three or more goods. See exercise 2.
+@@ pit
+**Đọc $x\in C(B)$ là $x$ tốt hơn hẳn mọi thứ khác.** $C(B)$ có thể có nhiều phần tử. Chỉ khi $y\in B\setminus C(B)$ mới kết luận được $x\succ y$.
+===
+**Reading $x\in C(B)$ as $x$ strictly better than everything else.** $C(B)$ may have several elements. Only $y\in B\setminus C(B)$ allows the conclusion $x\succ y$.
+@@ ex 1
+$X=\{a,b,c\}$ và $\mathcal B$ gồm mọi tập khác rỗng. $C(\{a,b\})=\{a,b\}$, $C(\{b,c\})=\{b\}$, $C(\{a,c\})=\{a\}$. (a) $C(\{a,b,c\})$ phải là gì để WARP đúng? (b) Nếu $C(\{a,b,c\})=\{a\}$, tính chất nào trong $\alpha$, $\beta$ hỏng?
+===
+$X=\{a,b,c\}$ and $\mathcal B$ contains every nonempty set. $C(\{a,b\})=\{a,b\}$, $C(\{b,c\})=\{b\}$, $C(\{a,c\})=\{a\}$. (a) What must $C(\{a,b,c\})$ be for WARP to hold? (b) If $C(\{a,b,c\})=\{a\}$, which of $\alpha$, $\beta$ fails?
+@@ hint
+Đọc $\succsim^*$ từ các cặp.
+===
+Read $\succsim^*$ off the pairs.
+@@ sol
+(a) Các cặp cho $a\sim b\succ c$ và $a\succ c$, nên $C(\{a,b,c\})=\{a,b\}$.
+
+(b) $\beta$: $a,b\in C(\{a,b\})$ và $a\in C(\{a,b,c\})$, nhưng $b\notin C(\{a,b,c\})$. $\alpha$ vẫn đúng: $a$ được chọn ở mọi tập con chứa nó.
+===
+(a) The pairs give $a\sim b\succ c$ and $a\succ c$, so $C(\{a,b,c\})=\{a,b\}$.
+
+(b) $\beta$: $a,b\in C(\{a,b\})$ and $a\in C(\{a,b,c\})$, but $b\notin C(\{a,b,c\})$. Property $\alpha$ still holds: $a$ is chosen from every subset that contains it.
+@@ ex 2
+Một người tiêu dùng với ba hàng hóa có ba quan sát, mỗi lần chọn đúng một rổ:
+$p^1=(2,1,2),\ x^1=(1,2,2)$; $p^2=(2,2,1),\ x^2=(2,1,2)$; $p^3=(1,2,2),\ x^3=(2,2,1)$.
+(a) Tính chín tích $p^t\cdot x^s$. (b) Kiểm tra WARP. (c) Nếu cầu là đơn trị, có sở thích bắc cầu nào sinh ra dữ liệu này không?
+===
+A consumer with three goods is observed three times, choosing exactly one bundle each time:
+$p^1=(2,1,2),\ x^1=(1,2,2)$; $p^2=(2,2,1),\ x^2=(2,1,2)$; $p^3=(1,2,2),\ x^3=(2,2,1)$.
+(a) Compute the nine products $p^t\cdot x^s$. (b) Check WARP. (c) If demand is single-valued, is there a transitive preference that generates the data?
+@@ hint
+Rổ $x^s$ mua được ở lần $t$ khi $p^t\cdot x^s\le p^t\cdot x^t$.
+===
+Bundle $x^s$ is affordable in observation $t$ when $p^t\cdot x^s\le p^t\cdot x^t$.
+@@ sol
+(a) Mỗi hàng là một $t$, cột là $s=1,2,3$: $(8,9,8)$, $(8,8,9)$, $(9,8,8)$.
+
+(b) Lần 1 mua được $x^3$ nhưng chọn $x^1$. Lần 3 không mua được $x^1$ ($9>8$). Tương tự với cặp $(2,1)$ và $(3,2)$. Không cặp nào mâu thuẫn, nên WARP đúng.
+
+(c) Không. Đơn trị cho $x^1\succ x^3$, $x^3\succ x^2$, $x^2\succ x^1$: một vòng. Các tập ngân sách không chứa thực đơn $\{x^1,x^2,x^3\}$, nên (b) không áp dụng. Nếu cho phép bàng quan, dữ liệu lại hợp lý hóa được. Xem bài tập 2 của thẻ Afriat.
+===
+(a) Rows are $t$, columns $s=1,2,3$: $(8,9,8)$, $(8,8,9)$, $(9,8,8)$.
+
+(b) In observation 1, $x^3$ is affordable and $x^1$ is chosen. In observation 3, $x^1$ is not affordable ($9>8$). The pairs $(2,1)$ and $(3,2)$ are similar. No pair conflicts, so WARP holds.
+
+(c) No. Single-valuedness gives $x^1\succ x^3$, $x^3\succ x^2$, $x^2\succ x^1$: a cycle. The budget sets do not include the menu $\{x^1,x^2,x^3\}$, so (b) does not apply. If indifference is allowed the data can be rationalized. See exercise 2 of the Afriat card.
+@@ ex 3
+**Lựa chọn hai bước.** Trước hết loại mọi $y$ bị một $x$ trong thực đơn thắng theo quan hệ $P_1$, sau đó chọn phần tử thắng mọi phần tử còn lại theo $P_2$. Cho $P_1=\{(b,c)\}$ (tức $b$ loại $c$) và $P_2=\{(a,b),(c,a)\}$. (a) Tìm lựa chọn ở bốn thực đơn có từ hai phần tử của $X=\{a,b,c\}$. (b) Quy tắc này vi phạm $\alpha$ hay $\beta$? (c) Vì sao không thể phát hiện vi phạm nếu chỉ quan sát ba thực đơn cặp và chỉ dùng WARP?
+===
+**Two-stage choice.** First drop every $y$ beaten by some $x$ in the menu under a relation $P_1$. Then choose the element that beats all remaining ones under $P_2$. Let $P_1=\{(b,c)\}$ (so $b$ eliminates $c$) and $P_2=\{(a,b),(c,a)\}$. (a) Find the choices from the four menus of $X=\{a,b,c\}$ with at least two elements. (b) Does this rule violate $\alpha$ or $\beta$? (c) Why can the violation not be detected from the three pairs alone using only WARP?
+@@ hint
+Trong $\{a,b,c\}$, $b$ loại $c$ trước khi $c$ kịp thắng $a$.
+===
+In $\{a,b,c\}$, $b$ eliminates $c$ before $c$ can beat $a$.
+@@ sol
+(a) $C(\{a,b\})=\{a\}$ (theo $P_2$), $C(\{b,c\})=\{b\}$ (theo $P_1$), $C(\{a,c\})=\{c\}$ (theo $P_2$). Ở $\{a,b,c\}$: $c$ bị loại, còn $\{a,b\}$, chọn $a$.
+
+(b) $\alpha$: $a\in C(\{a,b,c\})$ nhưng $a\notin C(\{a,c\})$. $\beta$ đúng một cách tầm thường vì mọi $C(B)$ có một phần tử.
+
+(c) Hai thực đơn cặp khác nhau chỉ chung một phần tử, nên WARP không đặt yêu cầu nào. Phải kiểm tra trực tiếp vòng $a,b,c$, tức dùng congruence, hoặc quan sát thêm thực đơn ba món.
+===
+(a) $C(\{a,b\})=\{a\}$ (by $P_2$), $C(\{b,c\})=\{b\}$ (by $P_1$), $C(\{a,c\})=\{c\}$ (by $P_2$). In $\{a,b,c\}$: $c$ is dropped, $\{a,b\}$ remains, and $a$ is chosen.
+
+(b) $\alpha$: $a\in C(\{a,b,c\})$ but $a\notin C(\{a,c\})$. Property $\beta$ holds trivially because every $C(B)$ is a singleton.
+
+(c) Two different pairs share only one element, so WARP imposes nothing. The cycle $a,b,c$ has to be checked directly, that is by congruence, or a menu of three has to be observed.
+@@ note $\mathcal B,\ C(B)$
+họ thực đơn, tập được chọn từ thực đơn $B$
+===
+the family of menus, the set chosen from menu $B$
+@@ src rubinstein-lnmt | Rationalization with two- and three-element sets; the weak axiom | - | - | Lecture 3 | verified
+@@ src border-choice | Theorem 30, Definition 18 (congruence), Proposition 24 | - | 14 | - | verified
+@@ src levin-milgrom-choice | Proposition 2 | - | 7 | - | verified
+@@ src mwg | Propositions 1.D.1, 1.D.2, 2.F.1 | - | - | 1.D, 2.F | to_check

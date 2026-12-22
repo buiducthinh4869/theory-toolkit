@@ -14,6 +14,7 @@ const LEVELS = [
     { text: { vi: 'Quy hoạch động, điều khiển tối ưu, Ramsey', en: 'Dynamic programming, optimal control, Ramsey' }, ch: [6, 7, 8], card: ['contraction-vfi', 'ramsey-phase'] },
     { text: { vi: 'Quy hoạch động ngẫu nhiên', en: 'Stochastic dynamic programming' }, ch: [16, 17], card: ['stochastic-bellman', 'markov-chains'] }] },
   { name: { vi: 'B. Theo lĩnh vực', en: 'B. By field' }, items: [
+    { text: { vi: 'Vi mô năm nhất: người tiêu dùng và nhà sản xuất', en: 'First-year micro: consumers and producers' }, m: ['2.1'] },
     { text: { vi: 'Thời gian liên tục: HJB và Itô', en: 'Continuous time: HJB and Itô' }, card: ['hjb', 'ito-brownian'] },
     { text: { vi: 'Search và matching (DMP)', en: 'Search and matching (DMP)' }, card: ['dmp'] },
     { text: { vi: 'Monotone comparative statics', en: 'Monotone comparative statics' }, card: ['topkis'] }] },

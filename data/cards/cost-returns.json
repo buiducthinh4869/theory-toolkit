@@ -1,0 +1,298 @@
+{
+ "id": "cost-returns",
+ "layer": 2,
+ "module": "2.1",
+ "order": 12,
+ "title": {
+  "vi": "Chi phí, lợi suất theo quy mô và gộp các nhà sản xuất",
+  "en": "Cost, returns to scale and aggregating producers"
+ },
+ "hook": {
+  "vi": "Một ngành có trăm nhà máy với công nghệ khác nhau. Khi nào có thể coi cả ngành là một doanh nghiệp duy nhất?",
+  "en": "An industry has a hundred plants with different technologies. When can the whole industry be treated as a single firm?"
+ },
+ "intuition": {
+  "vi": "Tối thiểu chi phí là bước đầu của tối đa lợi nhuận, và nó vẫn đúng khi doanh nghiệp có quyền lực thị trường hoặc bị quy định sản lượng. Hình dạng của chi phí theo sản lượng cho biết lợi suất theo quy mô: chi phí trung bình giảm khi mở rộng có lợi.\n\nVới các nhà sản xuất chấp nhận giá, việc gộp dễ hơn nhiều so với người tiêu dùng, vì không có hiệu ứng thu nhập. Mỗi người tối đa lợi nhuận riêng ở cùng một mức giá thì cả ngành cũng đang tối đa lợi nhuận chung.",
+  "en": "Cost minimization is the first half of profit maximization, and it remains valid when a firm has market power or faces an output target. The shape of cost in output reveals returns to scale: average cost falls when expansion pays.\n\nFor price-taking producers aggregation is far easier than for consumers, because there are no income effects. When each maximizes its own profit at common prices, the industry maximizes joint profit."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hàm chi phí và cầu yếu tố có điều kiện",
+    "en": "cost function and conditional factor demand"
+   },
+   "text": {
+    "vi": "Hàm sản xuất $f:\\mathbb{R}^n_+\\to\\mathbb{R}_+$ liên tục, không giảm, $f(0)=0$. Giá đầu vào $w\\gg0$, sản lượng $q$ đạt được:\n$c(w,q)=\\min\\{w\\cdot z:z\\in\\mathbb{R}^n_+,\\ f(z)\\ge q\\}$, tập nghiệm $z(w,q)$. Trong thẻ này $w$ là giá đầu vào, không phải thu nhập.",
+    "en": "The production function $f:\\mathbb{R}^n_+\\to\\mathbb{R}_+$ is continuous and nondecreasing with $f(0)=0$. For input prices $w\\gg0$ and an attainable output $q$:\n$c(w,q)=\\min\\{w\\cdot z:z\\in\\mathbb{R}^n_+,\\ f(z)\\ge q\\}$, with solution set $z(w,q)$. On this card $w$ denotes input prices, not income."
+   }
+  },
+  {
+   "term": {
+    "vi": "độ co giãn theo quy mô",
+    "en": "elasticity of scale"
+   },
+   "text": {
+    "vi": "$\\varepsilon(z)=\\dfrac{\\nabla f(z)\\cdot z}{f(z)}$ khi $f(z)>0$. Lợi suất tăng, không đổi, giảm tại $z$ ứng với $\\varepsilon>1$, $=1$, $<1$.",
+    "en": "$\\varepsilon(z)=\\dfrac{\\nabla f(z)\\cdot z}{f(z)}$ when $f(z)>0$. Returns are increasing, constant or decreasing at $z$ as $\\varepsilon>1$, $=1$, $<1$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) $c$ thuần nhất bậc $1$ và lõm theo $w$, tăng ngặt theo $q\\ge0$. $c(\\cdot,q)$ khả vi tại $w$ khi và chỉ khi $z(w,q)$ có một phần tử, và khi đó $\\nabla_wc(w,q)=z(w,q)$ (Shephard).\n\n(b) **Thuần nhất.** Nếu $f$ thuần nhất bậc $k>0$ thì $c(w,q)=q^{1/k}c(w,1)$ và $z(w,q)=q^{1/k}z(w,1)$ với $q>0$. Chi phí trung bình giảm, không đổi, tăng theo $q$ ứng với $k>1$, $=1$, $<1$.\n\n(c) **Lồi.** Nếu $f$ lõm thì $c(w,\\cdot)$ lồi. Khi đó $q$ tối đa hóa $pq-c(w,q)$ nếu $p=\\partial_qc(w,q)$.\n\n(d) **Chi phí biên và quy mô.** Cho $f$ khả vi liên tục, và $z(w,\\cdot)$ là hàm khả vi ở gần $q>0$ với $z^*=z(w,q)\\gg0$, $\\nabla f(z^*)\\ne0$. Khi đó\n$$\\frac{\\text{AC}}{\\text{MC}}=\\frac{c(w,q)/q}{\\partial_qc(w,q)}=\\varepsilon(z^*).$$\n\n(e) **Gộp.** Cho $Y_1,\\dots,Y_J$ và $Y=\\sum_jY_j$. Với mọi $p$: $\\pi(p)=\\sum_j\\pi_j(p)$, và khi $\\pi(p)<\\infty$, $y(p)=\\sum_jy_j(p)$.",
+  "en": "(a) $c$ is homogeneous of degree $1$ and concave in $w$, and strictly increasing in $q\\ge0$. $c(\\cdot,q)$ is differentiable at $w$ if and only if $z(w,q)$ is a singleton, and then $\\nabla_wc(w,q)=z(w,q)$ (Shephard).\n\n(b) **Homogeneity.** If $f$ is homogeneous of degree $k>0$, then $c(w,q)=q^{1/k}c(w,1)$ and $z(w,q)=q^{1/k}z(w,1)$ for $q>0$. Average cost is decreasing, constant or increasing in $q$ as $k>1$, $=1$, $<1$.\n\n(c) **Convexity.** If $f$ is concave, $c(w,\\cdot)$ is convex. Then $q$ maximizes $pq-c(w,q)$ whenever $p=\\partial_qc(w,q)$.\n\n(d) **Marginal cost and scale.** Let $f$ be continuously differentiable, and let $z(w,\\cdot)$ be a differentiable function near $q>0$ with $z^*=z(w,q)\\gg0$ and $\\nabla f(z^*)\\ne0$. Then\n$$\\frac{\\text{AC}}{\\text{MC}}=\\frac{c(w,q)/q}{\\partial_qc(w,q)}=\\varepsilon(z^*).$$\n\n(e) **Aggregation.** Let $Y_1,\\dots,Y_J$ be given and $Y=\\sum_jY_j$. For every $p$: $\\pi(p)=\\sum_j\\pi_j(p)$, and when $\\pi(p)<\\infty$, $y(p)=\\sum_jy_j(p)$."
+ },
+ "conditions": [
+  {
+   "viz_key": "convex",
+   "cond": {
+    "vi": "$f$ lõm (trong (c))",
+    "en": "$f$ concave (in (c))"
+   },
+   "role": {
+    "vi": "Làm cho giá bằng chi phí biên là điều kiện đủ, và cung của doanh nghiệp liên tục theo giá.",
+    "en": "It makes price equal to marginal cost sufficient, and the firm's supply continuous in price."
+   },
+   "counterexample": {
+    "vi": "$f(z)=z^2$: $c=w\\sqrt q$ lõm. Tại $q$ có $p=\\dfrac{w}{2\\sqrt q}$, lợi nhuận $pq-w\\sqrt q=-\\tfrac w2\\sqrt q$ là **nhỏ nhất**. Có chi phí cố định $F$ để hoạt động thì cung nhảy từ $0$ lên quy mô hiệu quả.",
+    "en": "$f(z)=z^2$: $c=w\\sqrt q$ is concave. At $q$ with $p=\\dfrac{w}{2\\sqrt q}$, profit $pq-w\\sqrt q=-\\tfrac w2\\sqrt q$ is a **minimum**. With a fixed operating cost $F$, supply jumps from $0$ to the efficient scale."
+   },
+   "weaker": {
+    "vi": "Khi có nhiều nhà máy nhỏ, chi phí trung bình của cả ngành gần lồi dù từng nhà máy thì không. Mô phỏng cho thấy điều này khi tăng $N$.",
+    "en": "With many small plants the average cost of the industry is nearly convex even if each plant's is not. The simulation shows this as $N$ grows."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$f$ thuần nhất (trong (b))",
+    "en": "$f$ homogeneous (in (b))"
+   },
+   "role": {
+    "vi": "Cho phép phóng to kế hoạch rẻ nhất của một đơn vị.",
+    "en": "It allows the cheapest plan for one unit to be scaled."
+   },
+   "counterexample": {
+    "vi": "$f(z)=\\max\\{0,\\sqrt z-1\\}$: $c=w(q+1)^2$ khi $q>0$. $c(w,2)/c(w,1)=2{,}25$ nhưng $c(w,4)/c(w,2)\\approx2{,}78$, nên $c$ không có dạng lũy thừa.",
+    "en": "$f(z)=\\max\\{0,\\sqrt z-1\\}$: $c=w(q+1)^2$ for $q>0$. $c(w,2)/c(w,1)=2.25$ but $c(w,4)/c(w,2)\\approx2.78$, so $c$ is not a power of $q$."
+   },
+   "weaker": {
+    "vi": "Nếu $f=g\\circ h$ với $h$ thuần nhất bậc $1$ và $g$ tăng ngặt, thì $c(w,q)=g^{-1}(q)\\,c_h(w,1)$: chi phí vẫn tách được thành phần giá và phần sản lượng.",
+    "en": "If $f=g\\circ h$ with $h$ homogeneous of degree $1$ and $g$ strictly increasing, then $c(w,q)=g^{-1}(q)\\,c_h(w,1)$: cost still separates into a price part and an output part."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mọi nhà sản xuất chấp nhận cùng một mức giá (trong (e))",
+    "en": "All producers take the same prices (in (e))"
+   },
+   "role": {
+    "vi": "Để tổng lợi nhuận là tổng của các bài toán tách rời.",
+    "en": "So that total profit is a sum of separate problems."
+   },
+   "counterexample": {
+    "vi": "Hai doanh nghiệp Cournot, cầu $P=1-Q$, chi phí bằng $0$: mỗi bên sản xuất $\\tfrac13$, tổng lợi nhuận $\\tfrac29$. Nếu cùng tối đa lợi nhuận chung: $\\tfrac14$. Ngành không hành xử như một người tối đa lợi nhuận.",
+    "en": "Two Cournot firms, demand $P=1-Q$, zero cost: each produces $\\tfrac13$ and total profit is $\\tfrac29$. Joint maximization would give $\\tfrac14$. The industry does not act like a profit maximizer."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Hàm chi phí là hàm chi tiêu với $f$ thay cho $u$, nên (a) không cần chứng minh lại. (b) và (c) là phóng to và pha trộn các kế hoạch. (e) là nhận xét rằng cực đại của một tổng các biến độc lập bằng tổng các cực đại.",
+  "en": "The cost function is the expenditure function with $f$ in place of $u$, so (a) needs no new proof. (b) and (c) scale and mix plans. (e) observes that the maximum of a sum over independent variables is the sum of the maxima."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Như hàm chi tiêu.",
+    "en": "(a) As for expenditure."
+   },
+   "argument": {
+    "vi": "Bài toán trùng với bài toán tối thiểu chi tiêu với $u=f$, $\\bar u=q\\ge f(0)=0$. Áp dụng thẻ Hàm chi tiêu, phần (b) và (d). Các phần đó chỉ cần $f$ liên tục.",
+    "en": "The problem is expenditure minimization with $u=f$ and $\\bar u=q\\ge f(0)=0$. Apply parts (b) and (d) of the expenditure card. They need only that $f$ is continuous."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Phóng to kế hoạch.",
+    "en": "(b) Scale the plan."
+   },
+   "argument": {
+    "vi": "Với $q>0$: $f(z)\\ge q\\iff f(q^{-1/k}z)\\ge1$. Đặt $z=q^{1/k}\\zeta$: $c(w,q)=\\min\\{q^{1/k}w\\cdot\\zeta:f(\\zeta)\\ge1\\}=q^{1/k}c(w,1)$, và nghiệm phóng to theo. $c(w,q)/q=q^{1/k-1}c(w,1)$.",
+    "en": "For $q>0$: $f(z)\\ge q\\iff f(q^{-1/k}z)\\ge1$. Put $z=q^{1/k}\\zeta$: $c(w,q)=\\min\\{q^{1/k}w\\cdot\\zeta:f(\\zeta)\\ge1\\}=q^{1/k}c(w,1)$, and solutions scale accordingly. $c(w,q)/q=q^{1/k-1}c(w,1)$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Lồi theo sản lượng.",
+    "en": "(c) Convexity in output."
+   },
+   "argument": {
+    "vi": "Cho $z\\in z(w,q)$, $z'\\in z(w,q')$, $t\\in[0,1]$. $f$ lõm nên $f(tz+(1-t)z')\\ge tq+(1-t)q'$, và $c(w,tq+(1-t)q')\\le w\\cdot(tz+(1-t)z')=tc(w,q)+(1-t)c(w,q')$. Vậy $q\\mapsto pq-c(w,q)$ lõm, và điều kiện bậc nhất là đủ.",
+    "en": "Let $z\\in z(w,q)$, $z'\\in z(w,q')$, $t\\in[0,1]$. Since $f$ is concave, $f(tz+(1-t)z')\\ge tq+(1-t)q'$, so $c(w,tq+(1-t)q')\\le w\\cdot(tz+(1-t)z')=tc(w,q)+(1-t)c(w,q')$. Hence $q\\mapsto pq-c(w,q)$ is concave and the first-order condition is sufficient."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Chi phí trung bình trên chi phí biên.",
+    "en": "(d) Average over marginal cost."
+   },
+   "argument": {
+    "vi": "Theo thẻ Hàm chi tiêu, phần (a), $f(z(w,s))=s$ với mọi $s$ gần $q$. Vì $z^*\\gg0$ và $\\nabla f(z^*)\\ne0$, định lý Lagrange cho $w=\\mu\\nabla f(z^*)$. Lấy đạo hàm $f(z(w,s))=s$ theo $s$: $\\nabla f(z^*)\\cdot\\partial_qz=1$. Vậy $\\partial_qc=w\\cdot\\partial_qz=\\mu$, và $c=w\\cdot z^*=\\mu\\nabla f(z^*)\\cdot z^*=\\partial_qc\\cdot q\\,\\varepsilon(z^*)$, vì $f(z^*)=q$.",
+    "en": "By the expenditure card, part (a), $f(z(w,s))=s$ for all $s$ near $q$. Since $z^*\\gg0$ and $\\nabla f(z^*)\\ne0$, the Lagrange theorem gives $w=\\mu\\nabla f(z^*)$. Differentiate $f(z(w,s))=s$ in $s$: $\\nabla f(z^*)\\cdot\\partial_qz=1$. So $\\partial_qc=w\\cdot\\partial_qz=\\mu$, and $c=w\\cdot z^*=\\mu\\nabla f(z^*)\\cdot z^*=\\partial_qc\\cdot q\\,\\varepsilon(z^*)$, because $f(z^*)=q$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(e) Gộp các nhà sản xuất.",
+    "en": "(e) Aggregating producers."
+   },
+   "argument": {
+    "vi": "$\\sup_{y\\in Y}p\\cdot y=\\sup_{y_j\\in Y_j}\\sum_jp\\cdot y_j=\\sum_j\\sup_{y_j\\in Y_j}p\\cdot y_j$, vì các $y_j$ được chọn độc lập và mỗi cận trên đúng lớn hơn $-\\infty$. Nếu $y_j\\in y_j(p)$ thì $\\sum_jy_j$ đạt $\\pi(p)$. Ngược lại, nếu $y=\\sum_jy_j$ đạt $\\pi(p)=\\sum_j\\pi_j(p)<\\infty$, mọi $p\\cdot y_j\\le\\pi_j(p)$ phải là đẳng thức.",
+    "en": "$\\sup_{y\\in Y}p\\cdot y=\\sup_{y_j\\in Y_j}\\sum_jp\\cdot y_j=\\sum_j\\sup_{y_j\\in Y_j}p\\cdot y_j$, because the $y_j$ are chosen independently and each supremum exceeds $-\\infty$. If $y_j\\in y_j(p)$, then $\\sum_jy_j$ attains $\\pi(p)$. Conversely, if $y=\\sum_jy_j$ attains $\\pi(p)=\\sum_j\\pi_j(p)<\\infty$, every inequality $p\\cdot y_j\\le\\pi_j(p)$ must be an equality."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Doanh nghiệp đại diện",
+    "en": "The representative firm"
+   },
+   "where": {
+    "vi": "Phần (e) là lý do mô hình vĩ mô dùng một doanh nghiệp đại diện mà không cần giả định như Gorman. Nó đòi mọi doanh nghiệp đối diện cùng giá. Hsieh và Klenow (2009) đo thiệt hại năng suất khi điều này sai. Xem bài tập 3.",
+    "en": "Part (e) is why macro models use a representative firm without assumptions of the Gorman type. It requires that all firms face the same prices. Hsieh and Klenow (2009) measure the productivity loss when they do not. See exercise 3."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Lợi suất tăng và cạnh tranh độc quyền",
+    "en": "Increasing returns and monopolistic competition"
+   },
+   "where": {
+    "vi": "Với chi phí $F+mq$, AC luôn trên MC, nên giá bằng chi phí biên gây lỗ. Krugman và Romer vì vậy cần định giá trên chi phí biên. Theo (d), tỷ số markup tối thiểu để hòa vốn là $\\varepsilon$.",
+    "en": "With cost $F+mq$, AC always exceeds MC, so pricing at marginal cost makes a loss. Krugman and Romer therefore need prices above marginal cost. By (d) the markup ratio needed to break even is $\\varepsilon$."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Lẫn lợi suất giảm với năng suất biên giảm.** Cobb–Douglas $\\sqrt{z_1z_2}$ có năng suất biên của từng đầu vào giảm nhưng lợi suất theo quy mô không đổi.",
+   "en": "**Confusing decreasing returns with diminishing marginal products.** The Cobb–Douglas $\\sqrt{z_1z_2}$ has diminishing marginal products of each input but constant returns to scale."
+  },
+  {
+   "vi": "**Dùng $p=\\text{MC}$ khi chi phí biên giảm.** Điểm đó có thể là lợi nhuận nhỏ nhất. Luôn kiểm tra (c), hoặc so với phương án không sản xuất.",
+   "en": "**Using $p=\\text{MC}$ when marginal cost is falling.** That point may be a profit minimum. Always check (c), or compare with producing nothing."
+  }
+ ],
+ "prereqs": [
+  "production-profit",
+  "homogeneous-functions",
+  "expenditure-hicksian",
+  "lagrange-equality"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$f(z)=z_1^az_2^b$, $a,b>0$, $k=a+b$. (a) Tìm $c(w,q)$. (b) Kiểm tra AC/MC $=k$. (c) Khi nào $c$ lồi theo $q$?",
+    "en": "$f(z)=z_1^az_2^b$, $a,b>0$, $k=a+b$. (a) Find $c(w,q)$. (b) Check AC/MC $=k$. (c) When is $c$ convex in $q$?"
+   },
+   "hints": [
+    {
+     "vi": "Tại nghiệm $w_1z_1/a=w_2z_2/b$.",
+     "en": "At the solution $w_1z_1/a=w_2z_2/b$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đặt $w_1z_1=a\\mu$, $w_2z_2=b\\mu$. $q=\\mu^k(a/w_1)^a(b/w_2)^b$, nên $c=k\\mu=k\\,q^{1/k}\\Big(\\dfrac{w_1}a\\Big)^{a/k}\\Big(\\dfrac{w_2}b\\Big)^{b/k}$.\n\n(b) $\\partial_qc=\\dfrac{c}{kq}$, nên AC/MC $=k$. Đúng với (d) vì $\\varepsilon=k$ theo Euler.\n\n(c) Khi $1/k\\ge1$, tức $k\\le1$.",
+    "en": "(a) Put $w_1z_1=a\\mu$, $w_2z_2=b\\mu$. $q=\\mu^k(a/w_1)^a(b/w_2)^b$, so $c=k\\mu=k\\,q^{1/k}\\Big(\\dfrac{w_1}a\\Big)^{a/k}\\Big(\\dfrac{w_2}b\\Big)^{b/k}$.\n\n(b) $\\partial_qc=\\dfrac{c}{kq}$, so AC/MC $=k$. This agrees with (d) because $\\varepsilon=k$ by Euler.\n\n(c) When $1/k\\ge1$, that is $k\\le1$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Một công ty có hai nhà máy với chi phí $c_1=q_1^2$, $c_2=2q_2^2$. (a) Tìm chi phí của công ty $C(Q)$. (b) Chứng minh cung của công ty ở giá $p$ bằng tổng cung của hai nhà máy độc lập. (c) Nhà máy 2 có thêm chi phí $F=1$ nếu $q_2>0$. Với $Q$ nào thì nên đóng nhà máy 2?",
+    "en": "A company has two plants with costs $c_1=q_1^2$ and $c_2=2q_2^2$. (a) Find the company's cost $C(Q)$. (b) Show that the company's supply at price $p$ equals the sum of the supplies of two independent plants. (c) Plant 2 has an extra cost $F=1$ if $q_2>0$. For which $Q$ should plant 2 be closed?"
+   },
+   "hints": [
+    {
+     "vi": "Chi phí biên bằng nhau: $2q_1=4q_2$.",
+     "en": "Equal marginal costs: $2q_1=4q_2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $q_1=\\tfrac23Q$, $q_2=\\tfrac13Q$, $C=\\tfrac49Q^2+\\tfrac29Q^2=\\tfrac23Q^2$.\n\n(b) $p=\\tfrac43Q$ cho $Q=\\tfrac34p$. Riêng rẽ: $q_1=\\tfrac p2$, $q_2=\\tfrac p4$, tổng $\\tfrac34p$.\n\n(c) Mở cả hai: $\\tfrac23Q^2+1$. Chỉ nhà máy 1: $Q^2$. Đóng nhà máy 2 khi $Q^2\\le\\tfrac23Q^2+1$, tức $Q\\le\\sqrt3$.",
+    "en": "(a) $q_1=\\tfrac23Q$, $q_2=\\tfrac13Q$, $C=\\tfrac49Q^2+\\tfrac29Q^2=\\tfrac23Q^2$.\n\n(b) $p=\\tfrac43Q$ gives $Q=\\tfrac34p$. Separately: $q_1=\\tfrac p2$, $q_2=\\tfrac p4$, total $\\tfrac34p$.\n\n(c) Both open: $\\tfrac23Q^2+1$. Plant 1 only: $Q^2$. Close plant 2 when $Q^2\\le\\tfrac23Q^2+1$, that is $Q\\le\\sqrt3$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Phân bổ sai nguồn lực.** Doanh nghiệp $j=1,\\dots,J$ có $q_j=A_j\\sqrt{z_j}$, tổng đầu vào $Z$, đầu ra đồng nhất giá $1$. (a) Tìm sản lượng ngành lớn nhất $Q^*(Z)$. (b) Mỗi doanh nghiệp đối diện giá đầu vào $(1+\\tau_j)r$. Tìm $z_j$ và sản lượng ngành $Q$ khi $\\sum_jz_j=Z$. (c) Với $A=(1,2)$, $Z=1$, và thuế làm $z_1=z_2$, tính thiệt hại. (d) Có doanh nghiệp đại diện nào sinh ra $Q$ này không?",
+    "en": "**Misallocation.** Firm $j=1,\\dots,J$ has $q_j=A_j\\sqrt{z_j}$, total input is $Z$, and output is homogeneous with price $1$. (a) Find the largest industry output $Q^*(Z)$. (b) Firms face input prices $(1+\\tau_j)r$. Find $z_j$ and industry output $Q$ when $\\sum_jz_j=Z$. (c) For $A=(1,2)$, $Z=1$, and taxes that make $z_1=z_2$, compute the loss. (d) Does some representative firm generate this $Q$?"
+   },
+   "hints": [
+    {
+     "vi": "Tại (a), $A_j/(2\\sqrt{z_j})$ bằng nhau, nên $z_j$ tỷ lệ với $A_j^2$.",
+     "en": "In (a), $A_j/(2\\sqrt{z_j})$ is equalized, so $z_j$ is proportional to $A_j^2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $z_j=\\dfrac{A_j^2}{\\sum_iA_i^2}Z$, $Q^*=\\sqrt{\\sum_jA_j^2}\\,\\sqrt Z$.\n\n(b) $\\dfrac{A_j}{2\\sqrt{z_j}}=(1+\\tau_j)r$, nên $z_j$ tỷ lệ với $B_j=\\dfrac{A_j^2}{(1+\\tau_j)^2}$, và $Q=\\sqrt Z\\,\\dfrac{\\sum_jA_j^2/(1+\\tau_j)}{\\sqrt{\\sum_jA_j^2/(1+\\tau_j)^2}}\\le Q^*$ theo Cauchy–Schwarz.\n\n(c) $Q^*=\\sqrt5\\approx2{,}236$, $Q=3/\\sqrt2\\approx2{,}121$: mất $5{,}1\\%$.\n\n(d) Quan hệ $Q=\\text{TFP}\\cdot\\sqrt Z$ vẫn giống một hàm sản xuất gộp, nhưng TFP phụ thuộc các $\\tau_j$. Nó không phải công nghệ của ngành: (e) hỏng vì giá khác nhau. Thay đổi phân tán của $\\tau_j$ trông giống như thay đổi công nghệ.",
+    "en": "(a) $z_j=\\dfrac{A_j^2}{\\sum_iA_i^2}Z$, $Q^*=\\sqrt{\\sum_jA_j^2}\\,\\sqrt Z$.\n\n(b) $\\dfrac{A_j}{2\\sqrt{z_j}}=(1+\\tau_j)r$, so $z_j$ is proportional to $B_j=\\dfrac{A_j^2}{(1+\\tau_j)^2}$, and $Q=\\sqrt Z\\,\\dfrac{\\sum_jA_j^2/(1+\\tau_j)}{\\sqrt{\\sum_jA_j^2/(1+\\tau_j)^2}}\\le Q^*$ by Cauchy–Schwarz.\n\n(c) $Q^*=\\sqrt5\\approx2.236$, $Q=3/\\sqrt2\\approx2.121$: a loss of $5.1\\%$.\n\n(d) The relation $Q=\\text{TFP}\\cdot\\sqrt Z$ still looks like an aggregate production function, but TFP depends on the $\\tau_j$. It is not the technology of the industry: (e) fails because prices differ. A change in the dispersion of $\\tau_j$ looks like a change in technology."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "levin-milgrom-producer",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 4",
+   "pdf_page": null,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-profit-cost",
+   "ch": "",
+   "section": "",
+   "result": "Cost function concave; unique minimizer and derivative",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "5.C, 5.E",
+   "result": "Propositions 5.C.2, 5.E.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$c(w,q),\\ z(w,q)$",
+   "meaning": {
+    "vi": "hàm chi phí, cầu yếu tố có điều kiện; $w$ là giá đầu vào",
+    "en": "cost function, conditional factor demand; $w$ denotes input prices"
+   }
+  }
+ ],
+ "viz": "cost-returns"
+}

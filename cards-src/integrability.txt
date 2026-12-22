@@ -1,0 +1,259 @@
+@@ id integrability | integrability | 2 | 2.1 | 7 | slutsky linear-ode
+@@ title
+Bài toán khả tích: từ cầu về sở thích
+===
+Integrability: from demand back to preferences
+@@ hook
+Một nhóm nghiên cứu ước lượng xong hệ cầu rồi tính phúc lợi từ đó. Điều gì bảo đảm rằng có một người tiêu dùng nào đó đứng sau các phương trình này?
+===
+A research team estimates a demand system and computes welfare from it. What guarantees that some consumer stands behind those equations?
+@@ intuition
+Muốn biết cần bao nhiêu tiền để sống như cũ khi giá thay đổi, hãy đổi giá từng chút một và mỗi lần bù đúng lượng đang mua nhân với mức tăng giá. Cộng dồn lại được hàm chi tiêu.
+
+Cách cộng dồn này chỉ có nghĩa nếu kết quả không phụ thuộc thứ tự tăng giá: điện trước, nước sau, hay ngược lại. Đó là tính đối xứng của ma trận Slutsky. Và kết quả chỉ là một hàm chi tiêu nếu nó lõm theo giá. Đó là tính nửa xác định âm. Hai điều này là đủ.
+===
+To find how much money keeps a person as well off when prices change, change prices a little at a time and each time hand over the current quantity times the price increase. Adding up gives the expenditure function.
+
+The sum is meaningful only if it does not depend on the order of the increases: electricity first and water second, or the reverse. That is symmetry of the Slutsky matrix. And the result is an expenditure function only if it is concave in prices. That is negative semidefiniteness. The two together are enough.
+@@ def hệ phương trình khả tích | integrability equations
+Cho hàm cầu $\xi:\mathbb{R}^L_{++}\times(0,\infty)\to\mathbb{R}^L_+$. Tìm $e:\mathbb{R}^L_{++}\to(0,\infty)$ với
+$$\nabla e(p)=\xi(p,e(p))\ \text{ for all }p,\qquad e(p^0)=w^0.\qquad\text{(I)}$$
+===
+Given a demand function $\xi:\mathbb{R}^L_{++}\times(0,\infty)\to\mathbb{R}^L_+$, find $e:\mathbb{R}^L_{++}\to(0,\infty)$ with
+$$\nabla e(p)=\xi(p,e(p))\ \text{ for all }p,\qquad e(p^0)=w^0.\qquad\text{(I)}$$
+@@ def ma trận Slutsky của $\xi$ | Slutsky matrix of $\xi$
+$\sigma_{\ell k}(p,w)=\partial_{p_k}\xi_\ell(p,w)+\xi_k(p,w)\,\partial_w\xi_\ell(p,w)$.
+===
+$\sigma_{\ell k}(p,w)=\partial_{p_k}\xi_\ell(p,w)+\xi_k(p,w)\,\partial_w\xi_\ell(p,w)$.
+@@ statement
+Cho $\xi:\mathbb{R}^L_{++}\times(0,\infty)\to\mathbb{R}^L_+$ khả vi liên tục và $p\cdot\xi(p,w)=w$ với mọi $(p,w)$.
+
+(a) **Đối xứng là điều kiện khả tích.** (I) có nghiệm với mọi điều kiện đầu $(p^0,w^0)$ khi và chỉ khi $\sigma(p,w)$ đối xứng tại mọi $(p,w)$. Khi đó nghiệm là duy nhất, và đồ thị của hai nghiệm khác nhau không cắt nhau.
+
+(b) **Lõm.** Nếu $\sigma$ đối xứng và nửa xác định âm tại mọi điểm, mọi nghiệm của (I) lõm.
+
+(c) **Khôi phục sở thích.** Giả sử $\sigma$ đối xứng và nửa xác định âm tại mọi điểm. Đặt $X=\{\xi(p,w)\}$ là tập các rổ được chọn. Có $u:X\to\mathbb{R}$ sao cho với mọi $(p,w)$, $\xi(p,w)$ là nghiệm **duy nhất** của
+$$\max u(x)\quad\text{s.t. }x\in X,\ p\cdot x\le w.$$
+
+(d) Hurwicz và Uzawa (1971) chứng minh (c) khi $\xi$ chỉ khả vi và xác định cả tại $w=0$, với thêm điều kiện $\partial_w\xi$ bị chặn trên mỗi hộp giá compact trong $\mathbb{R}^L_{++}$. (Trích dẫn.)
+===
+Let $\xi:\mathbb{R}^L_{++}\times(0,\infty)\to\mathbb{R}^L_+$ be continuously differentiable with $p\cdot\xi(p,w)=w$ for all $(p,w)$.
+
+(a) **Symmetry is the integrability condition.** (I) has a solution for every initial condition $(p^0,w^0)$ if and only if $\sigma(p,w)$ is symmetric at every $(p,w)$. The solution is then unique, and the graphs of two different solutions do not cross.
+
+(b) **Concavity.** If $\sigma$ is symmetric and negative semidefinite everywhere, every solution of (I) is concave.
+
+(c) **Recovering preferences.** Suppose $\sigma$ is symmetric and negative semidefinite everywhere. Let $X=\{\xi(p,w)\}$ be the set of chosen bundles. There is $u:X\to\mathbb{R}$ such that for every $(p,w)$, $\xi(p,w)$ is the **unique** solution of
+$$\max u(x)\quad\text{s.t. }x\in X,\ p\cdot x\le w.$$
+
+(d) Hurwicz and Uzawa (1971) prove (c) when $\xi$ is only differentiable and is defined also at $w=0$, under the additional condition that $\partial_w\xi$ is bounded on each compact price box in $\mathbb{R}^L_{++}$. (Cited.)
+@@ cond sym | $\sigma$ đối xứng | $\sigma$ symmetric
+@@ role
+Làm cho số tiền bù cộng dồn không phụ thuộc đường đi trong không gian giá.
+===
+It makes accumulated compensation independent of the path taken through prices.
+@@ counter
+Ở gần $(1,1)$, lấy giá hàng thứ ba bằng $1$, $\xi_1=4-p_1+\tfrac12p_2$, $\xi_2=4-p_2-\tfrac12p_1$, không phụ thuộc thu nhập. $\sigma_{12}=\tfrac12$, $\sigma_{21}=-\tfrac12$. Đi từ $(1,1)$ tới $(2,2)$: tăng $p_1$ trước cần bù $3$ rồi $1{,}5$, tổng $4{,}5$. Tăng $p_2$ trước cần bù $2$ rồi $3{,}5$, tổng $5{,}5$.
+===
+Near $(1,1)$, with the price of a third good equal to $1$, take $\xi_1=4-p_1+\tfrac12p_2$ and $\xi_2=4-p_2-\tfrac12p_1$, with no income effects. $\sigma_{12}=\tfrac12$ and $\sigma_{21}=-\tfrac12$. Go from $(1,1)$ to $(2,2)$: raising $p_1$ first requires $3$ and then $1.5$, in total $4.5$. Raising $p_2$ first requires $2$ and then $3.5$, in total $5.5$.
+@@ weaker
+Khi $L=2$, luật Walras và tính thuần nhất bậc $0$ đã cho đối xứng (thẻ Slutsky, bài tập 2).
+===
+When $L=2$, Walras' law and homogeneity of degree $0$ already give symmetry (Slutsky card, exercise 2).
+@@ cond nsd | $\sigma$ nửa xác định âm | $\sigma$ negative semidefinite
+@@ role
+Làm cho nghiệm của (I) lõm, tức rổ được chọn thật sự là cách rẻ nhất để giữ mức sống, không phải cách đắt nhất.
+===
+It makes solutions of (I) concave, so the chosen bundle is truly the cheapest way to keep the standard of living and not the dearest.
+@@ counter
+$\xi_\ell=\dfrac{w\,p_\ell}{p_1^2+p_2^2}$: đối xứng, và (I) có nghiệm $e(p)=c\sqrt{p_1^2+p_2^2}$. Nhưng $e$ lồi, không phải hàm chi tiêu.
+===
+$\xi_\ell=\dfrac{w\,p_\ell}{p_1^2+p_2^2}$ is symmetric, and (I) has the solution $e(p)=c\sqrt{p_1^2+p_2^2}$. But $e$ is convex and is not an expenditure function.
+@@ cond - | Luật Walras $p\cdot\xi(p,w)=w$, $\xi\ge0$ | Walras' law $p\cdot\xi(p,w)=w$, $\xi\ge0$
+@@ role
+Cho $0\le\xi_\ell\le w/p_\ell$, nên nghiệm của (I) không thoát ra vô hạn. Và cho $e(p)=p\cdot\xi(p,e(p))$, đẳng thức nối nghiệm với chi phí của rổ được chọn.
+===
+It gives $0\le\xi_\ell\le w/p_\ell$, so solutions of (I) do not escape to infinity. It also gives $e(p)=p\cdot\xi(p,e(p))$, the identity linking the solution to the cost of the chosen bundle.
+@@ counter
+Một hàng, $\xi=w/(2p)$, chỉ tiêu một nửa thu nhập. $\sigma=-w/(4p^2)<0$. Ở $(p,w)=(1,4)$ chọn $2$ khi $1$ mua được. Ở $(1,2)$ chọn $1$ khi $2$ mua được. Không hàm $u$ nào giải thích được cả hai bằng nghiệm duy nhất.
+===
+One good, $\xi=w/(2p)$, which spends half of income. $\sigma=-w/(4p^2)<0$. At $(p,w)=(1,4)$ the choice is $2$ when $1$ is affordable. At $(1,2)$ it is $1$ when $2$ is affordable. No $u$ explains both as unique solutions.
+@@ cond - | $\xi$ khả vi liên tục | $\xi$ continuously differentiable
+@@ role
+Cho phương trình vi phân dọc theo một đoạn giá có nghiệm duy nhất, phụ thuộc trơn vào điểm cuối.
+===
+It gives the differential equation along a price segment a unique solution that depends smoothly on the endpoint.
+@@ counter
+Phương trình $\dot y=2\sqrt{y}$, với vế phải liên tục nhưng không Lipschitz tại $0$, có hai nghiệm từ $y(0)=0$: $y=0$ và $y=t^2$. Hai đường như vậy cắt nhau, và (c) mất tính xác định tốt.
+===
+The equation $\dot y=2\sqrt{y}$, whose right side is continuous but not Lipschitz at $0$, has two solutions from $y(0)=0$: $y=0$ and $y=t^2$. Such curves meet, and (c) is no longer well defined.
+@@ weaker
+Xem (d).
+===
+See (d).
+@@ sketch
+Đi thẳng từ $p^0$ tới $p$ và giải một phương trình vi phân thường để có $e(p)$. Tính đối xứng làm cho sai số giữa $\nabla e$ và $\xi$ thỏa một phương trình tuyến tính thuần nhất xuất phát từ $0$, nên bằng $0$. Sau đó dùng tính lõm: một rổ được chọn ở nơi khác không thể vừa mua được ở đây vừa nằm trên một đường chi tiêu cao hơn.
+===
+Go straight from $p^0$ to $p$ and solve an ordinary differential equation to obtain $e(p)$. Symmetry makes the discrepancy between $\nabla e$ and $\xi$ satisfy a homogeneous linear equation that starts at $0$, so it stays at $0$. Then use concavity: a bundle chosen elsewhere cannot be affordable here and lie on a higher expenditure curve.
+@@ step 4
+(a1) Cần: khả tích kéo theo đối xứng.
+--
+Nếu $e$ giải (I) thì $\nabla e=\xi(\cdot,e(\cdot))$ khả vi liên tục, nên $e$ khả vi liên tục hai lần và
+$$\partial_{p_k}\partial_{p_\ell}e(p)=\partial_{p_k}\xi_\ell+\partial_w\xi_\ell\,\partial_{p_k}e=\sigma_{\ell k}(p,e(p)).$$
+Đạo hàm chéo bằng nhau, nên $\sigma$ đối xứng tại $(p,e(p))$. Vì $(p^0,w^0)$ bất kỳ, đối xứng khắp nơi. Đẳng thức này cũng cho $D^2e(p)=\sigma(p,e(p))$.
+===
+(a1) Necessity: integrability implies symmetry.
+--
+If $e$ solves (I), then $\nabla e=\xi(\cdot,e(\cdot))$ is continuously differentiable, so $e$ is twice continuously differentiable and
+$$\partial_{p_k}\partial_{p_\ell}e(p)=\partial_{p_k}\xi_\ell+\partial_w\xi_\ell\,\partial_{p_k}e=\sigma_{\ell k}(p,e(p)).$$
+Mixed derivatives agree, so $\sigma$ is symmetric at $(p,e(p))$. Since $(p^0,w^0)$ is arbitrary, symmetry holds everywhere. The identity also shows $D^2e(p)=\sigma(p,e(p))$.
+@@ step 3,4
+(a2) Đủ: dựng $e$ dọc theo các đoạn thẳng.
+--
+Cho $q=p-p^0$ và xét phương trình vi phân theo $t\in[0,1]$:
+$$\dot y=\xi(p^0+tq,\,y)\cdot q,\qquad y(0)=w^0.$$
+Đoạn giá nằm trong $\mathbb{R}^L_{++}$, và $0\le\xi_\ell\le y/p_\ell$, nên $|\dot y|\le Ky$ với một hằng số $K$. Vậy $w^0e^{-Kt}\le y(t)\le w^0e^{Kt}$, và nghiệm tồn tại duy nhất trên cả $[0,1]$. Đặt $e(p)=y(1)$. Nghiệm phụ thuộc khả vi liên tục vào $q$ (định lý chuẩn về tham số, trích dẫn).
+===
+(a2) Sufficiency: build $e$ along segments.
+--
+Let $q=p-p^0$ and consider the differential equation in $t\in[0,1]$:
+$$\dot y=\xi(p^0+tq,\,y)\cdot q,\qquad y(0)=w^0.$$
+The price segment stays in $\mathbb{R}^L_{++}$ and $0\le\xi_\ell\le y/p_\ell$, so $|\dot y|\le Ky$ for some constant $K$. Hence $w^0e^{-Kt}\le y(t)\le w^0e^{Kt}$, and a unique solution exists on all of $[0,1]$. Put $e(p)=y(1)$. The solution is continuously differentiable in $q$ (the standard theorem on parameters, cited).
+@@ step 1,4
+(a3) Đối xứng cho $\nabla e=\xi$.
+--
+Đặt $\eta_\ell=\partial y/\partial q_\ell$ và $z_\ell(t)=\eta_\ell(t)-t\,\xi_\ell(p^0+tq,y(t))$. Lấy đạo hàm phương trình ở (a2) theo $q_\ell$:
+$$\dot\eta_\ell=\xi_\ell+\sum_kq_k\big(t\,\partial_{p_\ell}\xi_k+\partial_w\xi_k\,\eta_\ell\big).$$
+Mặt khác $\frac d{dt}\big(t\xi_\ell\big)=\xi_\ell+t\sum_kq_k\big(\partial_{p_k}\xi_\ell+\partial_w\xi_\ell\,\xi_k\big)=\xi_\ell+t\sum_kq_k\sigma_{\ell k}$. Trừ nhau và thay $\eta_\ell=z_\ell+t\xi_\ell$:
+$$\dot z_\ell=\Big(\sum_kq_k\partial_w\xi_k\Big)z_\ell+t\sum_kq_k\big(\sigma_{k\ell}-\sigma_{\ell k}\big),\qquad z_\ell(0)=0.$$
+Đối xứng làm số hạng cuối bằng $0$. Phương trình tuyến tính thuần nhất với giá trị đầu $0$ chỉ có nghiệm $0$ (thẻ Phương trình vi phân tuyến tính). Tại $t=1$: $\partial_{p_\ell}e(p)=\xi_\ell(p,e(p))$.
+===
+(a3) Symmetry yields $\nabla e=\xi$.
+--
+Put $\eta_\ell=\partial y/\partial q_\ell$ and $z_\ell(t)=\eta_\ell(t)-t\,\xi_\ell(p^0+tq,y(t))$. Differentiate the equation of (a2) in $q_\ell$:
+$$\dot\eta_\ell=\xi_\ell+\sum_kq_k\big(t\,\partial_{p_\ell}\xi_k+\partial_w\xi_k\,\eta_\ell\big).$$
+On the other hand $\frac d{dt}\big(t\xi_\ell\big)=\xi_\ell+t\sum_kq_k\big(\partial_{p_k}\xi_\ell+\partial_w\xi_\ell\,\xi_k\big)=\xi_\ell+t\sum_kq_k\sigma_{\ell k}$. Subtract and substitute $\eta_\ell=z_\ell+t\xi_\ell$:
+$$\dot z_\ell=\Big(\sum_kq_k\partial_w\xi_k\Big)z_\ell+t\sum_kq_k\big(\sigma_{k\ell}-\sigma_{\ell k}\big),\qquad z_\ell(0)=0.$$
+Symmetry removes the last term. A homogeneous linear equation with initial value $0$ has only the zero solution (linear differential equations card). At $t=1$: $\partial_{p_\ell}e(p)=\xi_\ell(p,e(p))$.
+@@ step 4
+(a4) Duy nhất và không cắt nhau.
+--
+Mọi nghiệm của (I), hạn chế lên đoạn nối hai mức giá, thỏa phương trình ở (a2). Vì vậy hai nghiệm bằng nhau tại một điểm thì bằng nhau khắp nơi. Nếu $e_1(p)<e_2(p)$ tại một $p$ và $e_1(p')\ge e_2(p')$ tại một $p'$, định lý giá trị trung gian trên đoạn $[p,p']$ cho một điểm bằng nhau: vô lý.
+===
+(a4) Uniqueness and no crossing.
+--
+Every solution of (I), restricted to a segment between two prices, satisfies the equation of (a2). So two solutions that agree at one point agree everywhere. If $e_1(p)<e_2(p)$ at some $p$ and $e_1(p')\ge e_2(p')$ at some $p'$, the intermediate value theorem on $[p,p']$ gives a point of equality: impossible.
+@@ step 1,2
+(b) Nghiệm lõm.
+--
+Theo (a1), $D^2e(p)=\sigma(p,e(p))$, nửa xác định âm trên tập lồi $\mathbb{R}^L_{++}$. Thẻ Hessian, phần (a), cho $e$ lõm.
+===
+(b) Solutions are concave.
+--
+By (a1), $D^2e(p)=\sigma(p,e(p))$ is negative semidefinite on the convex set $\mathbb{R}^L_{++}$. The Hessian card, part (a), gives concavity.
+@@ step 1,2,3
+(c1) Bất đẳng thức chính. Gọi $e_i$ là nghiệm của (I) qua $(p^i,w^i)$ và $x^i=\xi(p^i,w^i)$. Khi đó $e_i(p)\le p\cdot x^i$ với mọi $p$, dấu bằng tại $p^i$.
+--
+$e_i$ lõm và $\nabla e_i(p^i)=x^i$, nên $e_i(p)\le e_i(p^i)+(p-p^i)\cdot x^i=w^i-p^i\cdot x^i+p\cdot x^i=p\cdot x^i$, vì $p^i\cdot x^i=w^i$ theo luật Walras.
+===
+(c1) The key inequality. Let $e_i$ be the solution of (I) through $(p^i,w^i)$ and $x^i=\xi(p^i,w^i)$. Then $e_i(p)\le p\cdot x^i$ for all $p$, with equality at $p^i$.
+--
+$e_i$ is concave and $\nabla e_i(p^i)=x^i$, so $e_i(p)\le e_i(p^i)+(p-p^i)\cdot x^i=w^i-p^i\cdot x^i+p\cdot x^i=p\cdot x^i$, because $p^i\cdot x^i=w^i$ by Walras' law.
+@@ step 1,2,3
+(c2) Định nghĩa $u$ và kiểm tra tối ưu.
+--
+Cố định $p^*$ và đặt $u(x^i)=e_i(p^*)$. *Xác định tốt:* nếu $x^0=x^1=x$ thì (c1) cho $e_1(p^0)\le p^0\cdot x=w^0=e_0(p^0)$ và $e_0(p^1)\le e_1(p^1)$. Hai đường không cắt nhau nên trùng nhau.
+
+*Tối ưu:* cho $x^1\in X$ với $p^0\cdot x^1\le w^0$. Theo (c1) $e_1(p^0)\le p^0\cdot x^1\le w^0=e_0(p^0)$, nên $e_1\le e_0$ khắp nơi và $u(x^1)\le u(x^0)$.
+
+*Duy nhất:* nếu $u(x^1)=u(x^0)$ thì $e_1=e_0$, và các bất đẳng thức trên thành đẳng thức: $e_1(p^0)=p^0\cdot x^1$. Hàm $p\mapsto e_1(p)-p\cdot x^1\le0$ đạt cực đại $0$ tại $p^0$, nên $x^1=\nabla e_1(p^0)=\nabla e_0(p^0)=x^0$.
+===
+(c2) Define $u$ and check optimality.
+--
+Fix $p^*$ and put $u(x^i)=e_i(p^*)$. *Well defined:* if $x^0=x^1=x$, (c1) gives $e_1(p^0)\le p^0\cdot x=w^0=e_0(p^0)$ and $e_0(p^1)\le e_1(p^1)$. The curves do not cross, so they coincide.
+
+*Optimality:* let $x^1\in X$ with $p^0\cdot x^1\le w^0$. By (c1) $e_1(p^0)\le p^0\cdot x^1\le w^0=e_0(p^0)$, so $e_1\le e_0$ everywhere and $u(x^1)\le u(x^0)$.
+
+*Uniqueness:* if $u(x^1)=u(x^0)$, then $e_1=e_0$ and the inequalities above are equalities: $e_1(p^0)=p^0\cdot x^1$. The function $p\mapsto e_1(p)-p\cdot x^1\le0$ attains its maximum $0$ at $p^0$, so $x^1=\nabla e_1(p^0)=\nabla e_0(p^0)=x^0$.
+@@ use Hausman (1981), thặng dư đúng từ một đường cầu | Hausman (1981), exact surplus from one demand curve
+Với một giá thay đổi, (I) là một phương trình vi phân thường. Giải nó với đường cầu đã ước lượng cho CV và EV đúng, không cần xấp xỉ bằng thặng dư Marshall.
+===
+With one price changing, (I) is an ordinary differential equation. Solving it with an estimated demand curve gives exact CV and EV, without approximating by Marshallian surplus.
+@@ use Áp ràng buộc cho hệ cầu | Imposing restrictions on demand systems
+Khi ước lượng AIDS hay translog, tính đối xứng thường được áp thành ràng buộc tuyến tính. Dấu của $\sigma$ phải kiểm tra tại từng điểm dữ liệu. Nơi nào nó sai dấu, các con số phúc lợi không có người tiêu dùng nào đứng sau.
+===
+In estimating AIDS or translog, symmetry is usually imposed as linear restrictions. The sign of $\sigma$ has to be checked at each data point. Where it fails, welfare numbers have no consumer behind them.
+@@ pit
+**Cho rằng nghiệm của (I) là đủ.** Đối xứng cho một hàm $e$, nhưng nếu $e$ không lõm thì rổ được chọn là rổ đắt nhất để giữ mức sống, không phải rẻ nhất.
+===
+**Believing that solving (I) is enough.** Symmetry yields a function $e$, but if $e$ is not concave the chosen bundle is the dearest way to keep the standard of living and not the cheapest.
+@@ pit
+**Kết luận về sở thích trên cả $\mathbb{R}^L_+$.** (c) chỉ xác định $u$ trên các rổ từng được chọn. Cầu không nói gì về các rổ không bao giờ tối ưu ở mức giá nào.
+===
+**Drawing conclusions about preferences on all of $\mathbb{R}^L_+$.** (c) determines $u$ only on bundles that are chosen somewhere. Demand is silent about bundles that are never optimal.
+@@ ex 1
+$\xi=\big(\frac{w}{2p_1},\frac{w}{2p_2}\big)$. (a) Kiểm tra $\sigma$ đối xứng và nửa xác định âm. (b) Giải (I). (c) Lấy $p^*=(1,1)$, tìm $u(x)$.
+===
+$\xi=\big(\frac{w}{2p_1},\frac{w}{2p_2}\big)$. (a) Check that $\sigma$ is symmetric and negative semidefinite. (b) Solve (I). (c) With $p^*=(1,1)$, find $u(x)$.
+@@ hint
+(b) $\partial_{p_\ell}\ln e=\frac1{2p_\ell}$.
+===
+(b) $\partial_{p_\ell}\ln e=\frac1{2p_\ell}$.
+@@ sol
+(a) $\sigma_{11}=-\frac{w}{2p_1^2}+\frac{w}{4p_1^2}=-\frac{w}{4p_1^2}$, $\sigma_{12}=\frac{w}{4p_1p_2}=\sigma_{21}$, định thức bằng $0$, phần tử chéo âm.
+
+(b) $\ln e=\tfrac12\ln p_1+\tfrac12\ln p_2+$ hằng số: $e(p)=w^0\sqrt{\dfrac{p_1p_2}{p^0_1p^0_2}}$.
+
+(c) $u=e(1,1)=\dfrac{w^0}{\sqrt{p^0_1p^0_2}}$. Với $x=\xi(p^0,w^0)$: $x_1x_2=\dfrac{(w^0)^2}{4p^0_1p^0_2}$, nên $u(x)=2\sqrt{x_1x_2}$.
+===
+(a) $\sigma_{11}=-\frac{w}{2p_1^2}+\frac{w}{4p_1^2}=-\frac{w}{4p_1^2}$, $\sigma_{12}=\frac{w}{4p_1p_2}=\sigma_{21}$, the determinant is $0$ and the diagonal is negative.
+
+(b) $\ln e=\tfrac12\ln p_1+\tfrac12\ln p_2+$ constant: $e(p)=w^0\sqrt{\dfrac{p_1p_2}{p^0_1p^0_2}}$.
+
+(c) $u=e(1,1)=\dfrac{w^0}{\sqrt{p^0_1p^0_2}}$. For $x=\xi(p^0,w^0)$, $x_1x_2=\dfrac{(w^0)^2}{4p^0_1p^0_2}$, so $u(x)=2\sqrt{x_1x_2}$.
+@@ ex 2
+Hai hàng và một hàng thứ ba có giá $1$ nhận phần thu nhập còn lại. Cầu ước lượng được là $\xi_i=a_i-\sum_jb_{ij}p_j$, không phụ thuộc thu nhập, ở vùng mọi lượng dương. (a) Điều kiện trên $B=(b_{ij})$ để hệ thỏa (a) và (b) là gì? (b) Khi đó tìm $e(p)$ và hàm lợi ích gián tiếp. (c) Hồi quy cho $b_{11}=1$, $b_{22}=1$, $b_{12}=b_{21}=-1{,}5$. Kết luận gì?
+===
+Two goods, and a third good with price $1$ that absorbs the remaining income. Estimated demand is $\xi_i=a_i-\sum_jb_{ij}p_j$, with no income effects, in a region where all quantities are positive. (a) What conditions on $B=(b_{ij})$ make the system satisfy (a) and (b)? (b) Find $e(p)$ and indirect utility in that case. (c) A regression gives $b_{11}=1$, $b_{22}=1$, $b_{12}=b_{21}=-1.5$. What follows?
+@@ hint
+Không có hiệu ứng thu nhập thì $\sigma=-B$ trên hai hàng đầu.
+===
+Without income effects $\sigma=-B$ on the first two goods.
+@@ sol
+(a) $B$ đối xứng và nửa xác định dương.
+
+(b) $e(p)=c+a\cdot p-\tfrac12p^\top Bp$, với $c$ tùy theo mức sống. Đảo lại: $v(p,w)=w-a\cdot p+\tfrac12p^\top Bp$. Roy: $-\partial_{p_i}v/\partial_wv=a_i-(Bp)_i$, đúng.
+
+(c) $\det B=1-2{,}25<0$. Theo hướng $(1,1)$: $p^\top Bp=1+1-3=-1<0$, nên $e$ lồi theo hướng này. Không người tiêu dùng nào có cầu như vậy. Hoặc dạng hàm sai, hoặc cầu gộp từ nhiều người với hiệu ứng thu nhập bị bỏ qua.
+===
+(a) $B$ symmetric and positive semidefinite.
+
+(b) $e(p)=c+a\cdot p-\tfrac12p^\top Bp$ with $c$ depending on the standard of living. Inverting, $v(p,w)=w-a\cdot p+\tfrac12p^\top Bp$. Roy: $-\partial_{p_i}v/\partial_wv=a_i-(Bp)_i$, as required.
+
+(c) $\det B=1-2.25<0$. In the direction $(1,1)$, $p^\top Bp=1+1-3=-1<0$, so $e$ is convex in that direction. No consumer has this demand. Either the functional form is wrong, or demand is aggregated over people with neglected income effects.
+@@ ex 3
+**Tính đúng CV từ cầu log tuyến tính** (Hausman). Chỉ giá $p$ của một hàng thay đổi, và cầu ước lượng được là $\xi(p,w)=Ap^{-\alpha}w^{\delta}$, $A>0$, $\alpha>0$, $\alpha\ne1$, $0<\delta<1$. (a) Giải $e'(p)=\xi(p,e(p))$ với $e(p^0)=w$. (b) Tính CV khi $A=1$, $\alpha=2$, $\delta=\tfrac12$, $w=100$, $p$ tăng từ $1$ lên $2$. (c) So với thặng dư Marshall.
+===
+**Exact CV from log-linear demand** (Hausman). Only the price $p$ of one good changes, and estimated demand is $\xi(p,w)=Ap^{-\alpha}w^{\delta}$, $A>0$, $\alpha>0$, $\alpha\ne1$, $0<\delta<1$. (a) Solve $e'(p)=\xi(p,e(p))$ with $e(p^0)=w$. (b) Compute CV for $A=1$, $\alpha=2$, $\delta=\tfrac12$, $w=100$, $p$ rising from $1$ to $2$. (c) Compare with Marshallian surplus.
+@@ hint
+Phương trình tách biến: $e^{-\delta}\,de=Ap^{-\alpha}\,dp$.
+===
+The equation separates: $e^{-\delta}\,de=Ap^{-\alpha}\,dp$.
+@@ sol
+(a) $\dfrac{e(p)^{1-\delta}-w^{1-\delta}}{1-\delta}=A\,\dfrac{p^{1-\alpha}-(p^0)^{1-\alpha}}{1-\alpha}$.
+
+(b) $2(\sqrt e-10)=-(\tfrac12-1)=\tfrac12$, nên $\sqrt e=10{,}25$, $e=105{,}0625$. $CV=w-e=-5{,}0625$.
+
+(c) $\int_1^2\xi(p,100)\,dp=10\int_1^2p^{-2}dp=5$, tức $\Delta CS=-5$. Sai lệch $0{,}0625$, hơn $1\%$ một chút, vì tỷ trọng chi tiêu nhỏ.
+===
+(a) $\dfrac{e(p)^{1-\delta}-w^{1-\delta}}{1-\delta}=A\,\dfrac{p^{1-\alpha}-(p^0)^{1-\alpha}}{1-\alpha}$.
+
+(b) $2(\sqrt e-10)=-(\tfrac12-1)=\tfrac12$, so $\sqrt e=10.25$ and $e=105.0625$. $CV=w-e=-5.0625$.
+
+(c) $\int_1^2\xi(p,100)\,dp=10\int_1^2p^{-2}dp=5$, that is $\Delta CS=-5$. The gap is $0.0625$, slightly above $1\%$, because the budget share is small.
+@@ note $\xi(p,w),\ \sigma$
+hàm cầu cho trước và ma trận Slutsky của nó
+===
+the given demand function and its Slutsky matrix
+@@ src border-integrability | Theorem 1 (Hurwicz–Uzawa), Lemmas 7 to 11 | - | 1 | - | verified
+@@ src mwg | - | - | - | 3.H | to_check

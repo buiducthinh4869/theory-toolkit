@@ -1,0 +1,297 @@
+{
+ "id": "production-profit",
+ "layer": 2,
+ "module": "2.1",
+ "order": 11,
+ "title": {
+  "vi": "Tập sản xuất, hàm lợi nhuận và luật cung",
+  "en": "Production sets, the profit function and the law of supply"
+ },
+ "hook": {
+  "vi": "Chỉ nhìn lợi nhuận của một doanh nghiệp ở các mức giá khác nhau, có thể biết nó bán bao nhiêu, và công nghệ của nó ra sao không?",
+  "en": "From a firm's profit at different prices alone, can one tell how much it sells and what its technology is?"
+ },
+ "intuition": {
+  "vi": "Doanh nghiệp không có hiệu ứng thu nhập, nên lý thuyết của nó gọn hơn lý thuyết người tiêu dùng. Giữ nguyên kế hoạch cũ khi giá đổi, lợi nhuận thay đổi tuyến tính. Được phép chọn lại, lợi nhuận chỉ có thể cao hơn. Vậy lợi nhuận lồi theo giá, và biến động giá có lợi cho doanh nghiệp linh hoạt.\n\nĐộ dốc của lợi nhuận theo giá một hàng là lượng bán hàng đó. Cả câu chuyện chỉ có nghĩa khi lợi nhuận có cực đại. Nếu càng lớn càng lãi trên mỗi đơn vị, không có quy mô nào là tốt nhất ở giá cho trước.",
+  "en": "A firm has no income effects, so its theory is simpler than the consumer's. If the old plan is kept when prices change, profit changes linearly. If the plan can be revised, profit can only be higher. So profit is convex in prices, and price variation benefits a flexible firm.\n\nThe slope of profit in the price of a good is the quantity sold. All of this makes sense only when profit has a maximum. If margins improve with size without limit, no scale is best at given prices."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "tập sản xuất $Y$",
+    "en": "production set $Y$"
+   },
+   "text": {
+    "vi": "$Y\\subseteq\\mathbb{R}^L$ khác rỗng. $y\\in Y$ là một kế hoạch khả thi: $y_\\ell>0$ là đầu ra ròng, $y_\\ell<0$ là đầu vào ròng. **Tự do vứt bỏ:** $y\\in Y$ và $y'\\le y$ kéo theo $y'\\in Y$.",
+    "en": "$Y\\subseteq\\mathbb{R}^L$ is nonempty. $y\\in Y$ is a feasible plan: $y_\\ell>0$ is a net output, $y_\\ell<0$ a net input. **Free disposal:** $y\\in Y$ and $y'\\le y$ imply $y'\\in Y$."
+   }
+  },
+  {
+   "term": {
+    "vi": "hàm lợi nhuận, cung",
+    "en": "profit function, supply"
+   },
+   "text": {
+    "vi": "$\\pi(p)=\\sup_{y\\in Y}p\\cdot y\\in(-\\infty,\\infty]$, $y(p)=\\{y\\in Y:p\\cdot y=\\pi(p)\\}$.",
+    "en": "$\\pi(p)=\\sup_{y\\in Y}p\\cdot y\\in(-\\infty,\\infty]$, $y(p)=\\{y\\in Y:p\\cdot y=\\pi(p)\\}$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $p\\in\\mathbb{R}^L_{++}$.\n\n(a) $\\pi$ **lồi** và thuần nhất bậc $1$, với mọi $Y$. $y(\\lambda p)=y(p)$ khi $\\lambda>0$. Nếu $Y$ lồi thì $y(p)$ lồi.\n\n(b) **Luật cung.** $(p'-p)\\cdot(y'-y)\\ge0$ với mọi $y\\in y(p)$, $y'\\in y(p')$.\n\n(c) **Hotelling.** Cho $Y$ đóng và $\\pi$ hữu hạn ở gần $p$. Khi đó $y(p)\\ne\\varnothing$, và $\\pi$ khả vi tại $p$ khi và chỉ khi $y(p)$ có đúng một phần tử. Khi đó $\\nabla\\pi(p)=y(p)$. Nếu $y(\\cdot)$ là hàm khả vi liên tục ở gần $p$, thì $Dy(p)=D^2\\pi(p)$ đối xứng, nửa xác định dương, và $Dy(p)p=0$.\n\n(d) **Khôi phục công nghệ.** Nếu $Y$ đóng, lồi, tự do vứt bỏ, thì $Y=\\{y:p\\cdot y\\le\\pi(p)\\text{ for all }p\\ge0,\\ p\\ne0\\}$.\n\n(e) **Lợi suất không giảm.** Nếu $y\\in Y$ và $\\alpha>1$ kéo theo $\\alpha y\\in Y$, thì với mỗi $p$, $\\pi(p)\\le0$ hoặc $\\pi(p)=\\infty$. Nếu ngoài ra $0\\in Y$ thì $\\pi(p)\\in\\{0,\\infty\\}$.",
+  "en": "Let $p\\in\\mathbb{R}^L_{++}$.\n\n(a) $\\pi$ is **convex** and homogeneous of degree $1$ for every $Y$. $y(\\lambda p)=y(p)$ for $\\lambda>0$. If $Y$ is convex, $y(p)$ is convex.\n\n(b) **Law of supply.** $(p'-p)\\cdot(y'-y)\\ge0$ for all $y\\in y(p)$, $y'\\in y(p')$.\n\n(c) **Hotelling.** Let $Y$ be closed and $\\pi$ finite near $p$. Then $y(p)\\ne\\varnothing$, and $\\pi$ is differentiable at $p$ if and only if $y(p)$ has exactly one element. In that case $\\nabla\\pi(p)=y(p)$. If $y(\\cdot)$ is a continuously differentiable function near $p$, then $Dy(p)=D^2\\pi(p)$ is symmetric and positive semidefinite, and $Dy(p)p=0$.\n\n(d) **Recovering the technology.** If $Y$ is closed, convex and has free disposal, then $Y=\\{y:p\\cdot y\\le\\pi(p)\\text{ for all }p\\ge0,\\ p\\ne0\\}$.\n\n(e) **Nondecreasing returns.** If $y\\in Y$ and $\\alpha>1$ imply $\\alpha y\\in Y$, then for each $p$ either $\\pi(p)\\le0$ or $\\pi(p)=\\infty$. If also $0\\in Y$, then $\\pi(p)\\in\\{0,\\infty\\}$."
+ },
+ "conditions": [
+  {
+   "viz_key": "finite",
+   "cond": {
+    "vi": "$\\pi$ hữu hạn ở gần $p$ (trong (c))",
+    "en": "$\\pi$ finite near $p$ (in (c))"
+   },
+   "role": {
+    "vi": "Bảo đảm có kế hoạch tối ưu và các kế hoạch gần tối ưu bị chặn. Theo (e), nó loại lợi suất tăng có lãi.",
+    "en": "It guarantees an optimal plan and bounds nearly optimal plans. By (e), it rules out profitable increasing returns."
+   },
+   "counterexample": {
+    "vi": "$Y=\\{(-z,q):z\\ge0,\\ q\\le z^2/4\\}$, giá đầu vào $1$, giá đầu ra $p$. Lợi nhuận $pz^2/4-z\\to\\infty$ khi $z\\to\\infty$, với mọi $p>0$. Doanh nghiệp chấp nhận giá không có cung.",
+    "en": "$Y=\\{(-z,q):z\\ge0,\\ q\\le z^2/4\\}$, input price $1$, output price $p$. Profit $pz^2/4-z\\to\\infty$ as $z\\to\\infty$ for every $p>0$. A price-taking firm has no supply."
+   },
+   "weaker": {
+    "vi": "Lợi suất tăng vẫn dùng được khi doanh nghiệp không chấp nhận giá: cạnh tranh độc quyền làm doanh thu biên giảm theo lượng bán.",
+    "en": "Increasing returns remain workable when the firm is not a price taker: under monopolistic competition marginal revenue falls with output."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$Y$ đóng (trong (c), (d))",
+    "en": "$Y$ closed (in (c), (d))"
+   },
+   "role": {
+    "vi": "Để cận trên đúng đạt được, và để tập khôi phục được chứa đúng các điểm biên.",
+    "en": "So that the supremum is attained and the recovered set has the right boundary points."
+   },
+   "counterexample": {
+    "vi": "$Y=\\{(-z,q):z\\ge0,\\ q<\\sqrt z\\}$, $p=(1,2)$: cận trên đúng của lợi nhuận là $1$ (tại $z=1$) nhưng không đạt được.",
+    "en": "$Y=\\{(-z,q):z\\ge0,\\ q<\\sqrt z\\}$, $p=(1,2)$: the supremum of profit is $1$ (at $z=1$) and is not attained."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$Y$ lồi và tự do vứt bỏ (trong (d))",
+    "en": "$Y$ convex with free disposal (in (d))"
+   },
+   "role": {
+    "vi": "Lồi để mọi điểm ngoài $Y$ bị tách bởi một mức giá. Tự do vứt bỏ để mức giá đó không âm.",
+    "en": "Convexity separates every point outside $Y$ by some price. Free disposal makes that price nonnegative."
+   },
+   "counterexample": {
+    "vi": "$Y=\\{y\\le(0,0)\\}\\cup\\{y\\le(-1,1)\\}$: chỉ có hai lựa chọn, không làm gì hoặc xây một nhà máy. $\\pi(p)=\\max\\{0,p_2-p_1\\}$, giống hệt khi cho phép mọi quy mô ở giữa. Điểm $(-\\tfrac12,\\tfrac12)$ nằm trong tập khôi phục nhưng không thuộc $Y$.",
+    "en": "$Y=\\{y\\le(0,0)\\}\\cup\\{y\\le(-1,1)\\}$: do nothing or build one plant. $\\pi(p)=\\max\\{0,p_2-p_1\\}$, the same as when every scale in between is allowed. The point $(-\\tfrac12,\\tfrac12)$ is in the recovered set but not in $Y$."
+   },
+   "weaker": {
+    "vi": "Nói chung công thức (d) cho bao lồi đóng của $Y$ cộng với $-\\mathbb{R}^L_+$, và với mục đích dự đoán cung ở giá cho trước thì hai tập cho cùng lợi nhuận.",
+    "en": "In general formula (d) returns the closed convex hull of $Y-\\mathbb{R}^L_+$, and both sets give the same profit at given prices."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "$\\pi$ là hàm giá đỡ của $Y$, nên mọi thứ ở thẻ Hàm giá đỡ áp dụng được. Luật cung chỉ là hai bất đẳng thức tối ưu cộng lại. Phần (e) là một câu: nếu có lãi thì nhân lên.",
+  "en": "$\\pi$ is the support function of $Y$, so the support function card applies. The law of supply adds two optimality inequalities. Part (e) is one sentence: if there is a profit, scale it up."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Lồi và thuần nhất.",
+    "en": "(a) Convexity and homogeneity."
+   },
+   "argument": {
+    "vi": "$\\pi=h_Y$, cận trên đúng của các hàm tuyến tính $p\\mapsto p\\cdot y$ (thẻ Hàm giá đỡ, phần (a)). Nhân giá với $\\lambda$ không đổi thứ tự các kế hoạch. $y(p)$ là giao của $Y$ với một siêu phẳng, nên lồi khi $Y$ lồi.",
+    "en": "$\\pi=h_Y$ is a supremum of linear functions $p\\mapsto p\\cdot y$ (support function card, part (a)). Scaling prices by $\\lambda$ does not change the order of plans. $y(p)$ is the intersection of $Y$ with a hyperplane, so it is convex when $Y$ is."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Luật cung.",
+    "en": "(b) The law of supply."
+   },
+   "argument": {
+    "vi": "$p\\cdot y\\ge p\\cdot y'$ và $p'\\cdot y'\\ge p'\\cdot y$. Cộng lại: $(p'-p)\\cdot(y'-y)\\ge0$.",
+    "en": "$p\\cdot y\\ge p\\cdot y'$ and $p'\\cdot y'\\ge p'\\cdot y$. Add: $(p'-p)\\cdot(y'-y)\\ge0$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(c) Bổ đề Hotelling.",
+    "en": "(c) Hotelling's lemma."
+   },
+   "argument": {
+    "vi": "*Có nghiệm, và khả vi kéo theo duy nhất.* Lấy $y_k\\in Y$ với $p\\cdot y_k\\to\\pi(p)$. Với $\\eta$ nhỏ, $(p\\pm\\eta e_\\ell)\\cdot y_k\\le\\pi(p\\pm\\eta e_\\ell)<\\infty$, nên $y_k$ bị chặn, và một dãy con hội tụ về một điểm của $Y$ đạt $\\pi(p)$. Phần còn lại là phần (e) của thẻ Hàm giá đỡ.\n\n*Duy nhất kéo theo khả vi.* Gọi $y$ là nghiệm duy nhất tại $p$, cho $q\\to p$ và $y_q\\in y(q)$. Từ $\\pi(q)\\ge q\\cdot y$ và $\\pi(p)\\ge p\\cdot y_q$:\n$$(q-p)\\cdot y\\le\\pi(q)-\\pi(p)\\le(q-p)\\cdot y_q.$$\nLập luận trên cho $y_q$ bị chặn. Mọi điểm giới hạn của nó thuộc $Y$ và đạt $\\pi(p)$, vì hàm lồi hữu hạn $\\pi$ liên tục ở gần $p$. Vậy $y_q\\to y$, và $\\pi(q)-\\pi(p)=(q-p)\\cdot y+o(|q-p|)$.\n\n*Đạo hàm bậc hai.* $Dy=D^2\\pi$ đối xứng theo Schwarz, nửa xác định dương vì $\\pi$ lồi, và $Dy\\,p=0$ vì $y$ thuần nhất bậc $0$.",
+    "en": "*A solution exists, and differentiable implies unique.* Take $y_k\\in Y$ with $p\\cdot y_k\\to\\pi(p)$. For small $\\eta$, $(p\\pm\\eta e_\\ell)\\cdot y_k\\le\\pi(p\\pm\\eta e_\\ell)<\\infty$, so $y_k$ is bounded and a subsequence converges to a point of $Y$ that attains $\\pi(p)$. The rest is part (e) of the support function card.\n\n*Unique implies differentiable.* Let $y$ be the only solution at $p$, let $q\\to p$ and $y_q\\in y(q)$. From $\\pi(q)\\ge q\\cdot y$ and $\\pi(p)\\ge p\\cdot y_q$,\n$$(q-p)\\cdot y\\le\\pi(q)-\\pi(p)\\le(q-p)\\cdot y_q.$$\nThe argument above bounds $y_q$. Each of its limit points is in $Y$ and attains $\\pi(p)$, because the finite convex function $\\pi$ is continuous near $p$. So $y_q\\to y$, and $\\pi(q)-\\pi(p)=(q-p)\\cdot y+o(|q-p|)$.\n\n*Second derivatives.* $Dy=D^2\\pi$ is symmetric by Schwarz, positive semidefinite because $\\pi$ is convex, and $Dy\\,p=0$ because $y$ is homogeneous of degree $0$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Khôi phục công nghệ.",
+    "en": "(d) Recovering the technology."
+   },
+   "argument": {
+    "vi": "Chiều $\\subseteq$ là định nghĩa. Nếu $y^0\\notin Y$, định lý tách mạnh cho $p\\ne0$ với $p\\cdot y^0>\\sup_{y\\in Y}p\\cdot y=\\pi(p)$. Nếu $p_\\ell<0$, lấy $y\\in Y$ và giảm $y_\\ell$ tùy ý (tự do vứt bỏ) thì $p\\cdot y\\to\\infty$, trái với cận trên đúng hữu hạn. Vậy $p\\ge0$, và $y^0$ không thuộc vế phải.",
+    "en": "The inclusion $\\subseteq$ is the definition. If $y^0\\notin Y$, strong separation gives $p\\ne0$ with $p\\cdot y^0>\\sup_{y\\in Y}p\\cdot y=\\pi(p)$. If $p_\\ell<0$, take $y\\in Y$ and lower $y_\\ell$ without limit (free disposal): $p\\cdot y\\to\\infty$, against a finite supremum. So $p\\ge0$, and $y^0$ is not in the right side."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Lợi suất không giảm.",
+    "en": "(e) Nondecreasing returns."
+   },
+   "argument": {
+    "vi": "Nếu có $y\\in Y$ với $p\\cdot y>0$ thì $\\alpha y\\in Y$ với mọi $\\alpha>1$ và $p\\cdot\\alpha y\\to\\infty$. Nếu không có, $\\pi(p)\\le0$, và bằng $0$ khi $0\\in Y$.",
+    "en": "If some $y\\in Y$ has $p\\cdot y>0$, then $\\alpha y\\in Y$ for all $\\alpha>1$ and $p\\cdot\\alpha y\\to\\infty$. If none does, $\\pi(p)\\le0$, with equality when $0\\in Y$."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Lợi nhuận bằng không khi lợi suất không đổi",
+    "en": "Zero profit under constant returns"
+   },
+   "where": {
+    "vi": "Phần (e) là lý do trong mô hình Solow và RBC doanh nghiệp có lợi nhuận bằng $0$, quy mô từng doanh nghiệp không xác định, và giá yếu tố điều chỉnh để tổng cầu bằng tổng cung.",
+    "en": "Part (e) is why firms in the Solow and RBC models make zero profit, why the size of an individual firm is indeterminate, and why factor prices adjust to clear markets."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Cân bằng tổng thể",
+    "en": "General equilibrium"
+   },
+   "where": {
+    "vi": "Trong cân bằng Arrow–Debreu với sản xuất, thu nhập hộ gồm phần chia $\\theta_{ij}\\pi_j(p)$. Tính liên tục của $\\pi_j$ và tính lồi của $y_j(p)$ được dùng để chứng minh cân bằng tồn tại.",
+    "en": "In an Arrow–Debreu equilibrium with production, household income includes shares $\\theta_{ij}\\pi_j(p)$. Continuity of $\\pi_j$ and convexity of $y_j(p)$ are used to prove that an equilibrium exists."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Quên dấu của đầu vào.** Với $y=(-z,q)$, Hotelling theo giá đầu vào cho $\\partial\\pi/\\partial w=-z$. Lợi nhuận giảm khi giá đầu vào tăng, với độ dốc bằng lượng đầu vào.",
+   "en": "**Forgetting the sign of inputs.** With $y=(-z,q)$, Hotelling in the input price gives $\\partial\\pi/\\partial w=-z$. Profit falls when the input price rises, at a slope equal to the input used."
+  },
+  {
+   "vi": "**Nghĩ rằng giá biến động làm hại doanh nghiệp vì lợi nhuận lồi.** Ngược lại: theo Jensen, $E[\\pi(p)]\\ge\\pi(E[p])$ khi doanh nghiệp quan sát giá trước khi chọn. Nếu phải chọn trước khi biết giá thì lợi nhuận kỳ vọng tuyến tính theo giá, và tính lồi biến mất.",
+   "en": "**Thinking that convex profit means price variation hurts.** The opposite holds: by Jensen, $E[\\pi(p)]\\ge\\pi(E[p])$ when the firm observes prices before choosing. If it must choose first, expected profit is linear in prices and the convexity disappears."
+  }
+ ],
+ "prereqs": [
+  "convex-conjugate"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$Y=\\{(-z,q):z\\ge0,\\ q\\le\\sqrt z\\}$, giá đầu vào $w$, giá đầu ra $p$. (a) Tìm cung, cầu đầu vào và $\\pi(w,p)$. (b) Kiểm tra Hotelling. (c) Viết $Dy$ và kiểm tra tính đối xứng.",
+    "en": "$Y=\\{(-z,q):z\\ge0,\\ q\\le\\sqrt z\\}$, input price $w$, output price $p$. (a) Find supply, input demand and $\\pi(w,p)$. (b) Check Hotelling. (c) Write $Dy$ and check symmetry."
+   },
+   "hints": [
+    {
+     "vi": "$\\max_z p\\sqrt z-wz$.",
+     "en": "$\\max_z p\\sqrt z-wz$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $z=\\dfrac{p^2}{4w^2}$, $q=\\dfrac{p}{2w}$, $\\pi=\\dfrac{p^2}{4w}$.\n\n(b) $\\partial_p\\pi=\\dfrac p{2w}=q$, $\\partial_w\\pi=-\\dfrac{p^2}{4w^2}=-z$.\n\n(c) Theo thứ tự $(w,p)$, $y=(-z,q)$: $Dy=\\begin{pmatrix}\\frac{p^2}{2w^3}&-\\frac{p}{2w^2}\\\\-\\frac p{2w^2}&\\frac1{2w}\\end{pmatrix}$. Đối xứng, đường chéo dương, định thức $\\dfrac{p^2}{4w^4}-\\dfrac{p^2}{4w^4}=0$.",
+    "en": "(a) $z=\\dfrac{p^2}{4w^2}$, $q=\\dfrac{p}{2w}$, $\\pi=\\dfrac{p^2}{4w}$.\n\n(b) $\\partial_p\\pi=\\dfrac p{2w}=q$, $\\partial_w\\pi=-\\dfrac{p^2}{4w^2}=-z$.\n\n(c) In the order $(w,p)$, $y=(-z,q)$: $Dy=\\begin{pmatrix}\\frac{p^2}{2w^3}&-\\frac{p}{2w^2}\\\\-\\frac p{2w^2}&\\frac1{2w}\\end{pmatrix}$. Symmetric, positive diagonal, determinant $\\dfrac{p^2}{4w^4}-\\dfrac{p^2}{4w^4}=0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "$q\\le\\sqrt{z_1z_2}$, giá đầu vào $w_1,w_2$, giá đầu ra $p$. (a) Với giá nào thì $\\pi=0$, với giá nào $\\pi=\\infty$? (b) Tại giá biên, cung là gì? (c) Vì sao trong cân bằng $p$ phải bằng giá biên khi hàng này được sản xuất với lượng dương hữu hạn?",
+    "en": "$q\\le\\sqrt{z_1z_2}$, input prices $w_1,w_2$, output price $p$. (a) For which prices is $\\pi=0$, and for which is $\\pi=\\infty$? (b) What is supply at the threshold? (c) Why must $p$ equal the threshold in an equilibrium with a positive finite output?"
+   },
+   "hints": [
+    {
+     "vi": "Chi phí rẻ nhất của một đơn vị là $2\\sqrt{w_1w_2}$.",
+     "en": "The cheapest cost of one unit is $2\\sqrt{w_1w_2}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Lợi suất không đổi, nên lợi nhuận lớn nhất ở sản lượng $q$ là $(p-2\\sqrt{w_1w_2})q$. $\\pi=0$ khi $p\\le2\\sqrt{w_1w_2}$, $\\pi=\\infty$ khi $p>2\\sqrt{w_1w_2}$.\n\n(b) Mọi bội của kế hoạch $\\big(-\\sqrt{w_2/w_1},-\\sqrt{w_1/w_2},1\\big)$, kể cả $0$: $y(p)$ là một tia, và $\\pi$ gãy ở đó.\n\n(c) Giá cao hơn thì không có cung hữu hạn. Giá thấp hơn thì cung bằng $0$.",
+    "en": "(a) Returns are constant, so the largest profit at output $q$ is $(p-2\\sqrt{w_1w_2})q$. $\\pi=0$ when $p\\le2\\sqrt{w_1w_2}$ and $\\pi=\\infty$ when $p>2\\sqrt{w_1w_2}$.\n\n(b) Every multiple of the plan $\\big(-\\sqrt{w_2/w_1},-\\sqrt{w_1/w_2},1\\big)$, including $0$: $y(p)$ is a ray, and $\\pi$ has a kink there.\n\n(c) At a higher price there is no finite supply. At a lower price supply is $0$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Kiểm định tối đa hóa lợi nhuận.** Có dữ liệu $(p^t,y^t)$, $t=1,\\dots,T$, $p^t\\gg0$. (a) Chứng minh rằng có $Y$ đóng, lồi, tự do vứt bỏ với $y^t\\in y(p^t)$ cho mọi $t$ khi và chỉ khi $p^t\\cdot y^t\\ge p^t\\cdot y^s$ với mọi $s,t$. (b) So với định lý Afriat: vì sao ở đây chỉ cần so từng cặp? (c) Kiểm tra dữ liệu $p^1=(1,2)$, $y^1=(-1,1)$; $p^2=(1,3)$, $y^2=(-4,2)$; và khi đổi $y^2$ thành $(-4,1{,}9)$.",
+    "en": "**Testing profit maximization.** Data are $(p^t,y^t)$, $t=1,\\dots,T$, $p^t\\gg0$. (a) Prove that some closed, convex $Y$ with free disposal has $y^t\\in y(p^t)$ for all $t$ if and only if $p^t\\cdot y^t\\ge p^t\\cdot y^s$ for all $s,t$. (b) Compare with Afriat's theorem: why do pairwise comparisons suffice here? (c) Check the data $p^1=(1,2)$, $y^1=(-1,1)$; $p^2=(1,3)$, $y^2=(-4,2)$; and the data with $y^2$ replaced by $(-4,1.9)$."
+   },
+   "hints": [
+    {
+     "vi": "Thử $Y=\\operatorname{co}\\{y^1,\\dots,y^T\\}-\\mathbb{R}^L_+$.",
+     "en": "Try $Y=\\operatorname{co}\\{y^1,\\dots,y^T\\}-\\mathbb{R}^L_+$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) *Cần:* $y^s\\in Y$. *Đủ:* đặt $Y$ như gợi ý: tổng của một tập compact lồi và một nón lồi đóng, nên lồi và đóng, và tự do vứt bỏ. Mọi $y\\in Y$ có $y\\le\\sum_s\\mu_sy^s$ với $\\mu$ là trọng số, nên $p^t\\cdot y\\le\\sum_s\\mu_sp^t\\cdot y^s\\le p^t\\cdot y^t$.\n\n(b) Lợi nhuận đo bằng cùng một đơn vị tiền ở mỗi quan sát, nên mục tiêu của doanh nghiệp quan sát được. Lợi ích thì không, phải suy ra qua các chuỗi so sánh.\n\n(c) $p^1\\cdot y^1=1$, $p^1\\cdot y^2=0$; $p^2\\cdot y^2=2$, $p^2\\cdot y^1=2$. Thỏa. Với $y^2=(-4,1{,}9)$: $p^2\\cdot y^2=1{,}7<2$. Vi phạm: ở lần 2, kế hoạch $y^1$ lãi hơn.",
+    "en": "(a) *Necessity:* $y^s\\in Y$. *Sufficiency:* take $Y$ as in the hint: the sum of a compact convex set and a closed convex cone, hence convex and closed, with free disposal. Every $y\\in Y$ satisfies $y\\le\\sum_s\\mu_sy^s$ with weights $\\mu$, so $p^t\\cdot y\\le\\sum_s\\mu_sp^t\\cdot y^s\\le p^t\\cdot y^t$.\n\n(b) Profit is measured in the same money in each observation, so the firm's objective is observed. Utility is not, and has to be inferred through chains of comparisons.\n\n(c) $p^1\\cdot y^1=1$, $p^1\\cdot y^2=0$; $p^2\\cdot y^2=2$, $p^2\\cdot y^1=2$. The condition holds. With $y^2=(-4,1.9)$, $p^2\\cdot y^2=1.7<2$. It fails: in observation 2 plan $y^1$ earns more."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "levin-milgrom-producer",
+   "ch": "",
+   "section": "",
+   "result": "Propositions 1 to 3",
+   "pdf_page": null,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-profit-cost",
+   "ch": "",
+   "section": "",
+   "result": "Profit function convex; recoverability",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "5.B, 5.C",
+   "result": "Propositions 5.B.1, 5.C.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$Y,\\ \\pi(p),\\ y(p)$",
+   "meaning": {
+    "vi": "tập sản xuất, hàm lợi nhuận, cung ròng",
+    "en": "production set, profit function, net supply"
+   }
+  }
+ ],
+ "viz": "production-profit"
+}

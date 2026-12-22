@@ -871,5 +871,137 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "rubinstein-lnmt",
+  "title": "Lecture Notes in Microeconomic Theory: The Economic Agent, 2nd ed.",
+  "author": "Ariel Rubinstein",
+  "year": null,
+  "url": "https://arielrubinstein.tau.ac.il/Rubinstein2007.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "levin-milgrom-choice",
+  "title": "Introduction to Choice Theory",
+  "author": "Jonathan Levin, Paul Milgrom",
+  "year": 2004,
+  "url": "https://web.stanford.edu/~jdlevin/Econ%20202/Choice%20Theory.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "levin-milgrom-consumer",
+  "title": "Consumer Theory",
+  "author": "Jonathan Levin, Paul Milgrom",
+  "year": 2004,
+  "url": "https://web.stanford.edu/~jdlevin/Econ%20202/Consumer%20Theory.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "levin-milgrom-producer",
+  "title": "Producer Theory",
+  "author": "Jonathan Levin, Paul Milgrom",
+  "year": null,
+  "url": "https://web.stanford.edu/~jdlevin/Econ%20202/Producer%20Theory.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-choice",
+  "title": "Rational choice",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Choice.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-integrability",
+  "title": "The Integrability Problem",
+  "author": "Kim C. Border",
+  "year": 2014,
+  "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Demand4-Integrability.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-profit-cost",
+  "title": "Profit and cost functions",
+  "author": "Kim C. Border",
+  "year": null,
+  "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Profit-Cost.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dziewulski-lanier-quah-2024",
+  "title": "Revealed preference and revealed preference cycles: a survey",
+  "author": "Paweł Dziewulski, Joshua Lanier, John K.-H. Quah",
+  "year": 2024,
+  "url": "https://arxiv.org/pdf/2405.08459",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ocw-14121-l5",
+  "title": "14.121 Microeconomic Theory I, Lecture 5: Applications of Consumer Theory",
+  "author": "Alexander Wolitzky",
+  "year": 2015,
+  "url": "https://ocw.mit.edu/courses/14-121-microeconomic-theory-i-fall-2015/1b0f90b4fdada65148edd1e4b16aab18_MIT14_121F15_3S.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "oyama-aggregate",
+  "title": "Microeconomics I: 4. Aggregate Demand",
+  "author": "Daisuke Oyama",
+  "year": 2025,
+  "url": "https://www.oyama.e.u-tokyo.ac.jp/advMicro25/advMicro25aggregate_demand.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "echenique-repcon",
+  "title": "Representative consumer",
+  "author": "Federico Echenique",
+  "year": null,
+  "url": "https://eml.berkeley.edu/~fechenique/lecture_notes/repcon.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
  }
 ]

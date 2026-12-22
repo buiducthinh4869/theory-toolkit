@@ -233,14 +233,15 @@
      "en": "Consumers and producers"
     },
     "desc": {
-     "vi": "Lý thuyết lựa chọn, đối ngẫu, phân tích phúc lợi.",
-     "en": "Choice, duality, welfare analysis."
+     "vi": "Sở thích và lợi ích, WARP, cầu Marshall và Hicks, Slutsky, bài toán khả tích, định lý Afriat, đo phúc lợi, gộp cầu, lợi nhuận và chi phí.",
+     "en": "Preferences and utility, WARP, Marshallian and Hicksian demand, Slutsky, integrability, Afriat's theorem, welfare measures, aggregation, profit and cost."
     },
     "prereqs": [
-     "1.4"
+     "1.4",
+     "1.5"
     ],
     "drawing": "budget",
-    "status": "planned"
+    "status": "open"
    },
    {
     "id": "2.2",

@@ -2389,15 +2389,356 @@
       "en": "Consumers and producers"
      },
      "desc": {
-      "vi": "Lý thuyết lựa chọn, đối ngẫu, phân tích phúc lợi.",
-      "en": "Choice, duality, welfare analysis."
+      "vi": "Sở thích và lợi ích, WARP, cầu Marshall và Hicks, Slutsky, bài toán khả tích, định lý Afriat, đo phúc lợi, gộp cầu, lợi nhuận và chi phí.",
+      "en": "Preferences and utility, WARP, Marshallian and Hicksian demand, Slutsky, integrability, Afriat's theorem, welfare measures, aggregation, profit and cost."
      },
      "prereqs": [
-      "1.4"
+      "1.4",
+      "1.5"
      ],
      "drawing": "budget",
-     "status": "planned",
-     "cards": []
+     "status": "open",
+     "cards": [
+      {
+       "id": "preference-utility",
+       "order": 1,
+       "title": {
+        "vi": "Sở thích và hàm lợi ích",
+        "en": "Preferences and utility"
+       },
+       "hook": {
+        "vi": "Một người chỉ biết so sánh hai rổ hàng với nhau. Khi nào có thể thay toàn bộ các so sánh đó bằng một con số cho mỗi rổ?",
+        "en": "A person can only compare two bundles at a time. When can all those comparisons be replaced by one number per bundle?"
+       },
+       "prereqs": [
+        "connectedness",
+        "continuity-metric"
+       ],
+       "viz": "preference-utility",
+       "notation": [
+        {
+         "symbol": "$\\succsim,\\ \\succ,\\ \\sim$",
+         "meaning": {
+          "vi": "được thích ít nhất bằng, được thích hơn hẳn, bàng quan",
+          "en": "at least as good as, strictly preferred to, indifferent to"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "choice-warp",
+       "order": 2,
+       "title": {
+        "vi": "Lựa chọn quan sát được và WARP",
+        "en": "Observed choice and WARP"
+       },
+       "hook": {
+        "vi": "Một khách hàng chọn gói rẻ khi chỉ có hai gói, nhưng chọn gói đắt khi quán thêm một gói thứ ba mà không ai mua. Có sở thích nào giải thích được cả hai lần chọn không?",
+        "en": "A customer picks the cheap plan when there are two plans, but the expensive one after the seller adds a third plan that nobody buys. Can any preference explain both choices?"
+       },
+       "prereqs": [
+        "preference-utility"
+       ],
+       "viz": "choice-warp",
+       "notation": [
+        {
+         "symbol": "$\\mathcal B,\\ C(B)$",
+         "meaning": {
+          "vi": "họ thực đơn, tập được chọn từ thực đơn $B$",
+          "en": "the family of menus, the set chosen from menu $B$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "marshallian-demand",
+       "order": 3,
+       "title": {
+        "vi": "Cầu Marshall",
+        "en": "Marshallian demand"
+       },
+       "hook": {
+        "vi": "Giá xăng tăng thêm một đồng. Lượng cầu thay đổi một chút, hay có thể nhảy hẳn sang một phương án khác?",
+        "en": "The price of fuel rises by one cent. Does demand change a little, or can it jump to a different option altogether?"
+       },
+       "prereqs": [
+        "preference-utility",
+        "berge-maximum",
+        "kkt-sufficiency"
+       ],
+       "viz": "marshallian-demand",
+       "notation": [
+        {
+         "symbol": "$x(p,w)$",
+         "meaning": {
+          "vi": "cầu Marshall ở giá $p$ và thu nhập $w$",
+          "en": "Marshallian demand at prices $p$ and income $w$"
+         }
+        },
+        {
+         "symbol": "$B(p,w)$",
+         "meaning": {
+          "vi": "tập ngân sách $\\{x\\in\\mathbb{R}^L_+:p\\cdot x\\le w\\}$",
+          "en": "the budget set $\\{x\\in\\mathbb{R}^L_+:p\\cdot x\\le w\\}$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "indirect-utility-roy",
+       "order": 4,
+       "title": {
+        "vi": "Hàm lợi ích gián tiếp và đồng nhất thức Roy",
+        "en": "Indirect utility and Roy's identity"
+       },
+       "hook": {
+        "vi": "Muốn biết một hộ mua bao nhiêu điện, có cần giải lại bài toán của hộ đó không, hay chỉ cần biết hộ thiệt bao nhiêu khi giá điện tăng?",
+        "en": "To know how much electricity a household buys, must its problem be solved again, or is it enough to know how much the household loses when the price rises?"
+       },
+       "prereqs": [
+        "marshallian-demand",
+        "envelope"
+       ],
+       "viz": "indirect-utility-roy",
+       "notation": [
+        {
+         "symbol": "$v(p,w)$",
+         "meaning": {
+          "vi": "hàm lợi ích gián tiếp",
+          "en": "indirect utility"
+         }
+        },
+        {
+         "symbol": "$\\lambda$",
+         "meaning": {
+          "vi": "giá trị biên của thu nhập, bằng $\\partial_wv$",
+          "en": "the marginal value of income, equal to $\\partial_wv$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "expenditure-hicksian",
+       "order": 5,
+       "title": {
+        "vi": "Hàm chi tiêu, cầu Hicks và đối ngẫu",
+        "en": "Expenditure, Hicksian demand and duality"
+       },
+       "hook": {
+        "vi": "Giá điện tăng 21%. Cần bù cho một hộ bao nhiêu tiền để hộ đó sống như cũ, và vì sao con số này luôn nhỏ hơn 21% tiền điện cũ?",
+        "en": "The price of electricity rises by 21%. How much money keeps a household as well off as before, and why is it always less than 21% of the old bill?"
+       },
+       "prereqs": [
+        "marshallian-demand",
+        "convex-conjugate"
+       ],
+       "viz": "expenditure-hicksian",
+       "notation": [
+        {
+         "symbol": "$e(p,\\bar u),\\ h(p,\\bar u)$",
+         "meaning": {
+          "vi": "hàm chi tiêu, cầu Hicks (có bù)",
+          "en": "expenditure function, Hicksian (compensated) demand"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "slutsky",
+       "order": 6,
+       "title": {
+        "vi": "Phương trình Slutsky",
+        "en": "The Slutsky equation"
+       },
+       "hook": {
+        "vi": "Giá gạo tăng mà một hộ nghèo lại mua nhiều gạo hơn. Điều đó có trái với lý thuyết người tiêu dùng không?",
+        "en": "The price of rice rises and a poor household buys more rice. Does that contradict consumer theory?"
+       },
+       "prereqs": [
+        "expenditure-hicksian",
+        "hessian-definiteness"
+       ],
+       "viz": "slutsky",
+       "notation": [
+        {
+         "symbol": "$S(p,w)$",
+         "meaning": {
+          "vi": "ma trận Slutsky, $D_px+D_wx\\,x^\\top$",
+          "en": "the Slutsky matrix, $D_px+D_wx\\,x^\\top$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "integrability",
+       "order": 7,
+       "title": {
+        "vi": "Bài toán khả tích: từ cầu về sở thích",
+        "en": "Integrability: from demand back to preferences"
+       },
+       "hook": {
+        "vi": "Một nhóm nghiên cứu ước lượng xong hệ cầu rồi tính phúc lợi từ đó. Điều gì bảo đảm rằng có một người tiêu dùng nào đó đứng sau các phương trình này?",
+        "en": "A research team estimates a demand system and computes welfare from it. What guarantees that some consumer stands behind those equations?"
+       },
+       "prereqs": [
+        "slutsky",
+        "linear-ode"
+       ],
+       "viz": "integrability",
+       "notation": [
+        {
+         "symbol": "$\\xi(p,w),\\ \\sigma$",
+         "meaning": {
+          "vi": "hàm cầu cho trước và ma trận Slutsky của nó",
+          "en": "the given demand function and its Slutsky matrix"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "revealed-preference-afriat",
+       "order": 8,
+       "title": {
+        "vi": "Định lý Afriat",
+        "en": "Afriat's theorem"
+       },
+       "hook": {
+        "vi": "Có 50 lần đi chợ của một hộ, gồm giá và lượng. Có thể kiểm tra hộ đó có tối đa hóa một hàm lợi ích nào không, mà không giả định dạng hàm?",
+        "en": "There are 50 shopping trips of one household, with prices and quantities. Can one test whether the household maximizes some utility function, without assuming a functional form?"
+       },
+       "prereqs": [
+        "choice-warp",
+        "marshallian-demand",
+        "convex-sets-functions"
+       ],
+       "viz": "revealed-preference-afriat",
+       "notation": [
+        {
+         "symbol": "$R^0,\\ P^0,\\ R$",
+         "meaning": {
+          "vi": "bộc lộ trực tiếp, bộc lộ chặt trực tiếp, bộc lộ gián tiếp",
+          "en": "directly revealed, strictly directly revealed, indirectly revealed preferred"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "welfare-cv-ev",
+       "order": 9,
+       "title": {
+        "vi": "Đo phúc lợi: CV, EV và thặng dư tiêu dùng",
+        "en": "Measuring welfare: CV, EV and consumer surplus"
+       },
+       "hook": {
+        "vi": "Một loại thuế làm giá xăng tăng gấp đôi. Nên hỏi hộ gia đình cần bù bao nhiêu, hay họ sẵn lòng trả bao nhiêu để tránh thuế? Hai câu trả lời có bằng nhau không?",
+        "en": "A tax doubles the price of fuel. Should one ask how much a household must be compensated, or how much it would pay to avoid the tax? Are the two answers equal?"
+       },
+       "prereqs": [
+        "slutsky"
+       ],
+       "viz": "welfare-cv-ev",
+       "notation": [
+        {
+         "symbol": "$EV,\\ CV,\\ \\Delta CS$",
+         "meaning": {
+          "vi": "biến thiên tương đương, biến thiên bù đắp, thay đổi thặng dư tiêu dùng",
+          "en": "equivalent variation, compensating variation, change in consumer surplus"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "gorman-aggregation",
+       "order": 10,
+       "title": {
+        "vi": "Gộp cầu và dạng Gorman",
+        "en": "Aggregation and the Gorman form"
+       },
+       "hook": {
+        "vi": "Nhiều mô hình vĩ mô thay cả nền kinh tế bằng một hộ đại diện. Khi nào chuyển một nghìn đồng từ người giàu sang người nghèo thật sự không làm đổi tổng cầu?",
+        "en": "Many macro models replace the whole economy by one representative household. When does moving money from rich to poor truly leave aggregate demand unchanged?"
+       },
+       "prereqs": [
+        "indirect-utility-roy",
+        "integrability"
+       ],
+       "viz": "gorman-aggregation",
+       "notation": [
+        {
+         "symbol": "$X(p,W)$",
+         "meaning": {
+          "vi": "tổng cầu ở tổng thu nhập $W$",
+          "en": "aggregate demand at total income $W$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "production-profit",
+       "order": 11,
+       "title": {
+        "vi": "Tập sản xuất, hàm lợi nhuận và luật cung",
+        "en": "Production sets, the profit function and the law of supply"
+       },
+       "hook": {
+        "vi": "Chỉ nhìn lợi nhuận của một doanh nghiệp ở các mức giá khác nhau, có thể biết nó bán bao nhiêu, và công nghệ của nó ra sao không?",
+        "en": "From a firm's profit at different prices alone, can one tell how much it sells and what its technology is?"
+       },
+       "prereqs": [
+        "convex-conjugate"
+       ],
+       "viz": "production-profit",
+       "notation": [
+        {
+         "symbol": "$Y,\\ \\pi(p),\\ y(p)$",
+         "meaning": {
+          "vi": "tập sản xuất, hàm lợi nhuận, cung ròng",
+          "en": "production set, profit function, net supply"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "cost-returns",
+       "order": 12,
+       "title": {
+        "vi": "Chi phí, lợi suất theo quy mô và gộp các nhà sản xuất",
+        "en": "Cost, returns to scale and aggregating producers"
+       },
+       "hook": {
+        "vi": "Một ngành có trăm nhà máy với công nghệ khác nhau. Khi nào có thể coi cả ngành là một doanh nghiệp duy nhất?",
+        "en": "An industry has a hundred plants with different technologies. When can the whole industry be treated as a single firm?"
+       },
+       "prereqs": [
+        "production-profit",
+        "homogeneous-functions",
+        "expenditure-hicksian",
+        "lagrange-equality"
+       ],
+       "viz": "cost-returns",
+       "notation": [
+        {
+         "symbol": "$c(w,q),\\ z(w,q)$",
+         "meaning": {
+          "vi": "hàm chi phí, cầu yếu tố có điều kiện; $w$ là giá đầu vào",
+          "en": "cost function, conditional factor demand; $w$ denotes input prices"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
     },
     {
      "id": "2.2",
@@ -3023,6 +3364,46 @@
    "status": "verified"
   },
   {
+   "card": "choice-warp",
+   "source_id": "rubinstein-lnmt",
+   "ch": "",
+   "section": "Lecture 3",
+   "result": "Rationalization with two- and three-element sets; the weak axiom",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "choice-warp",
+   "source_id": "border-choice",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 30, Definition 18 (congruence), Proposition 24",
+   "pdf_page": null,
+   "printed_page": 14,
+   "status": "verified"
+  },
+  {
+   "card": "choice-warp",
+   "source_id": "levin-milgrom-choice",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 2",
+   "pdf_page": null,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "card": "choice-warp",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "1.D, 2.F",
+   "result": "Propositions 1.D.1, 1.D.2, 2.F.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "compactness",
    "source_id": "lebl",
    "ch": "",
@@ -3283,6 +3664,36 @@
    "status": "verified"
   },
   {
+   "card": "cost-returns",
+   "source_id": "levin-milgrom-producer",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 4",
+   "pdf_page": null,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "card": "cost-returns",
+   "source_id": "border-profit-cost",
+   "ch": "",
+   "section": "",
+   "result": "Cost function concave; unique minimizer and derivative",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "cost-returns",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "5.C, 5.E",
+   "result": "Propositions 5.C.2, 5.E.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "eigen-diagonalization",
    "source_id": "axler",
    "ch": "",
@@ -3351,6 +3762,46 @@
    "pdf_page": 297,
    "printed_page": 283,
    "status": "verified"
+  },
+  {
+   "card": "expenditure-hicksian",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "5 Hicksian Demand",
+   "result": "Propositions 11 to 15",
+   "pdf_page": null,
+   "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "card": "expenditure-hicksian",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "7 The Slutsky Equation",
+   "result": "Proposition 17",
+   "pdf_page": null,
+   "printed_page": 19,
+   "status": "verified"
+  },
+  {
+   "card": "expenditure-hicksian",
+   "source_id": "border-profit-cost",
+   "ch": "",
+   "section": "",
+   "result": "Cost functions are concave; unique minimizer and derivative",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "expenditure-hicksian",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.E, 3.G",
+   "result": "Propositions 3.E.1 to 3.E.4, 3.G.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "farkas-lemma",
@@ -3471,6 +3922,56 @@
    "pdf_page": null,
    "printed_page": 196,
    "status": "verified"
+  },
+  {
+   "card": "gorman-aggregation",
+   "source_id": "ocw-14121-l5",
+   "ch": "",
+   "section": "Lecture 5: Demand Aggregation",
+   "result": "Slides 24 to 29",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "gorman-aggregation",
+   "source_id": "oyama-aggregate",
+   "ch": "",
+   "section": "4. Aggregate Demand",
+   "result": "Slides 2, 3, 12, 13; Definitions 4.1, 4.2",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "gorman-aggregation",
+   "source_id": "echenique-repcon",
+   "ch": "",
+   "section": "Representative consumer",
+   "result": "Antonelli's Theorem",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "gorman-aggregation",
+   "source_id": "acemoglu-2007",
+   "ch": "",
+   "section": "Chapter 5",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "gorman-aggregation",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "4.B, 4.D",
+   "result": "Proposition 4.B.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "hahn-banach-dual",
@@ -3621,6 +4122,56 @@
    "pdf_page": 2,
    "printed_page": 2,
    "status": "verified"
+  },
+  {
+   "card": "indirect-utility-roy",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "3 Indirect Utility",
+   "result": "Proposition 7",
+   "pdf_page": null,
+   "printed_page": 6,
+   "status": "verified"
+  },
+  {
+   "card": "indirect-utility-roy",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "4 Demand with Derivatives",
+   "result": "Proposition 10 (Roy)",
+   "pdf_page": null,
+   "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "card": "indirect-utility-roy",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.D, 3.G",
+   "result": "Propositions 3.D.3, 3.G.4",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "integrability",
+   "source_id": "border-integrability",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1 (Hurwicz–Uzawa), Lemmas 7 to 11",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "integrability",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.H",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "integral-convergence",
@@ -4073,6 +4624,36 @@
    "status": "to_check"
   },
   {
+   "card": "marshallian-demand",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "2 Marshallian Demand",
+   "result": "Propositions 1 to 5",
+   "pdf_page": null,
+   "printed_page": 3,
+   "status": "verified"
+  },
+  {
+   "card": "marshallian-demand",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "4 Demand with Derivatives",
+   "result": "Proposition 8",
+   "pdf_page": null,
+   "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "card": "marshallian-demand",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.D",
+   "result": "Proposition 3.D.2",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "martingales",
    "source_id": "durrett",
    "ch": "",
@@ -4333,6 +4914,36 @@
    "status": "verified"
   },
   {
+   "card": "preference-utility",
+   "source_id": "rubinstein-lnmt",
+   "ch": "",
+   "section": "Lecture 2",
+   "result": "Utility representation, lexicographic preferences, Debreu",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "preference-utility",
+   "source_id": "levin-milgrom-choice",
+   "ch": "",
+   "section": "",
+   "result": "Propositions 3 and 4",
+   "pdf_page": null,
+   "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "card": "preference-utility",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.C",
+   "result": "Propositions 3.C.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "probability-measure",
    "source_id": "durrett",
    "ch": "",
@@ -4351,6 +4962,36 @@
    "pdf_page": null,
    "printed_page": null,
    "status": "verified"
+  },
+  {
+   "card": "production-profit",
+   "source_id": "levin-milgrom-producer",
+   "ch": "",
+   "section": "",
+   "result": "Propositions 1 to 3",
+   "pdf_page": null,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "card": "production-profit",
+   "source_id": "border-profit-cost",
+   "ch": "",
+   "section": "",
+   "result": "Profit function convex; recoverability",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "production-profit",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "5.B, 5.C",
+   "result": "Propositions 5.B.1, 5.C.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "projection-ols",
@@ -4503,6 +5144,26 @@
    "status": "verified"
   },
   {
+   "card": "revealed-preference-afriat",
+   "source_id": "dziewulski-lanier-quah-2024",
+   "ch": "",
+   "section": "2.1",
+   "result": "Theorem 1 (Afriat), Definition 1 (GARP)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "revealed-preference-afriat",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.J",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "separating-hyperplane",
    "source_id": "mwg",
    "ch": "",
@@ -4571,6 +5232,36 @@
    "pdf_page": 2,
    "printed_page": 2,
    "status": "verified"
+  },
+  {
+   "card": "slutsky",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "7 The Slutsky Equation",
+   "result": "Proposition 18 (Slutsky Equation)",
+   "pdf_page": null,
+   "printed_page": 20,
+   "status": "verified"
+  },
+  {
+   "card": "slutsky",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "6 Hicksian Comparative Statics",
+   "result": "Proposition 16",
+   "pdf_page": null,
+   "printed_page": 18,
+   "status": "verified"
+  },
+  {
+   "card": "slutsky",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.G",
+   "result": "Propositions 3.G.2, 3.G.3",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "spectral-theorem",
@@ -4931,6 +5622,36 @@
    "pdf_page": 14,
    "printed_page": 14,
    "status": "verified"
+  },
+  {
+   "card": "welfare-cv-ev",
+   "source_id": "ocw-14121-l5",
+   "ch": "",
+   "section": "Lecture 5: Applications of Consumer Theory",
+   "result": "Slides 7 to 11",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "welfare-cv-ev",
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "8",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 24,
+   "status": "verified"
+  },
+  {
+   "card": "welfare-cv-ev",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.I",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   }
  ]
 }

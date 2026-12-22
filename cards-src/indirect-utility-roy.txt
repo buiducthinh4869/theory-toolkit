@@ -1,0 +1,225 @@
+@@ id indirect-utility-roy | indirect-utility-roy | 2 | 2.1 | 4 | marshallian-demand envelope
+@@ title
+Hàm lợi ích gián tiếp và đồng nhất thức Roy
+===
+Indirect utility and Roy's identity
+@@ hook
+Muốn biết một hộ mua bao nhiêu điện, có cần giải lại bài toán của hộ đó không, hay chỉ cần biết hộ thiệt bao nhiêu khi giá điện tăng?
+===
+To know how much electricity a household buys, must its problem be solved again, or is it enough to know how much the household loses when the price rises?
+@@ intuition
+Hàm lợi ích gián tiếp cho biết mức sống cao nhất đạt được với giá và thu nhập cho trước. Khi giá hàng $\ell$ tăng một đồng, một người đang mua $x_\ell$ đơn vị nghèo đi khoảng $x_\ell$ đồng. Họ có điều chỉnh rổ hàng, nhưng ở quanh điểm tối ưu, lợi ích thêm từ điều chỉnh chỉ là bậc hai.
+
+Vì vậy lượng mua đọc được từ tỷ số giữa thiệt hại do giá và giá trị của một đồng thu nhập. Đó là đồng nhất thức Roy.
+===
+Indirect utility is the highest standard of living attainable at given prices and income. When the price of good $\ell$ rises by one unit of money, a person buying $x_\ell$ units is poorer by about $x_\ell$. The bundle does adjust, but near the optimum the gain from adjusting is only of second order.
+
+So the quantity bought can be read off the ratio between the loss from the price and the value of one unit of income. That is Roy's identity.
+@@ def hàm lợi ích gián tiếp $v(p,w)$ | indirect utility $v(p,w)$
+$v(p,w)=\max\{u(x):x\in\mathbb{R}^L_+,\ p\cdot x\le w\}$, với $p\gg0$, $w>0$.
+===
+$v(p,w)=\max\{u(x):x\in\mathbb{R}^L_+,\ p\cdot x\le w\}$ for $p\gg0$, $w>0$.
+@@ statement
+Cho $u:\mathbb{R}^L_+\to\mathbb{R}$ liên tục và không bão hòa địa phương, $p\gg0$, $w>0$.
+
+(a) $v$ liên tục, thuần nhất bậc $0$ theo $(p,w)$, tăng ngặt theo $w$ và không tăng theo từng $p_\ell$.
+
+(b) $v$ **tựa lồi**: $\{(p,w):v(p,w)\le c\}$ lồi với mọi $c$.
+
+(c) **Roy.** Nếu $v$ khả vi tại $(p,w)$ và $\partial_wv(p,w)>0$, thì $x(p,w)$ có đúng một phần tử và
+$$x_\ell(p,w)=-\frac{\partial v(p,w)/\partial p_\ell}{\partial v(p,w)/\partial w},\qquad\ell=1,\dots,L.$$
+
+(d) **Khi nào khả vi.** Cho thêm $u$ tựa lõm chặt và khả vi liên tục trên một tập mở chứa $\mathbb{R}^L_+$, và $x^*=x(p,w)$ có $x^*_k>0$ với một $k$ nào đó. Khi đó $v$ khả vi liên tục ở gần $(p,w)$, với
+$$\partial_wv=\lambda,\qquad\partial_{p_\ell}v=-\lambda x^*_\ell,\qquad\lambda=\partial_ku(x^*)/p_k.$$
+===
+Let $u:\mathbb{R}^L_+\to\mathbb{R}$ be continuous and locally nonsatiated, $p\gg0$, $w>0$.
+
+(a) $v$ is continuous, homogeneous of degree $0$ in $(p,w)$, strictly increasing in $w$ and nonincreasing in each $p_\ell$.
+
+(b) $v$ is **quasiconvex**: $\{(p,w):v(p,w)\le c\}$ is convex for every $c$.
+
+(c) **Roy.** If $v$ is differentiable at $(p,w)$ and $\partial_wv(p,w)>0$, then $x(p,w)$ has exactly one element and
+$$x_\ell(p,w)=-\frac{\partial v(p,w)/\partial p_\ell}{\partial v(p,w)/\partial w},\qquad\ell=1,\dots,L.$$
+
+(d) **When it is differentiable.** Suppose also that $u$ is strictly quasiconcave and continuously differentiable on an open set containing $\mathbb{R}^L_+$, and that $x^*=x(p,w)$ has $x^*_k>0$ for some $k$. Then $v$ is continuously differentiable near $(p,w)$, with
+$$\partial_wv=\lambda,\qquad\partial_{p_\ell}v=-\lambda x^*_\ell,\qquad\lambda=\partial_ku(x^*)/p_k.$$
+@@ cond lns | $u$ không bão hòa địa phương | $u$ locally nonsatiated
+@@ role
+Cho luật Walras, từ đó $v$ tăng ngặt theo $w$. Nếu thu nhập thêm không có giá trị, mẫu số của Roy bằng $0$.
+===
+It gives Walras' law, and hence $v$ strictly increasing in $w$. If extra income has no value, the denominator in Roy's identity is $0$.
+@@ counter
+$u=\min\{\sqrt{x_1x_2},1\}$, $p=(1,1)$, $w=4$: $v=1$ ở mọi điểm gần $(p,w)$, nên tỷ số là $0/0$. Cầu là cả tập $\{x:x_1x_2\ge1,\ x_1+x_2\le4\}$.
+===
+$u=\min\{\sqrt{x_1x_2},1\}$, $p=(1,1)$, $w=4$: $v=1$ near $(p,w)$, so the ratio is $0/0$. Demand is the whole set $\{x:x_1x_2\ge1,\ x_1+x_2\le4\}$.
+@@ cond diff | $v$ khả vi tại $(p,w)$ (trong (c)) | $v$ differentiable at $(p,w)$ (in (c))
+@@ role
+Tương ứng với việc có đúng một rổ tối ưu. Mỗi rổ tối ưu cho một độ dốc, nên nhiều rổ cho một điểm gãy.
+===
+It corresponds to having exactly one optimal bundle. Each optimal bundle provides one slope, so several bundles produce a kink.
+@@ counter
+$u=x_1+x_2$: $v=w/\min\{p_1,p_2\}$ gãy tại $p_1=p_2$, nơi mọi rổ trên đường ngân sách đều tối ưu.
+===
+$u=x_1+x_2$: $v=w/\min\{p_1,p_2\}$ has a kink at $p_1=p_2$, where every bundle on the budget line is optimal.
+@@ weaker
+$u$ không cần khả vi và nghiệm không cần nằm trong. Với $u=\min\{x_1,x_2\}$: $v=w/(p_1+p_2)$ khả vi, và Roy cho $x_1=x_2=w/(p_1+p_2)$.
+===
+$u$ need not be differentiable and the solution need not be interior. For $u=\min\{x_1,x_2\}$, $v=w/(p_1+p_2)$ is differentiable, and Roy gives $x_1=x_2=w/(p_1+p_2)$.
+@@ cond - | $\partial_wv(p,w)>0$ (trong (c)) | $\partial_wv(p,w)>0$ (in (c))
+@@ role
+Để chia được. Tăng ngặt theo $w$ chưa đủ, vì đạo hàm của hàm tăng ngặt có thể bằng $0$ tại một điểm.
+===
+It allows the division. Strictly increasing in $w$ is not enough, because a strictly increasing function can have zero derivative at a point.
+@@ counter
+Một hàng, $u(x)=(x-1)^3$, không bão hòa. $v=(w/p-1)^3$, và tại $w=p$ cả $\partial_pv$ lẫn $\partial_wv$ bằng $0$, trong khi cầu là $1$.
+===
+One good, $u(x)=(x-1)^3$, locally nonsatiated. $v=(w/p-1)^3$, and at $w=p$ both $\partial_pv$ and $\partial_wv$ are $0$, while demand is $1$.
+@@ weaker
+Thay $u$ bằng một biến đổi tăng ngặt khác của cùng sở thích, ở đây là $x$, thì điều kiện được khôi phục.
+===
+Replacing $u$ by another strictly increasing transformation of the same preference, here $x$, restores the condition.
+@@ sketch
+Giữ rổ hàng cố định và đổi giá, đồng thời cho đúng số tiền đủ mua rổ cũ. Người đó không thể thiệt, vì rổ cũ vẫn mua được. Vậy lợi ích theo đường này đạt cực tiểu tại giá ban đầu, và đạo hàm bằng $0$ chính là Roy.
+===
+Hold the bundle fixed, change prices, and hand over exactly enough money to buy the old bundle. The person cannot lose, since the old bundle is affordable. So along this path utility is lowest at the initial price, and the zero derivative is Roy's identity.
+@@ step 1
+(a) Các tính chất cơ bản.
+--
+Liên tục và thuần nhất: thẻ Cầu Marshall, phần (a) và (d). Nếu $p'\ge p$ thì $B(p',w)\subseteq B(p,w)$, nên $v(p',w)\le v(p,w)$. Cho $w'>w$ và $x\in x(p,w)$. $x$ mua được ở $w'$ nhưng $p\cdot x\le w<w'$. Theo luật Walras $x$ không tối ưu ở $w'$, nên $v(p,w')>u(x)=v(p,w)$.
+===
+(a) Basic properties.
+--
+Continuity and homogeneity: Marshallian demand card, parts (a) and (d). If $p'\ge p$, then $B(p',w)\subseteq B(p,w)$, so $v(p',w)\le v(p,w)$. Let $w'>w$ and $x\in x(p,w)$. $x$ is affordable at $w'$ but $p\cdot x\le w<w'$. By Walras' law $x$ is not optimal at $w'$, so $v(p,w')>u(x)=v(p,w)$.
+@@ step
+(b) Tựa lồi.
+--
+Cho $v(p,w)\le c$, $v(p',w')\le c$ và $(p'',w'')=t(p,w)+(1-t)(p',w')$. Nếu $p''\cdot x\le w''$ thì $p\cdot x\le w$ hoặc $p'\cdot x\le w'$, vì nếu cả hai sai, nhân với $t$ và $1-t$ rồi cộng sẽ được $p''\cdot x>w''$. Trong cả hai trường hợp $u(x)\le c$. Vậy $v(p'',w'')\le c$. Bước này không dùng gì về $u$.
+===
+(b) Quasiconvexity.
+--
+Let $v(p,w)\le c$, $v(p',w')\le c$ and $(p'',w'')=t(p,w)+(1-t)(p',w')$. If $p''\cdot x\le w''$, then $p\cdot x\le w$ or $p'\cdot x\le w'$, because if both failed, weighting by $t$ and $1-t$ and adding would give $p''\cdot x>w''$. In either case $u(x)\le c$. So $v(p'',w'')\le c$. This step uses nothing about $u$.
+@@ step 1,2,3
+(c) Đồng nhất thức Roy.
+--
+Lấy $\bar x\in x(\bar p,\bar w)$ bất kỳ. Theo luật Walras $\bar p\cdot\bar x=\bar w$. Đặt $\phi(p)=v(p,p\cdot\bar x)$ với $p$ gần $\bar p$. Rổ $\bar x$ mua được ở $(p,p\cdot\bar x)$, nên $\phi(p)\ge u(\bar x)=v(\bar p,\bar w)=\phi(\bar p)$. Vậy $\phi$ đạt cực tiểu tại $\bar p$. Theo quy tắc dây chuyền,
+$$0=\nabla\phi(\bar p)=\nabla_pv(\bar p,\bar w)+\partial_wv(\bar p,\bar w)\,\bar x.$$
+Chia cho $\partial_wv>0$. Vế phải không phụ thuộc cách chọn $\bar x$, nên $x(\bar p,\bar w)$ chỉ có một phần tử.
+===
+(c) Roy's identity.
+--
+Take any $\bar x\in x(\bar p,\bar w)$. By Walras' law $\bar p\cdot\bar x=\bar w$. Put $\phi(p)=v(p,p\cdot\bar x)$ for $p$ near $\bar p$. The bundle $\bar x$ is affordable at $(p,p\cdot\bar x)$, so $\phi(p)\ge u(\bar x)=v(\bar p,\bar w)=\phi(\bar p)$. Hence $\phi$ has a minimum at $\bar p$. By the chain rule,
+$$0=\nabla\phi(\bar p)=\nabla_pv(\bar p,\bar w)+\partial_wv(\bar p,\bar w)\,\bar x.$$
+Divide by $\partial_wv>0$. The resulting expression does not depend on which $\bar x$ was chosen, so $x(\bar p,\bar w)$ is a singleton.
+@@ step 1
+(d) Khả vi qua định lý bao.
+--
+Cầu là hàm liên tục (tựa lõm chặt), nên ở gần $(p,w)$ vẫn có $x_k>0$. Dùng luật Walras để khử hàng $k$: ở gần $(p,w)$,
+$$v(p,w)=\max_{x_{-k}\in K}u\Big(x_{-k},\ \tfrac1{p_k}\big(w-\textstyle\sum_{\ell\ne k}p_\ell x_\ell\big)\Big),$$
+với $K$ là một lân cận compact cố định của $x^*_{-k}$ trong $\mathbb{R}^{L-1}_+$, đủ nhỏ để tọa độ $k$ luôn dương. Tập chọn không còn phụ thuộc tham số và nghiệm duy nhất, nên định lý bao áp dụng cho từng tham số:
+$$\partial_wv=\frac{\partial_ku}{p_k}=\lambda,\qquad\partial_{p_\ell}v=-\frac{\partial_ku}{p_k}x^*_\ell\ (\ell\ne k),\qquad\partial_{p_k}v=-\frac{\partial_ku}{p_k^2}\Big(w-\sum_{\ell\ne k}p_\ell x^*_\ell\Big)=-\lambda x^*_k.$$
+Các đạo hàm riêng này liên tục theo $(p,w)$ vì cầu liên tục, nên $v$ khả vi liên tục (thẻ Đạo hàm nhiều biến, phần (b)).
+===
+(d) Differentiability from the envelope theorem.
+--
+Demand is a continuous function (strict quasiconcavity), so $x_k>0$ still holds near $(p,w)$. Use Walras' law to eliminate good $k$: near $(p,w)$,
+$$v(p,w)=\max_{x_{-k}\in K}u\Big(x_{-k},\ \tfrac1{p_k}\big(w-\textstyle\sum_{\ell\ne k}p_\ell x_\ell\big)\Big),$$
+where $K$ is a fixed compact neighbourhood of $x^*_{-k}$ in $\mathbb{R}^{L-1}_+$, small enough for coordinate $k$ to stay positive. The choice set no longer depends on the parameters and the solution is unique, so the envelope theorem applies to each parameter:
+$$\partial_wv=\frac{\partial_ku}{p_k}=\lambda,\qquad\partial_{p_\ell}v=-\frac{\partial_ku}{p_k}x^*_\ell\ (\ell\ne k),\qquad\partial_{p_k}v=-\frac{\partial_ku}{p_k^2}\Big(w-\sum_{\ell\ne k}p_\ell x^*_\ell\Big)=-\lambda x^*_k.$$
+These partial derivatives are continuous in $(p,w)$ because demand is continuous, so $v$ is continuously differentiable (the card on derivatives in several variables, part (b)).
+@@ use Ước lượng hệ cầu | Estimating demand systems
+Các mô hình như translog và AIDS bắt đầu từ một dạng hàm cho $v$ hoặc hàm chi tiêu, rồi suy ra phương trình cầu bằng Roy hoặc Shephard. Nhờ vậy hệ cầu tự thỏa các ràng buộc của lý thuyết mà không phải giải bài toán tối ưu.
+===
+Models such as translog and AIDS start from a functional form for $v$ or for the expenditure function and derive demand equations by Roy or Shephard. The system then satisfies the restrictions of theory without solving an optimization problem.
+@@ use Ai chịu thiệt khi giá tăng | Who bears a price increase
+Chia Roy cho $\lambda$: thiệt hại quy ra tiền của một thay đổi giá nhỏ là $x_\ell\,dp_\ell$. Các nghiên cứu về phân phối gánh nặng của thuế năng lượng hay thuế carbon dùng tỷ trọng chi tiêu $p_\ell x_\ell/w$ làm thước đo bậc nhất vì lý do này.
+===
+Dividing Roy by $\lambda$: the money value of the loss from a small price change is $x_\ell\,dp_\ell$. This is why studies of the incidence of energy or carbon taxes use the budget share $p_\ell x_\ell/w$ as a first-order measure.
+@@ pit
+**Quên rằng $\lambda$ phụ thuộc cách chọn $u$.** Với $\tilde u=\phi\circ u$, $\lambda$ được nhân với $\phi'$. Tỷ số ở Roy thì không đổi. So sánh $\lambda$ giữa hai người cần thêm giả định so sánh lợi ích.
+===
+**Forgetting that $\lambda$ depends on the choice of $u$.** With $\tilde u=\phi\circ u$, $\lambda$ is multiplied by $\phi'$. The ratio in Roy's identity is unchanged. Comparing $\lambda$ across people needs an extra assumption on interpersonal comparison.
+@@ pit
+**Viết $v$ lồi theo giá.** $v$ chỉ tựa lồi. Tính lồi không giữ được qua biến đổi tăng ngặt, tính tựa lồi thì có.
+===
+**Writing that $v$ is convex in prices.** It is only quasiconvex. Convexity does not survive strictly increasing transformations; quasiconvexity does.
+@@ ex 1
+$u=\sqrt{x_1x_2}$. (a) Tính $v(p,w)$. (b) Dùng Roy để tìm lại cầu. (c) Lặp lại với $\tilde u=\ln x_1+\ln x_2$ và so sánh $\lambda$.
+===
+$u=\sqrt{x_1x_2}$. (a) Compute $v(p,w)$. (b) Use Roy to recover demand. (c) Repeat with $\tilde u=\ln x_1+\ln x_2$ and compare $\lambda$.
+@@ hint
+Cầu là $(w/2p_1,w/2p_2)$.
+===
+Demand is $(w/2p_1,w/2p_2)$.
+@@ sol
+(a) $v=\dfrac{w}{2\sqrt{p_1p_2}}$.
+
+(b) $\partial_{p_1}v=-\dfrac{w}{4p_1\sqrt{p_1p_2}}$, $\partial_wv=\dfrac1{2\sqrt{p_1p_2}}$. Tỷ số đổi dấu là $\dfrac{w}{2p_1}$.
+
+(c) $\tilde v=2\ln w-\ln p_1-\ln p_2-2\ln2$, $\partial_{p_1}\tilde v=-1/p_1$, $\partial_w\tilde v=2/w$. Tỷ số vẫn là $w/2p_1$. $\lambda$ đổi từ $\dfrac1{2\sqrt{p_1p_2}}$, không phụ thuộc $w$, sang $2/w$.
+===
+(a) $v=\dfrac{w}{2\sqrt{p_1p_2}}$.
+
+(b) $\partial_{p_1}v=-\dfrac{w}{4p_1\sqrt{p_1p_2}}$, $\partial_wv=\dfrac1{2\sqrt{p_1p_2}}$. Minus the ratio is $\dfrac{w}{2p_1}$.
+
+(c) $\tilde v=2\ln w-\ln p_1-\ln p_2-2\ln2$, $\partial_{p_1}\tilde v=-1/p_1$, $\partial_w\tilde v=2/w$. The ratio is again $w/2p_1$. $\lambda$ changes from $\dfrac1{2\sqrt{p_1p_2}}$, which does not depend on $w$, to $2/w$.
+@@ ex 2
+Cho $v(p,w)=w\Big(\dfrac1{p_1}+\dfrac1{p_2}\Big)$. (a) Kiểm tra tính thuần nhất và tựa lồi. (b) Tìm cầu. (c) Chứng minh $u(x)=(\sqrt{x_1}+\sqrt{x_2})^2$ sinh ra $v$ này.
+===
+Let $v(p,w)=w\Big(\dfrac1{p_1}+\dfrac1{p_2}\Big)$. (a) Check homogeneity and quasiconvexity. (b) Find demand. (c) Show that $u(x)=(\sqrt{x_1}+\sqrt{x_2})^2$ generates this $v$.
+@@ hint
+(a) Với $w>0$, $v\le c$ khi và chỉ khi $\frac1{p_1}+\frac1{p_2}\le\frac cw$. Xét $g(p)=\big(\frac1{p_1}+\frac1{p_2}\big)^{-1}$.
+===
+(a) For $w>0$, $v\le c$ if and only if $\frac1{p_1}+\frac1{p_2}\le\frac cw$. Consider $g(p)=\big(\frac1{p_1}+\frac1{p_2}\big)^{-1}$.
+@@ sol
+(a) Thuần nhất bậc $0$: rõ. $v\le c\iff w\le c\,g(p)$. $g(p)=\dfrac{p_1p_2}{p_1+p_2}$ thuần nhất bậc $1$ và tựa lõm (vì $\frac1{p_1}+\frac1{p_2}$ lồi), nên lõm (thẻ Hàm thuần nhất, phần (c)). Tập $\{(p,w):w\le c\,g(p)\}$ lồi với $c>0$.
+
+(b) $\partial_{p_1}v=-w/p_1^2$, $\partial_wv=\dfrac{p_1+p_2}{p_1p_2}$, nên $x_1=\dfrac{w\,p_2}{p_1(p_1+p_2)}$, và đối xứng cho $x_2$. Tổng chi tiêu: $\dfrac{w(p_2+p_1)}{p_1+p_2}=w$.
+
+(c) Theo Cauchy–Schwarz, $\sqrt{x_1}+\sqrt{x_2}=\sum\sqrt{p_\ell x_\ell}\,\frac1{\sqrt{p_\ell}}\le\sqrt{w}\sqrt{\tfrac1{p_1}+\tfrac1{p_2}}$, dấu bằng khi $p_\ell x_\ell$ tỷ lệ với $1/p_\ell$, đúng là cầu ở (b). Bình phương hai vế.
+===
+(a) Homogeneity of degree $0$ is clear. $v\le c\iff w\le c\,g(p)$. $g(p)=\dfrac{p_1p_2}{p_1+p_2}$ is homogeneous of degree $1$ and quasiconcave (because $\frac1{p_1}+\frac1{p_2}$ is convex), hence concave (homogeneous functions card, part (c)). The set $\{(p,w):w\le c\,g(p)\}$ is convex for $c>0$.
+
+(b) $\partial_{p_1}v=-w/p_1^2$, $\partial_wv=\dfrac{p_1+p_2}{p_1p_2}$, so $x_1=\dfrac{w\,p_2}{p_1(p_1+p_2)}$, and symmetrically for $x_2$. Total spending: $\dfrac{w(p_2+p_1)}{p_1+p_2}=w$.
+
+(c) By Cauchy–Schwarz, $\sqrt{x_1}+\sqrt{x_2}=\sum\sqrt{p_\ell x_\ell}\,\frac1{\sqrt{p_\ell}}\le\sqrt{w}\sqrt{\tfrac1{p_1}+\tfrac1{p_2}}$, with equality when $p_\ell x_\ell$ is proportional to $1/p_\ell$, which is the demand in (b). Square both sides.
+@@ ex 3
+**Khôi phục $u$ từ $v$.** Cho $u$ liên tục, tựa lõm và đơn điệu mạnh trên $\mathbb{R}^L_+$, và $x\gg0$. Chứng minh
+$$u(x)=\min_{p\gg0}v(p,p\cdot x).$$
+===
+**Recovering $u$ from $v$.** Let $u$ be continuous, quasiconcave and strongly monotone on $\mathbb{R}^L_+$, and $x\gg0$. Prove that
+$$u(x)=\min_{p\gg0}v(p,p\cdot x).$$
+@@ hint
+Chiều $\le$ là định nghĩa. Để có dấu bằng, tách $x$ khỏi $\{y:u(y)>u(x)\}$ bằng một mức giá.
+===
+The inequality $\le$ is the definition. For equality, separate $x$ from $\{y:u(y)>u(x)\}$ by a price.
+@@ sol
+*Chiều $\le$.* $x$ mua được ở $(p,p\cdot x)$, nên $u(x)\le v(p,p\cdot x)$ với mọi $p\gg0$.
+
+*Đạt dấu bằng.* $U=\{y\in\mathbb{R}^L_+:u(y)>u(x)\}$ lồi vì $u$ tựa lõm, khác rỗng, và $x\notin U$. Định lý siêu phẳng tách cho $p\ne0$ với $p\cdot y\ge p\cdot x$ với mọi $y\in U$. Vì $x+e_\ell\in U$, $p_\ell\ge0$. Vì $x\gg0$, $p\cdot x>0$.
+
+*Nếu $u(y)>u(x)$ thì $p\cdot y>p\cdot x$.* Theo liên tục, $ty\in U$ với $t<1$ đủ gần $1$. Nếu $p\cdot y=p\cdot x>0$ thì $p\cdot ty<p\cdot x$, trái với cách chọn $p$.
+
+*$p\gg0$.* Nếu $p_\ell=0$ thì $x+e_\ell\in U$ có $p\cdot(x+e_\ell)=p\cdot x$, trái với điều vừa chứng minh.
+
+Vậy ở $(p,p\cdot x)$ không rổ nào mua được mà tốt hơn $x$, tức $v(p,p\cdot x)=u(x)$. Người tiêu dùng chọn giá xấu nhất cho mình thì đọc lại được $u$.
+===
+*Inequality $\le$.* $x$ is affordable at $(p,p\cdot x)$, so $u(x)\le v(p,p\cdot x)$ for all $p\gg0$.
+
+*Equality is attained.* $U=\{y\in\mathbb{R}^L_+:u(y)>u(x)\}$ is convex because $u$ is quasiconcave, it is nonempty, and $x\notin U$. A separating hyperplane gives $p\ne0$ with $p\cdot y\ge p\cdot x$ for all $y\in U$. Since $x+e_\ell\in U$, $p_\ell\ge0$. Since $x\gg0$, $p\cdot x>0$.
+
+*If $u(y)>u(x)$ then $p\cdot y>p\cdot x$.* By continuity $ty\in U$ for $t<1$ close to $1$. If $p\cdot y=p\cdot x>0$, then $p\cdot ty<p\cdot x$, contradicting the choice of $p$.
+
+*$p\gg0$.* If $p_\ell=0$, then $x+e_\ell\in U$ has $p\cdot(x+e_\ell)=p\cdot x$, contradicting the previous point.
+
+So at $(p,p\cdot x)$ no affordable bundle is better than $x$, that is $v(p,p\cdot x)=u(x)$. Choosing the worst prices for the consumer reads $u$ back.
+@@ note $v(p,w)$
+hàm lợi ích gián tiếp
+===
+indirect utility
+@@ note $\lambda$
+giá trị biên của thu nhập, bằng $\partial_wv$
+===
+the marginal value of income, equal to $\partial_wv$
+@@ src levin-milgrom-consumer | Proposition 7 | - | 6 | 3 Indirect Utility | verified
+@@ src levin-milgrom-consumer | Proposition 10 (Roy) | - | 12 | 4 Demand with Derivatives | verified
+@@ src mwg | Propositions 3.D.3, 3.G.4 | - | - | 3.D, 3.G | to_check

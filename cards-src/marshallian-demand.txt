@@ -1,0 +1,238 @@
+@@ id marshallian-demand | marshallian-demand | 2 | 2.1 | 3 | preference-utility berge-maximum kkt-sufficiency
+@@ title
+Cầu Marshall
+===
+Marshallian demand
+@@ hook
+Giá xăng tăng thêm một đồng. Lượng cầu thay đổi một chút, hay có thể nhảy hẳn sang một phương án khác?
+===
+The price of fuel rises by one cent. Does demand change a little, or can it jump to a different option altogether?
+@@ intuition
+Người tiêu dùng chọn rổ tốt nhất trong tập ngân sách. Tập này đóng và bị chặn khi mọi giá dương, nên có rổ tốt nhất. Nếu luôn có thứ gì đó gần kề tốt hơn, sẽ không còn tiền thừa.
+
+Độ cong của đường bàng quan quyết định phần còn lại. Nếu người đó thích pha trộn, nghiệm là duy nhất và dịch chuyển liên tục theo giá. Nếu thích cực đoan, hai rổ rất khác nhau có thể cùng tốt nhất, và cầu nhảy từ rổ này sang rổ kia.
+===
+The consumer picks the best bundle in the budget set. That set is closed and bounded when all prices are positive, so a best bundle exists. If something nearby is always better, no money is left over.
+
+The curvature of indifference curves settles the rest. If the consumer likes mixtures, the solution is unique and moves continuously with prices. If the consumer likes extremes, two very different bundles can tie, and demand jumps from one to the other.
+@@ def cầu Marshall $x(p,w)$ | Marshallian demand $x(p,w)$
+Tập nghiệm của $\max u(x)$ với $x\in B(p,w)=\{x\in\mathbb{R}^L_+:p\cdot x\le w\}$. Khi tập này có đúng một phần tử, viết $x(p,w)$ cho chính phần tử đó.
+===
+The set of solutions of $\max u(x)$ over $x\in B(p,w)=\{x\in\mathbb{R}^L_+:p\cdot x\le w\}$. When the set has exactly one element, $x(p,w)$ denotes that element.
+@@ def không bão hòa địa phương (LNS) | local nonsatiation (LNS)
+Với mọi $x\in\mathbb{R}^L_+$ và $\varepsilon>0$ có $y\in\mathbb{R}^L_+$ với $|y-x|<\varepsilon$ và $u(y)>u(x)$.
+===
+For every $x\in\mathbb{R}^L_+$ and $\varepsilon>0$ there is $y\in\mathbb{R}^L_+$ with $|y-x|<\varepsilon$ and $u(y)>u(x)$.
+@@ statement
+Cho $u:\mathbb{R}^L_+\to\mathbb{R}$ liên tục, $p\gg0$, $w>0$.
+
+(a) **Tồn tại và thuần nhất.** $x(p,w)$ khác rỗng và compact, $x(\lambda p,\lambda w)=x(p,w)$ với mọi $\lambda>0$.
+
+(b) **Luật Walras.** Nếu $u$ không bão hòa địa phương, $p\cdot x=w$ với mọi $x\in x(p,w)$.
+
+(c) **Hình dạng.** Nếu $u$ tựa lõm, $x(p,w)$ lồi. Nếu $u$ tựa lõm chặt, $x(p,w)$ có đúng một phần tử.
+
+(d) **Liên tục.** Trên $\{(p,w):p\gg0,\ w>0\}$ ánh xạ $x(\cdot,\cdot)$ là uhc với giá trị compact, và $v(p,w)=\max_{B(p,w)}u$ liên tục. Nếu cầu đơn trị ở mọi điểm, nó là hàm liên tục.
+
+(e) **Điều kiện bậc nhất.** Cho $u$ khả vi liên tục và tựa lõm trên một tập mở lồi chứa $\mathbb{R}^L_+$. Nếu $x^*\in x(p,w)$ thì có $\lambda\ge0$ với
+$$\partial_\ell u(x^*)\le\lambda p_\ell\ \text{ (}\ell=1,\dots,L\text{)},\qquad\lambda(w-p\cdot x^*)=0,$$
+với dấu bằng ở bất đẳng thức thứ $\ell$ khi $x^*_\ell>0$.
+Ngược lại, nếu $x^*\in B(p,w)$ thỏa các điều kiện này và $\nabla u(x^*)\ne0$ thì $x^*\in x(p,w)$.
+===
+Let $u:\mathbb{R}^L_+\to\mathbb{R}$ be continuous, $p\gg0$, $w>0$.
+
+(a) **Existence and homogeneity.** $x(p,w)$ is nonempty and compact, and $x(\lambda p,\lambda w)=x(p,w)$ for all $\lambda>0$.
+
+(b) **Walras' law.** If $u$ is locally nonsatiated, $p\cdot x=w$ for all $x\in x(p,w)$.
+
+(c) **Shape.** If $u$ is quasiconcave, $x(p,w)$ is convex. If $u$ is strictly quasiconcave, $x(p,w)$ has exactly one element.
+
+(d) **Continuity.** On $\{(p,w):p\gg0,\ w>0\}$ the correspondence $x(\cdot,\cdot)$ is uhc with compact values, and $v(p,w)=\max_{B(p,w)}u$ is continuous. If demand is single-valued everywhere, it is a continuous function.
+
+(e) **First-order conditions.** Let $u$ be continuously differentiable and quasiconcave on an open convex set containing $\mathbb{R}^L_+$. If $x^*\in x(p,w)$, there is $\lambda\ge0$ with
+$$\partial_\ell u(x^*)\le\lambda p_\ell\ \text{ (}\ell=1,\dots,L\text{)},\qquad\lambda(w-p\cdot x^*)=0,$$
+with equality in the $\ell$-th inequality when $x^*_\ell>0$.
+Conversely, if $x^*\in B(p,w)$ satisfies these conditions and $\nabla u(x^*)\ne0$, then $x^*\in x(p,w)$.
+@@ cond - | $u$ liên tục | $u$ continuous
+@@ role
+Cùng với tập ngân sách compact cho nghiệm (Weierstrass), và cho Berge áp dụng được.
+===
+Together with a compact budget set it gives a solution (Weierstrass) and makes Berge applicable.
+@@ counter
+Một hàng, $p=1$, $w=1$, $u(x)=x$ nếu $x<1$ và $u(x)=0$ nếu $x\ge1$. Cận trên đúng của $u$ trên $[0,1]$ là $1$ và không đạt được.
+===
+One good, $p=1$, $w=1$, $u(x)=x$ if $x<1$ and $u(x)=0$ if $x\ge1$. The supremum of $u$ on $[0,1]$ is $1$ and is not attained.
+@@ weaker
+Để có nghiệm chỉ cần $u$ nửa liên tục trên.
+===
+Upper semicontinuity of $u$ is enough for existence.
+@@ cond - | $p\gg0$ | $p\gg0$
+@@ role
+Làm $B(p,w)$ bị chặn: $x_\ell\le w/p_\ell$.
+===
+It makes $B(p,w)$ bounded: $x_\ell\le w/p_\ell$.
+@@ counter
+$u=x_1+x_2$, $p=(0,1)$: $x_1$ tăng tùy ý, không có nghiệm. Bài tập 3 cho thấy cầu ra vô hạn khi một giá tiến về $0$.
+===
+$u=x_1+x_2$, $p=(0,1)$: $x_1$ can grow without limit and there is no solution. Exercise 3 shows that demand explodes as one price goes to $0$.
+@@ cond lns | $u$ không bão hòa địa phương (trong (b)) | $u$ locally nonsatiated (in (b))
+@@ role
+Nếu còn tiền thừa, mọi điểm đủ gần đều mua được, và một điểm trong số đó tốt hơn.
+===
+If money is left over, every point close enough is affordable, and one of them is better.
+@@ counter
+$u=-(x_1-2)^2-(x_2-2)^2$, $p=(1,1)$, $w=6$. Rổ tốt nhất là $(2,2)$, giá $4<6$.
+===
+$u=-(x_1-2)^2-(x_2-2)^2$, $p=(1,1)$, $w=6$. The best bundle is $(2,2)$, which costs $4<6$.
+@@ weaker
+Yếu hơn tính đơn điệu: vẫn đúng khi vài hàng gây hại, miễn là luôn có hướng làm người đó khá hơn.
+===
+It is weaker than monotonicity: it allows some goods to be bads, as long as some direction always improves matters.
+@@ cond quasi | $u$ tựa lõm chặt (cho đơn trị và liên tục) | $u$ strictly quasiconcave (for a single-valued, continuous demand)
+@@ role
+Hai nghiệm khác nhau thì điểm giữa vẫn mua được và tốt hơn hẳn, nên không thể có hai nghiệm.
+===
+If there were two solutions, their midpoint would be affordable and strictly better, so there cannot be two.
+@@ counter
+$u=x_1^2+x_2^2$, $p_2=1$. Nếu $p_1<1$, cầu là $(w/p_1,0)$. Nếu $p_1>1$, cầu là $(0,w)$. Tại $p_1=1$, cả hai đều tối ưu nhưng điểm giữa thì không: cầu nhảy.
+===
+$u=x_1^2+x_2^2$, $p_2=1$. If $p_1<1$, demand is $(w/p_1,0)$. If $p_1>1$, it is $(0,w)$. At $p_1=1$ both are optimal but their midpoint is not: demand jumps.
+@@ weaker
+Chỉ tựa lõm thì $x(p,w)$ vẫn là tập lồi và uhc, đủ cho Kakutani ở thẻ tồn tại cân bằng.
+===
+With quasiconcavity alone $x(p,w)$ is still convex-valued and uhc, which is enough for Kakutani in the existence of equilibrium.
+@@ sketch
+Phần (a) là Weierstrass, (d) là Berge, (e) là KKT. Phần mới là luật Walras và tính duy nhất, mỗi điều cần một câu.
+===
+Part (a) is Weierstrass, (d) is Berge and (e) is KKT. The new parts are Walras' law and uniqueness, one sentence each.
+@@ step 1,2
+(a) Tồn tại và thuần nhất.
+--
+$B(p,w)$ đóng, bị chặn vì $0\le x_\ell\le w/p_\ell$, và chứa $0$. $u$ liên tục nên đạt cực đại (Weierstrass). Tập nghiệm $\{x\in B(p,w):u(x)\ge v(p,w)\}$ đóng trong một tập compact. Vì $\lambda p\cdot x\le\lambda w\iff p\cdot x\le w$, $B(\lambda p,\lambda w)=B(p,w)$, nên bài toán không đổi.
+===
+(a) Existence and homogeneity.
+--
+$B(p,w)$ is closed, bounded because $0\le x_\ell\le w/p_\ell$, and contains $0$. The continuous $u$ attains its maximum (Weierstrass). The set of solutions $\{x\in B(p,w):u(x)\ge v(p,w)\}$ is closed in a compact set. Since $\lambda p\cdot x\le\lambda w\iff p\cdot x\le w$, $B(\lambda p,\lambda w)=B(p,w)$ and the problem is unchanged.
+@@ step 3
+(b) Luật Walras.
+--
+Giả sử $x\in x(p,w)$ và $p\cdot x<w$. Với $\varepsilon=(w-p\cdot x)/|p|$, mọi $y\in\mathbb{R}^L_+$ có $|y-x|<\varepsilon$ thỏa $p\cdot y\le p\cdot x+|p||y-x|<w$. Tính không bão hòa cho một $y$ như vậy với $u(y)>u(x)$, trái với tối ưu.
+===
+(b) Walras' law.
+--
+Suppose $x\in x(p,w)$ and $p\cdot x<w$. With $\varepsilon=(w-p\cdot x)/|p|$, every $y\in\mathbb{R}^L_+$ with $|y-x|<\varepsilon$ satisfies $p\cdot y\le p\cdot x+|p||y-x|<w$. Nonsatiation provides such a $y$ with $u(y)>u(x)$, contradicting optimality.
+@@ step 4
+(c) Lồi và duy nhất.
+--
+Cho $x,x'\in x(p,w)$, $t\in(0,1)$, $z=tx+(1-t)x'$. $z\in B(p,w)$ vì tập này lồi. Tựa lõm cho $u(z)\ge\min\{u(x),u(x')\}=v(p,w)$, nên $z$ tối ưu. Nếu tựa lõm chặt và $x\ne x'$ thì $u(z)>v(p,w)$, vô lý.
+===
+(c) Convexity and uniqueness.
+--
+Let $x,x'\in x(p,w)$, $t\in(0,1)$ and $z=tx+(1-t)x'$. $z\in B(p,w)$ because the set is convex. Quasiconcavity gives $u(z)\ge\min\{u(x),u(x')\}=v(p,w)$, so $z$ is optimal. If $u$ is strictly quasiconcave and $x\ne x'$, then $u(z)>v(p,w)$, which is impossible.
+@@ step 1,2,4
+(d) Liên tục.
+--
+Thẻ Correspondence, phần (d), cho $B$ liên tục với giá trị compact khác rỗng trên $p\gg0$, $w\ge0$. $u$ liên tục. Định lý Berge cho cả hai kết luận, và một correspondence uhc đơn trị là hàm liên tục.
+===
+(d) Continuity.
+--
+Part (d) of the Correspondences card shows that $B$ is continuous with nonempty compact values on $p\gg0$, $w\ge0$. $u$ is continuous. The Berge theorem gives both conclusions, and a single-valued uhc correspondence is a continuous function.
+@@ step 1,2
+(e) Điều kiện bậc nhất.
+--
+Các ràng buộc $p\cdot x-w\le0$ và $-x_\ell\le0$ tuyến tính, nên KKT là điều kiện cần (thẻ KKT và CQ). Với $\mu_\ell\ge0$ là nhân tử của $-x_\ell\le0$: $\nabla u(x^*)=\lambda p-\mu$ và $\mu_\ell x^*_\ell=0$, đúng là điều kiện đã nêu. Chiều ngược lại là phần (b) của thẻ Khi nào KKT là đủ (Arrow và Enthoven): $u$ tựa lõm, ràng buộc tuyến tính, $\nabla u(x^*)\ne0$.
+===
+(e) First-order conditions.
+--
+The constraints $p\cdot x-w\le0$ and $-x_\ell\le0$ are linear, so KKT is necessary (the KKT and constraint qualification card). With $\mu_\ell\ge0$ the multiplier of $-x_\ell\le0$: $\nabla u(x^*)=\lambda p-\mu$ and $\mu_\ell x^*_\ell=0$, which is the stated condition. The converse is part (b) of the card on when KKT is sufficient (Arrow and Enthoven): $u$ quasiconcave, linear constraints, $\nabla u(x^*)\ne0$.
+@@ use Cân bằng tổng thể | General equilibrium
+Luật Walras gộp qua các hộ cho $p\cdot z(p)=0$ với $z$ là cầu dư. Tính liên tục và tính lồi ở (c), (d) là đúng những gì Kakutani cần để có cân bằng.
+===
+Walras' law summed over households gives $p\cdot z(p)=0$ for excess demand $z$. The continuity and convexity in (c) and (d) are exactly what Kakutani needs for an equilibrium.
+@@ use Bài toán tiêu dùng của hộ trong vĩ mô | The household problem in macro
+Phương trình Euler là (e) với hàng hóa là tiêu dùng ở các kỳ và giá là $1/(1+r)^t$. Giới hạn vay ứng với một ràng buộc thêm, và dấu $\le$ ở (e) xuất hiện lại.
+===
+The Euler equation is (e) when goods are consumption at different dates and prices are $1/(1+r)^t$. A borrowing limit is an additional constraint, and the inequality in (e) reappears.
+@@ pit
+**Đặt $\partial_1u/\partial_2u=p_1/p_2$ mà không xét góc.** Với $u=\ln x_1+x_2$ và thu nhập thấp, nghiệm của phương trình này cho $x_2<0$. Phải dùng dạng có dấu $\le$. Xem bài tập 2.
+===
+**Setting $\partial_1u/\partial_2u=p_1/p_2$ without checking corners.** For $u=\ln x_1+x_2$ and low income, the solution of this equation has $x_2<0$. The form with inequalities is required. See exercise 2.
+@@ pit
+**Nghĩ rằng không bão hòa địa phương nghĩa là mọi hàng đều tốt.** Nó chỉ nói luôn có một điểm gần kề tốt hơn. Rác thải có thể nằm trong rổ.
+===
+**Thinking that local nonsatiation means every good is desirable.** It says only that some nearby point is better. Garbage can be in the bundle.
+@@ ex 1
+Tính cầu với $p\gg0$, $w>0$: (a) $u=x_1^{a}x_2^{1-a}$, $0<a<1$; (b) $u=\min\{x_1,2x_2\}$. Kiểm tra luật Walras và tính thuần nhất.
+===
+Compute demand for $p\gg0$, $w>0$: (a) $u=x_1^{a}x_2^{1-a}$, $0<a<1$; (b) $u=\min\{x_1,2x_2\}$. Check Walras' law and homogeneity.
+@@ hint
+(b) Tại nghiệm $x_1=2x_2$.
+===
+(b) At the solution $x_1=2x_2$.
+@@ sol
+(a) Nghiệm trong vì $u=0$ trên biên. $\frac{a}{1-a}\frac{x_2}{x_1}=\frac{p_1}{p_2}$ và $p\cdot x=w$ cho $x_1=aw/p_1$, $x_2=(1-a)w/p_2$.
+
+(b) $x_1=2x_2$ và $2p_1x_2+p_2x_2=w$: $x_2=\dfrac{w}{2p_1+p_2}$, $x_1=\dfrac{2w}{2p_1+p_2}$.
+
+Cả hai có $p\cdot x=w$ và không đổi khi nhân $(p,w)$ với $\lambda$.
+===
+(a) The solution is interior because $u=0$ on the boundary. $\frac{a}{1-a}\frac{x_2}{x_1}=\frac{p_1}{p_2}$ and $p\cdot x=w$ give $x_1=aw/p_1$, $x_2=(1-a)w/p_2$.
+
+(b) $x_1=2x_2$ and $2p_1x_2+p_2x_2=w$: $x_2=\dfrac{w}{2p_1+p_2}$, $x_1=\dfrac{2w}{2p_1+p_2}$.
+
+Both satisfy $p\cdot x=w$ and are unchanged when $(p,w)$ is multiplied by $\lambda$.
+@@ ex 2
+$u(x)=\ln x_1+x_2$, $p\gg0$, $w>0$. (a) Tìm cầu, kể cả nghiệm góc. (b) Tính $\lambda$ ở mỗi vùng. (c) Cầu hàng $1$ có phụ thuộc thu nhập không?
+===
+$u(x)=\ln x_1+x_2$, $p\gg0$, $w>0$. (a) Find demand, including the corner solution. (b) Compute $\lambda$ in each region. (c) Does the demand for good $1$ depend on income?
+@@ hint
+Điều kiện cho $x_2$ là $1\le\lambda p_2$, dấu bằng khi $x_2>0$.
+===
+The condition for $x_2$ is $1\le\lambda p_2$, with equality when $x_2>0$.
+@@ sol
+$1/x_1=\lambda p_1$ vì $x_1>0$.
+
+*$x_2>0$:* $\lambda=1/p_2$, $x_1=p_2/p_1$, $x_2=w/p_2-1$. Cần $w>p_2$.
+
+*$x_2=0$:* $x_1=w/p_1$, $\lambda=1/w$, và $1\le p_2/w$, tức $w\le p_2$.
+
+(c) Không khi $w>p_2$, có khi $w\le p_2$. Đây là lý do phát biểu không có hiệu ứng thu nhập luôn kèm điều kiện thu nhập đủ cao. $u$ không xác định tại $x_1=0$, nhưng điểm đó không bao giờ được chọn.
+===
+$1/x_1=\lambda p_1$ because $x_1>0$.
+
+*$x_2>0$:* $\lambda=1/p_2$, $x_1=p_2/p_1$, $x_2=w/p_2-1$. This requires $w>p_2$.
+
+*$x_2=0$:* $x_1=w/p_1$, $\lambda=1/w$, and $1\le p_2/w$, that is $w\le p_2$.
+
+(c) Not when $w>p_2$; it does when $w\le p_2$. This is why the absence of income effects always comes with the condition that income is high enough. $u$ is undefined at $x_1=0$, but that point is never chosen.
+@@ ex 3
+Cho $u$ liên tục và đơn điệu mạnh trên $\mathbb{R}^L_+$. Cho $p^n\to p$ với $p^n\gg0$, $p\ge0$, $p\ne0$, $p_\ell=0$ với một $\ell$ nào đó, $w>0$, và $x^n\in x(p^n,w)$. Chứng minh $|x^n|\to\infty$. Kết quả này dùng để xử lý biên của đơn hình giá khi chứng minh cân bằng tồn tại.
+===
+Let $u$ be continuous and strongly monotone on $\mathbb{R}^L_+$. Let $p^n\to p$ with $p^n\gg0$, $p\ge0$, $p\ne0$, $p_\ell=0$ for some $\ell$, $w>0$, and $x^n\in x(p^n,w)$. Prove that $|x^n|\to\infty$. This result handles the boundary of the price simplex in proofs that an equilibrium exists.
+@@ hint
+Nếu không, một dãy con hội tụ về $x$. Chứng minh $x$ tối ưu ở giá $p$, rồi thêm một ít hàng $\ell$.
+===
+Otherwise a subsequence converges to some $x$. Show that $x$ is optimal at $p$, then add a little of good $\ell$.
+@@ sol
+Giả sử một dãy con bị chặn. Lấy tiếp dãy con để $x^n\to x$. Khi đó $p\cdot x\le w$.
+
+*$x$ tối ưu ở $(p,w)$.* Cho $y\ge0$ với $p\cdot y\le w$ và $t\in(0,1)$. Vì $w>0$, $p\cdot ty\le tw<w$, nên $p^n\cdot ty<w$ với $n$ lớn, và $u(x^n)\ge u(ty)$. Cho $n\to\infty$ rồi $t\to1$: $u(x)\ge u(y)$.
+
+*Mâu thuẫn.* $p_\ell=0$ nên $x+e_\ell$ có cùng giá với $x$ và mua được, nhưng $u(x+e_\ell)>u(x)$ theo tính đơn điệu mạnh.
+===
+Suppose some subsequence is bounded. Pass to a further subsequence with $x^n\to x$. Then $p\cdot x\le w$.
+
+*$x$ is optimal at $(p,w)$.* Let $y\ge0$ with $p\cdot y\le w$ and $t\in(0,1)$. Since $w>0$, $p\cdot ty\le tw<w$, so $p^n\cdot ty<w$ for large $n$ and $u(x^n)\ge u(ty)$. Let $n\to\infty$ and then $t\to1$: $u(x)\ge u(y)$.
+
+*Contradiction.* $p_\ell=0$, so $x+e_\ell$ costs the same as $x$ and is affordable, but $u(x+e_\ell)>u(x)$ by strong monotonicity.
+@@ note $x(p,w)$
+cầu Marshall ở giá $p$ và thu nhập $w$
+===
+Marshallian demand at prices $p$ and income $w$
+@@ note $B(p,w)$
+tập ngân sách $\{x\in\mathbb{R}^L_+:p\cdot x\le w\}$
+===
+the budget set $\{x\in\mathbb{R}^L_+:p\cdot x\le w\}$
+@@ src levin-milgrom-consumer | Propositions 1 to 5 | - | 3 | 2 Marshallian Demand | verified
+@@ src levin-milgrom-consumer | Proposition 8 | - | 9 | 4 Demand with Derivatives | verified
+@@ src mwg | Proposition 3.D.2 | - | - | 3.D | to_check

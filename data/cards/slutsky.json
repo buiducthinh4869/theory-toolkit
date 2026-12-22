@@ -1,0 +1,293 @@
+{
+ "id": "slutsky",
+ "layer": 2,
+ "module": "2.1",
+ "order": 6,
+ "title": {
+  "vi": "Phương trình Slutsky",
+  "en": "The Slutsky equation"
+ },
+ "hook": {
+  "vi": "Giá gạo tăng mà một hộ nghèo lại mua nhiều gạo hơn. Điều đó có trái với lý thuyết người tiêu dùng không?",
+  "en": "The price of rice rises and a poor household buys more rice. Does that contradict consumer theory?"
+ },
+ "intuition": {
+  "vi": "Một thay đổi giá làm hai việc cùng lúc. Nó đổi tỷ giá giữa các hàng, và nó làm người mua nghèo đi hay giàu lên. Phương trình Slutsky tách hai việc này.\n\nPhần thứ nhất, khi được bù tiền để không nghèo đi, luôn đẩy lượng mua ngược chiều giá. Phần thứ hai có thể đi theo chiều nào cũng được. Hàng Giffen là khi phần thứ hai thắng: hàng đó phải là hàng cấp thấp và chiếm phần lớn chi tiêu.",
+  "en": "A price change does two things at once. It changes the rate of exchange between goods, and it makes the buyer poorer or richer. The Slutsky equation separates the two.\n\nThe first part, when money is handed over so that the buyer is not poorer, always pushes the quantity against the price. The second part can go either way. A Giffen good is one for which the second part wins: the good must be inferior and take a large share of spending."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "ma trận Slutsky $S(p,w)$",
+    "en": "Slutsky matrix $S(p,w)$"
+   },
+   "text": {
+    "vi": "$S_{\\ell k}(p,w)=\\dfrac{\\partial x_\\ell(p,w)}{\\partial p_k}+x_k(p,w)\\dfrac{\\partial x_\\ell(p,w)}{\\partial w}$, tức $S=D_px+D_wx\\,x^\\top$.",
+    "en": "$S_{\\ell k}(p,w)=\\dfrac{\\partial x_\\ell(p,w)}{\\partial p_k}+x_k(p,w)\\dfrac{\\partial x_\\ell(p,w)}{\\partial w}$, that is $S=D_px+D_wx\\,x^\\top$."
+   }
+  },
+  {
+   "term": {
+    "vi": "hàng thường, hàng cấp thấp, hàng Giffen",
+    "en": "normal, inferior and Giffen goods"
+   },
+   "text": {
+    "vi": "Tại $(p,w)$, hàng $\\ell$ là hàng thường nếu $\\partial x_\\ell/\\partial w\\ge0$, cấp thấp nếu $\\partial x_\\ell/\\partial w<0$, và Giffen nếu $\\partial x_\\ell/\\partial p_\\ell>0$.",
+    "en": "At $(p,w)$ good $\\ell$ is normal if $\\partial x_\\ell/\\partial w\\ge0$, inferior if $\\partial x_\\ell/\\partial w<0$, and Giffen if $\\partial x_\\ell/\\partial p_\\ell>0$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ liên tục, không bão hòa địa phương, tựa lõm chặt. Cho $p\\gg0$, $w>0$, $\\bar u=v(p,w)>u(0)$, và $x(\\cdot,\\cdot)$ khả vi liên tục ở gần $(p,w)$.\n\n(a) **Slutsky.** Với mọi $\\ell,k$, các đạo hàm lấy tại $(p,w)$ và $(p,\\bar u)$:\n$$\\frac{\\partial x_\\ell}{\\partial p_k}=\\underbrace{\\frac{\\partial h_\\ell}{\\partial p_k}}_{\\text{substitution}}-\\underbrace{x_k\\frac{\\partial x_\\ell}{\\partial w}}_{\\text{income}}.$$\n\n(b) $S(p,w)=D_ph(p,\\bar u)=D^2_pe(p,\\bar u)$ **đối xứng**, **nửa xác định âm**, và $S(p,w)p=0$, $p^\\top S(p,w)=0$.\n\n(c) $S_{\\ell\\ell}\\le0$. Vì vậy hàng thường có cầu không tăng theo giá của chính nó, và mọi hàng Giffen đều là hàng cấp thấp.\n\n(d) **Các ràng buộc cộng tính** (chỉ cần luật Walras và tính thuần nhất): $p\\cdot D_wx=1$, $p^\\top D_px=-x^\\top$, $D_px\\,p+w\\,D_wx=0$.",
+  "en": "Let $u:\\mathbb{R}^L_+\\to\\mathbb{R}$ be continuous, locally nonsatiated and strictly quasiconcave. Let $p\\gg0$, $w>0$, $\\bar u=v(p,w)>u(0)$, and let $x(\\cdot,\\cdot)$ be continuously differentiable near $(p,w)$.\n\n(a) **Slutsky.** For all $\\ell,k$, with derivatives at $(p,w)$ and $(p,\\bar u)$:\n$$\\frac{\\partial x_\\ell}{\\partial p_k}=\\underbrace{\\frac{\\partial h_\\ell}{\\partial p_k}}_{\\text{substitution}}-\\underbrace{x_k\\frac{\\partial x_\\ell}{\\partial w}}_{\\text{income}}.$$\n\n(b) $S(p,w)=D_ph(p,\\bar u)=D^2_pe(p,\\bar u)$ is **symmetric** and **negative semidefinite**, and $S(p,w)p=0$, $p^\\top S(p,w)=0$.\n\n(c) $S_{\\ell\\ell}\\le0$. So the demand for a normal good is nonincreasing in its own price, and every Giffen good is inferior.\n\n(d) **Adding-up restrictions** (these need only Walras' law and homogeneity): $p\\cdot D_wx=1$, $p^\\top D_px=-x^\\top$, $D_px\\,p+w\\,D_wx=0$."
+ },
+ "conditions": [
+  {
+   "viz_key": "rational",
+   "cond": {
+    "vi": "Cầu đến từ tối đa hóa một $u$ như trên",
+    "en": "Demand comes from maximizing a $u$ as above"
+   },
+   "role": {
+    "vi": "Làm cho $S$ là Hessian của hàm chi tiêu, một hàm lõm. Tính đối xứng và dấu của $S$ là nội dung của tối ưu, không phải của định nghĩa cầu.",
+    "en": "It makes $S$ the Hessian of the expenditure function, which is concave. Symmetry and the sign of $S$ are the content of optimization, not of the definition of demand."
+   },
+   "counterexample": {
+    "vi": "$x_\\ell=\\dfrac{w\\,p_\\ell}{p_1^2+p_2^2}$ thỏa luật Walras và thuần nhất bậc $0$, nhưng $S_{11}=\\dfrac{w\\,p_2^2}{(p_1^2+p_2^2)^2}>0$. Tại $p=(1,1)$, $w=4$: $S_{11}=1$. Không hàm lợi ích nào sinh ra nó.",
+    "en": "$x_\\ell=\\dfrac{w\\,p_\\ell}{p_1^2+p_2^2}$ satisfies Walras' law and homogeneity of degree $0$, but $S_{11}=\\dfrac{w\\,p_2^2}{(p_1^2+p_2^2)^2}>0$. At $p=(1,1)$, $w=4$: $S_{11}=1$. No utility function generates it."
+   },
+   "weaker": {
+    "vi": "Riêng tính nửa xác định âm chỉ cần WARP (thẻ WARP, phần (d)). Tính đối xứng thì cần tối đa hóa sở thích bắc cầu khi $L\\ge3$.",
+    "en": "Negative semidefiniteness alone needs only WARP (WARP card, part (d)). Symmetry requires maximizing a transitive preference when $L\\ge3$."
+   }
+  },
+  {
+   "viz_key": "normal",
+   "cond": {
+    "vi": "Hàng $\\ell$ là hàng thường (cho luật cầu Marshall ở (c))",
+    "en": "Good $\\ell$ is normal (for the Marshallian law of demand in (c))"
+   },
+   "role": {
+    "vi": "Làm cho hiệu ứng thu nhập cùng chiều với hiệu ứng thay thế.",
+    "en": "It makes the income effect work in the same direction as the substitution effect."
+   },
+   "counterexample": {
+    "vi": "$u=\\ln(x_1-1)-2\\ln(5-x_2)$ trên $x_1>1$, $0\\le x_2<5$. Với $p_2=1$: $x_1=2+\\dfrac{5-w}{p_1}$. Tại $w=5{,}5$, $p_1$ tăng từ $1$ lên $2$ làm $x_1$ tăng từ $1{,}5$ lên $1{,}75$.",
+    "en": "$u=\\ln(x_1-1)-2\\ln(5-x_2)$ on $x_1>1$, $0\\le x_2<5$. With $p_2=1$: $x_1=2+\\dfrac{5-w}{p_1}$. At $w=5.5$, raising $p_1$ from $1$ to $2$ raises $x_1$ from $1.5$ to $1.75$."
+   },
+   "weaker": {
+    "vi": "Chỉ cần $x_\\ell\\,\\partial x_\\ell/\\partial w\\ge S_{\\ell\\ell}$: hàng cấp thấp với hiệu ứng thu nhập nhỏ vẫn có cầu dốc xuống.",
+    "en": "It is enough that $x_\\ell\\,\\partial x_\\ell/\\partial w\\ge S_{\\ell\\ell}$: an inferior good with a small income effect still has a downward-sloping demand."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$x(p,w)$ khả vi liên tục ở gần $(p,w)$",
+    "en": "$x(p,w)$ continuously differentiable near $(p,w)$"
+   },
+   "role": {
+    "vi": "Để lấy đạo hàm và để $e$ khả vi liên tục hai lần, từ đó có tính đối xứng.",
+    "en": "It allows differentiation and makes $e$ twice continuously differentiable, which gives symmetry."
+   },
+   "counterexample": {
+    "vi": "$u=\\ln x_1+x_2$ tại $w=p_2$: $\\partial x_2/\\partial w$ bằng $0$ từ bên trái và $1/p_2$ từ bên phải. $S$ không xác định tại điểm góc này.",
+    "en": "$u=\\ln x_1+x_2$ at $w=p_2$: $\\partial x_2/\\partial w$ is $0$ from the left and $1/p_2$ from the right. $S$ is not defined at this corner."
+   },
+   "weaker": {
+    "vi": "Không có đạo hàm, bất đẳng thức hữu hạn $(p'-p)\\cdot(h'-h)\\le0$ vẫn đúng.",
+    "en": "Without derivatives the finite inequality $(p'-p)\\cdot(h'-h)\\le0$ still holds."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Viết đối ngẫu $h(p,\\bar u)=x(p,e(p,\\bar u))$ và lấy đạo hàm theo giá. Shephard thay $\\partial e/\\partial p_k$ bằng $x_k$. Phần còn lại là: đạo hàm của $h$ là Hessian của một hàm lõm.",
+  "en": "Write duality as $h(p,\\bar u)=x(p,e(p,\\bar u))$ and differentiate in prices. Shephard replaces $\\partial e/\\partial p_k$ by $x_k$. The rest is that the derivative of $h$ is the Hessian of a concave function."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Lấy đạo hàm của đẳng thức đối ngẫu.",
+    "en": "(a) Differentiate the duality identity."
+   },
+   "argument": {
+    "vi": "Vì $u$ tựa lõm chặt, cầu Marshall đơn trị. $\\bar u>u(0)$, nên theo đối ngẫu $h(q,\\bar u)=x(q,e(q,\\bar u))$ đơn trị với mọi $q\\gg0$. Theo Shephard, $e(\\cdot,\\bar u)$ khả vi với gradient $h(\\cdot,\\bar u)$, và gradient này liên tục vì $x$ và $e$ liên tục. Vậy vế phải khả vi liên tục ở gần $p$, và theo quy tắc dây chuyền\n$$\\frac{\\partial h_\\ell}{\\partial p_k}(p,\\bar u)=\\frac{\\partial x_\\ell}{\\partial p_k}(p,w)+\\frac{\\partial x_\\ell}{\\partial w}(p,w)\\,\\frac{\\partial e}{\\partial p_k}(p,\\bar u),\\qquad\\frac{\\partial e}{\\partial p_k}(p,\\bar u)=h_k(p,\\bar u)=x_k(p,w),$$\nvới $e(p,\\bar u)=w$.",
+    "en": "Since $u$ is strictly quasiconcave, Marshallian demand is single-valued. As $\\bar u>u(0)$, duality gives $h(q,\\bar u)=x(q,e(q,\\bar u))$, single-valued for all $q\\gg0$. By Shephard, $e(\\cdot,\\bar u)$ is differentiable with gradient $h(\\cdot,\\bar u)$, which is continuous because $x$ and $e$ are. So the right side is continuously differentiable near $p$, and by the chain rule\n$$\\frac{\\partial h_\\ell}{\\partial p_k}(p,\\bar u)=\\frac{\\partial x_\\ell}{\\partial p_k}(p,w)+\\frac{\\partial x_\\ell}{\\partial w}(p,w)\\,\\frac{\\partial e}{\\partial p_k}(p,\\bar u),\\qquad\\frac{\\partial e}{\\partial p_k}(p,\\bar u)=h_k(p,\\bar u)=x_k(p,w),$$\nwith $e(p,\\bar u)=w$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) $S$ là Hessian của hàm chi tiêu.",
+    "en": "(b) $S$ is the Hessian of the expenditure function."
+   },
+   "argument": {
+    "vi": "Theo (a), $S(p,w)=D_ph(p,\\bar u)$. Vì $h=\\nabla_pe$ khả vi liên tục, $e$ khả vi liên tục hai lần và $S=D^2_pe$. Đạo hàm chéo bằng nhau (Schwarz) nên $S$ đối xứng. $e$ lõm theo $p$ nên Hessian nửa xác định âm (thẻ Hessian, phần (a)). $h(\\cdot,\\bar u)$ thuần nhất bậc $0$, nên theo Euler $D_ph\\,p=0$. Đối xứng cho $p^\\top S=0$.",
+    "en": "By (a), $S(p,w)=D_ph(p,\\bar u)$. Since $h=\\nabla_pe$ is continuously differentiable, $e$ is twice continuously differentiable and $S=D^2_pe$. Mixed derivatives agree (Schwarz), so $S$ is symmetric. $e$ is concave in $p$, so its Hessian is negative semidefinite (Hessian card, part (a)). $h(\\cdot,\\bar u)$ is homogeneous of degree $0$, so by Euler $D_ph\\,p=0$. Symmetry gives $p^\\top S=0$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Hiệu ứng theo giá của chính nó.",
+    "en": "(c) The own-price effect."
+   },
+   "argument": {
+    "vi": "Lấy $z=e_\\ell$ trong $z^\\top Sz\\le0$: $S_{\\ell\\ell}\\le0$. Vậy $\\dfrac{\\partial x_\\ell}{\\partial p_\\ell}=S_{\\ell\\ell}-x_\\ell\\dfrac{\\partial x_\\ell}{\\partial w}\\le0$ khi $\\dfrac{\\partial x_\\ell}{\\partial w}\\ge0$. Nếu $\\dfrac{\\partial x_\\ell}{\\partial p_\\ell}>0$ thì $x_\\ell\\dfrac{\\partial x_\\ell}{\\partial w}<S_{\\ell\\ell}\\le0$, nên $\\dfrac{\\partial x_\\ell}{\\partial w}<0$.",
+    "en": "Take $z=e_\\ell$ in $z^\\top Sz\\le0$: $S_{\\ell\\ell}\\le0$. So $\\dfrac{\\partial x_\\ell}{\\partial p_\\ell}=S_{\\ell\\ell}-x_\\ell\\dfrac{\\partial x_\\ell}{\\partial w}\\le0$ when $\\dfrac{\\partial x_\\ell}{\\partial w}\\ge0$. If $\\dfrac{\\partial x_\\ell}{\\partial p_\\ell}>0$, then $x_\\ell\\dfrac{\\partial x_\\ell}{\\partial w}<S_{\\ell\\ell}\\le0$, so $\\dfrac{\\partial x_\\ell}{\\partial w}<0$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Các ràng buộc cộng tính.",
+    "en": "(d) Adding-up restrictions."
+   },
+   "argument": {
+    "vi": "Lấy đạo hàm $p\\cdot x(p,w)=w$ theo $w$ và theo $p_k$: $p\\cdot D_wx=1$ và $x_k+\\sum_\\ell p_\\ell\\,\\partial x_\\ell/\\partial p_k=0$. Đẳng thức thứ ba là định lý Euler cho hàm thuần nhất bậc $0$ theo $(p,w)$.",
+    "en": "Differentiate $p\\cdot x(p,w)=w$ in $w$ and in $p_k$: $p\\cdot D_wx=1$ and $x_k+\\sum_\\ell p_\\ell\\,\\partial x_\\ell/\\partial p_k=0$. The third identity is Euler's theorem for a function homogeneous of degree $0$ in $(p,w)$."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Hàng Giffen ngoài thực địa",
+    "en": "Giffen goods in the field"
+   },
+   "where": {
+    "vi": "Jensen và Miller (2008, *American Economic Review*) trợ giá gạo cho các hộ nghèo ở Hồ Nam và thấy một số hộ mua ít gạo hơn khi giá giảm. Phần (c) nói nên tìm ở đâu: hàng cấp thấp, tỷ trọng chi tiêu lớn, ít hàng thay thế.",
+    "en": "Jensen and Miller (2008, *American Economic Review*) subsidized rice for poor households in Hunan and found some households buying less rice when it became cheaper. Part (c) says where to look: an inferior good with a large budget share and few substitutes."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Kiểm định lý thuyết bằng hệ cầu",
+    "en": "Testing theory with demand systems"
+   },
+   "where": {
+    "vi": "Deaton và Muellbauer (1980) ước lượng hệ AIDS rồi kiểm định tính thuần nhất và tính đối xứng của $S$. Đó là các ràng buộc (b) và (d) viết thành giả thuyết về hệ số.",
+    "en": "Deaton and Muellbauer (1980) estimate the AIDS system and test homogeneity and symmetry of $S$. These are the restrictions (b) and (d) written as hypotheses on coefficients."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Kiểm định đối xứng bằng $\\partial x_\\ell/\\partial p_k=\\partial x_k/\\partial p_\\ell$.** Cầu Marshall nói chung không có đạo hàm chéo đối xứng. Phải cộng hiệu ứng thu nhập trước.",
+   "en": "**Testing symmetry with $\\partial x_\\ell/\\partial p_k=\\partial x_k/\\partial p_\\ell$.** Marshallian cross-price effects are not symmetric in general. The income effect has to be added first."
+  },
+  {
+   "vi": "**Nghĩ rằng với hai hàng, tính đối xứng là một kiểm định.** Khi $L=2$, luật Walras và tính thuần nhất đã kéo theo đối xứng. Chỉ còn dấu là kiểm định được. Xem bài tập 2.",
+   "en": "**Thinking that symmetry is a test with two goods.** When $L=2$, Walras' law and homogeneity already imply symmetry. Only the sign remains testable. See exercise 2."
+  }
+ ],
+ "prereqs": [
+  "expenditure-hicksian",
+  "hessian-definiteness"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$u=\\sqrt{x_1x_2}$, $p=(1,1)$, $w=4$. (a) Tính $D_px$, $D_wx$ và $S$. (b) Kiểm tra (b) và (d). (c) Giá hàng $1$ tăng: bao nhiêu phần của $\\partial x_1/\\partial p_1$ là hiệu ứng thay thế?",
+    "en": "$u=\\sqrt{x_1x_2}$, $p=(1,1)$, $w=4$. (a) Compute $D_px$, $D_wx$ and $S$. (b) Check (b) and (d). (c) The price of good $1$ rises: what fraction of $\\partial x_1/\\partial p_1$ is the substitution effect?"
+   },
+   "hints": [
+    {
+     "vi": "$x_\\ell=w/(2p_\\ell)$.",
+     "en": "$x_\\ell=w/(2p_\\ell)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $x=(2,2)$, $D_px=\\begin{pmatrix}-2&0\\\\0&-2\\end{pmatrix}$, $D_wx=(\\tfrac12,\\tfrac12)^\\top$, $S=\\begin{pmatrix}-2+1&1\\\\1&-2+1\\end{pmatrix}=\\begin{pmatrix}-1&1\\\\1&-1\\end{pmatrix}$.\n\n(b) Đối xứng, trị riêng $0$ và $-2$, $Sp=0$. $p\\cdot D_wx=1$, $p^\\top D_px=(-2,-2)=-x^\\top$, $D_px\\,p+wD_wx=(-2,-2)^\\top+(2,2)^\\top=0$.\n\n(c) $-2=S_{11}-x_1\\partial_wx_1=-1-1$: một nửa.",
+    "en": "(a) $x=(2,2)$, $D_px=\\begin{pmatrix}-2&0\\\\0&-2\\end{pmatrix}$, $D_wx=(\\tfrac12,\\tfrac12)^\\top$, $S=\\begin{pmatrix}-2+1&1\\\\1&-2+1\\end{pmatrix}=\\begin{pmatrix}-1&1\\\\1&-1\\end{pmatrix}$.\n\n(b) Symmetric, eigenvalues $0$ and $-2$, $Sp=0$. $p\\cdot D_wx=1$, $p^\\top D_px=(-2,-2)=-x^\\top$, $D_px\\,p+wD_wx=(-2,-2)^\\top+(2,2)^\\top=0$.\n\n(c) $-2=S_{11}-x_1\\partial_wx_1=-1-1$: one half."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "(a) Chứng minh rằng với $L=2$, mọi hàm cầu khả vi thỏa luật Walras và thuần nhất bậc $0$ có $S$ đối xứng. (b) Với $L=3$, xét $x_1=p_2/p_3$, $x_2=-p_1/p_3$, $x_3=w/p_3$ (cho phép lượng âm). Kiểm tra luật Walras và thuần nhất, rồi chứng minh $S$ không đối xứng.",
+    "en": "(a) Prove that for $L=2$ every differentiable demand function that satisfies Walras' law and homogeneity of degree $0$ has a symmetric $S$. (b) For $L=3$ consider $x_1=p_2/p_3$, $x_2=-p_1/p_3$, $x_3=w/p_3$ (negative quantities allowed). Check Walras' law and homogeneity, then show that $S$ is not symmetric."
+   },
+   "hints": [
+    {
+     "vi": "(a) Hai điều kiện cho $p^\\top S=0$ và $Sp=0$.",
+     "en": "(a) The two conditions give $p^\\top S=0$ and $Sp=0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Từ (d): $p^\\top S=p^\\top D_px+(p\\cdot D_wx)x^\\top=-x^\\top+x^\\top=0$, và $Sp=D_px\\,p+D_wx(x\\cdot p)=D_px\\,p+wD_wx=0$. Hàng đầu của $Sp=0$: $p_1S_{11}+p_2S_{12}=0$. Cột đầu của $p^\\top S=0$: $p_1S_{11}+p_2S_{21}=0$. Trừ nhau: $S_{12}=S_{21}$.\n\n(b) $p\\cdot x=\\dfrac{p_1p_2-p_2p_1}{p_3}+w=w$. Thuần nhất bậc $0$: rõ. $S_{12}=\\dfrac1{p_3}+x_2\\cdot0=\\dfrac1{p_3}$, $S_{21}=-\\dfrac1{p_3}+x_1\\cdot0=-\\dfrac1{p_3}$.",
+    "en": "(a) From (d): $p^\\top S=p^\\top D_px+(p\\cdot D_wx)x^\\top=-x^\\top+x^\\top=0$ and $Sp=D_px\\,p+D_wx(x\\cdot p)=D_px\\,p+wD_wx=0$. First row of $Sp=0$: $p_1S_{11}+p_2S_{12}=0$. First column of $p^\\top S=0$: $p_1S_{11}+p_2S_{21}=0$. Subtract: $S_{12}=S_{21}$.\n\n(b) $p\\cdot x=\\dfrac{p_1p_2-p_2p_1}{p_3}+w=w$. Homogeneity of degree $0$ is clear. $S_{12}=\\dfrac1{p_3}+x_2\\cdot0=\\dfrac1{p_3}$ and $S_{21}=-\\dfrac1{p_3}+x_1\\cdot0=-\\dfrac1{p_3}$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Cung lao động.** Một người có $T$ giờ, thu nhập ngoài lương $m\\ge0$, lương $\\omega$ mỗi giờ, giá tiêu dùng bằng $1$. Gọi $R(\\omega,m)$ là số giờ nghỉ được chọn, $H=T-R$ là số giờ làm. Gọi $\\tilde R(\\omega,I)$ là cầu nghỉ ngơi khi giá là $\\omega$ và thu nhập đầy đủ là $I=\\omega T+m$. (a) Chứng minh\n$$\\frac{\\partial H}{\\partial\\omega}=-\\frac{\\partial R^h}{\\partial\\omega}-H\\,\\frac{\\partial\\tilde R}{\\partial I},$$\nvới $R^h$ là cầu Hicks. (b) Khi nào cung lao động dốc ngược? (c) Với $u=\\sqrt{cR}$ và $m=0$, tính cả hai hiệu ứng.",
+    "en": "**Labour supply.** A person has $T$ hours, nonlabour income $m\\ge0$, an hourly wage $\\omega$, and the price of consumption is $1$. Let $R(\\omega,m)$ be the chosen hours of rest and $H=T-R$ the hours worked. Let $\\tilde R(\\omega,I)$ be the demand for rest when its price is $\\omega$ and full income is $I=\\omega T+m$. (a) Prove\n$$\\frac{\\partial H}{\\partial\\omega}=-\\frac{\\partial R^h}{\\partial\\omega}-H\\,\\frac{\\partial\\tilde R}{\\partial I},$$\nwhere $R^h$ is Hicksian demand. (b) When does labour supply bend backward? (c) For $u=\\sqrt{cR}$ and $m=0$ compute both effects."
+   },
+   "hints": [
+    {
+     "vi": "$R(\\omega,m)=\\tilde R(\\omega,\\omega T+m)$. Lương tăng cũng làm thu nhập đầy đủ tăng.",
+     "en": "$R(\\omega,m)=\\tilde R(\\omega,\\omega T+m)$. A higher wage also raises full income."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\dfrac{\\partial R}{\\partial\\omega}=\\dfrac{\\partial\\tilde R}{\\partial\\omega}+T\\dfrac{\\partial\\tilde R}{\\partial I}=\\dfrac{\\partial R^h}{\\partial\\omega}-R\\dfrac{\\partial\\tilde R}{\\partial I}+T\\dfrac{\\partial\\tilde R}{\\partial I}=\\dfrac{\\partial R^h}{\\partial\\omega}+H\\dfrac{\\partial\\tilde R}{\\partial I}$. Đổi dấu.\n\n(b) $-\\partial R^h/\\partial\\omega\\ge0$. Nếu nghỉ ngơi là hàng thường, số hạng thứ hai không dương. Cung dốc ngược khi $H\\,\\partial\\tilde R/\\partial I$ lớn hơn hiệu ứng thay thế, dễ xảy ra khi đã làm nhiều giờ. Người bán một hàng thường có thể bán ít đi khi giá tăng, không cần hàng cấp thấp.\n\n(c) $\\tilde R=\\dfrac{I}{2\\omega}$, $R=\\dfrac T2$, $H=\\dfrac T2$. $\\dfrac{\\partial\\tilde R}{\\partial I}=\\dfrac1{2\\omega}$, hiệu ứng thu nhập là $-\\dfrac{T}{4\\omega}$. $\\partial H/\\partial\\omega=0$, nên hiệu ứng thay thế là $\\dfrac{T}{4\\omega}$: triệt tiêu nhau.",
+    "en": "(a) $\\dfrac{\\partial R}{\\partial\\omega}=\\dfrac{\\partial\\tilde R}{\\partial\\omega}+T\\dfrac{\\partial\\tilde R}{\\partial I}=\\dfrac{\\partial R^h}{\\partial\\omega}-R\\dfrac{\\partial\\tilde R}{\\partial I}+T\\dfrac{\\partial\\tilde R}{\\partial I}=\\dfrac{\\partial R^h}{\\partial\\omega}+H\\dfrac{\\partial\\tilde R}{\\partial I}$. Change signs.\n\n(b) $-\\partial R^h/\\partial\\omega\\ge0$. If rest is a normal good, the second term is nonpositive. Supply bends backward when $H\\,\\partial\\tilde R/\\partial I$ exceeds the substitution effect, which is more likely when hours are already long. A seller of a normal good may sell less when its price rises; no inferior good is needed.\n\n(c) $\\tilde R=\\dfrac{I}{2\\omega}$, $R=\\dfrac T2$, $H=\\dfrac T2$. $\\dfrac{\\partial\\tilde R}{\\partial I}=\\dfrac1{2\\omega}$, so the income effect is $-\\dfrac{T}{4\\omega}$. $\\partial H/\\partial\\omega=0$, so the substitution effect is $\\dfrac{T}{4\\omega}$: they cancel."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "7 The Slutsky Equation",
+   "result": "Proposition 18 (Slutsky Equation)",
+   "pdf_page": null,
+   "printed_page": 20,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-milgrom-consumer",
+   "ch": "",
+   "section": "6 Hicksian Comparative Statics",
+   "result": "Proposition 16",
+   "pdf_page": null,
+   "printed_page": 18,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.G",
+   "result": "Propositions 3.G.2, 3.G.3",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$S(p,w)$",
+   "meaning": {
+    "vi": "ma trận Slutsky, $D_px+D_wx\\,x^\\top$",
+    "en": "the Slutsky matrix, $D_px+D_wx\\,x^\\top$"
+   }
+  }
+ ],
+ "viz": "slutsky"
+}

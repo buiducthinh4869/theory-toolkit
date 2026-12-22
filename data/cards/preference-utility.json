@@ -1,0 +1,353 @@
+{
+ "id": "preference-utility",
+ "layer": 2,
+ "module": "2.1",
+ "order": 1,
+ "title": {
+  "vi": "Sở thích và hàm lợi ích",
+  "en": "Preferences and utility"
+ },
+ "hook": {
+  "vi": "Một người chỉ biết so sánh hai rổ hàng với nhau. Khi nào có thể thay toàn bộ các so sánh đó bằng một con số cho mỗi rổ?",
+  "en": "A person can only compare two bundles at a time. When can all those comparisons be replaced by one number per bundle?"
+ },
+ "intuition": {
+  "vi": "Lợi ích không phải là một đại lượng đo trong đầu người tiêu dùng. Nó chỉ là cách ghi lại một thứ tự: rổ nào được xếp cao hơn thì nhận số lớn hơn. Câu hỏi là đường thẳng số thực có đủ chỗ cho thứ tự đó không.\n\nNếu so sánh có vòng thì không số nào ghi được. Nếu so sánh nhất quán nhưng nhảy đột ngột, như thứ tự từ điển, thì có quá nhiều bậc và số thực không đủ chỗ. Tính liên tục loại bỏ các cú nhảy đó.",
+  "en": "Utility is not a quantity measured inside the consumer's head. It only records an order: a bundle ranked higher gets a larger number. The question is whether the real line has enough room for that order.\n\nIf comparisons cycle, no numbers can record them. If they are consistent but jump abruptly, as in the lexicographic order, there are too many steps and the real line runs out of room. Continuity rules out those jumps."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "sở thích hợp lý $\\succsim$",
+    "en": "rational preference $\\succsim$"
+   },
+   "text": {
+    "vi": "Quan hệ hai ngôi trên $X$, **đầy đủ** ($x\\succsim y$ hoặc $y\\succsim x$ với mọi $x,y$) và **bắc cầu** ($x\\succsim y$, $y\\succsim z$ kéo theo $x\\succsim z$). $x\\succ y$ nghĩa là $x\\succsim y$ và không có $y\\succsim x$. $x\\sim y$ nghĩa là có cả hai chiều.",
+    "en": "A binary relation on $X$ that is **complete** ($x\\succsim y$ or $y\\succsim x$ for all $x,y$) and **transitive** ($x\\succsim y$ and $y\\succsim z$ imply $x\\succsim z$). $x\\succ y$ means $x\\succsim y$ and not $y\\succsim x$. $x\\sim y$ means both directions hold."
+   }
+  },
+  {
+   "term": {
+    "vi": "hàm lợi ích biểu diễn $\\succsim$",
+    "en": "utility function representing $\\succsim$"
+   },
+   "text": {
+    "vi": "$u:X\\to\\mathbb{R}$ sao cho $x\\succsim y$ khi và chỉ khi $u(x)\\ge u(y)$.",
+    "en": "$u:X\\to\\mathbb{R}$ such that $x\\succsim y$ if and only if $u(x)\\ge u(y)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "sở thích liên tục",
+    "en": "continuous preference"
+   },
+   "text": {
+    "vi": "Với mọi $x\\in X$, hai tập $\\{y:y\\succsim x\\}$ và $\\{y:x\\succsim y\\}$ đóng trong $X$. Khi $\\succsim$ đầy đủ, điều này tương đương với việc $\\{y:y\\succ x\\}$ và $\\{y:x\\succ y\\}$ mở trong $X$.",
+    "en": "For every $x\\in X$ the sets $\\{y:y\\succsim x\\}$ and $\\{y:x\\succsim y\\}$ are closed in $X$. When $\\succsim$ is complete this is equivalent to $\\{y:y\\succ x\\}$ and $\\{y:x\\succ y\\}$ being open in $X$."
+   }
+  },
+  {
+   "term": {
+    "vi": "đơn điệu mạnh",
+    "en": "strongly monotone"
+   },
+   "text": {
+    "vi": "Trên $\\mathbb{R}^n_+$: $x\\ge y$ và $x\\ne y$ kéo theo $x\\succ y$.",
+    "en": "On $\\mathbb{R}^n_+$: $x\\ge y$ and $x\\ne y$ imply $x\\succ y$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Điều kiện cần và tính thứ tự.** Nếu $u$ biểu diễn $\\succsim$ thì $\\succsim$ đầy đủ và bắc cầu. Hàm $\\tilde u$ cũng biểu diễn $\\succsim$ khi và chỉ khi $\\tilde u=\\phi\\circ u$ với $\\phi:u(X)\\to\\mathbb{R}$ tăng ngặt.\n\n(b) **Trường hợp đếm được.** Nếu $X$ đếm được và $\\succsim$ đầy đủ, bắc cầu, thì $\\succsim$ có hàm lợi ích.\n\n(c) **Debreu.** Cho $X\\subseteq\\mathbb{R}^n$ khác rỗng và liên thông (chẳng hạn lồi), $\\succsim$ đầy đủ, bắc cầu và liên tục. Khi đó $\\succsim$ có hàm lợi ích liên tục.\n\n(d) **Cách dựng trực tiếp.** Nếu $X=\\mathbb{R}^n_+$, $\\succsim$ đầy đủ, bắc cầu, liên tục và đơn điệu mạnh, thì với mỗi $x$ có đúng một số $u(x)\\ge0$ thỏa $x\\sim u(x)\\mathbf 1$, với $\\mathbf 1=(1,\\dots,1)$. Hàm $u$ liên tục và biểu diễn $\\succsim$.\n\n(e) **Thứ tự từ điển** trên $\\mathbb{R}^2_+$ ($x\\succsim y$ khi $x_1>y_1$, hoặc $x_1=y_1$ và $x_2\\ge y_2$) đầy đủ và bắc cầu, nhưng không có hàm lợi ích nào, kể cả hàm không liên tục.",
+  "en": "(a) **Necessity and ordinality.** If $u$ represents $\\succsim$, then $\\succsim$ is complete and transitive. Another function $\\tilde u$ represents $\\succsim$ if and only if $\\tilde u=\\phi\\circ u$ with $\\phi:u(X)\\to\\mathbb{R}$ strictly increasing.\n\n(b) **Countable case.** If $X$ is countable and $\\succsim$ is complete and transitive, $\\succsim$ has a utility function.\n\n(c) **Debreu.** Let $X\\subseteq\\mathbb{R}^n$ be nonempty and connected (for instance convex), and let $\\succsim$ be complete, transitive and continuous. Then $\\succsim$ has a continuous utility function.\n\n(d) **Direct construction.** If $X=\\mathbb{R}^n_+$ and $\\succsim$ is complete, transitive, continuous and strongly monotone, then for each $x$ there is exactly one number $u(x)\\ge0$ with $x\\sim u(x)\\mathbf 1$, where $\\mathbf 1=(1,\\dots,1)$. The function $u$ is continuous and represents $\\succsim$.\n\n(e) **The lexicographic order** on $\\mathbb{R}^2_+$ ($x\\succsim y$ when $x_1>y_1$, or $x_1=y_1$ and $x_2\\ge y_2$) is complete and transitive, yet it has no utility function at all, not even a discontinuous one."
+ },
+ "conditions": [
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$\\succsim$ đầy đủ và bắc cầu",
+    "en": "$\\succsim$ complete and transitive"
+   },
+   "role": {
+    "vi": "Đây là điều kiện cần: thứ tự $\\ge$ trên $\\mathbb{R}$ có cả hai tính chất, nên mọi thứ được ghi bằng số cũng phải có.",
+    "en": "This is necessary: the order $\\ge$ on $\\mathbb{R}$ has both properties, so anything recorded by numbers must have them."
+   },
+   "counterexample": {
+    "vi": "Thiếu bắc cầu: $a\\succ b\\succ c\\succ a$ đòi $u(a)>u(b)>u(c)>u(a)$. Thiếu đầy đủ: thứ tự Pareto trên $\\mathbb{R}^2$ không so sánh được $(1,0)$ với $(0,1)$, nhưng mọi cặp số thực đều so sánh được.",
+    "en": "Without transitivity: $a\\succ b\\succ c\\succ a$ requires $u(a)>u(b)>u(c)>u(a)$. Without completeness: the Pareto order on $\\mathbb{R}^2$ does not compare $(1,0)$ and $(0,1)$, but any two real numbers are comparable."
+   },
+   "weaker": {
+    "vi": "Thiếu đầy đủ, có thể dùng một họ hàm: $x\\succsim y$ khi $u_i(x)\\ge u_i(y)$ với mọi $i$.",
+    "en": "Without completeness a family of functions can be used: $x\\succsim y$ when $u_i(x)\\ge u_i(y)$ for all $i$."
+   }
+  },
+  {
+   "viz_key": "cont",
+   "cond": {
+    "vi": "$\\succsim$ liên tục (trong (c), (d))",
+    "en": "$\\succsim$ continuous (in (c), (d))"
+   },
+   "role": {
+    "vi": "Làm cho $\\{y:x\\succ y\\}$ và $\\{y:y\\succ x\\}$ mở. Nhờ vậy giữa hai bậc luôn có bậc trung gian, và một tập đếm được là đủ để phân biệt mọi bậc.",
+    "en": "It makes $\\{y:x\\succ y\\}$ and $\\{y:y\\succ x\\}$ open. So between two ranks there is always an intermediate one, and a countable set is enough to tell all ranks apart."
+   },
+   "counterexample": {
+    "vi": "Thứ tự từ điển: $x_n=(1+\\tfrac1n,0)\\succ(1,1)$ với mọi $n$, nhưng giới hạn $(1,0)\\prec(1,1)$. Phần (e) chứng minh nó không có hàm lợi ích.",
+    "en": "The lexicographic order: $x_n=(1+\\tfrac1n,0)\\succ(1,1)$ for all $n$, but the limit $(1,0)\\prec(1,1)$. Part (e) proves that it has no utility function."
+   },
+   "weaker": {
+    "vi": "Chỉ để có hàm lợi ích (không cần liên tục), điều kiện cần và đủ là có tập đếm được $D\\subseteq X$ sao cho khi $x\\succ y$ thì $x\\succsim d\\succsim y$ với một $d\\in D$. (Trích dẫn.)",
+    "en": "For a utility function that need not be continuous, the necessary and sufficient condition is a countable $D\\subseteq X$ such that $x\\succ y$ implies $x\\succsim d\\succsim y$ for some $d\\in D$. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$X$ liên thông (trong (c))",
+    "en": "$X$ connected (in (c))"
+   },
+   "role": {
+    "vi": "Bảo đảm giữa $x\\succ y$ luôn có điểm $z$ với $x\\succ z\\succ y$, nên cách dựng ở bước 4 không để lại khoảng trống trong tập giá trị.",
+    "en": "It guarantees a point $z$ with $x\\succ z\\succ y$ whenever $x\\succ y$, so the construction in step 4 leaves no gap in the range."
+   },
+   "counterexample": {
+    "vi": "$X=[0,1]\\cup[2,3]$ với thứ tự thông thường: $2\\succ1$ nhưng không có điểm nào ở giữa. Lập luận của bước 3 hỏng, dù kết luận vẫn đúng ở ví dụ này ($u(x)=x$).",
+    "en": "$X=[0,1]\\cup[2,3]$ with the usual order: $2\\succ1$ but nothing lies between them. The argument of step 3 fails, although the conclusion still holds in this example ($u(x)=x$)."
+   },
+   "weaker": {
+    "vi": "Kết luận (c) đúng với mọi $X\\subseteq\\mathbb{R}^n$, không cần liên thông. Chứng minh cần thêm bổ đề khoảng trống của Debreu. (Trích dẫn.)",
+    "en": "Conclusion (c) holds for every $X\\subseteq\\mathbb{R}^n$, connected or not. The proof needs Debreu's gap lemma in addition. (Cited.)"
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Chọn một tập đếm được trù mật, gán số cho tập đó trước, rồi điền phần còn lại bằng cận trên đúng. Tính liên thông và liên tục cho biết giữa hai bậc bất kỳ luôn có một phần tử của tập đếm được, nên hàm điền vào vừa đúng thứ tự vừa không nhảy.",
+  "en": "Choose a countable dense set, number it first, then fill in the rest with suprema. Connectedness and continuity give an element of the countable set between any two ranks, so the function filled in respects the order and has no jumps."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Biểu diễn được thì hợp lý, và duy nhất sai khác một phép biến đổi tăng ngặt.",
+    "en": "(a) A representable relation is rational, and the representation is unique up to a strictly increasing transformation."
+   },
+   "argument": {
+    "vi": "Tính đầy đủ và bắc cầu chuyển thẳng từ $\\ge$ trên $\\mathbb{R}$. Nếu $\\tilde u$ cũng biểu diễn $\\succsim$ thì $u(x)=u(y)$ kéo theo $\\tilde u(x)=\\tilde u(y)$, nên $\\phi(u(x))=\\tilde u(x)$ xác định tốt. $u(x)>u(y)$ nghĩa là $x\\succ y$, tức $\\tilde u(x)>\\tilde u(y)$, nên $\\phi$ tăng ngặt. Chiều ngược lại đọc từ định nghĩa.",
+    "en": "Completeness and transitivity carry over from $\\ge$ on $\\mathbb{R}$. If $\\tilde u$ also represents $\\succsim$, then $u(x)=u(y)$ implies $\\tilde u(x)=\\tilde u(y)$, so $\\phi(u(x))=\\tilde u(x)$ is well defined. $u(x)>u(y)$ means $x\\succ y$, that is $\\tilde u(x)>\\tilde u(y)$, so $\\phi$ is strictly increasing. The converse is read off the definition."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Đếm được thì cộng các trọng số.",
+    "en": "(b) In the countable case, add up weights."
+   },
+   "argument": {
+    "vi": "Liệt kê $X=\\{z_1,z_2,\\dots\\}$ và đặt $u(x)=\\sum_{n:\\,x\\succsim z_n}2^{-n}$. Nếu $x\\succsim y$ thì theo bắc cầu mọi $z_n$ được tính cho $y$ cũng được tính cho $x$, nên $u(x)\\ge u(y)$. Nếu $x\\succ y$ thì $x=z_m$ được tính cho $x$ nhưng không cho $y$, nên $u(x)\\ge u(y)+2^{-m}$. Theo tính đầy đủ, hai điều này cho cả hai chiều của định nghĩa.",
+    "en": "List $X=\\{z_1,z_2,\\dots\\}$ and put $u(x)=\\sum_{n:\\,x\\succsim z_n}2^{-n}$. If $x\\succsim y$, transitivity shows that every $z_n$ counted for $y$ is counted for $x$, so $u(x)\\ge u(y)$. If $x\\succ y$, then $x=z_m$ is counted for $x$ and not for $y$, so $u(x)\\ge u(y)+2^{-m}$. By completeness the two facts give both directions of the definition."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c1) Có tập đếm được $D\\subseteq X$ sao cho $x\\succ y$ kéo theo $x\\succ d\\succ y$ với một $d\\in D$.",
+    "en": "(c1) There is a countable $D\\subseteq X$ such that $x\\succ y$ implies $x\\succ d\\succ y$ for some $d\\in D$."
+   },
+   "argument": {
+    "vi": "Mọi tập con của $\\mathbb{R}^n$ có một tập con đếm được trù mật trong nó. Gọi tập đó là $D$. Cho $x\\succ y$ và đặt $A=\\{z:x\\succ z\\}$, $B=\\{z:z\\succ y\\}$. Hai tập này mở trong $X$ vì $\\succsim$ liên tục, và khác rỗng vì $y\\in A$, $x\\in B$. Nếu $z\\notin A$ thì $z\\succsim x\\succ y$ nên $z\\in B$: vậy $A\\cup B=X$. $X$ liên thông nên $A\\cap B\\ne\\varnothing$. Đây là tập mở khác rỗng, nên chứa một điểm của $D$.",
+    "en": "Every subset of $\\mathbb{R}^n$ has a countable subset that is dense in it. Call it $D$. Let $x\\succ y$ and put $A=\\{z:x\\succ z\\}$, $B=\\{z:z\\succ y\\}$. Both are open in $X$ because $\\succsim$ is continuous, and nonempty because $y\\in A$ and $x\\in B$. If $z\\notin A$ then $z\\succsim x\\succ y$, so $z\\in B$: hence $A\\cup B=X$. Since $X$ is connected, $A\\cap B\\ne\\varnothing$. It is a nonempty open set, so it contains a point of $D$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c2) Dựng $u$ và chứng minh $u$ biểu diễn $\\succsim$.",
+    "en": "(c2) Construct $u$ and show that it represents $\\succsim$."
+   },
+   "argument": {
+    "vi": "Nếu mọi điểm tương đương nhau, lấy $u$ hằng. Nếu không, bỏ khỏi $D$ các điểm tốt nhất và xấu nhất của $X$ (nếu có), rồi gộp các điểm tương đương. Gọi tập còn lại là $D'$. Theo (c1), $D'$ khác rỗng, giữa hai phần tử luôn có phần tử thứ ba, và $D'$ không có phần tử lớn nhất hay nhỏ nhất. Theo định lý Cantor, mọi thứ tự toàn phần đếm được như vậy đẳng cấu với $\\mathbb{Q}\\cap(0,1)$: có song ánh $\\varphi:D'\\to\\mathbb{Q}\\cap(0,1)$ giữ thứ tự. Đặt\n$$u(x)=\\sup\\{\\varphi(d):d\\in D',\\ x\\succsim d\\},\\qquad\\sup\\varnothing=0.$$\nNếu $x\\succsim y$ thì $u(x)\\ge u(y)$ theo bắc cầu. Nếu $x\\succ y$, dùng (c1) hai lần để có $x\\succ d\\succ d'\\succ y$. Khi đó $u(x)\\ge\\varphi(d)>\\varphi(d')\\ge u(y)$.",
+    "en": "If all points are indifferent, take $u$ constant. Otherwise remove from $D$ the best and worst points of $X$ (if any) and merge indifferent points. Call the result $D'$. By (c1), $D'$ is nonempty, between two elements there is always a third, and $D'$ has no greatest or least element. By Cantor's theorem every countable total order of this kind is isomorphic to $\\mathbb{Q}\\cap(0,1)$: there is an order-preserving bijection $\\varphi:D'\\to\\mathbb{Q}\\cap(0,1)$. Put\n$$u(x)=\\sup\\{\\varphi(d):d\\in D',\\ x\\succsim d\\},\\qquad\\sup\\varnothing=0.$$\nIf $x\\succsim y$, then $u(x)\\ge u(y)$ by transitivity. If $x\\succ y$, apply (c1) twice to get $x\\succ d\\succ d'\\succ y$. Then $u(x)\\ge\\varphi(d)>\\varphi(d')\\ge u(y)$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c3) $u$ liên tục.",
+    "en": "(c3) $u$ is continuous."
+   },
+   "argument": {
+    "vi": "Cho $q=\\varphi(d)$ hữu tỷ trong $(0,1)$. Nếu $x\\succ d$, có $d''\\in D'$ với $x\\succ d''\\succ d$, nên $u(x)\\ge\\varphi(d'')>q$. Nếu $d\\succsim x$, mọi $d''\\precsim x$ có $\\varphi(d'')\\le q$, nên $u(x)\\le q$. Vậy $\\{u>q\\}=\\{x:x\\succ d\\}$, là tập mở. Tương tự $\\{u<q\\}=\\{x:d\\succ x\\}$ mở. Với số thực $a$ bất kỳ, $\\{u>a\\}$ và $\\{u<a\\}$ là $\\varnothing$, $X$, hoặc hợp của các tập như trên với $q>a$ hoặc $q<a$, nên cũng mở.",
+    "en": "Let $q=\\varphi(d)$ be rational in $(0,1)$. If $x\\succ d$, there is $d''\\in D'$ with $x\\succ d''\\succ d$, so $u(x)\\ge\\varphi(d'')>q$. If $d\\succsim x$, every $d''\\precsim x$ has $\\varphi(d'')\\le q$, so $u(x)\\le q$. Hence $\\{u>q\\}=\\{x:x\\succ d\\}$, an open set. In the same way $\\{u<q\\}=\\{x:d\\succ x\\}$ is open. For any real $a$, the sets $\\{u>a\\}$ and $\\{u<a\\}$ are $\\varnothing$, $X$, or unions of sets of this kind with $q>a$ or $q<a$, so they are open too."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Dựng trực tiếp trên đường chéo.",
+    "en": "(d) Direct construction along the diagonal."
+   },
+   "argument": {
+    "vi": "Đặt $A^+=\\{\\alpha\\ge0:\\alpha\\mathbf 1\\succsim x\\}$, $A^-=\\{\\alpha\\ge0:x\\succsim\\alpha\\mathbf 1\\}$. Cả hai đóng vì $\\succsim$ liên tục, và khác rỗng: $1+\\max_ix_i\\in A^+$, $0\\in A^-$ theo đơn điệu. Theo tính đầy đủ $A^+\\cup A^-=[0,\\infty)$, một tập liên thông, nên $A^+\\cap A^-\\ne\\varnothing$. Phần tử chung là duy nhất vì $\\alpha>\\alpha'$ kéo theo $\\alpha\\mathbf 1\\succ\\alpha'\\mathbf 1$. Đơn điệu và bắc cầu cho $x\\succsim y\\iff u(x)\\mathbf 1\\succsim u(y)\\mathbf 1\\iff u(x)\\ge u(y)$. Cuối cùng $\\{u\\ge a\\}=\\{x:x\\succsim a\\mathbf 1\\}$ và $\\{u\\le a\\}=\\{x:a\\mathbf 1\\succsim x\\}$ đóng với mọi $a\\ge0$, nên $u$ liên tục.",
+    "en": "Put $A^+=\\{\\alpha\\ge0:\\alpha\\mathbf 1\\succsim x\\}$ and $A^-=\\{\\alpha\\ge0:x\\succsim\\alpha\\mathbf 1\\}$. Both are closed because $\\succsim$ is continuous, and nonempty: $1+\\max_ix_i\\in A^+$ and $0\\in A^-$ by monotonicity. By completeness $A^+\\cup A^-=[0,\\infty)$, a connected set, so $A^+\\cap A^-\\ne\\varnothing$. The common element is unique because $\\alpha>\\alpha'$ implies $\\alpha\\mathbf 1\\succ\\alpha'\\mathbf 1$. Monotonicity and transitivity give $x\\succsim y\\iff u(x)\\mathbf 1\\succsim u(y)\\mathbf 1\\iff u(x)\\ge u(y)$. Finally $\\{u\\ge a\\}=\\{x:x\\succsim a\\mathbf 1\\}$ and $\\{u\\le a\\}=\\{x:a\\mathbf 1\\succsim x\\}$ are closed for all $a\\ge0$, so $u$ is continuous."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Thứ tự từ điển không có hàm lợi ích.",
+    "en": "(e) The lexicographic order has no utility function."
+   },
+   "argument": {
+    "vi": "Giả sử $u$ biểu diễn nó. Với mỗi $r\\ge0$, $(r,1)\\succ(r,0)$ nên khoảng mở $I_r=(u(r,0),u(r,1))$ khác rỗng. Nếu $r'>r$ thì $(r',0)\\succ(r,1)$ nên $u(r',0)>u(r,1)$: các khoảng $I_r$ rời nhau. Mỗi $I_r$ chứa một số hữu tỷ, và các số này khác nhau với $r$ khác nhau. Khi đó $[0,\\infty)$ có một đơn ánh vào $\\mathbb{Q}$, vô lý vì $[0,\\infty)$ không đếm được.",
+    "en": "Suppose $u$ represents it. For each $r\\ge0$, $(r,1)\\succ(r,0)$, so the open interval $I_r=(u(r,0),u(r,1))$ is nonempty. If $r'>r$ then $(r',0)\\succ(r,1)$, so $u(r',0)>u(r,1)$: the intervals $I_r$ are disjoint. Each $I_r$ contains a rational number, and these numbers differ for different $r$. So $[0,\\infty)$ maps injectively into $\\mathbb{Q}$, which is impossible because $[0,\\infty)$ is uncountable."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Lý thuyết người tiêu dùng",
+    "en": "Consumer theory"
+   },
+   "where": {
+    "vi": "Bài toán $\\max u(x)$ với $p\\cdot x\\le w$ chỉ có nghĩa sau khi có $u$. Phần (c) cho $u$ liên tục, và đó là điều Weierstrass và Berge cần để cầu tồn tại và đồ thị của nó đóng. Xem thẻ Cầu Marshall.",
+    "en": "The problem $\\max u(x)$ subject to $p\\cdot x\\le w$ makes sense only once $u$ exists. Part (c) yields a continuous $u$, which is what Weierstrass and Berge need for demand to exist and to have a closed graph. See the Marshallian demand card."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Debreu (1954), biểu diễn một thứ tự bằng hàm số",
+    "en": "Debreu (1954), representation of a preference ordering by a numerical function"
+   },
+   "where": {
+    "vi": "Bài gốc chỉ ra thứ tự từ điển không biểu diễn được, và tìm điều kiện topo để có hàm liên tục. Kết quả này là nền cho tồn tại cân bằng tổng thể.",
+    "en": "The original paper shows that the lexicographic order cannot be represented and finds topological conditions for a continuous function. The result underlies existence of general equilibrium."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc hiệu lợi ích như cường độ sở thích.** Theo (a), $u$ và $e^u$ ghi cùng một thứ tự. Câu nói lợi ích biên giảm dần không có nội dung nếu chỉ biết $\\succsim$. Tỷ lệ thay thế biên thì có, vì nó không đổi qua $\\phi$.",
+   "en": "**Reading utility differences as intensity.** By (a), $u$ and $e^u$ record the same order. Diminishing marginal utility has no content if only $\\succsim$ is known. The marginal rate of substitution does, because it is unchanged by $\\phi$."
+  },
+  {
+   "vi": "**Tưởng rằng sở thích liên tục thì mọi hàm lợi ích đều liên tục.** Định lý chỉ cho một hàm liên tục. Ghép với một $\\phi$ có bước nhảy thì được hàm khác, không liên tục, vẫn biểu diễn cùng sở thích.",
+   "en": "**Believing that a continuous preference has only continuous utility functions.** The theorem provides one continuous function. Composing it with a $\\phi$ that jumps yields another, discontinuous, for the same preference."
+  }
+ ],
+ "prereqs": [
+  "connectedness",
+  "continuity-metric"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Trên $\\mathbb{R}^2_+$ cho sở thích được biểu diễn bởi (i) $x_1+2x_2$, (ii) $\\min\\{x_1,3x_2\\}$. (a) Tìm hàm $u$ ở (d) cho (i). (b) Sở thích (ii) có đơn điệu mạnh không? Công thức $x\\sim\\alpha\\mathbf 1$ có còn cho hàm lợi ích không?",
+    "en": "On $\\mathbb{R}^2_+$ consider preferences represented by (i) $x_1+2x_2$ and (ii) $\\min\\{x_1,3x_2\\}$. (a) Find the function $u$ of (d) for (i). (b) Is preference (ii) strongly monotone? Does the formula $x\\sim\\alpha\\mathbf 1$ still give a utility function?"
+   },
+   "hints": [
+    {
+     "vi": "Giải $x\\sim(\\alpha,\\alpha)$.",
+     "en": "Solve $x\\sim(\\alpha,\\alpha)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\alpha+2\\alpha=x_1+2x_2$ nên $u(x)=(x_1+2x_2)/3$.\n\n(b) Không: $(1,1)\\sim(1,2)$. Nhưng $\\min\\{\\alpha,3\\alpha\\}=\\alpha$, nên $u(x)=\\min\\{x_1,3x_2\\}$ vẫn xác định duy nhất và biểu diễn sở thích. Chứng minh (d) chỉ cần $\\alpha>\\alpha'\\Rightarrow\\alpha\\mathbf 1\\succ\\alpha'\\mathbf 1$ và $x\\ge y\\Rightarrow x\\succsim y$, cả hai đều đúng ở đây.",
+    "en": "(a) $\\alpha+2\\alpha=x_1+2x_2$, so $u(x)=(x_1+2x_2)/3$.\n\n(b) No: $(1,1)\\sim(1,2)$. But $\\min\\{\\alpha,3\\alpha\\}=\\alpha$, so $u(x)=\\min\\{x_1,3x_2\\}$ is still uniquely defined and represents the preference. The proof of (d) needs only $\\alpha>\\alpha'\\Rightarrow\\alpha\\mathbf 1\\succ\\alpha'\\mathbf 1$ and $x\\ge y\\Rightarrow x\\succsim y$, and both hold here."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Cho thứ tự từ điển trên $X=\\mathbb{N}\\times[0,1]$ (tọa độ đầu là số tự nhiên). (a) Tìm một hàm lợi ích. (b) Lập luận ở (e) hỏng ở đâu? (c) Sở thích này có liên tục trên $X$ không? (d) Còn trên $X=[0,1]\\times\\{0,1\\}$ thì có hàm lợi ích không?",
+    "en": "Take the lexicographic order on $X=\\mathbb{N}\\times[0,1]$ (the first coordinate is a natural number). (a) Find a utility function. (b) Where does the argument of (e) fail? (c) Is this preference continuous on $X$? (d) What about $X=[0,1]\\times\\{0,1\\}$: is there a utility function?"
+   },
+   "hints": [
+    {
+     "vi": "(c) Một dãy hội tụ trong $X$ có tọa độ đầu cố định từ một lúc nào đó.",
+     "en": "(c) A convergent sequence in $X$ has an eventually constant first coordinate."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $u(n,s)=2n+s$. Nếu $n>m$ thì $2n+s\\ge2m+2>2m+t$.\n\n(b) Vẫn có các khoảng rời nhau $I_n$, nhưng chỉ đếm được khoảng, nên không có mâu thuẫn.\n\n(c) Có. Nếu $(n_k,s_k)\\to(n,s)$ thì $n_k=n$ với $k$ lớn. So sánh với $(m,t)$ khi đó hoặc chỉ phụ thuộc $n$, $m$, hoặc là so sánh $s_k$ với $t$, giữ qua giới hạn.\n\n(d) Không. Lập luận (e) dùng đúng hai giá trị $0$ và $1$ của tọa độ thứ hai và một tập không đếm được các $r$, nên chạy nguyên vẹn.",
+    "en": "(a) $u(n,s)=2n+s$. If $n>m$ then $2n+s\\ge2m+2>2m+t$.\n\n(b) The disjoint intervals $I_n$ still exist, but there are only countably many, so there is no contradiction.\n\n(c) Yes. If $(n_k,s_k)\\to(n,s)$ then $n_k=n$ for large $k$. The comparison with $(m,t)$ then depends only on $n$ and $m$, or compares $s_k$ with $t$, which survives the limit.\n\n(d) No. The argument of (e) uses only the two values $0$ and $1$ of the second coordinate and an uncountable set of $r$, so it applies without change."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "Cho $\\succsim$ trên $\\mathbb{R}^n_+$ đầy đủ, bắc cầu, liên tục, đơn điệu mạnh và **vị tự** (homothetic): $x\\sim y$ kéo theo $\\lambda x\\sim\\lambda y$ với mọi $\\lambda\\ge0$. (a) Chứng minh hàm $u$ ở (d) thuần nhất bậc $1$. (b) Suy ra mọi sở thích vị tự như vậy có một chỉ số lượng $u(x)$ mà gấp đôi rổ hàng thì gấp đôi chỉ số. (c) Hàm $\\ln x_1+\\ln x_2$ trên $\\mathbb{R}^2_{++}$ không thuần nhất. Có mâu thuẫn không?",
+    "en": "Let $\\succsim$ on $\\mathbb{R}^n_+$ be complete, transitive, continuous, strongly monotone and **homothetic**: $x\\sim y$ implies $\\lambda x\\sim\\lambda y$ for all $\\lambda\\ge0$. (a) Prove that the function $u$ of (d) is homogeneous of degree $1$. (b) Conclude that every such preference has a quantity index $u(x)$ that doubles when the bundle doubles. (c) The function $\\ln x_1+\\ln x_2$ on $\\mathbb{R}^2_{++}$ is not homogeneous. Is there a contradiction?"
+   },
+   "hints": [
+    {
+     "vi": "Áp dụng tính vị tự cho $x\\sim u(x)\\mathbf 1$.",
+     "en": "Apply homotheticity to $x\\sim u(x)\\mathbf 1$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $x\\sim u(x)\\mathbf 1$ kéo theo $\\lambda x\\sim\\lambda u(x)\\mathbf 1$. Theo tính duy nhất ở (d), $u(\\lambda x)=\\lambda u(x)$.\n\n(b) Lấy $\\lambda=2$. Đây là lý do các mô hình vĩ mô viết tiêu dùng gộp $C$ như một lượng: với CES, $C$ là hàm thuần nhất bậc $1$ này, sai khác hằng số.\n\n(c) Không. $\\ln x_1+\\ln x_2=2\\ln\\sqrt{x_1x_2}$ là biến đổi tăng ngặt của $u(x)=\\sqrt{x_1x_2}$, thuần nhất bậc $1$. Tính vị tự thuộc về sở thích, tính thuần nhất thuộc về một hàm biểu diễn cụ thể.",
+    "en": "(a) $x\\sim u(x)\\mathbf 1$ implies $\\lambda x\\sim\\lambda u(x)\\mathbf 1$. By the uniqueness in (d), $u(\\lambda x)=\\lambda u(x)$.\n\n(b) Take $\\lambda=2$. This is why macro models treat aggregate consumption $C$ as a quantity: for CES, $C$ is this function of degree $1$, up to a constant.\n\n(c) No. $\\ln x_1+\\ln x_2=2\\ln\\sqrt{x_1x_2}$ is a strictly increasing transformation of $u(x)=\\sqrt{x_1x_2}$, which is homogeneous of degree $1$. Homotheticity belongs to the preference, homogeneity to one particular representation."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "rubinstein-lnmt",
+   "ch": "",
+   "section": "Lecture 2",
+   "result": "Utility representation, lexicographic preferences, Debreu",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-milgrom-choice",
+   "ch": "",
+   "section": "",
+   "result": "Propositions 3 and 4",
+   "pdf_page": null,
+   "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "3.C",
+   "result": "Propositions 3.C.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\succsim,\\ \\succ,\\ \\sim$",
+   "meaning": {
+    "vi": "được thích ít nhất bằng, được thích hơn hẳn, bàng quan",
+    "en": "at least as good as, strictly preferred to, indifferent to"
+   }
+  }
+ ],
+ "viz": "preference-utility"
+}
