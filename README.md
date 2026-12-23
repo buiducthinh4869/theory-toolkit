@@ -24,7 +24,7 @@ Mở http://localhost:8000. Mở thẳng file bằng `file://` sẽ không tải
 
 ## Nội dung tầng 2
 
-Đang viết theo thứ tự 2.1, 2.7, 2.2, 2.3, 2.4, 2.8, 2.5, 2.6, 2.9, 2.10, 2.11. Đã có 13 thẻ: trọn module 2.1 (12 thẻ người tiêu dùng và nhà sản xuất) và `myerson-ironing` ở 2.4. Thẻ tầng 2 ghi nguồn trực tiếp bằng `@@ src` trong `cards-src/<id>.txt`, không dùng `data/layer1_map.json`. Test số ở `tests/layer2-<module>.test.mjs`.
+Đang viết theo thứ tự 2.1, 2.7, 2.2, 2.3, 2.4, 2.8, 2.5, 2.6, 2.9, 2.10, 2.11. Đã có 19 thẻ: trọn module 2.1 (12 thẻ người tiêu dùng và nhà sản xuất), trọn module 2.7 (6 thẻ lựa chọn trong bất định) và `myerson-ironing` ở 2.4. Thẻ tầng 2 ghi nguồn trực tiếp bằng `@@ src` trong `cards-src/<id>.txt`, không dùng `data/layer1_map.json`. Test số ở `tests/layer2-<module>.test.mjs`.
 
 ## Thêm nội dung
 

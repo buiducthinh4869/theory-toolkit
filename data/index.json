@@ -2741,6 +2741,242 @@
      ]
     },
     {
+     "id": "2.7",
+     "title": {
+      "vi": "Lựa chọn trong bất định",
+      "en": "Choice under uncertainty"
+     },
+     "desc": {
+      "vi": "Lợi ích kỳ vọng, mức ngại rủi ro, danh mục và bảo hiểm, tiết kiệm phòng ngừa, xác suất chủ quan và sự mơ hồ, so sánh thông tin.",
+      "en": "Expected utility, risk aversion, portfolios and insurance, precautionary saving, subjective probability and ambiguity, comparing information."
+     },
+     "prereqs": [
+      "2.1",
+      "1.10"
+     ],
+     "drawing": "risk",
+     "status": "open",
+     "cards": [
+      {
+       "id": "expected-utility",
+       "order": 1,
+       "title": {
+        "vi": "Định lý von Neumann–Morgenstern: lợi ích kỳ vọng",
+        "en": "The von Neumann–Morgenstern theorem: expected utility"
+       },
+       "hook": {
+        "vi": "Chắc chắn nhận 1 triệu, hay 10% được 5 triệu, 89% được 1 triệu và 1% trắng tay? Nhiều người chọn vế đầu. Lựa chọn đó ràng buộc gì lên các lựa chọn khác của chính họ?",
+        "en": "One million for sure, or a 10% chance of five million, an 89% chance of one million and a 1% chance of nothing? Many people take the first. What does that choice imply for their other choices?"
+       },
+       "prereqs": [
+        "preference-utility",
+        "integral-convergence"
+       ],
+       "viz": "expected-utility",
+       "notation": [
+        {
+         "symbol": "$\\Delta(X)$",
+         "meaning": {
+          "vi": "tập các xổ số trên $X$",
+          "en": "the set of lotteries on $X$"
+         }
+        },
+        {
+         "symbol": "$\\delta_x$",
+         "meaning": {
+          "vi": "xổ số cho $x$ với xác suất $1$",
+          "en": "the lottery that gives $x$ with probability $1$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "risk-aversion",
+       "order": 2,
+       "title": {
+        "vi": "Mức ngại rủi ro: định lý Pratt, CARA và CRRA",
+        "en": "Risk aversion: Pratt's theorem, CARA and CRRA"
+       },
+       "hook": {
+        "vi": "Hai người cùng từ chối một canh bạc. Khi nào có thể nói người này ngại rủi ro hơn người kia, với mọi canh bạc chứ không chỉ canh bạc này?",
+        "en": "Two people turn down the same gamble. When can one be called more risk averse than the other, for every gamble and not just this one?"
+       },
+       "prereqs": [
+        "expected-utility",
+        "stochastic-dominance",
+        "convex-sets-functions",
+        "taylor-mvt"
+       ],
+       "viz": "risk-aversion",
+       "notation": [
+        {
+         "symbol": "$c_u(X),\\ \\pi_u(X)$",
+         "meaning": {
+          "vi": "mức tương đương chắc chắn và phần bù rủi ro",
+          "en": "certainty equivalent and risk premium"
+         }
+        },
+        {
+         "symbol": "$A_u,\\ R_u$",
+         "meaning": {
+          "vi": "hệ số ngại rủi ro tuyệt đối và tương đối",
+          "en": "coefficients of absolute and relative risk aversion"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "portfolio-insurance",
+       "order": 3,
+       "title": {
+        "vi": "Danh mục đầu tư và bảo hiểm",
+        "en": "Portfolio choice and insurance"
+       },
+       "hook": {
+        "vi": "Một người rất ngại rủi ro có nên bỏ hết tiền vào tài khoản an toàn không? Và khi phí bảo hiểm cao hơn mức công bằng một chút, có nên mua đủ bảo hiểm không?",
+        "en": "Should a very risk averse person keep all wealth in a safe account? And when insurance costs slightly more than its fair price, should one buy full coverage?"
+       },
+       "prereqs": [
+        "risk-aversion",
+        "milgrom-shannon",
+        "implicit-function",
+        "integral-convergence"
+       ],
+       "viz": "portfolio-insurance",
+       "notation": [
+        {
+         "symbol": "$Z$",
+         "meaning": {
+          "vi": "lợi suất vượt trội của tài sản rủi ro",
+          "en": "excess return of the risky asset"
+         }
+        },
+        {
+         "symbol": "$\\alpha,\\ q,\\ \\pi$",
+         "meaning": {
+          "vi": "lượng bảo hiểm, giá một đơn vị, xác suất thiệt hại",
+          "en": "coverage, price per unit, probability of loss"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "prudence-saving",
+       "order": 4,
+       "title": {
+        "vi": "Tiết kiệm phòng ngừa và sự thận trọng",
+        "en": "Precautionary saving and prudence"
+       },
+       "hook": {
+        "vi": "Thu nhập năm sau giữ nguyên trung bình nhưng bấp bênh hơn. Hộ gia đình có tiết kiệm nhiều hơn không? Ngại rủi ro thôi thì chưa đủ để trả lời.",
+        "en": "Next year's income keeps the same mean but becomes more uncertain. Will the household save more? Risk aversion alone does not settle the question."
+       },
+       "prereqs": [
+        "risk-aversion",
+        "euler-tvc",
+        "implicit-function"
+       ],
+       "viz": "prudence-saving",
+       "notation": [
+        {
+         "symbol": "$P_v,\\ \\psi_v$",
+         "meaning": {
+          "vi": "mức thận trọng tuyệt đối, phần bù phòng ngừa",
+          "en": "absolute prudence, precautionary premium"
+         }
+        },
+        {
+         "symbol": "$s^*(y)$",
+         "meaning": {
+          "vi": "tiết kiệm tối ưu khi thu nhập kỳ hai là $y$",
+          "en": "optimal saving when second-period income is $y$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "subjective-ambiguity",
+       "order": 5,
+       "title": {
+        "vi": "Xác suất chủ quan và sự mơ hồ",
+        "en": "Subjective probability and ambiguity"
+       },
+       "hook": {
+        "vi": "Một bình có 30 bi đỏ và 60 bi đen hoặc vàng, không biết tỷ lệ. Nhiều người chọn cược vào đỏ thay vì vào đen. Nhưng khi hai cược cùng thắng thêm ở vàng, chính họ lại chọn cược vào đen hoặc vàng thay vì đỏ hoặc vàng. Họ tin xác suất của bi đen là bao nhiêu?",
+        "en": "An urn holds 30 red balls and 60 that are black or yellow in unknown proportion. Many people prefer a bet on red to a bet on black, and also a bet on black or yellow to a bet on red or yellow. What probability do they assign to black?"
+       },
+       "prereqs": [
+        "expected-utility",
+        "separating-hyperplane"
+       ],
+       "viz": "subjective-ambiguity",
+       "notation": [
+        {
+         "symbol": "$H,\\ U\\circ f$",
+         "meaning": {
+          "vi": "tập phương án; véctơ lợi ích $(U(f(1)),\\dots,U(f(n)))$",
+          "en": "the set of acts; the utility vector $(U(f(1)),\\dots,U(f(n)))$"
+         }
+        },
+        {
+         "symbol": "$C$",
+         "meaning": {
+          "vi": "tập niềm tin",
+          "en": "the set of beliefs"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "blackwell-information",
+       "order": 6,
+       "title": {
+        "vi": "So sánh thông tin: định lý Blackwell",
+        "en": "Comparing information: Blackwell's theorem"
+       },
+       "hook": {
+        "vi": "Hai xét nghiệm cho cùng một bệnh. Xét nghiệm nào tốt hơn? Khi nào có thể trả lời mà không cần biết chi phí điều trị, xác suất mắc bệnh, hay thái độ với rủi ro của bệnh nhân?",
+        "en": "Two tests for the same disease. Which one is better? When can this be answered without knowing treatment costs, the prevalence of the disease or the patient's attitude to risk?"
+       },
+       "prereqs": [
+        "expected-utility",
+        "separating-hyperplane",
+        "gaussian-bayes"
+       ],
+       "viz": "blackwell-information",
+       "notation": [
+        {
+         "symbol": "$P(s|\\theta)$",
+         "meaning": {
+          "vi": "xác suất thấy $s$ khi sự thật là $\\theta$",
+          "en": "probability of $s$ when the truth is $\\theta$"
+         }
+        },
+        {
+         "symbol": "$\\tau_P,\\ \\nu_s$",
+         "meaning": {
+          "vi": "phân phối của niềm tin hậu nghiệm, và hậu nghiệm sau tín hiệu $s$",
+          "en": "distribution of posteriors, and the posterior after signal $s$"
+         }
+        },
+        {
+         "symbol": "$\\tau_0,\\ \\tau_1,\\ \\tau_2$",
+         "meaning": {
+          "vi": "độ chính xác (nghịch đảo phương sai) trong phần tín hiệu chuẩn",
+          "en": "precisions (inverse variances) in the part on normal signals"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
+    },
+    {
      "id": "2.2",
      "title": {
       "vi": "Cân bằng tổng thể",
@@ -3274,6 +3510,76 @@
    "status": "verified"
   },
   {
+   "card": "blackwell-information",
+   "source_id": "borgers-blackwell",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1 (garbling and usefulness)",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "card": "blackwell-information",
+   "source_id": "borgers-blackwell",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 3 (two states)",
+   "pdf_page": 11,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "card": "blackwell-information",
+   "source_id": "liang-2022",
+   "ch": "",
+   "section": "4.4",
+   "result": "Theorem 4.1, proof",
+   "pdf_page": 56,
+   "printed_page": 54,
+   "status": "verified"
+  },
+  {
+   "card": "blackwell-information",
+   "source_id": "blackwell-1953",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 265,
+   "status": "verified"
+  },
+  {
+   "card": "blackwell-information",
+   "source_id": "kamenica-gentzkow-2011",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 2590,
+   "status": "verified"
+  },
+  {
+   "card": "blackwell-information",
+   "source_id": "hirshleifer-1971",
+   "ch": "",
+   "section": "",
+   "result": "Public information released before trade",
+   "pdf_page": null,
+   "printed_page": 568,
+   "status": "verified"
+  },
+  {
+   "card": "blackwell-information",
+   "source_id": "lehmann-1988",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 521,
+   "status": "verified"
+  },
+  {
    "card": "bolzano-weierstrass",
    "source_id": "lebl",
    "ch": "",
@@ -3792,6 +4098,56 @@
    "pdf_page": 297,
    "printed_page": 283,
    "status": "verified"
+  },
+  {
+   "card": "expected-utility",
+   "source_id": "levin-uncertainty",
+   "ch": "",
+   "section": "2.4",
+   "result": "Theorem 1 (von Neumann and Morgenstern)",
+   "pdf_page": 8,
+   "printed_page": 8,
+   "status": "verified"
+  },
+  {
+   "card": "expected-utility",
+   "source_id": "ocw-14123-ch2",
+   "ch": "",
+   "section": "2.3",
+   "result": "Theorem 2.1, with uniqueness",
+   "pdf_page": 7,
+   "printed_page": 13,
+   "status": "verified"
+  },
+  {
+   "card": "expected-utility",
+   "source_id": "ocw-14123-ch6",
+   "ch": "",
+   "section": "6.2",
+   "result": "Allais paradox",
+   "pdf_page": 3,
+   "printed_page": 51,
+   "status": "verified"
+  },
+  {
+   "card": "expected-utility",
+   "source_id": "harsanyi-1955",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 309,
+   "status": "verified"
+  },
+  {
+   "card": "expected-utility",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "6.B",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "expenditure-hicksian",
@@ -4954,6 +5310,106 @@
    "status": "verified"
   },
   {
+   "card": "portfolio-insurance",
+   "source_id": "levin-uncertainty",
+   "ch": "",
+   "section": "5.1",
+   "result": "Proposition 7 (insurance)",
+   "pdf_page": 23,
+   "printed_page": 23,
+   "status": "verified"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "levin-uncertainty",
+   "ch": "",
+   "section": "5.3",
+   "result": "Propositions 8 and 9 (portfolio)",
+   "pdf_page": 25,
+   "printed_page": 25,
+   "status": "verified"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "ocw-14123-ch3",
+   "ch": "",
+   "section": "3.2.1",
+   "result": "Insurance at fair and unfair prices",
+   "pdf_page": 6,
+   "printed_page": 24,
+   "status": "verified"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "border-uncertainty",
+   "ch": "",
+   "section": "3.1",
+   "result": "Propositions 19 and 20",
+   "pdf_page": 24,
+   "printed_page": 22,
+   "status": "verified"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "haliassos-bertaut-1995",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1110,
+   "status": "verified"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "rothschild-stiglitz-1976",
+   "ch": "",
+   "section": "",
+   "result": "Full insurance with identical customers",
+   "pdf_page": null,
+   "printed_page": 634,
+   "status": "verified"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "rothschild-stiglitz-1976",
+   "ch": "",
+   "section": "",
+   "result": "Contracts in a separating equilibrium",
+   "pdf_page": null,
+   "printed_page": 636,
+   "status": "verified"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "hoy-robson-1981",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 47,
+   "status": "to_check"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "arrow-1963",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "portfolio-insurance",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "6.C",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "preference-utility",
    "source_id": "rubinstein-lnmt",
    "ch": "",
@@ -5092,6 +5548,76 @@
    "pdf_page": null,
    "printed_page": 211,
    "status": "verified"
+  },
+  {
+   "card": "prudence-saving",
+   "source_id": "kimball-1989",
+   "ch": "",
+   "section": "II",
+   "result": "Precautionary premium and the comparison theorem",
+   "pdf_page": null,
+   "printed_page": 5,
+   "status": "verified"
+  },
+  {
+   "card": "prudence-saving",
+   "source_id": "kimball-1989",
+   "ch": "",
+   "section": "III",
+   "result": "Index of absolute prudence in the saving problem",
+   "pdf_page": null,
+   "printed_page": 8,
+   "status": "verified"
+  },
+  {
+   "card": "prudence-saving",
+   "source_id": "kimball-1989",
+   "ch": "",
+   "section": "V",
+   "result": "Decreasing prudence and the marginal propensity to consume",
+   "pdf_page": null,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "card": "prudence-saving",
+   "source_id": "gourinchas-parker-2002",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 47,
+   "status": "verified"
+  },
+  {
+   "card": "prudence-saving",
+   "source_id": "carroll-kimball-1996",
+   "ch": "",
+   "section": "",
+   "result": "Abstract of the working paper",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "prudence-saving",
+   "source_id": "leland-1968",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 465,
+   "status": "to_check"
+  },
+  {
+   "card": "prudence-saving",
+   "source_id": "hall-1978",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "quantifiers-proof",
@@ -5238,6 +5764,76 @@
    "source_id": "mwg",
    "ch": "",
    "section": "3.J",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "risk-aversion",
+   "source_id": "levin-uncertainty",
+   "ch": "",
+   "section": "3.2",
+   "result": "Proposition 3 (Pratt)",
+   "pdf_page": 14,
+   "printed_page": 14,
+   "status": "verified"
+  },
+  {
+   "card": "risk-aversion",
+   "source_id": "ocw-14123-ch3",
+   "ch": "",
+   "section": "3.1",
+   "result": "Proposition 3.1",
+   "pdf_page": 4,
+   "printed_page": 22,
+   "status": "verified"
+  },
+  {
+   "card": "risk-aversion",
+   "source_id": "border-uncertainty",
+   "ch": "",
+   "section": "2.4",
+   "result": "Theorem 17, coefficient of risk aversion",
+   "pdf_page": 21,
+   "printed_page": 19,
+   "status": "verified"
+  },
+  {
+   "card": "risk-aversion",
+   "source_id": "rabin-2000",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1281,
+   "status": "verified"
+  },
+  {
+   "card": "risk-aversion",
+   "source_id": "ross-1981",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 621,
+   "status": "verified"
+  },
+  {
+   "card": "risk-aversion",
+   "source_id": "pratt-1964",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": 122,
+   "status": "to_check"
+  },
+  {
+   "card": "risk-aversion",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "6.C",
    "result": "",
    "pdf_page": null,
    "printed_page": null,
@@ -5498,6 +6094,86 @@
    "source_id": "mwg",
    "ch": "",
    "section": "6.D",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "subjective-ambiguity",
+   "source_id": "gilboa-schmeidler-1989",
+   "ch": "",
+   "section": "2",
+   "result": "Axioms A.1 to A.6",
+   "pdf_page": 4,
+   "printed_page": 144,
+   "status": "verified"
+  },
+  {
+   "card": "subjective-ambiguity",
+   "source_id": "gilboa-schmeidler-1989",
+   "ch": "",
+   "section": "2",
+   "result": "Theorem 1",
+   "pdf_page": 5,
+   "printed_page": 145,
+   "status": "verified"
+  },
+  {
+   "card": "subjective-ambiguity",
+   "source_id": "ocw-14123-ch5",
+   "ch": "",
+   "section": "5.3.1",
+   "result": "Sure-thing principle, postulate P2",
+   "pdf_page": 6,
+   "printed_page": 40,
+   "status": "verified"
+  },
+  {
+   "card": "subjective-ambiguity",
+   "source_id": "ocw-14123-ch5",
+   "ch": "",
+   "section": "5.3.5",
+   "result": "Theorem 5.2 (Savage)",
+   "pdf_page": 13,
+   "printed_page": 47,
+   "status": "verified"
+  },
+  {
+   "card": "subjective-ambiguity",
+   "source_id": "ellsberg-1961",
+   "ch": "",
+   "section": "",
+   "result": "Urn with 30 red balls and 60 black or yellow",
+   "pdf_page": null,
+   "printed_page": 14,
+   "status": "verified"
+  },
+  {
+   "card": "subjective-ambiguity",
+   "source_id": "mmr-2006",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1447,
+   "status": "verified"
+  },
+  {
+   "card": "subjective-ambiguity",
+   "source_id": "dow-werlang-1992",
+   "ch": "",
+   "section": "",
+   "result": "Abstract of the working paper",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "subjective-ambiguity",
+   "source_id": "anscombe-aumann-1963",
+   "ch": "",
+   "section": "",
    "result": "",
    "pdf_page": null,
    "printed_page": null,

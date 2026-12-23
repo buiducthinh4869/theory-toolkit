@@ -1,0 +1,441 @@
+{
+ "id": "subjective-ambiguity",
+ "layer": 2,
+ "module": "2.7",
+ "order": 5,
+ "title": {
+  "vi": "Xác suất chủ quan và sự mơ hồ",
+  "en": "Subjective probability and ambiguity"
+ },
+ "hook": {
+  "vi": "Một bình có 30 bi đỏ và 60 bi đen hoặc vàng, không biết tỷ lệ. Nhiều người chọn cược vào đỏ thay vì vào đen. Nhưng khi hai cược cùng thắng thêm ở vàng, chính họ lại chọn cược vào đen hoặc vàng thay vì đỏ hoặc vàng. Họ tin xác suất của bi đen là bao nhiêu?",
+  "en": "An urn holds 30 red balls and 60 that are black or yellow in unknown proportion. Many people prefer a bet on red to a bet on black, and also a bet on black or yellow to a bet on red or yellow. What probability do they assign to black?"
+ },
+ "intuition": {
+  "vi": "Ngoài sòng bạc, không ai cho sẵn xác suất. Savage, rồi Anscombe và Aumann, cho thấy nếu lựa chọn giữa các phương án đủ nhất quán thì người ta hành động như có một niềm tin duy nhất. Xác suất là thứ suy ra từ lựa chọn, giống như lợi ích.\n\nNhất quán ở đây là: phần mà hai phương án giống nhau không ảnh hưởng tới việc so sánh. Mẫu Ellsberg vi phạm đúng điều đó. Người ta thích những cược mà mình biết tỷ lệ. Gilboa và Schmeidler thay một niềm tin bằng một tập niềm tin, và đánh giá mỗi phương án theo niềm tin xấu nhất cho nó.",
+  "en": "Outside a casino nobody supplies probabilities. Savage, and then Anscombe and Aumann, show that if choices among acts are consistent enough, a person behaves as if holding a single belief. Probability is inferred from choice, just as utility is.\n\nConsistency means here that the part on which two acts agree does not affect their comparison. The Ellsberg pattern violates exactly this. People like bets with known odds. Gilboa and Schmeidler replace the single belief by a set of beliefs and evaluate each act by the belief that is worst for it."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "phương án (act)",
+    "en": "acts"
+   },
+   "text": {
+    "vi": "$S=\\{1,\\dots,n\\}$ là tập trạng thái, $X$ là tập kết quả hữu hạn. Một phương án là ánh xạ $f:S\\to\\Delta(X)$: khi trạng thái $s$ xảy ra, người chọn nhận xổ số $f(s)$ có xác suất đã biết. $H$ là tập mọi phương án. Trộn theo từng trạng thái: $(af+(1-a)g)(s)=af(s)+(1-a)g(s)$. Phương án hằng nhận cùng một xổ số ở mọi trạng thái, và được đồng nhất với xổ số đó.",
+    "en": "$S=\\{1,\\dots,n\\}$ is the set of states and $X$ a finite set of outcomes. An act is a map $f:S\\to\\Delta(X)$: if state $s$ occurs, the lottery $f(s)$ with known probabilities is received. $H$ is the set of all acts. Mixtures are taken state by state: $(af+(1-a)g)(s)=af(s)+(1-a)g(s)$. A constant act gives the same lottery in every state and is identified with that lottery."
+   }
+  },
+  {
+   "term": {
+    "vi": "nguyên lý sure-thing (Savage, P2)",
+    "en": "the sure-thing principle (Savage's P2)"
+   },
+   "text": {
+    "vi": "Nếu $f,g$ giống nhau trên một biến cố $E$, thì thứ tự giữa $f$ và $g$ không đổi khi thay phần chung trên $E$ bằng một phần chung khác.",
+    "en": "If $f$ and $g$ agree on an event $E$, their ranking does not change when the common part on $E$ is replaced by another common part."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $\\succsim$ trên $H$. Xét các tiên đề:\n\n**B1.** Đầy đủ, bắc cầu. **B2.** Liên tục: nếu $f\\succ g\\succ h$ thì có $a,b\\in(0,1)$ với $af+(1-a)h\\succ g\\succ bf+(1-b)h$. **B3.** Đơn điệu: nếu $f(s)\\succsim g(s)$ với mọi $s$ (xem như phương án hằng) thì $f\\succsim g$. **B4.** Không tầm thường: có $f\\succ g$. **B5.** Độc lập với hằng số: với mọi $f,g$, mọi phương án **hằng** $h$ và $a\\in(0,1)$, $f\\succsim g\\iff af+(1-a)h\\succsim ag+(1-a)h$. **B6.** Ngại mơ hồ: nếu $f\\sim g$ thì $\\tfrac12f+\\tfrac12g\\succsim f$. **B7.** Độc lập đầy đủ: như B5 với mọi $h\\in H$.\n\n(a) **Gilboa–Schmeidler.** $\\succsim$ thỏa B1 tới B6 khi và chỉ khi có một hàm affine không hằng $U:\\Delta(X)\\to\\mathbb{R}$ và một tập $C\\subseteq\\Delta(S)$ khác rỗng, lồi, compact sao cho\n$$f\\succsim g\\iff\\min_{p\\in C}\\sum_sp_s\\,U(f(s))\\ \\ge\\ \\min_{p\\in C}\\sum_sp_s\\,U(g(s)).$$\n$U$ duy nhất sai khác biến đổi affine tăng, và $C$ duy nhất.\n\n(b) **Anscombe–Aumann.** $\\succsim$ thỏa B1 tới B4 và B7 khi và chỉ khi biểu diễn trên đúng với $C=\\{p\\}$. Khi đó niềm tin $p$ là duy nhất.\n\n(c) **Ellsberg.** Với bình trong câu hỏi mở đầu và phần thưởng $100$ hoặc $0$, không có một xác suất duy nhất nào giải thích được cả hai lựa chọn. Tập $C=\\{p:p_R=\\tfrac13\\}$ thì giải thích được.\n\n(d) **Savage.** Khi $S$ vô hạn và các kết quả là chắc chắn, không có xổ số cho sẵn, sáu tiên đề của Savage (trong đó có sure-thing) kéo theo một hàm $u$ và một xác suất $p$ trên $S$ (cộng tính hữu hạn) sao cho lựa chọn cực đại hóa $\\int u(f)\\,dp$, với tập kết quả hữu hạn. (Trích dẫn.)",
+  "en": "Let $\\succsim$ be a relation on $H$. Consider the axioms:\n\n**B1.** Complete and transitive. **B2.** Continuity: if $f\\succ g\\succ h$ there are $a,b\\in(0,1)$ with $af+(1-a)h\\succ g\\succ bf+(1-b)h$. **B3.** Monotonicity: if $f(s)\\succsim g(s)$ for every $s$ (as constant acts), then $f\\succsim g$. **B4.** Nontriviality: $f\\succ g$ for some $f,g$. **B5.** Certainty independence: for all $f,g$, every **constant** act $h$ and $a\\in(0,1)$, $f\\succsim g\\iff af+(1-a)h\\succsim ag+(1-a)h$. **B6.** Ambiguity aversion: if $f\\sim g$ then $\\tfrac12f+\\tfrac12g\\succsim f$. **B7.** Full independence: as B5 but for every $h\\in H$.\n\n(a) **Gilboa–Schmeidler.** $\\succsim$ satisfies B1 to B6 if and only if there are a nonconstant affine $U:\\Delta(X)\\to\\mathbb{R}$ and a nonempty, convex, compact $C\\subseteq\\Delta(S)$ with\n$$f\\succsim g\\iff\\min_{p\\in C}\\sum_sp_s\\,U(f(s))\\ \\ge\\ \\min_{p\\in C}\\sum_sp_s\\,U(g(s)).$$\n$U$ is unique up to an increasing affine transformation, and $C$ is unique.\n\n(b) **Anscombe–Aumann.** $\\succsim$ satisfies B1 to B4 and B7 if and only if the representation holds with $C=\\{p\\}$. The belief $p$ is then unique.\n\n(c) **Ellsberg.** For the urn in the opening question and a prize of $100$ or $0$, no single probability explains both choices. The set $C=\\{p:p_R=\\tfrac13\\}$ does.\n\n(d) **Savage.** When $S$ is infinite and outcomes are certain, so that no lotteries are given, Savage's six axioms (the sure-thing principle among them) yield a function $u$ and a (finitely additive) probability $p$ on $S$ such that choices maximize $\\int u(f)\\,dp$, for a finite set of outcomes. (Cited.)"
+ },
+ "conditions": [
+  {
+   "viz_key": "sure",
+   "cond": {
+    "vi": "B7: độc lập đầy đủ (kéo theo sure-thing)",
+    "en": "B7: full independence (implies the sure-thing principle)"
+   },
+   "role": {
+    "vi": "Buộc $C$ chỉ có một phần tử. Chỉ khi đó mới nói được người này tin xác suất của **mọi** biến cố là bao nhiêu.\n\nB7 kéo theo sure-thing. Cho $f,g$ giống nhau trên $E$, và $f',g'$ là $f,g$ với phần chung trên $E$ đổi thành một phần chung khác. Khi đó $\\tfrac12f+\\tfrac12g'=\\tfrac12g+\\tfrac12f'$. Theo B7, $f\\succsim g$ khi và chỉ khi $\\tfrac12f+\\tfrac12g'\\succsim\\tfrac12g+\\tfrac12g'$, tức $\\tfrac12f'+\\tfrac12g\\succsim\\tfrac12g'+\\tfrac12g$, tức $f'\\succsim g'$. Vì vậy mẫu Ellsberg vi phạm B7.",
+    "en": "It forces $C$ to be a single point. Only then can one speak of the probability a person assigns to **every** event.\n\nB7 implies the sure-thing principle. Let $f,g$ agree on $E$ and let $f',g'$ be $f,g$ with the common part on $E$ replaced by another common part. Then $\\tfrac12f+\\tfrac12g'=\\tfrac12g+\\tfrac12f'$. By B7, $f\\succsim g$ if and only if $\\tfrac12f+\\tfrac12g'\\succsim\\tfrac12g+\\tfrac12g'$, that is $\\tfrac12f'+\\tfrac12g\\succsim\\tfrac12g'+\\tfrac12g$, that is $f'\\succsim g'$. So the Ellsberg pattern violates B7."
+   },
+   "counterexample": {
+    "vi": "Cược I: $100$ nếu đỏ. II: $100$ nếu đen. III: $100$ nếu đỏ hoặc vàng. IV: $100$ nếu đen hoặc vàng. I và II giống nhau ở vàng ($0$). III và IV là I và II với phần chung ở vàng đổi thành $100$. Sure-thing đòi I $\\succ$ II kéo theo III $\\succ$ IV. Với $U(100)=1$, $U(0)=0$, $C=\\{p_R=\\tfrac13\\}$: giá trị là $\\tfrac13,\\ 0,\\ \\tfrac13,\\ \\tfrac23$, nên I $\\succ$ II nhưng IV $\\succ$ III.",
+    "en": "Bet I pays $100$ on red. II pays $100$ on black. III pays $100$ on red or yellow. IV pays $100$ on black or yellow. I and II agree on yellow ($0$). III and IV are I and II with the common part on yellow changed to $100$. The sure-thing principle requires that I $\\succ$ II imply III $\\succ$ IV. With $U(100)=1$, $U(0)=0$ and $C=\\{p_R=\\tfrac13\\}$ the values are $\\tfrac13,\\ 0,\\ \\tfrac13,\\ \\tfrac23$, so I $\\succ$ II but IV $\\succ$ III."
+   },
+   "weaker": {
+    "vi": "B5 chỉ cho trộn với phương án hằng. Trộn như vậy đổi mức và biên độ của phương án nhưng không giúp phòng hộ, nên không làm đổi thứ tự. Riêng sure-thing yếu hơn B7: với hai trạng thái và $C=\\{p:0{,}4\\le p_1\\le0{,}6\\}$, sure-thing đúng nhưng B7 sai.",
+    "en": "B5 allows mixing with constant acts only. Such mixing changes the level and the scale of an act but offers no hedge, so the ranking is unaffected. The sure-thing principle alone is weaker than B7: with two states and $C=\\{p:0.4\\le p_1\\le0.6\\}$ it holds while B7 fails."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "B6: ngại mơ hồ",
+    "en": "B6: ambiguity aversion"
+   },
+   "role": {
+    "vi": "Làm hàm $I$ trong chứng minh lõm, nên nó là cực tiểu của các hàm tuyến tính.",
+    "en": "It makes the function $I$ in the proof concave, hence a minimum of linear functions."
+   },
+   "counterexample": {
+    "vi": "Hai trạng thái, $\\succsim$ biểu diễn bởi $\\max\\{U(f(1)),U(f(2))\\}$. B1 tới B5 đúng. Với $U$ của $f$ là $(1,0)$, của $g$ là $(0,1)$: $f\\sim g$ (giá trị $1$), nhưng $\\tfrac12f+\\tfrac12g$ có giá trị $\\tfrac12$. Đây là người thích mơ hồ.",
+    "en": "Two states, with $\\succsim$ represented by $\\max\\{U(f(1)),U(f(2))\\}$. B1 to B5 hold. If the $U$ values of $f$ are $(1,0)$ and those of $g$ are $(0,1)$, then $f\\sim g$ (value $1$) but $\\tfrac12f+\\tfrac12g$ has value $\\tfrac12$. This person likes ambiguity."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "B5: độc lập với hằng số",
+    "en": "B5: certainty independence"
+   },
+   "role": {
+    "vi": "Làm $I$ thuần nhất dương và cộng tính với hằng số.",
+    "en": "It makes $I$ positively homogeneous and additive in constants."
+   },
+   "counterexample": {
+    "vi": "Hai trạng thái, $I(\\phi)=-\\ln\\big(\\tfrac12e^{-\\phi_1}+\\tfrac12e^{-\\phi_2}\\big)$ với $\\phi=U\\circ f$. B1 tới B4 và B6 đúng. Với $\\phi=(1,-1)$: $I=-0{,}434$, vậy $f\\sim$ hằng số có $U=-0{,}434$. Trộn một nửa với hằng số có $U=0$: $I(\\tfrac12\\phi)=-0{,}120$, khác $-0{,}217$.",
+    "en": "Two states, $I(\\phi)=-\\ln\\big(\\tfrac12e^{-\\phi_1}+\\tfrac12e^{-\\phi_2}\\big)$ with $\\phi=U\\circ f$. B1 to B4 and B6 hold. For $\\phi=(1,-1)$, $I=-0.434$, so $f$ is indifferent to a constant with $U=-0.434$. Mix half and half with the constant with $U=0$: $I(\\tfrac12\\phi)=-0.120$, not $-0.217$."
+   },
+   "weaker": {
+    "vi": "Maccheroni, Marinacci và Rustichini (2006) nới B5 và được dạng $\\min_p\\{\\sum_sp_sU(f(s))+c(p)\\}$. Ví dụ trên thuộc dạng này, với $c$ là entropy tương đối so với $(\\tfrac12,\\tfrac12)$. (Trích dẫn.)",
+    "en": "Maccheroni, Marinacci and Rustichini (2006) relax B5 and obtain the form $\\min_p\\{\\sum_sp_sU(f(s))+c(p)\\}$. The example above has this form, with $c$ equal to relative entropy with respect to $(\\tfrac12,\\tfrac12)$. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "B3: đơn điệu, lợi ích không phụ thuộc trạng thái",
+    "en": "B3: monotonicity, state-independent utility"
+   },
+   "role": {
+    "vi": "Cho phép thay mỗi phương án bằng véctơ các mức lợi ích, và làm các trọng số không âm.",
+    "en": "It allows an act to be replaced by its vector of utilities, and makes the weights nonnegative."
+   },
+   "counterexample": {
+    "vi": "Hai trạng thái, $V(f)=U(f(1))-\\tfrac12U(f(2))$. B1, B2, B4 và B7 đúng. Nhưng nhận xổ số tốt hơn ở trạng thái $2$ làm $V$ giảm. Không có xác suất nào trên $S$ biểu diễn $\\succsim$.",
+    "en": "Two states, $V(f)=U(f(1))-\\tfrac12U(f(2))$. B1, B2, B4 and B7 hold. But a better lottery in state $2$ lowers $V$. No probability on $S$ represents $\\succsim$."
+   },
+   "weaker": {
+    "vi": "Nếu lợi ích phụ thuộc trạng thái, $V(f)=\\sum_sp_sU_s(f(s))$, thì lựa chọn không tách được xác suất khỏi lợi ích: $p_sU_s=q_s\\cdot\\frac{p_s}{q_s}U_s$ với mọi $q\\in\\Delta(S)$ có $q_s>0$.",
+    "en": "If utility depends on the state, $V(f)=\\sum_sp_sU_s(f(s))$, choices cannot separate probability from utility: $p_sU_s=q_s\\cdot\\frac{p_s}{q_s}U_s$ for any $q\\in\\Delta(S)$ with $q_s>0$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "B1, B2, B4",
+    "en": "B1, B2, B4"
+   },
+   "role": {
+    "vi": "Cùng với B3, B1 và B2 cho mỗi phương án một phương án hằng ngang với nó. B4 loại trường hợp mọi thứ ngang nhau, khi đó mọi $C$ đều dùng được.",
+    "en": "Together with B3, B1 and B2 give every act an equivalent constant act. B4 excludes the case in which everything is indifferent and any $C$ would do."
+   },
+   "counterexample": {
+    "vi": "Bỏ B4: nếu mọi phương án ngang nhau, $U$ hằng và cả $C=\\{(1,0)\\}$ lẫn $C=\\{(0,1)\\}$ đều biểu diễn được. $C$ không duy nhất.",
+    "en": "Without B4: if all acts are indifferent, $U$ is constant and both $C=\\{(1,0)\\}$ and $C=\\{(0,1)\\}$ represent the preference. $C$ is not unique."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Trên các phương án hằng, định lý von Neumann–Morgenstern cho $U$. Mỗi phương án trở thành một véctơ trong $\\mathbb{R}^n$, và sở thích trở thành một hàm $I$ của véctơ đó. Các tiên đề làm $I$ đơn điệu, thuần nhất dương, cộng tính với hằng số và lõm. Một hàm như vậy là cực tiểu của các hàm tuyến tính đỡ nó từ trên, và mỗi hàm tuyến tính đó là một xác suất.",
+  "en": "On constant acts the von Neumann–Morgenstern theorem gives $U$. Every act becomes a vector in $\\mathbb{R}^n$ and the preference becomes a function $I$ of that vector. The axioms make $I$ monotone, positively homogeneous, additive in constants and concave. Such a function is the minimum of the linear functions that support it from above, and each of these is a probability."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** Có $U:\\Delta(X)\\to\\mathbb{R}$ affine, không hằng, biểu diễn $\\succsim$ trên các phương án hằng. Mỗi $f\\in H$ có một phương án hằng $y_f\\sim f$.",
+    "en": "**Step 1.** There is a nonconstant affine $U:\\Delta(X)\\to\\mathbb{R}$ that represents $\\succsim$ on constant acts. Every $f\\in H$ has a constant act $y_f\\sim f$."
+   },
+   "argument": {
+    "vi": "Trên các phương án hằng, B5 là tiên đề độc lập (trường hợp $a=1$ hiển nhiên), B1 và B2 là hai tiên đề còn lại, nên thẻ Lợi ích kỳ vọng cho $U$. Nếu $U$ hằng thì mọi phương án hằng ngang nhau, và B3 cho mọi phương án ngang nhau, trái B4. Chọn $\\bar x,\\underline x$ là kết quả tốt nhất và kém nhất và chuẩn hóa $U(\\delta_{\\bar x})=1$, $U(\\delta_{\\underline x})=-1$.\n\nTheo B3, $\\delta_{\\bar x}\\succsim f\\succsim\\delta_{\\underline x}$. Đặt $\\ell(t)=t\\delta_{\\bar x}+(1-t)\\delta_{\\underline x}$. Lập luận ở bước 3 của thẻ Lợi ích kỳ vọng chỉ trộn các xổ số $\\ell(t)$ với nhau và dùng tính liên tục, nên vẫn đúng khi $p$ được thay bằng $f$. Nó cho đúng một $t$ với $\\ell(t)\\sim f$. Đặt $y_f=\\ell(t)$.",
+    "en": "On constant acts B5 is the independence axiom (the case $a=1$ is trivial) and B1 and B2 are the other two axioms, so the card on expected utility gives $U$. If $U$ were constant, all constant acts would be indifferent and by B3 all acts would be, against B4. Let $\\bar x,\\underline x$ be a best and a worst outcome and normalize $U(\\delta_{\\bar x})=1$, $U(\\delta_{\\underline x})=-1$.\n\nBy B3, $\\delta_{\\bar x}\\succsim f\\succsim\\delta_{\\underline x}$. Let $\\ell(t)=t\\delta_{\\bar x}+(1-t)\\delta_{\\underline x}$. The argument in step 3 of the card on expected utility mixes only the lotteries $\\ell(t)$ with one another and uses continuity, so it remains valid with $f$ in place of $p$. It gives exactly one $t$ with $\\ell(t)\\sim f$. Let $y_f=\\ell(t)$."
+   },
+   "uses": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** Đặt $K=[-1,1]^n$. Có hàm $I:K\\to\\mathbb{R}$ đơn điệu với $f\\succsim g\\iff I(U\\circ f)\\ge I(U\\circ g)$, và $I(c\\mathbf 1)=c$ với $c\\in[-1,1]$.",
+    "en": "**Step 2.** Let $K=[-1,1]^n$. There is a monotone $I:K\\to\\mathbb{R}$ with $f\\succsim g\\iff I(U\\circ f)\\ge I(U\\circ g)$ and $I(c\\mathbf 1)=c$ for $c\\in[-1,1]$."
+   },
+   "argument": {
+    "vi": "Đặt $J(f)=U(y_f)$. Vì $y_f\\sim f$, $J$ biểu diễn $\\succsim$. Nếu $U(f(s))\\ge U(g(s))$ với mọi $s$ thì B3 cho $J(f)\\ge J(g)$. Nói riêng $J(f)$ chỉ phụ thuộc véctơ $U\\circ f=(U(f(1)),\\dots,U(f(n)))$, và phụ thuộc một cách đơn điệu. Mọi véctơ $\\phi\\in K$ đều có dạng $U\\circ f$: chọn $f(s)=\\ell(t_s)$ với $2t_s-1=\\phi_s$. Đặt $I(U\\circ f)=J(f)$. Với phương án hằng có $U=c$ thì $J=c$.",
+    "en": "Let $J(f)=U(y_f)$. As $y_f\\sim f$, $J$ represents $\\succsim$. If $U(f(s))\\ge U(g(s))$ for all $s$, then B3 gives $J(f)\\ge J(g)$. In particular $J(f)$ depends only on the vector $U\\circ f=(U(f(1)),\\dots,U(f(n)))$, and does so monotonically. Every $\\phi\\in K$ is of the form $U\\circ f$: take $f(s)=\\ell(t_s)$ with $2t_s-1=\\phi_s$. Set $I(U\\circ f)=J(f)$. A constant act with $U=c$ has $J=c$."
+   },
+   "uses": [
+    4,
+    5
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** $I(a\\phi+(1-a)c\\mathbf 1)=aI(\\phi)+(1-a)c$ với $\\phi\\in K$, $c\\in[-1,1]$, $a\\in(0,1)$. Do đó $I$ mở rộng được lên $\\mathbb{R}^n$ thành một hàm đơn điệu, thuần nhất dương, với $I(\\phi+c\\mathbf 1)=I(\\phi)+c$ với mọi $c\\in\\mathbb{R}$.",
+    "en": "**Step 3.** $I(a\\phi+(1-a)c\\mathbf 1)=aI(\\phi)+(1-a)c$ for $\\phi\\in K$, $c\\in[-1,1]$, $a\\in(0,1)$. Hence $I$ extends to a function on $\\mathbb{R}^n$ that is monotone and positively homogeneous, with $I(\\phi+c\\mathbf 1)=I(\\phi)+c$ for all $c\\in\\mathbb{R}$."
+   },
+   "argument": {
+    "vi": "Lấy $f$ với $U\\circ f=\\phi$ và phương án hằng $h$ với $U(h)=c$. $f\\sim y_f$ và B5 cho $af+(1-a)h\\sim ay_f+(1-a)h$. Vế phải là phương án hằng có $U=aU(y_f)+(1-a)c=aI(\\phi)+(1-a)c$.\n\nVới $c=0$: $I(a\\phi)=aI(\\phi)$. Với $\\phi\\in\\mathbb{R}^n$, đặt $I(\\phi)=\\tfrac1\\lambda I(\\lambda\\phi)$ với $\\lambda>0$ đủ nhỏ để $\\lambda\\phi\\in K$; đẳng thức vừa nêu cho thấy kết quả không phụ thuộc $\\lambda$. Tính đơn điệu và thuần nhất được giữ. Với $a=\\tfrac12$ và $\\phi,c$ đủ nhỏ, $\\tfrac12I(\\phi+c\\mathbf 1)=I(\\tfrac12\\phi+\\tfrac12c\\mathbf 1)=\\tfrac12I(\\phi)+\\tfrac12c$; tính thuần nhất đưa về trường hợp chung.",
+    "en": "Take $f$ with $U\\circ f=\\phi$ and a constant act $h$ with $U(h)=c$. From $f\\sim y_f$ and B5, $af+(1-a)h\\sim ay_f+(1-a)h$. The right side is a constant act with $U=aU(y_f)+(1-a)c=aI(\\phi)+(1-a)c$.\n\nWith $c=0$, $I(a\\phi)=aI(\\phi)$. For $\\phi\\in\\mathbb{R}^n$ let $I(\\phi)=\\tfrac1\\lambda I(\\lambda\\phi)$ with $\\lambda>0$ small enough that $\\lambda\\phi\\in K$; the equality just obtained shows that the value does not depend on $\\lambda$. Monotonicity and homogeneity are preserved. With $a=\\tfrac12$ and small $\\phi,c$, $\\tfrac12I(\\phi+c\\mathbf 1)=I(\\tfrac12\\phi+\\tfrac12c\\mathbf 1)=\\tfrac12I(\\phi)+\\tfrac12c$; homogeneity gives the general case."
+   },
+   "uses": [
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** $I(\\phi+\\psi)\\ge I(\\phi)+I(\\psi)$. Vậy $I$ lõm và liên tục trên $\\mathbb{R}^n$.",
+    "en": "**Step 4.** $I(\\phi+\\psi)\\ge I(\\phi)+I(\\psi)$. Hence $I$ is concave and continuous on $\\mathbb{R}^n$."
+   },
+   "argument": {
+    "vi": "Theo tính thuần nhất, có thể giả sử mọi véctơ dưới đây thuộc $K$. Đặt $c=I(\\phi)-I(\\psi)$ và $\\psi'=\\psi+c\\mathbf 1$, nên $I(\\psi')=I(\\phi)$. B6 cho $I(\\tfrac12\\phi+\\tfrac12\\psi')\\ge I(\\phi)$, tức $I(\\phi+\\psi')\\ge2I(\\phi)=I(\\phi)+I(\\psi')$. Trừ $c$ ở hai vế theo bước 3. Cùng với tính thuần nhất, bất đẳng thức cho $I$ lõm.\n\nTừ $\\phi\\le\\psi+\\max_s|\\phi_s-\\psi_s|\\,\\mathbf 1$, tính đơn điệu và bước 3 cho $|I(\\phi)-I(\\psi)|\\le\\max_s|\\phi_s-\\psi_s|$.",
+    "en": "By homogeneity all vectors below may be assumed to lie in $K$. Let $c=I(\\phi)-I(\\psi)$ and $\\psi'=\\psi+c\\mathbf 1$, so that $I(\\psi')=I(\\phi)$. B6 gives $I(\\tfrac12\\phi+\\tfrac12\\psi')\\ge I(\\phi)$, that is $I(\\phi+\\psi')\\ge2I(\\phi)=I(\\phi)+I(\\psi')$. Subtract $c$ from both sides using step 3. Together with homogeneity the inequality makes $I$ concave.\n\nFrom $\\phi\\le\\psi+\\max_s|\\phi_s-\\psi_s|\\,\\mathbf 1$, monotonicity and step 3 give $|I(\\phi)-I(\\psi)|\\le\\max_s|\\phi_s-\\psi_s|$."
+   },
+   "uses": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** Đặt $C=\\{p\\in\\mathbb{R}^n:p\\cdot\\phi\\ge I(\\phi)\\ \\forall\\phi\\in\\mathbb{R}^n\\}$. Khi đó $C\\subseteq\\Delta(S)$, $C$ lồi, compact, và $I(\\phi)=\\min_{p\\in C}p\\cdot\\phi$ với mọi $\\phi$.",
+    "en": "**Step 5.** Let $C=\\{p\\in\\mathbb{R}^n:p\\cdot\\phi\\ge I(\\phi)\\ \\forall\\phi\\in\\mathbb{R}^n\\}$. Then $C\\subseteq\\Delta(S)$, $C$ is convex and compact, and $I(\\phi)=\\min_{p\\in C}p\\cdot\\phi$ for every $\\phi$."
+   },
+   "argument": {
+    "vi": "*$C\\subseteq\\Delta(S)$.* Với véctơ đơn vị $e_s\\ge0$: $p_s\\ge I(e_s)\\ge I(0)=0$. Với $\\pm\\mathbf 1$: $p\\cdot\\mathbf 1\\ge1$ và $-p\\cdot\\mathbf 1\\ge-1$. $C$ là giao của các nửa không gian đóng, nên lồi và đóng; nó bị chặn vì nằm trong $\\Delta(S)$.\n\n*Cực tiểu đạt được.* Lấy $\\phi^0$. Tập $G=\\{(\\phi,t):t\\le I(\\phi)\\}$ lồi, và $(\\phi^0,I(\\phi^0))$ không thuộc phần trong của nó. Theo định lý siêu phẳng tựa có $(p,\\mu)\\ne0$ với $p\\cdot\\phi-\\mu t\\ge p\\cdot\\phi^0-\\mu I(\\phi^0)$ với mọi $(\\phi,t)\\in G$. Cho $t\\to-\\infty$ được $\\mu\\ge0$. Nếu $\\mu=0$ thì $p\\cdot(\\phi-\\phi^0)\\ge0$ với mọi $\\phi$, nên $p=0$, vô lý. Chuẩn hóa $\\mu=1$ và lấy $t=I(\\phi)$:\n$$m(\\phi):=p\\cdot\\phi-I(\\phi)\\ \\ge\\ m(\\phi^0)\\qquad\\forall\\phi\\in\\mathbb{R}^n.$$\n$m$ thuần nhất dương và bị chặn dưới, nên $m\\ge0$; và $m(0)=0\\ge m(\\phi^0)$. Vậy $m(\\phi^0)=0$, tức $p\\in C$ và $p\\cdot\\phi^0=I(\\phi^0)$.",
+    "en": "*$C\\subseteq\\Delta(S)$.* For the unit vector $e_s\\ge0$, $p_s\\ge I(e_s)\\ge I(0)=0$. For $\\pm\\mathbf 1$, $p\\cdot\\mathbf 1\\ge1$ and $-p\\cdot\\mathbf 1\\ge-1$. $C$ is an intersection of closed half-spaces, hence convex and closed; it is bounded because it lies in $\\Delta(S)$.\n\n*The minimum is attained.* Fix $\\phi^0$. The set $G=\\{(\\phi,t):t\\le I(\\phi)\\}$ is convex and $(\\phi^0,I(\\phi^0))$ is not in its interior. By the supporting hyperplane theorem there is $(p,\\mu)\\ne0$ with $p\\cdot\\phi-\\mu t\\ge p\\cdot\\phi^0-\\mu I(\\phi^0)$ for all $(\\phi,t)\\in G$. Letting $t\\to-\\infty$ gives $\\mu\\ge0$. If $\\mu=0$ then $p\\cdot(\\phi-\\phi^0)\\ge0$ for all $\\phi$, so $p=0$, a contradiction. Normalize $\\mu=1$ and take $t=I(\\phi)$:\n$$m(\\phi):=p\\cdot\\phi-I(\\phi)\\ \\ge\\ m(\\phi^0)\\quad\\text{for all }\\phi.$$\n$m$ is positively homogeneous and bounded below, so $m\\ge0$; and $m(0)=0\\ge m(\\phi^0)$. Hence $m(\\phi^0)=0$, that is $p\\in C$ and $p\\cdot\\phi^0=I(\\phi^0)$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Duy nhất.**",
+    "en": "**Uniqueness.**"
+   },
+   "argument": {
+    "vi": "$U$ duy nhất sai khác biến đổi affine theo thẻ Lợi ích kỳ vọng, và biến đổi đó không ảnh hưởng tới thứ tự các cực tiểu nên không ảnh hưởng tới $C$. Cho $C_1$, $C_2$ khác rỗng, lồi, compact, cùng biểu diễn $\\succsim$ với $U$ đã chuẩn hóa. Giả sử có $p\\in C_1\\setminus C_2$. Tách mạnh $p$ khỏi $C_2$: có $\\phi$ với $p\\cdot\\phi<\\min_{q\\in C_2}q\\cdot\\phi$. Nhân $\\phi$ với một số dương nhỏ để $\\phi\\in K$, và chọn $f$ với $U\\circ f=\\phi$. Lấy phương án hằng $h$ có $U(h)$ nằm chặt giữa hai số đó. Theo $C_1$, $h\\succ f$; theo $C_2$, $f\\succ h$. Vô lý. Vậy $C_1\\subseteq C_2$, và ngược lại.",
+    "en": "$U$ is unique up to an affine transformation by the card on expected utility, and such a transformation does not affect the order of the minima, hence does not affect $C$. Let $C_1$, $C_2$ be nonempty, convex and compact, both representing $\\succsim$ with the normalized $U$. Suppose $p\\in C_1\\setminus C_2$. Strictly separate $p$ from $C_2$: there is $\\phi$ with $p\\cdot\\phi<\\min_{q\\in C_2}q\\cdot\\phi$. Multiply $\\phi$ by a small positive number so that $\\phi\\in K$, and choose $f$ with $U\\circ f=\\phi$. Take a constant act $h$ with $U(h)$ strictly between the two numbers. Under $C_1$, $h\\succ f$; under $C_2$, $f\\succ h$. This is a contradiction. So $C_1\\subseteq C_2$, and conversely."
+   },
+   "uses": [
+    5
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Chiều ngược của (a).**",
+    "en": "**Converse of (a).**"
+   },
+   "argument": {
+    "vi": "Đặt $I(\\phi)=\\min_{p\\in C}p\\cdot\\phi$, liên tục vì $C$ compact. B1 hiển nhiên. B2: $a\\mapsto I(U\\circ(af+(1-a)h))$ liên tục. B3: $p\\ge0$. B4: $U$ không hằng. B5: $\\min_p p\\cdot(a\\phi+(1-a)c\\mathbf 1)=a\\min_pp\\cdot\\phi+(1-a)c$. B6: cực tiểu của các hàm tuyến tính là hàm lõm.",
+    "en": "Let $I(\\phi)=\\min_{p\\in C}p\\cdot\\phi$, continuous because $C$ is compact. B1 is immediate. B2: $a\\mapsto I(U\\circ(af+(1-a)h))$ is continuous. B3: $p\\ge0$. B4: $U$ is not constant. B5: $\\min_p p\\cdot(a\\phi+(1-a)c\\mathbf 1)=a\\min_pp\\cdot\\phi+(1-a)c$. B6: a minimum of linear functions is concave."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b).",
+    "en": "(b)."
+   },
+   "argument": {
+    "vi": "B7 kéo theo B5. Nó cũng kéo theo B6: nếu $f\\sim g$ thì trộn cả hai với $g$ cho $\\tfrac12f+\\tfrac12g\\sim g$. Vậy (a) áp dụng được, với một hàm $I$. Trong bước 4, bất đẳng thức từ B6 giờ là đẳng thức, nên $I(\\phi+\\psi)=I(\\phi)+I(\\psi)$, và $I$ tuyến tính: $I(\\phi)=p\\cdot\\phi$. Tính duy nhất của $C$ cho $C=\\{p\\}$. Chiều ngược: khi $C=\\{p\\}$, giá trị của $af+(1-a)h$ là $a\\,p\\cdot\\phi_f+(1-a)\\,p\\cdot\\phi_h$, nên B7 đúng.",
+    "en": "B7 implies B5. It also implies B6: if $f\\sim g$, mixing both with $g$ gives $\\tfrac12f+\\tfrac12g\\sim g$. So (a) applies, with some $I$. In step 4 the inequality from B6 is now an equality, so $I(\\phi+\\psi)=I(\\phi)+I(\\psi)$ and $I$ is linear: $I(\\phi)=p\\cdot\\phi$. Uniqueness of $C$ gives $C=\\{p\\}$. Conversely, when $C=\\{p\\}$ the value of $af+(1-a)h$ is $a\\,p\\cdot\\phi_f+(1-a)\\,p\\cdot\\phi_h$, so B7 holds."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c).",
+    "en": "(c)."
+   },
+   "argument": {
+    "vi": "Với một $p$ và $U(100)>U(0)$: I $\\succ$ II khi và chỉ khi $p_R>p_B$. IV $\\succ$ III khi và chỉ khi $p_B+p_Y>p_R+p_Y$, tức $p_B>p_R$. Không thể có cả hai. Với $C=\\{p:p_R=\\tfrac13\\}$ và $U\\in\\{0,1\\}$: I cho $\\tfrac13$; II cho $\\min p_B=0$; III cho $\\tfrac13+\\min p_Y=\\tfrac13$; IV cho $p_B+p_Y=\\tfrac23$.",
+    "en": "For a single $p$ and $U(100)>U(0)$, I $\\succ$ II if and only if $p_R>p_B$. IV $\\succ$ III if and only if $p_B+p_Y>p_R+p_Y$, that is $p_B>p_R$. Both cannot hold. With $C=\\{p:p_R=\\tfrac13\\}$ and $U\\in\\{0,1\\}$, I gives $\\tfrac13$; II gives $\\min p_B=0$; III gives $\\tfrac13+\\min p_Y=\\tfrac13$; IV gives $p_B+p_Y=\\tfrac23$."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Dow và Werlang (1992)",
+    "en": "Dow and Werlang (1992)"
+   },
+   "where": {
+    "vi": "Người ngại mơ hồ có một khoảng giá mà tại đó không mua cũng không bán khống tài sản. Với lợi ích kỳ vọng khả vi, khoảng này chỉ là một điểm. Bài báo dùng xác suất không cộng tính, một mô hình gần với tập niềm tin. Bài tập 2 dựng lại kết quả với $C$.",
+    "en": "A person averse to ambiguity has a range of prices at which the asset is neither bought nor sold short. With differentiable expected utility this range is a single point. The paper works with nonadditive probabilities, a model close to sets of beliefs. Exercise 2 derives the result with $C$."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Hansen và Sargent về bất định mô hình",
+    "en": "Hansen and Sargent's work on model uncertainty"
+   },
+   "where": {
+    "vi": "Người ra quyết định nghi ngờ mô hình của mình và cực đại hóa trong trường hợp xấu nhất, với một khoản phạt entropy cho mô hình lệch xa. Maccheroni, Marinacci và Rustichini (2006) đặt tiêu chuẩn này và mô hình ở (a) vào cùng một lớp.",
+    "en": "A decision maker doubts the model and maximizes against the worst case, with an entropy penalty on models that are far away. Maccheroni, Marinacci and Rustichini (2006) place this criterion and the model in (a) in one class."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc $C$ như những gì người ta biết về bình.** $C$ được suy từ lựa chọn, nên trộn lẫn thông tin và thái độ. Một $C$ nhỏ có thể do biết nhiều, hoặc do không ngại mơ hồ.",
+   "en": "**Reading $C$ as what is known about the urn.** $C$ is inferred from choices and mixes information with attitude. A small $C$ may reflect good information or little aversion to ambiguity."
+  },
+  {
+   "vi": "**Coi mơ hồ là một dạng ngại rủi ro.** Độ lõm của $U$ không giải thích được Ellsberg: các cược chỉ có hai mức thưởng, nên $U$ chỉ là hai con số và (c) đúng với mọi $U$ tăng.",
+   "en": "**Treating ambiguity as a form of risk aversion.** The curvature of $U$ cannot explain Ellsberg: the bets have two prizes only, so $U$ is just two numbers and (c) holds for every increasing $U$."
+  }
+ ],
+ "prereqs": [
+  "expected-utility",
+  "separating-hyperplane"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Bình có $30$ bi đỏ và $60$ bi đen hoặc vàng. Người chơi có $U(100)=1$, $U(0)=0$, và tin số bi đen nằm giữa $20$ và $40$: $C=\\{p:p_R=\\tfrac13,\\ \\tfrac29\\le p_B\\le\\tfrac49\\}$. (a) Tính giá trị bốn cược I tới IV. (b) Tính giá trị của phương án trộn một nửa II, một nửa cược vào vàng. (c) Vì sao phép trộn làm giá trị tăng?",
+    "en": "The urn has $30$ red balls and $60$ that are black or yellow. The player has $U(100)=1$, $U(0)=0$ and believes that between $20$ and $40$ balls are black: $C=\\{p:p_R=\\tfrac13,\\ \\tfrac29\\le p_B\\le\\tfrac49\\}$. (a) Compute the values of bets I to IV. (b) Compute the value of an even mixture of II and a bet on yellow. (c) Why does mixing raise the value?"
+   },
+   "hints": [
+    {
+     "vi": "$p_Y=\\tfrac23-p_B$ cũng nằm giữa $\\tfrac29$ và $\\tfrac49$.",
+     "en": "$p_Y=\\tfrac23-p_B$ also lies between $\\tfrac29$ and $\\tfrac49$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) I: $\\tfrac13$. II: $\\tfrac29$. III: $\\tfrac13+\\tfrac29=\\tfrac59$. IV: $\\tfrac23$. Vẫn là mẫu Ellsberg.\n\n(b) Cược vào vàng cũng có giá trị $\\tfrac29$. Phép trộn có lợi ích $\\tfrac12$ khi đen hoặc vàng, $0$ khi đỏ: giá trị $\\tfrac12\\cdot\\tfrac23=\\tfrac13$.\n\n(c) Niềm tin xấu nhất cho đen là niềm tin tốt nhất cho vàng. Phép trộn không còn phụ thuộc $p_B$, nên sự mơ hồ được phòng hộ hoàn toàn. Đây là B6 với bất đẳng thức chặt.",
+    "en": "(a) I: $\\tfrac13$. II: $\\tfrac29$. III: $\\tfrac13+\\tfrac29=\\tfrac59$. IV: $\\tfrac23$. This is still the Ellsberg pattern.\n\n(b) The bet on yellow also has value $\\tfrac29$. The mixture has utility $\\tfrac12$ on black or yellow and $0$ on red: its value is $\\tfrac12\\cdot\\tfrac23=\\tfrac13$.\n\n(c) The worst belief for black is the best belief for yellow. The mixture no longer depends on $p_B$, so the ambiguity is fully hedged. This is B6 with a strict inequality."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Khoảng giá không giao dịch.** Tài sản trả $\\bar z$ ở trạng thái $1$ và $\\underline z<\\bar z$ ở trạng thái $2$, giá $P$. Người chọn có hàm Bernoulli $u$ lõm, khả vi liên tục, $u'>0$ trên một khoảng mở chứa của cải $w$, và $C=\\{p:\\underline p\\le p_1\\le\\bar p\\}$. Mua $a$ đơn vị ($a<0$ là bán khống) cho của cải $w+a(z-P)$. (a) Chứng minh $a=0$ tối ưu khi và chỉ khi $E_{\\underline p}[z]\\le P\\le E_{\\bar p}[z]$. (b) Tính khoảng giá khi $\\bar z=10$, $\\underline z=0$, $C$ ứng với $[0{,}4;\\,0{,}6]$. (c) Điều gì xảy ra khi $C$ chỉ có một điểm?",
+    "en": "**A range of prices without trade.** An asset pays $\\bar z$ in state $1$ and $\\underline z<\\bar z$ in state $2$ and costs $P$. The person has a Bernoulli function $u$ that is concave and continuously differentiable with $u'>0$ on an open interval containing wealth $w$, and $C=\\{p:\\underline p\\le p_1\\le\\bar p\\}$. Buying $a$ units ($a<0$ is a short sale) gives wealth $w+a(z-P)$. (a) Show that $a=0$ is optimal if and only if $E_{\\underline p}[z]\\le P\\le E_{\\bar p}[z]$. (b) Compute the range of prices for $\\bar z=10$, $\\underline z=0$ and $C$ corresponding to $[0.4,\\,0.6]$. (c) What happens when $C$ is a single point?"
+   },
+   "hints": [
+    {
+     "vi": "Khi $a>0$, niềm tin xấu nhất là $\\underline p$; khi $a<0$, là $\\bar p$.",
+     "en": "For $a>0$ the worst belief is $\\underline p$; for $a<0$ it is $\\bar p$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đặt $V(a)=\\min_{p\\in C}E_p\\,u(w+a(z-P))$. Khi $a>0$, của cải cao hơn ở trạng thái $1$, nên cực tiểu đạt tại $p_1=\\underline p$; khi $a<0$ tại $p_1=\\bar p$. $V$ là cực tiểu của các hàm lõm theo $a$, nên lõm. $a=0$ tối ưu khi và chỉ khi đạo hàm phải $\\le0$ và đạo hàm trái $\\ge0$. Đạo hàm phải là $u'(w)(E_{\\underline p}[z]-P)$, đạo hàm trái là $u'(w)(E_{\\bar p}[z]-P)$.\n\n(b) $[4,6]$.\n\n(c) Khoảng thu về một điểm $P=E_p[z]$: với mọi giá khác, $a=0$ không tối ưu. Khi $u''<0$, $0<p_1<1$ và có nghiệm trong, đây là phần (a) của thẻ Danh mục đầu tư và bảo hiểm.",
+    "en": "(a) Let $V(a)=\\min_{p\\in C}E_p\\,u(w+a(z-P))$. For $a>0$ wealth is higher in state $1$, so the minimum is at $p_1=\\underline p$; for $a<0$ it is at $p_1=\\bar p$. $V$ is a minimum of functions concave in $a$, hence concave. So $a=0$ is optimal if and only if the right derivative is $\\le0$ and the left derivative is $\\ge0$. The right derivative is $u'(w)(E_{\\underline p}[z]-P)$ and the left derivative is $u'(w)(E_{\\bar p}[z]-P)$.\n\n(b) $[4,6]$.\n\n(c) The range shrinks to the point $P=E_p[z]$: at any other price $a=0$ is not optimal. When $u''<0$, $0<p_1<1$ and there is an interior solution, this is part (a) of the card on portfolio choice and insurance."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**So sánh mức ngại mơ hồ.** Hai người có cùng $U$ và các tập $C_1,C_2$. Nói người $1$ ngại mơ hồ hơn người $2$ nếu với mọi $f\\in H$ và mọi phương án hằng $h$: $f\\succsim_1h$ kéo theo $f\\succsim_2h$. (a) Chứng minh điều này tương đương với $C_2\\subseteq C_1$. (b) Suy ra người có $C$ một điểm chỉ ngại mơ hồ hơn những ai? (c) Cho $p^0\\in\\Delta(S)$, $\\epsilon\\in(0,1)$ và $C=\\{(1-\\epsilon)p^0+\\epsilon q:q\\in\\Delta(S)\\}$. Tìm $I(\\phi)$ và giải thích. So với định lý Pratt.",
+    "en": "**Comparing ambiguity aversion.** Two people have the same $U$ and sets $C_1,C_2$. Say that person $1$ is more averse to ambiguity than person $2$ if for all $f\\in H$ and all constant acts $h$, $f\\succsim_1h$ implies $f\\succsim_2h$. (a) Show that this is equivalent to $C_2\\subseteq C_1$. (b) Whom is a person with a one-point $C$ more averse than? (c) Let $p^0\\in\\Delta(S)$, $\\epsilon\\in(0,1)$ and $C=\\{(1-\\epsilon)p^0+\\epsilon q:q\\in\\Delta(S)\\}$. Find $I(\\phi)$ and interpret it. Compare with Pratt's theorem."
+   },
+   "hints": [
+    {
+     "vi": "Một chiều là so sánh hai cực tiểu. Chiều kia dùng lại phép tách ở phần duy nhất.",
+     "en": "One direction compares two minima. The other reuses the separation argument in the uniqueness step."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Nếu $C_2\\subseteq C_1$ thì $I_1\\le I_2$, nên $I_1(U\\circ f)\\ge U(h)$ kéo theo $I_2(U\\circ f)\\ge U(h)$. Ngược lại, giả sử có $p\\in C_2\\setminus C_1$. Tách mạnh: có $\\phi\\in K$ với $p\\cdot\\phi<\\min_{q\\in C_1}q\\cdot\\phi$, nên $I_2(\\phi)<I_1(\\phi)$. Lấy $h$ hằng có $U(h)=I_1(\\phi)$ và $f$ với $U\\circ f=\\phi$: $f\\sim_1h$ nhưng $h\\succ_2f$, trái giả thiết.\n\n(b) Nếu $C_1=\\{p\\}$ thì $C_2\\subseteq C_1$ cho $C_2=\\{p\\}$: chỉ hơn chính những người có cùng niềm tin. Hai người lợi ích kỳ vọng khác niềm tin không so sánh được.\n\n(c) $I(\\phi)=(1-\\epsilon)\\,p^0\\cdot\\phi+\\epsilon\\min_s\\phi_s$. Người này tin $p^0$ với trọng số $1-\\epsilon$ và chuẩn bị cho trạng thái xấu nhất với trọng số $\\epsilon$. $\\epsilon$ lớn hơn cho $C$ lớn hơn, nên ngại mơ hồ hơn. Cấu trúc giống định lý Pratt: so với phương án chắc chắn, và thay độ lõm của $g$ bằng quan hệ bao hàm của các tập.",
+    "en": "(a) If $C_2\\subseteq C_1$ then $I_1\\le I_2$, so $I_1(U\\circ f)\\ge U(h)$ implies $I_2(U\\circ f)\\ge U(h)$. Conversely, suppose $p\\in C_2\\setminus C_1$. Strict separation gives $\\phi\\in K$ with $p\\cdot\\phi<\\min_{q\\in C_1}q\\cdot\\phi$, so $I_2(\\phi)<I_1(\\phi)$. Take a constant $h$ with $U(h)=I_1(\\phi)$ and $f$ with $U\\circ f=\\phi$: $f\\sim_1h$ but $h\\succ_2f$, against the hypothesis.\n\n(b) If $C_1=\\{p\\}$, then $C_2\\subseteq C_1$ gives $C_2=\\{p\\}$: only than people with the same belief. Two expected utility maximizers with different beliefs cannot be compared.\n\n(c) $I(\\phi)=(1-\\epsilon)\\,p^0\\cdot\\phi+\\epsilon\\min_s\\phi_s$. The person trusts $p^0$ with weight $1-\\epsilon$ and prepares for the worst state with weight $\\epsilon$. A larger $\\epsilon$ gives a larger $C$, hence more aversion to ambiguity. The structure is that of Pratt's theorem: acts are compared with sure options, and inclusion of sets takes the place of concavity of $g$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "gilboa-schmeidler-1989",
+   "ch": "",
+   "section": "2",
+   "result": "Axioms A.1 to A.6",
+   "pdf_page": 4,
+   "printed_page": 144,
+   "status": "verified"
+  },
+  {
+   "source_id": "gilboa-schmeidler-1989",
+   "ch": "",
+   "section": "2",
+   "result": "Theorem 1",
+   "pdf_page": 5,
+   "printed_page": 145,
+   "status": "verified"
+  },
+  {
+   "source_id": "ocw-14123-ch5",
+   "ch": "",
+   "section": "5.3.1",
+   "result": "Sure-thing principle, postulate P2",
+   "pdf_page": 6,
+   "printed_page": 40,
+   "status": "verified"
+  },
+  {
+   "source_id": "ocw-14123-ch5",
+   "ch": "",
+   "section": "5.3.5",
+   "result": "Theorem 5.2 (Savage)",
+   "pdf_page": 13,
+   "printed_page": 47,
+   "status": "verified"
+  },
+  {
+   "source_id": "ellsberg-1961",
+   "ch": "",
+   "section": "",
+   "result": "Urn with 30 red balls and 60 black or yellow",
+   "pdf_page": null,
+   "printed_page": 14,
+   "status": "verified"
+  },
+  {
+   "source_id": "mmr-2006",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1447,
+   "status": "verified"
+  },
+  {
+   "source_id": "dow-werlang-1992",
+   "ch": "",
+   "section": "",
+   "result": "Abstract of the working paper",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "anscombe-aumann-1963",
+   "ch": "",
+   "section": "",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$H,\\ U\\circ f$",
+   "meaning": {
+    "vi": "tập phương án; véctơ lợi ích $(U(f(1)),\\dots,U(f(n)))$",
+    "en": "the set of acts; the utility vector $(U(f(1)),\\dots,U(f(n)))$"
+   }
+  },
+  {
+   "symbol": "$C$",
+   "meaning": {
+    "vi": "tập niềm tin",
+    "en": "the set of beliefs"
+   }
+  }
+ ],
+ "viz": "subjective-ambiguity"
+}

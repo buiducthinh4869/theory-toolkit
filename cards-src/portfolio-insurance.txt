@@ -1,0 +1,272 @@
+@@ id portfolio-insurance | portfolio-insurance | 2 | 2.7 | 3 | risk-aversion milgrom-shannon implicit-function integral-convergence
+@@ title
+Danh mục đầu tư và bảo hiểm
+===
+Portfolio choice and insurance
+@@ hook
+Một người rất ngại rủi ro có nên bỏ hết tiền vào tài khoản an toàn không? Và khi phí bảo hiểm cao hơn mức công bằng một chút, có nên mua đủ bảo hiểm không?
+===
+Should a very risk averse person keep all wealth in a safe account? And when insurance costs slightly more than its fair price, should one buy full coverage?
+@@ intuition
+Với một lượng rủi ro rất nhỏ, lợi ích gần như tuyến tính, nên chỉ trung bình là quan trọng. Vì vậy ai cũng nhận một ít rủi ro có lợi, dù ngại rủi ro tới đâu. Mức ngại rủi ro chỉ quyết định nhận bao nhiêu.
+
+Bảo hiểm là cùng bài toán đọc ngược. Phần thiệt hại giữ lại không bảo hiểm là một tài sản rủi ro, và lợi suất trung bình của nó đúng bằng phần phí vượt mức công bằng. Phí công bằng thì không giữ lại gì. Phí cao hơn thì giữ lại một phần.
+===
+For a very small amount of risk utility is nearly linear, so only the mean matters. Everyone therefore takes some favourable risk, however risk averse. Risk aversion only determines how much.
+
+Insurance is the same problem read backwards. The part of the loss left uninsured is a risky asset whose mean return is exactly the excess of the premium over the fair price. At a fair price nothing is retained. At a higher price some of the loss is.
+@@ def bài toán danh mục | the portfolio problem
+$u:I\to\mathbb{R}$ trên một khoảng mở $I$, khả vi liên tục hai lần, $u'>0$, $u''<0$. $w\in I$ là của cải cuối kỳ nếu để hết vào tài sản an toàn. $Z$ là lợi suất vượt trội của một đơn vị tài sản rủi ro, bị chặn, $P(Z>0)>0$, $P(Z<0)>0$. Chọn $a\in\mathbb{R}$ để
+$$\max_a\ \varphi(a)=E\,u(w+aZ).$$
+Nghiệm $a^*$ gọi là **trong** nếu $w+a^*Z$ có giá trị trong một đoạn compact của $I$.
+===
+$u:I\to\mathbb{R}$ on an open interval $I$ is twice continuously differentiable with $u'>0$, $u''<0$. $w\in I$ is final wealth if everything is in the safe asset. $Z$ is the excess return on one unit of the risky asset, bounded, with $P(Z>0)>0$ and $P(Z<0)>0$. Choose $a\in\mathbb{R}$ to
+$$\max_a\ \varphi(a)=E\,u(w+aZ).$$
+A solution $a^*$ is **interior** if $w+a^*Z$ takes values in a compact subinterval of $I$.
+@@ def bài toán bảo hiểm | the insurance problem
+Của cải $w$, thiệt hại $D>0$ xảy ra với xác suất $\pi\in(0,1)$. Một đơn vị bảo hiểm có giá $q\in(0,1)$ và trả $1$ khi có thiệt hại. Mua $\alpha$ đơn vị thì của cải là $w-q\alpha$ khi không có thiệt hại và $w-D+\alpha-q\alpha$ khi có. Giá **công bằng** là $q=\pi$.
+===
+Wealth is $w$ and a loss $D>0$ occurs with probability $\pi\in(0,1)$. One unit of insurance costs $q\in(0,1)$ and pays $1$ if the loss occurs. Buying $\alpha$ units leaves $w-q\alpha$ without a loss and $w-D+\alpha-q\alpha$ with one. The **fair** price is $q=\pi$.
+@@ statement
+Giả sử mọi bài toán nhắc tới dưới đây có nghiệm trong. Nghiệm đó là duy nhất.
+
+(a) **Có nhận rủi ro không.** $a^*$ cùng dấu với $E Z$: $a^*>0\iff E Z>0$, và $a^*=0\iff E Z=0$.
+
+(b) **Ai nhận nhiều hơn.** Cho $E Z>0$ và $A_u\ge A_v$ trên $I$. Khi đó $0<a^*_u\le a^*_v$.
+
+(c) **Của cải.** Cho $E Z>0$, và $w$ chạy trên một khoảng mà nghiệm luôn là trong. Nếu $A_u$ không tăng thì $a^*(w)$ không giảm; nếu $A_u$ không giảm thì $a^*(w)$ không tăng; nếu $A_u$ hằng thì $a^*(w)$ hằng. Khi $I=(0,\infty)$: tỷ trọng $a^*(w)/w$ không giảm, không tăng, hoặc hằng khi $R_u$ không tăng, không giảm, hoặc hằng.
+
+(d) **Bảo hiểm.** Đặt $x=D-\alpha$ là phần thiệt hại giữ lại. Bài toán bảo hiểm chính là bài toán danh mục với của cải $w-qD$, $a=x$ và $Z=q-\mathbf 1_{\text{loss}}$, nên $E Z=q-\pi$. Vậy $\alpha^*=D$ khi và chỉ khi $q=\pi$. Nếu $q>\pi$ thì $\alpha^*<D$, người ngại rủi ro hơn mua không ít hơn, và khi $A_u$ không tăng thì người giàu hơn mua không nhiều hơn.
+
+(e) **Mức khấu trừ (Arrow).** Thiệt hại $L$ là biến ngẫu nhiên trong $[0,\bar L]$. Một hợp đồng trả $J(L)$ với $0\le J(L)\le L$ và có phí chỉ phụ thuộc $E\,J(L)$. Trong các hợp đồng có cùng $E\,J(L)$, hợp đồng dạng $J_d(L)=\max\{L-d,0\}$ cho lợi ích kỳ vọng cao nhất. (Của cải cuối kỳ của các hợp đồng được so sánh có giá trị trong một đoạn compact của $I$.)
+===
+Assume that every problem mentioned below has an interior solution. It is then unique.
+
+(a) **Whether to take the risk.** $a^*$ has the sign of $E Z$: $a^*>0\iff E Z>0$, and $a^*=0\iff E Z=0$.
+
+(b) **Who takes more.** Let $E Z>0$ and $A_u\ge A_v$ on $I$. Then $0<a^*_u\le a^*_v$.
+
+(c) **Wealth.** Let $E Z>0$ and let $w$ range over an interval on which the solution is always interior. If $A_u$ is nonincreasing, $a^*(w)$ is nondecreasing; if $A_u$ is nondecreasing, $a^*(w)$ is nonincreasing; if $A_u$ is constant, $a^*(w)$ is constant. When $I=(0,\infty)$, the share $a^*(w)/w$ is nondecreasing, nonincreasing or constant when $R_u$ is nonincreasing, nondecreasing or constant.
+
+(d) **Insurance.** Let $x=D-\alpha$ be the part of the loss that is retained. The insurance problem is the portfolio problem with wealth $w-qD$, $a=x$ and $Z=q-\mathbf 1_{\text{loss}}$, so $E Z=q-\pi$. Hence $\alpha^*=D$ if and only if $q=\pi$. If $q>\pi$, then $\alpha^*<D$, a more risk averse person buys no less, and when $A_u$ is nonincreasing a richer person buys no more.
+
+(e) **Deductibles (Arrow).** The loss $L$ is a random variable in $[0,\bar L]$. A contract pays $J(L)$ with $0\le J(L)\le L$ and has a premium that depends only on $E\,J(L)$. Among contracts with the same $E\,J(L)$, the one of the form $J_d(L)=\max\{L-d,0\}$ gives the highest expected utility. (Final wealth under the contracts compared takes values in a compact subinterval of $I$.)
+@@ cond ez | $E Z>0$ | $E Z>0$
+@@ role
+Là lý do duy nhất để nắm một lượng dương tài sản rủi ro. Với bảo hiểm, nó là phần phí vượt mức công bằng.
+===
+It is the only reason to hold a positive amount of the risky asset. For insurance it is the excess of the premium over the fair price.
+@@ counter
+$u=\ln x$, $w=5$, $Z=\pm\tfrac12$. Khi $P(Z=\tfrac12)=0{,}6$: $a^*=2w(2\cdot0{,}6-1)=2$. Khi $P(Z=\tfrac12)=0{,}5$: $a^*=0$, dù rủi ro nhỏ tới đâu.
+===
+$u=\ln x$, $w=5$, $Z=\pm\tfrac12$. With $P(Z=\tfrac12)=0.6$, $a^*=2w(2\cdot0.6-1)=2$. With $P(Z=\tfrac12)=0.5$, $a^*=0$, however small the risk.
+@@ cond dara | $A_u$ không tăng (cho so sánh theo của cải) | $A_u$ nonincreasing (for the comparison across wealth)
+@@ role
+Làm người giàu hơn ít ngại rủi ro hơn với cùng một số tiền.
+===
+It makes a richer person less averse to the same amount of risk.
+@@ counter
+$u=x-\tfrac{x^2}{20}$ trên $x<10$, $A_u=\tfrac1{10-x}$ tăng. $Z=\pm\tfrac12$ với $P(Z=\tfrac12)=0{,}6$ cho $a^*=0{,}4\,(10-w)$: bằng $3{,}2$ khi $w=2$ và $1{,}6$ khi $w=6$. Càng giàu càng nắm ít tài sản rủi ro.
+===
+$u=x-\tfrac{x^2}{20}$ on $x<10$, with $A_u=\tfrac1{10-x}$ increasing. $Z=\pm\tfrac12$ with $P(Z=\tfrac12)=0.6$ gives $a^*=0.4\,(10-w)$: $3.2$ at $w=2$ and $1.6$ at $w=6$. The richer the person, the less risky asset is held.
+@@ cond - | $u''<0$ | $u''<0$
+@@ role
+Cho nghiệm duy nhất và làm điều kiện bậc nhất đủ.
+===
+It gives uniqueness and makes the first-order condition sufficient.
+@@ counter
+$u=x^2$ trên $(0,\infty)$, $w=100$, $D=50$, $\pi=q=\tfrac12$. Mua đủ: $75^2=5625$. Không mua: $\tfrac12(100^2+50^2)=6250$. Mục tiêu lồi theo $\alpha$, nên trên $0\le\alpha\le D$ tối ưu là $\alpha=0$: giá công bằng mà không mua bảo hiểm.
+===
+$u=x^2$ on $(0,\infty)$, $w=100$, $D=50$, $\pi=q=\tfrac12$. Full coverage gives $75^2=5625$. No coverage gives $\tfrac12(100^2+50^2)=6250$. The objective is convex in $\alpha$, so on $0\le\alpha\le D$ the optimum is $\alpha=0$: the price is fair and no insurance is bought.
+@@ cond - | Nghiệm trong tồn tại | An interior solution exists
+@@ role
+Loại trường hợp muốn vay vô hạn để đầu tư, và cho phép dùng điều kiện bậc nhất.
+===
+It excludes the wish to borrow without limit in order to invest, and allows the use of the first-order condition.
+@@ counter
+$u=x-\tfrac12\sqrt{1+x^2}$ trên $\mathbb{R}$ có $u'$ nằm giữa $\tfrac12$ và $\tfrac32$, $u''<0$. $Z=2$ hoặc $-\tfrac12$ với xác suất bằng nhau. Khi $a\to\infty$, $\varphi'(a)\to\tfrac12\cdot2\cdot\tfrac12-\tfrac12\cdot\tfrac12\cdot\tfrac32=\tfrac18>0$, nên không có nghiệm.
+===
+$u=x-\tfrac12\sqrt{1+x^2}$ on $\mathbb{R}$ has $u'$ between $\tfrac12$ and $\tfrac32$ and $u''<0$. Let $Z=2$ or $-\tfrac12$ with equal probability. As $a\to\infty$, $\varphi'(a)\to\tfrac12\cdot2\cdot\tfrac12-\tfrac12\cdot\tfrac12\cdot\tfrac32=\tfrac18>0$, so there is no solution.
+@@ weaker
+Với $I=\mathbb{R}$, nghiệm tồn tại khi $u'(x)\to0$ lúc $x\to\infty$ hoặc $u'(x)\to\infty$ lúc $x\to-\infty$: một phía của $\varphi'$ thắng phía kia. Với CRRA trên $(0,\infty)$ và $Z$ nhận hữu hạn giá trị, nghiệm luôn là trong vì $u'(0^+)=\infty$.
+===
+With $I=\mathbb{R}$ a solution exists when $u'(x)\to0$ as $x\to\infty$ or $u'(x)\to\infty$ as $x\to-\infty$: one side of $\varphi'$ dominates the other. With CRRA on $(0,\infty)$ and $Z$ taking finitely many values the solution is always interior because $u'(0^+)=\infty$.
+@@ cond - | Tài sản kia an toàn (cho (a), (b), (c)) | The other asset is safe (for (a), (b), (c))
+@@ role
+Khi $a=0$ của cải là một số chắc chắn. Nhờ đó $u'(w)$ ở (a), $g'(v(w))$ ở (b) và $A_u(w)$ ở (c) là hằng số, đưa ra ngoài kỳ vọng được.
+===
+At $a=0$ wealth is a sure number. This makes $u'(w)$ in (a), $g'(v(w))$ in (b) and $A_u(w)$ in (c) constants that can be taken out of the expectation.
+@@ counter
+$X$: $12$ với xác suất $0{,}1$, $3$ với xác suất $0{,}9$. $Y$: $1$ với xác suất $0{,}1$, $4$ với xác suất $0{,}9$. $X$, $Y$ độc lập. Của cải cuối kỳ là $Y+a(X-Y)$, với $E[X-Y]=0{,}2>0$. Tối ưu là $a^*=0{,}39$ với $v=\ln x$ và $a^*=0{,}46$ với $u=-1/x$. Người ngại rủi ro hơn theo Arrow–Pratt nắm nhiều $X$ hơn, dù $X$ có phương sai lớn hơn.
+===
+$X$ pays $12$ with probability $0.1$ and $3$ with probability $0.9$. $Y$ pays $1$ with probability $0.1$ and $4$ with probability $0.9$. $X$ and $Y$ are independent. Final wealth is $Y+a(X-Y)$ with $E[X-Y]=0.2>0$. The optimum is $a^*=0.39$ for $v=\ln x$ and $a^*=0.46$ for $u=-1/x$. The person who is more risk averse in the sense of Arrow and Pratt holds more of $X$, although $X$ has the larger variance.
+@@ sketch
+Điều kiện bậc nhất là $E[u'(w+aZ)Z]=0$. Tại $a=0$ nó bằng $u'(w)E Z$, nên dấu của $E Z$ quyết định. Mọi so sánh tĩnh dùng một mẹo: một hàm giảm nhân với $Z$ không vượt quá giá trị của nó tại $Z=0$ nhân với $Z$.
+===
+The first-order condition is $E[u'(w+aZ)Z]=0$. At $a=0$ the left side is $u'(w)E Z$, so the sign of $E Z$ decides. All comparative statics use one device: a decreasing function times $Z$ is at most its value at $Z=0$ times $Z$.
+@@ step 3,4,5
+**Tính duy nhất, và (a).**
+--
+$Z$ bị chặn và $u'$ liên tục, nên được lấy đạo hàm dưới dấu kỳ vọng ở những $a$ mà $w+aZ$ có giá trị trong một đoạn compact của $I$: $\varphi'(a)=E[u'(w+aZ)Z]$ và $\varphi''(a)=E[u''(w+aZ)Z^2]<0$, vì $P(Z\ne0)>0$. Tập các $a$ đó là một khoảng chứa $0$, và $\varphi$ lõm ngặt trên đó, nên nghiệm trong là duy nhất và được xác định bởi $\varphi'(a^*)=0$. $\varphi'(0)=u'(w)\,E Z$. Vì $\varphi'$ giảm ngặt, $a^*>0\iff\varphi'(0)>0\iff E Z>0$, và tương tự cho dấu bằng.
+===
+**Uniqueness, and (a).**
+--
+$Z$ is bounded and $u'$ is continuous, so differentiation under the expectation is allowed at every $a$ for which $w+aZ$ takes values in a compact subinterval of $I$: $\varphi'(a)=E[u'(w+aZ)Z]$ and $\varphi''(a)=E[u''(w+aZ)Z^2]<0$ because $P(Z\ne0)>0$. The set of such $a$ is an interval containing $0$, on which $\varphi$ is strictly concave, so an interior solution is unique and characterized by $\varphi'(a^*)=0$. Now $\varphi'(0)=u'(w)\,E Z$. As $\varphi'$ is strictly decreasing, $a^*>0\iff\varphi'(0)>0\iff E Z>0$, and similarly for equality.
+@@ step 1,3,4,5
+(b).
+--
+Theo định lý Pratt, $u=g\circ v$ với $g$ lõm, $g'>0$. Đặt $a=a^*_u$, dương theo (a). $g'\circ v$ không tăng. Khi $Z>0$, $w+aZ>w$ nên $g'(v(w+aZ))\le g'(v(w))$; khi $Z<0$ thì ngược lại. Trong cả hai trường hợp
+$$g'(v(w+aZ))\,Z\le g'(v(w))\,Z.$$
+Nhân với $v'(w+aZ)>0$ rồi lấy kỳ vọng:
+$$0=\varphi_u'(a)=E\big[g'(v(w+aZ))v'(w+aZ)Z\big]\le g'(v(w))\,\varphi_v'(a).$$
+Vậy $\varphi_v'(a^*_u)\ge0=\varphi_v'(a_v^*)$, và $\varphi_v'$ giảm ngặt nên $a^*_v\ge a^*_u$.
+
+Bất đẳng thức $\varphi_u'(a)\le g'(v(w))\,\varphi_v'(a)$ đúng với mọi $a\ge0$ mà của cải có giá trị trong một đoạn compact của $I$. Lấy tích phân: $\varphi_u(a')-\varphi_u(a)\le g'(v(w))\,\big(\varphi_v(a')-\varphi_v(a)\big)$ khi $0\le a<a'$. Vì $g'(v(w))>0$, đó là single crossing khi đi từ $u$ sang $v$, điều kiện của định lý Milgrom–Shannon.
+===
+(b).
+--
+By Pratt's theorem $u=g\circ v$ with $g$ concave and $g'>0$. Let $a=a^*_u$, positive by (a). The function $g'\circ v$ is nonincreasing. If $Z>0$ then $w+aZ>w$ and $g'(v(w+aZ))\le g'(v(w))$; if $Z<0$ the inequality is reversed. In both cases
+$$g'(v(w+aZ))\,Z\le g'(v(w))\,Z.$$
+Multiply by $v'(w+aZ)>0$ and take expectations:
+$$0=\varphi_u'(a)=E\big[g'(v(w+aZ))v'(w+aZ)Z\big]\le g'(v(w))\,\varphi_v'(a).$$
+So $\varphi_v'(a^*_u)\ge0=\varphi_v'(a_v^*)$, and since $\varphi_v'$ is strictly decreasing, $a^*_v\ge a^*_u$.
+
+The inequality $\varphi_u'(a)\le g'(v(w))\,\varphi_v'(a)$ holds at every $a\ge0$ for which wealth takes values in a compact subinterval of $I$. Integrating, $\varphi_u(a')-\varphi_u(a)\le g'(v(w))\,\big(\varphi_v(a')-\varphi_v(a)\big)$ for $0\le a<a'$. As $g'(v(w))>0$, this is single crossing in passing from $u$ to $v$, the condition of the Milgrom–Shannon theorem.
+@@ step 1,2,3,4,5
+(c).
+--
+Đặt $F(a,w)=E[u'(w+aZ)Z]$. $F_a=E[u''Z^2]<0$, nên theo định lý hàm ẩn $a^*(w)$ khả vi liên tục và $\frac{da^*}{dw}$ cùng dấu với $F_w=E[u''(W)Z]$, với $W=w+a^*Z$. Vì $u''=-A_uu'$,
+$$F_w=-E\big[A_u(W)\,u'(W)\,Z\big].$$
+Nếu $A_u$ không tăng và $a^*>0$, như ở (b): $A_u(W)Z\le A_u(w)Z$. Vậy $F_w\ge-A_u(w)E[u'(W)Z]=0$. Nếu $A_u$ không giảm, mọi bất đẳng thức đảo chiều.
+
+*Tỷ trọng.* Đặt $a=sw$, $W=w(1+sZ)$, $G(s,w)=E[u'(w(1+sZ))Z]$. $G_s=wE[u''Z^2]<0$ và
+$$G_w=E\big[u''(W)(1+sZ)Z\big]=-\tfrac1wE\big[R_u(W)\,u'(W)\,Z\big].$$
+Lập luận như trên với $R_u$ thay $A_u$.
+===
+(c).
+--
+Let $F(a,w)=E[u'(w+aZ)Z]$. $F_a=E[u''Z^2]<0$, so by the implicit function theorem $a^*(w)$ is continuously differentiable and $\frac{da^*}{dw}$ has the sign of $F_w=E[u''(W)Z]$, where $W=w+a^*Z$. Since $u''=-A_uu'$,
+$$F_w=-E\big[A_u(W)\,u'(W)\,Z\big].$$
+If $A_u$ is nonincreasing and $a^*>0$, then as in (b) $A_u(W)Z\le A_u(w)Z$. Hence $F_w\ge-A_u(w)E[u'(W)Z]=0$. If $A_u$ is nondecreasing, all inequalities are reversed.
+
+*Shares.* Let $a=sw$, $W=w(1+sZ)$, $G(s,w)=E[u'(w(1+sZ))Z]$. Then $G_s=wE[u''Z^2]<0$ and
+$$G_w=E\big[u''(W)(1+sZ)Z\big]=-\tfrac1wE\big[R_u(W)\,u'(W)\,Z\big].$$
+The argument is the same with $R_u$ in place of $A_u$.
+@@ step 1,2,3,4,5
+(d).
+--
+Thay $\alpha=D-x$. Khi không có thiệt hại: $w-qD+qx$. Khi có: $w-D+(1-q)(D-x)=w-qD-(1-q)x$. Vậy của cải là $(w-qD)+xZ$ với $Z=q$ khi không có thiệt hại và $Z=q-1$ khi có. $E Z=q(1-\pi)+(q-1)\pi=q-\pi$. $Z$ nhận cả giá trị dương và âm vì $0<q<1$, $0<\pi<1$. Mọi kết luận là (a), (b), (c) đọc cho $x=D-\alpha$, chú ý của cải $w-qD$ tăng cùng lượng với $w$.
+===
+(d).
+--
+Substitute $\alpha=D-x$. Without a loss wealth is $w-qD+qx$. With a loss it is $w-D+(1-q)(D-x)=w-qD-(1-q)x$. So wealth is $(w-qD)+xZ$ with $Z=q$ without a loss and $Z=q-1$ with one. $E Z=q(1-\pi)+(q-1)\pi=q-\pi$. $Z$ takes positive and negative values because $0<q<1$ and $0<\pi<1$. All claims are (a), (b) and (c) read for $x=D-\alpha$, noting that $w-qD$ rises one for one with $w$.
+@@ step 3
+(e).
+--
+Gọi $p$ là phí chung, $Y=L-J(L)\in[0,L]$ là phần tự chịu. Hàm $d\mapsto E\min\{L,d\}$ liên tục, đi từ $0$ tới $E L$, nên có $d$ với $E\min\{L,d\}=E Y$. Chọn $d$ nhỏ nhất như vậy. Khi đó $d$ không vượt quá cận trên cốt yếu của $L$, nên $w-p-d\in I$. Đặt $Y_d=\min\{L,d\}$, $W=w-p-Y$, $W_d=w-p-Y_d$, $k=u'(w-p-d)$. Vì $u$ lõm,
+$$u(W)-u(W_d)\le u'(W_d)\,(Y_d-Y).$$
+Khi $L>d$: $Y_d=d$ và $u'(W_d)=k$. Khi $L\le d$: $Y_d=L\ge Y$ và $W_d\ge w-p-d$ nên $u'(W_d)\le k$. Trong cả hai trường hợp vế phải không vượt quá $k(Y_d-Y)$. Lấy kỳ vọng: $E\,u(W)-E\,u(W_d)\le k(E Y_d-E Y)=0$.
+===
+(e).
+--
+Let $p$ be the common premium and $Y=L-J(L)\in[0,L]$ the retained loss. The function $d\mapsto E\min\{L,d\}$ is continuous and runs from $0$ to $E L$, so some $d$ has $E\min\{L,d\}=E Y$. Take the smallest such $d$. It does not exceed the essential supremum of $L$, so $w-p-d\in I$. Let $Y_d=\min\{L,d\}$, $W=w-p-Y$, $W_d=w-p-Y_d$ and $k=u'(w-p-d)$. As $u$ is concave,
+$$u(W)-u(W_d)\le u'(W_d)\,(Y_d-Y).$$
+If $L>d$, then $Y_d=d$ and $u'(W_d)=k$. If $L\le d$, then $Y_d=L\ge Y$ and $W_d\ge w-p-d$, so $u'(W_d)\le k$. In both cases the right side is at most $k(Y_d-Y)$. Taking expectations, $E\,u(W)-E\,u(W_d)\le k(E Y_d-E Y)=0$.
+@@ use Haliassos và Bertaut (1995) | Haliassos and Bertaut (1995)
+(a) nói mọi hộ có lợi ích kỳ vọng khả vi, không chịu rủi ro thu nhập và không tốn phí tham gia, phải nắm ít nhất một ít cổ phiếu khi lợi suất vượt trội trung bình dương. Dữ liệu cho thấy phần lớn hộ gia đình Mỹ khi đó không nắm cổ phiếu. Bài báo kết luận riêng mức ngại rủi ro không giải thích được điều này, đúng như (a).
+===
+Part (a) says that every household with differentiable expected utility, no income risk and no cost of participation should hold some stock when the mean excess return is positive. In the data most American households at the time held none. The paper concludes that risk aversion by itself does not account for this, as (a) implies.
+@@ use Rothschild và Stiglitz (1976) | Rothschild and Stiglitz (1976)
+Khi loại rủi ro quan sát được và các hãng cạnh tranh, mỗi loại được bán giá công bằng và mua đủ, theo (d). Khi loại rủi ro là thông tin riêng, trong cân bằng tách chỉ loại rủi ro cao còn mua đủ; loại rủi ro thấp chỉ được mua một phần.
+===
+When risk types are observable and firms compete, each type faces a fair price and buys full coverage by (d). When types are private information, only the high-risk type is still fully covered in a separating equilibrium; the low-risk type is offered partial coverage.
+@@ pit
+**Ngại rủi ro thì phải tránh rủi ro.** (a) nói ngược lại với rủi ro nhỏ có lợi. Muốn có vùng giá mà người ta không mua cũng không bán, cần bỏ tính khả vi của $u$ hoặc bỏ lợi ích kỳ vọng. Xem thẻ về sự mơ hồ.
+===
+**Risk aversion means avoiding risk.** Part (a) says the opposite for small favourable risks. A range of prices at which a person neither buys nor sells requires a kink in $u$ or a departure from expected utility. See the card on ambiguity.
+@@ pit
+**Suy mức ngại rủi ro từ lượng bảo hiểm mà quên giá.** Hai người mua đủ bảo hiểm ở giá công bằng có thể có $A_u$ rất khác nhau. Chỉ khi $q\ne\pi$ thì lượng mua mới cho biết $A_u$.
+===
+**Inferring risk aversion from coverage while ignoring the price.** Two people who buy full coverage at a fair price may have very different $A_u$. Coverage is informative about $A_u$ only when $q\ne\pi$.
+@@ ex 1
+$u=\ln x$, $w=100$, $D=50$, $\pi=0{,}2$. (a) Chứng minh phần giữ lại tối ưu là $x^*=\dfrac{(w-qD)(q-\pi)}{q(1-q)}$. (b) Tính $\alpha^*$ khi $q=0{,}2$ và $q=0{,}25$. (c) Với $q=0{,}25$, tính $\alpha^*$ khi $w=200$. Nếu không được bán khống bảo hiểm ($\alpha\ge0$) thì người có $w=300$ làm gì?
+===
+$u=\ln x$, $w=100$, $D=50$, $\pi=0.2$. (a) Show that the optimal retained loss is $x^*=\dfrac{(w-qD)(q-\pi)}{q(1-q)}$. (b) Compute $\alpha^*$ for $q=0.2$ and $q=0.25$. (c) At $q=0.25$ compute $\alpha^*$ for $w=200$. If insurance cannot be sold short ($\alpha\ge0$), what does a person with $w=300$ do?
+@@ hint
+Điều kiện bậc nhất: $\dfrac{(1-\pi)q}{m+qx}=\dfrac{\pi(1-q)}{m-(1-q)x}$ với $m=w-qD$.
+===
+First-order condition: $\dfrac{(1-\pi)q}{m+qx}=\dfrac{\pi(1-q)}{m-(1-q)x}$ with $m=w-qD$.
+@@ sol
+(a) Nhân chéo: $(1-\pi)q\,m-(1-\pi)q(1-q)x=\pi(1-q)m+\pi(1-q)qx$. Gộp lại: $m\,(q-\pi)=q(1-q)x$.
+
+(b) $q=0{,}2$: $x^*=0$, $\alpha^*=50$. $q=0{,}25$: $m=87{,}5$, $x^*=\dfrac{87{,}5\cdot0{,}05}{0{,}1875}=23{,}33$, $\alpha^*=26{,}67$.
+
+(c) $m=187{,}5$, $x^*=50$, $\alpha^*=0$. Với $w=300$: $x^*=76{,}67>50$, tức muốn $\alpha=-26{,}67$. Vì hàm mục tiêu lõm, khi $\alpha\ge0$ thì tối ưu là $\alpha=0$. Lợi ích loga có $A$ giảm, nên người giàu tự gánh rủi ro.
+===
+(a) Cross-multiplying, $(1-\pi)q\,m-(1-\pi)q(1-q)x=\pi(1-q)m+\pi(1-q)qx$. Collecting terms, $m\,(q-\pi)=q(1-q)x$.
+
+(b) $q=0.2$: $x^*=0$, $\alpha^*=50$. $q=0.25$: $m=87.5$, $x^*=\dfrac{87.5\cdot0.05}{0.1875}=23.33$, $\alpha^*=26.67$.
+
+(c) $m=187.5$, $x^*=50$, $\alpha^*=0$. For $w=300$, $x^*=76.67>50$, so the person would like $\alpha=-26.67$. The objective is concave, so with $\alpha\ge0$ the optimum is $\alpha=0$. Log utility has decreasing $A$, so the rich carry the risk themselves.
+@@ ex 2
+**Giá tài sản từ cầu danh mục.** Có $n$ nhà đầu tư, người $i$ có $u_i=-e^{-A_ix}$, $A_i>0$. Tài sản an toàn trả $1$ cho mỗi đồng. Tài sản rủi ro trả $X\sim N(\mu,\sigma^2)$, giá $P$, tổng cung $S>0$. (a) Chứng minh cầu là $a_i=\dfrac{\mu-P}{A_i\sigma^2}$, không phụ thuộc của cải. (b) Tìm giá cân bằng. (c) Tính với $A=(1;\,0{,}5)$, $\mu=10$, $\sigma^2=2$, $S=3$. Ai nắm bao nhiêu?
+===
+**Asset prices from portfolio demand.** There are $n$ investors; investor $i$ has $u_i=-e^{-A_ix}$, $A_i>0$. The safe asset pays $1$ per unit of money. The risky asset pays $X\sim N(\mu,\sigma^2)$, has price $P$ and total supply $S>0$. (a) Show that demand is $a_i=\dfrac{\mu-P}{A_i\sigma^2}$, independent of wealth. (b) Find the equilibrium price. (c) Evaluate at $A=(1,\ 0.5)$, $\mu=10$, $\sigma^2=2$, $S=3$. Who holds how much?
+@@ hint
+Dùng $c_u=\mu-\tfrac12A\sigma^2$ cho phân phối chuẩn (thẻ Mức ngại rủi ro, bài 2).
+===
+Use $c_u=\mu-\tfrac12A\sigma^2$ for normal distributions (the card on risk aversion, exercise 2).
+@@ sol
+(a) Của cải cuối kỳ $w_i+a(X-P)$ có phân phối chuẩn, nên cực đại hóa $w_i+a(\mu-P)-\tfrac12A_ia^2\sigma^2$. Điều kiện bậc nhất cho công thức. ($X$ không bị chặn, nhưng biểu thức đóng cho phép lấy cực đại trực tiếp.)
+
+(b) $\sum_ia_i=S$ cho $P=\mu-\dfrac{\sigma^2S}{\sum_i1/A_i}$.
+
+(c) $\sum1/A_i=1+2=3$, $P=10-2=8$. $a_1=1$, $a_2=2$. Mỗi người nắm phần tỷ lệ với mức chịu rủi ro $1/A_i$.
+===
+(a) Final wealth $w_i+a(X-P)$ is normal, so the investor maximizes $w_i+a(\mu-P)-\tfrac12A_ia^2\sigma^2$. The first-order condition gives the formula. ($X$ is unbounded, but the closed form can be maximized directly.)
+
+(b) $\sum_ia_i=S$ gives $P=\mu-\dfrac{\sigma^2S}{\sum_i1/A_i}$.
+
+(c) $\sum1/A_i=1+2=3$, $P=10-2=8$. $a_1=1$, $a_2=2$. Each investor holds a share proportional to risk tolerance $1/A_i$.
+@@ ex 3
+**Bảo hiểm có thể là hàng Giffen không?** $u=\ln x$, công thức của bài 1. (a) Với $w=70$, $D=100$, $\pi=0{,}5$, tính $\alpha^*$ tại $q=0{,}60$ và $q=0{,}65$. (b) Kiểm tra của cải dương ở mọi trạng thái. (c) Chứng minh nếu $w\ge D$ thì $\alpha^*$ giảm ngặt theo $q$ trên $(\pi,1)$. (d) Giải thích bằng hiệu ứng thu nhập và thay thế.
+===
+**Can insurance be a Giffen good?** $u=\ln x$, with the formula of exercise 1. (a) For $w=70$, $D=100$, $\pi=0.5$, compute $\alpha^*$ at $q=0.60$ and $q=0.65$. (b) Check that wealth is positive in both states. (c) Show that if $w\ge D$, then $\alpha^*$ is strictly decreasing in $q$ on $(\pi,1)$. (d) Explain with income and substitution effects.
+@@ hint
+Viết $x^*=\dfrac{w-qD}{1-q}\cdot\dfrac{q-\pi}q$ và xét từng thừa số.
+===
+Write $x^*=\dfrac{w-qD}{1-q}\cdot\dfrac{q-\pi}q$ and study each factor.
+@@ sol
+(a) $q=0{,}60$: $x^*=\dfrac{10\cdot0{,}10}{0{,}24}=4{,}17$, $\alpha^*=95{,}83$. $q=0{,}65$: $x^*=\dfrac{5\cdot0{,}15}{0{,}2275}=3{,}30$, $\alpha^*=96{,}70$. Giá tăng từ $0{,}60$ lên $0{,}65$, lượng mua tăng.
+
+(b) Tại $q=0{,}60$: $70-57{,}5=12{,}5$ và $-30+0{,}4\cdot95{,}83=8{,}33$. Tại $q=0{,}65$: $7{,}14$ và $3{,}85$.
+
+(c) $\dfrac d{dq}\dfrac{w-qD}{1-q}=\dfrac{w-D}{(1-q)^2}\ge0$ và $\dfrac{q-\pi}q=1-\dfrac\pi q$ tăng ngặt, cả hai thừa số dương. Vậy $x^*$ tăng ngặt, $\alpha^*=D-x^*$ giảm ngặt.
+
+(d) Giá tăng làm bảo hiểm đắt hơn so với tự gánh: mua ít đi. Nó cũng làm người mua nghèo đi một lượng $\alpha^*$ cho mỗi đơn vị giá tăng thêm (đúng bằng lượng đang mua), và với $A_u$ giảm, người nghèo ngại rủi ro hơn: mua nhiều lên. Khi của cải sau phí gần $0$, hiệu ứng thứ hai thắng. Hoy và Robson (1981) nêu khả năng này.
+===
+(a) $q=0.60$: $x^*=\dfrac{10\cdot0.10}{0.24}=4.17$, $\alpha^*=95.83$. $q=0.65$: $x^*=\dfrac{5\cdot0.15}{0.2275}=3.30$, $\alpha^*=96.70$. The price rises from $0.60$ to $0.65$ and so does the quantity bought.
+
+(b) At $q=0.60$: $70-57.5=12.5$ and $-30+0.4\cdot95.83=8.33$. At $q=0.65$: $7.14$ and $3.85$.
+
+(c) $\dfrac d{dq}\dfrac{w-qD}{1-q}=\dfrac{w-D}{(1-q)^2}\ge0$ and $\dfrac{q-\pi}q=1-\dfrac\pi q$ is strictly increasing, both factors being positive. So $x^*$ is strictly increasing and $\alpha^*=D-x^*$ is strictly decreasing.
+
+(d) A higher price makes insurance dearer relative to retaining the risk: less is bought. It also makes the buyer poorer, by $\alpha^*$ per unit of price (the quantity being bought), and with decreasing $A_u$ a poorer person is more risk averse: more is bought. When wealth net of the premium is close to $0$ the second effect dominates. Hoy and Robson (1981) point out this possibility.
+@@ note $Z$
+lợi suất vượt trội của tài sản rủi ro
+===
+excess return of the risky asset
+@@ note $\alpha,\ q,\ \pi$
+lượng bảo hiểm, giá một đơn vị, xác suất thiệt hại
+===
+coverage, price per unit, probability of loss
+@@ src levin-uncertainty | Proposition 7 (insurance) | 23 | 23 | 5.1 | verified
+@@ src levin-uncertainty | Propositions 8 and 9 (portfolio) | 25 | 25 | 5.3 | verified
+@@ src ocw-14123-ch3 | Insurance at fair and unfair prices | 6 | 24 | 3.2.1 | verified
+@@ src border-uncertainty | Propositions 19 and 20 | 24 | 22 | 3.1 | verified
+@@ src haliassos-bertaut-1995 | Abstract | - | 1110 | - | verified
+@@ src rothschild-stiglitz-1976 | Full insurance with identical customers | - | 634 | - | verified
+@@ src rothschild-stiglitz-1976 | Contracts in a separating equilibrium | - | 636 | - | verified
+@@ src hoy-robson-1981 | - | - | 47 | - | to_check
+@@ src arrow-1963 | - | - | - | - | to_check
+@@ src mwg | - | - | - | 6.C | to_check

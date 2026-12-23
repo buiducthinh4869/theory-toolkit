@@ -1,0 +1,280 @@
+@@ id prudence-saving | prudence-saving | 2 | 2.7 | 4 | risk-aversion euler-tvc implicit-function
+@@ title
+Tiết kiệm phòng ngừa và sự thận trọng
+===
+Precautionary saving and prudence
+@@ hook
+Thu nhập năm sau giữ nguyên trung bình nhưng bấp bênh hơn. Hộ gia đình có tiết kiệm nhiều hơn không? Ngại rủi ro thôi thì chưa đủ để trả lời.
+===
+Next year's income keeps the same mean but becomes more uncertain. Will the household save more? Risk aversion alone does not settle the question.
+@@ intuition
+Tiết kiệm được quyết định bởi lợi ích biên của ngày mai, không phải lợi ích của ngày mai. Rủi ro làm tăng lợi ích biên kỳ vọng khi đường lợi ích biên lồi: những ngày xấu làm lợi ích biên tăng nhiều hơn mức những ngày tốt làm nó giảm. Tính lồi của $v'$ là dấu của $v'''$, một điều kiện khác với $v''<0$.
+
+Kimball nhận ra toàn bộ lý thuyết Pratt dùng lại được: chỉ cần thay $u$ bằng $-v'$. Hệ số $-v'''/v''$ gọi là mức thận trọng. Với rủi ro nhỏ, một nửa hệ số này nhân với phương sai là số thu nhập mất chắc chắn tương đương với rủi ro đó, dưới góc nhìn của quyết định tiết kiệm.
+===
+Saving is governed by the marginal utility of tomorrow, not by its utility. Risk raises expected marginal utility when marginal utility is convex: bad days raise it by more than good days lower it. Convexity of $v'$ is the sign of $v'''$, a condition different from $v''<0$.
+
+Kimball observed that all of Pratt's theory can be reused with $-v'$ in place of $u$. The coefficient $-v'''/v''$ is called prudence. For a small risk, half this coefficient times the variance is the sure loss of income to which the risk is equivalent from the point of view of the saving decision.
+@@ def bài toán hai kỳ | the two-period problem
+$I\subseteq\mathbb{R}$ là một khoảng mở. $u,v:I\to\mathbb{R}$ có $u',v'>0$, $u'',v''<0$; $u$ khả vi liên tục hai lần, $v$ ba lần. $\beta>0$, $R>0$. Của cải kỳ một là $w$, thu nhập kỳ hai $y$ là biến ngẫu nhiên bị chặn. Chọn $s$ để
+$$\max_s\ u(w-s)+\beta\,E\,v(Rs+y).$$
+Nghiệm là **trong** nếu $w-s\in I$ và $Rs+y$ có giá trị trong một đoạn compact của $I$.
+===
+$I\subseteq\mathbb{R}$ is an open interval. $u,v:I\to\mathbb{R}$ satisfy $u',v'>0$, $u'',v''<0$; $u$ is twice and $v$ three times continuously differentiable. $\beta>0$, $R>0$. First-period wealth is $w$ and second-period income $y$ is a bounded random variable. Choose $s$ to
+$$\max_s\ u(w-s)+\beta\,E\,v(Rs+y).$$
+A solution is **interior** if $w-s\in I$ and $Rs+y$ takes values in a compact subinterval of $I$.
+@@ def mức thận trọng và phần bù phòng ngừa | prudence and the precautionary premium
+Mức thận trọng tuyệt đối: $P_v(x)=-\dfrac{v'''(x)}{v''(x)}$. Với $E\varepsilon=0$ và $x+\varepsilon$ có giá trị trong một đoạn compact của $I$, phần bù phòng ngừa $\psi_v(x,\varepsilon)$ là số thỏa $E\,v'(x+\varepsilon)=v'(x-\psi_v)$.
+===
+Absolute prudence: $P_v(x)=-\dfrac{v'''(x)}{v''(x)}$. For $E\varepsilon=0$ and $x+\varepsilon$ with values in a compact subinterval of $I$, the precautionary premium $\psi_v(x,\varepsilon)$ is the number with $E\,v'(x+\varepsilon)=v'(x-\psi_v)$.
+@@ statement
+Giả sử các bài toán được so sánh có nghiệm trong. Mỗi nghiệm là duy nhất.
+
+(a) **Dấu.** Cho $y'$ và $y$ cùng trung bình, $y$ trội bậc hai $y'$ ($y'$ rủi ro hơn). Nếu $v'''\ge0$ trên $I$ thì $s^*(y')\ge s^*(y)$. Nếu $v'''\le0$ thì $s^*(y')\le s^*(y)$. Nếu $v'''\equiv0$ thì hai mức bằng nhau. Khi $y=\bar y$ là một số, $y'$ không phải hằng số và $v'''>0$, bất đẳng thức chặt.
+
+(b) **Chiều ngược.** Cố định $u,v,R$. Nếu $s^*(\bar y+\varepsilon)\ge s^*(\bar y)$ với mọi $\beta>0$, $w$, $\bar y$ và mọi $\varepsilon$ bị chặn có $E\varepsilon=0$, thì $v'''\ge0$ trên $I$.
+
+(c) **Đẳng cấu với Pratt.** $\psi_v(x,\varepsilon)$ là phần bù rủi ro của hàm $-v'$, và hệ số Arrow–Pratt của $-v'$ là $P_v$. Vậy $\psi_v(x,t\varepsilon)=\tfrac12P_v(x)\operatorname{Var}(\varepsilon)\,t^2+o(t^2)$; $P_{v_1}\ge P_{v_2}$ trên $I$ khi và chỉ khi $\psi_{v_1}\ge\psi_{v_2}$ với mọi $x,\varepsilon$ như vậy; và $\psi_v$ không tăng theo $x$ khi $P_v$ không tăng.
+
+(d) **Quan hệ với ngại rủi ro.** $A_v'=A_v(A_v-P_v)$. Vậy $A_v$ không tăng khi và chỉ khi $P_v\ge A_v$, và khi đó $v'''>0$.
+
+(e) **Xu hướng tiêu dùng biên.** Gọi $c(w)=w-s^*$. Nếu $P_v$ không tăng thì tại cùng một mức tiêu dùng (nói chung ứng với hai mức của cải khác nhau), $c'$ khi có rủi ro không nhỏ hơn khi không có rủi ro. Tại cùng một mức của cải, kết luận này có thể sai.
+
+(f) **Nhiều kỳ.** Cho $u$ khả vi liên tục ba lần, $u''<0$. Nếu một kế hoạch thỏa $u'(c_t)=\beta R\,E_t[u'(c_{t+1})]$, $\beta R=1$ và $u'''\ge0$, thì $E_t[c_{t+1}]\ge c_t$. Nếu $u'''\equiv0$ thì $E_t[c_{t+1}]=c_t$.
+===
+Assume that the problems compared have interior solutions. Each solution is unique.
+
+(a) **Sign.** Let $y'$ and $y$ have the same mean and let $y$ dominate $y'$ in the second order ($y'$ is riskier). If $v'''\ge0$ on $I$ then $s^*(y')\ge s^*(y)$. If $v'''\le0$ then $s^*(y')\le s^*(y)$. If $v'''\equiv0$ the two are equal. When $y=\bar y$ is a number, $y'$ is not constant and $v'''>0$, the inequality is strict.
+
+(b) **Converse.** Fix $u,v,R$. If $s^*(\bar y+\varepsilon)\ge s^*(\bar y)$ for all $\beta>0$, $w$, $\bar y$ and all bounded $\varepsilon$ with $E\varepsilon=0$, then $v'''\ge0$ on $I$.
+
+(c) **Isomorphism with Pratt.** $\psi_v(x,\varepsilon)$ is the risk premium of the function $-v'$, whose Arrow–Pratt coefficient is $P_v$. Hence $\psi_v(x,t\varepsilon)=\tfrac12P_v(x)\operatorname{Var}(\varepsilon)\,t^2+o(t^2)$; $P_{v_1}\ge P_{v_2}$ on $I$ if and only if $\psi_{v_1}\ge\psi_{v_2}$ for all such $x,\varepsilon$; and $\psi_v$ is nonincreasing in $x$ when $P_v$ is nonincreasing.
+
+(d) **Relation to risk aversion.** $A_v'=A_v(A_v-P_v)$. So $A_v$ is nonincreasing if and only if $P_v\ge A_v$, and then $v'''>0$.
+
+(e) **Marginal propensity to consume.** Let $c(w)=w-s^*$. If $P_v$ is nonincreasing, then at the same level of consumption (in general reached at two different wealth levels) $c'$ with risk is at least as large as without risk. At the same level of wealth this can fail.
+
+(f) **Many periods.** Let $u$ be three times continuously differentiable with $u''<0$. If a plan satisfies $u'(c_t)=\beta R\,E_t[u'(c_{t+1})]$, $\beta R=1$ and $u'''\ge0$, then $E_t[c_{t+1}]\ge c_t$. If $u'''\equiv0$ then $E_t[c_{t+1}]=c_t$.
+@@ cond prud | $v'''>0$: lợi ích biên lồi ngặt | $v'''>0$: marginal utility strictly convex
+@@ role
+Làm rủi ro thu nhập đẩy lợi ích biên kỳ vọng lên, nên một đồng để dành đáng giá hơn.
+===
+It makes income risk raise expected marginal utility, so that a unit saved is worth more.
+@@ counter
+$u=v=3c-\tfrac{c^2}2$ (lợi ích biên $3-c$), $\beta=R=1$, $w=1$, $y=1\pm e$ với xác suất bằng nhau. Người này ngại rủi ro, nhưng $E\,v'(s+y)=2-s$ không phụ thuộc $e$, nên $s^*=0$ với mọi $e\in(0,2)$. Với $u=v=\ln c$ và $e=0{,}5$: $s^*=0{,}112$.
+===
+$u=v=3c-\tfrac{c^2}2$ (marginal utility $3-c$), $\beta=R=1$, $w=1$, $y=1\pm e$ with equal probability. This person is risk averse, but $E\,v'(s+y)=2-s$ does not depend on $e$, so $s^*=0$ for every $e\in(0,2)$. With $u=v=\ln c$ and $e=0.5$, $s^*=0.112$.
+@@ weaker
+Theo (d), chỉ cần mức ngại rủi ro tuyệt đối không tăng là có $v'''>0$. CRRA có $P_v=(\gamma+1)/x$, CARA có $P_v=a$.
+===
+By (d) nonincreasing absolute risk aversion is enough for $v'''>0$. CRRA has $P_v=(\gamma+1)/x$ and CARA has $P_v=a$.
+@@ cond - | Rủi ro nằm ở thu nhập, không ở lợi suất | The risk is in income, not in the return
+@@ role
+Rủi ro thu nhập không đổi khi tiết kiệm nhiều hơn. Rủi ro lợi suất thì tăng theo số tiền tiết kiệm.
+===
+Income risk does not change with the amount saved. Return risk grows with it.
+@@ counter
+$u=v=2\sqrt c$ ($v'''>0$), $\beta=1$, $w=1$, $y=0$. $R=1$ chắc chắn: $s^*=0{,}5$. $R\in\{0{,}25;\,1{,}75\}$ xác suất bằng nhau: $s^*=\dfrac{m^2}{1+m^2}$ với $m=E\sqrt R=0{,}911$, nên $s^*=0{,}454$. Rủi ro lợi suất làm giảm tiết kiệm.
+===
+$u=v=2\sqrt c$ ($v'''>0$), $\beta=1$, $w=1$, $y=0$. With $R=1$ for sure, $s^*=0.5$. With $R\in\{0.25,\,1.75\}$ equally likely, $s^*=\dfrac{m^2}{1+m^2}$ with $m=E\sqrt R=0.911$, so $s^*=0.454$. Return risk lowers saving.
+@@ weaker
+Với rủi ro lợi suất và $y=0$, điều kiện là mức thận trọng **tương đối** $xP_v(x)\ge2$. Xem bài tập 3. Khi $y$ là một số dương, điều kiện là $Rs\,P_v(Rs+y)\ge2$, chặt hơn.
+===
+For return risk with $y=0$ the condition is that **relative** prudence satisfies $xP_v(x)\ge2$. See exercise 3. When $y$ is a positive number the condition is $Rs\,P_v(Rs+y)\ge2$, which is stronger.
+@@ cond - | $u''<0$, $v''<0$ | $u''<0$, $v''<0$
+@@ role
+Nhờ đó điều kiện bậc nhất là điều kiện đủ và nghiệm là duy nhất. $v''\ne0$ cũng cần để $P_v$ có nghĩa.
+===
+It makes the first-order condition sufficient and the solution unique. $v''\ne0$ is also needed for $P_v$ to be defined.
+@@ counter
+$u=v=c$, $\beta R=1$: mọi $s$ đều tối ưu, có rủi ro hay không.
+===
+$u=v=c$, $\beta R=1$: every $s$ is optimal, with or without risk.
+@@ cond - | Nghiệm trong | Interior solutions
+@@ role
+Để $s^*$ được xác định bởi đẳng thức lợi ích biên. Ở nghiệm góc, một thay đổi nhỏ của lợi ích biên không làm $s^*$ đổi.
+===
+It lets $s^*$ be determined by equality of marginal utilities. At a corner a small change in marginal utility does not move $s^*$.
+@@ counter
+$u=v=\ln c$, $\beta=0{,}2$, $R=1$, $w=1$, cấm vay ($s\ge0$), $y=1\pm0{,}5$. Đạo hàm tại $s=0$ là $-1+0{,}2\cdot1=-0{,}8$ khi không có rủi ro và $-1+0{,}2\cdot\tfrac43=-0{,}73$ khi có. Cả hai cho $s^*=0$.
+===
+$u=v=\ln c$, $\beta=0.2$, $R=1$, $w=1$, no borrowing ($s\ge0$), $y=1\pm0.5$. The derivative at $s=0$ is $-1+0.2\cdot1=-0.8$ without risk and $-1+0.2\cdot\tfrac43=-0.73$ with risk. Both give $s^*=0$.
+@@ weaker
+(a) vẫn đúng với bất đẳng thức không chặt khi có ràng buộc $s\ge\underline s$, vì hàm mục tiêu lõm.
+===
+Part (a) remains true with weak inequalities under a constraint $s\ge\underline s$, because the objective is concave.
+@@ sketch
+Rủi ro làm đổi vế phải của phương trình Euler. Jensen cho $v'$ quyết định vế đó tăng hay giảm. Phần còn lại là định lý Pratt áp dụng cho hàm tăng $-v'$.
+===
+Risk changes the right-hand side of the Euler equation. Jensen applied to $v'$ decides whether it rises or falls. The rest is Pratt's theorem applied to the increasing function $-v'$.
+@@ step 1,2,3,4
+(a).
+--
+Đặt $\Phi_y(s)=u(w-s)+\beta E\,v(Rs+y)$. $\Phi_y''=u''(w-s)+\beta R^2E\,v''(Rs+y)<0$, nên nghiệm trong là duy nhất và thỏa $\Phi_y'(s)=0$ với
+$$\Phi_y'(s)=-u'(w-s)+\beta R\,E\,v'(Rs+y).$$
+Đặt $s_1=s^*(y')$. Vì $y$ và $y'$ cùng trung bình và $y$ trội bậc hai $y'$, thẻ Trội ngẫu nhiên, phần (b), sau khi cộng cùng một hằng số vào $y$ và $y'$ để giá trị của chúng nằm trong một đoạn $[0,b]$, nói $E\,f(y)\ge E\,f(y')$ với mọi $f$ liên tục và lõm trên một đoạn chứa các giá trị của chúng. Nói riêng $y$ có giá trị nằm giữa hai đầu mút của các giá trị của $y'$, nên $Rs_1+y$ cũng có giá trị trong một đoạn compact của $I$. Nếu $v'''\ge0$ thì $f(z)=-v'(Rs_1+z)$ lõm, vậy $E\,v'(Rs_1+y)\le E\,v'(Rs_1+y')$ và
+$$\Phi_y'(s_1)\le\Phi_{y'}'(s_1)=0=\Phi_y'(s^*(y)).$$
+$\Phi_y'$ giảm ngặt nên $s_1\ge s^*(y)$. Khi $v'''\le0$, đổi chiều. Khi $y=\bar y$, $y'$ không hằng và $v'''>0$, Jensen chặt cho bất đẳng thức chặt.
+===
+(a).
+--
+Let $\Phi_y(s)=u(w-s)+\beta E\,v(Rs+y)$. $\Phi_y''=u''(w-s)+\beta R^2E\,v''(Rs+y)<0$, so an interior solution is unique and satisfies $\Phi_y'(s)=0$ with
+$$\Phi_y'(s)=-u'(w-s)+\beta R\,E\,v'(Rs+y).$$
+Let $s_1=s^*(y')$. Since $y$ and $y'$ have the same mean and $y$ dominates $y'$ in the second order, part (b) of the card on stochastic dominance, after adding the same constant to $y$ and $y'$ so that their values lie in some $[0,b]$, gives $E\,f(y)\ge E\,f(y')$ for every $f$ that is continuous and concave on an interval containing their values. In particular the values of $y$ lie between the endpoints of the values of $y'$, so $Rs_1+y$ also takes values in a compact subinterval of $I$. If $v'''\ge0$, then $f(z)=-v'(Rs_1+z)$ is concave, so $E\,v'(Rs_1+y)\le E\,v'(Rs_1+y')$ and
+$$\Phi_y'(s_1)\le\Phi_{y'}'(s_1)=0=\Phi_y'(s^*(y)).$$
+$\Phi_y'$ is strictly decreasing, so $s_1\ge s^*(y)$. When $v'''\le0$ the inequality is reversed. When $y=\bar y$, $y'$ is not constant and $v'''>0$, strict Jensen makes the inequality strict.
+@@ step 2,3,4
+(b).
+--
+Giả sử $v'''(x_0)<0$ tại một $x_0\in I$. $v'''$ liên tục, nên $v'$ lõm ngặt trên một lân cận $J$ của $x_0$. Lấy $\bar y=x_0$, $w\in I$ bất kỳ và $\beta=\dfrac{u'(w)}{R\,v'(x_0)}$. Khi đó $s^*(\bar y)=0$. Cho $\varepsilon=\pm t$ với xác suất bằng nhau, $t$ nhỏ để $x_0\pm t\in J$. $\Phi'(0)=-u'(w)+\beta R\,E\,v'(x_0+\varepsilon)<-u'(w)+\beta R\,v'(x_0)=0$. Với $\delta>0$ nhỏ cố định, giá trị của $\Phi'$ tại $-\delta$ khi $t\to0$ tiến tới giá trị dương của bài toán không rủi ro. Vậy với $t$ đủ nhỏ có nghiệm trong nằm giữa $-\delta$ và $0$: $s^*(\bar y+\varepsilon)<0=s^*(\bar y)$.
+===
+(b).
+--
+Suppose $v'''(x_0)<0$ at some $x_0\in I$. $v'''$ is continuous, so $v'$ is strictly concave on a neighbourhood $J$ of $x_0$. Take $\bar y=x_0$, any $w\in I$ and $\beta=\dfrac{u'(w)}{R\,v'(x_0)}$. Then $s^*(\bar y)=0$. Let $\varepsilon=\pm t$ with equal probability and $t$ small enough that $x_0\pm t\in J$. $\Phi'(0)=-u'(w)+\beta R\,E\,v'(x_0+\varepsilon)<-u'(w)+\beta R\,v'(x_0)=0$. For a small fixed $\delta>0$, the value of $\Phi'$ at $-\delta$ tends, as $t\to0$, to the positive value of the problem without risk. So for small $t$ there is an interior solution between $-\delta$ and $0$: $s^*(\bar y+\varepsilon)<0=s^*(\bar y)$.
+@@ step 3
+(c), (d).
+--
+$f=-v'$ khả vi liên tục hai lần và $f'=-v''>0$. Đẳng thức $E\,v'(x+\varepsilon)=v'(x-\psi)$ là $E\,f(x+\varepsilon)=f(x-\psi)$, nên $\psi=\pi_f(x+\varepsilon)$, và nó tồn tại, duy nhất. $A_f=-\dfrac{f''}{f'}=-\dfrac{-v'''}{-v''}=-\dfrac{v'''}{v''}=P_v$. Ba kết luận của (c) là các phần (c), (b), (d) của thẻ Mức ngại rủi ro cho hàm $f$.
+
+(d) $A_v=-v''/v'$ cho
+$$A_v'=-\frac{v'''}{v'}+\Big(\frac{v''}{v'}\Big)^2=-\frac{v'''}{v''}\cdot\frac{v''}{v'}+A_v^2=-P_vA_v+A_v^2.$$
+Vì $A_v>0$, dấu của $A_v'$ là dấu của $A_v-P_v$. Nếu $P_v\ge A_v>0$ thì $v'''=-P_vv''>0$.
+===
+(c), (d).
+--
+$f=-v'$ is twice continuously differentiable with $f'=-v''>0$. The equation $E\,v'(x+\varepsilon)=v'(x-\psi)$ is $E\,f(x+\varepsilon)=f(x-\psi)$, so $\psi=\pi_f(x+\varepsilon)$, which exists and is unique. $A_f=-\dfrac{f''}{f'}=-\dfrac{-v'''}{-v''}=-\dfrac{v'''}{v''}=P_v$. The three claims in (c) are parts (c), (b) and (d) of the card on risk aversion for the function $f$.
+
+(d) $A_v=-v''/v'$ gives
+$$A_v'=-\frac{v'''}{v'}+\Big(\frac{v''}{v'}\Big)^2=-\frac{v'''}{v''}\cdot\frac{v''}{v'}+A_v^2=-P_vA_v+A_v^2.$$
+Since $A_v>0$, the sign of $A_v'$ is that of $A_v-P_v$. If $P_v\ge A_v>0$ then $v'''=-P_vv''>0$.
+@@ step 2,3,4
+(e).
+--
+Viết $y=\bar y+\varepsilon$, $x=R(w-c)+\bar y$. Phương trình Euler là $u'(c)=\beta R\,v'(X)$ với $X=x-\psi(x)$ khi có rủi ro và $X=x$ khi không. Theo định lý hàm ẩn $\psi$ khả vi, và $v''(X)(1-\psi'(x))=E\,v''(x+\varepsilon)$ cho $1-\psi'>0$. Lấy đạo hàm theo $w$:
+$$u''(c)\,c'=\beta R^2v''(X)(1-c')(1-\psi')\ \Rightarrow\ c'=\frac{k(1-\psi')}{1+k(1-\psi')},\quad k=\frac{\beta R^2v''(X)}{u''(c)}>0.$$
+Tại cùng một $c$, $v'(X)=u'(c)/(\beta R)$ như nhau, nên $X$ và $k$ như nhau trong hai trường hợp. Khi không có rủi ro thì $\psi'=0$. Khi có, $\psi'\le0$ theo (c), và phân thức tăng theo $1-\psi'$.
+===
+(e).
+--
+Write $y=\bar y+\varepsilon$ and $x=R(w-c)+\bar y$. The Euler equation is $u'(c)=\beta R\,v'(X)$ with $X=x-\psi(x)$ under risk and $X=x$ without. By the implicit function theorem $\psi$ is differentiable, and $v''(X)(1-\psi'(x))=E\,v''(x+\varepsilon)$ gives $1-\psi'>0$. Differentiating in $w$,
+$$u''(c)\,c'=\beta R^2v''(X)(1-c')(1-\psi')\ \Rightarrow\ c'=\frac{k(1-\psi')}{1+k(1-\psi')},\quad k=\frac{\beta R^2v''(X)}{u''(c)}>0.$$
+At a given $c$, $v'(X)=u'(c)/(\beta R)$ is the same in both cases, and so are $X$ and $k$. Without risk $\psi'=0$. With risk $\psi'\le0$ by (c), and the fraction is increasing in $1-\psi'$.
+@@ step 1,3
+(f).
+--
+Với $\beta R=1$ và $u'$ lồi, Jensen có điều kiện cho $u'(c_t)=E_t[u'(c_{t+1})]\ge u'(E_t[c_{t+1}])$. $u'$ giảm ngặt nên $c_t\le E_t[c_{t+1}]$. Nếu $u'''\equiv0$, $u'$ affine và mọi dấu là đẳng thức. (Các kỳ vọng được giả thiết hữu hạn.)
+===
+(f).
+--
+With $\beta R=1$ and $u'$ convex, conditional Jensen gives $u'(c_t)=E_t[u'(c_{t+1})]\ge u'(E_t[c_{t+1}])$. $u'$ is strictly decreasing, so $c_t\le E_t[c_{t+1}]$. If $u'''\equiv0$, $u'$ is affine and equality holds throughout. (The expectations are assumed finite.)
+@@ use Hall (1978) và tương đương chắc chắn | Hall (1978) and certainty equivalence
+Với lợi ích bậc hai và $\beta R=1$, (f) cho tiêu dùng là một martingale, trường hợp mà Hall gọi là bước ngẫu nhiên. Quyết định tiêu dùng chỉ phụ thuộc trung bình của thu nhập tương lai. Đây là mốc để đo tiết kiệm phòng ngừa.
+===
+With quadratic utility and $\beta R=1$, (f) makes consumption a martingale, the case Hall describes as a random walk. Consumption decisions depend only on the mean of future income. This is the benchmark against which precautionary saving is measured.
+@@ use Gourinchas và Parker (2002) | Gourinchas and Parker (2002)
+Ước lượng mô hình tiêu dùng theo vòng đời với rủi ro thu nhập lao động. Người trẻ tích lũy theo kiểu đệm phòng ngừa. Từ khoảng tuổi 40, hộ điển hình tiết kiệm cho hưu trí và hành vi gần với tương đương chắc chắn.
+===
+Estimates a life-cycle consumption model with labour income risk. Young households save as a buffer. From about age 40 the typical household saves for retirement and behaviour is closer to certainty equivalence.
+@@ use Carroll và Kimball (1996) | Carroll and Kimball (1996)
+Với lợi ích thuộc lớp HARA có $u'''u'/(u'')^2$ là một hằng số không âm (gồm CRRA, CARA và bậc hai), hàm tiêu dùng lõm theo của cải khi có rủi ro thu nhập. (e) là một kết quả khác, của Kimball: nó so sánh xu hướng tiêu dùng biên tại cùng một mức tiêu dùng, và riêng nó không cho tính lõm.
+===
+For utility in the HARA class with $u'''u'/(u'')^2$ equal to a nonnegative constant (CRRA, CARA and quadratic included), the consumption function is concave in wealth when income is risky. Part (e) is a different result, due to Kimball: it compares marginal propensities to consume at the same level of consumption, and does not by itself give concavity.
+@@ pit
+**Ngại rủi ro thì tiết kiệm phòng ngừa.** Người có lợi ích bậc hai ngại rủi ro nhưng không tiết kiệm thêm đồng nào. Ngại rủi ro là $v''<0$, phòng ngừa là $v'''>0$.
+===
+**Risk aversion implies precautionary saving.** A person with quadratic utility is risk averse but does not save anything extra. Risk aversion is $v''<0$; precaution is $v'''>0$.
+@@ pit
+**Đọc tăng trưởng tiêu dùng như dấu hiệu kiên nhẫn.** (f) cho tiêu dùng tăng theo kỳ vọng dù $\beta R=1$. Khi loga tuyến tính hóa phương trình Euler rồi bỏ số hạng phương sai, phần tăng do phòng ngừa bị gán nhầm cho $\beta$ hoặc $R$.
+===
+**Reading consumption growth as patience.** Part (f) gives expected consumption growth even with $\beta R=1$. If the Euler equation is log-linearized and the variance term is dropped, growth due to precaution is wrongly attributed to $\beta$ or $R$.
+@@ ex 1
+$u=v=\ln c$, $\beta=R=1$, $w=1$, $y=1\pm0{,}5$ với xác suất bằng nhau. (a) Tìm $s^*$ khi không có rủi ro. (b) Tìm $s^*$ khi có rủi ro. (c) Tính gần đúng bằng $\psi\approx\tfrac12P_v\sigma^2$ và so sánh.
+===
+$u=v=\ln c$, $\beta=R=1$, $w=1$, $y=1\pm0.5$ with equal probability. (a) Find $s^*$ without risk. (b) Find $s^*$ with risk. (c) Approximate with $\psi\approx\tfrac12P_v\sigma^2$ and compare.
+@@ hint
+Phương trình Euler dẫn tới $2s^2+2s-0{,}25=0$.
+===
+The Euler equation leads to $2s^2+2s-0.25=0$.
+@@ sol
+(a) $1-s=1+s$, $s^*=0$.
+
+(b) $\dfrac1{1-s}=\dfrac12\Big(\dfrac1{1{,}5+s}+\dfrac1{0{,}5+s}\Big)=\dfrac{1+s}{(1{,}5+s)(0{,}5+s)}$. Nhân chéo: $0{,}75+2s+s^2=1-s^2$. Nghiệm trong miền: $s=\dfrac{-2+\sqrt6}4=0{,}112$.
+
+(c) $P_v=2/x$, tại $x=1$: $\psi\approx\tfrac12\cdot2\cdot0{,}25=0{,}25$. Hành động như thể thu nhập là $0{,}75$: $1-s=s+0{,}75$, $s=0{,}125$. Gần $0{,}112$, dù rủi ro lớn.
+===
+(a) $1-s=1+s$, $s^*=0$.
+
+(b) $\dfrac1{1-s}=\dfrac12\Big(\dfrac1{1.5+s}+\dfrac1{0.5+s}\Big)=\dfrac{1+s}{(1.5+s)(0.5+s)}$. Cross-multiplying, $0.75+2s+s^2=1-s^2$. The admissible root is $s=\dfrac{-2+\sqrt6}4=0.112$.
+
+(c) $P_v=2/x$, so at $x=1$, $\psi\approx\tfrac12\cdot2\cdot0.25=0.25$. Acting as if income were $0.75$: $1-s=s+0.75$, $s=0.125$. This is close to $0.112$ although the risk is large.
+@@ ex 2
+**CARA.** $u=v=-\tfrac1ae^{-ac}$, $a>0$, $\beta=R=1$, $y=\bar y+\varepsilon$, $\varepsilon\sim N(0,\sigma^2)$. (a) Tìm $s^*$ dạng đóng. (b) Tìm $\psi$. (c) Tính $c'(w)$ khi có và không có rủi ro. Kết quả khớp với (e) thế nào? (d) Phần tiết kiệm phòng ngừa của người giàu và người nghèo khác nhau ra sao? Điều đó có hợp lý không?
+===
+**CARA.** $u=v=-\tfrac1ae^{-ac}$, $a>0$, $\beta=R=1$, $y=\bar y+\varepsilon$, $\varepsilon\sim N(0,\sigma^2)$. (a) Find $s^*$ in closed form. (b) Find $\psi$. (c) Compute $c'(w)$ with and without risk. How does this fit (e)? (d) How does precautionary saving differ between rich and poor? Is that plausible?
+@@ hint
+$E e^{-a\varepsilon}=e^{a^2\sigma^2/2}$.
+===
+$E e^{-a\varepsilon}=e^{a^2\sigma^2/2}$.
+@@ sol
+(a) $e^{-a(w-s)}=e^{-a(s+\bar y)}e^{a^2\sigma^2/2}$, nên $w-s=s+\bar y-\tfrac12a\sigma^2$ và $s^*=\dfrac{w-\bar y}2+\dfrac{a\sigma^2}4$.
+
+(b) $\psi=\tfrac12a\sigma^2$, đúng bằng công thức xấp xỉ với $P_v=a$.
+
+(c) $c=w-s^*$, $c'(w)=\tfrac12$ trong cả hai trường hợp. $P_v$ hằng nên $\psi'=0$, và công thức ở (e) cho đẳng thức.
+
+(d) Phần tiết kiệm phòng ngừa $\tfrac14a\sigma^2$ như nhau với mọi mức của cải. Với $P_v$ giảm (CRRA), phần này nhỏ dần khi giàu lên, hợp lý hơn với cùng một rủi ro tính bằng tiền. CARA còn cho phép tiêu dùng âm.
+
+*Ghi chú.* $\varepsilon$ chuẩn không bị chặn, nhưng mọi kỳ vọng ở đây hữu hạn và tính được trực tiếp.
+===
+(a) $e^{-a(w-s)}=e^{-a(s+\bar y)}e^{a^2\sigma^2/2}$, so $w-s=s+\bar y-\tfrac12a\sigma^2$ and $s^*=\dfrac{w-\bar y}2+\dfrac{a\sigma^2}4$.
+
+(b) $\psi=\tfrac12a\sigma^2$, exactly the approximation formula with $P_v=a$.
+
+(c) $c=w-s^*$, so $c'(w)=\tfrac12$ in both cases. $P_v$ is constant, hence $\psi'=0$ and the formula in (e) gives equality.
+
+(d) Precautionary saving $\tfrac14a\sigma^2$ is the same at every wealth level. With decreasing $P_v$ (CRRA) it fades as wealth grows, which is more plausible for a given risk in money. CARA also allows negative consumption.
+
+*Remark.* A normal $\varepsilon$ is unbounded, but every expectation here is finite and computed directly.
+@@ ex 3
+**Rủi ro lợi suất.** $I=(0,\infty)$, $y=0$, lợi suất $R$ là biến ngẫu nhiên có giá trị trong một đoạn compact của $(0,\infty)$. Điều kiện bậc nhất là $u'(w-s)=\beta E[R\,v'(Rs)]$. (a) Đặt $h(R)=R\,v'(Rs)$. Chứng minh $h''(R)=s\,v''(x)\,\big(2-xP_v(x)\big)$ với $x=Rs$. (b) Suy ra: khi $xP_v(x)\ge2$ với mọi $x$, một $R$ rủi ro hơn cùng trung bình làm tiết kiệm không giảm. (c) Với CRRA hệ số $\gamma$, khi nào rủi ro lợi suất làm tăng, giảm, không đổi tiết kiệm? (d) $\beta=w=1$, $R\in\{0{,}25;\,1{,}75\}$ xác suất bằng nhau: tính $s^*$ khi $\gamma=0{,}5;\,1;\,2$. (e) Giải thích bằng hai hiệu ứng.
+===
+**Return risk.** $I=(0,\infty)$, $y=0$, and the return $R$ is a random variable with values in a compact subinterval of $(0,\infty)$. The first-order condition is $u'(w-s)=\beta E[R\,v'(Rs)]$. (a) Let $h(R)=R\,v'(Rs)$. Show that $h''(R)=s\,v''(x)\,\big(2-xP_v(x)\big)$ with $x=Rs$. (b) Conclude that when $xP_v(x)\ge2$ for all $x$, a riskier $R$ with the same mean does not lower saving. (c) For CRRA with coefficient $\gamma$, when does return risk raise, lower or leave saving unchanged? (d) $\beta=w=1$, $R\in\{0.25,\,1.75\}$ equally likely: compute $s^*$ for $\gamma=0.5,\,1,\,2$. (e) Explain with two effects.
+@@ hint
+$\dfrac{s}{1-s}=\big(\beta E[R^{1-\gamma}]\big)^{1/\gamma}$ khi $w=1$.
+===
+$\dfrac{s}{1-s}=\big(\beta E[R^{1-\gamma}]\big)^{1/\gamma}$ when $w=1$.
+@@ sol
+(a) $h'=v'(Rs)+Rs\,v''(Rs)$, $h''=2s\,v''(x)+Rs^2v'''(x)=s\big(2v''(x)+x\,v'''(x)\big)$. Thay $v'''=-P_vv''$.
+
+(b) $v''<0$ và $s>0$ nên $h''\ge0$. $h$ lồi, và rủi ro hơn cùng trung bình làm $E\,h(R)$ không giảm, nên lợi ích biên của tiết kiệm không giảm. Phần còn lại như (a) của định lý.
+
+(c) $xP_v=\gamma+1$. Tăng khi $\gamma>1$, giảm khi $\gamma<1$, không đổi khi $\gamma=1$.
+
+(d) $\gamma=0{,}5$: $E\sqrt R=0{,}911$, $\tfrac s{1-s}=0{,}831$, $s^*=0{,}454$. $\gamma=1$: $s^*=0{,}5$. $\gamma=2$: $E[1/R]=\tfrac12(4+0{,}571)=2{,}286$, $\tfrac s{1-s}=1{,}512$, $s^*=0{,}602$.
+
+(e) Lợi suất bấp bênh làm mỗi đồng tiết kiệm kém hấp dẫn hơn: thay thế, tiết kiệm ít đi. Nó cũng làm tương lai nghèo hơn theo nghĩa phòng ngừa: tiết kiệm nhiều lên. Với loga, hai hiệu ứng triệt tiêu.
+===
+(a) $h'=v'(Rs)+Rs\,v''(Rs)$, $h''=2s\,v''(x)+Rs^2v'''(x)=s\big(2v''(x)+x\,v'''(x)\big)$. Substitute $v'''=-P_vv''$.
+
+(b) $v''<0$ and $s>0$, so $h''\ge0$. $h$ is convex, and a riskier $R$ with the same mean does not lower $E\,h(R)$, so the marginal value of saving does not fall. The rest is as in part (a) of the theorem.
+
+(c) $xP_v=\gamma+1$. Saving rises when $\gamma>1$, falls when $\gamma<1$ and is unchanged when $\gamma=1$.
+
+(d) $\gamma=0.5$: $E\sqrt R=0.911$, $\tfrac s{1-s}=0.831$, $s^*=0.454$. $\gamma=1$: $s^*=0.5$. $\gamma=2$: $E[1/R]=\tfrac12(4+0.571)=2.286$, $\tfrac s{1-s}=1.512$, $s^*=0.602$.
+
+(e) A risky return makes each unit saved less attractive: substitution lowers saving. It also makes the future poorer in the precautionary sense, which raises saving. With log utility the two effects cancel.
+@@ note $P_v,\ \psi_v$
+mức thận trọng tuyệt đối, phần bù phòng ngừa
+===
+absolute prudence, precautionary premium
+@@ note $s^*(y)$
+tiết kiệm tối ưu khi thu nhập kỳ hai là $y$
+===
+optimal saving when second-period income is $y$
+@@ src kimball-1989 | Precautionary premium and the comparison theorem | - | 5 | II | verified
+@@ src kimball-1989 | Index of absolute prudence in the saving problem | - | 8 | III | verified
+@@ src kimball-1989 | Decreasing prudence and the marginal propensity to consume | - | 11 | V | verified
+@@ src gourinchas-parker-2002 | Abstract | - | 47 | - | verified
+@@ src carroll-kimball-1996 | Abstract of the working paper | - | - | - | verified
+@@ src leland-1968 | - | - | 465 | - | to_check
+@@ src hall-1978 | - | - | - | - | to_check

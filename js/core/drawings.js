@@ -56,6 +56,7 @@ export const D = {
 
   /* Tầng 2 */
   budget: plot(m => axes(m) + dash(poly(m, [[0, 0.8], [0.95, 0]])) + ink(curve(m, x => 0.19 / x, 0.05, 1), 0) + ink(curve(m, x => 0.32 / x, 0.05, 1), 1, 'thin') + arrow(m, [0.55, 0.42], [0.72, 0.62]) + dot(m, 0.475, 0.4)),
+  risk: plot(m => { const u = x => 0.12 + 0.8 * Math.sqrt(x), a = 0.08, b = 0.92, y = (u(a) + u(b)) / 2; return axes(m) + ink(curve(m, u, 0, 1), 0) + ink(poly(m, [[a, u(a)], [b, u(b)]]), 1, 'thin') + dash(poly(m, [[0.5, 0], [0.5, u(0.5)]])) + dash(poly(m, [[((y - 0.12) / 0.8) ** 2, y], [0.5, y]])) + dot(m, a, u(a), 3) + dot(m, b, u(b), 3) + dot(m, 0.5, y); }),
   edge: plot(m => {
     const A = (c, i, k) => ink(curve(m, x => c / x, 0.08, 1), i, k), B = (c, i, k) => ink(poly(m, Array.from({ length: 41 }, (_, j) => 0.08 + 0.92 * j / 40).filter(x => c / x <= 1).map(x => [1 - x, 1 - c / x])), i, k);
     return `<path class="thin" d="${poly(m, [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]])}"/>` + A(0.16, 0) + A(0.3, 1, 'thin') + B(0.16, 2) + B(0.3, 3, 'thin') + dash(poly(m, [[0, 0], [1, 1]])) + text(m, 0.02, 0.04, 'A') + text(m, 0.92, 0.88, 'B');

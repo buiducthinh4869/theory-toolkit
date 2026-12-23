@@ -1,0 +1,302 @@
+@@ id risk-aversion | risk-aversion | 2 | 2.7 | 2 | expected-utility stochastic-dominance convex-sets-functions taylor-mvt
+@@ title
+Mức ngại rủi ro: định lý Pratt, CARA và CRRA
+===
+Risk aversion: Pratt's theorem, CARA and CRRA
+@@ hook
+Hai người cùng từ chối một canh bạc. Khi nào có thể nói người này ngại rủi ro hơn người kia, với mọi canh bạc chứ không chỉ canh bạc này?
+===
+Two people turn down the same gamble. When can one be called more risk averse than the other, for every gamble and not just this one?
+@@ intuition
+Ngại rủi ro nghĩa là một đơn vị tiền mất đi đau hơn một đơn vị tiền nhận thêm. Với lợi ích kỳ vọng, điều đó là tính lõm của $u$. Nhưng $u''$ phụ thuộc đơn vị đo lợi ích, nên phải chia cho $u'$. Tỷ số $-u''/u'$ không đổi khi thay $u$ bằng một biến đổi affine.
+
+Định lý Pratt nói bốn cách so sánh hai người là một: độ cong tại từng điểm, hàm này lõm hơn hàm kia, số tiền chắc chắn thay thế được canh bạc, và chuyện ai từ chối canh bạc nào. Nếu độ cong của hai hàm cắt nhau thì không ai ngại rủi ro hơn ai: câu trả lời đổi theo canh bạc.
+===
+Risk aversion means that a unit of money lost hurts more than a unit gained helps. Under expected utility this is concavity of $u$. But $u''$ depends on the units of utility, so it has to be divided by $u'$. The ratio $-u''/u'$ does not change under affine transformations of $u$.
+
+Pratt's theorem says that four ways of comparing two people coincide: curvature at each point, one function being more concave than the other, the sure amount that replaces a gamble, and who turns down which gambles. If the two curvatures cross, neither person is more risk averse: the answer changes with the gamble.
+@@ def mức tương đương chắc chắn và phần bù rủi ro | certainty equivalent and risk premium
+Cho $I\subseteq\mathbb{R}$ là một khoảng mở, $u:I\to\mathbb{R}$ liên tục, tăng ngặt. $\mathcal X$ là tập các biến ngẫu nhiên có giá trị trong một đoạn compact của $I$. Với $X\in\mathcal X$, $c_u(X)$ là số duy nhất trong $I$ thỏa $u(c_u(X))=E\,u(X)$, và $\pi_u(X)=E X-c_u(X)$.
+===
+Let $I\subseteq\mathbb{R}$ be an open interval and $u:I\to\mathbb{R}$ continuous and strictly increasing. $\mathcal X$ is the set of random variables with values in a compact subinterval of $I$. For $X\in\mathcal X$, $c_u(X)$ is the unique number in $I$ with $u(c_u(X))=E\,u(X)$, and $\pi_u(X)=E X-c_u(X)$.
+@@ def hệ số ngại rủi ro Arrow–Pratt | Arrow–Pratt coefficients
+Khi $u$ khả vi liên tục hai lần và $u'>0$: tuyệt đối $A_u(x)=-\dfrac{u''(x)}{u'(x)}$, tương đối $R_u(x)=x\,A_u(x)$ (với $x>0$).
+===
+When $u$ is twice continuously differentiable with $u'>0$: absolute $A_u(x)=-\dfrac{u''(x)}{u'(x)}$, relative $R_u(x)=x\,A_u(x)$ (for $x>0$).
+@@ def DARA, CARA, IARA, CRRA | DARA, CARA, IARA, CRRA
+$A_u$ không tăng, hằng, không giảm; và $R_u$ hằng.
+===
+$A_u$ nonincreasing, constant, nondecreasing; and $R_u$ constant.
+@@ statement
+(a) Cho $u$ liên tục, tăng ngặt trên $I$. $c_u(X)\le E X$ với mọi $X\in\mathcal X$ khi và chỉ khi $u$ lõm.
+
+(b) **Pratt.** Cho $u,v$ khả vi liên tục hai lần trên $I$, $u'>0$, $v'>0$. Các mệnh đề sau tương đương:
+
+(i) $A_u(x)\ge A_v(x)$ với mọi $x\in I$;
+
+(ii) $u=g\circ v$ với $g:v(I)\to\mathbb{R}$ lõm và tăng ngặt;
+
+(iii) $c_u(X)\le c_v(X)$ với mọi $X\in\mathcal X$;
+
+(iv) với mọi $X\in\mathcal X$ và $x\in I$: nếu $E\,u(X)\ge u(x)$ thì $E\,v(X)\ge v(x)$.
+
+(c) **Rủi ro nhỏ.** Cho $u$ như ở (b), $w\in I$, $\varepsilon$ bị chặn, $E\varepsilon=0$, $\operatorname{Var}\varepsilon=\sigma^2$. Khi $t\to0$: $\pi_u(w+t\varepsilon)=\tfrac12A_u(w)\,\sigma^2t^2+o(t^2)$.
+
+(d) **Của cải.** Cho $u$ như ở (b). $A_u$ không tăng khi và chỉ khi $\pi_u(w+Z)\ge\pi_u(w'+Z)$ với mọi $w<w'$ và mọi $Z$ mà $w+Z,\ w'+Z\in\mathcal X$. Vậy $A_u$ hằng khi và chỉ khi $\pi_u(w+Z)$ không phụ thuộc $w$.
+
+(e) **Dạng hàm.** $A_u\equiv a$ khi và chỉ khi, sai khác một biến đổi affine tăng, $u(x)=-e^{-ax}$ nếu $a>0$, $u(x)=x$ nếu $a=0$, $u(x)=e^{-ax}$ nếu $a<0$. Trên $I=(0,\infty)$: $R_u\equiv\gamma$ khi và chỉ khi, sai khác một biến đổi affine tăng, $u(x)=\frac{x^{1-\gamma}}{1-\gamma}$ nếu $\gamma\ne1$, $u(x)=\ln x$ nếu $\gamma=1$. Điều này cũng tương đương với $c_u(wY)=w\,c_u(Y)$ với mọi $w>0$ và mọi $Y\in\mathcal X$.
+===
+(a) Let $u$ be continuous and strictly increasing on $I$. Then $c_u(X)\le E X$ for all $X\in\mathcal X$ if and only if $u$ is concave.
+
+(b) **Pratt.** Let $u,v$ be twice continuously differentiable on $I$ with $u'>0$, $v'>0$. The following are equivalent:
+
+(i) $A_u(x)\ge A_v(x)$ for all $x\in I$;
+
+(ii) $u=g\circ v$ with $g:v(I)\to\mathbb{R}$ concave and strictly increasing;
+
+(iii) $c_u(X)\le c_v(X)$ for all $X\in\mathcal X$;
+
+(iv) for all $X\in\mathcal X$ and $x\in I$: if $E\,u(X)\ge u(x)$ then $E\,v(X)\ge v(x)$.
+
+(c) **Small risks.** Let $u$ be as in (b), $w\in I$, $\varepsilon$ bounded, $E\varepsilon=0$, $\operatorname{Var}\varepsilon=\sigma^2$. As $t\to0$, $\pi_u(w+t\varepsilon)=\tfrac12A_u(w)\,\sigma^2t^2+o(t^2)$.
+
+(d) **Wealth.** Let $u$ be as in (b). $A_u$ is nonincreasing if and only if $\pi_u(w+Z)\ge\pi_u(w'+Z)$ for all $w<w'$ and all $Z$ with $w+Z,\ w'+Z\in\mathcal X$. Hence $A_u$ is constant if and only if $\pi_u(w+Z)$ does not depend on $w$.
+
+(e) **Functional forms.** $A_u\equiv a$ if and only if, up to an increasing affine transformation, $u(x)=-e^{-ax}$ for $a>0$, $u(x)=x$ for $a=0$, $u(x)=e^{-ax}$ for $a<0$. On $I=(0,\infty)$, $R_u\equiv\gamma$ if and only if, up to an increasing affine transformation, $u(x)=\frac{x^{1-\gamma}}{1-\gamma}$ for $\gamma\ne1$ and $u(x)=\ln x$ for $\gamma=1$. This is also equivalent to $c_u(wY)=w\,c_u(Y)$ for all $w>0$ and all $Y\in\mathcal X$.
+@@ cond order | $A_u\ge A_v$ tại **mọi** điểm | $A_u\ge A_v$ at **every** point
+@@ role
+Làm $g=u\circ v^{-1}$ lõm trên toàn miền. Chỉ khi đó một người mới ngại rủi ro hơn với mọi canh bạc.
+===
+It makes $g=u\circ v^{-1}$ concave on its whole domain. Only then is one person more risk averse for every gamble.
+@@ counter
+$u=-1/x$ (CRRA, $\gamma=2$, $A_u=2/x$) và $v=-e^{-x}$ ($A_v=1$). Hai hệ số cắt nhau tại $x=2$. Canh bạc được mất $0{,}8$ với xác suất bằng nhau: tại $w=1$, $\pi_u=0{,}64>\pi_v=0{,}29$; tại $w=4$, $\pi_u=0{,}16<\pi_v=0{,}29$.
+===
+$u=-1/x$ (CRRA, $\gamma=2$, $A_u=2/x$) and $v=-e^{-x}$ ($A_v=1$). The two coefficients cross at $x=2$. For an even chance of winning or losing $0.8$: at $w=1$, $\pi_u=0.64>\pi_v=0.29$; at $w=4$, $\pi_u=0.16<\pi_v=0.29$.
+@@ weaker
+Nếu $A_u\ge A_v$ chỉ trên một khoảng con mở $J$, định lý vẫn đúng cho mọi $X$ có giá trị trong $J$: áp dụng (b) với $I=J$.
+===
+If $A_u\ge A_v$ only on an open subinterval $J$, the theorem still holds for every $X$ with values in $J$: apply (b) with $I=J$.
+@@ cond - | Phương án thay thế trong (iv) là một số tiền **chắc chắn** | The alternative in (iv) is a **sure** amount
+@@ role
+(iii) và (iv) so một canh bạc với một số tiền. Định lý không nói gì về việc chọn giữa hai canh bạc cùng có rủi ro.
+===
+(iii) and (iv) compare a gamble with a sum of money. The theorem says nothing about choices between two risky gambles.
+@@ counter
+$u=-1/x$ ngại rủi ro hơn $v=\ln x$. $X$: $12$ với xác suất $0{,}1$, $3$ với xác suất $0{,}9$. $Y$: $1$ với xác suất $0{,}1$, $4$ với xác suất $0{,}9$. Trung bình và phương sai của $X$ là $3{,}9$ và $7{,}29$, của $Y$ là $3{,}7$ và $0{,}81$. $E\,v(X)=1{,}237<E\,v(Y)=1{,}248$, nhưng $E\,u(X)=-0{,}308>E\,u(Y)=-0{,}325$. Người ngại rủi ro hơn chọn $X$, người kia thì không.
+===
+$u=-1/x$ is more risk averse than $v=\ln x$. $X$ pays $12$ with probability $0.1$ and $3$ with probability $0.9$. $Y$ pays $1$ with probability $0.1$ and $4$ with probability $0.9$. Mean and variance are $3.9$ and $7.29$ for $X$, $3.7$ and $0.81$ for $Y$. $E\,v(X)=1.237<E\,v(Y)=1.248$, but $E\,u(X)=-0.308>E\,u(Y)=-0.325$. The more risk averse person chooses $X$ and the other does not.
+@@ weaker
+Ross (1981) đưa ra một thứ tự mạnh hơn, dùng được khi cả hai phương án có rủi ro. (Trích dẫn.)
+===
+Ross (1981) proposes a stronger order that works when both alternatives are risky. (Cited.)
+@@ cond - | $u$ khả vi liên tục hai lần, $u'>0$ | $u$ twice continuously differentiable, $u'>0$
+@@ role
+Để $A_u$ có nghĩa và để suy từ một điểm ra một lân cận. (a) và sự tương đương của (ii), (iii), (iv) chỉ cần liên tục và tăng ngặt. Khi đó (iii) $\Rightarrow$ (ii) chứng minh trực tiếp: với $X$ nhận hai giá trị, (iii) nói $E\,g(v(X))\le g(E\,v(X))$ với $g=u\circ v^{-1}$, tức $g$ lõm.
+===
+It gives $A_u$ a meaning and allows the step from a point to a neighbourhood. Part (a) and the equivalence of (ii), (iii) and (iv) need only continuity and strict monotonicity. In that case (iii) $\Rightarrow$ (ii) is proved directly: for $X$ with two values, (iii) says $E\,g(v(X))\le g(E\,v(X))$ with $g=u\circ v^{-1}$, that is, $g$ is concave.
+@@ counter
+$u(x)=\min\{x,\tfrac{1+x}2\}$ gãy tại $x=1$. $w=1$, $\varepsilon=\pm1$ xác suất bằng nhau, $0<t<1$: $E\,u(1+t\varepsilon)=1-\tfrac t4$, nên $\pi_u=\tfrac t4$. Phần bù tỷ lệ với $t$, không phải $t^2$, và (c) sai.
+===
+$u(x)=\min\{x,\tfrac{1+x}2\}$ has a kink at $x=1$. With $w=1$ and $\varepsilon=\pm1$ equally likely and $0<t<1$, $E\,u(1+t\varepsilon)=1-\tfrac t4$, so $\pi_u=\tfrac t4$. The premium is proportional to $t$, not $t^2$, and (c) fails.
+@@ cond - | $X$ có giá trị trong một đoạn compact của $I$ | $X$ takes values in a compact subinterval of $I$
+@@ role
+Bảo đảm mọi kỳ vọng hữu hạn và $c_u(X)$ nằm trong $I$.
+===
+It makes every expectation finite and puts $c_u(X)$ in $I$.
+@@ counter
+$u=\ln x$, $X=e^{2^k}$ với xác suất $2^{-k}$, $k=1,2,\dots$: $E\,u(X)=\sum_k1=\infty$. Không có $c_u(X)$.
+===
+$u=\ln x$, $X=e^{2^k}$ with probability $2^{-k}$, $k=1,2,\dots$: $E\,u(X)=\sum_k1=\infty$. There is no $c_u(X)$.
+@@ weaker
+Với (a) và (b), đủ khi $E|X|$, $E|u(X)|$, $E|v(X)|$ hữu hạn. Phần (c) cần thêm phương sai hữu hạn và một điều kiện khống chế phần dư Taylor. Bài tập 2 dùng phân phối chuẩn và loga chuẩn theo nghĩa này.
+===
+For (a) and (b), finite $E|X|$, $E|u(X)|$ and $E|v(X)|$ are enough. Part (c) also needs a finite variance and a bound that controls the Taylor remainder. Exercise 2 uses normal and lognormal distributions in this sense.
+@@ sketch
+Viết $u=g\circ v$. Đạo hàm cho thấy $g$ lõm đúng khi $A_u\ge A_v$. Jensen đưa tính lõm của $g$ thành so sánh mức tương đương chắc chắn. Mức của cải và dạng CRRA là những lần áp dụng lại định lý này cho $u(w+\cdot)$ và $u(e^{\cdot})$.
+===
+Write $u=g\circ v$. Differentiation shows that $g$ is concave exactly when $A_u\ge A_v$. Jensen turns concavity of $g$ into a comparison of certainty equivalents. The results on wealth and on CRRA apply the theorem again to $u(w+\cdot)$ and $u(e^{\cdot})$.
+@@ step 4
+(a).
+--
+Nếu $u$ lõm, tại $\mu=E X\in I$ có $k$ với $u(x)\le u(\mu)+k(x-\mu)$ với mọi $x\in I$. Lấy kỳ vọng: $E\,u(X)\le u(\mu)$, tức $c_u(X)\le\mu$. Ngược lại, lấy $X$ bằng $x$ với xác suất $\theta$ và $y$ với xác suất $1-\theta$. $c_u(X)\le E X$ cho $\theta u(x)+(1-\theta)u(y)\le u(\theta x+(1-\theta)y)$, là định nghĩa của tính lõm.
+===
+(a).
+--
+If $u$ is concave, at $\mu=E X\in I$ there is $k$ with $u(x)\le u(\mu)+k(x-\mu)$ for all $x\in I$. Taking expectations, $E\,u(X)\le u(\mu)$, that is $c_u(X)\le\mu$. Conversely, let $X$ equal $x$ with probability $\theta$ and $y$ with probability $1-\theta$. Then $c_u(X)\le E X$ reads $\theta u(x)+(1-\theta)u(y)\le u(\theta x+(1-\theta)y)$, the definition of concavity.
+@@ step 1,3
+(b): (i) $\iff$ (ii).
+--
+$v$ tăng ngặt nên $g=u\circ v^{-1}$ là hàm duy nhất thỏa $u=g\circ v$. Vì $v'>0$, $g$ khả vi liên tục hai lần. Từ $u'(x)=g'(v(x))v'(x)$: $g'(v(x))=u'(x)/v'(x)>0$. Lấy đạo hàm lần nữa:
+$$g''(v(x))\,v'(x)=\frac d{dx}\frac{u'(x)}{v'(x)}=\frac{u'(x)}{v'(x)}\big(A_v(x)-A_u(x)\big).$$
+Vậy $g''\le0$ trên $v(I)$ khi và chỉ khi $A_u\ge A_v$ trên $I$.
+===
+(b): (i) $\iff$ (ii).
+--
+Since $v$ is strictly increasing, $g=u\circ v^{-1}$ is the only function with $u=g\circ v$. As $v'>0$, $g$ is twice continuously differentiable. From $u'(x)=g'(v(x))v'(x)$ one gets $g'(v(x))=u'(x)/v'(x)>0$. Differentiating again,
+$$g''(v(x))\,v'(x)=\frac d{dx}\frac{u'(x)}{v'(x)}=\frac{u'(x)}{v'(x)}\big(A_v(x)-A_u(x)\big).$$
+So $g''\le0$ on $v(I)$ if and only if $A_u\ge A_v$ on $I$.
+@@ step 2,4
+(b): (ii) $\Rightarrow$ (iii) $\iff$ (iv).
+--
+(ii) $\Rightarrow$ (iii): Jensen cho $g$ và biến ngẫu nhiên $v(X)$ (dùng đường đỡ của $g$ tại $E\,v(X)$ như ở (a)):
+$$u(c_u(X))=E\,g(v(X))\le g(E\,v(X))=g(v(c_v(X)))=u(c_v(X)),$$
+và $u$ tăng ngặt.
+
+(iii) $\Rightarrow$ (iv): $E\,u(X)\ge u(x)$ nghĩa là $c_u(X)\ge x$, nên $c_v(X)\ge x$.
+
+(iv) $\Rightarrow$ (iii): lấy $x=c_u(X)$.
+===
+(b): (ii) $\Rightarrow$ (iii) $\iff$ (iv).
+--
+(ii) $\Rightarrow$ (iii): Jensen for $g$ and the random variable $v(X)$ (use the supporting line of $g$ at $E\,v(X)$, as in (a)) gives
+$$u(c_u(X))=E\,g(v(X))\le g(E\,v(X))=g(v(c_v(X)))=u(c_v(X)),$$
+and $u$ is strictly increasing.
+
+(iii) $\Rightarrow$ (iv): $E\,u(X)\ge u(x)$ means $c_u(X)\ge x$, hence $c_v(X)\ge x$.
+
+(iv) $\Rightarrow$ (iii): take $x=c_u(X)$.
+@@ step 1,3
+(b): (iii) $\Rightarrow$ (i).
+--
+Giả sử $A_u(x_0)<A_v(x_0)$. Hai hệ số liên tục, nên có khoảng mở $J\ni x_0$ mà $A_u<A_v$ trên $J$. Theo công thức trên $g''>0$ trên $v(J)$, nên $g$ lồi ngặt ở đó. Với $X$ nhận hai giá trị khác nhau trong $J$, Jensen chặt cho $E\,g(v(X))>g(E\,v(X))$, tức $c_u(X)>c_v(X)$, trái với (iii).
+===
+(b): (iii) $\Rightarrow$ (i).
+--
+Suppose $A_u(x_0)<A_v(x_0)$. Both coefficients are continuous, so $A_u<A_v$ on an open interval $J\ni x_0$. By the formula above $g''>0$ on $v(J)$, so $g$ is strictly convex there. For $X$ taking two distinct values in $J$, strict Jensen gives $E\,g(v(X))>g(E\,v(X))$, that is $c_u(X)>c_v(X)$, against (iii).
+@@ step 3,4
+(c).
+--
+Viết $\pi=\pi_u(w+t\varepsilon)$, vậy $u(w-\pi)=E\,u(w+t\varepsilon)$. Vì $\varepsilon$ bị chặn và $u''$ liên tục, khai triển Taylor đến bậc hai có phần dư $o(t^2)$ đều theo $\varepsilon$, nên
+$$u(w-\pi)=u(w)+\tfrac12u''(w)\sigma^2t^2+o(t^2).$$
+Khi $t\to0$, $c_u(w+t\varepsilon)=w-\pi$ nằm giữa giá trị nhỏ nhất và lớn nhất của $w+t\varepsilon$, nên $\pi\to0$. Định lý giá trị trung bình cho $\xi$ giữa $w-\pi$ và $w$ với $u(w)-u(w-\pi)=u'(\xi)\pi$. Suy ra
+$$\pi=\frac{-\tfrac12u''(w)\sigma^2t^2+o(t^2)}{u'(\xi)},\qquad u'(\xi)\to u'(w)>0.$$
+===
+(c).
+--
+Write $\pi=\pi_u(w+t\varepsilon)$, so $u(w-\pi)=E\,u(w+t\varepsilon)$. As $\varepsilon$ is bounded and $u''$ is continuous, the second-order Taylor expansion has a remainder $o(t^2)$ uniformly in $\varepsilon$, so
+$$u(w-\pi)=u(w)+\tfrac12u''(w)\sigma^2t^2+o(t^2).$$
+As $t\to0$, $c_u(w+t\varepsilon)=w-\pi$ lies between the smallest and the largest value of $w+t\varepsilon$, so $\pi\to0$. The mean value theorem gives $\xi$ between $w-\pi$ and $w$ with $u(w)-u(w-\pi)=u'(\xi)\pi$. Hence
+$$\pi=\frac{-\tfrac12u''(w)\sigma^2t^2+o(t^2)}{u'(\xi)},\qquad u'(\xi)\to u'(w)>0.$$
+@@ step 1,3,4
+(d).
+--
+Với $w<w'$ trong $I$, đặt $u_w(z)=u(w+z)$, $u_{w'}(z)=u(w'+z)$ trên $J=(I-w)\cap(I-w')$, một khoảng mở chứa $0$. Hệ số của chúng tại $z$ là $A_u(w+z)$ và $A_u(w'+z)$. Vì $c_u(w+Z)=w+c_{u_w}(Z)$, ta có $\pi_u(w+Z)=E Z-c_{u_w}(Z)$. Áp dụng (b) trên $J$: $\pi_u(w+Z)\ge\pi_u(w'+Z)$ với mọi $Z$ có giá trị trong một đoạn compact của $J$ khi và chỉ khi $A_u(w+z)\ge A_u(w'+z)$ với mọi $z\in J$. Nếu $A_u$ không tăng thì vế phải đúng. Ngược lại, vế phải tại $z=0$ cho $A_u(w)\ge A_u(w')$. (Nếu $w$ hay $w'$ không thuộc $I$ mà $w+Z$, $w'+Z\in\mathcal X$, chọn $z_0$ trong đoạn chứa giá trị của $Z$ và thay $w,w',Z$ bằng $w+z_0,w'+z_0,Z-z_0$.) Trường hợp hằng: áp dụng cho $A_u$ không tăng, rồi lặp lại lập luận với hai bất đẳng thức đảo chiều.
+===
+(d).
+--
+For $w<w'$ in $I$, let $u_w(z)=u(w+z)$, $u_{w'}(z)=u(w'+z)$ on $J=(I-w)\cap(I-w')$, an open interval containing $0$. Their coefficients at $z$ are $A_u(w+z)$ and $A_u(w'+z)$. Since $c_u(w+Z)=w+c_{u_w}(Z)$, one has $\pi_u(w+Z)=E Z-c_{u_w}(Z)$. Apply (b) on $J$: $\pi_u(w+Z)\ge\pi_u(w'+Z)$ for all $Z$ with values in a compact subinterval of $J$ if and only if $A_u(w+z)\ge A_u(w'+z)$ for all $z\in J$. If $A_u$ is nonincreasing, the right side holds. Conversely, the right side at $z=0$ gives $A_u(w)\ge A_u(w')$. (If $w$ or $w'$ is not in $I$ while $w+Z$, $w'+Z\in\mathcal X$, pick $z_0$ in the interval that contains the values of $Z$ and replace $w,w',Z$ by $w+z_0,w'+z_0,Z-z_0$.) For the constant case, use the result for nonincreasing $A_u$ and repeat the argument with both inequalities reversed.
+@@ step 3
+(e).
+--
+$A_u\equiv a$ nghĩa là $(\ln u')'=-a$, nên $u'(x)=Ke^{-ax}$ với $K>0$. Lấy nguyên hàm được các dạng đã nêu. Trên $(0,\infty)$, $R_u\equiv\gamma$ nghĩa là $(\ln u')'=-\gamma/x$, nên $u'(x)=Kx^{-\gamma}$. Chiều ngược là tính trực tiếp.
+
+Với phát biểu cuối, đặt $\hat u(z)=u(e^z)$ trên $\mathbb{R}$. $\hat u'=u'(e^z)e^z$ và $\hat u''=u''(e^z)e^{2z}+u'(e^z)e^z$, nên $A_{\hat u}(z)=R_u(e^z)-1$. Vậy $R_u$ hằng khi và chỉ khi $A_{\hat u}$ hằng, và theo (d) khi và chỉ khi $c_{\hat u}(\omega+Z)=\omega+c_{\hat u}(Z)$ với mọi $\omega$, $Z$. Vì $c_u(wY)=\exp c_{\hat u}(\ln w+\ln Y)$, đó chính là $c_u(wY)=w\,c_u(Y)$.
+===
+(e).
+--
+$A_u\equiv a$ means $(\ln u')'=-a$, so $u'(x)=Ke^{-ax}$ with $K>0$. Integration gives the stated forms. On $(0,\infty)$, $R_u\equiv\gamma$ means $(\ln u')'=-\gamma/x$, so $u'(x)=Kx^{-\gamma}$. The converse is a direct computation.
+
+For the last statement let $\hat u(z)=u(e^z)$ on $\mathbb{R}$. Then $\hat u'=u'(e^z)e^z$ and $\hat u''=u''(e^z)e^{2z}+u'(e^z)e^z$, so $A_{\hat u}(z)=R_u(e^z)-1$. Hence $R_u$ is constant if and only if $A_{\hat u}$ is, and by (d) if and only if $c_{\hat u}(\omega+Z)=\omega+c_{\hat u}(Z)$ for all $\omega$, $Z$. Since $c_u(wY)=\exp c_{\hat u}(\ln w+\ln Y)$, this is exactly $c_u(wY)=w\,c_u(Y)$.
+@@ use Rabin (2000) | Rabin (2000)
+Chỉ dùng tính lõm, Rabin cho thấy người từ chối canh bạc nhỏ ở mọi mức của cải phải từ chối những canh bạc lớn rất có lợi. Vì vậy lợi ích kỳ vọng trên của cải khó giải thích sự ngại rủi ro với số tiền nhỏ. Bài tập 3 dựng lại lập luận.
+===
+Using concavity alone, Rabin shows that a person who turns down a small gamble at every wealth level must turn down very favourable large ones. Expected utility over wealth is therefore a poor explanation of risk aversion over small stakes. Exercise 3 reconstructs the argument.
+@@ use CRRA trong vĩ mô | CRRA in macroeconomics
+(e) cho thấy với CRRA và rủi ro tỷ lệ với của cải, mức bù tính theo phần trăm của cải không phụ thuộc quy mô nền kinh tế. Vì vậy dạng này đi cùng với đường tăng trưởng cân bằng, khi của cải tăng mãi mà các tỷ lệ không đổi.
+===
+Part (e) says that under CRRA, for risks proportional to wealth, the premium as a share of wealth does not depend on the size of the economy. This is why the form goes with balanced growth, where wealth grows forever while ratios stay constant.
+@@ use Trội bậc hai | Second-order dominance
+(b) giữ canh bạc và đổi người. Thẻ Trội ngẫu nhiên giữ mọi người ngại rủi ro và đổi canh bạc: $E X=E Y$ và $c_u(X)\ge c_u(Y)$ với mọi $u$ liên tục, tăng ngặt, lõm khi và chỉ khi $X$ trội bậc hai $Y$ với cùng trung bình.
+===
+Part (b) fixes the gamble and varies the person. The card on stochastic dominance fixes all risk averse people and varies the gamble: $E X=E Y$ and $c_u(X)\ge c_u(Y)$ for all continuous, strictly increasing, concave $u$ if and only if $X$ dominates $Y$ in the second order with the same mean.
+@@ pit
+**Coi phương sai là rủi ro.** Phần bù chỉ xấp xỉ $\tfrac12A\sigma^2$ khi rủi ro nhỏ. Với rủi ro lớn, hai canh bạc cùng trung bình và phương sai có thể có phần bù rất khác nhau, vì $u$ còn phân biệt đuôi trái với đuôi phải.
+===
+**Treating variance as risk.** The premium is close to $\tfrac12A\sigma^2$ only for small risks. For large risks two gambles with the same mean and variance can have very different premia, because $u$ also distinguishes the left tail from the right tail.
+@@ pit
+**So $u''$ của hai người.** $u=\ln x$ và $10\ln x$ là cùng một sở thích nhưng có $u''$ khác nhau mười lần. Chỉ $A_u$ và $R_u$ so sánh được.
+===
+**Comparing $u''$ across people.** $u=\ln x$ and $10\ln x$ are the same preference, but their $u''$ differ by a factor of ten. Only $A_u$ and $R_u$ can be compared.
+@@ ex 1
+$u=\ln x$, của cải $100$, canh bạc được hoặc mất $50$ với xác suất bằng nhau. (a) Tính $c_u$ và $\pi_u$. (b) So với công thức rủi ro nhỏ. (c) Tính $\pi_u$ khi của cải là $1000$. Kết quả minh họa phần nào của định lý?
+===
+$u=\ln x$, wealth $100$, a gamble that wins or loses $50$ with equal probability. (a) Compute $c_u$ and $\pi_u$. (b) Compare with the small-risk formula. (c) Compute $\pi_u$ at wealth $1000$. Which part of the theorem does this illustrate?
+@@ hint
+$c_u=\sqrt{150\cdot50}$.
+===
+$c_u=\sqrt{150\cdot50}$.
+@@ sol
+(a) $c_u=\sqrt{7500}=86{,}60$, $\pi_u=13{,}40$.
+
+(b) $A_u(100)=0{,}01$, phương sai $2500$: $\tfrac12\cdot0{,}01\cdot2500=12{,}5$. Gần đúng, dù canh bạc không nhỏ.
+
+(c) $c_u=\sqrt{1050\cdot950}=998{,}75$, $\pi_u=1{,}25$. $A_u=1/x$ giảm, nên phần bù giảm theo của cải, đúng (d).
+===
+(a) $c_u=\sqrt{7500}=86.60$, $\pi_u=13.40$.
+
+(b) $A_u(100)=0.01$ and the variance is $2500$: $\tfrac12\cdot0.01\cdot2500=12.5$. The approximation is close although the gamble is not small.
+
+(c) $c_u=\sqrt{1050\cdot950}=998.75$, $\pi_u=1.25$. $A_u=1/x$ is decreasing, so the premium falls with wealth, as in (d).
+@@ ex 2
+**Hai công thức đóng.** (a) $u=-e^{-ax}$, $a>0$, $X\sim N(\mu,\sigma^2)$. Chứng minh $c_u(X)=\mu-\tfrac12a\sigma^2$. (b) Dự án $1$ có $(\mu,\sigma^2)=(5,4)$, dự án $2$ có $(4,1)$. Với $a$ nào thì chọn dự án $1$? (c) $u$ là CRRA hệ số $\gamma$, $\ln X\sim N(m,s^2)$. Chứng minh $\ln\dfrac{E X}{c_u(X)}=\tfrac12\gamma s^2$. Tính khi $\gamma=2$, $s=0{,}2$.
+===
+**Two closed forms.** (a) $u=-e^{-ax}$, $a>0$, $X\sim N(\mu,\sigma^2)$. Show that $c_u(X)=\mu-\tfrac12a\sigma^2$. (b) Project $1$ has $(\mu,\sigma^2)=(5,4)$ and project $2$ has $(4,1)$. For which $a$ is project $1$ chosen? (c) $u$ is CRRA with coefficient $\gamma$ and $\ln X\sim N(m,s^2)$. Show that $\ln\dfrac{E X}{c_u(X)}=\tfrac12\gamma s^2$. Evaluate it at $\gamma=2$, $s=0.2$.
+@@ hint
+Nếu $Y\sim N(m,s^2)$ thì $E e^{kY}=e^{km+k^2s^2/2}$.
+===
+If $Y\sim N(m,s^2)$ then $E e^{kY}=e^{km+k^2s^2/2}$.
+@@ sol
+(a) $E\,u(X)=-e^{-a\mu+a^2\sigma^2/2}=-e^{-a(\mu-a\sigma^2/2)}=u(\mu-\tfrac12a\sigma^2)$.
+
+(b) $5-2a>4-\tfrac12a\iff a<\tfrac23$.
+
+(c) Với $\gamma\ne1$: $E X^{1-\gamma}=e^{(1-\gamma)m+(1-\gamma)^2s^2/2}$, nên $c_u=e^{m+(1-\gamma)s^2/2}$. Với $\gamma=1$: $c_u=e^m$, cùng công thức. $E X=e^{m+s^2/2}$. Tỷ số là $e^{\gamma s^2/2}$. Với $\gamma=2$, $s=0{,}2$: $e^{0{,}04}=1{,}041$, tức sẵn lòng bỏ khoảng $3{,}9\%$ của trung bình để hết rủi ro.
+===
+(a) $E\,u(X)=-e^{-a\mu+a^2\sigma^2/2}=-e^{-a(\mu-a\sigma^2/2)}=u(\mu-\tfrac12a\sigma^2)$.
+
+(b) $5-2a>4-\tfrac12a\iff a<\tfrac23$.
+
+(c) For $\gamma\ne1$, $E X^{1-\gamma}=e^{(1-\gamma)m+(1-\gamma)^2s^2/2}$, so $c_u=e^{m+(1-\gamma)s^2/2}$. For $\gamma=1$, $c_u=e^m$, the same formula. $E X=e^{m+s^2/2}$. The ratio is $e^{\gamma s^2/2}$. At $\gamma=2$, $s=0.2$ it is $e^{0.04}=1.041$: about $3.9\%$ of the mean is given up to remove the risk.
+@@ ex 3
+**Lập luận hiệu chỉnh của Rabin.** $u:\mathbb{R}\to\mathbb{R}$ lõm, khả vi liên tục, $u'>0$. Ở **mọi** mức của cải, người này không nhận canh bạc $50$-$50$ mất $100$ hoặc được $110$: $\tfrac12u(w-100)+\tfrac12u(w+110)\le u(w)$. (a) Chứng minh $u'(x+210)\le\tfrac{10}{11}u'(x)$ với mọi $x$. (b) Chứng minh $u(w+G)-u(w)\le2310\,u'(w)$ với mọi $G>0$. (c) Chứng minh người này từ chối canh bạc $50$-$50$ mất $1680$ hoặc được $G$, với mọi $G$, kể cả $G=10^{12}$. (d) Điều gì trong giả thiết đáng nghi ngờ?
+===
+**Rabin's calibration argument.** $u:\mathbb{R}\to\mathbb{R}$ is concave and continuously differentiable with $u'>0$. At **every** wealth level this person does not accept an even gamble that loses $100$ or wins $110$: $\tfrac12u(w-100)+\tfrac12u(w+110)\le u(w)$. (a) Show that $u'(x+210)\le\tfrac{10}{11}u'(x)$ for all $x$. (b) Show that $u(w+G)-u(w)\le2310\,u'(w)$ for all $G>0$. (c) Show that this person turns down an even gamble that loses $1680$ or wins $G$, for every $G$, even $G=10^{12}$. (d) Which part of the hypothesis is open to doubt?
+@@ hint
+$110\,u'(w+110)\le u(w+110)-u(w)$ và $u(w)-u(w-100)\le100\,u'(w-100)$.
+===
+$110\,u'(w+110)\le u(w+110)-u(w)$ and $u(w)-u(w-100)\le100\,u'(w-100)$.
+@@ hint
+Chia đường đi thành các đoạn dài $210$. $1680=8\cdot210$.
+===
+Split the path into segments of length $210$. $1680=8\cdot210$.
+@@ sol
+(a) Giả thiết cho $u(w+110)-u(w)\le u(w)-u(w-100)$. Với gợi ý, $110\,u'(w+110)\le100\,u'(w-100)$. Đặt $x=w-100$.
+
+(b) Trên đoạn $[w+210k,\,w+210(k+1)]$, $u'\le u'(w+210k)\le(\tfrac{10}{11})^ku'(w)$. Cộng lại: $u(w+G)-u(w)\le210\,u'(w)\sum_{k\ge0}(\tfrac{10}{11})^k=210\cdot11\,u'(w)=2310\,u'(w)$.
+
+(c) Trên đoạn $[w-210(k+1),\,w-210k]$, $u'\ge u'(w-210k)\ge(\tfrac{11}{10})^ku'(w)$. Với tám đoạn: $u(w)-u(w-1680)\ge210\,u'(w)\sum_{k=0}^7(1{,}1)^k=2100\,(1{,}1^8-1)\,u'(w)\approx2401\,u'(w)$. Số này lớn hơn $2310\,u'(w)$, nên $u(w)-u(w-1680)>u(w+G)-u(w)$: từ chối.
+
+(d) Chỗ mạnh nhất là việc từ chối canh bạc nhỏ ở **mọi** mức của cải, cùng với việc $u$ chỉ phụ thuộc của cải cuối cùng. Người ta có thể từ chối canh bạc nhỏ mà vẫn nhận canh bạc lớn; khi đó lợi ích kỳ vọng trên của cải không mô tả được họ.
+===
+(a) The hypothesis gives $u(w+110)-u(w)\le u(w)-u(w-100)$. With the hint, $110\,u'(w+110)\le100\,u'(w-100)$. Let $x=w-100$.
+
+(b) On $[w+210k,\,w+210(k+1)]$, $u'\le u'(w+210k)\le(\tfrac{10}{11})^ku'(w)$. Summing, $u(w+G)-u(w)\le210\,u'(w)\sum_{k\ge0}(\tfrac{10}{11})^k=210\cdot11\,u'(w)=2310\,u'(w)$.
+
+(c) On $[w-210(k+1),\,w-210k]$, $u'\ge u'(w-210k)\ge(\tfrac{11}{10})^ku'(w)$. With eight segments, $u(w)-u(w-1680)\ge210\,u'(w)\sum_{k=0}^7(1.1)^k=2100\,(1.1^8-1)\,u'(w)\approx2401\,u'(w)$. This exceeds $2310\,u'(w)$, so $u(w)-u(w-1680)>u(w+G)-u(w)$ and the gamble is turned down.
+
+(d) The strongest part is that the small gamble is turned down at **every** wealth level, together with the premise that $u$ depends only on final wealth. People can turn down the small gamble and accept the large one; expected utility over wealth then does not describe them.
+@@ note $c_u(X),\ \pi_u(X)$
+mức tương đương chắc chắn và phần bù rủi ro
+===
+certainty equivalent and risk premium
+@@ note $A_u,\ R_u$
+hệ số ngại rủi ro tuyệt đối và tương đối
+===
+coefficients of absolute and relative risk aversion
+@@ src levin-uncertainty | Proposition 3 (Pratt) | 14 | 14 | 3.2 | verified
+@@ src ocw-14123-ch3 | Proposition 3.1 | 4 | 22 | 3.1 | verified
+@@ src border-uncertainty | Theorem 17, coefficient of risk aversion | 21 | 19 | 2.4 | verified
+@@ src rabin-2000 | Abstract | - | 1281 | - | verified
+@@ src ross-1981 | Abstract | - | 621 | - | verified
+@@ src pratt-1964 | - | - | 122 | - | to_check
+@@ src mwg | - | - | - | 6.C | to_check

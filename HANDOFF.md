@@ -1,4 +1,4 @@
-# Handoff (2026-12-22)
+# Handoff (2026-12-23)
 
 ## Done
 - Layer 1: all 40 cards of the content map are written and published on `main` (39 cards in modules 1.1 to 1.8 plus `myerson-ironing` in 2.4). Each has a proof, counterexamples, exercises at three levels and a simulation, in VI and EN.
@@ -11,7 +11,12 @@
 Order of work: 2.1, 2.7, 2.2, 2.3, 2.4, 2.8, 2.5, 2.6, 2.9, 2.10, 2.11. Module ids 2.1 to 2.6 are fixed; 2.7 to 2.11 are new and go in `layers.json` in study order, each with a drawing in `js/core/drawings.js`.
 
 - **2.1 done (12 cards):** preference-utility, choice-warp, marshallian-demand, indirect-utility-roy, expenditure-hicksian, slutsky, integrability, revealed-preference-afriat, welfare-cv-ev, gorman-aggregation, production-profit, cost-returns. Tests in `tests/layer2-consumer.test.mjs`. Checked in the browser at 1280 light VI and 375 dark EN.
-- **Next: 2.7** choice under uncertainty (expected-utility, risk-aversion, portfolio-insurance, prudence-saving, subjective-ambiguity, blackwell-information).
+- **2.7 done (6 cards):** expected-utility, risk-aversion, portfolio-insurance, prudence-saving, subjective-ambiguity, blackwell-information. Tests in `tests/layer2-uncertainty.test.mjs`. Read first: `subjective-ambiguity` steps 3 to 5, `blackwell-information` steps 3 and 4, `portfolio-insurance` (e).
+- Cited without proof in 2.7: expected utility on an interval of outcomes with weak continuity; Savage's theorem; Ross 1981; variational preferences (Maccheroni, Marinacci, Rustichini 2006); Blackwell 1953 for general signal spaces; Lehmann 1988.
+- Sources in 2.7: lecture notes and Gilboa and Schmeidler 1989 were opened at the stated PDF page. Kimball 1989, Ellsberg 1961 (RAND version), Rothschild and Stiglitz 1976 and Hirshleifer 1971 were read as extracted text, so only the printed page is given. Entries marked Abstract were checked at the abstract only. `to_check`: MWG 6.B and 6.C, Pratt 1964, Hoy and Robson 1981, Leland 1968, Hall 1978, Anscombe and Aumann 1963, Arrow 1963.
+- Differences from the plan in 2.7: the Gilboa and Schmeidler theorem is proved for finitely many states, not only cited, and Anscombe and Aumann follows from it; Arrow's deductible theorem is added to portfolio-insurance.
+- **Review of 2.7 (2026-12-23):** two independent critical passes before publishing. No main theorem or proof was wrong. Ten wrong sentences and seventeen gaps outside the main proofs were fixed. Still open: a reading by a human theorist.
+- **Next: 2.2** general equilibrium.
 - **Review of 2.1 (2026-12-22):** three independent critical passes covered all 12 cards line by line (statements, proofs, counterexamples, exercises, simulations). No main theorem or proof was wrong. Twelve wrong sentences or counterexamples and about thirty gaps and small points were found and fixed. Still open: a reading by a human theorist. Read first: `integrability` (a2 to c2), `gorman-aggregation` (c, d), `preference-utility` (c1 to c3).
 - Cited without proof in 2.1: Hurwicz and Uzawa 1971 for merely differentiable demand; smooth dependence of ODE solutions on parameters; Cantor's isomorphism theorem; Debreu's gap lemma and the order-density criterion; Richter's congruence theorem; Willig 1976 bounds; Eisenberg's aggregation theorem.
 - Sources in 2.1: every `verified` lecture-note or textbook entry was opened at the stated PDF page. `verified` articles were checked at the abstract only. `to_check`: the 12 MWG references, Acemoglu ch. 5, Willig 1976, Hanemann 1991, Hausman 1981, Deaton and Muellbauer 1980.

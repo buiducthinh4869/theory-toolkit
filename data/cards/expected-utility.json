@@ -1,0 +1,360 @@
+{
+ "id": "expected-utility",
+ "layer": 2,
+ "module": "2.7",
+ "order": 1,
+ "title": {
+  "vi": "Định lý von Neumann–Morgenstern: lợi ích kỳ vọng",
+  "en": "The von Neumann–Morgenstern theorem: expected utility"
+ },
+ "hook": {
+  "vi": "Chắc chắn nhận 1 triệu, hay 10% được 5 triệu, 89% được 1 triệu và 1% trắng tay? Nhiều người chọn vế đầu. Lựa chọn đó ràng buộc gì lên các lựa chọn khác của chính họ?",
+  "en": "One million for sure, or a 10% chance of five million, an 89% chance of one million and a 1% chance of nothing? Many people take the first. What does that choice imply for their other choices?"
+ },
+ "intuition": {
+  "vi": "Một xổ số là một danh sách xác suất. Nếu người ra quyết định cho rằng phần chung của hai xổ số không ảnh hưởng tới việc so sánh chúng, thì các tập bàng quan phải là những mặt phẳng song song trong không gian xác suất. Thứ tự có tập bàng quan như vậy biểu diễn được bằng một hàm tuyến tính theo xác suất, tức một giá trị kỳ vọng.\n\nCon số gắn với mỗi kết quả được đo bằng một phép thử: xác suất nào của kết quả tốt nhất, phần còn lại là kết quả kém nhất, thì ngang với nhận chắc chắn kết quả đó. Thước đo này có gốc và đơn vị tùy chọn, như nhiệt độ. Vì thế so sánh các khoảng cách lợi ích có nghĩa, còn bản thân con số thì không.",
+  "en": "A lottery is a list of probabilities. If the decision maker holds that a common part of two lotteries should not affect their comparison, indifference sets must be parallel planes in the space of probabilities. An order with such indifference sets can be represented by a function that is linear in probabilities, that is, by an expected value.\n\nThe number attached to an outcome is measured by an experiment: which probability of the best outcome, with the worst outcome otherwise, is as good as the outcome for sure. The scale has an arbitrary origin and unit, like temperature. Comparisons of utility differences are therefore meaningful, while the numbers themselves are not."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "xổ số và phép trộn",
+    "en": "lotteries and mixtures"
+   },
+   "text": {
+    "vi": "$X=\\{x_1,\\dots,x_n\\}$ là tập kết quả hữu hạn. $\\Delta(X)=\\{p\\in\\mathbb{R}^n_+:\\sum_ip_i=1\\}$. Ký hiệu $\\delta_x$ là xổ số cho $x$ với xác suất $1$. Với $a\\in[0,1]$, phép trộn $ap+(1-a)q$ lấy theo từng tọa độ.",
+    "en": "$X=\\{x_1,\\dots,x_n\\}$ is a finite set of outcomes. $\\Delta(X)=\\{p\\in\\mathbb{R}^n_+:\\sum_ip_i=1\\}$. Write $\\delta_x$ for the lottery that gives $x$ with probability $1$. For $a\\in[0,1]$ the mixture $ap+(1-a)q$ is taken coordinatewise."
+   }
+  },
+  {
+   "term": {
+    "vi": "dạng lợi ích kỳ vọng",
+    "en": "expected utility form"
+   },
+   "text": {
+    "vi": "$U:\\Delta(X)\\to\\mathbb{R}$ có dạng này nếu $U(p)=\\sum_ip_iu(x_i)$ với một hàm $u:X\\to\\mathbb{R}$. Hàm $u$ gọi là hàm Bernoulli.",
+    "en": "$U:\\Delta(X)\\to\\mathbb{R}$ has this form if $U(p)=\\sum_ip_iu(x_i)$ for some $u:X\\to\\mathbb{R}$. The function $u$ is called the Bernoulli function."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $\\succsim$ là một quan hệ trên $\\Delta(X)$, $X$ hữu hạn. Xét ba tiên đề.\n\n**A1.** $\\succsim$ đầy đủ và bắc cầu.\n\n**A2 (liên tục).** Nếu $p\\succ q\\succ r$ thì có $a,b\\in(0,1)$ với $ap+(1-a)r\\succ q\\succ bp+(1-b)r$.\n\n**A3 (độc lập).** Với mọi $p,q,r$ và mọi $a\\in(0,1]$: $p\\succsim q\\iff ap+(1-a)r\\succsim aq+(1-a)r$.\n\n(a) **Biểu diễn.** $\\succsim$ thỏa A1, A2, A3 khi và chỉ khi có $u:X\\to\\mathbb{R}$ sao cho $p\\succsim q\\iff\\sum_ip_iu(x_i)\\ge\\sum_iq_iu(x_i)$.\n\n(b) **Duy nhất.** Nếu $u$ biểu diễn $\\succsim$ theo (a), thì $v$ cũng vậy khi và chỉ khi $v=\\alpha u+\\beta$ với $\\alpha>0$, $\\beta\\in\\mathbb{R}$.\n\n(c) **Hình học.** Khi $u$ không là hàm hằng, mỗi tập bàng quan là giao của $\\Delta(X)$ với một siêu phẳng $\\{p:p\\cdot u=c\\}$, và mọi siêu phẳng đó có chung véctơ pháp tuyến $u=(u(x_1),\\dots,u(x_n))$.\n\n(d) **Kết quả là một đoạn số thực.** Cho $\\succsim$ trên tập các phân phối xác suất trên $[m,M]$. Khi đó A1, A3 cùng với tính liên tục theo hội tụ yếu (các tập $\\{p:p\\succsim q\\}$, $\\{p:q\\succsim p\\}$ đóng) tương đương với việc có $u:[m,M]\\to\\mathbb{R}$ liên tục sao cho $p\\succsim q\\iff\\int u\\,dp\\ge\\int u\\,dq$. (Trích dẫn.)",
+  "en": "Let $\\succsim$ be a relation on $\\Delta(X)$ with $X$ finite. Consider three axioms.\n\n**A1.** $\\succsim$ is complete and transitive.\n\n**A2 (continuity).** If $p\\succ q\\succ r$ there are $a,b\\in(0,1)$ with $ap+(1-a)r\\succ q\\succ bp+(1-b)r$.\n\n**A3 (independence).** For all $p,q,r$ and all $a\\in(0,1]$: $p\\succsim q\\iff ap+(1-a)r\\succsim aq+(1-a)r$.\n\n(a) **Representation.** $\\succsim$ satisfies A1, A2 and A3 if and only if there is $u:X\\to\\mathbb{R}$ with $p\\succsim q\\iff\\sum_ip_iu(x_i)\\ge\\sum_iq_iu(x_i)$.\n\n(b) **Uniqueness.** If $u$ represents $\\succsim$ as in (a), then so does $v$ if and only if $v=\\alpha u+\\beta$ with $\\alpha>0$, $\\beta\\in\\mathbb{R}$.\n\n(c) **Geometry.** When $u$ is not constant, each indifference set is the intersection of $\\Delta(X)$ with a hyperplane $\\{p:p\\cdot u=c\\}$, and all these hyperplanes share the normal vector $u=(u(x_1),\\dots,u(x_n))$.\n\n(d) **Outcomes in an interval.** Let $\\succsim$ be defined on probability distributions over $[m,M]$. Then A1, A3 and continuity in the sense of weak convergence (the sets $\\{p:p\\succsim q\\}$ and $\\{p:q\\succsim p\\}$ are closed) hold if and only if there is a continuous $u:[m,M]\\to\\mathbb{R}$ with $p\\succsim q\\iff\\int u\\,dp\\ge\\int u\\,dq$. (Cited.)"
+ },
+ "conditions": [
+  {
+   "viz_key": "indep",
+   "cond": {
+    "vi": "A3: phần chung của hai xổ số không ảnh hưởng tới việc so sánh",
+    "en": "A3: a common part of two lotteries does not affect the comparison"
+   },
+   "role": {
+    "vi": "Làm các tập bàng quan phẳng và song song. Nhờ nó hàm $U$ dựng ở bước 3 là tuyến tính theo xác suất.",
+    "en": "It makes indifference sets flat and parallel. It is what makes the function $U$ built in step 3 linear in probabilities."
+   },
+   "counterexample": {
+    "vi": "Kết quả $0,1,5$ (triệu). $V(p)=P(x\\ge1)^2+P(x=5)^2$, thỏa A1 và A2. Xét $A=\\delta_1$, $B=(0{,}10:5;\\ 0{,}89:1;\\ 0{,}01:0)$, $C=(0{,}11:1;\\ 0{,}89:0)$, $D=(0{,}10:5;\\ 0{,}90:0)$. $V(A)=1>V(B)=0{,}99^2+0{,}1^2=0{,}9901$, nhưng $V(D)=0{,}02>V(C)=0{,}0121$. Đây là mẫu lựa chọn Allais. Với lợi ích kỳ vọng, $A\\succ B$ và $C\\succ D$ đều có nghĩa là $0{,}11u(1)>0{,}10u(5)+0{,}01u(0)$, nên không thể có $A\\succ B$ cùng $D\\succ C$.",
+    "en": "Outcomes $0,1,5$ (millions). $V(p)=P(x\\ge1)^2+P(x=5)^2$ satisfies A1 and A2. Take $A=\\delta_1$, $B=(0.10:5;\\ 0.89:1;\\ 0.01:0)$, $C=(0.11:1;\\ 0.89:0)$, $D=(0.10:5;\\ 0.90:0)$. $V(A)=1>V(B)=0.99^2+0.1^2=0.9901$, but $V(D)=0.02>V(C)=0.0121$. This is the Allais pattern. Under expected utility $A\\succ B$ and $C\\succ D$ both mean $0.11u(1)>0.10u(5)+0.01u(0)$, so $A\\succ B$ together with $D\\succ C$ is impossible."
+   },
+   "weaker": {
+    "vi": "Các mô hình lợi ích phụ thuộc hạng thay A3 bằng một dạng độc lập yếu hơn (trích dẫn); $V$ ở trên là một ví dụ với hàm trọng số $p^2$. Chúng không còn tuyến tính theo xác suất, nên phần lớn kết quả của module này phải chứng minh lại.",
+    "en": "Rank-dependent models replace A3 by a weaker form of independence (cited); $V$ above is an example with weighting function $p^2$. They are no longer linear in probabilities, so most results of this module have to be proved again."
+   }
+  },
+  {
+   "viz_key": "cont",
+   "cond": {
+    "vi": "A2: không có kết quả nào tệ hoặc tốt vô hạn",
+    "en": "A2: no outcome is infinitely bad or infinitely good"
+   },
+   "role": {
+    "vi": "Cho mỗi xổ số một mức xác suất $t$ sao cho nó ngang với xổ số $t$ phần tốt nhất, $1-t$ phần kém nhất.",
+    "en": "It gives each lottery a probability $t$ at which it is as good as the lottery with the best outcome with probability $t$ and the worst otherwise."
+   },
+   "counterexample": {
+    "vi": "Kết quả: tốt $g$, bình thường $m$, chết $d$. So xác suất của $d$ trước, ai nhỏ hơn thì hơn; bằng nhau mới so xác suất của $g$. Quan hệ này thỏa A1 và A3. Ta có $\\delta_g\\succ\\delta_m\\succ\\delta_d$, nhưng $a\\delta_g+(1-a)\\delta_d\\prec\\delta_m$ với mọi $a<1$, kể cả $a=0{,}999999$. Không có hàm $u$ nào biểu diễn nó.",
+    "en": "Outcomes: good $g$, ordinary $m$, death $d$. Compare the probability of $d$ first, less being better; only in case of a tie compare the probability of $g$. This relation satisfies A1 and A3. Here $\\delta_g\\succ\\delta_m\\succ\\delta_d$, but $a\\delta_g+(1-a)\\delta_d\\prec\\delta_m$ for every $a<1$, even $a=0.999999$. No $u$ represents it."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "A1: sở thích đầy đủ và bắc cầu",
+    "en": "A1: complete and transitive preference"
+   },
+   "role": {
+    "vi": "Cần cho mọi hàm lợi ích. Xem thẻ Sở thích và hàm lợi ích.",
+    "en": "It is necessary for any utility function. See the card on preferences and utility."
+   },
+   "counterexample": {
+    "vi": "Có hai hàm $u^1=(0,1,2)$, $u^2=(0,2,1)$ trên ba kết quả. Đặt $p\\succsim q$ khi cả hai kỳ vọng của $p$ lớn hơn hẳn của $q$, hoặc cả hai đều bằng nhau. Quan hệ này bắc cầu, thỏa A2 và A3, nhưng không so được $\\delta_{x_2}$ với $\\delta_{x_3}$.",
+    "en": "Take $u^1=(0,1,2)$ and $u^2=(0,2,1)$ on three outcomes. Let $p\\succsim q$ when both expectations of $p$ are strictly larger than those of $q$, or both are equal. The relation is transitive and satisfies A2 and A3, but cannot compare $\\delta_{x_2}$ with $\\delta_{x_3}$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$X$ hữu hạn",
+    "en": "$X$ is finite"
+   },
+   "role": {
+    "vi": "Bảo đảm có kết quả tốt nhất và kém nhất, và cho phép viết mọi xổ số thành hữu hạn lần trộn các $\\delta_x$.",
+    "en": "It guarantees a best and a worst outcome, and lets every lottery be written as finitely many mixtures of the $\\delta_x$."
+   },
+   "counterexample": {
+    "vi": "$X=\\{1,2,3,\\dots\\}$, $\\gamma(i)=2^{-i}$. Xét các xổ số $(1-\\lambda)p+\\lambda\\gamma$ với $p$ có giá hữu hạn, $\\lambda\\in[0,1]$, và cho $U=\\lambda$. Hàm $U$ tuyến tính theo phép trộn, nên A1, A2, A3 đều đúng. Mọi $\\delta_x$ ngang nhau, vậy mọi hàm $u$ phải hằng, nhưng $\\gamma\\succ\\delta_x$ với mọi $x$.",
+    "en": "$X=\\{1,2,3,\\dots\\}$, $\\gamma(i)=2^{-i}$. Take the lotteries $(1-\\lambda)p+\\lambda\\gamma$ with $p$ of finite support and $\\lambda\\in[0,1]$, and let $U=\\lambda$. $U$ is linear in mixtures, so A1, A2 and A3 hold. All $\\delta_x$ are indifferent, so any $u$ must be constant, yet $\\gamma\\succ\\delta_x$ for every $x$."
+   },
+   "weaker": {
+    "vi": "Với các xổ số có giá hữu hạn, (a) và (b) đúng cho mọi tập $X$. (Trích dẫn.) Với các xổ số có giá vô hạn cần thêm điều kiện như ở (d). Nếu miền chứa mọi xổ số có giá đếm được thì $u$ phải bị chặn. Giả sử $u(x_k)\\ge2^k$ với mọi $k\\ge1$. Xổ số $p$ cho $x_k$ với xác suất $2^{-k}$ có $\\int u\\,dp=\\infty$ theo hội tụ đơn điệu. Lấy hai kết quả $\\delta_y\\succ\\delta_z$. $bp+(1-b)\\delta_z$ cũng có lợi ích $\\infty$ với mọi $b>0$, nên không bao giờ kém $\\delta_y$, trái với A2. Trường hợp không bị chặn dưới tương tự.",
+    "en": "For lotteries with finite support, (a) and (b) hold for any set $X$. (Cited.) Lotteries with infinite support need an additional condition such as the one in (d). If the domain contains every lottery with countable support, $u$ must be bounded. Suppose $u(x_k)\\ge2^k$ for all $k\\ge1$. The lottery $p$ that gives $x_k$ with probability $2^{-k}$ has $\\int u\\,dp=\\infty$ by monotone convergence. Take two outcomes with $\\delta_y\\succ\\delta_z$. Then $bp+(1-b)\\delta_z$ also has utility $\\infty$ for every $b>0$, so it is never worse than $\\delta_y$, against A2. The case unbounded below is analogous."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Dựng một cây thước: các xổ số chỉ gồm kết quả tốt nhất và kém nhất. A3 làm thước tăng ngặt, A2 cho mỗi xổ số một vạch trên thước. Rồi A3 lần nữa cho thấy vạch của một xổ số trộn là trung bình của các vạch.",
+  "en": "Build a ruler from the lotteries that involve only the best and the worst outcome. A3 makes the ruler strictly increasing, and A2 assigns each lottery a mark on it. A3 is then used again to show that the mark of a mixture is the average of the marks."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** Cho A1, A3. (i) Nếu $p\\sim q$ thì $ap+(1-a)r\\sim aq+(1-a)r$. (ii) Nếu $p\\succ q$ và $0\\le b<a\\le1$ thì $ap+(1-a)q\\succ bp+(1-b)q$.",
+    "en": "**Step 1.** Assume A1 and A3. (i) If $p\\sim q$ then $ap+(1-a)r\\sim aq+(1-a)r$. (ii) If $p\\succ q$ and $0\\le b<a\\le1$ then $ap+(1-a)q\\succ bp+(1-b)q$."
+   },
+   "argument": {
+    "vi": "(i) Dùng A3 cho cặp $(p,q)$ và cặp $(q,p)$. Cũng từ hai cặp đó, với $a>0$: $p\\succ q\\iff ap+(1-a)r\\succ aq+(1-a)r$.\n\n(ii) Đặt $m=ap+(1-a)q$. Dạng chặt của A3 với $r=q$ cho $m\\succ q$. Nếu $b=0$ thì xong. Nếu $b>0$, đặt $c=b/a\\in(0,1)$. Khi đó $bp+(1-b)q=cm+(1-c)q$, và dạng chặt của A3 với $r=m$, hệ số $1-c$, cho\n$$m=(1-c)m+cm\\succ(1-c)q+cm.$$",
+    "en": "(i) Apply A3 to the pair $(p,q)$ and to the pair $(q,p)$. The same two pairs give, for $a>0$: $p\\succ q\\iff ap+(1-a)r\\succ aq+(1-a)r$.\n\n(ii) Let $m=ap+(1-a)q$. The strict form of A3 with $r=q$ gives $m\\succ q$. If $b=0$ this is the claim. If $b>0$, let $c=b/a\\in(0,1)$. Then $bp+(1-b)q=cm+(1-c)q$, and the strict form of A3 with $r=m$ and weight $1-c$ gives\n$$m=(1-c)m+cm\\succ(1-c)q+cm.$$"
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** Có hai kết quả $\\bar x,\\underline x$ với $\\delta_{\\bar x}\\succsim p\\succsim\\delta_{\\underline x}$ với mọi $p$.",
+    "en": "**Step 2.** There are outcomes $\\bar x,\\underline x$ with $\\delta_{\\bar x}\\succsim p\\succsim\\delta_{\\underline x}$ for every $p$."
+   },
+   "argument": {
+    "vi": "$X$ hữu hạn và A1 cho $\\bar x$ tốt nhất, $\\underline x$ kém nhất trong các $\\delta_x$. Viết $p=\\sum_ip_i\\delta_{x_i}$ và lần lượt thay từng $\\delta_{x_i}$ có $p_i>0$ bằng $\\delta_{\\bar x}$. Mỗi lần thay là một phép trộn: xổ số hiện có bằng $p_i\\delta_{x_i}+(1-p_i)r$ với $r$ là phần còn lại đã chuẩn hóa (nếu $p_i=1$ thì không có $r$). Theo A3 xổ số mới không kém hơn. Sau hữu hạn lần được $\\delta_{\\bar x}\\succsim p$. Phía kém nhất tương tự.",
+    "en": "Since $X$ is finite, A1 gives a best $\\bar x$ and a worst $\\underline x$ among the $\\delta_x$. Write $p=\\sum_ip_i\\delta_{x_i}$ and replace, one at a time, each $\\delta_{x_i}$ with $p_i>0$ by $\\delta_{\\bar x}$. Every replacement is a mixture: the current lottery equals $p_i\\delta_{x_i}+(1-p_i)r$, where $r$ is the normalized remainder (absent if $p_i=1$). By A3 the new lottery is no worse. After finitely many replacements $\\delta_{\\bar x}\\succsim p$. The worst side is analogous."
+   },
+   "uses": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Nếu $\\delta_{\\bar x}\\sim\\delta_{\\underline x}$, lấy $u\\equiv0$. Nếu $\\delta_{\\bar x}\\succ\\delta_{\\underline x}$, đặt $\\ell(t)=t\\delta_{\\bar x}+(1-t)\\delta_{\\underline x}$. Với mỗi $p$ có đúng một $U(p)\\in[0,1]$ sao cho $p\\sim\\ell(U(p))$, và $U$ biểu diễn $\\succsim$.",
+    "en": "**Step 3.** If $\\delta_{\\bar x}\\sim\\delta_{\\underline x}$, take $u\\equiv0$. If $\\delta_{\\bar x}\\succ\\delta_{\\underline x}$, let $\\ell(t)=t\\delta_{\\bar x}+(1-t)\\delta_{\\underline x}$. For each $p$ there is exactly one $U(p)\\in[0,1]$ with $p\\sim\\ell(U(p))$, and $U$ represents $\\succsim$."
+   },
+   "argument": {
+    "vi": "Trường hợp đầu: theo bước 2 mọi xổ số ngang nhau.\n\nTrường hợp sau: theo bước 1, $\\ell(t)\\succ\\ell(t')\\iff t>t'$, nên có nhiều nhất một $t$. Để có $t$, đặt $S=\\{t:\\ell(t)\\succsim p\\}$. $1\\in S$, và $t\\in S$, $t'>t$ thì $t'\\in S$. Đặt $t^*=\\inf S$.\n\n*Giả sử $\\ell(t^*)\\succ p$.* Nếu $p\\sim\\delta_{\\underline x}=\\ell(0)$ thì $0\\in S$, $t^*=0$ và $\\ell(t^*)\\sim p$, vô lý. Vậy $\\ell(t^*)\\succ p\\succ\\delta_{\\underline x}$, suy ra $t^*>0$. A2 cho $a\\in(0,1)$ với $a\\ell(t^*)+(1-a)\\delta_{\\underline x}=\\ell(at^*)\\succ p$, nên $at^*\\in S$ và $at^*<t^*$, vô lý.\n\n*Giả sử $p\\succ\\ell(t^*)$.* Khi đó $t^*\\notin S$, nên $t^*<1$ và mọi $t>t^*$ thuộc $S$. Nếu $p\\sim\\delta_{\\bar x}$ thì $\\ell(t)\\prec p$ với mọi $t<1$, tức $S=\\{1\\}$ và $t^*=1$, vô lý. Vậy $\\delta_{\\bar x}\\succ p\\succ\\ell(t^*)$, và A2 cho $b\\in(0,1)$ với $p\\succ b\\delta_{\\bar x}+(1-b)\\ell(t^*)=\\ell(t^*+b(1-t^*))$. Số trong ngoặc lớn hơn $t^*$ mà không thuộc $S$, vô lý.\n\nVậy $p\\sim\\ell(t^*)$. Cuối cùng $p\\succsim q\\iff\\ell(U(p))\\succsim\\ell(U(q))\\iff U(p)\\ge U(q)$.",
+    "en": "In the first case all lotteries are indifferent by step 2.\n\nIn the second case step 1 gives $\\ell(t)\\succ\\ell(t')\\iff t>t'$, so there is at most one such $t$. For existence let $S=\\{t:\\ell(t)\\succsim p\\}$. Then $1\\in S$, and $t\\in S$, $t'>t$ imply $t'\\in S$. Let $t^*=\\inf S$.\n\n*Suppose $\\ell(t^*)\\succ p$.* If $p\\sim\\delta_{\\underline x}=\\ell(0)$, then $0\\in S$, $t^*=0$ and $\\ell(t^*)\\sim p$, a contradiction. So $\\ell(t^*)\\succ p\\succ\\delta_{\\underline x}$ and hence $t^*>0$. A2 gives $a\\in(0,1)$ with $a\\ell(t^*)+(1-a)\\delta_{\\underline x}=\\ell(at^*)\\succ p$, so $at^*\\in S$ with $at^*<t^*$, a contradiction.\n\n*Suppose $p\\succ\\ell(t^*)$.* Then $t^*\\notin S$, so $t^*<1$ and every $t>t^*$ is in $S$. If $p\\sim\\delta_{\\bar x}$, then $\\ell(t)\\prec p$ for all $t<1$, that is $S=\\{1\\}$ and $t^*=1$, a contradiction. So $\\delta_{\\bar x}\\succ p\\succ\\ell(t^*)$, and A2 gives $b\\in(0,1)$ with $p\\succ b\\delta_{\\bar x}+(1-b)\\ell(t^*)=\\ell(t^*+b(1-t^*))$. The number in parentheses exceeds $t^*$ but is not in $S$, a contradiction.\n\nHence $p\\sim\\ell(t^*)$. Finally $p\\succsim q\\iff\\ell(U(p))\\succsim\\ell(U(q))\\iff U(p)\\ge U(q)$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** $U$ tuyến tính: $U(ap+(1-a)q)=aU(p)+(1-a)U(q)$. Vậy $U(p)=\\sum_ip_iu(x_i)$ với $u(x)=U(\\delta_x)$.",
+    "en": "**Step 4.** $U$ is linear: $U(ap+(1-a)q)=aU(p)+(1-a)U(q)$. Hence $U(p)=\\sum_ip_iu(x_i)$ with $u(x)=U(\\delta_x)$."
+   },
+   "argument": {
+    "vi": "Dùng bước 1(i) hai lần, lần đầu thay $p$, lần sau thay $q$:\n$$ap+(1-a)q\\sim a\\,\\ell(U(p))+(1-a)\\,\\ell(U(q))=\\ell\\big(aU(p)+(1-a)U(q)\\big).$$\nTính duy nhất ở bước 3 cho đẳng thức. Viết $p$ thành hữu hạn lần trộn các $\\delta_{x_i}$ rồi quy nạp theo số kết quả có xác suất dương.",
+    "en": "Use step 1(i) twice, first to replace $p$ and then to replace $q$:\n$$ap+(1-a)q\\sim a\\,\\ell(U(p))+(1-a)\\,\\ell(U(q))=\\ell\\big(aU(p)+(1-a)U(q)\\big).$$\nUniqueness in step 3 gives the equality. Write $p$ as finitely many mixtures of the $\\delta_{x_i}$ and use induction on the number of outcomes with positive probability."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Chiều ngược của (a).** Nếu $U(p)=\\sum_ip_iu(x_i)$ biểu diễn $\\succsim$ thì A1, A2, A3 đúng.",
+    "en": "**Converse of (a).** If $U(p)=\\sum_ip_iu(x_i)$ represents $\\succsim$, then A1, A2 and A3 hold."
+   },
+   "argument": {
+    "vi": "A1: $\\ge$ trên $\\mathbb{R}$ đầy đủ và bắc cầu. A3: $U(ap+(1-a)r)-U(aq+(1-a)r)=a(U(p)-U(q))$ với $a>0$. A2: khi $a\\to1$, $aU(p)+(1-a)U(r)\\to U(p)>U(q)$; khi $b\\to0$, $bU(p)+(1-b)U(r)\\to U(r)<U(q)$.",
+    "en": "A1: $\\ge$ on $\\mathbb{R}$ is complete and transitive. A3: $U(ap+(1-a)r)-U(aq+(1-a)r)=a(U(p)-U(q))$ with $a>0$. A2: as $a\\to1$, $aU(p)+(1-a)U(r)\\to U(p)>U(q)$; as $b\\to0$, $bU(p)+(1-b)U(r)\\to U(r)<U(q)$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**(b), (c).**",
+    "en": "**(b), (c).**"
+   },
+   "argument": {
+    "vi": "Nếu $v=\\alpha u+\\beta$, $\\alpha>0$, thì $\\sum_ip_iv(x_i)=\\alpha\\sum_ip_iu(x_i)+\\beta$, nên thứ tự không đổi. Ngược lại, cho $u$, $v$ cùng biểu diễn $\\succsim$. Nếu mọi $\\delta_x$ ngang nhau thì cả hai là hằng, lấy $\\alpha=1$. Nếu không, $u(\\bar x)>u(\\underline x)$ và $v(\\bar x)>v(\\underline x)$. Với mỗi $x$ đặt $t=\\frac{u(x)-u(\\underline x)}{u(\\bar x)-u(\\underline x)}\\in[0,1]$. Lợi ích kỳ vọng theo $u$ của $\\ell(t)$ bằng $u(x)$, nên $\\delta_x\\sim\\ell(t)$. Tính theo $v$: $v(x)=v(\\underline x)+t\\,(v(\\bar x)-v(\\underline x))$, là hàm affine tăng của $u(x)$, với cùng hệ số cho mọi $x$.\n\n(c) đọc thẳng từ $U(p)=p\\cdot u$.",
+    "en": "If $v=\\alpha u+\\beta$ with $\\alpha>0$, then $\\sum_ip_iv(x_i)=\\alpha\\sum_ip_iu(x_i)+\\beta$ and the order is unchanged. Conversely, let $u$ and $v$ both represent $\\succsim$. If all $\\delta_x$ are indifferent, both are constant and $\\alpha=1$ works. Otherwise $u(\\bar x)>u(\\underline x)$ and $v(\\bar x)>v(\\underline x)$. For each $x$ let $t=\\frac{u(x)-u(\\underline x)}{u(\\bar x)-u(\\underline x)}\\in[0,1]$. The expected utility of $\\ell(t)$ under $u$ equals $u(x)$, so $\\delta_x\\sim\\ell(t)$. Under $v$ this reads $v(x)=v(\\underline x)+t\\,(v(\\bar x)-v(\\underline x))$, an increasing affine function of $u(x)$ with the same coefficients for every $x$.\n\n(c) follows from $U(p)=p\\cdot u$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Chiến lược hỗn hợp trong lý thuyết trò chơi",
+    "en": "Mixed strategies in game theory"
+   },
+   "where": {
+    "vi": "Tiền trả trong ma trận trò chơi là giá trị của hàm Bernoulli. Nhờ (a), lợi ích từ một chiến lược hỗn hợp là trung bình của các ô, nên tuyến tính theo xác suất của chính mình. Tính chất này cho tập phản ứng tốt nhất lồi, điều mà chứng minh tồn tại của Nash cần.",
+    "en": "Payoffs in a game matrix are values of a Bernoulli function. By (a) the payoff of a mixed strategy is an average of the cells, hence linear in one's own probabilities. This makes best-response sets convex, which Nash's existence proof needs."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Harsanyi (1955)",
+    "en": "Harsanyi (1955)"
+   },
+   "where": {
+    "vi": "Nếu mỗi cá nhân và xã hội đều thỏa ba tiên đề, và xã hội bàng quan mỗi khi mọi cá nhân bàng quan, thì hàm phúc lợi xã hội là tổng có trọng số của các hàm lợi ích cá nhân, sai khác một hằng số. Trọng số dương cần thêm một điều kiện Pareto chặt. Chứng minh ở bài tập 3.",
+    "en": "If every individual and society satisfy the three axioms, and society is indifferent whenever all individuals are, then social welfare is a weighted sum of individual utilities, up to a constant. Positive weights need a strict Pareto condition in addition. Exercise 3 proves this."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc $u$ như mức hài lòng đo được.** $u$ là thước đo suy ra từ lựa chọn giữa các xổ số. Theo (b), câu $u(x)=2u(y)$ không có nghĩa, vì nó đổi khi cộng hằng số. Câu $u(x)-u(y)>u(y)-u(z)$ có nghĩa: nó nói $\\delta_y\\prec\\tfrac12\\delta_x+\\tfrac12\\delta_z$.",
+   "en": "**Reading $u$ as measured satisfaction.** $u$ is a scale inferred from choices among lotteries. By (b) the sentence $u(x)=2u(y)$ has no meaning, since it changes when a constant is added. The sentence $u(x)-u(y)>u(y)-u(z)$ does have meaning: it says $\\delta_y\\prec\\tfrac12\\delta_x+\\tfrac12\\delta_z$."
+  },
+  {
+   "vi": "**Lấy hàm tăng của $U$ rồi vẫn coi là lợi ích kỳ vọng.** $\\phi(U(p))$ biểu diễn cùng thứ tự với mọi $\\phi$ tăng ngặt. Nhưng nó chỉ có dạng tuyến tính theo xác suất khi $\\phi$ affine trên miền giá trị của $U$.",
+   "en": "**Transforming $U$ and still calling it expected utility.** $\\phi(U(p))$ represents the same order for every strictly increasing $\\phi$. It has the form that is linear in probabilities only when $\\phi$ is affine on the range of $U$."
+  }
+ ],
+ "prereqs": [
+  "preference-utility",
+  "integral-convergence"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Tiền $0$, $50$, $100$. Một người thấy $50$ chắc chắn ngang với xổ số $(0{,}7:100;\\ 0{,}3:0)$. (a) Đặt $u(0)=0$, $u(100)=1$. Tìm $u(50)$. (b) So sánh $(0{,}5:50;\\ 0{,}5:0)$ với $(0{,}4:100;\\ 0{,}6:0)$. (c) Làm lại với $v(0)=2$, $v(100)=5$.",
+    "en": "Money $0$, $50$, $100$. A person finds $50$ for sure as good as the lottery $(0.7:100;\\ 0.3:0)$. (a) Set $u(0)=0$, $u(100)=1$. Find $u(50)$. (b) Compare $(0.5:50;\\ 0.5:0)$ with $(0.4:100;\\ 0.6:0)$. (c) Repeat with $v(0)=2$, $v(100)=5$."
+   },
+   "hints": [
+    {
+     "vi": "Điều kiện ngang nhau là một phương trình cho $u(50)$.",
+     "en": "Indifference is one equation for $u(50)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $u(50)=0{,}7$.\n\n(b) $0{,}5\\cdot0{,}7=0{,}35<0{,}4$. Chọn xổ số thứ hai.\n\n(c) $v=3u+2$, nên $v(50)=4{,}1$. Hai lợi ích kỳ vọng là $0{,}5\\cdot4{,}1+0{,}5\\cdot2=3{,}05$ và $0{,}4\\cdot5+0{,}6\\cdot2=3{,}2$. Cùng lựa chọn.",
+    "en": "(a) $u(50)=0.7$.\n\n(b) $0.5\\cdot0.7=0.35<0.4$. The second lottery is chosen.\n\n(c) $v=3u+2$, so $v(50)=4.1$. The two expected utilities are $0.5\\cdot4.1+0.5\\cdot2=3.05$ and $0.4\\cdot5+0.6\\cdot2=3.2$. The choice is the same."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Trung bình và phương sai.** Một nhà đầu tư xếp hạng xổ số tiền bằng $V(p)=E_p[x]-\\tfrac12\\operatorname{Var}_p(x)$. (a) Dùng $p=\\delta_{1/2}$, $q=\\tfrac12\\delta_0+\\tfrac12\\delta_2$, $r=\\delta_0$ để cho thấy A3 sai. (b) Tìm hai xổ số cho thấy $V$ có thể chọn phương án luôn cho ít tiền hơn. (c) Với hàm Bernoulli $u(x)=x-bx^2$, $b>0$, chứng minh lợi ích kỳ vọng chỉ phụ thuộc trung bình và phương sai. Vì sao điều này không trái với (a)?",
+    "en": "**Mean and variance.** An investor ranks money lotteries by $V(p)=E_p[x]-\\tfrac12\\operatorname{Var}_p(x)$. (a) Use $p=\\delta_{1/2}$, $q=\\tfrac12\\delta_0+\\tfrac12\\delta_2$, $r=\\delta_0$ to show that A3 fails. (b) Find two lotteries showing that $V$ can choose an option that always pays less. (c) For the Bernoulli function $u(x)=x-bx^2$, $b>0$, show that expected utility depends only on the mean and the variance. Why does this not contradict (a)?"
+   },
+   "hints": [
+    {
+     "vi": "Phương sai không tuyến tính theo xác suất: nó chứa $(E_p[x])^2$.",
+     "en": "Variance is not linear in probabilities: it contains $(E_p[x])^2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $V(p)=\\tfrac12$. $V(q)=1-\\tfrac12\\cdot1=\\tfrac12$. Vậy $p\\sim q$. Trộn một nửa với $r$: $\\tfrac12p+\\tfrac12r$ cho $\\tfrac12$ hoặc $0$ với xác suất bằng nhau, trung bình $\\tfrac14$, phương sai $\\tfrac1{16}$, $V=\\tfrac14-\\tfrac1{32}=0{,}21875$. $\\tfrac12q+\\tfrac12r$ cho $2$ với xác suất $\\tfrac14$, trung bình $\\tfrac12$, phương sai $1-\\tfrac14=\\tfrac34$, $V=\\tfrac12-\\tfrac38=0{,}125$. A3 đòi hỏi hai số bằng nhau.\n\n(b) $\\tfrac12\\delta_1+\\tfrac12\\delta_{11}$ có $V=6-\\tfrac12\\cdot25=-6{,}5<0=V(\\delta_0)$. $V$ chọn chắc chắn nhận $0$, dù xổ số kia luôn trả ít nhất $1$.\n\n(c) $E[x-bx^2]=E[x]-b\\big(\\operatorname{Var}(x)+(E[x])^2\\big)$. Hàm này khác $V$: số hạng $(E[x])^2$ bù đúng phần phi tuyến của phương sai, nên tổng tuyến tính theo xác suất. Phụ thuộc trung bình và phương sai không đủ để có hay mất A3; dạng của sự phụ thuộc mới quyết định.",
+    "en": "(a) $V(p)=\\tfrac12$. $V(q)=1-\\tfrac12\\cdot1=\\tfrac12$. So $p\\sim q$. Mix each half and half with $r$: $\\tfrac12p+\\tfrac12r$ pays $\\tfrac12$ or $0$ with equal probability, mean $\\tfrac14$, variance $\\tfrac1{16}$, $V=\\tfrac14-\\tfrac1{32}=0.21875$. $\\tfrac12q+\\tfrac12r$ pays $2$ with probability $\\tfrac14$, mean $\\tfrac12$, variance $1-\\tfrac14=\\tfrac34$, $V=\\tfrac12-\\tfrac38=0.125$. A3 requires equality.\n\n(b) $\\tfrac12\\delta_1+\\tfrac12\\delta_{11}$ has $V=6-\\tfrac12\\cdot25=-6.5<0=V(\\delta_0)$. $V$ selects $0$ for sure although the other lottery always pays at least $1$.\n\n(c) $E[x-bx^2]=E[x]-b\\big(\\operatorname{Var}(x)+(E[x])^2\\big)$. This differs from $V$: the term $(E[x])^2$ offsets exactly the nonlinear part of the variance, so the sum is linear in probabilities. Dependence on mean and variance alone neither gives nor rules out A3; the form of the dependence decides."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Định lý gộp của Harsanyi.** Có $m$ cá nhân với lợi ích kỳ vọng $U_1,\\dots,U_m$ trên $\\Delta(X)$, và xã hội với lợi ích kỳ vọng $W$. Giả sử Pareto bàng quan: nếu $U_i(p)=U_i(q)$ với mọi $i$ thì $W(p)=W(q)$. (a) Chứng minh có $\\lambda_1,\\dots,\\lambda_m$ và $c$ với $W=\\sum_i\\lambda_iU_i+c$. (b) Giả sử thêm: với cá nhân $j$ có $p,q$ sao cho $U_i(p)=U_i(q)$ với mọi $i\\ne j$, $U_j(p)>U_j(q)$, và xã hội khi đó chọn $p\\succ q$. Chứng minh $\\lambda_j>0$ và $\\lambda_j$ được xác định duy nhất. (c) Vì sao kết quả này chưa cho biết xã hội nên coi trọng ai hơn?",
+    "en": "**Harsanyi's aggregation theorem.** There are $m$ individuals with expected utilities $U_1,\\dots,U_m$ on $\\Delta(X)$ and a society with expected utility $W$. Assume Pareto indifference: if $U_i(p)=U_i(q)$ for all $i$ then $W(p)=W(q)$. (a) Show that there are $\\lambda_1,\\dots,\\lambda_m$ and $c$ with $W=\\sum_i\\lambda_iU_i+c$. (b) Assume in addition that for individual $j$ there are $p,q$ with $U_i(p)=U_i(q)$ for all $i\\ne j$, $U_j(p)>U_j(q)$, and society then has $p\\succ q$. Show that $\\lambda_j>0$ and that $\\lambda_j$ is uniquely determined. (c) Why does the result not say whose utility should count more?"
+   },
+   "hints": [
+    {
+     "vi": "Xét không gian $Z=\\{z\\in\\mathbb{R}^n:\\sum_kz_k=0\\}$. Mọi $z\\in Z$ là một bội của hiệu hai xổ số.",
+     "en": "Consider the space $Z=\\{z\\in\\mathbb{R}^n:\\sum_kz_k=0\\}$. Every $z\\in Z$ is a multiple of a difference of two lotteries."
+    },
+    {
+     "vi": "Nếu một dạng tuyến tính triệt tiêu trên giao các hạt nhân của $m$ dạng tuyến tính, nó là tổ hợp tuyến tính của chúng.",
+     "en": "A linear functional that vanishes on the intersection of the kernels of $m$ linear functionals is a linear combination of them."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Gọi $u_i$, $w\\in\\mathbb{R}^n$ là véctơ Bernoulli. Lấy $z\\in Z$ với $u_i\\cdot z=0$ với mọi $i$. Chọn $q=(\\tfrac1n,\\dots,\\tfrac1n)$ và $\\varepsilon>0$ nhỏ để $p=q+\\varepsilon z\\in\\Delta(X)$. Khi đó $U_i(p)=U_i(q)$ với mọi $i$, nên $w\\cdot z=(W(p)-W(q))/\\varepsilon=0$. Như vậy $w$ triệt tiêu trên mọi $z$ trực giao với $u_1,\\dots,u_m$ và $\\mathbf 1=(1,\\dots,1)$. Theo đại số tuyến tính, $w$ thuộc không gian sinh bởi các véctơ đó: $w=\\sum_i\\lambda_iu_i+c\\mathbf 1$. Nhân với $p$ được $W(p)=\\sum_i\\lambda_iU_i(p)+c$.\n\n(b) $W(p)-W(q)=\\lambda_j(U_j(p)-U_j(q))$. Vế trái dương, nên $\\lambda_j>0$, và $\\lambda_j$ bằng tỷ số của hai hiệu đã cho.\n\n(c) Mỗi $U_i$ chỉ xác định sai khác biến đổi affine. Thay $U_i$ bằng $2U_i$ thì $\\lambda_i$ thành $\\lambda_i/2$ mà sở thích của ai cũng không đổi. Trọng số chỉ có nghĩa sau khi chọn cách so sánh đơn vị lợi ích giữa các cá nhân, điều mà ba tiên đề không cung cấp.",
+    "en": "(a) Let $u_i$, $w\\in\\mathbb{R}^n$ be the Bernoulli vectors. Take $z\\in Z$ with $u_i\\cdot z=0$ for all $i$. Let $q=(\\tfrac1n,\\dots,\\tfrac1n)$ and choose $\\varepsilon>0$ small enough that $p=q+\\varepsilon z\\in\\Delta(X)$. Then $U_i(p)=U_i(q)$ for all $i$, so $w\\cdot z=(W(p)-W(q))/\\varepsilon=0$. Thus $w$ vanishes on every $z$ orthogonal to $u_1,\\dots,u_m$ and $\\mathbf 1=(1,\\dots,1)$. By linear algebra $w$ lies in the span of these vectors: $w=\\sum_i\\lambda_iu_i+c\\mathbf 1$. Taking the product with $p$ gives $W(p)=\\sum_i\\lambda_iU_i(p)+c$.\n\n(b) $W(p)-W(q)=\\lambda_j(U_j(p)-U_j(q))$. The left side is positive, so $\\lambda_j>0$, and $\\lambda_j$ is the ratio of the two given differences.\n\n(c) Each $U_i$ is determined only up to an affine transformation. Replacing $U_i$ by $2U_i$ turns $\\lambda_i$ into $\\lambda_i/2$ while nobody's preference changes. The weights acquire meaning only after a way of comparing units of utility across individuals has been chosen, and the three axioms do not provide one."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "levin-uncertainty",
+   "ch": "",
+   "section": "2.4",
+   "result": "Theorem 1 (von Neumann and Morgenstern)",
+   "pdf_page": 8,
+   "printed_page": 8,
+   "status": "verified"
+  },
+  {
+   "source_id": "ocw-14123-ch2",
+   "ch": "",
+   "section": "2.3",
+   "result": "Theorem 2.1, with uniqueness",
+   "pdf_page": 7,
+   "printed_page": 13,
+   "status": "verified"
+  },
+  {
+   "source_id": "ocw-14123-ch6",
+   "ch": "",
+   "section": "6.2",
+   "result": "Allais paradox",
+   "pdf_page": 3,
+   "printed_page": 51,
+   "status": "verified"
+  },
+  {
+   "source_id": "harsanyi-1955",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 309,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "6.B",
+   "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\Delta(X)$",
+   "meaning": {
+    "vi": "tập các xổ số trên $X$",
+    "en": "the set of lotteries on $X$"
+   }
+  },
+  {
+   "symbol": "$\\delta_x$",
+   "meaning": {
+    "vi": "xổ số cho $x$ với xác suất $1$",
+    "en": "the lottery that gives $x$ with probability $1$"
+   }
+  }
+ ],
+ "viz": "expected-utility"
+}

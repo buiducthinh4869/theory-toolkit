@@ -244,6 +244,23 @@
     "status": "open"
    },
    {
+    "id": "2.7",
+    "title": {
+     "vi": "Lựa chọn trong bất định",
+     "en": "Choice under uncertainty"
+    },
+    "desc": {
+     "vi": "Lợi ích kỳ vọng, mức ngại rủi ro, danh mục và bảo hiểm, tiết kiệm phòng ngừa, xác suất chủ quan và sự mơ hồ, so sánh thông tin.",
+     "en": "Expected utility, risk aversion, portfolios and insurance, precautionary saving, subjective probability and ambiguity, comparing information."
+    },
+    "prereqs": [
+     "2.1",
+     "1.10"
+    ],
+    "drawing": "risk",
+    "status": "open"
+   },
+   {
     "id": "2.2",
     "title": {
      "vi": "Cân bằng tổng thể",

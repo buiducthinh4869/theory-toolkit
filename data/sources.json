@@ -1087,5 +1087,365 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "levin-uncertainty",
+  "title": "Choice under Uncertainty",
+  "author": "Jonathan Levin",
+  "year": 2006,
+  "url": "https://web.stanford.edu/~jdlevin/Econ%20202/Uncertainty.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ocw-14123-ch2",
+  "title": "14.123 Microeconomic Theory III, Chapter 2: Decision Making under Risk",
+  "author": "Muhamet Yildiz",
+  "year": 2015,
+  "url": "https://ocw.mit.edu/courses/14-123-microeconomic-theory-iii-spring-2015/02f917a9f6cf1d6a3c7397d457b23951_MIT14_123S15_Chap2.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ocw-14123-ch3",
+  "title": "14.123 Microeconomic Theory III, Chapter 3: Attitudes towards Risk",
+  "author": "Muhamet Yildiz",
+  "year": 2015,
+  "url": "https://ocw.mit.edu/courses/14-123-microeconomic-theory-iii-spring-2015/f7d39636011bcb5ab9e0ef9dca295ccf_MIT14_123S15_Chap3.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ocw-14123-ch5",
+  "title": "14.123 Microeconomic Theory III, Chapter 5: Decision Making under Uncertainty",
+  "author": "Muhamet Yildiz",
+  "year": 2015,
+  "url": "https://ocw.mit.edu/courses/14-123-microeconomic-theory-iii-spring-2015/553fe330cc8dfeff60be351ca987dd86_MIT14_123S15_Chap5.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ocw-14123-ch6",
+  "title": "14.123 Microeconomic Theory III, Chapter 6: Alternatives to Expected Utility Theory",
+  "author": "Muhamet Yildiz",
+  "year": 2015,
+  "url": "https://ocw.mit.edu/courses/14-123-microeconomic-theory-iii-spring-2015/2b03b8a02c2c864e2f27c0de603a1572_MIT14_123S15_Chap6.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-uncertainty",
+  "title": "Notes on selected topics in decision-making under uncertainty",
+  "author": "Kim C. Border",
+  "year": 2016,
+  "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Uncertainty.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "borgers-blackwell",
+  "title": "Notes on Blackwell Dominance",
+  "author": "Tilman Börgers",
+  "year": 2023,
+  "url": "https://public.websites.umich.edu/~tborgers/BlackwellDominance.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "liang-2022",
+  "title": "Information and Learning in Economic Theory, draft",
+  "author": "Annie Liang",
+  "year": 2023,
+  "url": "https://arxiv.org/pdf/2212.07521",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kimball-1989",
+  "title": "Precautionary Saving in the Small and in the Large, NBER Working Paper 2848 (published in Econometrica 58(1), 1990)",
+  "author": "Miles S. Kimball",
+  "year": 1989,
+  "url": "https://www.nber.org/papers/w2848",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gilboa-schmeidler-1989",
+  "title": "Maxmin Expected Utility with Non-Unique Prior, Journal of Mathematical Economics 18(2)",
+  "author": "Itzhak Gilboa, David Schmeidler",
+  "year": 1989,
+  "url": "https://www.tau.ac.il/~igilboa/pdf/Gilboa_Schmeidler_MMEU.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ellsberg-1961",
+  "title": "Risk, Ambiguity, and the Savage Axioms (RAND version; published in Quarterly Journal of Economics 75(4))",
+  "author": "Daniel Ellsberg",
+  "year": 1961,
+  "url": "https://apps.dtic.mil/sti/pdfs/AD0646719.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mmr-2006",
+  "title": "Ambiguity Aversion, Robustness, and the Variational Representation of Preferences, Econometrica 74(6)",
+  "author": "Fabio Maccheroni, Massimo Marinacci, Aldo Rustichini",
+  "year": 2006,
+  "url": "https://doi.org/10.1111/j.1468-0262.2006.00716.x",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dow-werlang-1992",
+  "title": "Uncertainty Aversion, Risk Aversion, and the Optimal Choice of Portfolio, Econometrica 60(1)",
+  "author": "James Dow, Sérgio Ribeiro da Costa Werlang",
+  "year": 1992,
+  "url": "https://www.jstor.org/stable/2951685",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "anscombe-aumann-1963",
+  "title": "A Definition of Subjective Probability, Annals of Mathematical Statistics 34(1)",
+  "author": "Francis J. Anscombe, Robert J. Aumann",
+  "year": 1963,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "harsanyi-1955",
+  "title": "Cardinal Welfare, Individualistic Ethics, and Interpersonal Comparisons of Utility, Journal of Political Economy 63(4)",
+  "author": "John C. Harsanyi",
+  "year": 1955,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rabin-2000",
+  "title": "Risk Aversion and Expected-Utility Theory: A Calibration Theorem, Econometrica 68(5)",
+  "author": "Matthew Rabin",
+  "year": 2000,
+  "url": "https://doi.org/10.1111/1468-0262.00158",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ross-1981",
+  "title": "Some Stronger Measures of Risk Aversion in the Small and the Large with Applications, Econometrica 49(3)",
+  "author": "Stephen A. Ross",
+  "year": 1981,
+  "url": "https://www.jstor.org/stable/1911515",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "pratt-1964",
+  "title": "Risk Aversion in the Small and in the Large, Econometrica 32(1/2)",
+  "author": "John W. Pratt",
+  "year": 1964,
+  "url": "https://www.jstor.org/stable/1913738",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "haliassos-bertaut-1995",
+  "title": "Why Do So Few Hold Stocks?, Economic Journal 105(432)",
+  "author": "Michael Haliassos, Carol C. Bertaut",
+  "year": 1995,
+  "url": "https://doi.org/10.2307/2235407",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rothschild-stiglitz-1976",
+  "title": "Equilibrium in Competitive Insurance Markets, Quarterly Journal of Economics 90(4)",
+  "author": "Michael Rothschild, Joseph E. Stiglitz",
+  "year": 1976,
+  "url": "https://doi.org/10.2307/1885326",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hoy-robson-1981",
+  "title": "Insurance as a Giffen Good, Economics Letters 8(1)",
+  "author": "Michael Hoy, Arthur J. Robson",
+  "year": 1981,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gourinchas-parker-2002",
+  "title": "Consumption over the Life Cycle, Econometrica 70(1)",
+  "author": "Pierre-Olivier Gourinchas, Jonathan A. Parker",
+  "year": 2002,
+  "url": "https://doi.org/10.1111/1468-0262.00269",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "carroll-kimball-1996",
+  "title": "On the Concavity of the Consumption Function, Econometrica 64(4)",
+  "author": "Christopher D. Carroll, Miles S. Kimball",
+  "year": 1996,
+  "url": "https://econwpa.ub.uni-muenchen.de/econ-wp/mac/papers/9503/9503003.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "leland-1968",
+  "title": "Saving and Uncertainty: The Precautionary Demand for Saving, Quarterly Journal of Economics 82(3)",
+  "author": "Hayne E. Leland",
+  "year": 1968,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hall-1978",
+  "title": "Stochastic Implications of the Life Cycle-Permanent Income Hypothesis, Journal of Political Economy 86(6)",
+  "author": "Robert E. Hall",
+  "year": 1978,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "blackwell-1953",
+  "title": "Equivalent Comparisons of Experiments, Annals of Mathematical Statistics 24(2)",
+  "author": "David Blackwell",
+  "year": 1953,
+  "url": "https://doi.org/10.1214/aoms/1177729032",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kamenica-gentzkow-2011",
+  "title": "Bayesian Persuasion, American Economic Review 101(6)",
+  "author": "Emir Kamenica, Matthew Gentzkow",
+  "year": 2011,
+  "url": "https://web.stanford.edu/~gentzkow/research/BayesianPersuasion.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hirshleifer-1971",
+  "title": "The Private and Social Value of Information and the Reward to Inventive Activity, American Economic Review 61(4)",
+  "author": "Jack Hirshleifer",
+  "year": 1971,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "lehmann-1988",
+  "title": "Comparing Location Experiments, Annals of Statistics 16(2)",
+  "author": "Erich L. Lehmann",
+  "year": 1988,
+  "url": "https://doi.org/10.1214/aos/1176350818",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "arrow-1963",
+  "title": "Uncertainty and the Welfare Economics of Medical Care, American Economic Review 53(5)",
+  "author": "Kenneth J. Arrow",
+  "year": 1963,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

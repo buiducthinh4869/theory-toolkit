@@ -1,0 +1,280 @@
+@@ id blackwell-information | blackwell-information | 2 | 2.7 | 6 | expected-utility separating-hyperplane gaussian-bayes
+@@ title
+So sánh thông tin: định lý Blackwell
+===
+Comparing information: Blackwell's theorem
+@@ hook
+Hai xét nghiệm cho cùng một bệnh. Xét nghiệm nào tốt hơn? Khi nào có thể trả lời mà không cần biết chi phí điều trị, xác suất mắc bệnh, hay thái độ với rủi ro của bệnh nhân?
+===
+Two tests for the same disease. Which one is better? When can this be answered without knowing treatment costs, the prevalence of the disease or the patient's attitude to risk?
+@@ intuition
+Nếu tín hiệu của $Q$ có thể tạo ra bằng cách lấy tín hiệu của $P$ rồi thêm nhiễu không liên quan tới sự thật, thì ai có $P$ cũng tự làm được $Q$. Vì vậy $P$ không thể kém hơn, với mọi bài toán quyết định. Phần này dễ.
+
+Phần khó là chiều ngược. Nếu $Q$ không phải là $P$ cộng nhiễu, Blackwell cho thấy luôn có một người mà với người đó $Q$ có ích hơn. Siêu phẳng tách chính là bảng lợi ích của người đó. Vì vậy thứ tự này đòi hỏi rất cao, và cũng vì vậy nó không xếp được nhiều cặp xét nghiệm.
+===
+If the signal of $Q$ can be produced by taking the signal of $P$ and adding noise unrelated to the truth, then anyone who has $P$ can make $Q$. So $P$ cannot be worse, in any decision problem. This part is easy.
+
+The hard part is the converse. If $Q$ is not $P$ plus noise, Blackwell shows that there is always someone for whom $Q$ is more useful. The separating hyperplane is that person's payoff table. This is why the order is demanding, and also why it leaves many pairs of tests unranked.
+@@ def thí nghiệm | experiment
+$\Theta=\{\theta_1,\dots,\theta_n\}$ là tập trạng thái. Một thí nghiệm với $m$ tín hiệu là ma trận $P$ cỡ $n\times m$, $P(s|\theta)\ge0$, mỗi hàng có tổng $1$. Hàng $\theta$ là phân phối của tín hiệu khi sự thật là $\theta$.
+===
+$\Theta=\{\theta_1,\dots,\theta_n\}$ is the set of states. An experiment with $m$ signals is an $n\times m$ matrix $P$ with $P(s|\theta)\ge0$ and rows summing to $1$. Row $\theta$ is the distribution of the signal when the truth is $\theta$.
+@@ def làm nhiễu (garbling) | garbling
+$Q$ ($n\times k$) là bản làm nhiễu của $P$ ($n\times m$) nếu $Q=PM$ với một ma trận $M$ cỡ $m\times k$ không âm, mỗi hàng có tổng $1$. $M(s,r)$ là xác suất báo $r$ khi thấy $s$, và không phụ thuộc $\theta$.
+===
+$Q$ ($n\times k$) is a garbling of $P$ ($n\times m$) if $Q=PM$ for a nonnegative $m\times k$ matrix $M$ with rows summing to $1$. $M(s,r)$ is the probability of reporting $r$ after seeing $s$ and does not depend on $\theta$.
+@@ def giá trị của thí nghiệm | value of an experiment
+Bài toán quyết định $(A,u)$: $A$ hữu hạn, $u:A\times\Theta\to\mathbb{R}$. Với niềm tin ban đầu $\mu\in\Delta(\Theta)$:
+$$W_P(\mu,u)=\sum_s\max_{a\in A}\sum_\theta\mu(\theta)P(s|\theta)\,u(a,\theta).$$
+Khi $\mu$ dương ở mọi trạng thái, $\nu_s\in\Delta(\Theta)$ là niềm tin sau khi thấy $s$, và $\tau_P$ là phân phối của $\nu_s$.
+===
+A decision problem $(A,u)$ has a finite $A$ and $u:A\times\Theta\to\mathbb{R}$. For a prior $\mu\in\Delta(\Theta)$,
+$$W_P(\mu,u)=\sum_s\max_{a\in A}\sum_\theta\mu(\theta)P(s|\theta)\,u(a,\theta).$$
+When $\mu$ is positive in every state, $\nu_s\in\Delta(\Theta)$ is the posterior after $s$ and $\tau_P$ is the distribution of $\nu_s$.
+@@ statement
+Cho $P$, $Q$ là hai thí nghiệm với hữu hạn tín hiệu trên $\Theta$ hữu hạn, và $\mu^0\in\Delta(\Theta)$ dương ở mọi trạng thái.
+
+(a) **Blackwell.** Các mệnh đề sau tương đương:
+
+(i) $Q$ là bản làm nhiễu của $P$;
+
+(ii) $W_P(\mu,u)\ge W_Q(\mu,u)$ với mọi $\mu\in\Delta(\Theta)$ và mọi bài toán $(A,u)$;
+
+(iii) $W_P(\mu^0,u)\ge W_Q(\mu^0,u)$ với mọi bài toán $(A,u)$;
+
+(iv) $\int\varphi\,d\tau_P\ge\int\varphi\,d\tau_Q$ với mọi hàm $\varphi$ lồi, liên tục trên $\Delta(\Theta)$, trong đó $\tau_P,\tau_Q$ tính từ $\mu^0$.
+
+Khi đó nói $P$ **nhiều thông tin hơn** $Q$.
+
+(b) **Hai trạng thái.** Khi $n=2$, gọi $\nu$ là xác suất hậu nghiệm của $\theta_1$. (iii) đúng khi và chỉ khi $E_P(\nu-t)^+\ge E_Q(\nu-t)^+$ với mọi $t\in[0,1]$. Nghĩa là chỉ cần kiểm tra các bài toán có hai lựa chọn.
+
+(c) **Tín hiệu chuẩn.** Cho $\theta$ là biến ngẫu nhiên thực bất kỳ, $s_i=\theta+\varepsilon_i$, $\varepsilon_i\sim N(0,1/\tau_i)$ độc lập với $\theta$, $\tau_1\ge\tau_2>0$. Với mọi $A$ hữu hạn và $u$ bị chặn, đo được theo $\theta$, lợi ích kỳ vọng tốt nhất khi quan sát $s_1$ không nhỏ hơn khi quan sát $s_2$.
+===
+Let $P$ and $Q$ be experiments with finitely many signals on a finite $\Theta$, and let $\mu^0\in\Delta(\Theta)$ be positive in every state.
+
+(a) **Blackwell.** The following are equivalent:
+
+(i) $Q$ is a garbling of $P$;
+
+(ii) $W_P(\mu,u)\ge W_Q(\mu,u)$ for all $\mu\in\Delta(\Theta)$ and all problems $(A,u)$;
+
+(iii) $W_P(\mu^0,u)\ge W_Q(\mu^0,u)$ for all problems $(A,u)$;
+
+(iv) $\int\varphi\,d\tau_P\ge\int\varphi\,d\tau_Q$ for every convex continuous $\varphi$ on $\Delta(\Theta)$, where $\tau_P,\tau_Q$ are computed from $\mu^0$.
+
+One then says that $P$ is **more informative** than $Q$.
+
+(b) **Two states.** For $n=2$ let $\nu$ be the posterior probability of $\theta_1$. Then (iii) holds if and only if $E_P(\nu-t)^+\ge E_Q(\nu-t)^+$ for all $t\in[0,1]$. That is, only problems with two actions need to be checked.
+
+(c) **Normal signals.** Let $\theta$ be any real random variable, $s_i=\theta+\varepsilon_i$ with $\varepsilon_i\sim N(0,1/\tau_i)$ independent of $\theta$, and $\tau_1\ge\tau_2>0$. For every finite $A$ and every $u$ bounded and measurable in $\theta$, the best expected utility when observing $s_1$ is at least that when observing $s_2$.
+@@ cond order | $Q$ là bản làm nhiễu của $P$ | $Q$ is a garbling of $P$
+@@ role
+Cho phép người có $P$ bắt chước mọi quyết định dựa trên $Q$. Thiếu nó, luôn có một bài toán mà $Q$ thắng.
+===
+It lets a person with $P$ imitate every decision based on $Q$. Without it there is always a problem in which $Q$ wins.
+@@ counter
+$P=\begin{pmatrix}1&0\\ \frac12&\frac12\end{pmatrix}$, $Q=\begin{pmatrix}\frac12&\frac12\\ 0&1\end{pmatrix}$, $\mu^0=(\tfrac12,\tfrac12)$. $P$ đôi khi chứng minh được $\theta_2$; $Q$ đôi khi chứng minh được $\theta_1$. Bài toán 1: hành động cho $1$ nếu $\theta_2$, $-3$ nếu $\theta_1$; không hành động cho $0$. $W_P=\tfrac14$, $W_Q=0$. Bài toán 2 đổi vai hai trạng thái: $W_P=0$, $W_Q=\tfrac14$.
+===
+$P=\begin{pmatrix}1&0\\ \frac12&\frac12\end{pmatrix}$, $Q=\begin{pmatrix}\frac12&\frac12\\ 0&1\end{pmatrix}$, $\mu^0=(\tfrac12,\tfrac12)$. $P$ sometimes proves $\theta_2$; $Q$ sometimes proves $\theta_1$. Problem 1: acting pays $1$ in $\theta_2$ and $-3$ in $\theta_1$; not acting pays $0$. $W_P=\tfrac14$, $W_Q=0$. Problem 2 exchanges the two states: $W_P=0$, $W_Q=\tfrac14$.
+@@ weaker
+Nếu chỉ xét các bài toán quyết định đơn điệu, với trạng thái một chiều và tín hiệu có tỷ số hợp lý đơn điệu, thì xếp được nhiều cặp hơn. Đây là hướng của Lehmann (1988). (Trích dẫn.)
+===
+If only monotone decision problems are considered, with a one-dimensional state and signals with monotone likelihood ratios, more pairs can be ranked. This is the approach of Lehmann (1988). (Cited.)
+@@ cond - | Một người ra quyết định, dùng thông tin một mình | A single decision maker who alone uses the information
+@@ role
+Người đó luôn có thể bỏ qua tín hiệu, nên thông tin không bao giờ có hại.
+===
+That person can always ignore the signal, so information never hurts.
+@@ counter
+Hai người, $u=\sqrt c$. Tài sản là $(2,0)$ hoặc $(0,2)$ với xác suất bằng nhau. Không ai biết trước: họ chia rủi ro, mỗi người tiêu dùng $1$, lợi ích $1$. Trạng thái được công bố trước khi ký hợp đồng: không còn gì để chia, lợi ích kỳ vọng $\tfrac12\sqrt2=0{,}71$ mỗi người. Thông tin công khai làm cả hai kém đi (Hirshleifer 1971).
+===
+Two people with $u=\sqrt c$. Endowments are $(2,0)$ or $(0,2)$ with equal probability. If nobody knows the state in advance they share the risk, each consumes $1$ and has utility $1$. If the state is announced before contracts are signed, there is nothing left to share and expected utility is $\tfrac12\sqrt2=0.71$ each. Public information makes both worse off (Hirshleifer 1971).
+@@ cond - | $\mu^0$ dương ở mọi trạng thái (cho (iii), (iv)) | $\mu^0$ is positive in every state (for (iii), (iv))
+@@ role
+Để từ một niềm tin ban đầu kiểm tra được mọi hàng của $P$ và $Q$.
+===
+It allows every row of $P$ and $Q$ to be tested with a single prior.
+@@ counter
+$\mu^0=(1,0)$: không còn gì để học, $W_P=W_Q$ với mọi $P,Q$ và mọi bài toán. (iii) đúng, nhưng $Q$ ở phản ví dụ đầu không phải bản làm nhiễu của $P$.
+===
+$\mu^0=(1,0)$: nothing is left to learn, and $W_P=W_Q$ for all $P,Q$ and all problems. (iii) holds, but the $Q$ of the first counterexample is not a garbling of $P$.
+@@ cond - | $\Theta$ và tập tín hiệu hữu hạn (cho (a)) | $\Theta$ and the signal sets are finite (for (a))
+@@ role
+Đặt mọi thứ trong không gian ma trận hữu hạn chiều, nơi tập các bản làm nhiễu compact và tách được.
+===
+It places everything in a finite-dimensional space of matrices, where the set of garblings is compact and can be separated.
+@@ counter
+Khi tín hiệu là số thực, $M$ không còn là ma trận mà là một họ phân phối có điều kiện, như phép cộng nhiễu ở (c). Lập luận tách ở bước 3 phải làm trên không gian hàm.
+===
+When signals are real numbers, $M$ is no longer a matrix but a family of conditional distributions, as with the added noise in (c). The separation argument in step 3 has to be carried out in a function space.
+@@ weaker
+Blackwell (1953) bỏ giả thiết tập kết quả hữu hạn. (Trích dẫn.)
+===
+Blackwell (1953) removes the assumption that the set of outcomes is finite. (Cited.)
+@@ sketch
+(i) $\Rightarrow$ (ii) là bắt chước. (iii) $\Rightarrow$ (i): các bản làm nhiễu của $P$ tạo thành một tập lồi compact các ma trận. Nếu $Q$ nằm ngoài, một siêu phẳng tách $Q$ khỏi tập đó. Đọc các hệ số của siêu phẳng như bảng lợi ích thì được một bài toán mà $Q$ thắng. (iv) là cùng phát biểu viết theo niềm tin hậu nghiệm.
+===
+(i) $\Rightarrow$ (ii) is imitation. (iii) $\Rightarrow$ (i): the garblings of $P$ form a compact convex set of matrices. If $Q$ lies outside, a hyperplane separates it from that set. Reading the coefficients of the hyperplane as a payoff table gives a problem in which $Q$ wins. (iv) is the same statement written in terms of posteriors.
+@@ step 1,2
+**Bước 1.** (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii).
+--
+Cho $Q=PM$. Với mỗi tín hiệu $r$ của $Q$:
+$$\max_a\sum_\theta\mu(\theta)Q(r|\theta)u(a,\theta)=\max_a\sum_sM(s,r)\sum_\theta\mu(\theta)P(s|\theta)u(a,\theta)\le\sum_sM(s,r)\max_a\sum_\theta\mu(\theta)P(s|\theta)u(a,\theta).$$
+Cộng theo $r$ và dùng $\sum_rM(s,r)=1$: $W_Q\le W_P$. (iii) là trường hợp riêng $\mu=\mu^0$ của (ii).
+===
+**Step 1.** (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii).
+--
+Let $Q=PM$. For each signal $r$ of $Q$,
+$$\max_a\sum_\theta\mu(\theta)Q(r|\theta)u(a,\theta)=\max_a\sum_sM(s,r)\sum_\theta\mu(\theta)P(s|\theta)u(a,\theta)\le\sum_sM(s,r)\max_a\sum_\theta\mu(\theta)P(s|\theta)u(a,\theta).$$
+Sum over $r$ and use $\sum_rM(s,r)=1$: $W_Q\le W_P$. (iii) is the special case $\mu=\mu^0$ of (ii).
+@@ step 4
+**Bước 2.** Quyết định ngẫu nhiên không làm được hơn: nếu $A=\{1,\dots,k\}$ thì $W_P(\mu,u)=\max_M\sum_{\theta,s,a}\mu(\theta)P(s|\theta)M(s,a)u(a,\theta)$, với $M$ chạy trên các ma trận $m\times k$ không âm có tổng mỗi hàng bằng $1$.
+--
+Vế phải tách theo $s$. Với mỗi $s$, nó tuyến tính theo hàng $M(s,\cdot)\in\Delta(A)$, nên cực đại đạt tại một đỉnh, tức một hành động chắc chắn.
+===
+**Step 2.** Randomized decisions do no better: if $A=\{1,\dots,k\}$ then $W_P(\mu,u)=\max_M\sum_{\theta,s,a}\mu(\theta)P(s|\theta)M(s,a)u(a,\theta)$, where $M$ ranges over nonnegative $m\times k$ matrices with rows summing to $1$.
+--
+The right side separates across $s$. For each $s$ it is linear in the row $M(s,\cdot)\in\Delta(A)$, so the maximum is attained at a vertex, which is a sure action.
+@@ step 3,4
+**Bước 3.** (iii) $\Rightarrow$ (i).
+--
+Đặt $\mathcal G=\{PM\}$ với $M$ chạy trên các ma trận như ở bước 2, $k$ là số tín hiệu của $Q$. Tập các $M$ lồi và compact, và $M\mapsto PM$ tuyến tính, nên $\mathcal G\subseteq\mathbb{R}^{n\times k}$ lồi và compact. Giả sử $Q\notin\mathcal G$. Theo định lý tách mạnh có ma trận $B=(b_{\theta r})$ với
+$$\sum_{\theta,r}b_{\theta r}Q(r|\theta)>\max_{G\in\mathcal G}\sum_{\theta,r}b_{\theta r}G(r|\theta).$$
+Xét bài toán $A=\{1,\dots,k\}$, $u(r,\theta)=b_{\theta r}/\mu^0(\theta)$. Người thấy tín hiệu $r$ của $Q$ và chọn hành động $r$ được đúng vế trái, nên $W_Q(\mu^0,u)$ không nhỏ hơn vế trái. Theo bước 2, $W_P(\mu^0,u)$ bằng vế phải. Vậy $W_Q(\mu^0,u)>W_P(\mu^0,u)$, trái (iii).
+===
+**Step 3.** (iii) $\Rightarrow$ (i).
+--
+Let $\mathcal G=\{PM\}$ with $M$ ranging over the matrices of step 2 and $k$ the number of signals of $Q$. The set of such $M$ is convex and compact and $M\mapsto PM$ is linear, so $\mathcal G\subseteq\mathbb{R}^{n\times k}$ is convex and compact. Suppose $Q\notin\mathcal G$. By strong separation there is a matrix $B=(b_{\theta r})$ with
+$$\sum_{\theta,r}b_{\theta r}Q(r|\theta)>\max_{G\in\mathcal G}\sum_{\theta,r}b_{\theta r}G(r|\theta).$$
+Consider the problem $A=\{1,\dots,k\}$, $u(r,\theta)=b_{\theta r}/\mu^0(\theta)$. A person who sees signal $r$ of $Q$ and takes action $r$ obtains exactly the left side, so $W_Q(\mu^0,u)$ is at least the left side. By step 2, $W_P(\mu^0,u)$ equals the right side. So $W_Q(\mu^0,u)>W_P(\mu^0,u)$, against (iii).
+@@ step 3,4
+**Bước 4.** (iii) $\iff$ (iv).
+--
+Xác suất thấy $s$ là $\tau(s)=\sum_\theta\mu^0(\theta)P(s|\theta)$ và $\nu_s(\theta)=\mu^0(\theta)P(s|\theta)/\tau(s)$ khi $\tau(s)>0$. Vậy
+$$W_P(\mu^0,u)=\sum_s\tau(s)V(\nu_s)=\int V\,d\tau_P,\qquad V(\nu)=\max_a\sum_\theta\nu(\theta)u(a,\theta).$$
+$V$ là cực đại của hữu hạn hàm affine, nên lồi và liên tục: (iv) $\Rightarrow$ (iii). Ngược lại, mỗi hàm affine trên $\Delta(\Theta)$ có dạng $\sum_\theta\nu(\theta)c_\theta$, nên mỗi cực đại của hữu hạn hàm affine là $V$ của một bài toán. Cho $\varphi$ lồi, liên tục và $\eta>0$. $\varphi$ là cận trên đúng của các hàm affine không vượt quá nó, nên với mỗi $\bar\nu$ có hàm affine $\ell\le\varphi$ mà $\ell>\varphi-\eta$ tại $\bar\nu$, do đó trên một lân cận của $\bar\nu$. $\Delta(\Theta)$ compact, nên hữu hạn lân cận như vậy phủ hết. Cực đại $V$ của các hàm affine tương ứng thỏa $\varphi-\eta<V\le\varphi$. Từ (iii): $\int\varphi\,d\tau_P\ge\int V\,d\tau_P\ge\int V\,d\tau_Q\ge\int\varphi\,d\tau_Q-\eta$. Cho $\eta\to0$.
+===
+**Step 4.** (iii) $\iff$ (iv).
+--
+The probability of $s$ is $\tau(s)=\sum_\theta\mu^0(\theta)P(s|\theta)$, and $\nu_s(\theta)=\mu^0(\theta)P(s|\theta)/\tau(s)$ when $\tau(s)>0$. So
+$$W_P(\mu^0,u)=\sum_s\tau(s)V(\nu_s)=\int V\,d\tau_P,\qquad V(\nu)=\max_a\sum_\theta\nu(\theta)u(a,\theta).$$
+$V$ is a maximum of finitely many affine functions, hence convex and continuous: (iv) $\Rightarrow$ (iii). Conversely, every affine function on $\Delta(\Theta)$ has the form $\sum_\theta\nu(\theta)c_\theta$, so every maximum of finitely many affine functions is the $V$ of some problem. Let $\varphi$ be convex and continuous and $\eta>0$. $\varphi$ is the supremum of the affine functions below it, so for each $\bar\nu$ there is an affine $\ell\le\varphi$ with $\ell>\varphi-\eta$ at $\bar\nu$, hence on a neighbourhood of $\bar\nu$. $\Delta(\Theta)$ is compact, so finitely many such neighbourhoods cover it. The maximum $V$ of the corresponding affine functions satisfies $\varphi-\eta<V\le\varphi$. From (iii), $\int\varphi\,d\tau_P\ge\int V\,d\tau_P\ge\int V\,d\tau_Q\ge\int\varphi\,d\tau_Q-\eta$. Let $\eta\to0$.
+@@ step 3
+**(b).**
+--
+Đồng nhất $\Delta(\Theta)$ với $[0,1]$. $(\nu-t)^+$ lồi và liên tục, nên chiều thuận từ (iv). Ngược lại, hàm $V$ của một bài toán bất kỳ là lồi, tuyến tính từng khúc trên $[0,1]$, với hữu hạn điểm gãy $t_1,\dots,t_J$ trong $(0,1)$. Độ dốc tăng tại mỗi điểm gãy, nên
+$$V(\nu)=\alpha+\beta\nu+\sum_jc_j(\nu-t_j)^+,\qquad c_j>0.$$
+$E_P\nu=E_Q\nu=\mu^0(\theta_1)$, nên phần affine có cùng kỳ vọng. Vậy $E_PV\ge E_QV$. Hàm $(\nu-t)^+$ là $V$ của bài toán chọn giữa $0$ và một hành động cho $1-t$ ở $\theta_1$, $-t$ ở $\theta_2$.
+===
+**(b).**
+--
+Identify $\Delta(\Theta)$ with $[0,1]$. The function $(\nu-t)^+$ is convex and continuous, so one direction follows from (iv). Conversely, the function $V$ of any problem is convex and piecewise linear on $[0,1]$ with finitely many kinks $t_1,\dots,t_J$ in $(0,1)$. The slope rises at each kink, so
+$$V(\nu)=\alpha+\beta\nu+\sum_jc_j(\nu-t_j)^+,\qquad c_j>0.$$
+$E_P\nu=E_Q\nu=\mu^0(\theta_1)$, so the affine part has the same expectation. Hence $E_PV\ge E_QV$. The function $(\nu-t)^+$ is the $V$ of the choice between $0$ and an action that pays $1-t$ in $\theta_1$ and $-t$ in $\theta_2$.
+@@ step 2
+**(c).**
+--
+Nếu $\tau_1=\tau_2$ thì hiển nhiên. Nếu $\tau_1>\tau_2$, cho $\eta\sim N(0,\tfrac1{\tau_2}-\tfrac1{\tau_1})$ độc lập với $(\theta,\varepsilon_1)$. Khi đó $\varepsilon_1+\eta\sim N(0,1/\tau_2)$ và độc lập với $\theta$, nên $(\theta,s_1+\eta)$ có cùng phân phối với $(\theta,s_2)$. Với quy tắc bất kỳ $\alpha$ dựa trên $s_2$, quy tắc $\alpha(s_1+\eta)$ cho cùng lợi ích kỳ vọng. Quy tắc này dùng $s_1$ và một nguồn ngẫu nhiên riêng. Khi biết $s_1$, lợi ích kỳ vọng của nó là trung bình có trọng số của các $E[u(a,\theta)|s_1]$, nên không vượt quá $\max_aE[u(a,\theta)|s_1]$.
+===
+**(c).**
+--
+If $\tau_1=\tau_2$ this is immediate. If $\tau_1>\tau_2$, let $\eta\sim N(0,\tfrac1{\tau_2}-\tfrac1{\tau_1})$ be independent of $(\theta,\varepsilon_1)$. Then $\varepsilon_1+\eta\sim N(0,1/\tau_2)$ is independent of $\theta$, so $(\theta,s_1+\eta)$ has the same distribution as $(\theta,s_2)$. For any rule $\alpha$ based on $s_2$, the rule $\alpha(s_1+\eta)$ gives the same expected utility. It uses $s_1$ and a private source of randomness. Given $s_1$, its expected utility is a weighted average of the $E[u(a,\theta)|s_1]$, hence at most $\max_aE[u(a,\theta)|s_1]$.
+@@ use Kamenica và Gentzkow (2011) | Kamenica and Gentzkow (2011)
+Người gửi chọn thí nghiệm để tác động tới người nhận. Bài toán được viết lại thành chọn phân phối của niềm tin hậu nghiệm có trung bình bằng niềm tin ban đầu. Bài tập 3(a) chứng minh mọi phân phối như vậy đều làm được. Theo (iv), nếu lợi ích của người gửi lồi và liên tục theo niềm tin thì tiết lộ thêm không bao giờ làm họ thiệt. Đây là điều kiện đủ. Nói chung người gửi có lợi khi và chỉ khi bao lõm của hàm lợi ích, tính tại niềm tin ban đầu, lớn hơn chính hàm đó.
+===
+A sender chooses an experiment to influence a receiver. The problem is rewritten as the choice of a distribution of posteriors whose mean is the prior. Exercise 3(a) shows that every such distribution is feasible. By (iv), if the sender's payoff is convex and continuous in beliefs, revealing more never hurts the sender. This is a sufficient condition. In general the sender gains if and only if the concave closure of the payoff, evaluated at the prior, exceeds the payoff itself.
+@@ use Hirshleifer (1971) | Hirshleifer (1971)
+Giá trị riêng và giá trị xã hội của thông tin có thể khác nhau xa. Với một người, thông tin không bao giờ có hại. Trong cân bằng, thông tin công khai tới trước khi giao dịch có thể xóa cơ hội chia sẻ rủi ro.
+===
+The private and the social value of information can differ widely. For one person information never hurts. In equilibrium, public information that arrives before trade can destroy opportunities to share risk.
+@@ pit
+**Xếp hạng bằng một con số.** Entropy, độ chính xác hay diện tích dưới đường ROC (khi có hai trạng thái) xếp được mọi cặp thí nghiệm. Blackwell thì không. Với niềm tin ban đầu $(\tfrac12,\tfrac12)$, hai thí nghiệm ở phản ví dụ đầu có cùng lượng thông tin tương hỗ theo đối xứng, nhưng không cái nào tốt hơn cái nào với mọi người.
+===
+**Ranking by a single number.** Entropy, accuracy or the area under the ROC curve (with two states) rank every pair of experiments. Blackwell's order does not. With prior $(\tfrac12,\tfrac12)$ the two experiments in the first counterexample have the same mutual information by symmetry, but neither is better for everyone.
+@@ pit
+**Tìm $M$ bằng cách nghịch đảo rồi quên kiểm tra dấu.** Khi $P$ vuông và khả nghịch, $M=P^{-1}Q$ luôn tồn tại và mỗi hàng có tổng $1$. Điều cần kiểm tra là mọi phần tử của $M$ không âm.
+===
+**Solving for $M$ by inversion and not checking signs.** When $P$ is square and invertible, $M=P^{-1}Q$ always exists and has rows summing to $1$. What has to be checked is that every entry of $M$ is nonnegative.
+@@ ex 1
+$P=\begin{pmatrix}0{,}8&0{,}2\\0{,}3&0{,}7\end{pmatrix}$, niềm tin ban đầu $(\tfrac12,\tfrac12)$. (a) Với $M=\begin{pmatrix}0{,}9&0{,}1\\0{,}2&0{,}8\end{pmatrix}$, tính $Q=PM$. (b) Bài toán đoán trạng thái, đoán đúng được $1$: tính $W_P$, $W_Q$ và giá trị khi không có tín hiệu. (c) Cho $R=\begin{pmatrix}0{,}7&0{,}3\\0{,}1&0{,}9\end{pmatrix}$. $R$ và $P$ có so sánh được không?
+===
+$P=\begin{pmatrix}0.8&0.2\\0.3&0.7\end{pmatrix}$, prior $(\tfrac12,\tfrac12)$. (a) For $M=\begin{pmatrix}0.9&0.1\\0.2&0.8\end{pmatrix}$ compute $Q=PM$. (b) In the problem of guessing the state, with payoff $1$ for a correct guess, compute $W_P$, $W_Q$ and the value without a signal. (c) Let $R=\begin{pmatrix}0.7&0.3\\0.1&0.9\end{pmatrix}$. Can $R$ and $P$ be compared?
+@@ hint
+$P^{-1}=\begin{pmatrix}1{,}4&-0{,}4\\-0{,}6&1{,}6\end{pmatrix}$.
+===
+$P^{-1}=\begin{pmatrix}1.4&-0.4\\-0.6&1.6\end{pmatrix}$.
+@@ sol
+(a) $Q=\begin{pmatrix}0{,}76&0{,}24\\0{,}41&0{,}59\end{pmatrix}$.
+
+(b) $W_P=\tfrac12(0{,}8+0{,}7)=0{,}75$. $W_Q=\tfrac12(0{,}76+0{,}59)=0{,}675$. Không có tín hiệu: $0{,}5$.
+
+(c) $P^{-1}R$ có hàng thứ hai là $(-0{,}6\cdot0{,}7+1{,}6\cdot0{,}1,\ \dots)=(-0{,}26;\,1{,}26)$: có phần tử âm, nên $R$ không phải bản làm nhiễu của $P$. $R^{-1}=\tfrac1{0{,}6}\begin{pmatrix}0{,}9&-0{,}3\\-0{,}1&0{,}7\end{pmatrix}$, và $R^{-1}P$ có phần tử đầu $\tfrac{0{,}72-0{,}09}{0{,}6}=1{,}05>1$, nên phần tử bên cạnh âm. Không so sánh được. (Vì $P$, $R$ khả nghịch, $M$ là duy nhất, nên kiểm tra này là đủ.)
+===
+(a) $Q=\begin{pmatrix}0.76&0.24\\0.41&0.59\end{pmatrix}$.
+
+(b) $W_P=\tfrac12(0.8+0.7)=0.75$. $W_Q=\tfrac12(0.76+0.59)=0.675$. Without a signal: $0.5$.
+
+(c) The second row of $P^{-1}R$ is $(-0.6\cdot0.7+1.6\cdot0.1,\ \dots)=(-0.26,\,1.26)$: it has a negative entry, so $R$ is not a garbling of $P$. $R^{-1}=\tfrac1{0.6}\begin{pmatrix}0.9&-0.3\\-0.1&0.7\end{pmatrix}$, and the first entry of $R^{-1}P$ is $\tfrac{0.72-0.09}{0.6}=1.05>1$, so the entry next to it is negative. The two cannot be compared. (As $P$ and $R$ are invertible, $M$ is unique, so this check is conclusive.)
+@@ ex 2
+**Giá trị của độ chính xác.** (a) Thí nghiệm đối xứng $P_q=\begin{pmatrix}q&1-q\\1-q&q\end{pmatrix}$, $q\in[\tfrac12,1]$. Chứng minh $P_{q}$ nhiều thông tin hơn $P_{q'}$ khi và chỉ khi $q\ge q'$. (b) $\theta\sim N(m,1/\tau_0)$, $s=\theta+\varepsilon$, $\varepsilon\sim N(0,1/\tau)$ độc lập với $\theta$. Người chọn $a\in\mathbb{R}$ để tối thiểu hóa $E(\theta-a)^2$. Tính giá trị của tín hiệu, tức mức giảm sai số bình phương kỳ vọng. (c) Mỗi đơn vị $\tau$ có giá $\kappa>0$. Mua bao nhiêu độ chính xác? Khi nào không mua?
+===
+**The value of precision.** (a) Symmetric experiments $P_q=\begin{pmatrix}q&1-q\\1-q&q\end{pmatrix}$, $q\in[\tfrac12,1]$. Show that $P_{q}$ is more informative than $P_{q'}$ if and only if $q\ge q'$. (b) $\theta\sim N(m,1/\tau_0)$, $s=\theta+\varepsilon$, $\varepsilon\sim N(0,1/\tau)$ independent of $\theta$. The person chooses $a\in\mathbb{R}$ to minimize $E(\theta-a)^2$. Compute the value of the signal, that is the reduction in expected squared error. (c) Each unit of $\tau$ costs $\kappa>0$. How much precision is bought? When is none bought?
+@@ hint
+(a) Thử $M$ đối xứng với xác suất đảo $f$. (b) Dùng công thức cập nhật ở thẻ Cập nhật Gauss.
+===
+(a) Try a symmetric $M$ with flipping probability $f$. (b) Use the updating formula in the card on Gaussian updating.
+@@ sol
+(a) Với $q>\tfrac12$ và $M$ đảo tín hiệu với xác suất $f$: $P_qM=P_{q'}$ khi $q'=q(1-f)+(1-q)f$, tức $f=\dfrac{q-q'}{2q-1}$. Nếu $\tfrac12\le q'\le q$ thì $f\in[0,\tfrac12]$. Nếu $q=\tfrac12$ thì $q'=\tfrac12$. Ngược lại, bài toán đoán trạng thái với niềm tin ban đầu bằng nhau có $W=q$, nên nhiều thông tin hơn kéo theo $q\ge q'$.
+
+(b) Lựa chọn tốt nhất là trung bình hậu nghiệm, sai số là phương sai hậu nghiệm $\dfrac1{\tau_0+\tau}$. Giá trị: $\dfrac1{\tau_0}-\dfrac1{\tau_0+\tau}=\dfrac{\tau}{\tau_0(\tau_0+\tau)}$, tăng và lõm theo $\tau$.
+
+(c) Điều kiện bậc nhất $\dfrac1{(\tau_0+\tau)^2}=\kappa$ cho $\tau^*=\max\Big\{\dfrac1{\sqrt\kappa}-\tau_0,\,0\Big\}$. Không mua khi $\tau_0\ge1/\sqrt\kappa$: người đã biết nhiều thì không mua thêm.
+===
+(a) For $q>\tfrac12$ and $M$ that flips the signal with probability $f$, $P_qM=P_{q'}$ when $q'=q(1-f)+(1-q)f$, that is $f=\dfrac{q-q'}{2q-1}$. If $\tfrac12\le q'\le q$ then $f\in[0,\tfrac12]$. If $q=\tfrac12$ then $q'=\tfrac12$. Conversely, guessing the state with equal priors gives $W=q$, so being more informative implies $q\ge q'$.
+
+(b) The best choice is the posterior mean and the error is the posterior variance $\dfrac1{\tau_0+\tau}$. The value is $\dfrac1{\tau_0}-\dfrac1{\tau_0+\tau}=\dfrac{\tau}{\tau_0(\tau_0+\tau)}$, increasing and concave in $\tau$.
+
+(c) The first-order condition $\dfrac1{(\tau_0+\tau)^2}=\kappa$ gives $\tau^*=\max\Big\{\dfrac1{\sqrt\kappa}-\tau_0,\,0\Big\}$. Nothing is bought when $\tau_0\ge1/\sqrt\kappa$: a person who already knows a lot does not buy more.
+@@ ex 3
+**Phân phối của niềm tin.** $\mu^0$ dương ở mọi trạng thái. (a) Cho $\tau$ là một phân phối có giá hữu hạn trên $\Delta(\Theta)$ với $\sum_\nu\tau(\nu)\,\nu=\mu^0$. Dựng một thí nghiệm có $\tau_P=\tau$. (b) $n=2$, $\mu^0=(\tfrac12,\tfrac12)$. Tìm thí nghiệm cho hậu nghiệm của $\theta_1$ bằng $0$ với xác suất $0{,}4$ và $\tfrac56$ với xác suất $0{,}6$. (c) Chứng minh nếu $P$ nhiều thông tin hơn $Q$ và $Q$ nhiều thông tin hơn $P$ thì $\tau_P=\tau_Q$.
+===
+**Distributions of beliefs.** $\mu^0$ is positive in every state. (a) Let $\tau$ be a finitely supported distribution on $\Delta(\Theta)$ with $\sum_\nu\tau(\nu)\,\nu=\mu^0$. Construct an experiment with $\tau_P=\tau$. (b) $n=2$, $\mu^0=(\tfrac12,\tfrac12)$. Find an experiment whose posterior of $\theta_1$ is $0$ with probability $0.4$ and $\tfrac56$ with probability $0.6$. (c) Show that if $P$ is more informative than $Q$ and $Q$ is more informative than $P$, then $\tau_P=\tau_Q$.
+@@ hint
+(a) Dùng chính $\nu$ làm tín hiệu và đọc ngược công thức Bayes.
+===
+(a) Use $\nu$ itself as the signal and read Bayes' rule backwards.
+@@ hint
+(c) Mọi hàm khả vi liên tục hai lần là hiệu của hai hàm lồi: cộng thêm $K|\nu|^2$ với $K$ lớn.
+===
+(c) Every twice continuously differentiable function is a difference of two convex functions: add $K|\nu|^2$ with $K$ large.
+@@ sol
+(a) Đặt $P(\nu|\theta)=\dfrac{\tau(\nu)\,\nu(\theta)}{\mu^0(\theta)}\ge0$. Tổng theo $\nu$ là $\mu^0(\theta)/\mu^0(\theta)=1$. Xác suất thấy tín hiệu $\nu$ là $\sum_\theta\tau(\nu)\nu(\theta)=\tau(\nu)$, và hậu nghiệm là $\dfrac{\mu^0(\theta)P(\nu|\theta)}{\tau(\nu)}=\nu(\theta)$.
+
+(b) Trung bình: $0{,}6\cdot\tfrac56=\tfrac12$, đúng. Với hai tín hiệu ứng với hậu nghiệm $0$ và $\tfrac56$: hàng $\theta_1$ là $(0,\ \tfrac{0{,}6\cdot5/6}{0{,}5})=(0,1)$, hàng $\theta_2$ là $(\tfrac{0{,}4\cdot1}{0{,}5},\ \tfrac{0{,}6\cdot1/6}{0{,}5})=(0{,}8;\,0{,}2)$.
+
+(c) Theo (iv), $\int\varphi\,d\tau_P=\int\varphi\,d\tau_Q$ với mọi $\varphi$ lồi liên tục, nên với mọi hiệu của hai hàm như vậy, nên với mọi hàm khả vi liên tục hai lần. Hai phân phối có giá hữu hạn. Với mỗi điểm $\bar\nu$ trong hợp hai giá, lấy một hàm trơn bằng $1$ tại $\bar\nu$ và $0$ tại các điểm còn lại: $\tau_P(\bar\nu)=\tau_Q(\bar\nu)$.
+===
+(a) Let $P(\nu|\theta)=\dfrac{\tau(\nu)\,\nu(\theta)}{\mu^0(\theta)}\ge0$. The sum over $\nu$ is $\mu^0(\theta)/\mu^0(\theta)=1$. The probability of the signal $\nu$ is $\sum_\theta\tau(\nu)\nu(\theta)=\tau(\nu)$, and the posterior is $\dfrac{\mu^0(\theta)P(\nu|\theta)}{\tau(\nu)}=\nu(\theta)$.
+
+(b) The mean is $0.6\cdot\tfrac56=\tfrac12$, as required. With two signals for the posteriors $0$ and $\tfrac56$, row $\theta_1$ is $(0,\ \tfrac{0.6\cdot5/6}{0.5})=(0,1)$ and row $\theta_2$ is $(\tfrac{0.4\cdot1}{0.5},\ \tfrac{0.6\cdot1/6}{0.5})=(0.8,\,0.2)$.
+
+(c) By (iv), $\int\varphi\,d\tau_P=\int\varphi\,d\tau_Q$ for every convex continuous $\varphi$, hence for every difference of two such functions, hence for every twice continuously differentiable function. Both distributions have finite support. For each point $\bar\nu$ in the union of the supports take a smooth function equal to $1$ at $\bar\nu$ and $0$ at the other points: $\tau_P(\bar\nu)=\tau_Q(\bar\nu)$.
+@@ note $P(s|\theta)$
+xác suất thấy $s$ khi sự thật là $\theta$
+===
+probability of $s$ when the truth is $\theta$
+@@ note $\tau_P,\ \nu_s$
+phân phối của niềm tin hậu nghiệm, và hậu nghiệm sau tín hiệu $s$
+===
+distribution of posteriors, and the posterior after signal $s$
+@@ note $\tau_0,\ \tau_1,\ \tau_2$
+độ chính xác (nghịch đảo phương sai) trong phần tín hiệu chuẩn
+===
+precisions (inverse variances) in the part on normal signals
+@@ src borgers-blackwell | Proposition 1 (garbling and usefulness) | 4 | 4 | - | verified
+@@ src borgers-blackwell | Proposition 3 (two states) | 11 | 11 | - | verified
+@@ src liang-2022 | Theorem 4.1, proof | 56 | 54 | 4.4 | verified
+@@ src blackwell-1953 | Abstract | - | 265 | - | verified
+@@ src kamenica-gentzkow-2011 | Abstract | - | 2590 | - | verified
+@@ src hirshleifer-1971 | Public information released before trade | - | 568 | - | verified
+@@ src lehmann-1988 | Abstract | - | 521 | - | verified
