@@ -1,0 +1,291 @@
+@@ id arrow-debreu-securities | arrow-debreu-securities | 2 | 2.2 | 7 | first-welfare-theorem expected-utility rank-nullity
+@@ title
+Chứng khoán Arrow, thị trường đầy đủ và chia sẻ rủi ro
+===
+Arrow securities, complete markets and risk sharing
+@@ hook
+Để chia rủi ro hiệu quả, có cần một thị trường cho từng hàng ở từng trạng thái không? Arrow cho thấy ít thị trường hơn nhiều cũng đủ, miễn là các tài sản trải đủ các trạng thái.
+===
+Does efficient risk sharing need a market for every good in every state? Arrow showed that far fewer markets are enough, provided that the assets span the states.
+@@ intuition
+Coi cái ô khi mưa và cái ô khi nắng là hai hàng khác nhau. Khi đó mọi định lý về cân bằng và phúc lợi áp dụng ngay, không cần lý thuyết mới. Nhưng số thị trường là số hàng nhân số trạng thái.
+
+Arrow nhận ra chỉ cần chuyển được **tiền** giữa các trạng thái rồi mua hàng ở chợ sau. Mọi việc quy về một câu hỏi đại số tuyến tính: bảng lợi tức của các tài sản có hạng bằng số trạng thái không? Nếu có, thị trường đầy đủ và rủi ro cá nhân được gộp hết: tiêu dùng của mỗi người chỉ phụ thuộc vào tổng hàng của cả xã hội.
+===
+Treat an umbrella when it rains and an umbrella when it is sunny as two different goods. All theorems on equilibrium and welfare then apply at once, with no new theory. But the number of markets is the number of goods times the number of states.
+
+Arrow noticed that it is enough to move **money** between states and buy goods on markets later. Everything reduces to a question of linear algebra: does the payoff table of the assets have rank equal to the number of states? If so, markets are complete and individual risk is fully pooled: each person's consumption depends only on what society as a whole has.
+@@ def kinh tế có trạng thái | economy with states
+Trạng thái $s=1,\dots,S$, $L$ hàng ở mỗi trạng thái. $x_i=(x_{is})_s$ với $x_{is}\in\mathbb{R}^L_+$, hàng tồn đầu $\omega_i=(\omega_{is})_s$, $\bar\omega_s=\sum_i\omega_{is}\gg0$. $u_i$ là hàm trên $\mathbb{R}^{SL}_+$. Không tiêu dùng trước khi biết $s$.
+===
+States $s=1,\dots,S$ and $L$ goods in each state. $x_i=(x_{is})_s$ with $x_{is}\in\mathbb{R}^L_+$, endowments $\omega_i=(\omega_{is})_s$, $\bar\omega_s=\sum_i\omega_{is}\gg0$. $u_i$ is a function on $\mathbb{R}^{SL}_+$. There is no consumption before $s$ is known.
+@@ def cân bằng Arrow–Debreu | Arrow–Debreu equilibrium
+Cân bằng Walras của nền kinh tế có $SL$ hàng, giá $P=(P_s)_s$ trả trước khi biết $s$. Ngân sách: $\sum_sP_s\cdot(x_{is}-\omega_{is})\le0$.
+===
+A Walrasian equilibrium of the economy with $SL$ goods, with prices $P=(P_s)_s$ paid before $s$ is known. Budget: $\sum_sP_s\cdot(x_{is}-\omega_{is})\le0$.
+@@ def cân bằng có tài sản | equilibrium with assets
+Có $J$ tài sản. $R$ là ma trận $S\times J$, $R_{sj}$ là số tiền tài sản $j$ trả ở trạng thái $s$. Trước khi biết $s$, người $i$ chọn danh mục $\theta_i\in\mathbb{R}^J$ (có thể bán khống) với $q\cdot\theta_i\le0$. Sau khi biết $s$, mua hàng ở giá $p_s$ với $p_s\cdot(x_{is}-\omega_{is})\le(R\theta_i)_s$. Mọi người dự đoán đúng $p_s$. Cân bằng $(x,\theta,p,q)$: mỗi $i$ tối đa hóa $u_i$, $\sum_ix_i=\sum_i\omega_i$, $\sum_i\theta_i=0$. **Chứng khoán Arrow** là trường hợp $R$ là ma trận đơn vị. Thị trường **đầy đủ** nếu $\operatorname{rank}R=S$.
+===
+There are $J$ assets. $R$ is an $S\times J$ matrix and $R_{sj}$ is the money asset $j$ pays in state $s$. Before $s$ is known, person $i$ chooses a portfolio $\theta_i\in\mathbb{R}^J$ (short sales allowed) with $q\cdot\theta_i\le0$. After $s$ is known, goods are bought at prices $p_s$ with $p_s\cdot(x_{is}-\omega_{is})\le(R\theta_i)_s$. Everyone predicts $p_s$ correctly. An equilibrium $(x,\theta,p,q)$ has each $i$ maximizing $u_i$, $\sum_ix_i=\sum_i\omega_i$ and $\sum_i\theta_i=0$. **Arrow securities** are the case where $R$ is the identity matrix. Markets are **complete** if $\operatorname{rank}R=S$.
+@@ statement
+Cho mọi $u_i$ tăng chặt theo từng hàng ở từng trạng thái. (Nếu $u_i$ nhận giá trị $-\infty$ trên biên như với $\ln c$, chỉ cần điều này tại các điểm $u_i>-\infty$.)
+
+(a) **Hiệu quả.** Mọi phân bổ cân bằng Arrow–Debreu đều hiệu quả Pareto.
+
+(b) **Tương đương.** Cho $\operatorname{rank}R=S$.
+
+(i) Nếu $(x,P)$ là cân bằng Arrow–Debreu, thì với mọi $\pi\in\mathbb{R}^S_{++}$ có $\theta$ sao cho $(x,\theta,p,q)$ là cân bằng có tài sản, với $p_s=P_s/\pi_s$ và $q=R^\top\pi$.
+
+(ii) Nếu $(x,\theta,p,q)$ là cân bằng có tài sản, có $\pi\in\mathbb{R}^S_{++}$ duy nhất với $q=R^\top\pi$, và $(x,P)$ với $P_s=\pi_sp_s$ là cân bằng Arrow–Debreu.
+
+Vậy hai loại cân bằng có cùng tập phân bổ, và phân bổ đó hiệu quả.
+
+(c) **Không đầy đủ.** Nếu $\operatorname{rank}R<S$, phân bổ cân bằng có tài sản có thể không hiệu quả.
+
+Từ đây $L=1$, $u_i(x_i)=\sum_s\pi^0_sv_i(x_{is})$ với xác suất chung $\pi^0_s>0$, $v_i:\mathbb{R}_+\to\mathbb{R}\cup\{-\infty\}$ lõm chặt, liên tục, khả vi liên tục trên $(0,\infty)$, $v_i'>0$.
+
+(d) **Borch.** Cho $x_{is}>0$ và $\sum_ix_{is}=\bar\omega_s$ với mọi $s$. $x$ hiệu quả Pareto khi và chỉ khi có $\lambda\gg0$ và $\mu_s>0$ với $\lambda_iv_i'(x_{is})=\mu_s$ với mọi $i,s$.
+
+(e) **Gộp rủi ro.** Cho $x$ như ở (d) và hiệu quả Pareto. Khi đó $\bar\omega_s=\bar\omega_{s'}$ kéo theo $x_{is}=x_{is'}$ với mọi $i$, và $\bar\omega_s>\bar\omega_{s'}$ kéo theo $x_{is}>x_{is'}$ với mọi $i$. Nếu thêm $v_i$ khả vi liên tục hai lần với $v_i''<0$, thì với $\lambda$ cố định, $x_i$ là hàm khả vi của tổng hàng $W$, và
+$$\frac{dx_i}{dW}=\frac{T_i(x_i)}{\sum_jT_j(x_j)},\qquad T_i=-\frac{v_i'}{v_i''}.$$
+===
+Let every $u_i$ be strictly increasing in each good in each state. (If $u_i$ takes the value $-\infty$ on the boundary, as with $\ln c$, this is needed only where $u_i>-\infty$.)
+
+(a) **Efficiency.** Every Arrow–Debreu equilibrium allocation is Pareto efficient.
+
+(b) **Equivalence.** Let $\operatorname{rank}R=S$.
+
+(i) If $(x,P)$ is an Arrow–Debreu equilibrium, then for every $\pi\in\mathbb{R}^S_{++}$ there is $\theta$ such that $(x,\theta,p,q)$ is an equilibrium with assets, with $p_s=P_s/\pi_s$ and $q=R^\top\pi$.
+
+(ii) If $(x,\theta,p,q)$ is an equilibrium with assets, there is a unique $\pi\in\mathbb{R}^S_{++}$ with $q=R^\top\pi$, and $(x,P)$ with $P_s=\pi_sp_s$ is an Arrow–Debreu equilibrium.
+
+So the two kinds of equilibrium have the same set of allocations, and these are efficient.
+
+(c) **Incomplete markets.** If $\operatorname{rank}R<S$, an equilibrium allocation with assets can be inefficient.
+
+From here on $L=1$ and $u_i(x_i)=\sum_s\pi^0_sv_i(x_{is})$ with common probabilities $\pi^0_s>0$, where $v_i:\mathbb{R}_+\to\mathbb{R}\cup\{-\infty\}$ is strictly concave, continuous, continuously differentiable on $(0,\infty)$, $v_i'>0$.
+
+(d) **Borch.** Let $x_{is}>0$ and $\sum_ix_{is}=\bar\omega_s$ for all $s$. $x$ is Pareto efficient if and only if there are $\lambda\gg0$ and $\mu_s>0$ with $\lambda_iv_i'(x_{is})=\mu_s$ for all $i,s$.
+
+(e) **Pooling.** Let $x$ be as in (d) and Pareto efficient. Then $\bar\omega_s=\bar\omega_{s'}$ implies $x_{is}=x_{is'}$ for all $i$, and $\bar\omega_s>\bar\omega_{s'}$ implies $x_{is}>x_{is'}$ for all $i$. If in addition $v_i$ is twice continuously differentiable with $v_i''<0$, then for fixed $\lambda$, $x_i$ is a differentiable function of the total $W$, and
+$$\frac{dx_i}{dW}=\frac{T_i(x_i)}{\sum_jT_j(x_j)},\qquad T_i=-\frac{v_i'}{v_i''}.$$
+@@ cond span | Tài sản trải mọi trạng thái: $\operatorname{rank}R=S$ (cho (b)) | The assets span the states: $\operatorname{rank}R=S$ (for (b))
+@@ role
+Mọi cách chuyển tiền giữa các trạng thái đều làm được bằng một danh mục.
+===
+Every transfer of money between states can be made with some portfolio.
+@@ counter
+Hai trạng thái có xác suất $\frac12$, $v=\ln c$, $\omega_1=(3,1)$, $\omega_2=(1,3)$. Chỉ có một trái phiếu, $R=(1,1)^\top$. Ràng buộc $q\theta\le0$ với $q>0$ cho $\theta_i\le0$, nên không ai mua và không ai bán. Mỗi người có $\frac12\ln3=0{,}55$. Với hai chứng khoán Arrow, mỗi người tiêu dùng $2$ ở cả hai trạng thái và có $\ln2=0{,}69$.
+===
+Two states with probability $\frac12$, $v=\ln c$, $\omega_1=(3,1)$, $\omega_2=(1,3)$. There is only a bond, $R=(1,1)^\top$. The constraint $q\theta\le0$ with $q>0$ gives $\theta_i\le0$, so nobody buys and nobody sells. Each person has $\frac12\ln3=0.55$. With two Arrow securities each person consumes $2$ in both states and has $\ln2=0.69$.
+@@ weaker
+Nếu $(x,P)$ là cân bằng Arrow–Debreu, $p_s=P_s/\pi_s$, và với mọi $i$ véctơ $\big(p_s\cdot(x_{is}-\omega_{is})\big)_s$ thuộc $\operatorname{im}R$, thì $x$ vẫn là phân bổ của một cân bằng có tài sản dù $\operatorname{rank}R<S$. Có thể còn những cân bằng khác không hiệu quả.
+===
+If $(x,P)$ is an Arrow–Debreu equilibrium, $p_s=P_s/\pi_s$, and for every $i$ the vector $\big(p_s\cdot(x_{is}-\omega_{is})\big)_s$ is in $\operatorname{im}R$, then $x$ is still the allocation of an equilibrium with assets even if $\operatorname{rank}R<S$. There may be other equilibria that are inefficient.
+@@ cond - | Mọi người dự đoán đúng giá $p_s$ (cho (b)) | Everyone predicts the prices $p_s$ correctly (for (b))
+@@ role
+Để hai ngân sách, trả trước và trả theo từng bước, trùng nhau.
+===
+It makes the two budgets, paid in advance and paid in steps, coincide.
+@@ counter
+Một người định mua thêm $1$ đơn vị hàng ở trạng thái 1 và nghĩ $p_1=1$, nên chỉ chuyển $1$ đơn vị tiền vào đó. Nếu giá thật là $p_1=2$, người đó chỉ mua được nửa đơn vị. Hai ngân sách không còn trùng nhau, và bổ đề ở bước đầu không dùng được.
+===
+A person plans to buy $1$ extra unit in state 1 and expects $p_1=1$, so moves only $1$ unit of money there. If the actual price is $p_1=2$, only half a unit can be bought. The two budgets no longer coincide, and the lemma in the first step does not apply.
+@@ cond - | Xác suất chung (cho (d), (e)) | Common probabilities (for (d), (e))
+@@ role
+Để $\pi^0_s$ rút gọn khi so sánh tỷ lệ thay thế của hai người.
+===
+It makes $\pi^0_s$ cancel when the marginal rates of two people are compared.
+@@ counter
+$v=\ln c$ cho cả hai, người 1 tin $(0{,}6;\,0{,}4)$, người 2 tin $(0{,}4;\,0{,}6)$, tổng hàng là $4$ ở cả hai trạng thái. Với trọng số bằng nhau, phân bổ hiệu quả là $x_1=(2{,}4;\,1{,}6)$, $x_2=(1{,}6;\,2{,}4)$. Tổng không đổi mà tiêu dùng thay đổi: họ đánh cược với nhau.
+===
+$v=\ln c$ for both, person 1 believes $(0.6,\,0.4)$, person 2 believes $(0.4,\,0.6)$, and the total is $4$ in both states. With equal weights the efficient allocation is $x_1=(2.4,\,1.6)$, $x_2=(1.6,\,2.4)$. The total is constant but consumption is not: they bet against each other.
+@@ cond - | $v_i$ lõm (cho (d)), lõm chặt (cho (e)) | $v_i$ concave (for (d)), strictly concave (for (e))
+@@ role
+Tính lõm biến điều kiện bậc nhất thành đủ. Tính chặt cho mỗi người một mức tiêu dùng duy nhất ứng với $\mu_s$.
+===
+Concavity makes the first-order condition sufficient. Strictness gives each person a unique consumption level for each $\mu_s$.
+@@ counter
+Nếu cả hai trung lập với rủi ro, $v_i(c)=c$, mọi cách chia hết hàng đều hiệu quả, kể cả khi tiêu dùng dao động dù tổng không đổi.
+===
+If both are risk neutral, $v_i(c)=c$, every division that uses all goods is efficient, even if consumption fluctuates while the total is constant.
+@@ weaker
+Nếu đúng một người trung lập với rủi ro và những người khác ngại rủi ro, người trung lập gánh hết rủi ro ở mọi phân bổ hiệu quả mà tiêu dùng đều dương.
+===
+If exactly one person is risk neutral and the others are risk averse, that person bears all risk in every efficient allocation with positive consumption.
+@@ sketch
+(a) là định lý phúc lợi thứ nhất cho nền kinh tế $SL$ hàng. (b): chứng minh hai tập ngân sách trùng nhau. Chiều khó cần $q=R^\top\pi$: nếu một danh mục trả $0$ ở mọi trạng thái thì giá của nó phải bằng $0$, nên $q$ vuông góc với hạt nhân của $R$, và rank–nullity cho $\pi$. Không có cơ hội kiếm lời không rủi ro cho $\pi\gg0$. (d) so sánh tỷ lệ thay thế giữa hai trạng thái. (e) đọc từ $x_{is}=(v_i')^{-1}(\mu_s/\lambda_i)$.
+===
+(a) is the first welfare theorem for the economy with $SL$ goods. (b): show that the two budget sets coincide. The harder direction needs $q=R^\top\pi$: a portfolio that pays $0$ in every state must cost $0$, so $q$ is orthogonal to the kernel of $R$, and rank–nullity gives $\pi$. The absence of arbitrage gives $\pi\gg0$. (d) compares marginal rates between two states. (e) is read off $x_{is}=(v_i')^{-1}(\mu_s/\lambda_i)$.
+@@ step 1,2
+**(a) và bổ đề về ngân sách.** Cho $\operatorname{rank}R=S$, $\pi\gg0$, $q=R^\top\pi$, $P_s=\pi_sp_s$. Với mọi $x_i\in\mathbb{R}^{SL}_+$: có $\theta$ với $q\cdot\theta\le0$ và $p_s\cdot(x_{is}-\omega_{is})\le(R\theta)_s$ với mọi $s$, khi và chỉ khi $\sum_sP_s\cdot(x_{is}-\omega_{is})\le0$.
+--
+(a): $u_i$ tăng chặt nên LNS. Dùng định lý phúc lợi thứ nhất với $SL$ hàng.
+
+Bổ đề, chiều thuận: nhân từng bất đẳng thức với $\pi_s>0$ và cộng lại: $\sum_sP_s\cdot(x_{is}-\omega_{is})\le\pi\cdot R\theta=q\cdot\theta\le0$. Chiều ngược: đặt $\tau_s=p_s\cdot(x_{is}-\omega_{is})$. Vì $\operatorname{rank}R=S$, có $\theta$ với $R\theta=\tau$. Khi đó $q\cdot\theta=\pi\cdot\tau=\sum_sP_s\cdot(x_{is}-\omega_{is})\le0$.
+===
+**(a) and a lemma on budgets.** Let $\operatorname{rank}R=S$, $\pi\gg0$, $q=R^\top\pi$, $P_s=\pi_sp_s$. For every $x_i\in\mathbb{R}^{SL}_+$: there is $\theta$ with $q\cdot\theta\le0$ and $p_s\cdot(x_{is}-\omega_{is})\le(R\theta)_s$ for all $s$, if and only if $\sum_sP_s\cdot(x_{is}-\omega_{is})\le0$.
+--
+(a): $u_i$ is strictly increasing, hence LNS. Use the first welfare theorem with $SL$ goods.
+
+Lemma, first direction: multiply each inequality by $\pi_s>0$ and add: $\sum_sP_s\cdot(x_{is}-\omega_{is})\le\pi\cdot R\theta=q\cdot\theta\le0$. Second direction: let $\tau_s=p_s\cdot(x_{is}-\omega_{is})$. Since $\operatorname{rank}R=S$ there is $\theta$ with $R\theta=\tau$. Then $q\cdot\theta=\pi\cdot\tau=\sum_sP_s\cdot(x_{is}-\omega_{is})\le0$.
+@@ step 1
+**(b)(i).**
+--
+Theo bổ đề, $x_i$ mua được bằng tài sản và tối ưu trong cùng tập các giỏ mua được. Còn phải chọn $\theta_i$ có tổng bằng $0$. Với $i\ge2$ chọn $\theta_i$ với $(R\theta_i)_s=p_s\cdot(x_{is}-\omega_{is})$ và đặt $\theta_1=-\sum_{i\ge2}\theta_i$. Vì $\sum_i(x_{is}-\omega_{is})=0$, $(R\theta_1)_s=p_s\cdot(x_{1s}-\omega_{1s})$. Mọi $i$ có $q\cdot\theta_i=\sum_sP_s\cdot(x_{is}-\omega_{is})=0$ theo luật Walras.
+===
+**(b)(i).**
+--
+By the lemma $x_i$ is affordable with assets and optimal in the same set of affordable bundles. It remains to choose $\theta_i$ that sum to $0$. For $i\ge2$ choose $\theta_i$ with $(R\theta_i)_s=p_s\cdot(x_{is}-\omega_{is})$ and let $\theta_1=-\sum_{i\ge2}\theta_i$. Since $\sum_i(x_{is}-\omega_{is})=0$, $(R\theta_1)_s=p_s\cdot(x_{1s}-\omega_{1s})$. Every $i$ has $q\cdot\theta_i=\sum_sP_s\cdot(x_{is}-\omega_{is})=0$ by Walras' law.
+@@ step 1
+**(b)(ii).**
+--
+Không có danh mục $\eta$ với $q\cdot\eta\le0$, $R\eta\ge0$, $R\eta\ne0$: thêm $\eta$ vào $\theta_i$ thì có thêm tiền ở một trạng thái mà không mất gì, và mua thêm được hàng ở đó, trái với tối ưu.
+
+Nếu $R\eta=0$ thì $q\cdot\eta=0$. Thật vậy, giả sử $q\cdot\eta<0$ (nếu dương, đổi dấu $\eta$). Lấy $\eta'$ với $R\eta'=e_1$. Với $k$ lớn, $q\cdot(\eta'+k\eta)\le0$ và $R(\eta'+k\eta)=e_1$, trái với đoạn trên. Vậy $q$ vuông góc với $\ker R$. Theo phần (b) của thẻ Hạng và hạt nhân, áp dụng cho $R^\top$, $q=R^\top\pi$ với một $\pi$. $\pi$ duy nhất vì $\operatorname{rank}R^\top=S$ nên $\ker R^\top=\{0\}$. Lấy $\eta^s$ với $R\eta^s=e_s$: $\pi_s=\pi\cdot R\eta^s=q\cdot\eta^s>0$ theo đoạn đầu.
+
+Bổ đề áp dụng: $x_i$ tối ưu trong ngân sách Arrow–Debreu ở giá $P_s=\pi_sp_s$. Vì $u_i$ tăng chặt, $p_s\gg0$, nên $P\gg0$. Thị trường hàng khớp theo giả thiết.
+===
+**(b)(ii).**
+--
+There is no portfolio $\eta$ with $q\cdot\eta\le0$, $R\eta\ge0$, $R\eta\ne0$: adding $\eta$ to $\theta_i$ would give extra money in some state at no cost, and more goods could be bought there, against optimality.
+
+If $R\eta=0$ then $q\cdot\eta=0$. Indeed, suppose $q\cdot\eta<0$ (if positive, change the sign of $\eta$). Take $\eta'$ with $R\eta'=e_1$. For large $k$, $q\cdot(\eta'+k\eta)\le0$ and $R(\eta'+k\eta)=e_1$, against the previous paragraph. So $q$ is orthogonal to $\ker R$. By part (b) of the card on rank and kernel, applied to $R^\top$, $q=R^\top\pi$ for some $\pi$. It is unique because $\operatorname{rank}R^\top=S$ and so $\ker R^\top=\{0\}$. Take $\eta^s$ with $R\eta^s=e_s$: $\pi_s=\pi\cdot R\eta^s=q\cdot\eta^s>0$ by the first paragraph.
+
+The lemma applies: $x_i$ is optimal in the Arrow–Debreu budget at prices $P_s=\pi_sp_s$. As $u_i$ is strictly increasing, $p_s\gg0$, so $P\gg0$. Goods markets clear by assumption.
+@@ step 3,4
+**(d).**
+--
+Đủ. Cho $y$ khả thi. Với $y_{is}\ge0$, tính lõm cho $v_i(y_{is})\le v_i(x_{is})+v_i'(x_{is})(y_{is}-x_{is})$. Nhân với $\lambda_i\pi^0_s$ và cộng lại:
+$$\sum_i\lambda_iu_i(y_i)\le\sum_i\lambda_iu_i(x_i)+\sum_s\pi^0_s\mu_s\sum_i(y_{is}-x_{is})\le\sum_i\lambda_iu_i(x_i).$$
+Vì $\lambda\gg0$, $y$ không thể là cải thiện Pareto.
+
+Cần. Nếu $\dfrac{v_i'(x_{is})}{v_i'(x_{is'})}>\dfrac{v_j'(x_{js})}{v_j'(x_{js'})}$ với một cặp người và một cặp trạng thái, chọn $\kappa$ nằm giữa hai tỷ số nhân với $\pi^0_s/\pi^0_{s'}$. Người $j$ chuyển $\varepsilon$ đơn vị ở $s$ cho $i$ để đổi lấy $\kappa\varepsilon$ đơn vị ở $s'$. Với $\varepsilon$ nhỏ cả hai tốt hơn, khả thi vì tiêu dùng dương. Mâu thuẫn. Vậy $v_i'(x_{is})/v_i'(x_{i1})$ không phụ thuộc $i$. Đặt $\lambda_i=1/v_i'(x_{i1})$ và $\mu_s$ là tỷ số chung.
+===
+**(d).**
+--
+Sufficiency. Let $y$ be feasible. For $y_{is}\ge0$ concavity gives $v_i(y_{is})\le v_i(x_{is})+v_i'(x_{is})(y_{is}-x_{is})$. Multiply by $\lambda_i\pi^0_s$ and add:
+$$\sum_i\lambda_iu_i(y_i)\le\sum_i\lambda_iu_i(x_i)+\sum_s\pi^0_s\mu_s\sum_i(y_{is}-x_{is})\le\sum_i\lambda_iu_i(x_i).$$
+Since $\lambda\gg0$, $y$ cannot be a Pareto improvement.
+
+Necessity. If $\dfrac{v_i'(x_{is})}{v_i'(x_{is'})}>\dfrac{v_j'(x_{js})}{v_j'(x_{js'})}$ for some pair of people and some pair of states, choose $\kappa$ between the two ratios multiplied by $\pi^0_s/\pi^0_{s'}$. Person $j$ gives $\varepsilon$ units in $s$ to $i$ in exchange for $\kappa\varepsilon$ units in $s'$. For small $\varepsilon$ both gain, and this is feasible because consumption is positive. Contradiction. So $v_i'(x_{is})/v_i'(x_{i1})$ does not depend on $i$. Let $\lambda_i=1/v_i'(x_{i1})$ and let $\mu_s$ be the common ratio.
+@@ step 3,4
+**(e).**
+--
+$v_i'$ giảm chặt, nên $x_{is}$ là hàm giảm chặt của $\mu_s$ khi $\lambda_i$ cố định. Tổng theo $i$ cũng giảm chặt theo $\mu_s$. Nếu $\bar\omega_s=\bar\omega_{s'}$ thì $\mu_s=\mu_{s'}$, nên $x_{is}=x_{is'}$. Nếu $\bar\omega_s>\bar\omega_{s'}$ thì $\mu_s<\mu_{s'}$, nên $x_{is}>x_{is'}$ với mọi $i$.
+
+Khi $v_i''<0$, hàm ngược của $v_i'$ khả vi, và $\sum_i(v_i')^{-1}(\mu/\lambda_i)$ có đạo hàm âm theo $\mu$, nên $\mu$ và $x_i$ là hàm khả vi của $W$. Lấy đạo hàm loga của $\lambda_iv_i'(x_i(W))=\mu(W)$: $\dfrac{v_i''}{v_i'}x_i'(W)=\dfrac{\mu'}{\mu}$, tức $x_i'(W)=-T_i\dfrac{\mu'}\mu$. Vì $\sum_ix_i'(W)=1$, $-\dfrac{\mu'}\mu=\dfrac1{\sum_jT_j}$.
+===
+**(e).**
+--
+$v_i'$ is strictly decreasing, so $x_{is}$ is a strictly decreasing function of $\mu_s$ for fixed $\lambda_i$. The sum over $i$ is also strictly decreasing in $\mu_s$. If $\bar\omega_s=\bar\omega_{s'}$ then $\mu_s=\mu_{s'}$, so $x_{is}=x_{is'}$. If $\bar\omega_s>\bar\omega_{s'}$ then $\mu_s<\mu_{s'}$, so $x_{is}>x_{is'}$ for all $i$.
+
+When $v_i''<0$ the inverse of $v_i'$ is differentiable, and $\sum_i(v_i')^{-1}(\mu/\lambda_i)$ has a negative derivative in $\mu$, so $\mu$ and $x_i$ are differentiable functions of $W$. Take the logarithmic derivative of $\lambda_iv_i'(x_i(W))=\mu(W)$: $\dfrac{v_i''}{v_i'}x_i'(W)=\dfrac{\mu'}{\mu}$, that is $x_i'(W)=-T_i\dfrac{\mu'}\mu$. Since $\sum_ix_i'(W)=1$, $-\dfrac{\mu'}\mu=\dfrac1{\sum_jT_j}$.
+@@ step
+**(c).**
+--
+Phản ví dụ của điều kiện đầu là chứng minh: $\theta_1=\theta_2=0$ là danh mục duy nhất thỏa $q\theta_i\le0$ và $\theta_1+\theta_2=0$ với $q>0$, và $q\le0$ không thể là giá cân bằng vì trái phiếu trả tiền ở mọi trạng thái. Phân bổ cân bằng là $\omega$, và $x_1=x_2=(2,2)$ tốt hơn cho cả hai.
+===
+**(c).**
+--
+The counterexample to the first condition is the proof: $\theta_1=\theta_2=0$ is the only pair of portfolios with $q\theta_i\le0$ and $\theta_1+\theta_2=0$ when $q>0$, and $q\le0$ cannot be an equilibrium price because the bond pays in every state. The equilibrium allocation is $\omega$, and $x_1=x_2=(2,2)$ is better for both.
+@@ use Townsend (1994) | Townsend (1994)
+Kiểm định (e) với dữ liệu hộ ở ba làng Ấn Độ: khi đã kiểm soát tiêu dùng bình quân của làng, thu nhập riêng của hộ không được ảnh hưởng tới tiêu dùng. Giả thuyết đầy đủ bị bác bỏ về thống kê, nhưng tiêu dùng của các hộ đi cùng nhau và ít phụ thuộc vào cú sốc riêng.
+===
+A test of (e) with household data from three Indian villages: once average village consumption is controlled for, a household's own income should not affect its consumption. The full model is rejected statistically, but household consumptions move together and depend little on idiosyncratic shocks.
+@@ use Arrow (1964) | Arrow (1964)
+Cần $S+L$ thị trường thay vì $SL$: $S$ chứng khoán trước khi biết trạng thái, rồi $L$ chợ hàng ở trạng thái xảy ra. Bài này cũng bàn vai trò của tính ngại rủi ro.
+===
+$S+L$ markets are needed instead of $SL$: $S$ securities before the state is known, then $L$ goods markets in the state that occurs. The paper also discusses the role of risk aversion.
+@@ pit
+**Đếm tài sản thay vì tính hạng.** Mười tài sản vẫn có thể không đầy đủ nếu trong đó có ít hơn $S$ tài sản có lợi tức độc lập tuyến tính. Khi hai tài sản gần giống nhau, thị trường vẫn đầy đủ nhưng danh mục cần có rất lớn (xem mô phỏng).
+===
+**Counting assets instead of computing the rank.** Ten assets can still be incomplete if fewer than $S$ of them have linearly independent payoffs. When two assets are almost the same, markets are still complete but the portfolios needed are very large (see the simulation).
+@@ pit
+**Hiểu chia sẻ rủi ro đầy đủ là tiêu dùng không đổi.** Chỉ rủi ro riêng bị loại. Rủi ro chung vẫn còn, và được chia theo mức chịu rủi ro $T_i$.
+===
+**Reading full risk sharing as constant consumption.** Only individual risk is removed. Aggregate risk remains and is divided in proportion to risk tolerance $T_i$.
+@@ ex 1
+Hai trạng thái xác suất $\frac12$, $v=\ln c$ cho cả hai, $\omega_1=(3,1)$, $\omega_2=(1,1)$. (a) Tìm cân bằng Arrow–Debreu (đặt $P_1=1$). (b) Tìm danh mục khi có hai chứng khoán Arrow, với giá hàng ở mỗi trạng thái là $1$. (c) Thay bằng một trái phiếu trả $(1,1)$ và một cổ phiếu trả $(4,2)$. Tìm giá và danh mục của người 1.
+===
+Two states with probability $\frac12$, $v=\ln c$ for both, $\omega_1=(3,1)$, $\omega_2=(1,1)$. (a) Find the Arrow–Debreu equilibrium (set $P_1=1$). (b) Find the portfolios with two Arrow securities when the price of the good is $1$ in each state. (c) Use instead a bond paying $(1,1)$ and a stock paying $(4,2)$. Find the prices and person 1's portfolio.
+@@ hint
+Với lợi ích loga, mỗi người nhận một phần cố định của tổng hàng, bằng phần của mình trong tổng của cải.
+===
+With logarithmic utility each person receives a constant share of the total, equal to their share of total wealth.
+@@ sol
+(a) Tổng hàng $(4,2)$. Giá tỷ lệ với $1/\bar\omega_s$: $P=(1,2)$. Của cải là $5$ và $3$. Người 1 nhận $\frac58$: $x_1=(2{,}5;\,1{,}25)$, $x_2=(1{,}5;\,0{,}75)$. Kiểm tra: người 1 tiêu $2{,}5$ cho mỗi trạng thái, đúng nửa của cải.
+
+(b) $q=(1,2)$, $\theta_1=x_1-\omega_1=(-0{,}5;\,0{,}25)$, chi phí $-0{,}5+0{,}5=0$.
+
+(c) $q=R^\top\pi$ với $\pi=(1,2)$: trái phiếu $3$, cổ phiếu $4+4=8$. Giải $a+4b=-0{,}5$, $a+2b=0{,}25$: $b=-0{,}375$, $a=1$. Chi phí $3-3=0$. Người 1 bán cổ phiếu và mua trái phiếu vì tài sản của mình đã nhạy hơn mức trung bình với trạng thái tốt.
+===
+(a) The total is $(4,2)$. Prices are proportional to $1/\bar\omega_s$: $P=(1,2)$. Wealths are $5$ and $3$. Person 1 receives $\frac58$: $x_1=(2.5,\,1.25)$, $x_2=(1.5,\,0.75)$. Check: person 1 spends $2.5$ on each state, half of wealth.
+
+(b) $q=(1,2)$, $\theta_1=x_1-\omega_1=(-0.5,\,0.25)$, at cost $-0.5+0.5=0$.
+
+(c) $q=R^\top\pi$ with $\pi=(1,2)$: bond $3$, stock $4+4=8$. Solve $a+4b=-0.5$, $a+2b=0.25$: $b=-0.375$, $a=1$. The cost is $3-3=0$. Person 1 sells stock and buys bonds because their endowment is already more exposed than average to the good state.
+@@ ex 2
+**Quy tắc chia tuyến tính.** (a) $v_i(c)=-e^{-c/T_i}$, $T_i>0$. Xét phân bổ hiệu quả có tiêu dùng dương. Chứng minh $x_i(W)=\frac{T_i}{\sum_jT_j}W+b_i$ với $\sum_ib_i=0$. $b_i$ phụ thuộc gì? (b) $v_i(c)=\frac{c^{1-\gamma}}{1-\gamma}$ với cùng $\gamma>0$, $\gamma\ne1$. Chứng minh $x_i(W)=k_iW$. (c) Hai người có $\gamma_1=1$, $\gamma_2=2$ (CRRA). Khi $W$ tăng, phần của ai tăng?
+===
+**Linear sharing rules.** (a) $v_i(c)=-e^{-c/T_i}$, $T_i>0$. Consider an efficient allocation with positive consumption. Show that $x_i(W)=\frac{T_i}{\sum_jT_j}W+b_i$ with $\sum_ib_i=0$. What does $b_i$ depend on? (b) $v_i(c)=\frac{c^{1-\gamma}}{1-\gamma}$ with the same $\gamma>0$, $\gamma\ne1$. Show that $x_i(W)=k_iW$. (c) Two people have $\gamma_1=1$, $\gamma_2=2$ (CRRA). When $W$ rises, whose share rises?
+@@ hint
+(c) $T_i(c)=c/\gamma_i$. Tính đạo hàm của $x_1/W$.
+===
+(c) $T_i(c)=c/\gamma_i$. Differentiate $x_1/W$.
+@@ sol
+(a) $T_i(c)=T_i$ là hằng số, nên $dx_i/dW=T_i/\sum_jT_j$; lấy tích phân. Từ $\frac{\lambda_i}{T_i}e^{-x_i/T_i}=\mu$: $x_i=T_i\ln\frac{\lambda_i}{T_i}-T_i\ln\mu$, nên $b_i=T_i\ln\frac{\lambda_i}{T_i}-\frac{T_i}{\sum_jT_j}\sum_jT_j\ln\frac{\lambda_j}{T_j}$. $b_i$ chỉ phụ thuộc trọng số và các $T_j$, không phụ thuộc trạng thái.
+
+(b) $\lambda_ix_i^{-\gamma}=\mu$ cho $x_i=\lambda_i^{1/\gamma}\mu^{-1/\gamma}$. Cộng lại, $x_i=\dfrac{\lambda_i^{1/\gamma}}{\sum_j\lambda_j^{1/\gamma}}W$.
+
+(c) $\dfrac{d\ln x_1}{d\ln W}=\dfrac{W}{x_1}\cdot\dfrac{x_1/\gamma_1}{x_1/\gamma_1+x_2/\gamma_2}=\dfrac{W}{x_1+x_2/2}>1$ vì $x_1+\frac{x_2}2<x_1+x_2=W$. Phần của người 1, người ít ngại rủi ro hơn, tăng theo $W$. Người đó gánh nhiều rủi ro chung hơn phần tiêu dùng trung bình của mình.
+===
+(a) $T_i(c)=T_i$ is constant, so $dx_i/dW=T_i/\sum_jT_j$; integrate. From $\frac{\lambda_i}{T_i}e^{-x_i/T_i}=\mu$: $x_i=T_i\ln\frac{\lambda_i}{T_i}-T_i\ln\mu$, so $b_i=T_i\ln\frac{\lambda_i}{T_i}-\frac{T_i}{\sum_jT_j}\sum_jT_j\ln\frac{\lambda_j}{T_j}$. It depends only on the weights and the $T_j$, not on the state.
+
+(b) $\lambda_ix_i^{-\gamma}=\mu$ gives $x_i=\lambda_i^{1/\gamma}\mu^{-1/\gamma}$. Adding up, $x_i=\dfrac{\lambda_i^{1/\gamma}}{\sum_j\lambda_j^{1/\gamma}}W$.
+
+(c) $\dfrac{d\ln x_1}{d\ln W}=\dfrac{W}{x_1}\cdot\dfrac{x_1/\gamma_1}{x_1/\gamma_1+x_2/\gamma_2}=\dfrac{W}{x_1+x_2/2}>1$ because $x_1+\frac{x_2}2<x_1+x_2=W$. The share of person 1, who is less risk averse, rises with $W$. That person bears more aggregate risk than in proportion to their consumption.
+@@ ex 3
+**Quyền chọn làm đầy đủ thị trường.** Một cổ phiếu trả $d_1<d_2<\dots<d_S$ ở $S$ trạng thái, $S\ge2$. Quyền chọn mua với giá thực hiện $k$ trả $\max\{d_s-k,0\}$. (a) Chứng minh trái phiếu trả $1$ ở mọi trạng thái cùng $S-1$ quyền chọn với giá thực hiện $d_1,\dots,d_{S-1}$ làm thị trường đầy đủ. (b) Cho $S\ge3$, $d_s=d_1+(s-1)h$ và $C(k)$ là giá quyền chọn với giá thực hiện $k$. Chứng minh giá trạng thái là $\pi_s=\dfrac{C(d_{s-1})-2C(d_s)+C(d_{s+1})}{h}$ với $1<s<S$. (c) Suy ra trong cân bằng, giá quyền chọn phải lồi theo giá thực hiện trên lưới này.
+===
+**Options complete the market.** A stock pays $d_1<d_2<\dots<d_S$ in the $S$ states, $S\ge2$. A call option with strike $k$ pays $\max\{d_s-k,0\}$. (a) Show that a bond paying $1$ in every state together with the $S-1$ calls with strikes $d_1,\dots,d_{S-1}$ makes the market complete. (b) Let $S\ge3$, $d_s=d_1+(s-1)h$ and let $C(k)$ be the price of the call with strike $k$. Show that the state price is $\pi_s=\dfrac{C(d_{s-1})-2C(d_s)+C(d_{s+1})}{h}$ for $1<s<S$. (c) Conclude that in equilibrium call prices must be convex in the strike on this grid.
+@@ hint
+(a) Viết bảng lợi tức và nhìn các số $0$.
+===
+(a) Write the payoff table and look at the zeros.
+@@ hint
+(b) Mua một quyền chọn ở $d_{s-1}$, bán hai ở $d_s$, mua một ở $d_{s+1}$. Danh mục này trả gì?
+===
+(b) Buy one call at $d_{s-1}$, sell two at $d_s$, buy one at $d_{s+1}$. What does this portfolio pay?
+@@ sol
+(a) Cột trái phiếu là $(1,\dots,1)^\top$. Cột quyền chọn thứ $j$ có số $0$ ở các dòng $s\le j$ và $d_s-d_j>0$ ở các dòng $s>j$. Xếp cột trái phiếu trước, ma trận $S\times S$ là tam giác dưới với đường chéo $1,\ d_2-d_1,\dots,d_S-d_{S-1}$, đều dương. Định thức khác $0$, nên hạng bằng $S$.
+
+(b) Danh mục trả $(d_t-d_{s-1})^+-2(d_t-d_s)^++(d_t-d_{s+1})^+$. Với $t\le s-1$: $0$. Với $t=s$: $h$. Với $t\ge s+1$: $(t-s+1)h-2(t-s)h+(t-s-1)h=0$. Vậy nó trả $h$ ở đúng trạng thái $s$, và giá là $h\pi_s$ vì $q=R^\top\pi$. (Quyền chọn với giá thực hiện $d_S$ trả $0$ ở mọi trạng thái nên giá $0$.)
+
+(c) Theo (b) của phát biểu, $\pi_s>0$ trong cân bằng, nên sai phân bậc hai của $C$ dương: $C$ lồi chặt trên lưới. Nếu không, danh mục ở (b) là một cơ hội kiếm lời không rủi ro.
+===
+(a) The bond column is $(1,\dots,1)^\top$. The column of the $j$-th call has $0$ in rows $s\le j$ and $d_s-d_j>0$ in rows $s>j$. With the bond first, the $S\times S$ matrix is lower triangular with diagonal $1,\ d_2-d_1,\dots,d_S-d_{S-1}$, all positive. The determinant is not $0$, so the rank is $S$.
+
+(b) The portfolio pays $(d_t-d_{s-1})^+-2(d_t-d_s)^++(d_t-d_{s+1})^+$. For $t\le s-1$: $0$. For $t=s$: $h$. For $t\ge s+1$: $(t-s+1)h-2(t-s)h+(t-s-1)h=0$. So it pays $h$ in state $s$ only, and its price is $h\pi_s$ because $q=R^\top\pi$. (The call with strike $d_S$ pays $0$ in every state, so its price is $0$.)
+
+(c) By (b) of the statement $\pi_s>0$ in equilibrium, so the second difference of $C$ is positive: $C$ is strictly convex on the grid. Otherwise the portfolio in (b) would be an arbitrage.
+@@ note $\pi_s$
+giá trạng thái: giá trả trước cho một đơn vị tiền ở trạng thái $s$
+===
+state price: the price paid in advance for one unit of money in state $s$
+@@ note $\pi^0_s$
+xác suất của trạng thái $s$
+===
+probability of state $s$
+@@ note $T_i$
+mức chịu rủi ro, nghịch đảo của hệ số Arrow–Pratt
+===
+risk tolerance, the inverse of the Arrow–Pratt coefficient
+@@ src echenique-ge | Proposition 88 (Arrow–Debreu and Radner equilibria) | 78 | 78 | 15.3 | verified
+@@ src arrow-1964 | Theorems 1 and 2 | - | 92 | 2 | verified
+@@ src ocw-14123-ch3 | Optimal risk sharing | 9 | 27 | 3.2 | verified
+@@ src borch-1962 | Abstract | - | 424 | - | verified
+@@ src wilson-1968 | Abstract | - | 119 | - | verified
+@@ src townsend-1994 | Abstract | - | 539 | - | verified
+@@ src geanakoplos-polemarchakis-1986 | Abstract | - | - | - | verified
+@@ src mwg | 19.C to 19.F | - | - | 19 | to_check

@@ -267,14 +267,16 @@
      "en": "General equilibrium"
     },
     "desc": {
-     "vi": "Hộp Edgeworth, các định lý phúc lợi, tồn tại cân bằng.",
-     "en": "The Edgeworth box, welfare theorems, existence."
+     "vi": "Cân bằng Walras, hai định lý phúc lợi, tồn tại, định lý SMD, duy nhất và ổn định, core, chứng khoán Arrow và chia sẻ rủi ro.",
+     "en": "Walrasian equilibrium, the two welfare theorems, existence, the SMD theorem, uniqueness and stability, the core, Arrow securities and risk sharing."
     },
     "prereqs": [
+     "2.1",
+     "2.7",
      "1.7"
     ],
     "drawing": "edge",
-    "status": "planned"
+    "status": "open"
    },
    {
     "id": "2.3",

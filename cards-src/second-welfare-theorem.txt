@@ -1,0 +1,230 @@
+@@ id second-welfare-theorem | second-welfare-theorem | 2 | 2.2 | 3 | first-welfare-theorem separating-hyperplane
+@@ title
+Định lý phúc lợi thứ hai
+===
+The second welfare theorem
+@@ hook
+Xã hội chọn một phân bổ hiệu quả bất kỳ. Có thể đạt nó chỉ bằng cách chia lại tài sản rồi để thị trường chạy không? Siêu phẳng tách cho gần hết câu trả lời, và phần còn thiếu nhỏ hơn nhưng có thật.
+===
+Society picks any efficient allocation. Can it be reached by redistributing wealth and then letting markets work? A separating hyperplane gives almost the whole answer, and the missing part is small but real.
+@@ intuition
+Gộp mọi tổng hàng đủ để làm mọi người tốt hơn thành một tập $V$. Vì phân bổ là hiệu quả, tổng hàng đang có nằm ngoài $V$. Nếu $V$ lồi, một siêu phẳng tách được, và hệ số của siêu phẳng là giá.
+
+Nhưng tách chỉ nói rằng giỏ tốt hơn **không rẻ hơn**. Người tiêu dùng tối đa hóa cần giỏ tốt hơn phải **đắt hơn**. Hai câu này trùng nhau khi người đó có thể mua một thứ rẻ hơn giỏ của mình. Người có của cải bằng $0$ thì không.
+===
+Collect into a set $V$ all totals of goods that would be enough to make everyone better off. Because the allocation is efficient, the available total lies outside $V$. If $V$ is convex a hyperplane separates them, and its coefficients are prices.
+
+But separation says only that better bundles are **not cheaper**. A maximizing consumer needs better bundles to be **more expensive**. The two statements coincide when the person can afford something cheaper than their own bundle. A person with zero wealth cannot.
+@@ def cân bằng có chuyển nhượng | equilibrium with transfers
+$(x^*,p,T)$ với $p\ne0$, $\sum_iT_i=0$, $\sum_ix_i^*=\bar\omega$, và $x_i^*$ tối đa hóa $u_i$ trên $\{x\in\mathbb{R}^L_+:p\cdot x\le p\cdot\omega_i+T_i\}$ với mọi $i$.
+===
+$(x^*,p,T)$ with $p\ne0$, $\sum_iT_i=0$, $\sum_ix_i^*=\bar\omega$, and $x_i^*$ maximizing $u_i$ on $\{x\in\mathbb{R}^L_+:p\cdot x\le p\cdot\omega_i+T_i\}$ for every $i$.
+@@ def tựa cân bằng (quasi-equilibrium) | quasi-equilibrium
+Như trên, nhưng điều kiện tối đa hóa được thay bằng: $p\cdot x_i^*\le p\cdot\omega_i+T_i$, và nếu $u_i(y)>u_i(x_i^*)$ thì $p\cdot y\ge p\cdot\omega_i+T_i$.
+===
+As above, with maximization replaced by: $p\cdot x_i^*\le p\cdot\omega_i+T_i$, and if $u_i(y)>u_i(x_i^*)$ then $p\cdot y\ge p\cdot\omega_i+T_i$.
+@@ def điểm rẻ hơn (cheaper point) | cheaper point
+Một $y'\in\mathbb{R}^L_+$ với $p\cdot y'<p\cdot x_i^*$. Khi $p\ge0$, điểm như vậy tồn tại khi và chỉ khi $p\cdot x_i^*>0$ (lấy $y'=0$).
+===
+A $y'\in\mathbb{R}^L_+$ with $p\cdot y'<p\cdot x_i^*$. When $p\ge0$, such a point exists if and only if $p\cdot x_i^*>0$ (take $y'=0$).
+@@ statement
+Cho mọi $u_i:\mathbb{R}^L_+\to\mathbb{R}$ liên tục, tựa lõm và không bão hòa địa phương. Cho $x^*$ hiệu quả Pareto với $\sum_ix_i^*=\bar\omega$.
+
+(a) **Giá hỗ trợ.** Có $p\ne0$ sao cho với mọi $i$: $u_i(y)\ge u_i(x_i^*)$ kéo theo $p\cdot y\ge p\cdot x_i^*$. Với $T_i=p\cdot(x_i^*-\omega_i)$, $(x^*,p,T)$ là tựa cân bằng.
+
+(b) **Từ tựa cân bằng tới cân bằng.** Nếu người $i$ có điểm rẻ hơn, $x_i^*$ tối đa hóa $u_i$ trên $\{y\in\mathbb{R}^L_+:p\cdot y\le p\cdot x_i^*\}$. Nếu mọi người đều có, $(x^*,p,T)$ là cân bằng có chuyển nhượng.
+
+(c) **Điều kiện dễ kiểm tra.** Nếu mọi $u_i$ tăng chặt theo từng hàng và $\bar\omega\gg0$, thì $p\gg0$ và $(x^*,p,T)$ là cân bằng có chuyển nhượng, kể cả khi vài $x_i^*$ bằng $0$.
+
+(d) **Có sản xuất.** Cho $(x^*,y^*)$ hiệu quả trong kinh tế có sản xuất, $\sum_ix_i^*=\bar\omega+\sum_jy_j^*$, và $Y=\sum_jY_j$ lồi. Khi đó có $p\ne0$ thỏa kết luận về người tiêu dùng ở (a), và $p\cdot y_j^*\ge p\cdot y$ với mọi $y\in Y_j$ và mọi $j$. (b) giữ nguyên, với $T_i=p\cdot x_i^*-p\cdot\omega_i-\sum_j\theta_{ij}\,p\cdot y_j^*$, cũng có tổng bằng $0$.
+===
+Let every $u_i:\mathbb{R}^L_+\to\mathbb{R}$ be continuous, quasi-concave and locally nonsatiated. Let $x^*$ be Pareto efficient with $\sum_ix_i^*=\bar\omega$.
+
+(a) **Supporting prices.** There is $p\ne0$ such that for every $i$, $u_i(y)\ge u_i(x_i^*)$ implies $p\cdot y\ge p\cdot x_i^*$. With $T_i=p\cdot(x_i^*-\omega_i)$, $(x^*,p,T)$ is a quasi-equilibrium.
+
+(b) **From quasi-equilibrium to equilibrium.** If person $i$ has a cheaper point, $x_i^*$ maximizes $u_i$ on $\{y\in\mathbb{R}^L_+:p\cdot y\le p\cdot x_i^*\}$. If everyone has one, $(x^*,p,T)$ is an equilibrium with transfers.
+
+(c) **A condition that is easy to check.** If every $u_i$ is strictly increasing in each good and $\bar\omega\gg0$, then $p\gg0$ and $(x^*,p,T)$ is an equilibrium with transfers, even if some $x_i^*$ are $0$.
+
+(d) **With production.** Let $(x^*,y^*)$ be efficient in the economy with production, $\sum_ix_i^*=\bar\omega+\sum_jy_j^*$, and let $Y=\sum_jY_j$ be convex. Then there is $p\ne0$ with the conclusion about consumers in (a), and $p\cdot y_j^*\ge p\cdot y$ for all $y\in Y_j$ and all $j$. (b) is unchanged, with $T_i=p\cdot x_i^*-p\cdot\omega_i-\sum_j\theta_{ij}\,p\cdot y_j^*$, which also sum to $0$.
+@@ cond convex | $u_i$ tựa lõm | $u_i$ is quasi-concave
+@@ role
+Làm $V$ lồi, để có siêu phẳng tách.
+===
+It makes $V$ convex, so that a separating hyperplane exists.
+@@ counter
+$u_1=x^2+y^2$, $u_2=\sqrt{xy}$, $\bar\omega=(2,2)$. Phân bổ $x_1^*=(0;\,1{,}5)$, $x_2^*=(2;\,0{,}5)$ hiệu quả. Người 2 ở phần trong nên giá duy nhất có thể là $p$ tỷ lệ với $(1,4)$. Ở giá đó giỏ của người 1 có giá trị $6$, và $(5,0)$ rẻ hơn mà cho $u_1=25>2{,}25$. Không có cả tựa cân bằng.
+===
+$u_1=x^2+y^2$, $u_2=\sqrt{xy}$, $\bar\omega=(2,2)$. The allocation $x_1^*=(0,\,1.5)$, $x_2^*=(2,\,0.5)$ is efficient. Person 2 is in the interior, so the only possible price is proportional to $(1,4)$. At that price person 1's bundle is worth $6$, and $(5,0)$ is cheaper and gives $u_1=25>2.25$. There is not even a quasi-equilibrium.
+@@ cond cheaper | Có điểm rẻ hơn: $p\cdot x_i^*>0$ (cho (b)) | A cheaper point: $p\cdot x_i^*>0$ (for (b))
+@@ role
+Biến câu không rẻ hơn thành câu đắt hơn.
+===
+It turns not cheaper into more expensive.
+@@ counter
+Kiểu ví dụ của Arrow. $u_1=\sqrt x+y$, $u_2=x$, $\bar\omega=(2,2)$, $x_1^*=(0,2)$, $x_2^*=(2,0)$. Phân bổ hiệu quả. Đỡ người 1 cần $p_1x\ge p_2\sqrt x$ với mọi $x>0$ nhỏ, nên $p_2\le0$; và $p_2\ge0$ vì $u_1$ tăng theo hàng 2. Vậy $p$ tỷ lệ với $(1,0)$, và đây là tựa cân bằng. Nhưng người 1 có của cải $0$, hàng 2 miễn phí, nên người đó muốn vô hạn hàng 2. Không có cân bằng có chuyển nhượng nào cho phân bổ này.
+===
+An example in the style of Arrow. $u_1=\sqrt x+y$, $u_2=x$, $\bar\omega=(2,2)$, $x_1^*=(0,2)$, $x_2^*=(2,0)$. The allocation is efficient. Supporting person 1 needs $p_1x\ge p_2\sqrt x$ for all small $x>0$, so $p_2\le0$; and $p_2\ge0$ because $u_1$ increases in good 2. Hence $p$ is proportional to $(1,0)$, and this is a quasi-equilibrium. But person 1 has wealth $0$ and good 2 is free, so that person wants an infinite amount of it. No equilibrium with transfers gives this allocation.
+@@ weaker
+Theo (c), chỉ cần mọi $u_i$ tăng chặt theo từng hàng. Ở phản ví dụ, $u_2$ không tăng theo hàng 2.
+===
+By (c) it is enough that every $u_i$ is strictly increasing in each good. In the counterexample $u_2$ does not increase in good 2.
+@@ cond - | Không bão hòa địa phương | Local nonsatiation
+@@ role
+Để tập giỏ tốt hơn chặt khác rỗng và ở sát $x_i^*$, nhờ đó qua giới hạn được ở bước 2.
+===
+It makes the set of strictly better bundles nonempty and arbitrarily close to $x_i^*$, which is what the limit in step 2 needs.
+@@ counter
+Một người có $u=\min\{x+y,\,1\}$, $\bar\omega=(2,2)$. $x^*=(2,2)$ hiệu quả vì $u$ đã lớn nhất. Với mọi $p\ge0$, $p\ne0$, các giỏ $(1,0)$ và $(0,1)$ cũng cho $u=1$, và cả hai rẻ hơn $x^*$. Vậy (a) sai với mọi $p\ge0$. Nếu $p$ có thành phần âm, thêm nhiều hàng đó cũng cho giỏ có $u=1$ rẻ hơn $x^*$.
+===
+One person with $u=\min\{x+y,\,1\}$ and $\bar\omega=(2,2)$. $x^*=(2,2)$ is efficient because $u$ is at its maximum. For every $p\ge0$ with $p\ne0$, the bundles $(1,0)$ and $(0,1)$ also give $u=1$, and both cost less than $x^*$. So (a) fails for all $p\ge0$. If a component of $p$ is negative, adding a lot of that good also gives a bundle with $u=1$ that costs less than $x^*$.
+@@ cond - | Chuyển nhượng cố định, không phụ thuộc lựa chọn | Lump-sum transfers that do not depend on choices
+@@ role
+Đổi ngân sách mà không đổi giá tương đối ai phải trả.
+===
+They change budgets without changing the relative prices anyone faces.
+@@ counter
+$u_i=4x_i-x_i^2+m_i$, tổng $x$ là $2$. Lấy tiền từ người 1 bằng thuế $1$ trên mỗi đơn vị $x_1$: $4-2x_1=p+1$, $4-2x_2=p$ cho $x_1=0{,}75$, $x_2=1{,}25$. Tổng $\sum_i(4x_i-x_i^2)$ là $5{,}875$ thay vì $6$. Phần mất đi không ai nhận.
+===
+$u_i=4x_i-x_i^2+m_i$ with total $x$ equal to $2$. Take money from person 1 with a tax of $1$ on each unit of $x_1$: $4-2x_1=p+1$ and $4-2x_2=p$ give $x_1=0.75$, $x_2=1.25$. The total $\sum_i(4x_i-x_i^2)$ is $5.875$ instead of $6$. Nobody receives the difference.
+@@ sketch
+Đặt $V_i$ là tập giỏ mà $i$ thích hơn chặt, $V=\sum_iV_i$. Hiệu quả cho $\bar\omega\notin V$. Tách hai tập lồi được $p$. Qua giới hạn, từng người một, để có (a). (b): nếu một giỏ tốt hơn cũng mua được, kéo nó một chút về phía điểm rẻ hơn thì được giỏ vừa tốt hơn vừa rẻ hơn chặt, trái (a). (c): có người có của cải dương, người đó tối đa hóa, nên mọi giá dương, nên mọi người khác cũng ổn.
+===
+Let $V_i$ be the set of bundles $i$ strictly prefers and $V=\sum_iV_i$. Efficiency gives $\bar\omega\notin V$. Separating two convex sets gives $p$. A limit, one person at a time, gives (a). (b): if a better bundle were affordable, moving it slightly towards the cheaper point would give a bundle that is both better and strictly cheaper, against (a). (c): someone has positive wealth, that person maximizes, so all prices are positive, so everyone else is fine too.
+@@ step 1,3
+**Bước 1.** Có $p\ne0$ với $p\cdot v\ge p\cdot\bar\omega$ với mọi $v\in V=\sum_iV_i$, $V_i=\{y\in\mathbb{R}^L_+:u_i(y)>u_i(x_i^*)\}$.
+--
+$V_i$ khác rỗng theo LNS và lồi theo tựa lõm: nếu $u_i(y),u_i(y')>u_i(x_i^*)$ thì $u_i$ tại mọi điểm giữa ít nhất bằng $\min\{u_i(y),u_i(y')\}$. Tổng các tập lồi là lồi. Nếu $\bar\omega\in V$ thì $\bar\omega=\sum_iy_i$ với $y_i\in V_i$: một phân bổ khả thi mà mọi người tốt hơn, trái với hiệu quả. Vậy $\{\bar\omega\}$ và $V$ lồi, khác rỗng, rời nhau. Áp dụng phần (e) của thẻ Siêu phẳng tách.
+===
+**Step 1.** There is $p\ne0$ with $p\cdot v\ge p\cdot\bar\omega$ for all $v\in V=\sum_iV_i$, $V_i=\{y\in\mathbb{R}^L_+:u_i(y)>u_i(x_i^*)\}$.
+--
+$V_i$ is nonempty by LNS and convex by quasi-concavity: if $u_i(y),u_i(y')>u_i(x_i^*)$, then $u_i$ at every point in between is at least $\min\{u_i(y),u_i(y')\}$. A sum of convex sets is convex. If $\bar\omega\in V$, then $\bar\omega=\sum_iy_i$ with $y_i\in V_i$: a feasible allocation in which everyone is better off, against efficiency. So $\{\bar\omega\}$ and $V$ are convex, nonempty and disjoint. Apply part (e) of the card on separating hyperplanes.
+@@ step 3
+**Bước 2.** (a).
+--
+Cho $u_i(y)\ge u_i(x_i^*)$. Theo LNS có $y^n\to y$ với $u_i(y^n)>u_i(y)$, nên $y^n\in V_i$. Với mỗi $j\ne i$, theo LNS có $x_j^n\to x_j^*$ với $x_j^n\in V_j$. Bước 1 cho $p\cdot(y^n+\sum_{j\ne i}x_j^n)\ge p\cdot\bar\omega=p\cdot\sum_jx_j^*$. Cho $n\to\infty$: $p\cdot y\ge p\cdot x_i^*$. Các $T_i=p\cdot(x_i^*-\omega_i)$ có tổng bằng $p\cdot(\bar\omega-\bar\omega)=0$, và $p\cdot\omega_i+T_i=p\cdot x_i^*$. Đó là tựa cân bằng.
+===
+**Step 2.** (a).
+--
+Let $u_i(y)\ge u_i(x_i^*)$. By LNS there are $y^n\to y$ with $u_i(y^n)>u_i(y)$, so $y^n\in V_i$. For each $j\ne i$ there are, by LNS, $x_j^n\to x_j^*$ with $x_j^n\in V_j$. Step 1 gives $p\cdot(y^n+\sum_{j\ne i}x_j^n)\ge p\cdot\bar\omega=p\cdot\sum_jx_j^*$. Let $n\to\infty$: $p\cdot y\ge p\cdot x_i^*$. The $T_i=p\cdot(x_i^*-\omega_i)$ sum to $p\cdot(\bar\omega-\bar\omega)=0$, and $p\cdot\omega_i+T_i=p\cdot x_i^*$. This is a quasi-equilibrium.
+@@ step 2
+**Bước 3.** (b).
+--
+Giả sử có $y$ với $p\cdot y\le p\cdot x_i^*$ và $u_i(y)>u_i(x_i^*)$. Cho $y'$ là điểm rẻ hơn và $y_t=(1-t)y+ty'\in\mathbb{R}^L_+$. Với $t\in(0,1]$, $p\cdot y_t<p\cdot x_i^*$. Vì $u_i$ liên tục, $u_i(y_t)>u_i(x_i^*)$ khi $t$ nhỏ. Trái với (a).
+===
+**Step 3.** (b).
+--
+Suppose there is $y$ with $p\cdot y\le p\cdot x_i^*$ and $u_i(y)>u_i(x_i^*)$. Let $y'$ be a cheaper point and $y_t=(1-t)y+ty'\in\mathbb{R}^L_+$. For $t\in(0,1]$, $p\cdot y_t<p\cdot x_i^*$. Since $u_i$ is continuous, $u_i(y_t)>u_i(x_i^*)$ for small $t$. This contradicts (a).
+@@ step 2
+**Bước 4.** (c).
+--
+Vì $u_i$ tăng theo từng hàng, $x_i^*+e_\ell$ tốt hơn $x_i^*$ với mọi $\ell$, nên (a) cho $p_\ell\ge0$. $p\ne0$ và $\bar\omega\gg0$ cho $p\cdot\bar\omega>0$, nên có người $k$ với $p\cdot x_k^*>0$. Người đó có điểm rẻ hơn $0$, nên tối đa hóa theo (b). Nếu có $p_\ell=0$, người $k$ thêm được hàng $\ell$ miễn phí, mâu thuẫn. Vậy $p\gg0$. Với người $i$ bất kỳ: nếu $x_i^*\ne0$ thì $p\cdot x_i^*>0$ và (b) áp dụng. Nếu $x_i^*=0$ thì ngân sách chỉ gồm $\{0\}$, và $x_i^*$ hiển nhiên tối ưu.
+===
+**Step 4.** (c).
+--
+Since $u_i$ is increasing in each good, $x_i^*+e_\ell$ is better than $x_i^*$ for every $\ell$, so (a) gives $p_\ell\ge0$. $p\ne0$ and $\bar\omega\gg0$ give $p\cdot\bar\omega>0$, so some person $k$ has $p\cdot x_k^*>0$. That person has the cheaper point $0$ and so maximizes by (b). If some $p_\ell=0$, person $k$ could add good $\ell$ for free, a contradiction. So $p\gg0$. For any person $i$: if $x_i^*\ne0$ then $p\cdot x_i^*>0$ and (b) applies. If $x_i^*=0$ the budget is just $\{0\}$ and $x_i^*$ is trivially optimal.
+@@ step 1,3
+**(d).**
+--
+Hiệu quả cho $\bar\omega\notin V-Y$, và $V-Y$ lồi. Tách được $p\ne0$ với $p\cdot(v-y)\ge p\cdot\bar\omega$ với mọi $v\in V$, $y\in Y$. Cho $v\to\sum_ix_i^*=\bar\omega+\sum_jy_j^*$ như ở bước 2: $p\cdot y\le p\cdot\sum_jy_j^*$ với mọi $y\in Y$. Thay từng $y_j^*$ một bằng $y\in Y_j$ thì được $p\cdot y\le p\cdot y_j^*$. Cho $y=\sum_jy_j^*$ cố định và lặp lại bước 2 cho người tiêu dùng.
+===
+**(d).**
+--
+Efficiency gives $\bar\omega\notin V-Y$, and $V-Y$ is convex. Separation gives $p\ne0$ with $p\cdot(v-y)\ge p\cdot\bar\omega$ for all $v\in V$, $y\in Y$. Let $v\to\sum_ix_i^*=\bar\omega+\sum_jy_j^*$ as in step 2: $p\cdot y\le p\cdot\sum_jy_j^*$ for all $y\in Y$. Replacing one $y_j^*$ at a time by $y\in Y_j$ gives $p\cdot y\le p\cdot y_j^*$. Then fix $y=\sum_jy_j^*$ and repeat step 2 for consumers.
+@@ use Negishi (1960) | Negishi (1960)
+Khi các $u_i$ lõm, cân bằng là điểm cực đại của một tổng lợi ích có trọng số, trọng số tỷ lệ nghịch với lợi ích biên của thu nhập. Tìm cân bằng trở thành tìm trọng số sao cho chuyển nhượng bằng $0$ (bài tập 3). Cách này được dùng để tính cân bằng trong các mô hình động.
+===
+When the $u_i$ are concave, an equilibrium maximizes a weighted sum of utilities, with weights inversely proportional to the marginal utility of income. Finding an equilibrium becomes finding weights that make transfers $0$ (exercise 3). The method is used to compute equilibria in dynamic models.
+@@ use Bài toán nhà hoạch định trong kinh tế vĩ mô | The planner's problem in macroeconomics
+Khi hai định lý phúc lợi cùng áp dụng, có thể giải bài toán của nhà hoạch định, thường là một bài quy hoạch động, rồi đọc giá từ điều kiện bậc nhất. Khi có thuế, ngoại ứng hay thị trường không đầy đủ thì không làm vậy được.
+===
+When both welfare theorems apply, one can solve the planner's problem, often a dynamic program, and read prices off the first-order conditions. With taxes, externalities or incomplete markets this is not allowed.
+@@ pit
+**Kết luận cân bằng ngay sau bước tách.** Tách chỉ cho tựa cân bằng. Phải kiểm tra điểm rẻ hơn, hoặc dùng (c).
+===
+**Concluding equilibrium right after separation.** Separation gives only a quasi-equilibrium. The cheaper point has to be checked, or (c) used.
+@@ pit
+**Coi định lý là lời khuyên chính sách.** Nó giả định biết sở thích và tài sản của từng người để tính $T_i$. Khi thông tin là riêng tư, chuyển nhượng phải dựa trên thứ quan sát được, và bài toán trở thành thiết kế cơ chế.
+===
+**Treating the theorem as policy advice.** It assumes that each person's preferences and wealth are known when $T_i$ is computed. With private information, transfers have to depend on what is observed, and the problem becomes one of mechanism design.
+@@ ex 1
+$u_1=x^{1/3}y^{2/3}$, $\omega_1=(9,3)$; $u_2=x^{2/3}y^{1/3}$, $\omega_2=(3,9)$. (a) Tìm phân bổ hiệu quả có $x_{11}=6$. (b) Tìm giá hỗ trợ (đặt $p_2=1$) và chuyển nhượng. (c) So với cân bằng không chuyển nhượng ở bài 1 của thẻ Kinh tế trao đổi, giá thay đổi thế nào? Vì sao?
+===
+$u_1=x^{1/3}y^{2/3}$, $\omega_1=(9,3)$; $u_2=x^{2/3}y^{1/3}$, $\omega_2=(3,9)$. (a) Find the efficient allocation with $x_{11}=6$. (b) Find the supporting price (set $p_2=1$) and the transfers. (c) Compared with the equilibrium without transfers in exercise 1 of the card on exchange economies, how does the price change? Why?
+@@ hint
+Hai tỷ lệ thay thế biên phải bằng nhau: $\frac{y_1}{2x_1}=\frac{2y_2}{x_2}$.
+===
+The marginal rates of substitution must be equal: $\frac{y_1}{2x_1}=\frac{2y_2}{x_2}$.
+@@ sol
+(a) $\dfrac{y_1}{12}=\dfrac{2(12-y_1)}{6}$ cho $y_1=48-4y_1$, $y_1=9{,}6$. Vậy $x_1=(6;\,9{,}6)$, $x_2=(6;\,2{,}4)$.
+
+(b) $p=\dfrac{9{,}6}{12}=0{,}8$. $T_1=(4{,}8+9{,}6)-(7{,}2+3)=4{,}2$. $T_2=(4{,}8+2{,}4)-(2{,}4+9)=-4{,}2$. Tổng bằng $0$.
+
+(c) Giá hàng 1 giảm từ $1$ xuống $0{,}8$. Chuyển của cải sang người 1, người dành ít phần ngân sách hơn cho hàng 1, làm cầu hàng 1 giảm. Nếu hai người có cùng một sở thích đồng dạng thì giá không đổi.
+===
+(a) $\dfrac{y_1}{12}=\dfrac{2(12-y_1)}{6}$ gives $y_1=48-4y_1$, $y_1=9.6$. So $x_1=(6,\,9.6)$, $x_2=(6,\,2.4)$.
+
+(b) $p=\dfrac{9.6}{12}=0.8$. $T_1=(4.8+9.6)-(7.2+3)=4.2$. $T_2=(4.8+2.4)-(2.4+9)=-4.2$. They sum to $0$.
+
+(c) The price of good 1 falls from $1$ to $0.8$. Wealth moves to person 1, who spends a smaller share on good 1, so demand for good 1 falls. If both had the same homothetic preferences the price would not change.
+@@ ex 2
+**Tựa cân bằng khi không có cân bằng.** Lấy nền kinh tế không có cân bằng ở thẻ Kinh tế trao đổi: $u_1=\sqrt x+\sqrt y$, $\omega_1=(1,0)$; $u_2=y-(x-1)^2$, $\omega_2=(2,1)$. (a) Tìm một tựa cân bằng với $T=0$. (b) Người nào không tối đa hóa, và vì sao bước 3 không dùng được cho người đó? (c) Chứng minh: nếu $(x^*,p)$ là tựa cân bằng với $T=0$, mọi $u_i$ liên tục, và mỗi $i$ có $y'\in\mathbb{R}^L_+$ với $p\cdot y'<p\cdot\omega_i$, thì $(x^*,p)$ là cân bằng.
+===
+**A quasi-equilibrium where there is no equilibrium.** Take the economy without equilibrium in the card on exchange economies: $u_1=\sqrt x+\sqrt y$, $\omega_1=(1,0)$; $u_2=y-(x-1)^2$, $\omega_2=(2,1)$. (a) Find a quasi-equilibrium with $T=0$. (b) Who is not maximizing, and why can step 3 not be used for that person? (c) Show: if $(x^*,p)$ is a quasi-equilibrium with $T=0$, every $u_i$ is continuous, and each $i$ has $y'\in\mathbb{R}^L_+$ with $p\cdot y'<p\cdot\omega_i$, then $(x^*,p)$ is an equilibrium.
+@@ hint
+Thử $p=(0,1)$.
+===
+Try $p=(0,1)$.
+@@ sol
+(a) $p=(0,1)$. Người 2 có thu nhập $1$, tối đa hóa $y-(x-1)^2$ với $y\le1$: chọn $(1,1)$. Đặt $x_1^*=(2,0)$. Tổng là $(3,1)=\bar\omega$. Người 1: thu nhập $0$, $p\cdot x_1^*=0$, và mọi giỏ tốt hơn có giá trị $\ge0$. Vậy đây là tựa cân bằng.
+
+(b) Người 1: $(3,0)$ cũng có giá trị $0$ và tốt hơn. Mọi giỏ trong $\mathbb{R}^2_+$ có giá trị ít nhất $0$, nên không có điểm rẻ hơn để kéo về.
+
+(c) Giả sử $u_i(y)>u_i(x_i^*)$ và $p\cdot y\le p\cdot\omega_i$. Đặt $y_t=(1-t)y+ty'$. Với $t>0$, $p\cdot y_t<p\cdot\omega_i$. Với $t$ nhỏ, $u_i(y_t)>u_i(x_i^*)$. Trái với định nghĩa tựa cân bằng. Vậy $x_i^*$ tối ưu trong ngân sách.
+===
+(a) $p=(0,1)$. Person 2 has income $1$ and maximizes $y-(x-1)^2$ with $y\le1$: the choice is $(1,1)$. Set $x_1^*=(2,0)$. The total is $(3,1)=\bar\omega$. Person 1 has income $0$, $p\cdot x_1^*=0$, and every better bundle costs at least $0$. So this is a quasi-equilibrium.
+
+(b) Person 1: $(3,0)$ also costs $0$ and is better. Every bundle in $\mathbb{R}^2_+$ costs at least $0$, so there is no cheaper point to move towards.
+
+(c) Suppose $u_i(y)>u_i(x_i^*)$ and $p\cdot y\le p\cdot\omega_i$. Let $y_t=(1-t)y+ty'$. For $t>0$, $p\cdot y_t<p\cdot\omega_i$. For small $t$, $u_i(y_t)>u_i(x_i^*)$. This contradicts the definition of quasi-equilibrium. So $x_i^*$ is optimal in the budget.
+@@ ex 3
+**Trọng số Negishi.** Cho $u_i$ lõm, khả vi liên tục trên $\mathbb{R}^L_{++}$, liên tục trên $\mathbb{R}^L_+$, $\nabla u_i\gg0$, và $x^*$ với $x_i^*\gg0$, $\sum_ix_i^*=\bar\omega$. (a) Chứng minh các điều sau tương đương: (i) $x^*$ là phân bổ của một cân bằng có chuyển nhượng; (ii) có $\lambda\gg0$ sao cho $x^*$ tối đa hóa $\sum_i\lambda_iu_i(x_i)$ trên các phân bổ khả thi. Quan hệ giữa $\lambda_i$ và lợi ích biên của thu nhập là gì? (b) Cho $u_1=\frac13\ln x+\frac23\ln y$, $u_2=\frac23\ln x+\frac13\ln y$, $\omega_1=(9,3)$, $\omega_2=(3,9)$, trọng số $(\lambda,1-\lambda)$. Tính chuyển nhượng $T_1(\lambda)$ và tìm $\lambda$ cho cân bằng không chuyển nhượng.
+===
+**Negishi weights.** Let $u_i$ be concave, continuously differentiable on $\mathbb{R}^L_{++}$, continuous on $\mathbb{R}^L_+$, $\nabla u_i\gg0$, and let $x^*$ satisfy $x_i^*\gg0$, $\sum_ix_i^*=\bar\omega$. (a) Show that the following are equivalent: (i) $x^*$ is the allocation of an equilibrium with transfers; (ii) there is $\lambda\gg0$ such that $x^*$ maximizes $\sum_i\lambda_iu_i(x_i)$ over feasible allocations. How is $\lambda_i$ related to the marginal utility of income? (b) Let $u_1=\frac13\ln x+\frac23\ln y$, $u_2=\frac23\ln x+\frac13\ln y$, $\omega_1=(9,3)$, $\omega_2=(3,9)$, with weights $(\lambda,1-\lambda)$. Find the transfer $T_1(\lambda)$ and the $\lambda$ that gives the equilibrium without transfers.
+@@ hint
+(a) Dùng phần (d) của thẻ Kinh tế trao đổi: $\nabla u_i(x_i^*)=\mu_ip$. Với hàm lõm, $u(y)\le u(x)+\nabla u(x)\cdot(y-x)$.
+===
+(a) Use part (d) of the card on exchange economies: $\nabla u_i(x_i^*)=\mu_ip$. For a concave function, $u(y)\le u(x)+\nabla u(x)\cdot(y-x)$.
+@@ hint
+(b) Chia từng hàng theo tỷ lệ trọng số nhân với số mũ.
+===
+(b) Divide each good in proportion to weight times exponent.
+@@ sol
+(a) (i) $\Rightarrow$ (ii): $p\gg0$, vì nếu $p_\ell\le0$ thì thêm hàng $\ell$ vừa mua được vừa có lợi. Theo thẻ Kinh tế trao đổi (với $\omega_i$ thay bằng $x_i^*$), $\nabla u_i(x_i^*)=\mu_ip$ với $\mu_i>0$, $p\gg0$. Đặt $\lambda_i=1/\mu_i$. Với $x$ khả thi, $x_i\in\mathbb{R}^L_+$, bất đẳng thức gradient (đúng tới biên do liên tục) cho
+$$\sum_i\lambda_iu_i(x_i)\le\sum_i\lambda_iu_i(x_i^*)+p\cdot\sum_i(x_i-x_i^*)\le\sum_i\lambda_iu_i(x_i^*).$$
+(ii) $\Rightarrow$ (i): chuyển một ít hàng $\ell$ từ người $i$ sang $j$ và ngược lại không được làm tổng tăng, nên $\lambda_i\partial_\ell u_i(x_i^*)=\lambda_j\partial_\ell u_j(x_j^*)$. Gọi giá trị chung là $p_\ell>0$. Vậy $\nabla u_i(x_i^*)=p/\lambda_i$, và phần đủ của (d) cho cân bằng với $T_i=p\cdot(x_i^*-\omega_i)$. $\lambda_i=1/\mu_i$: trọng số là nghịch đảo của lợi ích biên của thu nhập.
+
+(b) Ở đây $\ln0=-\infty$, nên tính trực tiếp với tiêu dùng dương. $x_1=12\cdot\dfrac{\lambda}{\lambda+2(1-\lambda)}=\dfrac{12\lambda}{2-\lambda}$, $y_1=12\cdot\dfrac{2\lambda}{2\lambda+(1-\lambda)}=\dfrac{24\lambda}{1+\lambda}$. Giá: $p_1=\dfrac{\lambda}{3x_1}=\dfrac{2-\lambda}{36}$, $p_2=\dfrac{2\lambda}{3y_1}=\dfrac{1+\lambda}{36}$. Chi tiêu của người 1 là $\frac\lambda3+\frac{2\lambda}3=\lambda$. Vậy $T_1=\lambda-\dfrac{9(2-\lambda)+3(1+\lambda)}{36}=\dfrac{42\lambda-21}{36}$. $T_1=0$ khi $\lambda=\tfrac12$, với $p_1=p_2$ và $x_1=(4,8)$, đúng bằng cân bằng đã tìm trước.
+===
+(a) (i) $\Rightarrow$ (ii): $p\gg0$, because if $p_\ell\le0$, adding good $\ell$ is affordable and better. By the card on exchange economies (with $\omega_i$ replaced by $x_i^*$), $\nabla u_i(x_i^*)=\mu_ip$ with $\mu_i>0$ and $p\gg0$. Let $\lambda_i=1/\mu_i$. For feasible $x$ with $x_i\in\mathbb{R}^L_+$, the gradient inequality (which extends to the boundary by continuity) gives
+$$\sum_i\lambda_iu_i(x_i)\le\sum_i\lambda_iu_i(x_i^*)+p\cdot\sum_i(x_i-x_i^*)\le\sum_i\lambda_iu_i(x_i^*).$$
+(ii) $\Rightarrow$ (i): moving a little of good $\ell$ from person $i$ to $j$, or back, must not raise the sum, so $\lambda_i\partial_\ell u_i(x_i^*)=\lambda_j\partial_\ell u_j(x_j^*)$. Call the common value $p_\ell>0$. Then $\nabla u_i(x_i^*)=p/\lambda_i$, and the sufficiency part of (d) gives an equilibrium with $T_i=p\cdot(x_i^*-\omega_i)$. $\lambda_i=1/\mu_i$: the weight is the inverse of the marginal utility of income.
+
+(b) Here $\ln0=-\infty$, so compute directly with positive consumption. $x_1=12\cdot\dfrac{\lambda}{\lambda+2(1-\lambda)}=\dfrac{12\lambda}{2-\lambda}$, $y_1=12\cdot\dfrac{2\lambda}{2\lambda+(1-\lambda)}=\dfrac{24\lambda}{1+\lambda}$. Prices: $p_1=\dfrac{\lambda}{3x_1}=\dfrac{2-\lambda}{36}$, $p_2=\dfrac{2\lambda}{3y_1}=\dfrac{1+\lambda}{36}$. Person 1 spends $\frac\lambda3+\frac{2\lambda}3=\lambda$. So $T_1=\lambda-\dfrac{9(2-\lambda)+3(1+\lambda)}{36}=\dfrac{42\lambda-21}{36}$. $T_1=0$ at $\lambda=\tfrac12$, with $p_1=p_2$ and $x_1=(4,8)$, the equilibrium found before.
+@@ note $T_i$
+chuyển nhượng cho người $i$, tổng bằng $0$
+===
+transfer to person $i$; transfers sum to $0$
+@@ note $V_i,\ V$
+tập giỏ người $i$ thích hơn chặt $x_i^*$, và tổng của các tập đó
+===
+set of bundles person $i$ strictly prefers to $x_i^*$, and the sum of these sets
+@@ note $e_\ell$
+véctơ đơn vị của hàng $\ell$
+===
+unit vector of good $\ell$
+@@ src border-second-welfare | Second Welfare Theorem (quasi-equilibrium and cheaper point) | 1 | 1 | - | verified
+@@ src echenique-ge | Theorem 14 (second welfare theorem) | 15 | 15 | 4.2 | verified
+@@ src border-welfare-core | Theorem 12.2.1 | 2 | 2 | 12.2 | verified
+@@ src negishi-1960 | Equilibrium as a maximum of weighted welfare | - | 92 | - | verified
+@@ src mwg | Proposition 16.D.1; Figure 16.D.2 | - | - | 16.D | to_check

@@ -1,0 +1,377 @@
+{
+ "id": "walrasian-equilibrium",
+ "layer": 2,
+ "module": "2.2",
+ "order": 1,
+ "title": {
+  "vi": "Kinh tế trao đổi và cân bằng Walras",
+  "en": "Exchange economies and Walrasian equilibrium"
+ },
+ "hook": {
+  "vi": "Mỗi người chỉ nhìn giá và túi tiền của mình. Khi nào có một bộ giá làm mọi thị trường cùng khớp, dù không ai phối hợp?",
+  "en": "Each person looks only at prices and at their own budget. When is there a list of prices that clears every market at once, although nobody coordinates?"
+ },
+ "intuition": {
+  "vi": "Trong cân bằng riêng phần, thu nhập là cho trước. Ở đây thu nhập là giá trị của hàng mang ra chợ, nên giá thay đổi cả ngân sách lẫn cái giá phải trả. Vì vậy phải giải mọi thị trường cùng lúc.\n\nCó hai điều làm bài toán nhẹ đi. Chỉ giá tương đối có ý nghĩa. Và khi ai cũng tiêu hết ngân sách, tổng giá trị cầu dư luôn bằng không, nên nếu mọi thị trường trừ một đã khớp thì thị trường còn lại cũng khớp, miễn là giá của nó dương.",
+  "en": "In partial equilibrium income is given. Here income is the value of the goods brought to market, so prices change both the budget and the cost of buying. All markets have to be solved together.\n\nTwo facts make the problem lighter. Only relative prices matter. And when everyone spends the whole budget, the total value of excess demand is always zero, so if all markets but one clear, the last one clears too, provided its price is positive."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "kinh tế trao đổi",
+    "en": "exchange economy"
+   },
+   "text": {
+    "vi": "Có $I$ người và $L$ hàng. Người $i$ có tập tiêu dùng $\\mathbb{R}^L_+$, hàm lợi ích $u_i$ và hàng tồn đầu $\\omega_i\\in\\mathbb{R}^L_+$. Tổng hàng là $\\bar\\omega=\\sum_i\\omega_i\\gg0$. Phân bổ $x=(x_1,\\dots,x_I)$ với $x_i\\in\\mathbb{R}^L_+$ là khả thi nếu $\\sum_ix_i\\le\\bar\\omega$. Với $L=I=2$ và $\\sum_ix_i=\\bar\\omega$, mọi phân bổ là một điểm trong hộp Edgeworth.",
+    "en": "There are $I$ people and $L$ goods. Person $i$ has consumption set $\\mathbb{R}^L_+$, utility $u_i$ and endowment $\\omega_i\\in\\mathbb{R}^L_+$. The total endowment is $\\bar\\omega=\\sum_i\\omega_i\\gg0$. An allocation $x=(x_1,\\dots,x_I)$ with $x_i\\in\\mathbb{R}^L_+$ is feasible if $\\sum_ix_i\\le\\bar\\omega$. With $L=I=2$ and $\\sum_ix_i=\\bar\\omega$, each allocation is a point in the Edgeworth box."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng Walras",
+    "en": "Walrasian equilibrium"
+   },
+   "text": {
+    "vi": "Cặp $(x^*,p)$ với $p\\in\\mathbb{R}^L_+$, $p\\ne0$, sao cho với mọi $i$, $x_i^*$ tối đa hóa $u_i$ trên $\\{x\\in\\mathbb{R}^L_+:p\\cdot x\\le p\\cdot\\omega_i\\}$, và $\\sum_ix_i^*=\\bar\\omega$.",
+    "en": "A pair $(x^*,p)$ with $p\\in\\mathbb{R}^L_+$, $p\\ne0$, such that for every $i$, $x_i^*$ maximizes $u_i$ on $\\{x\\in\\mathbb{R}^L_+:p\\cdot x\\le p\\cdot\\omega_i\\}$, and $\\sum_ix_i^*=\\bar\\omega$."
+   }
+  },
+  {
+   "term": {
+    "vi": "cầu dư $z(p)$",
+    "en": "excess demand $z(p)$"
+   },
+   "text": {
+    "vi": "Khi mỗi người có cầu duy nhất $x_i(p,p\\cdot\\omega_i)$: $z(p)=\\sum_i\\big[x_i(p,p\\cdot\\omega_i)-\\omega_i\\big]$. Giá $p$ là giá cân bằng khi và chỉ khi $z(p)=0$.",
+    "en": "When each person has a unique demand $x_i(p,p\\cdot\\omega_i)$: $z(p)=\\sum_i\\big[x_i(p,p\\cdot\\omega_i)-\\omega_i\\big]$. The price $p$ is an equilibrium price if and only if $z(p)=0$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Giá tương đối.** Nếu $(x^*,p)$ là cân bằng thì $(x^*,\\lambda p)$ là cân bằng với mọi $\\lambda>0$. Ở cân bằng, $u_i(x_i^*)\\ge u_i(\\omega_i)$ với mọi $i$.\n\n(b) **Luật Walras.** Cho mọi $u_i$ không bão hòa địa phương (LNS). Nếu $x_i$ tối ưu ở giá $p$ với mọi $i$, thì $p\\cdot\\sum_i(x_i-\\omega_i)=0$, dù $p$ có phải giá cân bằng hay không. Nếu thêm $p_L>0$ và $L-1$ thị trường đầu khớp, thị trường thứ $L$ cũng khớp.\n\n(c) **Giá dương.** Nếu có một người mà $u_i$ tăng chặt theo từng hàng, mọi giá cân bằng đều thỏa $p\\gg0$.\n\n(d) **Cân bằng ở phần trong.** Cho mọi $u_i$ liên tục và tựa lõm trên $\\mathbb{R}^L_+$, khả vi liên tục trên $\\mathbb{R}^L_{++}$ với $\\nabla u_i\\gg0$. Cho $x^*$ với $x_i^*\\gg0$ và $\\sum_ix_i^*=\\bar\\omega$. Khi đó $x^*$ là phân bổ cân bằng khi và chỉ khi có $p\\gg0$ và $\\lambda_i>0$ với\n$$\\nabla u_i(x_i^*)=\\lambda_ip,\\qquad p\\cdot(x_i^*-\\omega_i)=0\\qquad\\text{(}i=1,\\dots,I\\text{)}.$$\n\n(e) **Tồn tại khi có hai hàng.** Cho $L=2$, mọi $u_i$ liên tục, tựa lõm chặt và LNS, có ít nhất một người mà $u_i$ tăng chặt theo từng hàng, và $\\omega_i\\gg0$ với mọi $i$. Khi đó có cân bằng.",
+  "en": "(a) **Relative prices.** If $(x^*,p)$ is an equilibrium, so is $(x^*,\\lambda p)$ for every $\\lambda>0$. In equilibrium $u_i(x_i^*)\\ge u_i(\\omega_i)$ for all $i$.\n\n(b) **Walras' law.** Let every $u_i$ be locally nonsatiated (LNS). If $x_i$ is optimal at $p$ for every $i$, then $p\\cdot\\sum_i(x_i-\\omega_i)=0$, whether or not $p$ is an equilibrium price. If in addition $p_L>0$ and the first $L-1$ markets clear, market $L$ clears as well.\n\n(c) **Positive prices.** If some person has $u_i$ strictly increasing in each good, every equilibrium price satisfies $p\\gg0$.\n\n(d) **Interior equilibrium.** Let every $u_i$ be continuous and quasi-concave on $\\mathbb{R}^L_+$, and continuously differentiable on $\\mathbb{R}^L_{++}$ with $\\nabla u_i\\gg0$. Let $x^*$ satisfy $x_i^*\\gg0$ and $\\sum_ix_i^*=\\bar\\omega$. Then $x^*$ is an equilibrium allocation if and only if there are $p\\gg0$ and $\\lambda_i>0$ with\n$$\\nabla u_i(x_i^*)=\\lambda_ip,\\qquad p\\cdot(x_i^*-\\omega_i)=0\\qquad\\text{(}i=1,\\dots,I\\text{)}.$$\n\n(e) **Existence with two goods.** Let $L=2$, let every $u_i$ be continuous, strictly quasi-concave and LNS, let at least one person have $u_i$ strictly increasing in each good, and let $\\omega_i\\gg0$ for every $i$. Then an equilibrium exists."
+ },
+ "conditions": [
+  {
+   "viz_key": "interior",
+   "cond": {
+    "vi": "Mỗi người có một ít của mọi hàng: $\\omega_i\\gg0$ (cho (e))",
+    "en": "Everyone owns some of every good: $\\omega_i\\gg0$ (for (e))"
+   },
+   "role": {
+    "vi": "Giữ thu nhập dương khi một giá tiến về $0$, để có người đẩy cầu của hàng rẻ lên vô hạn.",
+    "en": "It keeps income positive when a price tends to $0$, so that someone pushes the demand for the cheap good to infinity."
+   },
+   "counterexample": {
+    "vi": "$u_1=\\sqrt x+\\sqrt y$, $\\omega_1=(1,0)$; $u_2=y-(x-1)^2$, $\\omega_2=(2,1)$. Với giá $(p,1)$, người 1 cầu $\\frac1{1+p}$ đơn vị hàng 1, người 2 cầu $\\max\\{1-\\frac p2,0\\}$, còn tổng hàng 1 là $3$. Cầu dư hàng 1 âm với mọi $p>0$. Khi một giá bằng $0$, người 1 không có lựa chọn tối ưu. Vậy không có cân bằng. Nếu $\\omega_1=(1;\\,0{,}1)$ thì có cân bằng, ở $p\\approx0{,}083$.",
+    "en": "$u_1=\\sqrt x+\\sqrt y$, $\\omega_1=(1,0)$; $u_2=y-(x-1)^2$, $\\omega_2=(2,1)$. At prices $(p,1)$ person 1 demands $\\frac1{1+p}$ units of good 1, person 2 demands $\\max\\{1-\\frac p2,0\\}$, and the total amount of good 1 is $3$. Excess demand for good 1 is negative for every $p>0$. When one price is $0$, person 1 has no optimal choice. So there is no equilibrium. With $\\omega_1=(1,\\,0.1)$ there is one, at $p\\approx0.083$."
+   },
+   "weaker": {
+    "vi": "Chứng minh chỉ dùng $\\omega_i\\gg0$ cho một người có $u_i$ tăng chặt; những người khác chỉ cần $\\omega_i\\ne0$. Nếu mọi $u_i$ đều tăng chặt theo từng hàng, chỉ cần $\\omega_i\\ne0$ và $\\bar\\omega\\gg0$ (thẻ Tồn tại cân bằng).",
+    "en": "The proof uses $\\omega_i\\gg0$ only for one person with strictly increasing $u_i$; for the others $\\omega_i\\ne0$ is enough. If every $u_i$ is strictly increasing in each good, $\\omega_i\\ne0$ and $\\bar\\omega\\gg0$ are enough (card on existence)."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Không bão hòa địa phương (cho (b))",
+    "en": "Local nonsatiation (for (b))"
+   },
+   "role": {
+    "vi": "Buộc mọi người tiêu hết ngân sách.",
+    "en": "It forces everyone to spend the whole budget."
+   },
+   "counterexample": {
+    "vi": "Một người với $u=-(x-1)^2-(y-1)^2$, $\\omega=(3,3)$. Ở mọi giá $p\\gg0$ người đó chọn $(1,1)$. Giá trị cầu dư là $-2p_1-2p_2<0$.",
+    "en": "One person with $u=-(x-1)^2-(y-1)^2$ and $\\omega=(3,3)$. At every $p\\gg0$ the choice is $(1,1)$. The value of excess demand is $-2p_1-2p_2<0$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Tựa lõm (cho chiều đủ của (d)), tựa lõm chặt (cho (e))",
+    "en": "Quasi-concavity (for sufficiency in (d)), strict (for (e))"
+   },
+   "role": {
+    "vi": "Ở (d), biến điều kiện bậc nhất thành điều kiện đủ. Ở (e), tính chặt làm cầu đơn trị và liên tục.",
+    "en": "In (d) it turns the first-order condition into a sufficient one. In (e) strictness makes demand single valued and continuous."
+   },
+   "counterexample": {
+    "vi": "$u=x^2+y^2$ ở giá $(1,1)$ với ngân sách $2$: tại $(1,1)$ gradient cùng hướng với giá, nhưng $u(1,1)=2<4=u(2,0)$.",
+    "en": "$u=x^2+y^2$ at prices $(1,1)$ with income $2$: at $(1,1)$ the gradient is proportional to prices, but $u(1,1)=2<4=u(2,0)$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mọi người coi giá là cho trước",
+    "en": "Everyone takes prices as given"
+   },
+   "role": {
+    "vi": "Nằm trong định nghĩa cân bằng. Nó hợp lý khi mỗi người nhỏ so với thị trường.",
+    "en": "It is part of the definition of equilibrium. It is reasonable when each person is small relative to the market."
+   },
+   "counterexample": {
+    "vi": "Ở bài tập 3, người 1 giữ toàn bộ hàng 1. Với $a=2$, người đó được lợi khi hủy một nửa số hàng, nên không có lý do gì để coi giá là cho trước.",
+    "en": "In exercise 3 person 1 owns all of good 1. With $a=2$ that person gains by destroying half of it, so there is no reason to take prices as given."
+   },
+   "weaker": {
+    "vi": "Thẻ Core và cân bằng cho một cách biện minh khi số người lớn.",
+    "en": "The card on the core gives one justification when the number of people is large."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) đến (c) đọc thẳng từ định nghĩa. (d) là điều kiện bậc nhất cho từng người, với tựa lõm cho chiều ngược. (e): đặt giá hàng 2 bằng $1$ và cho giá hàng 1 chạy từ $0$ tới vô hạn. Cầu dư hàng 1 đi từ dương sang âm và liên tục, nên phải bằng $0$ ở đâu đó. Luật Walras lo thị trường còn lại.",
+  "en": "(a) to (c) are read off the definition. (d) is the first-order condition for each person, with quasi-concavity for the converse. (e): set the price of good 2 to $1$ and let the price of good 1 run from $0$ to infinity. Excess demand for good 1 moves continuously from positive to negative, so it is $0$ somewhere. Walras' law takes care of the other market."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**(a), (b).**",
+    "en": "**(a), (b).**"
+   },
+   "argument": {
+    "vi": "Ngân sách $p\\cdot x\\le p\\cdot\\omega_i$ không đổi khi nhân $p$ với $\\lambda>0$, và luôn chứa $\\omega_i$. Đó là (a).\n\n(b): nếu $p\\cdot x_i<p\\cdot\\omega_i$ thì mọi điểm đủ gần $x_i$ trong $\\mathbb{R}^L_+$ vẫn trong ngân sách, và theo LNS có một điểm như vậy tốt hơn $x_i$, trái với tối ưu. Vậy $p\\cdot x_i=p\\cdot\\omega_i$ với mọi $i$; cộng lại. Nếu $L-1$ thành phần đầu của $\\sum_i(x_i-\\omega_i)$ bằng $0$, còn lại $p_L\\sum_i(x_{iL}-\\omega_{iL})=0$, và $p_L>0$.",
+    "en": "The budget $p\\cdot x\\le p\\cdot\\omega_i$ does not change when $p$ is multiplied by $\\lambda>0$, and it always contains $\\omega_i$. This is (a).\n\n(b): if $p\\cdot x_i<p\\cdot\\omega_i$, all points of $\\mathbb{R}^L_+$ close enough to $x_i$ stay in the budget, and by LNS one of them is better than $x_i$, against optimality. So $p\\cdot x_i=p\\cdot\\omega_i$ for all $i$; add up. If the first $L-1$ components of $\\sum_i(x_i-\\omega_i)$ are $0$, what remains is $p_L\\sum_i(x_{iL}-\\omega_{iL})=0$, and $p_L>0$."
+   },
+   "uses": [
+    2,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(c).**",
+    "en": "**(c).**"
+   },
+   "argument": {
+    "vi": "Nếu $p_\\ell=0$, người có $u_i$ tăng chặt theo hàng $\\ell$ có thể thêm một đơn vị hàng $\\ell$ vào $x_i^*$ mà không tốn gì, và được lợi hơn. Trái với tối ưu của $x_i^*$.",
+    "en": "If $p_\\ell=0$, the person whose $u_i$ is strictly increasing in good $\\ell$ can add one unit of good $\\ell$ to $x_i^*$ at no cost and is better off. This contradicts the optimality of $x_i^*$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**(d).**",
+    "en": "**(d).**"
+   },
+   "argument": {
+    "vi": "Cần. $\\nabla u_i\\gg0$ nên $u_i$ tăng chặt trên $\\mathbb{R}^L_{++}$ theo từng hàng. Vì $x_i^*\\gg0$, lập luận ở (b) và (c) cho $p\\cdot x_i^*=p\\cdot\\omega_i$ và $p\\gg0$. Với mọi $d$ có $p\\cdot d=0$, điểm $x_i^*+td$ khả thi với $|t|$ nhỏ, nên $\\nabla u_i(x_i^*)\\cdot d=0$. Vậy $\\nabla u_i(x_i^*)$ vuông góc với mọi véctơ vuông góc với $p$, tức bằng $\\lambda_ip$, và $\\lambda_i>0$ vì cả hai đều dương.\n\nĐủ. Cho $u_i(y)>u_i(x_i^*)$ với $y\\in\\mathbb{R}^L_+$. Do liên tục có $t\\in(0,1)$ với $u_i(ty)>u_i(x_i^*)$. Theo tựa lõm, $u_i(x_i^*+s(ty-x_i^*))\\ge u_i(x_i^*)$ với $s\\in[0,1]$. Đạo hàm theo $s$ tại $0$ cho $\\nabla u_i(x_i^*)\\cdot(ty-x_i^*)\\ge0$, tức $t\\,p\\cdot y\\ge p\\cdot x_i^*$. Vì $p\\cdot x_i^*>0$ và $t<1$, $p\\cdot y>p\\cdot x_i^*=p\\cdot\\omega_i$. Không có điểm tốt hơn nào trong ngân sách.",
+    "en": "Necessity. Since $\\nabla u_i\\gg0$, $u_i$ is strictly increasing in each good on $\\mathbb{R}^L_{++}$. As $x_i^*\\gg0$, the arguments in (b) and (c) give $p\\cdot x_i^*=p\\cdot\\omega_i$ and $p\\gg0$. For every $d$ with $p\\cdot d=0$ the point $x_i^*+td$ is affordable for small $|t|$, so $\\nabla u_i(x_i^*)\\cdot d=0$. Hence $\\nabla u_i(x_i^*)$ is orthogonal to every vector orthogonal to $p$, that is, it equals $\\lambda_ip$, and $\\lambda_i>0$ because both are positive.\n\nSufficiency. Let $u_i(y)>u_i(x_i^*)$ with $y\\in\\mathbb{R}^L_+$. By continuity there is $t\\in(0,1)$ with $u_i(ty)>u_i(x_i^*)$. By quasi-concavity $u_i(x_i^*+s(ty-x_i^*))\\ge u_i(x_i^*)$ for $s\\in[0,1]$. The derivative in $s$ at $0$ gives $\\nabla u_i(x_i^*)\\cdot(ty-x_i^*)\\ge0$, that is $t\\,p\\cdot y\\ge p\\cdot x_i^*$. Since $p\\cdot x_i^*>0$ and $t<1$, $p\\cdot y>p\\cdot x_i^*=p\\cdot\\omega_i$. No better point is affordable."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(e), bước 1.** Với giá $(p,1)$, $p>0$, cầu dư hàng 1 là một hàm liên tục $z_1(p)$.",
+    "en": "**(e), step 1.** At prices $(p,1)$ with $p>0$, excess demand for good 1 is a continuous function $z_1(p)$."
+   },
+   "argument": {
+    "vi": "$\\omega_i\\gg0$ nên thu nhập $w_i=p\\,\\omega_{i1}+\\omega_{i2}>0$. Theo thẻ Cầu Marshall, tựa lõm chặt cho cầu duy nhất, và cầu liên tục theo giá và thu nhập khi cả hai dương.",
+    "en": "Since $\\omega_i\\gg0$, income $w_i=p\\,\\omega_{i1}+\\omega_{i2}>0$. By the card on Marshallian demand, strict quasi-concavity makes demand unique, and demand is continuous in prices and income when both are positive."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(e), bước 2.** $z_1(p)\\to\\infty$ khi $p\\to0$, và $z_2(p)\\to\\infty$ khi $p\\to\\infty$.",
+    "en": "**(e), step 2.** $z_1(p)\\to\\infty$ as $p\\to0$, and $z_2(p)\\to\\infty$ as $p\\to\\infty$."
+   },
+   "argument": {
+    "vi": "Gọi 1 là người có $u_1$ tăng chặt. Giả sử $x_{11}(p^n)$ bị chặn trên một dãy $p^n\\to0$. Hàng 2 mà người 1 mua cũng bị chặn vì không vượt quá thu nhập, và thu nhập tiến về $\\omega_{12}$. Trích dãy con hội tụ $x_1(p^n)\\to x$, với $x_2\\le\\omega_{12}$. Đặt $y=(x_1+1,\\,x_2)$, $u_1(y)>u_1(x)$. Do liên tục, có $t\\in(0,1)$ với $u_1(ty)>u_1(x)$. Chi phí của $ty$ tiến về $tx_2\\le t\\omega_{12}<\\omega_{12}$, vì $\\omega_{12}>0$. Vậy với $n$ lớn, $ty$ nằm trong ngân sách, nên $u_1(x_1(p^n))\\ge u_1(ty)$; qua giới hạn, $u_1(x)\\ge u_1(ty)$, mâu thuẫn. Cầu của những người khác không âm, nên $z_1(p)\\ge x_{11}(p)-\\bar\\omega_1\\to\\infty$.\n\nKhi $p\\to\\infty$, chuẩn hóa giá thành $(1,1/p)$ và lập luận như trên với vai trò hai hàng đổi chỗ, dùng $\\omega_{11}>0$.",
+    "en": "Let person 1 be the one with $u_1$ strictly increasing. Suppose $x_{11}(p^n)$ is bounded along a sequence $p^n\\to0$. The amount of good 2 that person 1 buys is also bounded, because it is at most income, and income tends to $\\omega_{12}$. Take a convergent subsequence $x_1(p^n)\\to x$, with $x_2\\le\\omega_{12}$. Let $y=(x_1+1,\\,x_2)$, so $u_1(y)>u_1(x)$. By continuity there is $t\\in(0,1)$ with $u_1(ty)>u_1(x)$. The cost of $ty$ tends to $tx_2\\le t\\omega_{12}<\\omega_{12}$, because $\\omega_{12}>0$. So $ty$ is affordable for large $n$ and $u_1(x_1(p^n))\\ge u_1(ty)$; in the limit $u_1(x)\\ge u_1(ty)$, a contradiction. The demands of the others are nonnegative, so $z_1(p)\\ge x_{11}(p)-\\bar\\omega_1\\to\\infty$.\n\nWhen $p\\to\\infty$, normalize prices to $(1,1/p)$ and argue in the same way with the two goods exchanged, using $\\omega_{11}>0$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(e), bước 3.** Có $p^*>0$ với $z(p^*)=0$.",
+    "en": "**(e), step 3.** There is $p^*>0$ with $z(p^*)=0$."
+   },
+   "argument": {
+    "vi": "Khi $p$ nhỏ, $z_1(p)>0$. Khi $p$ lớn, luật Walras cho $z_1(p)=-z_2(p)/p<0$. $z_1$ liên tục, nên theo định lý giá trị trung gian có $p^*$ với $z_1(p^*)=0$. Theo (b), $z_2(p^*)=0$.",
+    "en": "For small $p$, $z_1(p)>0$. For large $p$, Walras' law gives $z_1(p)=-z_2(p)/p<0$. Since $z_1$ is continuous, the intermediate value theorem gives $p^*$ with $z_1(p^*)=0$. By (b), $z_2(p^*)=0$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Bhagwati (1958)",
+    "en": "Bhagwati (1958)"
+   },
+   "where": {
+    "vi": "Một nước lớn tăng trưởng có thể nghèo đi: thêm hàng xuất khẩu làm giá xuất khẩu giảm nhiều đến mức thu nhập thật giảm. Bài tập 3 dựng một ví dụ đầy đủ bằng cân bằng trao đổi hai nước.",
+    "en": "A large country that grows can become poorer: more exports lower the export price so much that real income falls. Exercise 3 builds a full example from a two-country exchange equilibrium."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Caliendo và Parro (2015)",
+    "en": "Caliendo and Parro (2015)"
+   },
+   "where": {
+    "vi": "Mô hình cân bằng tổng thể nhiều nước, nhiều ngành, dùng để tính tác động phúc lợi của việc giảm thuế quan trong NAFTA. Ở đó cũng cần chọn một chuẩn hóa giá, vì chỉ giá tương đối được xác định.",
+    "en": "A general equilibrium model with many countries and sectors, used to compute the welfare effects of the NAFTA tariff cuts. There too a normalization of prices has to be chosen, because only relative prices are determined."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Coi luật Walras là điều kiện cân bằng.** Nó đúng ở mọi giá, kể cả giá không cân bằng. Nó chỉ nói tổng giá trị cầu dư bằng $0$, không nói từng cầu dư bằng $0$.",
+   "en": "**Treating Walras' law as an equilibrium condition.** It holds at every price, also out of equilibrium. It says only that the total value of excess demand is $0$, not that each excess demand is $0$."
+  },
+  {
+   "vi": "**So sánh giá tuyệt đối giữa hai cân bằng.** Mức giá không được xác định. Câu như giá hàng 1 tăng chỉ có nghĩa so với một hàng chuẩn đã nói rõ.",
+   "en": "**Comparing absolute prices across equilibria.** The price level is not determined. A statement such as the price of good 1 rises has meaning only relative to a stated numeraire."
+  }
+ ],
+ "prereqs": [
+  "marshallian-demand"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$u_1=x^{1/3}y^{2/3}$, $\\omega_1=(9,3)$; $u_2=x^{2/3}y^{1/3}$, $\\omega_2=(3,9)$. (a) Tính cầu dư hàng 1 ở giá $(p,1)$ và giá cân bằng. (b) Tính phân bổ cân bằng và kiểm tra điều kiện ở (d). (c) Ở $p=\\tfrac12$, tính cả hai cầu dư và kiểm tra luật Walras.",
+    "en": "$u_1=x^{1/3}y^{2/3}$, $\\omega_1=(9,3)$; $u_2=x^{2/3}y^{1/3}$, $\\omega_2=(3,9)$. (a) Find excess demand for good 1 at prices $(p,1)$ and the equilibrium price. (b) Find the equilibrium allocation and check the conditions in (d). (c) At $p=\\tfrac12$ compute both excess demands and check Walras' law."
+   },
+   "hints": [
+    {
+     "vi": "Với lợi ích Cobb–Douglas, phần ngân sách dành cho mỗi hàng là không đổi.",
+     "en": "With Cobb–Douglas utility, the budget share of each good is constant."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $z_1(p)=\\dfrac{\\frac13(9p+3)+\\frac23(3p+9)}{p}-12=\\dfrac{5p+7}{p}-12=\\dfrac7p-7$. Vậy $p^*=1$.\n\n(b) Thu nhập của mỗi người là $12$. $x_1^*=(4,8)$, $x_2^*=(8,4)$, tổng là $(12,12)$. Tỷ lệ thay thế biên: $\\dfrac{y}{2x}=\\dfrac{8}{8}=1$ và $\\dfrac{2y}{x}=\\dfrac{8}{8}=1$, đều bằng $p^*$.\n\n(c) $z_1=14-7=7$. Hàng 2: thu nhập $7{,}5$ và $10{,}5$, cầu $\\frac23\\cdot7{,}5+\\frac13\\cdot10{,}5=8{,}5$, nên $z_2=-3{,}5$. Kiểm tra: $\\frac12\\cdot7-3{,}5=0$.",
+    "en": "(a) $z_1(p)=\\dfrac{\\frac13(9p+3)+\\frac23(3p+9)}{p}-12=\\dfrac{5p+7}{p}-12=\\dfrac7p-7$. So $p^*=1$.\n\n(b) Each person has income $12$. $x_1^*=(4,8)$, $x_2^*=(8,4)$, with total $(12,12)$. Marginal rates of substitution: $\\dfrac{y}{2x}=\\dfrac{8}{8}=1$ and $\\dfrac{2y}{x}=\\dfrac{8}{8}=1$, both equal to $p^*$.\n\n(c) $z_1=14-7=7$. Good 2: incomes $7.5$ and $10.5$, demand $\\frac23\\cdot7.5+\\frac13\\cdot10.5=8.5$, so $z_2=-3.5$. Check: $\\frac12\\cdot7-3.5=0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Hàng miễn phí.** $u_1=u_2=\\min\\{x,y\\}$, $\\omega_1=(a,0)$, $\\omega_2=(0,b)$, $a,b>0$. (a) Chứng minh khi $a\\ne b$, một giá phải bằng $0$ ở cân bằng. (b) Tìm mọi cân bằng khi $a>b$. (c) Điều gì xảy ra khi $a=b$?",
+    "en": "**Free goods.** $u_1=u_2=\\min\\{x,y\\}$, $\\omega_1=(a,0)$, $\\omega_2=(0,b)$, $a,b>0$. (a) Show that when $a\\ne b$ one price has to be $0$ in equilibrium. (b) Find all equilibria when $a>b$. (c) What happens when $a=b$?"
+   },
+   "hints": [
+    {
+     "vi": "Khi cả hai giá dương, mỗi người mua hai hàng với lượng bằng nhau.",
+     "en": "When both prices are positive, each person buys the two goods in equal amounts."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Nếu $p\\gg0$, người $i$ chọn $x_i=(c_i,c_i)$. Tổng cầu hai hàng bằng nhau, nhưng tổng hàng là $(a,b)$ với $a\\ne b$. Mâu thuẫn.\n\n(b) Nếu $p=(1,0)$: người 1 có thu nhập $a$ và cần ít nhất $a$ đơn vị hàng 2 để đạt $u=a$, trong khi chỉ có $b<a$. Không khớp. Nếu $p=(0,1)$: người 1 có thu nhập $0$, chọn $(x,0)$ với $x\\ge0$ bất kỳ. Người 2 có thu nhập $b$, chọn $(x',b)$ với $x'\\ge b$. Khớp khi $x+x'=a$, làm được vì $a>b$. Vậy giá cân bằng là $(0,1)$, với $u_1=0$, $u_2=b$. Người có nhiều hàng hơn lại không được gì.\n\n(c) Mọi $p\\in\\mathbb{R}^2_+$, $p\\ne0$ đều là giá cân bằng. Khi $p\\gg0$, chuẩn hóa $p_1+p_2=1$: $x_1=(p_1a,p_1a)$, $x_2=(p_2a,p_2a)$. Khi một giá bằng $0$, một người nhận toàn bộ.",
+    "en": "(a) If $p\\gg0$, person $i$ chooses $x_i=(c_i,c_i)$. Total demands for the two goods are equal, but the total endowment is $(a,b)$ with $a\\ne b$. Contradiction.\n\n(b) If $p=(1,0)$: person 1 has income $a$ and needs at least $a$ units of good 2 to reach $u=a$, while there are only $b<a$. The market does not clear. If $p=(0,1)$: person 1 has income $0$ and chooses any $(x,0)$ with $x\\ge0$. Person 2 has income $b$ and chooses any $(x',b)$ with $x'\\ge b$. The market clears when $x+x'=a$, which is possible because $a>b$. So the equilibrium price is $(0,1)$, with $u_1=0$ and $u_2=b$. The person whose good is more abundant gets nothing.\n\n(c) Every $p\\in\\mathbb{R}^2_+$ with $p\\ne0$ is an equilibrium price. When $p\\gg0$, normalize $p_1+p_2=1$: $x_1=(p_1a,p_1a)$, $x_2=(p_2a,p_2a)$. When one price is $0$, one person receives everything."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Tăng trưởng làm nghèo đi.** Hai nước cùng có $u=-\\frac1x-\\frac1y$ (đặt $u=-\\infty$ khi một lượng bằng $0$). Nước 1 có $\\omega_1=(a,0)$, nước 2 có $\\omega_2=(0,1)$. (a) Tìm giá cân bằng $p=p_1/p_2$ theo $a$. (b) Tìm tiêu dùng và lợi ích của nước 1. Với $a$ nào nước 1 được lợi khi hàng tồn đầu tăng thêm một chút? (c) Nước 1 có $a=2$ và có thể hủy hàng trước khi trao đổi. Hủy bao nhiêu? Cân bằng của nền kinh tế với $a=2$ có hiệu quả không?",
+    "en": "**Growth that makes a country poorer.** Two countries have the same $u=-\\frac1x-\\frac1y$ (set $u=-\\infty$ when an amount is $0$). Country 1 has $\\omega_1=(a,0)$ and country 2 has $\\omega_2=(0,1)$. (a) Find the equilibrium price $p=p_1/p_2$ as a function of $a$. (b) Find consumption and utility of country 1. For which $a$ does country 1 gain when its endowment rises slightly? (c) Country 1 has $a=2$ and can destroy goods before trade. How much does it destroy? Is the equilibrium of the economy with $a=2$ efficient?"
+   },
+   "hints": [
+    {
+     "vi": "Điều kiện bậc nhất cho $y=\\sqrt p\\,x$.",
+     "en": "The first-order condition gives $y=\\sqrt p\\,x$."
+    },
+    {
+     "vi": "Viết lợi ích của nước 1 thành $-(2+a+\\frac1a)$.",
+     "en": "Write the utility of country 1 as $-(2+a+\\frac1a)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\frac1{x^2}=\\lambda p$, $\\frac1{y^2}=\\lambda$ cho $y=\\sqrt p\\,x$ và $x=\\dfrac{w}{p+\\sqrt p}$. Thu nhập là $ap$ và $1$. Thị trường hàng 1: $\\dfrac{ap+1}{p+\\sqrt p}=a$, tức $1=a\\sqrt p$. Vậy $p=\\dfrac1{a^2}$.\n\n(b) $x_1=\\dfrac{ap}{p+\\sqrt p}=\\dfrac{a\\sqrt p}{\\sqrt p+1}=\\dfrac{a}{1+a}$, $y_1=\\sqrt p\\,x_1=\\dfrac1{1+a}$. $u_1=-\\dfrac{1+a}a-(1+a)=-\\Big(2+a+\\dfrac1a\\Big)$. Hàm này tăng khi $a<1$ và giảm khi $a>1$. Thu nhập $ap=\\frac1a$ giảm khi $a$ tăng, vì giá giảm theo bình phương. Khi $a>1$, phần thiệt do giá lớn hơn phần lợi do lượng.\n\n(c) Hủy $1$ đơn vị để còn $a=1$: lợi ích đi từ $-4{,}5$ lên $-4$. Cân bằng ứng với $a=2$ vẫn hiệu quả: hàm lợi ích không bão hòa, nên định lý phúc lợi thứ nhất áp dụng. Hủy hàng không phải là cải thiện Pareto. Nước 2 có $x_2=\\frac{a}{1+a}\\cdot a$ và $y_2=\\frac a{1+a}$, đi từ $u_2=-(\\tfrac34+\\tfrac32)=-2{,}25$ xuống $-4$.",
+    "en": "(a) $\\frac1{x^2}=\\lambda p$ and $\\frac1{y^2}=\\lambda$ give $y=\\sqrt p\\,x$ and $x=\\dfrac{w}{p+\\sqrt p}$. Incomes are $ap$ and $1$. Market for good 1: $\\dfrac{ap+1}{p+\\sqrt p}=a$, that is $1=a\\sqrt p$. So $p=\\dfrac1{a^2}$.\n\n(b) $x_1=\\dfrac{ap}{p+\\sqrt p}=\\dfrac{a\\sqrt p}{\\sqrt p+1}=\\dfrac{a}{1+a}$ and $y_1=\\sqrt p\\,x_1=\\dfrac1{1+a}$. $u_1=-\\dfrac{1+a}a-(1+a)=-\\Big(2+a+\\dfrac1a\\Big)$. This is increasing for $a<1$ and decreasing for $a>1$. Income $ap=\\frac1a$ falls as $a$ rises, because the price falls with the square. When $a>1$ the loss from the price exceeds the gain from the quantity.\n\n(c) It destroys $1$ unit, leaving $a=1$: utility rises from $-4.5$ to $-4$. The equilibrium with $a=2$ is still efficient: utility is nonsatiated, so the first welfare theorem applies. Destroying goods is not a Pareto improvement. Country 2 has $x_2=\\frac{a}{1+a}\\cdot a$ and $y_2=\\frac a{1+a}$, and goes from $u_2=-(\\tfrac34+\\tfrac32)=-2.25$ to $-4$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "3.1",
+   "result": "Definition 7 (Walrasian equilibrium)",
+   "pdf_page": 9,
+   "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "6.2",
+   "result": "Proposition 16 (Walras' law)",
+   "pdf_page": 23,
+   "printed_page": 23,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-nonexistence",
+   "ch": "",
+   "section": "",
+   "result": "Endowment condition: an economy without equilibrium",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "source_id": "bhagwati-1958",
+   "ch": "",
+   "section": "",
+   "result": "Immiserizing growth",
+   "pdf_page": null,
+   "printed_page": 201,
+   "status": "verified"
+  },
+  {
+   "source_id": "caliendo-parro-2015",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "15.B",
+   "result": "Ch. 15.B: the Edgeworth box",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\omega_i,\\ \\bar\\omega$",
+   "meaning": {
+    "vi": "hàng tồn đầu của người $i$, và tổng hàng",
+    "en": "endowment of person $i$, and total endowment"
+   }
+  },
+  {
+   "symbol": "$z(p)$",
+   "meaning": {
+    "vi": "cầu dư gộp, một véctơ $L$ thành phần",
+    "en": "aggregate excess demand, a vector with $L$ components"
+   }
+  }
+ ],
+ "viz": "walrasian-equilibrium"
+}

@@ -1,0 +1,363 @@
+{
+ "id": "core-equivalence",
+ "layer": 2,
+ "module": "2.2",
+ "order": 6,
+ "title": {
+  "vi": "Core và cân bằng: định lý Debreu–Scarf",
+  "en": "The core and equilibrium: the Debreu–Scarf theorem"
+ },
+ "hook": {
+  "vi": "Bỏ hẳn giá đi. Cho mọi nhóm người tự do ký thỏa thuận với nhau. Khi số người đủ lớn, vì sao kết quả còn lại lại đúng là phân bổ của thị trường có giá?",
+  "en": "Remove prices altogether. Let every group of people make any agreement among themselves. When there are enough people, why is what survives exactly the allocation of a market with prices?"
+ },
+ "intuition": {
+  "vi": "Một phân bổ nằm trong core nếu không nhóm nào tự tách ra mà làm tốt hơn cho mọi thành viên. Với hai người, core là cả một đoạn: kết quả tùy vào mặc cả. Khi có nhiều bản sao của mỗi kiểu người, các nhóm có thể ghép theo tỷ lệ bất kỳ, và mỗi phân bổ còn chênh so với giá thị trường đều bị một nhóm nào đó khai thác.\n\nGiá xuất hiện ở cuối, không phải ở đầu. Nó là siêu phẳng tách các trao đổi mà một nhóm muốn thực hiện khỏi điểm $0$.",
+  "en": "An allocation is in the core if no group can break away and do better for all its members. With two people the core is a whole segment: the outcome depends on bargaining. With many copies of each type, groups can be formed in any proportions, and any allocation that departs from market prices is exploited by some group.\n\nPrices appear at the end, not at the beginning. They are the hyperplane that separates the trades a group would like to make from the point $0$."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "chặn (block) và core",
+    "en": "blocking and the core"
+   },
+   "text": {
+    "vi": "Nhóm $S\\ne\\emptyset$ chặn phân bổ $x$ nếu có $(y_i)_{i\\in S}$, $y_i\\in\\mathbb{R}^L_+$, với $\\sum_{i\\in S}y_i\\le\\sum_{i\\in S}\\omega_i$ và $u_i(y_i)>u_i(x_i)$ với mọi $i\\in S$. Core là tập phân bổ khả thi không bị nhóm nào chặn.",
+    "en": "A group $S\\ne\\emptyset$ blocks the allocation $x$ if there are $(y_i)_{i\\in S}$, $y_i\\in\\mathbb{R}^L_+$, with $\\sum_{i\\in S}y_i\\le\\sum_{i\\in S}\\omega_i$ and $u_i(y_i)>u_i(x_i)$ for all $i\\in S$. The core is the set of feasible allocations that no group blocks."
+   }
+  },
+  {
+   "term": {
+    "vi": "nền kinh tế nhân bản $\\mathcal E_N$",
+    "en": "replica economy $\\mathcal E_N$"
+   },
+   "text": {
+    "vi": "$\\mathcal E_1$ có $I$ người, gọi là $I$ kiểu. $\\mathcal E_N$ có $N$ người mỗi kiểu, cùng $u_i$ và $\\omega_i$. Nói $x=(x_1,\\dots,x_I)$ nằm trong core của $\\mathcal E_N$ nghĩa là phân bổ cho mọi người kiểu $i$ giỏ $x_i$ nằm trong core đó.",
+    "en": "$\\mathcal E_1$ has $I$ people, called the $I$ types. $\\mathcal E_N$ has $N$ people of each type, with the same $u_i$ and $\\omega_i$. To say that $x=(x_1,\\dots,x_I)$ is in the core of $\\mathcal E_N$ means that the allocation giving $x_i$ to everyone of type $i$ is in that core."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Cân bằng nằm trong core.** Mọi phân bổ cân bằng Walras đều nằm trong core.\n\nTừ đây cho mọi $u_i$ liên tục trên $\\mathbb{R}^L_+$, tựa lõm chặt, tăng chặt theo từng hàng, và $\\omega_i\\ne0$, $\\bar\\omega=\\sum_i\\omega_i\\gg0$.\n\n(b) **Đối xử như nhau.** Mọi phân bổ trong core của $\\mathcal E_N$ cho những người cùng kiểu cùng một giỏ hàng.\n\n(c) **Debreu–Scarf.** Nếu $x$ nằm trong core của $\\mathcal E_N$ với mọi $N\\ge1$, thì có $p\\gg0$ sao cho $(x,p)$ là cân bằng Walras của $\\mathcal E_1$.\n\n(d) Gọi $C_N$ là tập các $x$ nằm trong core của $\\mathcal E_N$. Khi đó $C_1\\supseteq C_2\\supseteq\\cdots$ và $\\bigcap_NC_N$ đúng bằng tập phân bổ cân bằng của $\\mathcal E_1$.",
+  "en": "(a) **Equilibria are in the core.** Every Walrasian equilibrium allocation is in the core.\n\nFrom here on let every $u_i$ be continuous on $\\mathbb{R}^L_+$, strictly quasi-concave and strictly increasing in each good, with $\\omega_i\\ne0$ and $\\bar\\omega=\\sum_i\\omega_i\\gg0$.\n\n(b) **Equal treatment.** Every allocation in the core of $\\mathcal E_N$ gives people of the same type the same bundle.\n\n(c) **Debreu–Scarf.** If $x$ is in the core of $\\mathcal E_N$ for every $N\\ge1$, there is $p\\gg0$ such that $(x,p)$ is a Walrasian equilibrium of $\\mathcal E_1$.\n\n(d) Let $C_N$ be the set of $x$ in the core of $\\mathcal E_N$. Then $C_1\\supseteq C_2\\supseteq\\cdots$ and $\\bigcap_NC_N$ is exactly the set of equilibrium allocations of $\\mathcal E_1$."
+ },
+ "conditions": [
+  {
+   "viz_key": "replicate",
+   "cond": {
+    "vi": "Không bị chặn với mọi $N$, không chỉ một $N$ (cho (c))",
+    "en": "Unblocked for every $N$, not just one (for (c))"
+   },
+   "role": {
+    "vi": "Cho phép ghép nhóm theo tỷ lệ hữu tỷ bất kỳ giữa các kiểu.",
+    "en": "It allows groups with any rational proportions of types."
+   },
+   "counterexample": {
+    "vi": "$u_1=u_2=(\\sqrt x+\\sqrt y)^2$, $\\omega_1=(4,0)$, $\\omega_2=(0,4)$. Cân bằng duy nhất: $x_1=x_2=(2,2)$. Với $N=1$, mọi phân bổ $x_1=(t,t)$, $x_2=(4-t,4-t)$ với $1\\le t\\le3$ đều nằm trong core. Với $N=2$ còn $t\\in[1{,}83;\\,2{,}17]$, với $N=3$ còn $[1{,}90;\\,2{,}10]$.",
+    "en": "$u_1=u_2=(\\sqrt x+\\sqrt y)^2$, $\\omega_1=(4,0)$, $\\omega_2=(0,4)$. The unique equilibrium is $x_1=x_2=(2,2)$. With $N=1$ every allocation $x_1=(t,t)$, $x_2=(4-t,4-t)$ with $1\\le t\\le3$ is in the core. With $N=2$ what remains is $t\\in[1.83,\\,2.17]$, and with $N=3$ $[1.90,\\,2.10]$."
+   },
+   "weaker": {
+    "vi": "Với một continuum người, core trùng tập phân bổ cân bằng ngay, và không cần sở thích lồi (Aumann 1964). (Trích dẫn.)",
+    "en": "With a continuum of people the core coincides with the set of equilibrium allocations at once, and convex preferences are not needed (Aumann 1964). (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$u_i$ tăng chặt theo từng hàng (cho (c))",
+    "en": "$u_i$ strictly increasing in each good (for (c))"
+   },
+   "role": {
+    "vi": "Tách chỉ cho tựa cân bằng. Tăng chặt cùng $\\bar\\omega\\gg0$ biến nó thành cân bằng, như ở thẻ Định lý phúc lợi thứ hai.",
+    "en": "Separation gives only a quasi-equilibrium. Strict monotonicity with $\\bar\\omega\\gg0$ turns it into an equilibrium, as in the card on the second welfare theorem."
+   },
+   "counterexample": {
+    "vi": "Nền kinh tế không có cân bằng: $u_1=\\sqrt x+\\sqrt y$, $\\omega_1=(1,0)$; $u_2=y-(x-1)^2$, $\\omega_2=(2,1)$. Phân bổ $x_1=(2,0)$, $x_2=(1,1)$ nằm trong core với mọi $N$. Một nhóm có người kiểu 2 chỉ có trung bình $1$ đơn vị hàng 2 cho mỗi người kiểu 2, nên không thể cho tất cả họ hơn $u_2=1$. Một nhóm chỉ có kiểu 1 chỉ đạt $u_1=1<\\sqrt2$. Nhưng không có cân bằng nào.",
+    "en": "The economy without equilibrium: $u_1=\\sqrt x+\\sqrt y$, $\\omega_1=(1,0)$; $u_2=y-(x-1)^2$, $\\omega_2=(2,1)$. The allocation $x_1=(2,0)$, $x_2=(1,1)$ is in the core for every $N$. A group that contains people of type 2 has on average $1$ unit of good 2 per person of type 2, so it cannot give all of them more than $u_2=1$. A group with only type 1 reaches at most $u_1=1<\\sqrt2$. But there is no equilibrium."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Tựa lõm chặt (cho (b))",
+    "en": "Strict quasi-concavity (for (b))"
+   },
+   "role": {
+    "vi": "Làm giỏ trung bình tốt hơn chặt giỏ kém nhất khi các giỏ khác nhau.",
+    "en": "It makes the average bundle strictly better than the worst one when bundles differ."
+   },
+   "counterexample": {
+    "vi": "$u=x+y$ cho mọi người, $\\omega=(1,1)$, $N=2$, một kiểu. Phân bổ cho người thứ nhất $(2,0)$ và người thứ hai $(0,2)$ nằm trong core: mọi nhóm có tổng lợi ích đúng bằng $2$ trên đầu người. Hai người cùng kiểu nhận hai giỏ khác nhau.",
+    "en": "$u=x+y$ for everyone, $\\omega=(1,1)$, $N=2$, one type. Giving the first person $(2,0)$ and the second $(0,2)$ is in the core: every group has total utility of exactly $2$ per head. Two people of the same type receive different bundles."
+   },
+   "weaker": {
+    "vi": "Chỉ với tựa lõm, những người cùng kiểu vẫn có cùng lợi ích (bài tập 2).",
+    "en": "With quasi-concavity alone, people of the same type still have the same utility (exercise 2)."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Số kiểu cố định, mỗi kiểu nhiều lên như nhau",
+    "en": "A fixed number of types, all growing at the same rate"
+   },
+   "role": {
+    "vi": "Không để một kiểu mãi là thiểu số có sức mạnh mặc cả.",
+    "en": "It prevents one type from staying a scarce side with bargaining power."
+   },
+   "counterexample": {
+    "vi": "Một người bán có $5N$ đơn vị hàng 1 và $u=m+x$, $m$ là tiền. $N$ người mua, mỗi người có $8$ đơn vị tiền và $u=m+4\\sqrt x$. Cho mỗi người mua $4$ đơn vị hàng 1 với tổng giá $t$. Một nhóm gồm người bán và $k$ người mua đạt tổng lợi ích nhiều nhất là $5N+12k$, còn phân bổ này cho nhóm $N+Nt+k(16-t)$, nhiều hơn $(N-k)(t-4)$. Vậy mọi $t\\in[4,8]$ thuộc core với mọi $N$, trong khi cân bằng chỉ có $t=4$. Core không phải lúc nào cũng rộng trong trường hợp này: ở bài tập 3 với găng tay, nó co lại.",
+    "en": "One seller owns $5N$ units of good 1 and has $u=m+x$, where $m$ is money. Each of $N$ buyers has $8$ units of money and $u=m+4\\sqrt x$. Give each buyer $4$ units of good 1 for a total payment $t$. A group of the seller and $k$ buyers reaches a total utility of at most $5N+12k$, while this allocation gives the group $N+Nt+k(16-t)$, which is larger by $(N-k)(t-4)$. So every $t\\in[4,8]$ is in the core for every $N$, while the equilibrium has only $t=4$. The core is not always wide in such cases: with the gloves of exercise 3 it shrinks."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) lặp lại định lý phúc lợi thứ nhất cho từng nhóm. (b): nhóm gồm người kém nhất của mỗi kiểu có thể chia nhau đúng giỏ trung bình. (c): gom các trao đổi ròng mà mỗi kiểu thích hơn, lấy bao lồi. Nếu $0$ thuộc bao lồi đó, một nhóm với tỷ lệ kiểu gần đúng các trọng số lồi chặn được $x$. Vậy $0$ nằm ngoài, tách ra giá, rồi đi từ tựa cân bằng tới cân bằng.",
+  "en": "(a) repeats the first welfare theorem for each group. (b): a group made of the worst-off person of each type can share exactly the average bundles. (c): collect the net trades each type would prefer and take the convex hull. If $0$ were in it, a group whose proportions of types approximate the convex weights would block $x$. So $0$ lies outside; separation gives prices, and then one goes from quasi-equilibrium to equilibrium."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**(a).**",
+    "en": "**(a).**"
+   },
+   "argument": {
+    "vi": "Cho $(x^*,p)$ là cân bằng và $S$ chặn $x^*$ bằng $(y_i)$. Mỗi $y_i$ tốt hơn chặt $x_i^*$ nên nằm ngoài ngân sách: $p\\cdot y_i>p\\cdot\\omega_i$. Cộng lại, $p\\cdot\\sum_Sy_i>p\\cdot\\sum_S\\omega_i$. Nhưng $\\sum_Sy_i\\le\\sum_S\\omega_i$ và $p\\ge0$. Mâu thuẫn.",
+    "en": "Let $(x^*,p)$ be an equilibrium and let $S$ block $x^*$ with $(y_i)$. Each $y_i$ is strictly better than $x_i^*$ and so is not affordable: $p\\cdot y_i>p\\cdot\\omega_i$. Adding up, $p\\cdot\\sum_Sy_i>p\\cdot\\sum_S\\omega_i$. But $\\sum_Sy_i\\le\\sum_S\\omega_i$ and $p\\ge0$. Contradiction."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**(b).**",
+    "en": "**(b).**"
+   },
+   "argument": {
+    "vi": "Cho $(x_{in})$, $n=1,\\dots,N$, thuộc core của $\\mathcal E_N$. Giả sử kiểu $k$ có hai giỏ khác nhau. Đặt $\\bar x_i=\\frac1N\\sum_nx_{in}$, vậy $\\sum_i\\bar x_i\\le\\bar\\omega$. Gọi $n(i)$ là người kém nhất của kiểu $i$. Theo tựa lõm, $u_i(\\bar x_i)\\ge u_i(x_{i,n(i)})$ với mọi $i$, và theo tựa lõm chặt, dấu chặt với $i=k$.\n\n$\\bar x_k\\ne0$ vì là trung bình của các véctơ không âm không bằng nhau. Do liên tục, có $\\delta\\in(0,1)$ để $u_k((1-\\delta)\\bar x_k)>u_k(x_{k,n(k)})$. Nếu $I\\ge2$, chia $\\delta\\bar x_k$ đều cho $I-1$ người kia. Vì tăng chặt, mỗi người đó có lợi ích lớn hơn chặt $u_i(\\bar x_i)$. Nhóm gồm một người $n(i)$ của mỗi kiểu dùng không quá $\\bar\\omega$ và mọi thành viên tốt hơn: nhóm này chặn. Mâu thuẫn. Nếu $I=1$, người $n(k)$ tự chặn bằng $\\bar x_k$.",
+    "en": "Let $(x_{in})$, $n=1,\\dots,N$, be in the core of $\\mathcal E_N$. Suppose type $k$ has two different bundles. Let $\\bar x_i=\\frac1N\\sum_nx_{in}$, so $\\sum_i\\bar x_i\\le\\bar\\omega$. Let $n(i)$ be the worst-off person of type $i$. By quasi-concavity $u_i(\\bar x_i)\\ge u_i(x_{i,n(i)})$ for all $i$, and by strict quasi-concavity the inequality is strict for $i=k$.\n\n$\\bar x_k\\ne0$ because it is an average of nonnegative vectors that are not all equal. By continuity there is $\\delta\\in(0,1)$ with $u_k((1-\\delta)\\bar x_k)>u_k(x_{k,n(k)})$. If $I\\ge2$, share $\\delta\\bar x_k$ equally among the other $I-1$ people. By strict monotonicity each of them has utility strictly above $u_i(\\bar x_i)$. The group with one person $n(i)$ of each type uses at most $\\bar\\omega$ and all its members are better off: it blocks. Contradiction. If $I=1$, person $n(k)$ blocks alone with $\\bar x_k$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(c), bước 1.** Đặt $P_i=\\{z\\in\\mathbb{R}^L:\\omega_i+z\\ge0,\\ u_i(\\omega_i+z)>u_i(x_i)\\}$ và $P$ là bao lồi của $\\bigcup_iP_i$. Nếu $x$ thuộc core của mọi $\\mathcal E_N$ thì $0\\notin P$.",
+    "en": "**(c), step 1.** Let $P_i=\\{z\\in\\mathbb{R}^L:\\omega_i+z\\ge0,\\ u_i(\\omega_i+z)>u_i(x_i)\\}$ and let $P$ be the convex hull of $\\bigcup_iP_i$. If $x$ is in the core of every $\\mathcal E_N$, then $0\\notin P$."
+   },
+   "argument": {
+    "vi": "Mỗi $P_i$ lồi do tựa lõm, và khác rỗng do tăng chặt. Giả sử $0\\in P$. Gộp các điểm trong cùng $P_i$, ta được $0=\\sum_{i\\in A}a_iz_i$ với $A\\ne\\emptyset$, $a_i>0$, $\\sum_Aa_i=1$, $z_i\\in P_i$.\n\nVới số nguyên $m\\ge1$, đặt $n_i=\\lceil ma_i\\rceil$ và $z_i^m=\\frac{ma_i}{n_i}z_i$. $\\frac{ma_i}{n_i}\\in(0,1]$ và tiến về $1$, nên $\\omega_i+z_i^m$ nằm giữa $\\omega_i$ và $\\omega_i+z_i$, thuộc $\\mathbb{R}^L_+$, và tiến về $\\omega_i+z_i$. Do liên tục, $u_i(\\omega_i+z_i^m)>u_i(x_i)$ với mọi $i\\in A$ khi $m$ đủ lớn. Cố định $m$ như vậy. Nhóm gồm $n_i$ người kiểu $i\\in A$, trong $\\mathcal E_N$ với $N=\\max_An_i$, cho mỗi người kiểu $i$ giỏ $\\omega_i+z_i^m$. Tổng trao đổi ròng là $\\sum_An_iz_i^m=m\\sum_Aa_iz_i=0$. Nhóm này chặn $x$. Mâu thuẫn.",
+    "en": "Each $P_i$ is convex by quasi-concavity and nonempty by strict monotonicity. Suppose $0\\in P$. Combining points that belong to the same $P_i$, one gets $0=\\sum_{i\\in A}a_iz_i$ with $A\\ne\\emptyset$, $a_i>0$, $\\sum_Aa_i=1$, $z_i\\in P_i$.\n\nFor an integer $m\\ge1$ let $n_i=\\lceil ma_i\\rceil$ and $z_i^m=\\frac{ma_i}{n_i}z_i$. Since $\\frac{ma_i}{n_i}\\in(0,1]$ tends to $1$, the point $\\omega_i+z_i^m$ lies between $\\omega_i$ and $\\omega_i+z_i$, belongs to $\\mathbb{R}^L_+$, and tends to $\\omega_i+z_i$. By continuity $u_i(\\omega_i+z_i^m)>u_i(x_i)$ for all $i\\in A$ when $m$ is large. Fix such an $m$. Take the group with $n_i$ people of each type $i\\in A$, in $\\mathcal E_N$ with $N=\\max_An_i$, and give each person of type $i$ the bundle $\\omega_i+z_i^m$. Total net trade is $\\sum_An_iz_i^m=m\\sum_Aa_iz_i=0$. This group blocks $x$. Contradiction."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(c), bước 2.** Có $p\\ge0$, $p\\ne0$ sao cho $p\\cdot x_i=p\\cdot\\omega_i$, và $u_i(y)>u_i(x_i)$ kéo theo $p\\cdot y\\ge p\\cdot\\omega_i$.",
+    "en": "**(c), step 2.** There is $p\\ge0$, $p\\ne0$, such that $p\\cdot x_i=p\\cdot\\omega_i$, and $u_i(y)>u_i(x_i)$ implies $p\\cdot y\\ge p\\cdot\\omega_i$."
+   },
+   "argument": {
+    "vi": "$\\{0\\}$ và $P$ lồi, rời nhau, nên có $p\\ne0$ với $p\\cdot z\\ge0$ với mọi $z\\in P$. Với $z=y-\\omega_i$ được câu cuối. Với $e=(1,\\dots,1)$ và $\\eta>0$, $x_i+\\eta e$ tốt hơn $x_i$, nên $p\\cdot(x_i+\\eta e)\\ge p\\cdot\\omega_i$; cho $\\eta\\to0$: $p\\cdot x_i\\ge p\\cdot\\omega_i$. Với mọi $r>0$, $x_i+\\eta e+re_\\ell$ cũng tốt hơn, nên $p\\cdot(x_i+\\eta e)+rp_\\ell\\ge p\\cdot\\omega_i$ với mọi $r$, do đó $p_\\ell\\ge0$. Vì $x$ khả thi, $\\sum_ip\\cdot x_i\\le\\sum_ip\\cdot\\omega_i$, nên mọi bất đẳng thức là đẳng thức.",
+    "en": "$\\{0\\}$ and $P$ are convex and disjoint, so there is $p\\ne0$ with $p\\cdot z\\ge0$ for all $z\\in P$. Setting $z=y-\\omega_i$ gives the last claim. With $e=(1,\\dots,1)$ and $\\eta>0$, $x_i+\\eta e$ is better than $x_i$, so $p\\cdot(x_i+\\eta e)\\ge p\\cdot\\omega_i$; let $\\eta\\to0$: $p\\cdot x_i\\ge p\\cdot\\omega_i$. For every $r>0$, $x_i+\\eta e+re_\\ell$ is better too, so $p\\cdot(x_i+\\eta e)+rp_\\ell\\ge p\\cdot\\omega_i$ for all $r$, hence $p_\\ell\\ge0$. Since $x$ is feasible, $\\sum_ip\\cdot x_i\\le\\sum_ip\\cdot\\omega_i$, so all these inequalities are equalities."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(c), bước 3.** $(x,p)$ là cân bằng, $p\\gg0$.",
+    "en": "**(c), step 3.** $(x,p)$ is an equilibrium with $p\\gg0$."
+   },
+   "argument": {
+    "vi": "$p\\cdot\\bar\\omega>0$, nên có $k$ với $p\\cdot\\omega_k>0$. Lập luận điểm rẻ hơn (bước 3 của thẻ Định lý phúc lợi thứ hai, với $y'=0$) cho $x_k$ tối đa hóa $u_k$ trong ngân sách. $u_k$ tăng chặt nên $p\\gg0$. Vì $\\omega_i\\ne0$, $p\\cdot\\omega_i>0$ với mọi $i$, nên mọi $x_i$ đều tối đa hóa. Cuối cùng $\\sum_ix_i\\le\\bar\\omega$, $p\\cdot\\sum_ix_i=p\\cdot\\bar\\omega$ và $p\\gg0$ cho $\\sum_ix_i=\\bar\\omega$.",
+    "en": "$p\\cdot\\bar\\omega>0$, so some $k$ has $p\\cdot\\omega_k>0$. The cheaper point argument (step 3 of the card on the second welfare theorem, with $y'=0$) shows that $x_k$ maximizes $u_k$ in the budget. $u_k$ is strictly increasing, so $p\\gg0$. Since $\\omega_i\\ne0$, $p\\cdot\\omega_i>0$ for all $i$, so every $x_i$ is a maximizer. Finally $\\sum_ix_i\\le\\bar\\omega$, $p\\cdot\\sum_ix_i=p\\cdot\\bar\\omega$ and $p\\gg0$ give $\\sum_ix_i=\\bar\\omega$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(d).**",
+    "en": "**(d).**"
+   },
+   "argument": {
+    "vi": "Một nhóm có trong $\\mathcal E_N$ cũng có trong $\\mathcal E_{N+1}$, nên $C_{N+1}\\subseteq C_N$. Nếu $(x,p)$ là cân bằng của $\\mathcal E_1$ thì phân bổ nhân bản cùng $p$ là cân bằng của $\\mathcal E_N$: mỗi người tối đa hóa và tổng là $N\\bar\\omega$. Theo (a), nó thuộc core của $\\mathcal E_N$. Vậy mọi phân bổ cân bằng nằm trong $\\bigcap_NC_N$. Chiều kia là (c).",
+    "en": "A group available in $\\mathcal E_N$ is available in $\\mathcal E_{N+1}$, so $C_{N+1}\\subseteq C_N$. If $(x,p)$ is an equilibrium of $\\mathcal E_1$, the replicated allocation with $p$ is an equilibrium of $\\mathcal E_N$: everyone maximizes and the total is $N\\bar\\omega$. By (a) it is in the core of $\\mathcal E_N$. So every equilibrium allocation is in $\\bigcap_NC_N$. The converse is (c)."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Debreu và Scarf (1963)",
+    "en": "Debreu and Scarf (1963)"
+   },
+   "where": {
+    "vi": "Định lý gốc. Giả thiết ở đó đòi mỗi người có một ít của mọi hàng; ở đây thay bằng tăng chặt và $\\bar\\omega\\gg0$. Bài này cũng xét kinh tế có sản xuất.",
+    "en": "The original theorem. It assumes that everyone owns some of every good; here this is replaced by strict monotonicity and $\\bar\\omega\\gg0$. The paper also treats economies with production."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Nền tảng cho giả thiết coi giá là cho trước",
+    "en": "A foundation for price taking"
+   },
+   "where": {
+    "vi": "Aumann (1964) cho rằng cạnh tranh hoàn hảo nên được mô hình hóa bằng một continuum người, khi đó mỗi người không đáng kể. Định lý Debreu–Scarf là phiên bản hữu hạn: giá xuất hiện từ khả năng tách nhóm, không cần giả định trước.",
+    "en": "Aumann (1964) argues that perfect competition should be modelled with a continuum of people, so that each person is negligible. The Debreu–Scarf theorem is the finite version: prices emerge from the ability to form groups and are not assumed."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nói core hội tụ mà quên đối xử như nhau.** $\\mathcal E_N$ có số người khác nhau với mỗi $N$, nên các core nằm trong những không gian khác nhau. Chỉ nhờ (b) mới đặt được mọi $C_N$ trong cùng $\\mathbb{R}^{IL}$ để so sánh.",
+   "en": "**Talking about convergence of the core without equal treatment.** $\\mathcal E_N$ has a different number of people for each $N$, so the cores live in different spaces. Only (b) places all $C_N$ in the same $\\mathbb{R}^{IL}$ where they can be compared."
+  },
+  {
+   "vi": "**Dùng core khi có ngoại ứng.** Lợi ích của một nhóm khi đó phụ thuộc vào việc người ngoài nhóm làm gì. Định nghĩa chặn ở trên giả định không có sự phụ thuộc này.",
+   "en": "**Using the core with externalities.** The utility of a group then depends on what outsiders do. The definition of blocking above assumes that there is no such dependence."
+  }
+ ],
+ "prereqs": [
+  "second-welfare-theorem"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Dùng $u_1=u_2=(\\sqrt x+\\sqrt y)^2$, $\\omega_1=(4,0)$, $\\omega_2=(0,4)$. (a) Chứng minh một nhóm $n_1$ người kiểu 1 và $n_2$ người kiểu 2 đạt được đúng các bộ lợi ích $(4c_j)$, $c_j\\ge0$, có tổng $\\sum_jc_j\\le(\\sqrt{n_1}+\\sqrt{n_2})^2$. (b) Suy ra core của $\\mathcal E_1$ và $\\mathcal E_2$. (c) Phân bổ $t=1{,}85$ bị chặn từ $N$ nào? Chỉ ra nhóm.",
+    "en": "Use $u_1=u_2=(\\sqrt x+\\sqrt y)^2$, $\\omega_1=(4,0)$, $\\omega_2=(0,4)$. (a) Show that a group with $n_1$ people of type 1 and $n_2$ of type 2 can reach exactly the utility lists $(4c_j)$, $c_j\\ge0$, with $\\sum_jc_j\\le(\\sqrt{n_1}+\\sqrt{n_2})^2$. (b) Deduce the cores of $\\mathcal E_1$ and $\\mathcal E_2$. (c) From which $N$ on is the allocation $t=1.85$ blocked? Give the group."
+   },
+   "hints": [
+    {
+     "vi": "$u$ thuần nhất bậc $1$ và lõm, nên $\\sum_ju(y_j)\\le u(\\sum_jy_j)$.",
+     "en": "$u$ is homogeneous of degree $1$ and concave, so $\\sum_ju(y_j)\\le u(\\sum_jy_j)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Lõm và thuần nhất bậc $1$ cho $\\sum_ju(y_j)\\le u(4n_1,4n_2)=4(\\sqrt{n_1}+\\sqrt{n_2})^2$. Ngược lại, chia tổng $(4n_1,4n_2)$ theo tỷ lệ bất kỳ đạt mọi bộ có tổng như vậy.\n\n(b) Hiệu quả buộc mọi người có hai hàng theo tỷ lệ $1:1$, nên phân bổ đối xử như nhau là $(t,t)$, $(4-t,4-t)$ với $u_1=4t$, $u_2=4(4-t)$. Nhóm chặn khi $n_1t+n_2(4-t)<(\\sqrt{n_1}+\\sqrt{n_2})^2$. $N=1$: $(1,0)$ cho $t\\ge1$, $(0,1)$ cho $t\\le3$, $(1,1)$ cho $4\\ge4$. Vậy $C_1=[1,3]$. $N=2$: thêm $(2,1)$: $2t+4-t\\ge(\\sqrt2+1)^2=3+2\\sqrt2$, tức $t\\ge2\\sqrt2-1\\approx1{,}828$, và đối xứng $t\\le5-2\\sqrt2\\approx2{,}172$. $(2,2)$ không thêm gì.\n\n(c) $1{,}85>1{,}828$ nên chưa bị chặn khi $N=2$. $N=3$, nhóm $(3,2)$: $3\\cdot1{,}85+2\\cdot2{,}15=9{,}85<(\\sqrt3+\\sqrt2)^2=5+2\\sqrt6\\approx9{,}899$. Bị chặn.",
+    "en": "(a) Concavity and homogeneity of degree $1$ give $\\sum_ju(y_j)\\le u(4n_1,4n_2)=4(\\sqrt{n_1}+\\sqrt{n_2})^2$. Conversely, dividing the total $(4n_1,4n_2)$ in any proportions reaches every list with such a sum.\n\n(b) Efficiency forces everyone to hold the two goods in proportion $1:1$, so an allocation with equal treatment is $(t,t)$, $(4-t,4-t)$ with $u_1=4t$, $u_2=4(4-t)$. A group blocks when $n_1t+n_2(4-t)<(\\sqrt{n_1}+\\sqrt{n_2})^2$. $N=1$: $(1,0)$ gives $t\\ge1$, $(0,1)$ gives $t\\le3$, $(1,1)$ gives $4\\ge4$. So $C_1=[1,3]$. $N=2$ adds $(2,1)$: $2t+4-t\\ge(\\sqrt2+1)^2=3+2\\sqrt2$, that is $t\\ge2\\sqrt2-1\\approx1.828$, and by symmetry $t\\le5-2\\sqrt2\\approx2.172$. $(2,2)$ adds nothing.\n\n(c) $1.85>1.828$, so it is not blocked when $N=2$. $N=3$, group $(3,2)$: $3\\cdot1.85+2\\cdot2.15=9.85<(\\sqrt3+\\sqrt2)^2=5+2\\sqrt6\\approx9.899$. It is blocked."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Chỉ tựa lõm.** Bỏ tính chặt ở (b): $u_i$ liên tục, tựa lõm, tăng chặt theo từng hàng. (a) Cho $u(x')>u(x)$. Chứng minh $u(\\frac1Nx'+\\frac{N-1}Nx)>u(x)$ với mọi $N\\ge1$. (b) Suy ra trong core của $\\mathcal E_N$, những người cùng kiểu có cùng lợi ích.",
+    "en": "**Quasi-concavity alone.** Drop strictness in (b): $u_i$ is continuous, quasi-concave and strictly increasing in each good. (a) Let $u(x')>u(x)$. Show that $u(\\frac1Nx'+\\frac{N-1}Nx)>u(x)$ for all $N\\ge1$. (b) Deduce that in the core of $\\mathcal E_N$ people of the same type have the same utility."
+   },
+   "hints": [
+    {
+     "vi": "(a) Giảm $x'$ một chút mà vẫn tốt hơn $x$, rồi dùng tăng chặt để bù lại.",
+     "en": "(a) Lower $x'$ slightly while keeping it better than $x$, then use strict monotonicity to recover the difference."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $x'\\ne0$: nếu $x'=0$ thì $x\\ge x'$ và $u(x)\\ge u(x')$. Do liên tục, có $\\delta\\in(0,1)$ với $u((1-\\delta)x')>u(x)$. Theo tựa lõm, $u\\big(\\frac1N(1-\\delta)x'+\\frac{N-1}Nx\\big)\\ge u(x)$. Giỏ $\\frac1Nx'+\\frac{N-1}Nx$ lớn hơn giỏ này ở mọi hàng và lớn hơn chặt ở ít nhất một hàng, nên tốt hơn chặt.\n\n(b) Giả sử kiểu $k$ có hai mức lợi ích khác nhau. Gọi $n(k)$ là người kém nhất, $\\bar x_k$ là trung bình. Lấy người $n'$ tốt hơn chặt $n(k)$. Các giỏ của kiểu $k$ trừ $n'$ đều thuộc tập lồi $\\{u_k\\ge u_k(x_{k,n(k)})\\}$, nên trung bình $w$ của chúng cũng vậy. $\\bar x_k=\\frac1Nx_{kn'}+\\frac{N-1}Nw$ với $u_k(x_{kn'})>u_k(x_{k,n(k)})$. Lập luận ở (a), với $w$ thay cho $x$ trong tổ hợp và mức $u_k(x_{k,n(k)})$ thay cho $u(x)$, cho $u_k(\\bar x_k)>u_k(x_{k,n(k)})$. Phần còn lại của chứng minh (b) giữ nguyên.",
+    "en": "(a) $x'\\ne0$: if $x'=0$ then $x\\ge x'$ and $u(x)\\ge u(x')$. By continuity there is $\\delta\\in(0,1)$ with $u((1-\\delta)x')>u(x)$. By quasi-concavity $u\\big(\\frac1N(1-\\delta)x'+\\frac{N-1}Nx\\big)\\ge u(x)$. The bundle $\\frac1Nx'+\\frac{N-1}Nx$ is at least as large in every good and strictly larger in at least one, so it is strictly better.\n\n(b) Suppose type $k$ has two different utility levels. Let $n(k)$ be the worst off and $\\bar x_k$ the average. Take $n'$ strictly better off than $n(k)$. The bundles of type $k$ other than that of $n'$ all lie in the convex set $\\{u_k\\ge u_k(x_{k,n(k)})\\}$, and so does their average $w$. $\\bar x_k=\\frac1Nx_{kn'}+\\frac{N-1}Nw$ with $u_k(x_{kn'})>u_k(x_{k,n(k)})$. The argument in (a), with $w$ in place of $x$ in the combination and the level $u_k(x_{k,n(k)})$ in place of $u(x)$, gives $u_k(\\bar x_k)>u_k(x_{k,n(k)})$. The rest of the proof of (b) is unchanged."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Bên khan hiếm lấy hết.** Có $n$ người mỗi người giữ một chiếc găng trái, $m$ người mỗi người giữ một chiếc găng phải, $u=\\min\\{x,y\\}$, găng chia nhỏ được. (a) Cho $m>n\\ge1$. Chứng minh trong mọi phân bổ thuộc core, mỗi người có găng phải được lợi ích $0$ và mỗi người có găng trái được đúng $1$. (b) So với phân bổ cân bằng Walras. (c) Cho $m=n$. Tìm core theo lợi ích. Core có co lại một điểm khi $n\\to\\infty$ không? Điều này có trái với Debreu–Scarf không?",
+    "en": "**The scarce side takes everything.** There are $n$ people who each own one left glove and $m$ who each own one right glove, $u=\\min\\{x,y\\}$, and gloves are divisible. (a) Let $m>n\\ge1$. Show that in every core allocation each owner of a right glove has utility $0$ and each owner of a left glove has exactly $1$. (b) Compare with the Walrasian equilibrium allocations. (c) Let $m=n$. Find the core in terms of utilities. Does it shrink to a point as $n\\to\\infty$? Does this contradict Debreu–Scarf?"
+   },
+   "hints": [
+    {
+     "vi": "Tổng lợi ích của một nhóm có $a$ găng trái và $b$ găng phải nhiều nhất là $\\min\\{a,b\\}$, và chia được tùy ý.",
+     "en": "The total utility of a group with $a$ left and $b$ right gloves is at most $\\min\\{a,b\\}$ and can be divided freely."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\sum_j\\min\\{x_j,y_j\\}\\le\\min\\{\\sum x_j,\\sum y_j\\}$, và chia $\\min\\{a,b\\}$ đôi găng theo tỷ lệ bất kỳ đạt mọi cách chia. Tổng lợi ích của cả nền kinh tế không quá $n$. Giả sử một người găng phải $j$ có $u_j>0$. Những người còn lại có tổng không quá $n-u_j<n$, nhưng họ có $n$ găng trái và $m-1\\ge n$ găng phải, nên tự đạt được tổng $n$ và chia để mọi người tốt hơn chặt. Họ chặn. Vậy mọi $u_j=0$ ở bên phải. Nhóm gồm một người trái $i$ và một người phải đạt tổng $1$, nên $u_i\\ge1$. Tổng không quá $n$ nên $u_i=1$.\n\n(b) Giá cân bằng tỷ lệ với $(1,0)$: găng phải thừa nên miễn phí. Mỗi người trái có một đôi, mỗi người phải có $0$. Core và cân bằng cho cùng lợi ích.\n\n(c) Mọi cặp trái, phải cần $u_i+u_j\\ge1$, và tổng là $n$. Ghép $n$ cặp rời nhau: mỗi cặp có đúng $1$. Đổi cách ghép: mọi người bên trái có cùng $c$, mọi người bên phải có $1-c$, $c\\in[0,1]$. Mọi bộ như vậy thuộc core: nhóm $(a,b)$ có tổng $ac+b(1-c)\\ge\\min\\{a,b\\}$. Core không co lại. Không mâu thuẫn: mọi $p=(c,1-c)$ đều là giá cân bằng, nên tập phân bổ cân bằng cũng lớn như vậy. Định lý nói core co lại về tập cân bằng, không nói về một điểm. (Ngoài ra $u=\\min$ không tăng chặt và không tựa lõm chặt, nên (b) và (c) của phát biểu không áp dụng trực tiếp.)",
+    "en": "(a) $\\sum_j\\min\\{x_j,y_j\\}\\le\\min\\{\\sum x_j,\\sum y_j\\}$, and dividing $\\min\\{a,b\\}$ pairs in any proportions reaches every division. Total utility in the whole economy is at most $n$. Suppose an owner $j$ of a right glove has $u_j>0$. The others have a total of at most $n-u_j<n$, but they own $n$ left gloves and $m-1\\ge n$ right gloves, so they can reach a total of $n$ by themselves and divide it so that all are strictly better off. They block. So $u_j=0$ for all owners of right gloves. A group with one left owner $i$ and one right owner reaches a total of $1$, so $u_i\\ge1$. The total is at most $n$, so $u_i=1$.\n\n(b) The equilibrium price is proportional to $(1,0)$: right gloves are in excess and free. Each left owner has one pair and each right owner $0$. Core and equilibrium give the same utilities.\n\n(c) Every left-right pair needs $u_i+u_j\\ge1$, and the total is $n$. Match people into $n$ disjoint pairs: each pair has exactly $1$. Changing the matching shows that all left owners have the same $c$ and all right owners $1-c$, $c\\in[0,1]$. Every such list is in the core: a group $(a,b)$ has total $ac+b(1-c)\\ge\\min\\{a,b\\}$. The core does not shrink. There is no contradiction: every $p=(c,1-c)$ is an equilibrium price, so the set of equilibrium allocations is just as large. The theorem says that the core shrinks to the set of equilibria, not to a point. (Also, $u=\\min$ is neither strictly increasing nor strictly quasi-concave, so (b) and (c) of the statement do not apply directly.)"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "debreu-scarf-1963",
+   "ch": "",
+   "section": "",
+   "result": "Theorems 1 to 3",
+   "pdf_page": 7,
+   "printed_page": 240,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-core",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2, Lemma 4, Theorem 5",
+   "pdf_page": 3,
+   "printed_page": 3,
+   "status": "verified"
+  },
+  {
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "12.2",
+   "result": "Theorem 73 (core convergence)",
+   "pdf_page": 54,
+   "printed_page": 54,
+   "status": "verified"
+  },
+  {
+   "source_id": "debreu-1975",
+   "ch": "",
+   "section": "4",
+   "result": "Core of an economy with a continuum of agents",
+   "pdf_page": null,
+   "printed_page": 74,
+   "status": "verified"
+  },
+  {
+   "source_id": "aumann-1964",
+   "ch": "",
+   "section": "",
+   "result": "Introduction",
+   "pdf_page": null,
+   "printed_page": 39,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "18.B",
+   "result": "Proposition 18.B.3",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\mathcal E_N,\\ C_N$",
+   "meaning": {
+    "vi": "nền kinh tế có $N$ người mỗi kiểu, và core của nó viết theo kiểu",
+    "en": "economy with $N$ people of each type, and its core written by type"
+   }
+  },
+  {
+   "symbol": "$P_i,\\ P$",
+   "meaning": {
+    "vi": "tập trao đổi ròng làm kiểu $i$ tốt hơn $x_i$, và bao lồi của hợp các tập đó",
+    "en": "set of net trades that make type $i$ better off than $x_i$, and the convex hull of their union"
+   }
+  }
+ ],
+ "viz": "core-equivalence"
+}

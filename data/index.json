@@ -2983,15 +2983,260 @@
       "en": "General equilibrium"
      },
      "desc": {
-      "vi": "Hộp Edgeworth, các định lý phúc lợi, tồn tại cân bằng.",
-      "en": "The Edgeworth box, welfare theorems, existence."
+      "vi": "Cân bằng Walras, hai định lý phúc lợi, tồn tại, định lý SMD, duy nhất và ổn định, core, chứng khoán Arrow và chia sẻ rủi ro.",
+      "en": "Walrasian equilibrium, the two welfare theorems, existence, the SMD theorem, uniqueness and stability, the core, Arrow securities and risk sharing."
      },
      "prereqs": [
+      "2.1",
+      "2.7",
       "1.7"
      ],
      "drawing": "edge",
-     "status": "planned",
-     "cards": []
+     "status": "open",
+     "cards": [
+      {
+       "id": "walrasian-equilibrium",
+       "order": 1,
+       "title": {
+        "vi": "Kinh tế trao đổi và cân bằng Walras",
+        "en": "Exchange economies and Walrasian equilibrium"
+       },
+       "hook": {
+        "vi": "Mỗi người chỉ nhìn giá và túi tiền của mình. Khi nào có một bộ giá làm mọi thị trường cùng khớp, dù không ai phối hợp?",
+        "en": "Each person looks only at prices and at their own budget. When is there a list of prices that clears every market at once, although nobody coordinates?"
+       },
+       "prereqs": [
+        "marshallian-demand"
+       ],
+       "viz": "walrasian-equilibrium",
+       "notation": [
+        {
+         "symbol": "$\\omega_i,\\ \\bar\\omega$",
+         "meaning": {
+          "vi": "hàng tồn đầu của người $i$, và tổng hàng",
+          "en": "endowment of person $i$, and total endowment"
+         }
+        },
+        {
+         "symbol": "$z(p)$",
+         "meaning": {
+          "vi": "cầu dư gộp, một véctơ $L$ thành phần",
+          "en": "aggregate excess demand, a vector with $L$ components"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "first-welfare-theorem",
+       "order": 2,
+       "title": {
+        "vi": "Định lý phúc lợi thứ nhất",
+        "en": "The first welfare theorem"
+       },
+       "hook": {
+        "vi": "Cân bằng thị trường không để lại cơ hội cải thiện nào mà không làm ai thiệt. Kết luận này cần những gì, và vì sao chứng minh chỉ dài vài dòng?",
+        "en": "A market equilibrium leaves no way to help someone without hurting someone else. What does this need, and why is the proof only a few lines long?"
+       },
+       "prereqs": [
+        "walrasian-equilibrium"
+       ],
+       "viz": "first-welfare-theorem",
+       "notation": [
+        {
+         "symbol": "$w_i$",
+         "meaning": {
+          "vi": "thu nhập ở cân bằng, gồm hàng tồn đầu và phần lợi nhuận",
+          "en": "equilibrium income, from the endowment and shares of profit"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "second-welfare-theorem",
+       "order": 3,
+       "title": {
+        "vi": "Định lý phúc lợi thứ hai",
+        "en": "The second welfare theorem"
+       },
+       "hook": {
+        "vi": "Xã hội chọn một phân bổ hiệu quả bất kỳ. Có thể đạt nó chỉ bằng cách chia lại tài sản rồi để thị trường chạy không? Siêu phẳng tách cho gần hết câu trả lời, và phần còn thiếu nhỏ hơn nhưng có thật.",
+        "en": "Society picks any efficient allocation. Can it be reached by redistributing wealth and then letting markets work? A separating hyperplane gives almost the whole answer, and the missing part is small but real."
+       },
+       "prereqs": [
+        "first-welfare-theorem",
+        "separating-hyperplane"
+       ],
+       "viz": "second-welfare-theorem",
+       "notation": [
+        {
+         "symbol": "$T_i$",
+         "meaning": {
+          "vi": "chuyển nhượng cho người $i$, tổng bằng $0$",
+          "en": "transfer to person $i$; transfers sum to $0$"
+         }
+        },
+        {
+         "symbol": "$V_i,\\ V$",
+         "meaning": {
+          "vi": "tập giỏ người $i$ thích hơn chặt $x_i^*$, và tổng của các tập đó",
+          "en": "set of bundles person $i$ strictly prefers to $x_i^*$, and the sum of these sets"
+         }
+        },
+        {
+         "symbol": "$e_\\ell$",
+         "meaning": {
+          "vi": "véctơ đơn vị của hàng $\\ell$",
+          "en": "unit vector of good $\\ell$"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "equilibrium-existence",
+       "order": 4,
+       "title": {
+        "vi": "Tồn tại cân bằng Walras",
+        "en": "Existence of Walrasian equilibrium"
+       },
+       "hook": {
+        "vi": "Đếm số phương trình và số ẩn không chứng minh được gì. Vì sao phải có một bộ giá làm mọi thị trường cùng khớp? Và khó khăn thật sự nằm ở đâu?",
+        "en": "Counting equations and unknowns proves nothing. Why must there be a list of prices that clears every market? And where does the real difficulty lie?"
+       },
+       "prereqs": [
+        "walrasian-equilibrium",
+        "brouwer-kakutani"
+       ],
+       "viz": "equilibrium-existence",
+       "notation": [
+        {
+         "symbol": "$\\Delta_\\varepsilon$",
+         "meaning": {
+          "vi": "các bộ giá có tổng $1$ và mọi giá ít nhất $\\varepsilon$",
+          "en": "price lists that sum to $1$ with every price at least $\\varepsilon$"
+         }
+        },
+        {
+         "symbol": "$F(p)$",
+         "meaning": {
+          "vi": "các bộ giá làm giá trị cầu dư $q\\cdot z(p)$ lớn nhất",
+          "en": "price lists that make the value $q\\cdot z(p)$ of excess demand largest"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "excess-demand-smd",
+       "order": 5,
+       "title": {
+        "vi": "Hình dạng của cầu dư: định lý SMD, duy nhất và ổn định",
+        "en": "The shape of excess demand: the SMD theorem, uniqueness and stability"
+       },
+       "hook": {
+        "vi": "Mỗi người trong nền kinh tế đều hợp lý và có sở thích đẹp. Điều đó buộc cầu dư gộp phải có hình dạng gì? Gần như không gì cả.",
+        "en": "Everyone in the economy is rational and has well-behaved preferences. What does this force aggregate excess demand to look like? Almost nothing."
+       },
+       "prereqs": [
+        "equilibrium-existence"
+       ],
+       "viz": "excess-demand-smd",
+       "notation": [
+        {
+         "symbol": "$r_\\ell$",
+         "meaning": {
+          "vi": "tỷ số $p_\\ell/p^*_\\ell$: hàng $\\ell$ đắt hay rẻ so với cân bằng",
+          "en": "ratio $p_\\ell/p^*_\\ell$: how expensive good $\\ell$ is relative to equilibrium"
+         }
+        },
+        {
+         "symbol": "$\\dot p$",
+         "meaning": {
+          "vi": "đạo hàm theo thời gian của giá trong quá trình dò giá",
+          "en": "time derivative of prices in tâtonnement"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "core-equivalence",
+       "order": 6,
+       "title": {
+        "vi": "Core và cân bằng: định lý Debreu–Scarf",
+        "en": "The core and equilibrium: the Debreu–Scarf theorem"
+       },
+       "hook": {
+        "vi": "Bỏ hẳn giá đi. Cho mọi nhóm người tự do ký thỏa thuận với nhau. Khi số người đủ lớn, vì sao kết quả còn lại lại đúng là phân bổ của thị trường có giá?",
+        "en": "Remove prices altogether. Let every group of people make any agreement among themselves. When there are enough people, why is what survives exactly the allocation of a market with prices?"
+       },
+       "prereqs": [
+        "second-welfare-theorem"
+       ],
+       "viz": "core-equivalence",
+       "notation": [
+        {
+         "symbol": "$\\mathcal E_N,\\ C_N$",
+         "meaning": {
+          "vi": "nền kinh tế có $N$ người mỗi kiểu, và core của nó viết theo kiểu",
+          "en": "economy with $N$ people of each type, and its core written by type"
+         }
+        },
+        {
+         "symbol": "$P_i,\\ P$",
+         "meaning": {
+          "vi": "tập trao đổi ròng làm kiểu $i$ tốt hơn $x_i$, và bao lồi của hợp các tập đó",
+          "en": "set of net trades that make type $i$ better off than $x_i$, and the convex hull of their union"
+         }
+        }
+       ],
+       "ready": true
+      },
+      {
+       "id": "arrow-debreu-securities",
+       "order": 7,
+       "title": {
+        "vi": "Chứng khoán Arrow, thị trường đầy đủ và chia sẻ rủi ro",
+        "en": "Arrow securities, complete markets and risk sharing"
+       },
+       "hook": {
+        "vi": "Để chia rủi ro hiệu quả, có cần một thị trường cho từng hàng ở từng trạng thái không? Arrow cho thấy ít thị trường hơn nhiều cũng đủ, miễn là các tài sản trải đủ các trạng thái.",
+        "en": "Does efficient risk sharing need a market for every good in every state? Arrow showed that far fewer markets are enough, provided that the assets span the states."
+       },
+       "prereqs": [
+        "first-welfare-theorem",
+        "expected-utility",
+        "rank-nullity"
+       ],
+       "viz": "arrow-debreu-securities",
+       "notation": [
+        {
+         "symbol": "$\\pi_s$",
+         "meaning": {
+          "vi": "giá trạng thái: giá trả trước cho một đơn vị tiền ở trạng thái $s$",
+          "en": "state price: the price paid in advance for one unit of money in state $s$"
+         }
+        },
+        {
+         "symbol": "$\\pi^0_s$",
+         "meaning": {
+          "vi": "xác suất của trạng thái $s$",
+          "en": "probability of state $s$"
+         }
+        },
+        {
+         "symbol": "$T_i$",
+         "meaning": {
+          "vi": "mức chịu rủi ro, nghịch đảo của hệ số Arrow–Pratt",
+          "en": "risk tolerance, the inverse of the Arrow–Pratt coefficient"
+         }
+        }
+       ],
+       "ready": true
+      }
+     ]
     },
     {
      "id": "2.3",
@@ -3399,6 +3644,86 @@
   }
  ],
  "citations": [
+  {
+   "card": "arrow-debreu-securities",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "15.3",
+   "result": "Proposition 88 (Arrow–Debreu and Radner equilibria)",
+   "pdf_page": 78,
+   "printed_page": 78,
+   "status": "verified"
+  },
+  {
+   "card": "arrow-debreu-securities",
+   "source_id": "arrow-1964",
+   "ch": "",
+   "section": "2",
+   "result": "Theorems 1 and 2",
+   "pdf_page": null,
+   "printed_page": 92,
+   "status": "verified"
+  },
+  {
+   "card": "arrow-debreu-securities",
+   "source_id": "ocw-14123-ch3",
+   "ch": "",
+   "section": "3.2",
+   "result": "Optimal risk sharing",
+   "pdf_page": 9,
+   "printed_page": 27,
+   "status": "verified"
+  },
+  {
+   "card": "arrow-debreu-securities",
+   "source_id": "borch-1962",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 424,
+   "status": "verified"
+  },
+  {
+   "card": "arrow-debreu-securities",
+   "source_id": "wilson-1968",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 119,
+   "status": "verified"
+  },
+  {
+   "card": "arrow-debreu-securities",
+   "source_id": "townsend-1994",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 539,
+   "status": "verified"
+  },
+  {
+   "card": "arrow-debreu-securities",
+   "source_id": "geanakoplos-polemarchakis-1986",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "arrow-debreu-securities",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "19",
+   "result": "19.C to 19.F",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
   {
    "card": "arzela-schauder",
    "source_id": "lebl-web",
@@ -3940,6 +4265,66 @@
    "status": "verified"
   },
   {
+   "card": "core-equivalence",
+   "source_id": "debreu-scarf-1963",
+   "ch": "",
+   "section": "",
+   "result": "Theorems 1 to 3",
+   "pdf_page": 7,
+   "printed_page": 240,
+   "status": "verified"
+  },
+  {
+   "card": "core-equivalence",
+   "source_id": "border-core",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 2, Lemma 4, Theorem 5",
+   "pdf_page": 3,
+   "printed_page": 3,
+   "status": "verified"
+  },
+  {
+   "card": "core-equivalence",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "12.2",
+   "result": "Theorem 73 (core convergence)",
+   "pdf_page": 54,
+   "printed_page": 54,
+   "status": "verified"
+  },
+  {
+   "card": "core-equivalence",
+   "source_id": "debreu-1975",
+   "ch": "",
+   "section": "4",
+   "result": "Core of an economy with a continuum of agents",
+   "pdf_page": null,
+   "printed_page": 74,
+   "status": "verified"
+  },
+  {
+   "card": "core-equivalence",
+   "source_id": "aumann-1964",
+   "ch": "",
+   "section": "",
+   "result": "Introduction",
+   "pdf_page": null,
+   "printed_page": 39,
+   "status": "verified"
+  },
+  {
+   "card": "core-equivalence",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "18.B",
+   "result": "Proposition 18.B.3",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "correspondences",
    "source_id": "mwg",
    "ch": "",
@@ -4090,6 +4475,86 @@
    "status": "verified"
   },
   {
+   "card": "equilibrium-existence",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "6.2",
+   "result": "Proposition 16 (properties of excess demand)",
+   "pdf_page": 23,
+   "printed_page": 23,
+   "status": "verified"
+  },
+  {
+   "card": "equilibrium-existence",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "7",
+   "result": "Theorem 18, Lemma 19 (existence with the boundary condition)",
+   "pdf_page": 27,
+   "printed_page": 27,
+   "status": "verified"
+  },
+  {
+   "card": "equilibrium-existence",
+   "source_id": "debreu-1975",
+   "ch": "",
+   "section": "1",
+   "result": "Existence theorem with the boundary condition",
+   "pdf_page": null,
+   "printed_page": 66,
+   "status": "verified"
+  },
+  {
+   "card": "equilibrium-existence",
+   "source_id": "debreu-1975",
+   "ch": "",
+   "section": "1",
+   "result": "Extension to excess demand correspondences",
+   "pdf_page": null,
+   "printed_page": 67,
+   "status": "verified"
+  },
+  {
+   "card": "equilibrium-existence",
+   "source_id": "border-nonexistence",
+   "ch": "",
+   "section": "",
+   "result": "Continuity and convexity: economies without equilibrium",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "card": "equilibrium-existence",
+   "source_id": "arrow-debreu-1954",
+   "ch": "",
+   "section": "",
+   "result": "Introduction",
+   "pdf_page": null,
+   "printed_page": 265,
+   "status": "verified"
+  },
+  {
+   "card": "equilibrium-existence",
+   "source_id": "starr-1969",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 25,
+   "status": "verified"
+  },
+  {
+   "card": "equilibrium-existence",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "17.C",
+   "result": "Proposition 17.C.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "euler-tvc",
    "source_id": "acemoglu-2007",
    "ch": "",
@@ -4098,6 +4563,86 @@
    "pdf_page": 297,
    "printed_page": 283,
    "status": "verified"
+  },
+  {
+   "card": "excess-demand-smd",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "11.2",
+   "result": "Theorem 59 (Sonnenschein, Mantel, Debreu)",
+   "pdf_page": 48,
+   "printed_page": 48,
+   "status": "verified"
+  },
+  {
+   "card": "excess-demand-smd",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "8",
+   "result": "Definition 31, Theorem 33 (gross substitutes and uniqueness)",
+   "pdf_page": 33,
+   "printed_page": 33,
+   "status": "verified"
+  },
+  {
+   "card": "excess-demand-smd",
+   "source_id": "levin-ge",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 11 (stability under gross substitutes)",
+   "pdf_page": 34,
+   "printed_page": 34,
+   "status": "verified"
+  },
+  {
+   "card": "excess-demand-smd",
+   "source_id": "arrow-block-hurwicz-1959",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 82,
+   "status": "verified"
+  },
+  {
+   "card": "excess-demand-smd",
+   "source_id": "scarf-1960",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "excess-demand-smd",
+   "source_id": "alvarez-lucas-2007",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "excess-demand-smd",
+   "source_id": "brown-matzkin-1996",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1249,
+   "status": "verified"
+  },
+  {
+   "card": "excess-demand-smd",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "17",
+   "result": "17.E, 17.F, 17.H",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "expected-utility",
@@ -4218,6 +4763,66 @@
    "pdf_page": 277,
    "printed_page": 263,
    "status": "verified"
+  },
+  {
+   "card": "first-welfare-theorem",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "4.1",
+   "result": "Theorem 12 (first welfare theorem)",
+   "pdf_page": 13,
+   "printed_page": 13,
+   "status": "verified"
+  },
+  {
+   "card": "first-welfare-theorem",
+   "source_id": "border-welfare-core",
+   "ch": "",
+   "section": "12.1",
+   "result": "Theorem 12.1.1 (first welfare theorem)",
+   "pdf_page": 1,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "first-welfare-theorem",
+   "source_id": "prescott-olg",
+   "ch": "",
+   "section": "",
+   "result": "Consumption-loan economy: an inefficient equilibrium",
+   "pdf_page": 2,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "first-welfare-theorem",
+   "source_id": "geanakoplos-polemarchakis-1986",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "card": "first-welfare-theorem",
+   "source_id": "shell-1971",
+   "ch": "",
+   "section": "",
+   "result": "Double infinity of goods and people",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "first-welfare-theorem",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "16.C",
+   "result": "Proposition 16.C.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
   },
   {
    "card": "fixed-point-stability-1d",
@@ -5840,6 +6445,56 @@
    "status": "to_check"
   },
   {
+   "card": "second-welfare-theorem",
+   "source_id": "border-second-welfare",
+   "ch": "",
+   "section": "",
+   "result": "Second Welfare Theorem (quasi-equilibrium and cheaper point)",
+   "pdf_page": 1,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "second-welfare-theorem",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "4.2",
+   "result": "Theorem 14 (second welfare theorem)",
+   "pdf_page": 15,
+   "printed_page": 15,
+   "status": "verified"
+  },
+  {
+   "card": "second-welfare-theorem",
+   "source_id": "border-welfare-core",
+   "ch": "",
+   "section": "12.2",
+   "result": "Theorem 12.2.1",
+   "pdf_page": 2,
+   "printed_page": 2,
+   "status": "verified"
+  },
+  {
+   "card": "second-welfare-theorem",
+   "source_id": "negishi-1960",
+   "ch": "",
+   "section": "",
+   "result": "Equilibrium as a maximum of weighted welfare",
+   "pdf_page": null,
+   "printed_page": 92,
+   "status": "verified"
+  },
+  {
+   "card": "second-welfare-theorem",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "16.D",
+   "result": "Proposition 16.D.1; Figure 16.D.2",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
    "card": "separating-hyperplane",
    "source_id": "mwg",
    "ch": "",
@@ -6355,6 +7010,66 @@
    "ch": "",
    "section": "Chapter 4",
    "result": "",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "card": "walrasian-equilibrium",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "3.1",
+   "result": "Definition 7 (Walrasian equilibrium)",
+   "pdf_page": 9,
+   "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "card": "walrasian-equilibrium",
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "6.2",
+   "result": "Proposition 16 (Walras' law)",
+   "pdf_page": 23,
+   "printed_page": 23,
+   "status": "verified"
+  },
+  {
+   "card": "walrasian-equilibrium",
+   "source_id": "border-nonexistence",
+   "ch": "",
+   "section": "",
+   "result": "Endowment condition: an economy without equilibrium",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "card": "walrasian-equilibrium",
+   "source_id": "bhagwati-1958",
+   "ch": "",
+   "section": "",
+   "result": "Immiserizing growth",
+   "pdf_page": null,
+   "printed_page": 201,
+   "status": "verified"
+  },
+  {
+   "card": "walrasian-equilibrium",
+   "source_id": "caliendo-parro-2015",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "card": "walrasian-equilibrium",
+   "source_id": "mwg",
+   "ch": "",
+   "section": "15.B",
+   "result": "Ch. 15.B: the Edgeworth box",
    "pdf_page": null,
    "printed_page": null,
    "status": "to_check"

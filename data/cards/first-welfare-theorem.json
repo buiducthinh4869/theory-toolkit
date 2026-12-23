@@ -1,0 +1,336 @@
+{
+ "id": "first-welfare-theorem",
+ "layer": 2,
+ "module": "2.2",
+ "order": 2,
+ "title": {
+  "vi": "Định lý phúc lợi thứ nhất",
+  "en": "The first welfare theorem"
+ },
+ "hook": {
+  "vi": "Cân bằng thị trường không để lại cơ hội cải thiện nào mà không làm ai thiệt. Kết luận này cần những gì, và vì sao chứng minh chỉ dài vài dòng?",
+  "en": "A market equilibrium leaves no way to help someone without hurting someone else. What does this need, and why is the proof only a few lines long?"
+ },
+ "intuition": {
+  "vi": "Ở cân bằng, mọi giỏ hàng mà một người thích hơn đều đắt hơn ngân sách của họ. Nếu có một phân bổ khác làm ai đó tốt hơn và không ai kém đi, thì cộng lại, phân bổ đó đắt hơn toàn bộ hàng đang có. Nhưng nó chỉ dùng chính số hàng đó. Mâu thuẫn.\n\nLập luận không cần lồi và không cần khả vi. Nó cần ba thứ: mỗi người gánh toàn bộ hệ quả của lựa chọn của mình qua giá, không ai để tiền thừa, và tổng giá trị của nền kinh tế là một số hữu hạn. Mỗi phản ví dụ dưới đây bỏ đúng một thứ.",
+  "en": "In equilibrium, any bundle a person prefers costs more than their budget. If another allocation made someone better off and nobody worse off, then in total it would cost more than all the goods there are. But it uses only those goods. Contradiction.\n\nThe argument needs neither convexity nor differentiability. It needs three things: prices make each person bear all the consequences of their choices, nobody leaves money unspent, and the total value of the economy is a finite number. Each counterexample below removes exactly one of them."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hiệu quả Pareto",
+    "en": "Pareto efficiency"
+   },
+   "text": {
+    "vi": "Phân bổ khả thi $x$ là hiệu quả nếu không có phân bổ khả thi $y$ với $u_i(y_i)\\ge u_i(x_i)$ với mọi $i$ và có dấu chặt với ít nhất một $i$. $x$ là hiệu quả yếu nếu không có phân bổ khả thi $y$ với $u_i(y_i)>u_i(x_i)$ với mọi $i$.",
+    "en": "A feasible allocation $x$ is efficient if there is no feasible $y$ with $u_i(y_i)\\ge u_i(x_i)$ for all $i$ and a strict inequality for at least one $i$. It is weakly efficient if there is no feasible $y$ with $u_i(y_i)>u_i(x_i)$ for all $i$."
+   }
+  },
+  {
+   "term": {
+    "vi": "kinh tế có sản xuất",
+    "en": "economy with production"
+   },
+   "text": {
+    "vi": "Thêm $J$ hãng với tập sản xuất $Y_j\\subseteq\\mathbb{R}^L$ (đầu vào mang dấu âm) và cổ phần $\\theta_{ij}\\ge0$, $\\sum_i\\theta_{ij}=1$. $(x,y)$ khả thi nếu $y_j\\in Y_j$ và $\\sum_ix_i\\le\\bar\\omega+\\sum_jy_j$. Cân bằng $(x^*,y^*,p)$: $p\\ge0$, $p\\ne0$; $y_j^*$ tối đa hóa $p\\cdot y$ trên $Y_j$; $x_i^*$ tối đa hóa $u_i$ với thu nhập $w_i=p\\cdot\\omega_i+\\sum_j\\theta_{ij}\\,p\\cdot y_j^*$; và $\\sum_ix_i^*=\\bar\\omega+\\sum_jy_j^*$.",
+    "en": "Add $J$ firms with production sets $Y_j\\subseteq\\mathbb{R}^L$ (inputs are negative) and shares $\\theta_{ij}\\ge0$, $\\sum_i\\theta_{ij}=1$. $(x,y)$ is feasible if $y_j\\in Y_j$ and $\\sum_ix_i\\le\\bar\\omega+\\sum_jy_j$. An equilibrium $(x^*,y^*,p)$ has $p\\ge0$, $p\\ne0$; $y_j^*$ maximizes $p\\cdot y$ on $Y_j$; $x_i^*$ maximizes $u_i$ with income $w_i=p\\cdot\\omega_i+\\sum_j\\theta_{ij}\\,p\\cdot y_j^*$; and $\\sum_ix_i^*=\\bar\\omega+\\sum_jy_j^*$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "$u_i$ chỉ phụ thuộc $x_i$. Không giả thiết lồi hay liên tục.\n\n(a) **Hiệu quả yếu.** Mọi phân bổ cân bằng Walras đều hiệu quả yếu.\n\n(b) **Định lý phúc lợi thứ nhất.** Nếu mọi $u_i$ không bão hòa địa phương (LNS), mọi phân bổ cân bằng Walras đều hiệu quả Pareto.\n\n(c) **Có sản xuất.** Nếu mọi $u_i$ LNS và $(x^*,y^*,p)$ là cân bằng của kinh tế có sản xuất, thì $(x^*,y^*)$ hiệu quả Pareto.\n\n(d) **Vô hạn hàng, vô hạn người.** Cho $\\ell=1,2,\\dots$ và $i=1,2,\\dots$, giá $p_\\ell\\ge0$, giá trị $p\\cdot x=\\sum_\\ell p_\\ell x_\\ell\\in[0,\\infty]$ (quy ước $0\\cdot\\infty=0$), và mỗi $u_i$ tăng chặt theo ít nhất một hàng. Nếu $(x^*,p)$ là cân bằng và **tổng giá trị hàng tồn đầu hữu hạn**, $\\sum_ip\\cdot\\omega_i<\\infty$, thì $x^*$ hiệu quả Pareto.",
+  "en": "Each $u_i$ depends only on $x_i$. Neither convexity nor continuity is assumed.\n\n(a) **Weak efficiency.** Every Walrasian equilibrium allocation is weakly efficient.\n\n(b) **First welfare theorem.** If every $u_i$ is locally nonsatiated (LNS), every Walrasian equilibrium allocation is Pareto efficient.\n\n(c) **With production.** If every $u_i$ is LNS and $(x^*,y^*,p)$ is an equilibrium of the economy with production, then $(x^*,y^*)$ is Pareto efficient.\n\n(d) **Infinitely many goods and people.** Let $\\ell=1,2,\\dots$ and $i=1,2,\\dots$, with prices $p_\\ell\\ge0$, values $p\\cdot x=\\sum_\\ell p_\\ell x_\\ell\\in[0,\\infty]$ (with $0\\cdot\\infty=0$), and each $u_i$ strictly increasing in at least one good. If $(x^*,p)$ is an equilibrium and **the total value of endowments is finite**, $\\sum_ip\\cdot\\omega_i<\\infty$, then $x^*$ is Pareto efficient."
+ },
+ "conditions": [
+  {
+   "viz_key": "lns",
+   "cond": {
+    "vi": "Không bão hòa địa phương (cho (b), (c))",
+    "en": "Local nonsatiation (for (b), (c))"
+   },
+   "role": {
+    "vi": "Đảm bảo giỏ hàng ngang bằng cũng không rẻ hơn ngân sách. Thiếu nó, một người có thể giữ hàng mà mình không cần.",
+    "en": "It ensures that an equally good bundle is not cheaper than the budget. Without it a person may hold goods they do not need."
+   },
+   "counterexample": {
+    "vi": "$u_1$ là hằng số, $u_2=\\sqrt{xy}$, $\\omega_1=\\omega_2=(1,1)$. Với $p=(1,1)$, không trao đổi là cân bằng. Chuyển hết cho người 2 làm $u_2$ tăng từ $1$ lên $2$ và người 1 không thiệt. Phân bổ cân bằng vẫn hiệu quả yếu, đúng như (a).",
+    "en": "$u_1$ is constant, $u_2=\\sqrt{xy}$, $\\omega_1=\\omega_2=(1,1)$. With $p=(1,1)$ no trade is an equilibrium. Giving everything to person 2 raises $u_2$ from $1$ to $2$ and does not hurt person 1. The equilibrium allocation is still weakly efficient, as (a) says."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": "ext",
+   "cond": {
+    "vi": "Không có ngoại ứng: $u_i$ chỉ phụ thuộc $x_i$",
+    "en": "No externalities: $u_i$ depends only on $x_i$"
+   },
+   "role": {
+    "vi": "Để giá là toàn bộ chi phí mà lựa chọn của một người gây ra cho người khác.",
+    "en": "It makes the price the whole cost that one person's choice imposes on others."
+   },
+   "counterexample": {
+    "vi": "Hàng $x$ và tiền $m$, mỗi người có $1$ đơn vị $x$ và $5$ đơn vị $m$. $u_1=4x_1-x_1^2+m_1$, $u_2=4x_2-x_2^2+m_2-2x_1$. Cân bằng: giá $x$ là $2$, $x_1=x_2=1$. Tổng lợi ích là $14$. Chuyển $\\tfrac12$ đơn vị $x$ từ người 1 sang người 2 và trả lại $1{,}5$ đơn vị tiền: người 1 thêm $0{,}25$, người 2 thêm $0{,}25$.",
+    "en": "Good $x$ and money $m$; each person has $1$ unit of $x$ and $5$ units of $m$. $u_1=4x_1-x_1^2+m_1$, $u_2=4x_2-x_2^2+m_2-2x_1$. Equilibrium: the price of $x$ is $2$ and $x_1=x_2=1$. Total utility is $14$. Move $\\tfrac12$ unit of $x$ from person 1 to person 2 against $1.5$ units of money: person 1 gains $0.25$ and person 2 gains $0.25$."
+   },
+   "weaker": {
+    "vi": "Nếu có thị trường cho chính ngoại ứng, ví dụ giấy phép dùng $x_1$, nó trở thành một hàng thông thường và định lý lại áp dụng (bài tập 2).",
+    "en": "If there is a market for the externality itself, for example permits to use $x_1$, it becomes an ordinary good and the theorem applies again (exercise 2)."
+   }
+  },
+  {
+   "viz_key": "infinite",
+   "cond": {
+    "vi": "Tổng giá trị hữu hạn (cho (d))",
+    "en": "Finite total value (for (d))"
+   },
+   "role": {
+    "vi": "Hai tổng được đem so sánh phải là số. Khi cả hai vô hạn, lập luận cộng lại không còn cho mâu thuẫn.",
+    "en": "The two totals that are compared have to be numbers. When both are infinite, adding up no longer gives a contradiction."
+   },
+   "counterexample": {
+    "vi": "Các thế hệ gối nhau: thế hệ $t\\ge1$ có $2$ đơn vị khi trẻ, $0$ khi già, $u=\\ln(1+c_t)+\\ln(1+c_{t+1})$. Người già ban đầu có $0$ và $u=\\ln(1+c_1)$. Với $p_t=3^t$, không trao đổi là cân bằng, vì $\\frac{1/(1+2)}{1/(1+0)}=\\frac{p_t}{p_{t+1}}=\\frac13$. Mỗi người trẻ đưa $1$ đơn vị cho người già cùng thời: mỗi thế hệ đi từ $\\ln3=1{,}10$ lên $2\\ln2=1{,}39$, và người già ban đầu cũng tốt hơn. Tổng giá trị $\\sum_t2\\cdot3^t$ vô hạn.",
+    "en": "Overlapping generations: generation $t\\ge1$ has $2$ units when young and $0$ when old, $u=\\ln(1+c_t)+\\ln(1+c_{t+1})$. The initial old have $0$ and $u=\\ln(1+c_1)$. With $p_t=3^t$ no trade is an equilibrium, because $\\frac{1/(1+2)}{1/(1+0)}=\\frac{p_t}{p_{t+1}}=\\frac13$. Let each young person give $1$ unit to the old of the same date: each generation goes from $\\ln3=1.10$ to $2\\ln2=1.39$, and the initial old are better off too. The total value $\\sum_t2\\cdot3^t$ is infinite."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Đủ thị trường và ai cũng coi giá là cho trước",
+    "en": "Complete markets and price taking"
+   },
+   "role": {
+    "vi": "Nằm trong định nghĩa cân bằng: mỗi hàng có một giá, giống nhau cho mọi người.",
+    "en": "It is part of the definition of equilibrium: every good has one price, the same for everyone."
+   },
+   "counterexample": {
+    "vi": "Hai người với $\\ln c$ ở hai trạng thái có xác suất bằng nhau, hàng tồn đầu $(3,1)$ và $(1,3)$. Nếu không có thị trường nào để chuyển thu nhập giữa hai trạng thái, mỗi người ăn phần của mình, $\\tfrac12\\ln3=0{,}55$. Chia đều cho $\\ln2=0{,}69$ (thẻ Chứng khoán Arrow).",
+    "en": "Two people with $\\ln c$ in two equally likely states and endowments $(3,1)$ and $(1,3)$. If no market moves income between states, each consumes their own endowment, $\\tfrac12\\ln3=0.55$. Equal sharing gives $\\ln2=0.69$ (card on Arrow securities)."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Hai câu về giá: giỏ tốt hơn chặt thì đắt hơn ngân sách; giỏ không kém thì không rẻ hơn ngân sách. Câu thứ hai dùng LNS. Cộng theo người rồi so với giá trị tổng hàng. Khi có sản xuất, tối đa hóa lợi nhuận lo phần còn lại. Khi có vô hạn người và hàng, đổi thứ tự lấy tổng được vì các số hạng không âm, nhưng bất đẳng thức chặt chỉ sống sót khi tổng hữu hạn.",
+  "en": "Two statements about cost: a strictly better bundle costs more than the budget; a bundle that is no worse costs no less than the budget. The second uses LNS. Add over people and compare with the value of all goods. With production, profit maximization does the rest. With infinitely many people and goods the order of summation can be changed because the terms are nonnegative, but the strict inequality survives only if the total is finite."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** Nếu $u_i(y_i)>u_i(x_i^*)$ thì $p\\cdot y_i>w_i$, với $w_i$ là thu nhập ở cân bằng. (a).",
+    "en": "**Step 1.** If $u_i(y_i)>u_i(x_i^*)$ then $p\\cdot y_i>w_i$, where $w_i$ is equilibrium income. (a)."
+   },
+   "argument": {
+    "vi": "Nếu $p\\cdot y_i\\le w_i$ thì $y_i$ nằm trong ngân sách, trái với tối ưu của $x_i^*$. Với (a): giả sử $y$ khả thi và tốt hơn chặt cho mọi người. Cộng lại, $p\\cdot\\sum_iy_i>\\sum_ip\\cdot\\omega_i=p\\cdot\\bar\\omega$. Nhưng $\\sum_iy_i\\le\\bar\\omega$ và $p\\ge0$ cho $p\\cdot\\sum_iy_i\\le p\\cdot\\bar\\omega$. Mâu thuẫn.",
+    "en": "If $p\\cdot y_i\\le w_i$, then $y_i$ is affordable, against the optimality of $x_i^*$. For (a), suppose $y$ is feasible and strictly better for everyone. Adding up, $p\\cdot\\sum_iy_i>\\sum_ip\\cdot\\omega_i=p\\cdot\\bar\\omega$. But $\\sum_iy_i\\le\\bar\\omega$ and $p\\ge0$ give $p\\cdot\\sum_iy_i\\le p\\cdot\\bar\\omega$. Contradiction."
+   },
+   "uses": [
+    2,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** Nếu $u_i$ LNS và $u_i(y_i)\\ge u_i(x_i^*)$ thì $p\\cdot y_i\\ge w_i$.",
+    "en": "**Step 2.** If $u_i$ is LNS and $u_i(y_i)\\ge u_i(x_i^*)$, then $p\\cdot y_i\\ge w_i$."
+   },
+   "argument": {
+    "vi": "Giả sử $p\\cdot y_i<w_i$. Mọi điểm đủ gần $y_i$ vẫn rẻ hơn $w_i$. Theo LNS, có một điểm $y'$ như vậy với $u_i(y')>u_i(y_i)\\ge u_i(x_i^*)$. Trái với bước 1.",
+    "en": "Suppose $p\\cdot y_i<w_i$. All points close enough to $y_i$ still cost less than $w_i$. By LNS there is such a point $y'$ with $u_i(y')>u_i(y_i)\\ge u_i(x_i^*)$. This contradicts step 1."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b) và (c).",
+    "en": "**Step 3.** (b) and (c)."
+   },
+   "argument": {
+    "vi": "(b) là (c) khi không có hãng. Giả sử $(x,y)$ khả thi, $u_i(x_i)\\ge u_i(x_i^*)$ với mọi $i$ và chặt với một $i$. Bước 1 và 2 cho\n$$p\\cdot\\sum_ix_i>\\sum_iw_i=p\\cdot\\bar\\omega+\\sum_jp\\cdot y_j^*\\ge p\\cdot\\bar\\omega+\\sum_jp\\cdot y_j,$$\nvới $\\sum_i\\theta_{ij}=1$ ở dấu bằng và tối đa hóa lợi nhuận ở dấu cuối. Khả thi và $p\\ge0$ cho $p\\cdot\\sum_ix_i\\le p\\cdot\\bar\\omega+\\sum_jp\\cdot y_j$. Mâu thuẫn.",
+    "en": "(b) is (c) without firms. Suppose $(x,y)$ is feasible, $u_i(x_i)\\ge u_i(x_i^*)$ for all $i$ and strict for one $i$. Steps 1 and 2 give\n$$p\\cdot\\sum_ix_i>\\sum_iw_i=p\\cdot\\bar\\omega+\\sum_jp\\cdot y_j^*\\ge p\\cdot\\bar\\omega+\\sum_jp\\cdot y_j,$$\nusing $\\sum_i\\theta_{ij}=1$ in the equality and profit maximization in the last step. Feasibility and $p\\ge0$ give $p\\cdot\\sum_ix_i\\le p\\cdot\\bar\\omega+\\sum_jp\\cdot y_j$. Contradiction."
+   },
+   "uses": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (d).",
+    "en": "**Step 4.** (d)."
+   },
+   "argument": {
+    "vi": "Bước 1 giữ nguyên. Bước 2: nếu $p\\cdot y_i<p\\cdot\\omega_i$, thêm một lượng dương đủ nhỏ của hàng mà $u_i$ tăng chặt; chi phí tăng ít tùy ý, nên có một giỏ tốt hơn $x_i^*$ trong ngân sách, trái bước 1. Giả sử $y$ khả thi và cải thiện Pareto. Vì mọi số hạng không âm, đổi được thứ tự lấy tổng:\n$$\\sum_ip\\cdot y_i=\\sum_\\ell p_\\ell\\sum_iy_{i\\ell}\\le\\sum_\\ell p_\\ell\\bar\\omega_\\ell=\\sum_ip\\cdot\\omega_i<\\infty.$$\nMặt khác $p\\cdot y_i\\ge p\\cdot\\omega_i$ với mọi $i$ và chặt với một $i$. Vì tổng bên phải hữu hạn, cộng lại được $\\sum_ip\\cdot y_i>\\sum_ip\\cdot\\omega_i$. Mâu thuẫn. Nếu tổng là $\\infty$, hai vế cùng bằng $\\infty$ và không có mâu thuẫn.",
+    "en": "Step 1 is unchanged. Step 2: if $p\\cdot y_i<p\\cdot\\omega_i$, add a small positive amount of the good in which $u_i$ is strictly increasing; the cost rises by as little as desired, so a bundle better than $x_i^*$ is affordable, against step 1. Suppose $y$ is feasible and a Pareto improvement. All terms are nonnegative, so the order of summation can be changed:\n$$\\sum_ip\\cdot y_i=\\sum_\\ell p_\\ell\\sum_iy_{i\\ell}\\le\\sum_\\ell p_\\ell\\bar\\omega_\\ell=\\sum_ip\\cdot\\omega_i<\\infty.$$\nOn the other hand $p\\cdot y_i\\ge p\\cdot\\omega_i$ for all $i$, with a strict inequality for one $i$. Since the total on the right is finite, summing gives $\\sum_ip\\cdot y_i>\\sum_ip\\cdot\\omega_i$. Contradiction. If the total is $\\infty$, both sides are $\\infty$ and there is no contradiction."
+   },
+   "uses": [
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Geanakoplos và Polemarchakis (1986)",
+    "en": "Geanakoplos and Polemarchakis (1986)"
+   },
+   "where": {
+    "vi": "Khi thị trường tài sản không đầy đủ, định lý không áp dụng. Bài này cho thấy hơn thế: nói chung, chỉ cần chia lại các tài sản đang có, rồi để giá hàng tự điều chỉnh, cũng cải thiện được cho mọi người.",
+    "en": "When asset markets are incomplete the theorem does not apply. This paper shows more: generically, some reallocation of the existing assets alone, with goods prices left to adjust, can make everyone better off."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Mô hình thế hệ gối nhau",
+    "en": "Overlapping generations models"
+   },
+   "where": {
+    "vi": "Phản ví dụ với tổng giá trị vô hạn là nền của tranh luận về an sinh xã hội trả theo dòng thu và về tích lũy vốn quá mức. Khi lãi suất thực thấp hơn tốc độ tăng của nền kinh tế, giá trị hiện tại của toàn bộ hàng tồn đầu vô hạn, và chuyển từ người trẻ sang người già có thể có lợi cho mọi thế hệ.",
+    "en": "The counterexample with infinite total value underlies the debates on pay-as-you-go social security and on overaccumulation of capital. When the real interest rate is below the growth rate of the economy, the present value of all endowments is infinite, and transfers from the young to the old can benefit every generation."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc hiệu quả là tốt.** Phân bổ mà một người có tất cả cũng có thể hiệu quả. Định lý không nói gì về công bằng, và không nói cân bằng tốt hơn một phân bổ cụ thể khác.",
+   "en": "**Reading efficient as good.** An allocation in which one person has everything can be efficient. The theorem says nothing about fairness, and it does not say that the equilibrium is better than some other particular allocation."
+  },
+  {
+   "vi": "**Cho rằng cần lồi.** Lồi dùng cho sự tồn tại và cho định lý thứ hai. Nếu cân bằng tồn tại, định lý thứ nhất đúng cả khi sở thích không lồi hay hãng có lợi suất tăng theo quy mô.",
+   "en": "**Thinking that convexity is needed.** Convexity is used for existence and for the second theorem. If an equilibrium exists, the first theorem holds even with nonconvex preferences or increasing returns."
+  }
+ ],
+ "prereqs": [
+  "walrasian-equilibrium"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$u_1=xy$, $u_2=x+y$, $\\omega_1=(4,0)$, $\\omega_2=(2,6)$. (a) Tìm cân bằng. (b) Chỉ ra bằng tính toán trực tiếp rằng không có cách nào tăng $u_1$ mà giữ $u_2$. (c) Phân bổ $x_1=(6,6)$, $x_2=(0,0)$ có hiệu quả không? Có là cân bằng không?",
+    "en": "$u_1=xy$, $u_2=x+y$, $\\omega_1=(4,0)$, $\\omega_2=(2,6)$. (a) Find the equilibrium. (b) Show by direct computation that $u_1$ cannot be raised while keeping $u_2$. (c) Is the allocation $x_1=(6,6)$, $x_2=(0,0)$ efficient? Is it an equilibrium?"
+   },
+   "hints": [
+    {
+     "vi": "Người 2 coi hai hàng như nhau. Thử giá $(1,1)$.",
+     "en": "Person 2 treats the two goods as equivalent. Try prices $(1,1)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Với $p=(1,1)$: người 1 có thu nhập $4$, chọn $(2,2)$. Người 2 có thu nhập $8$ và bàng quan với mọi giỏ có tổng $8$, nhận $(4,4)$. Khớp. Giá khác không cân bằng: nếu $p_1>p_2$, người 2 không mua hàng 1, và người 1 mua $\\frac{4p_1}{2p_1}=2<6$. Nếu $p_1<p_2$, người 2 không mua hàng 2, còn người 1 mua $\\frac{4p_1}{2p_2}<2<6$. Nếu một giá bằng $0$, người 2 muốn vô hạn hàng đó và không có lựa chọn tối ưu.\n\n(b) Giữ $x_2+y_2\\ge8$ thì $x_1+y_1\\le12-8=4$, nên $x_1y_1\\le4$, đạt đúng tại $(2,2)$.\n\n(c) Hiệu quả: người 1 có tất cả, và lấy bất kỳ thứ gì đi đều làm $u_1$ giảm. Không phải cân bằng từ $\\omega$ đã cho, vì $u_2=0<8=u_2(\\omega_2)$.",
+    "en": "(a) At $p=(1,1)$ person 1 has income $4$ and chooses $(2,2)$. Person 2 has income $8$, is indifferent among all bundles with sum $8$, and takes $(4,4)$. The market clears. Other prices are not equilibria: if $p_1>p_2$, person 2 buys none of good 1 and person 1 buys $\\frac{4p_1}{2p_1}=2<6$. If $p_1<p_2$, person 2 buys none of good 2 and person 1 buys $\\frac{4p_1}{2p_2}<2<6$. If a price is $0$, person 2 wants an unlimited amount of that good and has no optimal choice.\n\n(b) Keeping $x_2+y_2\\ge8$ implies $x_1+y_1\\le12-8=4$, so $x_1y_1\\le4$, attained exactly at $(2,2)$.\n\n(c) It is efficient: person 1 has everything, and taking anything away lowers $u_1$. It is not an equilibrium from the given $\\omega$, because $u_2=0<8=u_2(\\omega_2)$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Thêm thị trường cho ngoại ứng.** Dùng ví dụ ngoại ứng ở trên. (a) Tìm $x_1$ hiệu quả (tổng lợi ích lớn nhất). (b) Đánh thuế $\\tau$ trên mỗi đơn vị $x_1$ mà người 1 tiêu dùng, doanh thu trả lại cho người 1 như một khoản cố định. Thuế nào đưa cân bằng về mức hiệu quả? (c) Thay thuế bằng một thị trường: người 1 phải mua từ người 2 quyền tiêu dùng từng đơn vị $x_1$ với giá $q$. Tìm cân bằng và giải thích vì sao định lý phúc lợi thứ nhất lại áp dụng.",
+    "en": "**Adding a market for the externality.** Use the externality example above. (a) Find the efficient $x_1$ (largest total utility). (b) Put a tax $\\tau$ on each unit of $x_1$ consumed by person 1 and return the revenue to person 1 as a lump sum. Which tax brings the equilibrium to the efficient level? (c) Replace the tax by a market: person 1 has to buy from person 2 the right to consume each unit of $x_1$ at price $q$. Find the equilibrium and explain why the first welfare theorem applies again."
+   },
+   "hints": [
+    {
+     "vi": "Tổng lợi ích là $4x_1-x_1^2+4x_2-x_2^2-2x_1+10$, với $x_1+x_2=2$.",
+     "en": "Total utility is $4x_1-x_1^2+4x_2-x_2^2-2x_1+10$, with $x_1+x_2=2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $4-2x_1-2=4-2x_2$ và $x_1+x_2=2$ cho $x_1=\\tfrac12$, $x_2=\\tfrac32$. Tổng lợi ích $1{,}75+3{,}75-1+10=14{,}5$, so với $14$ ở cân bằng.\n\n(b) Người 1: $4-2x_1=p+\\tau$. Người 2: $4-2x_2=p$. Muốn $x_1=\\tfrac12$, $x_2=\\tfrac32$: $p=1$, $\\tau=2$, bằng thiệt hại biên của người 2.\n\n(c) Người 2 bán $h$ đơn vị quyền, chịu thiệt hại $2h$, nên cung bất kỳ lượng nào khi $q=2$. Người 1 mua $h=x_1$ và chọn $4-2x_1=p+q$. Cân bằng: $q=2$, $p=1$, $x_1=\\tfrac12$. Quyền là một hàng mới có giá. Người 2 bây giờ tự chọn $h$ trong ngân sách của mình, nên $u_2$ chỉ phụ thuộc lựa chọn của chính người 2, và bước 1 đến 3 dùng lại được. Giả thiết coi giá là cho trước khó tin hơn khi chỉ có một người mua và một người bán.",
+    "en": "(a) $4-2x_1-2=4-2x_2$ and $x_1+x_2=2$ give $x_1=\\tfrac12$, $x_2=\\tfrac32$. Total utility is $1.75+3.75-1+10=14.5$, against $14$ in equilibrium.\n\n(b) Person 1: $4-2x_1=p+\\tau$. Person 2: $4-2x_2=p$. To have $x_1=\\tfrac12$ and $x_2=\\tfrac32$: $p=1$ and $\\tau=2$, the marginal damage to person 2.\n\n(c) Person 2 sells $h$ units of the right and bears damage $2h$, so any quantity is supplied at $q=2$. Person 1 buys $h=x_1$ and chooses $4-2x_1=p+q$. Equilibrium: $q=2$, $p=1$, $x_1=\\tfrac12$. The right is a new good with a price. Person 2 now chooses $h$ within their own budget, so $u_2$ depends only on person 2's own choices, and steps 1 to 3 can be used again. Price taking is harder to believe when there is one buyer and one seller."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Lãi suất và tăng trưởng.** Dân số mỗi thế hệ là $N_t=(1+n)^t$, $n\\ge0$. Thế hệ $t\\ge1$ có hàng tồn đầu $(e_1,e_2)$ khi trẻ và khi già, $e_1>0$, $e_2\\ge0$, lợi ích $v(c_1)+v(c_2)$ với $v$ khả vi liên tục trên $[0,\\infty)$, $v'>0$, lõm chặt. Mỗi người già ở ngày $1$ (thế hệ $0$, $N_0=1$) có $e_2$. (a) Tìm giá để không trao đổi là cân bằng, và lãi suất $1+r=p_t/p_{t+1}$. (b) Chứng minh nếu $r>n$ thì cân bằng này hiệu quả. (c) Chứng minh nếu $r<n$ thì nó không hiệu quả.",
+    "en": "**Interest and growth.** Generation $t$ has $N_t=(1+n)^t$ members, $n\\ge0$. Generation $t\\ge1$ has endowment $(e_1,e_2)$ when young and when old, $e_1>0$, $e_2\\ge0$, and utility $v(c_1)+v(c_2)$, where $v$ is continuously differentiable on $[0,\\infty)$ with $v'>0$ and strictly concave. Each old person at date $1$ (generation $0$, $N_0=1$) has $e_2$. (a) Find prices that make no trade an equilibrium, and the interest rate $1+r=p_t/p_{t+1}$. (b) Show that this equilibrium is efficient if $r>n$. (c) Show that it is not efficient if $r<n$."
+   },
+   "hints": [
+    {
+     "vi": "(b) Tính $\\sum_tp_tN_t$ và dùng (d).",
+     "en": "(b) Compute $\\sum_tp_tN_t$ and use (d)."
+    },
+    {
+     "vi": "(c) Mỗi người trẻ đưa $\\varepsilon$ cho người già cùng thời. Mỗi người già nhận $(1+n)\\varepsilon$.",
+     "en": "(c) Let each young person give $\\varepsilon$ to the old of the same date. Each old person receives $(1+n)\\varepsilon$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Thế hệ $t$ chọn $(e_1,e_2)$ khi $\\dfrac{v'(e_1)}{v'(e_2)}=\\dfrac{p_t}{p_{t+1}}$. (Nếu $e_2=0$, điều kiện này vẫn đủ vì bài toán lõm.) Vậy $1+r=v'(e_1)/v'(e_2)$ và $p_t=(1+r)^{-t}$.\n\n(b) Tổng giá trị là $\\sum_{t\\ge1}p_t(N_te_1+N_{t-1}e_2)\\le(e_1+e_2)\\sum_t\\Big(\\dfrac{1+n}{1+r}\\Big)^t<\\infty$ khi $r>n$. $v$ tăng chặt, nên (d) áp dụng.\n\n(c) Mỗi người thuộc thế hệ $t\\ge1$ đi từ $v(e_1)+v(e_2)$ tới $v(e_1-\\varepsilon)+v(e_2+(1+n)\\varepsilon)$. Đạo hàm tại $\\varepsilon=0$ là $-v'(e_1)+(1+n)v'(e_2)=v'(e_2)(n-r)>0$. Với $\\varepsilon>0$ nhỏ, mọi thế hệ $t\\ge1$ tốt hơn, và người già ban đầu nhận thêm hàng. Phân bổ khả thi ở mỗi ngày: $N_t\\varepsilon=N_{t-1}(1+n)\\varepsilon$. Trường hợp $r=n$ cần lập luận riêng: tổng giá trị vô hạn nên (d) không dùng được, nhưng điều đó không có nghĩa là cân bằng không hiệu quả.",
+    "en": "(a) Generation $t$ chooses $(e_1,e_2)$ when $\\dfrac{v'(e_1)}{v'(e_2)}=\\dfrac{p_t}{p_{t+1}}$. (If $e_2=0$ this is still sufficient because the problem is concave.) So $1+r=v'(e_1)/v'(e_2)$ and $p_t=(1+r)^{-t}$.\n\n(b) The total value is $\\sum_{t\\ge1}p_t(N_te_1+N_{t-1}e_2)\\le(e_1+e_2)\\sum_t\\Big(\\dfrac{1+n}{1+r}\\Big)^t<\\infty$ when $r>n$. $v$ is strictly increasing, so (d) applies.\n\n(c) The members of every generation $t\\ge1$ go from $v(e_1)+v(e_2)$ to $v(e_1-\\varepsilon)+v(e_2+(1+n)\\varepsilon)$. The derivative at $\\varepsilon=0$ is $-v'(e_1)+(1+n)v'(e_2)=v'(e_2)(n-r)>0$. For small $\\varepsilon>0$ every generation $t\\ge1$ is better off, and the initial old receive more goods. The allocation is feasible at each date: $N_t\\varepsilon=N_{t-1}(1+n)\\varepsilon$. The case $r=n$ needs its own argument: the total value is infinite, so (d) cannot be used, but this does not mean that the equilibrium is inefficient."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "4.1",
+   "result": "Theorem 12 (first welfare theorem)",
+   "pdf_page": 13,
+   "printed_page": 13,
+   "status": "verified"
+  },
+  {
+   "source_id": "border-welfare-core",
+   "ch": "",
+   "section": "12.1",
+   "result": "Theorem 12.1.1 (first welfare theorem)",
+   "pdf_page": 1,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "prescott-olg",
+   "ch": "",
+   "section": "",
+   "result": "Consumption-loan economy: an inefficient equilibrium",
+   "pdf_page": 2,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "geanakoplos-polemarchakis-1986",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "shell-1971",
+   "ch": "",
+   "section": "",
+   "result": "Double infinity of goods and people",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "16.C",
+   "result": "Proposition 16.C.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$w_i$",
+   "meaning": {
+    "vi": "thu nhập ở cân bằng, gồm hàng tồn đầu và phần lợi nhuận",
+    "en": "equilibrium income, from the endowment and shares of profit"
+   }
+  }
+ ],
+ "viz": "first-welfare-theorem"
+}

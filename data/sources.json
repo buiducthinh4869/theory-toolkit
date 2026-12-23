@@ -1447,5 +1447,305 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "echenique-ge",
+  "title": "Lecture Notes: General Equilibrium Theory, SS205",
+  "author": "Federico Echenique",
+  "year": null,
+  "url": "https://eml.berkeley.edu/~fechenique/lecture_notes/echenique_GE.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "levin-ge",
+  "title": "General Equilibrium",
+  "author": "Jonathan Levin",
+  "year": 2006,
+  "url": "https://web.stanford.edu/~jdlevin/Econ%20202/General%20Equilibrium.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-nonexistence",
+  "title": "(Non)-Existence of Walrasian Equilibrium",
+  "author": "Kim C. Border",
+  "year": 2017,
+  "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Walrasian.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-second-welfare",
+  "title": "The Second Welfare Theorem",
+  "author": "Kim C. Border",
+  "year": 2016,
+  "url": "https://healy.econ.ohio-state.edu/kcb/Notes/SecondWelfare.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-core",
+  "title": "Core of a Replica Economy",
+  "author": "Kim C. Border",
+  "year": 2017,
+  "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Core.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "border-welfare-core",
+  "title": "Ec 181, Topic 12: The Welfare Theorems and the Core of an Economy",
+  "author": "Kim C. Border",
+  "year": 2019,
+  "url": "https://healy.econ.ohio-state.edu/kcb/Ec181/Lecture12.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "prescott-olg",
+  "title": "Macro Theory III, Lecture 2",
+  "author": "Edward C. Prescott",
+  "year": null,
+  "url": "https://www.minneapolisfed.org/-/media/files/research/prescott/macro_theory/lecture02.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "debreu-1975",
+  "title": "Four Aspects of the Mathematical Theory of Economic Equilibrium, Proceedings of the International Congress of Mathematicians, Vancouver 1974",
+  "author": "Gerard Debreu",
+  "year": 1975,
+  "url": "https://competitionandappropriation.econ.ucla.edu/wp-content/uploads/sites/95/2020/12/DebreuMathematicalTheoryofEconomicEquilibrium.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "arrow-debreu-1954",
+  "title": "Existence of an Equilibrium for a Competitive Economy, Econometrica 22(3)",
+  "author": "Kenneth J. Arrow, Gerard Debreu",
+  "year": 1954,
+  "url": "https://www.jstor.org/stable/1907353",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "debreu-scarf-1963",
+  "title": "A Limit Theorem on the Core of an Economy, International Economic Review 4(3)",
+  "author": "Gerard Debreu, Herbert Scarf",
+  "year": 1963,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "aumann-1964",
+  "title": "Markets with a Continuum of Traders, Econometrica 32(1-2)",
+  "author": "Robert J. Aumann",
+  "year": 1964,
+  "url": "https://www.jstor.org/stable/1913746",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bhagwati-1958",
+  "title": "Immiserizing Growth: A Geometrical Note, Review of Economic Studies 25(3)",
+  "author": "Jagdish Bhagwati",
+  "year": 1958,
+  "url": "https://www.jstor.org/stable/2295990",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "caliendo-parro-2015",
+  "title": "Estimates of the Trade and Welfare Effects of NAFTA, Review of Economic Studies 82(1)",
+  "author": "Lorenzo Caliendo, Fernando Parro",
+  "year": 2015,
+  "url": "https://www.nber.org/papers/w18508",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "geanakoplos-polemarchakis-1986",
+  "title": "Existence, Regularity, and Constrained Suboptimality of Competitive Allocations When the Asset Market Is Incomplete, in Essays in Honor of Kenneth J. Arrow, vol. III",
+  "author": "John Geanakoplos, Heracles Polemarchakis",
+  "year": 1986,
+  "url": "https://elischolar.library.yale.edu/cowles-discussion-paper-series/1005/",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "shell-1971",
+  "title": "Notes on the Economics of Infinity, Journal of Political Economy 79(5)",
+  "author": "Karl Shell",
+  "year": 1971,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "negishi-1960",
+  "title": "Welfare Economics and Existence of an Equilibrium for a Competitive Economy, Metroeconomica 12(2-3)",
+  "author": "Takashi Negishi",
+  "year": 1960,
+  "url": "https://competitionandappropriation.econ.ucla.edu/wp-content/uploads/sites/95/2017/09/NegishiWelfareWeights.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "starr-1969",
+  "title": "Quasi-Equilibria in Markets with Non-Convex Preferences, Econometrica 37(1)",
+  "author": "Ross M. Starr",
+  "year": 1969,
+  "url": "https://www.jstor.org/stable/1909201",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "arrow-block-hurwicz-1959",
+  "title": "On the Stability of the Competitive Equilibrium, II, Econometrica 27(1)",
+  "author": "Kenneth J. Arrow, H. D. Block, Leonid Hurwicz",
+  "year": 1959,
+  "url": "https://www.jstor.org/stable/1907779",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "scarf-1960",
+  "title": "Some Examples of Global Instability of the Competitive Equilibrium, International Economic Review 1(3); Cowles Foundation Discussion Paper 79",
+  "author": "Herbert Scarf",
+  "year": 1960,
+  "url": "https://ideas.repec.org/p/cwl/cwldpp/79.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "alvarez-lucas-2007",
+  "title": "General Equilibrium Analysis of the Eaton-Kortum Model of International Trade, Journal of Monetary Economics 54(6)",
+  "author": "Fernando Alvarez, Robert E. Lucas Jr.",
+  "year": 2007,
+  "url": "https://www.nber.org/papers/w11764",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "brown-matzkin-1996",
+  "title": "Testable Restrictions on the Equilibrium Manifold, Econometrica 64(6)",
+  "author": "Donald J. Brown, Rosa L. Matzkin",
+  "year": 1996,
+  "url": "https://www.jstor.org/stable/2171830",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "arrow-1964",
+  "title": "The Role of Securities in the Optimal Allocation of Risk-bearing, Review of Economic Studies 31(2)",
+  "author": "Kenneth J. Arrow",
+  "year": 1964,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "borch-1962",
+  "title": "Equilibrium in a Reinsurance Market, Econometrica 30(3)",
+  "author": "Karl Borch",
+  "year": 1962,
+  "url": "https://www.jstor.org/stable/1909887",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "wilson-1968",
+  "title": "The Theory of Syndicates, Econometrica 36(1)",
+  "author": "Robert Wilson",
+  "year": 1968,
+  "url": "https://www.econometricsociety.org/publications/econometrica/browse/1968/01/01/theory-syndicates",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "townsend-1994",
+  "title": "Risk and Insurance in Village India, Econometrica 62(3)",
+  "author": "Robert M. Townsend",
+  "year": 1994,
+  "url": "https://www.jstor.org/stable/2951659",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

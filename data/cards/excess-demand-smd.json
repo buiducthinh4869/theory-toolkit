@@ -1,0 +1,381 @@
+{
+ "id": "excess-demand-smd",
+ "layer": 2,
+ "module": "2.2",
+ "order": 5,
+ "title": {
+  "vi": "Hình dạng của cầu dư: định lý SMD, duy nhất và ổn định",
+  "en": "The shape of excess demand: the SMD theorem, uniqueness and stability"
+ },
+ "hook": {
+  "vi": "Mỗi người trong nền kinh tế đều hợp lý và có sở thích đẹp. Điều đó buộc cầu dư gộp phải có hình dạng gì? Gần như không gì cả.",
+  "en": "Everyone in the economy is rational and has well-behaved preferences. What does this force aggregate excess demand to look like? Almost nothing."
+ },
+ "intuition": {
+  "vi": "Tồn tại cân bằng chỉ dùng năm tính chất của cầu dư. Sonnenschein, Mantel và Debreu cho thấy khi tránh vùng sát biên, không còn tính chất nào khác để dùng: hàm liên tục nào thỏa luật Walras cũng là cầu dư của một nền kinh tế bình thường. Vì vậy số cân bằng và tính ổn định không thể suy ra chỉ từ việc mỗi người tối đa hóa.\n\nMuốn có duy nhất phải giả thiết thêm về tổng thể. Thay thế gộp là giả thiết quen nhất: tăng giá một hàng làm cầu dư của mọi hàng khác tăng. Khi đó, tính gộp theo giá trị, nhóm hàng đang rẻ nhất một cách tương đối luôn thiếu, và áp lực giá luôn đẩy về một điểm duy nhất.",
+  "en": "Existence uses only five properties of excess demand. Sonnenschein, Mantel and Debreu show that, away from the boundary, there is no other property to use: any continuous function that satisfies Walras' law is the excess demand of some ordinary economy. So the number of equilibria and their stability cannot be deduced from individual maximization alone.\n\nUniqueness needs an extra assumption on the aggregate. The most familiar one is gross substitutes: raising one price raises excess demand for every other good. Then the relatively cheapest goods, taken together and in value, are always in short supply, and price pressure always points towards a single price list."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "thay thế gộp (GS)",
+    "en": "gross substitutes (GS)"
+   },
+   "text": {
+    "vi": "$z:\\mathbb{R}^L_{++}\\to\\mathbb{R}^L$ có tính thay thế gộp nếu khi $p'_k>p_k$ và $p'_\\ell=p_\\ell$ với mọi $\\ell\\ne k$ thì $z_\\ell(p')>z_\\ell(p)$ với mọi $\\ell\\ne k$.",
+    "en": "$z:\\mathbb{R}^L_{++}\\to\\mathbb{R}^L$ has the gross substitutes property if, whenever $p'_k>p_k$ and $p'_\\ell=p_\\ell$ for all $\\ell\\ne k$, $z_\\ell(p')>z_\\ell(p)$ for all $\\ell\\ne k$."
+   }
+  },
+  {
+   "term": {
+    "vi": "quá trình dò giá (tâtonnement)",
+    "en": "tâtonnement"
+   },
+   "text": {
+    "vi": "$\\dot p(t)=z(p(t))$, $p(0)\\gg0$: giá của hàng thiếu tăng, giá của hàng thừa giảm. Không có trao đổi nào cho tới khi giá dừng.",
+    "en": "$\\dot p(t)=z(p(t))$, $p(0)\\gg0$: prices of goods in short supply rise and prices of goods in excess supply fall. No trade takes place until prices stop."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Trong (c) đến (e), $z:\\mathbb{R}^L_{++}\\to\\mathbb{R}^L$ thuần nhất bậc $0$, thỏa $p\\cdot z(p)=0$, có tính thay thế gộp, và $p^*\\gg0$ thỏa $z(p^*)=0$.\n\n(a) **Sonnenschein, Mantel, Debreu.** (Trích dẫn.) Cho $f:\\Delta^\\circ\\to\\mathbb{R}^L$ liên tục với $p\\cdot f(p)=0$, và $\\varepsilon>0$. Có một kinh tế trao đổi với $L$ người, sở thích liên tục, lồi chặt, tăng chặt, có cầu dư trùng với $f$ trên $\\Delta_\\varepsilon$.\n\n(b) **Nhiều cân bằng.** $u_1=-\\frac{343}{x^2}-\\frac8{y^2}$, $\\omega_1=(1,0)$; $u_2=-\\frac8{x^2}-\\frac{343}{y^2}$, $\\omega_2=(0,1)$ (đặt $u_i=-\\infty$ khi một lượng bằng $0$). Nền kinh tế có đúng ba giá cân bằng tương đối: $p_1/p_2\\in\\{\\frac18,1,8\\}$.\n\n(c) **Bất đẳng thức cơ bản.** $p^*\\cdot z(p)>0$ với mọi $p\\gg0$ không tỷ lệ với $p^*$.\n\n(d) **Duy nhất.** Mọi giá cân bằng trong $\\mathbb{R}^L_{++}$ đều tỷ lệ với $p^*$.\n\n(e) **Ổn định.** Nếu thêm $z$ khả vi liên tục, thì từ mọi $p(0)\\gg0$, quá trình dò giá xác định với mọi $t\\ge0$ và hội tụ tới bội của $p^*$ có cùng độ dài với $p(0)$.\n\n(f) **Nguồn gốc.** Nếu mỗi người có $u_i=\\big(\\sum_\\ell a_{i\\ell}^{1/\\sigma_i}x_\\ell^{(\\sigma_i-1)/\\sigma_i}\\big)^{\\sigma_i/(\\sigma_i-1)}$ với $a_{i\\ell}>0$, $\\sigma_i>1$, và $\\omega_i\\ne0$, thì cầu dư gộp có tính thay thế gộp.",
+  "en": "In (c) to (e), $z:\\mathbb{R}^L_{++}\\to\\mathbb{R}^L$ is homogeneous of degree $0$, satisfies $p\\cdot z(p)=0$, has the gross substitutes property, and $p^*\\gg0$ satisfies $z(p^*)=0$.\n\n(a) **Sonnenschein, Mantel, Debreu.** (Cited.) Let $f:\\Delta^\\circ\\to\\mathbb{R}^L$ be continuous with $p\\cdot f(p)=0$, and let $\\varepsilon>0$. There is an exchange economy with $L$ people, with continuous, strictly convex and strictly monotone preferences, whose excess demand coincides with $f$ on $\\Delta_\\varepsilon$.\n\n(b) **Several equilibria.** $u_1=-\\frac{343}{x^2}-\\frac8{y^2}$, $\\omega_1=(1,0)$; $u_2=-\\frac8{x^2}-\\frac{343}{y^2}$, $\\omega_2=(0,1)$ (set $u_i=-\\infty$ when an amount is $0$). The economy has exactly three relative equilibrium prices: $p_1/p_2\\in\\{\\frac18,1,8\\}$.\n\n(c) **Basic inequality.** $p^*\\cdot z(p)>0$ for every $p\\gg0$ that is not proportional to $p^*$.\n\n(d) **Uniqueness.** Every equilibrium price in $\\mathbb{R}^L_{++}$ is proportional to $p^*$.\n\n(e) **Stability.** If in addition $z$ is continuously differentiable, then from every $p(0)\\gg0$ tâtonnement is defined for all $t\\ge0$ and converges to the multiple of $p^*$ that has the same length as $p(0)$.\n\n(f) **Where it comes from.** If each person has $u_i=\\big(\\sum_\\ell a_{i\\ell}^{1/\\sigma_i}x_\\ell^{(\\sigma_i-1)/\\sigma_i}\\big)^{\\sigma_i/(\\sigma_i-1)}$ with $a_{i\\ell}>0$, $\\sigma_i>1$, and $\\omega_i\\ne0$, then aggregate excess demand has the gross substitutes property."
+ },
+ "conditions": [
+  {
+   "viz_key": "gs",
+   "cond": {
+    "vi": "Thay thế gộp",
+    "en": "Gross substitutes"
+   },
+   "role": {
+    "vi": "Cho dấu của $p^*\\cdot z(p)$ ở mọi giá. Tính duy nhất và việc khoảng cách tới cân bằng giảm dần đều đến từ dấu này.",
+    "en": "It gives the sign of $p^*\\cdot z(p)$ at every price. Uniqueness and the falling distance to equilibrium both come from this sign."
+   },
+   "counterexample": {
+    "vi": "Nền kinh tế ở (b): độ co giãn thay thế là $\\frac13$, và mỗi người nghiêng mạnh về chính hàng mình có. Khi giá hàng 1 tăng, người 1 giàu lên và mua thêm hàng 1 nhiều hơn phần người 2 bớt. Quanh $p_1/p_2=1$, cầu dư hàng 1 tăng theo giá của chính nó. Có ba cân bằng, và cân bằng ở giữa không ổn định.",
+    "en": "The economy in (b): the elasticity of substitution is $\\frac13$ and each person leans strongly towards the good they own. When the price of good 1 rises, person 1 becomes richer and buys more of good 1, by more than person 2 cuts back. Near $p_1/p_2=1$ excess demand for good 1 rises with its own price. There are three equilibria, and the middle one is unstable."
+   },
+   "weaker": {
+    "vi": "Nếu cầu dư gộp thỏa tiên đề yếu WARP, ví dụ khi có một người tiêu dùng đại diện với cầu duy nhất, thì $p^*\\cdot z(p)>0$ với mọi $p$ có $z(p)\\ne0$. Khi đó tập giá cân bằng lồi, nhưng có thể có nhiều hơn một giá tương đối.",
+    "en": "If aggregate excess demand satisfies the weak axiom, for example with a representative consumer whose demand is unique, then $p^*\\cdot z(p)>0$ for every $p$ with $z(p)\\ne0$. The set of equilibrium prices is then convex, but it may contain more than one relative price."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Tránh sát biên: chỉ trên $\\Delta_\\varepsilon$ (cho (a))",
+    "en": "Away from the boundary: only on $\\Delta_\\varepsilon$ (for (a))"
+   },
+   "role": {
+    "vi": "Gần biên, cầu dư của một nền kinh tế thật vẫn phải bị chặn dưới và phải bùng lên.",
+    "en": "Near the boundary, the excess demand of an actual economy must still be bounded below and must explode."
+   },
+   "counterexample": {
+    "vi": "$f(p)=0$ với mọi $p$ thỏa luật Walras và liên tục, nhưng không thể là cầu dư trên toàn bộ $\\Delta^\\circ$ của một nền kinh tế có sở thích tăng chặt: điều kiện biên đòi $\\max_kz_k\\to\\infty$. Trên mỗi $\\Delta_\\varepsilon$ thì được.",
+    "en": "$f(p)=0$ for all $p$ is continuous and satisfies Walras' law, but it cannot be the excess demand on all of $\\Delta^\\circ$ of an economy with strictly monotone preferences: the boundary condition requires $\\max_kz_k\\to\\infty$. On each $\\Delta_\\varepsilon$ it can."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Đủ nhiều người (cho (a))",
+    "en": "Enough people (for (a))"
+   },
+   "role": {
+    "vi": "Mỗi người thêm một chiều tự do. $L$ người là đủ.",
+    "en": "Each person adds a degree of freedom. $L$ people are enough."
+   },
+   "counterexample": {
+    "vi": "Với một người, cầu dư thỏa WARP: nếu $p\\cdot z(p')\\le0$ và $z(p)\\ne z(p')$ thì $p'\\cdot z(p)>0$. Cho $L=2$, giá $(p,1)$ và hai nghiệm $p'<p''$. Với $p$ ở giữa mà $z(p)\\ne0$, luật Walras và WARP cho $z_1(p)(p'-p)>0$ và $z_1(p)(p''-p)>0$, mâu thuẫn. Vậy $z=0$ trên cả đoạn, và một hàm $f$ có đúng ba nghiệm rời nhau không thể là cầu dư của một người.",
+    "en": "With one person, excess demand satisfies WARP: if $p\\cdot z(p')\\le0$ and $z(p)\\ne z(p')$ then $p'\\cdot z(p)>0$. Let $L=2$, prices $(p,1)$, and two zeros $p'<p''$. For $p$ in between with $z(p)\\ne0$, Walras' law and WARP give $z_1(p)(p'-p)>0$ and $z_1(p)(p''-p)>0$, a contradiction. So $z=0$ on the whole interval, and a function $f$ with exactly three separate zeros cannot be the excess demand of one person."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Giá điều chỉnh khi chưa ai trao đổi (cho (e))",
+    "en": "Prices adjust before anyone trades (for (e))"
+   },
+   "role": {
+    "vi": "Giữ $\\omega_i$ cố định trong suốt quá trình, nên $z$ là một hàm cố định.",
+    "en": "It keeps $\\omega_i$ fixed throughout, so $z$ is a fixed function."
+   },
+   "counterexample": {
+    "vi": "Nếu trao đổi diễn ra ở giá sai, hàng tồn đầu thay đổi và điểm đến cũng đổi. Trong hộp Edgeworth, bắt đầu từ $\\omega$ hoặc từ một điểm sau vài trao đổi nói chung cho hai cân bằng khác nhau.",
+    "en": "If trade takes place at wrong prices, endowments change and so does the destination. In an Edgeworth box, starting from $\\omega$ or from a point reached after some trades leads in general to different equilibria."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(c): xếp các hàng theo tỷ số $r_\\ell=p_\\ell/p^*_\\ell$. Với mỗi nhóm hàng rẻ nhất tương đối, thay thế gộp và luật Walras cho tổng giá trị cầu dư của nhóm dương. Cộng các nhóm này với trọng số dương ra đúng $p^*\\cdot z(p)$. (d) là hệ quả ngay. (e): khoảng cách bình phương từ $p(t)$ tới $p^*$ giảm với tốc độ $2p^*\\cdot z(p)$, và tỷ số nhỏ nhất $\\min_\\ell r_\\ell$ không bao giờ giảm nên giá không chạm biên.",
+  "en": "(c): order the goods by the ratio $r_\\ell=p_\\ell/p^*_\\ell$. For each group of the relatively cheapest goods, gross substitutes and Walras' law make the total value of the group's excess demand positive. Adding these groups with positive weights gives exactly $p^*\\cdot z(p)$. (d) follows at once. (e): the squared distance from $p(t)$ to $p^*$ falls at rate $2p^*\\cdot z(p)$, and the smallest ratio $\\min_\\ell r_\\ell$ never falls, so prices stay away from the boundary."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**(b).**",
+    "en": "**(b).**"
+   },
+   "argument": {
+    "vi": "Điều kiện bậc nhất cho người 1: $\\frac{686}{x^3}=\\lambda p_1$, $\\frac{16}{y^3}=\\lambda p_2$, nên $x:y=7p_1^{-1/3}:2p_2^{-1/3}$. Đặt $p_1/p_2=s^3$. Phần hàng 1 người 1 mua là $x_1=\\dfrac{7s^2}{7s^2+2}$, của người 2 là $x_2=\\dfrac{2}{s(2s^2+7)}$. $x_1+x_2=1$ khi và chỉ khi $\\dfrac{2}{s(2s^2+7)}=\\dfrac{2}{7s^2+2}$, tức $2s^3-7s^2+7s-2=0$. Phân tích: $(s-1)(2s^2-5s+2)=(s-1)(2s-1)(s-2)$. Vậy $s\\in\\{\\frac12,1,2\\}$. Thị trường hàng 2 khớp theo luật Walras. Khi một giá bằng $0$, người có thu nhập dương muốn vô hạn hàng miễn phí nên không có lựa chọn tối ưu. Vậy không có cân bằng ở biên.",
+    "en": "First-order conditions for person 1: $\\frac{686}{x^3}=\\lambda p_1$, $\\frac{16}{y^3}=\\lambda p_2$, so $x:y=7p_1^{-1/3}:2p_2^{-1/3}$. Let $p_1/p_2=s^3$. Person 1 buys $x_1=\\dfrac{7s^2}{7s^2+2}$ of good 1 and person 2 buys $x_2=\\dfrac{2}{s(2s^2+7)}$. $x_1+x_2=1$ if and only if $\\dfrac{2}{s(2s^2+7)}=\\dfrac{2}{7s^2+2}$, that is $2s^3-7s^2+7s-2=0$. Factor: $(s-1)(2s^2-5s+2)=(s-1)(2s-1)(s-2)$. So $s\\in\\{\\frac12,1,2\\}$. The market for good 2 clears by Walras' law. When one price is $0$, the person with positive income wants an unlimited amount of the free good and has no optimal choice, so there is no equilibrium on the boundary."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**(c), bước 1.** Cho $p$ không tỷ lệ với $p^*$, $r_\\ell=p_\\ell/p_\\ell^*$, và $\\rho_1<\\dots<\\rho_J$ là các giá trị khác nhau của $r_\\ell$, $J\\ge2$. Đặt $S_j=\\{\\ell:r_\\ell\\le\\rho_j\\}$. Khi đó $V_j=\\sum_{\\ell\\in S_j}p_\\ell z_\\ell(p)>0$ với mọi $j<J$, và $V_J=0$.",
+    "en": "**(c), step 1.** Let $p$ not be proportional to $p^*$, $r_\\ell=p_\\ell/p_\\ell^*$, and let $\\rho_1<\\dots<\\rho_J$ be the distinct values of $r_\\ell$, $J\\ge2$. Let $S_j=\\{\\ell:r_\\ell\\le\\rho_j\\}$. Then $V_j=\\sum_{\\ell\\in S_j}p_\\ell z_\\ell(p)>0$ for all $j<J$, and $V_J=0$."
+   },
+   "argument": {
+    "vi": "$V_J=p\\cdot z(p)=0$. Cho $j<J$, $c=\\rho_j$, và $p'$ với $p'_\\ell=p_\\ell$ khi $\\ell\\in S_j$, $p'_\\ell=cp^*_\\ell$ khi $\\ell\\notin S_j$.\n\nĐi từ $cp^*$ tới $p'$ chỉ giảm (không tăng) giá các hàng trong $S_j$. Theo GS, từng giá một, $z_\\ell(p')\\le z_\\ell(cp^*)=0$ với $\\ell\\notin S_j$. Luật Walras tại $p'$: $\\sum_{\\ell\\in S_j}p_\\ell z_\\ell(p')=-c\\sum_{\\ell\\notin S_j}p^*_\\ell z_\\ell(p')\\ge0$.\n\nĐi từ $p'$ tới $p$ chỉ tăng chặt giá các hàng ngoài $S_j$, và tập này khác rỗng vì $j<J$. Theo GS, $z_\\ell(p)>z_\\ell(p')$ với mọi $\\ell\\in S_j$. Vậy $V_j>\\sum_{\\ell\\in S_j}p_\\ell z_\\ell(p')\\ge0$.",
+    "en": "$V_J=p\\cdot z(p)=0$. Let $j<J$, $c=\\rho_j$, and let $p'$ have $p'_\\ell=p_\\ell$ for $\\ell\\in S_j$ and $p'_\\ell=cp^*_\\ell$ for $\\ell\\notin S_j$.\n\nMoving from $cp^*$ to $p'$ only lowers (never raises) prices of goods in $S_j$. By GS, one price at a time, $z_\\ell(p')\\le z_\\ell(cp^*)=0$ for $\\ell\\notin S_j$. Walras' law at $p'$: $\\sum_{\\ell\\in S_j}p_\\ell z_\\ell(p')=-c\\sum_{\\ell\\notin S_j}p^*_\\ell z_\\ell(p')\\ge0$.\n\nMoving from $p'$ to $p$ strictly raises only the prices of goods outside $S_j$, a nonempty set because $j<J$. By GS, $z_\\ell(p)>z_\\ell(p')$ for all $\\ell\\in S_j$. So $V_j>\\sum_{\\ell\\in S_j}p_\\ell z_\\ell(p')\\ge0$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(c), bước 2.** Kết luận. (d).",
+    "en": "**(c), step 2.** Conclusion. (d)."
+   },
+   "argument": {
+    "vi": "Vì $p^*_\\ell=p_\\ell/r_\\ell$, gộp theo giá trị của $r_\\ell$ (với $V_0=0$):\n$$p^*\\cdot z(p)=\\sum_\\ell\\frac{1}{r_\\ell}p_\\ell z_\\ell(p)=\\sum_{j=1}^J\\frac{V_j-V_{j-1}}{\\rho_j}=\\sum_{j=1}^{J-1}\\Big(\\frac1{\\rho_j}-\\frac1{\\rho_{j+1}}\\Big)V_j+\\frac{V_J}{\\rho_J}>0.$$\n(d): nếu $z(p)=0$ thì $p^*\\cdot z(p)=0$, nên $p$ tỷ lệ với $p^*$.",
+    "en": "Since $p^*_\\ell=p_\\ell/r_\\ell$, group by the value of $r_\\ell$ (with $V_0=0$):\n$$p^*\\cdot z(p)=\\sum_\\ell\\frac{1}{r_\\ell}p_\\ell z_\\ell(p)=\\sum_{j=1}^J\\frac{V_j-V_{j-1}}{\\rho_j}=\\sum_{j=1}^{J-1}\\Big(\\frac1{\\rho_j}-\\frac1{\\rho_{j+1}}\\Big)V_j+\\frac{V_J}{\\rho_J}>0.$$\n(d): if $z(p)=0$ then $p^*\\cdot z(p)=0$, so $p$ is proportional to $p^*$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(e), bước 1.** Nghiệm ở lại trong một tập compact của $\\mathbb{R}^L_{++}$ và xác định với mọi $t\\ge0$.",
+    "en": "**(e), step 1.** The solution stays in a compact subset of $\\mathbb{R}^L_{++}$ and is defined for all $t\\ge0$."
+   },
+   "argument": {
+    "vi": "$z$ khả vi liên tục nên có nghiệm duy nhất trên một khoảng cực đại. $\\frac{d}{dt}\\|p\\|^2=2p\\cdot z(p)=0$, nên $\\|p(t)\\|=\\|p(0)\\|$. Đặt $m(t)=\\min_\\ell p_\\ell(t)/p^*_\\ell$. Nếu $k$ đạt giá trị nhỏ nhất thì $p\\ge mp^*$ với dấu bằng ở hàng $k$, nên theo GS $z_k(p)\\ge z_k(mp^*)=0$. $m$ là cực tiểu của hữu hạn hàm khả vi liên tục nên Lipschitz trên mỗi đoạn, và tại mọi điểm khả vi, $\\dot m=z_k(p)/p_k^*\\ge0$ với mọi $k$ đạt cực tiểu. Vậy $m$ không giảm, và $p(t)\\ge m(0)p^*\\gg0$. Nghiệm nằm trong tập compact $K=\\{p:\\|p\\|=\\|p(0)\\|,\\ p\\ge m(0)p^*\\}$, nên khoảng cực đại là $[0,\\infty)$.",
+    "en": "$z$ is continuously differentiable, so there is a unique solution on a maximal interval. $\\frac{d}{dt}\\|p\\|^2=2p\\cdot z(p)=0$, so $\\|p(t)\\|=\\|p(0)\\|$. Let $m(t)=\\min_\\ell p_\\ell(t)/p^*_\\ell$. If $k$ attains the minimum, then $p\\ge mp^*$ with equality for good $k$, so by GS $z_k(p)\\ge z_k(mp^*)=0$. $m$ is a minimum of finitely many continuously differentiable functions, so it is Lipschitz on each bounded interval, and wherever it is differentiable $\\dot m=z_k(p)/p_k^*\\ge0$ for every $k$ that attains the minimum. So $m$ does not decrease and $p(t)\\ge m(0)p^*\\gg0$. The solution lies in the compact set $K=\\{p:\\|p\\|=\\|p(0)\\|,\\ p\\ge m(0)p^*\\}$, so the maximal interval is $[0,\\infty)$."
+   },
+   "uses": [
+    1,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(e), bước 2.** $p(t)\\to\\bar p$, bội của $p^*$ có $\\|\\bar p\\|=\\|p(0)\\|$.",
+    "en": "**(e), step 2.** $p(t)\\to\\bar p$, the multiple of $p^*$ with $\\|\\bar p\\|=\\|p(0)\\|$."
+   },
+   "argument": {
+    "vi": "Đặt $D(t)=\\frac12\\|p(t)-\\bar p\\|^2$. $\\dot D=(p-\\bar p)\\cdot z(p)=-\\bar p\\cdot z(p)\\le0$ theo (c), và $<0$ khi $p\\ne\\bar p$, vì trên $K$ chỉ có $\\bar p$ là tỷ lệ với $p^*$. $D$ giảm tới $D_\\infty\\ge0$. Giả sử $D_\\infty>0$. Tập $K'=\\{p\\in K:\\frac12\\|p-\\bar p\\|^2\\ge D_\\infty\\}$ compact và không chứa $\\bar p$, nên $\\bar p\\cdot z(p)\\ge\\delta>0$ trên $K'$. Khi đó $\\dot D\\le-\\delta$ với mọi $t$, và $D\\to-\\infty$, vô lý. Vậy $D_\\infty=0$.",
+    "en": "Let $D(t)=\\frac12\\|p(t)-\\bar p\\|^2$. $\\dot D=(p-\\bar p)\\cdot z(p)=-\\bar p\\cdot z(p)\\le0$ by (c), and $<0$ when $p\\ne\\bar p$, because $\\bar p$ is the only point of $K$ proportional to $p^*$. $D$ decreases to some $D_\\infty\\ge0$. Suppose $D_\\infty>0$. The set $K'=\\{p\\in K:\\frac12\\|p-\\bar p\\|^2\\ge D_\\infty\\}$ is compact and does not contain $\\bar p$, so $\\bar p\\cdot z(p)\\ge\\delta>0$ on $K'$. Then $\\dot D\\le-\\delta$ for all $t$ and $D\\to-\\infty$, which is impossible. So $D_\\infty=0$."
+   },
+   "uses": [
+    1,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(f).**",
+    "en": "**(f).**"
+   },
+   "argument": {
+    "vi": "Điều kiện bậc nhất cho $x_{i\\ell}=\\dfrac{a_{i\\ell}p_\\ell^{-\\sigma_i}\\,p\\cdot\\omega_i}{\\sum_ka_{ik}p_k^{1-\\sigma_i}}$. Tăng $p_k$ với $k\\ne\\ell$: tử số không giảm vì $\\omega_{ik}\\ge0$, mẫu số giảm chặt vì $\\sigma_i>1$. Tử số dương vì $\\omega_i\\ne0$. Vậy $x_{i\\ell}$ tăng chặt. $\\omega_{i\\ell}$ cố định, nên cầu dư của mỗi người, và do đó tổng của chúng, tăng chặt.",
+    "en": "The first-order conditions give $x_{i\\ell}=\\dfrac{a_{i\\ell}p_\\ell^{-\\sigma_i}\\,p\\cdot\\omega_i}{\\sum_ka_{ik}p_k^{1-\\sigma_i}}$. Raise $p_k$ with $k\\ne\\ell$: the numerator does not fall because $\\omega_{ik}\\ge0$, and the denominator falls strictly because $\\sigma_i>1$. The numerator is positive because $\\omega_i\\ne0$. So $x_{i\\ell}$ rises strictly. $\\omega_{i\\ell}$ is fixed, so each person's excess demand, and hence the sum, rises strictly."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Alvarez và Lucas (2007)",
+    "en": "Alvarez and Lucas (2007)"
+   },
+   "where": {
+    "vi": "Phân tích cân bằng tổng thể của mô hình thương mại Eaton–Kortum: chứng minh tồn tại và cho điều kiện đủ để cân bằng duy nhất. Trong lớp mô hình này ẩn số là lương của các nước, và cầu dư là cầu dư lao động của từng nước. Nếu cân bằng không duy nhất, một phép tính phản thực tế không có câu trả lời rõ ràng.",
+    "en": "A general equilibrium analysis of the Eaton–Kortum trade model, with existence and sufficient conditions for uniqueness. In this class of models the unknowns are the wages of the countries, and excess demand is excess demand for the labour of each country. Without uniqueness a counterfactual has no clear answer."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Brown và Matzkin (1996)",
+    "en": "Brown and Matzkin (1996)"
+   },
+   "where": {
+    "vi": "SMD nói về cầu dư theo giá với hàng tồn đầu cố định. Khi quan sát được giá, thu nhập từng người và tổng hàng ở nhiều thời điểm, mô hình cân bằng có hạn chế kiểm định được. Vậy SMD không có nghĩa là lý thuyết không kiểm định được.",
+    "en": "SMD is about excess demand as a function of prices with endowments fixed. When prices, individual incomes and total endowments are observed on several dates, the equilibrium model has testable restrictions. So SMD does not mean that the theory cannot be tested."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc SMD là cầu dư nào cũng có thể.** Định lý chỉ nói trên các tập giá tránh biên, và cho phép chọn sở thích lẫn hàng tồn đầu tùy ý. Khi biết phân phối thu nhập hay có dữ liệu cá nhân, vẫn có hạn chế.",
+   "en": "**Reading SMD as anything goes everywhere.** The theorem covers only sets of prices away from the boundary, and it allows preferences and endowments to be chosen freely. Restrictions remain when the income distribution is known or individual data are available."
+  },
+  {
+   "vi": "**Suy thay thế gộp từ thay thế Hicks.** Thay thế gộp nói về cầu Marshall cộng hiệu ứng tài sản của hàng tồn đầu. Hai hàng có thể thay thế nhau theo nghĩa Hicks mà vẫn vi phạm thay thế gộp.",
+   "en": "**Inferring gross substitutes from Hicksian substitutes.** Gross substitutes concerns Marshallian demand together with the wealth effect of endowments. Two goods can be Hicksian substitutes and still violate it."
+  }
+ ],
+ "prereqs": [
+  "equilibrium-existence"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Dùng nền kinh tế ở bài 1 của thẻ Kinh tế trao đổi: $z_1(p,1)=\\frac7p-7$. (a) Viết $z_2$ và kiểm tra thay thế gộp. (b) Tính $p^*\\cdot z(p)$ tại $(2,1)$ và $(\\frac12,1)$. (c) Từ $p(0)=(2,1)$, dò giá hội tụ tới đâu?",
+    "en": "Use the economy of exercise 1 in the card on exchange economies: $z_1(p,1)=\\frac7p-7$. (a) Write $z_2$ and check gross substitutes. (b) Compute $p^*\\cdot z(p)$ at $(2,1)$ and $(\\frac12,1)$. (c) Where does tâtonnement converge from $p(0)=(2,1)$?"
+   },
+   "hints": [
+    {
+     "vi": "Luật Walras cho $z_2$. Độ dài của $p$ không đổi.",
+     "en": "Walras' law gives $z_2$. The length of $p$ does not change."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $z_2=-pz_1=7p-7$ với $p=p_1/p_2$. $z_1$ tăng khi $p_2$ tăng ($p$ giảm), $z_2$ tăng khi $p_1$ tăng. Thay thế gộp đúng.\n\n(b) $p^*=(1,1)$. Tại $(2,1)$: $-3{,}5+7=3{,}5>0$. Tại $(\\frac12,1)$: $7-3{,}5=3{,}5>0$.\n\n(c) $\\|p(0)\\|=\\sqrt5$, nên giới hạn là $\\sqrt{5/2}\\,(1,1)\\approx(1{,}58;\\,1{,}58)$.",
+    "en": "(a) $z_2=-pz_1=7p-7$ with $p=p_1/p_2$. $z_1$ rises when $p_2$ rises ($p$ falls), and $z_2$ rises when $p_1$ rises. Gross substitutes holds.\n\n(b) $p^*=(1,1)$. At $(2,1)$: $-3.5+7=3.5>0$. At $(\\frac12,1)$: $7-3.5=3.5>0$.\n\n(c) $\\|p(0)\\|=\\sqrt5$, so the limit is $\\sqrt{5/2}\\,(1,1)\\approx(1.58,\\,1.58)$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Khi nào có nhiều cân bằng?** Như (b), nhưng với trọng số tổng quát: $x:y=\\alpha p_1^{-1/3}:\\beta p_2^{-1/3}$ cho người 1, đổi chỗ $\\alpha,\\beta$ cho người 2, $\\alpha,\\beta>0$, $\\omega_1=(1,0)$, $\\omega_2=(0,1)$. (a) Tìm mọi cân bằng theo $\\alpha/\\beta$. (b) Khi có ba cân bằng, ở cân bằng giữa cầu dư hàng 1 tăng hay giảm theo $p_1$? (c) So sánh phúc lợi hai người giữa ba cân bằng. Cân bằng nào tốt hơn?",
+    "en": "**When are there several equilibria?** As in (b) but with general weights: $x:y=\\alpha p_1^{-1/3}:\\beta p_2^{-1/3}$ for person 1, with $\\alpha,\\beta$ exchanged for person 2, $\\alpha,\\beta>0$, $\\omega_1=(1,0)$, $\\omega_2=(0,1)$. (a) Find all equilibria in terms of $\\alpha/\\beta$. (b) When there are three, does excess demand for good 1 rise or fall with $p_1$ at the middle one? (c) Compare the welfare of the two people across the three equilibria. Which equilibrium is better?"
+   },
+   "hints": [
+    {
+     "vi": "Với $p_1/p_2=s^3$, điều kiện là $\\beta s^3-\\alpha s^2+\\alpha s-\\beta=0$.",
+     "en": "With $p_1/p_2=s^3$ the condition is $\\beta s^3-\\alpha s^2+\\alpha s-\\beta=0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\beta(s^3-1)-\\alpha s(s-1)=(s-1)\\big[\\beta(s^2+s+1)-\\alpha s\\big]$. Ngoặc vuông bằng $0$ khi $s+\\frac1s=\\frac\\alpha\\beta-1$, có hai nghiệm khác $1$ (nghịch đảo của nhau) khi và chỉ khi $\\frac\\alpha\\beta>3$. Vậy duy nhất khi $\\alpha\\le3\\beta$ và có ba khi $\\alpha>3\\beta$. Ở (b) của phát biểu, $\\frac\\alpha\\beta=\\frac72$.\n\n(b) $z_1=\\beta\\Big[\\dfrac1{s(\\beta s^2+\\alpha)}-\\dfrac1{\\alpha s^2+\\beta}\\Big]$ có dấu của $\\alpha s^2+\\beta-\\beta s^3-\\alpha s=-(s-1)[\\beta(s^2+s+1)-\\alpha s]$. Tại $s=1$ ngoặc vuông là $3\\beta-\\alpha<0$, nên $z_1$ đổi từ âm sang dương: tăng theo $p_1$.\n\n(c) Theo định lý phúc lợi thứ nhất, cả ba hiệu quả, nên không cái nào trội hơn cái nào theo nghĩa Pareto. Người 1 thích giá hàng 1 cao: thu nhập của người 1 tính theo hàng 1 luôn là $1$, và giá tương đối của hàng 2 thấp hơn. Người 2 ngược lại.",
+    "en": "(a) $\\beta(s^3-1)-\\alpha s(s-1)=(s-1)\\big[\\beta(s^2+s+1)-\\alpha s\\big]$. The square bracket is $0$ when $s+\\frac1s=\\frac\\alpha\\beta-1$, which has two solutions different from $1$ (inverse to each other) if and only if $\\frac\\alpha\\beta>3$. So the equilibrium is unique when $\\alpha\\le3\\beta$ and there are three when $\\alpha>3\\beta$. In (b) of the statement $\\frac\\alpha\\beta=\\frac72$.\n\n(b) $z_1=\\beta\\Big[\\dfrac1{s(\\beta s^2+\\alpha)}-\\dfrac1{\\alpha s^2+\\beta}\\Big]$ has the sign of $\\alpha s^2+\\beta-\\beta s^3-\\alpha s=-(s-1)[\\beta(s^2+s+1)-\\alpha s]$. At $s=1$ the bracket is $3\\beta-\\alpha<0$, so $z_1$ goes from negative to positive: it rises with $p_1$.\n\n(c) By the first welfare theorem all three are efficient, so none Pareto dominates another. Person 1 prefers a high price of good 1: the income of person 1 measured in good 1 is always $1$, and the relative price of good 2 is lower. The opposite holds for person 2."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Dò giá không hội tụ** (kiểu ví dụ của Scarf). Ba người, ba hàng: $u_1=\\min\\{x_1,x_2\\}$, $u_2=\\min\\{x_2,x_3\\}$, $u_3=\\min\\{x_3,x_1\\}$, $\\omega_i=e_i$. (a) Viết cầu dư khi $p\\gg0$ và chứng minh trong $\\mathbb{R}^3_{++}$ có một cân bằng duy nhất tính theo giá tương đối. (b) Chứng minh dọc theo $\\dot p=z(p)$, cả $p_1^2+p_2^2+p_3^2$ và $p_1p_2p_3$ không đổi. (c) Suy ra dò giá không hội tụ trừ khi bắt đầu đúng ở cân bằng. Thay thế gộp hỏng ở đâu?",
+    "en": "**Tâtonnement that does not converge** (in the style of Scarf's example). Three people and three goods: $u_1=\\min\\{x_1,x_2\\}$, $u_2=\\min\\{x_2,x_3\\}$, $u_3=\\min\\{x_3,x_1\\}$, $\\omega_i=e_i$. (a) Write excess demand for $p\\gg0$ and show that in $\\mathbb{R}^3_{++}$ there is a unique equilibrium in relative prices. (b) Show that along $\\dot p=z(p)$ both $p_1^2+p_2^2+p_3^2$ and $p_1p_2p_3$ are constant. (c) Conclude that tâtonnement does not converge unless it starts exactly at the equilibrium. Where does gross substitutes fail?"
+   },
+   "hints": [
+    {
+     "vi": "Người 1 mua $\\frac{p_1}{p_1+p_2}$ đơn vị mỗi hàng 1 và 2.",
+     "en": "Person 1 buys $\\frac{p_1}{p_1+p_2}$ units each of goods 1 and 2."
+    },
+    {
+     "vi": "(b) Tính $\\frac{d}{dt}\\ln(p_1p_2p_3)=\\sum_\\ell z_\\ell/p_\\ell$.",
+     "en": "(b) Compute $\\frac{d}{dt}\\ln(p_1p_2p_3)=\\sum_\\ell z_\\ell/p_\\ell$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $z_1=\\dfrac{p_1}{p_1+p_2}+\\dfrac{p_3}{p_3+p_1}-1=p_1\\Big(\\dfrac1{p_1+p_2}-\\dfrac1{p_3+p_1}\\Big)$, và xoay vòng cho $z_2$, $z_3$. $z=0$ khi và chỉ khi $p_1+p_2=p_2+p_3=p_3+p_1$, tức $p_1=p_2=p_3$.\n\n(b) Tổng bình phương không đổi theo luật Walras. $\\sum_\\ell\\dfrac{z_\\ell}{p_\\ell}=\\Big(\\dfrac1{p_1+p_2}-\\dfrac1{p_3+p_1}\\Big)+\\Big(\\dfrac1{p_2+p_3}-\\dfrac1{p_1+p_2}\\Big)+\\Big(\\dfrac1{p_3+p_1}-\\dfrac1{p_2+p_3}\\Big)=0$.\n\n(c) Trên mặt cầu $\\|p\\|=\\|p(0)\\|$, tích $p_1p_2p_3$ đạt cực đại duy nhất tại điểm có các giá bằng nhau (bất đẳng thức trung bình cộng và trung bình nhân cho $p_\\ell^2$). Nếu $p(0)$ không phải điểm đó, tích ban đầu nhỏ hơn cực đại và giữ nguyên, nên $p(t)$ không thể tiến về cân bằng. Một giới hạn khác cũng không được: tích $p_1p_2p_3>0$ không đổi nên giới hạn có mọi giá dương, và khi đó phải thỏa $z=0$. Thay thế gộp: khi $p_2$ tăng, $\\frac{p_1}{p_1+p_2}$ giảm, nên $z_1$ giảm. Hàng 1 và 2 là hàng bổ sung với người 1.",
+    "en": "(a) $z_1=\\dfrac{p_1}{p_1+p_2}+\\dfrac{p_3}{p_3+p_1}-1=p_1\\Big(\\dfrac1{p_1+p_2}-\\dfrac1{p_3+p_1}\\Big)$, and cyclically for $z_2$, $z_3$. $z=0$ if and only if $p_1+p_2=p_2+p_3=p_3+p_1$, that is $p_1=p_2=p_3$.\n\n(b) The sum of squares is constant by Walras' law. $\\sum_\\ell\\dfrac{z_\\ell}{p_\\ell}=\\Big(\\dfrac1{p_1+p_2}-\\dfrac1{p_3+p_1}\\Big)+\\Big(\\dfrac1{p_2+p_3}-\\dfrac1{p_1+p_2}\\Big)+\\Big(\\dfrac1{p_3+p_1}-\\dfrac1{p_2+p_3}\\Big)=0$.\n\n(c) On the sphere $\\|p\\|=\\|p(0)\\|$ the product $p_1p_2p_3$ has a unique maximum at the point with equal prices (arithmetic and geometric means of the $p_\\ell^2$). If $p(0)$ is not that point, the initial product is below the maximum and stays there, so $p(t)$ cannot approach the equilibrium. No other limit is possible: the product $p_1p_2p_3>0$ is constant, so a limit has all prices positive, and then it must satisfy $z=0$. Gross substitutes: when $p_2$ rises, $\\frac{p_1}{p_1+p_2}$ falls, so $z_1$ falls. Goods 1 and 2 are complements for person 1."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "11.2",
+   "result": "Theorem 59 (Sonnenschein, Mantel, Debreu)",
+   "pdf_page": 48,
+   "printed_page": 48,
+   "status": "verified"
+  },
+  {
+   "source_id": "echenique-ge",
+   "ch": "",
+   "section": "8",
+   "result": "Definition 31, Theorem 33 (gross substitutes and uniqueness)",
+   "pdf_page": 33,
+   "printed_page": 33,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-ge",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 11 (stability under gross substitutes)",
+   "pdf_page": 34,
+   "printed_page": 34,
+   "status": "verified"
+  },
+  {
+   "source_id": "arrow-block-hurwicz-1959",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 82,
+   "status": "verified"
+  },
+  {
+   "source_id": "scarf-1960",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "alvarez-lucas-2007",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "brown-matzkin-1996",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1249,
+   "status": "verified"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "17",
+   "result": "17.E, 17.F, 17.H",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$r_\\ell$",
+   "meaning": {
+    "vi": "tỷ số $p_\\ell/p^*_\\ell$: hàng $\\ell$ đắt hay rẻ so với cân bằng",
+    "en": "ratio $p_\\ell/p^*_\\ell$: how expensive good $\\ell$ is relative to equilibrium"
+   }
+  },
+  {
+   "symbol": "$\\dot p$",
+   "meaning": {
+    "vi": "đạo hàm theo thời gian của giá trong quá trình dò giá",
+    "en": "time derivative of prices in tâtonnement"
+   }
+  }
+ ],
+ "viz": "excess-demand-smd"
+}

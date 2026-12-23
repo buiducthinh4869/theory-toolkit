@@ -1,0 +1,241 @@
+@@ id equilibrium-existence | equilibrium-existence | 2 | 2.2 | 4 | walrasian-equilibrium brouwer-kakutani
+@@ title
+Tồn tại cân bằng Walras
+===
+Existence of Walrasian equilibrium
+@@ hook
+Đếm số phương trình và số ẩn không chứng minh được gì. Vì sao phải có một bộ giá làm mọi thị trường cùng khớp? Và khó khăn thật sự nằm ở đâu?
+===
+Counting equations and unknowns proves nothing. Why must there be a list of prices that clears every market? And where does the real difficulty lie?
+@@ intuition
+Tưởng tượng một người điều khiển giá: ở mỗi bộ giá, người đó dồn giá vào hàng đang thiếu nhiều nhất. Một điểm bất động của quy tắc này là bộ giá mà không còn gì để sửa, và luật Walras biến nó thành cân bằng.
+
+Chỗ khó là biên. Khi một giá tiến về $0$, cầu có thể ra vô hạn, nên không dùng được định lý điểm bất động trên cả tập giá. Cách làm: cắt bỏ một dải mỏng sát biên, tìm điểm bất động trên phần còn lại, rồi cho dải mỏng dần. Chính việc cầu bùng lên ở gần biên giữ cho giới hạn không rơi vào biên.
+===
+Imagine an operator of prices who, at each price list, puts as much weight as possible on the good in shortest supply. A fixed point of this rule is a price list with nothing left to correct, and Walras' law turns it into an equilibrium.
+
+The hard part is the boundary. When a price tends to $0$ demand can become infinite, so a fixed-point theorem cannot be used on the whole set of prices. The way out is to cut off a thin strip near the boundary, find a fixed point on the rest, and let the strip vanish. The explosion of demand near the boundary is exactly what keeps the limit away from it.
+@@ def tập giá chuẩn hóa | price simplex
+$\Delta=\{p\in\mathbb{R}^L_+:\sum_\ell p_\ell=1\}$, $\Delta^\circ=\{p\in\Delta:p\gg0\}$, và $\Delta_\varepsilon=\{p\in\Delta:p_\ell\ge\varepsilon\text{ for all }\ell\}$ với $0<\varepsilon\le1/L$.
+===
+$\Delta=\{p\in\mathbb{R}^L_+:\sum_\ell p_\ell=1\}$, $\Delta^\circ=\{p\in\Delta:p\gg0\}$, and $\Delta_\varepsilon=\{p\in\Delta:p_\ell\ge\varepsilon\text{ for all }\ell\}$ with $0<\varepsilon\le1/L$.
+@@ def điều kiện biên | boundary condition
+Nếu $p^n\in\Delta^\circ$, $p^n\to\bar p\in\Delta$ và $\bar p_\ell=0$ với một $\ell$, thì $\max_kz_k(p^n)\to\infty$.
+===
+If $p^n\in\Delta^\circ$, $p^n\to\bar p\in\Delta$ and $\bar p_\ell=0$ for some $\ell$, then $\max_kz_k(p^n)\to\infty$.
+@@ statement
+(a) **Tính chất của cầu dư.** Cho mọi $u_i:\mathbb{R}^L_+\to\mathbb{R}$ liên tục, tựa lõm chặt, tăng chặt theo từng hàng, $\omega_i\in\mathbb{R}^L_+$, $\omega_i\ne0$, và $\bar\omega\gg0$. Khi đó $z:\mathbb{R}^L_{++}\to\mathbb{R}^L$ xác định và:
+
+(i) liên tục; (ii) thuần nhất bậc $0$; (iii) $p\cdot z(p)=0$; (iv) $z(p)\ge-\bar\omega$; (v) điều kiện biên.
+
+(b) **Tồn tại.** Mọi hàm $z:\Delta^\circ\to\mathbb{R}^L$ liên tục, bị chặn dưới, thỏa $p\cdot z(p)=0$ và điều kiện biên đều có $p^*\in\Delta^\circ$ với $z(p^*)=0$.
+
+(c) **Hệ quả.** Nền kinh tế ở (a) có cân bằng Walras, với $p^*\gg0$.
+
+(d) **Bỏ tính chặt.** (Trích dẫn.) Nếu $u_i$ chỉ tựa lõm, cầu dư là một correspondence có giá trị lồi, và lập luận tương tự với Kakutani vẫn cho cân bằng.
+===
+(a) **Properties of excess demand.** Let every $u_i:\mathbb{R}^L_+\to\mathbb{R}$ be continuous, strictly quasi-concave and strictly increasing in each good, $\omega_i\in\mathbb{R}^L_+$, $\omega_i\ne0$, and $\bar\omega\gg0$. Then $z:\mathbb{R}^L_{++}\to\mathbb{R}^L$ is well defined and
+
+(i) continuous; (ii) homogeneous of degree $0$; (iii) $p\cdot z(p)=0$; (iv) $z(p)\ge-\bar\omega$; (v) it satisfies the boundary condition.
+
+(b) **Existence.** Every function $z:\Delta^\circ\to\mathbb{R}^L$ that is continuous, bounded below, and satisfies $p\cdot z(p)=0$ and the boundary condition has $p^*\in\Delta^\circ$ with $z(p^*)=0$.
+
+(c) **Consequence.** The economy in (a) has a Walrasian equilibrium, with $p^*\gg0$.
+
+(d) **Without strictness.** (Cited.) If $u_i$ is only quasi-concave, excess demand is a correspondence with convex values, and a similar argument with Kakutani still gives an equilibrium.
+@@ cond convex | Sở thích lồi: $u_i$ tựa lõm (chặt) | Convex preferences: $u_i$ (strictly) quasi-concave
+@@ role
+Làm cầu đơn trị và liên tục, hoặc ít nhất có giá trị lồi. Không có nó, cầu có thể nhảy qua mức cung.
+===
+It makes demand single valued and continuous, or at least convex valued. Without it demand can jump over supply.
+@@ counter
+$u_1=x^2+y^2$, $u_2=\sqrt{xy}$, $\omega_1=\omega_2=(1,1)$. Người 1 dồn hết vào hàng rẻ hơn. Khi $p_1<p_2$, người 1 mua hơn $2$ đơn vị hàng 1, trong khi tổng chỉ có $2$. Khi $p_1>p_2$, tình huống đối xứng với hàng 2. Khi $p_1=p_2$, người 1 mua $(2,0)$ hoặc $(0,2)$, người 2 mua $(1,1)$: tổng hàng 1 là $3$ hoặc $1$, không bao giờ là $2$.
+===
+$u_1=x^2+y^2$, $u_2=\sqrt{xy}$, $\omega_1=\omega_2=(1,1)$. Person 1 spends everything on the cheaper good. When $p_1<p_2$, person 1 buys more than $2$ units of good 1, while there are only $2$. When $p_1>p_2$ the same happens with good 2. When $p_1=p_2$, person 1 buys $(2,0)$ or $(0,2)$ and person 2 buys $(1,1)$: the total for good 1 is $3$ or $1$, never $2$.
+@@ weaker
+Khi có nhiều người, độ lệch bình quân đầu người nhỏ dần. Starr (1969) chặn độ lệch bằng một số không phụ thuộc số người. (Trích dẫn.)
+
+Hàm Cobb–Douglas bằng $0$ trên biên nên không tăng chặt ở đó, và (a) không áp dụng đúng từng chữ. Khi $\omega_i\gg0$, tính thẳng $z$ và dùng (b), như ở bài tập 1.
+===
+With many people the gap per person becomes small. Starr (1969) bounds the total gap by a number that does not depend on how many people there are. (Cited.)
+
+Cobb–Douglas utility is $0$ on the boundary, so it is not strictly increasing there and (a) does not literally apply. When $\omega_i\gg0$, compute $z$ directly and use (b), as in exercise 1.
+@@ cond bound | Điều kiện biên | The boundary condition
+@@ role
+Giữ cho giới hạn của các điểm bất động ở lại phần trong của $\Delta$.
+===
+It keeps the limit of the fixed points in the interior of $\Delta$.
+@@ counter
+Nền kinh tế không có cân bằng ở thẻ Kinh tế trao đổi: $u_1=\sqrt x+\sqrt y$, $\omega_1=(1,0)$, $u_2=y-(x-1)^2$, $\omega_2=(2,1)$. Cầu dư liên tục trên $\Delta^\circ$, bị chặn dưới, thỏa luật Walras. Nhưng khi $p_1\to0$, cầu dư hàng 1 tiến về $-1$ và hàng 2 về $0$, không có gì bùng lên. Trên mỗi $\Delta_\varepsilon$, điểm bất động là $p_1=\varepsilon$, và nó trượt về biên khi $\varepsilon\to0$.
+===
+The economy without equilibrium in the card on exchange economies: $u_1=\sqrt x+\sqrt y$, $\omega_1=(1,0)$, $u_2=y-(x-1)^2$, $\omega_2=(2,1)$. Excess demand is continuous on $\Delta^\circ$, bounded below and satisfies Walras' law. But as $p_1\to0$, excess demand for good 1 tends to $-1$ and for good 2 to $0$; nothing explodes. On each $\Delta_\varepsilon$ the fixed point is $p_1=\varepsilon$, and it slides to the boundary as $\varepsilon\to0$.
+@@ weaker
+Nếu $z$ xác định và liên tục trên toàn bộ $\Delta$ và $p\cdot z(p)\le0$, không cần điều kiện biên, nhưng chỉ kết luận được $z(p^*)\le0$ (bài tập 3).
+===
+If $z$ is defined and continuous on all of $\Delta$ with $p\cdot z(p)\le0$, no boundary condition is needed, but the conclusion is only $z(p^*)\le0$ (exercise 3).
+@@ cond - | Sở thích liên tục (có $u_i$ liên tục) | Continuous preferences (a continuous $u_i$)
+@@ role
+Để cầu tồn tại và liên tục theo giá.
+===
+It ensures that demand exists and is continuous in prices.
+@@ counter
+Hai người giống nhau, $\omega_i=(1,1)$, xếp giỏ theo $x+y$ trước, nếu bằng nhau thì theo $x$. Sở thích lồi và tăng chặt nhưng không liên tục, và không có hàm lợi ích nào biểu diễn được. Khi $p_1\le p_2$, cả hai chỉ mua hàng 1; khi $p_1>p_2$, cả hai chỉ mua hàng 2. Không giá nào khớp.
+===
+Two identical people with $\omega_i=(1,1)$ who rank bundles first by $x+y$ and then, in case of a tie, by $x$. Preferences are convex and strictly increasing but not continuous, and no utility function represents them. When $p_1\le p_2$ both buy only good 1; when $p_1>p_2$ both buy only good 2. No price clears the markets.
+@@ cond - | Tăng chặt theo từng hàng, $\omega_i\ne0$, $\bar\omega\gg0$ (cho (a)) | Strictly increasing, $\omega_i\ne0$, $\bar\omega\gg0$ (for (a))
+@@ role
+Khi một giá tiến về $0$, vẫn có ít nhất một người có thu nhập dương, và người đó muốn vô hạn hàng rẻ. Đây là cách (a) sinh ra điều kiện biên.
+===
+When a price tends to $0$ at least one person still has positive income, and that person wants an unlimited amount of the cheap good. This is how (a) produces the boundary condition.
+@@ counter
+Phản ví dụ của điều kiện biên: $u_2=y-(x-1)^2$ không tăng theo hàng 1 khi $x>1$, và người duy nhất muốn thêm hàng 1 có thu nhập tiến về $0$.
+===
+The counterexample to the boundary condition: $u_2=y-(x-1)^2$ does not increase in good 1 when $x>1$, and the only person who wants more of good 1 has an income that tends to $0$.
+@@ sketch
+Trên $\Delta_\varepsilon$, cho $F(p)$ là tập các $q$ làm $q\cdot z(p)$ lớn nhất. Kakutani cho $p^\varepsilon\in F(p^\varepsilon)$, và luật Walras cho $q\cdot z(p^\varepsilon)\le0$ với mọi $q\in\Delta_\varepsilon$. Cho $\varepsilon\to0$. Nếu giới hạn ở biên, một thành phần của $z$ ra vô hạn, các thành phần khác bị chặn dưới, nên tổng ra vô hạn, trái với bất đẳng thức tại $q$ ở tâm. Vậy giới hạn ở phần trong và liên tục hoàn tất.
+===
+On $\Delta_\varepsilon$ let $F(p)$ be the set of $q$ that make $q\cdot z(p)$ largest. Kakutani gives $p^\varepsilon\in F(p^\varepsilon)$, and Walras' law gives $q\cdot z(p^\varepsilon)\le0$ for all $q\in\Delta_\varepsilon$. Let $\varepsilon\to0$. If the limit were on the boundary, one component of $z$ would explode while the others are bounded below, so the sum would explode, against the inequality at the centre $q$. So the limit is in the interior and continuity finishes the proof.
+@@ step 1,3,4
+**(a), (i) đến (iv).**
+--
+Với $p\gg0$, thu nhập $p\cdot\omega_i>0$ vì $\omega_i\ne0$. Theo thẻ Cầu Marshall, cầu tồn tại, duy nhất nhờ tựa lõm chặt, liên tục theo $(p,w)$ và thuần nhất bậc $0$. Thay $w=p\cdot\omega_i$ và cộng lại được (i), (ii). Tăng chặt kéo theo LNS, nên (iii) là luật Walras. (iv) vì $x_i\ge0$.
+===
+**(a), (i) to (iv).**
+--
+For $p\gg0$, income $p\cdot\omega_i>0$ because $\omega_i\ne0$. By the card on Marshallian demand, demand exists, is unique by strict quasi-concavity, continuous in $(p,w)$ and homogeneous of degree $0$. Set $w=p\cdot\omega_i$ and add up to get (i) and (ii). Strict monotonicity implies LNS, so (iii) is Walras' law. (iv) holds because $x_i\ge0$.
+@@ step 3,4
+**(a), (v).** Điều kiện biên.
+--
+Cho $p^n\to\bar p$ với $\bar p_k=0$. $\bar p\ne0$ và $\bar\omega\gg0$ cho $\bar p\cdot\bar\omega>0$, nên có $i$ với $\bar p\cdot\omega_i>0$. Đặt $x^n=x_i(p^n,p^n\cdot\omega_i)$. Giả sử một dãy con bị chặn; trích tiếp $x^n\to x$. Khi đó $\bar p\cdot x=\bar p\cdot\omega_i$.
+
+$x$ tối ưu ở giá $\bar p$: giả sử $\bar p\cdot y\le\bar p\cdot\omega_i$ và $u_i(y)>u_i(x)$. Do liên tục có $t\in(0,1)$ với $u_i(ty)>u_i(x)$. Vì $\bar p\cdot\omega_i>0$, $\bar p\cdot ty<\bar p\cdot\omega_i$, nên $p^n\cdot ty<p^n\cdot\omega_i$ với $n$ lớn, và $u_i(x^n)\ge u_i(ty)$. Qua giới hạn: $u_i(x)\ge u_i(ty)$, mâu thuẫn.
+
+Nhưng $x+e_k$ có cùng chi phí ở giá $\bar p$ và tốt hơn chặt. Mâu thuẫn. Vậy $\|x^n\|\to\infty$, tức $\max_\ell x^n_\ell\to\infty$, và $z_\ell(p^n)\ge x^n_\ell-\bar\omega_\ell$.
+===
+**(a), (v).** The boundary condition.
+--
+Let $p^n\to\bar p$ with $\bar p_k=0$. Since $\bar p\ne0$ and $\bar\omega\gg0$, $\bar p\cdot\bar\omega>0$, so there is $i$ with $\bar p\cdot\omega_i>0$. Let $x^n=x_i(p^n,p^n\cdot\omega_i)$. Suppose a subsequence is bounded; pass to a further one with $x^n\to x$. Then $\bar p\cdot x=\bar p\cdot\omega_i$.
+
+$x$ is optimal at $\bar p$: suppose $\bar p\cdot y\le\bar p\cdot\omega_i$ and $u_i(y)>u_i(x)$. By continuity there is $t\in(0,1)$ with $u_i(ty)>u_i(x)$. Since $\bar p\cdot\omega_i>0$, $\bar p\cdot ty<\bar p\cdot\omega_i$, so $p^n\cdot ty<p^n\cdot\omega_i$ for large $n$ and $u_i(x^n)\ge u_i(ty)$. In the limit $u_i(x)\ge u_i(ty)$, a contradiction.
+
+But $x+e_k$ costs the same at $\bar p$ and is strictly better. Contradiction. So $\|x^n\|\to\infty$, that is $\max_\ell x^n_\ell\to\infty$, and $z_\ell(p^n)\ge x^n_\ell-\bar\omega_\ell$.
+@@ step
+**(b), bước 1.** Với mỗi $\varepsilon\in(0,1/L]$ có $p^\varepsilon\in\Delta_\varepsilon$ sao cho $q\cdot z(p^\varepsilon)\le0$ với mọi $q\in\Delta_\varepsilon$.
+--
+$\Delta_\varepsilon$ khác rỗng, compact, lồi và nằm trong $\Delta^\circ$. Đặt $F(p)=\arg\max_{q\in\Delta_\varepsilon}q\cdot z(p)$. $F(p)$ khác rỗng, và lồi vì mục tiêu tuyến tính theo $q$. Đồ thị đóng: nếu $p^n\to p$, $q^n\in F(p^n)$, $q^n\to q$, thì với mọi $q'\in\Delta_\varepsilon$, $q^n\cdot z(p^n)\ge q'\cdot z(p^n)$, và $z$ liên tục cho $q\cdot z(p)\ge q'\cdot z(p)$. Theo Kakutani có $p^\varepsilon\in F(p^\varepsilon)$. Vậy $q\cdot z(p^\varepsilon)\le p^\varepsilon\cdot z(p^\varepsilon)=0$.
+===
+**(b), step 1.** For each $\varepsilon\in(0,1/L]$ there is $p^\varepsilon\in\Delta_\varepsilon$ with $q\cdot z(p^\varepsilon)\le0$ for all $q\in\Delta_\varepsilon$.
+--
+$\Delta_\varepsilon$ is nonempty, compact and convex and lies in $\Delta^\circ$. Let $F(p)=\arg\max_{q\in\Delta_\varepsilon}q\cdot z(p)$. $F(p)$ is nonempty, and convex because the objective is linear in $q$. Closed graph: if $p^n\to p$, $q^n\in F(p^n)$ and $q^n\to q$, then for every $q'\in\Delta_\varepsilon$, $q^n\cdot z(p^n)\ge q'\cdot z(p^n)$, and continuity of $z$ gives $q\cdot z(p)\ge q'\cdot z(p)$. By Kakutani there is $p^\varepsilon\in F(p^\varepsilon)$. So $q\cdot z(p^\varepsilon)\le p^\varepsilon\cdot z(p^\varepsilon)=0$.
+@@ step 2
+**(b), bước 2.** Dọc theo một dãy $\varepsilon\to0$, $p^\varepsilon\to p^*$ với $p^*\gg0$.
+--
+$\Delta$ compact nên có dãy con hội tụ tới $p^*\in\Delta$. Giả sử $p^*$ có một thành phần bằng $0$. Theo điều kiện biên, $\max_kz_k(p^\varepsilon)\to\infty$. Gọi $-b$ là một chặn dưới của mọi $z_k$, $b\ge0$. Khi đó $\sum_kz_k(p^\varepsilon)\ge\max_kz_k(p^\varepsilon)-(L-1)b\to\infty$. Nhưng $q=(1/L,\dots,1/L)\in\Delta_\varepsilon$, nên bước 1 cho $\frac1L\sum_kz_k(p^\varepsilon)\le0$. Mâu thuẫn.
+===
+**(b), step 2.** Along a sequence $\varepsilon\to0$, $p^\varepsilon\to p^*$ with $p^*\gg0$.
+--
+$\Delta$ is compact, so a subsequence converges to some $p^*\in\Delta$. Suppose a component of $p^*$ is $0$. By the boundary condition $\max_kz_k(p^\varepsilon)\to\infty$. Let $-b$ be a lower bound of all $z_k$, $b\ge0$. Then $\sum_kz_k(p^\varepsilon)\ge\max_kz_k(p^\varepsilon)-(L-1)b\to\infty$. But $q=(1/L,\dots,1/L)\in\Delta_\varepsilon$, so step 1 gives $\frac1L\sum_kz_k(p^\varepsilon)\le0$. Contradiction.
+@@ step 1,2,3,4
+**(b), bước 3.** $z(p^*)=0$. (c).
+--
+Lấy $q\in\Delta^\circ$ bất kỳ. Với $\varepsilon$ đủ nhỏ, $q\in\Delta_\varepsilon$, nên $q\cdot z(p^\varepsilon)\le0$. $z$ liên tục tại $p^*\gg0$, nên $q\cdot z(p^*)\le0$. Cho $q$ tiến tới véctơ đơn vị $e_\ell$: $z_\ell(p^*)\le0$ với mọi $\ell$. Mặt khác $\sum_\ell p^*_\ell z_\ell(p^*)=0$ với mọi $p^*_\ell>0$ và mọi số hạng $\le0$, nên từng số hạng bằng $0$. Vậy $z(p^*)=0$. Với nền kinh tế ở (a), các giỏ $x_i(p^*,p^*\cdot\omega_i)$ cùng $p^*$ là cân bằng.
+===
+**(b), step 3.** $z(p^*)=0$. (c).
+--
+Take any $q\in\Delta^\circ$. For small $\varepsilon$, $q\in\Delta_\varepsilon$, so $q\cdot z(p^\varepsilon)\le0$. $z$ is continuous at $p^*\gg0$, so $q\cdot z(p^*)\le0$. Let $q$ tend to the unit vector $e_\ell$: $z_\ell(p^*)\le0$ for every $\ell$. On the other hand $\sum_\ell p^*_\ell z_\ell(p^*)=0$ with all $p^*_\ell>0$ and all terms $\le0$, so each term is $0$. Hence $z(p^*)=0$. In the economy of (a), the bundles $x_i(p^*,p^*\cdot\omega_i)$ together with $p^*$ form an equilibrium.
+@@ use Arrow và Debreu (1954) | Arrow and Debreu (1954)
+Hai định lý tồn tại cho nền kinh tế có sản xuất. Bài này đặt câu hỏi tồn tại như một phép thử cho mô hình: nếu các giả thiết mâu thuẫn nhau, mọi kết luận về cân bằng đều rỗng.
+===
+Two existence theorems for an economy with production. The paper treats existence as a test of the model: if its assumptions were inconsistent, every statement about equilibrium would be empty.
+@@ use Starr (1969) | Starr (1969)
+Không giả thiết sở thích lồi. Độ lệch so với cân bằng bị chặn không phụ thuộc số người, nên khi thị trường lớn có những trạng thái gần cân bằng tùy ý tính trên đầu người. Đây là một lý do để dùng giả thiết lồi cho cả những hàng không chia nhỏ được.
+===
+Convex preferences are not assumed. The divergence from equilibrium is bounded independently of the number of people, so in large markets there are states arbitrarily close to equilibrium per person. This is one reason to use convexity even for goods that cannot be divided.
+@@ pit
+**Dùng Brouwer trên cả tập giá.** Cầu không xác định khi một giá bằng $0$ và $u_i$ tăng chặt. Phải cắt biên, hoặc chặn tập tiêu dùng rồi chứng minh chặn đó không ràng buộc.
+===
+**Using Brouwer on the whole price simplex.** Demand is not defined when a price is $0$ and $u_i$ is strictly increasing. One has to cut off the boundary, or bound the consumption set and then show that the bound does not bind.
+@@ pit
+**Coi tồn tại là hội tụ.** Định lý không nói thị trường tìm được $p^*$ bằng cách nào. Điểm bất động ở bước 1 là công cụ chứng minh, không phải mô tả của quá trình điều chỉnh giá.
+===
+**Reading existence as convergence.** The theorem does not say how markets find $p^*$. The fixed point in step 1 is a device of proof, not a description of price adjustment.
+@@ ex 1
+$u_1=x^ay^{1-a}$, $u_2=\sqrt{xy}$, $\omega_1=\omega_2=(1,1)$, $0<a<1$, chuẩn hóa $p_1+p_2=1$. (a) Tính $z_1(p_1)$ và $p_1^*$. (b) Kiểm tra điều kiện biên ở cả hai đầu. (c) Cho $a=0{,}7$. Tìm điểm bất động $p^\varepsilon$ của $F$ khi $\varepsilon=0{,}1$ và khi $\varepsilon=0{,}45$. Ở trường hợp nào $z(p^\varepsilon)=0$?
+===
+$u_1=x^ay^{1-a}$, $u_2=\sqrt{xy}$, $\omega_1=\omega_2=(1,1)$, $0<a<1$, normalize $p_1+p_2=1$. (a) Find $z_1(p_1)$ and $p_1^*$. (b) Check the boundary condition at both ends. (c) Let $a=0.7$. Find the fixed point $p^\varepsilon$ of $F$ when $\varepsilon=0.1$ and when $\varepsilon=0.45$. In which case is $z(p^\varepsilon)=0$?
+@@ hint
+Mỗi người có thu nhập $p_1+p_2=1$.
+===
+Each person has income $p_1+p_2=1$.
+@@ sol
+(a) $z_1=\dfrac{a+\frac12}{p_1}-2$, nên $p_1^*=\dfrac{a+\frac12}2=\dfrac{2a+1}4$.
+
+(b) $p_1\to0$: $z_1\to\infty$. $p_1\to1$: $z_2=\dfrac{\frac32-a}{1-p_1}-2\to\infty$.
+
+(c) $p_1^*=0{,}6$. Với hai hàng, $q\cdot z=q_1z_1+(1-q_1)z_2$, và luật Walras cho $z_1$, $z_2$ trái dấu. Khi $z_1>0$, $F$ chọn $q_1$ lớn nhất; khi $z_1<0$, nhỏ nhất. Với $\varepsilon=0{,}1$: $0{,}6\in[0{,}1;\,0{,}9]$, điểm bất động là $0{,}6$ và $z=0$. Với $\varepsilon=0{,}45$: trên $[0{,}45;\,0{,}55]$ luôn có $z_1>0$, điểm bất động là $0{,}55$, và $z_1=\frac{1{,}2}{0{,}55}-2=0{,}18\ne0$. Điểm bất động ở biên của $\Delta_\varepsilon$ có thể không phải cân bằng: phải kiểm tra $z=0$.
+===
+(a) $z_1=\dfrac{a+\frac12}{p_1}-2$, so $p_1^*=\dfrac{a+\frac12}2=\dfrac{2a+1}4$.
+
+(b) $p_1\to0$: $z_1\to\infty$. $p_1\to1$: $z_2=\dfrac{\frac32-a}{1-p_1}-2\to\infty$.
+
+(c) $p_1^*=0.6$. With two goods $q\cdot z=q_1z_1+(1-q_1)z_2$, and Walras' law gives $z_1$ and $z_2$ opposite signs. When $z_1>0$, $F$ picks the largest $q_1$; when $z_1<0$, the smallest. With $\varepsilon=0.1$: $0.6\in[0.1,\,0.9]$, the fixed point is $0.6$ and $z=0$. With $\varepsilon=0.45$: on $[0.45,\,0.55]$ always $z_1>0$, the fixed point is $0.55$, and $z_1=\frac{1.2}{0.55}-2=0.18\ne0$. A fixed point on the boundary of $\Delta_\varepsilon$ need not be an equilibrium: $z=0$ has to be checked.
+@@ ex 2
+**Nhiều người làm mượt chỗ nhảy.** Nhân nền kinh tế ở phản ví dụ về tính lồi lên $n$ lần: $n$ người kiểu 1 với $u=x^2+y^2$ và $n$ người kiểu 2 với $u=\sqrt{xy}$, mỗi người có $(1,1)$. (a) Với $n$ nào có cân bằng? (b) Với $n$ lẻ, tìm cách chia ở giá $(\frac12,\frac12)$ làm $|z_1|$ nhỏ nhất, và độ lệch trên đầu người. (c) Phân bổ cân bằng khi $n=2$ có đối xử như nhau với hai người kiểu 1 không?
+===
+**Many people smooth the jump.** Replicate the economy in the counterexample on convexity $n$ times: $n$ people of type 1 with $u=x^2+y^2$ and $n$ of type 2 with $u=\sqrt{xy}$, each with $(1,1)$. (a) For which $n$ is there an equilibrium? (b) For odd $n$, find the assignment at prices $(\frac12,\frac12)$ that makes $|z_1|$ smallest, and the gap per person. (c) When $n=2$, does the equilibrium treat the two people of type 1 equally?
+@@ hint
+Ở giá $(\frac12,\frac12)$ mỗi người kiểu 1 tự do chọn giữa $(2,0)$ và $(0,2)$.
+===
+At prices $(\frac12,\frac12)$ each person of type 1 may choose either $(2,0)$ or $(0,2)$.
+@@ sol
+(a) Khi $p_1\ne p_2$, mọi người kiểu 1 mua cùng một hàng và cầu hàng rẻ vượt cung như trước. Khi $p_1=p_2$, nếu $k$ người kiểu 1 chọn $(2,0)$: cầu hàng 1 là $2k+n$, cung là $2n$. Khớp khi $k=n/2$. Vậy có cân bằng khi và chỉ khi $n$ chẵn.
+
+(b) $z_1=2k-n$. Với $n$ lẻ, nhỏ nhất về trị tuyệt đối là $1$, tại $k=\frac{n\pm1}2$. Trên đầu người là $\frac1{2n}\to0$.
+
+(c) Về giỏ hàng thì không: một người nhận $(2,0)$, một người nhận $(0,2)$. Về lợi ích thì có: cả hai được $4$.
+===
+(a) When $p_1\ne p_2$ all people of type 1 buy the same good, and demand for the cheap good exceeds supply as before. When $p_1=p_2$ and $k$ people of type 1 choose $(2,0)$, demand for good 1 is $2k+n$ and supply is $2n$. The market clears when $k=n/2$. So an equilibrium exists if and only if $n$ is even.
+
+(b) $z_1=2k-n$. For odd $n$ the smallest absolute value is $1$, at $k=\frac{n\pm1}2$. Per person this is $\frac1{2n}\to0$.
+
+(c) Not in bundles: one receives $(2,0)$ and the other $(0,2)$. In utility, yes: both get $4$.
+@@ ex 3
+**Mệnh đề tồn tại tương đương với Brouwer.** (a) Cho $z:\Delta\to\mathbb{R}^L$ liên tục trên toàn bộ $\Delta$ với $p\cdot z(p)\le0$. Chứng minh có $p^*\in\Delta$ với $z(p^*)\le0$. (b) Ngược lại, giả sử mệnh đề (a) đúng. Cho $f:\Delta\to\Delta$ liên tục. Dùng $z(p)=f(p)-\dfrac{p\cdot f(p)}{p\cdot p}\,p$ để chứng minh $f$ có điểm bất động. (c) Rút ra kết luận gì về khả năng chứng minh tồn tại cân bằng mà không dùng định lý điểm bất động?
+===
+**The existence statement is equivalent to Brouwer.** (a) Let $z:\Delta\to\mathbb{R}^L$ be continuous on all of $\Delta$ with $p\cdot z(p)\le0$. Show that there is $p^*\in\Delta$ with $z(p^*)\le0$. (b) Conversely, suppose statement (a) is true. Let $f:\Delta\to\Delta$ be continuous. Use $z(p)=f(p)-\dfrac{p\cdot f(p)}{p\cdot p}\,p$ to show that $f$ has a fixed point. (c) What does this say about proving existence of equilibrium without a fixed-point theorem?
+@@ hint
+(a) Lặp lại bước 1 trên $\Delta$.
+===
+(a) Repeat step 1 on $\Delta$.
+@@ hint
+(b) Từ $z(p^*)\le0$ và $p^*\cdot z(p^*)=0$, xét riêng các $\ell$ có $p^*_\ell>0$ và $p^*_\ell=0$.
+===
+(b) From $z(p^*)\le0$ and $p^*\cdot z(p^*)=0$, treat separately the $\ell$ with $p^*_\ell>0$ and with $p^*_\ell=0$.
+@@ sol
+(a) $F(p)=\arg\max_{q\in\Delta}q\cdot z(p)$ có giá trị khác rỗng, lồi và đồ thị đóng, như ở bước 1. Kakutani cho $p^*\in F(p^*)$, nên $q\cdot z(p^*)\le p^*\cdot z(p^*)\le0$ với mọi $q\in\Delta$. Lấy $q=e_\ell$.
+
+(b) $p\cdot p>0$ trên $\Delta$, nên $z$ liên tục, và $p\cdot z(p)=p\cdot f(p)-p\cdot f(p)=0$. Theo (a) có $p^*$ với $z(p^*)\le0$. Đặt $\mu=\dfrac{p^*\cdot f(p^*)}{p^*\cdot p^*}$, vậy $f_\ell(p^*)\le\mu p^*_\ell$ với mọi $\ell$. Vì $\sum_\ell p^*_\ell z_\ell(p^*)=0$ và mọi số hạng $\le0$, $z_\ell(p^*)=0$ khi $p^*_\ell>0$, tức $f_\ell(p^*)=\mu p^*_\ell$. Khi $p^*_\ell=0$, $0\le f_\ell(p^*)\le0$. Vậy $f(p^*)=\mu p^*$. Cộng các thành phần: $\mu=1$.
+
+(c) Mọi chứng minh của (a), dù bằng cách nào, đều chứa Brouwer. Điều này nói về $z$ liên tục bất kỳ. Việc hàm $z$ bất kỳ thật sự đến từ một nền kinh tế, khi tránh sát biên, là định lý Sonnenschein, Mantel, Debreu ở thẻ sau. Khi $z$ có thêm cấu trúc, ví dụ khi có hai hàng, có thể có chứng minh dễ hơn.
+===
+(a) $F(p)=\arg\max_{q\in\Delta}q\cdot z(p)$ has nonempty convex values and a closed graph, as in step 1. Kakutani gives $p^*\in F(p^*)$, so $q\cdot z(p^*)\le p^*\cdot z(p^*)\le0$ for all $q\in\Delta$. Take $q=e_\ell$.
+
+(b) $p\cdot p>0$ on $\Delta$, so $z$ is continuous, and $p\cdot z(p)=p\cdot f(p)-p\cdot f(p)=0$. By (a) there is $p^*$ with $z(p^*)\le0$. Let $\mu=\dfrac{p^*\cdot f(p^*)}{p^*\cdot p^*}$, so $f_\ell(p^*)\le\mu p^*_\ell$ for all $\ell$. Since $\sum_\ell p^*_\ell z_\ell(p^*)=0$ and all terms are $\le0$, $z_\ell(p^*)=0$ when $p^*_\ell>0$, that is $f_\ell(p^*)=\mu p^*_\ell$. When $p^*_\ell=0$, $0\le f_\ell(p^*)\le0$. So $f(p^*)=\mu p^*$. Adding the components gives $\mu=1$.
+
+(c) Every proof of (a), however it is done, contains Brouwer. This concerns an arbitrary continuous $z$. That an arbitrary $z$ does come from an economy, away from the boundary, is the theorem of Sonnenschein, Mantel and Debreu in the next card. When $z$ has more structure, for example with two goods, an easier proof is possible.
+@@ note $\Delta_\varepsilon$
+các bộ giá có tổng $1$ và mọi giá ít nhất $\varepsilon$
+===
+price lists that sum to $1$ with every price at least $\varepsilon$
+@@ note $F(p)$
+các bộ giá làm giá trị cầu dư $q\cdot z(p)$ lớn nhất
+===
+price lists that make the value $q\cdot z(p)$ of excess demand largest
+@@ src echenique-ge | Proposition 16 (properties of excess demand) | 23 | 23 | 6.2 | verified
+@@ src echenique-ge | Theorem 18, Lemma 19 (existence with the boundary condition) | 27 | 27 | 7 | verified
+@@ src debreu-1975 | Existence theorem with the boundary condition | - | 66 | 1 | verified
+@@ src debreu-1975 | Extension to excess demand correspondences | - | 67 | 1 | verified
+@@ src border-nonexistence | Continuity and convexity: economies without equilibrium | 4 | 4 | - | verified
+@@ src arrow-debreu-1954 | Introduction | - | 265 | - | verified
+@@ src starr-1969 | Abstract | - | 25 | - | verified
+@@ src mwg | Proposition 17.C.1 | - | - | 17.C | to_check
