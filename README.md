@@ -16,7 +16,13 @@ Mở http://localhost:8000. Mở thẳng file bằng `file://` sẽ không tải
 
 ## Các trang
 
-`index.html` bản đồ, `roadmap.html` lộ trình và tiêu chí “đủ”, `card.html?id=` công cụ, `reading.html?ch=` đọc kèm giáo trình, `review.html` ôn tập, `exercise.html?id=` bài tập, `sources.html` nguồn.
+- `index.html` bản đồ, `layer.html?l=` một tầng, `module.html?m=` một module (thứ tự học, bài tập, bài báo gốc).
+- `card.html?id=` một thẻ: câu hỏi, trực giác, định nghĩa, phát biểu, điều kiện kèm phản ví dụ, chứng minh, ứng dụng, bẫy, mô phỏng, nối với thẻ khác, nguồn.
+- `exercise.html?id=` bài tập của một thẻ, `problems.html` ngân hàng bài tập (lọc theo module và mức, rút ngẫu nhiên thành đề).
+- `exams.html`, `exam.html?id=` đề thi tổng hợp có đồng hồ và tự chấm; `exam.html?mix=the-a.2,the-b.3` là đề rút từ ngân hàng, địa chỉ giữ nguyên đề.
+- `roadmap.html` lịch năm nhất PhD và tiêu chí “đủ”, `review.html` ôn tập theo hộp Leitner, `reading.html?ch=` đọc kèm giáo trình.
+- `notation.html` ký hiệu, `sources.html` nguồn, `method.html` cách viết và kiểm chứng.
+- Tìm kiếm ở mọi trang: nút Tìm, phím `/` hoặc `Ctrl K`. Gõ không dấu cũng được.
 
 ## Nội dung tầng 1
 
@@ -28,22 +34,31 @@ Mở http://localhost:8000. Mở thẳng file bằng `file://` sẽ không tải
 
 ## Thêm nội dung
 
-1. Đặt file vào đúng chỗ:
-   - Thẻ: `data/cards/<id>.json`. Tên file trùng `id`. Xem `berge-maximum.json` làm mẫu.
-   - Đọc kèm: `data/reading/ch<N>.json`. File `ch6.json` hiện chỉ là MẪU, thay bằng nội dung thật.
-   - Nguồn: thêm một mục vào `data/sources.json`. `url` để trống nếu không chắc.
-2. Công thức viết trong `$...$` hoặc `$$...$$`. Chữ đậm viết `**...**`. Dòng trống tách đoạn. Không đặt chữ tiếng Việt có dấu bên trong công thức.
-3. Chạy:
+Thẻ và đề thi viết bằng văn bản thường, rồi chuyển sang JSON. Không sửa tay file trong `data/cards/`, `data/exams/` và các file chỉ mục.
+
+1. **Thẻ:** viết `cards-src/<id>.txt` (định dạng ghi ở đầu `scripts/card_from_text.py`, mẫu tốt: `first-welfare-theorem.txt`), viết mô phỏng `js/viz/<id>.js`, rồi chạy
    ```
-   python3 scripts/validate_cards.py
+   python3 scripts/card_from_text.py cards-src/<id>.txt
+   ```
+2. **Đề thi:** viết `exams-src/<id>.txt` (định dạng ghi ở đầu `scripts/exam_from_text.py`, tổng điểm 100), rồi chạy
+   ```
+   python3 scripts/exam_from_text.py exams-src/<id>.txt
+   ```
+3. **Nguồn:** thêm một mục vào `data/sources.json`. `url` để trống nếu không chắc. Trong thẻ, `verified` nghĩa là đã mở nguồn và thấy đúng kết quả ở chỗ ghi; còn lại là `to_check`.
+4. **Module:** `data/layers.json`. Module mới cần một hình trong `js/core/drawings.js`. Đặt `status` là `open` khi có thẻ.
+5. Công thức viết trong `$...$` hoặc `$$...$$`, đậm `**...**`, nghiêng `*...*`, dòng trống tách đoạn, các dòng mở bằng `- ` thành danh sách. Không đặt chữ tiếng Việt có dấu bên trong công thức.
+6. Kiểm tra và dựng lại chỉ mục:
+   ```
    python3 scripts/build_index.py
+   node --test
+   python3 -m unittest discover tests
    ```
-   Prereq hoặc `card_id` trỏ tới thẻ chưa có chỉ bị cảnh báo, không chặn.
-4. Commit dữ liệu cùng `data/index.json`, push lên `main`. GitHub Pages tự cập nhật sau khoảng một phút.
+   `build_index.py` kiểm tra mọi file rồi ghi `index.json`, `terms.json`, `citations.json`, `exercises.json`, `papers.json`. Prereq trỏ tới thẻ chưa có chỉ bị cảnh báo.
+7. Commit dữ liệu cùng các file chỉ mục, push lên `main`. GitHub Pages tự cập nhật sau khoảng một phút.
 
 Trường tùy chọn của thẻ: `hook`, `viz`, và `viz_key` trong từng điều kiện. `viz_key` nối điều kiện với nút phá cùng tên trong `js/viz/<viz>.js`. Thiếu trường nào thì phần đó ẩn đi.
 
-`data/planned.json` giữ các ô mờ trên bản đồ. Thêm thẻ cùng `id` thì ô tự thành thẻ thật.
+`data/planned.json` giữ các ô mờ trên bản đồ. Thêm thẻ cùng `id` thì ô tự thành thẻ thật. Đọc kèm giáo trình nằm ở `data/reading/ch<N>.json`.
 
 Repo công khai: không đưa file sách hay đoạn chép nguyên văn vào đây. Bài tập của sách chỉ dẫn số.
 
@@ -54,7 +69,7 @@ File `js/viz/<id>.js` xuất hai thứ:
 - `CONDITIONS`: danh sách tên điều kiện, trùng với `viz_key` trong thẻ.
 - `mount(container, { onConditionChange })`, trả về `{ setCondition(name, holds), destroy() }`.
 
-Phần toán viết thành hàm thuần để test bằng node. `js/core/vizkit.js` có sẵn nút điều kiện, slider và trục ô ly.
+Cách ngắn hơn là `mount = simple({...})` trong `js/core/simple.js`: khai báo trạng thái, slider, hình và câu kết luận. Phần toán viết thành hàm thuần để test bằng node. `js/core/vizkit.js` có sẵn nút điều kiện, slider và trục ô ly.
 
 ## Đồng bộ tiến độ với Google Sheet (tùy chọn)
 
