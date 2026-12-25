@@ -2,7 +2,7 @@
  "id": "myerson-ironing",
  "layer": 2,
  "module": "2.4",
- "order": 1,
+ "order": 6,
  "title": {
   "vi": "Virtual value và ironing",
   "en": "Virtual values and ironing"
@@ -267,6 +267,7 @@
   }
  ],
  "prereqs": [
+  "revenue-equivalence",
   "envelope"
  ],
  "exercises": [

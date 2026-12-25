@@ -1,0 +1,399 @@
+{
+ "id": "signaling-spence",
+ "layer": 2,
+ "module": "2.4",
+ "order": 2,
+ "title": {
+  "vi": "Tín hiệu: mô hình của Spence",
+  "en": "Signaling: the Spence model"
+ },
+ "hook": {
+  "vi": "Nếu bằng cấp không dạy được gì hữu ích cho công việc, vì sao hãng vẫn trả lương cao hơn cho người có bằng, và người giỏi vẫn đi học? Trong rất nhiều cân bằng có thể có, cân bằng nào đáng tin?",
+  "en": "If a degree teaches nothing useful for the job, why do firms still pay more to those who have one, and why do able people still study? Of the many possible equilibria, which one is believable?"
+ },
+ "intuition": {
+  "vi": "Người giỏi muốn được nhận ra, nhưng ai cũng có thể nói mình giỏi. Một việc tốn kém chỉ có sức thuyết phục khi người kém không muốn làm theo. Vì vậy điều quan trọng không phải là học tốn bao nhiêu, mà là mỗi năm học thêm tốn với người kém nhiều hơn với người giỏi. Đó là single crossing.\n\nHãng nghĩ gì về một mức học mà không ai chọn thì Bayes không trả lời. Niềm tin đó quyết định cân bằng, nên có vô số cân bằng. Tiêu chí trực giác thu hẹp chúng bằng một câu hỏi: ai có thể được lợi khi làm điều lạ này? Nếu chỉ người giỏi có thể được lợi, hãng phải tin đó là người giỏi. Với hai loại người, chỉ còn một kết quả: người giỏi học vừa đủ để người kém không muốn theo.",
+  "en": "Able people want to be recognized, but anyone can claim to be able. A costly act persuades only if the less able do not want to copy it. What matters is therefore not how much study costs, but that each extra year costs the less able more than the able. This is single crossing.\n\nBayes' rule does not say what firms should think about a level of study that nobody chooses. These beliefs determine the equilibrium, so there are infinitely many. The intuitive criterion narrows them down with one question: who could possibly gain from this unusual act? If only the able could, firms must believe that it comes from the able. With two types one outcome remains: the able study just enough that the others do not want to follow."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trò chơi của Spence",
+    "en": "the Spence game"
+   },
+   "text": {
+    "vi": "Năng suất của người lao động là $\\theta_H$ với xác suất $q\\in(0,1)$, và $\\theta_L$ nếu không; $0<\\theta_L<\\theta_H$, $\\Delta=\\theta_H-\\theta_L$. Người lao động biết loại của mình và chọn mức học $e\\ge0$. Các hãng cạnh tranh thấy $e$ và trả lương bằng năng suất kỳ vọng, $w(e)=\\theta_L+\\mu(e)\\Delta$, với $\\mu(e)$ là xác suất loại cao theo niềm tin chung của các hãng. Loại $i\\in\\{L,H\\}$ được $w(e)-c_i(e)$. $c_i$ liên tục, tăng chặt, $c_i(0)=0$, $c_i(e)\\to\\infty$ khi $e\\to\\infty$. Học không làm tăng năng suất.",
+    "en": "A worker's productivity is $\\theta_H$ with probability $q\\in(0,1)$ and $\\theta_L$ otherwise; $0<\\theta_L<\\theta_H$, $\\Delta=\\theta_H-\\theta_L$. Workers know their type and choose a level of education $e\\ge0$. Competitive firms see $e$ and pay expected productivity, $w(e)=\\theta_L+\\mu(e)\\Delta$, where $\\mu(e)$ is the probability of the high type in the firms' common belief. Type $i\\in\\{L,H\\}$ gets $w(e)-c_i(e)$. $c_i$ is continuous and strictly increasing, $c_i(0)=0$, $c_i(e)\\to\\infty$ as $e\\to\\infty$. Education does not raise productivity."
+   }
+  },
+  {
+   "term": {
+    "vi": "single crossing",
+    "en": "single crossing"
+   },
+   "text": {
+    "vi": "$c_L(e')-c_L(e)>c_H(e')-c_H(e)$ với mọi $e'>e\\ge0$. Khi chi phí là hàm khả vi $c(e,\\theta)$, điều kiện $c_{e\\theta}<0$ là đủ.",
+    "en": "$c_L(e')-c_L(e)>c_H(e')-c_H(e)$ for all $e'>e\\ge0$. When cost is a differentiable function $c(e,\\theta)$, the condition $c_{e\\theta}<0$ is sufficient."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng, tách, gộp",
+    "en": "equilibrium, separating, pooling"
+   },
+   "text": {
+    "vi": "Cân bằng (PBE): mỗi loại chọn một phân phối trên hữu hạn mức học, chỉ dùng các mức tối đa hóa $w(e)-c_i(e)$; $\\mu(e)$ theo Bayes ở mọi mức được chọn với xác suất dương, và là một số bất kỳ trong $[0,1]$ ở các mức khác. $u_i$ là lợi ích cân bằng của loại $i$. Cân bằng tách (separating) nếu hai loại không có mức học chung, gộp (pooling) nếu cả hai luôn chọn cùng một mức.",
+    "en": "An equilibrium (PBE): each type chooses a distribution over finitely many levels and uses only levels that maximize $w(e)-c_i(e)$; $\\mu(e)$ follows Bayes' rule at every level chosen with positive probability and is any number in $[0,1]$ elsewhere. $u_i$ is the equilibrium payoff of type $i$. The equilibrium is separating if the two types have no level in common, and pooling if both always choose the same level."
+   }
+  },
+  {
+   "term": {
+    "vi": "tiêu chí trực giác",
+    "en": "intuitive criterion"
+   },
+   "text": {
+    "vi": "Loại $i$ bị loại trừ ở $e$ nếu $\\theta_H-c_i(e)<u_i$: dù được tin tới mức cao nhất, loại đó vẫn thiệt. Kết quả của một cân bằng qua được tiêu chí trực giác nếu nó đứng được với niềm tin sau: ở mọi $e$ không ai chọn, nếu đúng một loại bị loại trừ thì hãng tin chắc $e$ đến từ loại kia.",
+    "en": "Type $i$ is ruled out at $e$ if $\\theta_H-c_i(e)<u_i$: even with the best possible belief that type loses. An equilibrium outcome satisfies the intuitive criterion if it can be supported by beliefs of this kind: at every $e$ that nobody chooses, if exactly one type is ruled out, firms are sure that $e$ comes from the other."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Giả sử có single crossing. Gọi $\\underline e,\\bar e$ là các mức có $c_L(\\underline e)=\\Delta$ và $c_H(\\bar e)=\\Delta$. Khi đó $0<\\underline e<\\bar e$.\n\n(a) **Cân bằng tách.** Trong mọi cân bằng tách, loại thấp chọn $e=0$ và nhận $\\theta_L$, loại cao chọn một mức $e^*\\in[\\underline e,\\bar e]$ và nhận $\\theta_H$. Mỗi $e^*$ trong đoạn này đều xảy ra trong một cân bằng. **Kết quả tách rẻ nhất** (kết quả Riley), $e^*=\\underline e$, trội Pareto mọi kết quả tách khác.\n\n(b) **Cân bằng gộp.** Có cân bằng mà cả hai loại cùng chọn $\\hat e$ khi và chỉ khi $c_L(\\hat e)\\le q\\Delta$, tức $\\hat e\\in[0,e_P]$ với $c_L(e_P)=q\\Delta$.\n\n(c) **Tiêu chí trực giác.** (Cho và Kreps 1987.) Trong mọi cân bằng, kể cả cân bằng gộp một phần, kết quả duy nhất qua được tiêu chí trực giác là tách rẻ nhất.\n\n(d) **Phúc lợi.** Đặt $q^*=1-c_H(\\underline e)/\\Delta$, một số trong $(0,1)$. Gộp tại $e=0$ làm cả hai loại tốt hơn chặt so với tách rẻ nhất khi và chỉ khi $q>q^*$. Kết quả tách rẻ nhất không phụ thuộc $q$: khi $q\\to1$, tổng chi phí tín hiệu $q\\,c_H(\\underline e)$ tiến tới $c_H(\\underline e)>0$, dù tại $q=1$ không ai cần học.",
+  "en": "Assume single crossing. Let $\\underline e,\\bar e$ be the levels with $c_L(\\underline e)=\\Delta$ and $c_H(\\bar e)=\\Delta$. Then $0<\\underline e<\\bar e$.\n\n(a) **Separating equilibria.** In every separating equilibrium the low type chooses $e=0$ and is paid $\\theta_L$, and the high type chooses one level $e^*\\in[\\underline e,\\bar e]$ and is paid $\\theta_H$. Every $e^*$ in this interval occurs in some equilibrium. The **least cost separating outcome** (the Riley outcome), $e^*=\\underline e$, Pareto dominates every other separating outcome.\n\n(b) **Pooling equilibria.** There is an equilibrium in which both types choose $\\hat e$ if and only if $c_L(\\hat e)\\le q\\Delta$, that is $\\hat e\\in[0,e_P]$ with $c_L(e_P)=q\\Delta$.\n\n(c) **Intuitive criterion.** (Cho and Kreps 1987.) Among all equilibria, partially pooling ones included, the only outcome that satisfies the intuitive criterion is the least cost separating one.\n\n(d) **Welfare.** Put $q^*=1-c_H(\\underline e)/\\Delta$, a number in $(0,1)$. Pooling at $e=0$ makes both types strictly better off than the least cost separating outcome if and only if $q>q^*$. The least cost separating outcome does not depend on $q$: as $q\\to1$ the total cost of signaling $q\\,c_H(\\underline e)$ tends to $c_H(\\underline e)>0$, although at $q=1$ nobody needs to study."
+ },
+ "conditions": [
+  {
+   "viz_key": "crossing",
+   "cond": {
+    "vi": "Single crossing: học thêm luôn tốn hơn với loại thấp",
+    "en": "Single crossing: extra education always costs the low type more"
+   },
+   "role": {
+    "vi": "Tạo ra những mức học mà loại cao chịu được còn loại thấp thì không.",
+    "en": "It creates levels of education that the high type can bear and the low type cannot."
+   },
+   "counterexample": {
+    "vi": "$\\theta_L=1$, $\\theta_H=2$, $c_L=e$, $c_H=1{,}2e$. Loại thấp không bắt chước cần $e^*\\ge1$. Loại cao chịu học cần $1{,}2e^*\\le1$. Không có cân bằng tách. Gộp tại mọi $\\hat e\\le\\tfrac q{1{,}2}$ là cân bằng, và tiêu chí trực giác không loại được cân bằng nào: ở mọi mức $e$ mà loại thấp bị loại trừ, loại cao cũng bị loại trừ.",
+    "en": "$\\theta_L=1$, $\\theta_H=2$, $c_L=e$, $c_H=1.2e$. The low type does not copy only if $e^*\\ge1$. The high type is willing to study only if $1.2e^*\\le1$. There is no separating equilibrium. Pooling at any $\\hat e\\le\\tfrac q{1.2}$ is an equilibrium, and the intuitive criterion rejects none of them: at every $e$ at which the low type is ruled out, the high type is ruled out too."
+   },
+   "weaker": {
+    "vi": "(a) chỉ cần $c_H(\\underline e)<c_L(\\underline e)$. (c) dùng single crossing giữa mọi cặp mức học. Khi hai loại có cùng chi phí, chỉ còn một kết quả tách ở biên: loại cao học đúng $\\underline e$, và cả hai loại đều bàng quan giữa học và không học.",
+    "en": "(a) needs only $c_H(\\underline e)<c_L(\\underline e)$. (c) uses single crossing between every pair of levels. When the two types have the same cost, one separating outcome is left on the boundary: the high type studies exactly $\\underline e$, and both types are indifferent between studying and not."
+   }
+  },
+  {
+   "viz_key": "beliefs",
+   "cond": {
+    "vi": "Niềm tin ngoài đường cân bằng theo tiêu chí trực giác (cho (c))",
+    "en": "Off-path beliefs satisfy the intuitive criterion (for (c))"
+   },
+   "role": {
+    "vi": "Cho loại cao một cách chứng minh mình bằng một mức học mà loại thấp không bao giờ muốn chọn.",
+    "en": "It gives the high type a way to prove itself, by a level of education that the low type would never want."
+   },
+   "counterexample": {
+    "vi": "$\\theta_L=1$, $\\theta_H=2$, $c_L=e$, $c_H=\\tfrac e2$, $q=\\tfrac12$. Cả hai loại học $\\hat e=0{,}5$, lương $1{,}5$, chỉ vì hãng tin rằng ai học mức khác đều là loại thấp. Họ được $1$ và $1{,}25$, trong khi nếu không ai học thì mỗi người được $1{,}5$. Tiêu chí trực giác loại cân bằng này: ở $e=1{,}2$, loại thấp được nhiều nhất $2-1{,}2=0{,}8<1$, còn loại cao có thể được $2-0{,}6=1{,}4>1{,}25$.",
+    "en": "$\\theta_L=1$, $\\theta_H=2$, $c_L=e$, $c_H=\\tfrac e2$, $q=\\tfrac12$. Both types study $\\hat e=0.5$ at wage $1.5$, only because firms believe that anyone with a different level is the low type. They get $1$ and $1.25$, while without any study each would get $1.5$. The intuitive criterion rejects this equilibrium: at $e=1.2$ the low type gets at most $2-1.2=0.8<1$, while the high type could get $2-0.6=1.4>1.25$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Chỉ có hai loại (cho (c))",
+    "en": "There are only two types (for (c))"
+   },
+   "role": {
+    "vi": "Để loại trừ loại thấp thì chỉ còn lại một loại, và mức lương sau tín hiệu lạ được xác định.",
+    "en": "Once the low type is ruled out only one type is left, so the wage after an unusual signal is determined."
+   },
+   "counterexample": {
+    "vi": "Ba loại có năng suất $1,2,3$ và chi phí $e$, $0{,}75e$, $0{,}25e$; hai loại đầu đông bằng nhau. Loại 1 và 2 không học, lương $1{,}5$. Loại 3 học $e=2$, lương $3$. Không ai muốn bắt chước: $3-2<1{,}5$ và $3-1{,}5=1{,}5$. Loại 2 muốn tự tách, nhưng lương cao nhất có thể là $3$, nên loại 1 chỉ bị loại trừ khi $e>1{,}5$. Khi $1{,}5<e<2$ hãng vẫn được phép tin đó là loại 2, và loại 2 chỉ được $2-0{,}75e<1{,}5$. Kết quả này qua được tiêu chí trực giác dù không phải tách rẻ nhất, nơi loại 2 học $1$ và loại 3 học $\\tfrac73$.",
+    "en": "Three types have productivities $1,2,3$ and costs $e$, $0.75e$, $0.25e$; the first two are equally numerous. Types 1 and 2 do not study and are paid $1.5$. Type 3 studies $e=2$ and is paid $3$. Nobody wants to copy: $3-2<1.5$ and $3-1.5=1.5$. Type 2 would like to separate, but the highest possible wage is $3$, so type 1 is ruled out only for $e>1.5$. For $1.5<e<2$ firms may still believe that they face type 2, who then gets only $2-0.75e<1.5$. This outcome satisfies the intuitive criterion although it is not the least cost separating one, in which type 2 studies $1$ and type 3 studies $\\tfrac73$."
+   },
+   "weaker": {
+    "vi": "Điều kiện D1, mạnh hơn, gán tín hiệu lạ cho loại được lợi với tập lương rộng nhất. Với số loại hữu hạn bất kỳ và single crossing, D1 lại chọn đúng kết quả tách rẻ nhất (Cho và Sobel 1990, theo tổng quan của Sobel). (Trích dẫn.)",
+    "en": "The stronger condition D1 attributes an unusual signal to the type that gains for the widest set of wages. With any finite number of types and single crossing, D1 again selects the least cost separating outcome (Cho and Sobel 1990, as surveyed by Sobel). (Cited.)"
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Mỗi loại luôn có thể không học và nhận ít nhất $\\theta_L$. Điều này chặn trên mức học ở (a) và (b), và niềm tin bi quan làm cho mọi mức trong giới hạn đó đứng được. Với (c): nếu hai loại cùng chọn một mức, hoặc nếu loại cao học nhiều hơn $\\underline e$, single crossing luôn cho một mức học mà loại thấp bị loại trừ còn loại cao thì được lợi. (d) so hai kết quả bằng số.",
+  "en": "Each type can always skip education and get at least $\\theta_L$. This bounds education from above in (a) and (b), and pessimistic beliefs support every level within the bounds. For (c): if the two types share a level, or if the high type studies more than $\\underline e$, single crossing always provides a level at which the low type is ruled out and the high type gains. (d) compares two outcomes by computation."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** $0<\\underline e<\\bar e$, và ở mọi cân bằng $u_L,u_H\\ge\\theta_L$.",
+    "en": "**Step 1.** $0<\\underline e<\\bar e$, and in every equilibrium $u_L,u_H\\ge\\theta_L$."
+   },
+   "argument": {
+    "vi": "$c_L$ liên tục, tăng chặt từ $0$ tới $\\infty$, nên có đúng một $\\underline e>0$; $\\bar e$ cũng vậy. Single crossing giữa $0$ và $\\underline e$ cho $c_H(\\underline e)<c_L(\\underline e)=\\Delta=c_H(\\bar e)$, nên $\\underline e<\\bar e$. Chọn $e=0$ được $w(0)\\ge\\theta_L$ mà không tốn chi phí.",
+    "en": "$c_L$ is continuous and strictly increasing from $0$ to $\\infty$, so there is exactly one $\\underline e>0$; likewise for $\\bar e$. Single crossing between $0$ and $\\underline e$ gives $c_H(\\underline e)<c_L(\\underline e)=\\Delta=c_H(\\bar e)$, so $\\underline e<\\bar e$. Choosing $e=0$ yields $w(0)\\ge\\theta_L$ at no cost."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a).",
+    "en": "**Step 2.** (a)."
+   },
+   "argument": {
+    "vi": "Trong cân bằng tách, mức mà loại thấp chọn có lương $\\theta_L$. Nếu mức đó dương thì $u_L<\\theta_L$, trái bước 1. Vậy loại thấp chọn $0$ và $u_L=w(0)=\\theta_L$. Mọi mức mà loại cao chọn có lương $\\theta_H$ và cùng lợi ích, nên cùng chi phí: chỉ có một mức $e^*$. Loại thấp không bắt chước nên $\\theta_H-c_L(e^*)\\le\\theta_L$, tức $e^*\\ge\\underline e$. Loại cao không về $0$ nên $\\theta_H-c_H(e^*)\\ge\\theta_L$, tức $e^*\\le\\bar e$.\n\nNgược lại, cho $e^*\\in[\\underline e,\\bar e]$. Đặt $\\mu(e)=1$ khi $e\\ge e^*$ và $\\mu(e)=0$ khi $e<e^*$. Bayes đúng tại $0$ và $e^*$. Trong các mức dưới $e^*$, mức $0$ tốt nhất và cho $\\theta_L$. Trong các mức từ $e^*$ trở lên, $e^*$ tốt nhất. Hai bất đẳng thức trên nói rằng loại thấp chọn $0$, loại cao chọn $e^*$.\n\nỞ mọi kết quả tách $u_L=\\theta_L$, còn $u_H=\\theta_H-c_H(e^*)$ giảm chặt theo $e^*$.",
+    "en": "In a separating equilibrium a level chosen by the low type pays $\\theta_L$. If that level were positive, $u_L<\\theta_L$, against step 1. So the low type chooses $0$ and $u_L=w(0)=\\theta_L$. All levels chosen by the high type pay $\\theta_H$ and give the same payoff, hence have the same cost: there is only one level $e^*$. The low type does not copy, so $\\theta_H-c_L(e^*)\\le\\theta_L$, that is $e^*\\ge\\underline e$. The high type does not switch to $0$, so $\\theta_H-c_H(e^*)\\ge\\theta_L$, that is $e^*\\le\\bar e$.\n\nConversely, let $e^*\\in[\\underline e,\\bar e]$. Put $\\mu(e)=1$ for $e\\ge e^*$ and $\\mu(e)=0$ for $e<e^*$. Bayes' rule holds at $0$ and $e^*$. Among the levels below $e^*$ the best is $0$, which yields $\\theta_L$. Among the levels from $e^*$ on the best is $e^*$. The two inequalities say that the low type chooses $0$ and the high type $e^*$.\n\nIn every separating outcome $u_L=\\theta_L$, and $u_H=\\theta_H-c_H(e^*)$ is strictly decreasing in $e^*$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b).",
+    "en": "**Step 3.** (b)."
+   },
+   "argument": {
+    "vi": "Khi cả hai chọn $\\hat e$, lương là $\\theta_L+q\\Delta$. Bước 1 cho $\\theta_L+q\\Delta-c_i(\\hat e)\\ge\\theta_L$, tức $c_i(\\hat e)\\le q\\Delta$ với cả hai loại. Vì $c_H\\le c_L$, đó là $c_L(\\hat e)\\le q\\Delta$. Ngược lại, nếu điều này đúng, đặt $\\mu(\\hat e)=q$ và $\\mu(e)=0$ khi $e\\ne\\hat e$. Lệch đi thì được nhiều nhất $\\theta_L\\le\\theta_L+q\\Delta-c_i(\\hat e)$.",
+    "en": "When both choose $\\hat e$ the wage is $\\theta_L+q\\Delta$. Step 1 gives $\\theta_L+q\\Delta-c_i(\\hat e)\\ge\\theta_L$, that is $c_i(\\hat e)\\le q\\Delta$ for both types. Since $c_H\\le c_L$, this is $c_L(\\hat e)\\le q\\Delta$. Conversely, if this holds, put $\\mu(\\hat e)=q$ and $\\mu(e)=0$ for $e\\ne\\hat e$. A deviation yields at most $\\theta_L\\le\\theta_L+q\\Delta-c_i(\\hat e)$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** Nếu hai loại cùng chọn một mức $e^0$ với xác suất dương thì kết quả không qua được tiêu chí trực giác.",
+    "en": "**Step 4.** If both types choose some level $e^0$ with positive probability, the outcome does not satisfy the intuitive criterion."
+   },
+   "argument": {
+    "vi": "Gọi $w^0=w(e^0)$. Theo Bayes $\\mu(e^0)\\in(0,1)$, nên $w^0<\\theta_H$, và $u_i=w^0-c_i(e^0)$. Vì $c_L$ liên tục và tiến tới $\\infty$, có $e_1>e^0$ với $c_L(e_1)-c_L(e^0)=\\theta_H-w^0$. Theo single crossing $c_H(e_1)-c_H(e^0)<\\theta_H-w^0$. Lấy $e_2$ lớn hơn $e_1$ một chút: $c_H(e_2)-c_H(e^0)<\\theta_H-w^0<c_L(e_2)-c_L(e^0)$. Viết lại,\n$$\\theta_H-c_L(e_2)<u_L,\\qquad\\theta_H-c_H(e_2)>u_H.$$\nLoại thấp không bao giờ chọn $e_2$. Nếu loại cao chọn $e_2$ với xác suất dương thì lương ở đó là $\\theta_H$ và loại cao được nhiều hơn $u_H$: vô lý. Vậy không ai chọn $e_2$. Tiêu chí trực giác buộc $\\mu(e_2)=1$, và loại cao muốn chuyển sang $e_2$.",
+    "en": "Let $w^0=w(e^0)$. By Bayes' rule $\\mu(e^0)\\in(0,1)$, so $w^0<\\theta_H$, and $u_i=w^0-c_i(e^0)$. Since $c_L$ is continuous and tends to $\\infty$, there is $e_1>e^0$ with $c_L(e_1)-c_L(e^0)=\\theta_H-w^0$. By single crossing $c_H(e_1)-c_H(e^0)<\\theta_H-w^0$. Take $e_2$ slightly above $e_1$: $c_H(e_2)-c_H(e^0)<\\theta_H-w^0<c_L(e_2)-c_L(e^0)$. Rewritten,\n$$\\theta_H-c_L(e_2)<u_L,\\qquad\\theta_H-c_H(e_2)>u_H.$$\nThe low type never chooses $e_2$. If the high type chose $e_2$ with positive probability, the wage there would be $\\theta_H$ and the high type would get more than $u_H$, which is absurd. So nobody chooses $e_2$. The intuitive criterion requires $\\mu(e_2)=1$, and the high type wants to move to $e_2$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (c).",
+    "en": "**Step 5.** (c)."
+   },
+   "argument": {
+    "vi": "Theo bước 4, một kết quả qua được tiêu chí phải là tách, nên có dạng ở (a). Giả sử $e^*>\\underline e$ và lấy $e\\in(\\underline e,e^*)$. Không ai chọn $e$; $\\theta_H-c_L(e)<\\theta_H-\\Delta=u_L$, còn $\\theta_H-c_H(e)>\\theta_H-c_H(e^*)=u_H$. Tiêu chí buộc $\\mu(e)=1$ và loại cao chuyển sang $e$: mâu thuẫn. Vậy $e^*=\\underline e$.\n\nKết quả $e^*=\\underline e$ qua được, với niềm tin ở bước 2. Khi $0<e<\\underline e$: $\\theta_H-c_L(e)>u_L$ và $\\theta_H-c_H(e)>u_H$, không loại nào bị loại trừ. Khi $e>\\underline e$: cả hai bị loại trừ. Tiêu chí không đòi hỏi gì ở cả hai trường hợp.",
+    "en": "By step 4 an outcome that satisfies the criterion is separating, so it has the form in (a). Suppose $e^*>\\underline e$ and take $e\\in(\\underline e,e^*)$. Nobody chooses $e$; $\\theta_H-c_L(e)<\\theta_H-\\Delta=u_L$, while $\\theta_H-c_H(e)>\\theta_H-c_H(e^*)=u_H$. The criterion requires $\\mu(e)=1$ and the high type moves to $e$: a contradiction. So $e^*=\\underline e$.\n\nThe outcome $e^*=\\underline e$ passes, with the beliefs of step 2. For $0<e<\\underline e$, $\\theta_H-c_L(e)>u_L$ and $\\theta_H-c_H(e)>u_H$: no type is ruled out. For $e>\\underline e$ both are ruled out. The criterion requires nothing in either case."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (d).",
+    "en": "**Step 6.** (d)."
+   },
+   "argument": {
+    "vi": "Tách rẻ nhất cho $u_L=\\theta_L$, $u_H=\\theta_H-c_H(\\underline e)$. Gộp tại $0$ cho cả hai $\\theta_L+q\\Delta$. Loại thấp luôn được hơn vì $q>0$. Loại cao được hơn khi và chỉ khi $\\theta_L+q\\Delta>\\theta_H-c_H(\\underline e)$, tức $q>q^*$. Bước 1 cho $0<c_H(\\underline e)<\\Delta$, nên $q^*\\in(0,1)$. $\\underline e$ chỉ phụ thuộc $c_L$ và $\\Delta$, không phụ thuộc $q$.",
+    "en": "The least cost separating outcome gives $u_L=\\theta_L$, $u_H=\\theta_H-c_H(\\underline e)$. Pooling at $0$ gives both $\\theta_L+q\\Delta$. The low type always gains because $q>0$. The high type gains if and only if $\\theta_L+q\\Delta>\\theta_H-c_H(\\underline e)$, that is $q>q^*$. Step 1 gives $0<c_H(\\underline e)<\\Delta$, so $q^*\\in(0,1)$. $\\underline e$ depends only on $c_L$ and $\\Delta$, not on $q$."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Spence (1973), mục 5",
+    "en": "Spence (1973), Section 5"
+   },
+   "where": {
+    "vi": "Hai nhóm có năng suất $1$ và $2$, chi phí học $y$ và $\\tfrac y2$. Đây là (a) với $\\underline e=1$, $\\bar e=2$: mọi ngưỡng tuyển dụng giữa $1$ và $2$ đều tự xác nhận. Spence cũng thấy khi hai nhóm đông bằng nhau và ngưỡng lớn hơn $1$ thì cả hai đều thích một thế giới không có tín hiệu (ở đúng ngưỡng $1$, nhóm giỏi bàng quan, vì $q^*=\\tfrac12$), và khi chi phí như nhau thì học không phân biệt được ai.",
+    "en": "Two groups have productivities $1$ and $2$ and costs of education $y$ and $\\tfrac y2$. This is (a) with $\\underline e=1$, $\\bar e=2$: every hiring standard between $1$ and $2$ confirms itself. Spence also notes that when the groups are equally large and the standard is above $1$ both prefer a world without signaling (at exactly $1$ the able group is indifferent, since $q^*=\\tfrac12$), and that with equal costs education distinguishes nobody."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Milgrom và Roberts (1982), giá ngăn gia nhập",
+    "en": "Milgrom and Roberts (1982), limit pricing"
+   },
+   "where": {
+    "vi": "Hãng đang có mặt biết chi phí của mình, đối thủ thì không. Giá thấp đóng vai $e$: mỗi mức giảm giá thêm tốn ít hơn với hãng có chi phí thấp. Trong cân bằng tách, đối thủ suy ra đúng chi phí, nên quyết định gia nhập giống như khi có đủ thông tin. Giá thấp không ngăn thêm ai; nó là phí tín hiệu, như $\\underline e$ ở đây.",
+    "en": "The incumbent knows its cost and the entrant does not. A low price plays the role of $e$: each further price cut costs less to a low-cost firm. In a separating equilibrium the entrant infers the cost correctly, so entry decisions are the same as under full information. The low price keeps nobody else out; it is the cost of the signal, like $\\underline e$ here."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Bhattacharya (1979), cổ tức",
+    "en": "Bhattacharya (1979), dividends"
+   },
+   "where": {
+    "vi": "Cổ tức bị đánh thuế nặng hơn lãi vốn mà hãng vẫn trả. Cổ tức đóng vai $e$: hãng có dòng tiền tốt ít khi phải huy động vốn đắt để giữ lời hứa, nên hứa thêm một đồng cổ tức rẻ hơn với họ.",
+    "en": "Dividends are taxed more heavily than capital gains and firms still pay them. The dividend plays the role of $e$: a firm with good cash flow rarely has to raise expensive funds to keep its promise, so promising one more unit of dividend is cheaper for it."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Coi tiêu chí trực giác là tiêu chí phúc lợi.** Với số của Spence và $q=0{,}8$, gộp tại $0$ cho mỗi người $1{,}8$. Tiêu chí loại nó: ở $e=0{,}3$ loại thấp được nhiều nhất $1{,}7$, loại cao có thể được $1{,}85$. Kết quả còn lại cho $1$ và $1{,}5$, và ai cũng kém đi.",
+   "en": "**Taking the intuitive criterion for a welfare criterion.** With Spence's numbers and $q=0.8$, pooling at $0$ gives everyone $1.8$. The criterion rejects it: at $e=0.3$ the low type gets at most $1.7$, while the high type could get $1.85$. The outcome that remains gives $1$ and $1.5$, and everyone is worse off."
+  },
+  {
+   "vi": "**Cho rằng mọi việc học để ra tín hiệu đều là lãng phí.** Nếu học làm tăng năng suất, tín hiệu chỉ gây méo khi hai loại đủ gần nhau. Cho năng suất $\\theta e$ và chi phí $\\tfrac{e^2}{2\\theta}$; khi loại được biết, $e=\\theta^2$. Loại $\\theta=1$ được $0{,}5$. Bắt chước loại $\\theta=2$ ($e=4$) thì được $8-8=0$: không cần méo. Bắt chước loại $\\theta=1{,}2$ ($e=1{,}44$) thì được $0{,}69$, nên loại $1{,}2$ phải học tới $1{,}86$.",
+   "en": "**Thinking that all signaling through education is waste.** If education raises productivity, signaling distorts only when the types are close enough. Let productivity be $\\theta e$ and cost $\\tfrac{e^2}{2\\theta}$; when the type is known, $e=\\theta^2$. Type $\\theta=1$ gets $0.5$. Copying type $\\theta=2$ ($e=4$) yields $8-8=0$: no distortion is needed. Copying type $\\theta=1.2$ ($e=1.44$) yields $0.69$, so type $1.2$ has to study as much as $1.86$."
+  },
+  {
+   "vi": "**Nhầm tín hiệu với sàng lọc.** Ở đây bên có thông tin đi trước. Nếu bên không có thông tin đi trước và đưa ra thực đơn hợp đồng, tập cân bằng khác hẳn, và với hãng bảo hiểm cạnh tranh có thể không có cân bằng nào (thẻ Sàng lọc, bài tập 4).",
+   "en": "**Confusing signaling with screening.** Here the informed side moves first. If the uninformed side moves first and offers a menu of contracts, the set of equilibria is quite different, and with competing insurers there may be none (card on screening, exercise 4)."
+  }
+ ],
+ "prereqs": [
+  "sequential-equilibrium",
+  "adverse-selection-akerlof"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$\\theta_L=1$, $\\theta_H=2$, $c_L=e$, $c_H=\\tfrac e2$, $q=0{,}4$. (a) Tìm $\\underline e,\\bar e$, và lợi ích của hai loại khi $e^*=1$ và khi $e^*=1{,}5$. (b) Tìm mọi cân bằng gộp. (c) Nhà nước cấm hãng nhìn vào bằng cấp. So với tách rẻ nhất, ai được, ai mất? Với $q$ nào cả hai cùng được?",
+    "en": "$\\theta_L=1$, $\\theta_H=2$, $c_L=e$, $c_H=\\tfrac e2$, $q=0.4$. (a) Find $\\underline e,\\bar e$ and the payoffs of the two types for $e^*=1$ and for $e^*=1.5$. (b) Find all pooling equilibria. (c) The government forbids firms to look at degrees. Compared with the least cost separating outcome, who gains and who loses? For which $q$ do both gain?"
+   },
+   "hints": [
+    {
+     "vi": "$\\Delta=1$.",
+     "en": "$\\Delta=1$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\underline e=1$, $\\bar e=2$. Khi $e^*=1$: $u_L=1$, $u_H=2-0{,}5=1{,}5$. Khi $e^*=1{,}5$: $u_L=1$, $u_H=1{,}25$.\n\n(b) $\\hat e\\le q\\Delta=0{,}4$, lương $1{,}4$, lợi ích $1{,}4-\\hat e$ và $1{,}4-\\tfrac{\\hat e}2$.\n\n(c) Ai cũng nhận $1{,}4$. Loại thấp được thêm $0{,}4$, loại cao mất $0{,}1$. $q^*=1-\\tfrac{0{,}5}1=\\tfrac12$: cả hai cùng được khi $q>\\tfrac12$.",
+    "en": "(a) $\\underline e=1$, $\\bar e=2$. For $e^*=1$: $u_L=1$, $u_H=2-0.5=1.5$. For $e^*=1.5$: $u_L=1$, $u_H=1.25$.\n\n(b) $\\hat e\\le q\\Delta=0.4$, wage $1.4$, payoffs $1.4-\\hat e$ and $1.4-\\tfrac{\\hat e}2$.\n\n(c) Everyone is paid $1.4$. The low type gains $0.4$ and the high type loses $0.1$. $q^*=1-\\tfrac{0.5}1=\\tfrac12$: both gain when $q>\\tfrac12$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Thuế đánh vào tín hiệu.** $c_i(e)=k_ie$ với $k_L>k_H>0$. Nhà nước thu thuế $\\tau$ trên mỗi đơn vị học và chia đều doanh thu cho mọi người, bất kể loại. Xét kết quả tách rẻ nhất. (a) Tìm mức học và doanh thu trên đầu người. (b) Chứng minh với mọi $\\tau>0$, cả hai loại tốt hơn chặt so với khi không có thuế khi và chỉ khi $q>q^*$, cùng ngưỡng như ở (d). (c) Điều gì xảy ra khi $\\tau\\to\\infty$?",
+    "en": "**Taxing the signal.** $c_i(e)=k_ie$ with $k_L>k_H>0$. The government taxes each unit of education at rate $\\tau$ and returns the revenue equally to everyone, whatever their type. Consider the least cost separating outcome. (a) Find the level of education and the revenue per person. (b) Show that for every $\\tau>0$ both types are strictly better off than without the tax if and only if $q>q^*$, the same threshold as in (d). (c) What happens as $\\tau\\to\\infty$?"
+   },
+   "hints": [
+    {
+     "vi": "Thuế làm chi phí thành $(k_i+\\tau)e$. Khoản được chia không đổi động cơ.",
+     "en": "The tax turns the cost into $(k_i+\\tau)e$. The equal rebate does not change incentives."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $(k_L+\\tau)e=\\Delta$ nên $e(\\tau)=\\dfrac{\\Delta}{k_L+\\tau}$. Chỉ loại cao học, nên doanh thu trên đầu người là $T=\\dfrac{q\\tau\\Delta}{k_L+\\tau}$.\n\n(b) Loại thấp được thêm $T>0$. Loại cao thay đổi\n$$T-\\Delta\\Big(\\frac{k_H+\\tau}{k_L+\\tau}-\\frac{k_H}{k_L}\\Big)=\\frac{\\tau\\Delta}{k_L+\\tau}\\Big(q-\\frac{k_L-k_H}{k_L}\\Big),$$\nvà $\\dfrac{k_L-k_H}{k_L}=1-\\dfrac{c_H(\\underline e)}\\Delta=q^*$, vì $\\underline e=\\Delta/k_L$.\n\n(c) $e\\to0$, $T\\to q\\Delta$, và cả hai loại tới $\\theta_L+q\\Delta$: đúng là gộp tại $0$. Thuế nhỏ là một bước trên đường tới lệnh cấm, nên hai câu hỏi có cùng ngưỡng. Khi $q<q^*$, thuế vẫn giảm lãng phí nhưng loại cao thiệt.",
+    "en": "(a) $(k_L+\\tau)e=\\Delta$, so $e(\\tau)=\\dfrac{\\Delta}{k_L+\\tau}$. Only the high type studies, so revenue per person is $T=\\dfrac{q\\tau\\Delta}{k_L+\\tau}$.\n\n(b) The low type gains $T>0$. The high type's payoff changes by\n$$T-\\Delta\\Big(\\frac{k_H+\\tau}{k_L+\\tau}-\\frac{k_H}{k_L}\\Big)=\\frac{\\tau\\Delta}{k_L+\\tau}\\Big(q-\\frac{k_L-k_H}{k_L}\\Big),$$\nand $\\dfrac{k_L-k_H}{k_L}=1-\\dfrac{c_H(\\underline e)}\\Delta=q^*$, because $\\underline e=\\Delta/k_L$.\n\n(c) $e\\to0$, $T\\to q\\Delta$, and both types tend to $\\theta_L+q\\Delta$: exactly pooling at $0$. A small tax is a step on the way to a ban, so the two questions have the same threshold. When $q<q^*$ the tax still reduces waste, but the high type loses."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Liên tục loại.** Năng suất $\\theta$ có phân phối trên đoạn $[\\theta_0,\\theta_1]$, $0<\\theta_0<\\theta_1$, mọi loại trong đoạn đều có mặt, và $c(e,\\theta)=\\tfrac e\\theta$. Trong cân bằng tách, mỗi loại chọn một mức $e(\\theta)$ riêng và nhận lương $\\theta$. (a) Chứng minh $e(\\theta_0)=0$. (b) Từ hai điều kiện không bắt chước, chứng minh $e$ khả vi và $e(\\theta)=\\tfrac{\\theta^2-\\theta_0^2}2$. (c) Chứng minh đây là một cân bằng. (d) Cho $\\theta$ đều trên $[\\theta_0,\\theta_1]$. So lợi ích của từng loại với gộp tại $e=0$. (e) Vì sao ở đây chỉ có một kết quả tách, còn với hai loại thì có vô số?",
+    "en": "**A continuum of types.** Productivity $\\theta$ is distributed on an interval $[\\theta_0,\\theta_1]$, $0<\\theta_0<\\theta_1$, every type in it is present, and $c(e,\\theta)=\\tfrac e\\theta$. In a separating equilibrium each type chooses its own level $e(\\theta)$ and is paid $\\theta$. (a) Show that $e(\\theta_0)=0$. (b) From the two no-copying conditions show that $e$ is differentiable and $e(\\theta)=\\tfrac{\\theta^2-\\theta_0^2}2$. (c) Show that this is an equilibrium. (d) Let $\\theta$ be uniform on $[\\theta_0,\\theta_1]$. Compare each type's payoff with pooling at $e=0$. (e) Why is there only one separating outcome here, while with two types there are infinitely many?"
+   },
+   "hints": [
+    {
+     "vi": "(b) Với $\\theta<\\theta'$, viết điều kiện để $\\theta$ không chọn $e(\\theta')$ và để $\\theta'$ không chọn $e(\\theta)$.",
+     "en": "(b) For $\\theta<\\theta'$ write the condition that $\\theta$ does not choose $e(\\theta')$ and that $\\theta'$ does not choose $e(\\theta)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Loại $\\theta_0$ nhận $\\theta_0$. Chọn $0$ thì lương ít nhất là $\\theta_0$, dù hãng tin gì, và không tốn chi phí. Nên $e(\\theta_0)=0$.\n\n(b) $\\theta-\\frac{e(\\theta)}\\theta\\ge\\theta'-\\frac{e(\\theta')}\\theta$ và $\\theta'-\\frac{e(\\theta')}{\\theta'}\\ge\\theta-\\frac{e(\\theta)}{\\theta'}$ cho\n$$\\theta\\le\\frac{e(\\theta')-e(\\theta)}{\\theta'-\\theta}\\le\\theta'.$$\nCho $\\theta'\\to\\theta$, và làm tương tự ở phía trái: $e'(\\theta)=\\theta$. Với $e(\\theta_0)=0$, $e(\\theta)=\\frac{\\theta^2-\\theta_0^2}2$.\n\n(c) Loại $\\theta$ chọn $e(\\hat\\theta)$ được $\\hat\\theta-\\frac{\\hat\\theta^2-\\theta_0^2}{2\\theta}$, hàm bậc hai lõm theo $\\hat\\theta$, cực đại tại $\\hat\\theta=\\theta$. Mọi mức trong $[0,e(\\theta_1)]$ đều có người chọn. Với $e>e(\\theta_1)$, cho hãng tin là $\\theta_1$: tốn thêm mà lương không tăng.\n\n(d) $u(\\theta)=\\theta-\\frac{\\theta^2-\\theta_0^2}{2\\theta}=\\frac12\\Big(\\theta+\\frac{\\theta_0^2}\\theta\\Big)$, không giảm theo $\\theta$. Loại cao nhất được $\\frac12\\Big(\\theta_1+\\frac{\\theta_0^2}{\\theta_1}\\Big)<\\frac12(\\theta_1+\\theta_0)$, mức lương khi không ai học. Vậy mọi loại, kể cả loại giỏi nhất, đều thiệt vì tín hiệu. Với $[1,2]$: loại $2$ được $1{,}25$ thay vì $1{,}5$.\n\n(e) Với hai loại, loại cao có thể học nhiều hơn mức cần thiết vì không có loại nào ở giữa để chen vào. Với liên tục loại, loại ngay bên dưới luôn sẵn sàng bắt chước, và loại ngay bên trên luôn sẵn sàng hạ xuống, nên điều kiện biên xác định tất cả. Phân phối của $\\theta$ không có vai trò, chỉ đoạn giá trị là đủ. Với chi phí tổng quát, phương trình là $c_e(e(\\theta),\\theta)\\,e'(\\theta)=1$, $e(\\theta_0)=0$. Mailath (1987) chứng minh, dưới các điều kiện chính quy của bài, rằng điều kiện không bắt chước buộc chiến lược khả vi.",
+    "en": "(a) Type $\\theta_0$ is paid $\\theta_0$. By choosing $0$ it is paid at least $\\theta_0$, whatever firms believe, at no cost. So $e(\\theta_0)=0$.\n\n(b) $\\theta-\\frac{e(\\theta)}\\theta\\ge\\theta'-\\frac{e(\\theta')}\\theta$ and $\\theta'-\\frac{e(\\theta')}{\\theta'}\\ge\\theta-\\frac{e(\\theta)}{\\theta'}$ give\n$$\\theta\\le\\frac{e(\\theta')-e(\\theta)}{\\theta'-\\theta}\\le\\theta'.$$\nLet $\\theta'\\to\\theta$, and argue in the same way from the left: $e'(\\theta)=\\theta$. With $e(\\theta_0)=0$, $e(\\theta)=\\frac{\\theta^2-\\theta_0^2}2$.\n\n(c) Type $\\theta$ choosing $e(\\hat\\theta)$ gets $\\hat\\theta-\\frac{\\hat\\theta^2-\\theta_0^2}{2\\theta}$, a concave quadratic in $\\hat\\theta$ with its maximum at $\\hat\\theta=\\theta$. Every level in $[0,e(\\theta_1)]$ is chosen by someone. For $e>e(\\theta_1)$ let firms believe that the type is $\\theta_1$: the cost rises and the wage does not.\n\n(d) $u(\\theta)=\\theta-\\frac{\\theta^2-\\theta_0^2}{2\\theta}=\\frac12\\Big(\\theta+\\frac{\\theta_0^2}\\theta\\Big)$, nondecreasing in $\\theta$. The highest type gets $\\frac12\\Big(\\theta_1+\\frac{\\theta_0^2}{\\theta_1}\\Big)<\\frac12(\\theta_1+\\theta_0)$, the wage when nobody studies. So every type, even the ablest, loses from signaling. For $[1,2]$, type $2$ gets $1.25$ instead of $1.5$.\n\n(e) With two types the high type can study more than necessary because no type in between can step in. With a continuum the type just below is always ready to copy and the type just above is always ready to scale down, so the boundary condition determines everything. The distribution of $\\theta$ plays no role; only its range matters. For a general cost the equation is $c_e(e(\\theta),\\theta)\\,e'(\\theta)=1$, $e(\\theta_0)=0$. Mailath (1987) shows, under regularity conditions, that the no-copying conditions force the strategy to be differentiable."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "spence-1973",
+   "ch": "",
+   "section": "5",
+   "result": "Example with two groups; range of the hiring standard; comparison without signaling",
+   "pdf_page": null,
+   "printed_page": 361,
+   "status": "verified"
+  },
+  {
+   "source_id": "ocw-14126-signaling",
+   "ch": "",
+   "section": "Slides 11 to 18",
+   "result": "Separating equilibria; least cost separation and the intuitive criterion with two types",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "sobel-signaling",
+   "ch": "",
+   "section": "6.2",
+   "result": "Proposition 3 (condition D1 in the standard signaling game)",
+   "pdf_page": null,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "source_id": "mailath-1987",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Incentive compatibility implies differentiable strategies",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "cho-kreps-1987",
+   "ch": "",
+   "section": "",
+   "result": "Intuitive criterion and the Spence model",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "milgrom-roberts-1982",
+   "ch": "",
+   "section": "",
+   "result": "Limit pricing as a signal of cost",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "bhattacharya-1979",
+   "ch": "",
+   "section": "",
+   "result": "Dividends as a signal of cash flow",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$q,\\ \\Delta$",
+   "meaning": {
+    "vi": "tỷ lệ loại cao; chênh lệch năng suất $\\theta_H-\\theta_L$",
+    "en": "share of the high type; productivity gap $\\theta_H-\\theta_L$"
+   }
+  },
+  {
+   "symbol": "$\\mu(e)$",
+   "meaning": {
+    "vi": "xác suất loại cao theo niềm tin của hãng sau khi thấy $e$",
+    "en": "probability of the high type in the firms' belief after seeing $e$"
+   }
+  },
+  {
+   "symbol": "$u_i$",
+   "meaning": {
+    "vi": "lợi ích cân bằng của loại $i$",
+    "en": "equilibrium payoff of type $i$"
+   }
+  }
+ ],
+ "viz": "signaling-spence"
+}

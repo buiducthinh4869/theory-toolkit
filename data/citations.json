@@ -1,5 +1,85 @@
 [
 {
+"card": "adverse-selection-akerlof",
+"source_id": "akerlof-1970",
+"ch": "",
+"section": "II.B, II.C",
+"result": "No trade at any price; comparison with symmetric information",
+"pdf_page": null,
+"printed_page": 490,
+"status": "verified"
+},
+{
+"card": "adverse-selection-akerlof",
+"source_id": "einav-finkelstein-2011",
+"ch": "",
+"section": "Adverse and Advantageous Selection: A Graphical Framework",
+"result": "Figures 1 and 4 (adverse and advantageous selection)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "adverse-selection-akerlof",
+"source_id": "crawford-200c",
+"ch": "",
+"section": "1",
+"result": "Equilibrium, wage-setting game, constrained efficiency",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "adverse-selection-akerlof",
+"source_id": "hackmann-kolstad-kowalski-2015",
+"ch": "",
+"section": "3.1",
+"result": "Mandate penalty as a shift of demand",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "adverse-selection-akerlof",
+"source_id": "gerardi-horner-maestri-2014",
+"ch": "",
+"section": "3.1",
+"result": "Theorem 1 (step functions under commitment)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "adverse-selection-akerlof",
+"source_id": "einav-finkelstein-cullen-2010",
+"ch": "",
+"section": "",
+"result": "Recovering marginal cost from price variation",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "adverse-selection-akerlof",
+"source_id": "stiglitz-weiss-1981",
+"ch": "",
+"section": "I",
+"result": "Interest rate as a screening device",
+"pdf_page": null,
+"printed_page": 393,
+"status": "to_check"
+},
+{
+"card": "adverse-selection-akerlof",
+"source_id": "mwg",
+"ch": "",
+"section": "13.B",
+"result": "Propositions 13.B.1 and 13.B.2",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "arrow-debreu-securities",
 "source_id": "echenique-ge",
 "ch": "",
@@ -2160,6 +2240,76 @@
 "status": "verified"
 },
 {
+"card": "moral-hazard",
+"source_id": "stole-contracts",
+"ch": "",
+"section": "2.1.1",
+"result": "Theorems 1 and 2 (positive multiplier, monotone wage); Theorem 3 (value of information)",
+"pdf_page": null,
+"printed_page": 5,
+"status": "verified"
+},
+{
+"card": "moral-hazard",
+"source_id": "stole-contracts",
+"ch": "",
+"section": "2.1.1",
+"result": "Theorem 4 (Mirrlees); Theorem 5 (Rogerson); Remark 3 (Jewitt)",
+"pdf_page": null,
+"printed_page": 9,
+"status": "verified"
+},
+{
+"card": "moral-hazard",
+"source_id": "holmstrom-milgrom-1991",
+"ch": "",
+"section": "2.3",
+"result": "Two-task teacher example; optimal commission with an unmeasured task",
+"pdf_page": null,
+"printed_page": 32,
+"status": "verified"
+},
+{
+"card": "moral-hazard",
+"source_id": "grossman-hart-1983",
+"ch": "",
+"section": "",
+"result": "Cost minimization in utilities",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "moral-hazard",
+"source_id": "holmstrom-1979",
+"ch": "",
+"section": "",
+"result": "Value of an additional signal",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "moral-hazard",
+"source_id": "rogerson-1985",
+"ch": "",
+"section": "",
+"result": "Validity of the first-order approach",
+"pdf_page": null,
+"printed_page": 1357,
+"status": "to_check"
+},
+{
+"card": "moral-hazard",
+"source_id": "shapiro-stiglitz-1984",
+"ch": "",
+"section": "",
+"result": "Equilibrium unemployment as a worker discipline device",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "multivariable-derivative",
 "source_id": "lebl-web",
 "ch": "",
@@ -2950,6 +3100,66 @@
 "status": "to_check"
 },
 {
+"card": "screening",
+"source_id": "mussa-rosen-1978",
+"ch": "",
+"section": "5 and 6",
+"result": "Quality schedule of a monopolist; pooling",
+"pdf_page": null,
+"printed_page": 313,
+"status": "verified"
+},
+{
+"card": "screening",
+"source_id": "riley-zeckhauser-1983",
+"ch": "",
+"section": "",
+"result": "Proposition 1 (single price for one object)",
+"pdf_page": null,
+"printed_page": 275,
+"status": "verified"
+},
+{
+"card": "screening",
+"source_id": "crawford-200c",
+"ch": "",
+"section": "2",
+"result": "Lemma 13.D.2 (no pooling) and nonexistence in competitive screening",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "screening",
+"source_id": "amador-bagwell-2021",
+"ch": "",
+"section": "1",
+"result": "Summary of the Baron and Myerson policy",
+"pdf_page": 1,
+"printed_page": 1,
+"status": "verified"
+},
+{
+"card": "screening",
+"source_id": "rothschild-stiglitz-1976",
+"ch": "",
+"section": "",
+"result": "Separating contracts and nonexistence",
+"pdf_page": null,
+"printed_page": 629,
+"status": "to_check"
+},
+{
+"card": "screening",
+"source_id": "baron-myerson-1982",
+"ch": "",
+"section": "",
+"result": "Optimal regulatory policy",
+"pdf_page": null,
+"printed_page": 911,
+"status": "to_check"
+},
+{
 "card": "second-welfare-theorem",
 "source_id": "border-second-welfare",
 "ch": "",
@@ -3038,6 +3248,76 @@
 "pdf_page": 4,
 "printed_page": 4,
 "status": "verified"
+},
+{
+"card": "signaling-spence",
+"source_id": "spence-1973",
+"ch": "",
+"section": "5",
+"result": "Example with two groups; range of the hiring standard; comparison without signaling",
+"pdf_page": null,
+"printed_page": 361,
+"status": "verified"
+},
+{
+"card": "signaling-spence",
+"source_id": "ocw-14126-signaling",
+"ch": "",
+"section": "Slides 11 to 18",
+"result": "Separating equilibria; least cost separation and the intuitive criterion with two types",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "signaling-spence",
+"source_id": "sobel-signaling",
+"ch": "",
+"section": "6.2",
+"result": "Proposition 3 (condition D1 in the standard signaling game)",
+"pdf_page": null,
+"printed_page": 11,
+"status": "verified"
+},
+{
+"card": "signaling-spence",
+"source_id": "mailath-1987",
+"ch": "",
+"section": "Abstract",
+"result": "Incentive compatibility implies differentiable strategies",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "signaling-spence",
+"source_id": "cho-kreps-1987",
+"ch": "",
+"section": "",
+"result": "Intuitive criterion and the Spence model",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "signaling-spence",
+"source_id": "milgrom-roberts-1982",
+"ch": "",
+"section": "",
+"result": "Limit pricing as a signal of cost",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "signaling-spence",
+"source_id": "bhattacharya-1979",
+"ch": "",
+"section": "",
+"result": "Dividends as a signal of cash flow",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
 },
 {
 "card": "slater-saddlepoint",

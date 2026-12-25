@@ -1999,5 +1999,293 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "akerlof-1970",
+  "title": "The Market for Lemons: Quality Uncertainty and the Market Mechanism, Quarterly Journal of Economics 84(3)",
+  "author": "George A. Akerlof",
+  "year": 1970,
+  "url": "https://www.sfu.ca/~allen/Ackerlof.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "einav-finkelstein-2011",
+  "title": "Selection in Insurance Markets: Theory and Empirics in Pictures, Journal of Economic Perspectives 25(1)",
+  "author": "Liran Einav, Amy Finkelstein",
+  "year": 2011,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3248809",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "crawford-200c",
+  "title": "Economics 200C lecture notes: adverse selection, signaling, screening",
+  "author": "Vincent P. Crawford",
+  "year": 2009,
+  "url": "https://econweb.ucsd.edu/~v2crawford/200CbLectureNotes09.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hackmann-kolstad-kowalski-2015",
+  "title": "Adverse Selection and an Individual Mandate: When Theory Meets Practice, American Economic Review 105(3)",
+  "author": "Martin B. Hackmann, Jonathan T. Kolstad, Amanda E. Kowalski",
+  "year": 2015,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408001",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gerardi-horner-maestri-2014",
+  "title": "The Role of Commitment in Bilateral Trade, Journal of Economic Theory 154",
+  "author": "Dino Gerardi, Johannes Hörner, Lucas Maestri",
+  "year": 2014,
+  "url": "https://cowles.yale.edu/sites/default/files/2022-08/d1760.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "einav-finkelstein-cullen-2010",
+  "title": "Estimating Welfare in Insurance Markets Using Variation in Prices, Quarterly Journal of Economics 125(3)",
+  "author": "Liran Einav, Amy Finkelstein, Mark R. Cullen",
+  "year": 2010,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "stiglitz-weiss-1981",
+  "title": "Credit Rationing in Markets with Imperfect Information, American Economic Review 71(3)",
+  "author": "Joseph E. Stiglitz, Andrew Weiss",
+  "year": 1981,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "spence-1973",
+  "title": "Job Market Signaling, Quarterly Journal of Economics 87(3)",
+  "author": "Michael Spence",
+  "year": 1973,
+  "url": "https://www.sfu.ca/%7Eallen/Spence.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ocw-14126-signaling",
+  "title": "14.126 Game Theory, Lecture 3: Signaling",
+  "author": "MIT OpenCourseWare",
+  "year": 2024,
+  "url": "https://www.ocw.mit.edu/courses/14.126-game-theory-spring-2024/mit14_126_s24_lecture_3_signaling.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sobel-signaling",
+  "title": "Signaling Games, encyclopedia article",
+  "author": "Joel Sobel",
+  "year": 2007,
+  "url": "https://econweb.ucsd.edu/~jsobel/Paris_Lectures/20070527_Signal_encyc_Sobel.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mailath-1987",
+  "title": "Incentive Compatibility in Signaling Games with a Continuum of Types, Econometrica 55(6)",
+  "author": "George J. Mailath",
+  "year": 1987,
+  "url": "https://ideas.repec.org/a/ecm/emetrp/v55y1987i6p1349-65.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "cho-kreps-1987",
+  "title": "Signaling Games and Stable Equilibria, Quarterly Journal of Economics 102(2)",
+  "author": "In-Koo Cho, David M. Kreps",
+  "year": 1987,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "milgrom-roberts-1982",
+  "title": "Limit Pricing and Entry under Incomplete Information: An Equilibrium Analysis, Econometrica 50(2)",
+  "author": "Paul Milgrom, John Roberts",
+  "year": 1982,
+  "url": "https://ideas.repec.org/a/ecm/emetrp/v50y1982i2p443-59.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bhattacharya-1979",
+  "title": "Imperfect Information, Dividend Policy, and The Bird in the Hand Fallacy, Bell Journal of Economics 10(1)",
+  "author": "Sudipto Bhattacharya",
+  "year": 1979,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mussa-rosen-1978",
+  "title": "Monopoly and Product Quality, Journal of Economic Theory 18(2)",
+  "author": "Michael Mussa, Sherwin Rosen",
+  "year": 1978,
+  "url": "https://www.pims.math.ca/files/Mussa-Rosen.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "riley-zeckhauser-1983",
+  "title": "Optimal Selling Strategies: When to Haggle, When to Hold Firm, Quarterly Journal of Economics 98(2)",
+  "author": "John Riley, Richard Zeckhauser",
+  "year": 1983,
+  "url": "https://scholar.harvard.edu/sites/scholar.harvard.edu/files/rzeckhauser/files/optimal_selling_strategies.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "amador-bagwell-2021",
+  "title": "Regulating a Monopolist With Uncertain Costs Without Transfers, working paper",
+  "author": "Manuel Amador, Kyle Bagwell",
+  "year": 2021,
+  "url": "https://kylebagwell.sites.stanford.edu/sites/g/files/sbiybj25291/files/media/file/regulation_101821.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "baron-myerson-1982",
+  "title": "Regulating a Monopolist with Unknown Costs, Econometrica 50(4)",
+  "author": "David P. Baron, Roger B. Myerson",
+  "year": 1982,
+  "url": "https://ideas.repec.org/a/ecm/emetrp/v50y1982i4p911-30.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "stole-contracts",
+  "title": "Lectures on the Theory of Contracts (MIT 14.124 lecture notes)",
+  "author": "Lars A. Stole",
+  "year": 1999,
+  "url": "https://ocw.mit.edu/courses/14-124-microeconomic-theory-iv-spring-2017/be21e9cc762231c50ab42bbf35ead5db_MIT14_124S17_LecNote1_2.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "holmstrom-milgrom-1991",
+  "title": "Multitask Principal-Agent Analyses: Incentive Contracts, Asset Ownership, and Job Design, Journal of Law, Economics, and Organization 7",
+  "author": "Bengt Holmström, Paul Milgrom",
+  "year": 1991,
+  "url": "https://gwern.net/doc/economics/1991-holmstrom.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "grossman-hart-1983",
+  "title": "An Analysis of the Principal-Agent Problem, Econometrica 51(1)",
+  "author": "Sanford J. Grossman, Oliver D. Hart",
+  "year": 1983,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "holmstrom-1979",
+  "title": "Moral Hazard and Observability, Bell Journal of Economics 10(1)",
+  "author": "Bengt Holmström",
+  "year": 1979,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rogerson-1985",
+  "title": "The First-Order Approach to Principal-Agent Problems, Econometrica 53(6)",
+  "author": "William P. Rogerson",
+  "year": 1985,
+  "url": "https://doi.org/10.2307/1913212",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "shapiro-stiglitz-1984",
+  "title": "Equilibrium Unemployment as a Worker Discipline Device, American Economic Review 74(3)",
+  "author": "Carl Shapiro, Joseph E. Stiglitz",
+  "year": 1984,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

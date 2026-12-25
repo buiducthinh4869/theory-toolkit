@@ -1,0 +1,312 @@
+@@ id moral-hazard | moral-hazard | 2 | 2.4 | 9 | risk-aversion kkt-cq stochastic-dominance
+@@ title
+Rủi ro đạo đức: hợp đồng khi nỗ lực bị ẩn
+===
+Moral hazard: contracts when effort is hidden
+@@ hook
+Chủ hãng chỉ thấy doanh số, không thấy nhân viên cố gắng đến đâu. Nên trả lương theo doanh số đến mức nào, và doanh số cao hơn có luôn đáng được trả nhiều hơn không?
+===
+The owner sees sales but not how hard the salesperson tried. How strongly should pay depend on sales, and do higher sales always deserve higher pay?
+@@ intuition
+Trả lương cố định thì nhân viên không chịu rủi ro nhưng cũng không có lý do để cố gắng. Trả theo kết quả thì có động cơ, nhưng nhân viên phải gánh cả may rủi, và đòi được bù cho điều đó. Hợp đồng tốt nhất cân hai mặt này.
+
+Lương ở mỗi kết quả không trả cho giá trị của kết quả. Nó trả cho bằng chứng: kết quả này hay gặp hơn bao nhiêu khi người đó cố gắng, so với khi lười. Vì vậy một kết quả tốt hơn vẫn có thể bị trả ít hơn. Cũng vì vậy, mọi thông tin nói thêm điều gì đó về nỗ lực đều đáng đưa vào hợp đồng, và thông tin chỉ thêm nhiễu thì không.
+===
+With a fixed wage the employee bears no risk but has no reason to try. Pay by results creates incentives, but the employee then bears luck too and wants to be compensated for it. The best contract balances the two.
+
+The wage after an outcome does not pay for the value of the outcome. It pays for evidence: how much more typical is this outcome of effort than of idleness? So a better outcome may be paid less. For the same reason every piece of information that says something more about effort belongs in the contract, and information that only adds noise does not.
+@@ def bài toán | the problem
+Người chủ trung lập với rủi ro nhận kết quả $x_1<\dots<x_n$ và trả lương $w_i$ khi thấy $x_i$. Người đại diện chọn nỗ lực $a$ mà người chủ không thấy, được $u(w)-c(a)$, và chỉ nhận hợp đồng nếu lợi ích kỳ vọng ít nhất là $\bar u$. $p_i(a)$ là xác suất của $x_i$. Ở (c) và (d) có hai mức nỗ lực, $H$ và $L$, với $c_H>c_L$, mọi $p_i^H,p_i^L>0$, và $p^H\ne p^L$.
+===
+A risk-neutral principal receives the outcome $x_1<\dots<x_n$ and pays the wage $w_i$ after $x_i$. The agent chooses effort $a$, which the principal does not see, gets $u(w)-c(a)$, and accepts the contract only if expected utility is at least $\bar u$. $p_i(a)$ is the probability of $x_i$. In (c) and (d) there are two levels of effort, $H$ and $L$, with $c_H>c_L$, all $p_i^H,p_i^L>0$, and $p^H\ne p^L$.
+@@ def lợi ích và nghịch đảo của nó | utility and its inverse
+Khi người đại diện ngại rủi ro: $u$ khả vi liên tục trên $(\underline w,\infty)$, $\underline w\ge-\infty$, $u'>0$, lõm chặt, và nhận mọi giá trị thực, ví dụ $u=\ln w$. Đặt $h=u^{-1}$: $h(v)$ là tiền cần để cho lợi ích $v$. $h$ lồi chặt và $h'(v)=1/u'(h(v))>0$.
+===
+When the agent is risk averse, $u$ is continuously differentiable on $(\underline w,\infty)$, $\underline w\ge-\infty$, with $u'>0$, strictly concave, and takes every real value, for example $u=\ln w$. Put $h=u^{-1}$: $h(v)$ is the money needed to give utility $v$. $h$ is strictly convex and $h'(v)=1/u'(h(v))>0$.
+@@ def chi phí để có nỗ lực cao | cost of high effort
+$K$ là giá trị nhỏ nhất của $\sum_ip_i^Hw_i$ trên các hợp đồng thỏa ràng buộc tham gia (IR) $\sum_ip_i^Hu(w_i)-c_H\ge\bar u$ và ràng buộc động cơ (IC) $\sum_i(p_i^H-p_i^L)u(w_i)\ge c_H-c_L$.
+===
+$K$ is the smallest value of $\sum_ip_i^Hw_i$ over contracts that satisfy the participation constraint (IR) $\sum_ip_i^Hu(w_i)-c_H\ge\bar u$ and the incentive constraint (IC) $\sum_i(p_i^H-p_i^L)u(w_i)\ge c_H-c_L$.
+@@ statement
+(a) **Nỗ lực thấy được.** Nếu hợp đồng ghi được $a$ và người đại diện ngại rủi ro, cách rẻ nhất để có $a$ là lương cố định $h(\bar u+c(a))$: bảo hiểm toàn phần.
+
+(b) **Bán hãng.** Cho $u(w)=w$, lương được phép âm tùy ý, và $S^*=\max_a\{\sum_ip_i(a)x_i-c(a)\}$ tồn tại. Hợp đồng $w_i=x_i-(S^*-\bar u)$ cho người chủ đúng mức lợi khi thấy được nỗ lực.
+
+(c) **Hợp đồng tối ưu.** (Grossman và Hart 1983.) Người đại diện ngại rủi ro. Bài toán định nghĩa $K$ có đúng một nghiệm. IR và IC đều chặt, và có $\lambda>0$, $\mu>0$ với
+$$\frac1{u'(w_i)}=\lambda+\mu\Big(1-\frac{p_i^L}{p_i^H}\Big),\qquad i=1,\dots,n.$$
+$K>h(\bar u+c_H)$. Lương không giảm theo $i$ khi và chỉ khi $p_i^H/p_i^L$ không giảm theo $i$ (MLRP).
+
+(d) **Nguyên lý thông tin.** (Holmström 1979.) Như (c), và có thêm một tín hiệu $y$ nhận hữu hạn giá trị, mọi $P(x_i,y\,|\,a)>0$. Gọi $K'$ là chi phí nhỏ nhất khi lương phụ thuộc cả $x$ và $y$. Khi đó $K'\le K$, và $K'<K$ khi và chỉ khi có $i,y$ với $P(y\,|\,x_i,H)\ne P(y\,|\,x_i,L)$.
+
+(e) **First-order approach.** Cho $a\in[0,1]$, $p_i(a)$ và $c(a)$ khả vi, $c$ lồi. Nếu $u(w_i)$ không giảm theo $i$ và mọi hàm phân phối $\sum_{j\le i}p_j(a)$ lồi theo $a$ (CDFC), thì mọi $a$ làm đạo hàm lợi ích của người đại diện bằng $0$ là lựa chọn tối ưu của người đó. Dưới MLRP và CDFC, cùng các giả thiết kỹ thuật của Rogerson (1985), bài toán của người chủ với điều kiện bậc nhất thay cho IC có cùng nghiệm với bài toán gốc. (Trích dẫn.) MLRP một mình không đủ.
+===
+(a) **Observable effort.** If the contract can specify $a$ and the agent is risk averse, the cheapest way to obtain $a$ is the fixed wage $h(\bar u+c(a))$: full insurance.
+
+(b) **Selling the firm.** Let $u(w)=w$, let wages be negative without limit, and let $S^*=\max_a\{\sum_ip_i(a)x_i-c(a)\}$ exist. The contract $w_i=x_i-(S^*-\bar u)$ gives the principal exactly the payoff obtained when effort is observable.
+
+(c) **Optimal contract.** (Grossman and Hart 1983.) The agent is risk averse. The problem that defines $K$ has exactly one solution. IR and IC both bind, and there are $\lambda>0$, $\mu>0$ with
+$$\frac1{u'(w_i)}=\lambda+\mu\Big(1-\frac{p_i^L}{p_i^H}\Big),\qquad i=1,\dots,n.$$
+$K>h(\bar u+c_H)$. The wage is nondecreasing in $i$ if and only if $p_i^H/p_i^L$ is nondecreasing in $i$ (MLRP).
+
+(d) **Informativeness principle.** (Holmström 1979.) As in (c), with an additional signal $y$ that takes finitely many values, all $P(x_i,y\,|\,a)>0$. Let $K'$ be the smallest cost when the wage can depend on both $x$ and $y$. Then $K'\le K$, and $K'<K$ if and only if there are $i,y$ with $P(y\,|\,x_i,H)\ne P(y\,|\,x_i,L)$.
+
+(e) **First-order approach.** Let $a\in[0,1]$, $p_i(a)$ and $c(a)$ differentiable, $c$ convex. If $u(w_i)$ is nondecreasing in $i$ and every distribution function $\sum_{j\le i}p_j(a)$ is convex in $a$ (CDFC), then every $a$ at which the derivative of the agent's utility is $0$ is an optimal choice for the agent. Under MLRP and CDFC, with the technical assumptions of Rogerson (1985), the principal's problem with the first-order condition in place of IC has the same solution as the original problem. (Cited.) MLRP alone is not enough.
+@@ cond mlrp | MLRP: $p_i^H/p_i^L$ không giảm theo $i$ (cho lương đơn điệu ở (c)) | MLRP: $p_i^H/p_i^L$ nondecreasing in $i$ (for the monotone wage in (c))
+@@ role
+Kết quả tốt hơn luôn là bằng chứng tốt hơn về nỗ lực.
+===
+A better outcome is always better evidence of effort.
+@@ counter
+$u=\ln w$, $\bar u=0$, $c_L=0$, $c_H=0{,}2$, $p^H=(0{,}3;\,0{,}2;\,0{,}5)$, $p^L=(0{,}3;\,0{,}5;\,0{,}2)$. Lương tối ưu là $1{,}26;\ 0{,}75;\ 1{,}46$. Kết quả giữa tốt hơn kết quả thấp nhất nhưng hay gặp khi lười, nên bị trả ít nhất. Nỗ lực cao vẫn có phân phối trội bậc nhất, nên trội bậc nhất không thay được MLRP.
+===
+$u=\ln w$, $\bar u=0$, $c_L=0$, $c_H=0.2$, $p^H=(0.3,\,0.2,\,0.5)$, $p^L=(0.3,\,0.5,\,0.2)$. The optimal wages are $1.26$, $0.75$, $1.46$. The middle outcome is better than the lowest but typical of low effort, so it is paid least. High effort still gives a first-order dominating distribution, so first-order dominance cannot replace MLRP.
+@@ weaker
+Nếu người đại diện có thể hủy bớt sản lượng mà không ai biết, hợp đồng có lương giảm theo sản lượng không dùng được, và phải thêm ràng buộc đơn điệu.
+===
+If the agent can destroy output unnoticed, a contract whose wage falls with output is not usable, and monotonicity has to be added as a constraint.
+@@ cond liability | Lương hạ được bao nhiêu cũng được (không có trách nhiệm hữu hạn) | Wages can be cut without limit (no limited liability)
+@@ role
+Để phạt đủ nặng mà không phải để lại lợi ích dư. Trong (c) nó nằm ở giả thiết $u$ nhận mọi giá trị thực.
+===
+It allows punishments strong enough that no surplus utility is left. In (c) it is contained in the assumption that $u$ takes every real value.
+@@ counter
+$u(w)=w$, $\bar u=0$, $c_L=0$, $c_H=1$, xác suất thành công $\tfrac34$ khi cố gắng và $\tfrac14$ khi không, và $w\ge0$. IC cần thưởng ít nhất $\frac1{3/4-1/4}=2$ khi thành công. Rẻ nhất là $w=(0,2)$, chi phí $1{,}5$ thay vì $1$. Người đại diện được $0{,}5$ trên mức dự trữ dù không ngại rủi ro.
+===
+$u(w)=w$, $\bar u=0$, $c_L=0$, $c_H=1$, the probability of success is $\tfrac34$ with effort and $\tfrac14$ without, and $w\ge0$. IC requires a bonus of at least $\frac1{3/4-1/4}=2$ for success. The cheapest contract is $w=(0,2)$, at a cost of $1.5$ instead of $1$. The agent gets $0.5$ above the reservation level although risk does not matter to them.
+@@ weaker
+Trong (c) chỉ cần nghiệm không chạm biên của miền lợi ích. Với $u=\sqrt w$ và cùng số ở trên, công thức đòi $u(w_1)=-\tfrac12$, không làm được; nghiệm đúng có $w_1=0$ và IR không chặt.
+===
+In (c) it is enough that the solution does not hit the boundary of the utility range. With $u=\sqrt w$ and the same numbers the formula would require $u(w_1)=-\tfrac12$, which is impossible; the correct solution has $w_1=0$ and IR does not bind.
+@@ cond - | Người đại diện ngại rủi ro (cho (c), (d)) | The agent is risk averse (for (c), (d))
+@@ role
+Làm cho rủi ro trong lương tốn kém, và cho nghiệm duy nhất.
+===
+It makes risk in the wage costly and the solution unique.
+@@ counter
+Với $u(w)=w$ và lương âm được, (b) đạt mức lợi khi thấy được nỗ lực. Tín hiệu thêm không có giá trị dù nó nói nhiều về nỗ lực, nên (d) hỏng, và có vô số hợp đồng cùng chi phí: thưởng lớn hơn, lương nền thấp hơn.
+===
+With $u(w)=w$ and negative wages allowed, (b) attains the payoff of observable effort. An extra signal has no value however much it says about effort, so (d) fails, and infinitely many contracts have the same cost: a larger bonus with a lower base wage.
+@@ cond - | CDFC (cho (e)) | CDFC (for (e))
+@@ role
+Làm lợi ích của người đại diện lõm theo $a$, nên điều kiện bậc nhất là đủ.
+===
+It makes the agent's utility concave in $a$, so the first-order condition is sufficient.
+@@ counter
+Hai kết quả, xác suất thành công $0{,}1+0{,}8a^2$, $c(a)=0{,}8a$, thưởng $1$ đơn vị lợi ích khi thành công. MLRP đúng. Lợi ích là hằng số cộng $0{,}8(a^2-a)$. Đạo hàm bằng $0$ tại $a=\tfrac12$, nhưng đó là điểm **thấp nhất**: người đại diện chọn $0$ hoặc $1$.
+===
+Two outcomes, probability of success $0.1+0.8a^2$, $c(a)=0.8a$, a reward of $1$ unit of utility for success. MLRP holds. Utility is a constant plus $0.8(a^2-a)$. The derivative is $0$ at $a=\tfrac12$, but that is the **lowest** point: the agent chooses $0$ or $1$.
+@@ weaker
+CDFC khắt khe: phân phối quen thuộc hiếm khi thỏa. Jewitt (1988) thay nó bằng điều kiện nhẹ hơn trên phân phối cộng với điều kiện trên $u$. (Trích dẫn.)
+===
+CDFC is demanding: familiar distributions rarely satisfy it. Jewitt (1988) replaces it by a lighter condition on the distribution together with a condition on $u$. (Cited.)
+@@ sketch
+Viết hợp đồng theo lợi ích $v_i=u(w_i)$ thay cho tiền. Khi đó cả hai ràng buộc tuyến tính và chi phí $\sum p_i^Hh(v_i)$ lồi chặt. Tồn tại cần chứng minh chi phí tới vô cực dọc theo mọi hướng khả thi. KKT cho công thức. Dấu của $\mu$ đến từ việc lương cố định không tạo động cơ. (d) đọc từ công thức: lương tối ưu dùng $y$ đúng khi tỷ số xác suất thay đổi theo $y$. (e) là lấy tổng từng phần.
+===
+Write the contract in utilities $v_i=u(w_i)$ instead of money. Both constraints are then linear and the cost $\sum p_i^Hh(v_i)$ is strictly convex. For existence one shows that the cost tends to infinity along every feasible direction. KKT gives the formula. The sign of $\mu$ comes from the fact that a fixed wage creates no incentive. (d) is read off the formula: the optimal wage uses $y$ exactly when the likelihood ratio varies with $y$. (e) is summation by parts.
+@@ step 2,3
+**Bước 1.** (a) và (b).
+--
+(a) Người đại diện nhận hợp đồng thì $\sum_ip_i(a)v_i\ge\bar u+c(a)$. $h$ lồi và tăng nên theo Jensen $\sum_ip_i(a)h(v_i)\ge h(\bar u+c(a))$, và lương cố định đạt dấu bằng. Trả đủ thấp khi thấy mức nỗ lực khác.
+
+(b) Người đại diện được $\sum_ip_i(a)x_i-c(a)-S^*+\bar u$, nên chọn $a$ đạt $S^*$ và được đúng $\bar u$. Người chủ chắc chắn được $S^*-\bar u$. Không hợp đồng nào cho người chủ nhiều hơn, dù thấy được nỗ lực, vì tổng lợi ích hai bên không quá $S^*$ và người đại diện được ít nhất $\bar u$.
+===
+**Step 1.** (a) and (b).
+--
+(a) If the agent accepts, $\sum_ip_i(a)v_i\ge\bar u+c(a)$. $h$ is convex and increasing, so by Jensen $\sum_ip_i(a)h(v_i)\ge h(\bar u+c(a))$, and a fixed wage attains equality. Pay low enough if another effort is seen.
+
+(b) The agent gets $\sum_ip_i(a)x_i-c(a)-S^*+\bar u$, so chooses an $a$ that attains $S^*$ and gets exactly $\bar u$. The principal gets $S^*-\bar u$ for sure. No contract gives the principal more, even with observable effort, because the two payoffs sum to at most $S^*$ and the agent gets at least $\bar u$.
+@@ step 2,3
+**Bước 2.** Bài toán ở (c) có đúng một nghiệm.
+--
+Với $v_i=u(w_i)\in\mathbb{R}$, cần tối thiểu hóa $\Psi(v)=\sum_ip_i^Hh(v_i)$ với hai ràng buộc tuyến tính. Tập khả thi đóng, lồi. Nó khác rỗng: $p^H-p^L\ne0$ có tổng bằng $0$ nên không tỷ lệ với $p^H$; hai véctơ độc lập tuyến tính, và hai vế trái nhận được mọi cặp giá trị.
+
+Giả sử có dãy khả thi $v^k$ với $\tau_k=|v^k|\to\infty$ và $\Psi(v^k)$ bị chặn trên. Lấy dãy con để $v^k/\tau_k\to d$, $|d|=1$. Chia IR cho $\tau_k$: $\sum_ip_i^Hd_i\ge0$. Đặt $D^+=\sum_ip_i^H\max(d_i,0)$, $D^-=\sum_ip_i^H\max(-d_i,0)$. Vậy $D^+\ge D^-$, và $D^+>0$ vì $d\ne0$. Chọn hai số $\alpha<\beta$. Dùng tiếp tuyến của $h$ tại $\beta$ cho các $i$ có $d_i>0$ và tại $\alpha$ cho các $i$ còn lại:
+$$\Psi(v^k)\ge\text{const}+\tau_k\big[h'(\beta)D^+-h'(\alpha)D^-+o(1)\big]\to\infty,$$
+vì $h'(\beta)>h'(\alpha)>0$. Mâu thuẫn. Vậy các tập mức của $\Psi$ trên tập khả thi bị chặn, và $\Psi$ liên tục, nên có nghiệm. $h$ lồi chặt và $p_i^H>0$ nên $\Psi$ lồi chặt: nghiệm duy nhất.
+===
+**Step 2.** The problem in (c) has exactly one solution.
+--
+With $v_i=u(w_i)\in\mathbb{R}$, minimize $\Psi(v)=\sum_ip_i^Hh(v_i)$ under two linear constraints. The feasible set is closed and convex. It is nonempty: $p^H-p^L\ne0$ sums to $0$, so it is not proportional to $p^H$; the two vectors are linearly independent, and the two left sides can take any pair of values.
+
+Suppose a feasible sequence $v^k$ has $\tau_k=|v^k|\to\infty$ and $\Psi(v^k)$ bounded above. Take a subsequence with $v^k/\tau_k\to d$, $|d|=1$. Divide IR by $\tau_k$: $\sum_ip_i^Hd_i\ge0$. Put $D^+=\sum_ip_i^H\max(d_i,0)$, $D^-=\sum_ip_i^H\max(-d_i,0)$. So $D^+\ge D^-$, and $D^+>0$ because $d\ne0$. Pick two numbers $\alpha<\beta$. Use the tangent of $h$ at $\beta$ for the $i$ with $d_i>0$ and at $\alpha$ for the other $i$:
+$$\Psi(v^k)\ge\text{const}+\tau_k\big[h'(\beta)D^+-h'(\alpha)D^-+o(1)\big]\to\infty,$$
+because $h'(\beta)>h'(\alpha)>0$. Contradiction. So the level sets of $\Psi$ on the feasible set are bounded, and $\Psi$ is continuous, so a solution exists. $h$ is strictly convex and $p_i^H>0$, so $\Psi$ is strictly convex and the solution is unique.
+@@ step 1,2,3
+**Bước 3.** Công thức và phần còn lại của (c).
+--
+Gradient của hai ràng buộc là $p^H$ và $p^H-p^L$, độc lập tuyến tính, nên LICQ đúng. Áp dụng thẻ KKT cho $\max(-\Psi)$: có $\lambda,\mu\ge0$ với $p_i^Hh'(v_i)=\lambda p_i^H+\mu(p_i^H-p_i^L)$. Chia cho $p_i^H$ và dùng $h'(v_i)=1/u'(w_i)$ được công thức.
+
+*$\lambda>0$.* Cộng theo $i$: $\lambda=\sum_ip_i^H/u'(w_i)>0$. *$\mu>0$.* Nếu $\mu=0$ thì mọi $h'(v_i)$ bằng nhau. $h'$ tăng chặt nên $v_i$ không đổi, vế trái của IC bằng $0<c_H-c_L$: mâu thuẫn. Theo điều kiện bù, cả hai ràng buộc chặt.
+
+$v$ không hằng và $\sum_ip_i^Hv_i=\bar u+c_H$, nên Jensen chặt cho $K>h(\bar u+c_H)$. $1/u'(w)$ tăng chặt theo $w$ và $\mu>0$, nên $w_i\le w_j$ khi và chỉ khi $p_i^H/p_i^L\le p_j^H/p_j^L$.
+===
+**Step 3.** The formula and the rest of (c).
+--
+The gradients of the two constraints are $p^H$ and $p^H-p^L$, linearly independent, so LICQ holds. Apply the KKT card to $\max(-\Psi)$: there are $\lambda,\mu\ge0$ with $p_i^Hh'(v_i)=\lambda p_i^H+\mu(p_i^H-p_i^L)$. Divide by $p_i^H$ and use $h'(v_i)=1/u'(w_i)$ to get the formula.
+
+*$\lambda>0$.* Sum over $i$: $\lambda=\sum_ip_i^H/u'(w_i)>0$. *$\mu>0$.* If $\mu=0$, all $h'(v_i)$ are equal. $h'$ is strictly increasing, so $v_i$ is constant and the left side of IC is $0<c_H-c_L$: a contradiction. By complementary slackness both constraints bind.
+
+$v$ is not constant and $\sum_ip_i^Hv_i=\bar u+c_H$, so strict Jensen gives $K>h(\bar u+c_H)$. $1/u'(w)$ is strictly increasing in $w$ and $\mu>0$, so $w_i\le w_j$ if and only if $p_i^H/p_i^L\le p_j^H/p_j^L$.
+@@ step 2,3
+**Bước 4.** (d).
+--
+Coi mỗi cặp $(x_i,y)$ là một kết quả và áp dụng (c). Lương chỉ theo $x$ là trường hợp riêng của lương theo $(x,y)$, nên $K'\le K$. Tỷ số xác suất ở $(x_i,y)$ là
+$$\frac{p_i^L}{p_i^H}\cdot\frac{P(y\,|\,x_i,L)}{P(y\,|\,x_i,H)}.$$
+
+Nếu $P(y\,|\,x_i,H)=P(y\,|\,x_i,L)$ với mọi $i,y$, tỷ số này không phụ thuộc $y$. Theo công thức, hợp đồng tối ưu theo $(x,y)$ chỉ phụ thuộc $x$, nên nó khả thi trong bài toán gốc và $K\le K'$. Vậy $K=K'$.
+
+Nếu có $i$ mà hai phân phối của $y$ khác nhau thì tỷ số của chúng không thể là hằng số theo $y$, vì cả hai có tổng bằng $1$. Khi đó, vì $\mu>0$, hợp đồng tối ưu theo $(x,y)$ thật sự thay đổi theo $y$. Hợp đồng tối ưu chỉ theo $x$ khả thi trong bài toán lớn nhưng không phải nghiệm duy nhất của nó, nên $K'<K$.
+===
+**Step 4.** (d).
+--
+Treat each pair $(x_i,y)$ as an outcome and apply (c). A wage based on $x$ alone is a special case of a wage based on $(x,y)$, so $K'\le K$. The likelihood ratio at $(x_i,y)$ is
+$$\frac{p_i^L}{p_i^H}\cdot\frac{P(y\,|\,x_i,L)}{P(y\,|\,x_i,H)}.$$
+
+If $P(y\,|\,x_i,H)=P(y\,|\,x_i,L)$ for all $i,y$, this ratio does not depend on $y$. By the formula the optimal contract based on $(x,y)$ depends only on $x$, so it is feasible in the original problem and $K\le K'$. Hence $K=K'$.
+
+If for some $i$ the two distributions of $y$ differ, their ratio cannot be constant in $y$, because both sum to $1$. Then, since $\mu>0$, the optimal contract based on $(x,y)$ really varies with $y$. The optimal contract based on $x$ alone is feasible in the larger problem but is not its unique solution, so $K'<K$.
+@@ step 4
+**Bước 5.** (e), phần thứ nhất.
+--
+Đặt $v_i=u(w_i)$ và $F_i(a)=\sum_{j\le i}p_j(a)$. Lấy tổng từng phần,
+$$\sum_ip_i(a)v_i-c(a)=v_n-\sum_{i=1}^{n-1}(v_{i+1}-v_i)F_i(a)-c(a).$$
+$v_{i+1}-v_i\ge0$, $F_i$ và $c$ lồi, nên hàm này lõm theo $a$. Một hàm lõm khả vi có đạo hàm bằng $0$ ở đâu thì đạt cực đại ở đó.
+===
+**Step 5.** (e), first part.
+--
+Put $v_i=u(w_i)$ and $F_i(a)=\sum_{j\le i}p_j(a)$. Summation by parts gives
+$$\sum_ip_i(a)v_i-c(a)=v_n-\sum_{i=1}^{n-1}(v_{i+1}-v_i)F_i(a)-c(a).$$
+$v_{i+1}-v_i\ge0$, and $F_i$ and $c$ are convex, so this function is concave in $a$. A differentiable concave function attains its maximum wherever its derivative is $0$.
+@@ use Grossman và Hart (1983) | Grossman and Hart (1983)
+Bài tách bài toán làm hai: với mỗi mức nỗ lực tìm chi phí nhỏ nhất như $K$, rồi chọn nỗ lực. Đổi biến sang lợi ích biến bước đầu thành bài toán lồi. Cách này cũng cho thấy kết quả nhiễu hơn thì đắt hơn: nếu phân phối mới là bản làm nhiễu của phân phối cũ qua ma trận $M$, mọi hợp đồng $v$ trên kết quả mới thay được bằng $Mv$ trên kết quả cũ, với cùng động cơ và chi phí không cao hơn vì $h$ lồi.
+===
+The paper splits the problem in two: for each effort find the smallest cost, like $K$, then choose effort. The change of variable to utilities makes the first step a convex problem. The method also shows that noisier outcomes are more expensive: if the new distribution is a garbling of the old one through a matrix $M$, every contract $v$ on the new outcomes can be replaced by $Mv$ on the old ones, with the same incentives and no higher cost because $h$ is convex.
+@@ use Đánh giá tương đối | Relative performance evaluation
+Khi doanh số của mọi nhân viên cùng chịu cú sốc thị trường, doanh số của người khác nói thêm về nỗ lực của một người, dù người đó không ảnh hưởng tới nó. Theo (d), nên đưa nó vào hợp đồng. Nếu may rủi của từng người độc lập thì so sánh họ chỉ thêm rủi ro (bài tập 3).
+===
+When everyone's sales are hit by the same market shock, the sales of others say more about one person's effort, although that person does not influence them. By (d) they belong in the contract. If luck is independent across people, comparing them only adds risk (exercise 3).
+@@ use Shapiro và Stiglitz (1984), lương hiệu quả | Shapiro and Stiglitz (1984), efficiency wages
+Người lao động không nộp trước tiền bảo đảm được, hình phạt nặng nhất là sa thải. Đây là trách nhiệm hữu hạn: để có nỗ lực, hãng phải trả cao hơn mức dự trữ. Phần dư đó làm nhiều người muốn có việc hơn số việc, nên có thất nghiệp ở cân bằng.
+===
+Workers cannot post a bond in advance, and the heaviest punishment is dismissal. This is limited liability: to obtain effort the firm must pay more than the reservation level. This surplus makes more people want jobs than there are jobs, so there is unemployment in equilibrium.
+@@ pit
+**Nghĩ rằng hợp đồng dùng để phát hiện ai lười.** Ở cân bằng người chủ biết chắc người đại diện cố gắng. Kết quả xấu chỉ là xui. Vẫn phải phạt, vì nếu không phạt thì không ai cố gắng.
+===
+**Thinking that the contract detects who was idle.** In equilibrium the principal knows that the agent worked. A bad outcome is just bad luck. It has to be punished all the same, because without the punishment nobody would work.
+@@ pit
+**Coi nghiệm luôn tồn tại (Mirrlees).** Cho $x=a+\varepsilon$, $\varepsilon$ chuẩn, $u$ không bị chặn dưới. Phạt $P$ đơn vị lợi ích khi $x<z$. Gọi $F_H(z)<F_L(z)$ là hai xác suất bị phạt. IC chặt khi $P=\frac{c_H-c_L}{F_L(z)-F_H(z)}$, nên hình phạt kỳ vọng $P\,F_H(z)\to0$ khi $z\to-\infty$, vì $F_L(z)/F_H(z)\to\infty$. Chi phí tới $h(\bar u+c_H)$ nhưng không bao giờ đạt: không có hợp đồng tối ưu. Công thức ở (c) cũng hỏng, vì vế phải tới $-\infty$ còn $1/u'>0$. (c) tránh được điều này vì có hữu hạn kết quả.
+===
+**Assuming that a solution always exists (Mirrlees).** Let $x=a+\varepsilon$ with normal $\varepsilon$ and $u$ unbounded below. Punish by $P$ units of utility when $x<z$. Let $F_H(z)<F_L(z)$ be the two probabilities of punishment. IC binds when $P=\frac{c_H-c_L}{F_L(z)-F_H(z)}$, so the expected punishment $P\,F_H(z)\to0$ as $z\to-\infty$, because $F_L(z)/F_H(z)\to\infty$. The cost tends to $h(\bar u+c_H)$ but never reaches it: there is no optimal contract. The formula in (c) fails too, since its right side tends to $-\infty$ while $1/u'>0$. In (c) this cannot happen because there are finitely many outcomes.
+@@ pit
+**Cho rằng người chủ luôn muốn nỗ lực cao.** Sau khi có $K$ còn phải so $\sum_i(p_i^H-p_i^L)x_i$ với $K-h(\bar u+c_L)$. Vì $K>h(\bar u+c_H)$, có những trường hợp nỗ lực cao đáng làm khi thấy được mà không đáng khi bị ẩn (bài tập 1).
+===
+**Assuming that the principal always wants high effort.** Given $K$ one still has to compare $\sum_i(p_i^H-p_i^L)x_i$ with $K-h(\bar u+c_L)$. Since $K>h(\bar u+c_H)$, high effort can be worthwhile when it is observable and not when it is hidden (exercise 1).
+@@ ex 1
+$u=\ln w$, $\bar u=0$, $c_L=0$, $c_H=\ln2$. Xác suất thành công là $\tfrac34$ khi cố gắng, $\tfrac14$ khi không. (a) Tìm lương tối ưu, $K$, và so với khi thấy được nỗ lực. (b) Tìm $\lambda,\mu$ và kiểm tra công thức ở (c). (c) Thành công đem lại thêm $X$ so với thất bại. Với $X$ nào người chủ muốn nỗ lực cao, khi thấy được và khi không?
+===
+$u=\ln w$, $\bar u=0$, $c_L=0$, $c_H=\ln2$. The probability of success is $\tfrac34$ with effort and $\tfrac14$ without. (a) Find the optimal wages and $K$, and compare with observable effort. (b) Find $\lambda,\mu$ and check the formula in (c). (c) Success brings $X$ more than failure. For which $X$ does the principal want high effort, with and without observability?
+@@ hint
+Hai ràng buộc chặt, hai ẩn $v_0$, $v_1$.
+===
+Two binding constraints, two unknowns $v_0$, $v_1$.
+@@ sol
+(a) $\tfrac12(v_1-v_0)=\ln2$ và $\tfrac34v_1+\tfrac14v_0=\ln2$ cho $v_1=\tfrac32\ln2$, $v_0=-\tfrac12\ln2$. Lương $2\sqrt2=2{,}83$ và $\tfrac1{\sqrt2}=0{,}71$. $K=\tfrac{3\sqrt2}2+\tfrac{\sqrt2}8=2{,}298$, so với $2$ khi thấy được nỗ lực.
+
+(b) $1/u'(w)=w$, nên $\lambda=K=2{,}298$. $w_1=\lambda+\mu(1-\tfrac13)$ cho $\mu=0{,}795$. Kiểm tra: $\lambda+\mu(1-3)=0{,}707=w_0$.
+
+(c) Nỗ lực thấp tốn $h(0)=1$. Thấy được: $\tfrac12X\ge2-1$, $X\ge2$. Không thấy được: $\tfrac12X\ge1{,}298$, $X\ge2{,}60$. Khi $2<X<2{,}60$, nỗ lực cao đáng làm nhưng không được làm.
+===
+(a) $\tfrac12(v_1-v_0)=\ln2$ and $\tfrac34v_1+\tfrac14v_0=\ln2$ give $v_1=\tfrac32\ln2$, $v_0=-\tfrac12\ln2$. The wages are $2\sqrt2=2.83$ and $\tfrac1{\sqrt2}=0.71$. $K=\tfrac{3\sqrt2}2+\tfrac{\sqrt2}8=2.298$, against $2$ with observable effort.
+
+(b) $1/u'(w)=w$, so $\lambda=K=2.298$. $w_1=\lambda+\mu(1-\tfrac13)$ gives $\mu=0.795$. Check: $\lambda+\mu(1-3)=0.707=w_0$.
+
+(c) Low effort costs $h(0)=1$. Observable: $\tfrac12X\ge2-1$, $X\ge2$. Hidden: $\tfrac12X\ge1.298$, $X\ge2.60$. For $2<X<2.60$ high effort is worthwhile but is not undertaken.
+@@ ex 2
+**Trách nhiệm hữu hạn.** $u(w)=w$, $\bar u=0$, $c_L=0$, $c_H=c>0$, $n$ kết quả, và $w_i\ge0$. (a) Chứng minh có một hợp đồng rẻ nhất chỉ trả lương ở một kết quả có $p_i^H/p_i^L$ lớn nhất. (b) Tính chi phí và phần người đại diện được trên mức dự trữ. (c) Với hai kết quả, xác suất thành công $\tfrac34$ và $\tfrac14$, $c=1$, thành công đem lại $X$: với $X$ nào người chủ muốn nỗ lực cao, so với mức hiệu quả?
+===
+**Limited liability.** $u(w)=w$, $\bar u=0$, $c_L=0$, $c_H=c>0$, $n$ outcomes, and $w_i\ge0$. (a) Show that some cheapest contract pays only after an outcome with the largest $p_i^H/p_i^L$. (b) Compute the cost and what the agent gets above the reservation level. (c) With two outcomes, success probabilities $\tfrac34$ and $\tfrac14$, $c=1$, and success worth $X$: for which $X$ does the principal want high effort, compared with the efficient rule?
+@@ hint
+So lợi thế động cơ của một đồng lương kỳ vọng trả ở kết quả $i$: $1-p_i^L/p_i^H$.
+===
+Compare the incentive bought by one unit of expected wage paid after outcome $i$: $1-p_i^L/p_i^H$.
+@@ sol
+(a) Đặt $e_i=1-p_i^L/p_i^H$, và $m$ là chỉ số có $e_i$ lớn nhất. $\sum_ip_i^He_i=0$ và $e\not\equiv0$ nên $e_m>0$. IC là $\sum_ip_i^Hw_ie_i\ge c$. Vì $w_i\ge0$, $c\le e_m\sum_ip_i^Hw_i$, nên chi phí ít nhất là $c/e_m$. Trả $w_m=\frac{c}{p_m^H-p_m^L}$ và $0$ ở nơi khác đạt đúng mức này. IR đúng: người đại diện luôn có thể lười và được ít nhất $0$, nên theo IC nỗ lực cao cũng cho ít nhất $0$.
+
+(b) Chi phí $\frac{p_m^Hc}{p_m^H-p_m^L}$, phần dư $\frac{p_m^Lc}{p_m^H-p_m^L}>0$. Đó là điều người đại diện được khi lười.
+
+(c) Chi phí $1{,}5$. Người chủ muốn nỗ lực khi $\tfrac12X\ge1{,}5$, $X\ge3$ (nỗ lực thấp thì trả $0$). Mức hiệu quả là $\tfrac12X\ge1$, $X\ge2$. Bán hãng không dùng được: khi thất bại người đại diện phải trả tiền cho người chủ.
+===
+(a) Put $e_i=1-p_i^L/p_i^H$ and let $m$ be the index with the largest $e_i$. $\sum_ip_i^He_i=0$ and $e\not\equiv0$, so $e_m>0$. IC is $\sum_ip_i^Hw_ie_i\ge c$. Since $w_i\ge0$, $c\le e_m\sum_ip_i^Hw_i$, so the cost is at least $c/e_m$. Paying $w_m=\frac{c}{p_m^H-p_m^L}$ and $0$ elsewhere attains it. IR holds: the agent can always be idle and get at least $0$, so by IC high effort also yields at least $0$.
+
+(b) The cost is $\frac{p_m^Hc}{p_m^H-p_m^L}$ and the surplus is $\frac{p_m^Lc}{p_m^H-p_m^L}>0$. It is what the agent would get by being idle.
+
+(c) The cost is $1.5$. The principal wants effort when $\tfrac12X\ge1.5$, $X\ge3$ (low effort is paid $0$). The efficient rule is $\tfrac12X\ge1$, $X\ge2$. Selling the firm is not possible: after a failure the agent would have to pay the principal.
+@@ ex 2
+**Hợp đồng tuyến tính.** $x=a+\varepsilon$, $\varepsilon\sim N(0,V)$, $u(w)=-e^{-rw}$, chi phí nỗ lực $\tfrac k2a^2$ tính bằng tiền, $r,k,V>0$. Chỉ xét $w=\alpha+bx$. (a) Tìm $a$ và $b$ tối ưu. (b) Có thêm chỉ số $y=\eta$, $\eta\sim N(0,V_y)$, phân phối chuẩn đồng thời với $\varepsilon$, tương quan $\rho\in(-1,1)$, không phụ thuộc $a$. Tìm hợp đồng tốt nhất dạng $\alpha+bx+dy$. Khi nào $d=0$?
+===
+**Linear contracts.** $x=a+\varepsilon$, $\varepsilon\sim N(0,V)$, $u(w)=-e^{-rw}$, the cost of effort $\tfrac k2a^2$ is in money, $r,k,V>0$. Consider only $w=\alpha+bx$. (a) Find $a$ and the optimal $b$. (b) There is an additional index $y=\eta$, $\eta\sim N(0,V_y)$, jointly normal with $\varepsilon$, with correlation $\rho\in(-1,1)$, unaffected by $a$. Find the best contract of the form $\alpha+bx+dy$. When is $d=0$?
+@@ hint
+Mức tương đương chắc chắn là trung bình trừ $\tfrac r2$ nhân phương sai.
+===
+The certainty equivalent is the mean minus $\tfrac r2$ times the variance.
+@@ sol
+(a) Người đại diện tối đa hóa $\alpha+ba-\tfrac k2a^2-\tfrac r2b^2V$, nên $a=\tfrac bk$. $\alpha$ chỉ chia tổng thặng dư $\tfrac bk-\tfrac{b^2}{2k}-\tfrac r2b^2V$, và người chủ chọn $b$ tối đa hóa tổng đó:
+$$b=\frac1{1+rkV}.$$
+Động cơ yếu đi khi ngại rủi ro hơn, khi nhiễu lớn hơn, hoặc khi nỗ lực ít phản ứng ($k$ lớn).
+
+(b) $d$ chỉ ảnh hưởng phương sai $\operatorname{Var}(b\varepsilon+d\eta)$, nhỏ nhất khi $d=-b\rho\sqrt{V/V_y}$, còn $b^2V(1-\rho^2)$. Vậy $b=\frac1{1+rkV(1-\rho^2)}$, lớn hơn ở (a) khi $\rho\ne0$. $d=0$ khi và chỉ khi $\rho=0$: khi đó $y$ không nói gì về $a$ sau khi biết $x$, đúng như (d).
+
+Hạn chế ở hợp đồng tuyến tính là một giả thiết: với hợp đồng tùy ý, bài toán chuẩn một kỳ này rơi vào bẫy Mirrlees ở trên. Holmström và Milgrom (1987) cho một mô hình liên tục theo thời gian, trong đó hợp đồng tối ưu tuyến tính theo tổng kết quả. (Trích dẫn.)
+===
+(a) The agent maximizes $\alpha+ba-\tfrac k2a^2-\tfrac r2b^2V$, so $a=\tfrac bk$. $\alpha$ only divides the total surplus $\tfrac bk-\tfrac{b^2}{2k}-\tfrac r2b^2V$, and the principal picks $b$ to maximize it:
+$$b=\frac1{1+rkV}.$$
+Incentives are weaker with more risk aversion, more noise, or less responsive effort (large $k$).
+
+(b) $d$ affects only the variance $\operatorname{Var}(b\varepsilon+d\eta)$, which is smallest at $d=-b\rho\sqrt{V/V_y}$ and equals $b^2V(1-\rho^2)$ there. So $b=\frac1{1+rkV(1-\rho^2)}$, larger than in (a) when $\rho\ne0$. $d=0$ if and only if $\rho=0$: then $y$ says nothing about $a$ once $x$ is known, as in (d).
+
+Restricting attention to linear contracts is an assumption: with arbitrary contracts this one-period normal problem falls into the Mirrlees trap above. Holmström and Milgrom (1987) give a continuous-time model in which the optimal contract is linear in the total outcome. (Cited.)
+@@ ex 3
+**Nhiều nhiệm vụ** (Holmström và Milgrom 1991). Một giáo viên chọn hai nỗ lực: luyện thi $a_1$ và dạy cách suy nghĩ $a_2$, tính so với mức sẽ làm khi không có thưởng, nên có thể âm. Chi phí bằng tiền là $\tfrac12(a_1^2+2\kappa a_1a_2+a_2^2)$, $\kappa\in[0,1)$. Nhà trường được $B_1a_1+B_2a_2$, $B_1,B_2>0$. Chỉ đo được $x=a_1+\varepsilon$, $\varepsilon\sim N(0,V)$. $u(w)=-e^{-rw}$, $w=\alpha+bx$, $b\ge0$. (a) Tìm phản ứng của $a_1,a_2$ theo $b$. (b) Tìm $b$ tối ưu. (c) Khi nào không nên thưởng gì, dù thưởng làm tăng $a_1$? (d) Làm phép đo $x$ chính xác hoàn toàn ($V\to0$) có đưa về kết quả tốt nhất không?
+===
+**Several tasks** (Holmström and Milgrom 1991). A teacher chooses two efforts, drilling for the test $a_1$ and teaching how to think $a_2$, measured from what would be done without a bonus, so they may be negative. The cost in money is $\tfrac12(a_1^2+2\kappa a_1a_2+a_2^2)$, $\kappa\in[0,1)$. The school gets $B_1a_1+B_2a_2$, $B_1,B_2>0$. Only $x=a_1+\varepsilon$, $\varepsilon\sim N(0,V)$, is measured. $u(w)=-e^{-rw}$, $w=\alpha+bx$, $b\ge0$. (a) Find how $a_1,a_2$ respond to $b$. (b) Find the optimal $b$. (c) When should there be no bonus at all, although a bonus raises $a_1$? (d) Does a perfectly precise measure ($V\to0$) restore the best outcome?
+@@ hint
+Điều kiện bậc nhất: $a_1+\kappa a_2=b$ và $\kappa a_1+a_2=0$.
+===
+First-order conditions: $a_1+\kappa a_2=b$ and $\kappa a_1+a_2=0$.
+@@ sol
+(a) Chi phí lồi chặt vì $\kappa^2<1$. $a_1=\frac b{1-\kappa^2}$, $a_2=-\frac{\kappa b}{1-\kappa^2}$: thưởng cho việc này kéo thời gian khỏi việc kia.
+
+(b) Chi phí tại đó là $\frac{b^2}{2(1-\kappa^2)}$. Tổng thặng dư
+$$\frac{(B_1-\kappa B_2)\,b}{1-\kappa^2}-\frac{b^2}{2(1-\kappa^2)}-\frac r2b^2V,\qquad b=\max\Big\{\frac{B_1-\kappa B_2}{1+rV(1-\kappa^2)},\,0\Big\}.$$
+
+(c) Khi $\kappa B_2\ge B_1$. Mỗi đơn vị $a_1$ tăng thêm làm mất $\kappa$ đơn vị $a_2$. Kết luận này không cần ngại rủi ro: nó đúng cả khi $rV=0$.
+
+(d) Không. Khi $V\to0$, $b\to\max(B_1-\kappa B_2,0)$ và $a_2\le0$, còn mức tốt nhất giải $a_1+\kappa a_2=B_1$, $\kappa a_1+a_2=B_2$, tức $a_2=\frac{B_2-\kappa B_1}{1-\kappa^2}$. Đo rất tốt một việc không thay được cho việc không đo được. Lương cố định ở nhiều nghề có thể là lựa chọn tối ưu, không phải vì thiếu số liệu.
+===
+(a) The cost is strictly convex because $\kappa^2<1$. $a_1=\frac b{1-\kappa^2}$, $a_2=-\frac{\kappa b}{1-\kappa^2}$: a reward for one task pulls time away from the other.
+
+(b) The cost at this choice is $\frac{b^2}{2(1-\kappa^2)}$. Total surplus is
+$$\frac{(B_1-\kappa B_2)\,b}{1-\kappa^2}-\frac{b^2}{2(1-\kappa^2)}-\frac r2b^2V,\qquad b=\max\Big\{\frac{B_1-\kappa B_2}{1+rV(1-\kappa^2)},\,0\Big\}.$$
+
+(c) When $\kappa B_2\ge B_1$. Each additional unit of $a_1$ costs $\kappa$ units of $a_2$. This does not require risk aversion: it holds even for $rV=0$.
+
+(d) No. As $V\to0$, $b\to\max(B_1-\kappa B_2,0)$ and $a_2\le0$, while the best outcome solves $a_1+\kappa a_2=B_1$, $\kappa a_1+a_2=B_2$, that is $a_2=\frac{B_2-\kappa B_1}{1-\kappa^2}$. Measuring one task very well does not make up for a task that is not measured. Fixed wages in many occupations may be an optimal choice and not a sign of missing data.
+@@ note $h$
+nghịch đảo của $u$: tiền cần để cho một mức lợi ích
+===
+inverse of $u$: the money needed for a given utility
+@@ note $\lambda,\ \mu$
+nhân tử của ràng buộc tham gia và của ràng buộc động cơ
+===
+multipliers of the participation and incentive constraints
+@@ note $V,\ \rho$
+trong bài tập: phương sai của nhiễu, và hệ số tương quan (không phải tỷ lệ chiết khấu)
+===
+in the exercises: variance of the noise, and a correlation coefficient (not a discount rate)
+@@ src stole-contracts | Theorems 1 and 2 (positive multiplier, monotone wage); Theorem 3 (value of information) | - | 5 | 2.1.1 | verified
+@@ src stole-contracts | Theorem 4 (Mirrlees); Theorem 5 (Rogerson); Remark 3 (Jewitt) | - | 9 | 2.1.1 | verified
+@@ src holmstrom-milgrom-1991 | Two-task teacher example; optimal commission with an unmeasured task | - | 32 | 2.3 | verified
+@@ src grossman-hart-1983 | Cost minimization in utilities | - | - | - | to_check
+@@ src holmstrom-1979 | Value of an additional signal | - | - | - | to_check
+@@ src rogerson-1985 | Validity of the first-order approach | - | 1357 | - | to_check
+@@ src shapiro-stiglitz-1984 | Equilibrium unemployment as a worker discipline device | - | - | - | to_check

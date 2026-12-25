@@ -1,4 +1,4 @@
-@@ id myerson-ironing | myerson-ironing | 2 | 2.4 | 1 | envelope
+@@ id myerson-ironing | myerson-ironing | 2 | 2.4 | 6 | revenue-equivalence envelope
 @@ title
 Virtual value và ironing
 ===

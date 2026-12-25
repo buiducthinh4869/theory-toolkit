@@ -1,0 +1,422 @@
+{
+ "id": "adverse-selection-akerlof",
+ "layer": 2,
+ "module": "2.4",
+ "order": 1,
+ "title": {
+  "vi": "Lựa chọn nghịch: thị trường của Akerlof",
+  "en": "Adverse selection: Akerlof's market"
+ },
+ "hook": {
+  "vi": "Với người mua, mỗi chiếc xe cũ đáng giá hơn 50% so với mức chủ xe đánh giá. Vì sao vẫn có thể không chiếc nào được bán? Một nhà nước cũng không thấy chất lượng xe có làm được gì hơn thị trường không?",
+  "en": "Every used car is worth 50% more to buyers than to its owner. Why can it still happen that no car is sold? Can a government that does not see quality either do better than the market?"
+ },
+ "intuition": {
+  "vi": "Người mua không phân biệt được xe tốt với xe xấu, nên cả thị trường chỉ có một giá. Người chịu bán là người coi xe của mình đáng giá ít hơn giá đó. Người mua biết vậy, nên chỉ trả giá trị trung bình của những chiếc xe được đem bán. Khi giá hạ, xe tốt nhất rút đi trước, trung bình giảm theo, và giá lại phải hạ.\n\nQuá trình dừng ở một điểm bất động: giá bằng giá trị trung bình của hàng được bán ở chính giá đó. Có thể không có điểm nào như vậy ngoài việc không trao đổi. Cũng có thể có nhiều điểm, và thị trường kẹt ở điểm thấp: giá thấp vì chất lượng thấp, chất lượng thấp vì giá thấp.",
+  "en": "Buyers cannot tell a good car from a bad one, so there is one price for all. The owners who sell are those who value their own car at less than that price. Buyers know this and pay only the average value of the cars on offer. When the price falls, the best cars leave first, the average falls with them, and the price has to fall again.\n\nThe process stops at a fixed point: a price equal to the average value of what is offered at that very price. There may be no such point except no trade. There may also be several, with the market stuck at a low one: the price is low because quality is low, and quality is low because the price is low."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "thị trường có chất lượng ẩn",
+    "en": "market with hidden quality"
+   },
+   "text": {
+    "vi": "Có một khối lượng $1$ người bán, mỗi người một đơn vị hàng. Chất lượng $\\theta$ là biến ngẫu nhiên thực mà chỉ người bán biết. Hàng đáng giá $r(\\theta)$ với người bán, $v(\\theta)$ với mọi người mua. $r,v$ đo được, bị chặn, và $r(\\theta)$ không có khối điểm (atom): $P(r(\\theta)=p)=0$ với mọi $p$. Người mua trung lập với rủi ro, đông hơn người bán, coi giá là cho trước. Lợi ích là giá trị hàng cộng tiền.",
+    "en": "There is a unit mass of sellers, each with one unit of a good. Quality $\\theta$ is a real random variable that only the seller knows. The unit is worth $r(\\theta)$ to its seller and $v(\\theta)$ to every buyer. $r,v$ are measurable and bounded, and $r(\\theta)$ has no atoms: $P(r(\\theta)=p)=0$ for every $p$. Buyers are risk neutral, outnumber the sellers and take the price as given. Utility is the value of the good plus money."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng có trao đổi",
+    "en": "equilibrium with trade"
+   },
+   "text": {
+    "vi": "Loại $\\theta$ bán ở giá $p$ khi $r(\\theta)\\le p$. Khi $P(r(\\theta)\\le p)>0$, đặt $m(p)=E[v(\\theta)\\,|\\,r(\\theta)\\le p]$. Giá $p$ là cân bằng có trao đổi nếu $P(r(\\theta)\\le p)>0$ và $p=m(p)$. (Nếu $p>m(p)$ không ai mua; nếu $p<m(p)$ mọi người mua đều muốn mua, nhiều hơn số hàng.)",
+    "en": "Type $\\theta$ sells at price $p$ when $r(\\theta)\\le p$. When $P(r(\\theta)\\le p)>0$, put $m(p)=E[v(\\theta)\\,|\\,r(\\theta)\\le p]$. A price $p$ is an equilibrium with trade if $P(r(\\theta)\\le p)>0$ and $p=m(p)$. (If $p>m(p)$ nobody buys; if $p<m(p)$ every buyer wants to buy, more than there are goods.)"
+   }
+  },
+  {
+   "term": {
+    "vi": "kế hoạch hai mức trả",
+    "en": "two-payment plan"
+   },
+   "text": {
+    "vi": "Nhà nước chỉ thấy món hàng có đổi chủ hay không: trả $t_1$ cho ai giao hàng, $t_0$ cho ai giữ hàng, rồi chuyển hàng cho người mua. Kế hoạch khả thi nếu người mua không lỗ, tức tổng tiền trả không vượt quá tổng giá trị $v$ của hàng nhận được.",
+    "en": "The government sees only whether a unit changes hands: it pays $t_1$ to those who hand over the good and $t_0$ to those who keep it, and passes the goods to buyers. The plan is feasible if buyers do not lose, that is, if total payments do not exceed the total value $v$ of the goods received."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Tồn tại.** Có cân bằng có trao đổi khi và chỉ khi có $p_0$ với $P(r(\\theta)\\le p_0)>0$ và $m(p_0)\\ge p_0$. Khi đó có một giá cân bằng cao nhất $p^*$. Có thể có nhiều cân bằng.\n\n(b) **Sụp đổ.** Cho $\\theta$ đều trên $[0,1]$, $r(\\theta)=\\theta$, $v(\\theta)=k\\theta$, $k>0$. Nếu $k<2$ thì không có cân bằng có trao đổi, dù khi $1<k<2$ mọi món hàng có $\\theta>0$ đều đáng được bán. Nếu $k=2$ thì mọi $p\\in(0,1]$ là giá cân bằng. Nếu $k>2$ thì cân bằng có trao đổi duy nhất là $p=k/2$, và mọi người đều bán.\n\n(c) **Hiệu quả có ràng buộc.** Trong hai cân bằng có trao đổi, cân bằng có giá cao hơn không làm loại nào kém đi và làm một nhóm có xác suất dương tốt hơn chặt. Nếu $r$ và $v$ cùng không giảm theo $\\theta$ (**lựa chọn nghịch**), không kế hoạch hai mức trả khả thi nào cải thiện Pareto cân bằng có giá $p^*$. Nếu không có cân bằng có trao đổi, không kế hoạch nào như vậy cải thiện Pareto tình trạng không trao đổi, dù $r,v$ có đơn điệu hay không.\n\n(d) **Bảo hiểm.** Mỗi người sẵn lòng trả $\\pi$ cho một hợp đồng cố định, và hợp đồng đó tốn của hãng chi phí kỳ vọng $c$ (bị chặn). $\\pi$ có mật độ $h$ liên tục, dương trên $[\\underline\\pi,\\bar\\pi]$. $MC(p)=E[c\\,|\\,\\pi=p]$ liên tục, $AC(p)=E[c\\,|\\,\\pi\\ge p]$. Các hãng cạnh tranh nên giá cân bằng thỏa $p=AC(p)$. Cho $p^e\\in(\\underline\\pi,\\bar\\pi)$ là một giá cân bằng. Nếu $MC$ tăng chặt theo $p$ (lựa chọn nghịch) thì $MC(p^e)<p^e$: những người ngay dưới ngưỡng không được bảo hiểm dù sẵn lòng trả nhiều hơn chi phí của họ, và thặng dư mất đi ít nhất là\n$$\\int_{\\underline\\pi}^{p^e}\\max\\{\\pi-MC(\\pi),0\\}\\,h(\\pi)\\,d\\pi>0.$$\nNếu $MC$ giảm chặt (**lựa chọn thuận**, advantageous selection) thì $MC(p^e)>p^e$: những người ngay trên ngưỡng được bảo hiểm dù chi phí của họ lớn hơn mức họ sẵn lòng trả.",
+  "en": "(a) **Existence.** An equilibrium with trade exists if and only if there is $p_0$ with $P(r(\\theta)\\le p_0)>0$ and $m(p_0)\\ge p_0$. In that case there is a highest equilibrium price $p^*$. There can be several equilibria.\n\n(b) **Collapse.** Let $\\theta$ be uniform on $[0,1]$, $r(\\theta)=\\theta$, $v(\\theta)=k\\theta$, $k>0$. If $k<2$ there is no equilibrium with trade, although for $1<k<2$ every unit with $\\theta>0$ ought to be sold. If $k=2$, every $p\\in(0,1]$ is an equilibrium price. If $k>2$, the only equilibrium with trade is $p=k/2$, and everyone sells.\n\n(c) **Constrained efficiency.** Of two equilibria with trade, the one with the higher price leaves no type worse off and makes a group of positive probability strictly better off. If $r$ and $v$ are both nondecreasing in $\\theta$ (**adverse selection**), no feasible two-payment plan is a Pareto improvement on the equilibrium with price $p^*$. If there is no equilibrium with trade, no such plan is a Pareto improvement on no trade, whether or not $r,v$ are monotone.\n\n(d) **Insurance.** Each person is willing to pay $\\pi$ for one fixed contract, which has expected cost $c$ (bounded) for the insurer. $\\pi$ has a continuous density $h$, positive on $[\\underline\\pi,\\bar\\pi]$. $MC(p)=E[c\\,|\\,\\pi=p]$ is continuous, and $AC(p)=E[c\\,|\\,\\pi\\ge p]$. Insurers compete, so an equilibrium price satisfies $p=AC(p)$. Let $p^e\\in(\\underline\\pi,\\bar\\pi)$ be an equilibrium price. If $MC$ is strictly increasing in $p$ (adverse selection), then $MC(p^e)<p^e$: the people just below the margin are not insured although they would pay more than they cost, and the surplus lost is at least\n$$\\int_{\\underline\\pi}^{p^e}\\max\\{\\pi-MC(\\pi),0\\}\\,h(\\pi)\\,d\\pi>0.$$\nIf $MC$ is strictly decreasing (**advantageous selection**), then $MC(p^e)>p^e$: the people just above the margin are insured although they cost more than they are willing to pay."
+ },
+ "conditions": [
+  {
+   "viz_key": "gains",
+   "cond": {
+    "vi": "Khoảng cách giá trị đủ lớn: $m(p_0)\\ge p_0$ ở một giá $p_0$ (cho (a))",
+    "en": "A large enough gap in values: $m(p_0)\\ge p_0$ at some price $p_0$ (for (a))"
+   },
+   "role": {
+    "vi": "Có ít nhất một giá mà ở đó hàng được đem bán đáng với giá phải trả.",
+    "en": "At one price at least, the goods on offer are worth what they cost."
+   },
+   "counterexample": {
+    "vi": "$\\theta$ đều trên $[0,1]$, $r=\\theta$, $v=1{,}5\\,\\theta$. Ở giá $p\\le1$ chỉ xe có $\\theta\\le p$ được bán, trung bình đáng giá $1{,}5\\cdot\\tfrac p2=0{,}75p<p$. Ở giá trên $1$ mọi xe được bán và trung bình đáng giá $0{,}75$. Không giá nào có trao đổi. Phần lợi bị mất là $E[0{,}5\\,\\theta]=0{,}25$ cho mỗi xe.",
+    "en": "$\\theta$ is uniform on $[0,1]$, $r=\\theta$, $v=1.5\\,\\theta$. At a price $p\\le1$ only cars with $\\theta\\le p$ are offered, worth $1.5\\cdot\\tfrac p2=0.75p<p$ on average. At a price above $1$ every car is offered and the average value is $0.75$. No price supports trade. The lost gain is $E[0.5\\,\\theta]=0.25$ per car."
+   },
+   "weaker": {
+    "vi": "Điều kiện đủ dễ kiểm tra: $\\theta$ có mật độ dương trên $[\\underline\\theta,\\bar\\theta]$, $r,v$ liên tục, $r$ tăng chặt, và $v(\\underline\\theta)>r(\\underline\\theta)$. Khi đó $m(p)\\to v(\\underline\\theta)$ khi $p$ giảm về $r(\\underline\\theta)$. Vậy trong lớp này, sụp đổ hoàn toàn chỉ xảy ra khi loại thấp nhất không lợi gì từ trao đổi, như $\\theta=0$ ở trên.",
+    "en": "An easy sufficient condition: $\\theta$ has a positive density on $[\\underline\\theta,\\bar\\theta]$, $r,v$ are continuous, $r$ is strictly increasing and $v(\\underline\\theta)>r(\\underline\\theta)$. Then $m(p)\\to v(\\underline\\theta)$ as $p$ falls to $r(\\underline\\theta)$. So in this class complete collapse requires that the lowest type gains nothing from trade, like $\\theta=0$ above."
+   }
+  },
+  {
+   "viz_key": "adverse",
+   "cond": {
+    "vi": "Lựa chọn nghịch: $r$ và $v$ cùng không giảm theo $\\theta$ (cho (c))",
+    "en": "Adverse selection: $r$ and $v$ both nondecreasing in $\\theta$ (for (c))"
+   },
+   "role": {
+    "vi": "Khi ngưỡng bán hạ xuống, hàng còn lại không tốt hơn. Vì vậy hạ ngưỡng không đem lại cho người bán nhiều hơn $p^*$.",
+    "en": "When the selling threshold falls, the goods that remain are no better. So lowering it does not give the sellers more than $p^*$."
+   },
+   "counterexample": {
+    "vi": "Lựa chọn thuận: $\\theta$ đều trên $[0,1]$, $r=\\theta$, $v=1{,}8(1-\\theta)$. $m(p)=1{,}8-0{,}9p$, $p^*=\\tfrac{18}{19}=0{,}947$. Món ở ngưỡng đáng giá $0{,}947$ với người bán mà chỉ $0{,}095$ với người mua. Kế hoạch $t_1=1{,}029$, $t_0=0{,}329$: loại có $\\theta\\le0{,}7$ giao hàng, người mua nhận $0{,}7\\cdot1{,}17=0{,}819$, đúng bằng tiền trả $0{,}7\\cdot1{,}029+0{,}3\\cdot0{,}329$. Mọi loại đều tốt hơn chặt.",
+    "en": "Advantageous selection: $\\theta$ is uniform on $[0,1]$, $r=\\theta$, $v=1.8(1-\\theta)$. $m(p)=1.8-0.9p$, $p^*=\\tfrac{18}{19}=0.947$. The marginal unit is worth $0.947$ to its seller and only $0.095$ to buyers. Take $t_1=1.029$, $t_0=0.329$: types with $\\theta\\le0.7$ hand over the good, buyers receive $0.7\\cdot1.17=0.819$, exactly the payments $0.7\\cdot1.029+0.3\\cdot0.329$. Every type is strictly better off."
+   },
+   "weaker": {
+    "vi": "Chứng minh chỉ dùng một hệ quả: $m(s)\\le p^*$ với mọi $s\\le p^*$ có hàng được bán.",
+    "en": "The proof uses only one consequence: $m(s)\\le p^*$ for every $s\\le p^*$ at which something is sold."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mỗi món hàng hoặc được bán trọn, hoặc không (cho (c))",
+    "en": "Each unit is either sold whole or not at all (for (c))"
+   },
+   "role": {
+    "vi": "Buộc mọi món được bán có cùng một giá, trên thị trường cũng như trong kế hoạch.",
+    "en": "It forces one price on all units sold, in the market and in the plan."
+   },
+   "counterexample": {
+    "vi": "**Xổ số.** Loại $(r,v)=(0,1)$ chiếm $0{,}6$, loại $(2,3)$ chiếm $0{,}4$. Cân bằng duy nhất là $p^*=1$, chỉ loại đầu bán. Bây giờ trả $1$ cho mỗi người bán, và để họ chọn giao hàng chắc chắn hoặc giao với xác suất $\\tfrac12$. Loại đầu giao chắc chắn, vẫn được $1$. Loại sau chọn cách thứ hai, được $1+\\tfrac12\\cdot2=2$ như cũ. Người mua lãi $0{,}4\\,(\\tfrac12\\cdot3-1)=0{,}2$. (Ví dụ có khối điểm, nhưng mức lãi dương chặt nên làm trơn $r$ một chút không đổi kết luận.)",
+    "en": "**A lottery.** Type $(r,v)=(0,1)$ has share $0.6$ and type $(2,3)$ has share $0.4$. The only equilibrium is $p^*=1$, where only the first type sells. Now pay $1$ to every seller and let them choose between handing over the good for sure and doing so with probability $\\tfrac12$. The first type hands it over for sure and still gets $1$. The second takes the other option and gets $1+\\tfrac12\\cdot2=2$, as before. Buyers gain $0.4\\,(\\tfrac12\\cdot3-1)=0.2$. (The example has atoms, but the gain is strictly positive, so smoothing $r$ slightly does not change the conclusion.)"
+   },
+   "weaker": {
+    "vi": "Khi được dùng xác suất và có cam kết đầy đủ, các cơ chế ở điểm cực biên của tập lợi ích có dạng bậc thang: bán chắc chắn, rồi có thể bán với một xác suất cố định, rồi không bán (Samuelson 1984, Myerson 1985; xem Gerardi, Hörner và Maestri 2014, Định lý 1). (Trích dẫn.)",
+    "en": "When probabilities can be used and commitment is full, the mechanisms at the extreme points of the payoff set are step functions: sale for sure, then possibly sale with one fixed probability, then no sale (Samuelson 1984, Myerson 1985; see Gerardi, Hörner and Maestri 2014, Theorem 1). (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$r(\\theta)$ không có khối điểm (cho (a))",
+    "en": "$r(\\theta)$ has no atoms (for (a))"
+   },
+   "role": {
+    "vi": "Lượng bán và chất lượng trung bình thay đổi liên tục theo giá.",
+    "en": "Quantity and average quality change continuously with the price."
+   },
+   "counterexample": {
+    "vi": "Hai loại, mỗi loại một nửa: $(r,v)=(0{,}2;\\,0{,}9)$ và $(0{,}7;\\,0{,}3)$. $m(p)=0{,}9>p$ khi $0{,}2\\le p<0{,}7$ và $m(p)=0{,}6<p$ khi $p\\ge0{,}7$. Đường $m$ nhảy qua đường chéo, không có cân bằng.",
+    "en": "Two types, half each: $(r,v)=(0.2,\\,0.9)$ and $(0.7,\\,0.3)$. $m(p)=0.9>p$ for $0.2\\le p<0.7$ and $m(p)=0.6<p$ for $p\\ge0.7$. The curve $m$ jumps across the diagonal, and there is no equilibrium."
+   },
+   "weaker": {
+    "vi": "Cho phép chỉ một phần nhóm bàng quan bán thì cân bằng trở lại: $p=0{,}7$, một nửa loại sau bán, trung bình $\\tfrac{0{,}5\\cdot0{,}9+0{,}25\\cdot0{,}3}{0{,}75}=0{,}7$. Cũng không cần giả thiết này nếu $v(\\theta)\\ge r(\\theta)$ với mọi loại: khi đó lãi của người mua chỉ có thể nhảy lên tại khối điểm.",
+    "en": "If only part of the indifferent group may sell, equilibrium returns: $p=0.7$, half of the second type sells, and the average is $\\tfrac{0.5\\cdot0.9+0.25\\cdot0.3}{0.75}=0.7$. The assumption is not needed either if $v(\\theta)\\ge r(\\theta)$ for every type: then the buyers' profit can only jump up at an atom."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Theo dõi lãi của người mua khi giá tăng: giá cao nhất mà họ chưa lỗ là một cân bằng. (b) Tính trực tiếp. (c) Một kế hoạch hai mức trả chỉ gồm một ngưỡng $s=t_1-t_0$ và một khoản $t_0$ cho mọi người, không vượt quá lãi của người mua ở ngưỡng đó. Ngưỡng trên $p^*$ thì lãi âm và người giữ hàng thiệt. Ngưỡng dưới $p^*$ thì hàng không tốt hơn và người bán thiệt. (d) So một trung bình với giá trị ở ngưỡng.",
+  "en": "(a) Follow the buyers' profit as the price rises: the highest price at which they do not yet lose is an equilibrium. (b) Direct computation. (c) A two-payment plan is just a threshold $s=t_1-t_0$ and an amount $t_0$ for everyone, at most the buyers' profit at that threshold. Above $p^*$ this profit is negative and those who keep the good lose. Below $p^*$ the goods are no better and those who sell lose. (d) Compare an average with the value at the margin."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a). Đặt $\\phi(p)=E[(v(\\theta)-p)\\,1\\{r(\\theta)\\le p\\}]$, lãi của người mua ở giá $p$. Hơn nữa, $\\phi(p)<0$ với mọi $p>p^*$.",
+    "en": "**Step 1.** (a). Put $\\phi(p)=E[(v(\\theta)-p)\\,1\\{r(\\theta)\\le p\\}]$, the buyers' profit at price $p$. Moreover, $\\phi(p)<0$ for every $p>p^*$."
+   },
+   "argument": {
+    "vi": "Nếu $p$ là cân bằng có trao đổi thì $p_0=p$ thỏa điều kiện. Ngược lại, cho $p_0$ như trong (a). Khi $p_n\\to p$, $1\\{r\\le p_n\\}\\to1\\{r\\le p\\}$ trừ trên tập $\\{r=p\\}$ có xác suất $0$. $r,v$ bị chặn, nên $\\phi$ liên tục (hội tụ bị chặn). $S=\\{p\\ge p_0:\\phi(p)\\ge0\\}$ đóng và chứa $p_0$. Với $p\\ge p_0$ có $P(r\\le p)>0$, nên $\\phi(p)<0$ khi $p>\\sup v$: $S$ bị chặn. Gọi $p^*=\\max S$. $\\phi<0$ bên phải $p^*$ và $\\phi$ liên tục, nên $\\phi(p^*)=0$, tức $m(p^*)=p^*$. Giá $p>p^*$ có $\\phi(p)<0$ nên không là cân bằng. Bài tập 2 cho một thị trường có ba cân bằng.",
+    "en": "If $p$ is an equilibrium with trade, $p_0=p$ satisfies the condition. Conversely, let $p_0$ be as in (a). When $p_n\\to p$, $1\\{r\\le p_n\\}\\to1\\{r\\le p\\}$ except on the set $\\{r=p\\}$ of probability $0$. $r,v$ are bounded, so $\\phi$ is continuous (bounded convergence). $S=\\{p\\ge p_0:\\phi(p)\\ge0\\}$ is closed and contains $p_0$. For $p\\ge p_0$ one has $P(r\\le p)>0$, so $\\phi(p)<0$ when $p>\\sup v$: $S$ is bounded. Let $p^*=\\max S$. $\\phi<0$ to the right of $p^*$ and $\\phi$ is continuous, so $\\phi(p^*)=0$, that is $m(p^*)=p^*$. A price $p>p^*$ has $\\phi(p)<0$ and is not an equilibrium. Exercise 2 has a market with three equilibria."
+   },
+   "uses": [
+    1,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b).",
+    "en": "**Step 2.** (b)."
+   },
+   "argument": {
+    "vi": "$m(p)=kE[\\theta\\,|\\,\\theta\\le p]=\\tfrac k2p$ khi $0<p\\le1$, và $m(p)=\\tfrac k2$ khi $p\\ge1$. Trên $(0,1]$, $m(p)=p$ đúng với mọi $p$ nếu $k=2$ và không đúng với $p$ nào nếu $k\\ne2$. Trên $(1,\\infty)$ nó cho $p=\\tfrac k2$, cần $k>2$, và khi đó mọi loại có $\\theta\\le1<p$ nên đều bán. Khi $1<k<2$, mỗi món có $\\theta>0$ đem lại $(k-1)\\theta>0$ nếu đổi chủ.",
+    "en": "$m(p)=kE[\\theta\\,|\\,\\theta\\le p]=\\tfrac k2p$ for $0<p\\le1$ and $m(p)=\\tfrac k2$ for $p\\ge1$. On $(0,1]$, $m(p)=p$ holds for every $p$ if $k=2$ and for no $p$ if $k\\ne2$. On $(1,\\infty)$ it gives $p=\\tfrac k2$, which needs $k>2$, and then every type has $\\theta\\le1<p$ and sells. When $1<k<2$, each unit with $\\theta>0$ would yield $(k-1)\\theta>0$ if it changed hands."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Dưới lựa chọn nghịch, $m(s)\\le p^*$ với mọi $s\\le p^*$ có $P(r\\le s)>0$.",
+    "en": "**Step 3.** Under adverse selection, $m(s)\\le p^*$ for every $s\\le p^*$ with $P(r\\le s)>0$."
+   },
+   "argument": {
+    "vi": "Trên tập $\\{r(\\theta)\\le p^*\\}$, $v(\\theta)$ không giảm theo $\\theta$ và $1\\{r(\\theta)\\le s\\}$ không tăng theo $\\theta$. Hiệp phương sai của một hàm không giảm và một hàm không tăng của cùng một biến thì không dương. Vậy $E[v\\,1\\{r\\le s\\}\\,|\\,r\\le p^*]\\le m(p^*)\\,P(r\\le s\\,|\\,r\\le p^*)$. Chia hai vế cho xác suất cuối: $m(s)\\le m(p^*)=p^*$.",
+    "en": "On the set $\\{r(\\theta)\\le p^*\\}$, $v(\\theta)$ is nondecreasing in $\\theta$ and $1\\{r(\\theta)\\le s\\}$ is nonincreasing in $\\theta$. The covariance of a nondecreasing and a nonincreasing function of the same variable is nonpositive. So $E[v\\,1\\{r\\le s\\}\\,|\\,r\\le p^*]\\le m(p^*)\\,P(r\\le s\\,|\\,r\\le p^*)$. Divide by the last probability: $m(s)\\le m(p^*)=p^*$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (c).",
+    "en": "**Step 4.** (c)."
+   },
+   "argument": {
+    "vi": "**Xếp hạng.** Ở giá cân bằng $p$, loại $\\theta$ được $\\max(p,r(\\theta))$ và người mua lãi $0$. Nếu $p<p'$ thì $\\max(p',r)\\ge\\max(p,r)$, và chặt khi $r(\\theta)<p'$, một tập có xác suất ít nhất $P(r\\le p)>0$.\n\n**Kế hoạch.** Đặt $s=t_1-t_0$ và $G=P(r\\le s)$. Trừ một tập có xác suất $0$, loại $\\theta$ giao hàng khi và chỉ khi $r(\\theta)\\le s$, và được $t_0+\\max(s,r(\\theta))$. Người mua không lỗ nghĩa là $t_0\\le\\phi(s)$. Giả sử không loại nào kém đi so với cân bằng $p^*$. Cần chỉ ra không ai được hơn, kể cả người mua.\n\n*Khi $s>p^*$.* Theo bước 1, $t_0\\le\\phi(s)<0$. Loại có $r(\\theta)>s$ được $t_0+r(\\theta)<r(\\theta)$, nên các loại đó có xác suất $0$: mọi người giao hàng và được $t_1\\le E[v]$. Gọi $\\bar r$ là cận trên đúng cốt yếu của $r(\\theta)$. Nếu $\\bar r>p^*$ thì $E[v]-\\bar r=\\phi(\\bar r)<0$, nên các loại có $r(\\theta)>E[v]$, một nhóm có xác suất dương, bị thiệt: trái giả sử. Nếu $\\bar r\\le p^*$, ở cân bằng ai cũng được $p^*=m(p^*)=E[v]$. Vậy $t_1=E[v]$, không ai được hơn.\n\n*Khi $s\\le p^*$ và $G>0$.* Theo bước 3, $t_0+s\\le G\\,m(s)+(1-G)s\\le p^*$. Các loại có $r(\\theta)\\le s$ đang được $p^*$, nên mọi dấu đều là bằng: người mua lãi $0$, và hoặc $s=p^*$, $t_0=0$, hoặc $G=1$, $t_1=p^*$. Cả hai cho đúng lợi ích ở cân bằng.\n\n*Khi $G=0$.* Không ai giao hàng, nên $t_0\\le0$ và mỗi loại được không quá $r(\\theta)$. Các loại có $r(\\theta)<p^*$, một nhóm có xác suất dương, bị thiệt: trái giả sử.\n\n**Không có cân bằng có trao đổi.** Theo (a), $\\phi(s)<0$ mỗi khi $G>0$. Lập luận của trường hợp $s>p^*$ dùng lại được, với $E[v]<\\bar r$. Khi $G=0$, không loại nào thiệt buộc $t_0=0$, và không gì thay đổi.",
+    "en": "**Ranking.** At an equilibrium price $p$ type $\\theta$ gets $\\max(p,r(\\theta))$ and buyers earn $0$. If $p<p'$, then $\\max(p',r)\\ge\\max(p,r)$, strictly when $r(\\theta)<p'$, a set of probability at least $P(r\\le p)>0$.\n\n**Plans.** Put $s=t_1-t_0$ and $G=P(r\\le s)$. Except on a set of probability $0$, type $\\theta$ hands over the good if and only if $r(\\theta)\\le s$, and gets $t_0+\\max(s,r(\\theta))$. That buyers do not lose means $t_0\\le\\phi(s)$. Suppose no type is worse off than in the equilibrium $p^*$. It has to be shown that nobody gains, buyers included.\n\n*When $s>p^*$.* By step 1, $t_0\\le\\phi(s)<0$. A type with $r(\\theta)>s$ gets $t_0+r(\\theta)<r(\\theta)$, so these types have probability $0$: everyone hands over the good and gets $t_1\\le E[v]$. Let $\\bar r$ be the essential supremum of $r(\\theta)$. If $\\bar r>p^*$, then $E[v]-\\bar r=\\phi(\\bar r)<0$, so the types with $r(\\theta)>E[v]$, a group of positive probability, lose, against the supposition. If $\\bar r\\le p^*$, everyone gets $p^*=m(p^*)=E[v]$ in equilibrium. So $t_1=E[v]$ and nobody gains.\n\n*When $s\\le p^*$ and $G>0$.* By step 3, $t_0+s\\le G\\,m(s)+(1-G)s\\le p^*$. The types with $r(\\theta)\\le s$ get $p^*$ in equilibrium, so every inequality is an equality: buyers earn $0$, and either $s=p^*$, $t_0=0$, or $G=1$, $t_1=p^*$. Both give exactly the equilibrium payoffs.\n\n*When $G=0$.* Nobody hands over the good, so $t_0\\le0$ and each type gets at most $r(\\theta)$. The types with $r(\\theta)<p^*$, a group of positive probability, lose, against the supposition.\n\n**No equilibrium with trade.** By (a), $\\phi(s)<0$ whenever $G>0$. The argument for $s>p^*$ applies again, with $E[v]<\\bar r$. When $G=0$, that no type loses forces $t_0=0$, and nothing changes."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d).",
+    "en": "**Step 5.** (d)."
+   },
+   "argument": {
+    "vi": "Theo kỳ vọng lặp (thẻ Kỳ vọng có điều kiện, phần (c)), $AC(p)=E[MC(\\pi)\\,|\\,\\pi\\ge p]$. Nếu $MC$ tăng chặt thì $MC(\\pi)>MC(p^e)$ với mọi $\\pi>p^e$, một tập có xác suất dương vì $p^e<\\bar\\pi$. Vậy $p^e=AC(p^e)>MC(p^e)$. $MC$ liên tục nên $\\pi>MC(\\pi)$ trên một khoảng ngay bên trái $p^e$. Những người đó không mua, và tích phân dương. Nếu $MC$ giảm chặt, mọi dấu đảo lại, và $\\pi<MC(\\pi)$ ngay bên phải $p^e$.\n\nBảo hiểm nằm trong mô hình trên: người mua bảo hiểm bán rủi ro của mình. Đặt $\\theta=-\\pi$, $r(\\theta)=\\theta$, $v(\\theta)=-MC(-\\theta)$ và giá là $-p$, thì $m(-p)=-AC(p)$. Hai nghĩa của lựa chọn nghịch trùng nhau, và (a), (c) áp dụng với phí cân bằng thấp nhất ở vai trò của $p^*$.",
+    "en": "By iterated expectations (card on conditional expectation, part (c)), $AC(p)=E[MC(\\pi)\\,|\\,\\pi\\ge p]$. If $MC$ is strictly increasing, $MC(\\pi)>MC(p^e)$ for all $\\pi>p^e$, a set of positive probability because $p^e<\\bar\\pi$. So $p^e=AC(p^e)>MC(p^e)$. $MC$ is continuous, so $\\pi>MC(\\pi)$ on an interval just to the left of $p^e$. These people do not buy, and the integral is positive. If $MC$ is strictly decreasing, all signs are reversed, and $\\pi<MC(\\pi)$ just to the right of $p^e$.\n\nInsurance is a case of the model above: a person who buys insurance sells their risk. With $\\theta=-\\pi$, $r(\\theta)=\\theta$, $v(\\theta)=-MC(-\\theta)$ and the price $-p$, one has $m(-p)=-AC(p)$. The two meanings of adverse selection agree, and (a), (c) apply with the lowest equilibrium premium in the role of $p^*$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Akerlof (1970)",
+    "en": "Akerlof (1970)"
+   },
+   "where": {
+    "vi": "Mục II.B là phần (b) ở một thang khác: chất lượng đều trên $[0,2]$, người mua đánh giá xe cao gấp $\\tfrac32$ lần. Ở giá $p$ chất lượng trung bình là $\\tfrac p2$, người mua chỉ trả $\\tfrac34p$, nên không giá nào có trao đổi. Mục II.C giải lại với thông tin cân xứng để đo phần lợi bị mất.",
+    "en": "Section II.B is part (b) on another scale: quality is uniform on $[0,2]$ and buyers value a car $\\tfrac32$ times as much. At price $p$ average quality is $\\tfrac p2$ and buyers pay only $\\tfrac34p$, so no price supports trade. Section II.C solves the model again with symmetric information to measure the lost gains."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Hackmann, Kolstad và Kowalski (2015)",
+    "en": "Hackmann, Kolstad and Kowalski (2015)"
+   },
+   "where": {
+    "vi": "Bài dùng khung (d) và thêm khoản phạt đối với người không mua. Khoản phạt nâng đường cầu, đưa thị trường đi dọc theo $AC$. Sau cải cách ở Massachusetts, tỷ lệ có bảo hiểm trên thị trường cá nhân tăng, còn chi phí trung bình của người được bảo hiểm giảm khoảng $8{,}7\\%$. $AC$ giảm khi thêm người mua là dấu hiệu của lựa chọn nghịch.",
+    "en": "The paper uses framework (d) and adds a penalty for not buying. The penalty raises the demand curve and moves the market along $AC$. After the Massachusetts reform, coverage in the individual market rose and the average cost of the insured fell by about $8.7\\%$. An $AC$ that falls as more people buy is the sign of adverse selection."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Stiglitz và Weiss (1981)",
+    "en": "Stiglitz and Weiss (1981)"
+   },
+   "where": {
+    "vi": "Lãi suất là giá, và khi nó tăng, người vay an toàn rút đi trước. Ví dụ: mỗi người cần vay $1$, không có vốn riêng; một nửa chắc chắn thu $2$, nửa kia thu $2{,}8$ với xác suất $\\tfrac12$ và $0$ nếu không. Khi khoản phải trả là $R\\le2$, ngân hàng thu trung bình $\\tfrac34R$. Khi $R>2$, chỉ nhóm sau còn vay và ngân hàng thu $\\tfrac12R\\le1{,}4$. Mức cao nhất là $1{,}5$ tại $R=2$, nên ngân hàng không tăng lãi suất dù phải từ chối bớt người xin vay: hạn chế tín dụng (credit rationing).",
+    "en": "The interest rate is a price, and as it rises the safe borrowers leave first. For example, each borrower needs $1$ and has no funds; half earn $2$ for sure, the others earn $2.8$ with probability $\\tfrac12$ and $0$ otherwise. For a repayment $R\\le2$ the bank collects $\\tfrac34R$ on average. For $R>2$ only the second group borrows and the bank collects $\\tfrac12R\\le1.4$. The highest revenue is $1.5$ at $R=2$, so the bank does not raise the rate even while it turns applicants away: credit rationing."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Cho rằng thông tin lệch luôn làm thị trường biến mất.** Nếu loại thấp nhất lợi chặt từ trao đổi (và có mật độ, liên tục như ở điều kiện 1) thì vẫn có trao đổi, chỉ là có thể quá ít. Với chất lượng đều trên $[0{,}2;\\,1]$ và $v=1{,}5\\,\\theta$, giá là $0{,}6$ và một nửa số xe được bán (bài tập 1).",
+   "en": "**Thinking that hidden information always makes the market vanish.** If the lowest type gains strictly from trade (with a density and continuity as in condition 1) there is trade, though possibly too little of it. With quality uniform on $[0.2,\\,1]$ and $v=1.5\\,\\theta$, the price is $0.6$ and half of the cars are sold (exercise 1)."
+  },
+  {
+   "vi": "**Đọc (c) thành nhà nước không làm được gì.** (c) chỉ nói về cải thiện Pareto bằng hai mức trả. Buộc mọi người mua bảo hiểm có thể tăng tổng thặng dư nhưng làm người ít rủi ro thiệt (bài tập 3). Và khi thị trường kẹt ở một cân bằng thấp, lời hứa mua ở giá $p^*$ có thể đưa mọi người lên cân bằng cao.",
+   "en": "**Reading (c) as saying that the government can do nothing.** (c) is only about Pareto improvements with two payments. A mandate to buy insurance can raise total surplus and still hurt low-risk people (exercise 3). And when the market is stuck at a low equilibrium, a promise to buy at $p^*$ can move everyone to the high one."
+  },
+  {
+   "vi": "**Nhầm trung bình với giá trị ở ngưỡng.** Cân bằng so giá với trung bình, $m$ hoặc $AC$. Hiệu quả so giá với đơn vị ở ngưỡng, $v$ hoặc $MC$. Thấy người mua bảo hiểm tốn kém hơn người không mua cũng chưa đủ để kết luận có lựa chọn nghịch: chính việc có bảo hiểm có thể làm chi phí tăng (rủi ro đạo đức). Phải so những người có cùng một hợp đồng, như ở bài tập 3(d). Và biết có lựa chọn nghịch vẫn chưa biết tổn thất lớn hay nhỏ: còn cần đường cầu.",
+   "en": "**Confusing the average with the value at the margin.** Equilibrium compares the price with an average, $m$ or $AC$. Efficiency compares it with the marginal unit, $v$ or $MC$. Seeing that the insured cost more than the uninsured does not even prove adverse selection: being insured may itself raise costs (moral hazard). One has to compare people who hold the same contract, as in exercise 3(d). And knowing that there is adverse selection does not tell whether the loss is large or small: that also needs the demand curve."
+  }
+ ],
+ "prereqs": [
+  "bayesian-nash",
+  "conditional-expectation"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$\\theta$ đều trên $[0,1]$, $r=\\theta$, $v=1{,}5\\,\\theta$. (a) Giả sử người bán cũng không biết $\\theta$. Tìm giá và lượng bán, so với phản ví dụ ở trên. (b) Chất lượng đều trên $[\\theta_0,1]$ với $0<\\theta_0<1$. Tìm cân bằng, rồi thay $\\theta_0=0{,}2$. (c) Phân phối là $F(\\theta)=\\theta^a$ trên $[0,1]$, $a>0$, và $v=k\\theta$. Với $k$ nào có trao đổi?",
+    "en": "$\\theta$ is uniform on $[0,1]$, $r=\\theta$, $v=1.5\\,\\theta$. (a) Suppose sellers do not know $\\theta$ either. Find the price and the quantity sold, and compare with the counterexample above. (b) Quality is uniform on $[\\theta_0,1]$ with $0<\\theta_0<1$. Find the equilibrium, then put $\\theta_0=0.2$. (c) The distribution is $F(\\theta)=\\theta^a$ on $[0,1]$, $a>0$, and $v=k\\theta$. For which $k$ is there trade?"
+   },
+   "hints": [
+    {
+     "vi": "(b) $m(p)=0{,}75(\\theta_0+p)$ khi $\\theta_0<p\\le1$. (c) $E[\\theta\\,|\\,\\theta\\le p]=\\frac a{a+1}p$.",
+     "en": "(b) $m(p)=0.75(\\theta_0+p)$ for $\\theta_0<p\\le1$. (c) $E[\\theta\\,|\\,\\theta\\le p]=\\frac a{a+1}p$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Người bán giữ xe nếu giá dưới $E\\theta=0{,}5$. Người mua trả $E[1{,}5\\,\\theta]=0{,}75$. Mọi xe được bán ở giá $0{,}75$, không mất gì. Hai bên cùng không biết thì thị trường vẫn chạy. Thông tin lệch mới làm nó sụp.\n\n(b) $0{,}75(\\theta_0+p)=p$ cho $p=3\\theta_0$, hợp lệ khi $\\theta_0\\le\\tfrac13$. Nếu $\\theta_0>\\tfrac13$, mọi người bán và $p=0{,}75(1+\\theta_0)>1$. Với $\\theta_0=0{,}2$: $p=0{,}6$, tỷ lệ bán là $\\frac{0{,}6-0{,}2}{0{,}8}=\\tfrac12$.\n\n(c) $m(p)=\\frac{ka}{a+1}p$ khi $p\\le1$, nên có trao đổi khi và chỉ khi $k\\ge1+\\tfrac1a$. Phân phối đều là $a=1$. Càng nhiều xe tốt ($a$ lớn) thì thị trường càng khó sụp: với $a=3$, $k=1{,}5$, mọi xe được bán ở giá $1{,}5\\cdot\\tfrac34=1{,}125$.",
+    "en": "(a) A seller keeps the car if the price is below $E\\theta=0.5$. Buyers pay $E[1.5\\,\\theta]=0.75$. Every car is sold at $0.75$ and nothing is lost. When neither side knows, the market works. It is the asymmetry that makes it collapse.\n\n(b) $0.75(\\theta_0+p)=p$ gives $p=3\\theta_0$, valid for $\\theta_0\\le\\tfrac13$. If $\\theta_0>\\tfrac13$, everyone sells and $p=0.75(1+\\theta_0)>1$. With $\\theta_0=0.2$, $p=0.6$ and the share sold is $\\frac{0.6-0.2}{0.8}=\\tfrac12$.\n\n(c) $m(p)=\\frac{ka}{a+1}p$ for $p\\le1$, so there is trade if and only if $k\\ge1+\\tfrac1a$. The uniform case is $a=1$. The more good cars there are (large $a$), the harder it is for the market to collapse: with $a=3$, $k=1.5$ every car is sold at $1.5\\cdot\\tfrac34=1.125$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Nhiều cân bằng.** Hai loại, mỗi loại một nửa: $L$ có $(r,v)=(1,2)$, $H$ có $(3,5)$. Khi một loại bàng quan, một tỷ lệ $\\xi$ bất kỳ của loại đó có thể bán. (a) Tìm mọi cân bằng có trao đổi. (b) Xếp hạng chúng. (c) Thị trường đang ở giá $2$. Một người mua công bố sẽ mua mọi món hàng ở giá $3{,}2$. Người đó lãi hay lỗ? Điều này nói gì về cân bằng thấp?",
+    "en": "**Several equilibria.** Two types, half each: $L$ has $(r,v)=(1,2)$ and $H$ has $(3,5)$. When a type is indifferent, any share $\\xi$ of it may sell. (a) Find all equilibria with trade. (b) Rank them. (c) The market is at the price $2$. A buyer announces that they will buy every unit at $3.2$. Do they gain or lose? What does this say about the low equilibrium?"
+   },
+   "hints": [
+    {
+     "vi": "Giá trị trung bình khi mọi $L$ và một tỷ lệ $\\xi$ của $H$ bán là $\\frac{2+5\\xi}{1+\\xi}$.",
+     "en": "The average value when all of $L$ and a share $\\xi$ of $H$ sell is $\\frac{2+5\\xi}{1+\\xi}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Khi $1\\le p<3$ chỉ $L$ bán, trung bình là $2$: $p=2$. Khi $p>3$ cả hai bán, trung bình là $3{,}5$: $p=3{,}5$. Khi $p=3$, $\\frac{2+5\\xi}{1+\\xi}=3$ cho $\\xi=\\tfrac12$. Vậy có ba cân bằng: $2$, $3$ và $3{,}5$.\n\n(b) $L$ được $2;\\,3;\\,3{,}5$ và $H$ được $3;\\,3;\\,3{,}5$. Người mua luôn lãi $0$. Giá càng cao càng tốt.\n\n(c) Ở giá $3{,}2$ mọi người bán cho người đó. Mỗi món đáng giá trung bình $3{,}5$, lãi $0{,}3$. Cân bằng thấp chỉ đứng được khi không ai tự nâng giá được. Bài tập 4 nói tổng quát.",
+    "en": "(a) For $1\\le p<3$ only $L$ sells and the average is $2$: $p=2$. For $p>3$ both sell and the average is $3.5$: $p=3.5$. For $p=3$, $\\frac{2+5\\xi}{1+\\xi}=3$ gives $\\xi=\\tfrac12$. So there are three equilibria: $2$, $3$ and $3.5$.\n\n(b) $L$ gets $2,\\,3,\\,3.5$ and $H$ gets $3,\\,3,\\,3.5$. Buyers always earn $0$. A higher price is better.\n\n(c) At $3.2$ everyone sells to that buyer. Each unit is worth $3.5$ on average, a gain of $0.3$. The low equilibrium survives only if nobody can raise the price on their own. Exercise 4 makes this general."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Bảo hiểm.** Chi phí kỳ vọng $c$ đều trên $[0,1]$. Mỗi người sẵn lòng trả $\\pi=c+b$, với phần bù rủi ro $b\\in(0,\\tfrac12)$ như nhau. (a) Tìm $MC$, $AC$, giá cân bằng và tỷ lệ người được bảo hiểm. (b) Tính tổn thất. (c) Nhà nước buộc mọi người mua với phí $\\tfrac12$. Tổng thặng dư thay đổi thế nào, và ai bị thiệt? Tính với $b=0{,}2$. (d) Giá thay đổi ngẫu nhiên giữa các vùng, nên một nhà nghiên cứu biết cầu $D(p)=P(\\pi\\ge p)$ và $AC(p)$. Tìm $MC(p)$ từ hai đường này, và giải thích vì sao độ dốc của $AC$ là một kiểm định lựa chọn nghịch.",
+    "en": "**Insurance.** Expected cost $c$ is uniform on $[0,1]$. Each person is willing to pay $\\pi=c+b$, with the same risk premium $b\\in(0,\\tfrac12)$. (a) Find $MC$, $AC$, the equilibrium price and the share of people insured. (b) Compute the loss. (c) The government requires everyone to buy at the premium $\\tfrac12$. How does total surplus change, and who loses? Compute with $b=0.2$. (d) Prices vary at random across regions, so a researcher knows demand $D(p)=P(\\pi\\ge p)$ and $AC(p)$. Recover $MC(p)$ from these two curves, and explain why the slope of $AC$ is a test for adverse selection."
+   },
+   "hints": [
+    {
+     "vi": "(d) $AC(p)D(p)=\\int_p^{\\bar\\pi}MC(\\pi)h(\\pi)\\,d\\pi$.",
+     "en": "(d) $AC(p)D(p)=\\int_p^{\\bar\\pi}MC(\\pi)h(\\pi)\\,d\\pi$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $MC(p)=p-b$ và $AC(p)=E[c\\,|\\,c\\ge p-b]=\\frac{1+p-b}2$ với $p\\in[b,1+b)$. $AC(p)=p$ cho $p^e=1-b$. Người mua có $c\\ge1-2b$, tỷ lệ $2b$.\n\n(b) Mỗi người không mua mất $\\pi-c=b$. Tổng là $b(1-2b)$.\n\n(c) Tổng thặng dư tăng đúng $b(1-2b)$. Phí $\\tfrac12=E\\,c$ nên hãng hòa vốn. Người đang mua được lợi, vì $\\tfrac12<1-b$. Người có $\\pi<\\tfrac12$, tức $c<\\tfrac12-b$, bị thiệt. Với $b=0{,}2$: $p^e=0{,}8$, $40\\%$ được bảo hiểm, tổn thất $0{,}12$, và quy định bắt buộc làm $30\\%$ dân số thiệt. Như định lý nói, đó không phải cải thiện Pareto.\n\n(d) Lấy đạo hàm hai vế ở gợi ý, với $D'=-h$: $MC(p)=\\dfrac{(AC\\cdot D)'(p)}{D'(p)}$. Từ đó $AC'(p)=\\dfrac{h(p)}{D(p)}\\,(AC(p)-MC(p))$. Không có lựa chọn thì $MC$ và $AC$ đều hằng. $AC$ tăng theo giá đúng khi người ở ngưỡng rẻ hơn trung bình. Đây là ý của Einav, Finkelstein và Cullen (2010).",
+    "en": "(a) $MC(p)=p-b$ and $AC(p)=E[c\\,|\\,c\\ge p-b]=\\frac{1+p-b}2$ for $p\\in[b,1+b)$. $AC(p)=p$ gives $p^e=1-b$. Buyers have $c\\ge1-2b$, a share $2b$.\n\n(b) Each person who does not buy loses $\\pi-c=b$. The total is $b(1-2b)$.\n\n(c) Total surplus rises by exactly $b(1-2b)$. The premium $\\tfrac12=E\\,c$ lets insurers break even. Those already insured gain, because $\\tfrac12<1-b$. Those with $\\pi<\\tfrac12$, that is $c<\\tfrac12-b$, lose. With $b=0.2$: $p^e=0.8$, $40\\%$ are insured, the loss is $0.12$, and the mandate hurts $30\\%$ of the population. As the theorem says, it is not a Pareto improvement.\n\n(d) Differentiate both sides of the hint, with $D'=-h$: $MC(p)=\\dfrac{(AC\\cdot D)'(p)}{D'(p)}$. Hence $AC'(p)=\\dfrac{h(p)}{D(p)}\\,(AC(p)-MC(p))$. Without selection both $MC$ and $AC$ are constant. $AC$ rises with the price exactly when the marginal person costs less than the average. This is the idea of Einav, Finkelstein and Cullen (2010)."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Khi người mua tự đặt giá.** Cho $r(\\theta)\\ge0$, $p^*$ là giá cân bằng cao nhất, và có $\\varepsilon>0$ để $m(p)>p$ với mọi $p\\in(p^*-\\varepsilon,p^*)$. Có $N\\ge2$ người mua. Bước một: họ đồng thời công bố giá không âm và cam kết mua mọi món hàng được đưa tới ở giá đó. Bước hai: mỗi người bán chọn một người mua hoặc giữ hàng; khi bàng quan thì họ bán, và chia đều giữa những người trả cao nhất. (a) Chứng minh trong mọi cân bằng hoàn hảo trò chơi con (SPE) thuần, giá cao nhất là $p^*$ và mọi người mua lãi $0$. (b) Chứng minh có một SPE như vậy. (c) Điều gì xảy ra ở thị trường của phần (b) định lý khi $k=2$?",
+    "en": "**When buyers set the price.** Let $r(\\theta)\\ge0$, let $p^*$ be the highest equilibrium price, and suppose there is $\\varepsilon>0$ with $m(p)>p$ for all $p\\in(p^*-\\varepsilon,p^*)$. There are $N\\ge2$ buyers. Stage one: they simultaneously announce nonnegative prices and commit to buy every unit offered at that price. Stage two: each seller picks a buyer or keeps the good; when indifferent they sell, and they split equally among the highest bidders. (a) Show that in every pure subgame perfect equilibrium (SPE) the highest price is $p^*$ and all buyers earn $0$. (b) Show that such an SPE exists. (c) What happens in the market of part (b) of the theorem when $k=2$?"
+   },
+   "hints": [
+    {
+     "vi": "Nếu giá cao nhất là $\\hat p$, tổng lãi của người mua là $\\phi(\\hat p)$, với $\\phi$ ở bước 1.",
+     "en": "If the highest price is $\\hat p$, the buyers' total profit is $\\phi(\\hat p)$, with $\\phi$ as in step 1."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Gọi $\\hat p$ là giá cao nhất; $\\phi(\\hat p)$ chia đều cho những người trả $\\hat p$, người khác được $0$. Công bố giá $0$ đem lại $0$ vì $P(r\\le0)=0$. Vậy mỗi người mua lãi ít nhất $0$ và $\\phi(\\hat p)\\ge0$. Nếu $\\hat p>p^*$ thì $\\phi(\\hat p)<0$, mâu thuẫn. Giả sử $\\hat p<p^*$.\n\n*Nếu $\\phi(\\hat p)>0$*, có một người mua đang được không quá $\\tfrac12\\phi(\\hat p)$. Trả $\\hat p+\\delta$, người đó giành cả thị trường và được $\\phi(\\hat p+\\delta)\\to\\phi(\\hat p)$ khi $\\delta\\downarrow0$: có lợi khi $\\delta$ nhỏ. *Nếu $\\phi(\\hat p)=0$*, ai cũng được $0$. Trả $p'$ với $\\max(\\hat p,p^*-\\varepsilon)<p'<p^*$ thì được $\\phi(p')=P(r\\le p')(m(p')-p')>0$. Cả hai trường hợp đều có người muốn lệch. Vậy $\\hat p=p^*$ và tổng lãi là $\\phi(p^*)=0$.\n\n(b) Mọi người mua công bố $p^*$, người bán chọn tối ưu. Lệch lên thì được $\\phi(p)<0$. Lệch xuống thì không có hàng, được $0$. Cạnh tranh bằng giá chọn đúng cân bằng cao nhất: người mua tự nâng giá để kéo hàng tốt vào.\n\n(c) Khi $k=2$, $\\phi(p)=0$ với mọi $p\\in[0,1]$ và $\\phi(p)=1-p<0$ khi $p>1$. Giả thiết về $\\varepsilon$ hỏng. Với mỗi $\\hat p\\in[0,1]$, mọi người mua cùng công bố $\\hat p$ là một SPE: không ai lệch mà được hơn $0$.",
+    "en": "(a) Let $\\hat p$ be the highest price; $\\phi(\\hat p)$ is split equally among those who offer $\\hat p$, and the others get $0$. Announcing the price $0$ yields $0$ because $P(r\\le0)=0$. So every buyer earns at least $0$ and $\\phi(\\hat p)\\ge0$. If $\\hat p>p^*$, then $\\phi(\\hat p)<0$, a contradiction. Suppose $\\hat p<p^*$.\n\n*If $\\phi(\\hat p)>0$*, some buyer earns at most $\\tfrac12\\phi(\\hat p)$. By offering $\\hat p+\\delta$ that buyer takes the whole market and earns $\\phi(\\hat p+\\delta)\\to\\phi(\\hat p)$ as $\\delta\\downarrow0$: profitable for small $\\delta$. *If $\\phi(\\hat p)=0$*, everyone earns $0$. An offer $p'$ with $\\max(\\hat p,p^*-\\varepsilon)<p'<p^*$ earns $\\phi(p')=P(r\\le p')(m(p')-p')>0$. In both cases someone wants to deviate. So $\\hat p=p^*$ and total profit is $\\phi(p^*)=0$.\n\n(b) All buyers announce $p^*$ and sellers choose optimally. A higher offer earns $\\phi(p)<0$. A lower offer attracts nothing and earns $0$. Price competition selects the highest equilibrium: buyers raise the price themselves to draw in better goods.\n\n(c) When $k=2$, $\\phi(p)=0$ for all $p\\in[0,1]$ and $\\phi(p)=1-p<0$ for $p>1$. The assumption on $\\varepsilon$ fails. For each $\\hat p\\in[0,1]$, all buyers announcing $\\hat p$ is an SPE: no deviation earns more than $0$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "akerlof-1970",
+   "ch": "",
+   "section": "II.B, II.C",
+   "result": "No trade at any price; comparison with symmetric information",
+   "pdf_page": null,
+   "printed_page": 490,
+   "status": "verified"
+  },
+  {
+   "source_id": "einav-finkelstein-2011",
+   "ch": "",
+   "section": "Adverse and Advantageous Selection: A Graphical Framework",
+   "result": "Figures 1 and 4 (adverse and advantageous selection)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "crawford-200c",
+   "ch": "",
+   "section": "1",
+   "result": "Equilibrium, wage-setting game, constrained efficiency",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "hackmann-kolstad-kowalski-2015",
+   "ch": "",
+   "section": "3.1",
+   "result": "Mandate penalty as a shift of demand",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "gerardi-horner-maestri-2014",
+   "ch": "",
+   "section": "3.1",
+   "result": "Theorem 1 (step functions under commitment)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "einav-finkelstein-cullen-2010",
+   "ch": "",
+   "section": "",
+   "result": "Recovering marginal cost from price variation",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "stiglitz-weiss-1981",
+   "ch": "",
+   "section": "I",
+   "result": "Interest rate as a screening device",
+   "pdf_page": null,
+   "printed_page": 393,
+   "status": "to_check"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "13.B",
+   "result": "Propositions 13.B.1 and 13.B.2",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$m(p),\\ p^*$",
+   "meaning": {
+    "vi": "giá trị trung bình với người mua của hàng được bán ở giá $p$; giá cân bằng cao nhất",
+    "en": "average value to buyers of the goods offered at price $p$; the highest equilibrium price"
+   }
+  },
+  {
+   "symbol": "$\\phi(p)$",
+   "meaning": {
+    "vi": "lãi của người mua ở giá $p$ (khác với virtual value $\\varphi$)",
+    "en": "the buyers' profit at price $p$ (not the virtual value $\\varphi$)"
+   }
+  },
+  {
+   "symbol": "$\\pi,\\ c$",
+   "meaning": {
+    "vi": "trong (d): mức sẵn lòng trả cho bảo hiểm và chi phí kỳ vọng của hãng",
+    "en": "in (d): willingness to pay for insurance and expected cost to the insurer"
+   }
+  }
+ ],
+ "viz": "adverse-selection-akerlof"
+}

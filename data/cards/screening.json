@@ -1,0 +1,388 @@
+{
+ "id": "screening",
+ "layer": 2,
+ "module": "2.4",
+ "order": 3,
+ "title": {
+  "vi": "Sàng lọc: người bán độc quyền không thấy loại khách",
+  "en": "Screening: a monopolist who does not see customers' types"
+ },
+ "hook": {
+  "vi": "Hãng bay biết có khách sẵn lòng trả nhiều và khách sẵn lòng trả ít, nhưng không biết ai là ai. Vì sao hãng cố ý làm hạng ghế rẻ kém tiện nghi hơn mức khách hạng đó đáng được nhận?",
+  "en": "An airline knows that some passengers would pay a lot and others little, but not who is who. Why does it deliberately make the cheap seats less comfortable than those passengers would be worth serving?"
+ },
+ "intuition": {
+  "vi": "Người bán không thể hỏi khách sẵn lòng trả bao nhiêu, nhưng có thể đưa ra một thực đơn và để khách tự lộ mình qua lựa chọn. Khách sẵn lòng trả nhiều luôn có thể giả làm khách thường. Muốn họ mua hàng cao cấp, người bán phải để lại cho họ một phần lợi. Phần này gọi là tiền thuê thông tin.\n\nPhần để lại lớn bao nhiêu tùy vào hàng dành cho khách thường tốt đến đâu. Vì vậy người bán làm hàng đó kém đi, có khi bỏ hẳn. Món hàng cao cấp nhất thì không ai ở trên để giả xuống, nên không cần làm kém. Mỗi loại khách là một phép đánh đổi: bán thêm cho họ, hay để lại ít hơn cho mọi loại ở trên họ.",
+  "en": "The seller cannot ask customers what they would pay, but can offer a menu and let them reveal themselves by their choice. Customers who would pay a lot can always pretend to be ordinary ones. To make them buy the premium good, the seller has to leave them some gain, called an information rent.\n\nHow much must be left depends on how good the ordinary product is. So the seller makes that product worse, and sometimes drops it. Nobody stands above the buyers of the best product to imitate them from there, so it need not be made worse. Each type of customer is a trade-off: sell more to them, or leave less to all the types above them."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "bài toán của người bán",
+    "en": "the seller's problem"
+   },
+   "text": {
+    "vi": "Khách loại $\\theta\\ge0$ mua chất lượng (hoặc lượng) $q\\ge0$ với giá $t$ thì được $\\theta q-t$; không mua thì được $0$. Chi phí $C$ khả vi liên tục, lồi chặt, $C(0)=C'(0)=0$, $C'(q)\\to\\infty$. Người bán cam kết với một thực đơn, chỉ biết phân phối của $\\theta$. Gọi $Q(x)$ là nghiệm duy nhất của $S(x)=\\max_{q\\ge0}\\{xq-C(q)\\}$. $Q(x)=0$ khi $x\\le0$, và $Q$ liên tục, tăng chặt trên $[0,\\infty)$. $Q(\\theta)$ là mức hiệu quả của loại $\\theta$.",
+    "en": "A customer of type $\\theta\\ge0$ who buys quality (or quantity) $q\\ge0$ at price $t$ gets $\\theta q-t$, and $0$ without buying. The cost $C$ is continuously differentiable and strictly convex, $C(0)=C'(0)=0$, $C'(q)\\to\\infty$. The seller commits to a menu and knows only the distribution of $\\theta$. Let $Q(x)$ be the unique solution of $S(x)=\\max_{q\\ge0}\\{xq-C(q)\\}$. $Q(x)=0$ for $x\\le0$, and $Q$ is continuous and strictly increasing on $[0,\\infty)$. $Q(\\theta)$ is the efficient level for type $\\theta$."
+   }
+  },
+  {
+   "term": {
+    "vi": "IC và IR",
+    "en": "IC and IR"
+   },
+   "text": {
+    "vi": "Dù thực đơn thế nào, mỗi loại chọn một món. Gọi món đó là $(q(\\theta),t(\\theta))$ và $U(\\theta)=\\theta q(\\theta)-t(\\theta)$. Incentive compatible (IC): $U(\\theta)\\ge\\theta q(\\theta')-t(\\theta')$ với mọi $\\theta,\\theta'$. Individually rational (IR): $U(\\theta)\\ge0$ với mọi $\\theta$. Với hai loại viết $(q_L,t_L)$, $(q_H,t_H)$.",
+    "en": "Whatever the menu, each type picks one item. Call it $(q(\\theta),t(\\theta))$ and put $U(\\theta)=\\theta q(\\theta)-t(\\theta)$. Incentive compatible (IC): $U(\\theta)\\ge\\theta q(\\theta')-t(\\theta')$ for all $\\theta,\\theta'$. Individually rational (IR): $U(\\theta)\\ge0$ for all $\\theta$. With two types write $(q_L,t_L)$, $(q_H,t_H)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "virtual value",
+    "en": "virtual value"
+   },
+   "text": {
+    "vi": "Khi $\\theta$ có phân phối $F$ với mật độ $f$ liên tục, dương trên $[\\underline\\theta,\\bar\\theta]$, $\\underline\\theta\\ge0$: $\\varphi(\\theta)=\\theta-\\dfrac{1-F(\\theta)}{f(\\theta)}$. $\\bar\\varphi$ là virtual value đã ironing (thẻ Virtual value và ironing); $\\bar\\varphi=\\varphi$ khi $\\varphi$ không giảm.",
+    "en": "When $\\theta$ has distribution $F$ with a density $f$ that is continuous and positive on $[\\underline\\theta,\\bar\\theta]$, $\\underline\\theta\\ge0$: $\\varphi(\\theta)=\\theta-\\dfrac{1-F(\\theta)}{f(\\theta)}$. $\\bar\\varphi$ is the ironed virtual value (card on virtual values and ironing); $\\bar\\varphi=\\varphi$ when $\\varphi$ is nondecreasing."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Hai loại.** $0<\\theta_L<\\theta_H$, loại cao chiếm $\\nu\\in(0,1)$. Thực đơn tối ưu là duy nhất:\n$$q_H=Q(\\theta_H),\\qquad q_L=Q\\Big(\\theta_L-\\frac{\\nu}{1-\\nu}(\\theta_H-\\theta_L)\\Big)<Q(\\theta_L),$$\n$$t_L=\\theta_Lq_L,\\qquad t_H=\\theta_Hq_H-(\\theta_H-\\theta_L)q_L.$$\nIR của loại thấp và IC của loại cao chặt. Loại cao giữ lại $(\\theta_H-\\theta_L)q_L$. Loại thấp bị loại ($q_L=0$) khi và chỉ khi $\\nu\\theta_H\\ge\\theta_L$.\n\n(b) **Thực hiện được.** Với $\\theta$ trên đoạn $[\\underline\\theta,\\bar\\theta]$, có $t$ để $(q,t)$ là IC khi và chỉ khi $q$ không giảm. Khi đó $U(\\theta)=U(\\underline\\theta)+\\int_{\\underline\\theta}^\\theta q(s)\\,ds$ và $t(\\theta)=\\theta q(\\theta)-U(\\theta)$.\n\n(c) **Virtual surplus.** Cho $F,f$ như ở định nghĩa. Lãi kỳ vọng của một thực đơn IC là\n$$\\int_{\\underline\\theta}^{\\bar\\theta}\\big[\\varphi(\\theta)q(\\theta)-C(q(\\theta))\\big]f(\\theta)\\,d\\theta-U(\\underline\\theta).$$\nNếu $\\varphi$ không giảm (chẳng hạn khi hazard rate $\\frac f{1-F}$ không giảm), nghiệm tối ưu là $q^*(\\theta)=Q(\\varphi(\\theta))$, $U(\\underline\\theta)=0$. Với $F$ bất kỳ như trên, nó là $q^*(\\theta)=Q(\\bar\\varphi(\\theta))$. Nghiệm duy nhất hầu khắp nơi. Luôn có $q^*(\\bar\\theta)=Q(\\bar\\theta)$, và $q^*(\\theta)<Q(\\theta)$ khi $0<\\theta<\\bar\\theta$.\n\n(d) **Giá niêm yết.** Một đơn vị không chia được với chi phí $c\\ge0$; $q(\\theta)\\in[0,1]$ là xác suất giao hàng; $\\theta$ có phân phối bất kỳ trên $[0,\\bar\\theta]$. Không cơ chế IC và IR nào trên $[0,\\bar\\theta]$, kể cả dùng xổ số, có lãi kỳ vọng vượt quá $\\max_{p\\ge0}(p-c)P(\\theta\\ge p)$, mức lãi của giá niêm yết tốt nhất.",
+  "en": "(a) **Two types.** $0<\\theta_L<\\theta_H$, and the high type has share $\\nu\\in(0,1)$. The optimal menu is unique:\n$$q_H=Q(\\theta_H),\\qquad q_L=Q\\Big(\\theta_L-\\frac{\\nu}{1-\\nu}(\\theta_H-\\theta_L)\\Big)<Q(\\theta_L),$$\n$$t_L=\\theta_Lq_L,\\qquad t_H=\\theta_Hq_H-(\\theta_H-\\theta_L)q_L.$$\nIR of the low type and IC of the high type bind. The high type keeps $(\\theta_H-\\theta_L)q_L$. The low type is excluded ($q_L=0$) if and only if $\\nu\\theta_H\\ge\\theta_L$.\n\n(b) **Implementability.** With $\\theta$ in the interval $[\\underline\\theta,\\bar\\theta]$, some $t$ makes $(q,t)$ IC if and only if $q$ is nondecreasing. Then $U(\\theta)=U(\\underline\\theta)+\\int_{\\underline\\theta}^\\theta q(s)\\,ds$ and $t(\\theta)=\\theta q(\\theta)-U(\\theta)$.\n\n(c) **Virtual surplus.** Let $F,f$ be as in the definition. The expected profit of an IC menu is\n$$\\int_{\\underline\\theta}^{\\bar\\theta}\\big[\\varphi(\\theta)q(\\theta)-C(q(\\theta))\\big]f(\\theta)\\,d\\theta-U(\\underline\\theta).$$\nIf $\\varphi$ is nondecreasing (for example when the hazard rate $\\frac f{1-F}$ is nondecreasing), the optimum is $q^*(\\theta)=Q(\\varphi(\\theta))$, $U(\\underline\\theta)=0$. For any $F$ as above it is $q^*(\\theta)=Q(\\bar\\varphi(\\theta))$. The solution is unique almost everywhere. Always $q^*(\\bar\\theta)=Q(\\bar\\theta)$, and $q^*(\\theta)<Q(\\theta)$ for $0<\\theta<\\bar\\theta$.\n\n(d) **Posted price.** One indivisible unit with cost $c\\ge0$; $q(\\theta)\\in[0,1]$ is the probability of delivery; $\\theta$ has any distribution on $[0,\\bar\\theta]$. No mechanism that is IC and IR on $[0,\\bar\\theta]$, lotteries included, has an expected profit above $\\max_{p\\ge0}(p-c)P(\\theta\\ge p)$, the profit of the best posted price."
+ },
+ "conditions": [
+  {
+   "viz_key": "crossing",
+   "cond": {
+    "vi": "Single crossing: loại coi trọng hàng hơn cũng coi trọng mỗi đơn vị thêm hơn",
+    "en": "Single crossing: types that value the good more also value each extra unit more"
+   },
+   "role": {
+    "vi": "Hạ chất lượng của loại thấp làm loại cao tiếc hơn loại thấp, nên đó là cách rẻ để ngăn bắt chước. Trong mô hình này nó có sẵn: $\\partial(\\theta q)/\\partial q=\\theta$.",
+    "en": "Lower quality for the low type hurts the high type more than the low type, so it is a cheap way to prevent imitation. It is built into the model: $\\partial(\\theta q)/\\partial q=\\theta$."
+   },
+   "counterexample": {
+    "vi": "$\\theta$ đều trên $[0,1]$, $C=\\tfrac{q^2}2$, lợi ích khi mua là $1+2{,}5\\,\\theta+(1-\\theta)q-t$. Loại cao thích có hàng hơn nhưng ít cần chất lượng hơn. Mức hiệu quả là $1-\\theta$. Ở đây $U'(\\theta)=2{,}5-q(\\theta)$, nên người bán giảm phần để lại bằng cách tăng $q$. Tối đa hóa từng điểm $1+2{,}5\\,\\theta+(1-\\theta)q-\\tfrac{q^2}2-(1-\\theta)(2{,}5-q)$ cho $q^*(\\theta)=2-2\\theta$: mọi loại dưới đỉnh nhận gấp đôi mức hiệu quả, và loại cao nhận ít hơn loại thấp.",
+    "en": "$\\theta$ is uniform on $[0,1]$, $C=\\tfrac{q^2}2$, and buying gives $1+2.5\\,\\theta+(1-\\theta)q-t$. High types like having the good more but need quality less. The efficient level is $1-\\theta$. Here $U'(\\theta)=2.5-q(\\theta)$, so the seller reduces the rent by raising $q$. Pointwise maximization of $1+2.5\\,\\theta+(1-\\theta)q-\\tfrac{q^2}2-(1-\\theta)(2.5-q)$ gives $q^*(\\theta)=2-2\\theta$: every type below the top gets twice the efficient level, and high types get less than low ones."
+   },
+   "weaker": {
+    "vi": "Với lợi ích trơn $u(q,\\theta)-t$, $u(0,\\theta)=0$, $u_\\theta\\ge0$, $u_{q\\theta}>0$, (b) vẫn đúng với $U'(\\theta)=u_\\theta(q(\\theta),\\theta)$ hầu khắp nơi. Nghiệm từng điểm của $u-C-\\frac{1-F}fu_\\theta$ không giảm nếu thêm hazard rate không giảm và $u_{q\\theta\\theta}\\le0$.",
+    "en": "For a smooth utility $u(q,\\theta)-t$ with $u(0,\\theta)=0$, $u_\\theta\\ge0$, $u_{q\\theta}>0$, (b) still holds with $U'(\\theta)=u_\\theta(q(\\theta),\\theta)$ almost everywhere. The pointwise maximizer of $u-C-\\frac{1-F}fu_\\theta$ is nondecreasing if in addition the hazard rate is nondecreasing and $u_{q\\theta\\theta}\\le0$."
+   }
+  },
+  {
+   "viz_key": "hazard",
+   "cond": {
+    "vi": "$\\varphi$ không giảm (cho nghiệm từng điểm ở (c))",
+    "en": "$\\varphi$ nondecreasing (for the pointwise solution in (c))"
+   },
+   "role": {
+    "vi": "Để tối đa hóa riêng từng loại vẫn cho một $q$ không giảm, tức thực hiện được theo (b).",
+    "en": "It ensures that maximizing type by type yields a nondecreasing $q$, which (b) says can be implemented."
+   },
+   "counterexample": {
+    "vi": "Mật độ $\\tfrac32$ trên $[0,\\tfrac12]$ và $\\tfrac12$ trên $(\\tfrac12,1]$, $C=\\tfrac{q^2}2$. $\\varphi$ rơi từ $\\tfrac13$ xuống $0$ tại $\\tfrac12$. Chọn $q=\\max(\\varphi,0)$ thì loại ngay dưới $\\tfrac12$ nhận $\\tfrac13$, loại ngay trên nhận gần $0$: không thể thực hiện. Nghiệm đúng gộp mọi loại từ $0{,}439$ tới $0{,}606$ vào $q=0{,}211$ (thẻ Virtual value và ironing, bài tập 3; mật độ có một bước nhảy nhưng lập luận vẫn đúng).",
+    "en": "Density $\\tfrac32$ on $[0,\\tfrac12]$ and $\\tfrac12$ on $(\\tfrac12,1]$, $C=\\tfrac{q^2}2$. $\\varphi$ falls from $\\tfrac13$ to $0$ at $\\tfrac12$. With $q=\\max(\\varphi,0)$ the type just below $\\tfrac12$ gets $\\tfrac13$ and the type just above gets nearly $0$, which cannot be implemented. The correct solution pools all types from $0.439$ to $0.606$ at $q=0.211$ (card on virtual values and ironing, exercise 3; the density has one jump, but the argument still holds)."
+   },
+   "weaker": {
+    "vi": "Không cần để giải bài toán: $\\bar\\varphi$ xử lý mọi trường hợp. Khi có đoạn gộp, cả một nhóm khách mua cùng một món.",
+    "en": "It is not needed to solve the problem: $\\bar\\varphi$ covers every case. On a pooling interval a whole group of customers buys the same item."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Người bán cam kết với thực đơn",
+    "en": "The seller commits to the menu"
+   },
+   "role": {
+    "vi": "Sau khi khách chọn, người bán đã biết loại và muốn sửa hợp đồng. Khách đoán trước được điều đó.",
+    "en": "After customers have chosen, the seller knows their types and wants to change the contract. Customers foresee this."
+   },
+   "counterexample": {
+    "vi": "$\\theta_L=2$, $\\theta_H=3$, $\\nu=\\tfrac13$, $C=\\tfrac{q^2}2$. Thực đơn tối ưu là $(1{,}5;\\,3)$ và $(3;\\,7{,}5)$, lãi $2{,}25$. Khi ai đó đã mua $(1{,}5;\\,3)$, bán thêm $0{,}5$ với giá $1$ đem lại $1-0{,}875=0{,}125$. Nếu khách biết trước điều này, loại cao mua $(1{,}5;\\,3)$ rồi mua thêm, được $3\\cdot2-4=2$ thay vì $1{,}5$. Thực đơn sụp.",
+    "en": "$\\theta_L=2$, $\\theta_H=3$, $\\nu=\\tfrac13$, $C=\\tfrac{q^2}2$. The optimal menu is $(1.5,\\,3)$ and $(3,\\,7.5)$, with profit $2.25$. Once someone has bought $(1.5,\\,3)$, selling $0.5$ more at price $1$ earns $1-0.875=0.125$. If customers foresee this, the high type buys $(1.5,\\,3)$ and then the extra, and gets $3\\cdot2-4=2$ instead of $1.5$. The menu unravels."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Hai ràng buộc chặn trên hai khoản tiền. Thay vào, bài toán tách thành hai bài toán riêng, và nghiệm của chúng thỏa các ràng buộc còn lại. (b) và công thức lãi ở (c) giống hệt thẻ Virtual value và ironing, với $q$ thay cho xác suất thắng. Phần còn lại của (c) là tối đa hóa từng điểm, sau khi thay $\\varphi$ bằng $\\bar\\varphi$ nếu cần. (d) Viết một quy tắc không giảm với giá trị trong $[0,1]$ như một hỗn hợp của các giá niêm yết.",
+  "en": "(a) Two constraints bound the two payments from above. After substitution the problem splits into two separate ones, and their solutions satisfy the remaining constraints. (b) and the profit formula in (c) are the same as in the card on virtual values and ironing, with $q$ in place of the winning probability. The rest of (c) is pointwise maximization, after replacing $\\varphi$ by $\\bar\\varphi$ if needed. (d) Write a nondecreasing rule with values in $[0,1]$ as a mixture of posted prices."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "Đặt $\\theta_v=\\theta_L-\\frac\\nu{1-\\nu}(\\theta_H-\\theta_L)$. Với thực đơn IC và IR bất kỳ, IR của loại thấp cho $t_L\\le\\theta_Lq_L$, và IC của loại cao cho $t_H\\le t_L+\\theta_H(q_H-q_L)\\le\\theta_Hq_H-(\\theta_H-\\theta_L)q_L$. Vậy lãi không vượt quá\n$$\\nu\\big[\\theta_Hq_H-C(q_H)\\big]+(1-\\nu)\\big[\\theta_vq_L-C(q_L)\\big]\\le\\nu S(\\theta_H)+(1-\\nu)S(\\theta_v).$$\nCả hai dấu bằng xảy ra khi và chỉ khi hai khoản tiền ở mức tối đa và $q_H=Q(\\theta_H)$, $q_L=Q(\\theta_v)$. Đó là thực đơn trong (a), nên nghiệm là duy nhất nếu nó khả thi. Hai ràng buộc đã dùng đúng dấu bằng. IR của loại cao: $U_H=(\\theta_H-\\theta_L)q_L\\ge0$. IC của loại thấp: chọn món của loại cao thì được $\\theta_Lq_H-t_H=-(\\theta_H-\\theta_L)(q_H-q_L)\\le0$, vì $q_H\\ge q_L$ do $\\theta_H>\\theta_v$.\n\n$\\theta_v<\\theta_L$ và $Q$ tăng chặt trên $[0,\\infty)$, $Q(\\theta_L)>0$, nên $q_L<Q(\\theta_L)$. $q_L=0$ khi và chỉ khi $\\theta_v\\le0$, tức $(1-\\nu)\\theta_L\\le\\nu(\\theta_H-\\theta_L)$, tức $\\theta_L\\le\\nu\\theta_H$.",
+    "en": "Put $\\theta_v=\\theta_L-\\frac\\nu{1-\\nu}(\\theta_H-\\theta_L)$. For any IC and IR menu, IR of the low type gives $t_L\\le\\theta_Lq_L$, and IC of the high type gives $t_H\\le t_L+\\theta_H(q_H-q_L)\\le\\theta_Hq_H-(\\theta_H-\\theta_L)q_L$. So profit is at most\n$$\\nu\\big[\\theta_Hq_H-C(q_H)\\big]+(1-\\nu)\\big[\\theta_vq_L-C(q_L)\\big]\\le\\nu S(\\theta_H)+(1-\\nu)S(\\theta_v).$$\nBoth are equalities if and only if the two payments are at their upper bounds and $q_H=Q(\\theta_H)$, $q_L=Q(\\theta_v)$. This is the menu in (a), so it is the unique solution if it is feasible. The two constraints used hold with equality. IR of the high type: $U_H=(\\theta_H-\\theta_L)q_L\\ge0$. IC of the low type: the high type's item would give $\\theta_Lq_H-t_H=-(\\theta_H-\\theta_L)(q_H-q_L)\\le0$, because $q_H\\ge q_L$ from $\\theta_H>\\theta_v$.\n\n$\\theta_v<\\theta_L$, $Q$ is strictly increasing on $[0,\\infty)$ and $Q(\\theta_L)>0$, so $q_L<Q(\\theta_L)$. $q_L=0$ if and only if $\\theta_v\\le0$, that is $(1-\\nu)\\theta_L\\le\\nu(\\theta_H-\\theta_L)$, that is $\\theta_L\\le\\nu\\theta_H$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b).",
+    "en": "**Step 2.** (b)."
+   },
+   "argument": {
+    "vi": "Đây là hai bước đầu trong chứng minh ở thẻ Virtual value và ironing, với $q$ thay cho $X_i$ và $t$ thay cho $P_i$. Ở đó chỉ dùng rằng $X_i$ không giảm và bị chặn. $q$ không giảm trên một đoạn đóng thì bị chặn bởi $q(\\underline\\theta)$ và $q(\\bar\\theta)$. Nhìn theo cách khác: $\\theta q-t$ có increasing differences chặt theo $(q;\\theta)$, nên lựa chọn trong một thực đơn cố định không giảm theo $\\theta$ (thẻ Milgrom–Shannon), và $U'=q$ là định lý bao.",
+    "en": "These are the first two steps of the proof in the card on virtual values and ironing, with $q$ in place of $X_i$ and $t$ in place of $P_i$. That proof uses only that $X_i$ is nondecreasing and bounded. A nondecreasing $q$ on a closed interval is bounded by $q(\\underline\\theta)$ and $q(\\bar\\theta)$. Seen another way, $\\theta q-t$ has strictly increasing differences in $(q;\\theta)$, so the choice from a fixed menu is nondecreasing in $\\theta$ (Milgrom–Shannon card), and $U'=q$ is the envelope theorem."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Công thức lãi và nghiệm ở (c).",
+    "en": "**Step 3.** The profit formula and the solution in (c)."
+   },
+   "argument": {
+    "vi": "Theo bước 3 của chứng minh ở thẻ đó, $E[t]=\\int\\varphi qf\\,d\\theta-U(\\underline\\theta)$. Trừ $E[C(q)]$ được công thức. IR cho $U(\\underline\\theta)\\ge0$.\n\nVới mọi $q$ không giảm, $\\int\\varphi qf\\,d\\theta\\le\\int\\bar\\varphi qf\\,d\\theta$, và dấu bằng xảy ra nếu $q$ không đổi trên mỗi đoạn gộp (bước 5 của chứng minh ở thẻ đó). Vậy lãi $\\Pi$ thỏa\n$$\\Pi\\le\\int\\big[\\bar\\varphi q-C(q)\\big]f\\,d\\theta\\le\\int S(\\bar\\varphi)f\\,d\\theta.$$\n$q^*=Q(\\bar\\varphi)$ không giảm vì $\\bar\\varphi$ và $Q$ không giảm, và không đổi trên mỗi đoạn gộp vì $\\bar\\varphi$ không đổi ở đó. Nên với $U(\\underline\\theta)=0$ nó đạt cả hai dấu bằng, và $U\\ge0$. $C$ lồi chặt nên dấu bằng thứ hai buộc $q=Q(\\bar\\varphi)$ hầu khắp nơi. Khi $\\varphi$ không giảm, $\\bar\\varphi=\\varphi$.",
+    "en": "By step 3 of the proof in that card, $E[t]=\\int\\varphi qf\\,d\\theta-U(\\underline\\theta)$. Subtract $E[C(q)]$ to get the formula. IR gives $U(\\underline\\theta)\\ge0$.\n\nFor every nondecreasing $q$, $\\int\\varphi qf\\,d\\theta\\le\\int\\bar\\varphi qf\\,d\\theta$, with equality if $q$ is constant on each pooling interval (step 5 of the proof in that card). So the profit $\\Pi$ satisfies\n$$\\Pi\\le\\int\\big[\\bar\\varphi q-C(q)\\big]f\\,d\\theta\\le\\int S(\\bar\\varphi)f\\,d\\theta.$$\n$q^*=Q(\\bar\\varphi)$ is nondecreasing because $\\bar\\varphi$ and $Q$ are, and constant on each pooling interval because $\\bar\\varphi$ is. With $U(\\underline\\theta)=0$ it attains both equalities, and $U\\ge0$. $C$ is strictly convex, so the second equality forces $q=Q(\\bar\\varphi)$ almost everywhere. When $\\varphi$ is nondecreasing, $\\bar\\varphi=\\varphi$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** Không méo ở đỉnh, méo xuống ở dưới.",
+    "en": "**Step 4.** No distortion at the top, downward distortion below."
+   },
+   "argument": {
+    "vi": "$\\varphi(\\theta)<\\theta$ khi $\\theta<\\bar\\theta$, và $\\varphi(\\bar\\theta)=\\bar\\theta$. Nếu $\\theta<\\bar\\theta$ nằm ngoài mọi đoạn gộp thì $\\bar\\varphi(\\theta)=\\varphi(\\theta)<\\theta$. Trên một đoạn gộp bắt đầu tại $a$, bao lồi $G$ có độ dốc $s$ và chạm $H$ tại $F(a)$ từ phía dưới, nên $s\\le H'(F(a))=\\varphi(a)<a\\le\\theta$. Không đoạn gộp nào kết thúc ở $\\bar\\theta$: nếu đoạn $[q_1,1]$ có độ dốc $s$ thì $s$ là trung bình của $h$ trên đó, nhỏ hơn $h(1)=\\bar\\theta$ vì $h<\\bar\\theta$ ở mọi điểm khác; nhưng $H\\ge G$ cho $\\frac{H(1)-H(r)}{1-r}\\le s$, và vế trái tới $h(1)$ khi $r\\to1$. Vậy có những điểm $r\\to1$ với $H(r)=G(r)$, ở đó $G'(r)=h(r)\\to h(1)$. Do đó $\\bar\\varphi(\\bar\\theta)=\\bar\\theta$, và $\\bar\\varphi(\\theta)<\\theta$ với mọi $\\theta<\\bar\\theta$. Với $\\theta>0$, $Q$ tăng chặt trên $[0,\\infty)$ và bằng $0$ ở phần âm, nên $Q(\\bar\\varphi(\\theta))<Q(\\theta)$.",
+    "en": "$\\varphi(\\theta)<\\theta$ for $\\theta<\\bar\\theta$, and $\\varphi(\\bar\\theta)=\\bar\\theta$. If $\\theta<\\bar\\theta$ lies outside all pooling intervals, $\\bar\\varphi(\\theta)=\\varphi(\\theta)<\\theta$. On a pooling interval that starts at $a$, the convex hull $G$ has slope $s$ and touches $H$ at $F(a)$ from below, so $s\\le H'(F(a))=\\varphi(a)<a\\le\\theta$. No pooling interval ends at $\\bar\\theta$: if $[q_1,1]$ had slope $s$, then $s$ would be the average of $h$ there, below $h(1)=\\bar\\theta$ because $h<\\bar\\theta$ at every other point; but $H\\ge G$ gives $\\frac{H(1)-H(r)}{1-r}\\le s$, and the left side tends to $h(1)$ as $r\\to1$. So there are points $r\\to1$ with $H(r)=G(r)$, where $G'(r)=h(r)\\to h(1)$. Hence $\\bar\\varphi(\\bar\\theta)=\\bar\\theta$, and $\\bar\\varphi(\\theta)<\\theta$ for all $\\theta<\\bar\\theta$. For $\\theta>0$, $Q$ is strictly increasing on $[0,\\infty)$ and $0$ on the negative part, so $Q(\\bar\\varphi(\\theta))<Q(\\theta)$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d).",
+    "en": "**Step 5.** (d)."
+   },
+   "argument": {
+    "vi": "Theo (b), $q$ không giảm và $t(\\theta)=\\theta q(\\theta)-\\int_0^\\theta q(s)\\,ds-U(0)$, với $U(0)\\ge0$. Với $x\\in(0,1]$ đặt $p(x)=\\inf\\{\\theta:q(\\theta)\\ge x\\}$, bằng $\\infty$ nếu tập rỗng. Dùng $q(\\theta)=\\int_0^11\\{q(\\theta)\\ge x\\}\\,dx$. Tập $\\{s:q(s)\\ge x\\}$ gồm mọi loại trên $p(x)$, nên $\\int_0^\\theta1\\{q(s)\\ge x\\}\\,ds=\\max(\\theta-p(x),0)$. Do đó\n$$t(\\theta)=\\int_0^1\\big[\\theta\\,1\\{q(\\theta)\\ge x\\}-\\max(\\theta-p(x),0)\\big]dx-U(0)=\\int_0^1p(x)\\,1\\{q(\\theta)\\ge x\\}\\,dx-U(0),$$\nvì $q(\\theta)\\ge x$ kéo theo $\\theta\\ge p(x)$, và $q(\\theta)<x$ kéo theo $\\theta\\le p(x)$. (Quy ước $\\infty\\cdot0=0$.) Lấy kỳ vọng,\n$$E[t-cq]\\le\\int_0^1(p(x)-c)\\,P(q(\\theta)\\ge x)\\,dx\\le\\int_0^1\\max(p(x)-c,0)\\,P(\\theta\\ge p(x))\\,dx\\le\\max_{p\\ge0}(p-c)P(\\theta\\ge p).$$\nCực đại đạt được: $P(\\theta\\ge p)$ không tăng và liên tục trái, nên nửa liên tục trên, và mọi $p>\\bar\\theta$ cho $0$. Không dùng mật độ hay tính đơn điệu của $\\varphi$.",
+    "en": "By (b), $q$ is nondecreasing and $t(\\theta)=\\theta q(\\theta)-\\int_0^\\theta q(s)\\,ds-U(0)$, with $U(0)\\ge0$. For $x\\in(0,1]$ put $p(x)=\\inf\\{\\theta:q(\\theta)\\ge x\\}$, equal to $\\infty$ if the set is empty. Use $q(\\theta)=\\int_0^11\\{q(\\theta)\\ge x\\}\\,dx$. The set $\\{s:q(s)\\ge x\\}$ contains every type above $p(x)$, so $\\int_0^\\theta1\\{q(s)\\ge x\\}\\,ds=\\max(\\theta-p(x),0)$. Hence\n$$t(\\theta)=\\int_0^1\\big[\\theta\\,1\\{q(\\theta)\\ge x\\}-\\max(\\theta-p(x),0)\\big]dx-U(0)=\\int_0^1p(x)\\,1\\{q(\\theta)\\ge x\\}\\,dx-U(0),$$\nbecause $q(\\theta)\\ge x$ implies $\\theta\\ge p(x)$, and $q(\\theta)<x$ implies $\\theta\\le p(x)$. (Convention: $\\infty\\cdot0=0$.) Taking expectations,\n$$E[t-cq]\\le\\int_0^1(p(x)-c)\\,P(q(\\theta)\\ge x)\\,dx\\le\\int_0^1\\max(p(x)-c,0)\\,P(\\theta\\ge p(x))\\,dx\\le\\max_{p\\ge0}(p-c)P(\\theta\\ge p).$$\nThe maximum is attained: $P(\\theta\\ge p)$ is nonincreasing and left-continuous, hence upper semicontinuous, and every $p>\\bar\\theta$ yields $0$. Neither a density nor monotone $\\varphi$ is used."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mussa và Rosen (1978)",
+    "en": "Mussa and Rosen (1978)"
+   },
+   "where": {
+    "vi": "Mô hình gốc của phần (c), với $q$ là chất lượng. Bài so nhà độc quyền với cạnh tranh: mọi loại trừ loại cao nhất nhận chất lượng thấp hơn, và một phần khách bị bỏ. Mục 5 giải trường hợp doanh thu biên không đơn điệu bằng cách gộp nhiều loại vào một chất lượng.",
+    "en": "The original model of part (c), with $q$ as quality. The paper compares monopoly with competition: every type except the highest gets lower quality, and some customers are dropped. Section 5 treats nonmonotone marginal revenue by pooling several types at one quality."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Baron và Myerson (1982)",
+    "en": "Baron and Myerson (1982)"
+   },
+   "where": {
+    "vi": "Nhà nước điều tiết một hãng độc quyền có chi phí biên $\\theta$ mà chỉ hãng biết. Ở đây hãng có chi phí thấp giả làm hãng có chi phí cao, nên dấu đảo lại. Khi chi phí ảo không giảm theo $\\theta$, giá bằng chi phí ảo $\\theta+(1-a)\\frac{F}{f}$, với $a\\in[0,1]$ là trọng số của lợi nhuận trong phúc lợi. Mọi hãng trừ hãng rẻ nhất có giá trên chi phí biên khi $a<1$ (bài tập 3).",
+    "en": "A government regulates a monopolist whose marginal cost $\\theta$ only the firm knows. Now a low-cost firm pretends to have a high cost, so signs are reversed. When the virtual cost is nondecreasing in $\\theta$, the price equals the virtual cost $\\theta+(1-a)\\frac{F}{f}$, where $a\\in[0,1]$ is the weight of profit in welfare. Every firm except the cheapest prices above marginal cost when $a<1$ (exercise 3)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Thuế thu nhập tối ưu của Mirrlees (1971)",
+    "en": "Optimal income taxation of Mirrlees (1971)"
+   },
+   "where": {
+    "vi": "Loại là năng suất, $q$ là thu nhập, thực đơn là biểu thuế. (b) giữ nguyên: thu nhập không giảm theo năng suất, và lợi ích theo công thức bao. Khác ở mục tiêu (phúc lợi thay cho lãi) và ở chỗ không ai rời hệ thống. Khi năng suất bị chặn trên, không méo ở đỉnh trở thành thuế suất biên bằng $0$ ở mức thu nhập cao nhất.",
+    "en": "The type is productivity, $q$ is income, and the menu is a tax schedule. (b) carries over: income is nondecreasing in productivity, and utility follows the envelope formula. The objective differs (welfare instead of profit), and nobody can leave the system. When productivity is bounded, no distortion at the top becomes a zero marginal tax rate at the highest income."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Giải từng điểm rồi quên kiểm tra tính đơn điệu.** Điều kiện bậc nhất chỉ nói về các lời khai gần nhau. Phải kiểm tra $q$ không giảm, nếu không thì cần ironing.",
+   "en": "**Solving pointwise and forgetting monotonicity.** The first-order condition is only about nearby reports. One has to check that $q$ is nondecreasing, and iron if it is not."
+  },
+  {
+   "vi": "**Cho rằng loại thấp bị méo vì phục vụ họ kém lãi.** Khi thấy được loại, người bán giao cho họ đúng $Q(\\theta_L)$. Hàng của họ kém đi chỉ vì loại cao có thể mua nó. Loại thấp không được lợi gì trong khi vẫn chịu méo.",
+   "en": "**Thinking that the low type is distorted because it is less profitable.** If types were seen, the seller would give them exactly $Q(\\theta_L)$. Their product is worse only because the high type could buy it. The low type gains nothing and still bears the distortion."
+  },
+  {
+   "vi": "**Dùng (d) khi chi phí phụ thuộc loại khách.** Trong (d), $c$ như nhau với mọi khách. Nếu người mua là người không có thông tin và giá trị món hàng phụ thuộc loại người bán, bán với xác suất nhỏ hơn 1 có thể có ích (thẻ Lựa chọn nghịch, điều kiện 3).",
+   "en": "**Using (d) when the cost depends on the customer's type.** In (d), $c$ is the same for all customers. If the buyer is the uninformed side and the value of the good depends on the seller's type, trading with probability below 1 can help (card on adverse selection, condition 3)."
+  }
+ ],
+ "prereqs": [
+  "envelope",
+  "milgrom-shannon",
+  "signaling-spence"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$\\theta_L=2$, $\\theta_H=3$, $\\nu=\\tfrac13$, $C(q)=\\tfrac{q^2}2$. (a) Tìm thực đơn tối ưu, lãi và phần loại cao giữ lại. (b) So với khi người bán thấy được loại. (c) Với $\\nu$ nào loại thấp bị bỏ?",
+    "en": "$\\theta_L=2$, $\\theta_H=3$, $\\nu=\\tfrac13$, $C(q)=\\tfrac{q^2}2$. (a) Find the optimal menu, the profit and the rent of the high type. (b) Compare with the case in which the seller sees types. (c) For which $\\nu$ is the low type dropped?"
+   },
+   "hints": [
+    {
+     "vi": "$Q(x)=\\max(x,0)$.",
+     "en": "$Q(x)=\\max(x,0)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\frac\\nu{1-\\nu}=\\tfrac12$, $q_L=2-\\tfrac12=1{,}5$, $q_H=3$. $t_L=3$, $t_H=9-1{,}5=7{,}5$. Lãi $\\tfrac23(3-1{,}125)+\\tfrac13(7{,}5-4{,}5)=1{,}25+1=2{,}25$. Loại cao giữ $1{,}5$.\n\n(b) Thấy được loại: $q=2$ và $3$, lãi $\\tfrac23\\cdot2+\\tfrac13\\cdot4{,}5=2{,}833$. Người bán mất $0{,}583$; trong đó $\\tfrac13\\cdot1{,}5=0{,}5$ chuyển sang loại cao, còn $\\tfrac23(2-1{,}875)=0{,}083$ là tổn thất do méo.\n\n(c) $3\\nu\\ge2$, tức $\\nu\\ge\\tfrac23$.",
+    "en": "(a) $\\frac\\nu{1-\\nu}=\\tfrac12$, $q_L=2-\\tfrac12=1.5$, $q_H=3$. $t_L=3$, $t_H=9-1.5=7.5$. Profit $\\tfrac23(3-1.125)+\\tfrac13(7.5-4.5)=1.25+1=2.25$. The high type keeps $1.5$.\n\n(b) If types are seen, $q=2$ and $3$, with profit $\\tfrac23\\cdot2+\\tfrac13\\cdot4.5=2.833$. The seller loses $0.583$, of which $\\tfrac13\\cdot1.5=0.5$ goes to the high type and $\\tfrac23(2-1.875)=0.083$ is the loss from distortion.\n\n(c) $3\\nu\\ge2$, that is $\\nu\\ge\\tfrac23$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Biểu giá phi tuyến.** $\\theta$ đều trên $[0,1]$, $C(q)=\\tfrac{q^2}2$. (a) Tìm $q^*$, $t$, rồi viết biểu giá $T(q)$. (b) Tính lãi, thặng dư của khách, và so với mức hiệu quả. (c) Xem mỗi đơn vị nhỏ thứ $q$ như một món hàng riêng có chi phí $C'(q)$, bán với giá niêm yết. Chỉ ra $T'(q)$ đúng là giá độc quyền của món đó.",
+    "en": "**A nonlinear tariff.** $\\theta$ is uniform on $[0,1]$, $C(q)=\\tfrac{q^2}2$. (a) Find $q^*$, $t$, and write the tariff $T(q)$. (b) Compute profit and customers' surplus, and compare with the efficient outcome. (c) Treat each small unit number $q$ as a separate good with cost $C'(q)$, sold at a posted price. Show that $T'(q)$ is exactly the monopoly price of that good."
+   },
+   "hints": [
+    {
+     "vi": "$\\varphi(\\theta)=2\\theta-1$. (c) Ai mua đơn vị thứ $q$? Những người có $\\theta\\ge T'(q)$.",
+     "en": "$\\varphi(\\theta)=2\\theta-1$. (c) Who buys unit number $q$? Those with $\\theta\\ge T'(q)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $q^*(\\theta)=2\\theta-1$ khi $\\theta\\ge\\tfrac12$, bằng $0$ nếu không. $U(\\theta)=\\int_{1/2}^\\theta(2s-1)\\,ds=(\\theta-\\tfrac12)^2$, $t=\\theta(2\\theta-1)-(\\theta-\\tfrac12)^2=\\theta^2-\\tfrac14$. Thay $\\theta=\\frac{1+q}2$: $T(q)=\\frac q2+\\frac{q^2}4$, $q\\in[0,1]$.\n\n(b) Lãi $\\int_{1/2}^1\\frac{(2\\theta-1)^2}2\\,d\\theta=\\tfrac1{12}$. Khách được $\\int_{1/2}^1(\\theta-\\tfrac12)^2\\,d\\theta=\\tfrac1{24}$. Tổng $\\tfrac18$, so với mức hiệu quả $\\int_0^1\\frac{\\theta^2}2\\,d\\theta=\\tfrac16$.\n\n(c) Giá niêm yết $p$ cho đơn vị thứ $q$ đem lại $(p-q)(1-p)$, cực đại tại $p=\\frac{1+q}2=T'(q)$. Đây là (d) áp dụng cho từng đơn vị. Vì $T'$ tăng, ai mua đơn vị thứ $q$ cũng mua mọi đơn vị trước đó, nên các giá riêng ghép được thành một biểu giá.",
+    "en": "(a) $q^*(\\theta)=2\\theta-1$ for $\\theta\\ge\\tfrac12$ and $0$ otherwise. $U(\\theta)=\\int_{1/2}^\\theta(2s-1)\\,ds=(\\theta-\\tfrac12)^2$, $t=\\theta(2\\theta-1)-(\\theta-\\tfrac12)^2=\\theta^2-\\tfrac14$. Substituting $\\theta=\\frac{1+q}2$: $T(q)=\\frac q2+\\frac{q^2}4$, $q\\in[0,1]$.\n\n(b) Profit is $\\int_{1/2}^1\\frac{(2\\theta-1)^2}2\\,d\\theta=\\tfrac1{12}$. Customers get $\\int_{1/2}^1(\\theta-\\tfrac12)^2\\,d\\theta=\\tfrac1{24}$. The total is $\\tfrac18$, against the efficient $\\int_0^1\\frac{\\theta^2}2\\,d\\theta=\\tfrac16$.\n\n(c) A posted price $p$ for unit number $q$ earns $(p-q)(1-p)$, with its maximum at $p=\\frac{1+q}2=T'(q)$. This is (d) applied unit by unit. Since $T'$ is increasing, whoever buys unit $q$ also buys all earlier units, so the separate prices fit together into one tariff."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Mua của một nhà cung cấp có chi phí ẩn.** Nhà nước mua $q$ đơn vị, được $V(q)=4q-\\tfrac{q^2}2$. Hãng có chi phí $\\theta q$, $\\theta$ đều trên $[1,2]$ và chỉ hãng biết. Nhà nước trả $t$, tối đa hóa $E[V(q)-t+aU]$, với $U=t-\\theta q$ là lãi của hãng và $a\\in[0,1]$. Mọi loại hãng phải có $U\\ge0$. (a) Viết $U$ theo $q$ và chỉ ra điều kiện thực hiện được. (b) Tìm $q^*$. (c) Với $a=0$, tính $q^*(1)$, $q^*(2)$, lợi ích của nhà nước và lãi của hãng, so với việc đòi mua đúng lượng hiệu quả $4-\\theta$.",
+    "en": "**Buying from a supplier with a hidden cost.** The government buys $q$ units and gets $V(q)=4q-\\tfrac{q^2}2$. The firm's cost is $\\theta q$, with $\\theta$ uniform on $[1,2]$ and known only to the firm. The government pays $t$ and maximizes $E[V(q)-t+aU]$, where $U=t-\\theta q$ is the firm's profit and $a\\in[0,1]$. Every type of firm must have $U\\ge0$. (a) Write $U$ in terms of $q$ and give the condition for implementability. (b) Find $q^*$. (c) For $a=0$ compute $q^*(1)$, $q^*(2)$, the government's payoff and the firm's profit, and compare with insisting on the efficient quantity $4-\\theta$."
+   },
+   "hints": [
+    {
+     "vi": "Bây giờ $U'(\\theta)=-q(\\theta)$, và ràng buộc $U\\ge0$ chặt ở $\\theta=2$.",
+     "en": "Now $U'(\\theta)=-q(\\theta)$, and $U\\ge0$ binds at $\\theta=2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đổi $\\theta$ thành $-\\theta$ trong (b): thực hiện được khi và chỉ khi $q$ không tăng, và $U(\\theta)=U(2)+\\int_\\theta^2q(s)\\,ds$.\n\n(b) Tối ưu có $U(2)=0$, và $E\\,U=\\int_1^2q(\\theta)F(\\theta)\\,d\\theta=E\\big[\\frac{F}{f}q\\big]$ với $\\frac Ff=\\theta-1$. Mục tiêu là $E\\big[V(q)-\\theta q-(1-a)U\\big]=E\\big[V(q)-(\\theta+(1-a)(\\theta-1))q\\big]$. Từng điểm: $4-q=\\theta+(1-a)(\\theta-1)$, nên $q^*(\\theta)=4-\\theta-(1-a)(\\theta-1)$, giảm theo $\\theta$ và dương.\n\n(c) $q^*=5-2\\theta$: $q^*(1)=3$ đúng mức hiệu quả, $q^*(2)=1$ thay vì $2$. Nhà nước được $\\int_1^2\\frac{(5-2\\theta)^2}2\\,d\\theta=\\tfrac{13}6=2{,}167$, hãng được $\\int_1^2(5-2\\theta)(\\theta-1)\\,d\\theta=\\tfrac56$. Mua lượng hiệu quả: hãng được $\\int_1^2(4-\\theta)(\\theta-1)\\,d\\theta=\\tfrac76$, tổng thặng dư là $\\int_1^2\\frac{(4-\\theta)^2}2\\,d\\theta=\\tfrac{19}6$, nên nhà nước chỉ được $2$.",
+    "en": "(a) Replace $\\theta$ by $-\\theta$ in (b): implementable if and only if $q$ is nonincreasing, and $U(\\theta)=U(2)+\\int_\\theta^2q(s)\\,ds$.\n\n(b) The optimum has $U(2)=0$, and $E\\,U=\\int_1^2q(\\theta)F(\\theta)\\,d\\theta=E\\big[\\frac{F}{f}q\\big]$ with $\\frac Ff=\\theta-1$. The objective is $E\\big[V(q)-\\theta q-(1-a)U\\big]=E\\big[V(q)-(\\theta+(1-a)(\\theta-1))q\\big]$. Pointwise, $4-q=\\theta+(1-a)(\\theta-1)$, so $q^*(\\theta)=4-\\theta-(1-a)(\\theta-1)$, decreasing in $\\theta$ and positive.\n\n(c) $q^*=5-2\\theta$: $q^*(1)=3$ is efficient, $q^*(2)=1$ instead of $2$. The government gets $\\int_1^2\\frac{(5-2\\theta)^2}2\\,d\\theta=\\tfrac{13}6=2.167$ and the firm $\\int_1^2(5-2\\theta)(\\theta-1)\\,d\\theta=\\tfrac56$. With the efficient quantity the firm gets $\\int_1^2(4-\\theta)(\\theta-1)\\,d\\theta=\\tfrac76$ and total surplus is $\\int_1^2\\frac{(4-\\theta)^2}2\\,d\\theta=\\tfrac{19}6$, so the government gets only $2$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Sàng lọc có cạnh tranh** (Rothschild và Stiglitz 1976). Mỗi người có $100$, mất hết với xác suất $\\tfrac12$ (loại $H$, chiếm $\\nu$) hoặc $\\tfrac14$ (loại $L$), và chỉ họ biết loại của mình; $u(w)=\\sqrt w$. Hợp đồng là cặp tài sản $(w_1,w_2)$ khi không có và khi có tai nạn. Mỗi hãng đưa ra một hợp đồng. Cân bằng là một tập hợp đồng được mua sao cho không hợp đồng nào lỗ, và không hợp đồng mới nào có lãi khi thêm vào. (a) Chứng minh không hợp đồng nào được cả hai loại mua. (b) Tìm cặp hợp đồng duy nhất có thể là cân bằng. (c) Tìm mọi $\\nu$ có cân bằng. (d) Vì sao người bán độc quyền không gặp vấn đề này?",
+    "en": "**Screening under competition** (Rothschild and Stiglitz 1976). Everyone has $100$ and loses it all with probability $\\tfrac12$ (type $H$, share $\\nu$) or $\\tfrac14$ (type $L$), and only they know their type; $u(w)=\\sqrt w$. A contract is a pair of wealth levels $(w_1,w_2)$ without and with an accident. Each firm offers one contract. An equilibrium is a set of contracts that are bought, such that none loses money and no new contract would earn a profit when added. (a) Show that no contract is bought by both types. (b) Find the only pair of contracts that can be an equilibrium. (c) Find all $\\nu$ for which an equilibrium exists. (d) Why does a monopolist not face this problem?"
+   },
+   "hints": [
+    {
+     "vi": "Với xác suất tai nạn $p$, hãng lãi $(1-p)(100-w_1)-pw_2$ trên mỗi khách. (a) Đường bàng quan của $L$ dốc gấp ba của $H$.",
+     "en": "With accident probability $p$ a firm earns $(1-p)(100-w_1)-pw_2$ per customer. (a) The indifference curve of $L$ is three times as steep as that of $H$."
+    },
+    {
+     "vi": "(c) Bất đẳng thức Cauchy–Schwarz: $(\\tfrac34x+\\tfrac14y)^2\\le\\big[(1-p)x^2+py^2\\big]\\Big[\\frac{9/16}{1-p}+\\frac{1/16}p\\Big]$.",
+     "en": "(c) The Cauchy–Schwarz inequality: $(\\tfrac34x+\\tfrac14y)^2\\le\\big[(1-p)x^2+py^2\\big]\\Big[\\frac{9/16}{1-p}+\\frac{1/16}p\\Big]$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Giả sử cả hai loại mua $(w_1,w_2)$. Lãi giảm theo $p$ (nếu $w_1=100$, $w_2=0$ thì xem dưới), nên lãi trên $L$ lớn hơn trên $H$, và vì trung bình không âm, lãi trên $L$ dương. Cũng có $w_1>0$: nếu $w_1=0$ thì không lỗ buộc $w_2\\le300$, $L$ được không quá $\\tfrac14\\sqrt{300}=4{,}33$, kém mức $7{,}5$ khi không mua gì. Độ dốc đường bàng quan, $\\frac{(1-p)\\sqrt{w_2}}{p\\sqrt{w_1}}$, của $L$ gấp ba của $H$. Nếu $w_2>0$, dịch một chút theo hướng $(1,-s)$ với $s$ ở giữa hai độ dốc: $L$ thích hơn, $H$ thích kém hơn. Hợp đồng mới chỉ hút $L$ và lãi: mâu thuẫn. Nếu $w_2=0$ thì không lỗ buộc $w_1\\le100$. Hợp đồng $(w_1-\\varepsilon,\\varepsilon)$ với $\\varepsilon$ nhỏ hút cả hai, vì $\\sqrt\\varepsilon$ lớn hơn nhiều so với $\\varepsilon$, và lãi thêm $\\varepsilon(1-2\\bar p)>0$ mỗi khách, với xác suất trung bình $\\bar p<\\tfrac12$: lại mâu thuẫn.\n\n(b) *Loại $H$.* Không lỗ trên $H$ nghĩa là $\\tfrac12w_1+\\tfrac12w_2\\le50$, nên theo Jensen lợi ích của $H$ không quá $\\sqrt{50}$, chỉ đạt tại $(50,50)$. Nếu thấp hơn, hợp đồng $(50-\\delta,50-\\delta)$ hút $H$ và lãi (nếu hút cả $L$ thì càng lãi). Vậy $H$ mua $(50,50)$. *Loại $L$.* Đặt $x=\\sqrt{w_1}$, $y=\\sqrt{w_2}$. $H$ không bắt chước: $x+y\\le2\\sqrt{50}$. Không lỗ: $\\tfrac34x^2+\\tfrac14y^2\\le75$. $L$ phải được mức cao nhất của $\\tfrac34x+\\tfrac14y$ dưới hai ràng buộc này, nếu không một hợp đồng ngay gần đó hút riêng $L$ và lãi. Cả hai ràng buộc chặt: $x^2-\\sqrt{50}\\,x-25=0$, $x=\\tfrac{\\sqrt{50}}2(1+\\sqrt3)$, $y=\\tfrac{\\sqrt{50}}2(3-\\sqrt3)$. Hợp đồng của $L$ là $(50+25\\sqrt3,\\ 150-75\\sqrt3)=(93{,}3;\\,20{,}1)$, lợi ích $\\tfrac{\\sqrt{50}}4(3+\\sqrt3)=8{,}365$. Loại $H$ được bảo hiểm toàn phần, loại $L$ chỉ một phần, dù bảo hiểm toàn phần ở giá đúng của họ cho $\\sqrt{75}=8{,}66$.\n\n(c) Hợp đồng mới chỉ hút một loại thì không lãi, theo (b). Hợp đồng hút cả hai lãi khi $(1-\\bar p)w_1+\\bar pw_2<100(1-\\bar p)$, $\\bar p=\\tfrac14(1+\\nu)$. Theo gợi ý, lợi ích lớn nhất của $L$ trên đường hòa vốn có bình phương $100\\big[\\tfrac9{16}+\\tfrac{1-\\bar p}{16\\bar p}\\big]$. Cặp ở (b) là cân bằng khi và chỉ khi số này không vượt quá $\\tfrac{50}{16}(3+\\sqrt3)^2=37{,}5+18{,}75\\sqrt3$, tức $\\frac{1-\\bar p}{\\bar p}\\le3\\sqrt3-3$, $\\bar p\\ge\\frac1{3\\sqrt3-2}$,\n$$\\nu\\ge\\frac{4}{3\\sqrt3-2}-1\\approx0{,}2515.$$\nKhi $H$ hiếm hơn, trợ giá cho họ rất rẻ, một hợp đồng chung hút hết khách, nhưng theo (a) nó cũng không đứng được: không có cân bằng. Nếu mỗi hãng được đưa ra cả một thực đơn thì có thêm cách lệch, nên tập $\\nu$ có cân bằng chỉ có thể nhỏ đi.\n\n(d) Người độc quyền chọn thực đơn tốt nhất trong một tập cố định, và không ai chen vào hút riêng loại $L$. Bài toán tối ưu có nghiệm, còn điều kiện không ai lệch trong cạnh tranh thì có thể không thỏa được.",
+    "en": "(a) Suppose both types buy $(w_1,w_2)$. Profit is decreasing in $p$ (for $w_1=100$, $w_2=0$ see below), so it is larger on $L$ than on $H$, and since the average is nonnegative, profit on $L$ is positive. Also $w_1>0$: with $w_1=0$, not losing money requires $w_2\\le300$, and $L$ gets at most $\\tfrac14\\sqrt{300}=4.33$, less than the $7.5$ of buying nothing. The slope of an indifference curve, $\\frac{(1-p)\\sqrt{w_2}}{p\\sqrt{w_1}}$, is three times as large for $L$ as for $H$. If $w_2>0$, move slightly in the direction $(1,-s)$ with $s$ between the two slopes: $L$ likes it better, $H$ likes it less. The new contract attracts only $L$ and earns a profit: a contradiction. If $w_2=0$, not losing money requires $w_1\\le100$. The contract $(w_1-\\varepsilon,\\varepsilon)$ with small $\\varepsilon$ attracts both, because $\\sqrt\\varepsilon$ is much larger than $\\varepsilon$, and earns an extra $\\varepsilon(1-2\\bar p)>0$ per customer, with average probability $\\bar p<\\tfrac12$: again a contradiction.\n\n(b) *Type $H$.* Not losing money on $H$ means $\\tfrac12w_1+\\tfrac12w_2\\le50$, so by Jensen the utility of $H$ is at most $\\sqrt{50}$, attained only at $(50,50)$. If it were lower, the contract $(50-\\delta,50-\\delta)$ would attract $H$ and earn a profit (even more if it attracts $L$ too). So $H$ buys $(50,50)$. *Type $L$.* Put $x=\\sqrt{w_1}$, $y=\\sqrt{w_2}$. $H$ does not copy: $x+y\\le2\\sqrt{50}$. No loss: $\\tfrac34x^2+\\tfrac14y^2\\le75$. $L$ must get the highest value of $\\tfrac34x+\\tfrac14y$ under these two constraints, otherwise a contract close by would attract $L$ alone and earn a profit. Both constraints bind: $x^2-\\sqrt{50}\\,x-25=0$, $x=\\tfrac{\\sqrt{50}}2(1+\\sqrt3)$, $y=\\tfrac{\\sqrt{50}}2(3-\\sqrt3)$. The contract of $L$ is $(50+25\\sqrt3,\\ 150-75\\sqrt3)=(93.3,\\,20.1)$, with utility $\\tfrac{\\sqrt{50}}4(3+\\sqrt3)=8.365$. Type $H$ is fully insured and type $L$ only partly, although full insurance at a fair price would give $L$ $\\sqrt{75}=8.66$.\n\n(c) By (b), a new contract that attracts only one type earns no profit. A contract that attracts both earns a profit when $(1-\\bar p)w_1+\\bar pw_2<100(1-\\bar p)$, $\\bar p=\\tfrac14(1+\\nu)$. By the hint, the square of the highest utility of $L$ on the break-even line is $100\\big[\\tfrac9{16}+\\tfrac{1-\\bar p}{16\\bar p}\\big]$. The pair in (b) is an equilibrium if and only if this number is at most $\\tfrac{50}{16}(3+\\sqrt3)^2=37.5+18.75\\sqrt3$, that is $\\frac{1-\\bar p}{\\bar p}\\le3\\sqrt3-3$, $\\bar p\\ge\\frac1{3\\sqrt3-2}$,\n$$\\nu\\ge\\frac{4}{3\\sqrt3-2}-1\\approx0.2515.$$\nWhen $H$ is rarer, subsidizing it is very cheap and a common contract attracts everyone, but by (a) that contract does not survive either: there is no equilibrium. If each firm may offer a whole menu there are more deviations, so the set of $\\nu$ with an equilibrium can only shrink.\n\n(d) A monopolist picks the best menu in a fixed set, and nobody can step in to attract type $L$ alone. An optimization problem has a solution, while the no-deviation conditions of competition may be impossible to satisfy."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "mussa-rosen-1978",
+   "ch": "",
+   "section": "5 and 6",
+   "result": "Quality schedule of a monopolist; pooling",
+   "pdf_page": null,
+   "printed_page": 313,
+   "status": "verified"
+  },
+  {
+   "source_id": "riley-zeckhauser-1983",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1 (single price for one object)",
+   "pdf_page": null,
+   "printed_page": 275,
+   "status": "verified"
+  },
+  {
+   "source_id": "crawford-200c",
+   "ch": "",
+   "section": "2",
+   "result": "Lemma 13.D.2 (no pooling) and nonexistence in competitive screening",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "amador-bagwell-2021",
+   "ch": "",
+   "section": "1",
+   "result": "Summary of the Baron and Myerson policy",
+   "pdf_page": 1,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "rothschild-stiglitz-1976",
+   "ch": "",
+   "section": "",
+   "result": "Separating contracts and nonexistence",
+   "pdf_page": null,
+   "printed_page": 629,
+   "status": "to_check"
+  },
+  {
+   "source_id": "baron-myerson-1982",
+   "ch": "",
+   "section": "",
+   "result": "Optimal regulatory policy",
+   "pdf_page": null,
+   "printed_page": 911,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\nu$",
+   "meaning": {
+    "vi": "tỷ lệ loại cao trong (a); tỷ lệ loại rủi ro cao trong bài tập 4",
+    "en": "share of the high type in (a); share of the high-risk type in exercise 4"
+   }
+  },
+  {
+   "symbol": "$Q(x),\\ S(x)$",
+   "meaning": {
+    "vi": "lượng tối ưu và giá trị tối ưu khi đơn vị đáng giá $x$",
+    "en": "optimal quantity and optimal value when a unit is worth $x$"
+   }
+  },
+  {
+   "symbol": "$U(\\theta)$",
+   "meaning": {
+    "vi": "lợi ích của loại $\\theta$, tức tiền thuê thông tin khi $U(\\underline\\theta)=0$",
+    "en": "utility of type $\\theta$, which is the information rent when $U(\\underline\\theta)=0$"
+   }
+  }
+ ],
+ "viz": "screening"
+}
