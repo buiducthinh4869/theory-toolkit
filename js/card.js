@@ -1,8 +1,8 @@
-import { allCards, findModule, loadCard, moduleHue, loadSources, safeUrl } from './core/cards.js';
+import { allCards, findModule, loadCard, moduleHue, loadSources, pathTo, safeUrl, usedBy } from './core/cards.js';
 import { mountViz } from './core/viz.js';
 import { bi, biRich, h } from './core/render.js';
 import { initShell } from './core/shell.js';
-import { both, crumb, enDate, fail, part, setTitle, vnDate } from './core/parts.js';
+import { boxCell, both, crumb, enDate, fail, part, setTitle, vnDate } from './core/parts.js';
 import { UI } from './core/i18n.js';
 import { exerciseView } from './core/exercise.js';
 import { DAYS, isDue, questions } from './core/leitner.js';
@@ -74,6 +74,18 @@ export function sourceRow(s, src) {
     h('span', { cls: s.status === 'verified' ? 's' : 's chk' }, pages, bi(s.status === 'verified' ? UI.verified : UI.toCheck)));
 }
 
+// Chuỗi thẻ cần học trước, theo thứ tự học được, và các thẻ dùng tiếp kết quả này.
+function linksView(index, id) {
+  const cards = allCards(index), before = pathTo(cards, id), after = usedBy(cards, id);
+  const item = c => h('li', { 'data-hue': moduleHue(index, c.module) }, boxCell(record(c.id).box), c.ready ? h('a', { href: `card.html?id=${c.id}` }, bi(c.title)) : h('span', {}, bi(c.title)), h('small', {}, c.module));
+  const exams = (index.exams ?? []).filter(e => e.cards.includes(id));
+  return [
+    after.length > 0 && h('h3', {}, both(`Dùng tiếp ở ${after.length} thẻ`, `Used next in ${after.length} card${after.length > 1 ? 's' : ''}`)), after.length > 0 && h('ul', { cls: 'hops' }, ...after.map(item)),
+    before.length > 0 && h('details', { cls: 'chain' }, h('summary', {}, both(`Đường tới thẻ này từ đầu: ${before.length} thẻ`, `The full path to this card: ${before.length} card${before.length > 1 ? 's' : ''}`)), h('ol', { cls: 'hops' }, ...before.map(item))),
+    exams.length > 0 && h('p', { cls: 'go' }, both('Có trong đề: ', 'Appears in: '), ...exams.flatMap((e, i) => [i ? ', ' : '', h('a', { href: `exam.html?id=${e.id}` }, bi(e.title))])),
+  ].filter(Boolean);
+}
+
 (async () => {
   const id = new URLSearchParams(location.search).get('id');
   const [{ index }, card, sources] = await Promise.all([initShell(i => allCards(i).find(c => c.id === id)?.layer), loadCard(id), loadSources().catch(() => [])]);
@@ -84,6 +96,7 @@ export function sourceRow(s, src) {
   const rows = card.conditions.map((c, i) => conditionRow(c, i, () => viz)), proof = proofView(card), vizBox = h('div', { id: 'viz' }), best = hintsOf(id);
   const pre = p => { const c = every[p]; return c?.ready ? h('a', { href: `card.html?id=${p}` }, bi(c.title)) : h('span', {}, bi(c?.title ?? p)); };
   const names = l => card.sources.map(s => src[s.source_id]).filter((s, i, a) => s && a.indexOf(s) === i).slice(0, 3).map(s => short(s.author) + (s.year ? ` (${s.year})` : "")).join('; ');
+  const links = index ? linksView(index, id) : [];
   const open = card.sources.filter(s => s.status !== 'verified').length;
 
   root.replaceChildren(...[
@@ -102,6 +115,7 @@ export function sourceRow(s, src) {
     h('section', { cls: 'part', id: 'exercises' }, h('div', { cls: 'rail' }, h('h2', {}, both('Bài tập', 'Exercises')), h('p', { cls: 'small' }, both('Tự làm trước. Mỗi lần bấm mở một gợi ý, lời giải mở sau cùng.', 'Try first. Each click opens one hint. The solution comes last.')),
       ...card.cased.map(c => h('p', { cls: 'small' }, c.exercise && both(`Bài ${c.exercise}: `, `Exercise ${c.exercise}: `), both(`theo dạng ${c.exam}. `, `in the style of ${c.exam}. `), bi(c.topic), '.'))),
       h('div', { cls: 'body' }, ...card.exercises.map((e, i) => exerciseView(e, i + 1, { best: best[i + 1] ?? 0, onHint(used) { noteHints(id, i + 1, used); quiet(); } })))),
+    links.length > 0 && part('links', { vi: 'Nối với thẻ khác', en: 'Connections' }, { vi: 'Ô càng đậm, thẻ càng ở hộp ôn cao.', en: 'The darker the box, the higher its review box.' }, ...links),
     part('review', { vi: 'Ôn tập', en: 'Review' }, { vi: 'Trả lời không nhìn trang.', en: 'Answer without looking at the page.' }, reviewView(card)),
     part('sources', { vi: 'Nguồn', en: 'Sources' }, { vi: 'Đã đối chiếu: đã tìm thấy kết quả ở đúng trang ghi trong nguồn.', en: 'Verified: the result was found on the stated page of the source.' }, h('ul', { cls: 'srcs' }, ...card.sources.map(s => sourceRow(s, src[s.source_id])))),
   ].filter(Boolean));

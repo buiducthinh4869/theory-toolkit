@@ -1,4 +1,4 @@
-import { allCards } from './core/cards.js';
+import { loadTerms } from './core/cards.js';
 import { bi, h } from './core/render.js';
 import { initShell } from './core/shell.js';
 import { both, fail, opening, part } from './core/parts.js';
@@ -34,9 +34,11 @@ const GROUPS = [
     [{ vi: 'uhc', en: 'uhc' }, { vi: 'định nghĩa bằng lân cận mở. Xem thẻ Correspondence và thẻ Berge', en: 'defined with open neighbourhoods. See the Correspondences and Berge cards' }]]],
 ];
 (async () => {
-  const { index } = await initShell();
+  const [{ index }, terms] = await Promise.all([initShell(), loadTerms().catch(() => ({}))]);
   const table = rows => h('dl', { cls: 'notes' }, ...rows.flatMap(([s, m]) => [h('dt', {}, bi(s)), h('dd', {}, bi(m))]));
   root.replaceChildren(opening({ vi: 'Ký hiệu', en: 'Notation' }, h('p', { cls: 'lede plain' }, both('Một ký hiệu giữ một nghĩa trên cả trang. Khi một nguồn dùng quy ước khác, thẻ ghi rõ.', 'A symbol keeps one meaning across the site. When a source uses another convention, the card says so.'))),
     ...GROUPS.map(([title, rows]) => part(null, title, null, table(rows))),
-    ...(index ? allCards(index).filter(c => c.notation?.length).map(c => part(null, c.title, { vi: 'Riêng cho thẻ này', en: 'Specific to this card' }, table(c.notation.map(n => [n.symbol, n.meaning])), h('p', { cls: 'go' }, h('a', { href: `card.html?id=${c.id}` }, both('Mở thẻ', 'Open the card'))))) : []));
+    ...(index?.layers ?? []).flatMap(l => l.modules.map(m => [l, m, m.cards.filter(c => terms[c.id]?.notation.length)]).filter(([, , cs]) => cs.length)).map(([, m, cs]) =>
+      part(null, { vi: `${m.id} ${m.title.vi}`, en: `${m.id} ${m.title.en}` }, { vi: 'Ký hiệu riêng của từng thẻ', en: 'Symbols specific to each card' },
+        ...cs.map(c => h('details', {}, h('summary', {}, bi(c.title)), table(terms[c.id].notation.map(n => [n.symbol, n.meaning])), h('p', { cls: 'go' }, h('a', { href: `card.html?id=${c.id}` }, both('Mở thẻ', 'Open the card'))))))));
 })().catch(fail(root));

@@ -1,4 +1,4 @@
-import { allCards, loadSources, safeUrl } from './core/cards.js';
+import { allCards, loadCitations, loadSources, safeUrl } from './core/cards.js';
 import { bi, h } from './core/render.js';
 import { initShell } from './core/shell.js';
 import { both, fail, opening } from './core/parts.js';
@@ -6,8 +6,8 @@ import { UI } from './core/i18n.js';
 
 const root = document.getElementById('page');
 (async () => {
-  const [{ index }, sources] = await Promise.all([initShell(), loadSources()]);
-  const cards = Object.fromEntries((index ? allCards(index) : []).map(c => [c.id, c])), cites = index?.citations ?? [], ok = cites.filter(c => c.status === 'verified').length;
+  const [{ index }, sources, cites] = await Promise.all([initShell(), loadSources(), loadCitations()]);
+  const cards = Object.fromEntries((index ? allCards(index) : []).map(c => [c.id, c])), ok = cites.filter(c => c.status === 'verified').length;
   const where = c => [c.section && (/^\d/.test(c.section) ? `§${c.section}` : c.section), c.result, c.printed_page != null ? `p. ${c.printed_page}` : c.pdf_page != null && `PDF p. ${c.pdf_page}`].filter(Boolean).join(', ');
   const used = s => cites.filter(c => c.source_id === s.id);
   const row = s => h('section', { cls: 'part' }, h('div', { cls: 'rail' }, h('h2', { cls: 'who' }, s.author)), h('div', { cls: 'body' },

@@ -181,3 +181,26 @@ button.solid:hover, a.button:hover { background: var(--ink); border-color: var(-
 .draw .ink { stroke: var(--hue); }
 .draw .dot, .draw .m { fill: var(--hue); }
 .draw .wash { fill: color-mix(in oklab, var(--hue) 18%, transparent); }
+
+/* Tìm kiếm */
+.nav { column-gap: 13px; }
+.site .theme { padding-inline: 4px; }
+.site .find-open { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; min-height: 38px; padding: 4px 11px; font-size: 14px; color: var(--ink-2); }
+.site .find-open:hover { color: var(--ink); border-color: var(--ink-2); }
+.find { width: min(44rem, calc(100vw - 24px)); max-height: min(78vh, 46rem); margin: 9vh auto auto; padding: 0; border: 1px solid var(--line); border-top: 4px solid var(--h1); background: var(--sheet); color: var(--ink); overflow: hidden; }
+.find[open] { display: flex; flex-direction: column; }
+.find::backdrop { background: color-mix(in oklab, var(--ink) 38%, transparent); }
+:root[data-theme="dark"] .find::backdrop { background: #0c171eb8; }
+.find-head { display: flex; gap: 10px; padding: 14px 16px 8px; }
+.find input { flex: 1; min-height: 48px; padding: 8px 14px; font: 400 18px/1.3 var(--sans); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 3px; }
+.find input:focus-visible { outline: 2px solid var(--h1); outline-offset: 0; }
+.find-close { border-color: transparent; color: var(--ink-2); }
+.find-info { padding: 4px 18px 12px; font: 400 14px/1.5 var(--sans); color: var(--ink-2); }
+.find-info:empty { display: none; }
+#find-list { list-style: none; overflow-y: auto; padding: 0 8px 10px; }
+#find-list a { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0 12px; padding: 10px; text-decoration: none; border-left: 3px solid transparent; }
+#find-list .tag { grid-row: span 2; font: 500 13px/1.7 var(--sans); color: var(--hue); }
+#find-list b { font: 600 17px/1.35 var(--serif); }
+#find-list .q { font: 400 14px/1.45 var(--sans); color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#find-list [aria-selected="true"] a, #find-list a:hover { background: var(--hue-s); border-left-color: var(--hue); }
+@media (max-width: 560px) { .find { margin-top: 12px; max-height: calc(100vh - 24px); } #find-list a { grid-template-columns: minmax(0, 1fr); } #find-list .tag { grid-row: auto; } }

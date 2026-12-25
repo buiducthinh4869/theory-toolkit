@@ -66,6 +66,19 @@ export const D = {
   iron: plot(m => axes(m) + ink(curve(m, x => 0.1 + 0.75 * x + 0.2 * Math.sin(7.5 * x)), 0, 'thin') + ink(poly(m, [[0, 0.1], [0.1, 0.31], [0.17, 0.43], [0.71, 0.43], [0.85, 0.755], [0.94, 0.95]]), 1)),
   solow: plot(m => axes(m) + ink(curve(m, x => 0.85 * x ** 0.4), 0) + ink(curve(m, x => 0.95 * x), 1, 'thin') + dash(poly(m, [[0.831, 0], [0.831, 0.79]])) + dot(m, 0.831, 0.79)),
   cycle: plot(m => `<path class="thin" d="${poly(m, [[0, 0.3], [1, 0.3]])}"/>` + ink(curve(m, x => 0.3 + 2.1 * x * Math.exp(-3.4 * x) * 1.25)) + dash(curve(m, x => 0.3 + 0.55 * Math.exp(-4 * x))) + dot(m, 0.294, 0.584)),
+  // phiếu xếp hạng của ba cử tri và chu trình Condorcet
+  vote: plot((m, w, h) => ['ABC', 'BCA', 'CAB'].map((c, i) => `<rect x="${f1(w * (0.09 + 0.19 * i))}" y="${f1(h * 0.16)}" width="${f1(w * 0.14)}" height="${f1(h * 0.68)}" class="wash"/>` + [...c].map((s, j) => text(m, 0.03 + 0.225 * i, 0.72 - 0.29 * j, s, h > 100 ? 20 : 11)).join('')).join('')
+    + arrow(m, [0.83, 0.86], [0.95, 0.24]) + arrow(m, [0.93, 0.16], [0.73, 0.16]) + arrow(m, [0.71, 0.24], [0.81, 0.86]) + dot(m, 0.82, 0.9, 3) + dot(m, 0.96, 0.16, 3) + dot(m, 0.7, 0.16, 3)),
+  // cây giá hai nhánh
+  lattice: plot(m => { let s = ''; for (let t = 0; t < 4; t++) for (let j = 0; j <= t; j++) { const y = k => 0.5 + (2 * j - t + k) * 0.15; s += ink(poly(m, [[0.04 + t * 0.23, y(0)], [0.04 + (t + 1) * 0.23, y(1)]]), t, 'thin') + ink(poly(m, [[0.04 + t * 0.23, y(0)], [0.04 + (t + 1) * 0.23, y(-1)]]), t, 'thin'); }
+    return s + ink(poly(m, [[0.04, 0.5], [0.27, 0.65], [0.5, 0.5], [0.73, 0.65], [0.96, 0.8]]), 4) + dot(m, 0.04, 0.5, 3) + dot(m, 0.96, 0.8); }),
+  // kế hoạch hôm nay và việc làm ngày mai
+  policy: plot(m => axes(m) + ink(curve(m, x => 0.2 + 0.62 * Math.exp(-3 * x)), 0) + dash(poly(m, [[0.42, 0], [0.42, 1]])) + ink(curve(m, x => 0.376 + 0.5 * (1 - Math.exp(-5 * (x - 0.42))), 0.42, 1), 2, 'thin') + dot(m, 0.42, 0.376) + arrow(m, [0.86, 0.34], [0.86, 0.74])),
+  // các vùng và dòng thương mại
+  gravity: plot((m, w, h) => { const P = [[0.2, 0.68, 0.2], [0.74, 0.76, 0.12], [0.62, 0.22, 0.16], [0.1, 0.12, 0.07]], c = ([x, y, r]) => { const [a, b] = m(x, y); return `<circle cx="${f1(a)}" cy="${f1(b)}" r="${f1(r * h)}" class="wash"/><circle cx="${f1(a)}" cy="${f1(b)}" r="${f1(r * h)}" class="thin"/>`; };
+    const l = (a, b, i, k) => ink(poly(m, [P[a].slice(0, 2), P[b].slice(0, 2)]), i, k); return P.map(c).join('') + l(0, 1, 0) + l(0, 2, 1) + l(1, 2, 2, 'thin') + l(0, 3, 3, 'thin') + P.map(([x, y]) => dot(m, x, y, 3)).join(''); }),
+  // hàm giá trị quanh điểm tham chiếu
+  prospect: plot(m => `<path class="thin" d="${poly(m, [[0, 0.52], [1, 0.52]])}"/><path class="thin" d="${poly(m, [[0.5, 0], [0.5, 1]])}"/>` + ink(curve(m, x => 0.52 + 0.44 * (2 * (x - 0.5)) ** 0.55, 0.5, 1), 1) + ink(curve(m, x => 0.52 - 0.56 * (2 * (0.5 - x)) ** 0.42, 0, 0.5), 0) + dot(m, 0.5, 0.52)),
 
   /* Tầng 3 */
   ols: plot(m => axes(m) + [[.1, .3], [.2, .22], [.28, .48], [.4, .38], [.5, .62], [.6, .5], [.7, .75], [.82, .64], [.9, .85]].map(p => dot(m, ...p, 2.4)).join('') + ink(poly(m, [[0.04, 0.2], [0.96, 0.84]]), 1)),

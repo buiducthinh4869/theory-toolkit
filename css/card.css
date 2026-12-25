@@ -70,3 +70,12 @@
 .idea, .hint { border-left-color: var(--hue-l); }
 .idea b, .hint b { color: var(--hue); }
 .exercise .level span { padding: 3px 10px; border-radius: 999px; color: var(--hue); background: var(--hue-s); font-weight: 500; }
+
+/* Nối với thẻ khác */
+.hops { list-style: none; margin-top: 8px; }
+.hops li { display: flex; align-items: center; gap: 12px; min-height: var(--tap); padding: 4px 0; border-top: 1px solid var(--grid-1); }
+.hops li:first-child { border-top: 0; }
+.hops a:hover { color: var(--hue); }
+.hops small { flex: none; margin-left: auto; font: 500 13px var(--sans); color: var(--hue); }
+.hops .box { width: 18px; height: 15px; }
+.chain { margin-top: 18px; }

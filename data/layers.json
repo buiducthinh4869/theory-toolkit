@@ -222,8 +222,8 @@
   },
   "drawing": "edge",
   "desc": {
-   "vi": "Vi mô và vĩ mô năm đầu PhD: từ hành vi cá nhân tới cân bằng, từ tăng trưởng tới chu kỳ.",
-   "en": "First-year micro and macro: from individual choice to equilibrium, from growth to cycles."
+   "vi": "Vi mô và vĩ mô của hai năm đầu PhD: từ hành vi cá nhân tới cân bằng, hợp đồng, tăng trưởng, chu kỳ, tài chính và thương mại.",
+   "en": "Micro and macro of the first two PhD years: from individual choice to equilibrium, contracts, growth, cycles, finance and trade."
   },
   "modules": [
    {
@@ -285,11 +285,13 @@
      "en": "Game theory"
     },
     "desc": {
-     "vi": "Nash, trò chơi động, thông tin không đầy đủ.",
-     "en": "Nash, dynamic games, incomplete information."
+     "vi": "Chiến lược bị trội, Nash, minimax, độc quyền nhóm, trò chơi động, mặc cả, trò chơi lặp, thông tin không đầy đủ, global games.",
+     "en": "Dominance, Nash, minimax, oligopoly, dynamic games, bargaining, repeated games, incomplete information, global games."
     },
     "prereqs": [
-     "1.7"
+     "1.7",
+     "1.8",
+     "2.7"
     ],
     "drawing": "game",
     "status": "planned"
@@ -301,8 +303,8 @@
      "en": "Contracts and mechanism design"
     },
     "desc": {
-     "vi": "Rủi ro đạo đức, lựa chọn nghịch, revelation principle.",
-     "en": "Moral hazard, adverse selection, the revelation principle."
+     "vi": "Lựa chọn nghịch, tín hiệu, sàng lọc, revelation principle, đấu giá, VCG, rủi ro đạo đức, hợp đồng không đầy đủ, thuyết phục, ghép cặp.",
+     "en": "Adverse selection, signaling, screening, the revelation principle, auctions, VCG, moral hazard, incomplete contracts, persuasion, matching."
     },
     "prereqs": [
      "2.3"
@@ -311,17 +313,36 @@
     "status": "open"
    },
    {
+    "id": "2.8",
+    "title": {
+     "vi": "Lựa chọn xã hội và kinh tế công",
+     "en": "Social choice and public economics"
+    },
+    "desc": {
+     "vi": "Arrow, Gibbard–Satterthwaite, cử tri trung vị, ngoại ứng, thuế hàng hóa, thuế thu nhập tối ưu.",
+     "en": "Arrow, Gibbard–Satterthwaite, the median voter, externalities, commodity taxes, optimal income taxation."
+    },
+    "prereqs": [
+     "2.2",
+     "2.4"
+    ],
+    "drawing": "vote",
+    "status": "planned"
+   },
+   {
     "id": "2.5",
     "title": {
      "vi": "Tăng trưởng",
      "en": "Growth"
     },
     "desc": {
-     "vi": "Solow, Ramsey, OLG, tăng trưởng nội sinh.",
-     "en": "Solow, Ramsey, OLG, endogenous growth."
+     "vi": "Solow, Uzawa, Ramsey, OLG, tăng trưởng nội sinh, Schumpeter, tiến bộ có định hướng, phân bổ sai, khí hậu, mạng lưới sản xuất.",
+     "en": "Solow, Uzawa, Ramsey, OLG, endogenous growth, Schumpeter, directed technical change, misallocation, climate, production networks."
     },
     "prereqs": [
-     "1.6"
+     "1.6",
+     "2.2",
+     "2.3"
     ],
     "drawing": "solow",
     "status": "planned"
@@ -333,13 +354,84 @@
      "en": "Cycles and heterogeneous agents"
     },
     "desc": {
-     "vi": "RBC, New Keynesian, Aiyagari, HANK, tìm việc.",
-     "en": "RBC, New Keynesian, Aiyagari, HANK, job search."
+     "vi": "Kỳ vọng hợp lý, RBC, thu nhập thường xuyên, New Keynesian, tìm việc, DMP, Aiyagari, Krusell–Smith, HANK.",
+     "en": "Rational expectations, RBC, permanent income, New Keynesian, job search, DMP, Aiyagari, Krusell–Smith, HANK."
     },
     "prereqs": [
-     "2.5"
+     "2.5",
+     "1.10"
     ],
     "drawing": "cycle",
+    "status": "planned"
+   },
+   {
+    "id": "2.9",
+    "title": {
+     "vi": "Định giá tài sản và tài chính",
+     "en": "Asset pricing and finance"
+    },
+    "desc": {
+     "vi": "Không arbitrage, CCAPM, CAPM, bong bóng, Modigliani–Miller, hợp đồng nợ, ràng buộc tín dụng, rút tiền hàng loạt.",
+     "en": "No arbitrage, CCAPM, CAPM, bubbles, Modigliani–Miller, debt contracts, credit constraints, bank runs."
+    },
+    "prereqs": [
+     "2.2",
+     "2.4",
+     "2.5"
+    ],
+    "drawing": "lattice",
+    "status": "planned"
+   },
+   {
+    "id": "2.10",
+    "title": {
+     "vi": "Chính sách động",
+     "en": "Dynamic policy"
+    },
+    "desc": {
+     "vi": "Tương đương Ricardo, thuế tối ưu theo thời gian, thiếu nhất quán theo thời gian, vỡ nợ quốc gia.",
+     "en": "Ricardian equivalence, optimal taxation over time, time inconsistency, sovereign default."
+    },
+    "prereqs": [
+     "2.5",
+     "2.6",
+     "2.8"
+    ],
+    "drawing": "policy",
+    "status": "planned"
+   },
+   {
+    "id": "2.11",
+    "title": {
+     "vi": "Thương mại và không gian",
+     "en": "Trade and space"
+    },
+    "desc": {
+     "vi": "Lợi thế so sánh, Heckscher–Ohlin, Krugman và Melitz, Eaton–Kortum, gravity, cân bằng không gian.",
+     "en": "Comparative advantage, Heckscher–Ohlin, Krugman and Melitz, Eaton–Kortum, gravity, spatial equilibrium."
+    },
+    "prereqs": [
+     "2.2",
+     "2.5"
+    ],
+    "drawing": "gravity",
+    "status": "planned"
+   },
+   {
+    "id": "2.12",
+    "title": {
+     "vi": "Hành vi, thông tin và học hỏi",
+     "en": "Behavior, information and learning"
+    },
+    "desc": {
+     "vi": "Lý thuyết triển vọng, thiên lệch hiện tại, chú ý có giới hạn, học hỏi xã hội.",
+     "en": "Prospect theory, present bias, rational inattention, social learning."
+    },
+    "prereqs": [
+     "2.7",
+     "2.3"
+    ],
+    "drawing": "prospect",
     "status": "planned"
    }
   ]

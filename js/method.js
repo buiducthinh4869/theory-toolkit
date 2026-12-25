@@ -5,10 +5,10 @@ import { both, fail, opening, part } from './core/parts.js';
 
 const root = document.getElementById('page');
 (async () => {
-  const { index } = await initShell(), cites = index?.citations ?? [], ok = cites.filter(c => c.status === 'verified').length, cards = index ? allCards(index).filter(c => c.ready).length : 0;
+  const { index } = await initShell(), { citations: all = 0, verified: ok = 0 } = index?.counts ?? {}, cards = index ? allCards(index).filter(c => c.ready).length : 0;
   const P = (title, vi, en) => part(null, title, null, biRich({ vi, en }));
   root.replaceChildren(opening({ vi: 'Trang này được viết và kiểm chứng thế nào', en: 'How this site is written and checked' },
-    h('p', { cls: 'lede plain' }, both(`Trang có ${cards} thẻ đã viết. ${ok}/${cites.length} trích dẫn đã đối chiếu với nguồn.`, `The site has ${cards} written cards. ${ok} of ${cites.length} citations have been checked against the source.`))),
+    h('p', { cls: 'lede plain' }, both(`Trang có ${cards} thẻ đã viết. ${ok}/${all} trích dẫn đã đối chiếu với nguồn.`, `The site has ${cards} written cards. ${ok} of ${all} citations have been checked against the source.`))),
   P({ vi: 'Biên soạn', en: 'Editor' },
     'Bùi Đức Thịnh biên soạn và duyệt nội dung. Bài tập một phần được viết lại từ lời giải cho các đề ôn CASED. Không đoạn nào chép lời của các tác giả được dẫn nguồn.\n\nNếu bạn thấy lỗi, hãy mở một issue trên GitHub.',
     'Bui Duc Thinh edits and reviews the content. Some exercises are adapted from solutions to CASED practice problems. No passage quotes the cited authors.\n\nIf you find an error, please open an issue on GitHub.'),

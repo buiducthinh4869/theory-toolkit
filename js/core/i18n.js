@@ -20,7 +20,7 @@ export const both = (vi, en) => ({ vi, en });
 
 export const UI = {
   loading: both('Đang tải…', 'Loading…'),
-  layer: both('Tầng', 'Layer'), review: both('Ôn tập', 'Review'), sources: both('Nguồn', 'Sources'),
+  layer: both('Tầng', 'Layer'), review: both('Ôn tập', 'Review'), sources: both('Nguồn', 'Sources'), exams: both('Đề thi', 'Exams'), find: both('Tìm', 'Search'),
   dark: both('Nền tối', 'Dark'), light: both('Nền sáng', 'Light'),
   planned: both('chưa có thẻ', 'not written yet'), box: both('Hộp', 'Box'),
   toCheck: both('cần đối chiếu', 'to check'), verified: both('đã đối chiếu', 'verified'),

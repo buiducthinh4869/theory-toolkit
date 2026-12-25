@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm tra data/cards/ (schema v2), data/layers.json, data/reading/, data/sources.json. Chạy: python scripts/validate_cards.py
+"""Kiểm tra data/cards/ (schema v2), data/exams/, data/layers.json, data/reading/, data/sources.json. Chạy: python scripts/validate_cards.py
 Lỗi thì thoát với mã 1. Prereq hoặc card_id trỏ tới thẻ chưa có chỉ là cảnh báo. Chỉ dùng thư viện chuẩn."""
 import json
 import re
@@ -187,6 +187,25 @@ def check_reading(r, stem, viz_dir):
     return err + text_errors(r)
 
 
+EXAM = {"id": is_text, "field": lambda v: v in ("math", "micro", "macro", "metrics"), "order": is_int, "minutes": lambda v: is_int(v) and v > 0, "title": is_bi, "intro": is_bi, "questions": is_list}
+
+
+def check_exam(x, stem):
+    """Đề thi: mỗi câu có đề dẫn, danh sách thẻ liên quan và các ý có điểm."""
+    err = fields(x, EXAM, "đề")
+    if err:
+        return err
+    if x["id"] != stem or not ID.fullmatch(x["id"]):
+        err.append(f"id {x['id']} phải trùng tên file {stem}")
+    err += each(x["questions"], {"title": is_bi, "stem": is_bi, "cards": lambda v: is_texts(v) and bool(v), "parts": lambda v: is_list(v) and bool(v)}, "câu")
+    if not err:
+        for i, q in enumerate(x["questions"], 1):
+            err += each(q["parts"], {"points": lambda v: is_int(v) and v > 0, "prompt": is_bi, "hint": opt(is_bi), "solution": is_bi}, f"câu {i}, ý")
+    if not err and (total := sum(p["points"] for q in x["questions"] for p in q["parts"])) != 100:
+        err.append(f"tổng điểm {total}, cần 100")
+    return err + text_errors(x)
+
+
 def check_sources(sources):
     if not isinstance(sources, list):
         return ["phải là danh sách"]
@@ -232,9 +251,9 @@ def load(folder, errors):
 
 
 def validate(root=ROOT):
-    """Trả về {cards, reading, planned, errors, warnings}."""
+    """Trả về {cards, reading, exams, planned, layers, errors, warnings}."""
     errors, warnings = [], []
-    cards, reading = load(root / "data/cards", errors), load(root / "data/reading", errors)
+    cards, reading, exams = load(root / "data/cards", errors), load(root / "data/reading", errors), load(root / "data/exams", errors)
     top = load(root / "data", errors)
     planned, viz, layers = top.get("planned", []), root / "js/viz", top.get("layers", [])
     source_ids = {s.get("id") for s in top.get("sources", []) if isinstance(s, dict)}
@@ -242,6 +261,8 @@ def validate(root=ROOT):
         errors += [f"cards/{stem}.json: {e}" for e in check_card(card, stem, viz, source_ids)]
     for stem, r in reading.items():
         errors += [f"reading/{stem}.json: {e}" for e in check_reading(r, stem, viz)]
+    for stem, x in exams.items():
+        errors += [f"exams/{stem}.json: {e}" for e in check_exam(x, stem)]
     errors += [f"layers.json: {e}" for e in check_layers(layers)]
     errors += [f"sources.json: {e}" for e in check_sources(top.get("sources"))]
     errors += [f"planned.json: {e}" for e in each(planned, {"id": is_text, "layer": is_int, "module": is_text, "order": is_int,
@@ -255,9 +276,10 @@ def validate(root=ROOT):
         if c := find_cycle(graph):
             errors.append("prereqs tạo thành vòng: " + " → ".join(c))
         warnings += [f"{k}: prereq {p} chưa có thẻ" for k, ps in graph.items() for p in ps if p not in cards]
+        warnings += [f"exams/{stem}.json: thẻ {c} chưa có" for stem, x in exams.items() for q in x["questions"] for c in q["cards"] if c not in cards]
         warnings += [f"reading/{stem}.json: card_id {k['card_id']} chưa có thẻ" for stem, r in reading.items()
                      for s in r["sections"] for k in s["key_results"] if k["card_id"] and k["card_id"] not in cards]
-    return {"cards": cards, "reading": reading, "planned": planned, "layers": layers, "errors": errors, "warnings": warnings}
+    return {"cards": cards, "reading": reading, "exams": exams, "planned": planned, "layers": layers, "errors": errors, "warnings": warnings}
 
 
 if __name__ == "__main__":
@@ -267,5 +289,5 @@ if __name__ == "__main__":
         print("! cảnh báo:", w)
     for e in result["errors"]:
         print("✗", e)
-    print(f"{len(result['cards'])} thẻ, {len(result['reading'])} file đọc kèm, {len(result['errors'])} lỗi, {len(result['warnings'])} cảnh báo")
+    print(f"{len(result['cards'])} thẻ, {len(result['reading'])} file đọc kèm, {len(result['exams'])} đề thi, {len(result['errors'])} lỗi, {len(result['warnings'])} cảnh báo")
     sys.exit(bool(result["errors"]))

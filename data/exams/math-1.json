@@ -1,0 +1,294 @@
+{
+ "id": "math-1",
+ "field": "math",
+ "order": 1,
+ "minutes": 120,
+ "title": {
+  "vi": "Nền toán I: tồn tại nghiệm, tối ưu, điểm bất động, động học",
+  "en": "Mathematics I: existence, optimization, fixed points, dynamics"
+ },
+ "intro": {
+  "vi": "Bốn câu độc lập với nhau, mỗi câu 25 điểm. Được dùng các định lý chuẩn nếu nêu tên và kiểm tra giả thiết.",
+  "en": "Four independent questions, 25 points each. Standard theorems may be used if they are named and their hypotheses are checked."
+ },
+ "questions": [
+  {
+   "title": {
+    "vi": "Tập ngân sách và cầu",
+    "en": "The budget set and demand"
+   },
+   "stem": {
+    "vi": "Với $p\\in\\mathbb{R}^2_+$ và $w\\ge0$, đặt $B(p,w)=\\{x\\in\\mathbb{R}^2_+:p\\cdot x\\le w\\}$. Cho $u:\\mathbb{R}^2_+\\to\\mathbb{R}$ liên tục và $X^*(p,w)=\\arg\\max_{x\\in B(p,w)}u(x)$.",
+    "en": "For $p\\in\\mathbb{R}^2_+$ and $w\\ge0$ let $B(p,w)=\\{x\\in\\mathbb{R}^2_+:p\\cdot x\\le w\\}$. Let $u:\\mathbb{R}^2_+\\to\\mathbb{R}$ be continuous and $X^*(p,w)=\\arg\\max_{x\\in B(p,w)}u(x)$."
+   },
+   "cards": [
+    "compactness",
+    "weierstrass",
+    "correspondences",
+    "berge-maximum"
+   ],
+   "parts": [
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Chứng minh $X^*(p,w)\\ne\\varnothing$ khi $p\\gg0$. Cho một ví dụ với $p_2=0$ mà bài toán không có nghiệm.",
+      "en": "Prove that $X^*(p,w)\\ne\\varnothing$ when $p\\gg0$. Give an example with $p_2=0$ in which the problem has no solution."
+     },
+     "hint": null,
+     "solution": {
+      "vi": "$B(p,w)$ đóng vì được xác định bởi các bất đẳng thức không chặt giữa các hàm liên tục. Nó bị chặn vì $0\\le x_i\\le w/p_i$. Nó chứa $0$. Theo Heine–Borel $B(p,w)$ compact, và Weierstrass cho một nghiệm.\n\nVí dụ: $p=(1,0)$, $w=1$, $u(x)=x_2$. $x_2$ lớn tùy ý trong $B$, nên cận trên đúng là $\\infty$ và không đạt được.",
+      "en": "$B(p,w)$ is closed because it is defined by weak inequalities between continuous functions. It is bounded because $0\\le x_i\\le w/p_i$. It contains $0$. By Heine–Borel $B(p,w)$ is compact, and Weierstrass gives a solution.\n\nExample: $p=(1,0)$, $w=1$, $u(x)=x_2$. $x_2$ is unbounded in $B$, so the supremum is $\\infty$ and is not attained."
+     }
+    },
+    {
+     "points": 7,
+     "prompt": {
+      "vi": "Chứng minh $B$ là uhc và lhc tại mọi $(p,w)$ với $p\\gg0$, $w>0$.",
+      "en": "Prove that $B$ is uhc and lhc at every $(p,w)$ with $p\\gg0$, $w>0$."
+     },
+     "hint": {
+      "vi": "Với uhc dùng đặc trưng bằng dãy cho giá trị compact. Với lhc, co điểm $x$ về phía $0$ một chút.",
+      "en": "For uhc use the sequential characterization with compact values. For lhc shrink the point $x$ slightly towards $0$."
+     },
+     "solution": {
+      "vi": "*uhc.* Lấy $(p^n,w^n)\\to(p,w)$ và $x^n\\in B(p^n,w^n)$. Với $n$ lớn, $p_i^n\\ge p_i/2>0$ và $w^n\\le w+1$, nên $x^n$ nằm trong một tập bị chặn cố định và có dãy con hội tụ về $x\\ge0$. Qua giới hạn, $p\\cdot x\\le w$, tức $x\\in B(p,w)$. Vì $B(p,w)$ compact, đặc trưng bằng dãy cho uhc.\n\n*lhc.* Lấy $x\\in B(p,w)$ và $(p^n,w^n)\\to(p,w)$. Đặt $t_n=\\min\\{1,\\ w^n/(p^n\\cdot x)\\}$ nếu $p^n\\cdot x>0$ và $t_n=1$ nếu không, rồi $x^n=t_nx$. Khi $n$ lớn $w^n>0$, nên $x^n\\ge0$ và $p^n\\cdot x^n\\le w^n$. Nếu $p\\cdot x>0$ thì $w^n/(p^n\\cdot x)\\to w/(p\\cdot x)\\ge1$, nên $t_n\\to1$. Nếu $p\\cdot x=0$ thì $x=0$ và $x^n=0$. Vậy $x^n\\to x$.",
+      "en": "*uhc.* Take $(p^n,w^n)\\to(p,w)$ and $x^n\\in B(p^n,w^n)$. For large $n$, $p_i^n\\ge p_i/2>0$ and $w^n\\le w+1$, so $x^n$ stays in a fixed bounded set and has a subsequence converging to some $x\\ge0$. In the limit $p\\cdot x\\le w$, that is $x\\in B(p,w)$. Since $B(p,w)$ is compact, the sequential characterization gives uhc.\n\n*lhc.* Take $x\\in B(p,w)$ and $(p^n,w^n)\\to(p,w)$. Put $t_n=\\min\\{1,\\ w^n/(p^n\\cdot x)\\}$ if $p^n\\cdot x>0$ and $t_n=1$ otherwise, and $x^n=t_nx$. For large $n$, $w^n>0$, so $x^n\\ge0$ and $p^n\\cdot x^n\\le w^n$. If $p\\cdot x>0$, then $w^n/(p^n\\cdot x)\\to w/(p\\cdot x)\\ge1$, so $t_n\\to1$. If $p\\cdot x=0$, then $x=0$ and $x^n=0$. Hence $x^n\\to x$."
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Chứng minh $B$ không lhc tại $p=(1,0)$, $w=0$.",
+      "en": "Prove that $B$ is not lhc at $p=(1,0)$, $w=0$."
+     },
+     "hint": null,
+     "solution": {
+      "vi": "$B((1,0),0)=\\{(0,x_2):x_2\\ge0\\}$ chứa $x=(0,1)$. Lấy $p^n=(1,1/n)$, $w^n=0$: $B(p^n,0)=\\{0\\}$. Mọi dãy $x^n\\in B(p^n,0)$ bằng $0$ và không hội tụ về $(0,1)$. Người có thu nhập bằng $0$ mất toàn bộ tiêu dùng khi hàng miễn phí bắt đầu có giá.",
+      "en": "$B((1,0),0)=\\{(0,x_2):x_2\\ge0\\}$ contains $x=(0,1)$. Take $p^n=(1,1/n)$, $w^n=0$: $B(p^n,0)=\\{0\\}$. Every sequence $x^n\\in B(p^n,0)$ equals $0$ and does not converge to $(0,1)$. A person with zero income loses all consumption as soon as the free good has a price."
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Cho $u(x)=x_1+x_2$. Tính $X^*((p_1,1),1)$ với $p_1$ ở gần $1$. Kiểm tra $X^*$ là uhc nhưng không lhc tại $p_1=1$, còn hàm giá trị thì liên tục.",
+      "en": "Let $u(x)=x_1+x_2$. Compute $X^*((p_1,1),1)$ for $p_1$ near $1$. Check that $X^*$ is uhc but not lhc at $p_1=1$, while the value function is continuous."
+     },
+     "hint": null,
+     "solution": {
+      "vi": "Nghiệm: $\\{(1/p_1,0)\\}$ nếu $p_1<1$; đoạn $\\{x\\ge0:x_1+x_2=1\\}$ nếu $p_1=1$; $\\{(0,1)\\}$ nếu $p_1>1$. Khi $p_1\\to1$, các nghiệm $(1/p_1,0)\\to(1,0)$ và $(0,1)$ đều thuộc $X^*((1,1),1)$, nên $X^*$ uhc. Điểm $(\\tfrac12,\\tfrac12)$ của đoạn không là giới hạn của nghiệm nào khi $p_1\\ne1$, nên $X^*$ không lhc. Hàm giá trị là $\\max\\{1/p_1,1\\}$, liên tục, đúng như định lý Berge nói.",
+      "en": "Solutions: $\\{(1/p_1,0)\\}$ if $p_1<1$; the segment $\\{x\\ge0:x_1+x_2=1\\}$ if $p_1=1$; $\\{(0,1)\\}$ if $p_1>1$. As $p_1\\to1$ the solutions $(1/p_1,0)\\to(1,0)$ and $(0,1)$ both belong to $X^*((1,1),1)$, so $X^*$ is uhc. The point $(\\tfrac12,\\tfrac12)$ of the segment is not the limit of solutions with $p_1\\ne1$, so $X^*$ is not lhc. The value function is $\\max\\{1/p_1,1\\}$, which is continuous, as Berge's theorem says."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Chi phí, nhân tử và giới hạn công suất",
+    "en": "Cost, multipliers and a capacity limit"
+   },
+   "stem": {
+    "vi": "Hãng có hàm sản xuất $\\sqrt{x_1}+\\sqrt{x_2}$, giá đầu vào $w_1,w_2>0$ và cần sản lượng $q>0$. Đặt $c(w,q)$ là chi phí nhỏ nhất.",
+    "en": "A firm has the production function $\\sqrt{x_1}+\\sqrt{x_2}$, faces input prices $w_1,w_2>0$ and must produce $q>0$. Let $c(w,q)$ be the least cost."
+   },
+   "cards": [
+    "kkt-cq",
+    "kkt-sufficiency",
+    "slater-saddlepoint",
+    "envelope",
+    "convex-conjugate"
+   ],
+   "parts": [
+    {
+     "points": 7,
+     "prompt": {
+      "vi": "Giải thích vì sao điều kiện KKT vừa cần vừa đủ ở đây, rồi tính $x^*$, nhân tử $\\lambda$ và $c(w,q)$.",
+      "en": "Explain why the KKT conditions are both necessary and sufficient here, then compute $x^*$, the multiplier $\\lambda$ and $c(w,q)$."
+     },
+     "hint": {
+      "vi": "Mục tiêu tuyến tính, $\\sqrt{x_1}+\\sqrt{x_2}$ lõm. Nghiệm có $x_1,x_2>0$ vì sản phẩm biên bằng vô cùng tại $0$.",
+      "en": "The objective is linear and $\\sqrt{x_1}+\\sqrt{x_2}$ is concave. The solution has $x_1,x_2>0$ because marginal products are infinite at $0$."
+     },
+     "solution": {
+      "vi": "Bài toán: $\\min w\\cdot x$ với $g(x)=q-\\sqrt{x_1}-\\sqrt{x_2}\\le0$, $x\\ge0$. Đây là bài toán lồi, và Slater đúng (lấy $x$ lớn), nên có nhân tử tại nghiệm, và ngược lại mọi điểm KKT là nghiệm. Không có nghiệm với $x_1=0$: chuyển một lượng nhỏ $\\varepsilon$ sang đầu vào 1 làm sản lượng tăng $\\sqrt\\varepsilon$, cho phép giảm $x_2$ một lượng cỡ $\\sqrt\\varepsilon$, lớn hơn $\\varepsilon$. Tương tự với $x_2$. Tại điểm trong, tính khả vi cho\n$$w_i=\\frac\\lambda{2\\sqrt{x_i}},\\qquad\\sqrt{x_i}=\\frac\\lambda{2w_i}.$$\nRàng buộc chặt cho $\\lambda=\\frac{2qw_1w_2}{w_1+w_2}$, $\\sqrt{x_1^*}=\\frac{qw_2}{w_1+w_2}$, $\\sqrt{x_2^*}=\\frac{qw_1}{w_1+w_2}$ và\n$$c(w,q)=\\frac{q^2w_1w_2}{w_1+w_2}.$$",
+      "en": "The problem is $\\min w\\cdot x$ subject to $g(x)=q-\\sqrt{x_1}-\\sqrt{x_2}\\le0$, $x\\ge0$. It is convex and Slater holds (take $x$ large), so a multiplier exists at a solution, and conversely every KKT point is a solution. No solution has $x_1=0$: moving a small amount $\\varepsilon$ into input 1 raises output by $\\sqrt\\varepsilon$ and allows a cut in $x_2$ of order $\\sqrt\\varepsilon$, which exceeds $\\varepsilon$. The same holds for $x_2$. At an interior point differentiability gives\n$$w_i=\\frac\\lambda{2\\sqrt{x_i}},\\qquad\\sqrt{x_i}=\\frac\\lambda{2w_i}.$$\nThe binding constraint gives $\\lambda=\\frac{2qw_1w_2}{w_1+w_2}$, $\\sqrt{x_1^*}=\\frac{qw_2}{w_1+w_2}$, $\\sqrt{x_2^*}=\\frac{qw_1}{w_1+w_2}$ and\n$$c(w,q)=\\frac{q^2w_1w_2}{w_1+w_2}.$$"
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Không tính lại, định lý bao cho $\\partial c/\\partial q$ và $\\partial c/\\partial w_1$ bằng gì? Kiểm tra với công thức ở ý (a). Vì sao $c$ phải lõm theo $w$?",
+      "en": "Without solving again, what does the envelope theorem give for $\\partial c/\\partial q$ and $\\partial c/\\partial w_1$? Check with the formula in (a). Why must $c$ be concave in $w$?"
+     },
+     "hint": null,
+     "solution": {
+      "vi": "Lagrangian $w\\cdot x+\\lambda(q-\\sqrt{x_1}-\\sqrt{x_2})$ cho $\\partial c/\\partial q=\\lambda$ và $\\partial c/\\partial w_1=x_1^*$ (Shephard). Kiểm tra: $\\partial c/\\partial q=\\frac{2qw_1w_2}{w_1+w_2}=\\lambda$, và $\\partial c/\\partial w_1=q^2\\frac{w_2(w_1+w_2)-w_1w_2}{(w_1+w_2)^2}=\\frac{q^2w_2^2}{(w_1+w_2)^2}=x_1^*$. $c(\\cdot,q)$ là cận dưới đúng của các hàm tuyến tính $w\\mapsto w\\cdot x$, nên lõm.",
+      "en": "The Lagrangian $w\\cdot x+\\lambda(q-\\sqrt{x_1}-\\sqrt{x_2})$ gives $\\partial c/\\partial q=\\lambda$ and $\\partial c/\\partial w_1=x_1^*$ (Shephard). Check: $\\partial c/\\partial q=\\frac{2qw_1w_2}{w_1+w_2}=\\lambda$, and $\\partial c/\\partial w_1=q^2\\frac{w_2(w_1+w_2)-w_1w_2}{(w_1+w_2)^2}=\\frac{q^2w_2^2}{(w_1+w_2)^2}=x_1^*$. $c(\\cdot,q)$ is an infimum of the linear functions $w\\mapsto w\\cdot x$, so it is concave."
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Ngắn hạn, đầu vào 1 bị giới hạn $x_1\\le k$ với $0<\\sqrt k<q$. Khi nào giới hạn này có hiệu lực? Tính chi phí biên ngắn hạn và giá bóng của một đơn vị công suất.",
+      "en": "In the short run input 1 is limited by $x_1\\le k$ with $0<\\sqrt k<q$. When does the limit bind? Compute short-run marginal cost and the shadow price of one unit of capacity."
+     },
+     "hint": null,
+     "solution": {
+      "vi": "Nó có hiệu lực (thay đổi nghiệm) khi $\\sqrt k<\\frac{qw_2}{w_1+w_2}$. Khi đó $x_1=k$, $x_2=(q-\\sqrt k)^2$, và $c^{SR}=w_1k+w_2(q-\\sqrt k)^2$. Chi phí biên là $2w_2(q-\\sqrt k)$. Vì $q-\\sqrt k>\\frac{qw_1}{w_1+w_2}$, nó lớn hơn chi phí biên dài hạn. Giá bóng của công suất:\n$$-\\frac{\\partial c^{SR}}{\\partial k}=w_2\\frac{q-\\sqrt k}{\\sqrt k}-w_1>0,$$\nvà bằng $0$ đúng tại $\\sqrt k=\\frac{qw_2}{w_1+w_2}$.",
+      "en": "It binds (changes the solution) when $\\sqrt k<\\frac{qw_2}{w_1+w_2}$. Then $x_1=k$, $x_2=(q-\\sqrt k)^2$ and $c^{SR}=w_1k+w_2(q-\\sqrt k)^2$. Marginal cost is $2w_2(q-\\sqrt k)$. Since $q-\\sqrt k>\\frac{qw_1}{w_1+w_2}$, it exceeds long-run marginal cost. The shadow price of capacity is\n$$-\\frac{\\partial c^{SR}}{\\partial k}=w_2\\frac{q-\\sqrt k}{\\sqrt k}-w_1>0,$$\nand it is $0$ exactly at $\\sqrt k=\\frac{qw_2}{w_1+w_2}$."
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Một người viết ràng buộc sản lượng thành $(q-\\sqrt{x_1}-\\sqrt{x_2})^3\\le0$. Tập khả thi có đổi không? Chứng minh không có nhân tử nào thỏa điều kiện KKT, và nêu giả thiết bị vi phạm.",
+      "en": "Someone writes the output constraint as $(q-\\sqrt{x_1}-\\sqrt{x_2})^3\\le0$. Does the feasible set change? Prove that no multiplier satisfies the KKT conditions, and name the hypothesis that is violated."
+     },
+     "hint": null,
+     "solution": {
+      "vi": "Tập khả thi không đổi vì $t^3\\le0$ tương đương $t\\le0$. Tại nghiệm ràng buộc chặt, nên gradient của $h=g^3$ là $3g^2\\nabla g=0$. Điều kiện KKT đòi $w+\\mu\\nabla h(x^*)=w=0$ (nghiệm có $x^*\\gg0$), mâu thuẫn với $w\\gg0$. Giả thiết bị vi phạm là constraint qualification: gradient của ràng buộc chặt bằng $0$. $h$ cũng không lồi, nên không viện dẫn được Slater.",
+      "en": "The feasible set is the same because $t^3\\le0$ is equivalent to $t\\le0$. The constraint binds at the solution, so the gradient of $h=g^3$ is $3g^2\\nabla g=0$. The KKT conditions require $w+\\mu\\nabla h(x^*)=w=0$ (the solution has $x^*\\gg0$), which contradicts $w\\gg0$. The violated hypothesis is the constraint qualification: the gradient of the binding constraint is $0$. Also $h$ is not convex, so Slater cannot be invoked."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Một toán tử tích phân",
+    "en": "An integral operator"
+   },
+   "stem": {
+    "vi": "Cho $C[0,1]$ với sup norm và $\\beta>0$. Xét toán tử\n$$(Tf)(x)=1+\\beta\\int_0^1\\min\\{x,y\\}f(y)\\,dy.$$",
+    "en": "Take $C[0,1]$ with the sup norm and $\\beta>0$. Consider the operator\n$$(Tf)(x)=1+\\beta\\int_0^1\\min\\{x,y\\}f(y)\\,dy.$$"
+   },
+   "cards": [
+    "banach-fixed-point",
+    "cauchy-completeness",
+    "contraction-vfi",
+    "linear-ode"
+   ],
+   "parts": [
+    {
+     "points": 7,
+     "prompt": {
+      "vi": "Chứng minh $T$ đưa $C[0,1]$ vào chính nó và là ánh xạ co khi $\\beta<2$. Kết luận gì về điểm bất động?",
+      "en": "Prove that $T$ maps $C[0,1]$ into itself and is a contraction when $\\beta<2$. What follows about fixed points?"
+     },
+     "hint": null,
+     "solution": {
+      "vi": "$|\\min\\{x,y\\}-\\min\\{x',y\\}|\\le|x-x'|$, nên $|Tf(x)-Tf(x')|\\le\\beta\\|f\\||x-x'|$ và $Tf$ liên tục. Với mọi $f,g$:\n$$|Tf(x)-Tg(x)|\\le\\beta\\|f-g\\|\\int_0^1\\min\\{x,y\\}dy=\\beta\\|f-g\\|\\Big(x-\\frac{x^2}2\\Big)\\le\\frac\\beta2\\|f-g\\|.$$\nKhi $\\beta<2$ hệ số co là $\\beta/2<1$. $C[0,1]$ đầy đủ, nên Banach cho đúng một điểm bất động $f^*$, và $T^nf\\to f^*$ đều từ mọi $f$.",
+      "en": "$|\\min\\{x,y\\}-\\min\\{x',y\\}|\\le|x-x'|$, so $|Tf(x)-Tf(x')|\\le\\beta\\|f\\||x-x'|$ and $Tf$ is continuous. For all $f,g$:\n$$|Tf(x)-Tg(x)|\\le\\beta\\|f-g\\|\\int_0^1\\min\\{x,y\\}dy=\\beta\\|f-g\\|\\Big(x-\\frac{x^2}2\\Big)\\le\\frac\\beta2\\|f-g\\|.$$\nFor $\\beta<2$ the modulus is $\\beta/2<1$. $C[0,1]$ is complete, so Banach gives exactly one fixed point $f^*$, and $T^nf\\to f^*$ uniformly from every $f$."
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Với $\\beta<2$, chứng minh $f^*\\ge1$, không giảm và lõm, mà không giải ra $f^*$.",
+      "en": "For $\\beta<2$ prove that $f^*\\ge1$ and that $f^*$ is nondecreasing and concave, without solving for $f^*$."
+     },
+     "hint": {
+      "vi": "Các hàm có tính chất đó tạo thành một tập đóng, và $T$ đưa tập này vào chính nó.",
+      "en": "The functions with these properties form a closed set, and $T$ maps this set into itself."
+     },
+     "solution": {
+      "vi": "Gọi $S$ là tập các hàm liên tục $f\\ge1$, không giảm và lõm. Các bất đẳng thức định nghĩa $S$ không chặt nên $S$ đóng với hội tụ đều. Nếu $f\\in S$ thì $f\\ge0$, nên $Tf\\ge1$. Với mỗi $y$, $x\\mapsto\\min\\{x,y\\}$ không giảm và lõm, và lấy tích phân với trọng số $f(y)\\ge0$ giữ hai tính chất đó. Vậy $T(S)\\subseteq S$. Bắt đầu từ $f_0=1\\in S$, $T^nf_0\\in S$ và giới hạn $f^*\\in S$.",
+      "en": "Let $S$ be the set of continuous functions $f\\ge1$ that are nondecreasing and concave. The inequalities that define $S$ are weak, so $S$ is closed under uniform convergence. If $f\\in S$, then $f\\ge0$, so $Tf\\ge1$. For each $y$, $x\\mapsto\\min\\{x,y\\}$ is nondecreasing and concave, and integration with weights $f(y)\\ge0$ preserves both properties. So $T(S)\\subseteq S$. Starting from $f_0=1\\in S$, $T^nf_0\\in S$ and the limit $f^*$ is in $S$."
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Chứng minh $f$ là điểm bất động của $T$ khi và chỉ khi $f''=-\\beta f$, $f(0)=1$, $f'(1)=0$. Tìm nghiệm khi $0<\\beta<\\pi^2/4$.",
+      "en": "Prove that $f$ is a fixed point of $T$ if and only if $f''=-\\beta f$, $f(0)=1$, $f'(1)=0$. Find the solution for $0<\\beta<\\pi^2/4$."
+     },
+     "hint": {
+      "vi": "Tách tích phân tại $y=x$ rồi lấy đạo hàm theo quy tắc Leibniz.",
+      "en": "Split the integral at $y=x$ and differentiate with the Leibniz rule."
+     },
+     "solution": {
+      "vi": "$f(x)=1+\\beta\\int_0^xyf(y)dy+\\beta x\\int_x^1f(y)dy$. Vế phải khả vi: $f'(x)=\\beta xf(x)+\\beta\\int_x^1f(y)dy-\\beta xf(x)=\\beta\\int_x^1f(y)dy$. Vậy $f(0)=1$, $f'(1)=0$ và $f''=-\\beta f$. Ngược lại, từ ba điều kiện, tích phân $f''=-\\beta f$ từ $x$ đến $1$ cho $f'(x)=\\beta\\int_x^1f$, tích phân tiếp từ $0$ đến $x$ rồi đổi thứ tự tích phân cho $f=Tf$.\n\nNghiệm tổng quát $A\\cos(\\sqrt\\beta(1-x))+B\\sin(\\sqrt\\beta(1-x))$. $f'(1)=0$ cho $B=0$, $f(0)=1$ cho $A=1/\\cos\\sqrt\\beta$, xác định vì $\\sqrt\\beta<\\pi/2$:\n$$f^*(x)=\\frac{\\cos(\\sqrt\\beta(1-x))}{\\cos\\sqrt\\beta}.$$",
+      "en": "$f(x)=1+\\beta\\int_0^xyf(y)dy+\\beta x\\int_x^1f(y)dy$. The right side is differentiable: $f'(x)=\\beta xf(x)+\\beta\\int_x^1f(y)dy-\\beta xf(x)=\\beta\\int_x^1f(y)dy$. So $f(0)=1$, $f'(1)=0$ and $f''=-\\beta f$. Conversely, given the three conditions, integrating $f''=-\\beta f$ from $x$ to $1$ gives $f'(x)=\\beta\\int_x^1f$; integrating from $0$ to $x$ and exchanging the order of integration gives $f=Tf$.\n\nThe general solution is $A\\cos(\\sqrt\\beta(1-x))+B\\sin(\\sqrt\\beta(1-x))$. $f'(1)=0$ gives $B=0$ and $f(0)=1$ gives $A=1/\\cos\\sqrt\\beta$, defined because $\\sqrt\\beta<\\pi/2$:\n$$f^*(x)=\\frac{\\cos(\\sqrt\\beta(1-x))}{\\cos\\sqrt\\beta}.$$"
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "$\\pi^2/4\\approx2.47>2$. Điều gì xảy ra khi $2\\le\\beta<\\pi^2/4$ và khi $\\beta=\\pi^2/4$? Rút ra điều gì về định lý Banach?",
+      "en": "$\\pi^2/4\\approx2.47>2$. What happens for $2\\le\\beta<\\pi^2/4$ and for $\\beta=\\pi^2/4$? What does this say about Banach's theorem?"
+     },
+     "hint": null,
+     "solution": {
+      "vi": "Với $2\\le\\beta<\\pi^2/4$, ý (c) vẫn cho đúng một nghiệm, dù chặn $\\beta/2$ không còn nhỏ hơn $1$. Điều kiện co trong sup norm là đủ, không cần.\n\nKhi $\\beta=\\pi^2/4$ không có nghiệm. Đặt $\\varphi(x)=\\sin(\\pi x/2)$: $\\varphi''=-\\beta\\varphi$, $\\varphi(0)=0$, $\\varphi'(1)=0$. Nếu $f$ là nghiệm, $0=\\int_0^1(f''\\varphi-f\\varphi'')dx=[f'\\varphi-f\\varphi']_0^1=f(0)\\varphi'(0)=\\pi/2$, vô lý. Vậy khi $\\beta$ đủ lớn, tính co không chỉ thiếu trong chứng minh: kết luận sai thật.",
+      "en": "For $2\\le\\beta<\\pi^2/4$ part (c) still gives exactly one solution, although the bound $\\beta/2$ is no longer below $1$. The contraction condition in the sup norm is sufficient, not necessary.\n\nAt $\\beta=\\pi^2/4$ there is no solution. Put $\\varphi(x)=\\sin(\\pi x/2)$: $\\varphi''=-\\beta\\varphi$, $\\varphi(0)=0$, $\\varphi'(1)=0$. If $f$ is a solution, $0=\\int_0^1(f''\\varphi-f\\varphi'')dx=[f'\\varphi-f\\varphi']_0^1=f(0)\\varphi'(0)=\\pi/2$, which is absurd. So for large $\\beta$ the contraction property is not only missing from the proof: the conclusion itself is false."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Hai hệ động học",
+    "en": "Two dynamic systems"
+   },
+   "stem": {
+    "vi": "Phần (a), (b) xét chuỗi Markov của tình trạng việc làm. Phần (c), (d) xét một hệ tuyến tính có một biến nhảy.",
+    "en": "Parts (a) and (b) study a Markov chain of employment status. Parts (c) and (d) study a linear system with one jump variable."
+   },
+   "cards": [
+    "markov-chains",
+    "eigen-diagonalization",
+    "perron-frobenius",
+    "stable-manifold",
+    "linear-systems-2d"
+   ],
+   "parts": [
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Mỗi tháng người có việc mất việc với xác suất $0.02$, người thất nghiệp tìm được việc với xác suất $0.28$. Tìm phân phối dừng và mọi giá trị riêng của ma trận chuyển.",
+      "en": "Each month an employed person loses the job with probability $0.02$ and an unemployed person finds one with probability $0.28$. Find the stationary distribution and all eigenvalues of the transition matrix."
+     },
+     "hint": null,
+     "solution": {
+      "vi": "$P=\\begin{pmatrix}0.98&0.02\\\\0.28&0.72\\end{pmatrix}$. Tổng hàng bằng $1$ cho giá trị riêng $1$; vết là $1.7$, nên giá trị riêng còn lại là $0.7$. Phân phối dừng: $0.02\\pi_E=0.28\\pi_U$, $\\pi_E+\\pi_U=1$, nên $\\pi_U=\\frac{0.02}{0.30}=\\frac1{15}\\approx6.7\\%$.",
+      "en": "$P=\\begin{pmatrix}0.98&0.02\\\\0.28&0.72\\end{pmatrix}$. Rows sum to $1$, so $1$ is an eigenvalue; the trace is $1.7$, so the other is $0.7$. Stationarity: $0.02\\pi_E=0.28\\pi_U$ and $\\pi_E+\\pi_U=1$, so $\\pi_U=\\frac{0.02}{0.30}=\\frac1{15}\\approx6.7\\%$."
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Tỷ lệ thất nghiệp ban đầu là $20\\%$. Viết công thức cho $u_t$ và tìm tháng đầu tiên mà $u_t<8\\%$.",
+      "en": "The initial unemployment rate is $20\\%$. Write a formula for $u_t$ and find the first month in which $u_t<8\\%$."
+     },
+     "hint": null,
+     "solution": {
+      "vi": "$u_{t+1}=0.02(1-u_t)+0.72u_t=0.02+0.7u_t$, nên $u_t-\\frac1{15}=0.7^t\\big(0.2-\\frac1{15}\\big)=0.7^t\\cdot\\frac2{15}$. Cần $0.7^t<\\frac{0.08-1/15}{2/15}=0.1$, tức $t>\\frac{\\ln0.1}{\\ln0.7}\\approx6.46$. Tháng đầu tiên là $t=7$: $u_7\\approx7.76\\%$.",
+      "en": "$u_{t+1}=0.02(1-u_t)+0.72u_t=0.02+0.7u_t$, so $u_t-\\frac1{15}=0.7^t\\big(0.2-\\frac1{15}\\big)=0.7^t\\cdot\\frac2{15}$. The requirement is $0.7^t<\\frac{0.08-1/15}{2/15}=0.1$, that is $t>\\frac{\\ln0.1}{\\ln0.7}\\approx6.46$. The first month is $t=7$: $u_7\\approx7.76\\%$."
+     }
+    },
+    {
+     "points": 7,
+     "prompt": {
+      "vi": "Xét $\\begin{pmatrix}k_{t+1}\\\\q_{t+1}\\end{pmatrix}=\\begin{pmatrix}1.05&-1\\\\-0.05&1\\end{pmatrix}\\begin{pmatrix}k_t\\\\q_t\\end{pmatrix}$, $k_0$ cho trước, $q_0$ tự do. Tìm mọi giá trị $q_0$ để nghiệm bị chặn, và viết nghiệm đó.",
+      "en": "Consider $\\begin{pmatrix}k_{t+1}\\\\q_{t+1}\\end{pmatrix}=\\begin{pmatrix}1.05&-1\\\\-0.05&1\\end{pmatrix}\\begin{pmatrix}k_t\\\\q_t\\end{pmatrix}$ with $k_0$ given and $q_0$ free. Find all values of $q_0$ for which the solution is bounded, and write that solution."
+     },
+     "hint": null,
+     "solution": {
+      "vi": "Vết $2.05$, định thức $1$: $\\lambda^2-2.05\\lambda+1=0$, $\\lambda=0.8$ và $1.25$. Véctơ riêng của $0.8$: $0.25k-q=0$, tức $(1,\\,0.25)$. Của $1.25$: $(1,\\,-0.2)$. Viết trạng thái đầu là $c_1(1,0.25)+c_2(1,-0.2)$; nghiệm bị chặn khi và chỉ khi $c_2=0$, tức $q_0=0.25k_0$. Khi đó $k_t=0.8^tk_0$, $q_t=0.25k_t$.",
+      "en": "Trace $2.05$, determinant $1$: $\\lambda^2-2.05\\lambda+1=0$, $\\lambda=0.8$ and $1.25$. The eigenvector of $0.8$ satisfies $0.25k-q=0$, that is $(1,\\,0.25)$. That of $1.25$ is $(1,\\,-0.2)$. Write the initial state as $c_1(1,0.25)+c_2(1,-0.2)$; the solution is bounded if and only if $c_2=0$, that is $q_0=0.25k_0$. Then $k_t=0.8^tk_0$ and $q_t=0.25k_t$."
+     }
+    },
+    {
+     "points": 6,
+     "prompt": {
+      "vi": "Phát biểu quy tắc đếm tổng quát mà ý (c) minh họa. Nếu cả hai biến đều cho trước ở thời điểm $0$ thì sao? Nếu cả hai đều tự do thì sao?",
+      "en": "State the general counting rule that (c) illustrates. What if both variables are given at date $0$? What if both are free?"
+     },
+     "hint": null,
+     "solution": {
+      "vi": "Với hệ tuyến tính không có giá trị riêng nào trên đường tròn đơn vị, có đúng một nghiệm bị chặn từ mọi trạng thái đầu khi số giá trị riêng ngoài đường tròn bằng số biến tự do, và không gian riêng ổn định chiếu một một lên các biến cho trước. Ở (c) có một giá trị riêng ngoài đường tròn và một biến tự do.\n\nNếu cả hai biến cho trước, nghiệm bị chặn chỉ khi điểm đầu nằm đúng trên đường $q=0.25k$: với hầu hết điểm đầu không có nghiệm bị chặn. Nếu cả hai tự do, mọi điểm trên đường đó cho một nghiệm bị chặn: có vô số nghiệm.",
+      "en": "For a linear system with no eigenvalue on the unit circle, there is exactly one bounded solution from every initial state when the number of eigenvalues outside the circle equals the number of free variables and the stable eigenspace projects one to one onto the given variables. In (c) there is one eigenvalue outside the circle and one free variable.\n\nIf both variables are given, the solution is bounded only when the initial point lies exactly on the line $q=0.25k$: from almost every initial point there is no bounded solution. If both are free, every point on that line gives a bounded solution: there are infinitely many."
+     }
+    }
+   ]
+  }
+ ]
+}
