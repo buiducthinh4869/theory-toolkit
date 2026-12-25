@@ -1,0 +1,458 @@
+{
+ "id": "subgame-perfection",
+ "layer": 2,
+ "module": "2.3",
+ "order": 6,
+ "title": {
+  "vi": "Quy nạp ngược và cân bằng hoàn hảo trong trò chơi con",
+  "en": "Backward induction and subgame perfection"
+ },
+ "hook": {
+  "vi": "Một hãng độc quyền dọa bán phá giá nếu có đối thủ gia nhập. Khi bị thử, hãng có làm thật không? Vì sao xây nhà máy trước lại biến được lời dọa thành đáng tin?",
+  "en": "A monopolist threatens a price war if a rival enters. Would it go through with the threat once tested? Why can building a plant in advance make the threat believable?"
+ },
+ "intuition": {
+  "vi": "Cân bằng Nash không kiểm tra những phần kế hoạch không được dùng tới, nên một lời dọa vô lý vẫn có thể nằm trong cân bằng. Cân bằng hoàn hảo trong trò chơi con (subgame perfect equilibrium, SPE) đòi kế hoạch vẫn tốt nhất khi trò chơi bắt đầu lại từ bất kỳ điểm nào mà mọi người cùng nhận ra. Với trò chơi hữu hạn, nó được tìm từ cuối về đầu.\n\nĐể kiểm tra một SPE, chỉ cần xem mỗi người có muốn đổi đúng một nước rồi quay lại kế hoạch hay không. Nếu một chuỗi lệch có lợi, hãy nhìn nước lệch cuối cùng: hoặc riêng nó đã có lợi, hoặc bỏ nó đi không mất gì và chuỗi ngắn lại. Lập luận này cần một nước lệch cuối cùng, hoặc một tương lai xa hầu như không còn ảnh hưởng.\n\nMặt kia của độ tin cậy là cam kết. Đối thủ phản ứng theo nước đi đã xong, nên một khoản đầu tư không rút lại được có thể có lợi chính vì nó bỏ bớt lựa chọn của người đầu tư.",
+  "en": "Nash equilibrium does not check the parts of a plan that are never used, so an absurd threat can sit inside an equilibrium. Subgame perfect equilibrium (SPE) asks that the plan remain best when the game restarts from any point that everyone recognizes. In a finite game it is found by working from the end back to the start.\n\nTo verify an SPE it is enough to ask whether some player would change a single move and then return to the plan. If a chain of departures pays, look at the last one: either it already pays by itself, or it can be dropped at no loss and the chain gets shorter. The argument needs a last departure, or a distant future that hardly matters.\n\nThe other side of credibility is commitment. Rivals react to a move that has been made, so an investment that cannot be undone may pay precisely because it removes some of the investor's own options."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trò chơi dạng mở rộng",
+    "en": "extensive form game"
+   },
+   "text": {
+    "vi": "Một cây hữu hạn. Mỗi nút không phải nút cuối thuộc về một người chơi, hoặc là nước đi của tự nhiên với xác suất dương cho trước. Nút cuối $z$ cho lợi ích $u_i(z)$. Các nút của $i$ được chia thành **tập thông tin**: $i$ không phân biệt được hai nút cùng tập, và có cùng các hành động ở đó. **Thông tin hoàn hảo**: mọi tập thông tin chỉ có một nút. **Nhớ hoàn hảo** (perfect recall): hai nút cùng một tập thông tin của $i$ có cùng dãy các tập thông tin và hành động trước đó của $i$.",
+    "en": "A finite tree. Every nonterminal node belongs to a player, or is a move by nature with given positive probabilities. A terminal node $z$ gives payoffs $u_i(z)$. The nodes of $i$ are divided into **information sets**: $i$ cannot tell apart two nodes of the same set and has the same actions there. **Perfect information**: every information set is a single node. **Perfect recall**: two nodes in the same information set of $i$ have the same sequence of earlier information sets and actions of $i$."
+   }
+  },
+  {
+   "term": {
+    "vi": "chiến lược",
+    "en": "strategy"
+   },
+   "text": {
+    "vi": "Chiến lược thuần của $i$ chọn một hành động tại **mọi** tập thông tin của $i$, kể cả những tập mà chính nó làm cho không bao giờ tới. Chiến lược hỗn hợp là phân phối trên các chiến lược thuần. Chiến lược hành vi (behavioral strategy) $b_i$ chọn tại mỗi tập thông tin một phân phối trên các hành động, độc lập giữa các tập. **Định lý Kuhn** (1953): với nhớ hoàn hảo, mỗi chiến lược hỗn hợp có một chiến lược hành vi cho cùng phân phối trên các nút cuối, dù những người khác chơi thế nào. (Trích dẫn.)",
+    "en": "A pure strategy of $i$ picks an action at **every** information set of $i$, including those that it rules out itself. A mixed strategy is a distribution over pure strategies. A behavioral strategy $b_i$ picks at each information set a distribution over actions, independently across sets. **Kuhn's theorem** (1953): under perfect recall every mixed strategy has a behavioral strategy that gives the same distribution over terminal nodes, whatever the others play. (Cited.)"
+   }
+  },
+  {
+   "term": {
+    "vi": "trò chơi con và SPE",
+    "en": "subgame and SPE"
+   },
+   "text": {
+    "vi": "Trò chơi con tại $x$ gồm $x$ và mọi nút đi sau $x$. Nó được định nghĩa khi $x$ đứng một mình trong tập thông tin của nó và mọi tập thông tin chạm vào phần này đều nằm trọn trong đó. Cả trò chơi cũng là một trò chơi con. Một bộ chiến lược là **SPE** (Selten 1965, 1975) nếu nó cho một cân bằng Nash trong mọi trò chơi con.",
+    "en": "The subgame at $x$ consists of $x$ and all nodes that follow it. It is defined when $x$ is alone in its information set and every information set that meets this part lies entirely inside it. The whole game is a subgame too. A strategy profile is an **SPE** (Selten 1965, 1975) if it induces a Nash equilibrium in every subgame."
+   }
+  },
+  {
+   "term": {
+    "vi": "trò chơi nhiều kỳ, lệch một lần, liên tục ở vô cực",
+    "en": "multi-stage game, one-shot deviation, continuity at infinity"
+   },
+   "text": {
+    "vi": "Ở kỳ $t=0,1,2,\\dots$ mọi người biết lịch sử $h=(a^0,\\dots,a^{t-1})$ rồi đồng thời chọn $a_i\\in A_i(h)$ (một phần tử nếu $i$ không có gì để chọn). Tự nhiên có thể là một người chơi với chiến lược cố định. Mỗi $h$ mở đầu một trò chơi con. Chiến lược là thuần, với $A_i(h)$ bất kỳ, hoặc là chiến lược hành vi, với mọi $A_i(h)$ hữu hạn. $U_i(h;b)$ là lợi ích kỳ vọng của $i$ khi chơi $b$ từ $h$. **Lệch một lần** tại $h$: chọn một $a_i\\in A_i(h)$ tại $h$, rồi theo $b_i$ ở mọi lịch sử khác.\n\nGọi $w_i(T)$ là cận trên đúng của $|u_i(z)-u_i(z')|$ trên mọi cặp lịch sử trọn vẹn $z,z'$ trùng nhau trong $T$ kỳ đầu. Lợi ích **liên tục ở vô cực** nếu $w_i(T)\\to0$ khi $T\\to\\infty$, với mọi $i$.",
+    "en": "In period $t=0,1,2,\\dots$ everyone knows the history $h=(a^0,\\dots,a^{t-1})$ and the players simultaneously choose $a_i\\in A_i(h)$ (a single element if $i$ has nothing to decide). Nature may be a player with a fixed strategy. Every $h$ starts a subgame. Strategies are pure, with arbitrary $A_i(h)$, or behavioral, with every $A_i(h)$ finite. $U_i(h;b)$ is the expected payoff of $i$ when $b$ is played from $h$ on. A **one-shot deviation** at $h$ picks some $a_i\\in A_i(h)$ at $h$ and follows $b_i$ at every other history.\n\nLet $w_i(T)$ be the supremum of $|u_i(z)-u_i(z')|$ over all pairs of complete histories $z,z'$ that coincide in the first $T$ periods. Payoffs are **continuous at infinity** if $w_i(T)\\to0$ as $T\\to\\infty$, for every $i$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Quy nạp ngược.** Mọi trò chơi hữu hạn có thông tin hoàn hảo có một SPE thuần. Nếu không có nước đi của tự nhiên và không ai bàng quan giữa hai nút cuối khác nhau, SPE là duy nhất, kể cả trong các chiến lược hành vi.\n\n(b) **Tồn tại.** Mọi trò chơi hữu hạn có nhớ hoàn hảo có một SPE trong chiến lược hành vi.\n\n(c) **Nguyên lý lệch một lần.** Trong trò chơi nhiều kỳ có hành động quan sát được, với số kỳ hữu hạn hoặc với lợi ích liên tục ở vô cực, $b$ là SPE khi và chỉ khi không ai có một lần lệch có lợi tại bất kỳ lịch sử nào. Lợi ích chiết khấu $\\sum_t\\beta_i^tg_i^t$, với $0\\le\\beta_i<1$ và khoản $g_i^t$ của kỳ $t$ bị chặn chung, chỉ phụ thuộc $a^0,\\dots,a^t$, liên tục ở vô cực.\n\n(d) **Cam kết.** Hai người, $S_1,S_2$ là các tập compact khác rỗng trong không gian metric, $u_1,u_2$ liên tục, chiến lược thuần. $G$ là trò chơi chọn đồng thời. Trong $G^{s}$, người 1 chọn $s_1$, người 2 thấy $s_1$ rồi chọn $s_2$. $BR_2(s_1)$ là tập phản ứng tốt nhất của người 2.\n\n(i) Nếu $(s_1^*,s_2^*)$ là cân bằng Nash của $G$ và $BR_2(s_1^*)=\\{s_2^*\\}$, thì trong mọi SPE của $G^{s}$ người 1 được ít nhất $u_1(s_1^*,s_2^*)$.\n\n(ii) $G^{s}$ có một SPE cho người 1 mức $\\max\\{u_1(s_1,s_2):s_2\\in BR_2(s_1)\\}$, không thấp hơn mức ở bất kỳ cân bằng Nash thuần nào của $G$.\n\n(iii) Bất đẳng thức ở (i) là chặt nếu thêm: $S_1,S_2$ là các đoạn, $s_1^*$ ở phần trong, $u_1$ khả vi trên một tập mở chứa $S_1\\times S_2$, gần $s_1^*$ có $BR_2(s_1)=\\{r(s_1)\\}$ với $r$ khả vi tại $s_1^*$, và $\\dfrac{\\partial u_1}{\\partial s_2}(s_1^*,s_2^*)\\,r'(s_1^*)\\ne0$.",
+  "en": "(a) **Backward induction.** Every finite game of perfect information has an SPE in pure strategies. If there are no moves by nature and nobody is indifferent between two different terminal nodes, the SPE is unique, even among behavioral strategies.\n\n(b) **Existence.** Every finite game with perfect recall has an SPE in behavioral strategies.\n\n(c) **One-shot deviation principle.** In a multi-stage game with observed actions that has finitely many periods or payoffs continuous at infinity, $b$ is an SPE if and only if nobody has a profitable one-shot deviation at any history. Discounted payoffs $\\sum_t\\beta_i^tg_i^t$, with $0\\le\\beta_i<1$ and uniformly bounded period payoffs $g_i^t$ that depend only on $a^0,\\dots,a^t$, are continuous at infinity.\n\n(d) **Commitment.** Two players, $S_1,S_2$ nonempty compact subsets of metric spaces, $u_1,u_2$ continuous, pure strategies. $G$ is the simultaneous game. In $G^{s}$ player 1 chooses $s_1$, and player 2 sees $s_1$ and then chooses $s_2$. $BR_2(s_1)$ is the set of best replies of player 2.\n\n(i) If $(s_1^*,s_2^*)$ is a Nash equilibrium of $G$ and $BR_2(s_1^*)=\\{s_2^*\\}$, then player 1 gets at least $u_1(s_1^*,s_2^*)$ in every SPE of $G^{s}$.\n\n(ii) $G^{s}$ has an SPE that gives player 1 the amount $\\max\\{u_1(s_1,s_2):s_2\\in BR_2(s_1)\\}$, no less than in any pure Nash equilibrium of $G$.\n\n(iii) The inequality in (i) is strict if, in addition, $S_1,S_2$ are intervals, $s_1^*$ is interior, $u_1$ is differentiable on an open set containing $S_1\\times S_2$, near $s_1^*$ one has $BR_2(s_1)=\\{r(s_1)\\}$ with $r$ differentiable at $s_1^*$, and $\\dfrac{\\partial u_1}{\\partial s_2}(s_1^*,s_2^*)\\,r'(s_1^*)\\ne0$."
+ },
+ "conditions": [
+  {
+   "viz_key": "perfect",
+   "cond": {
+    "vi": "Các nước đi trước được quan sát: thông tin hoàn hảo ở (a), hành động quan sát được ở (c)",
+    "en": "Earlier moves are observed: perfect information in (a), observed actions in (c)"
+   },
+   "role": {
+    "vi": "Để mỗi điểm mà kế hoạch bị thử đều mở đầu một trò chơi con. Thiếu nó, định nghĩa SPE không có chỗ để kiểm tra lời dọa.",
+    "en": "It makes every point at which a plan is tested the start of a subgame. Without it the definition of SPE has nowhere to check the threat."
+   },
+   "counterexample": {
+    "vi": "Hãng mới đứng ngoài, vào nhỏ hoặc vào lớn. Hãng cũ chỉ thấy là có gia nhập, rồi đánh hoặc nhường. Lợi ích (hãng mới, hãng cũ): đứng ngoài $(0,4)$; vào nhỏ: đánh $(-1,0)$, nhường $(1,2)$; vào lớn: đánh $(-2,0)$, nhường $(2,1)$. Nhường tốt hơn đánh ở cả hai nút, nhưng (đứng ngoài, đánh) là cân bằng Nash. Tập thông tin của hãng cũ có hai nút, nên trò chơi con duy nhất là cả trò chơi, và bộ này là SPE. Nếu hãng cũ thấy quy mô, SPE duy nhất là: vào lớn, luôn nhường.",
+    "en": "An entrant stays out, enters small or enters big. The incumbent sees only that entry took place, then fights or yields. Payoffs (entrant, incumbent): out $(0,4)$; small: fight $(-1,0)$, yield $(1,2)$; big: fight $(-2,0)$, yield $(2,1)$. Yielding beats fighting at both nodes, yet (out, fight) is a Nash equilibrium. The incumbent's information set has two nodes, so the only subgame is the whole game and this profile is an SPE. If the incumbent saw the scale, the only SPE would be: enter big, always yield."
+   },
+   "weaker": {
+    "vi": "Muốn kiểm tra lời dọa ở mọi tập thông tin thì cần thêm niềm tin tại các tập đó (thẻ Cân bằng tuần tự).",
+    "en": "To test threats at every information set one has to add beliefs at those sets (card on sequential equilibrium)."
+   }
+  },
+  {
+   "viz_key": "infinity",
+   "cond": {
+    "vi": "Số kỳ hữu hạn, hoặc lợi ích liên tục ở vô cực (cho (c))",
+    "en": "Finitely many periods, or payoffs continuous at infinity (for (c))"
+   },
+   "role": {
+    "vi": "Đảm bảo một chuỗi lệch vô hạn mà có lợi thì đã có lợi sau hữu hạn kỳ.",
+    "en": "It ensures that an infinite chain of departures that pays already pays after finitely many periods."
+   },
+   "counterexample": {
+    "vi": "Một người, mỗi kỳ chọn dừng (trò chơi kết thúc) hoặc đi tiếp. Lợi ích là $1$ nếu không bao giờ dừng, và $0$ nếu có lúc dừng. Xét kế hoạch dừng ở mọi lịch sử. Đi tiếp một kỳ rồi dừng vẫn được $0$; đi tiếp $n$ kỳ rồi dừng cũng thế. Không lần lệch nào có lợi, nhưng luôn đi tiếp cho $1$. Ở đây $w(T)=1$ với mọi $T$.",
+    "en": "One person chooses in each period to stop (the game ends) or to go on. The payoff is $1$ if the person never stops and $0$ otherwise. Take the plan that stops at every history. Going on for one period and then stopping still gives $0$, and so does going on for $n$ periods. No one-shot deviation pays, yet always going on gives $1$. Here $w(T)=1$ for every $T$."
+   },
+   "weaker": {
+    "vi": "Bước 5 chỉ cần: nếu $d_i^T$ theo $d_i$ trong $T$ kỳ đầu rồi theo $b_i$, thì $\\limsup_TU_i(h;d_i^T,b_{-i})\\ge U_i(h;d_i,b_{-i})$. Điều này đúng khi lợi ích là tổng của các khoản không âm theo từng kỳ, không cần chiết khấu, miễn là $U_i(h;b)$ hữu hạn. Ở phản ví dụ, dừng giống như mất $1$, tức một khoản âm.",
+    "en": "Step 5 only needs this: if $d_i^T$ follows $d_i$ for the first $T$ periods and $b_i$ afterwards, then $\\limsup_TU_i(h;d_i^T,b_{-i})\\ge U_i(h;d_i,b_{-i})$. It holds when payoffs are sums of nonnegative period payoffs, even without discounting, as long as $U_i(h;b)$ is finite. In the counterexample stopping is like a loss of $1$, a negative payoff."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Không ai bàng quan giữa hai nút cuối (cho tính duy nhất ở (a))",
+    "en": "Nobody is indifferent between two terminal nodes (for uniqueness in (a))"
+   },
+   "role": {
+    "vi": "Để mỗi bước quy nạp ngược chỉ có một lựa chọn.",
+    "en": "It leaves a single choice at each step of backward induction."
+   },
+   "counterexample": {
+    "vi": "Người 1 chọn $L$, được $(1,1)$, hoặc $R$. Sau $R$, người 2 chọn giữa $(2,0)$ và $(0,0)$. Nếu người 2 định chọn $(2,0)$, người 1 chọn $R$ và được $2$. Nếu người 2 định chọn $(0,0)$, người 1 chọn $L$ và được $1$. Cả hai đều là SPE.",
+    "en": "Player 1 chooses $L$, which gives $(1,1)$, or $R$. After $R$ player 2 chooses between $(2,0)$ and $(0,0)$. If player 2 plans $(2,0)$, player 1 plays $R$ and gets $2$. If player 2 plans $(0,0)$, player 1 plays $L$ and gets $1$. Both are SPE."
+   },
+   "weaker": {
+    "vi": "Khi không có nước đi của tự nhiên, chỉ cần: hai nút cuối ngang nhau với một người thì ngang nhau với mọi người. Khi đó mọi SPE cho cùng một véctơ lợi ích, theo lập luận ở bước 2.",
+    "en": "Without moves by nature it is enough that two terminal nodes that are equally good for one player are equally good for everyone. All SPE then give the same payoff vector, by the argument of step 2."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Nhớ hoàn hảo (cho (b))",
+    "en": "Perfect recall (for (b))"
+   },
+   "role": {
+    "vi": "Cho phép đổi chiến lược hỗn hợp lấy chiến lược hành vi, nhờ đó ghép được cân bằng của từng trò chơi con.",
+    "en": "It allows mixed strategies to be exchanged for behavioral ones, so that the equilibria of separate subgames can be put together."
+   },
+   "counterexample": {
+    "vi": "Người 1 chọn $A$ hoặc $B$, quên mất mình đã chọn gì, rồi chọn lại một lần nữa. Người 2 chọn $A$ hoặc $B$ mà không thấy gì. Tổng lợi ích bằng $0$. Người 1 được $-1$ nếu hai lần khác nhau; nếu giống nhau thì được $1$ khi người 2 chọn cùng chữ đó và $-1$ khi không. Gọi $p,q$ là xác suất người 1 chọn $A$ ở hai lần, $r$ là của người 2. Người 1 được $(2r-1)(p+q-1)-(p+q-2pq)$. Nếu $r>\\tfrac12$ thì $p=q=1$, và người 2 muốn $r=0$. Nếu $r<\\tfrac12$ thì $p=q=0$, và người 2 muốn $r=1$. Nếu $r=\\tfrac12$ thì $p=q\\in\\{0,1\\}$, và người 2 không muốn $r=\\tfrac12$. Không có cân bằng trong chiến lược hành vi.",
+    "en": "Player 1 chooses $A$ or $B$, forgets the choice, and chooses again. Player 2 chooses $A$ or $B$ without seeing anything. The game is zero-sum. Player 1 gets $-1$ if the two choices differ; if they agree, $1$ when player 2 picks the same letter and $-1$ otherwise. Let $p,q$ be the probabilities of $A$ in the two choices and $r$ that of player 2. Player 1 gets $(2r-1)(p+q-1)-(p+q-2pq)$. If $r>\\tfrac12$ then $p=q=1$ and player 2 wants $r=0$. If $r<\\tfrac12$ then $p=q=0$ and player 2 wants $r=1$. If $r=\\tfrac12$ then $p=q\\in\\{0,1\\}$ and player 2 does not want $r=\\tfrac12$. There is no equilibrium in behavioral strategies."
+   },
+   "weaker": {
+    "vi": "Thông tin hoàn hảo kéo theo nhớ hoàn hảo, nên (a) không cần thêm gì. Wichardt (2008) cũng cho một phản ví dụ khi thiếu nhớ hoàn hảo.",
+    "en": "Perfect information implies perfect recall, so (a) needs nothing more. Wichardt (2008) also gives a counterexample without perfect recall."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Bổ đề chung cho (a) và (b): thay một trò chơi con bằng nút cuối mang giá trị cân bằng của nó thì không mất và không thêm SPE nào. Với (a), cắt dần các nút quyết định cuối. Với (b), cắt dần các trò chơi con nhỏ nhất. Với (c), bỏ lần lượt nước lệch cuối cùng của một chuỗi hữu hạn; tính liên tục ở vô cực đưa chuỗi vô hạn về hữu hạn. Với (d), người đi trước luôn có thể chọn $s_1^*$.",
+  "en": "One lemma serves (a) and (b): replacing a subgame by a terminal node that carries its equilibrium value neither loses nor adds an SPE. For (a), cut off the last decision nodes one by one. For (b), cut off the smallest subgames one by one. For (c), drop the last departure of a finite chain again and again; continuity at infinity turns an infinite chain into a finite one. For (d), the first mover can always choose $s_1^*$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** Cho $\\Gamma_x$ là một trò chơi con thực sự của $\\Gamma$, và $b=(b',b^x)$ là một bộ chiến lược hành vi, với $b^x$ là phần trong $\\Gamma_x$. Gọi $\\Gamma'$ là trò chơi có được khi thay $\\Gamma_x$ bằng một nút cuối với lợi ích $u(b^x)$. Khi đó $b$ là SPE của $\\Gamma$ khi và chỉ khi $b^x$ là SPE của $\\Gamma_x$ và $b'$ là SPE của $\\Gamma'$.",
+    "en": "**Step 1.** Let $\\Gamma_x$ be a proper subgame of $\\Gamma$ and $b=(b',b^x)$ a profile of behavioral strategies, with $b^x$ the part inside $\\Gamma_x$. Let $\\Gamma'$ be the game in which $\\Gamma_x$ is replaced by a terminal node with payoffs $u(b^x)$. Then $b$ is an SPE of $\\Gamma$ if and only if $b^x$ is an SPE of $\\Gamma_x$ and $b'$ is an SPE of $\\Gamma'$."
+   },
+   "argument": {
+    "vi": "Hai trò chơi con hoặc lồng nhau hoặc rời nhau. Vậy mỗi trò chơi con của $\\Gamma$ hoặc nằm trong $\\Gamma_x$, hoặc rời $\\Gamma_x$ và cũng là của $\\Gamma'$, hoặc là một $\\Gamma_y$ chứa hẳn $\\Gamma_x$, ứng với một $\\Gamma'_y$ của $\\Gamma'$. Chỉ loại cuối cần chứng minh. Cho $i$ đổi sang $d_i=(d_i',d_i^x)$ trong $\\Gamma_y$. Không tập thông tin nào cắt qua ranh giới của $\\Gamma_x$, nên xác suất tới $x$ và tới các nút cuối ngoài $\\Gamma_x$ chỉ phụ thuộc phần chiến lược ở ngoài. Do đó lợi ích của $i$ trong $\\Gamma_y$ bằng lợi ích của $(d_i',b'_{-i})$ trong $\\Gamma'_y$ cộng với\n$$\\Pr(x)\\,\\big[u_i(d_i^x,b^x_{-i})-u_i(b^x)\\big].$$\nNếu $b^x$ là cân bằng Nash của $\\Gamma_x$, ngoặc vuông không dương: ai không có lợi trong $\\Gamma'_y$ thì không có lợi trong $\\Gamma_y$. Ngược lại, nếu $d_i'$ có lợi trong $\\Gamma'_y$ thì $(d_i',b_i^x)$ có lợi đúng bằng thế trong $\\Gamma_y$.",
+    "en": "Two subgames are either nested or disjoint. So each subgame of $\\Gamma$ lies inside $\\Gamma_x$, or is disjoint from $\\Gamma_x$ and belongs to $\\Gamma'$ too, or is some $\\Gamma_y$ strictly containing $\\Gamma_x$, which corresponds to a subgame $\\Gamma'_y$ of $\\Gamma'$. Only the last kind needs a proof. Let $i$ switch to $d_i=(d_i',d_i^x)$ in $\\Gamma_y$. No information set crosses the border of $\\Gamma_x$, so the probabilities of reaching $x$ and the terminal nodes outside $\\Gamma_x$ depend only on the outer parts of the strategies. Hence the payoff of $i$ in $\\Gamma_y$ equals the payoff of $(d_i',b'_{-i})$ in $\\Gamma'_y$ plus\n$$\\Pr(x)\\,\\big[u_i(d_i^x,b^x_{-i})-u_i(b^x)\\big].$$\nIf $b^x$ is a Nash equilibrium of $\\Gamma_x$ the bracket is not positive: a player who cannot gain in $\\Gamma'_y$ cannot gain in $\\Gamma_y$. Conversely, if $d_i'$ gains in $\\Gamma'_y$, then $(d_i',b_i^x)$ gains exactly as much in $\\Gamma_y$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a).",
+    "en": "**Step 2.** (a)."
+   },
+   "argument": {
+    "vi": "*Tồn tại.* Quy nạp theo số nút không phải nút cuối. Lấy một nút như vậy ở độ sâu lớn nhất, gọi là $x$; mọi nút kế tiếp đều là nút cuối. Vì thông tin hoàn hảo, $x$ mở đầu một trò chơi con. Nếu $x$ là nước đi của tự nhiên, giá trị là lợi ích kỳ vọng. Nếu $x$ thuộc người $i$, một trong hữu hạn hành động cho $u_i$ lớn nhất. Thay $\\Gamma_x$ bằng giá trị đó. $\\Gamma'$ có ít đi một nút không phải nút cuối và vẫn có thông tin hoàn hảo, nên có SPE thuần. Bước 1 ghép hai phần lại.\n\n*Duy nhất.* Cho $b$ là SPE bất kỳ. Tại $x$, người $i$ có các lợi ích khác nhau ở các nút kế tiếp, nên $b^x$ phải chọn hành động tốt nhất duy nhất với xác suất $1$. $u(b^x)$ là lợi ích tại một nút cuối của $\\Gamma$, nên trong $\\Gamma'$ hai nút cuối khác nhau vẫn ứng với hai nút cuối khác nhau của $\\Gamma$, và không ai bàng quan. Theo bước 1, $b'$ là SPE của $\\Gamma'$, và nó là duy nhất theo giả thiết quy nạp.",
+    "en": "*Existence.* Induction on the number of nonterminal nodes. Take one of maximal depth, $x$; all its successors are terminal. By perfect information $x$ starts a subgame. If $x$ is a move by nature, its value is the expected payoff. If $x$ belongs to player $i$, one of the finitely many actions maximizes $u_i$. Replace $\\Gamma_x$ by this value. $\\Gamma'$ has one nonterminal node fewer and still has perfect information, so it has a pure SPE. Step 1 puts the two parts together.\n\n*Uniqueness.* Let $b$ be any SPE. At $x$ player $i$ has different payoffs at the successors, so $b^x$ must choose the single best action with probability $1$. $u(b^x)$ is the payoff at some terminal node of $\\Gamma$, so in $\\Gamma'$ two different terminal nodes still correspond to two different terminal nodes of $\\Gamma$, and nobody is indifferent. By step 1, $b'$ is an SPE of $\\Gamma'$, and by the induction hypothesis it is the only one."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b).",
+    "en": "**Step 3.** (b)."
+   },
+   "argument": {
+    "vi": "Quy nạp theo số trò chơi con. *Chỉ có một*, là cả trò chơi: theo thẻ Tồn tại cân bằng Nash, phần (a), có cân bằng $\\sigma$ trong chiến lược hỗn hợp. Thay mỗi $\\sigma_i$ bằng chiến lược hành vi $b_i$ tương đương theo định lý Kuhn; lợi ích không đổi. Mỗi chiến lược hành vi $d_i$ cũng là một chiến lược hỗn hợp (rút thăm độc lập ở từng tập thông tin), và trước $b_{-i}$ nó cho đúng lợi ích như trước $\\sigma_{-i}$, nên không hơn $\\sigma_i$. Vậy $b$ là cân bằng Nash, tức SPE.\n\n*Có nhiều hơn một:* lấy một trò chơi con thực sự $\\Gamma_x$ không chứa trò chơi con thực sự nào. Hai nút cùng một tập thông tin trong $\\Gamma_x$ có dãy từ gốc giống nhau và chung đoạn từ gốc tới $x$, nên $\\Gamma_x$ có nhớ hoàn hảo và có SPE $b^x$. $\\Gamma'$ vẫn có nhớ hoàn hảo và ít đi đúng một trò chơi con, nên có SPE $b'$. Dùng bước 1.",
+    "en": "Induction on the number of subgames. *Only one*, the whole game: by the card on existence of Nash equilibrium, part (a), there is an equilibrium $\\sigma$ in mixed strategies. Replace each $\\sigma_i$ by the equivalent behavioral strategy $b_i$ of Kuhn's theorem; payoffs do not change. Every behavioral strategy $d_i$ is also a mixed strategy (independent draws at the information sets), and against $b_{-i}$ it earns exactly what it earns against $\\sigma_{-i}$, so no more than $\\sigma_i$. Hence $b$ is a Nash equilibrium, that is, an SPE.\n\n*More than one:* take a proper subgame $\\Gamma_x$ that contains no proper subgame. Two nodes in the same information set inside $\\Gamma_x$ have the same sequence from the root and share the part from the root to $x$, so $\\Gamma_x$ has perfect recall and has an SPE $b^x$. $\\Gamma'$ still has perfect recall and exactly one subgame fewer, so it has an SPE $b'$. Apply step 1."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (c), chuỗi lệch hữu hạn. Giả sử không ai có một lần lệch có lợi. Nếu $d_i$ chỉ khác $b_i$ ở các kỳ trước một $T$ hữu hạn, thì $U_i(h;d_i,b_{-i})\\le U_i(h;b)$ với mọi $h$.",
+    "en": "**Step 4.** (c), finite chains. Suppose that nobody has a profitable one-shot deviation. If $d_i$ differs from $b_i$ only in periods before some finite $T$, then $U_i(h;d_i,b_{-i})\\le U_i(h;b)$ for every $h$."
+   },
+   "argument": {
+    "vi": "(Chiều kia của (c) là hiển nhiên: lệch một lần cũng là một cách lệch trong trò chơi con tại $h$.) Quy nạp lùi theo kỳ của $h$. Từ kỳ $T$ trở đi hai vế bằng nhau. Giả sử khẳng định đúng ở kỳ $s+1\\le T$, và $h$ thuộc kỳ $s$. Mọi người thấy hành động $a$ của kỳ $s$, nên\n$$U_i(h;d_i,b_{-i})=E\\,U_i\\big((h,a);d_i,b_{-i}\\big)\\le E\\,U_i\\big((h,a);b\\big),$$\nvới $a_i$ rút theo $d_i(h)$, $a_{-i}$ rút theo $b_{-i}(h)$. Vế phải là lợi ích khi $i$ chỉ lệch tại $h$: trung bình, theo $d_i(h)$, của các lần lệch sang từng $a_i$. Nó không vượt quá $U_i(h;b)$.",
+    "en": "(The other direction of (c) is immediate: a one-shot deviation is a deviation in the subgame at $h$.) Backward induction on the period of $h$. From period $T$ on the two sides are equal. Suppose that the claim holds in period $s+1\\le T$ and let $h$ belong to period $s$. Everyone sees the actions $a$ of period $s$, so\n$$U_i(h;d_i,b_{-i})=E\\,U_i\\big((h,a);d_i,b_{-i}\\big)\\le E\\,U_i\\big((h,a);b\\big),$$\nwhere $a_i$ is drawn from $d_i(h)$ and $a_{-i}$ from $b_{-i}(h)$. The right side is the payoff when $i$ departs only at $h$: an average, with weights $d_i(h)$, over one-shot deviations to single actions $a_i$. It is at most $U_i(h;b)$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (c), chuỗi lệch vô hạn.",
+    "en": "**Step 5.** (c), infinite chains."
+   },
+   "argument": {
+    "vi": "Với số kỳ hữu hạn, bước 4 đã đủ. Nếu không, giả sử $U_i(h;d_i,b_{-i})=U_i(h;b)+\\eta$ với $\\eta>0$. Chọn $T$ lớn hơn kỳ của $h$ với $w_i(T)\\le\\eta/2$. Cho $d_i^T$ theo $d_i$ trước kỳ $T$ và theo $b_i$ từ kỳ $T$. Hai chiến lược $d_i$, $d_i^T$ cho cùng phân phối của $T$ kỳ đầu, và khi $T$ kỳ đầu đã giống nhau thì lợi ích khác nhau không quá $w_i(T)$. Vậy $U_i(h;d_i^T,b_{-i})\\ge U_i(h;b)+\\eta/2$, trái với bước 4.\n\nVới lợi ích chiết khấu và $|g_i^t|\\le M$: $w_i(T)\\le\\sum_{t\\ge T}\\beta_i^t\\,2M=\\dfrac{2M\\beta_i^T}{1-\\beta_i}\\to0$.",
+    "en": "With finitely many periods step 4 is enough. Otherwise suppose that $U_i(h;d_i,b_{-i})=U_i(h;b)+\\eta$ with $\\eta>0$. Choose $T$ later than the period of $h$ with $w_i(T)\\le\\eta/2$. Let $d_i^T$ follow $d_i$ before period $T$ and $b_i$ from period $T$ on. The strategies $d_i$ and $d_i^T$ give the same distribution over the first $T$ periods, and once these agree payoffs differ by at most $w_i(T)$. So $U_i(h;d_i^T,b_{-i})\\ge U_i(h;b)+\\eta/2$, against step 4.\n\nFor discounted payoffs with $|g_i^t|\\le M$: $w_i(T)\\le\\sum_{t\\ge T}\\beta_i^t\\,2M=\\dfrac{2M\\beta_i^T}{1-\\beta_i}\\to0$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (d).",
+    "en": "**Step 6.** (d)."
+   },
+   "argument": {
+    "vi": "(i) Trong mọi SPE, người 2 đáp $s_1^*$ bằng $s_2^*$. Người 1 có thể chọn $s_1^*$ và được $u_1(s_1^*,s_2^*)$.\n\n(ii) $BR_2$ có giá trị khác rỗng vì $u_2$ liên tục và $S_2$ compact. Đồ thị của nó đóng: nếu $s_2^k\\in BR_2(s_1^k)$ và $(s_1^k,s_2^k)\\to(s_1,s_2)$, thì từ $u_2(s_1^k,s_2^k)\\ge u_2(s_1^k,s)$ cho $k\\to\\infty$ được $u_2(s_1,s_2)\\ge u_2(s_1,s)$ với mọi $s\\in S_2$. Đồ thị nằm trong tập compact $S_1\\times S_2$, nên $u_1$ đạt cực đại trên đó tại một $(\\hat s_1,\\hat s_2)$. Cho người 2 đáp $\\hat s_1$ bằng $\\hat s_2$, và đáp mỗi $s_1$ khác bằng một phần tử của $BR_2(s_1)$. Khi đó $\\hat s_1$ là tốt nhất cho người 1. Mỗi cân bằng Nash thuần của $G$ là một điểm của đồ thị.\n\n(iii) Trong mọi SPE, người 1 được ít nhất $\\phi(s_1)=u_1(s_1,r(s_1))$ với mọi $s_1$ gần $s_1^*$. Vì $s_1^*$ là cực đại ở phần trong của $u_1(\\cdot,s_2^*)$, $\\partial u_1/\\partial s_1=0$ tại đó, nên $\\phi'(s_1^*)=\\dfrac{\\partial u_1}{\\partial s_2}(s_1^*,s_2^*)\\,r'(s_1^*)\\ne0$. Dịch $s_1$ một chút theo hướng thích hợp thì $\\phi(s_1)>\\phi(s_1^*)=u_1(s_1^*,s_2^*)$.",
+    "en": "(i) In every SPE player 2 answers $s_1^*$ with $s_2^*$. Player 1 can choose $s_1^*$ and get $u_1(s_1^*,s_2^*)$.\n\n(ii) $BR_2$ has nonempty values because $u_2$ is continuous and $S_2$ is compact. Its graph is closed: if $s_2^k\\in BR_2(s_1^k)$ and $(s_1^k,s_2^k)\\to(s_1,s_2)$, letting $k\\to\\infty$ in $u_2(s_1^k,s_2^k)\\ge u_2(s_1^k,s)$ gives $u_2(s_1,s_2)\\ge u_2(s_1,s)$ for every $s\\in S_2$. The graph lies in the compact set $S_1\\times S_2$, so $u_1$ attains a maximum on it at some $(\\hat s_1,\\hat s_2)$. Let player 2 answer $\\hat s_1$ with $\\hat s_2$ and every other $s_1$ with an element of $BR_2(s_1)$. Then $\\hat s_1$ is best for player 1. Every pure Nash equilibrium of $G$ is a point of the graph.\n\n(iii) In every SPE player 1 gets at least $\\phi(s_1)=u_1(s_1,r(s_1))$ for every $s_1$ near $s_1^*$. As $s_1^*$ is an interior maximizer of $u_1(\\cdot,s_2^*)$, $\\partial u_1/\\partial s_1=0$ there, so $\\phi'(s_1^*)=\\dfrac{\\partial u_1}{\\partial s_2}(s_1^*,s_2^*)\\,r'(s_1^*)\\ne0$. A small move of $s_1$ in the right direction gives $\\phi(s_1)>\\phi(s_1^*)=u_1(s_1^*,s_2^*)$."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Dixit (1980)",
+    "en": "Dixit (1980)"
+   },
+   "where": {
+    "vi": "Hãng cũ mua công suất trước khi đối thủ quyết định. Chi phí công suất đã chìm, nên sau gia nhập chi phí biên của hãng thấp hơn và hãng thật sự muốn sản xuất nhiều. Lời dọa trở thành phản ứng tốt nhất trong trò chơi con. Mô phỏng và bài tập 2 giải mô hình này từ cuối về đầu.",
+    "en": "The incumbent buys capacity before the rival decides. The cost of capacity is then sunk, so after entry its marginal cost is lower and it really wants to produce a lot. The threat becomes a best reply in the subgame. The simulation and exercise 2 solve this model from the end back to the start."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Kydland và Prescott (1977)",
+    "en": "Kydland and Prescott (1977)"
+   },
+   "where": {
+    "vi": "Chính sách tốt nhất để công bố hôm nay có thể không còn tốt nhất khi tới lúc làm, vì kỳ vọng đã hình thành. Nếu chính phủ quyết định sau, một kế hoạch như vậy không nằm trong SPE nào: tới lượt mình, chính phủ sẽ đổi ý. Một quy tắc ràng buộc đưa chính phủ lên đi trước, như ở (d).",
+    "en": "The policy that is best to announce today may no longer be best when the time comes, because expectations have already been formed. If the government decides last, such a plan is not part of any SPE: when its turn comes the government changes its mind. A binding rule makes the government the first mover, as in (d)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Rubinstein (1982) và trò chơi lặp",
+    "en": "Rubinstein (1982) and repeated games"
+   },
+   "where": {
+    "vi": "Trong mặc cả luân phiên và trò chơi lặp có chiết khấu, số chiến lược là vô hạn. Phần (c) đưa việc kiểm tra SPE về vài bất đẳng thức, mỗi cái cho một kiểu lịch sử. Hai thẻ tiếp theo dùng nó ở mọi chứng minh tồn tại.",
+    "en": "In alternating-offer bargaining and in discounted repeated games there are infinitely many strategies. Part (c) reduces the verification of an SPE to a few inequalities, one for each kind of history. The next two cards use it in every existence proof."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Viết đường đi thay cho chiến lược.** Nói rằng người đi sau đáp $s_2=3$ thì chưa mô tả một chiến lược. Phải viết cả hàm $s_2=r(s_1)$, vì người đi trước chọn $s_1$ dựa trên điều sẽ xảy ra ở những $s_1$ khác.",
+   "en": "**Writing the path instead of the strategy.** Saying that the follower replies with $s_2=3$ does not describe a strategy. The whole function $s_2=r(s_1)$ is needed, because the first mover chooses $s_1$ in view of what would follow other values."
+  },
+  {
+   "vi": "**Tự chọn một nhánh khi có hòa.** Mỗi cách phá hòa có thể cho một SPE khác, với lợi ích khác. Có khi chỉ một cách phá hòa cho SPE: ở bài tập 2 với $F=8$, nếu hãng mới gia nhập khi lợi nhuận đúng bằng $0$ thì hãng cũ không có công suất tốt nhất.",
+   "en": "**Picking a branch at a tie.** Each way of breaking a tie may give a different SPE with different payoffs. Sometimes only one way gives an SPE at all: in exercise 2 with $F=8$, if the rival enters when its profit is exactly $0$, the incumbent has no best capacity."
+  },
+  {
+   "vi": "**Coi quy nạp ngược là dự báo về hành vi.** Lập luận cần mỗi người tin rằng người kia vẫn lý trí ngay cả tại những nút mà người lý trí không bao giờ đưa trò chơi tới. Trong trò con rết (centipede), nó bảo người đi đầu dừng ngay. Thí nghiệm của McKelvey và Palfrey (1992) cho thấy điều đó nhìn chung không xảy ra.",
+   "en": "**Treating backward induction as a forecast of behaviour.** The argument needs each player to believe that the others stay rational even at nodes that rational players would never reach. In the centipede game it tells the first mover to stop at once. The experiments of McKelvey and Palfrey (1992) show that this is not what generally happens."
+  },
+  {
+   "vi": "**Cho rằng đi trước luôn có lợi.** (d) so người đi trước với các cân bằng Nash **thuần** của trò chơi đồng thời, không so với người đi sau. Trong trò đoán đồng xu, người phải đi trước và bị nhìn thấy mất $1$, còn chơi đồng thời thì giá trị là $0$; muốn không thiệt thì phải cam kết được với cả chiến lược hỗn hợp (von Stengel và Zamir 2010). Với cầu $1-p_i+\\tfrac12p_j$ và chi phí bằng $0$, hãng đặt giá trước được $0{,}446$ thay vì $0{,}444$, nhưng hãng đặt giá sau được $0{,}460$.",
+   "en": "**Believing that moving first always helps.** Part (d) compares the first mover with the **pure** Nash equilibria of the simultaneous game, not with the second mover. In matching pennies a player who has to move first and is seen loses $1$, while the simultaneous game has value $0$; to avoid the loss one must be able to commit to a mixed strategy (von Stengel and Zamir 2010). With demand $1-p_i+\\tfrac12p_j$ and zero costs, the firm that sets its price first earns $0.446$ instead of $0.444$, but the firm that sets it second earns $0.460$."
+  }
+ ],
+ "prereqs": [
+  "nash-existence",
+  "bellman-principle"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Giá $P=\\max\\{14-q_1-q_2,0\\}$, chi phí biên của hai hãng là $2$. Hãng 1 chọn $q_1\\ge0$, hãng 2 thấy $q_1$ rồi chọn $q_2\\ge0$. (a) Tìm SPE và so với Cournot. (b) Chỉ ra một cân bằng Nash mà hãng 1 sản xuất $0$. Vì sao nó không phải SPE?",
+    "en": "The price is $P=\\max\\{14-q_1-q_2,0\\}$ and both firms have marginal cost $2$. Firm 1 chooses $q_1\\ge0$; firm 2 sees $q_1$ and chooses $q_2\\ge0$. (a) Find the SPE and compare it with Cournot. (b) Find a Nash equilibrium in which firm 1 produces $0$. Why is it not an SPE?"
+   },
+   "hints": [
+    {
+     "vi": "(b) Hãng 2 chọn cả một hàm $q_2(q_1)$. Lời dọa nào làm mọi $q_1>0$ đều lỗ?",
+     "en": "(b) Firm 2 chooses a whole function $q_2(q_1)$. Which threat makes every $q_1>0$ unprofitable?"
+    }
+   ],
+   "solution": {
+    "vi": "(a) Phản ứng tốt nhất duy nhất của hãng 2 là $r(q_1)=\\max\\{(12-q_1)/2,0\\}$. Hãng 1 tối đa hóa $\\tfrac12q_1(12-q_1)$ trên $[0,12]$ (với $q_1>12$ thì lỗ), nên $q_1=6$, $q_2=3$, $P=5$, lợi nhuận $18$ và $9$. Cournot: $q_1=q_2=4$, mỗi hãng $16$. SPE là $q_1=6$ cùng với **cả hàm** $r$.\n\n(b) $q_2(0)=6$ và $q_2(q_1)=12$ với mọi $q_1>0$. Khi đó mọi $q_1>0$ cho giá $\\max\\{2-q_1,0\\}<2$ và hãng 1 lỗ, nên $q_1=0$ là tốt nhất. Trước $q_1=0$, $q_2=6$ là sản lượng độc quyền, cho $36$. Trong trò chơi con sau $q_1=6$, phản ứng tốt nhất là $3$ chứ không phải $12$, nên đây không phải SPE.",
+    "en": "(a) The only best reply of firm 2 is $r(q_1)=\\max\\{(12-q_1)/2,0\\}$. Firm 1 maximizes $\\tfrac12q_1(12-q_1)$ on $[0,12]$ (beyond $12$ it makes a loss), so $q_1=6$, $q_2=3$, $P=5$, with profits $18$ and $9$. Cournot gives $q_1=q_2=4$ and $16$ each. The SPE is $q_1=6$ together with **the whole function** $r$.\n\n(b) $q_2(0)=6$ and $q_2(q_1)=12$ for every $q_1>0$. Then every $q_1>0$ gives a price $\\max\\{2-q_1,0\\}<2$ and firm 1 makes a loss, so $q_1=0$ is best. Against $q_1=0$, $q_2=6$ is the monopoly output and earns $36$. In the subgame after $q_1=6$ the best reply is $3$, not $12$, so this is not an SPE."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Công suất như một cam kết (Dixit 1980).** Giá $P=16-q_1-q_2$. Kỳ 1: hãng cũ mua công suất $k\\ge0$ với giá $4$ một đơn vị, không bán lại được. Kỳ 2: hãng mới thấy $k$ rồi quyết định có trả chi phí cố định $F>0$ để gia nhập. Kỳ 3: chọn sản lượng, cùng lúc nếu có hai hãng. Mỗi đơn vị sản lượng cần một đơn vị công suất: hãng cũ dùng $k$ sẵn có và mua thêm nếu cần, hãng mới mua tất cả, cũng với giá $4$. Không có chi phí nào khác. (a) Tìm cân bằng sau gia nhập theo $k$. (b) Với $F$ nào thì ngăn được gia nhập? (c) Tìm SPE khi $F=4$, $8$ và $10$. (d) Nếu hãng mới không thấy $k$ thì kết quả có gia nhập là gì?",
+    "en": "**Capacity as commitment (Dixit 1980).** The price is $P=16-q_1-q_2$. Period 1: the incumbent buys capacity $k\\ge0$ at price $4$ per unit, with no resale. Period 2: the entrant sees $k$ and decides whether to pay a fixed cost $F>0$ and enter. Period 3: outputs are chosen, simultaneously if there are two firms. Each unit of output needs one unit of capacity: the incumbent uses its $k$ and buys more if needed, the entrant buys all of it, also at price $4$. There are no other costs. (a) Find the equilibrium after entry as a function of $k$. (b) For which $F$ can entry be deterred? (c) Find the SPE for $F=4$, $8$ and $10$. (d) If the entrant does not see $k$, what is the outcome with entry?"
+   },
+   "hints": [
+    {
+     "vi": "(a) Chi phí biên của hãng cũ là $0$ khi $q_1<k$ và $4$ khi $q_1>k$, nên đường phản ứng tốt nhất gãy tại $k$.",
+     "en": "(a) The incumbent's marginal cost is $0$ for $q_1<k$ and $4$ for $q_1>k$, so its best-reply curve has a kink at $k$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Hãng mới: $q_2=(12-q_1)/2$. Hãng cũ: $(16-q_2)/2$ nếu số này không quá $k$; $(12-q_2)/2$ nếu số này không dưới $k$; còn lại là $k$. Giao điểm duy nhất: $q_1=4$ khi $k\\le4$; $q_1=k$ khi $4\\le k\\le\\tfrac{20}3$; $q_1=\\tfrac{20}3$ khi $k\\ge\\tfrac{20}3$. Hãng mới được $q_2^2-F$.\n\n(b) $q_2$ nhỏ nhất có thể là $\\tfrac83$, nên ngăn được khi $F\\ge\\tfrac{64}9\\approx7{,}11$, với $k\\ge12-2\\sqrt F$. (Khi $F\\ge16$ không cần làm gì.)\n\n(c) Có gia nhập và $4\\le k\\le\\tfrac{20}3$: hãng cũ được $\\tfrac12k(12-k)$, lớn nhất tại $k=6$ là $18$; ngoài đoạn này được ít hơn. Không có gia nhập và $6\\le k\\le8$: được $k(12-k)$, và $k=6$ là công suất độc quyền, cho $36$.\n\n$F=4$: không ngăn được, $k=6$, $q_1=6$, $q_2=3$, lợi nhuận $18$ và $5$. Đây là kết quả Stackelberg.\n\n$F=8$: cần $k\\ge12-2\\sqrt8\\approx6{,}34>6$. $k(12-k)$ giảm khi $k>6$, nên $k=12-2\\sqrt8$, không có gia nhập, lợi nhuận $35{,}88>18$. Hãng mới bàng quan và phải đứng ngoài; nếu không, hãng cũ muốn số nhỏ nhất trong các $k>12-2\\sqrt8$, và số đó không tồn tại.\n\n$F=10$: $12-2\\sqrt{10}\\approx5{,}68<6$, nên công suất độc quyền $k=6$ đã đủ ngăn, lợi nhuận $36$. (Mọi $k$ từ $12-2\\sqrt{10}$ tới $6$ cho cùng kết quả, vì phần còn thiếu mua sau với cùng giá.)\n\n(d) Hãng mới không phản ứng theo $k$, nên mọi thứ như chọn cùng lúc: $q_1=q_2=4$, hãng cũ được $16$ (khi $F<16$), và $k>4$ chỉ làm hãng cũ thiệt. Công suất không ai thấy thì không cam kết được gì.",
+    "en": "(a) Entrant: $q_2=(12-q_1)/2$. Incumbent: $(16-q_2)/2$ if this is at most $k$; $(12-q_2)/2$ if this is at least $k$; otherwise $k$. The only intersection is $q_1=4$ for $k\\le4$, $q_1=k$ for $4\\le k\\le\\tfrac{20}3$, and $q_1=\\tfrac{20}3$ for $k\\ge\\tfrac{20}3$. The entrant earns $q_2^2-F$.\n\n(b) The smallest possible $q_2$ is $\\tfrac83$, so entry can be deterred when $F\\ge\\tfrac{64}9\\approx7.11$, with $k\\ge12-2\\sqrt F$. (When $F\\ge16$ nothing has to be done.)\n\n(c) With entry and $4\\le k\\le\\tfrac{20}3$ the incumbent earns $\\tfrac12k(12-k)$, at most $18$, at $k=6$; outside this range it earns less. Without entry and for $6\\le k\\le8$ it earns $k(12-k)$, and $k=6$ is the monopoly capacity, which gives $36$.\n\n$F=4$: entry cannot be deterred, $k=6$, $q_1=6$, $q_2=3$, profits $18$ and $5$. This is the Stackelberg outcome.\n\n$F=8$: $k\\ge12-2\\sqrt8\\approx6.34>6$ is needed. As $k(12-k)$ falls for $k>6$, the choice is $k=12-2\\sqrt8$, there is no entry, and the profit is $35.88>18$. The entrant is indifferent and must stay out; otherwise the incumbent would want the smallest $k>12-2\\sqrt8$, which does not exist.\n\n$F=10$: $12-2\\sqrt{10}\\approx5.68<6$, so the monopoly capacity $k=6$ already deters entry, with profit $36$. (Every $k$ from $12-2\\sqrt{10}$ to $6$ gives the same outcome, since the missing units can be bought later at the same price.)\n\n(d) The entrant does not react to $k$, so everything is as if chosen at the same time: $q_1=q_2=4$, the incumbent earns $16$ (for $F<16$), and $k>4$ only hurts the incumbent. Capacity that nobody sees commits to nothing."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Trợ cấp xuất khẩu (Brander và Spencer 1985).** Hai hãng ở hai nước chỉ bán sang nước thứ ba, giá $P=a-q_1-q_2$, chi phí biên $c<a$, chọn sản lượng cùng lúc. Đặt $m=a-c$. Trước đó chính phủ nước 1 công bố trợ cấp $s$ cho mỗi đơn vị xuất khẩu, hai hãng đều thấy. Phúc lợi nước 1 là lợi nhuận của hãng 1 trừ tiền trợ cấp. (a) Tìm $s$ tối ưu và so với kết quả Stackelberg. (b) Cả hai chính phủ cùng lúc chọn trợ cấp. So phúc lợi với khi không ai trợ cấp.",
+    "en": "**Export subsidies (Brander and Spencer 1985).** Two firms in two countries sell only to a third country, at price $P=a-q_1-q_2$, with marginal cost $c<a$, and choose outputs simultaneously. Let $m=a-c$. Beforehand the government of country 1 announces a subsidy $s$ per unit exported, which both firms observe. Welfare in country 1 is the profit of firm 1 minus the subsidy bill. (a) Find the optimal $s$ and compare with the Stackelberg outcome. (b) Both governments choose subsidies simultaneously. Compare welfare with the case without subsidies."
+   },
+   "hints": [
+    {
+     "vi": "Trợ cấp là chuyển tiền trong nước 1, nên phúc lợi bằng $(P-c)q_1$.",
+     "en": "The subsidy is a transfer within country 1, so welfare is $(P-c)q_1$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $q_1=\\dfrac{m+2s}3$, $q_2=P-c=\\dfrac{m-s}3$. $W_1=\\dfrac{(m-s)(m+2s)}9$ lõm theo $s$, và $W_1'=\\dfrac{m-4s}9=0$ cho $s=\\dfrac m4$. Khi đó $q_1=\\dfrac m2$, $q_2=\\dfrac m4$, $W_1=\\dfrac{m^2}8>\\dfrac{m^2}9$: đúng kết quả Stackelberg. Hãng 1 không tự làm được: trước $q_2=\\dfrac m4$, khi không có trợ cấp, phản ứng tốt nhất là $\\dfrac{3m}8<\\dfrac m2$. Trợ cấp hạ chi phí biên và làm $\\dfrac m2$ thành phản ứng tốt nhất.\n\n(b) $W_1=\\dfrac{(m-s_1-s_2)(m+2s_1-s_2)}9$, nên $s_1=\\dfrac{m-s_2}4$. Đối xứng: $s=\\dfrac m5$, $q=\\dfrac{2m}5$, $W=\\dfrac{2m^2}{25}=0{,}08m^2<\\dfrac{m^2}9$. Cả hai nước đều thiệt; nước nhập khẩu được lợi vì giá thấp hơn.",
+    "en": "(a) $q_1=\\dfrac{m+2s}3$, $q_2=P-c=\\dfrac{m-s}3$. $W_1=\\dfrac{(m-s)(m+2s)}9$ is concave in $s$, and $W_1'=\\dfrac{m-4s}9=0$ gives $s=\\dfrac m4$. Then $q_1=\\dfrac m2$, $q_2=\\dfrac m4$ and $W_1=\\dfrac{m^2}8>\\dfrac{m^2}9$: the Stackelberg outcome. Firm 1 cannot do this alone: against $q_2=\\dfrac m4$ and without a subsidy its best reply is $\\dfrac{3m}8<\\dfrac m2$. The subsidy lowers marginal cost and makes $\\dfrac m2$ a best reply.\n\n(b) $W_1=\\dfrac{(m-s_1-s_2)(m+2s_1-s_2)}9$, so $s_1=\\dfrac{m-s_2}4$. By symmetry $s=\\dfrac m5$, $q=\\dfrac{2m}5$ and $W=\\dfrac{2m^2}{25}=0.08m^2<\\dfrac{m^2}9$. Both countries lose; the importing country gains from the lower price."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Nghịch lý chuỗi cửa hàng (Selten 1978).** Một hãng có mặt ở các thị trường $n=1,2,\\dots$. Ở thị trường $n$, một đối thủ riêng $E_n$ đã thấy mọi chuyện ở các thị trường trước. $E_n$ đứng ngoài thì được $1$ và hãng được $5$. Nếu $E_n$ vào, hãng nhường, mỗi bên được $2$, hoặc đánh, mỗi bên được $0$. (a) Có $N$ thị trường và hãng tối đa hóa tổng lợi ích. Tìm mọi SPE. (b) Có vô hạn thị trường và hãng chiết khấu với hệ số $\\beta$. Tìm mọi $\\beta$ để có một SPE mà trên đường đi không ai vào.",
+    "en": "**The chain store paradox (Selten 1978).** A firm operates in markets $n=1,2,\\dots$. In market $n$ it faces a separate rival $E_n$, who has seen everything that happened in earlier markets. If $E_n$ stays out, $E_n$ gets $1$ and the firm gets $5$. If $E_n$ enters, the firm yields and each side gets $2$, or fights and each side gets $0$. (a) There are $N$ markets and the firm maximizes the sum of its payoffs. Find all SPE. (b) There are infinitely many markets and the firm discounts with factor $\\beta$. Find all $\\beta$ for which some SPE has no entry on the path."
+   },
+   "hints": [
+    {
+     "vi": "(b) Đánh hôm nay mất gì và được gì? Để tìm cận dưới của $\\beta$: hãng luôn có thể nhường, nên từ bất kỳ điểm nào cũng được ít nhất $2$ mỗi thị trường.",
+     "en": "(b) What does fighting today cost and bring? For the lower bound on $\\beta$: the firm can always yield, so from any point on it gets at least $2$ per market."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Ở thị trường $N$, sau gia nhập, nhường cho $2>0$, nên $E_N$ vào vì $2>1$, sau mọi lịch sử. Giả sử từ thị trường $n+1$ kết quả không phụ thuộc lịch sử. Đánh ở thị trường $n$ mất $2$ và không đổi gì về sau, nên hãng nhường và $E_n$ vào. SPE duy nhất: ai cũng vào, hãng luôn nhường và được $2N$. Bộ mà hãng dọa luôn đánh và không ai vào vẫn là cân bằng Nash, cho hãng $5N$.\n\n(b) *Đủ.* Khi hãng chưa từng nhường: đối thủ đứng ngoài, hãng đánh nếu có ai vào. Khi đã từng nhường: đối thủ vào, hãng nhường. Kiểm tra từng lần lệch. Chưa từng nhường: vào thì bị đánh, được $0<1$. Bị vào mà đánh thì hãng được $\\dfrac{5\\beta}{1-\\beta}$, nhường thì được $2+\\dfrac{2\\beta}{1-\\beta}$; đánh không kém khi $\\beta\\ge\\tfrac25$. Đã từng nhường: vào được $2>1$; đánh mất $2$ mà không đổi được gì. Vì $\\beta<1$, phần (c) áp dụng: đây là SPE khi $\\beta\\ge\\tfrac25$.\n\n*Cần.* Giả sử có SPE không ai vào trên đường đi. Nếu $E_1$ vào, hãng phải đánh với xác suất ít nhất $\\tfrac12$, nếu không $E_1$ được hơn $1$. Vậy đánh không kém nhường. Sau khi đánh, hãng được nhiều nhất $\\dfrac{5}{1-\\beta}$; sau khi nhường, ít nhất $\\dfrac2{1-\\beta}$. Suy ra $\\dfrac{5\\beta}{1-\\beta}\\ge2+\\dfrac{2\\beta}{1-\\beta}$, tức $\\beta\\ge\\tfrac25$.\n\nVới $N$ hữu hạn, lời dọa hỏng ở thị trường cuối rồi hỏng dần về đầu, dù $N$ lớn tới đâu. Với vô hạn thị trường, lập luận đó không có chỗ bắt đầu.",
+    "en": "(a) In market $N$, after entry, yielding gives $2>0$, so $E_N$ enters, because $2>1$, after every history. Suppose that from market $n+1$ on the outcome does not depend on history. Fighting in market $n$ costs $2$ and changes nothing later, so the firm yields and $E_n$ enters. The only SPE is that everyone enters and the firm always yields, with $2N$ for the firm. The profile in which the firm threatens always to fight and nobody enters is still a Nash equilibrium, and gives the firm $5N$.\n\n(b) *Sufficiency.* If the firm has never yielded: rivals stay out, and the firm fights anyone who enters. If it has ever yielded: rivals enter and the firm yields. Check the one-shot deviations. Never yielded: entering is met by a fight and gives $0<1$. After entry, fighting gives the firm $\\dfrac{5\\beta}{1-\\beta}$ and yielding $2+\\dfrac{2\\beta}{1-\\beta}$; fighting is no worse when $\\beta\\ge\\tfrac25$. Has yielded: entering gives $2>1$; fighting costs $2$ and changes nothing. As $\\beta<1$, part (c) applies: this is an SPE for $\\beta\\ge\\tfrac25$.\n\n*Necessity.* Suppose some SPE has no entry on the path. If $E_1$ enters, the firm must fight with probability at least $\\tfrac12$, otherwise $E_1$ gets more than $1$. So fighting is no worse than yielding. After a fight the firm gets at most $\\dfrac{5}{1-\\beta}$; after yielding, at least $\\dfrac2{1-\\beta}$. Hence $\\dfrac{5\\beta}{1-\\beta}\\ge2+\\dfrac{2\\beta}{1-\\beta}$, that is $\\beta\\ge\\tfrac25$.\n\nWith finite $N$ the threat fails in the last market and then in every earlier one, however large $N$ is. With infinitely many markets this argument has no place to start."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "ozdaglar-extensive-games",
+   "ch": "",
+   "section": "",
+   "result": "Existence of a pure SPE (perfect information) and of an SPE (finite games)",
+   "pdf_page": null,
+   "printed_page": 22,
+   "status": "verified"
+  },
+  {
+   "source_id": "ozdaglar-extensive-games-2",
+   "ch": "",
+   "section": "",
+   "result": "One-stage deviation principle, finite and infinite horizon",
+   "pdf_page": null,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "source_id": "manea-bargaining",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1 (single-deviation principle)",
+   "pdf_page": null,
+   "printed_page": 5,
+   "status": "verified"
+  },
+  {
+   "source_id": "dixit-1980",
+   "ch": "",
+   "section": "",
+   "result": "Capacity as a commitment against entry",
+   "pdf_page": null,
+   "printed_page": 95,
+   "status": "to_check"
+  },
+  {
+   "source_id": "selten-1978",
+   "ch": "",
+   "section": "",
+   "result": "The chain store game and backward induction",
+   "pdf_page": null,
+   "printed_page": 127,
+   "status": "to_check"
+  },
+  {
+   "source_id": "brander-spencer-1985",
+   "ch": "",
+   "section": "",
+   "result": "Abstract (subsidies in the noncooperative equilibrium are jointly suboptimal)",
+   "pdf_page": null,
+   "printed_page": 83,
+   "status": "verified"
+  },
+  {
+   "source_id": "wichardt-2008",
+   "ch": "",
+   "section": "",
+   "result": "Abstract (existence in behavioral strategies may fail without perfect recall)",
+   "pdf_page": null,
+   "printed_page": 366,
+   "status": "verified"
+  },
+  {
+   "source_id": "von-stengel-zamir-2010",
+   "ch": "",
+   "section": "",
+   "result": "Commitment to mixed strategies",
+   "pdf_page": null,
+   "printed_page": 446,
+   "status": "to_check"
+  },
+  {
+   "source_id": "mckelvey-palfrey-1992",
+   "ch": "",
+   "section": "",
+   "result": "Experimental results on the centipede game",
+   "pdf_page": null,
+   "printed_page": 803,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$b_i,\\ U_i(h;b)$",
+   "meaning": {
+    "vi": "chiến lược hành vi của $i$; lợi ích kỳ vọng của $i$ khi chơi $b$ từ lịch sử $h$",
+    "en": "behavioral strategy of $i$; expected payoff of $i$ when $b$ is played from history $h$ on"
+   }
+  },
+  {
+   "symbol": "$\\Gamma_x,\\ \\Gamma'$",
+   "meaning": {
+    "vi": "trò chơi con tại $x$; trò chơi sau khi thay $\\Gamma_x$ bằng giá trị của nó",
+    "en": "subgame at $x$; the game after $\\Gamma_x$ is replaced by its value"
+   }
+  },
+  {
+   "symbol": "$w_i(T)$",
+   "meaning": {
+    "vi": "mức lợi ích của $i$ còn có thể thay đổi khi $T$ kỳ đầu đã cố định",
+    "en": "how much the payoff of $i$ can still change once the first $T$ periods are fixed"
+   }
+  }
+ ],
+ "viz": "subgame-perfection"
+}

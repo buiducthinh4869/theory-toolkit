@@ -1,0 +1,433 @@
+{
+ "id": "folk-theorem",
+ "layer": 2,
+ "module": "2.3",
+ "order": 8,
+ "title": {
+  "vi": "Trò chơi lặp và định lý dân gian (folk theorem)",
+  "en": "Repeated games and the folk theorem"
+ },
+ "hook": {
+  "vi": "Hai hãng cạnh tranh giá không ký được hợp đồng cấm nhau hạ giá. Khi nào họ vẫn giữ được giá độc quyền, và những kết quả nào khác cũng tự đứng vững?",
+  "en": "Two firms that compete in prices cannot sign a contract against undercutting. When can they still hold the monopoly price, and which other outcomes sustain themselves as well?"
+ },
+ "intuition": {
+  "vi": "Khi trò chơi lặp lại, hành động hôm nay ảnh hưởng tới cách người khác đối xử với mình ngày mai. Lệch khỏi thỏa thuận được lợi một lần, còn hình phạt kéo dài. Nếu tương lai đủ quan trọng, phần mất lớn hơn phần được, và thỏa thuận tự đứng vững.\n\nKhó khăn nằm ở hình phạt: người trừng phạt cũng phải muốn trừng phạt. Quay về cân bằng Nash của trò chơi một kỳ thì luôn đáng tin. Muốn phạt nặng hơn, phải thưởng cho người tham gia phạt. Điều này làm được khi có thể thưởng người này mà không thưởng người bị phạt.\n\nKết luận là một lời cảnh báo hơn là một dự báo: với người kiên nhẫn, gần như mọi kết quả mà không ai bị ép dưới mức tự vệ của mình đều là cân bằng.",
+  "en": "When a game is repeated, today's action affects how others behave tomorrow. Departing from an agreement pays once, while the punishment lasts. If the future matters enough, the loss exceeds the gain and the agreement sustains itself.\n\nThe difficulty lies in the punishment: those who punish must want to do so. Returning to a Nash equilibrium of the one-period game is always credible. A harsher punishment requires a reward for those who carry it out. This is possible when they can be rewarded without rewarding the person being punished.\n\nThe conclusion is a warning rather than a forecast: with patient players, almost every outcome that pushes nobody below the level they can defend is an equilibrium."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trò chơi một kỳ, lợi ích khả thi, minmax",
+    "en": "stage game, feasible payoffs, minmax"
+   },
+   "text": {
+    "vi": "$G$ có $n$ người, tập hành động $A_i$ hữu hạn, lợi ích $g_i(a)$. Tập lợi ích khả thi $V$ là bao lồi của $\\{g(a):a\\in A\\}$. **Minmax thuần** và **minmax** của $i$ là\n$$v_i^p=\\min_{a_{-i}}\\max_{a_i}g_i(a_i,a_{-i}),\\qquad v_i^m=\\min_{\\alpha_{-i}}\\max_{a_i}g_i(a_i,\\alpha_{-i})\\le v_i^p,$$\nvới $\\alpha_{-i}$ là các chiến lược hỗn hợp độc lập của những người khác. Bộ $m^i$ đạt $v_i^p$: những người khác ép $i$, và $i$ đáp lại tốt nhất.",
+    "en": "$G$ has $n$ players, finite action sets $A_i$ and payoffs $g_i(a)$. The set $V$ of feasible payoffs is the convex hull of $\\{g(a):a\\in A\\}$. The **pure minmax** and the **minmax** of $i$ are\n$$v_i^p=\\min_{a_{-i}}\\max_{a_i}g_i(a_i,a_{-i}),\\qquad v_i^m=\\min_{\\alpha_{-i}}\\max_{a_i}g_i(a_i,\\alpha_{-i})\\le v_i^p,$$\nwhere $\\alpha_{-i}$ are independent mixed strategies of the others. The profile $m^i$ attains $v_i^p$: the others hold $i$ down and $i$ replies as well as possible."
+   }
+  },
+  {
+   "term": {
+    "vi": "trò chơi lặp",
+    "en": "repeated game"
+   },
+   "text": {
+    "vi": "$G$ được chơi ở mọi kỳ $t=0,1,\\dots$. Mọi người thấy mọi hành động đã qua. Đầu mỗi kỳ có một **xổ số công khai** với hữu hạn kết quả, ai cũng thấy. Lợi ích là trung bình chiết khấu $(1-\\beta)\\sum_t\\beta^tE\\,g_i(a^t)$, $0<\\beta<1$. Nhân với $1-\\beta$ để lợi ích cả trò chơi cùng đơn vị với $g_i$. (Nhiều sách viết $\\delta$ thay cho $\\beta$.)",
+    "en": "$G$ is played in every period $t=0,1,\\dots$. Everyone sees all past actions. Each period starts with a **public lottery** with finitely many outcomes that everyone observes. Payoffs are discounted averages $(1-\\beta)\\sum_t\\beta^tE\\,g_i(a^t)$, $0<\\beta<1$. The factor $1-\\beta$ puts them in the same units as $g_i$. (Many texts write $\\delta$ for $\\beta$.)"
+   }
+  },
+  {
+   "term": {
+    "vi": "bộ chiến lược đơn giản",
+    "en": "simple strategy profile"
+   },
+   "text": {
+    "vi": "Cho các đường đi $Q^0,Q^1,\\dots,Q^n$ (dãy vô hạn các bộ hành động thuần). Chơi theo $Q^0$. Mỗi khi chỉ một mình $i$ lệch khỏi đường đang theo, bắt đầu lại từ đầu $Q^i$. Nếu nhiều người lệch cùng lúc thì bỏ qua.",
+    "en": "Take paths $Q^0,Q^1,\\dots,Q^n$ (infinite sequences of pure action profiles). Play $Q^0$. Whenever $i$ alone departs from the path in progress, start $Q^i$ from its beginning. Simultaneous departures by several players are ignored."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Điều kiện cần.** Mọi lợi ích cân bằng Nash $v$ của trò chơi lặp thỏa $v\\in V$ và $v_i\\ge v_i^m$ với mọi $i$.\n\n(b) **Quay về Nash (Friedman 1971).** Cho $e$ là lợi ích của một cân bằng Nash của $G$, có thể hỗn hợp, và $v=\\sum_a\\lambda(a)g(a)\\in V$ với $v_i>e_i$ với mọi $i$. Gọi $\\ell_i$ là phần lợi lớn nhất khi $i$ lệch một mình khỏi một $a$ có $\\lambda(a)>0$. Kế hoạch *mỗi kỳ rút $a$ theo $\\lambda$; hễ có ai lệch thì chơi cân bằng Nash đó mãi mãi* là SPE khi và chỉ khi\n$$\\beta\\ \\ge\\ \\max_i\\frac{\\ell_i}{\\ell_i+v_i-e_i}.$$\nNếu $v=g(a)$ và $i$ được nhiều nhất $D_i$ khi lệch, vế phải là $\\max_i\\dfrac{D_i-v_i}{D_i-e_i}$.\n\n(c) **Định lý dân gian cho SPE (Fudenberg và Maskin 1986).** Cho $v\\in V$ với $v_i>v_i^p$ với mọi $i$. Nếu $n=2$, hoặc nếu $V$ có phần trong khác rỗng trong $\\mathbb{R}^n$, thì có $\\underline\\beta<1$ sao cho với mọi $\\beta\\in(\\underline\\beta,1)$, $v$ là lợi ích của một SPE.\n\n(d) **Hình phạt tối ưu (Abreu 1988).** Xét chiến lược thuần, không có xổ số, và giả sử có ít nhất một SPE thuần. Khi đó mỗi $i$ có một SPE thuần tệ nhất, với lợi ích $\\underline v_i$ và đường đi $Q^i$. Một đường đi $Q=(a^0,a^1,\\dots)$ là kết quả của một SPE thuần khi và chỉ khi với mọi $i$, $t$:\n$$(1-\\beta)\\sum_{\\tau\\ge t}\\beta^{\\tau-t}g_i(a^\\tau)\\ \\ge\\ (1-\\beta)\\max_{a_i}g_i(a_i,a^t_{-i})+\\beta\\,\\underline v_i,$$\nvà khi đó bộ chiến lược đơn giản $(Q,Q^1,\\dots,Q^n)$ là một SPE cho đường đi $Q$.\n\n(e) **Quan sát không hoàn hảo.** Khi chỉ thấy một tín hiệu công khai, hữu hạn giá trị, có phân phối phụ thuộc hành động: nếu tín hiệu phân biệt được về mặt thống kê các cách lệch của từng người và của từng cặp người (individual và pairwise full rank ở mọi bộ hành động thuần), và tập $\\{v\\in V:v_i\\ge v_i^m\\}$ có phần trong khác rỗng, thì mọi điểm trong của tập đó là lợi ích của một cân bằng công khai hoàn hảo khi $\\beta$ đủ gần $1$ (Fudenberg, Levine và Maskin 1994). (Trích dẫn.)",
+  "en": "(a) **Necessary conditions.** Every Nash equilibrium payoff $v$ of the repeated game satisfies $v\\in V$ and $v_i\\ge v_i^m$ for all $i$.\n\n(b) **Nash reversion (Friedman 1971).** Let $e$ be the payoff of a Nash equilibrium of $G$, possibly mixed, and $v=\\sum_a\\lambda(a)g(a)\\in V$ with $v_i>e_i$ for all $i$. Let $\\ell_i$ be the largest gain of $i$ from departing alone from some $a$ with $\\lambda(a)>0$. The plan *draw $a$ from $\\lambda$ in every period; after any departure play that Nash equilibrium forever* is an SPE if and only if\n$$\\beta\\ \\ge\\ \\max_i\\frac{\\ell_i}{\\ell_i+v_i-e_i}.$$\nIf $v=g(a)$ and $i$ gets at most $D_i$ by departing, the right side is $\\max_i\\dfrac{D_i-v_i}{D_i-e_i}$.\n\n(c) **Folk theorem for SPE (Fudenberg and Maskin 1986).** Let $v\\in V$ with $v_i>v_i^p$ for all $i$. If $n=2$, or if $V$ has nonempty interior in $\\mathbb{R}^n$, there is $\\underline\\beta<1$ such that for every $\\beta\\in(\\underline\\beta,1)$, $v$ is the payoff of an SPE.\n\n(d) **Optimal punishments (Abreu 1988).** Consider pure strategies without a lottery, and suppose that at least one pure SPE exists. Then each $i$ has a worst pure SPE, with payoff $\\underline v_i$ and path $Q^i$. A path $Q=(a^0,a^1,\\dots)$ is the outcome of a pure SPE if and only if for all $i$, $t$:\n$$(1-\\beta)\\sum_{\\tau\\ge t}\\beta^{\\tau-t}g_i(a^\\tau)\\ \\ge\\ (1-\\beta)\\max_{a_i}g_i(a_i,a^t_{-i})+\\beta\\,\\underline v_i,$$\nand then the simple strategy profile $(Q,Q^1,\\dots,Q^n)$ is an SPE with path $Q$.\n\n(e) **Imperfect monitoring.** Suppose that players see only a public signal, with finitely many values, whose distribution depends on actions. If the signal statistically separates the departures of each player and of each pair of players (individual and pairwise full rank at every pure action profile), and the set $\\{v\\in V:v_i\\ge v_i^m\\}$ has nonempty interior, then every interior point of that set is the payoff of a perfect public equilibrium for $\\beta$ close enough to $1$ (Fudenberg, Levine and Maskin 1994). (Cited.)"
+ },
+ "conditions": [
+  {
+   "viz_key": "patience",
+   "cond": {
+    "vi": "$\\beta$ đủ gần $1$",
+    "en": "$\\beta$ close enough to $1$"
+   },
+   "role": {
+    "vi": "Để phần mất trong tương lai lớn hơn phần được hôm nay.",
+    "en": "It makes the future loss exceed today's gain."
+   },
+   "counterexample": {
+    "vi": "Thế lưỡng nan của người tù: hợp tác làm mình mất $1$ và cho người kia $2$. Lợi ích: cùng hợp tác $(1,1)$; một người phản bội $(2,-1)$; cùng phản bội $(0,0)$. Với $\\beta=0{,}4$, SPE thuần duy nhất là luôn phản bội. Ai đang hợp tác thì phải được hứa từ ngày mai ít nhất $\\frac{1-\\beta}\\beta=1{,}5$, vì lệch được thêm $1$ và sau đó không ai bị ép dưới $0$. Tổng lợi ích mỗi kỳ bằng số người hợp tác, nên cả hai cùng hợp tác cần tổng $3>2$, không thể. Vậy mỗi kỳ có nhiều nhất một người hợp tác, tổng không quá $1$, và ngay lời hứa $1{,}5$ cho một người cũng không thể.",
+    "en": "Prisoners' dilemma: cooperating costs oneself $1$ and gives the other $2$. Payoffs: both cooperate $(1,1)$; one defects $(2,-1)$; both defect $(0,0)$. For $\\beta=0.4$ the only pure SPE is to defect always. Whoever cooperates must be promised at least $\\frac{1-\\beta}\\beta=1.5$ from tomorrow on, because departing gains $1$ and nobody can be held below $0$ afterwards. The total payoff in a period equals the number of cooperators, so joint cooperation needs a total of $3>2$, impossible. Hence at most one player cooperates in any period, totals never exceed $1$, and even the promise of $1.5$ to one player is impossible."
+   },
+   "weaker": {
+    "vi": "Trong ví dụ này $\\beta\\ge\\frac12$ đã đủ cho **mọi** $v\\in V$ với $v\\ge0$, khi phần thưởng được đổi theo thời gian. Chỉ cần xét các đỉnh. $(0,0)$ và $(1,1)$ dùng (b). Với $(\\frac32,0)$: hôm nay chỉ người 2 hợp tác, từ ngày mai chuyển sang điểm $\\big(\\frac{2\\beta-1/2}\\beta,\\frac{1-\\beta}\\beta\\big)$, nằm trên đoạn nối $(\\frac32,0)$ với $(1,1)$.",
+    "en": "In this example $\\beta\\ge\\frac12$ is already enough for **every** $v\\in V$ with $v\\ge0$, when rewards may change over time. Only the corners matter. $(0,0)$ and $(1,1)$ follow from (b). For $(\\frac32,0)$: today only player 2 cooperates, and from tomorrow play moves to the point $\\big(\\frac{2\\beta-1/2}\\beta,\\frac{1-\\beta}\\beta\\big)$ on the segment from $(\\frac32,0)$ to $(1,1)$."
+   }
+  },
+  {
+   "viz_key": "dimension",
+   "cond": {
+    "vi": "$V$ có phần trong khác rỗng khi $n\\ge3$ (cho (c))",
+    "en": "$V$ has nonempty interior when $n\\ge3$ (for (c))"
+   },
+   "role": {
+    "vi": "Để thưởng được người trừng phạt mà không thưởng người bị phạt.",
+    "en": "It allows those who punish to be rewarded without rewarding the player who is punished."
+   },
+   "counterexample": {
+    "vi": "Ba người (Fudenberg và Maskin 1986), mỗi người chọn $A$ hoặc $B$; cả ba được $1$ nếu chọn giống nhau, $0$ nếu không. Minmax là $0$ và $V$ là đoạn từ $(0,0,0)$ tới $(1,1,1)$. Không SPE nào cho dưới $\\frac14$. Trong mọi bộ chiến lược hỗn hợp, có hai người cùng chọn một chữ với xác suất ít nhất $\\frac12$ mỗi người. Người thứ ba chọn theo chữ đó được ít nhất $\\frac14$ ngay hôm nay. Vì lợi ích ba người luôn bằng nhau, cận dưới $\\underline v$ của lợi ích SPE thỏa $\\underline v\\ge(1-\\beta)\\frac14+\\beta\\underline v$, tức $\\underline v\\ge\\frac14$. Mức $\\frac14$ đạt được khi cả ba tung đồng xu.",
+    "en": "Three players (Fudenberg and Maskin 1986) each choose $A$ or $B$; all get $1$ if the choices agree and $0$ otherwise. The minmax is $0$ and $V$ is the segment from $(0,0,0)$ to $(1,1,1)$. No SPE gives less than $\\frac14$. In every mixed profile two players choose the same letter with probability at least $\\frac12$ each. The third, by choosing that letter, gets at least $\\frac14$ today. As the three payoffs are always equal, the infimum $\\underline v$ of SPE payoffs satisfies $\\underline v\\ge(1-\\beta)\\frac14+\\beta\\underline v$, so $\\underline v\\ge\\frac14$. The level $\\frac14$ is attained when all three toss a coin."
+   },
+   "weaker": {
+    "vi": "Chỉ cần không có hai người nào mà lợi ích của người này là biến đổi affine tăng của người kia (Abreu, Dutta và Smith 1994). (Trích dẫn.) Với hai người thì không cần gì: cả hai cùng phạt nhau.",
+    "en": "It is enough that no player's payoff is an increasing affine transformation of another's (Abreu, Dutta and Smith 1994). (Cited.) With two players nothing is needed: they can punish each other at the same time."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Minmax thuần ở (c)",
+    "en": "Pure minmax in (c)"
+   },
+   "role": {
+    "vi": "Để hình phạt là hành động thuần, ai lệch cũng bị thấy. Nếu phải phạt bằng chiến lược hỗn hợp, không ai kiểm tra được người phạt có rút đúng xác suất hay không.",
+    "en": "It makes the punishment a pure action, so that any departure is seen. If a mixed strategy is needed to punish, nobody can check whether the punisher used the right probabilities."
+   },
+   "counterexample": {
+    "vi": "Đoán đồng xu: $v_i^p=1$ nhưng $v_i^m=0$. Khi hai mức khác nhau, (c) như phát biểu không nói gì về những $v$ có $v_i^m<v_i\\le v_i^p$.",
+    "en": "Matching pennies: $v_i^p=1$ but $v_i^m=0$. When the two levels differ, (c) as stated is silent about any $v$ with $v_i^m<v_i\\le v_i^p$."
+   },
+   "weaker": {
+    "vi": "Nếu xác suất mà người khác dùng cũng quan sát được, chứng minh giữ nguyên với $v_i^m$. Nếu không, Fudenberg và Maskin (1986) chỉnh phần thưởng sau giai đoạn phạt để người phạt bàng quan giữa các hành động phải rút. (Trích dẫn.)",
+    "en": "If the probabilities used by others are observed too, the proof is unchanged with $v_i^m$. If not, Fudenberg and Maskin (1986) adjust the rewards after the punishment phase so that the punishers are indifferent among the actions they have to mix. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Hành động được quan sát (cho (b), (c), (d))",
+    "en": "Actions are observed (for (b), (c), (d))"
+   },
+   "role": {
+    "vi": "Để hình phạt chỉ rơi vào người lệch.",
+    "en": "It makes the punishment fall only on those who depart."
+   },
+   "counterexample": {
+    "vi": "Trong thế lưỡng nan ở trên, nếu không ai biết gì về hành động và lợi ích đã qua thì phản bội không bao giờ bị phạt. Luôn phản bội là tốt nhất với mọi $\\beta<1$.",
+    "en": "In the prisoners' dilemma above, if nobody ever learns anything about past actions and payoffs, defection is never punished. Defecting always is best for every $\\beta<1$."
+   },
+   "weaker": {
+    "vi": "Phần (e), và bài tập 4 cho trường hợp Green–Porter, khi hình phạt phải xảy ra dù không ai lệch.",
+    "en": "Part (e), and exercise 4 for the Green–Porter case, where punishments must occur although nobody departs."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Lợi ích chiết khấu, nên chỉ kiểm tra từng lần lệch. (b) so phần được hôm nay với phần mất mãi về sau. (c) với hai người: cả hai ép nhau trong $N$ kỳ rồi quay lại $v$. Với $n$ người: ép người lệch $N$ kỳ, rồi chuyển tới một điểm mà người đó được ít hơn mọi người trừng phạt khác được khi chính họ không phải là người lệch. (d) Sau khi $i$ lệch trong một SPE, $i$ được ít nhất $\\underline v_i$; thay mọi hình phạt bằng hình phạt nặng nhất chỉ làm các bất đẳng thức dễ thỏa hơn.",
+  "en": "Payoffs are discounted, so only one-shot deviations are checked. (b) compares today's gain with the loss ever after. (c) with two players: both hold each other down for $N$ periods and then return to $v$. With $n$ players: hold the deviator down for $N$ periods, then move to a point tailored to the deviator, at which each player gets less than at the points tailored to the others. (d) After $i$ departs in an SPE, $i$ gets at least $\\underline v_i$; replacing every punishment by the harshest one only makes the inequalities easier to satisfy."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "$E\\,g(a^t)\\in V$ ở mỗi kỳ. $V$ lồi và compact, nên trung bình chiết khấu cũng thuộc $V$. Sau mỗi lịch sử và mỗi kết quả xổ số, những người khác rút thăm độc lập, và $i$ biết các xác suất đó từ chiến lược của họ. Luôn đáp lại tốt nhất trong từng kỳ thì $i$ được ít nhất $v_i^m$ ở mọi kỳ. Chiến lược cân bằng không thể kém hơn.",
+    "en": "$E\\,g(a^t)\\in V$ in every period. $V$ is convex and compact, so the discounted average belongs to $V$ too. After each history and lottery outcome the others draw independently, and $i$ knows these probabilities from their strategies. By always replying as well as possible within the period, $i$ gets at least $v_i^m$ in every period. The equilibrium strategy cannot do worse."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b).",
+    "en": "**Step 2.** (b)."
+   },
+   "argument": {
+    "vi": "Sau khi có người lệch, mỗi kỳ chơi một cân bằng Nash của $G$ và tương lai không phụ thuộc hiện tại, nên không ai muốn lệch. Trước đó, khi $a$ được rút, $i$ theo kế hoạch được $(1-\\beta)g_i(a)+\\beta v_i$, còn lệch thì được nhiều nhất $(1-\\beta)\\max_{a_i'}g_i(a_i',a_{-i})+\\beta e_i$. Không lệch với mọi $a$ có thể rút khi và chỉ khi $(1-\\beta)\\ell_i\\le\\beta(v_i-e_i)$, chính là bất đẳng thức đã nêu. Nguyên lý lệch một lần (thẻ Quy nạp ngược và SPE, phần (c)) cho kết luận.",
+    "en": "After a departure a Nash equilibrium of $G$ is played in every period and the future does not depend on the present, so nobody wants to depart. Before that, once $a$ is drawn, $i$ gets $(1-\\beta)g_i(a)+\\beta v_i$ by following the plan and at most $(1-\\beta)\\max_{a_i'}g_i(a_i',a_{-i})+\\beta e_i$ by departing. Nobody departs for any $a$ that can be drawn if and only if $(1-\\beta)\\ell_i\\le\\beta(v_i-e_i)$, which is the stated inequality. The one-shot deviation principle (card on backward induction and SPE, part (c)) gives the conclusion."
+   },
+   "uses": [
+    1,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (c) với hai người.",
+    "en": "**Step 3.** (c) with two players."
+   },
+   "argument": {
+    "vi": "Gọi $\\bar g_i,\\underline g_i$ là lợi ích lớn nhất và nhỏ nhất của $i$ trong $G$. Cho $m=(m_1,m_2)$ với $m_j$ là hành động ép người kia xuống minmax thuần. Đặt $w_i=g_i(m)$. Trước $m_j$, $i$ được nhiều nhất $v_i^p$, nên $w_i\\le v_i^p<v_i$. Chọn $N$ với $N(v_i-w_i)>\\bar g_i-\\underline g_i$, $i=1,2$.\n\n*Giai đoạn I:* mỗi kỳ rút $a$ theo xổ số có trung bình $v$. *Giai đoạn II:* chơi $m$ trong $N$ kỳ rồi về I. Ai lệch ở đâu cũng làm bắt đầu lại II. Ở đầu II, $i$ được $p_i=(1-\\beta^N)w_i+\\beta^Nv_i$.\n\n*Trong I:* theo kế hoạch hơn lệch ít nhất $\\beta(v_i-p_i)-(1-\\beta)(\\bar g_i-\\underline g_i)$, với $v_i-p_i=(1-\\beta^N)(v_i-w_i)$. Chia cho $1-\\beta$ rồi cho $\\beta\\to1$, được $N(v_i-w_i)-(\\bar g_i-\\underline g_i)>0$.\n\n*Trong II:* khi còn $k\\le N$ kỳ, theo kế hoạch được $(1-\\beta^k)w_i+\\beta^kv_i\\ge p_i$. Lệch được nhiều nhất $(1-\\beta)v_i^p+\\beta p_i$, không quá $p_i$ khi $p_i\\ge v_i^p$. Điều này đúng với $\\beta$ gần $1$, vì $p_i\\to v_i>v_i^p$.",
+    "en": "Let $\\bar g_i,\\underline g_i$ be the largest and the smallest payoff of $i$ in $G$. Let $m=(m_1,m_2)$, where $m_j$ holds the other player to the pure minmax. Put $w_i=g_i(m)$. Against $m_j$, $i$ gets at most $v_i^p$, so $w_i\\le v_i^p<v_i$. Choose $N$ with $N(v_i-w_i)>\\bar g_i-\\underline g_i$ for $i=1,2$.\n\n*Phase I:* in each period draw $a$ from a lottery with mean $v$. *Phase II:* play $m$ for $N$ periods, then return to I. Any departure at any point starts II afresh. At the start of II, $i$ gets $p_i=(1-\\beta^N)w_i+\\beta^Nv_i$.\n\n*In I:* following the plan beats departing by at least $\\beta(v_i-p_i)-(1-\\beta)(\\bar g_i-\\underline g_i)$, where $v_i-p_i=(1-\\beta^N)(v_i-w_i)$. Dividing by $1-\\beta$ and letting $\\beta\\to1$ gives $N(v_i-w_i)-(\\bar g_i-\\underline g_i)>0$.\n\n*In II:* with $k\\le N$ periods left the plan gives $(1-\\beta^k)w_i+\\beta^kv_i\\ge p_i$. Departing gives at most $(1-\\beta)v_i^p+\\beta p_i$, which does not exceed $p_i$ when $p_i\\ge v_i^p$. This holds for $\\beta$ near $1$, because $p_i\\to v_i>v_i^p$."
+   },
+   "uses": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** Nếu $V$ có phần trong khác rỗng, có $v^1,\\dots,v^n\\in V$ sao cho với mọi $i$ và mọi $j\\ne i$: $v_i^i<v_i$, $v_i^i<v_i^j$, và mọi $v_i^j$, $v_i^i$ lớn hơn $v_i^p$.",
+    "en": "**Step 4.** If $V$ has nonempty interior, there are $v^1,\\dots,v^n\\in V$ such that for all $i$ and all $j\\ne i$: $v_i^i<v_i$, $v_i^i<v_i^j$, and all $v_i^j$, $v_i^i$ exceed $v_i^p$."
+   },
+   "argument": {
+    "vi": "Lấy $z$ trong phần trong của $V$ và $r>0$ sao cho $z-r\\,\\mathbf e_i\\in V$ với mọi $i$, $\\mathbf e_i$ là véctơ đơn vị. Cho $q^i\\in V$ có tọa độ thứ $i$ nhỏ nhất trên $V$; mức này không quá $v_i^p<v_i$, vì $v_i^p$ là lợi ích của $i$ tại $m^i$. Đặt\n$$c^i=(1-\\kappa)q^i+\\kappa(z-r\\,\\mathbf e_i),\\qquad v^i=(1-\\eta)v+\\eta\\,c^i.$$\nVới $\\kappa>0$ nhỏ, $c_i^i<v_i$, nên $v_i^i<v_i$. Với $j\\ne i$: $c_i^j=(1-\\kappa)q_i^j+\\kappa z_i\\ge(1-\\kappa)q_i^i+\\kappa z_i>c_i^i$, nên $v_i^j>v_i^i$. Với $\\eta>0$ nhỏ, mọi $v^j$ đủ gần $v$ nên tọa độ của chúng vượt $v_i^p$.",
+    "en": "Take $z$ in the interior of $V$ and $r>0$ with $z-r\\,\\mathbf e_i\\in V$ for all $i$, where $\\mathbf e_i$ is the unit vector. Let $q^i\\in V$ have the smallest $i$-th coordinate on $V$; this level is at most $v_i^p<v_i$, because $v_i^p$ is the payoff of $i$ at $m^i$. Put\n$$c^i=(1-\\kappa)q^i+\\kappa(z-r\\,\\mathbf e_i),\\qquad v^i=(1-\\eta)v+\\eta\\,c^i.$$\nFor small $\\kappa>0$, $c_i^i<v_i$, so $v_i^i<v_i$. For $j\\ne i$: $c_i^j=(1-\\kappa)q_i^j+\\kappa z_i\\ge(1-\\kappa)q_i^i+\\kappa z_i>c_i^i$, so $v_i^j>v_i^i$. For small $\\eta>0$ every $v^j$ is close enough to $v$ for its coordinates to exceed $v_i^p$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (c) với $n$ người.",
+    "en": "**Step 5.** (c) with $n$ players."
+   },
+   "argument": {
+    "vi": "Chọn $N$ với $N(v_i^i-v_i^p)>\\bar g_i-\\underline g_i$ với mọi $i$. *I:* xổ số có trung bình $v$. *II$_i$:* chơi $m^i$ trong $N$ kỳ, rồi sang *III$_i$:* xổ số có trung bình $v^i$, mãi mãi. Khi một mình $j$ lệch, ở bất kỳ đâu, bắt đầu II$_j$. Nhiều người lệch cùng lúc thì bỏ qua. Người bắt đầu bị phạt được $p_i=(1-\\beta^N)v_i^p+\\beta^Nv_i^i$.\n\n*Trong I và III$_j$* (kể cả $j=i$): giá trị tiếp theo của $i$ ít nhất là $v_i^i$. Theo kế hoạch hơn lệch ít nhất\n$$\\beta(v_i^i-p_i)-(1-\\beta)(\\bar g_i-\\underline g_i)=\\beta(1-\\beta^N)(v_i^i-v_i^p)-(1-\\beta)(\\bar g_i-\\underline g_i),$$\ndương khi $\\beta$ gần $1$, do cách chọn $N$.\n\n*Trong II$_i$, người bị phạt $i$, còn $k$ kỳ:* theo kế hoạch được $(1-\\beta^k)v_i^p+\\beta^kv_i^i$. Lệch được nhiều nhất $(1-\\beta)v_i^p+\\beta p_i=(1-\\beta^{N+1})v_i^p+\\beta^{N+1}v_i^i$, nhỏ hơn, vì $k<N+1$ và $v_i^i>v_i^p$.\n\n*Trong II$_i$, người phạt $j\\ne i$:* khi $\\beta\\to1$, theo kế hoạch được một giá trị có giới hạn dưới $v_j^i$, còn lệch được nhiều nhất $(1-\\beta)\\bar g_j+\\beta p_j\\to v_j^j<v_j^i$.\n\nChỉ có hữu hạn bất đẳng thức, nên có chung một $\\underline\\beta$. Nguyên lý lệch một lần cho kết luận.",
+    "en": "Choose $N$ with $N(v_i^i-v_i^p)>\\bar g_i-\\underline g_i$ for all $i$. *I:* a lottery with mean $v$. *II$_i$:* play $m^i$ for $N$ periods, then go to *III$_i$:* a lottery with mean $v^i$, forever. When $j$ alone departs, at any point, start II$_j$. Simultaneous departures are ignored. A player whose punishment starts gets $p_i=(1-\\beta^N)v_i^p+\\beta^Nv_i^i$.\n\n*In I and III$_j$* (including $j=i$): the continuation value of $i$ is at least $v_i^i$. Following the plan beats departing by at least\n$$\\beta(v_i^i-p_i)-(1-\\beta)(\\bar g_i-\\underline g_i)=\\beta(1-\\beta^N)(v_i^i-v_i^p)-(1-\\beta)(\\bar g_i-\\underline g_i),$$\nwhich is positive for $\\beta$ near $1$ by the choice of $N$.\n\n*In II$_i$, the punished player $i$, with $k$ periods left:* the plan gives $(1-\\beta^k)v_i^p+\\beta^kv_i^i$. Departing gives at most $(1-\\beta)v_i^p+\\beta p_i=(1-\\beta^{N+1})v_i^p+\\beta^{N+1}v_i^i$, which is smaller, because $k<N+1$ and $v_i^i>v_i^p$.\n\n*In II$_i$, a punisher $j\\ne i$:* as $\\beta\\to1$ the plan gives a value that tends to $v_j^i$, while departing gives at most $(1-\\beta)\\bar g_j+\\beta p_j\\to v_j^j<v_j^i$.\n\nThere are finitely many inequalities, so a single $\\underline\\beta$ works. The one-shot deviation principle gives the conclusion."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (d).",
+    "en": "**Step 6.** (d)."
+   },
+   "argument": {
+    "vi": "Gọi $W_i^t(Q)$ là vế trái của bất đẳng thức, và $\\underline v_i$ là cận dưới đúng của lợi ích $i$ trên các SPE thuần.\n\n*Cần.* Cho $Q$ là đường đi của một SPE thuần. Sau khi $i$ chơi $a_i$ bất kỳ ở kỳ $t$, phần còn lại là một SPE, nên cho $i$ ít nhất $\\underline v_i$. Vì $i$ không muốn lệch (và nếu $a_i=a_i^t$ thì hiển nhiên), bất đẳng thức đúng.\n\n*Cận dưới đạt được.* Lấy các đường đi SPE $Q^{(k)}$ có lợi ích của $i$ tiến tới $\\underline v_i$. $A$ hữu hạn, nên có dãy con mà mỗi kỳ, từ một $k$ nào đó, hành động không đổi nữa (chọn dãy con lần lượt cho từng kỳ rồi lấy đường chéo). Gọi giới hạn là $Q^i$. Đuôi của tổng chiết khấu nhỏ đều, nên $W_j^t(Q^{(k)})\\to W_j^t(Q^i)$ với mọi $j,t$. Vậy $Q^i$ cho $i$ đúng $\\underline v_i$ và thỏa mọi bất đẳng thức.\n\n*Đủ.* Cho $Q$ thỏa các bất đẳng thức. Xét bộ $(Q,Q^1,\\dots,Q^n)$. Trên bất kỳ đường nào trong $n+1$ đường này, nếu $i$ lệch một mình ở kỳ $t$ thì sau đó được đúng $\\underline v_i$. Bất đẳng thức nói đúng rằng lần lệch đó không có lợi. Theo nguyên lý lệch một lần, đây là SPE. Áp dụng cho $Q=Q^i$: $\\underline v_i$ là lợi ích của một SPE thật.",
+    "en": "Let $W_i^t(Q)$ be the left side of the inequality and $\\underline v_i$ the infimum of the payoff of $i$ over pure SPE.\n\n*Necessity.* Let $Q$ be the path of a pure SPE. After $i$ plays any $a_i$ in period $t$, the rest is an SPE and gives $i$ at least $\\underline v_i$. As $i$ does not want to depart (and for $a_i=a_i^t$ trivially), the inequality holds.\n\n*The infimum is attained.* Take SPE paths $Q^{(k)}$ whose payoffs to $i$ tend to $\\underline v_i$. $A$ is finite, so along a subsequence the action of each period is constant from some $k$ on (choose subsequences period by period and take the diagonal). Call the limit $Q^i$. Tails of discounted sums are uniformly small, so $W_j^t(Q^{(k)})\\to W_j^t(Q^i)$ for all $j,t$. Hence $Q^i$ gives $i$ exactly $\\underline v_i$ and satisfies all the inequalities.\n\n*Sufficiency.* Let $Q$ satisfy the inequalities and consider the profile $(Q,Q^1,\\dots,Q^n)$. On any of these $n+1$ paths, a player $i$ who departs alone in period $t$ gets exactly $\\underline v_i$ afterwards. The inequality says precisely that this departure does not pay. By the one-shot deviation principle this is an SPE. Applied to $Q=Q^i$ it shows that $\\underline v_i$ is the payoff of an actual SPE."
+   },
+   "uses": [
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Green và Porter (1984), Rotemberg và Saloner (1986)",
+    "en": "Green and Porter (1984), Rotemberg and Saloner (1986)"
+   },
+   "where": {
+    "vi": "Hai mô hình cartel dựa trên bất đẳng thức ở (b). Khi giá của đối thủ không quan sát được, chiến tranh giá xảy ra dù không ai gian lận (bài tập 4). Khi cầu dao động, cám dỗ lớn nhất lúc cầu cao, nên với $\\beta$ vừa phải, giá thông đồng phải thấp hơn mức độc quyền đúng lúc đó (bài tập 2).",
+    "en": "Two cartel models rest on the inequality in (b). When rivals' prices are not observed, price wars occur although nobody cheats (exercise 4). When demand fluctuates, the temptation is largest in booms, so for intermediate $\\beta$ the collusive price has to fall below the monopoly level exactly then (exercise 2)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Levin (2003), hợp đồng dựa trên quan hệ",
+    "en": "Levin (2003), relational contracts"
+   },
+   "where": {
+    "vi": "Tiền thưởng theo kết quả mà tòa án không kiểm chứng được chỉ đáng tin khi phần thưởng không vượt quá giá trị tương lai của quan hệ. Đó là bất đẳng thức ở (d), với hình phạt nặng nhất là chấm dứt quan hệ.",
+    "en": "A bonus for results that a court cannot verify is credible only if it does not exceed the future value of the relationship. This is the inequality in (d), with the end of the relationship as the harshest punishment."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Chari và Kehoe (1990)",
+    "en": "Chari and Kehoe (1990)"
+   },
+   "where": {
+    "vi": "Chính phủ không cam kết được vẫn có thể giữ thuế vốn thấp vì sợ mất lòng tin. Họ dùng cách của Abreu: một kết quả bền vững khi và chỉ khi ở mọi kỳ, đi tiếp không kém lệch rồi chịu kết cục tệ nhất.",
+    "en": "A government that cannot commit may still keep capital taxes low for fear of losing trust. They use Abreu's method: an outcome is sustainable if and only if in every period going on is no worse than departing and then suffering the worst outcome."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc định lý như một dự báo hợp tác.** Luôn phản bội cũng là SPE với mọi $\\beta$. Định lý nói rằng quá nhiều kết quả là cân bằng, không nói kết quả nào sẽ xảy ra.",
+   "en": "**Reading the theorem as a forecast of cooperation.** Defecting always is also an SPE for every $\\beta$. The theorem says that too many outcomes are equilibria, not which one will occur."
+  },
+  {
+   "vi": "**Coi quay về Nash là hình phạt nặng nhất.** Điều đó đúng khi lợi ích Nash bằng minmax, như thế lưỡng nan của người tù hay Bertrand. Với Cournot, $P-c=12-q_1-q_2$: Nash cho $16$, còn minmax là $0$. Giữ mức $18$ mỗi hãng bằng cách quay về Nash cần $\\beta\\ge\\frac{20{,}25-18}{20{,}25-16}\\approx0{,}53$. Hình phạt nặng hơn có thể cho ngưỡng thấp hơn (Abreu 1986).",
+   "en": "**Taking Nash reversion for the harshest punishment.** This is right when the Nash payoff equals the minmax, as in the prisoners' dilemma or Bertrand. In Cournot with $P-c=12-q_1-q_2$, Nash gives $16$ while the minmax is $0$. Holding $18$ per firm by Nash reversion needs $\\beta\\ge\\frac{20.25-18}{20.25-16}\\approx0.53$. Harsher punishments can lower the threshold (Abreu 1986)."
+  },
+  {
+   "vi": "**Dùng định lý cho số kỳ hữu hạn.** Nếu $G$ có đúng một cân bằng Nash và được lặp một số kỳ hữu hạn biết trước, quy nạp ngược cho SPE duy nhất: chơi cân bằng đó ở mọi kỳ. Khi $G$ có nhiều cân bằng Nash với lợi ích khác nhau, hợp tác ở các kỳ đầu có thể đứng vững.",
+   "en": "**Using the theorem with finitely many periods.** If $G$ has a single Nash equilibrium and is repeated a known finite number of times, backward induction gives a unique SPE: that equilibrium in every period. When $G$ has several Nash equilibria with different payoffs, cooperation in early periods may be sustained."
+  }
+ ],
+ "prereqs": [
+  "subgame-perfection",
+  "rubinstein-bargaining",
+  "convex-sets-functions"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Thế lưỡng nan của người tù với $(1,1)$, $(2,-1)$, $(-1,2)$, $(0,0)$. (a) Tìm $\\beta$ nhỏ nhất để giữ được $(1,1)$ bằng cách quay về phản bội mãi mãi. (b) Thay bằng phạt $N$ kỳ rồi hợp tác lại. Tìm điều kiện với $N=1$ và $N=2$. (c) Kế hoạch quay về Nash có giữ được $v=(\\frac12,\\frac12)$ khi $\\beta=0{,}6$ không?",
+    "en": "Prisoners' dilemma with $(1,1)$, $(2,-1)$, $(-1,2)$, $(0,0)$. (a) Find the smallest $\\beta$ for which $(1,1)$ can be held by reverting to defection forever. (b) Punish for $N$ periods instead and then cooperate again. Find the condition for $N=1$ and $N=2$. (c) Does the reversion plan hold $v=(\\frac12,\\frac12)$ for $\\beta=0.6$?"
+   },
+   "hints": [
+    {
+     "vi": "Lệch luôn được thêm đúng $1$ hôm nay.",
+     "en": "Departing always gains exactly $1$ today."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\frac{2-1}{2-0}=\\frac12$.\n\n(b) Được thêm $1$ hôm nay, mất $1$ ở mỗi kỳ trong $N$ kỳ sau: cần $\\beta+\\dots+\\beta^N\\ge1$. $N=1$: không $\\beta<1$ nào đủ. $N=2$: $\\beta\\ge\\frac{\\sqrt5-1}2\\approx0{,}618$. Trong lúc phạt, cùng phản bội là cân bằng Nash và lệch không rút ngắn hình phạt, nên không ai lệch.\n\n(c) Trong mọi cách rút cho $v=(\\frac12,\\frac12)$, mỗi người hợp tác với xác suất $\\frac12$, nên $\\ell_i=1$. Cần $\\beta\\ge\\frac1{1+1/2}=\\frac23$. Với $0{,}6$ thì không giữ được bằng kế hoạch này, dù $(1,1)$ thì được: mục tiêu ít giá trị hơn cho ít thứ để mất hơn.",
+    "en": "(a) $\\frac{2-1}{2-0}=\\frac12$.\n\n(b) The gain is $1$ today and the loss is $1$ in each of the next $N$ periods: $\\beta+\\dots+\\beta^N\\ge1$ is needed. $N=1$: no $\\beta<1$ is enough. $N=2$: $\\beta\\ge\\frac{\\sqrt5-1}2\\approx0.618$. During the punishment joint defection is a Nash equilibrium and departing does not shorten it, so nobody departs.\n\n(c) In every lottery with mean $v=(\\frac12,\\frac12)$ each player cooperates with probability $\\frac12$, so $\\ell_i=1$. One needs $\\beta\\ge\\frac1{1+1/2}=\\frac23$. At $0.6$ this plan does not hold it, although it holds $(1,1)$: a less valuable target leaves less to lose."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Cartel giá.** $n\\ge2$ hãng giống nhau, hàng đồng nhất, chi phí biên không đổi, đặt giá cùng lúc ở mỗi kỳ; các hãng có giá thấp nhất chia đều thị trường. Lợi nhuận độc quyền là $\\pi>0$. (a) Tìm điều kiện để giữ giá độc quyền, chia đều. Hình phạt khác có hạ được ngưỡng không? (b) (Rotemberg và Saloner 1986) Cho $n=2$. Mỗi kỳ, độc lập, cầu cao hoặc thấp với xác suất $\\frac12$, được biết trước khi đặt giá; lợi nhuận độc quyền là $2$ hoặc $1$. Khi nào giữ được giá độc quyền ở cả hai trạng thái? (c) Với $\\beta=0{,}55$, tổng lợi nhuận cao nhất khi cầu cao là bao nhiêu, nếu khi cầu thấp giữ giá độc quyền?",
+    "en": "**A price cartel.** $n\\ge2$ identical firms sell a homogeneous good at constant marginal cost and set prices simultaneously in each period; the firms with the lowest price share the market equally. Monopoly profit is $\\pi>0$. (a) Find the condition for holding the monopoly price with equal shares. Can another punishment lower the threshold? (b) (Rotemberg and Saloner 1986) Let $n=2$. In each period demand is independently high or low with probability $\\frac12$, and is known before prices are set; monopoly profit is $2$ or $1$. When can the monopoly price be held in both states? (c) For $\\beta=0.55$, what is the highest total profit in the high state, if the monopoly price is kept in the low state?"
+   },
+   "hints": [
+    {
+     "vi": "Hạ giá một chút thì lấy gần như toàn bộ lợi nhuận hôm nay. Bertrand một kỳ cho lợi nhuận $0$, cũng là minmax.",
+     "en": "Undercutting by a little captures almost the whole of today's profit. One-period Bertrand gives zero profit, which is also the minmax."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\dfrac{\\pi/n}{1-\\beta}\\ge\\pi$, tức $\\beta\\ge1-\\dfrac1n$. Không hãng nào bị ép dưới $0$, nên không có hình phạt nặng hơn. Chia không đều cũng không giúp: có hãng được phần không quá $\\frac1n$, và hãng đó cần $\\beta$ ít nhất như vậy.\n\n(b) Khi cầu cao, hạ giá được thêm $2-1=1$. Giá trị tương lai của mỗi hãng: $\\dfrac\\beta{1-\\beta}\\cdot\\dfrac12\\Big(\\dfrac22+\\dfrac12\\Big)=\\dfrac\\beta{1-\\beta}\\cdot\\dfrac34$. Cần $\\beta\\ge\\dfrac47\\approx0{,}571$, cao hơn $\\frac12$. Khi cầu thấp, phần được thêm chỉ là $\\frac12$, nên ràng buộc lỏng hơn.\n\n(c) Gọi $\\Pi$ là tổng lợi nhuận khi cầu cao. Cần $\\dfrac\\Pi2\\le\\dfrac{0{,}55}{0{,}45}\\cdot\\dfrac{\\Pi+1}4$, tức $\\dfrac7{18}\\Pi\\le\\dfrac{11}{18}$, $\\Pi\\le\\dfrac{11}7\\approx1{,}57<2$. Khi cầu thấp cần $\\frac12\\le\\frac{11}9\\cdot\\frac{18/7}4\\approx0{,}79$, đúng. Cartel phải hạ giá dưới mức độc quyền khi cầu cao.",
+    "en": "(a) $\\dfrac{\\pi/n}{1-\\beta}\\ge\\pi$, that is $\\beta\\ge1-\\dfrac1n$. No firm can be held below $0$, so there is no harsher punishment. Unequal shares do not help either: some firm has a share of at most $\\frac1n$ and needs at least this $\\beta$.\n\n(b) In the high state undercutting gains $2-1=1$. The future is worth $\\dfrac\\beta{1-\\beta}\\cdot\\dfrac12\\Big(\\dfrac22+\\dfrac12\\Big)=\\dfrac\\beta{1-\\beta}\\cdot\\dfrac34$ to each firm. So $\\beta\\ge\\dfrac47\\approx0.571$ is needed, more than $\\frac12$. In the low state the gain is only $\\frac12$ and the constraint is looser.\n\n(c) Let $\\Pi$ be total profit in the high state. One needs $\\dfrac\\Pi2\\le\\dfrac{0.55}{0.45}\\cdot\\dfrac{\\Pi+1}4$, that is $\\dfrac7{18}\\Pi\\le\\dfrac{11}{18}$, $\\Pi\\le\\dfrac{11}7\\approx1.57<2$. In the low state $\\frac12\\le\\frac{11}9\\cdot\\frac{18/7}4\\approx0.79$ holds. The cartel has to price below the monopoly level when demand is high."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Lương hiệu quả (Shapiro và Stiglitz 1984).** Mỗi kỳ, người lao động nhận lương $w$ rồi chọn làm, mất $e>0$, hoặc lười. Người lười bị phát hiện với xác suất $q$ và bị sa thải. Người không bị sa thải vì lười vẫn mất việc với xác suất $s$. Người thất nghiệp được $b$ mỗi kỳ và tìm được việc với xác suất $f$. Hệ số chiết khấu $\\beta$. (a) Tìm lương thấp nhất để người lao động không lười. (b) Tính với $\\beta=0{,}95$, $q=0{,}5$, $s=0{,}05$, $e=1$, $b=0$, khi $f=0{,}2$ và $f=0{,}5$. (c) Vì sao thất nghiệp có vai trò kỷ luật?",
+    "en": "**Efficiency wages (Shapiro and Stiglitz 1984).** In each period a worker receives the wage $w$ and then works, at cost $e>0$, or shirks. A shirker is caught with probability $q$ and fired. Workers who are not fired for shirking still lose the job with probability $s$. The unemployed get $b$ per period and find a job with probability $f$. The discount factor is $\\beta$. (a) Find the lowest wage at which workers do not shirk. (b) Compute it for $\\beta=0.95$, $q=0.5$, $s=0.05$, $e=1$, $b=0$, with $f=0.2$ and $f=0.5$. (c) Why does unemployment act as a discipline?"
+   },
+   "hints": [
+    {
+     "vi": "Gọi $H$ là chênh lệch giá trị giữa có việc và thất nghiệp. Viết điều kiện không lười theo $H$ trước.",
+     "en": "Let $H$ be the difference in value between having a job and being unemployed. First write the no-shirking condition in terms of $H$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Lười tiết kiệm $e$ và làm giảm xác suất giữ việc từ $1-s$ xuống $(1-q)(1-s)$. Không lười khi $\\beta q(1-s)H\\ge e$. Khi làm việc, giá trị có việc $J=w-e+\\beta[(1-s)J+sU]$, thất nghiệp $U=b+\\beta[fJ+(1-f)U]$. Trừ hai vế: $H=\\dfrac{w-e-b}{1-\\beta(1-s-f)}$. Vậy\n$$w\\ge b+e+\\frac{e\\,[1-\\beta(1-s-f)]}{\\beta q(1-s)}.$$\n\n(b) $f=0{,}2$: $1+\\dfrac{0{,}2875}{0{,}45125}\\approx1{,}64$. $f=0{,}5$: $1+\\dfrac{0{,}5725}{0{,}45125}\\approx2{,}27$.\n\n(c) Hình phạt là mất $H$. Tìm việc càng dễ ($f$ lớn), mất việc càng ít đáng sợ, và lương phải càng cao. Ở trạng thái dừng, số người mất việc bằng số người tìm được việc, nên $f$ tăng khi thất nghiệp giảm. Lương không lười vì thế tăng theo việc làm, và nằm trên chi phí $b+e$ của người đang thất nghiệp: họ muốn làm với lương thấp hơn nhưng không hứa được là sẽ không lười.",
+    "en": "(a) Shirking saves $e$ and lowers the probability of keeping the job from $1-s$ to $(1-q)(1-s)$. Workers do not shirk if $\\beta q(1-s)H\\ge e$. When working, the value of a job is $J=w-e+\\beta[(1-s)J+sU]$ and that of unemployment is $U=b+\\beta[fJ+(1-f)U]$. Subtracting, $H=\\dfrac{w-e-b}{1-\\beta(1-s-f)}$. Hence\n$$w\\ge b+e+\\frac{e\\,[1-\\beta(1-s-f)]}{\\beta q(1-s)}.$$\n\n(b) $f=0.2$: $1+\\dfrac{0.2875}{0.45125}\\approx1.64$. $f=0.5$: $1+\\dfrac{0.5725}{0.45125}\\approx2.27$.\n\n(c) The punishment is the loss of $H$. The easier it is to find a job (large $f$), the less a dismissal hurts and the higher the wage must be. In a steady state as many people lose jobs as find them, so $f$ rises when unemployment falls. The no-shirking wage therefore rises with employment and lies above $b+e$, the cost of work for the unemployed: they would work for less but cannot promise not to shirk."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Chiến tranh giá khi không ai gian lận (theo Green và Porter 1984).** Hai hãng như ở bài 2(a), lợi nhuận độc quyền $\\pi$, nhưng mỗi kỳ, độc lập với xác suất $\\alpha\\in(0,1)$, cầu bằng $0$. Mỗi hãng chỉ thấy lượng mình bán được. Kế hoạch: đặt giá độc quyền; khi có hãng không bán được gì, đặt giá bằng chi phí biên trong $T$ kỳ rồi quay lại. (a) Viết giá trị $V^+$ ở giai đoạn thông đồng và $V^-$ ở đầu giai đoạn chiến tranh giá. (b) Chứng minh kế hoạch là cân bằng khi và chỉ khi $(1-2\\alpha)\\beta^{T+1}\\le2(1-\\alpha)\\beta-1$. (c) Khi nào có $T$ hữu hạn thỏa mãn? $T$ nào tốt nhất cho cartel? Tính với $\\alpha=0{,}1$, $\\beta=0{,}9$ và so với khi giá quan sát được.",
+    "en": "**Price wars when nobody cheats (after Green and Porter 1984).** Two firms as in exercise 2(a), with monopoly profit $\\pi$, but in each period, independently with probability $\\alpha\\in(0,1)$, demand is $0$. Each firm sees only its own sales. The plan: charge the monopoly price; when some firm sells nothing, charge marginal cost for $T$ periods and then return. (a) Write the value $V^+$ in the collusive phase and $V^-$ at the start of a price war. (b) Show that the plan is an equilibrium if and only if $(1-2\\alpha)\\beta^{T+1}\\le2(1-\\alpha)\\beta-1$. (c) When does a finite $T$ satisfy this? Which $T$ is best for the cartel? Compute it for $\\alpha=0.1$, $\\beta=0.9$, and compare with observed prices."
+   },
+   "hints": [
+    {
+     "vi": "Hãng hạ giá bán được gì thì biết chắc hãng kia không bán được gì. Vậy cả hai luôn cùng biết khi nào chiến tranh giá bắt đầu.",
+     "en": "A firm that undercuts and sells knows that the other sells nothing. So both always know when a price war starts."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $V^+=(1-\\alpha)\\big(\\tfrac\\pi2+\\beta V^+\\big)+\\alpha\\beta V^-$ và $V^-=\\beta^TV^+$ (tổng chiết khấu, chưa chuẩn hóa). Suy ra $V^+=\\dfrac{(1-\\alpha)\\pi/2}{1-(1-\\alpha)\\beta-\\alpha\\beta^{T+1}}$.\n\n(b) Trong chiến tranh giá, đặt giá bằng chi phí biên là cân bằng một kỳ và lệch không rút ngắn nó. Ở giai đoạn thông đồng, hạ giá một chút cho gần $(1-\\alpha)\\pi$ và chắc chắn dẫn tới chiến tranh. Điều kiện $V^+\\ge(1-\\alpha)\\pi+\\beta V^-$ rút gọn thành $\\beta(V^+-V^-)\\ge\\dfrac\\pi2$. Thay $V^+$:\n$$(1-\\alpha)(\\beta-\\beta^{T+1})\\ge1-(1-\\alpha)\\beta-\\alpha\\beta^{T+1},$$\ntức $(1-2\\alpha)\\beta^{T+1}\\le2(1-\\alpha)\\beta-1$.\n\n(c) Nếu $\\alpha<\\frac12$: vế trái dương và tiến về $0$ khi $T\\to\\infty$, nên có $T$ khi và chỉ khi $2(1-\\alpha)\\beta>1$. Nếu $\\alpha\\ge\\frac12$ thì vế phải âm, và điều kiện là $(2\\alpha-1)\\beta^{T+1}\\ge1-2(1-\\alpha)\\beta$. Vế trái không quá $(2\\alpha-1)\\beta$, nên cần $\\beta\\ge1$: không có $T$ nào. $V^+$ giảm theo $T$, nên $T$ nhỏ nhất là tốt nhất: chiến tranh giá là chi phí thật.\n\nVới $\\alpha=0{,}1$, $\\beta=0{,}9$: $0{,}9^{T+1}\\le\\dfrac{0{,}62}{0{,}8}=0{,}775$. $T=1$ cho $0{,}81$, không đủ; $T=2$ cho $0{,}729$, đủ. $V^+=\\dfrac{0{,}45\\pi}{0{,}19-0{,}0729}\\approx3{,}84\\pi$, so với $\\dfrac{0{,}45\\pi}{0{,}1}=4{,}5\\pi$ khi giá quan sát được. Trong cân bằng không ai hạ giá, nhưng nếu bỏ chiến tranh giá thì sẽ có người hạ.",
+    "en": "(a) $V^+=(1-\\alpha)\\big(\\tfrac\\pi2+\\beta V^+\\big)+\\alpha\\beta V^-$ and $V^-=\\beta^TV^+$ (discounted sums, not normalized). Hence $V^+=\\dfrac{(1-\\alpha)\\pi/2}{1-(1-\\alpha)\\beta-\\alpha\\beta^{T+1}}$.\n\n(b) In a price war, pricing at marginal cost is a one-period equilibrium and departing does not shorten the war. In the collusive phase undercutting by a little gives nearly $(1-\\alpha)\\pi$ and leads to a war for sure. The condition $V^+\\ge(1-\\alpha)\\pi+\\beta V^-$ reduces to $\\beta(V^+-V^-)\\ge\\dfrac\\pi2$. Insert $V^+$:\n$$(1-\\alpha)(\\beta-\\beta^{T+1})\\ge1-(1-\\alpha)\\beta-\\alpha\\beta^{T+1},$$\nthat is $(1-2\\alpha)\\beta^{T+1}\\le2(1-\\alpha)\\beta-1$.\n\n(c) If $\\alpha<\\frac12$, the left side is positive and tends to $0$ as $T\\to\\infty$, so some $T$ works if and only if $2(1-\\alpha)\\beta>1$. If $\\alpha\\ge\\frac12$, the right side is negative and the condition reads $(2\\alpha-1)\\beta^{T+1}\\ge1-2(1-\\alpha)\\beta$. The left side is at most $(2\\alpha-1)\\beta$, so $\\beta\\ge1$ would be needed: no $T$ works. $V^+$ falls with $T$, so the smallest $T$ is best: price wars are a real cost.\n\nFor $\\alpha=0.1$, $\\beta=0.9$: $0.9^{T+1}\\le\\dfrac{0.62}{0.8}=0.775$. $T=1$ gives $0.81$, not enough; $T=2$ gives $0.729$, enough. $V^+=\\dfrac{0.45\\pi}{0.19-0.0729}\\approx3.84\\pi$, against $\\dfrac{0.45\\pi}{0.1}=4.5\\pi$ with observed prices. In equilibrium nobody undercuts, but without the price wars somebody would."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "manea-repeated-games",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1 (Friedman) and Theorem 2 (Fudenberg–Maskin)",
+   "pdf_page": null,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "manea-repeated-games",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 3 (Abreu), with proof",
+   "pdf_page": null,
+   "printed_page": 15,
+   "status": "verified"
+  },
+  {
+   "source_id": "manea-repeated-games",
+   "ch": "",
+   "section": "",
+   "result": "Green–Porter model; imperfect public monitoring and the rank conditions (slides 26–28, 41–43)",
+   "pdf_page": null,
+   "printed_page": 26,
+   "status": "verified"
+  },
+  {
+   "source_id": "fudenberg-levine-maskin-1994",
+   "ch": "",
+   "section": "",
+   "result": "Folk theorem with public signals",
+   "pdf_page": null,
+   "printed_page": 997,
+   "status": "to_check"
+  },
+  {
+   "source_id": "abreu-1988",
+   "ch": "",
+   "section": "",
+   "result": "Abstract (every perfect path is the outcome of a perfect simple profile; worst equilibria exist)",
+   "pdf_page": null,
+   "printed_page": 383,
+   "status": "verified"
+  },
+  {
+   "source_id": "fudenberg-maskin-1986",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1 (two players, p. 541), Example 3 (level 1/4, p. 543), Theorem 2 (n players, p. 544), Theorem 5 (unobserved mixing, p. 552)",
+   "pdf_page": null,
+   "printed_page": 541,
+   "status": "verified"
+  },
+  {
+   "source_id": "green-porter-1984",
+   "ch": "",
+   "section": "",
+   "result": "Price wars under imperfect price information",
+   "pdf_page": null,
+   "printed_page": 87,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$v_i^p,\\ v_i^m$",
+   "meaning": {
+    "vi": "minmax thuần và minmax (khi người khác được rút thăm) của $i$",
+    "en": "pure minmax and minmax (when the others may randomize) of $i$"
+   }
+  },
+  {
+   "symbol": "$\\ell_i$",
+   "meaning": {
+    "vi": "phần lợi lớn nhất trong một kỳ khi $i$ lệch một mình khỏi kế hoạch",
+    "en": "largest one-period gain of $i$ from departing alone from the plan"
+   }
+  },
+  {
+   "symbol": "$v^i,\\ v_j^i$",
+   "meaning": {
+    "vi": "điểm đến sau khi phạt người $i$; lợi ích của người $j$ tại điểm đó",
+    "en": "the point reached after punishing player $i$; the payoff of player $j$ at that point"
+   }
+  }
+ ],
+ "viz": "folk-theorem"
+}

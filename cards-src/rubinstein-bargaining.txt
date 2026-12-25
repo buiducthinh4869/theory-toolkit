@@ -1,0 +1,344 @@
+@@ id rubinstein-bargaining | rubinstein-bargaining | 2 | 2.3 | 7 | subgame-perfection
+@@ title
+Mặc cả: mô hình Rubinstein và nghiệm Nash
+===
+Bargaining: the Rubinstein model and the Nash solution
+@@ hook
+Người lao động và hãng chia nhau thặng dư của một việc làm. Ai được nhiều hơn: người kiên nhẫn hơn, người có nơi khác để đi, hay người nói trước?
+===
+A worker and a firm divide the surplus from a job. Who gets more: the more patient side, the side with somewhere else to go, or the side that speaks first?
+@@ intuition
+Người nhận đề nghị so phần được mời hôm nay với phần mình giành được ngày mai, khi tới lượt mình đề nghị. Người đề nghị chỉ cần trả đúng mức đó. Hai phép so sánh này buộc lẫn nhau và chỉ có một nghiệm. Vì vậy thỏa thuận đến ngay, và ai mất ít hơn khi chờ thì được nhiều hơn.
+
+Khi khoảng cách giữa hai lời đề nghị rất ngắn, lợi thế nói trước biến mất. Kết quả trùng với nghiệm mà Nash tìm ra từ vài tiên đề, không nhắc gì tới cách mặc cả.
+
+Chỗ hay bị hiểu sai là nơi khác để đi. Dọa bỏ đi chỉ có giá trị khi đi thật sự tốt hơn ở lại. Nếu không, lời dọa không đổi được gì.
+===
+The side that receives an offer compares it with what it could win tomorrow, when its own turn to propose comes. The proposer only has to match that amount. The two comparisons depend on each other and have a single solution. So agreement comes at once, and the side that loses less by waiting gets more.
+
+When the time between offers is very short, the advantage of speaking first disappears. The outcome is then the one that Nash derived from a few axioms, without any mention of how people bargain.
+
+What is often misread is the value of having somewhere else to go. A threat to leave counts only if leaving is really better than staying. Otherwise it changes nothing.
+@@ def mặc cả luân phiên | alternating offers
+Hai người chia một chiếc bánh cỡ $1$. Ở kỳ $t=0,1,2,\dots$, người 1 đề nghị nếu $t$ chẵn, người 2 nếu $t$ lẻ. Một đề nghị là $x=(x_1,x_2)$ với $x_i\ge0$, $x_1+x_2=1$. Người kia chấp nhận, trò chơi kết thúc, hoặc từ chối, sang kỳ sau. Thỏa thuận $x$ ở kỳ $t$ cho người $i$ lợi ích $\beta_i^tx_i$; không bao giờ thỏa thuận cho $0$. Ai cũng thấy mọi nước đi. Xét chiến lược thuần.
+===
+Two people divide a pie of size $1$. In period $t=0,1,2,\dots$ player 1 proposes if $t$ is even and player 2 if $t$ is odd. An offer is $x=(x_1,x_2)$ with $x_i\ge0$, $x_1+x_2=1$. The other player accepts, and the game ends, or rejects, and the next period begins. Agreement on $x$ in period $t$ gives player $i$ the payoff $\beta_i^tx_i$; never agreeing gives $0$. Everyone sees all moves. Strategies are pure.
+@@ def bài toán mặc cả, nghiệm Nash | bargaining problem, Nash solution
+Bài toán $(S,d)$: $S\subset\mathbb{R}^2$ lồi, compact, gồm các cặp lợi ích đạt được; $d\in S$ là **điểm đe dọa**, tức kết quả khi không thỏa thuận; và có $s\in S$ với $s\gg d$. Một nghiệm là quy tắc $f$ chọn một điểm $f(S,d)\in S$ cho mỗi bài toán. **Nghiệm Nash** $f^N(S,d)$ là điểm $s\in S$, $s\ge d$, làm $(s_1-d_1)(s_2-d_2)$ lớn nhất. Nghiệm Nash có trọng số $\alpha\in(0,1)$ làm $(s_1-d_1)^\alpha(s_2-d_2)^{1-\alpha}$ lớn nhất.
+===
+A problem $(S,d)$: $S\subset\mathbb{R}^2$ is convex and compact, the set of attainable payoff pairs; $d\in S$ is the **threat point**, the outcome without agreement; and some $s\in S$ has $s\gg d$. A solution is a rule $f$ that picks a point $f(S,d)\in S$ for every problem. The **Nash solution** $f^N(S,d)$ is the point $s\in S$, $s\ge d$, that maximizes $(s_1-d_1)(s_2-d_2)$. The Nash solution with weight $\alpha\in(0,1)$ maximizes $(s_1-d_1)^\alpha(s_2-d_2)^{1-\alpha}$.
+@@ def bốn tiên đề | four axioms
+**PAR**: không có $s\in S$ với $s\gg f(S,d)$. **SYM**: nếu $d_1=d_2$ và $S$ không đổi khi đổi chỗ hai tọa độ, thì $f_1(S,d)=f_2(S,d)$. **INV**: nếu thay $s_i$ bằng $a_is_i+c_i$ ($a_i>0$) trong cả $S$ và $d$, thì $f_i$ cũng đổi thành $a_if_i+c_i$. **IIA**: nếu $S\subseteq T$ và $f(T,d)\in S$, thì $f(S,d)=f(T,d)$.
+===
+**PAR**: no $s\in S$ has $s\gg f(S,d)$. **SYM**: if $d_1=d_2$ and $S$ is unchanged when the two coordinates are exchanged, then $f_1(S,d)=f_2(S,d)$. **INV**: if $s_i$ is replaced by $a_is_i+c_i$ ($a_i>0$) in both $S$ and $d$, then $f_i$ becomes $a_if_i+c_i$. **IIA**: if $S\subseteq T$ and $f(T,d)\in S$, then $f(S,d)=f(T,d)$.
+@@ statement
+(a) **Rubinstein (1982).** Cho $\beta_1,\beta_2\in(0,1)$. Đặt
+$$x_1^*=\frac{1-\beta_2}{1-\beta_1\beta_2},\qquad y_2^*=\frac{1-\beta_1}{1-\beta_1\beta_2},\qquad x_2^*=1-x_1^*=\beta_2y_2^*,\qquad y_1^*=1-y_2^*=\beta_1x_1^*.$$
+Có đúng một SPE. Người 1 luôn đề nghị $x^*$ và chấp nhận $y$ khi và chỉ khi $y_1\ge y_1^*$. Người 2 luôn đề nghị $y^*$ và chấp nhận $x$ khi và chỉ khi $x_2\ge x_2^*$. Thỏa thuận $x^*$ đạt ngay ở kỳ $0$.
+
+(b) **Kỳ ngắn dần.** Cho $\beta_i=e^{-\rho_i\Delta}$ với $\rho_i>0$. Khi $\Delta\to0$, $x^*$ và $y^*$ cùng tiến tới $\Big(\dfrac{\rho_2}{\rho_1+\rho_2},\dfrac{\rho_1}{\rho_1+\rho_2}\Big)$, là nghiệm Nash có trọng số $\alpha=\dfrac{\rho_2}{\rho_1+\rho_2}$ của bài toán $S=\{s\ge0:s_1+s_2\le1\}$, $d=(0,0)$.
+
+(c) **Nash (1950).** $f^N$ được xác định duy nhất, và là nghiệm duy nhất thỏa PAR, SYM, INV và IIA.
+
+(d) **Điều gì là điểm đe dọa.** Cho $\beta_1=\beta_2=\beta\in(0,1)$ ở (i) và (ii).
+
+(i) *Lựa chọn bên ngoài* (outside option): mỗi khi vừa từ chối, người 2 có thể bỏ đi và nhận $w\in[0,1)$, còn người 1 nhận $0$. Trong mọi SPE, thỏa thuận đạt ngay và người 2 được $\max\big\{w,\frac{\beta}{1+\beta}\big\}$. Khi $\beta\to1$: $\max\{w,\frac12\}$.
+
+(ii) *Thu nhập trong lúc tranh chấp* (inside option): ở mỗi kỳ chưa thỏa thuận, người $i$ nhận $(1-\beta)d_i$, với $d_i\ge0$, $d_1+d_2<1$. Có đúng một SPE. Thỏa thuận đạt ngay và người 1 được $d_1+\frac{1-d_1-d_2}{1+\beta}$. Khi $\beta\to1$: $d_i+\frac12(1-d_1-d_2)$, nghiệm Nash với điểm đe dọa $d$.
+
+(iii) *Nguy cơ đổ vỡ*: không chiết khấu, nhưng sau mỗi lần từ chối đàm phán đổ vỡ với xác suất $p\in(0,1)$, khi đó người $i$ nhận $b_i\ge0$, $b_1+b_2<1$. Có đúng một SPE. Thỏa thuận đạt ngay và người 1 được $b_1+\frac{1-b_1-b_2}{2-p}$. Khi $p\to0$: nghiệm Nash với điểm đe dọa $b$.
+===
+(a) **Rubinstein (1982).** Let $\beta_1,\beta_2\in(0,1)$ and put
+$$x_1^*=\frac{1-\beta_2}{1-\beta_1\beta_2},\qquad y_2^*=\frac{1-\beta_1}{1-\beta_1\beta_2},\qquad x_2^*=1-x_1^*=\beta_2y_2^*,\qquad y_1^*=1-y_2^*=\beta_1x_1^*.$$
+There is exactly one SPE. Player 1 always proposes $x^*$ and accepts $y$ if and only if $y_1\ge y_1^*$. Player 2 always proposes $y^*$ and accepts $x$ if and only if $x_2\ge x_2^*$. Agreement on $x^*$ is reached at once, in period $0$.
+
+(b) **Shorter periods.** Let $\beta_i=e^{-\rho_i\Delta}$ with $\rho_i>0$. As $\Delta\to0$, $x^*$ and $y^*$ both tend to $\Big(\dfrac{\rho_2}{\rho_1+\rho_2},\dfrac{\rho_1}{\rho_1+\rho_2}\Big)$, the Nash solution with weight $\alpha=\dfrac{\rho_2}{\rho_1+\rho_2}$ of the problem $S=\{s\ge0:s_1+s_2\le1\}$, $d=(0,0)$.
+
+(c) **Nash (1950).** $f^N$ is uniquely defined, and it is the only solution that satisfies PAR, SYM, INV and IIA.
+
+(d) **What the threat point is.** Let $\beta_1=\beta_2=\beta\in(0,1)$ in (i) and (ii).
+
+(i) *Outside option*: whenever player 2 has just rejected an offer, player 2 can leave and get $w\in[0,1)$, while player 1 gets $0$. In every SPE agreement is reached at once and player 2 gets $\max\big\{w,\frac{\beta}{1+\beta}\big\}$. As $\beta\to1$: $\max\{w,\frac12\}$.
+
+(ii) *Income during the dispute* (inside option): in each period without agreement player $i$ receives $(1-\beta)d_i$, with $d_i\ge0$ and $d_1+d_2<1$. There is exactly one SPE. Agreement is reached at once and player 1 gets $d_1+\frac{1-d_1-d_2}{1+\beta}$. As $\beta\to1$: $d_i+\frac12(1-d_1-d_2)$, the Nash solution with threat point $d$.
+
+(iii) *Risk of breakdown*: there is no discounting, but after each rejection the talks break down with probability $p\in(0,1)$, and then player $i$ gets $b_i\ge0$, with $b_1+b_2<1$. There is exactly one SPE. Agreement is reached at once and player 1 gets $b_1+\frac{1-b_1-b_2}{2-p}$. As $p\to0$: the Nash solution with threat point $b$.
+@@ cond patience | Chờ đợi có giá: $\beta_1,\beta_2<1$ | Waiting is costly: $\beta_1,\beta_2<1$
+@@ role
+Mỗi vòng suy luận thu hẹp khoảng lợi ích có thể có theo hệ số $\beta_1\beta_2$. Khi $\beta_1\beta_2=1$, khoảng đó không hẹp lại.
+===
+Each round of reasoning shrinks the range of possible payoffs by the factor $\beta_1\beta_2$. When $\beta_1\beta_2=1$ the range does not shrink.
+@@ counter
+$\beta_1=\beta_2=1$. Lấy $z\in[0,1]$ bất kỳ. Cả hai luôn đề nghị $(z,1-z)$ và chỉ chấp nhận khi được ít nhất phần của mình trong cách chia đó. Người 2 không bao giờ nhận dưới $1-z$ và không bao giờ mời người 1 quá $z$, nên người 1 không cách nào được hơn $z$, và được $z$ ngay nếu theo kế hoạch. Người 2 cũng vậy. Đây là SPE, nên mọi cách chia đều là kết quả SPE.
+===
+$\beta_1=\beta_2=1$. Take any $z\in[0,1]$. Both always propose $(z,1-z)$ and accept only if they get at least their part of that division. Player 2 never takes less than $1-z$ and never offers player 1 more than $z$, so player 1 can in no way get more than $z$, and gets $z$ at once by following the plan. The same holds for player 2. This is an SPE, so every division is an SPE outcome.
+@@ weaker
+Lợi ích ở bước 2 vẫn duy nhất khi chỉ một người hoàn toàn kiên nhẫn: $\beta_1=1>\beta_2$ cho $x_1^*=1$, người 1 được tất cả.
+===
+The payoffs in step 2 remain unique when only one player is perfectly patient: $\beta_1=1>\beta_2$ gives $x_1^*=1$, and player 1 gets everything.
+@@ cond two | Chỉ có hai người | Only two players
+@@ role
+Để lời dọa của người trả lời là một con số duy nhất. Khi có người thứ ba, ai từ chối một đề nghị sai kế hoạch có thể được thưởng bằng phần của người khác.
+===
+It makes the threat of the responder a single number. With a third person, whoever rejects an offer that breaks the plan can be rewarded with somebody else's share.
+@@ counter
+Ba người thay nhau đề nghị; hai người kia lần lượt trả lời và phải cùng đồng ý; $\beta\ge\frac12$. Mọi cách chia $x$ đều là kết quả SPE (ví dụ của Shaked). Mọi người đề nghị $x$ và chấp nhận $x$. Nếu người $i$ đề nghị khác đi và giữ phần dương, có người $j\ne i$ được mời dưới $\frac12$; từ đó kế hoạch đổi thành người $j$ được tất cả. Người $j$ từ chối, vì ngày mai được $1$, đáng $\beta\ge\frac12$ hôm nay. Người $i$ được $0$, nên không muốn lệch. (Nếu $i$ tự giữ $0$, kế hoạch không đổi và $i$ cũng không được hơn.)
+===
+Three people take turns to propose; the other two answer one after the other and both must agree; $\beta\ge\frac12$. Every division $x$ is an SPE outcome (Shaked's example). Everyone proposes $x$ and accepts $x$. If player $i$ proposes something else and keeps a positive part, some $j\ne i$ is offered less than $\frac12$; from then on the plan is that $j$ gets everything. Player $j$ rejects, because $1$ tomorrow is worth $\beta\ge\frac12$ today. Player $i$ gets $0$ and does not want to depart. (If $i$ keeps $0$ the plan stays the same, and $i$ does not gain either.)
+@@ weaker
+Với ba người và $\beta<\frac12$, lợi ích lại duy nhất: người đề nghị được $\frac1{1+\beta+\beta^2}$. Gọi $m,M$ là cận dưới và cận trên cho người đề nghị (P), người đề nghị kế tiếp (N) và người còn lại (L). Từ chối cho $m_N\ge\beta m_P$, $m_L\ge\beta m_N$; tổng bằng $1$ cho $M_P\le1-m_N-m_L$, $M_N\le1-m_P-m_L$; và $m_P\ge1-\beta M_P-\beta M_N$. Suy ra $(1-2\beta)(1+\beta+\beta^2)m_P\ge1-2\beta$, rồi $M_P\le1-(\beta+\beta^2)m_P$. Với $\beta\ge\frac12$, chỉ xét chiến lược dừng mới có lại kết quả đó.
+===
+With three people and $\beta<\frac12$ payoffs are unique again: the proposer gets $\frac1{1+\beta+\beta^2}$. Let $m,M$ be the lower and upper bounds for the proposer (P), the next proposer (N) and the last one (L). Rejecting gives $m_N\ge\beta m_P$ and $m_L\ge\beta m_N$; the total of $1$ gives $M_P\le1-m_N-m_L$ and $M_N\le1-m_P-m_L$; and $m_P\ge1-\beta M_P-\beta M_N$. Hence $(1-2\beta)(1+\beta+\beta^2)m_P\ge1-2\beta$, and then $M_P\le1-(\beta+\beta^2)m_P$. For $\beta\ge\frac12$ this outcome returns only if attention is restricted to stationary strategies.
+@@ cond - | Bốn tiên đề (cho (c)) | The four axioms (for (c))
+@@ role
+Mỗi tiên đề loại những nghiệm mà ba tiên đề kia để lại.
+===
+Each axiom rules out solutions that the other three leave in.
+@@ counter
+*Bỏ PAR:* $f(S,d)=d$. *Bỏ SYM:* nghiệm Nash có trọng số $\alpha\ne\frac12$. *Bỏ INV:* chọn điểm có mức tăng nhỏ nhất $\min_i(s_i-d_i)$ lớn nhất, hòa thì lấy tổng lớn hơn. *Bỏ IIA:* nghiệm Kalai–Smorodinsky (1975), điểm xa nhất của $S$ trên đoạn nối $d$ với điểm lý tưởng (mức cao nhất của từng người trong các $s\in S$, $s\ge d$). Với $d=0$ và $T=\{s\ge0:s_1+s_2\le1\}$, nó chọn $(\frac12,\frac12)$. Cắt $T$ còn $S=\{s\in T:s_2\le\frac12\}$: điểm lý tưởng thành $(1,\frac12)$ và nó chọn $(\frac23,\frac13)$, dù $(\frac12,\frac12)$ vẫn thuộc $S$.
+===
+*Without PAR:* $f(S,d)=d$. *Without SYM:* the Nash solution with weight $\alpha\ne\frac12$. *Without INV:* the point with the largest smallest gain $\min_i(s_i-d_i)$, with ties broken by the larger sum. *Without IIA:* the Kalai–Smorodinsky solution (1975), the farthest point of $S$ on the segment from $d$ to the ideal point (the highest level of each player among $s\in S$, $s\ge d$). For $d=0$ and $T=\{s\ge0:s_1+s_2\le1\}$ it picks $(\frac12,\frac12)$. Cut $T$ down to $S=\{s\in T:s_2\le\frac12\}$: the ideal point becomes $(1,\frac12)$ and it picks $(\frac23,\frac13)$, although $(\frac12,\frac12)$ still belongs to $S$.
+@@ sketch
+(a) Kiểm tra SPE bằng nguyên lý lệch một lần. Để có tính duy nhất, xét lợi ích cao nhất và thấp nhất của người đề nghị trong mọi SPE. Mỗi cận này bị chặn bởi cận của người kia ở kỳ sau, và hai bất đẳng thức ép chúng trùng nhau. (b) là một giới hạn. (c) Chuẩn hóa để nghiệm Nash là $(1,1)$; cả tập $S$ nằm dưới đường $s_1+s_2=2$, nên lọt vào một tập đối xứng mà các tiên đề đã quyết định. (d) Với lựa chọn bên ngoài, làm lại lập luận hai cận với thêm một giá trị $w$. Hai trường hợp kia đưa về (a) bằng đổi biến.
+===
+(a) Verify the SPE with the one-shot deviation principle. For uniqueness, take the highest and the lowest payoff of the proposer over all SPE. Each bound is limited by a bound of the other player one period later, and the two inequalities force them to coincide. (b) is a limit. (c) Normalize so that the Nash solution is $(1,1)$; the whole of $S$ lies below the line $s_1+s_2=2$ and fits inside a symmetric set on which the axioms already decide. (d) With an outside option, repeat the argument with two bounds and the extra value $w$. The other two cases reduce to (a) by a change of variables.
+@@ step 1
+**Bước 1.** Bộ chiến lược ở (a) là SPE.
+--
+Lợi ích có chiết khấu và bị chặn, nên chỉ cần xét từng lần lệch (thẻ Quy nạp ngược và SPE, phần (c)). *Người 2 trả lời $x$:* từ chối thì kỳ sau đề nghị $y^*$ và được chấp nhận, đáng $\beta_2y_2^*=x_2^*$ hôm nay. Vậy chấp nhận khi và chỉ khi $x_2\ge x_2^*$ là tốt nhất. *Người 1 đề nghị:* mời quá $x_2^*$ thì được chấp nhận nhưng còn ít hơn $x_1^*$; mời dưới $x_2^*$ thì bị từ chối và kỳ sau nhận $y_1^*$, đáng $\beta_1y_1^*=\beta_1^2x_1^*<x_1^*$. Hai trường hợp còn lại đối xứng.
+===
+**Step 1.** The profile in (a) is an SPE.
+--
+Payoffs are discounted and bounded, so it is enough to check one-shot deviations (card on backward induction and SPE, part (c)). *Player 2 answers $x$:* after a rejection player 2 proposes $y^*$ next period and it is accepted, worth $\beta_2y_2^*=x_2^*$ today. So accepting if and only if $x_2\ge x_2^*$ is best. *Player 1 proposes:* offering more than $x_2^*$ is accepted but leaves less than $x_1^*$; offering less is rejected and brings $y_1^*$ next period, worth $\beta_1y_1^*=\beta_1^2x_1^*<x_1^*$. The other two cases are symmetric.
+@@ step 1,2
+**Bước 2 (Shaked và Sutton 1984).** Trong mọi SPE, người 1 được $x_1^*$ ở mọi trò chơi con do người 1 đề nghị trước, và người 2 được $y_2^*$ ở mọi trò chơi con do người 2 đề nghị trước.
+--
+Mọi trò chơi con bắt đầu bằng đề nghị của người 1 đều giống nhau sau khi quy về kỳ đó. Gọi $M_1,m_1$ là cận trên đúng và cận dưới đúng của lợi ích người 1 trong các SPE của chúng; $M_2,m_2$ tương tự cho người 2 khi người 2 đề nghị. Theo bước 1 các tập này khác rỗng.
+
+*$m_1\ge1-\beta_2M_2$.* Từ chối cho người 2 nhiều nhất $\beta_2M_2<1$, nên người 2 chấp nhận mọi đề nghị có $x_2>\beta_2M_2$. Người 1 vì thế được ít nhất $1-\beta_2M_2-\varepsilon$ với mọi $\varepsilon>0$ nhỏ.
+
+*$M_1\le1-\beta_2m_2$.* Người 2 luôn có thể từ chối, nên được ít nhất $\beta_2m_2$. Mọi kết quả có tổng lợi ích $\beta_1^tx_1+\beta_2^tx_2\le1$, hoặc $0$. Vậy người 1 được nhiều nhất $1-\beta_2m_2$.
+
+Đối xứng: $m_2\ge1-\beta_1M_1$ và $M_2\le1-\beta_1m_1$. Ghép lại,
+$$M_1\le1-\beta_2(1-\beta_1M_1),\qquad m_1\ge1-\beta_2(1-\beta_1m_1).$$
+Vì $\beta_1\beta_2<1$, bất đẳng thức đầu cho $M_1\le x_1^*$ và bất đẳng thức sau cho $m_1\ge x_1^*$. Vậy $M_1=m_1=x_1^*$. Tương tự $M_2=m_2=y_2^*$. (Lập luận chỉ dùng lợi ích kỳ vọng, nên cũng đúng khi được rút thăm.)
+===
+**Step 2 (Shaked and Sutton 1984).** In every SPE player 1 gets $x_1^*$ in every subgame that starts with an offer of player 1, and player 2 gets $y_2^*$ in every subgame that starts with an offer of player 2.
+--
+All subgames that start with an offer of player 1 are the same once payoffs are expressed in that period. Let $M_1,m_1$ be the supremum and the infimum of the payoff of player 1 over their SPE; $M_2,m_2$ are defined likewise for player 2 when player 2 proposes. By step 1 these sets are not empty.
+
+*$m_1\ge1-\beta_2M_2$.* Rejecting gives player 2 at most $\beta_2M_2<1$, so player 2 accepts every offer with $x_2>\beta_2M_2$. Hence player 1 gets at least $1-\beta_2M_2-\varepsilon$ for every small $\varepsilon>0$.
+
+*$M_1\le1-\beta_2m_2$.* Player 2 can always reject, and so gets at least $\beta_2m_2$. Every outcome has total payoff $\beta_1^tx_1+\beta_2^tx_2\le1$, or $0$. So player 1 gets at most $1-\beta_2m_2$.
+
+By symmetry $m_2\ge1-\beta_1M_1$ and $M_2\le1-\beta_1m_1$. Together,
+$$M_1\le1-\beta_2(1-\beta_1M_1),\qquad m_1\ge1-\beta_2(1-\beta_1m_1).$$
+As $\beta_1\beta_2<1$, the first inequality gives $M_1\le x_1^*$ and the second $m_1\ge x_1^*$. So $M_1=m_1=x_1^*$. In the same way $M_2=m_2=y_2^*$. (The argument uses only expected payoffs, so it also holds when players may randomize.)
+@@ step 1,2
+**Bước 3.** Chiến lược cũng duy nhất.
+--
+Xét một SPE và một trò chơi con do người 1 đề nghị trước. Người 1 được $x_1^*$, người 2 được ít nhất $\beta_2y_2^*=x_2^*$ nhờ quyền từ chối. Tổng đã là $1$, nên người 2 được đúng $x_2^*$. Thỏa thuận muộn hơn cho tổng dưới $1$, vì $\beta_1,\beta_2<1$. Vậy thỏa thuận đạt ngay và là $x^*$: người 1 đề nghị $x^*$, và người 2 chấp nhận $x^*$ dù đang bàng quan. Với đề nghị khác, từ chối đáng đúng $\beta_2y_2^*=x_2^*$, nên người 2 phải chấp nhận khi $x_2>x_2^*$ và từ chối khi $x_2<x_2^*$. Trò chơi con do người 2 đề nghị trước thì đối xứng.
+===
+**Step 3.** The strategies are unique too.
+--
+Take an SPE and a subgame that starts with an offer of player 1. Player 1 gets $x_1^*$, and player 2 gets at least $\beta_2y_2^*=x_2^*$ thanks to the right to reject. The total is already $1$, so player 2 gets exactly $x_2^*$. A later agreement gives a total below $1$, because $\beta_1,\beta_2<1$. So agreement is reached at once and is $x^*$: player 1 proposes $x^*$, and player 2 accepts $x^*$ although indifferent. After any other offer a rejection is worth exactly $\beta_2y_2^*=x_2^*$, so player 2 must accept if $x_2>x_2^*$ and reject if $x_2<x_2^*$. Subgames that start with an offer of player 2 are symmetric.
+@@ step
+**Bước 4.** (b).
+--
+$x_1^*=\dfrac{1-e^{-\rho_2\Delta}}{1-e^{-(\rho_1+\rho_2)\Delta}}$. Vì $\dfrac{1-e^{-a\Delta}}{\Delta}\to a$, $x_1^*\to\dfrac{\rho_2}{\rho_1+\rho_2}$, và $y_1^*=\beta_1x_1^*$ có cùng giới hạn. Nghiệm Nash có trọng số $\alpha$ nằm trên cạnh $s_1+s_2=1$ và làm $\alpha\ln s_1+(1-\alpha)\ln(1-s_1)$ lớn nhất. Hàm này lõm chặt, đạo hàm bằng $0$ tại $s_1=\alpha$.
+===
+**Step 4.** (b).
+--
+$x_1^*=\dfrac{1-e^{-\rho_2\Delta}}{1-e^{-(\rho_1+\rho_2)\Delta}}$. As $\dfrac{1-e^{-a\Delta}}{\Delta}\to a$, $x_1^*\to\dfrac{\rho_2}{\rho_1+\rho_2}$, and $y_1^*=\beta_1x_1^*$ has the same limit. The Nash solution with weight $\alpha$ lies on the edge $s_1+s_2=1$ and maximizes $\alpha\ln s_1+(1-\alpha)\ln(1-s_1)$. This function is strictly concave, with zero derivative at $s_1=\alpha$.
+@@ step 3
+**Bước 5.** (c).
+--
+*Xác định duy nhất.* Tập $\{s\in S:s\ge d\}$ compact, nên tích đạt cực đại $V$, và $V>0$ vì có $s\gg d$. Nếu hai điểm khác nhau cùng đạt $V$, với mức tăng $(u_1,u_2)$ và $(u_1',u_2')$, thì điểm giữa của chúng thuộc $S$ và có tích $\frac14(2V+u_1u_2'+u_1'u_2)$. Hai số $u_1u_2'$, $u_1'u_2$ có tích $V^2$ và khác nhau, nên tổng của chúng lớn hơn $2V$. Tích ở điểm giữa vượt $V$, vô lý.
+
+*Thỏa bốn tiên đề.* Nếu $s\gg f^N$ thì tích ở $s$ lớn hơn: PAR. Khi bài toán đối xứng, đổi chỗ hai tọa độ của $f^N$ cũng được một điểm cực đại, nên hai tọa độ bằng nhau: SYM. Phép đổi ở INV nhân tích với $a_1a_2$. Cực đại trên $T$ mà nằm trong $S\subseteq T$ thì cũng là cực đại trên $S$: IIA.
+
+*Duy nhất.* Cho $f$ thỏa bốn tiên đề. Theo INV, có thể đổi thang đo để $d=(0,0)$ và $f^N(S,d)=(1,1)$. Khi đó $s_1+s_2\le2$ trên $S$: nếu có $s\in S$ với $s_1+s_2>2$ thì với $\varepsilon>0$ nhỏ, điểm $(1-\varepsilon)(1,1)+\varepsilon s\in S$ có tích
+$$1+\varepsilon(s_1+s_2-2)+\varepsilon^2(s_1-1)(s_2-1)>1.$$
+$S$ bị chặn, nên với $K$ lớn, $S\subseteq T=\{s:s_1+s_2\le2,\ |s_1|\le K,\ |s_2|\le K\}$. $T$ lồi, compact và đối xứng, nên SYM cho $f(T,d)=(c,c)$ với $c\le1$, và PAR cho $c=1$. Vì $(1,1)\in S$, IIA cho $f(S,d)=(1,1)=f^N(S,d)$.
+===
+**Step 5.** (c).
+--
+*Uniquely defined.* The set $\{s\in S:s\ge d\}$ is compact, so the product attains a maximum $V$, and $V>0$ because some $s\gg d$. If two different points attain $V$, with gains $(u_1,u_2)$ and $(u_1',u_2')$, their midpoint belongs to $S$ and has product $\frac14(2V+u_1u_2'+u_1'u_2)$. The numbers $u_1u_2'$ and $u_1'u_2$ have product $V^2$ and are different, so their sum exceeds $2V$. The product at the midpoint exceeds $V$, a contradiction.
+
+*It satisfies the axioms.* If $s\gg f^N$, the product at $s$ is larger: PAR. When the problem is symmetric, exchanging the coordinates of $f^N$ gives another maximizer, so they are equal: SYM. The change in INV multiplies the product by $a_1a_2$. A maximizer on $T$ that lies in $S\subseteq T$ is a maximizer on $S$: IIA.
+
+*Uniqueness.* Let $f$ satisfy the four axioms. By INV the scales can be changed so that $d=(0,0)$ and $f^N(S,d)=(1,1)$. Then $s_1+s_2\le2$ on $S$: if some $s\in S$ had $s_1+s_2>2$, the point $(1-\varepsilon)(1,1)+\varepsilon s\in S$ would have product
+$$1+\varepsilon(s_1+s_2-2)+\varepsilon^2(s_1-1)(s_2-1)>1\quad\text{for small }\varepsilon>0.$$
+$S$ is bounded, so for large $K$, $S\subseteq T=\{s:s_1+s_2\le2,\ |s_1|\le K,\ |s_2|\le K\}$. $T$ is convex, compact and symmetric, so SYM gives $f(T,d)=(c,c)$ with $c\le1$, and PAR gives $c=1$. As $(1,1)\in S$, IIA gives $f(S,d)=(1,1)=f^N(S,d)$.
+@@ step 1,2
+**Bước 6.** (d)(i).
+--
+Định nghĩa $M_i,m_i$ như ở bước 2. Sau khi từ chối, người 2 lấy số lớn hơn giữa $w$ và giá trị ở lại. Bỏ đi cho tổng $w<1$, nên tổng lợi ích vẫn không quá $1$. Lập luận cũ cho
+$$m_1\ge1-\max\{w,\beta M_2\},\quad M_1\le1-\max\{w,\beta m_2\},\quad m_2\ge1-\beta M_1,\quad M_2\le1-\beta m_1.$$
+Đặt $G(v)=\min\{1-w,\ 1-\beta+\beta^2v\}$. Khi đó $M_1\le G(M_1)$ và $m_1\ge G(m_1)$. $G$ không giảm và là ánh xạ co với hệ số $\beta^2$, nên có đúng một điểm bất động $\bar v$, và $M_1\le\bar v\le m_1$: nếu $M_1>\bar v$ thì $G(M_1)-\bar v\le\beta^2(M_1-\bar v)<M_1-\bar v$, vô lý; với $m_1$ cũng vậy. Hàm $1-\beta+\beta^2v$ có điểm bất động $\frac1{1+\beta}$ và lớn hơn $v$ khi $v<\frac1{1+\beta}$, nên $\bar v=\min\{1-w,\frac1{1+\beta}\}$.
+
+Người 2 được ít nhất $\max\{w,\beta(1-\beta\bar v)\}=1-G(\bar v)=1-\bar v$. Tổng đã là $1$, nên thỏa thuận đạt ngay và người 2 được đúng $1-\bar v=\max\{w,\frac{\beta}{1+\beta}\}$.
+
+SPE tồn tại: người 1 đề nghị $(\bar v,1-\bar v)$, chấp nhận khi được ít nhất $\beta\bar v$; người 2 đề nghị $(\beta\bar v,1-\beta\bar v)$, chấp nhận khi được ít nhất $1-\bar v$, và khi từ chối thì bỏ đi nếu $w>\beta(1-\beta\bar v)$. Kiểm tra như bước 1.
+===
+**Step 6.** (d)(i).
+--
+Define $M_i,m_i$ as in step 2. After a rejection player 2 takes the larger of $w$ and the value of staying. Leaving gives the total $w<1$, so total payoffs still do not exceed $1$. The earlier argument gives
+$$m_1\ge1-\max\{w,\beta M_2\},\quad M_1\le1-\max\{w,\beta m_2\},\quad m_2\ge1-\beta M_1,\quad M_2\le1-\beta m_1.$$
+Let $G(v)=\min\{1-w,\ 1-\beta+\beta^2v\}$. Then $M_1\le G(M_1)$ and $m_1\ge G(m_1)$. $G$ is nondecreasing and a contraction with modulus $\beta^2$, so it has exactly one fixed point $\bar v$, and $M_1\le\bar v\le m_1$: if $M_1>\bar v$, then $G(M_1)-\bar v\le\beta^2(M_1-\bar v)<M_1-\bar v$, a contradiction; $m_1$ is similar. The function $1-\beta+\beta^2v$ has the fixed point $\frac1{1+\beta}$ and exceeds $v$ for $v<\frac1{1+\beta}$, so $\bar v=\min\{1-w,\frac1{1+\beta}\}$.
+
+Player 2 gets at least $\max\{w,\beta(1-\beta\bar v)\}=1-G(\bar v)=1-\bar v$. The total is already $1$, so agreement is reached at once and player 2 gets exactly $1-\bar v=\max\{w,\frac{\beta}{1+\beta}\}$.
+
+An SPE exists: player 1 proposes $(\bar v,1-\bar v)$ and accepts at least $\beta\bar v$; player 2 proposes $(\beta\bar v,1-\beta\bar v)$, accepts at least $1-\bar v$, and after rejecting leaves if $w>\beta(1-\beta\bar v)$. The check is as in step 1.
+@@ step 1,2
+**Bước 7.** (d)(ii) và (iii).
+--
+(ii) Thỏa thuận $x$ ở kỳ $t$ cho $(1-\beta^t)d_i+\beta^tx_i=d_i+\beta^tz_i$ với $z_i=x_i-d_i$; không bao giờ thỏa thuận cho $d_i$. (iii) Sau $t$ lần từ chối, đàm phán còn tiếp tục với xác suất $(1-p)^t$, nên thỏa thuận $x$ khi đó cho lợi ích kỳ vọng $b_i+(1-p)^tz_i$ với $z_i=x_i-b_i$; không bao giờ thỏa thuận cho $b_i$. Trừ đi hằng số, cả hai là trò chơi ở (a) với chiếc bánh cỡ $D=1-d_1-d_2$ (hoặc $1-b_1-b_2$) và hệ số chung $\beta$ (hoặc $1-p$), chỉ khác là $z_i$ có thể âm.
+
+Các bước 1 đến 3 chỉ dùng những điều vẫn đúng: tổng lợi ích không quá $D$ (vì hệ số chung); mỗi người được ít nhất $0$ (luôn từ chối và luôn đòi $z_i>0$), nên các cận nằm trong $[0,D]$; mọi cách chia $D$ thành hai phần không âm đều đề nghị được. Vậy người 1 được $z_1=\dfrac D{1+\beta}$, hoặc $\dfrac D{2-p}$.
+===
+**Step 7.** (d)(ii) and (iii).
+--
+(ii) Agreement on $x$ in period $t$ gives $(1-\beta^t)d_i+\beta^tx_i=d_i+\beta^tz_i$ with $z_i=x_i-d_i$; never agreeing gives $d_i$. (iii) After $t$ rejections the talks are still alive with probability $(1-p)^t$, so agreement on $x$ at that point gives the expected payoff $b_i+(1-p)^tz_i$ with $z_i=x_i-b_i$; never agreeing gives $b_i$. After subtracting the constant, both are the game in (a) with a pie of size $D=1-d_1-d_2$ (or $1-b_1-b_2$) and the common factor $\beta$ (or $1-p$), except that $z_i$ may be negative.
+
+Steps 1 to 3 use only facts that remain true: total payoffs do not exceed $D$ (because the factor is common); each player gets at least $0$ (always reject and always ask for $z_i>0$), so the bounds lie in $[0,D]$; every division of $D$ into two nonnegative parts can be proposed. So player 1 gets $z_1=\dfrac D{1+\beta}$, or $\dfrac D{2-p}$.
+@@ use Hall và Milgrom (2008), mô hình DMP | Hall and Milgrom (2008), the DMP model
+Mô hình DMP thường chia thặng dư theo nghiệm Nash với điểm đe dọa là giá trị thất nghiệp, như thể không thỏa thuận là chia tay, tức (d)(iii). Hall và Milgrom lập luận rằng lời dọa đáng tin là kéo dài đàm phán, tức (d)(ii). Lương khi đó phụ thuộc chi phí của việc chờ hơn là tỷ lệ thất nghiệp, nên ít phản ứng với chu kỳ, và việc làm dao động mạnh hơn.
+===
+The DMP model usually splits the surplus by the Nash solution with the value of unemployment as threat point, as if disagreement meant separation: case (d)(iii). Hall and Milgrom argue that the credible threat is to prolong the talks: case (d)(ii). Wages then depend on the cost of waiting more than on unemployment, so they react less to the cycle, and employment fluctuates more.
+@@ use Grossman và Hart (1986), Hart và Moore (1990), de Meza và Lockwood (1998) | Grossman and Hart (1986), Hart and Moore (1990), de Meza and Lockwood (1998)
+Trong lý thuyết quyền tài sản, mỗi bên được phần của mình khi không hợp tác cộng nửa thặng dư, nên sở hữu tài sản làm tăng động lực đầu tư. De Meza và Lockwood thay bằng mặc cả luân phiên. Nếu phần đó là thu nhập trong lúc đàm phán, kết luận giữ nguyên. Nếu nó là lựa chọn bên ngoài, như ở (d)(i), sở hữu có thể làm yếu động lực.
+===
+In the property rights theory each side gets what it has without cooperation plus half of the surplus, so owning assets raises the incentive to invest. De Meza and Lockwood use alternating offers instead. If that amount is income during the talks, the conclusions stand. If it is an outside option, as in (d)(i), ownership can weaken incentives.
+@@ use Binmore, Shaked và Sutton (1989) | Binmore, Shaked and Sutton (1989)
+Họ đem (d)(i) vào phòng thí nghiệm và so với quy tắc chia đôi phần còn lại sau khi trả $w$. Kết quả gần với (d)(i) hơn.
+===
+They took (d)(i) to the laboratory and compared it with the rule that splits what is left after paying $w$. The outcomes were closer to (d)(i).
+@@ pit
+**Đưa mọi thứ bên kia có vào điểm đe dọa.** Với $\beta\to1$ và $w=0{,}3$, nhiều người viết người 2 được $0{,}3+\frac12\cdot0{,}7=0{,}65$. Điều đó đúng khi $0{,}3$ là thu nhập trong lúc tranh chấp. Nếu phải bỏ đi mới có $0{,}3$ thì đáp số là $0{,}5$. Với $w=0{,}6$, đáp số là $0{,}6$ chứ không phải $0{,}8$.
+===
+**Putting everything the other side has into the threat point.** For $\beta\to1$ and $w=0.3$ many write that player 2 gets $0.3+\frac12\cdot0.7=0.65$. This is right if $0.3$ is income during the dispute. If one has to leave to get $0.3$, the answer is $0.5$. For $w=0.6$ the answer is $0.6$, not $0.8$.
+@@ pit
+**Giải hai phương trình rồi gọi là duy nhất.** $x_2=\beta_2y_2$ và $y_1=\beta_1x_1$ chỉ tìm cân bằng có chiến lược dừng. Tính duy nhất trong mọi chiến lược là nội dung của bước 2 và 3. Với ba người và $\beta\ge\frac12$, hệ phương trình tương ứng vẫn có đúng một nghiệm, nhưng SPE thì vô số.
+===
+**Solving two equations and calling the result unique.** $x_2=\beta_2y_2$ and $y_1=\beta_1x_1$ only find the equilibrium in stationary strategies. Uniqueness among all strategies is the content of steps 2 and 3. With three players and $\beta\ge\frac12$ the corresponding equations still have a single solution, but there are infinitely many SPE.
+@@ pit
+**Cho người nhận từ chối khi bàng quan.** Khi đó người đề nghị muốn mời số nhỏ nhất trong các số lớn hơn $x_2^*$, và số đó không tồn tại. Chấp nhận khi bàng quan không phải là giả thiết thêm, mà là một phần của SPE (bước 3).
+===
+**Letting the responder reject when indifferent.** The proposer would then want to offer the smallest number above $x_2^*$, which does not exist. Accepting when indifferent is not an extra assumption but part of the SPE (step 3).
+@@ ex 1
+$\beta_1=0{,}9$, $\beta_2=0{,}8$. (a) Tính $x^*$, $y^*$ và mức tối thiểu mỗi người chấp nhận. (b) Ai được lợi khi quyền đề nghị đầu tiên chuyển sang người 2, và bao nhiêu? (c) Cho $\beta_1=\beta_2=0{,}9$ và người 2 có lựa chọn bên ngoài $w$ như ở (d)(i). Người 2 được bao nhiêu khi $w=0{,}3$ và khi $w=0{,}6$?
+===
+$\beta_1=0.9$, $\beta_2=0.8$. (a) Compute $x^*$, $y^*$ and the least that each player accepts. (b) Who gains, and how much, when the first offer passes to player 2? (c) Let $\beta_1=\beta_2=0.9$ and give player 2 an outside option $w$ as in (d)(i). What does player 2 get for $w=0.3$ and for $w=0.6$?
+@@ hint
+$1-\beta_1\beta_2=0{,}28$.
+===
+$1-\beta_1\beta_2=0.28$.
+@@ sol
+(a) $x_1^*=\frac{0{,}2}{0{,}28}=\frac57$, $y_2^*=\frac{0{,}1}{0{,}28}=\frac5{14}$. Người 2 chấp nhận từ $0{,}8\cdot\frac5{14}=\frac27=1-\frac57$. Người 1 chấp nhận từ $0{,}9\cdot\frac57=\frac9{14}=1-\frac5{14}$.
+
+(b) Người 2 đi từ $\frac27$ lên $\frac5{14}$, thêm $\frac1{14}\approx0{,}071$. Người 1 mất đúng số đó.
+
+(c) Không có $w$, người 2 được $\frac{0{,}9}{1{,}9}\approx0{,}474$. Với $w=0{,}3$: vẫn $0{,}474$. Với $w=0{,}6$: $0{,}6$.
+===
+(a) $x_1^*=\frac{0.2}{0.28}=\frac57$, $y_2^*=\frac{0.1}{0.28}=\frac5{14}$. Player 2 accepts from $0.8\cdot\frac5{14}=\frac27=1-\frac57$ on. Player 1 accepts from $0.9\cdot\frac57=\frac9{14}=1-\frac5{14}$ on.
+
+(b) Player 2 goes from $\frac27$ to $\frac5{14}$, a gain of $\frac1{14}\approx0.071$. Player 1 loses exactly that amount.
+
+(c) Without $w$ player 2 gets $\frac{0.9}{1.9}\approx0.474$. For $w=0.3$: still $0.474$. For $w=0.6$: $0.6$.
+@@ ex 2
+**Có hạn chót.** Trò chơi ở (a) với $\beta_1=\beta_2=\beta$, nhưng chỉ có $T$ kỳ: nếu đề nghị ở kỳ $T-1$ bị từ chối, cả hai được $0$. Người 1 đề nghị ở kỳ $0$. (a) Tìm phần $v_T$ của người đề nghị đầu tiên trong SPE. (b) Tìm $\lim_{T\to\infty}v_T$. (c) So dãy $v_T$ với các cận thu được khi lặp bước 2, bắt đầu từ $M_1=1$, $m_1=0$.
+===
+**A deadline.** The game in (a) with $\beta_1=\beta_2=\beta$ but only $T$ periods: if the offer in period $T-1$ is rejected, both get $0$. Player 1 proposes in period $0$. (a) Find the share $v_T$ of the first proposer in the SPE. (b) Find $\lim_{T\to\infty}v_T$. (c) Compare the sequence $v_T$ with the bounds obtained by iterating step 2 from $M_1=1$, $m_1=0$.
+@@ hint
+Kỳ cuối là một tối hậu thư: $v_1=1$. Người trả lời ở kỳ đầu sẽ là người đề nghị đầu tiên của trò chơi có $T-1$ kỳ.
+===
+The last period is an ultimatum: $v_1=1$. The responder of the first period will be the first proposer in the game with $T-1$ periods.
+@@ sol
+(a) Ở kỳ cuối, người trả lời chấp nhận mọi phần dương, và trong SPE chấp nhận cả $0$ (nếu không thì người đề nghị không có lựa chọn tốt nhất), nên $v_1=1$. Với $T\ge2$, từ chối đáng $\beta v_{T-1}$ với người trả lời, nên người đề nghị mời đúng số đó: $v_T=1-\beta v_{T-1}$. Giữ như vậy tốt hơn để bị từ chối, vì khi đó người đề nghị được nhiều nhất $\beta(1-v_{T-1})<1-\beta v_{T-1}$. Nghiệm: $v_T=\dfrac{1-(-\beta)^T}{1+\beta}$.
+
+(b) $v_T\to\dfrac1{1+\beta}=x_1^*$.
+
+(c) Lặp $M\mapsto1-\beta+\beta^2M$ từ $1$ cho $1,\ 1-\beta+\beta^2,\dots=v_1,v_3,v_5,\dots$. Lặp $m\mapsto1-\beta+\beta^2m$ từ $0$ cho $0,\ 1-\beta,\dots=v_0,v_2,v_4,\dots$, với $v_0=0$. Hai cận của Shaked và Sutton chính là các trò chơi hữu hạn mà người 1, hoặc người 2, được ra tối hậu thư.
+===
+(a) In the last period the responder accepts every positive part, and in an SPE accepts $0$ too (otherwise the proposer has no best choice), so $v_1=1$. For $T\ge2$ a rejection is worth $\beta v_{T-1}$ to the responder, so the proposer offers exactly this: $v_T=1-\beta v_{T-1}$. This beats being rejected, which gives the proposer at most $\beta(1-v_{T-1})<1-\beta v_{T-1}$. The solution is $v_T=\dfrac{1-(-\beta)^T}{1+\beta}$.
+
+(b) $v_T\to\dfrac1{1+\beta}=x_1^*$.
+
+(c) Iterating $M\mapsto1-\beta+\beta^2M$ from $1$ gives $1,\ 1-\beta+\beta^2,\dots=v_1,v_3,v_5,\dots$. Iterating $m\mapsto1-\beta+\beta^2m$ from $0$ gives $0,\ 1-\beta,\dots=v_0,v_2,v_4,\dots$, with $v_0=0$. The two bounds of Shaked and Sutton are the finite games in which player 1, or player 2, makes the final ultimatum.
+@@ ex 2
+**Chi phí cố định (Rubinstein 1982).** Thỏa thuận $x$ ở kỳ $t$ cho người $i$ mức $x_i-c_it$, $0<c_i<1$; không bao giờ thỏa thuận cho $-\infty$. Người 1 đề nghị trước. (a) Chứng minh nếu $c_1<c_2$ thì người 1 được $1$ trong mọi SPE. (b) Nếu $c_1>c_2$ thì sao? (c) Nếu $c_1=c_2=c$, chứng minh mọi $x_1\in[c,1]$ đều là kết quả SPE.
+===
+**Fixed costs (Rubinstein 1982).** Agreement on $x$ in period $t$ gives player $i$ the amount $x_i-c_it$, $0<c_i<1$; never agreeing gives $-\infty$. Player 1 proposes first. (a) Show that if $c_1<c_2$, player 1 gets $1$ in every SPE. (b) What if $c_1>c_2$? (c) If $c_1=c_2=c$, show that every $x_1\in[c,1]$ is an SPE outcome.
+@@ hint
+Làm lại bước 2. Từ chối bây giờ đáng $M_2-c_2$ hoặc $m_2-c_2$, và không ai nhận dưới $0$ khi thỏa thuận.
+===
+Redo step 2. A rejection is now worth $M_2-c_2$ or $m_2-c_2$, and nobody gets less than $0$ in an agreement.
+@@ sol
+Ký hiệu $a^+=\max\{a,0\}$. Như ở bước 2: $m_1\ge1-(M_2-c_2)^+$, $M_1\le1-(m_2-c_2)^+$, $m_2\ge1-(M_1-c_1)^+$, $M_2\le1-(m_1-c_1)^+$.
+
+(a) SPE: người 1 đề nghị $(1,0)$ và chấp nhận khi được ít nhất $1-c_1$; người 2 đề nghị $(1-c_1,c_1)$ và chấp nhận mọi đề nghị. Nếu từ chối, người 2 được $c_1-c_2<0$. Nếu đòi hơn $c_1$, người 2 bị từ chối và rồi được $-c_2$. Nếu người 1 từ chối phần dưới $1-c_1$ thì kỳ sau được $1$, đáng $1-c_1$. Chờ lâu hơn nữa chỉ mất thêm. Duy nhất: giả sử $m_1<1$. Bất đẳng thức đầu cho $M_2\ge1-m_1+c_2$, còn bất đẳng thức cuối cho $M_2\le1-m_1+c_1<1-m_1+c_2$. Vô lý, nên $m_1=M_1=1$.
+
+(b) Đổi vai trong (a): người 2 được $1$ khi người 2 đề nghị trước. Khi người 1 đề nghị trước, $m_1\ge1-(1-c_2)=c_2$ và $M_1\le c_2$: người 1 chỉ được $c_2$.
+
+(c) Người 1 luôn đề nghị $(x_1,1-x_1)$ và chấp nhận khi được ít nhất $x_1-c\ge0$; người 2 luôn đề nghị $(x_1-c,1-x_1+c)$ và chấp nhận khi được ít nhất $1-x_1$. Trước chiến lược của người 2, người 1 chỉ có thể nhận nhiều nhất $x_1$ ở kỳ mình đề nghị và $x_1-c$ ở kỳ người 2 đề nghị, và chờ thêm chỉ mất thêm $c$ mỗi kỳ. Vậy kế hoạch là tốt nhất trong mọi trò chơi con. Người 2 cũng vậy. (Kiểm tra trực tiếp, vì lợi ích ở đây không liên tục ở vô cực.)
+===
+Write $a^+=\max\{a,0\}$. As in step 2: $m_1\ge1-(M_2-c_2)^+$, $M_1\le1-(m_2-c_2)^+$, $m_2\ge1-(M_1-c_1)^+$, $M_2\le1-(m_1-c_1)^+$.
+
+(a) SPE: player 1 proposes $(1,0)$ and accepts at least $1-c_1$; player 2 proposes $(1-c_1,c_1)$ and accepts every offer. By rejecting, player 2 gets $c_1-c_2<0$. By asking for more than $c_1$, player 2 is rejected and then gets $-c_2$. If player 1 rejects a part below $1-c_1$, the next period brings $1$, worth $1-c_1$. Waiting longer only costs more. Uniqueness: suppose $m_1<1$. The first inequality gives $M_2\ge1-m_1+c_2$, the last gives $M_2\le1-m_1+c_1<1-m_1+c_2$. This is a contradiction, so $m_1=M_1=1$.
+
+(b) Exchange the roles in (a): player 2 gets $1$ when player 2 proposes first. When player 1 proposes first, $m_1\ge1-(1-c_2)=c_2$ and $M_1\le c_2$: player 1 gets only $c_2$.
+
+(c) Player 1 always proposes $(x_1,1-x_1)$ and accepts at least $x_1-c\ge0$; player 2 always proposes $(x_1-c,1-x_1+c)$ and accepts at least $1-x_1$. Against the strategy of player 2, player 1 can get at most $x_1$ in a period in which player 1 proposes and $x_1-c$ in a period in which player 2 proposes, and waiting only costs another $c$ per period. So the plan is best in every subgame. The same holds for player 2. (The check is direct, because payoffs here are not continuous at infinity.)
+@@ ex 3
+**Ngại rủi ro (Binmore, Rubinstein và Wolinsky 1986).** Thỏa thuận $x$ ở kỳ $t$ cho người $i$ mức $\beta_i^tu_i(x_i)$, với $u_i$ liên tục, tăng ngặt, lõm trên $[0,1]$, $u_i(0)=0$, $\beta_i=e^{-\rho_i\Delta}$. (a) Chứng minh có đúng một cặp $x,y$ với $u_1(y_1)=\beta_1u_1(x_1)$ và $u_2(x_2)=\beta_2u_2(y_2)$, và nó cho một SPE. (b) Chứng minh khi $\Delta\to0$, $x$ và $y$ tiến tới điểm làm $u_1(x_1)^{1/\rho_1}u_2(1-x_1)^{1/\rho_2}$ lớn nhất. (c) Thay $u_2$ bằng $g\circ u_2$, với $g$ liên tục, lõm, tăng ngặt, $g(0)=0$, tức người 2 ngại rủi ro hơn. Chứng minh ở giới hạn người 2 không được nhiều hơn trước.
+===
+**Risk aversion (Binmore, Rubinstein and Wolinsky 1986).** Agreement on $x$ in period $t$ gives player $i$ the amount $\beta_i^tu_i(x_i)$, with $u_i$ continuous, strictly increasing and concave on $[0,1]$, $u_i(0)=0$, $\beta_i=e^{-\rho_i\Delta}$. (a) Show that exactly one pair $x,y$ satisfies $u_1(y_1)=\beta_1u_1(x_1)$ and $u_2(x_2)=\beta_2u_2(y_2)$, and that it gives an SPE. (b) Show that as $\Delta\to0$, $x$ and $y$ tend to the point that maximizes $u_1(x_1)^{1/\rho_1}u_2(1-x_1)^{1/\rho_2}$. (c) Replace $u_2$ by $g\circ u_2$ with $g$ continuous, concave, strictly increasing and $g(0)=0$, so that player 2 is more risk averse. Show that in the limit player 2 does not get more than before.
+@@ hint
+(a) Đặt $\phi_i(q)=u_i^{-1}(\beta_iu_i(q))$. Chứng minh phần mất $q-\phi_i(q)$ tăng ngặt theo $q$.
+===
+(a) Let $\phi_i(q)=u_i^{-1}(\beta_iu_i(q))$. Show that the loss $q-\phi_i(q)$ is strictly increasing in $q$.
+@@ hint
+(b) So giá trị của tích tại $x$ và tại $y$.
+===
+(b) Compare the value of the product at $x$ and at $y$.
+@@ sol
+(a) *Phần mất tăng.* Cho $q'>q$. Vì $\phi_i(q)\le q$ và $u_i$ lõm, nếu $\phi_i(q')-\phi_i(q)\ge q'-q$ thì $u_i(\phi_i(q'))-u_i(\phi_i(q))\ge u_i(q')-u_i(q)>0$. Nhưng vế trái bằng $\beta_i[u_i(q')-u_i(q)]$, vô lý. Vậy $0<\phi_i(q')-\phi_i(q)<q'-q$.
+
+Cần $y_1=\phi_1(x_1)$ và $1-x_1=\phi_2(1-y_1)$, tức $x_1=F(x_1)$ với $F(q)=1-\phi_2(1-\phi_1(q))$. $F$ liên tục, tăng, và $q-F(q)$ tăng ngặt. $F(0)=1-\phi_2(1)>0$ và $F(1)<1$, vì $\phi_1(1)<1$ nên $\phi_2(1-\phi_1(1))>0$. Có đúng một điểm bất động. SPE được kiểm tra như ở bước 1: từ chối đáng đúng mức người đó được mời, và bị từ chối thì được ít hơn. (Bước 2 cũng dùng được với $F$ thay cho $1-\beta_2+\beta_1\beta_2q$, nên SPE này là duy nhất: nếu người 2 được ít nhất $u_2(k)$ thì phần của người 2 ít nhất là $k$, và người 1 được nhiều nhất $u_1(1-k)$.)
+
+(b) Đặt $N(q)=u_1(q)^{1/\rho_1}u_2(1-q)^{1/\rho_2}$. Từ hai phương trình, $u_1(y_1)^{1/\rho_1}=e^{-\Delta}u_1(x_1)^{1/\rho_1}$ và $u_2(x_2)^{1/\rho_2}=e^{-\Delta}u_2(y_2)^{1/\rho_2}$. Vậy
+$$N(x_1)=e^{-\Delta}u_1(x_1)^{1/\rho_1}u_2(y_2)^{1/\rho_2}=N(y_1).$$
+$\ln u_i$ lõm chặt, vì $u_i$ lõm, tăng ngặt và $\ln$ lõm chặt. Nên $\ln N$ lõm chặt trên $(0,1)$ và điểm cực đại duy nhất $q^*$ nằm giữa $y_1$ và $x_1$. Khi $\Delta\to0$, $u_1(x_1)-u_1(y_1)=(1-\beta_1)u_1(x_1)\to0$, và $u_1^{-1}$ liên tục đều trên đoạn $[0,u_1(1)]$, nên $x_1-y_1\to0$. Cả hai tiến tới $q^*$.
+
+(c) Gọi $q$ và $q'$ là điểm cực đại với $u_2$ và với $g\circ u_2$, đặt $\gamma=\rho_2/\rho_1$. Giả sử $q'<q$. Đặt $a=u_2(1-q)<b=u_2(1-q')$. Tính tối ưu duy nhất của $q$ và $q'$ cho $u_1(q)^{\gamma}a>u_1(q')^{\gamma}b$ và $u_1(q')^{\gamma}g(b)>u_1(q)^{\gamma}g(a)$. Nhân lại: $\dfrac{g(b)}b>\dfrac{g(a)}a$. Nhưng $g$ lõm và $g(0)=0$ nên $g(z)/z$ không tăng. Vô lý. Vậy $q'\ge q$: người 1 không được ít hơn, người 2 không được nhiều hơn.
+===
+(a) *The loss increases.* Let $q'>q$. As $\phi_i(q)\le q$ and $u_i$ is concave, $\phi_i(q')-\phi_i(q)\ge q'-q$ would imply $u_i(\phi_i(q'))-u_i(\phi_i(q))\ge u_i(q')-u_i(q)>0$. But the left side equals $\beta_i[u_i(q')-u_i(q)]$, a contradiction. So $0<\phi_i(q')-\phi_i(q)<q'-q$.
+
+One needs $y_1=\phi_1(x_1)$ and $1-x_1=\phi_2(1-y_1)$, that is $x_1=F(x_1)$ with $F(q)=1-\phi_2(1-\phi_1(q))$. $F$ is continuous and increasing, and $q-F(q)$ is strictly increasing. $F(0)=1-\phi_2(1)>0$, and $F(1)<1$ because $\phi_1(1)<1$ gives $\phi_2(1-\phi_1(1))>0$. So there is exactly one fixed point. The SPE is checked as in step 1: a rejection is worth exactly what the player is offered, and being rejected gives less. (Step 2 also works with $F$ in place of $1-\beta_2+\beta_1\beta_2q$, so this SPE is the only one: if player 2 gets at least $u_2(k)$, the share of player 2 is at least $k$ and player 1 gets at most $u_1(1-k)$.)
+
+(b) Let $N(q)=u_1(q)^{1/\rho_1}u_2(1-q)^{1/\rho_2}$. The two equations give $u_1(y_1)^{1/\rho_1}=e^{-\Delta}u_1(x_1)^{1/\rho_1}$ and $u_2(x_2)^{1/\rho_2}=e^{-\Delta}u_2(y_2)^{1/\rho_2}$. Hence
+$$N(x_1)=e^{-\Delta}u_1(x_1)^{1/\rho_1}u_2(y_2)^{1/\rho_2}=N(y_1).$$
+$\ln u_i$ is strictly concave, because $u_i$ is concave and strictly increasing and $\ln$ is strictly concave. So $\ln N$ is strictly concave on $(0,1)$ and its unique maximizer $q^*$ lies between $y_1$ and $x_1$. As $\Delta\to0$, $u_1(x_1)-u_1(y_1)=(1-\beta_1)u_1(x_1)\to0$, and $u_1^{-1}$ is uniformly continuous on $[0,u_1(1)]$, so $x_1-y_1\to0$. Both tend to $q^*$.
+
+(c) Let $q$ and $q'$ be the maximizers with $u_2$ and with $g\circ u_2$, and let $\gamma=\rho_2/\rho_1$. Suppose $q'<q$. Put $a=u_2(1-q)<b=u_2(1-q')$. As $q$ and $q'$ are the unique maximizers, $u_1(q)^{\gamma}a>u_1(q')^{\gamma}b$ and $u_1(q')^{\gamma}g(b)>u_1(q)^{\gamma}g(a)$. Multiplying gives $\dfrac{g(b)}b>\dfrac{g(a)}a$. But $g$ is concave with $g(0)=0$, so $g(z)/z$ is nonincreasing. This is a contradiction. So $q'\ge q$: player 1 does not get less and player 2 does not get more.
+@@ note $x^*,\ y^*$
+đề nghị của người 1 và của người 2 trong SPE
+===
+the offers of player 1 and of player 2 in the SPE
+@@ note $M_i,\ m_i$
+lợi ích cao nhất và thấp nhất của người $i$ trong mọi SPE khi $i$ đề nghị trước (cận trên đúng, cận dưới đúng)
+===
+highest and lowest payoff of player $i$ over all SPE when $i$ proposes first (supremum, infimum)
+@@ note $w,\ d,\ b$
+lựa chọn bên ngoài; thu nhập trong lúc tranh chấp; phần nhận được khi đàm phán đổ vỡ
+===
+outside option; income during the dispute; what is received when the talks break down
+@@ src rubinstein-1982 | Unique perfect equilibrium; fixed costs and discounting | - | 97 | - | to_check
+@@ src manea-bargaining | Theorem 2 (uniqueness of the SPE) | - | 13 | - | verified
+@@ src kariv-bargaining | Nash's axioms and Nash's solution, with proof | - | - | - | verified
+@@ src nash-1950 | Axiomatic solution of the two-person problem | - | 155 | - | to_check
+@@ src binmore-rubinstein-wolinsky-1986 | Limits of strategic bargaining and the choice of threat point | - | 176 | - | to_check
+@@ src binmore-shaked-sutton-1989 | Outside option principle; Appendix 1 | - | 755 | - | verified
+@@ src hall-milgrom-2008 | Delay as the credible threat in wage bargaining | - | 1653 | - | to_check
+@@ src de-meza-lockwood-1998 | Ownership and incentives with outside options | - | 361 | - | to_check

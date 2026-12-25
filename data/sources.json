@@ -1747,5 +1747,257 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "ozdaglar-extensive-games",
+  "title": "Lecture 12: Extensive Form Games (MIT 6.254)",
+  "author": "Asu Ozdaglar",
+  "year": 2010,
+  "url": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/688240e73afefbf4a6293fef0e529398_MIT6_254S10_lec12.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ozdaglar-extensive-games-2",
+  "title": "Lecture 13: Extensive Form Games (MIT 6.254)",
+  "author": "Asu Ozdaglar",
+  "year": 2010,
+  "url": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/634f8c484a8f35f865a5b88f62c2c0d4_MIT6_254S10_lec13.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "manea-bargaining",
+  "title": "Single-Deviation Principle and Bargaining (MIT 14.16)",
+  "author": "Mihai Manea",
+  "year": 2016,
+  "url": "https://ocw.mit.edu/courses/14-16-strategy-and-information-spring-2016/bdbe3b6feffbd40a529dce1e1b73d81c_MIT14_16S16_single.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dixit-1980",
+  "title": "The Role of Investment in Entry-Deterrence, Economic Journal 90, 95–106",
+  "author": "Avinash Dixit",
+  "year": 1980,
+  "url": "https://ideas.repec.org/a/ecj/econjl/v90y1980i357p95-106.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "wichardt-2008",
+  "title": "Existence of Nash Equilibria in Finite Extensive Form Games with Imperfect Recall: A Counterexample, Games and Economic Behavior 63, 366–369",
+  "author": "Philipp C. Wichardt",
+  "year": 2008,
+  "url": "https://ideas.repec.org/a/eee/gamebe/v63y2008i1p366-369.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "von-stengel-zamir-2010",
+  "title": "Leadership Games with Convex Strategy Sets, Games and Economic Behavior 69, 446–457",
+  "author": "Bernhard von Stengel, Shmuel Zamir",
+  "year": 2010,
+  "url": "https://econpapers.repec.org/RePEc:eee:gamebe:v:69:y:2010:i:2:p:446-457",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mckelvey-palfrey-1992",
+  "title": "An Experimental Study of the Centipede Game, Econometrica 60, 803–836",
+  "author": "Richard D. McKelvey, Thomas R. Palfrey",
+  "year": 1992,
+  "url": "https://authors.library.caltech.edu/65145",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "brander-spencer-1985",
+  "title": "Export Subsidies and International Market Share Rivalry, Journal of International Economics 18, 83–100",
+  "author": "James A. Brander, Barbara J. Spencer",
+  "year": 1985,
+  "url": "https://nber.org/papers/w1464",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "selten-1978",
+  "title": "The Chain Store Paradox, Theory and Decision 9, 127–159",
+  "author": "Reinhard Selten",
+  "year": 1978,
+  "url": "https://link.springer.com/doi/10.1007/BF00131770",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rubinstein-1982",
+  "title": "Perfect Equilibrium in a Bargaining Model, Econometrica 50, 97–110",
+  "author": "Ariel Rubinstein",
+  "year": 1982,
+  "url": "https://www.econometricsociety.org/publications/econometrica/1982/01/01/perfect-equilibrium-bargaining-model",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kariv-bargaining",
+  "title": "Bargaining: The Axiomatic Approach (Economics 209A)",
+  "author": "Shachar Kariv",
+  "year": 2013,
+  "url": "https://eml.berkeley.edu/~kariv/209A_bargaining.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "nash-1950",
+  "title": "The Bargaining Problem, Econometrica 18, 155–162",
+  "author": "John F. Nash",
+  "year": 1950,
+  "url": "https://www.econometricsociety.org/publications/econometrica/1950/04/01/bargaining-problem",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "binmore-rubinstein-wolinsky-1986",
+  "title": "The Nash Bargaining Solution in Economic Modelling, RAND Journal of Economics 17, 176–188",
+  "author": "Ken Binmore, Ariel Rubinstein, Asher Wolinsky",
+  "year": 1986,
+  "url": "https://ideas.repec.org/a/rje/randje/v17y1986isummerp176-188.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "binmore-shaked-sutton-1989",
+  "title": "An Outside Option Experiment, Quarterly Journal of Economics 104, 753–770",
+  "author": "Ken Binmore, Avner Shaked, John Sutton",
+  "year": 1989,
+  "url": "https://discovery.ucl.ac.uk/id/eprint/15606/1/15606.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hall-milgrom-2008",
+  "title": "The Limited Influence of Unemployment on the Wage Bargain, American Economic Review 98, 1653–1674",
+  "author": "Robert E. Hall, Paul R. Milgrom",
+  "year": 2008,
+  "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:98:y:2008:i:4:p:1653-74",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "de-meza-lockwood-1998",
+  "title": "Does Asset Ownership Always Motivate Managers? Outside Options and the Property Rights Theory of the Firm, Quarterly Journal of Economics 113, 361–386",
+  "author": "David de Meza, Ben Lockwood",
+  "year": 1998,
+  "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:113:y:1998:i:2:p:361-386.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "manea-repeated-games",
+  "title": "Repeated Games (MIT 14.126)",
+  "author": "Mihai Manea",
+  "year": 2016,
+  "url": "https://ocw.mit.edu/courses/14-126-game-theory-spring-2016/3fc58b6d07a73055a44dcbc5aaacc738_MIT14_126S16_Repeated.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "fudenberg-maskin-1986",
+  "title": "The Folk Theorem in Repeated Games with Discounting or with Incomplete Information, Econometrica 54, 533–554",
+  "author": "Drew Fudenberg, Eric Maskin",
+  "year": 1986,
+  "url": "https://www.econometricsociety.org/publications/econometrica/1986/05/01/folk-theorem-repeated-games-discounting-or-incomplete",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "fudenberg-levine-maskin-1994",
+  "title": "The Folk Theorem with Imperfect Public Information, Econometrica 62, 997–1039",
+  "author": "Drew Fudenberg, David Levine, Eric Maskin",
+  "year": 1994,
+  "url": "https://www.econometricsociety.org/publications/econometrica/1994/09/01/folk-theorem-imperfect-public-information",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "abreu-1988",
+  "title": "On the Theory of Infinitely Repeated Games with Discounting, Econometrica 56, 383–396",
+  "author": "Dilip Abreu",
+  "year": 1988,
+  "url": "https://econpapers.repec.org/RePEc:ecm:emetrp:v:56:y:1988:i:2:p:383-96",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "green-porter-1984",
+  "title": "Noncooperative Collusion under Imperfect Price Information, Econometrica 52, 87–100",
+  "author": "Edward J. Green, Robert H. Porter",
+  "year": 1984,
+  "url": "https://authors.library.caltech.edu/records/4f2vn-4x241",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

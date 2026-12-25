@@ -1220,6 +1220,76 @@
 "status": "verified"
 },
 {
+"card": "folk-theorem",
+"source_id": "manea-repeated-games",
+"ch": "",
+"section": "",
+"result": "Theorem 1 (Friedman) and Theorem 2 (Fudenberg–Maskin)",
+"pdf_page": null,
+"printed_page": 7,
+"status": "verified"
+},
+{
+"card": "folk-theorem",
+"source_id": "manea-repeated-games",
+"ch": "",
+"section": "",
+"result": "Theorem 3 (Abreu), with proof",
+"pdf_page": null,
+"printed_page": 15,
+"status": "verified"
+},
+{
+"card": "folk-theorem",
+"source_id": "manea-repeated-games",
+"ch": "",
+"section": "",
+"result": "Green–Porter model; imperfect public monitoring and the rank conditions (slides 26–28, 41–43)",
+"pdf_page": null,
+"printed_page": 26,
+"status": "verified"
+},
+{
+"card": "folk-theorem",
+"source_id": "fudenberg-levine-maskin-1994",
+"ch": "",
+"section": "",
+"result": "Folk theorem with public signals",
+"pdf_page": null,
+"printed_page": 997,
+"status": "to_check"
+},
+{
+"card": "folk-theorem",
+"source_id": "abreu-1988",
+"ch": "",
+"section": "",
+"result": "Abstract (every perfect path is the outcome of a perfect simple profile; worst equilibria exist)",
+"pdf_page": null,
+"printed_page": 383,
+"status": "verified"
+},
+{
+"card": "folk-theorem",
+"source_id": "fudenberg-maskin-1986",
+"ch": "",
+"section": "",
+"result": "Theorem 1 (two players, p. 541), Example 3 (level 1/4, p. 543), Theorem 2 (n players, p. 544), Theorem 5 (unobserved mixing, p. 552)",
+"pdf_page": null,
+"printed_page": 541,
+"status": "verified"
+},
+{
+"card": "folk-theorem",
+"source_id": "green-porter-1984",
+"ch": "",
+"section": "",
+"result": "Price wars under imperfect price information",
+"pdf_page": null,
+"printed_page": 87,
+"status": "to_check"
+},
+{
 "card": "fubini-radon-nikodym",
 "source_id": "durrett",
 "ch": "",
@@ -2800,6 +2870,86 @@
 "status": "to_check"
 },
 {
+"card": "rubinstein-bargaining",
+"source_id": "rubinstein-1982",
+"ch": "",
+"section": "",
+"result": "Unique perfect equilibrium; fixed costs and discounting",
+"pdf_page": null,
+"printed_page": 97,
+"status": "to_check"
+},
+{
+"card": "rubinstein-bargaining",
+"source_id": "manea-bargaining",
+"ch": "",
+"section": "",
+"result": "Theorem 2 (uniqueness of the SPE)",
+"pdf_page": null,
+"printed_page": 13,
+"status": "verified"
+},
+{
+"card": "rubinstein-bargaining",
+"source_id": "kariv-bargaining",
+"ch": "",
+"section": "",
+"result": "Nash's axioms and Nash's solution, with proof",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rubinstein-bargaining",
+"source_id": "nash-1950",
+"ch": "",
+"section": "",
+"result": "Axiomatic solution of the two-person problem",
+"pdf_page": null,
+"printed_page": 155,
+"status": "to_check"
+},
+{
+"card": "rubinstein-bargaining",
+"source_id": "binmore-rubinstein-wolinsky-1986",
+"ch": "",
+"section": "",
+"result": "Limits of strategic bargaining and the choice of threat point",
+"pdf_page": null,
+"printed_page": 176,
+"status": "to_check"
+},
+{
+"card": "rubinstein-bargaining",
+"source_id": "binmore-shaked-sutton-1989",
+"ch": "",
+"section": "",
+"result": "Outside option principle; Appendix 1",
+"pdf_page": null,
+"printed_page": 755,
+"status": "verified"
+},
+{
+"card": "rubinstein-bargaining",
+"source_id": "hall-milgrom-2008",
+"ch": "",
+"section": "",
+"result": "Delay as the credible threat in wage bargaining",
+"pdf_page": null,
+"printed_page": 1653,
+"status": "to_check"
+},
+{
+"card": "rubinstein-bargaining",
+"source_id": "de-meza-lockwood-1998",
+"ch": "",
+"section": "",
+"result": "Ownership and incentives with outside options",
+"pdf_page": null,
+"printed_page": 361,
+"status": "to_check"
+},
+{
 "card": "second-welfare-theorem",
 "source_id": "border-second-welfare",
 "ch": "",
@@ -3107,6 +3257,96 @@
 "result": "",
 "pdf_page": null,
 "printed_page": null,
+"status": "to_check"
+},
+{
+"card": "subgame-perfection",
+"source_id": "ozdaglar-extensive-games",
+"ch": "",
+"section": "",
+"result": "Existence of a pure SPE (perfect information) and of an SPE (finite games)",
+"pdf_page": null,
+"printed_page": 22,
+"status": "verified"
+},
+{
+"card": "subgame-perfection",
+"source_id": "ozdaglar-extensive-games-2",
+"ch": "",
+"section": "",
+"result": "One-stage deviation principle, finite and infinite horizon",
+"pdf_page": null,
+"printed_page": 4,
+"status": "verified"
+},
+{
+"card": "subgame-perfection",
+"source_id": "manea-bargaining",
+"ch": "",
+"section": "",
+"result": "Theorem 1 (single-deviation principle)",
+"pdf_page": null,
+"printed_page": 5,
+"status": "verified"
+},
+{
+"card": "subgame-perfection",
+"source_id": "dixit-1980",
+"ch": "",
+"section": "",
+"result": "Capacity as a commitment against entry",
+"pdf_page": null,
+"printed_page": 95,
+"status": "to_check"
+},
+{
+"card": "subgame-perfection",
+"source_id": "selten-1978",
+"ch": "",
+"section": "",
+"result": "The chain store game and backward induction",
+"pdf_page": null,
+"printed_page": 127,
+"status": "to_check"
+},
+{
+"card": "subgame-perfection",
+"source_id": "brander-spencer-1985",
+"ch": "",
+"section": "",
+"result": "Abstract (subsidies in the noncooperative equilibrium are jointly suboptimal)",
+"pdf_page": null,
+"printed_page": 83,
+"status": "verified"
+},
+{
+"card": "subgame-perfection",
+"source_id": "wichardt-2008",
+"ch": "",
+"section": "",
+"result": "Abstract (existence in behavioral strategies may fail without perfect recall)",
+"pdf_page": null,
+"printed_page": 366,
+"status": "verified"
+},
+{
+"card": "subgame-perfection",
+"source_id": "von-stengel-zamir-2010",
+"ch": "",
+"section": "",
+"result": "Commitment to mixed strategies",
+"pdf_page": null,
+"printed_page": 446,
+"status": "to_check"
+},
+{
+"card": "subgame-perfection",
+"source_id": "mckelvey-palfrey-1992",
+"ch": "",
+"section": "",
+"result": "Experimental results on the centipede game",
+"pdf_page": null,
+"printed_page": 803,
 "status": "to_check"
 },
 {
