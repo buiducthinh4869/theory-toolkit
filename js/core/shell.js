@@ -32,7 +32,7 @@ export async function initShell(current) {
   const home = h('a', { cls: 'home', href: 'index.html' }); home.innerHTML = LOGO; home.append('Theory Toolkit');
   const wrap = h('div', { cls: 'wrap' }, home), header = h('header', { cls: 'site' }, wrap);
   document.body.prepend(header);
-  const more = [['method.html', 'Cách viết và kiểm chứng', 'How the site is written and checked'], ['notation.html', 'Ký hiệu', 'Notation'], ['roadmap.html', 'Lộ trình', 'Roadmap'], ['sources.html', 'Nguồn', 'Sources'], ['reading.html', 'Đọc kèm giáo trình', 'Reading companion']];
+  const more = [['problems.html', 'Ngân hàng bài tập', 'Problem bank'], ['method.html', 'Cách viết và kiểm chứng', 'How the site is written and checked'], ['notation.html', 'Ký hiệu', 'Notation'], ['roadmap.html', 'Lộ trình', 'Roadmap'], ['sources.html', 'Nguồn', 'Sources'], ['reading.html', 'Đọc kèm giáo trình', 'Reading companion']];
   document.body.append(h('footer', { cls: 'foot' }, h('div', { cls: 'wrap' }, h('p', { cls: 'links' }, ...more.map(([href, vi, en]) => h('a', { href }, bi({ vi, en })))))));
   const index = await loadIndex().catch(() => null);
   wrap.append(nav(index, index && typeof current === 'function' ? current(index) : current));

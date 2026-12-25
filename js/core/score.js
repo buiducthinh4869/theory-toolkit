@@ -18,3 +18,31 @@ export function weakCards(exam, got = {}) {
   return Object.entries(lost).sort((a, b) => b[1] - a[1]).map(([c]) => c);
 }
 export const clock = s => { const a = Math.abs(Math.trunc(s)), h = Math.floor(a / 3600), m = Math.floor(a / 60) % 60; return `${s < 0 ? '−' : ''}${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(a % 60).padStart(2, '0')}`; };
+
+/* Đề rút từ ngân hàng bài tập. Địa chỉ exam.html?mix=the-a.2,the-b.3 giữ nguyên đề, nên gửi được cho bạn học cùng làm. */
+export const MINUTES = [0, 12, 25, 40];                                                  // phút cho một bài mức 1, 2, 3
+export const parseMix = s => (/^[a-z0-9-]+\.[1-9]\d?(,[a-z0-9-]+\.[1-9]\d?){0,11}$/.test(s ?? '') ? s.split(',').map(x => { const i = x.lastIndexOf('.'); return { card: x.slice(0, i), n: Number(x.slice(i + 1)) }; }) : null);
+// Chia 100 điểm theo trọng số, số nguyên, phần dư lớn được cộng trước.
+export function share(weights, total = 100) {
+  const sum = weights.reduce((a, b) => a + b, 0), raw = weights.map(w => w * total / sum), out = raw.map(Math.floor);
+  raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, total - out.reduce((a, b) => a + b, 0)).forEach(([, i]) => { out[i] += 1; });
+  return out;
+}
+// Rút n bài, mỗi thẻ một bài khi còn đủ thẻ, xếp từ dễ đến khó.
+export function pickSet(pool, n, rand = Math.random) {
+  const left = [...pool], out = [], used = new Set();
+  while (out.length < n && left.length) {
+    const fresh = left.filter(e => !used.has(e.card)), from = fresh.length ? fresh : left, e = from[Math.floor(rand() * from.length)];
+    out.push(e); used.add(e.card); left.splice(left.indexOf(e), 1);
+  }
+  return out.sort((a, b) => a.level - b.level);
+}
+// items: [{card: thẻ đầy đủ, n}] → một đề có cùng dạng với data/exams/*.json
+export function mixExam(items) {
+  const list = items.map(({ card, n }) => ({ card, ex: card.exercises[n - 1] })).filter(x => x.ex), pts = share(list.map(x => x.ex.level + 1));
+  const time = list.reduce((s, x) => s + MINUTES[x.ex.level], 0), join = (hs, l) => hs.map(x => x[l]).join('\n\n');
+  return { field: 'mix', minutes: Math.ceil(time / 5) * 5, title: { vi: `Đề tự rút: ${list.length} bài`, en: `A custom paper: ${list.length} problems` },
+    intro: { vi: 'Đề rút từ bài tập của các thẻ. Địa chỉ trang này giữ nguyên đề.', en: 'Drawn from the exercises of the cards. The address of this page keeps the same paper.' },
+    questions: list.map(({ card, ex }, i) => ({ title: card.title, stem: null, cards: [card.id],
+      parts: [{ points: pts[i], prompt: ex.prompt, hint: ex.hints.length ? { vi: join(ex.hints, 'vi'), en: join(ex.hints, 'en') } : null, solution: ex.solution }] })) };
+}

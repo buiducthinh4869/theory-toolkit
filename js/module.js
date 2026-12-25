@@ -1,4 +1,4 @@
-import { allCards, findModule, moduleHue } from './core/cards.js';
+import { allCards, findModule, loadPapers, moduleHue, safeUrl } from './core/cards.js';
 import { bi, biRich, h } from './core/render.js';
 import { initShell } from './core/shell.js';
 import { both, crumb, fail, part, setTitle } from './core/parts.js';
@@ -17,7 +17,7 @@ function node(c, rec, own, hue) {
 }
 
 (async () => {
-  const id = new URLSearchParams(location.search).get('m') ?? '', { index } = await initShell(i => findModule(i, id)?.layer.n);
+  const id = new URLSearchParams(location.search).get('m') ?? '', [{ index }, papers] = await Promise.all([initShell(i => findModule(i, id)?.layer.n), loadPapers().catch(() => ({}))]);
   const found = index && findModule(index, id);
   if (!found) throw new Error(L('Không có module này. Dạng đúng: module.html?m=1.4', 'There is no such module. Correct form: module.html?m=1.4'));
   const { layer, module: m } = found, every = Object.fromEntries(allCards(index).map(c => [c.id, c]));
@@ -41,6 +41,11 @@ function node(c, rec, own, hue) {
       h('p', {}, c.ready ? bi(c.hook) : both('Chưa có thẻ.', 'Not written yet.'))))) : h('p', {}, both('Module này chưa có thẻ.', 'This module has no cards yet.'))),
     ...(m.questions?.length ? [part('questions', { vi: 'Câu hỏi tổng kết', en: 'Summary questions' }, { vi: 'Tự trả lời trước khi mở.', en: 'Answer before opening.' },
       ...m.questions.map(q => h('details', {}, h('summary', {}, bi(q.ask)), biRich(q.answer))))] : []));
+  const ready = m.cards.filter(c => c.ready).length, read = papers[id] ?? [];
+  if (ready) root.append(part('practice', { vi: 'Luyện tập', en: 'Practice' }, null, h('p', {}, h('a', { href: `problems.html?m=${id}` }, both('Mọi bài tập của module này', 'All exercises of this module')), both(', lọc theo mức và rút được thành đề có đồng hồ.', ', filtered by level, and as a paper with a clock.'))));
+  if (read.length) root.append(part('papers', { vi: 'Bài báo gốc', en: 'Original papers' }, { vi: 'Các bài mà thẻ của module dựa vào, theo năm.', en: 'The papers behind the cards of this module, by year.' },
+    h('ul', { cls: 'papers' }, ...read.map(p => h('li', {}, h('span', {}, `${p.author} (${p.year ?? 'n.d.'}). `), h('a', { href: safeUrl(p.url), target: '_blank', rel: 'noopener' }, p.title),
+      h('p', { cls: 'meta' }, both('Dùng ở: ', 'Used in: '), ...p.cards.flatMap((c, i) => [i ? ', ' : '', h('a', { href: `card.html?id=${c}` }, bi(every[c].title))])))))));
   fill();
   new ResizeObserver(() => wire(map, svg, nodes)).observe(map);
   document.fonts?.ready.then(() => wire(map, svg, nodes));

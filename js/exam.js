@@ -1,16 +1,16 @@
 // Một đề thi: làm trên giấy, tính giờ nếu muốn, mở lời giải từng ý rồi tự chấm. Điểm và giờ còn lại lưu trên trình duyệt này.
-import { allCards, loadExam, moduleHue } from './core/cards.js';
+import { allCards, loadCard, loadExam, moduleHue } from './core/cards.js';
 import { bi, biRich, h } from './core/render.js';
 import { initShell } from './core/shell.js';
 import { boxCell, both, crumb, fail, part, setTitle } from './core/parts.js';
 import { L, onLang } from './core/i18n.js';
 import { record } from './core/progress.js';
-import { clock, partKey, tally, weakCards } from './core/score.js';
+import { clock, mixExam, parseMix, partKey, tally, weakCards } from './core/score.js';
 import { get, set } from './core/store.js';
 
 const root = document.getElementById('page');
 const pt = v => both(String(v).replace('.', ','), String(v));                    // điểm lẻ nửa: 3,5 hoặc 3.5
-const FIELD = { math: ['Nền toán', 'Mathematics'], micro: ['Vi mô', 'Microeconomics'], macro: ['Vĩ mô', 'Macroeconomics'], metrics: ['Kinh tế lượng', 'Econometrics'] };
+const FIELD = { math: ['Nền toán', 'Mathematics'], micro: ['Vi mô', 'Microeconomics'], macro: ['Vĩ mô', 'Macroeconomics'], metrics: ['Kinh tế lượng', 'Econometrics'], mix: ['Đề tự rút', 'Custom paper'] };
 
 function timer(exam, state, save) {
   const face = h('b', { role: 'timer' }), go = h('button', { type: 'button', cls: 'solid' }), stop = h('button', { type: 'button' }, both('Đặt lại giờ', 'Reset the clock'));
@@ -47,8 +47,10 @@ function partView(p, key, letter, state, changed) {
 }
 
 (async () => {
-  const id = new URLSearchParams(location.search).get('id');
-  const [{ index }, exam] = await Promise.all([initShell(), loadExam(id)]);
+  const query = new URLSearchParams(location.search), spec = query.get('mix'), mix = parseMix(spec), id = mix ? `mix:${spec}` : query.get('id');
+  const paper = mix ? Promise.all(mix.map(async x => ({ card: await loadCard(x.card), n: x.n }))).then(mixExam) : loadExam(id);
+  const [{ index }, exam] = await Promise.all([initShell(), paper]);
+  if (!exam.questions.length) throw new Error(L('Không tìm thấy bài nào của đề này.', 'None of the problems of this paper was found.'));
   const state = { got: {}, left: null, ...get(`exam:${id}`, {}) }, save = () => set(`exam:${id}`, state);
   const cards = Object.fromEntries((index ? allCards(index) : []).map(c => [c.id, c])), total = tally(exam);
   setTitle(exam.title);
@@ -63,7 +65,7 @@ function partView(p, key, letter, state, changed) {
         : [h('p', { cls: 'small' }, t.marked ? both('Chưa mất điểm ở ý nào đã chấm.', 'No points lost in the parts marked so far.') : both('Mở lời giải của từng ý rồi tự chấm. Thẻ cần ôn sẽ hiện ở đây.', 'Open the solution of each part and mark yourself. The cards to review will appear here.'))]),
       h('div', { cls: 'btns' }, h('button', { type: 'button', onclick: () => { state.got = {}; state.left = null; save(); location.reload(); } }, both('Làm lại từ đầu', 'Start over'))));
   }
-  root.dataset.hue = { math: 1, micro: 2, macro: 3, metrics: 4 }[exam.field];
+  root.dataset.hue = { math: 1, micro: 2, macro: 3, metrics: 4, mix: 5 }[exam.field];
   root.replaceChildren(
     crumb(h('a', { href: 'exams.html' }, both('Đề thi', 'Exams')), h('span', {}, both(...FIELD[exam.field]))),
     h('h1', { cls: 'title' }, bi(exam.title)), h('div', { cls: 'lede plain' }, biRich(exam.intro)),

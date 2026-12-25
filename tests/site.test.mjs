@@ -35,3 +35,32 @@ test('Đề thi: 100 điểm, thẻ có thật; tự chấm và danh sách thẻ
   assert.equal(t.points, 20); assert.equal(t.marked, 3); assert.deepEqual(weakCards(e, got), ['b', 'c', 'a']);
   assert.deepEqual([clock(7200), clock(59), clock(-61), clock(3599.6)], ['2:00:00', '0:59', '−1:01', '59:59']);
 });
+
+test('đề rút từ ngân hàng bài tập: địa chỉ, chia điểm, chọn bài', async () => {
+  const { MINUTES, mixExam, parseMix, pickSet, share, tally } = await import('../js/core/score.js');
+  assert.deepEqual(parseMix('kkt-cq.2,envelope.1'), [{ card: 'kkt-cq', n: 2 }, { card: 'envelope', n: 1 }]);
+  for (const bad of ['', null, 'a.0', '../a.1', 'a.1,', 'a.1,b', Array(13).fill('a.1').join(',')]) assert.equal(parseMix(bad), null, String(bad));
+  for (const w of [[1], [2, 3, 4], [1, 1, 1], [3, 3, 3, 3, 3, 3, 3], [4, 2, 2, 3, 4, 2, 3, 4]]) assert.equal(share(w).reduce((a, b) => a + b), 100);
+  const bank = JSON.parse(readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8'));
+  let s = 7; const rand = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let k = 0; k < 50; k++) {
+    const got = pickSet(bank, 6, rand);
+    assert.equal(new Set(got.map(e => e.card)).size, 6);                              // đủ thẻ thì mỗi thẻ một bài
+    assert.ok(got.every((e, i) => !i || got[i - 1].level <= e.level));
+  }
+  assert.equal(pickSet(bank.slice(0, 2), 5, rand).length, 2);
+  const card = id => JSON.parse(readFileSync(new URL(`../data/cards/${id}.json`, import.meta.url), 'utf8'));
+  const exam = mixExam([{ card: card('kkt-cq'), n: 2 }, { card: card('envelope'), n: 1 }, { card: card('envelope'), n: 99 }]);
+  assert.equal(exam.questions.length, 2);                                            // số bài không có thì bỏ qua
+  assert.equal(tally(exam).max, 100);
+  assert.equal(exam.minutes, Math.ceil((MINUTES[card('kkt-cq').exercises[1].level] + MINUTES[card('envelope').exercises[0].level]) / 5) * 5);
+});
+
+test('ngân hàng bài tập khớp với thẻ, câu mở đầu không cắt giữa công thức', () => {
+  const bank = JSON.parse(readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8'));
+  for (const e of bank) {
+    const c = JSON.parse(readFileSync(new URL(`../data/cards/${e.card}.json`, import.meta.url), 'utf8'));
+    assert.equal(c.exercises[e.n - 1].level, e.level);
+    for (const l of ['vi', 'en']) { assert.equal((e.lead[l].match(/\$/g) ?? []).length % 2, 0, `${e.card} ${e.n} ${l}`); assert.ok(e.lead[l].length > 3); }
+  }
+});

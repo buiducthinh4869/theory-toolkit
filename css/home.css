@@ -55,3 +55,7 @@ a.t:hover { text-decoration: underline; }
 .ml .t i, .th .num { color: var(--hue); }
 .th { background: var(--hue-s); padding: clamp(20px, 3vw, 36px); }
 .tl a.t::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--hue); flex: none; margin-right: .2em; }
+.papers { list-style: none; }
+.papers li { padding: 10px 0; border-top: 1px solid var(--grid-1); }
+.papers li:first-child { border-top: 0; padding-top: 0; }
+.papers .meta { font: 400 14px/1.5 var(--sans); color: var(--ink-2); margin-top: 2px; }

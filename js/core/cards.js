@@ -22,6 +22,8 @@ export const loadSources = () => json('data/sources.json', () => L('Không tải
 
 export const loadTerms = () => json('data/terms.json', () => L('Không tải được data/terms.json.', 'data/terms.json could not be loaded.'));
 export const loadCitations = () => json('data/citations.json', () => L('Không tải được data/citations.json.', 'data/citations.json could not be loaded.'));
+export const loadExercises = () => json('data/exercises.json', () => L('Không tải được data/exercises.json.', 'data/exercises.json could not be loaded.'));
+export const loadPapers = () => json('data/papers.json', () => L('Không tải được data/papers.json.', 'data/papers.json could not be loaded.'));
 export async function loadExam(id) {
   if (!validId(id)) throw new Error(L('Địa chỉ thiếu mã đề. Dạng đúng: exam.html?id=math-1', 'The address has no exam id. Correct form: exam.html?id=math-1'));
   return json(`data/exams/${id}.json`, () => L(`Chưa có đề ${id}.`, `There is no exam ${id} yet.`));
