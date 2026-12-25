@@ -1,4 +1,4 @@
-// Dựng DOM an toàn từ văn bản trong thẻ: $...$, $$...$$, **đậm**, *nghiêng*, dòng trống = đoạn mới.
+// Dựng DOM an toàn từ văn bản trong thẻ: $...$, $$...$$, **đậm**, *nghiêng*, dòng trống = đoạn mới, các dòng mở bằng '- ' = danh sách.
 // Không đưa dữ liệu thẻ vào innerHTML. Chỉ KaTeX (trust mặc định tắt) sinh HTML.
 
 export function h(tag, attrs = {}, ...kids) {
@@ -39,17 +39,38 @@ function math(tex, displayMode) {
   return el;
 }
 
+// Dấu câu đi liền công thức: '(' ở trước, '. , ; : )' ở sau. Gói chung để dấu không rơi xuống dòng mới một mình;
+// <wbr> giữa các mảnh của KaTeX giữ nguyên các chỗ công thức dài được phép ngắt.
+const OPEN = /[([]$/, CLOSE = /^[-–.,;:!?)\]…%]+/;
+function glue(el, before, after) {
+  el.querySelectorAll?.('.katex-html > .base').forEach((b, i) => i && b.before(document.createElement('wbr')));
+  return h('span', { cls: 'nb' }, before, el, after);
+}
+
 export function inline(text) {
-  return tokenize(text).map(t =>
-    t.type === 'bold' || t.type === 'em' ? h(t.type === 'em' ? 'em' : 'strong', {}, ...inline(t.value))
-      : t.type === 'text' ? document.createTextNode(t.value)
-        : math(t.value, t.type === 'block'));
+  const tokens = tokenize(text), out = [];
+  tokens.forEach((t, i) => {
+    if (t.type === 'text') { if (t.value) out.push(document.createTextNode(t.value)); }
+    else if (t.type === 'bold' || t.type === 'em') out.push(h(t.type === 'em' ? 'em' : 'strong', {}, ...inline(t.value)));
+    else if (t.type === 'block') out.push(math(t.value, true));
+    else {
+      const prev = out.at(-1), next = tokens[i + 1], el = math(t.value, false);
+      const before = prev?.nodeType === 3 && OPEN.test(prev.data) ? prev.data.slice(-1) : '';
+      const after = next?.type === 'text' ? CLOSE.exec(next.value)?.[0] ?? '' : '';
+      if (before) prev.data = prev.data.slice(0, -1);
+      if (after) next.value = next.value.slice(after.length);
+      out.push(before || after ? glue(el, before, after) : el);
+    }
+  });
+  return out;
 }
 
 export function rich(text, cls = '') {
   const box = h('div', { cls: `rich ${cls}`.trim() });
   for (const para of String(text ?? '').split(/\n\s*\n/)) {
-    if (para.trim()) box.append(h(para.trim().startsWith('$$') ? 'div' : 'p', {}, ...inline(para.trim())));
+    const t = para.trim(), lines = t.split('\n');
+    if (t && lines.every(l => l.startsWith('- '))) box.append(h('ul', {}, ...lines.map(l => h('li', {}, ...inline(l.slice(2))))));
+    else if (t) box.append(h(t.startsWith('$$') ? 'div' : 'p', {}, ...inline(t)));
   }
   return box;
 }

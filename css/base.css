@@ -63,6 +63,8 @@ button:hover { background: var(--wash); }
 
 /* Văn bản có công thức (js/core/render.js sinh ra) */
 .rich > * + * { margin-top: .8em; }
+.rich ul { padding-left: 1.25em; list-style: disc; } .rich li + li { margin-top: .35em; } .rich li::marker { color: var(--hue, var(--ink-2)); }
+.nb { white-space: nowrap; }                                                     /* công thức và dấu câu liền nó */
 .math-block { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .math-block .katex-display { margin: 0; }
 .katex { font-size: 1.08em; }

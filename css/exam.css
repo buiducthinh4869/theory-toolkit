@@ -12,6 +12,13 @@
 .timer.late b { color: var(--broken); }
 main:has(.timer.on) .examtools { position: sticky; top: 8px; z-index: 6; width: fit-content; background: var(--paper); }
 
+/* Lời giải có công thức dài: cột chữ rộng hơn trên thẻ, đoạn văn vẫn giữ độ dài dễ đọc */
+@media screen and (min-width: 1000px) {
+  .part { grid-template-columns: 14rem minmax(0, 52rem); justify-content: start; column-gap: 3.5rem; }
+  .part .body { max-width: 52rem; }
+  .part .body p { max-width: 45rem; }
+}
+
 .parts { list-style: none; margin-top: 18px; }
 .parts > li { padding: 18px 0; border-top: 1px solid var(--grid-1); }
 .ask { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0 10px; align-items: baseline; }

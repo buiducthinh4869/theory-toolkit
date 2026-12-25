@@ -1,0 +1,345 @@
+@@ id micro-1 | micro | 1 | 180
+@@ title
+Vi mô I: thuế và lao động, bảo hiểm, vết đen, hộ gia đình
+===
+Microeconomics I: taxes and labour, insurance, sunspots, households
+@@ intro
+Bốn câu độc lập với nhau, mỗi câu 25 điểm. Mỗi câu dựng lại một kết quả của một bài báo và nối nó với dữ liệu. Được dùng các định lý chuẩn nếu nêu tên và kiểm tra giả thiết.
+===
+Four independent questions, 25 points each. Each one rebuilds a result from a paper and links it to data. Standard theorems may be used if they are named and their hypotheses are checked.
+@@ q Thuế có điểm gãy và sự tụ lại | A kinked tax and bunching
+Một người có năng suất $\theta>0$ chọn thu nhập $z\ge0$ để tối đa hóa
+$$z-T(z)-\frac{\theta}{1+1/e}\Big(\frac z\theta\Big)^{1+1/e},\qquad e>0.$$
+Thuế có một điểm gãy: thuế suất biên là $t_0$ khi $z<z^*$ và $t_1$ khi $z>z^*$, với $0\le t_0<t_1<1$, $T$ liên tục và $T(0)=0$. $\theta$ có mật độ liên tục, dương trên $(0,\infty)$.
+===
+A person with productivity $\theta>0$ chooses income $z\ge0$ to maximize
+$$z-T(z)-\frac{\theta}{1+1/e}\Big(\frac z\theta\Big)^{1+1/e},\qquad e>0.$$
+The tax has one kink: the marginal rate is $t_0$ for $z<z^*$ and $t_1$ for $z>z^*$, with $0\le t_0<t_1<1$, $T$ continuous and $T(0)=0$. $\theta$ has a continuous density that is positive on $(0,\infty)$.
+@@ cards convex-sets-functions convex-conjugate milgrom-shannon unconstrained-foc-soc
+@@ part 4
+Xét trước thuế tuyến tính $T(z)=tz$. Tìm $z(\theta)$ và giải thích vì sao $e$ là độ co giãn của thu nhập theo phần giữ lại $1-t$.
+===
+Start with a linear tax $T(z)=tz$. Find $z(\theta)$ and explain why $e$ is the elasticity of income with respect to the net-of-tax rate $1-t$.
+@@ sol
+Mục tiêu lõm ngặt theo $z$, đạo hàm bằng $(1-t)-(z/\theta)^{1/e}$. Nó dương gần $0$ và âm khi $z$ lớn, nên nghiệm duy nhất là $z(\theta)=\theta(1-t)^e$. Suy ra $\ln z=\ln\theta+e\ln(1-t)$, và $\partial\ln z/\partial\ln(1-t)=e$. Không có hiệu ứng thu nhập vì tiêu dùng đi vào lợi ích một cách tuyến tính.
+===
+The objective is strictly concave in $z$ with derivative $(1-t)-(z/\theta)^{1/e}$. This is positive near $0$ and negative for large $z$, so the unique solution is $z(\theta)=\theta(1-t)^e$. Hence $\ln z=\ln\theta+e\ln(1-t)$ and $\partial\ln z/\partial\ln(1-t)=e$. There is no income effect because consumption enters utility linearly.
+@@ part 8
+Với thuế có điểm gãy, đặt $\theta_0=z^*(1-t_0)^{-e}$ và $\theta_1=z^*(1-t_1)^{-e}$. Chứng minh
+$$z(\theta)=\begin{cases}\theta(1-t_0)^e&\theta<\theta_0,\\ z^*&\theta_0\le\theta\le\theta_1,\\ \theta(1-t_1)^e&\theta>\theta_1.\end{cases}$$
+Vì sao một khoảng năng suất có độ dài dương lại chọn đúng một mức thu nhập? Điều gì xảy ra nếu $t_1<t_0$?
+===
+With the kinked tax, let $\theta_0=z^*(1-t_0)^{-e}$ and $\theta_1=z^*(1-t_1)^{-e}$. Prove that
+$$z(\theta)=\begin{cases}\theta(1-t_0)^e&\theta<\theta_0,\\ z^*&\theta_0\le\theta\le\theta_1,\\ \theta(1-t_1)^e&\theta>\theta_1.\end{cases}$$
+Why does an interval of productivities of positive length choose exactly one income? What changes if $t_1<t_0$?
+@@ hint
+Với hàm lõm, điểm $z$ tối ưu khi và chỉ khi đạo hàm trái không âm và đạo hàm phải không dương.
+===
+For a concave function, $z$ is optimal if and only if the left derivative is nonnegative and the right derivative is nonpositive.
+@@ sol
+Vì $t_0<t_1$, $T$ lồi, nên mục tiêu $\phi$ lõm ngặt và có nhiều nhất một nghiệm. Với hàm lõm, $z>0$ là nghiệm khi và chỉ khi $\phi'(z^-)\ge0\ge\phi'(z^+)$.
+
+Tại $z<z^*$, $\phi'(z)=(1-t_0)-(z/\theta)^{1/e}$, bằng $0$ tại $\theta(1-t_0)^e$. Điểm này nằm dưới $z^*$ đúng khi $\theta<\theta_0$. Tại $z>z^*$, $\phi'(z)=(1-t_1)-(z/\theta)^{1/e}$, bằng $0$ tại $\theta(1-t_1)^e$, nằm trên $z^*$ đúng khi $\theta>\theta_1$. Tại $z^*$:
+$$\phi'(z^{*-})\ge0\iff z^*\le\theta(1-t_0)^e\iff\theta\ge\theta_0,\qquad\phi'(z^{*+})\le0\iff\theta\le\theta_1.$$
+Ba trường hợp phủ kín $(0,\infty)$, và $\theta_0<\theta_1$ vì $1-t_0>1-t_1$.
+
+Tại điểm gãy, đường ngân sách có cả một khoảng độ dốc, từ $1-t_1$ đến $1-t_0$. Đường bàng quan của mọi $\theta\in[\theta_0,\theta_1]$ đi qua $z^*$ với độ dốc nằm trong khoảng đó.
+
+Nếu $t_1<t_0$, $T$ không lồi ở $z^*$, đạo hàm trái tại $z^*$ nhỏ hơn đạo hàm phải, nên $z^*$ không bao giờ là nghiệm. Có một năng suất bàng quan giữa hai nghiệm địa phương ở hai bên $z^*$, và phân phối thu nhập có một khoảng trống quanh $z^*$.
+===
+Since $t_0<t_1$, $T$ is convex, so the objective $\phi$ is strictly concave and has at most one solution. For a concave function, $z>0$ is a solution if and only if $\phi'(z^-)\ge0\ge\phi'(z^+)$.
+
+For $z<z^*$, $\phi'(z)=(1-t_0)-(z/\theta)^{1/e}$, which is $0$ at $\theta(1-t_0)^e$. This point is below $z^*$ exactly when $\theta<\theta_0$. For $z>z^*$, $\phi'(z)=(1-t_1)-(z/\theta)^{1/e}$, which is $0$ at $\theta(1-t_1)^e$, above $z^*$ exactly when $\theta>\theta_1$. At $z^*$:
+$$\phi'(z^{*-})\ge0\iff z^*\le\theta(1-t_0)^e\iff\theta\ge\theta_0,\qquad\phi'(z^{*+})\le0\iff\theta\le\theta_1.$$
+The three cases cover $(0,\infty)$, and $\theta_0<\theta_1$ because $1-t_0>1-t_1$.
+
+At the kink the budget line has a whole interval of slopes, from $1-t_1$ to $1-t_0$. The indifference curve of every $\theta\in[\theta_0,\theta_1]$ passes through $z^*$ with a slope in that interval.
+
+If $t_1<t_0$, $T$ is not convex at $z^*$: the left derivative at $z^*$ is below the right derivative, so $z^*$ is never a solution. One productivity is indifferent between two local solutions on the two sides of $z^*$, and the income distribution has a gap around $z^*$.
+@@ part 7
+Gọi $h_0$ là mật độ thu nhập khi mọi người chịu thuế tuyến tính $t_0$, và $B$ là tỷ lệ người chọn đúng $z^*$ dưới thuế có điểm gãy. Chứng minh
+$$B=\int_{z^*}^{z^*+\Delta z}h_0(z)\,dz,\qquad\frac{\Delta z}{z^*}=\Big(\frac{1-t_0}{1-t_1}\Big)^e-1.$$
+Tính $e$ khi $z^*=100$, $t_0=0.2$, $t_1=0.36$, $h_0=0.005$ quanh điểm gãy và $B=0.05$.
+===
+Let $h_0$ be the density of income when everyone faces the linear tax $t_0$, and $B$ the fraction of people who choose exactly $z^*$ under the kinked tax. Prove that
+$$B=\int_{z^*}^{z^*+\Delta z}h_0(z)\,dz,\qquad\frac{\Delta z}{z^*}=\Big(\frac{1-t_0}{1-t_1}\Big)^e-1.$$
+Compute $e$ when $z^*=100$, $t_0=0.2$, $t_1=0.36$, $h_0=0.005$ around the kink and $B=0.05$.
+@@ sol
+Dưới thuế $t_0$, người $\theta$ có thu nhập $\theta(1-t_0)^e$, tăng theo $\theta$. Tập $[\theta_0,\theta_1]$ tương ứng với các thu nhập từ $\theta_0(1-t_0)^e=z^*$ đến $\theta_1(1-t_0)^e=z^*\big(\frac{1-t_0}{1-t_1}\big)^e=z^*+\Delta z$. Theo ý trên, đó đúng là những người chọn $z^*$ khi có điểm gãy. Tỷ lệ của họ là tích phân của $h_0$ trên $[z^*,z^*+\Delta z]$.
+
+Số: $\Delta z=B/h_0=10$, nên $\big(\frac{0.8}{0.64}\big)^e=1.1$ và $e=\frac{\ln1.1}{\ln1.25}\approx0.427$. Công thức gần đúng bậc nhất $\frac{\Delta z/z^*}{\Delta t/(1-t_0)}$ cho $0.1/0.2=0.5$, vì điểm gãy này không nhỏ. Đây là cách Saez (2010) ước lượng độ co giãn từ lượng người tụ lại.
+===
+Under the tax $t_0$, person $\theta$ earns $\theta(1-t_0)^e$, which rises with $\theta$. The set $[\theta_0,\theta_1]$ corresponds to incomes from $\theta_0(1-t_0)^e=z^*$ to $\theta_1(1-t_0)^e=z^*\big(\frac{1-t_0}{1-t_1}\big)^e=z^*+\Delta z$. By the previous part these are exactly the people who choose $z^*$ when there is a kink. Their fraction is the integral of $h_0$ over $[z^*,z^*+\Delta z]$.
+
+Numbers: $\Delta z=B/h_0=10$, so $\big(\frac{0.8}{0.64}\big)^e=1.1$ and $e=\frac{\ln1.1}{\ln1.25}\approx0.427$. The first-order formula $\frac{\Delta z/z^*}{\Delta t/(1-t_0)}$ gives $0.1/0.2=0.5$, because this kink is not small. This is how Saez (2010) estimates the elasticity from the amount of bunching.
+@@ part 6
+Người nghiên cứu chỉ thấy phân phối thu nhập $H$ dưới thuế có điểm gãy: mật độ $h$ ở hai bên $z^*$ và khối lượng $B>0$ tại $z^*$. Chứng minh rằng với **mọi** $e'>0$, có một phân phối của $\theta$ làm mô hình với độ co giãn $e'$ sinh ra đúng $H$. Ý trên đã dùng thêm thông tin nào?
+===
+The researcher sees only the income distribution $H$ under the kinked tax: the density $h$ on the two sides of $z^*$ and the mass $B>0$ at $z^*$. Prove that for **every** $e'>0$ there is a distribution of $\theta$ for which the model with elasticity $e'$ generates exactly $H$. Which extra information did the previous part use?
+@@ hint
+Đảo công thức của $z(\theta)$ ở hai bên điểm gãy, rồi đặt khối lượng $B$ vào khoảng còn lại.
+===
+Invert the formula for $z(\theta)$ on the two sides of the kink, then place the mass $B$ on the interval that is left.
+@@ sol
+Cố định $e'>0$ và đặt $\theta'_0=z^*(1-t_0)^{-e'}<\theta'_1=z^*(1-t_1)^{-e'}$. Chọn mật độ
+$$f(\theta)=\begin{cases}(1-t_0)^{e'}h\big(\theta(1-t_0)^{e'}\big)&\theta<\theta'_0,\\(1-t_1)^{e'}h\big(\theta(1-t_1)^{e'}\big)&\theta>\theta'_1,\end{cases}$$
+và trên $[\theta'_0,\theta'_1]$, một khoảng có độ dài dương, một mật độ bất kỳ có tổng khối lượng $B$. Theo công thức đổi biến, tổng khối lượng của $f$ bằng $1$, và theo ý thứ hai mô hình với $(e',f)$ sinh ra mật độ $h$ ở hai bên và khối lượng $B$ tại $z^*$. Nếu $h$ có giới hạn dương ở hai bên $z^*$, còn chọn được $f$ liên tục và dương: trên một khoảng, có hàm liên tục dương với giá trị cho trước ở hai đầu và tích phân $B>0$ tùy ý.
+
+Vậy chỉ riêng dữ liệu này không xác định $e$. Ý trước đã coi $h_0$ trong khoảng $[z^*,z^*+\Delta z]$ là biết, trong khi khoảng đó là phần phân phối mà dữ liệu không cho thấy. Khi $e'$ lớn, khoảng $[\theta'_0,\theta'_1]$ dài và mật độ cần thiết trong đó thấp; khi $e'$ nhỏ thì ngược lại. Một giả định về mật độ (trơn qua điểm gãy, hoặc có chặn trên và chặn dưới) mới biến lượng tụ lại thành một ước lượng hoặc một khoảng cho $e$. Đây là lập luận của Blomquist, Newey, Kumar và Liang (2021). Nguồn thông tin khác là sự thay đổi của biểu thuế theo thời gian hay giữa các nhóm.
+===
+Fix $e'>0$ and let $\theta'_0=z^*(1-t_0)^{-e'}<\theta'_1=z^*(1-t_1)^{-e'}$. Choose the density
+$$f(\theta)=\begin{cases}(1-t_0)^{e'}h\big(\theta(1-t_0)^{e'}\big)&\theta<\theta'_0,\\(1-t_1)^{e'}h\big(\theta(1-t_1)^{e'}\big)&\theta>\theta'_1,\end{cases}$$
+and on $[\theta'_0,\theta'_1]$, an interval of positive length, any density with total mass $B$. By a change of variables the total mass of $f$ is $1$, and by the second part the model with $(e',f)$ generates the density $h$ on both sides and the mass $B$ at $z^*$. If $h$ has positive limits on the two sides of $z^*$, $f$ can even be chosen continuous and positive: on an interval there is a continuous positive function with given values at the two ends and any given integral $B>0$.
+
+So these data alone do not determine $e$. The previous part treated $h_0$ on $[z^*,z^*+\Delta z]$ as known, while this is the part of the distribution that the data do not show. When $e'$ is large, the interval $[\theta'_0,\theta'_1]$ is long and the density needed there is low; when $e'$ is small the opposite holds. Only an assumption on the density (smooth through the kink, or bounded above and below) turns the amount of bunching into an estimate or an interval for $e$. This is the argument of Blomquist, Newey, Kumar and Liang (2021). Another source of information is variation in the tax schedule over time or between groups.
+@@ q Bảo hiểm theo chỉ số thời tiết | Insurance on a weather index
+Một nông dân có tài sản $w$ và có thể mất $L>0$. Hợp đồng chỉ số trả $\alpha\ge0$ khi lượng mưa thấp, bất kể nông dân có mất mùa hay không, và có phí $mq\alpha$, trong đó $q$ là xác suất mưa thấp, $m\ge1$ và $mq<1$. Xác suất của bốn trạng thái:
+
+- mất mùa và mưa thấp: $p-r$; mất mùa và mưa bình thường: $r$;
+- được mùa và mưa thấp: $q-p+r$; được mùa và mưa bình thường: $1-q-r$.
+
+Lợi ích $u:\mathbb{R}\to\mathbb{R}$ khả vi liên tục, $u'>0$, lõm ngặt.
+===
+A farmer has wealth $w$ and may lose $L>0$. An index contract pays $\alpha\ge0$ when rainfall is low, whether or not the farmer has a crop loss, and costs $mq\alpha$, where $q$ is the probability of low rainfall, $m\ge1$ and $mq<1$. The probabilities of the four states are:
+
+- crop loss and low rainfall: $p-r$; crop loss and normal rainfall: $r$;
+- no loss and low rainfall: $q-p+r$; no loss and normal rainfall: $1-q-r$.
+
+Utility $u:\mathbb{R}\to\mathbb{R}$ is continuously differentiable and strictly concave with $u'>0$.
+@@ cards expected-utility risk-aversion portfolio-insurance
+@@ part 5
+Chỉ số hoàn hảo: $r=0$ và $p=q$, $0<q<1$. Chứng minh nông dân mua $\alpha^*=L$ nếu $m=1$ và $\alpha^*<L$ nếu $m>1$.
+===
+A perfect index: $r=0$ and $p=q$, $0<q<1$. Prove that the farmer buys $\alpha^*=L$ if $m=1$ and $\alpha^*<L$ if $m>1$.
+@@ sol
+Lợi ích kỳ vọng là $U(\alpha)=q\,u(w-L+(1-mq)\alpha)+(1-q)u(w-mq\alpha)$, lõm ngặt theo $\alpha$. Tại $\alpha=L$ hai mức tài sản bằng nhau, nên
+$$U'(L)=u'(w-mqL)\,[q(1-mq)-(1-q)mq]=q(1-m)\,u'(w-mqL).$$
+Nếu $m=1$, $U'(L)=0$ và $\alpha^*=L$ là nghiệm duy nhất. Nếu $m>1$, $U'(L)<0$; vì $U$ lõm, mọi $\alpha\ge L$ đều kém hơn một điểm nhỏ hơn $L$, và nghiệm trên $[0,L]$ (tồn tại vì đoạn này compact) thỏa $\alpha^*<L$.
+===
+Expected utility is $U(\alpha)=q\,u(w-L+(1-mq)\alpha)+(1-q)u(w-mq\alpha)$, strictly concave in $\alpha$. At $\alpha=L$ the two wealth levels are equal, so
+$$U'(L)=u'(w-mqL)\,[q(1-mq)-(1-q)mq]=q(1-m)\,u'(w-mqL).$$
+If $m=1$, $U'(L)=0$ and $\alpha^*=L$ is the unique solution. If $m>1$, $U'(L)<0$; since $U$ is concave, every $\alpha\ge L$ is worse than some point below $L$, and the solution on $[0,L]$ (which exists because the interval is compact) satisfies $\alpha^*<L$.
+@@ part 8
+Từ đây cả bốn xác suất đều dương. Chứng minh $\alpha^*<L$ với mọi $m\ge1$. Với $m=1$, chứng minh $\alpha^*>0$ khi và chỉ khi mất mùa và mưa thấp tương quan dương, tức $p-r>pq$.
+===
+From here on all four probabilities are positive. Prove that $\alpha^*<L$ for every $m\ge1$. For $m=1$, prove that $\alpha^*>0$ if and only if crop loss and low rainfall are positively correlated, that is $p-r>pq$.
+@@ hint
+Tính $U'(L)$ và so mọi lợi ích biên với $u'(w-mqL)$. Rồi tính $U'(0)$ khi $m=1$ và đặt nhân tử chung $u'(w-L)-u'(w)$.
+===
+Compute $U'(L)$ and compare every marginal utility with $u'(w-mqL)$. Then compute $U'(0)$ at $m=1$ and factor out $u'(w-L)-u'(w)$.
+@@ sol
+Với $W$ là tài sản cuối kỳ,
+$$U'(\alpha)=(1-mq)\,E[u'(W)\mathbf 1_{\text{low}}]-mq\,E[u'(W)\mathbf 1_{\text{normal}}],$$
+trong đó $\mathbf 1_{\text{low}}$ và $\mathbf 1_{\text{normal}}$ chỉ mưa thấp và mưa bình thường.
+
+*Tại $\alpha=L$.* Khi mưa thấp, tài sản là $w-mqL$ nếu mất mùa và $w+(1-mq)L$ nếu không, nên $u'(W)\le u'(w-mqL)$, chặt ở trạng thái thứ hai. Khi mưa bình thường, tài sản là $w-L-mqL$ hoặc $w-mqL$, nên $u'(W)\ge u'(w-mqL)$, chặt ở trạng thái mất mùa. Vậy
+$$U'(L)<u'(w-mqL)\,[(1-mq)q-mq(1-q)]=q(1-m)\,u'(w-mqL)\le0.$$
+Vì $U$ lõm ngặt, nghiệm tồn tại, duy nhất và $\alpha^*<L$.
+
+*Tại $\alpha=0$, $m=1$.* Tài sản là $w-L$ hoặc $w$, nên $U'(0)$ bằng
+$$(1-q)\big[(p-r)u'(w-L)+(q-p+r)u'(w)\big]-q\big[r\,u'(w-L)+(1-q-r)u'(w)\big].$$
+Hệ số của $u'(w-L)$ là $(1-q)(p-r)-qr=p-r-pq$, hệ số của $u'(w)$ là $(1-q)(q-p+r)-q(1-q-r)=-(p-r-pq)$. Do đó
+$$U'(0)=(p-r-pq)\,[u'(w-L)-u'(w)],$$
+và ngoặc vuông dương vì $u$ lõm ngặt. Vì $U$ lõm ngặt, $\alpha^*>0\iff U'(0)>0\iff p-r>pq$. Vế cuối nói xác suất cùng xảy ra lớn hơn tích hai xác suất.
+===
+With $W$ the final wealth,
+$$U'(\alpha)=(1-mq)\,E[u'(W)\mathbf 1_{\text{low}}]-mq\,E[u'(W)\mathbf 1_{\text{normal}}],$$
+where $\mathbf 1_{\text{low}}$ and $\mathbf 1_{\text{normal}}$ indicate low and normal rainfall.
+
+*At $\alpha=L$.* With low rainfall, wealth is $w-mqL$ after a crop loss and $w+(1-mq)L$ otherwise, so $u'(W)\le u'(w-mqL)$, strictly in the second state. With normal rainfall, wealth is $w-L-mqL$ or $w-mqL$, so $u'(W)\ge u'(w-mqL)$, strictly in the state with a loss. Hence
+$$U'(L)<u'(w-mqL)\,[(1-mq)q-mq(1-q)]=q(1-m)\,u'(w-mqL)\le0.$$
+Since $U$ is strictly concave, the solution exists, is unique, and $\alpha^*<L$.
+
+*At $\alpha=0$, $m=1$.* Wealth is $w-L$ or $w$, so $U'(0)$ equals
+$$(1-q)\big[(p-r)u'(w-L)+(q-p+r)u'(w)\big]-q\big[r\,u'(w-L)+(1-q-r)u'(w)\big].$$
+The coefficient of $u'(w-L)$ is $(1-q)(p-r)-qr=p-r-pq$, and that of $u'(w)$ is $(1-q)(q-p+r)-q(1-q-r)=-(p-r-pq)$. Therefore
+$$U'(0)=(p-r-pq)\,[u'(w-L)-u'(w)],$$
+and the square bracket is positive because $u$ is strictly concave. Since $U$ is strictly concave, $\alpha^*>0\iff U'(0)>0\iff p-r>pq$. The last inequality says that the probability of the two events together exceeds the product of their probabilities.
+@@ part 8
+Cho $u(x)=-e^{-Ax}$, $A>0$. Tìm $\alpha^*(A)$ dưới dạng đóng. Chứng minh $\alpha^*(A)\to0$ khi $A\to\infty$, và nếu $m>1$ thì $\alpha^*(A)=0$ khi $A$ đủ nhỏ. Kết luận gì về quan hệ giữa cầu bảo hiểm và mức ngại rủi ro khi $1<m<\frac{p-r}{pq}$?
+===
+Let $u(x)=-e^{-Ax}$, $A>0$. Find $\alpha^*(A)$ in closed form. Prove that $\alpha^*(A)\to0$ as $A\to\infty$, and that if $m>1$ then $\alpha^*(A)=0$ for small $A$. What follows for the relation between demand for insurance and risk aversion when $1<m<\frac{p-r}{pq}$?
+@@ sol
+Đặt $P_1=(p-r)e^{AL}+(q-p+r)$ và $P_0=r\,e^{AL}+(1-q-r)$. Bỏ nhân tử dương $Ae^{-Aw}$, $U'(\alpha)$ có dấu của
+$$(1-mq)P_1e^{-A(1-mq)\alpha}-mq\,P_0e^{Amq\alpha}.$$
+Biểu thức này bằng $0$ khi $e^{A\alpha}=\frac{(1-mq)P_1}{mq\,P_0}$, nên
+$$\alpha^*(A)=\max\Big\{0,\ \frac1A\ln\frac{(1-mq)P_1}{mq\,P_0}\Big\}.$$
+
+*$A\to\infty$.* $P_1/P_0\to(p-r)/r$, hữu hạn vì $r>0$. Logarit trong $\alpha^*$ bị chặn, nên $\alpha^*(A)\to0$.
+
+*$A\to0$.* $P_1\to q$, $P_0\to1-q$, và tỷ số trong logarit tiến về $\frac{1-mq}{m(1-q)}$, nhỏ hơn $1$ đúng khi $m>1$. Vậy $\alpha^*(A)=0$ khi $A$ đủ nhỏ.
+
+*Ở giữa.* $\alpha^*(A)>0$ khi và chỉ khi $(1-mq)P_1>mq\,P_0$, tức
+$$e^{AL}\,[(p-r)-mpq]>mq(1-p)-(q-p+r).$$
+Nếu $m<\frac{p-r}{pq}$, ngoặc vuông dương và bất đẳng thức đúng khi $A$ đủ lớn. Cầu bằng $0$ với người ít ngại rủi ro, dương ở giữa, rồi giảm về $0$. Nó **không đơn điệu** theo mức ngại rủi ro.
+===
+Let $P_1=(p-r)e^{AL}+(q-p+r)$ and $P_0=r\,e^{AL}+(1-q-r)$. Dropping the positive factor $Ae^{-Aw}$, $U'(\alpha)$ has the sign of
+$$(1-mq)P_1e^{-A(1-mq)\alpha}-mq\,P_0e^{Amq\alpha}.$$
+This is $0$ when $e^{A\alpha}=\frac{(1-mq)P_1}{mq\,P_0}$, so
+$$\alpha^*(A)=\max\Big\{0,\ \frac1A\ln\frac{(1-mq)P_1}{mq\,P_0}\Big\}.$$
+
+*$A\to\infty$.* $P_1/P_0\to(p-r)/r$, which is finite because $r>0$. The logarithm in $\alpha^*$ stays bounded, so $\alpha^*(A)\to0$.
+
+*$A\to0$.* $P_1\to q$, $P_0\to1-q$, and the ratio inside the logarithm tends to $\frac{1-mq}{m(1-q)}$, which is below $1$ exactly when $m>1$. Hence $\alpha^*(A)=0$ for small $A$.
+
+*In between.* $\alpha^*(A)>0$ if and only if $(1-mq)P_1>mq\,P_0$, that is
+$$e^{AL}\,[(p-r)-mpq]>mq(1-p)-(q-p+r).$$
+If $m<\frac{p-r}{pq}$, the square bracket is positive and the inequality holds for large $A$. Demand is $0$ for people with low risk aversion, positive in between, and then falls back to $0$. It is **not monotone** in risk aversion.
+@@ part 4
+Cho $L=50$, $p=q=0.2$, $r=0.05$, $m=1.25$. Tính $\alpha^*$ tại $A=0.005,\ 0.02,\ 0.05,\ 0.2$. Giải thích bằng trạng thái xấu nhất vì sao người rất ngại rủi ro mua ít. Một chương trình thấy ít nông dân mua hợp đồng loại này có nên kết luận rằng họ không hiểu bảo hiểm?
+===
+Let $L=50$, $p=q=0.2$, $r=0.05$, $m=1.25$. Compute $\alpha^*$ at $A=0.005,\ 0.02,\ 0.05,\ 0.2$. Use the worst state to explain why a very risk averse person buys little. A programme finds that few farmers buy such contracts. Should it conclude that they do not understand insurance?
+@@ sol
+$mq=0.25$, và $\alpha^*=\max\{0,\frac1A\ln\frac{3P_1}{P_0}\}$ với $P_1=0.15e^{50A}+0.05$, $P_0=0.05e^{50A}+0.75$. Kết quả lần lượt là $0$, $21.9$, $28.4$, $11.0$. Ngưỡng để mua là $e^{50A}>1.5$, tức $A>0.0081$.
+
+Trạng thái xấu nhất là mất mùa mà mưa bình thường: hợp đồng không trả, nông dân vẫn đóng phí, và còn $w-L-mq\alpha$. Mỗi đơn vị bảo hiểm làm trạng thái này xấu thêm. Khi $A$ lớn, chỉ trạng thái này còn đáng kể. Vì thế tỷ lệ mua thấp phù hợp với hành vi hợp lý khi hợp đồng có rủi ro cơ sở, và nhóm ngại rủi ro nhất có thể là nhóm từ chối nhiều nhất. Đây là ý chính của Clarke (2016). Muốn kết luận về hiểu biết, chương trình cần đo rủi ro cơ sở ($r$) và phí ($m$) trước.
+===
+$mq=0.25$, and $\alpha^*=\max\{0,\frac1A\ln\frac{3P_1}{P_0}\}$ with $P_1=0.15e^{50A}+0.05$, $P_0=0.05e^{50A}+0.75$. The values are $0$, $21.9$, $28.4$, $11.0$. The threshold for buying is $e^{50A}>1.5$, that is $A>0.0081$.
+
+The worst state is a crop loss with normal rainfall: the contract does not pay, the farmer has still paid the premium, and keeps $w-L-mq\alpha$. Each unit of insurance makes this state worse. For large $A$ only this state matters. So low take-up is consistent with rational behaviour when the contract carries basis risk, and the most risk averse group may be the one that refuses most often. This is the main point of Clarke (2016). To draw a conclusion about understanding, the programme first has to measure basis risk ($r$) and the loading ($m$).
+@@ q Vết đen mặt trời | Sunspots
+Có $I$ người, $L$ hàng và $S\ge2$ trạng thái với xác suất chung $\pi_s>0$. Trạng thái là một tín hiệu không liên quan gì đến nền kinh tế: hàng tồn đầu $\omega_i\gg0$ và lợi ích $v_i$ như nhau ở mọi trạng thái. Lợi ích kỳ vọng là $\sum_s\pi_sv_i(x_{is})$, với $v_i$ liên tục, tăng ngặt theo từng hàng và lõm ngặt. Đặt $\bar\omega=\sum_i\omega_i$. Nền kinh tế không có trạng thái, với cùng $(v_i,\omega_i)$, gọi là nền kinh tế chắc chắn.
+===
+There are $I$ people, $L$ goods and $S\ge2$ states with common probabilities $\pi_s>0$. The state is a signal unrelated to the economy: endowments $\omega_i\gg0$ and utilities $v_i$ are the same in every state. Expected utility is $\sum_s\pi_sv_i(x_{is})$, where $v_i$ is continuous, strictly increasing in each good and strictly concave. Let $\bar\omega=\sum_i\omega_i$. The economy without states and with the same $(v_i,\omega_i)$ is called the certainty economy.
+@@ cards arrow-debreu-securities first-welfare-theorem excess-demand-smd
+@@ part 7
+Mọi hàng theo trạng thái được mua bán trước khi biết tín hiệu (thị trường đầy đủ). Chứng minh rằng ở mọi cân bằng Arrow–Debreu, $x_{is}$ không phụ thuộc $s$.
+===
+All state-contingent goods are traded before the signal is known (complete markets). Prove that in every Arrow–Debreu equilibrium $x_{is}$ does not depend on $s$.
+@@ hint
+Nếu $x_{is}$ thay đổi theo $s$, thay nó bằng trung bình theo trạng thái và dùng định lý phúc lợi thứ nhất.
+===
+If $x_{is}$ varies with $s$, replace it by its mean across states and use the first welfare theorem.
+@@ sol
+Lợi ích tăng ngặt nên không bão hòa địa phương, và định lý phúc lợi thứ nhất cho phân bổ cân bằng $x$ hiệu quả Pareto trong nền kinh tế có $LS$ hàng.
+
+Giả sử có người $j$ với $x_{js}$ không là hằng số. Đặt $\bar x_i=\sum_s\pi_sx_{is}$ và cho người $i$ tiêu dùng $\bar x_i$ ở mọi trạng thái. Phân bổ này khả thi ở mỗi trạng thái:
+$$\sum_i\bar x_i=\sum_s\pi_s\sum_ix_{is}\le\sum_s\pi_s\bar\omega=\bar\omega.$$
+Theo Jensen, $v_i(\bar x_i)\ge\sum_s\pi_sv_i(x_{is})$ với mọi $i$, và chặt với $j$ vì $v_j$ lõm ngặt, $\pi_s>0$ và $x_{js}$ không hằng. Vậy $x$ không hiệu quả, mâu thuẫn.
+===
+Utility is strictly increasing, hence locally nonsatiated, and the first welfare theorem makes the equilibrium allocation $x$ Pareto efficient in the economy with $LS$ goods.
+
+Suppose some person $j$ has $x_{js}$ that is not constant. Let $\bar x_i=\sum_s\pi_sx_{is}$ and give person $i$ the bundle $\bar x_i$ in every state. This allocation is feasible in each state:
+$$\sum_i\bar x_i=\sum_s\pi_s\sum_ix_{is}\le\sum_s\pi_s\bar\omega=\bar\omega.$$
+By Jensen, $v_i(\bar x_i)\ge\sum_s\pi_sv_i(x_{is})$ for all $i$, strictly for $j$ because $v_j$ is strictly concave, $\pi_s>0$ and $x_{js}$ is not constant. So $x$ is not efficient, a contradiction.
+@@ part 7
+Chứng minh: nếu $(p,x)$ là cân bằng của nền kinh tế chắc chắn, thì giá $P_s=\pi_sp$ và tiêu dùng $x_{is}=x_i$ là một cân bằng Arrow–Debreu. Ngược lại, nếu thêm $v_i$ khả vi và tiêu dùng cân bằng dương ở mọi hàng, thì mọi cân bằng Arrow–Debreu có dạng đó.
+===
+Prove: if $(p,x)$ is an equilibrium of the certainty economy, then prices $P_s=\pi_sp$ and consumption $x_{is}=x_i$ form an Arrow–Debreu equilibrium. Conversely, if in addition $v_i$ is differentiable and equilibrium consumption is positive in every good, every Arrow–Debreu equilibrium has this form.
+@@ sol
+*Chiều thuận.* Thị trường cân bằng ở mỗi trạng thái. Xét kế hoạch $(y_s)$ mà người $i$ mua được: $\sum_s\pi_sp\cdot y_s\le\sum_s\pi_sp\cdot\omega_i=p\cdot\omega_i$. Trung bình $\bar y=\sum_s\pi_sy_s$ thỏa $p\cdot\bar y\le p\cdot\omega_i$, nên $v_i(\bar y)\le v_i(x_i)$. Theo Jensen $\sum_s\pi_sv_i(y_s)\le v_i(\bar y)\le v_i(x_i)$. Vậy tiêu dùng $x_i$ ở mọi trạng thái là tối ưu.
+
+*Chiều ngược.* Theo ý trước $x_{is}=x_i$. Vì $x_i\gg0$ và $v_i$ khả vi, điều kiện bậc nhất với nhân tử $\lambda_i$ là $\pi_s\nabla v_i(x_i)=\lambda_iP_s$. Lợi ích tăng ngặt và lõm nên $\nabla v_i(x_i)\gg0$, do đó $\lambda_i>0$ và $P_s/\pi_s=\nabla v_i(x_i)/\lambda_i=:p$ không phụ thuộc $s$. Ràng buộc ngân sách chặt trở thành $p\cdot x_i=p\cdot\omega_i$. Nếu có $y$ với $p\cdot y\le p\cdot\omega_i$ và $v_i(y)>v_i(x_i)$, thì tiêu dùng $y$ ở mọi trạng thái cũng mua được và tốt hơn, trái với tối ưu. Vậy $(p,x)$ là cân bằng của nền kinh tế chắc chắn.
+===
+*Forward.* Markets clear in each state. Take a plan $(y_s)$ that person $i$ can afford: $\sum_s\pi_sp\cdot y_s\le\sum_s\pi_sp\cdot\omega_i=p\cdot\omega_i$. The mean $\bar y=\sum_s\pi_sy_s$ satisfies $p\cdot\bar y\le p\cdot\omega_i$, so $v_i(\bar y)\le v_i(x_i)$. By Jensen $\sum_s\pi_sv_i(y_s)\le v_i(\bar y)\le v_i(x_i)$. So consuming $x_i$ in every state is optimal.
+
+*Converse.* By the previous part $x_{is}=x_i$. Since $x_i\gg0$ and $v_i$ is differentiable, the first-order condition with multiplier $\lambda_i$ is $\pi_s\nabla v_i(x_i)=\lambda_iP_s$. Utility is strictly increasing and concave, so $\nabla v_i(x_i)\gg0$, hence $\lambda_i>0$ and $P_s/\pi_s=\nabla v_i(x_i)/\lambda_i=:p$ does not depend on $s$. The binding budget constraint becomes $p\cdot x_i=p\cdot\omega_i$. If some $y$ had $p\cdot y\le p\cdot\omega_i$ and $v_i(y)>v_i(x_i)$, then consuming $y$ in every state would be affordable and better, which contradicts optimality. So $(p,x)$ is an equilibrium of the certainty economy.
+@@ part 6
+Bây giờ không có tài sản nào: chỉ có thị trường giao ngay mở ở mỗi trạng thái, sau khi biết tín hiệu. Giả sử nền kinh tế chắc chắn có hai cân bằng với phân bổ khác nhau. Chứng minh có một cân bằng mà tiêu dùng phụ thuộc vào tín hiệu, và cân bằng đó không hiệu quả Pareto xét trước khi biết tín hiệu. Chỗ nào trong chứng minh của ý thứ nhất không còn dùng được?
+===
+Now there are no assets: only spot markets open in each state, after the signal is known. Suppose the certainty economy has two equilibria with different allocations. Prove that there is an equilibrium in which consumption depends on the signal, and that it is not Pareto efficient before the signal is known. Which step in the proof of the first part no longer applies?
+@@ sol
+Gọi hai cân bằng là $(p,x)$ và $(p',x')$, $x\ne x'$. Cho giá giao ngay là $p$ ở trạng thái $1$ và $p'$ ở mọi trạng thái khác, với phân bổ tương ứng. Ở mỗi trạng thái, ngân sách của người $i$ là ngân sách của nền kinh tế chắc chắn, nên mỗi người tối ưu và mọi thị trường cân bằng. Mọi người tin rằng tín hiệu quyết định giá, và niềm tin đó đúng.
+
+Phân bổ thay $x_{is}$ bằng $\bar x_i=\pi_1x_i+(1-\pi_1)x'_i$ khả thi ở mọi trạng thái. Theo Jensen không ai bị thiệt, và mọi người có $x_i\ne x'_i$ lợi hơn ngặt; có ít nhất một người như vậy. Cân bằng không hiệu quả.
+
+Chứng minh ở ý thứ nhất dùng định lý phúc lợi thứ nhất, mà định lý này cần mỗi người chịu **một** ràng buộc ngân sách với một hệ giá cho mọi hàng theo trạng thái. Ở đây mỗi trạng thái có một ràng buộc riêng, và không ai chuyển được thu nhập giữa các trạng thái. Kết quả thuộc về Cass và Shell (1983).
+===
+Call the two equilibria $(p,x)$ and $(p',x')$, $x\ne x'$. Let spot prices be $p$ in state $1$ and $p'$ in every other state, with the corresponding allocations. In each state the budget of person $i$ is the budget of the certainty economy, so everyone optimizes and all markets clear. Everyone believes that the signal determines prices, and the belief is correct.
+
+The allocation that replaces $x_{is}$ by $\bar x_i=\pi_1x_i+(1-\pi_1)x'_i$ is feasible in every state. By Jensen nobody loses, and every person with $x_i\ne x'_i$ gains strictly; there is at least one. The equilibrium is not efficient.
+
+The proof of the first part uses the first welfare theorem, which needs each person to face **one** budget constraint with one price system for all state-contingent goods. Here each state has its own constraint, and nobody can move income between states. The result is due to Cass and Shell (1983).
+@@ part 5
+Lấy $v_1=-\frac{343}{x^2}-\frac8{y^2}$, $\omega_1=(1,0)$ và $v_2=-\frac8{x^2}-\frac{343}{y^2}$, $\omega_2=(0,1)$, một nền kinh tế có cân bằng tại $p_x/p_y\in\{\frac18,1,8\}$. (Ở đây $\omega_i$ có tọa độ bằng $0$, nhưng lập luận ở ý trước vẫn đúng.) Hai trạng thái có xác suất $\frac12$; giá giao ngay là $\frac18$ ở trạng thái $1$ và $8$ ở trạng thái $2$. Tính lợi ích kỳ vọng của người $1$, rồi tính người đó sẵn sàng bỏ bao nhiêu phần trăm của gói trung bình để tránh tín hiệu.
+===
+Take $v_1=-\frac{343}{x^2}-\frac8{y^2}$, $\omega_1=(1,0)$ and $v_2=-\frac8{x^2}-\frac{343}{y^2}$, $\omega_2=(0,1)$, an economy with equilibria at $p_x/p_y\in\{\frac18,1,8\}$. (Here $\omega_i$ has a zero coordinate, but the argument of the previous part still holds.) Two states have probability $\frac12$; the spot price is $\frac18$ in state $1$ and $8$ in state $2$. Compute the expected utility of person $1$, then the percentage of the mean bundle that this person would give up to avoid the signal.
+@@ hint
+Điều kiện bậc nhất cho $x:y=7p_x^{-1/3}:2p_y^{-1/3}$ với người $1$. Lợi ích thuần nhất bậc $-2$.
+===
+The first-order condition gives $x:y=7p_x^{-1/3}:2p_y^{-1/3}$ for person $1$. Utility is homogeneous of degree $-2$.
+@@ sol
+Với giá $(1,8)$: $x:y=7:1$, thu nhập $1=7k+8k$, nên người $1$ có $\big(\frac7{15},\frac1{15}\big)$ và $v_1=-1575-1800=-3375$. Với giá $(8,1)$: $x:y=3.5:2$, thu nhập $8=28k+2k$, nên người $1$ có $\big(\frac{14}{15},\frac8{15}\big)$ và $v_1=-393.75-28.125=-421.875$. Lợi ích kỳ vọng là $-1898.4$.
+
+Gói trung bình là $\big(\frac7{10},\frac3{10}\big)$, cho $v_1=-700-88.9=-788.9$. Vì $v_1$ thuần nhất bậc $-2$, nhận $k$ lần gói trung bình cho $-788.9/k^2$. Bằng $-1898.4$ khi $k=\sqrt{788.9/1898.4}\approx0.645$. Người $1$ sẵn sàng bỏ khoảng $35.5\%$ gói trung bình. Theo đối xứng, người $2$ cũng vậy.
+
+Nếu quyền nhận hàng theo tín hiệu được mua bán trước khi biết tín hiệu, hai ý đầu đưa nền kinh tế về một trong ba cân bằng chắc chắn, và phân bổ lại hiệu quả. Điều đó không có nghĩa là ai cũng lợi hơn: ở cân bằng với giá $\frac18$, người $1$ có $-3375$, kém hơn khi có tín hiệu.
+===
+At prices $(1,8)$: $x:y=7:1$, income $1=7k+8k$, so person $1$ gets $\big(\frac7{15},\frac1{15}\big)$ and $v_1=-1575-1800=-3375$. At prices $(8,1)$: $x:y=3.5:2$, income $8=28k+2k$, so person $1$ gets $\big(\frac{14}{15},\frac8{15}\big)$ and $v_1=-393.75-28.125=-421.875$. Expected utility is $-1898.4$.
+
+The mean bundle is $\big(\frac7{10},\frac3{10}\big)$, with $v_1=-700-88.9=-788.9$. Since $v_1$ is homogeneous of degree $-2$, receiving $k$ times the mean bundle gives $-788.9/k^2$. This equals $-1898.4$ at $k=\sqrt{788.9/1898.4}\approx0.645$. Person $1$ would give up about $35.5\%$ of the mean bundle. By symmetry so would person $2$.
+
+If claims contingent on the signal are traded before it is known, the first two parts bring the economy back to one of the three certainty equilibria, and the allocation is efficient again. This does not mean that everyone gains: at the equilibrium with price $\frac18$ person $1$ gets $-3375$, which is worse than with the signal.
+@@ q Hộ gia đình hai người và kiểm định đối xứng | A two-person household and the symmetry test
+Một hộ có hai người với lợi ích $u_1,u_2:\mathbb{R}^L_+\to\mathbb{R}$ liên tục, tăng ngặt và lõm. Hộ luôn chọn kết quả hiệu quả: với trọng số $\mu\in(0,1)$, hộ giải
+$$\max\ \mu u_1(x_1)+(1-\mu)u_2(x_2)\quad\text{s.t. } p\cdot(x_1+x_2)\le w,\ x_1,x_2\ge0.$$
+Gọi $X(p,w,\mu)$ là tổng cầu $x_1+x_2$, giả sử duy nhất và khả vi liên tục. Người nghiên cứu chỉ thấy tổng cầu của hộ.
+===
+A household has two members with utilities $u_1,u_2:\mathbb{R}^L_+\to\mathbb{R}$ that are continuous, strictly increasing and concave. The household always reaches an efficient outcome: with a weight $\mu\in(0,1)$ it solves
+$$\max\ \mu u_1(x_1)+(1-\mu)u_2(x_2)\quad\text{s.t. } p\cdot(x_1+x_2)\le w,\ x_1,x_2\ge0.$$
+Let $X(p,w,\mu)$ be total demand $x_1+x_2$, assumed unique and continuously differentiable. The researcher sees only total household demand.
+@@ cards slutsky integrability gorman-aggregation berge-maximum
+@@ part 6
+Giả sử $\mu$ là hằng số. Chứng minh hộ cư xử như một người tiêu dùng, và ma trận Slutsky $\Sigma=D_pX+D_wX\,X^\top$ đối xứng, nửa xác định âm.
+===
+Suppose $\mu$ is constant. Prove that the household behaves like a single consumer and that the Slutsky matrix $\Sigma=D_pX+D_wX\,X^\top$ is symmetric and negative semidefinite.
+@@ sol
+Đặt $U_\mu(X)=\max\{\mu u_1(x_1)+(1-\mu)u_2(X-x_1):0\le x_1\le X\}$. Tập lựa chọn compact, nên cực đại đạt được. Tương ứng $X\mapsto\{x_1:0\le x_1\le X\}$ liên tục với giá trị compact khác rỗng, nên theo Berge $U_\mu$ liên tục. $U_\mu$ tăng ngặt: khi $X$ tăng, cho phần tăng thêm vào $x_2$. Tối đa hóa theo hai bước, trước hết chia $X$ rồi chọn $X$, bài toán của hộ là
+$$\max U_\mu(X)\quad\text{s.t. }p\cdot X\le w,\ X\ge0.$$
+Đây là bài toán của một người tiêu dùng có lợi ích liên tục, không bão hòa địa phương, với cầu duy nhất và khả vi liên tục. Thẻ Phương trình Slutsky, phần (b), cho $\Sigma$ đối xứng và nửa xác định âm.
+===
+Let $U_\mu(X)=\max\{\mu u_1(x_1)+(1-\mu)u_2(X-x_1):0\le x_1\le X\}$. The choice set is compact, so the maximum is attained. The correspondence $X\mapsto\{x_1:0\le x_1\le X\}$ is continuous with nonempty compact values, so by Berge $U_\mu$ is continuous. $U_\mu$ is strictly increasing: when $X$ rises, give the increase to $x_2$. Maximizing in two steps, first the division of $X$ and then $X$, the household problem is
+$$\max U_\mu(X)\quad\text{s.t. }p\cdot X\le w,\ X\ge0.$$
+This is the problem of one consumer with a continuous, locally nonsatiated utility and with unique, continuously differentiable demand. The Slutsky card, part (b), makes $\Sigma$ symmetric and negative semidefinite.
+@@ part 7
+Bây giờ trọng số phụ thuộc giá và thu nhập (chẳng hạn qua tiền lương của mỗi người): $\mu=\mu(p,w)$ khả vi liên tục. Cầu quan sát được là $\xi(p,w)=X(p,w,\mu(p,w))$ và $S=D_p\xi+D_w\xi\,\xi^\top$. Chứng minh
+$$S=\Sigma+ab^\top,\qquad a=\partial_\mu X,\quad b=\nabla_p\mu+\partial_w\mu\,\xi,$$
+và $S-S^\top$ có hạng $0$ hoặc $2$.
+===
+Now the weight depends on prices and income (for example through each member's wage): $\mu=\mu(p,w)$ is continuously differentiable. Observed demand is $\xi(p,w)=X(p,w,\mu(p,w))$ and $S=D_p\xi+D_w\xi\,\xi^\top$. Prove that
+$$S=\Sigma+ab^\top,\qquad a=\partial_\mu X,\quad b=\nabla_p\mu+\partial_w\mu\,\xi,$$
+and that $S-S^\top$ has rank $0$ or $2$.
+@@ sol
+Theo quy tắc dây chuyền, $D_p\xi=D_pX+a(\nabla_p\mu)^\top$ và $D_w\xi=D_wX+a\,\partial_w\mu$. Do đó, với $\xi=X$ tại $(p,w)$,
+$$S=D_pX+D_wX\,X^\top+a\big(\nabla_p\mu+\partial_w\mu\,\xi\big)^\top=\Sigma+ab^\top.$$
+Vì $\Sigma$ đối xứng, $S-S^\top=ab^\top-ba^\top$. Ảnh của ma trận này nằm trong không gian sinh bởi $a$ và $b$, nên hạng không quá $2$. Nếu $a,b$ phụ thuộc tuyến tính, nó bằng $0$. Nếu $a,b$ độc lập tuyến tính, chọn $y$ với $b\cdot y=1$, $a\cdot y=0$, và $y'$ với $a\cdot y'=1$, $b\cdot y'=0$. Ma trận đưa $y$ tới $a$ và $y'$ tới $-b$, nên hạng bằng $2$.
+===
+By the chain rule, $D_p\xi=D_pX+a(\nabla_p\mu)^\top$ and $D_w\xi=D_wX+a\,\partial_w\mu$. Hence, with $\xi=X$ at $(p,w)$,
+$$S=D_pX+D_wX\,X^\top+a\big(\nabla_p\mu+\partial_w\mu\,\xi\big)^\top=\Sigma+ab^\top.$$
+Since $\Sigma$ is symmetric, $S-S^\top=ab^\top-ba^\top$. The image of this matrix lies in the span of $a$ and $b$, so its rank is at most $2$. If $a,b$ are linearly dependent, it is $0$. If $a,b$ are linearly independent, choose $y$ with $b\cdot y=1$, $a\cdot y=0$, and $y'$ with $a\cdot y'=1$, $b\cdot y'=0$. The matrix sends $y$ to $a$ and $y'$ to $-b$, so its rank is $2$.
+@@ part 7
+Kết luận về hạng ở ý trên là một điều kiện kiểm định được. Chứng minh rằng khi $L\le4$, **mọi** hàm cầu khả vi thỏa luật Walras và thuần nhất bậc $0$ đều có hạng của $S-S^\top$ không quá $2$. Vậy cần ít nhất năm hàng để điều kiện này loại trừ được điều gì.
+===
+The rank condition of the previous part can be tested. Prove that when $L\le4$, **every** differentiable demand function that satisfies Walras' law and homogeneity of degree $0$ has rank of $S-S^\top$ at most $2$. So at least five goods are needed for this condition to exclude anything.
+@@ hint
+Chứng minh $Sp=0$ và $p^\top S=0$, rồi dùng: ma trận phản đối xứng cấp lẻ có định thức bằng $0$.
+===
+Show that $Sp=0$ and $p^\top S=0$, then use: an antisymmetric matrix of odd order has determinant $0$.
+@@ sol
+Đặt $M=S-S^\top$, phản đối xứng. Thuần nhất bậc $0$ cho $D_p\xi\,p+w\,D_w\xi=0$; với $\xi\cdot p=w$, $Sp=D_p\xi\,p+D_w\xi\,w=0$. Đạo hàm luật Walras cho $p^\top D_p\xi=-\xi^\top$ và $p\cdot D_w\xi=1$, nên $p^\top S=-\xi^\top+\xi^\top=0$. Vậy $Mp=0$.
+
+*Hạng của ma trận phản đối xứng thực là số chẵn.* Với $M^\top=-M$, ảnh của $M$ là phần bù trực giao của $\ker M^\top=\ker M$. Do đó $M$ hạn chế trên ảnh của nó là một ánh xạ khả nghịch vào chính nó, và trong một cơ sở trực chuẩn nó được biểu diễn bằng một ma trận phản đối xứng $N$ cấp $k=\operatorname{rank}M$. Có $\det N=\det N^\top=(-1)^k\det N$. Nếu $k$ lẻ thì $\det N=0$, trái với tính khả nghịch.
+
+Vì $Mp=0$, $\operatorname{rank}M\le L-1$. Khi $L\le4$, hạng là số chẵn không quá $3$, tức không quá $2$. Với $L=5$, hạng có thể bằng $4$, và khi đó dữ liệu bác bỏ mô hình hai người.
+===
+Let $M=S-S^\top$, which is antisymmetric. Homogeneity of degree $0$ gives $D_p\xi\,p+w\,D_w\xi=0$; with $\xi\cdot p=w$, $Sp=D_p\xi\,p+D_w\xi\,w=0$. Differentiating Walras' law gives $p^\top D_p\xi=-\xi^\top$ and $p\cdot D_w\xi=1$, so $p^\top S=-\xi^\top+\xi^\top=0$. Hence $Mp=0$.
+
+*The rank of a real antisymmetric matrix is even.* With $M^\top=-M$, the image of $M$ is the orthogonal complement of $\ker M^\top=\ker M$. So $M$ restricted to its image is an invertible map into itself, and in an orthonormal basis it is represented by an antisymmetric matrix $N$ of order $k=\operatorname{rank}M$. Now $\det N=\det N^\top=(-1)^k\det N$. If $k$ is odd, $\det N=0$, which contradicts invertibility.
+
+Since $Mp=0$, $\operatorname{rank}M\le L-1$. When $L\le4$ the rank is an even number not above $3$, that is at most $2$. With $L=5$ the rank can be $4$, and then the data reject the two-person model.
+@@ part 5
+Cho $L=3$, $u_i(x)=\sum_\ell a_{i\ell}\ln x_\ell$ với $a_1=(\frac12,\frac14,\frac14)$, $a_2=(\frac14,\frac14,\frac12)$ và $\mu=\frac{p_1}{p_1+p_2}$. Tính $S-S^\top$ tại $p=(1,1,1)$, $w=1$. Một nghiên cứu bác bỏ tính đối xứng ở các cặp vợ chồng nhưng không bác bỏ ở người sống một mình. Kết quả đó nói gì?
+===
+Let $L=3$, $u_i(x)=\sum_\ell a_{i\ell}\ln x_\ell$ with $a_1=(\frac12,\frac14,\frac14)$, $a_2=(\frac14,\frac14,\frac12)$ and $\mu=\frac{p_1}{p_1+p_2}$. Compute $S-S^\top$ at $p=(1,1,1)$, $w=1$. A study rejects symmetry for couples but not for people who live alone. What does this say?
+@@ sol
+Người $1$ chi phần $\mu$ của thu nhập và người $2$ chi phần còn lại, nên $X_\ell=\frac w{p_\ell}[\mu a_{1\ell}+(1-\mu)a_{2\ell}]$. (Lợi ích $\ln$ bằng $-\infty$ ở biên, nhưng nghiệm nằm trong và lập luận ở hai ý đầu áp dụng quanh nghiệm.) Tại điểm đã cho, $a=\partial_\mu X=a_1-a_2=(\frac14,0,-\frac14)$ và $b=\nabla_p\mu=(\frac14,-\frac14,0)$. Vậy
+$$S-S^\top=ab^\top-ba^\top=\frac1{16}\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix}.$$
+Hạng bằng $2$ và ma trận khử $p$, đúng như lý thuyết.
+
+Mỗi người có sở thích chuẩn và hộ chọn hiệu quả, nhưng cầu của hộ vi phạm đối xứng. Vậy bác bỏ đối xứng ở các cặp không bác bỏ tính duy lý của từng người. Nó bác bỏ giả thiết hộ có một hàm lợi ích cố định. Browning và Chiappori (1998) thấy đúng mẫu này trong dữ liệu chi tiêu của Canada, và không bác bỏ điều kiện hạng ở các cặp. Hệ quả chính sách: trao tiền cho ai trong hộ có thể làm thay đổi chi tiêu, vì nó thay đổi $\mu$.
+===
+Person $1$ spends the fraction $\mu$ of income and person $2$ the rest, so $X_\ell=\frac w{p_\ell}[\mu a_{1\ell}+(1-\mu)a_{2\ell}]$. (Utility $\ln$ is $-\infty$ at the boundary, but the solution is interior and the argument of the first two parts applies around it.) At the given point $a=\partial_\mu X=a_1-a_2=(\frac14,0,-\frac14)$ and $b=\nabla_p\mu=(\frac14,-\frac14,0)$. Hence
+$$S-S^\top=ab^\top-ba^\top=\frac1{16}\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix}.$$
+The rank is $2$ and the matrix kills $p$, as the theory says.
+
+Each member has standard preferences and the household chooses efficiently, yet household demand violates symmetry. So a rejection of symmetry for couples does not reject the rationality of each person. It rejects the assumption that the household has one fixed utility function. Browning and Chiappori (1998) find exactly this pattern in Canadian expenditure data, and do not reject the rank condition for couples. A policy consequence: who in the household receives a transfer can change spending, because it changes $\mu$.
