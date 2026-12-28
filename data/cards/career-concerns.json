@@ -1,0 +1,488 @@
+{
+ "id": "career-concerns",
+ "layer": 2,
+ "module": "2.4",
+ "order": 10,
+ "title": {
+  "vi": "Động cơ sự nghiệp",
+  "en": "Career concerns"
+ },
+ "hook": {
+  "vi": "Một nghị sĩ, một quản lý quỹ, một giảng viên chưa vào biên chế. Hợp đồng của họ ít gắn thẳng với sản lượng. Vì sao họ vẫn làm việc, và vì sao động cơ đó mạnh nhất khi còn trẻ?",
+  "en": "A member of parliament, a fund manager, an assistant professor without tenure. Their contracts say little about output. Why do they work at all, and why is this motive strongest when they are young?"
+ },
+ "intuition": {
+  "vi": "Thị trường trả lương theo năng lực mà nó ước lượng từ các kết quả đã thấy. Mỗi kết quả gộp năng lực, nỗ lực và may rủi, và người ngoài không tách được ba phần. Vì vậy thêm một chút nỗ lực hôm nay làm thị trường đánh giá năng lực cao hơn, và lương ở mọi kỳ sau tăng.\n\nỞ cân bằng thị trường đoán đúng nỗ lực và trừ nó ra, nên không ai bị lừa. Người lao động vẫn phải làm: nếu nghỉ, kết quả thấp sẽ bị đọc thành năng lực kém. Động cơ này mạnh khi thị trường còn biết ít và tương lai còn dài. Nó yếu dần khi năng lực lộ ra, và bằng $0$ ở kỳ cuối.",
+  "en": "The market pays for ability as estimated from past results. Each result mixes ability, effort and luck, and an outsider cannot separate the three. So a little more effort today makes the market think better of ability, and the wage rises in every later period.\n\nIn equilibrium the market guesses effort correctly and subtracts it, so nobody is fooled. The worker still has to work: after a slack period the low result would be read as low ability. The motive is strong while the market knows little and the future is long. It weakens as ability becomes known, and it is zero in the last period."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "mô hình",
+    "en": "the model"
+   },
+   "text": {
+    "vi": "Kỳ $t=1,\\dots,T$. Sản lượng $y_t=\\eta+a_t+\\varepsilon_t$, với năng lực $\\eta\\sim N(m_1,p_1)$, nhiễu $\\varepsilon_t\\sim N(0,r)$, $p_1\\ge0$, $r>0$, tất cả độc lập. Không ai biết $\\eta$, kể cả người lao động. Ai cũng thấy $y_t$, nhưng chỉ người lao động biết nỗ lực $a_t\\in[0,\\bar a]$. Chi phí $g$ có đạo hàm $g'$ liên tục, tăng ngặt, $g(0)=g'(0)=0$ và $g'(\\bar a)\\ge T$. Người lao động trung lập với rủi ro và tối đa hóa $E\\sum_t\\beta^{t-1}\\big(w_t-g(a_t)\\big)$, $0\\le\\beta\\le1$. Mức nỗ lực hiệu quả $a^{e}$ thỏa $g'(a^{e})=1$.",
+    "en": "Periods $t=1,\\dots,T$. Output is $y_t=\\eta+a_t+\\varepsilon_t$, with ability $\\eta\\sim N(m_1,p_1)$ and noise $\\varepsilon_t\\sim N(0,r)$, $p_1\\ge0$, $r>0$, all independent. Nobody knows $\\eta$, not even the worker. Everyone sees $y_t$, but only the worker knows effort $a_t\\in[0,\\bar a]$. The cost $g$ has a continuous, strictly increasing derivative $g'$, with $g(0)=g'(0)=0$ and $g'(\\bar a)\\ge T$. The worker is risk neutral and maximizes $E\\sum_t\\beta^{t-1}\\big(w_t-g(a_t)\\big)$, $0\\le\\beta\\le1$. The efficient effort $a^{e}$ satisfies $g'(a^{e})=1$."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng",
+    "en": "equilibrium"
+   },
+   "text": {
+    "vi": "Lương $w_t$ trả ở đầu kỳ $t$ và không phụ thuộc $y_t$. Các hãng trung lập với rủi ro cạnh tranh với nhau, nên $w_t=E[y_t|y_1,\\dots,y_{t-1}]$, tính theo chiến lược nỗ lực mà thị trường tin. Một chiến lược chọn $a_t$ theo các sản lượng và các nỗ lực đã qua. Ở cân bằng, chiến lược tối ưu sau mọi lịch sử với hàm lương đã cho, và thị trường tin đúng chiến lược đó. Vì nhiễu chuẩn, mọi dãy sản lượng đều có thể xảy ra dù nỗ lực là gì, nên thị trường không bao giờ phải tự đặt niềm tin ngoài đường cân bằng (thẻ Cân bằng tuần tự).",
+    "en": "The wage $w_t$ is paid at the start of period $t$ and does not depend on $y_t$. Risk-neutral firms compete, so $w_t=E[y_t|y_1,\\dots,y_{t-1}]$, computed with the effort strategy that the market believes. A strategy chooses $a_t$ as a function of past outputs and past efforts. In equilibrium the strategy is optimal after every history given the wage functions, and the market's belief about the strategy is correct. With normal noise every sequence of outputs is possible whatever effort is, so the market never has to invent beliefs off the equilibrium path (card on sequential equilibrium)."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Chân trời hữu hạn.** Có đúng một cân bằng. Nỗ lực không phụ thuộc lịch sử và thỏa\n$$g'(a_t^*)=R_t:=\\sum_{s=t+1}^{T}\\beta^{s-t}\\kappa_s,\\qquad \\kappa_s=\\frac{p_1}{r+(s-1)p_1},$$\ntrong đó $\\kappa_s$ là trọng số của mỗi $y_t$, $t<s$, trong ước lượng $m_s=E[\\eta|y_1,\\dots,y_{s-1}]$. Nói riêng $a_T^*=0$. Nếu $\\beta>0$ và $p_1>0$ thì $a_t^*$ giảm ngặt theo $t$; với mỗi $t<T$, nó tăng ngặt theo $\\beta$ và $p_1$, giảm ngặt theo $r$.\n\n(b) **Làm nhiễu tín hiệu (signal jamming).** Ở cân bằng, $m_t$ là trung bình hậu nghiệm đúng và $E[w_t]=m_1+a_t^*$. Nếu người lao động lén bớt nỗ lực một lượng $d$ ở kỳ $t$ thì ước lượng của thị trường thấp đi $\\kappa_sd$ ở mọi kỳ $s>t$. Nếu thị trường thấy cả nỗ lực, cân bằng duy nhất là $a_t=0$ ở mọi kỳ.\n\n(c) **Năng lực thay đổi dần.** Cho $\\eta_{t+1}=\\eta_t+\\delta_t$, $\\delta_t\\sim N(0,q)$ độc lập với mọi thứ khác, $q>0$, $p_1>0$, $T=\\infty$, $0<\\beta<1$ và $g'(\\bar a)\\ge\\frac1{1-\\beta}$. Trong các cân bằng mà nỗ lực không phụ thuộc lịch sử, có đúng một cân bằng, và $a_t^*$ hội tụ đơn điệu tới mức dừng $\\hat a$ với\n$$g'(\\hat a)=\\frac{\\beta k}{1-\\beta(1-k)},\\qquad k\\in(0,1),\\quad \\frac{k^2}{1-k}=\\frac qr.$$\nVới mọi $\\beta<1$: $\\hat a<a^{e}$. $\\hat a$ tăng ngặt theo $\\beta$ và theo $q/r$. Khi $\\beta\\to1$ và $q/r$ cố định, $\\hat a\\to a^{e}$ (vế phải luôn nhỏ hơn $1$, nên công thức xác định $\\hat a$ với mọi $\\beta<1$). Nếu $q=0$ thì $a_t^*\\to0$.\n\n(d) **Có thêm hợp đồng tuyến tính (Gibbons–Murphy).** $T=2$, lợi ích $-\\exp\\{-A\\sum_t(w_t-\\tfrac12a_t^2)\\}$ với $A>0$, và $a_t\\in\\mathbb{R}$ để khỏi xét biên. Ở đầu mỗi kỳ, các hãng cạnh tranh bằng hợp đồng một kỳ $w_t=c_t+b_ty_t$. Đặt $V_1=p_1+r$, $\\kappa=p_1/V_1$, $V_2=\\operatorname{Var}(y_2|y_1)=r(1+\\kappa)$. Khi đó\n$$b_2=\\frac1{1+AV_2},\\qquad b_1=\\frac1{1+AV_1}-(1-b_2)\\kappa-\\frac{Ab_2p_1}{1+AV_1},$$\nvà $a_2=b_2$, $a_1=b_1+(1-b_2)\\kappa$. Nếu $p_1>0$ thì $b_1<b_2$: khi động cơ sự nghiệp hết, hợp đồng phải dốc hơn.",
+  "en": "(a) **Finite horizon.** There is exactly one equilibrium. Effort does not depend on history and satisfies\n$$g'(a_t^*)=R_t:=\\sum_{s=t+1}^{T}\\beta^{s-t}\\kappa_s,\\qquad \\kappa_s=\\frac{p_1}{r+(s-1)p_1},$$\nwhere $\\kappa_s$ is the weight of each $y_t$, $t<s$, in the estimate $m_s=E[\\eta|y_1,\\dots,y_{s-1}]$. In particular $a_T^*=0$. If $\\beta>0$ and $p_1>0$, then $a_t^*$ is strictly decreasing in $t$; for each $t<T$ it is strictly increasing in $\\beta$ and $p_1$ and strictly decreasing in $r$.\n\n(b) **Signal jamming.** In equilibrium $m_t$ is the correct posterior mean and $E[w_t]=m_1+a_t^*$. If the worker secretly cuts effort by $d$ in period $t$, the market's estimate is lower by $\\kappa_sd$ in every period $s>t$. If the market sees effort as well, the unique equilibrium is $a_t=0$ in every period.\n\n(c) **Ability that drifts.** Let $\\eta_{t+1}=\\eta_t+\\delta_t$, with $\\delta_t\\sim N(0,q)$ independent of everything else, $q>0$, $p_1>0$, $T=\\infty$, $0<\\beta<1$ and $g'(\\bar a)\\ge\\frac1{1-\\beta}$. Among equilibria in which effort does not depend on history there is exactly one, and $a_t^*$ converges monotonically to the stationary level $\\hat a$ with\n$$g'(\\hat a)=\\frac{\\beta k}{1-\\beta(1-k)},\\qquad k\\in(0,1),\\quad \\frac{k^2}{1-k}=\\frac qr.$$\nFor every $\\beta<1$, $\\hat a<a^{e}$. $\\hat a$ is strictly increasing in $\\beta$ and in $q/r$. As $\\beta\\to1$ with $q/r$ fixed, $\\hat a\\to a^{e}$ (the right-hand side is always below $1$, so the formula defines $\\hat a$ for every $\\beta<1$). If $q=0$, then $a_t^*\\to0$.\n\n(d) **Adding linear contracts (Gibbons–Murphy).** $T=2$, utility is $-\\exp\\{-A\\sum_t(w_t-\\tfrac12a_t^2)\\}$ with $A>0$, and $a_t\\in\\mathbb{R}$ to avoid boundary cases. At the start of each period firms compete with one-period contracts $w_t=c_t+b_ty_t$. Put $V_1=p_1+r$, $\\kappa=p_1/V_1$ and $V_2=\\operatorname{Var}(y_2|y_1)=r(1+\\kappa)$. Then\n$$b_2=\\frac1{1+AV_2},\\qquad b_1=\\frac1{1+AV_1}-(1-b_2)\\kappa-\\frac{Ab_2p_1}{1+AV_1},$$\nwith $a_2=b_2$ and $a_1=b_1+(1-b_2)\\kappa$. If $p_1>0$, then $b_1<b_2$: when career concerns are over, the contract has to be steeper."
+ },
+ "conditions": [
+  {
+   "viz_key": "uncertain",
+   "cond": {
+    "vi": "Năng lực chưa biết: $p_1>0$, hoặc $q>0$",
+    "en": "Ability is uncertain: $p_1>0$, or $q>0$"
+   },
+   "role": {
+    "vi": "Chỉ khi thị trường còn học về năng lực thì sản lượng hôm nay mới đổi được lương về sau. $R_t$ là tổng chiết khấu của các trọng số học.",
+    "en": "Only while the market is still learning about ability can output today change later wages. $R_t$ is the discounted sum of the learning weights."
+   },
+   "counterexample": {
+    "vi": "$T=3$, $\\beta=0{,}9$, $r=1$, $g(a)=\\tfrac12a^2$. Với $p_1=1$: $a^*=(0{,}72;\\,0{,}30;\\,0)$. Với $p_1=0{,}1$: $(0{,}149;\\,0{,}075;\\,0)$. Với $p_1=0$: $\\kappa_s=0$ với mọi $s$ và không ai làm gì, trong khi mức hiệu quả là $1$ ở mọi kỳ.",
+    "en": "$T=3$, $\\beta=0.9$, $r=1$, $g(a)=\\tfrac12a^2$. With $p_1=1$: $a^*=(0.72,\\,0.30,\\,0)$. With $p_1=0.1$: $(0.149,\\,0.075,\\,0)$. With $p_1=0$, $\\kappa_s=0$ for all $s$ and nobody does anything, while the efficient level is $1$ in every period."
+   },
+   "weaker": {
+    "vi": "Năng lực ban đầu có thể đã biết rõ, miễn là nó tiếp tục thay đổi, như ở (c).",
+    "en": "Initial ability may be known exactly as long as it keeps changing, as in (c)."
+   }
+  },
+  {
+   "viz_key": "horizon",
+   "cond": {
+    "vi": "Còn tương lai: $\\beta>0$ và $t<T$",
+    "en": "There is a future: $\\beta>0$ and $t<T$"
+   },
+   "role": {
+    "vi": "Lương kỳ này đã trả trước khi có $y_t$. Toàn bộ lợi ích của nỗ lực nằm trong lương các kỳ sau.",
+    "en": "This period's wage is paid before $y_t$ appears. The whole return to effort lies in the wages of later periods."
+   },
+   "counterexample": {
+    "vi": "Vẫn các số trên với $p_1=1$. Nếu chỉ có một kỳ, hoặc nếu $\\beta=0$, nỗ lực bằng $0$, dù năng lực chưa ai biết. Với $T=2$ và $\\beta=0{,}9$, cùng một người làm $0{,}45$ ở kỳ 1 rồi $0$ ở kỳ 2.",
+    "en": "Same numbers with $p_1=1$. With a single period, or with $\\beta=0$, effort is $0$ although nobody knows ability. With $T=2$ and $\\beta=0.9$ the same person exerts $0.45$ in period 1 and $0$ in period 2."
+   },
+   "weaker": {
+    "vi": "Phần thưởng tương lai không cần là lương. Tái đắc cử, được mời làm việc khác hay giữ được tiền của nhà đầu tư đều có cùng vai trò, miễn là nó tăng theo ước lượng về năng lực.",
+    "en": "The future reward need not be a wage. Reelection, outside offers or keeping investors' money play the same role, as long as they increase with the estimate of ability."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Thị trường không thấy nỗ lực",
+    "en": "The market does not see effort"
+   },
+   "role": {
+    "vi": "Nỗ lực và năng lực phải lẫn vào nhau trong $y_t$. Đó là lý do làm nhiều hơn trông giống giỏi hơn.",
+    "en": "Effort and ability have to be mixed up in $y_t$. This is why working more looks like being better."
+   },
+   "counterexample": {
+    "vi": "Nếu thị trường thấy cả $a_t$, nó tính được $y_t-a_t=\\eta+\\varepsilon_t$. Ước lượng không còn phụ thuộc nỗ lực, và nỗ lực rơi từ $(0{,}72;\\,0{,}30;\\,0)$ xuống $(0,0,0)$. Minh bạch hơn về việc đang làm ở đây xóa mất động cơ.",
+    "en": "If the market also sees $a_t$, it can compute $y_t-a_t=\\eta+\\varepsilon_t$. The estimate no longer depends on effort, and effort falls from $(0.72,\\,0.30,\\,0)$ to $(0,0,0)$. More transparency about actions destroys the motive here."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Sản lượng cộng tính và phân phối chuẩn",
+    "en": "Additive output and normal distributions"
+   },
+   "role": {
+    "vi": "Trọng số $\\kappa_s$ khi đó không phụ thuộc lịch sử và không phụ thuộc nỗ lực mà thị trường tin. Vì vậy lợi ích biên của nỗ lực là một con số, và cân bằng là duy nhất.",
+    "en": "The weight $\\kappa_s$ then depends neither on history nor on the effort that the market believes. So the marginal return to effort is a number, and the equilibrium is unique."
+   },
+   "counterexample": {
+    "vi": "Sản lượng nhân tính $y=\\eta a+\\varepsilon$, $\\eta\\sim N(2,1)$, $\\varepsilon\\sim N(0,1)$, $g(a)=\\tfrac12a^2$. Sau khi thấy $y$, thị trường trả $E[\\eta|y]$ cho một công việc không cần nỗ lực, $\\beta=1$. Nếu thị trường tin nỗ lực là $\\tilde a$, trọng số của $y$ là $\\frac{\\tilde a}{1+\\tilde a^2}$ và lợi ích biên của nỗ lực là $\\frac{2\\tilde a}{1+\\tilde a^2}$. Cân bằng cần $a=\\frac{2a}{1+a^2}$, nên có hai cân bằng: $a=0$ và $a=1$.",
+    "en": "Multiplicative output $y=\\eta a+\\varepsilon$, $\\eta\\sim N(2,1)$, $\\varepsilon\\sim N(0,1)$, $g(a)=\\tfrac12a^2$. After seeing $y$ the market pays $E[\\eta|y]$ for a job that needs no effort, $\\beta=1$. If the market believes that effort is $\\tilde a$, the weight of $y$ is $\\frac{\\tilde a}{1+\\tilde a^2}$ and the marginal return to effort is $\\frac{2\\tilde a}{1+\\tilde a^2}$. Equilibrium requires $a=\\frac{2a}{1+a^2}$, so there are two equilibria: $a=0$ and $a=1$."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Cập nhật Bayes với phân phối chuẩn làm ước lượng tuyến tính theo mỗi sản lượng, với trọng số chỉ phụ thuộc thời gian. Vì vậy lợi ích biên của nỗ lực là một dãy số $R_t$ không phụ thuộc điều gì đã xảy ra. Quy nạp từ kỳ cuối cho tính duy nhất. Khi năng lực thay đổi dần, phương sai hậu nghiệm hội tụ tới một số dương, việc học không bao giờ dừng, và $R_t$ hội tụ. Với hợp đồng tuyến tính, tổng động cơ là độ dốc hợp đồng cộng phần sự nghiệp, và hãng chọn độ dốc để tổng này đúng mức.",
+  "en": "With normal distributions, Bayesian updating makes the estimate linear in each output, with weights that depend only on time. So the marginal return to effort is a sequence of numbers $R_t$ that does not depend on what has happened. Induction from the last period gives uniqueness. When ability drifts, the posterior variance converges to a positive number, learning never stops, and $R_t$ converges. With linear contracts the total incentive is the slope of the contract plus the career part, and firms choose the slope to set the total right."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** Gọi $\\hat a_k$ là nỗ lực kỳ $k$ mà thị trường tin, một hàm của các sản lượng trước đó. Khi đó\n$$w_s=m_s+\\hat a_s,\\qquad m_s=\\frac{r\\,m_1+p_1\\sum_{k<s}(y_k-\\hat a_k)}{r+(s-1)p_1}.$$",
+    "en": "**Step 1.** Let $\\hat a_k$ be the effort in period $k$ that the market believes, a function of earlier outputs. Then\n$$w_s=m_s+\\hat a_s,\\qquad m_s=\\frac{r\\,m_1+p_1\\sum_{k<s}(y_k-\\hat a_k)}{r+(s-1)p_1}.$$"
+   },
+   "argument": {
+    "vi": "Nếu niềm tin của thị trường đúng thì $z_k=y_k-\\hat a_k=\\eta+\\varepsilon_k$. Biết $y_1,\\dots,y_{s-1}$ cũng là biết $z_1,\\dots,z_{s-1}$, vì $\\hat a_k$ tính được từ các sản lượng trước kỳ $k$. Thẻ Phân phối chuẩn nhiều chiều và cập nhật Bayes, phần (d), cho độ chính xác hậu nghiệm $\\frac1{p_1}+\\frac{s-1}r$ và trung bình như trên sau khi nhân tử và mẫu với $r\\,p_1$. (Khi $p_1=0$ công thức cho $m_s=m_1$, vẫn đúng.) $\\varepsilon_s$ có trung bình $0$, nên $E[y_s|y_1,\\dots,y_{s-1}]=m_s+\\hat a_s$. Hàm lương được giữ nguyên khi người lao động đi lệch, vì không ai thấy sự lệch.",
+    "en": "If the market's belief is correct, $z_k=y_k-\\hat a_k=\\eta+\\varepsilon_k$. Knowing $y_1,\\dots,y_{s-1}$ is the same as knowing $z_1,\\dots,z_{s-1}$, because $\\hat a_k$ can be computed from outputs before period $k$. The card on the multivariate normal and Bayesian updating, part (d), gives posterior precision $\\frac1{p_1}+\\frac{s-1}r$ and the mean above after multiplying numerator and denominator by $r\\,p_1$. (For $p_1=0$ the formula gives $m_s=m_1$, which is still correct.) $\\varepsilon_s$ has mean $0$, so $E[y_s|y_1,\\dots,y_{s-1}]=m_s+\\hat a_s$. The wage functions stay the same when the worker deviates, because nobody sees the deviation."
+   },
+   "uses": [
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a), tính duy nhất và tồn tại.",
+    "en": "**Step 2.** (a), uniqueness and existence."
+   },
+   "argument": {
+    "vi": "Chứng minh lùi từ $T$: ở mọi cân bằng, sau mọi lịch sử, nỗ lực kỳ $t$ là $a_t^*$. Giả sử điều này đúng cho mọi kỳ sau $t$ (với $t=T$ không có gì để giả sử). Khi đó $\\hat a_s=a_s^*$ là hằng số với $s>t$. Người lao động ở kỳ $t$ chọn $a_t=a$. Theo bước 1, với $s>t$, $w_s$ phụ thuộc $a$ chỉ qua $y_t$, với hệ số $\\kappa_s$: các $\\hat a_k$, $k\\le t$, đã xác định trước khi có $y_t$, còn các $\\hat a_k$, $k>t$, là hằng số. Nỗ lực về sau không phụ thuộc $a$. Vậy lợi ích từ kỳ $t$ trở đi bằng một số không phụ thuộc $a$ cộng với\n$$R_t\\,a-g(a).$$\nHàm này lõm chặt. Vì $\\kappa_s<1$ khi $s\\ge2$, có $0\\le R_t<T\\le g'(\\bar a)$, nên nó đạt cực đại tại đúng một điểm, là nghiệm của $g'(a)=R_t$. Ở kỳ $T$: $R_T=0$ và $a_T^*=0$.\n\nNgược lại, cho $\\hat a_t=a_t^*$ với mọi $t$. Tính như trên, lợi ích của một chiến lược bất kỳ là một hằng số cộng $\\sum_t\\beta^{t-1}E[R_ta_t-g(a_t)]$. Mỗi số hạng lớn nhất tại $a_t^*$, sau mọi lịch sử. Vậy dãy $a_t^*$ là cân bằng.",
+    "en": "Proof backwards from $T$: in every equilibrium, after every history, effort in period $t$ is $a_t^*$. Suppose this holds for all periods after $t$ (for $t=T$ there is nothing to suppose). Then $\\hat a_s=a_s^*$ is a constant for $s>t$. In period $t$ the worker chooses $a_t=a$. By step 1, for $s>t$, $w_s$ depends on $a$ only through $y_t$, with coefficient $\\kappa_s$: the $\\hat a_k$ with $k\\le t$ are fixed before $y_t$ appears, and the $\\hat a_k$ with $k>t$ are constants. Later efforts do not depend on $a$. So the payoff from period $t$ on equals a number that does not depend on $a$ plus\n$$R_t\\,a-g(a).$$\nThis is strictly concave. Since $\\kappa_s<1$ for $s\\ge2$, $0\\le R_t<T\\le g'(\\bar a)$, so it has exactly one maximizer, the solution of $g'(a)=R_t$. In period $T$, $R_T=0$ and $a_T^*=0$.\n\nConversely, let $\\hat a_t=a_t^*$ for all $t$. As above, the payoff of an arbitrary strategy is a constant plus $\\sum_t\\beta^{t-1}E[R_ta_t-g(a_t)]$. Each term is largest at $a_t^*$, after every history. So the sequence $a_t^*$ is an equilibrium."
+   },
+   "uses": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (a), so sánh tĩnh.",
+    "en": "**Step 3.** (a), comparative statics."
+   },
+   "argument": {
+    "vi": "Cho $\\beta>0$, $p_1>0$. $\\kappa_s=\\dfrac1{r/p_1+s-1}$ dương, giảm ngặt theo $s$, tăng ngặt theo $p_1$, giảm ngặt theo $r$. Đặt $j=s-t$:\n$$R_t=\\sum_{j=1}^{T-t}\\beta^j\\kappa_{t+j}.$$\nTừ $t$ sang $t+1$, mỗi số hạng còn lại nhỏ đi và số hạng cuối, vốn dương, mất đi. Vậy $R_{t+1}<R_t$ với $t<T$. $g'$ tăng ngặt nên $a_t^*$ biến đổi cùng chiều với $R_t$.",
+    "en": "Let $\\beta>0$ and $p_1>0$. $\\kappa_s=\\dfrac1{r/p_1+s-1}$ is positive, strictly decreasing in $s$, strictly increasing in $p_1$ and strictly decreasing in $r$. With $j=s-t$,\n$$R_t=\\sum_{j=1}^{T-t}\\beta^j\\kappa_{t+j}.$$\nGoing from $t$ to $t+1$, each remaining term gets smaller and the last term, which is positive, disappears. So $R_{t+1}<R_t$ for $t<T$. As $g'$ is strictly increasing, $a_t^*$ moves in the same direction as $R_t$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (b).",
+    "en": "**Step 4.** (b)."
+   },
+   "argument": {
+    "vi": "Ở cân bằng $\\hat a_k=a_k$, nên $m_t=E[\\eta|y_1,\\dots,y_{t-1}]$ là hậu nghiệm đúng và $E[m_t]=m_1$ theo kỳ vọng lặp. Nếu bớt $d$ ở kỳ $t$, $y_t$ thấp đi $d$ còn $\\hat a_t$ không đổi, và bước 1 cho mức lệch $-\\kappa_sd$. Nếu thị trường thấy nỗ lực, nó dùng $y_k-a_k=\\eta+\\varepsilon_k$, nên $m_s$ không phụ thuộc nỗ lực. Lùi từ $T$: khi nỗ lực các kỳ sau bằng $0$ sau mọi lịch sử, $w_s=m_s$ với $s>t$ không phụ thuộc $a_t$, nên $a_t=0$.",
+    "en": "In equilibrium $\\hat a_k=a_k$, so $m_t=E[\\eta|y_1,\\dots,y_{t-1}]$ is the correct posterior mean and $E[m_t]=m_1$ by iterated expectations. A cut of $d$ in period $t$ lowers $y_t$ by $d$ and leaves $\\hat a_t$ unchanged, and step 1 gives the bias $-\\kappa_sd$. If the market sees effort, it uses $y_k-a_k=\\eta+\\varepsilon_k$, so $m_s$ does not depend on effort. Backwards from $T$: when later efforts are $0$ after every history, $w_s=m_s$ for $s>t$ does not depend on $a_t$, so $a_t=0$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (c), cân bằng duy nhất và công thức của $R_t$.",
+    "en": "**Step 5.** (c), the unique equilibrium and the formula for $R_t$."
+   },
+   "argument": {
+    "vi": "Cho thị trường tin một dãy số $\\hat a_t$. Khi đó $y_t-\\hat a_t=\\eta_t+\\varepsilon_t$, và bộ lọc Kalman ở cùng thẻ, phần (e), với hệ số tự hồi quy bằng $1$, cho\n$$m_{t+1}=m_t+k_t(y_t-\\hat a_t-m_t),\\qquad k_t=\\frac{p_t}{p_t+r},\\qquad p_{t+1}=r\\,k_t+q.$$\nMột đơn vị $a_t$ thêm làm $m_{t+1}$ tăng $k_t$. Phần tăng này được giữ lại với tỷ lệ $1-k_{t+1}$, rồi $1-k_{t+2}$, và cứ thế. Vậy $m_{t+j}$ tăng $W_j(p_t)=k_t\\prod_{i=1}^{j-1}(1-k_{t+i})\\in(0,1)$. Lợi ích biên của $a_t$ là\n$$R_t=\\sum_{j\\ge1}\\beta^jW_j(p_t)<\\frac\\beta{1-\\beta}<g'(\\bar a).$$\nCác trọng số nhỏ hơn $1$ và nỗ lực bị chặn, nên mọi tổng hội tụ tuyệt đối và đổi được thứ tự. Lợi ích của một chiến lược bất kỳ là hằng số cộng $\\sum_t\\beta^{t-1}E[R_ta_t-g(a_t)]$. $R_t$ không phụ thuộc dãy $\\hat a$, nên chỉ có một dãy cân bằng: $g'(a_t^*)=R_t$.",
+    "en": "Let the market believe a sequence of numbers $\\hat a_t$. Then $y_t-\\hat a_t=\\eta_t+\\varepsilon_t$, and the Kalman filter in the same card, part (e), with autoregressive coefficient $1$, gives\n$$m_{t+1}=m_t+k_t(y_t-\\hat a_t-m_t),\\qquad k_t=\\frac{p_t}{p_t+r},\\qquad p_{t+1}=r\\,k_t+q.$$\nOne more unit of $a_t$ raises $m_{t+1}$ by $k_t$. This increase is retained at the rate $1-k_{t+1}$, then $1-k_{t+2}$, and so on. So $m_{t+j}$ rises by $W_j(p_t)=k_t\\prod_{i=1}^{j-1}(1-k_{t+i})\\in(0,1)$. The marginal return to $a_t$ is\n$$R_t=\\sum_{j\\ge1}\\beta^jW_j(p_t)<\\frac\\beta{1-\\beta}<g'(\\bar a).$$\nThe weights are below $1$ and effort is bounded, so all sums converge absolutely and can be reordered. The payoff of an arbitrary strategy is a constant plus $\\sum_t\\beta^{t-1}E[R_ta_t-g(a_t)]$. $R_t$ does not depend on the sequence $\\hat a$, so there is only one equilibrium sequence: $g'(a_t^*)=R_t$."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (c), hội tụ và so sánh tĩnh.",
+    "en": "**Step 6.** (c), convergence and comparative statics."
+   },
+   "argument": {
+    "vi": "*Phương sai.* $\\varphi(p)=\\frac{rp}{p+r}+q$ tăng ngặt, và $\\varphi(p)-p=q-\\frac{p^2}{p+r}$ giảm ngặt từ $q>0$ xuống $-\\infty$. Vậy có đúng một điểm bất động $\\bar p>0$. Nếu $p_1>\\bar p$ thì $\\bar p<\\varphi(p_1)<p_1$, và cứ thế: $p_t$ giảm ngặt về $\\bar p$. Nếu $p_1<\\bar p$ thì $p_t$ tăng ngặt về $\\bar p$. Đặt $k=\\frac{\\bar p}{\\bar p+r}$, tức $\\bar p=\\frac{rk}{1-k}$. Khi đó $q=k\\bar p=\\frac{rk^2}{1-k}$.\n\n*Đơn điệu.* Mỗi $W_j$ tăng ngặt theo $p$. Với $j=1$: $W_1(p)=\\frac p{p+r}$. Từ $\\frac{1-k_{t+1}}{k_{t+1}}=\\frac r{p_{t+1}}$,\n$$W_{j+1}(p_t)=\\frac{k_t(1-k_{t+1})}{k_{t+1}}\\,W_j(p_{t+1})=\\frac{rk_t}{rk_t+q}\\,W_j(p_{t+1}),$$\ntích của hai hàm dương, không giảm theo $p_t$, trong đó thừa số thứ hai tăng ngặt theo giả thiết quy nạp. Vậy $R_t$ là một hàm tăng ngặt của $p_t$ và hội tụ đơn điệu. Các số hạng bị chặn bởi $\\beta^j$, nên lấy giới hạn từng số hạng được: $R_t\\to\\sum_{j\\ge1}\\beta^jk(1-k)^{j-1}=\\frac{\\beta k}{1-\\beta(1-k)}$.\n\n(Chứng minh gốc của Holmström cho sự đơn điệu có một lỗi, được Heinsalu (2018) sửa; lập luận trên không dùng nó.)\n\n*So sánh.* Giới hạn này bằng $\\Big(1+\\dfrac{1-\\beta}{\\beta k}\\Big)^{-1}$: nhỏ hơn $1$ khi $\\beta<1$, tăng ngặt theo $\\beta$ và $k$, và tiến tới $1$ khi $\\beta\\to1$. $\\frac{k^2}{1-k}$ tăng ngặt theo $k$, nên $k$ tăng ngặt theo $q/r$. Khi $q=0$: $R_t=\\sum_j\\beta^j\\frac{p_1}{r+(t+j-1)p_1}\\le\\frac\\beta{1-\\beta}\\cdot\\frac{p_1}{r+tp_1}\\to0$.",
+    "en": "*The variance.* $\\varphi(p)=\\frac{rp}{p+r}+q$ is strictly increasing, and $\\varphi(p)-p=q-\\frac{p^2}{p+r}$ is strictly decreasing from $q>0$ to $-\\infty$. So there is exactly one fixed point $\\bar p>0$. If $p_1>\\bar p$ then $\\bar p<\\varphi(p_1)<p_1$, and so on: $p_t$ decreases strictly to $\\bar p$. If $p_1<\\bar p$, then $p_t$ increases strictly to $\\bar p$. Put $k=\\frac{\\bar p}{\\bar p+r}$, that is $\\bar p=\\frac{rk}{1-k}$. Then $q=k\\bar p=\\frac{rk^2}{1-k}$.\n\n*Monotonicity.* Each $W_j$ is strictly increasing in $p$. For $j=1$, $W_1(p)=\\frac p{p+r}$. From $\\frac{1-k_{t+1}}{k_{t+1}}=\\frac r{p_{t+1}}$,\n$$W_{j+1}(p_t)=\\frac{k_t(1-k_{t+1})}{k_{t+1}}\\,W_j(p_{t+1})=\\frac{rk_t}{rk_t+q}\\,W_j(p_{t+1}),$$\na product of two positive functions that are nondecreasing in $p_t$, the second strictly increasing by the induction hypothesis. So $R_t$ is a strictly increasing function of $p_t$ and converges monotonically. The terms are bounded by $\\beta^j$, so limits can be taken term by term: $R_t\\to\\sum_{j\\ge1}\\beta^jk(1-k)^{j-1}=\\frac{\\beta k}{1-\\beta(1-k)}$.\n\n(Holmström's original proof of monotonicity contains an error, corrected by Heinsalu (2018); the argument above does not use it.)\n\n*Comparison.* This limit equals $\\Big(1+\\dfrac{1-\\beta}{\\beta k}\\Big)^{-1}$: below $1$ when $\\beta<1$, strictly increasing in $\\beta$ and $k$, and tending to $1$ as $\\beta\\to1$. $\\frac{k^2}{1-k}$ is strictly increasing in $k$, so $k$ is strictly increasing in $q/r$. For $q=0$, $R_t=\\sum_j\\beta^j\\frac{p_1}{r+(t+j-1)p_1}\\le\\frac\\beta{1-\\beta}\\cdot\\frac{p_1}{r+tp_1}\\to0$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 7.** (d).",
+    "en": "**Step 7.** (d)."
+   },
+   "argument": {
+    "vi": "*Kỳ 2.* Biết $y_1$, $\\eta$ có phương sai $\\frac{rp_1}{p_1+r}=r\\kappa$, nên $V_2=r\\kappa+r$. Với độ dốc $b$, người lao động tối đa hóa $ba_2-\\tfrac12a_2^2$, nên $a_2=b$, dù tin gì về $\\eta$. Lợi nhuận kỳ vọng bằng $0$ cho $c_2=(1-b)(m_2+b)$. Với lợi ích mũ và phân phối chuẩn, mức tương đương chắc chắn là trung bình trừ $\\frac A2$ lần phương sai: $m_2+b-\\tfrac12b^2-\\tfrac A2b^2V_2$. Cạnh tranh chọn $b$ làm số này lớn nhất: $b_2=\\frac1{1+AV_2}$, như nhau với mọi $y_1$.\n\n*Kỳ 1.* $m_2$ phụ thuộc $y_1$ với hệ số $\\kappa$, nên $c_2$ phụ thuộc $y_1$ với hệ số $(1-b_2)\\kappa$. Đặt $B=b_1+(1-b_2)\\kappa$. Tổng thu nhập là hằng số cộng $By_1+b_2y_2$, nên $a_1=B$. $y_1,y_2$ có phương sai $V_1$ và hiệp phương sai $p_1$. Lợi nhuận kỳ vọng mỗi kỳ bằng $0$, nên mức tương đương chắc chắn, bỏ các số không phụ thuộc $B$, là\n$$B-\\tfrac12B^2-\\tfrac A2\\big(B^2V_1+2Bb_2p_1\\big).$$\nHàm này lõm chặt, cực đại tại $B=\\dfrac{1-Ab_2p_1}{1+AV_1}$. Trừ đi $(1-b_2)\\kappa$ được $b_1$. Cuối cùng $V_1-V_2=p_1-r\\kappa=\\frac{p_1^2}{p_1+r}>0$, nên $b_1\\le\\frac1{1+AV_1}<\\frac1{1+AV_2}=b_2$.",
+    "en": "*Period 2.* Given $y_1$, $\\eta$ has variance $\\frac{rp_1}{p_1+r}=r\\kappa$, so $V_2=r\\kappa+r$. With slope $b$ the worker maximizes $ba_2-\\tfrac12a_2^2$, so $a_2=b$ whatever they believe about $\\eta$. Zero expected profit gives $c_2=(1-b)(m_2+b)$. With exponential utility and normal distributions the certainty equivalent is the mean minus $\\frac A2$ times the variance: $m_2+b-\\tfrac12b^2-\\tfrac A2b^2V_2$. Competition picks the $b$ that maximizes it: $b_2=\\frac1{1+AV_2}$, the same for every $y_1$.\n\n*Period 1.* $m_2$ depends on $y_1$ with coefficient $\\kappa$, so $c_2$ depends on $y_1$ with coefficient $(1-b_2)\\kappa$. Put $B=b_1+(1-b_2)\\kappa$. Total income is a constant plus $By_1+b_2y_2$, so $a_1=B$. $y_1,y_2$ have variance $V_1$ and covariance $p_1$. Expected profit is $0$ in each period, so the certainty equivalent, without terms that do not depend on $B$, is\n$$B-\\tfrac12B^2-\\tfrac A2\\big(B^2V_1+2Bb_2p_1\\big).$$\nThis is strictly concave with maximum at $B=\\dfrac{1-Ab_2p_1}{1+AV_1}$. Subtracting $(1-b_2)\\kappa$ gives $b_1$. Finally $V_1-V_2=p_1-r\\kappa=\\frac{p_1^2}{p_1+r}>0$, so $b_1\\le\\frac1{1+AV_1}<\\frac1{1+AV_2}=b_2$."
+   },
+   "uses": [
+    3,
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Gibbons và Murphy (1992)",
+    "en": "Gibbons and Murphy (1992)"
+   },
+   "where": {
+    "vi": "Đây là nguồn của (d). Ba số hạng của $b_1$ là: đánh đổi giữa động cơ và rủi ro, phần động cơ mà sự nghiệp đã lo, và phần bù cho rủi ro năng lực. Dự báo là hợp đồng dốc nhất ở gần tuổi nghỉ hưu. Bài báo tìm thấy điều này trong quan hệ giữa thu nhập của giám đốc điều hành và lợi suất cổ phiếu.",
+    "en": "This is the source of (d). The three terms of $b_1$ are the trade-off between incentives and risk, the part of incentives that the career already provides, and insurance against the risk about ability. The prediction is that contracts are steepest close to retirement. The paper finds this pattern in the relation between the pay of chief executives and stock returns."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Chevalier và Ellison (1999)",
+    "en": "Chevalier and Ellison (1999)"
+   },
+   "where": {
+    "vi": "Việc quản lý quỹ bị thay phụ thuộc kết quả gần đây, và phụ thuộc mạnh hơn khi họ còn trẻ, đúng như khi thị trường còn đang học về năng lực. Quản lý trẻ chịu ít rủi ro riêng hơn và giữ danh mục gần với số đông hơn. Động cơ sự nghiệp ở đây không chỉ tạo nỗ lực. Nó còn đổi cách chọn rủi ro (bài tập 4).",
+    "en": "The replacement of mutual fund managers depends on recent performance, and depends on it more when they are young, as it should while the market is still learning about ability. Young managers take less unsystematic risk and hold portfolios closer to those of their peers. Career concerns do more than create effort here. They also change the choice of risk (exercise 4)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Dewatripont, Jewitt và Tirole (1999)",
+    "en": "Dewatripont, Jewitt and Tirole (1999)"
+   },
+   "where": {
+    "vi": "Bài này thay $\\kappa_s$ bằng một công thức tổng quát cho cấu trúc thông tin bất kỳ, rồi so sánh các cấu trúc. Một kết luận: thông tin tốt hơn có thể làm tăng hoặc giảm nỗ lực. Bài tập 2 dựng lại kết luận đó trong mô hình chuẩn.",
+    "en": "This paper replaces $\\kappa_s$ by a general formula for arbitrary information structures and then compares structures. One conclusion is that better information can raise or lower effort. Exercise 2 reproduces this in the normal model."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Cho rằng người lao động lừa được thị trường.** Trên đường cân bằng, ước lượng không lệch ở kỳ nào. Người lao động làm việc vì thị trường đã tính sẵn mức nỗ lực đó: làm ít hơn sẽ bị đọc thành kém hơn. Họ cũng không hẳn thiệt: lương kỳ $t$ có sẵn phần $a_t^*$, nên mỗi kỳ có $0<a_t^*\\le a^{e}$ góp thêm $a_t^*-g(a_t^*)>0$ so với khi không ai làm gì.",
+   "en": "**Thinking that the worker fools the market.** On the equilibrium path the estimate is unbiased in every period. The worker works because the market has already counted that effort: doing less would be read as being worse. Nor does the worker necessarily lose: the wage in period $t$ includes $a_t^*$, so each period with $0<a_t^*\\le a^{e}$ adds $a_t^*-g(a_t^*)>0$ compared with nobody working."
+  },
+  {
+   "vi": "**Cho rằng thông tin tốt hơn luôn làm tăng nỗ lực.** Điều này đúng khi mọi sản lượng cùng chính xác hơn ($r$ giảm). Một bài kiểm tra công khai chỉ đo năng lực thì làm giảm nỗ lực. Làm riêng $y_t$ chính xác hơn, $t<T$, thì $a_t^*$ tăng còn nỗ lực ở mọi kỳ khác trước $T$ giảm, nên tổng nỗ lực có thể giảm (bài tập 2).",
+   "en": "**Thinking that better information always raises effort.** This is true when all outputs become more precise together ($r$ falls). A public test that measures only ability lowers effort. Making only $y_t$ more precise, $t<T$, raises $a_t^*$ and lowers effort in every other period before $T$, so total effort can fall (exercise 2)."
+  },
+  {
+   "vi": "**Đọc (c) thành: thị trường lao động tự lo đủ động cơ.** Kết luận đó cần năng lực luôn thay đổi, trạng thái dừng và $\\beta\\to1$. Với năng lực cố định thì nỗ lực quá thấp ở cuối sự nghiệp, và có thể quá cao lúc đầu nếu sự nghiệp đủ dài. Ví dụ $T=10$, $\\beta=0{,}95$, $p_1=r$, $g(a)=\\tfrac12a^2$: $a_1^*=1{,}61$ và $a_2^*=1{,}20$, cao hơn mức hiệu quả $1$; $a_3^*=0{,}93$, và $a_9^*=0{,}095$.",
+   "en": "**Reading (c) as: the labour market provides enough incentives by itself.** That conclusion needs ability that keeps changing, the stationary state and $\\beta\\to1$. With fixed ability, effort is too low at the end of a career, and it can be too high at the start if the career is long enough. For example, with $T=10$, $\\beta=0.95$, $p_1=r$, $g(a)=\\tfrac12a^2$: $a_1^*=1.61$ and $a_2^*=1.20$ exceed the efficient level $1$; $a_3^*=0.93$, and $a_9^*=0.095$."
+  },
+  {
+   "vi": "**Quên thừa số $1-b_2$ trong (d).** Kỳ sau, phần $b_2$ của năng lực đã được trả qua sản lượng thật. Danh tiếng chỉ đổi phần lương cố định, nên động cơ sự nghiệp là $(1-b_2)\\kappa$, không phải $\\kappa$. Khi $A\\to0$, $b_2\\to1$ và động cơ sự nghiệp biến mất.",
+   "en": "**Forgetting the factor $1-b_2$ in (d).** In the next period a share $b_2$ of ability is paid through actual output. Reputation changes only the fixed part of the wage, so the career incentive is $(1-b_2)\\kappa$ and not $\\kappa$. As $A\\to0$, $b_2\\to1$ and the career incentive vanishes."
+  }
+ ],
+ "prereqs": [
+  "gaussian-bayes",
+  "sequential-equilibrium"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$T=3$, $m_1=0$, $p_1=r=1$, $\\beta=0{,}9$, $g(a)=\\tfrac12a^2$. (a) Tính $\\kappa_2,\\kappa_3$ và nỗ lực ba kỳ. (b) Kỳ 1 cho $y_1=2$. Lương kỳ 2 là bao nhiêu? (c) Người lao động nghỉ hẳn kỳ 1 mà không ai biết. Tiết kiệm được bao nhiêu chi phí, mất bao nhiêu lương đã chiết khấu?",
+    "en": "$T=3$, $m_1=0$, $p_1=r=1$, $\\beta=0.9$, $g(a)=\\tfrac12a^2$. (a) Compute $\\kappa_2,\\kappa_3$ and effort in the three periods. (b) Period 1 gives $y_1=2$. What is the wage in period 2? (c) The worker does nothing in period 1 and nobody knows. How much cost is saved, and how much discounted wage is lost?"
+   },
+   "hints": [
+    {
+     "vi": "Thị trường trừ $a_1^*$ khỏi $y_1$ trước khi cập nhật.",
+     "en": "The market subtracts $a_1^*$ from $y_1$ before updating."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\kappa_2=\\tfrac12$, $\\kappa_3=\\tfrac13$. $a_1^*=0{,}9\\cdot\\tfrac12+0{,}81\\cdot\\tfrac13=0{,}72$, $a_2^*=0{,}9\\cdot\\tfrac13=0{,}30$, $a_3^*=0$.\n\n(b) $z_1=2-0{,}72=1{,}28$, $m_2=\\tfrac12\\cdot1{,}28=0{,}64$, $w_2=m_2+a_2^*=0{,}94$.\n\n(c) Tiết kiệm $\\tfrac12\\cdot0{,}72^2=0{,}2592$. Ước lượng thấp đi $0{,}36$ ở kỳ 2 và $0{,}24$ ở kỳ 3, nên mất $0{,}9\\cdot0{,}36+0{,}81\\cdot0{,}24=0{,}5184$. Thiệt ròng $0{,}2592$. Với chi phí bậc hai, phần mất luôn gấp đôi phần tiết kiệm khi bỏ hẳn một kỳ: $R_ta_t^*=(a_t^*)^2$ so với $\\tfrac12(a_t^*)^2$.",
+    "en": "(a) $\\kappa_2=\\tfrac12$, $\\kappa_3=\\tfrac13$. $a_1^*=0.9\\cdot\\tfrac12+0.81\\cdot\\tfrac13=0.72$, $a_2^*=0.9\\cdot\\tfrac13=0.30$, $a_3^*=0$.\n\n(b) $z_1=2-0.72=1.28$, $m_2=\\tfrac12\\cdot1.28=0.64$, $w_2=m_2+a_2^*=0.94$.\n\n(c) The saving is $\\tfrac12\\cdot0.72^2=0.2592$. The estimate is lower by $0.36$ in period 2 and by $0.24$ in period 3, so the loss is $0.9\\cdot0.36+0.81\\cdot0.24=0.5184$. The net loss is $0.2592$. With a quadratic cost, dropping a whole period always loses twice what it saves: $R_ta_t^*=(a_t^*)^2$ against $\\tfrac12(a_t^*)^2$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Thông tin và nỗ lực.** Cho $\\beta>0$, $p_1>0$. (a) $T=2$. Trước khi trả lương kỳ 2, một bài kiểm tra công khai $x=\\eta+\\nu$, $\\nu\\sim N(0,r_x)$ độc lập, được công bố. $a_1^*$ đổi thế nào? (b) $T=2$, không có bài kiểm tra. Thị trường thấy sản lượng $y'=\\varepsilon_1+\\xi$ của một đồng nghiệp chịu cùng cú sốc, $\\xi\\sim N(0,r_\\xi)$ độc lập, $r_\\xi>0$. $a_1^*$ đổi thế nào? (c) $T$ kỳ, nhiễu kỳ $t$ có độ chính xác $h_t>0$, độ chính xác ban đầu $h_0=1/p_1$. Chứng minh tăng $h_t$ của một kỳ $t<T$ làm $a_t^*$ tăng và $a_k^*$ giảm với mọi $k<T$, $k\\ne t$. (d) $T=3$, $h_0=1$, $h_2=10$, $\\beta=\\tfrac12$, $g=\\tfrac12a^2$. So sánh $a_1^*+a_2^*$ khi $h_1=10$ và khi $h_1=100$.",
+    "en": "**Information and effort.** Let $\\beta>0$ and $p_1>0$. (a) $T=2$. Before the wage of period 2 is paid, a public test $x=\\eta+\\nu$ is published, $\\nu\\sim N(0,r_x)$ independent. How does $a_1^*$ change? (b) $T=2$, no test. The market sees the output $y'=\\varepsilon_1+\\xi$ of a colleague hit by the same shock, $\\xi\\sim N(0,r_\\xi)$ independent, $r_\\xi>0$. How does $a_1^*$ change? (c) $T$ periods, noise in period $t$ has precision $h_t>0$, the initial precision is $h_0=1/p_1$. Show that raising $h_t$ in one period $t<T$ raises $a_t^*$ and lowers $a_k^*$ for every $k<T$, $k\\ne t$. (d) $T=3$, $h_0=1$, $h_2=10$, $\\beta=\\tfrac12$, $g=\\tfrac12a^2$. Compare $a_1^*+a_2^*$ for $h_1=10$ and $h_1=100$."
+   },
+   "hints": [
+    {
+     "vi": "Với mỗi câu, viết trọng số của $y_1$ (hoặc $y_t$) trong trung bình hậu nghiệm: độ chính xác của nó chia cho tổng độ chính xác.",
+     "en": "In each part write the weight of $y_1$ (or $y_t$) in the posterior mean: its precision divided by the total precision."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Trọng số của $y_1$ giảm từ $\\dfrac{1/r}{1/p_1+1/r}$ xuống $\\dfrac{1/r}{1/p_1+1/r_x+1/r}$. $a_1^*$ giảm: thị trường đã biết thêm về năng lực nên ít cần đọc $y_1$.\n\n(b) Biết $y'$, $\\varepsilon_1$ có phương sai $r'=\\dfrac{r\\,r_\\xi}{r+r_\\xi}<r$ và độc lập với $\\eta$. Trọng số của $y_1$ là $\\dfrac{p_1}{p_1+r'}>\\dfrac{p_1}{p_1+r}$. $a_1^*$ tăng: $y_1$ thành một thước đo sạch hơn.\n\n(c) Đặt $H_s=h_0+\\sum_{k<s}h_k$. Trọng số của $y_k$ trong $m_s$ là $h_k/H_s$, nên $R_k=\\sum_{s=k+1}^T\\beta^{s-k}h_k/H_s$. Với $k=t$: $h_t/H_s=h_t/(h_t+\\text{const})$, hằng số ít nhất bằng $h_0>0$, nên tăng ngặt theo $h_t$. Với $k\\ne t$: tử số không đổi; $H_s$ tăng khi $s>t$ và không đổi khi $s\\le t$. Vì $k,t<T$, kỳ $s=T$ có mặt trong tổng và số hạng đó giảm ngặt.\n\n(d) $R_1=\\tfrac12\\cdot\\frac{h_1}{1+h_1}+\\tfrac14\\cdot\\frac{h_1}{11+h_1}$, $R_2=\\tfrac12\\cdot\\frac{10}{11+h_1}$. $h_1=10$: $0{,}574+0{,}238=0{,}812$. $h_1=100$: $0{,}720+0{,}045=0{,}765$. Thông tin tốt hơn ở kỳ 1 làm tổng nỗ lực giảm.",
+    "en": "(a) The weight of $y_1$ falls from $\\dfrac{1/r}{1/p_1+1/r}$ to $\\dfrac{1/r}{1/p_1+1/r_x+1/r}$. $a_1^*$ falls: the market already knows more about ability and has less need to read $y_1$.\n\n(b) Given $y'$, $\\varepsilon_1$ has variance $r'=\\dfrac{r\\,r_\\xi}{r+r_\\xi}<r$ and is independent of $\\eta$. The weight of $y_1$ is $\\dfrac{p_1}{p_1+r'}>\\dfrac{p_1}{p_1+r}$. $a_1^*$ rises: $y_1$ becomes a cleaner measure.\n\n(c) Let $H_s=h_0+\\sum_{k<s}h_k$. The weight of $y_k$ in $m_s$ is $h_k/H_s$, so $R_k=\\sum_{s=k+1}^T\\beta^{s-k}h_k/H_s$. For $k=t$, $h_t/H_s=h_t/(h_t+\\text{const})$ with a constant of at least $h_0>0$, so it is strictly increasing in $h_t$. For $k\\ne t$ the numerator is unchanged; $H_s$ rises for $s>t$ and is unchanged for $s\\le t$. Since $k,t<T$, the period $s=T$ is in the sum and its term falls strictly.\n\n(d) $R_1=\\tfrac12\\cdot\\frac{h_1}{1+h_1}+\\tfrac14\\cdot\\frac{h_1}{11+h_1}$, $R_2=\\tfrac12\\cdot\\frac{10}{11+h_1}$. $h_1=10$: $0.574+0.238=0.812$. $h_1=100$: $0.720+0.045=0.765$. Better information in period 1 lowers total effort."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Hợp đồng gần tuổi nghỉ hưu.** Dùng (d) với $p_1=r=1$. (a) Tính $b_1,b_2,a_1,a_2$ khi $A=\\tfrac12$. Bao nhiêu phần của $a_1$ đến từ sự nghiệp? (b) Tính lại khi $A=1$ và giải thích dấu của $b_1$. (c) Chứng minh nếu $p_1>0$ thì $a_1<a_2$. So sánh với (a) của định lý.",
+    "en": "**Contracts near retirement.** Use (d) with $p_1=r=1$. (a) Compute $b_1,b_2,a_1,a_2$ for $A=\\tfrac12$. How much of $a_1$ comes from the career? (b) Repeat for $A=1$ and explain the sign of $b_1$. (c) Show that $a_1<a_2$ whenever $p_1>0$. Compare with (a) of the theorem."
+   },
+   "hints": [
+    {
+     "vi": "$\\kappa=\\tfrac12$, $V_1=2$, $V_2=\\tfrac32$.",
+     "en": "$\\kappa=\\tfrac12$, $V_1=2$, $V_2=\\tfrac32$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $b_2=\\frac1{1+3/4}=\\tfrac47$. $a_1=\\frac{1-\\frac12\\cdot\\frac47}{1+1}=\\tfrac5{14}$. Phần sự nghiệp: $(1-\\tfrac47)\\cdot\\tfrac12=\\tfrac3{14}$, tức $60\\%$ của $a_1$. $b_1=\\tfrac5{14}-\\tfrac3{14}=\\tfrac17$. $a_2=\\tfrac47$.\n\n(b) $b_2=\\tfrac25$, $a_1=\\frac{1-0{,}4}{3}=0{,}2$, phần sự nghiệp $0{,}3$, $b_1=-0{,}1$. Người lao động gánh rủi ro năng lực qua lương kỳ 2. Tổng động cơ mong muốn chỉ là $0{,}2$, nhỏ hơn phần sự nghiệp tự tạo ra, nên hợp đồng kỳ 1 trả lương ngược chiều sản lượng để bù bớt.\n\n(c) $a_1=\\frac{1-Ab_2p_1}{1+AV_1}<\\frac1{1+AV_1}<\\frac1{1+AV_2}=a_2$. Khi hợp đồng được chọn tối ưu, nỗ lực tăng theo tuổi, ngược với (a), nơi không có hợp đồng nào và nỗ lực giảm theo tuổi.",
+    "en": "(a) $b_2=\\frac1{1+3/4}=\\tfrac47$. $a_1=\\frac{1-\\frac12\\cdot\\frac47}{1+1}=\\tfrac5{14}$. The career part is $(1-\\tfrac47)\\cdot\\tfrac12=\\tfrac3{14}$, that is $60\\%$ of $a_1$. $b_1=\\tfrac5{14}-\\tfrac3{14}=\\tfrac17$. $a_2=\\tfrac47$.\n\n(b) $b_2=\\tfrac25$, $a_1=\\frac{1-0.4}{3}=0.2$, the career part is $0.3$, and $b_1=-0.1$. The worker bears the risk about ability through the wage of period 2. The desired total incentive is only $0.2$, less than the career provides by itself, so the contract in period 1 pays against output to undo part of it.\n\n(c) $a_1=\\frac{1-Ab_2p_1}{1+AV_1}<\\frac1{1+AV_1}<\\frac1{1+AV_2}=a_2$. When contracts are chosen optimally effort rises with age, the opposite of (a), where there is no contract and effort falls with age."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Đi theo đám đông (Scharfstein và Stein 1990).** Dự án cho $1$ ở trạng thái $H$ và $-1{,}2$ ở trạng thái $L$, xác suất bằng nhau; không đầu tư cho $0$. Quản lý A quyết định trước, B thấy quyết định đó rồi quyết định. Mỗi người giỏi với xác suất $\\tfrac12$, độc lập, và không ai biết ai giỏi, kể cả chính họ. Mỗi người nhận một tín hiệu riêng $+$ hoặc $-$. Người giỏi nhận $+$ với xác suất $\\tfrac34$ khi $H$, $\\tfrac14$ khi $L$; nếu cả hai cùng giỏi, họ nhận cùng một tín hiệu. Người không giỏi nhận $+$ với xác suất $\\tfrac12$ ở mọi trạng thái, độc lập với mọi thứ. Sau đó ai cũng biết trạng thái. Mỗi người chỉ muốn xác suất mà thị trường cho là mình giỏi lớn nhất. (a) Giả sử thị trường biết cả hai tín hiệu và A nhận $+$. Tính xác suất B giỏi theo tín hiệu của B và trạng thái. (b) Chứng minh ở mọi cân bằng mà A đầu tư khi và chỉ khi nhận $+$, quyết định của B sau khi A đầu tư không phụ thuộc tín hiệu của B. (c) Chứng minh có cân bằng: A theo tín hiệu của mình, B làm giống A. (d) Mất mát kỳ vọng ở quyết định của B là bao nhiêu? (e) Nếu hai người giỏi nhận tín hiệu độc lập khi biết trạng thái, B có còn đi theo A không?",
+    "en": "**Herding (Scharfstein and Stein 1990).** A project pays $1$ in state $H$ and $-1.2$ in state $L$, equally likely; not investing pays $0$. Manager A decides first, B sees that decision and then decides. Each is smart with probability $\\tfrac12$, independently, and nobody knows who is smart, not even they themselves. Each gets a private signal $+$ or $-$. A smart manager gets $+$ with probability $\\tfrac34$ in $H$ and $\\tfrac14$ in $L$; if both are smart they get the same signal. The others get $+$ with probability $\\tfrac12$ in each state, independently of everything. Then everyone learns the state. Each manager wants only the market's probability that they are smart to be as large as possible. (a) Suppose the market knows both signals and A got $+$. Compute the probability that B is smart, by B's signal and the state. (b) Show that in every equilibrium in which A invests if and only if A gets $+$, B's decision after A invests does not depend on B's signal. (c) Show that there is an equilibrium in which A follows their own signal and B copies A. (d) What is the expected loss in B's decision? (e) If two smart managers get independent signals given the state, does B still follow A?"
+   },
+   "hints": [
+    {
+     "vi": "(a) Liệt kê bốn khả năng về ai giỏi. Khi cả hai giỏi, hai tín hiệu không thể khác nhau.",
+     "en": "(a) List the four cases of who is smart. When both are smart the two signals cannot differ."
+    },
+    {
+     "vi": "(b) So sánh từng trạng thái: ở $L$, tín hiệu của B có ảnh hưởng tới danh tiếng không?",
+     "en": "(b) Compare state by state: in $L$, does B's signal affect reputation?"
+    }
+   ],
+   "solution": {
+    "vi": "(a) Ở $H$, xác suất của $(+,+)$ khi cả hai giỏi, chỉ B giỏi, chỉ A giỏi, không ai giỏi là $\\tfrac6{32},\\tfrac3{32},\\tfrac3{32},\\tfrac2{32}$, nên B giỏi với xác suất $\\tfrac9{14}$. Với $(+,-)$ bốn số là $0,\\tfrac1{32},\\tfrac3{32},\\tfrac2{32}$, nên $\\tfrac16$. Ở $L$: $(+,+)$ cho $\\tfrac2{32},\\tfrac1{32},\\tfrac1{32},\\tfrac2{32}$, nên $\\tfrac12$; $(+,-)$ cho $0,\\tfrac3{32},\\tfrac1{32},\\tfrac2{32}$, nên $\\tfrac12$.\n\n(b) Giả sử sau khi A đầu tư, hai quyết định của B mang thông tin khác nhau về tín hiệu của B. Danh tiếng của B sau một quyết định là trung bình có trọng số của hai số ở (a). Ở $L$ nó bằng $\\tfrac12$ dù quyết định gì. Ở $H$ nó cao hơn với quyết định gắn với $+$ nhiều hơn, vì $\\tfrac9{14}>\\tfrac16$. Với cả hai tín hiệu, B cho $H$ xác suất dương, nên B luôn thích quyết định đó hơn chặt. Vậy không ai chọn quyết định còn lại, và quyết định không mang thông tin. Mâu thuẫn. Ví dụ B nhận $-$: $P(H)=\\tfrac12$, được coi như $+$ cho $\\tfrac12\\cdot\\tfrac9{14}+\\tfrac12\\cdot\\tfrac12=\\tfrac47$, được coi như $-$ cho $\\tfrac12\\cdot\\tfrac16+\\tfrac12\\cdot\\tfrac12=\\tfrac13$.\n\n(c) Khi B làm giống A, quyết định của B không nói gì về B và danh tiếng là $\\tfrac12$. Cho thị trường đọc sự khác biệt với A như tín hiệu ngược với A. Sau khi A đầu tư, làm khác cho $\\tfrac16$ ở $H$ và $\\tfrac12$ ở $L$, trung bình thấp hơn $\\tfrac12$. Trường hợp A không đầu tư đối xứng (đổi $H$ với $L$, $+$ với $-$). Với A: danh tiếng là $\\tfrac35$ nếu tín hiệu khớp trạng thái và $\\tfrac13$ nếu không. Nhận $+$ thì $P(H)=\\tfrac58$: đầu tư cho $\\tfrac58\\cdot\\tfrac35+\\tfrac38\\cdot\\tfrac13=\\tfrac12$, không đầu tư cho $\\tfrac58\\cdot\\tfrac13+\\tfrac38\\cdot\\tfrac35=\\tfrac{13}{30}$. A theo tín hiệu của mình.\n\n(d) Khi A nhận $+$ và B nhận $-$ (xác suất $\\tfrac3{16}$), $P(H)=\\tfrac12$ và dự án có giá trị $\\tfrac12-\\tfrac12\\cdot1{,}2=-0{,}1$. B vẫn đầu tư. Khi A nhận $-$ và B nhận $+$, cũng có $P(H)=\\tfrac12$, và không đầu tư là đúng. Khi hai tín hiệu trùng nhau, làm giống A là đúng: với $(+,+)$, $P(H)=0{,}7$ và dự án đáng giá $0{,}34$; với $(-,-)$, $P(H)=0{,}3$ và nó đáng giá $-0{,}54$. Mất mát kỳ vọng $\\tfrac3{160}\\approx0{,}019$.\n\n(e) Khi độc lập, danh tiếng của B chỉ phụ thuộc tín hiệu của B và trạng thái: $\\tfrac35$ nếu khớp, $\\tfrac13$ nếu không. A đầu tư và B nhận $-$ thì $P(H)=\\tfrac12$: hai quyết định cùng cho $\\tfrac7{15}$. B bàng quan, nên theo tín hiệu của mình cũng là cân bằng. Trong ví dụ này chính tương quan làm B nghiêng hẳn về phía bắt chước: sai cùng A thì đỡ bị trách. Ottaviani và Sørensen (2000) chỉ ra rằng nói chung bắt chước vẫn có thể xảy ra khi không có tương quan.",
+    "en": "(a) In $H$ the probabilities of $(+,+)$ when both are smart, only B, only A, and neither are $\\tfrac6{32},\\tfrac3{32},\\tfrac3{32},\\tfrac2{32}$, so B is smart with probability $\\tfrac9{14}$. For $(+,-)$ the four numbers are $0,\\tfrac1{32},\\tfrac3{32},\\tfrac2{32}$, which gives $\\tfrac16$. In $L$, $(+,+)$ has $\\tfrac2{32},\\tfrac1{32},\\tfrac1{32},\\tfrac2{32}$, which gives $\\tfrac12$, and $(+,-)$ has $0,\\tfrac3{32},\\tfrac1{32},\\tfrac2{32}$, which gives $\\tfrac12$.\n\n(b) Suppose that after A invests the two decisions of B carry different information about B's signal. B's reputation after a decision is a weighted average of the two numbers in (a). In $L$ it is $\\tfrac12$ whatever the decision. In $H$ it is higher for the decision that is more closely tied to $+$, because $\\tfrac9{14}>\\tfrac16$. With either signal B gives $H$ positive probability, so B always strictly prefers that decision. Then nobody takes the other one, and decisions carry no information. Contradiction. For example, with signal $-$: $P(H)=\\tfrac12$, being taken for $+$ gives $\\tfrac12\\cdot\\tfrac9{14}+\\tfrac12\\cdot\\tfrac12=\\tfrac47$, and being taken for $-$ gives $\\tfrac12\\cdot\\tfrac16+\\tfrac12\\cdot\\tfrac12=\\tfrac13$.\n\n(c) When B copies A, B's decision says nothing about B and reputation is $\\tfrac12$. Let the market read any difference from A as the signal opposite to A's. After A invests, deviating gives $\\tfrac16$ in $H$ and $\\tfrac12$ in $L$, on average less than $\\tfrac12$. The case in which A does not invest is symmetric (exchange $H$ with $L$ and $+$ with $-$). For A, reputation is $\\tfrac35$ if the signal matches the state and $\\tfrac13$ if not. With signal $+$, $P(H)=\\tfrac58$: investing gives $\\tfrac58\\cdot\\tfrac35+\\tfrac38\\cdot\\tfrac13=\\tfrac12$ and not investing gives $\\tfrac58\\cdot\\tfrac13+\\tfrac38\\cdot\\tfrac35=\\tfrac{13}{30}$. A follows their own signal.\n\n(d) When A gets $+$ and B gets $-$ (probability $\\tfrac3{16}$), $P(H)=\\tfrac12$ and the project is worth $\\tfrac12-\\tfrac12\\cdot1.2=-0.1$. B invests anyway. When A gets $-$ and B gets $+$, again $P(H)=\\tfrac12$, and not investing is right. When the signals agree, copying is right: with $(+,+)$, $P(H)=0.7$ and the project is worth $0.34$; with $(-,-)$, $P(H)=0.3$ and it is worth $-0.54$. The expected loss is $\\tfrac3{160}\\approx0.019$.\n\n(e) With independent signals B's reputation depends only on B's signal and the state: $\\tfrac35$ if they match, $\\tfrac13$ if not. If A invests and B gets $-$, then $P(H)=\\tfrac12$ and both decisions give $\\tfrac7{15}$. B is indifferent, so following one's own signal is also an equilibrium. In this example it is the correlation that tips B towards imitation: being wrong together with A is blamed less. Ottaviani and Sørensen (2000) show that in general imitation can arise without correlation."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "holmstrom-1999",
+   "ch": "",
+   "section": "2.1",
+   "result": "Equation (10): effort with fixed ability",
+   "pdf_page": null,
+   "printed_page": 172,
+   "status": "verified"
+  },
+  {
+   "source_id": "holmstrom-1999",
+   "ch": "",
+   "section": "2.2, 2.3",
+   "result": "Propositions 1 and 2: stationary effort, monotone convergence",
+   "pdf_page": null,
+   "printed_page": 174,
+   "status": "verified"
+  },
+  {
+   "source_id": "heinsalu-2018",
+   "ch": "",
+   "section": "",
+   "result": "Correction of the proof of Proposition 2",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "mit-14661-career-concerns",
+   "ch": "",
+   "section": "",
+   "result": "Slides 52, 55 to 58 (weights, T periods, random walk)",
+   "pdf_page": 52,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "gibbons-murphy-1992",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "gibbons-murphy-1992",
+   "ch": "",
+   "section": "",
+   "result": "Two-period model with linear contracts",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "dewatripont-jewitt-tirole-1999",
+   "ch": "",
+   "section": "",
+   "result": "Comparing information structures",
+   "pdf_page": null,
+   "printed_page": 183,
+   "status": "to_check"
+  },
+  {
+   "source_id": "chevalier-ellison-1999",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "scharfstein-stein-1990",
+   "ch": "",
+   "section": "",
+   "result": "Herding with correlated signals",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "ottaviani-sorensen-2000",
+   "ch": "",
+   "section": "II",
+   "result": "Introduction and Section II",
+   "pdf_page": null,
+   "printed_page": 695,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\beta$",
+   "meaning": {
+    "vi": "hệ số chiết khấu; nhiều bài báo viết $\\delta$",
+    "en": "discount factor; many papers write $\\delta$"
+   }
+  },
+  {
+   "symbol": "$m_t,\\ p_t$",
+   "meaning": {
+    "vi": "trung bình và phương sai của năng lực theo thị trường ở đầu kỳ $t$",
+    "en": "the market's mean and variance of ability at the start of period $t$"
+   }
+  },
+  {
+   "symbol": "$r,\\ q$",
+   "meaning": {
+    "vi": "phương sai của nhiễu trong sản lượng, và của thay đổi năng lực mỗi kỳ",
+    "en": "variance of the noise in output, and of the change in ability per period"
+   }
+  },
+  {
+   "symbol": "$\\kappa_s,\\ k$",
+   "meaning": {
+    "vi": "trọng số của mỗi sản lượng cũ trong ước lượng ở kỳ $s$; hệ số cập nhật ở trạng thái dừng",
+    "en": "weight of each past output in the estimate of period $s$; updating coefficient in the stationary state"
+   }
+  },
+  {
+   "symbol": "$R_t$",
+   "meaning": {
+    "vi": "lợi ích biên của nỗ lực ở kỳ $t$",
+    "en": "marginal return to effort in period $t$"
+   }
+  },
+  {
+   "symbol": "$A,\\ b_t,\\ c_t$",
+   "meaning": {
+    "vi": "hệ số ngại rủi ro tuyệt đối; độ dốc và phần cố định của hợp đồng",
+    "en": "coefficient of absolute risk aversion; slope and fixed part of the contract"
+   }
+  }
+ ],
+ "viz": "career-concerns"
+}

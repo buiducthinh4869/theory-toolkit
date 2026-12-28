@@ -1,0 +1,456 @@
+{
+ "id": "incomplete-contracts",
+ "layer": 2,
+ "module": "2.4",
+ "order": 11,
+ "title": {
+  "vi": "Hợp đồng không đầy đủ và quyền sở hữu",
+  "en": "Incomplete contracts and property rights"
+ },
+ "hook": {
+  "vi": "Một hãng xe cần một nhà cung cấp làm khuôn chỉ dùng được cho xe của hãng. Nên mua lại nhà cung cấp, hay chỉ ký hợp đồng? Và nếu nhập làm một, ai nên mua ai?",
+  "en": "A car maker needs a supplier to make dies that fit only its own cars. Should it buy the supplier or just sign a contract? And if the two merge, who should buy whom?"
+ },
+ "intuition": {
+  "vi": "Khi hai bên ngồi lại chia lợi ích thì tiền đầu tư đã chìm. Người đầu tư phải chia phần sinh thêm với bên kia, nên bỏ ra ít hơn mức tốt nhất cho cả hai. Đó là *hold-up*: bị ép giá sau khi đã đầu tư. Việc chia chác về sau vẫn hiệu quả. Thiệt hại nằm ở khoản đầu tư trước đó.\n\nQuyền sở hữu là quyền quyết định về tài sản trong mọi tình huống mà hợp đồng không nói tới. Nó quyết định mỗi bên còn gì nếu thương lượng đổ vỡ. Ai giữ tài sản thì phần đầu tư của mình ít bị chia hơn, nên đầu tư nhiều hơn. Nhưng tài sản giao cho người này là lấy khỏi người kia. Ranh giới của hãng vì thế là một sự đánh đổi, và nó tùy vào khoản đầu tư của ai quan trọng hơn.",
+  "en": "When the two sides sit down to divide the gains, the investment is already sunk. The investor has to share what it adds with the other side, and so invests less than what would be best for both. This is hold-up: being squeezed after investing. The later division itself is efficient. The damage is done to the earlier investment.\n\nOwnership is the right to decide about an asset in every situation that the contract does not mention. It determines what each side is left with if bargaining fails. A party that holds the asset loses less of its investment to the other side, and invests more. But an asset given to one party is taken from the other. The boundary of the firm is therefore a trade-off, and it depends on whose investment matters more."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "quan hệ hai bên",
+    "en": "the relationship"
+   },
+   "text": {
+    "vi": "Hai bên $i=1,2$ trung lập với rủi ro, và một tập tài sản hữu hạn $\\mathcal A$. **Ngày 0:** hai bên chọn cấu trúc sở hữu $(A_1,A_2)$, hai tập con rời nhau của $\\mathcal A$, kèm một khoản tiền chuyển. Tài sản không thuộc $A_1\\cup A_2$ là *sở hữu chung*: không ai dùng được nếu bên kia không đồng ý. **Ngày 1:** mỗi bên chọn đầu tư $x_i\\ge0$ với chi phí riêng $c_i(x_i)$. Cả hai thấy $x_1,x_2$. **Ngày 2:** nếu hợp tác, tổng giá trị là $S(x)=v_0+v_1(x_1)+v_2(x_2)$. Nếu không, bên $i$ dùng $A_i$ và được $d_i(x_i;A_i)$.",
+    "en": "Two risk-neutral parties $i=1,2$ and a finite set of assets $\\mathcal A$. **Date 0:** they choose an ownership structure $(A_1,A_2)$, two disjoint subsets of $\\mathcal A$, together with a money transfer. An asset outside $A_1\\cup A_2$ is *jointly owned*: nobody can use it without the other's consent. **Date 1:** each party chooses an investment $x_i\\ge0$ at private cost $c_i(x_i)$. Both see $x_1,x_2$. **Date 2:** if they cooperate, the total value is $S(x)=v_0+v_1(x_1)+v_2(x_2)$. If not, party $i$ uses $A_i$ and gets $d_i(x_i;A_i)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "giả thiết chung",
+    "en": "standing assumptions"
+   },
+   "text": {
+    "vi": "$v_i$, $d_i(\\cdot;A)$ và $c_i$ khả vi liên tục trên $[0,\\infty)$; $v_i$ và $d_i(\\cdot;A)$ lõm; $c_i'$ tăng ngặt từ $c_i'(0)=0$ tới $\\infty$; $S(x)\\ge d_1(x_1;A_1)+d_2(x_2;A_2)$ với mọi $x$ và mọi cấu trúc. Thương lượng ở ngày 2 theo nghiệm Nash với điểm đe dọa $(d_1,d_2)$, hai bên mạnh ngang nhau:\n$$u_i=d_i+\\tfrac12\\,(S-d_1-d_2)-c_i(x_i).$$\nĐây là giới hạn của thương lượng luân phiên khi kỳ ngắn dần, nếu $d_i\\ge0$ là thu nhập trong lúc chưa thỏa thuận và $d_1+d_2<S$ (thẻ Thương lượng Rubinstein, phần (d)(ii)). Đầu tư hiệu quả $x_i^*$ tối đa hóa $v_i(x)-c_i(x)$.",
+    "en": "$v_i$, $d_i(\\cdot;A)$ and $c_i$ are continuously differentiable on $[0,\\infty)$; $v_i$ and $d_i(\\cdot;A)$ are concave; $c_i'$ is strictly increasing from $c_i'(0)=0$ to $\\infty$; $S(x)\\ge d_1(x_1;A_1)+d_2(x_2;A_2)$ for all $x$ and all structures. Bargaining at date 2 gives the Nash solution with threat point $(d_1,d_2)$ and equal strength:\n$$u_i=d_i+\\tfrac12\\,(S-d_1-d_2)-c_i(x_i).$$\nThis is the limit of alternating offers as periods become short, if $d_i\\ge0$ is income received while there is no agreement and $d_1+d_2<S$ (card on Rubinstein bargaining, part (d)(ii)). Efficient investment $x_i^*$ maximizes $v_i(x)-c_i(x)$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Giả sử đầu tư *đặc thù* cho quan hệ: $0\\le d_i'(x;A)<v_i'(x)$ với mọi $i$, $x\\ge0$ và $A\\subseteq\\mathcal A$.\n\n(a) **Hold-up.** Với mọi cấu trúc sở hữu, trò chơi đầu tư có đúng một cân bằng. Mức đầu tư của bên $i$ chỉ phụ thuộc $A_i$, và\n$$\\tfrac12v_i'(x_i)+\\tfrac12d_i'(x_i;A_i)=c_i'(x_i),\\qquad 0<x_i(A_i)<x_i^*.$$\nNếu đầu tư ghi được vào hợp đồng thì $x^*$ đạt được dưới mọi cấu trúc sở hữu.\n\n(b) **Quyền sở hữu (Grossman–Hart–Moore).** Giả sử thêm tài sản làm tăng lợi ích biên khi đổ vỡ: $d_i'(x;A)\\le d_i'(x;A')$ khi $A\\subseteq A'$. Gọi $W$ là tổng thặng dư trừ chi phí đầu tư ở cân bằng.\n\n(i) Giao thêm tài sản cho một bên không làm đầu tư của bên đó giảm; lấy bớt tài sản không làm nó tăng.\n\n(ii) Sở hữu chung không bao giờ tốt hơn chặt: giao tài sản chung cho bên nào cũng không làm $W$ giảm.\n\n(iii) Nếu $d_2'(x;A)$ không phụ thuộc $A$, giao hết tài sản cho bên 1 là tối ưu. Nếu $x_1(\\mathcal A)>x_1(A)$ với mọi $A\\ne\\mathcal A$, và $v_2,d_2,c_2$ cùng được nhân với $\\zeta>0$ (các giả thiết chung vẫn đúng), thì khi $\\zeta$ đủ nhỏ, giao hết cho bên 1 là cấu trúc tối ưu duy nhất.\n\n(iv) Cho $\\mathcal A=\\{a_1,a_2\\}$. Nếu hai tài sản *độc lập*, tức $d_i'(x;\\{a_1,a_2\\})=d_i'(x;\\{a_i\\})$ với cả hai $i$, thì mỗi bên giữ tài sản của mình là tối ưu. Nếu chúng *bổ sung chặt*, tức $d_i'(x;\\{a_i\\})=d_i'(x;\\varnothing)$ với một $i$, thì giao cả hai cho bên kia không kém mỗi bên giữ một.\n\n(c) **Hợp đồng giao hàng và đầu tư hợp tác.** Người bán đầu tư $x$ với chi phí $c(x)$ như trên. Một đơn vị hàng đáng giá $b+\\gamma x$ với người mua và tốn $k-(1-\\gamma)x$ để sản xuất, $\\gamma\\in[0,1]$, $b\\ge k$. Hợp đồng ngày 0 quy định lượng $\\bar q\\in[0,1]$ và giá $\\bar t$, và ngày 2 hai bên thương lượng lại như trên. Lợi ích biên của người bán là $\\tfrac12+\\bar q\\,(\\tfrac12-\\gamma)$, còn mức hiệu quả là $1$. Vậy: nếu $\\gamma=0$, $\\bar q=1$ cho đầu tư hiệu quả; nếu $0<\\gamma<\\frac12$, $\\bar q=1$ là tốt nhất nhưng vẫn thiếu đầu tư; nếu $\\gamma\\ge\\frac12$, không hợp đồng nào dạng này tốt hơn là không ký gì. Che và Hausch (1999): khi đầu tư đủ *hợp tác* (lợi cho bên kia) và hai bên không thể cam kết không thương lượng lại, mọi loại hợp đồng đều vô ích. (Trích dẫn.)\n\n(d) **Lựa chọn bên ngoài.** Nếu $d_i$ là thứ chỉ có được khi bỏ đi hẳn và chấm dứt thương lượng, thì một bên có $d_i>\\frac12S$ nhận đúng $d_i$, bên kia nhận $S-d_i$; nếu cả hai $d_i\\le\\frac12S$ thì mỗi bên được $\\frac12S$. Đây là giới hạn khi kỳ ngắn dần; thẻ Thương lượng Rubinstein, phần (d)(i), chứng minh trường hợp chỉ một bên có lựa chọn bên ngoài, như ở bài tập 2. Khi quyền này có hiệu lực, lợi ích biên của chủ sở hữu chỉ còn $d_i'$, còn của bên kia lên tới $v_j'$. Quyền sở hữu khi đó có thể làm giảm động lực của chính chủ sở hữu (de Meza và Lockwood 1998; Chiu 1998). (Trích dẫn; bài tập 2 là một ví dụ giải trọn.)",
+  "en": "Suppose that investment is *specific* to the relationship: $0\\le d_i'(x;A)<v_i'(x)$ for all $i$, $x\\ge0$ and $A\\subseteq\\mathcal A$.\n\n(a) **Hold-up.** For every ownership structure the investment game has exactly one equilibrium. The investment of party $i$ depends only on $A_i$, and\n$$\\tfrac12v_i'(x_i)+\\tfrac12d_i'(x_i;A_i)=c_i'(x_i),\\qquad 0<x_i(A_i)<x_i^*.$$\nIf investments can be written into a contract, $x^*$ is attained under every ownership structure.\n\n(b) **Ownership (Grossman–Hart–Moore).** Suppose in addition that assets raise the marginal return after a breakdown: $d_i'(x;A)\\le d_i'(x;A')$ whenever $A\\subseteq A'$. Let $W$ be total surplus net of investment costs in equilibrium.\n\n(i) Giving a party more assets does not lower its investment; taking assets away does not raise it.\n\n(ii) Joint ownership is never strictly better: giving a jointly owned asset to either party does not lower $W$.\n\n(iii) If $d_2'(x;A)$ does not depend on $A$, giving all assets to party 1 is optimal. If $x_1(\\mathcal A)>x_1(A)$ for all $A\\ne\\mathcal A$, and $v_2,d_2,c_2$ are all multiplied by $\\zeta>0$ (the standing assumptions still holding), then for $\\zeta$ small enough giving everything to party 1 is the only optimal structure.\n\n(iv) Let $\\mathcal A=\\{a_1,a_2\\}$. If the assets are *independent*, that is $d_i'(x;\\{a_1,a_2\\})=d_i'(x;\\{a_i\\})$ for both $i$, it is optimal that each party owns its own asset. If they are *strictly complementary*, that is $d_i'(x;\\{a_i\\})=d_i'(x;\\varnothing)$ for some $i$, giving both to the other party is no worse than each owning one.\n\n(c) **Delivery contracts and cooperative investment.** A seller invests $x$ at a cost $c(x)$ as above. One unit of the good is worth $b+\\gamma x$ to the buyer and costs $k-(1-\\gamma)x$ to produce, $\\gamma\\in[0,1]$, $b\\ge k$. A contract at date 0 fixes a quantity $\\bar q\\in[0,1]$ and a price $\\bar t$, and at date 2 the parties renegotiate as above. The seller's marginal return is $\\tfrac12+\\bar q\\,(\\tfrac12-\\gamma)$, while efficiency requires $1$. So: if $\\gamma=0$, $\\bar q=1$ gives efficient investment; if $0<\\gamma<\\frac12$, $\\bar q=1$ is best but investment is still too low; if $\\gamma\\ge\\frac12$, no contract of this form is better than none. Che and Hausch (1999): when investment is sufficiently *cooperative* (it benefits the other side) and the parties cannot commit not to renegotiate, contracts of any kind have no value. (Cited.)\n\n(d) **Outside options.** If $d_i$ can be had only by walking away and ending the bargaining, then a party with $d_i>\\frac12S$ gets exactly $d_i$ and the other gets $S-d_i$; if both $d_i\\le\\frac12S$, each gets $\\frac12S$. This is the limit as periods become short; the card on Rubinstein bargaining, part (d)(i), proves the case in which only one party has an outside option, as in exercise 2. When the option binds, the marginal return of the owner is only $d_i'$, while that of the other party rises to $v_j'$. Ownership can then weaken the incentives of the owner itself (de Meza and Lockwood 1998; Chiu 1998). (Cited; exercise 2 is an example solved in full.)"
+ },
+ "conditions": [
+  {
+   "viz_key": "noncontract",
+   "cond": {
+    "vi": "Đầu tư không ghi được vào hợp đồng",
+    "en": "Investments cannot be written into a contract"
+   },
+   "role": {
+    "vi": "Nếu tòa kiểm chứng được $x_i$, hai bên chỉ cần viết $x_i^*$ và một khoản phạt. Quyền sở hữu khi đó không còn việc gì để làm.",
+    "en": "If a court could verify $x_i$, the parties would simply write $x_i^*$ and a penalty. Ownership would then have nothing left to do."
+   },
+   "counterexample": {
+    "vi": "$v_i(x)=V_ix$, $d_i(x;A)=\\lambda_i(A)V_ix$, $c_i(x)=\\tfrac12x^2$, $V=(4,2)$. Mỗi bên giữ một tài sản với $\\lambda=0{,}3$: $x=(2{,}6;\\,1{,}3)$ và $W=v_0+8{,}775$. Hợp đồng ghi $x=(4;\\,2)$, ai vi phạm phải trả một khoản rất lớn: $W=v_0+10$ với mọi cấu trúc sở hữu.",
+    "en": "$v_i(x)=V_ix$, $d_i(x;A)=\\lambda_i(A)V_ix$, $c_i(x)=\\tfrac12x^2$, $V=(4,2)$. Each party owns one asset with $\\lambda=0.3$: $x=(2.6,\\,1.3)$ and $W=v_0+8.775$. A contract that states $x=(4,\\,2)$ with a very large payment by anyone who violates it gives $W=v_0+10$ under every ownership structure."
+   },
+   "weaker": {
+    "vi": "Nếu mô tả được hàng hóa từ trước và đầu tư chỉ có lợi cho chính người đầu tư, một hợp đồng giao hàng cố định đã đủ, dù đầu tư không kiểm chứng được: đó là (c) với $\\gamma=0$.",
+    "en": "If the good can be described in advance and the investment benefits only the investor, a fixed delivery contract is enough even though investment cannot be verified: this is (c) with $\\gamma=0$."
+   }
+  },
+  {
+   "viz_key": "specific",
+   "cond": {
+    "vi": "Đầu tư đặc thù: $d_i'<v_i'$",
+    "en": "Specific investment: $d_i'<v_i'$"
+   },
+   "role": {
+    "vi": "Phần lợi ích biên chỉ có trong quan hệ, $v_i'-d_i'$, bị chia đôi. Đó là toàn bộ lý do đầu tư thiếu.",
+    "en": "The part of the marginal return that exists only inside the relationship, $v_i'-d_i'$, is split in half. This is the whole reason for underinvestment."
+   },
+   "counterexample": {
+    "vi": "Vẫn ví dụ trên với $x_i=\\tfrac12(1+\\lambda_i)V_i$. Nếu $\\lambda_i=1$ (đầu tư đáng giá như nhau ở ngoài), $x=(4;\\,2)$ dù ai sở hữu. Nếu $\\lambda_1=1{,}5$ (đầu tư để nâng vị thế khi ra đi) và $v_0\\ge12$, để hợp tác vẫn là tốt nhất với mọi $x_1\\le6$, thì $x_1=5>4$: đầu tư thừa.",
+    "en": "Same example, with $x_i=\\tfrac12(1+\\lambda_i)V_i$. If $\\lambda_i=1$ (investment is worth as much outside), $x=(4,\\,2)$ whoever owns the assets. If $\\lambda_1=1.5$ (investing to improve the position on leaving) and $v_0\\ge12$, so that cooperation is still best for every $x_1\\le6$, then $x_1=5>4$: overinvestment."
+   },
+   "weaker": {
+    "vi": "Bất đẳng thức chỉ cần đúng tại $x=x_i^*$.",
+    "en": "The inequality is needed only at $x=x_i^*$."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Tài sản làm tăng lợi ích biên khi đổ vỡ (cho (b))",
+    "en": "Assets raise the marginal return after a breakdown (for (b))"
+   },
+   "role": {
+    "vi": "Đây là cầu nối duy nhất giữa quyền sở hữu và động lực. Điều kiện nói về $d_i'$, không phải về mức $d_i$.",
+    "en": "This is the only link between ownership and incentives. The condition is about $d_i'$, not about the level $d_i$."
+   },
+   "counterexample": {
+    "vi": "Một tài sản $a$. Khi giữ $a$, người ta sống nhờ $a$ thay vì nhờ kỹ năng của mình: $\\lambda_i(\\{a\\})=0{,}1<\\lambda_i(\\varnothing)=0{,}5$ với cả hai bên, $V=(4,4)$. Sở hữu chung cho $x=(3,3)$. Giao $a$ cho bên 1 cho $x=(2{,}2;\\,3)$. Sở hữu chung tốt hơn chặt, trái với (ii).",
+    "en": "One asset $a$. A party that holds $a$ lives off $a$ rather than off its own skill: $\\lambda_i(\\{a\\})=0.1<\\lambda_i(\\varnothing)=0.5$ for both parties, $V=(4,4)$. Joint ownership gives $x=(3,3)$. Giving $a$ to party 1 gives $x=(2.2,\\,3)$. Joint ownership is strictly better, against (ii)."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$d_i$ là điểm đe dọa trong thương lượng Nash, và $S$ cộng tính theo hai khoản đầu tư",
+    "en": "$d_i$ is the threat point of Nash bargaining, and $S$ is additive in the two investments"
+   },
+   "role": {
+    "vi": "Điểm đe dọa cho mỗi bên một nửa $v_i'$ và một nửa $d_i'$. Tính cộng tính làm quyết định của bên này không phụ thuộc bên kia, nên cân bằng là duy nhất và so sánh tĩnh đi từng bên một.",
+    "en": "The threat point gives each party half of $v_i'$ and half of $d_i'$. Additivity makes the choice of one party independent of the other, so the equilibrium is unique and comparative statics can be done party by party."
+   },
+   "counterexample": {
+    "vi": "Nếu $d_i$ là lựa chọn bên ngoài như ở (d), chủ sở hữu có thể đầu tư ít hơn. Ở bài tập 2, chủ sở hữu đầu tư $1$, trong khi không có tài sản nào thì đầu tư $2$.",
+    "en": "If $d_i$ is an outside option as in (d), the owner can invest less. In exercise 2 the owner invests $1$, while without any asset the investment is $2$."
+   },
+   "weaker": {
+    "vi": "Hart và Moore (1990) cho phép nhiều người và các khoản đầu tư bổ sung nhau ở biên. Kết luận còn mạnh hơn: khi đầu tư của một bên tăng, đầu tư của các bên khác cũng tăng theo. (Trích dẫn.)",
+    "en": "Hart and Moore (1990) allow many agents and investments that are complementary at the margin. The effect is reinforced: when one party invests more, the others also do. (Cited.)"
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Sau khi đầu tư, mỗi bên nhận một nửa tổng thặng dư cộng một nửa vị thế riêng của mình. Đạo hàm theo đầu tư là trung bình của $v_i'$ và $d_i'$, nhỏ hơn $v_i'$. Tài sản chỉ vào mô hình qua $d_i'$. Trên $[0,x_i^*]$ thặng dư tăng theo đầu tư, nên câu hỏi ai nên sở hữu trở thành câu hỏi tài sản nâng đầu tư của ai và nâng đó đáng giá bao nhiêu.",
+  "en": "After investing, each party gets half of total surplus plus half of its own position. The derivative in its investment is the average of $v_i'$ and $d_i'$, which is below $v_i'$. Assets enter only through $d_i'$. On $[0,x_i^*]$ surplus increases with investment, so the question of who should own becomes the question of whose investment an asset raises and what that is worth."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a), cân bằng duy nhất.",
+    "en": "**Step 1.** (a), the unique equilibrium."
+   },
+   "argument": {
+    "vi": "Viết lại lợi ích:\n$$u_i=\\Big[\\tfrac12v_i(x_i)+\\tfrac12d_i(x_i;A_i)-c_i(x_i)\\Big]+\\tfrac12\\big[v_0+v_j(x_j)-d_j(x_j;A_j)\\big].$$\nBên $i$ chỉ ảnh hưởng tới ngoặc đầu, gọi là $f_i(x_i)$. Vậy $x_i$ tốt nhất không phụ thuộc $x_j$. $f_i'=\\tfrac12v_i'+\\tfrac12d_i'-c_i'$ giảm ngặt: hai số hạng đầu không tăng vì $v_i,d_i$ lõm, còn $c_i'$ tăng ngặt. $f_i'(0)\\ge\\tfrac12v_i'(0)>0$, và $f_i'(x)\\to-\\infty$ vì $v_i'$, $d_i'$ không vượt quá giá trị tại $0$ còn $c_i'\\to\\infty$. Vậy $f_i$ có đúng một điểm cực đại, dương, tại đó $f_i'=0$.",
+    "en": "Rewrite the payoff as\n$$u_i=\\Big[\\tfrac12v_i(x_i)+\\tfrac12d_i(x_i;A_i)-c_i(x_i)\\Big]+\\tfrac12\\big[v_0+v_j(x_j)-d_j(x_j;A_j)\\big].$$\nParty $i$ affects only the first bracket, call it $f_i(x_i)$. So the best $x_i$ does not depend on $x_j$. $f_i'=\\tfrac12v_i'+\\tfrac12d_i'-c_i'$ is strictly decreasing: the first two terms are nonincreasing because $v_i,d_i$ are concave, and $c_i'$ is strictly increasing. $f_i'(0)\\ge\\tfrac12v_i'(0)>0$, and $f_i'(x)\\to-\\infty$ because $v_i'$ and $d_i'$ do not exceed their values at $0$ while $c_i'\\to\\infty$. So $f_i$ has exactly one maximizer, which is positive and satisfies $f_i'=0$."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a), thiếu đầu tư.",
+    "en": "**Step 2.** (a), underinvestment."
+   },
+   "argument": {
+    "vi": "Cùng lập luận cho $w_i=v_i-c_i$: có đúng một $x_i^*>0$, và $v_i'(x_i^*)=c_i'(x_i^*)$. Tại đó\n$$f_i'(x_i^*)=\\tfrac12\\big[d_i'(x_i^*;A_i)-v_i'(x_i^*)\\big]<0.$$\n$f_i'$ giảm ngặt và bằng $0$ tại $x_i(A_i)$, nên $x_i(A_i)<x_i^*$.",
+    "en": "The same argument applied to $w_i=v_i-c_i$ gives exactly one $x_i^*>0$, with $v_i'(x_i^*)=c_i'(x_i^*)$. There\n$$f_i'(x_i^*)=\\tfrac12\\big[d_i'(x_i^*;A_i)-v_i'(x_i^*)\\big]<0.$$\n$f_i'$ is strictly decreasing and is $0$ at $x_i(A_i)$, so $x_i(A_i)<x_i^*$."
+   },
+   "uses": [
+    2,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (a), khi đầu tư ghi được vào hợp đồng.",
+    "en": "**Step 3.** (a), when investments can be contracted."
+   },
+   "argument": {
+    "vi": "Hợp đồng: bên $i$ đầu tư $x_i^*$, nếu không thì trả bên kia $F$. $f_i$ bị chặn trên, nên có $F$ lớn hơn mọi khoản lợi từ việc đi lệch của cả hai bên. Khi đó $x_i^*$ là lựa chọn tốt nhất duy nhất của mỗi bên, dù ai sở hữu gì. $x^*$ làm $W=v_0+w_1(x_1)+w_2(x_2)$ lớn nhất, và khoản chuyển ở ngày 0 chia phần này theo cách bất kỳ.",
+    "en": "The contract: party $i$ invests $x_i^*$ or else pays $F$ to the other. $f_i$ is bounded above, so some $F$ exceeds every gain from deviating for both parties. Then $x_i^*$ is the unique best choice of each party, whoever owns what. $x^*$ maximizes $W=v_0+w_1(x_1)+w_2(x_2)$, and the transfer at date 0 divides it in any way."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (b)(i) và (ii).",
+    "en": "**Step 4.** (b)(i) and (ii)."
+   },
+   "argument": {
+    "vi": "Cho $A\\subseteq A'$. Tại $x=x_i(A)$, đạo hàm của $f_i$ ứng với $A'$ là $\\tfrac12[d_i'(x;A')-d_i'(x;A)]\\ge0$. Đạo hàm này giảm ngặt theo $x$, nên điểm cực đại ứng với $A'$ không nhỏ hơn: $x_i(A)\\le x_i(A')$, chặt nếu $d_i'(x_i(A);A)<d_i'(x_i(A);A')$. Đó là (i).\n\n$w_i$ lõm chặt và cực đại tại $x_i^*$, nên tăng ngặt trên $[0,x_i^*]$, đoạn chứa mọi mức đầu tư cân bằng. Vậy $W$ tăng theo từng mức đầu tư. Giao một tài sản chung $a$ cho bên $i$ đổi $A_i$ thành $A_i\\cup\\{a\\}$ và giữ nguyên $A_j$: $x_i$ không giảm, $x_j$ không đổi, $W$ không giảm. Đó là (ii).",
+    "en": "Let $A\\subseteq A'$. At $x=x_i(A)$ the derivative of $f_i$ for $A'$ is $\\tfrac12[d_i'(x;A')-d_i'(x;A)]\\ge0$. This derivative is strictly decreasing in $x$, so the maximizer for $A'$ is no smaller: $x_i(A)\\le x_i(A')$, strictly if $d_i'(x_i(A);A)<d_i'(x_i(A);A')$. This is (i).\n\n$w_i$ is strictly concave with maximum at $x_i^*$, hence strictly increasing on $[0,x_i^*]$, which contains every equilibrium investment. So $W$ increases in each investment. Giving a jointly owned asset $a$ to party $i$ changes $A_i$ to $A_i\\cup\\{a\\}$ and leaves $A_j$ alone: $x_i$ does not fall, $x_j$ is unchanged, and $W$ does not fall. This is (ii)."
+   },
+   "uses": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (b)(iii) và (iv).",
+    "en": "**Step 5.** (b)(iii) and (iv)."
+   },
+   "argument": {
+    "vi": "(iii) Nếu $d_2'$ không phụ thuộc tài sản, $x_2$ như nhau với mọi cấu trúc, còn $x_1$ lớn nhất khi $A_1=\\mathcal A$. Với hệ số $\\zeta$: điều kiện bậc nhất của bên 2 không đổi, nên $x_2(A_2)$ không phụ thuộc $\\zeta$, và $W=v_0+w_1(x_1(A_1))+\\zeta\\,w_2(x_2(A_2))$. Vì $x_1(A)<x_1(\\mathcal A)<x_1^*$ khi $A\\ne\\mathcal A$ và chỉ có hữu hạn cấu trúc, có $\\eta>0$ với $w_1(x_1(\\mathcal A))\\ge w_1(x_1(A))+\\eta$. Phần của bên 2 chênh nhau nhiều nhất $\\zeta M$, với $M$ cố định. Chọn $\\zeta<\\eta/M$ (hoặc $\\zeta$ bất kỳ nếu $M=0$).\n\n(iv) *Độc lập.* Với mọi cấu trúc, $x_i(A_i)\\le x_i(\\{a_1,a_2\\})=x_i(\\{a_i\\})$: dấu đầu do (i), dấu sau do độc lập. Khi mỗi bên giữ tài sản của mình, cả hai mức đầu tư cùng đạt cận trên này, nên $W$ lớn nhất. *Bổ sung chặt*, chẳng hạn $d_1'(x;\\{a_1\\})=d_1'(x;\\varnothing)$. Từ cấu trúc $(\\{a_1\\},\\{a_2\\})$, chuyển $a_1$ sang bên 2: $x_1$ không đổi, $x_2$ không giảm.",
+    "en": "(iii) If $d_2'$ does not depend on assets, $x_2$ is the same under every structure, and $x_1$ is largest when $A_1=\\mathcal A$. With the factor $\\zeta$, the first-order condition of party 2 is unchanged, so $x_2(A_2)$ does not depend on $\\zeta$ and $W=v_0+w_1(x_1(A_1))+\\zeta\\,w_2(x_2(A_2))$. Since $x_1(A)<x_1(\\mathcal A)<x_1^*$ for $A\\ne\\mathcal A$ and there are finitely many structures, some $\\eta>0$ satisfies $w_1(x_1(\\mathcal A))\\ge w_1(x_1(A))+\\eta$. The terms of party 2 differ by at most $\\zeta M$ for a fixed $M$. Take $\\zeta<\\eta/M$ (or any $\\zeta$ if $M=0$).\n\n(iv) *Independent.* For every structure $x_i(A_i)\\le x_i(\\{a_1,a_2\\})=x_i(\\{a_i\\})$: the inequality by (i), the equality by independence. When each party owns its own asset both investments attain this upper bound, so $W$ is largest. *Strictly complementary*, say $d_1'(x;\\{a_1\\})=d_1'(x;\\varnothing)$. Starting from $(\\{a_1\\},\\{a_2\\})$, move $a_1$ to party 2: $x_1$ is unchanged and $x_2$ does not fall."
+   },
+   "uses": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (c).",
+    "en": "**Step 6.** (c)."
+   },
+   "argument": {
+    "vi": "Nếu không thương lượng lại, người bán được $\\bar t-\\bar q\\,[k-(1-\\gamma)x]$ và người mua được $\\bar q\\,[b+\\gamma x]-\\bar t$. Giao đủ một đơn vị cho tổng $b-k+x\\ge0$, nên thương lượng lại thêm được $(1-\\bar q)(b-k+x)$, chia đôi. Người bán nhận\n$$\\bar t-\\bar qk+\\bar q(1-\\gamma)x+\\tfrac12(1-\\bar q)(b-k+x)-c(x).$$\nHệ số của $x$ là $\\bar q(1-\\gamma)+\\tfrac12(1-\\bar q)=\\tfrac12+\\bar q(\\tfrac12-\\gamma)$, luôn nằm trong $[0,1]$. Tổng thặng dư $b-k+x-c(x)$ cần hệ số $1$. Đầu tư tăng theo hệ số này và không vượt mức hiệu quả, nên hợp đồng tốt nhất là hợp đồng có hệ số lớn nhất. Hệ số tuyến tính theo $\\bar q$: lớn nhất tại $\\bar q=1$, bằng $1-\\gamma$, khi $\\gamma<\\frac12$; lớn nhất tại $\\bar q=0$, bằng $\\frac12$, khi $\\gamma>\\frac12$; và bằng $\\frac12$ với mọi $\\bar q$ khi $\\gamma=\\frac12$.",
+    "en": "Without renegotiation the seller gets $\\bar t-\\bar q\\,[k-(1-\\gamma)x]$ and the buyer $\\bar q\\,[b+\\gamma x]-\\bar t$. Full delivery of one unit gives a total of $b-k+x\\ge0$, so renegotiation adds $(1-\\bar q)(b-k+x)$, split in half. The seller receives\n$$\\bar t-\\bar qk+\\bar q(1-\\gamma)x+\\tfrac12(1-\\bar q)(b-k+x)-c(x).$$\nThe coefficient of $x$ is $\\bar q(1-\\gamma)+\\tfrac12(1-\\bar q)=\\tfrac12+\\bar q(\\tfrac12-\\gamma)$, always in $[0,1]$. Total surplus $b-k+x-c(x)$ calls for the coefficient $1$. Investment increases with this coefficient and never exceeds the efficient level, so the best contract is the one with the largest coefficient. It is linear in $\\bar q$: largest at $\\bar q=1$, equal to $1-\\gamma$, when $\\gamma<\\frac12$; largest at $\\bar q=0$, equal to $\\frac12$, when $\\gamma>\\frac12$; and equal to $\\frac12$ for every $\\bar q$ when $\\gamma=\\frac12$."
+   },
+   "uses": [
+    1,
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Vụ General Motors và Fisher Body",
+    "en": "General Motors and Fisher Body"
+   },
+   "where": {
+    "vi": "Ví dụ kinh điển của Klein, Crawford và Alchian (1978) về hold-up: hãng làm thân xe bị cho là đã ép General Motors, dẫn tới vụ mua lại năm 1926. Coase (2000) xem lại tư liệu và bác bỏ cách kể này. Mô hình ở đây là logic của lập luận, còn câu chuyện lịch sử thì vẫn tranh cãi.",
+    "en": "The classic example of hold-up in Klein, Crawford and Alchian (1978): the maker of car bodies is said to have squeezed General Motors, which led to the acquisition of 1926. Coase (2000) went back to the records and rejects this account. The model here is the logic of the argument; the historical story remains disputed."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Antràs (2003)",
+    "en": "Antràs (2003)"
+   },
+   "where": {
+    "vi": "Bài này đặt mô hình quyền sở hữu vào một mô hình thương mại. Hãng mẹ góp phần đầu tư về vốn, nên ở ngành thâm dụng vốn, đầu tư của hãng mẹ quan trọng hơn và theo logic của (b)(iii) hãng mẹ nên sở hữu nhà cung cấp. Vì vậy tỷ trọng nhập khẩu trong nội bộ hãng phải cao hơn ở ngành thâm dụng vốn, đúng như số liệu nhập khẩu của Mỹ.",
+    "en": "This paper places the property rights model inside a trade model. The headquarters contributes to the capital investment, so in capital-intensive industries its investment matters more, and by the logic of (b)(iii) it should own the supplier. The share of imports that stay within firms should then be higher in capital-intensive industries, as it is in the import data of the United States."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Baker, Gibbons và Murphy (2002)",
+    "en": "Baker, Gibbons and Murphy (2002)"
+   },
+   "where": {
+    "vi": "Khi quan hệ lặp lại, lời hứa miệng có thể thay hợp đồng nếu không ai muốn nuốt lời. Ai giữ tài sản quyết định lợi ích tức thời của việc nuốt lời, qua đúng các vị thế $d_i$ ở đây. Quyền sở hữu vì vậy được chọn để lời hứa đáng tin, chứ không chỉ để thúc đẩy đầu tư một lần.",
+    "en": "In a repeated relationship informal promises can replace contracts if nobody wants to break them. Who owns the asset determines the immediate gain from breaking a promise, through the same positions $d_i$ as here. Ownership is then chosen to make promises credible and not only to encourage a one-time investment."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Tìm sự kém hiệu quả ở ngày 2.** Trong mô hình này việc thương lượng sau khi đầu tư luôn hiệu quả, và ai sở hữu cũng vậy. Quyền sở hữu chỉ có tác dụng qua đầu tư ở ngày 1. Lý thuyết chi phí giao dịch của Williamson thì đặt cái giá phải trả ở chính việc tranh cãi và thích nghi sau đó.",
+   "en": "**Looking for the inefficiency at date 2.** In this model bargaining after investment is always efficient, whoever owns the assets. Ownership works only through investment at date 1. Williamson's transaction cost theory instead places the cost in later haggling and adaptation."
+  },
+  {
+   "vi": "**Suy từ (b) rằng đầu tư càng đặc thù thì càng nên sáp nhập.** Đó là dự báo của lý thuyết chi phí giao dịch. Ở đây chỉ lợi ích biên $d_i'$ là quan trọng. Ví dụ dạng bậc hai ở trên với $V=(1;\\,0{,}7)$ và $\\lambda=0{,}3$ khi giữ một tài sản. Nếu giữ cả hai cho $\\lambda=0{,}6$, giao hết cho bên 1 là tốt nhất. Nếu con số này chỉ còn $0{,}45$, tức đầu tư đặc thù hơn, mỗi bên giữ một lại tốt nhất. Whinston (2003) chỉ ra rằng vì vậy các bằng chứng ủng hộ lý thuyết kia nói được rất ít về lý thuyết này.",
+   "en": "**Concluding from (b) that more specific investment calls for more integration.** That is the prediction of transaction cost theory. Here only the marginal returns $d_i'$ matter. Take the quadratic example above with $V=(1,\\,0.7)$ and $\\lambda=0.3$ for a party that owns one asset. If owning both gives $\\lambda=0.6$, giving everything to party 1 is best. If this number is only $0.45$, so that investment is more specific, it is best that each party owns one. Whinston (2003) points out that for this reason the evidence in favour of the other theory says very little about this one."
+  },
+  {
+   "vi": "**Cho rằng không tả trước được hàng hóa là đủ để hợp đồng không đầy đủ.** Maskin và Tirole (1999) chỉ ra rằng nếu hai bên lường được lợi ích tương lai của mình, dù không tả được các tình huống cụ thể, thì một cơ chế báo tin khéo thiết kế có thể làm được như khi tả được. Nếu hai bên ngại rủi ro, điều này còn đúng cả khi không thể cam kết không thương lượng lại. Muốn có kết luận ở trên cần thêm hạn chế khác, chẳng hạn hai bên trung lập với rủi ro *và* không cam kết được không thương lượng lại, như trong (c).",
+   "en": "**Thinking that indescribable goods are enough to make contracts incomplete.** Maskin and Tirole (1999) show that if the parties can foresee their future payoffs, even without being able to describe the physical contingencies, a suitably designed message game can do as well as if they could. With risk-averse parties this remains true even if they cannot commit not to renegotiate. The conclusions above need further restrictions, for example risk-neutral parties *and* no commitment against renegotiation, as in (c)."
+  }
+ ],
+ "prereqs": [
+  "rubinstein-bargaining",
+  "subgame-perfection"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$v_i(x)=V_ix$, $c_i(x)=\\tfrac12x^2$, $V=(4,2)$, $d_i(x;A)=\\lambda V_ix$ với $\\lambda=0$ khi không có tài sản, $0{,}3$ khi có một, $0{,}6$ khi có cả hai. (a) Tính đầu tư và $W-v_0$ ở bốn cấu trúc: bên 1 giữ cả hai, mỗi bên một, bên 2 giữ cả hai, sở hữu chung. (b) Giữ $V_1=4$. Với $V_2$ nào thì mỗi bên giữ một là tốt nhất?",
+    "en": "$v_i(x)=V_ix$, $c_i(x)=\\tfrac12x^2$, $V=(4,2)$, $d_i(x;A)=\\lambda V_ix$ with $\\lambda=0$ without assets, $0.3$ with one and $0.6$ with both. (a) Compute investments and $W-v_0$ under four structures: party 1 owns both, each owns one, party 2 owns both, joint ownership. (b) Keep $V_1=4$. For which $V_2$ is it best that each owns one?"
+   },
+   "hints": [
+    {
+     "vi": "So với mức hiệu quả, bên $i$ làm mất $\\tfrac12(V_i-x_i)^2=\\tfrac18V_i^2(1-\\lambda_i)^2$.",
+     "en": "Relative to the efficient level, party $i$ loses $\\tfrac12(V_i-x_i)^2=\\tfrac18V_i^2(1-\\lambda_i)^2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $x_i=\\tfrac12(1+\\lambda_i)V_i$, mức hiệu quả là $(4;\\,2)$ với $W-v_0=10$.\n\nBên 1 giữ cả hai: $x=(3{,}2;\\,1)$, $W-v_0=9{,}18$. Mỗi bên một: $(2{,}6;\\,1{,}3)$, $8{,}775$. Bên 2 giữ cả hai: $(2;\\,1{,}6)$, $7{,}92$. Sở hữu chung: $(2;\\,1)$, $7{,}5$. Nên giao hết cho bên 1.\n\n(b) Nhân các khoản mất với $8$. Mỗi bên một: $0{,}49(V_1^2+V_2^2)$. Bên 1 giữ cả hai: $0{,}16V_1^2+V_2^2$. Bên 2 giữ cả hai: $V_1^2+0{,}16V_2^2$. Mỗi bên một thắng khi $0{,}33V_1^2<0{,}51V_2^2$ và $0{,}33V_2^2<0{,}51V_1^2$, tức $3{,}22<V_2<4{,}97$. Hai khoản đầu tư quan trọng gần như nhau thì nên tách; lệch nhiều thì nên gộp về bên quan trọng hơn.",
+    "en": "(a) $x_i=\\tfrac12(1+\\lambda_i)V_i$; the efficient level is $(4,\\,2)$ with $W-v_0=10$.\n\nParty 1 owns both: $x=(3.2,\\,1)$, $W-v_0=9.18$. Each owns one: $(2.6,\\,1.3)$, $8.775$. Party 2 owns both: $(2,\\,1.6)$, $7.92$. Joint ownership: $(2,\\,1)$, $7.5$. Party 1 should get everything.\n\n(b) Multiply the losses by $8$. Each owns one: $0.49(V_1^2+V_2^2)$. Party 1 owns both: $0.16V_1^2+V_2^2$. Party 2 owns both: $V_1^2+0.16V_2^2$. Separate ownership wins when $0.33V_1^2<0.51V_2^2$ and $0.33V_2^2<0.51V_1^2$, that is $3.22<V_2<4.97$. If the two investments matter about equally, keep the assets apart; if not, put them with the party that matters more."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Khi quyền sở hữu làm chủ sở hữu lười đi.** $S(x)=40+4x_1+4x_2$, $c_i(x)=\\tfrac12x^2$. Có một tài sản. Ai giữ nó có thể bỏ đi và được $30+x_i$; ai không giữ được $0$. (a) $d_i$ là lựa chọn bên ngoài như ở (d). Bên 1 giữ tài sản. Chứng minh $x=(1,4)$ là cân bằng Nash của trò chơi đầu tư. (b) Tính $x$ khi tài sản thuộc sở hữu chung. (c) So sánh $W$ ở (a), (b) và mức hiệu quả. (d) Làm lại khi $d_i$ là điểm đe dọa như ở (b) của định lý.",
+    "en": "**When ownership makes the owner lazy.** $S(x)=40+4x_1+4x_2$, $c_i(x)=\\tfrac12x^2$. There is one asset. Whoever holds it can walk away and get $30+x_i$; the party without it gets $0$. (a) $d_i$ is an outside option as in (d). Party 1 holds the asset. Show that $x=(1,4)$ is a Nash equilibrium of the investment game. (b) Compute $x$ when the asset is jointly owned. (c) Compare $W$ in (a), (b) and at the efficient level. (d) Repeat with $d_i$ as a threat point, as in (b) of the theorem."
+   },
+   "hints": [
+    {
+     "vi": "(a) Bên 1 được $\\max\\{\\tfrac12S,\\,30+x_1\\}$, bên 2 được $\\min\\{\\tfrac12S,\\,S-30-x_1\\}$, trước khi trừ chi phí.",
+     "en": "(a) Before costs, party 1 gets $\\max\\{\\tfrac12S,\\,30+x_1\\}$ and party 2 gets $\\min\\{\\tfrac12S,\\,S-30-x_1\\}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Cho $x_2=4$: $\\tfrac12S=28+2x_1$. Bên 1 được $\\max\\{28+2x_1,\\,30+x_1\\}-\\tfrac12x_1^2$. Theo nhánh đầu tốt nhất là $x_1=2$, được $30$. Theo nhánh sau tốt nhất là $x_1=1$, được $30{,}5$. Cực đại của số lớn hơn trong hai hàm là số lớn hơn trong hai cực đại, nên $x_1=1$ là tốt nhất.\n\nCho $x_1=1$: $\\tfrac12S=22+2x_2$ và $S-31=13+4x_2$. Bên 2 được $\\min\\{22+2x_2,\\,13+4x_2\\}-\\tfrac12x_2^2$, không vượt quá $13+4x_2-\\tfrac12x_2^2\\le21$. Tại $x_2=4$: $\\min\\{30,29\\}-8=21$, đạt cận trên. Vậy $(1,4)$ là cân bằng. Bên 1 nhận $31$, đúng bằng lựa chọn bên ngoài.\n\n(b) Không ai bỏ đi được với gì, mỗi bên được $\\tfrac12S$, lợi ích biên $2$: $x=(2,2)$.\n\n(c) $W=S-\\tfrac12x_1^2-\\tfrac12x_2^2$. Ở (a): $60-8{,}5=51{,}5$. Ở (b): $56-4=52$. Hiệu quả $x=(4,4)$: $72-16=56$. Chủ sở hữu đầu tư $1$, ít hơn khi không có tài sản, còn người kia đầu tư đúng mức hiệu quả. Sở hữu chung ở đây tốt hơn.\n\n(d) Lợi ích biên của chủ sở hữu là $\\tfrac12(4+1)=2{,}5$, của bên kia là $2$. $x=(2{,}5;\\,2)$, $W=58-5{,}125=52{,}875>52$. Cùng số liệu, cách thương lượng khác, kết luận ngược lại.",
+    "en": "(a) Let $x_2=4$: $\\tfrac12S=28+2x_1$. Party 1 gets $\\max\\{28+2x_1,\\,30+x_1\\}-\\tfrac12x_1^2$. On the first branch the best is $x_1=2$, giving $30$. On the second the best is $x_1=1$, giving $30.5$. The maximum of the larger of two functions is the larger of the two maxima, so $x_1=1$ is best.\n\nLet $x_1=1$: $\\tfrac12S=22+2x_2$ and $S-31=13+4x_2$. Party 2 gets $\\min\\{22+2x_2,\\,13+4x_2\\}-\\tfrac12x_2^2$, at most $13+4x_2-\\tfrac12x_2^2\\le21$. At $x_2=4$: $\\min\\{30,29\\}-8=21$, which attains the bound. So $(1,4)$ is an equilibrium. Party 1 receives $31$, exactly its outside option.\n\n(b) Nobody can leave with anything, each gets $\\tfrac12S$ and the marginal return is $2$: $x=(2,2)$.\n\n(c) $W=S-\\tfrac12x_1^2-\\tfrac12x_2^2$. In (a): $60-8.5=51.5$. In (b): $56-4=52$. At the efficient $x=(4,4)$: $72-16=56$. The owner invests $1$, less than without the asset, while the other party invests the efficient amount. Joint ownership is better here.\n\n(d) The owner's marginal return is $\\tfrac12(4+1)=2.5$ and the other's is $2$. $x=(2.5,\\,2)$ and $W=58-5.125=52.875>52$. The same data with a different way of bargaining give the opposite conclusion."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Quyền kiểm soát và nợ (Aghion và Bolton 1992).** Doanh nhân $E$ không có tiền, cần $K$ từ nhà đầu tư $I$. Trạng thái tốt hoặc xấu, xác suất bằng nhau, lộ ra ở ngày 1 và tòa kiểm chứng được. Sau đó chọn tiếp tục ($C$) hay thanh lý ($L$); lựa chọn này không ghi trước được, nhưng khi trạng thái đã lộ thì hai bên thương lượng lại được. Tiền thu $y$ kiểm chứng được. $E$ còn có lợi ích riêng $h$ không chuyển được. Trạng thái tốt: $C$ cho $(y,h)=(40,40)$; trạng thái xấu: $C$ cho $(30,20)$; $L$ luôn cho $(60,0)$. Hợp đồng quy định phần $R(y)\\in[0,y]$ của $I$ và ai có quyền chọn. $E$ có toàn bộ sức mạnh thương lượng. (a) Hành động hiệu quả ở mỗi trạng thái? (b) $E$ có quyền ở mọi trạng thái: $I$ thu được nhiều nhất bao nhiêu? (c) $I$ có quyền ở mọi trạng thái: khi nào hành động hiệu quả, và $I$ thu nhiều nhất bao nhiêu? (d) $E$ có quyền khi tốt, $I$ có quyền khi xấu: $I$ thu nhiều nhất bao nhiêu? (e) Cho $K=45$. Tìm hợp đồng tốt nhất và mô tả nó như một khoản nợ.",
+    "en": "**Control rights and debt (Aghion and Bolton 1992).** An entrepreneur $E$ has no money and needs $K$ from an investor $I$. The state is good or bad with equal probability, becomes known at date 1 and can be verified by a court. Then the project is continued ($C$) or liquidated ($L$); this choice cannot be written down in advance, but once the state is known the parties can renegotiate. Money $y$ is verifiable. $E$ also has a private benefit $h$ that cannot be transferred. In the good state $C$ gives $(y,h)=(40,40)$; in the bad state $C$ gives $(30,20)$; $L$ always gives $(60,0)$. A contract states the part $R(y)\\in[0,y]$ that goes to $I$ and who has the right to choose. $E$ has all the bargaining power. (a) What is the efficient action in each state? (b) $E$ has the right in every state: what is the most that $I$ can get? (c) $I$ has the right in every state: when is the action efficient, and what is the most that $I$ can get? (d) $E$ has the right in the good state and $I$ in the bad state: what is the most that $I$ can get? (e) Let $K=45$. Find the best contract and describe it as debt."
+   },
+   "hints": [
+    {
+     "vi": "(b) Ở trạng thái xấu, $E$ phải được ít nhất bằng khi tự ý tiếp tục.",
+     "en": "(b) In the bad state $E$ must get at least what continuing on its own would give."
+    },
+    {
+     "vi": "(c) $E$ không có tiền. Ở trạng thái tốt, lấy gì để thuyết phục $I$ đừng thanh lý?",
+     "en": "(c) $E$ has no money. In the good state, what can persuade $I$ not to liquidate?"
+    }
+   ],
+   "solution": {
+    "vi": "(a) Tốt: $C$ cho $80>60$. Xấu: $L$ cho $60>50$. Tổng kỳ vọng hiệu quả $\\tfrac12\\cdot80+\\tfrac12\\cdot60=70$.\n\n(b) Trạng thái tốt: nếu $C$ xảy ra, $I$ được không quá $40$. Nếu $L$ xảy ra, $E$ phải được ít nhất $40$, bằng lợi ích riêng khi tự tiếp tục, nên $I$ được không quá $20$. Trạng thái xấu: tiếp tục cho $E$ ít nhất $20$, nên $I$ được không quá $60-20=40$ nếu thanh lý, không quá $30$ nếu tiếp tục. Vậy tối đa $\\tfrac12(40+40)=40$. Đạt được với $R(40)=40$, $R(60)=40$, $R(30)=30$: $E$ tự thanh lý ở trạng thái xấu vì $60-40=20$, không kém khi tiếp tục (khi bàng quan, $E$ chọn điều $I$ thích hơn), và tự tiếp tục ở trạng thái tốt vì $40>20$.\n\n(c) Ở trạng thái tốt, $I$ chọn $C$ chỉ khi $R(40)\\ge R(60)$. Nếu $R(60)>R(40)$, để $I$ đổi ý thì $I$ phải nhận ít nhất $R(60)$, mà $C$ chỉ tạo ra $40$ tiền. Với $R(60)\\le40$, thương lượng lại đưa về $C$ nếu cần, và hành động hiệu quả ở cả hai trạng thái, nhưng $I$ được không quá $40$. Với $R(60)>40$, $I$ luôn thanh lý. $I$ thu được tới $60$, còn tổng thặng dư chỉ là $60$ thay vì $70$.\n\n(d) $R(40)=40$, $R(60)=60$, $R(30)=30$: $E$ tiếp tục khi tốt ($40>0$), $I$ thanh lý khi xấu ($60>30$). $I$ thu $\\tfrac12(40+60)=50$, và không thể hơn khi hành động hiệu quả, vì đó là toàn bộ số tiền.\n\n(e) $K=45$: $E$ có quyền thì không vay được, vì $I$ thu tối đa $40$. $I$ có quyền thì vay được, nhưng luôn thanh lý và $E$ còn $60-45=15$. Quyền tùy trạng thái đạt hiệu quả, $E$ còn $70-45=25$. Chọn $R(y)=\\min\\{y,50\\}$: $I$ thu $\\tfrac12\\cdot40+\\tfrac12\\cdot50=45$. Khi tốt, $E$ tiếp tục vì $40>60-50$. Khi xấu, $I$ thanh lý vì $50>30$. Đó là một khoản nợ mệnh giá $50$, và chủ nợ nắm quyền khi có dấu hiệu xấu kiểm chứng được. Nợ ở đây không phải để tiết kiệm thuế hay buộc người vay chăm chỉ; nó chuyển quyền quyết định đúng lúc lợi ích riêng của doanh nhân xung đột với hiệu quả.",
+    "en": "(a) Good: $C$ gives $80>60$. Bad: $L$ gives $60>50$. The efficient expected total is $\\tfrac12\\cdot80+\\tfrac12\\cdot60=70$.\n\n(b) In the good state, if $C$ happens $I$ gets at most $40$. If $L$ happens, $E$ must get at least $40$, the private benefit from continuing on its own, so $I$ gets at most $20$. In the bad state continuing gives $E$ at least $20$, so $I$ gets at most $60-20=40$ if the project is liquidated and at most $30$ if it is continued. The maximum is $\\tfrac12(40+40)=40$. It is attained with $R(40)=40$, $R(60)=40$, $R(30)=30$: $E$ liquidates voluntarily in the bad state because $60-40=20$ is no worse than continuing (when indifferent, $E$ does what $I$ prefers) and continues in the good state because $40>20$.\n\n(c) In the good state $I$ chooses $C$ only if $R(40)\\ge R(60)$. If $R(60)>R(40)$, changing $I$'s mind requires giving $I$ at least $R(60)$, but $C$ produces only $40$ in money. With $R(60)\\le40$, renegotiation leads to $C$ if needed and the action is efficient in both states, but $I$ gets at most $40$. With $R(60)>40$, $I$ always liquidates. $I$ can then get up to $60$, while total surplus is only $60$ instead of $70$.\n\n(d) $R(40)=40$, $R(60)=60$, $R(30)=30$: $E$ continues in the good state ($40>0$) and $I$ liquidates in the bad state ($60>30$). $I$ gets $\\tfrac12(40+60)=50$, and no more is possible with efficient actions, because this is all the money there is.\n\n(e) $K=45$: if $E$ has the right, there is no loan, because $I$ can get at most $40$. If $I$ has the right, there is a loan but the project is always liquidated and $E$ keeps $60-45=15$. With control that depends on the state the action is efficient and $E$ keeps $70-45=25$. Take $R(y)=\\min\\{y,50\\}$: $I$ gets $\\tfrac12\\cdot40+\\tfrac12\\cdot50=45$. In the good state $E$ continues because $40>60-50$. In the bad state $I$ liquidates because $50>30$. This is debt with face value $50$, and the creditor takes control when a verifiable bad sign appears. Debt here is not a way to save taxes or to make the borrower work hard; it moves the right to decide exactly when the entrepreneur's private benefit conflicts with efficiency."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "hart-moore-1990",
+   "ch": "",
+   "section": "III",
+   "result": "Propositions 1, 2, 4 and 8",
+   "pdf_page": null,
+   "printed_page": 1130,
+   "status": "verified"
+  },
+  {
+   "source_id": "che-hausch-1999",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 125,
+   "status": "verified"
+  },
+  {
+   "source_id": "de-meza-lockwood-1998",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 361,
+   "status": "verified"
+  },
+  {
+   "source_id": "whinston-2003",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "antras-2003",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "goldstein-financial-contracting",
+   "ch": "",
+   "section": "",
+   "result": "Slides on Aghion and Bolton (1992): control rights and debt",
+   "pdf_page": 21,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "aghion-bolton-1992",
+   "ch": "",
+   "section": "",
+   "result": "Contingent control",
+   "pdf_page": null,
+   "printed_page": 473,
+   "status": "to_check"
+  },
+  {
+   "source_id": "grossman-hart-1986",
+   "ch": "",
+   "section": "",
+   "result": "The costs and benefits of ownership",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "maskin-tirole-1999",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 83,
+   "status": "verified"
+  },
+  {
+   "source_id": "baker-gibbons-murphy-2002",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 39,
+   "status": "verified"
+  },
+  {
+   "source_id": "coase-2000",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 15,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$x_i,\\ x_i^*$",
+   "meaning": {
+    "vi": "đầu tư của bên $i$, và mức hiệu quả",
+    "en": "investment of party $i$, and its efficient level"
+   }
+  },
+  {
+   "symbol": "$A_i$",
+   "meaning": {
+    "vi": "tập tài sản mà bên $i$ sở hữu",
+    "en": "set of assets owned by party $i$"
+   }
+  },
+  {
+   "symbol": "$d_i(x;A)$",
+   "meaning": {
+    "vi": "cái mà bên $i$ có khi không thỏa thuận, với tài sản $A$",
+    "en": "what party $i$ has without agreement, holding the assets $A$"
+   }
+  },
+  {
+   "symbol": "$\\lambda_i$",
+   "meaning": {
+    "vi": "trong các ví dụ: phần giá trị của đầu tư còn dùng được ngoài quan hệ",
+    "en": "in the examples: the share of the value of an investment that survives outside the relationship"
+   }
+  },
+  {
+   "symbol": "$\\gamma$",
+   "meaning": {
+    "vi": "trong (c): phần lợi ích của đầu tư rơi vào bên kia",
+    "en": "in (c): the share of the return to investment that goes to the other side"
+   }
+  }
+ ],
+ "viz": "incomplete-contracts"
+}

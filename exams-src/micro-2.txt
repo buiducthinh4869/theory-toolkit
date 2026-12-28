@@ -1,0 +1,301 @@
+@@ id micro-2 | micro | 2 | 180
+@@ title
+Vi mô II: danh tiếng, đấu giá có chi phí tham gia, tín dụng nhóm, hàng hóa công
+===
+Microeconomics II: reputation, auctions with entry, group lending, public goods
+@@ intro
+Bốn câu độc lập với nhau, mỗi câu 25 điểm. Mỗi câu dựng lại kết quả chính của một bài báo với chứng minh đủ ngắn để làm trong phòng thi. Được dùng các định lý chuẩn nếu nêu tên và kiểm tra giả thiết.
+===
+Four independent questions, 25 points each. Each one rebuilds the main result of a paper with a proof short enough for an exam. Standard theorems may be used if they are named and their hypotheses are checked.
+@@ q Danh tiếng của người chơi lâu dài | The reputation of a long-run player
+Một người chơi lâu dài (người $1$) gặp lần lượt những người chơi ngắn hạn, mỗi kỳ $t=0,1,2,\dots$ một người mới. Mỗi kỳ hai bên chọn đồng thời trong các tập hữu hạn $A_1,A_2$, với lợi ích $u_1(a_1,a_2)$ và $u_2(a_1,a_2)$. Mọi hành động đã chọn đều được quan sát. Người $1$ có hệ số chiết khấu $\beta\in(0,1)$ và lợi ích chuẩn hóa $(1-\beta)\sum_t\beta^tu_1$.
+
+Với xác suất $\mu_0\in(0,1)$, người $1$ là kiểu cam kết, luôn chọn hành động $a^*$; còn lại là kiểu thường với lợi ích trên. Người chơi ngắn hạn không thấy kiểu. Giả sử phản ứng tốt nhất của người $2$ với $a^*$ là duy nhất, ký hiệu $b^*$.
+===
+A long-run player (player $1$) meets a sequence of short-run players, a new one in each period $t=0,1,2,\dots$. In each period the two sides choose simultaneously from finite sets $A_1,A_2$, with payoffs $u_1(a_1,a_2)$ and $u_2(a_1,a_2)$. All past actions are observed. Player $1$ has discount factor $\beta\in(0,1)$ and normalized payoff $(1-\beta)\sum_t\beta^tu_1$.
+
+With probability $\mu_0\in(0,1)$ player $1$ is a commitment type that always plays the action $a^*$; otherwise player $1$ is the normal type with the payoffs above. Short-run players do not see the type. Suppose that the best reply of player $2$ to $a^*$ is unique, and call it $b^*$.
+@@ cards bayesian-nash sequential-equilibrium folk-theorem subgame-perfection
+@@ part 5
+Chứng minh có $\bar\pi\in(0,1)$ sao cho: nếu người $2$ tin rằng $a^*$ được chọn với xác suất lớn hơn $\bar\pi$, thì $b^*$ là phản ứng tốt nhất duy nhất.
+===
+Prove that there is $\bar\pi\in(0,1)$ such that if player $2$ believes that $a^*$ is played with probability above $\bar\pi$, then $b^*$ is the unique best reply.
+@@ sol
+Đặt $\Delta=\min_{b\ne b^*}\{u_2(a^*,b^*)-u_2(a^*,b)\}$. $\Delta>0$ vì $A_2$ hữu hạn và $b^*$ là phản ứng tốt nhất duy nhất. (Nếu $A_2=\{b^*\}$ thì không có gì phải chứng minh.) Đặt $M=\max|u_2|$. Nếu $a^*$ có xác suất $\pi$, thì với mọi $b\ne b^*$ và mọi phân phối trên các hành động khác,
+$$E[u_2(\cdot,b^*)-u_2(\cdot,b)]\ge\pi\Delta-(1-\pi)2M.$$
+Vế phải dương khi $\pi>\frac{2M}{2M+\Delta}$. Chọn $\bar\pi$ là số nằm trong $(0,1)$ không nhỏ hơn tỷ số này.
+===
+Let $\Delta=\min_{b\ne b^*}\{u_2(a^*,b^*)-u_2(a^*,b)\}$. $\Delta>0$ because $A_2$ is finite and $b^*$ is the unique best reply. (If $A_2=\{b^*\}$ there is nothing to prove.) Let $M=\max|u_2|$. If $a^*$ has probability $\pi$, then for every $b\ne b^*$ and every distribution over the other actions
+$$E[u_2(\cdot,b^*)-u_2(\cdot,b)]\ge\pi\Delta-(1-\pi)2M.$$
+The right-hand side is positive when $\pi>\frac{2M}{2M+\Delta}$. Take $\bar\pi$ to be a number in $(0,1)$ not below this ratio.
+@@ part 8
+Cố định một cân bằng Nash. Xét một lịch sử có xác suất dương trong đó người $1$ luôn chọn $a^*$. Gọi $\mu_t$ là xác suất hậu nghiệm của kiểu cam kết đầu kỳ $t$ và $\pi_t$ là xác suất người $2$ ở kỳ $t$ gán cho $a^*$. Chứng minh $\mu_{t+1}=\mu_t/\pi_t$, và số kỳ có $\pi_t\le\bar\pi$ dọc theo lịch sử đó không quá
+$$K=\Big\lfloor\frac{\ln\mu_0}{\ln\bar\pi}\Big\rfloor.$$
+===
+Fix a Nash equilibrium. Take a history of positive probability in which player $1$ has always played $a^*$. Let $\mu_t$ be the posterior probability of the commitment type at the start of period $t$ and $\pi_t$ the probability that player $2$ in period $t$ assigns to $a^*$. Prove that $\mu_{t+1}=\mu_t/\pi_t$ and that along such a history the number of periods with $\pi_t\le\bar\pi$ is at most
+$$K=\Big\lfloor\frac{\ln\mu_0}{\ln\bar\pi}\Big\rfloor.$$
+@@ hint
+Kiểu cam kết chọn $a^*$ với xác suất $1$. Dùng công thức Bayes và $\mu_t\le1$.
+===
+The commitment type plays $a^*$ with probability $1$. Use Bayes' rule and $\mu_t\le1$.
+@@ sol
+Ở kỳ $t$, kiểu cam kết có xác suất $\mu_t$ và chọn $a^*$ với xác suất $1$. Xác suất toàn phần của $a^*$ là $\pi_t\ge\mu_t>0$. Hành động của người $2$ được chọn đồng thời và không mang thông tin về kiểu. Theo Bayes, sau khi thấy $a^*$,
+$$\mu_{t+1}=\frac{\mu_t\cdot1}{\pi_t}\ge\mu_t.$$
+Nhân dọc theo lịch sử, $\mu_T=\mu_0\prod_{t<T}\pi_t^{-1}$. Mỗi thừa số ít nhất bằng $1$, và mỗi kỳ có $\pi_t\le\bar\pi$ góp một thừa số ít nhất bằng $1/\bar\pi$. Nếu có $k$ kỳ như vậy trước $T$ thì $1\ge\mu_T\ge\mu_0\bar\pi^{-k}$, tức $\bar\pi^k\ge\mu_0$ và $k\le\ln\mu_0/\ln\bar\pi$ (hai logarit đều âm). $k$ nguyên nên $k\le K$. Cận này đúng với mọi $T$, nên đúng cho toàn bộ lịch sử.
+===
+In period $t$ the commitment type has probability $\mu_t$ and plays $a^*$ with probability $1$. The total probability of $a^*$ is $\pi_t\ge\mu_t>0$. Player $2$ moves simultaneously, so the action of player $2$ carries no information about the type. By Bayes' rule, after $a^*$ is seen,
+$$\mu_{t+1}=\frac{\mu_t\cdot1}{\pi_t}\ge\mu_t.$$
+Multiplying along the history, $\mu_T=\mu_0\prod_{t<T}\pi_t^{-1}$. Every factor is at least $1$, and each period with $\pi_t\le\bar\pi$ contributes a factor of at least $1/\bar\pi$. If there are $k$ such periods before $T$, then $1\ge\mu_T\ge\mu_0\bar\pi^{-k}$, that is $\bar\pi^k\ge\mu_0$ and $k\le\ln\mu_0/\ln\bar\pi$ (both logarithms are negative). $k$ is an integer, so $k\le K$. The bound holds for every $T$, hence for the whole history.
+@@ part 7
+Đặt $u_1^*=u_1(a^*,b^*)$ và $\underline u=\min_bu_1(a^*,b)$. Chứng minh trong mọi cân bằng Nash, kiểu thường nhận ít nhất
+$$(1-\beta^K)\,\underline u+\beta^K\,u_1^*.$$
+Suy ra điều gì khi $\beta\to1$ với $\mu_0$ cố định, dù nhỏ?
+===
+Let $u_1^*=u_1(a^*,b^*)$ and $\underline u=\min_bu_1(a^*,b)$. Prove that in every Nash equilibrium the normal type receives at least
+$$(1-\beta^K)\,\underline u+\beta^K\,u_1^*.$$
+What follows as $\beta\to1$ with $\mu_0$ fixed, however small?
+@@ sol
+Kiểu thường có thể lệch sang chọn $a^*$ mãi mãi. Vì kiểu cam kết có xác suất dương và cũng chọn $a^*$ mãi mãi, mọi lịch sử hữu hạn sinh ra từ cách chơi này đều có xác suất dương ở cân bằng. Vậy người $2$ hành xử tối ưu theo niềm tin Bayes, và ý trước áp dụng. Ở kỳ có $\pi_t>\bar\pi$, người $2$ chọn $b^*$ theo ý đầu, và người $1$ nhận $u_1^*$. Ở nhiều nhất $K$ kỳ còn lại, người $1$ nhận ít nhất $\underline u$. Vì $\underline u\le u_1^*$, tổng chiết khấu nhỏ nhất khi $K$ kỳ xấu nằm ở đầu:
+$$(1-\beta)\Big[\sum_{t<K}\beta^t\underline u+\sum_{t\ge K}\beta^tu_1^*\Big]=(1-\beta^K)\underline u+\beta^Ku_1^*.$$
+Ở cân bằng kiểu thường không thể nhận ít hơn khi lệch.
+
+$K$ không phụ thuộc $\beta$. Khi $\beta\to1$, cận dưới tiến tới $u_1^*$ với mọi $\mu_0>0$. Nếu $a^*$ là hành động cam kết tốt nhất (Stackelberg), người chơi đủ kiên nhẫn nhận gần như lợi ích của người có khả năng cam kết. Đây là kết quả của Fudenberg và Levine (1989). Nó loại bỏ phần lớn các cân bằng của trò chơi lặp.
+===
+The normal type can deviate to playing $a^*$ forever. The commitment type has positive probability and also plays $a^*$ forever, so every finite history generated by this play has positive probability in equilibrium. Hence player $2$ behaves optimally given Bayesian beliefs and the previous part applies. In a period with $\pi_t>\bar\pi$ player $2$ plays $b^*$ by the first part, and player $1$ receives $u_1^*$. In the at most $K$ other periods player $1$ receives at least $\underline u$. Since $\underline u\le u_1^*$, the discounted sum is lowest when the $K$ bad periods come first:
+$$(1-\beta)\Big[\sum_{t<K}\beta^t\underline u+\sum_{t\ge K}\beta^tu_1^*\Big]=(1-\beta^K)\underline u+\beta^Ku_1^*.$$
+In equilibrium the normal type cannot receive less than from this deviation.
+
+$K$ does not depend on $\beta$. As $\beta\to1$ the lower bound tends to $u_1^*$ for every $\mu_0>0$. If $a^*$ is the best commitment (Stackelberg) action, a patient player receives almost the payoff of a player who can commit. This is the result of Fudenberg and Levine (1989). It rules out most equilibria of the repeated game.
+@@ part 5
+Người bán chọn chất lượng cao ($H$) hoặc thấp ($L$), khách tin ($h$) hoặc không ($l$): $u_1(H,h)=2$, $u_1(H,l)=0$, $u_1(L,h)=3$, $u_1(L,l)=1$; khách chọn $h$ là tốt nhất khi và chỉ khi xác suất của $H$ ít nhất $\frac12$. Với $a^*=H$ và $\mu_0=0.01$, tính $K$ và cận dưới tại $\beta=0.9$ và $\beta=0.99$. So với cân bằng của trò chơi một kỳ. Cho một lý do khiến danh tiếng như vậy khó giữ ngoài thực tế.
+===
+A seller chooses high ($H$) or low ($L$) quality, a customer trusts ($h$) or not ($l$): $u_1(H,h)=2$, $u_1(H,l)=0$, $u_1(L,h)=3$, $u_1(L,l)=1$; for the customer $h$ is a best reply if and only if the probability of $H$ is at least $\frac12$. With $a^*=H$ and $\mu_0=0.01$, compute $K$ and the lower bound at $\beta=0.9$ and $\beta=0.99$. Compare with the equilibrium of the one-shot game. Give one reason why such a reputation is hard to keep in practice.
+@@ sol
+$\bar\pi=\frac12$: khi xác suất của $H$ lớn hơn $\frac12$, $h$ là phản ứng tốt nhất duy nhất. $K=\lfloor\ln0.01/\ln0.5\rfloor=\lfloor6.64\rfloor=6$. Với $u_1^*=2$, $\underline u=0$, cận dưới là $2\beta^6$: $1.06$ tại $\beta=0.9$ và $1.88$ tại $\beta=0.99$.
+
+Trong trò chơi một kỳ $L$ trội ngặt với người bán, nên cân bằng duy nhất là $(L,l)$ với lợi ích $1$. Chỉ một phần trăm khả năng là người bán luôn làm tốt đã đủ để người bán kiên nhẫn nhận gần $2$.
+
+Lý do khó giữ: khách không thấy chính xác chất lượng đã chọn, chỉ thấy một tín hiệu có nhiễu. Khi đó, trong những mô hình như của Cripps, Mailath và Samuelson (2004), danh tiếng cuối cùng tan biến: người bán có động cơ thỉnh thoảng làm kém vì khó bị phát hiện, và về lâu dài khách biết được kiểu. Lý do khác: khách chỉ thấy vài kỳ gần nhất, hoặc người bán bán lại được tên tuổi.
+===
+$\bar\pi=\frac12$: when the probability of $H$ exceeds $\frac12$, $h$ is the unique best reply. $K=\lfloor\ln0.01/\ln0.5\rfloor=\lfloor6.64\rfloor=6$. With $u_1^*=2$, $\underline u=0$, the bound is $2\beta^6$: $1.06$ at $\beta=0.9$ and $1.88$ at $\beta=0.99$.
+
+In the one-shot game $L$ is strictly dominant for the seller, so the unique equilibrium is $(L,l)$ with payoff $1$. A one percent chance that the seller always delivers quality is enough for a patient seller to receive almost $2$.
+
+Why it is hard to keep: customers do not see the chosen quality exactly, only a noisy signal. Then, in models such as Cripps, Mailath and Samuelson (2004), reputation eventually disappears: the seller has an incentive to cut quality now and then because it is hard to detect, and in the long run customers learn the type. Other reasons: customers see only the last few periods, or the seller can sell the name.
+@@ q Đấu giá khi tham gia tốn kém | An auction with costly entry
+Người bán có một món hàng, giá trị giữ lại bằng $0$. Có $N$ người mua tiềm năng. Trước tiên mỗi người chọn có tham gia hay không, với chi phí $c>0$. Sau khi vào, người $i$ biết giá trị $v_i$, độc lập và phân phối đều trên $[0,1]$, và số người vào $n$ được công bố. Rồi người bán tổ chức đấu giá giá nhì (Vickrey) không có giá sàn. Mọi người trung tính rủi ro.
+===
+A seller has one item with reservation value $0$. There are $N$ potential buyers. First each one decides whether to enter, at cost $c>0$. After entry buyer $i$ learns the value $v_i$, independent and uniform on $[0,1]$, and the number of entrants $n$ is announced. Then the seller runs a second-price (Vickrey) auction without a reserve price. Everybody is risk neutral.
+@@ cards revenue-equivalence myerson-ironing stochastic-dominance
+@@ part 5
+Chứng minh khi có $n$ người vào, lợi nhuận kỳ vọng của mỗi người (chưa trừ $c$) là $\pi(n)=\frac1{n(n+1)}$, và tổng giá trị kỳ vọng là $S(n)=\frac n{n+1}$. Kiểm tra $\pi(n)=S(n)-S(n-1)$ và nói ý nghĩa.
+===
+Prove that with $n$ entrants the expected profit of each one (before $c$) is $\pi(n)=\frac1{n(n+1)}$ and expected total value is $S(n)=\frac n{n+1}$. Check that $\pi(n)=S(n)-S(n-1)$ and say what this means.
+@@ sol
+Trong đấu giá giá nhì mỗi người trả đúng giá trị của mình là chiến lược trội yếu. Người thắng có giá trị lớn nhất $Y_1$ và trả $Y_2$ ($Y_2=0$ khi $n=1$). Với $n$ biến đều, $E Y_1=\frac n{n+1}$, $E Y_2=\frac{n-1}{n+1}$. Tổng lợi nhuận là $E[Y_1-Y_2]=\frac1{n+1}$, chia đều theo đối xứng: $\pi(n)=\frac1{n(n+1)}$. Tổng giá trị là $S(n)=E Y_1$, và
+$$S(n)-S(n-1)=\frac n{n+1}-\frac{n-1}n=\frac1{n(n+1)}=\pi(n).$$
+Lợi nhuận riêng của người vào thêm bằng đúng phần người đó thêm vào tổng giá trị. Đây là tính chất của thanh toán Clarke: người thắng trả đúng thiệt hại gây cho người khác.
+===
+In a second-price auction bidding one's value is weakly dominant. The winner has the highest value $Y_1$ and pays $Y_2$ ($Y_2=0$ when $n=1$). For $n$ uniform draws $E Y_1=\frac n{n+1}$ and $E Y_2=\frac{n-1}{n+1}$. Total profit is $E[Y_1-Y_2]=\frac1{n+1}$, shared equally by symmetry: $\pi(n)=\frac1{n(n+1)}$. Total value is $S(n)=E Y_1$, and
+$$S(n)-S(n-1)=\frac n{n+1}-\frac{n-1}n=\frac1{n(n+1)}=\pi(n).$$
+The private profit of an extra entrant equals what this entrant adds to total value. This is the property of Clarke payments: the winner pays exactly the loss imposed on the others.
+@@ part 7
+Giả sử $\pi(N)<c<\pi(1)$. Chứng minh có đúng một cân bằng đối xứng, trong đó mỗi người vào với cùng một xác suất $q\in(0,1)$. Người mua được gì tính trước khi vào?
+===
+Suppose $\pi(N)<c<\pi(1)$. Prove that there is exactly one symmetric equilibrium, in which each person enters with the same probability $q\in(0,1)$. What do buyers gain, evaluated before entry?
+@@ hint
+Xét $G(q)=E[\pi(1+B_q)]$ với $B_q$ nhị thức $(N-1,q)$, và chứng minh $G$ liên tục, giảm ngặt.
+===
+Consider $G(q)=E[\pi(1+B_q)]$ with $B_q$ binomial $(N-1,q)$, and show that $G$ is continuous and strictly decreasing.
+@@ sol
+Nếu $N-1$ người kia vào với xác suất $q$, người $i$ vào sẽ nhận $G(q)-c$, với $G(q)=E[\pi(1+B_q)]$. $G$ là đa thức theo $q$ nên liên tục. Gắn cho mỗi đối thủ một biến đều $U_j$ và cho họ vào khi $U_j\le q$: khi $q$ tăng, $B_q$ không giảm ở mọi kết cục và tăng với xác suất dương. $\pi$ giảm ngặt, nên $G$ giảm ngặt. (Giả thiết $\pi(N)<c<\pi(1)$ buộc $N\ge2$.) $G(0)=\pi(1)>c$ và $G(1)=\pi(N)<c$, nên có đúng một $q\in(0,1)$ với $G(q)=c$.
+
+Tại $q$ đó mỗi người bàng quan, nên trộn là tối ưu. $q=0$ và $q=1$ không là cân bằng: khi không ai vào, vào có lãi; khi mọi người vào, ai cũng lỗ. Vậy cân bằng đối xứng là duy nhất, và lợi nhuận kỳ vọng của mọi người mua trước khi vào bằng $0$.
+===
+If the other $N-1$ people enter with probability $q$, entry gives person $i$ the payoff $G(q)-c$ with $G(q)=E[\pi(1+B_q)]$. $G$ is a polynomial in $q$, hence continuous. Give each rival a uniform variable $U_j$ and let them enter when $U_j\le q$: as $q$ rises, $B_q$ does not fall in any outcome and rises with positive probability. $\pi$ is strictly decreasing, so $G$ is strictly decreasing. (The assumption $\pi(N)<c<\pi(1)$ forces $N\ge2$.) $G(0)=\pi(1)>c$ and $G(1)=\pi(N)<c$, so exactly one $q\in(0,1)$ has $G(q)=c$.
+
+At this $q$ everybody is indifferent, so mixing is optimal. $q=0$ and $q=1$ are not equilibria: if nobody enters, entry is profitable; if everybody enters, everybody makes a loss. So the symmetric equilibrium is unique, and the expected profit of every buyer before entry is $0$.
+@@ part 8
+Gọi $W(q)$ là phúc lợi kỳ vọng $E[S(n)]-Nqc$ khi mỗi người vào với xác suất $q$. Chứng minh $q$ ở cân bằng tối đa hóa $W$. Suy ra người bán không lợi gì khi đặt giá sàn $r>0$, dù giá sàn tối ưu của Myerson với số người cố định là $\frac12$.
+===
+Let $W(q)$ be expected welfare $E[S(n)]-Nqc$ when each person enters with probability $q$. Prove that the equilibrium $q$ maximizes $W$. Deduce that the seller gains nothing from a reserve price $r>0$, although Myerson's optimal reserve with a fixed number of buyers is $\frac12$.
+@@ hint
+Đạo hàm của $E[S(n)]$ theo xác suất vào của một người là $E[S(1+B_q)-S(B_q)]$. Doanh thu bằng phúc lợi trừ lợi nhuận của người mua.
+===
+The derivative of $E[S(n)]$ with respect to the entry probability of one person is $E[S(1+B_q)-S(B_q)]$. Revenue equals welfare minus buyers' profit.
+@@ sol
+Coi xác suất vào của từng người là $q_1,\dots,q_N$. $E[S(n)]$ tuyến tính theo mỗi $q_i$ với hệ số $E[S(1+n_{-i})-S(n_{-i})]$. Tại $q_1=\dots=q_N=q$, cộng $N$ đạo hàm riêng và dùng ý đầu:
+$$W'(q)=N\big(E[S(1+B_q)-S(B_q)]-c\big)=N\big(E[\pi(1+B_q)]-c\big)=N\big(G(q)-c\big).$$
+$G$ giảm ngặt, nên $W'$ đổi dấu đúng một lần, từ dương sang âm, tại $q$ của cân bằng. Đó là cực đại duy nhất trên $[0,1]$.
+
+Với giá sàn $r>0$, gọi $q_r$ là xác suất vào ở cân bằng đối xứng và $W_r(q)$ là phúc lợi khi hàng không được bán nếu mọi giá trị dưới $r$. Doanh thu bằng $W_r(q_r)$ trừ tổng lợi nhuận của người mua, và lợi nhuận đó không âm. Vậy doanh thu không quá
+$$W_r(q_r)\le W(q_r)\le W(q_0),$$
+trong đó $q_0$ là xác suất vào khi không có giá sàn, và $W(q_0)$ đúng là doanh thu khi đó vì người mua được $0$. Bất đẳng thức đầu chặt khi $q_r>0$, vì có xác suất dương hàng không được bán dù ai đó có giá trị dương. Nếu $q_r=0$, doanh thu bằng $0<W(q_0)$.
+
+Giá sàn của Myerson lấy lại phần lợi nhuận của người mua khi số người mua cho trước. Ở đây lợi nhuận đó đã bằng $0$ do tham gia tự do, nên giá sàn chỉ làm mất giá trị và giảm số người vào.
+===
+Let the individual entry probabilities be $q_1,\dots,q_N$. $E[S(n)]$ is linear in each $q_i$ with coefficient $E[S(1+n_{-i})-S(n_{-i})]$. At $q_1=\dots=q_N=q$, adding the $N$ partial derivatives and using the first part,
+$$W'(q)=N\big(E[S(1+B_q)-S(B_q)]-c\big)=N\big(E[\pi(1+B_q)]-c\big)=N\big(G(q)-c\big).$$
+$G$ is strictly decreasing, so $W'$ changes sign exactly once, from positive to negative, at the equilibrium $q$. This is the unique maximum on $[0,1]$.
+
+With a reserve price $r>0$ let $q_r$ be the entry probability in a symmetric equilibrium and $W_r(q)$ welfare when the item stays unsold if all values are below $r$. Revenue equals $W_r(q_r)$ minus the total profit of buyers, which is nonnegative. So revenue is at most
+$$W_r(q_r)\le W(q_r)\le W(q_0),$$
+where $q_0$ is the entry probability without a reserve, and $W(q_0)$ is exactly the revenue in that case because buyers get $0$. The first inequality is strict when $q_r>0$, since with positive probability the item stays unsold although somebody has a positive value. If $q_r=0$, revenue is $0<W(q_0)$.
+
+Myerson's reserve recovers part of the buyers' profit when the number of buyers is given. Here this profit is already $0$ because of free entry, so a reserve only destroys value and discourages entry.
+@@ part 5
+Với $c=0.1$, doanh thu ở cân bằng đối xứng là $0.333$ khi $N=2$ (mọi người đều vào), rồi $0.452$, $0.425$, $0.404$ khi $N=3,5,10$, và $0.385$ khi $N\to\infty$. Kiểm lại số cho $N=2$ và $N=3$. Vì sao có thêm người mua tiềm năng lại làm người bán thiệt, và người bán nên làm gì?
+===
+With $c=0.1$, revenue in the symmetric equilibrium is $0.333$ for $N=2$ (everybody enters), then $0.452$, $0.425$, $0.404$ for $N=3,5,10$, and $0.385$ as $N\to\infty$. Check the numbers for $N=2$ and $N=3$. Why do more potential buyers hurt the seller, and what should the seller do?
+@@ sol
+$N=2$: $\pi(2)=\frac16>0.1$, nên cả hai vào chắc chắn. Doanh thu là $E Y_2=\frac13$; mỗi người mua còn lãi $\frac16-0.1$.
+
+$N=3$: $\pi(3)=\frac1{12}<0.1<\frac12$. Điều kiện $\frac12(1-q)^2+\frac13q(1-q)+\frac1{12}q^2=0.1$ là $\frac14q^2-\frac23q+\frac25=0$, nghiệm trong $(0,1)$ là $q=\frac{4-\sqrt{1.6}}{3}\approx0.912$. Phúc lợi bằng doanh thu: $3q(1-q)^2\cdot\frac12+3q^2(1-q)\cdot\frac23+q^3\cdot\frac34-0.3q\approx0.452$.
+
+Khi $N$ lớn, số người vào là ngẫu nhiên và dao động nhiều hơn: có lúc quá nhiều người trả chi phí, có lúc không ai vào (với $N\to\infty$ xác suất này khoảng $6\%$). Lãng phí do không phối hợp được này do người bán gánh, vì người mua luôn được $0$. Người bán nên giới hạn số người được mời, ở đây là $3$, hoặc cho người mua vào lần lượt. Đây là kết luận của Levin và Smith (1994): bớt người mua tiềm năng có thể tốt cho cả người bán và xã hội.
+===
+$N=2$: $\pi(2)=\frac16>0.1$, so both enter for sure. Revenue is $E Y_2=\frac13$; each buyer keeps $\frac16-0.1$.
+
+$N=3$: $\pi(3)=\frac1{12}<0.1<\frac12$. The condition $\frac12(1-q)^2+\frac13q(1-q)+\frac1{12}q^2=0.1$ is $\frac14q^2-\frac23q+\frac25=0$, whose root in $(0,1)$ is $q=\frac{4-\sqrt{1.6}}{3}\approx0.912$. Welfare equals revenue: $3q(1-q)^2\cdot\frac12+3q^2(1-q)\cdot\frac23+q^3\cdot\frac34-0.3q\approx0.452$.
+
+When $N$ is large the number of entrants is random and more dispersed: sometimes too many people pay the cost, sometimes nobody enters (as $N\to\infty$ this has probability of about $6\%$). The seller bears this waste from lack of coordination, because buyers always get $0$. The seller should limit the number of invited buyers, here to $3$, or let buyers enter one after another. This is the conclusion of Levin and Smith (1994): fewer potential buyers can be better for the seller and for society.
+@@ q Tín dụng nhóm | Group lending
+Người vay trung tính rủi ro, cần $1$ đơn vị vốn, không có tài sản thế chấp. Kiểu $i\in\{s,r\}$ thành công với xác suất $p_i$, $0<p_r<p_s<1$, và nhận $R_i$; thất bại thì được $0$. Hai kiểu có cùng kỳ vọng: $p_sR_s=p_rR_r=\bar R$. Tỷ lệ kiểu rủi ro $r$ là $\lambda\in(0,1)$. Người vay biết kiểu của mình và của nhau, người cho vay thì không. Lợi ích bên ngoài là $\bar u$, chi phí vốn là $\rho$, và người cho vay cạnh tranh nên lợi nhuận bằng $0$. Đặt $\bar p=\lambda p_r+(1-\lambda)p_s$.
+===
+Borrowers are risk neutral, need $1$ unit of capital and have no collateral. Type $i\in\{s,r\}$ succeeds with probability $p_i$, $0<p_r<p_s<1$, and then earns $R_i$; failure gives $0$. The two types have the same mean: $p_sR_s=p_rR_r=\bar R$. The fraction of the risky type $r$ is $\lambda\in(0,1)$. Borrowers know their own type and each other's, the lender does not. The outside option is $\bar u$, the cost of capital is $\rho$, and lenders compete so that profit is $0$. Let $\bar p=\lambda p_r+(1-\lambda)p_s$.
+@@ cards adverse-selection-akerlof screening supermodularity matching-stable
+@@ part 6
+Vay cá nhân: người vay trả $R$ khi thành công. Chứng minh khi $R$ tăng, kiểu an toàn rút lui trước. Tìm điều kiện để kiểu an toàn không vay ở cân bằng dù dự án của họ đáng làm, tức $\bar R>\rho+\bar u$.
+===
+Individual loans: a borrower repays $R$ after success. Prove that as $R$ rises the safe type drops out first. Find the condition under which the safe type does not borrow in equilibrium although the project is worth doing, that is $\bar R>\rho+\bar u$.
+@@ sol
+Kiểu $i$ nhận $\bar R-p_iR$ và vay khi $R\le(\bar R-\bar u)/p_i$. Vì $p_s>p_r$, ngưỡng của kiểu an toàn thấp hơn, nên họ rút trước.
+
+Nếu cả hai cùng vay, lợi nhuận bằng $0$ cho $R=\rho/\bar p$. Kiểu an toàn chịu vay khi $\bar R-p_s\rho/\bar p\ge\bar u$. Vậy họ bị loại khi
+$$\rho+\bar u<\bar R<\frac{p_s}{\bar p}\rho+\bar u.$$
+Khoảng này khác rỗng vì $p_s>\bar p$. Khi đó chỉ kiểu rủi ro vay, với $R=\rho/p_r$, và họ nhận $\bar R-\rho>\bar u$. Lãi suất chung không phân biệt được hai kiểu: kiểu an toàn trả nợ thường xuyên hơn nên gánh hộ kiểu rủi ro. Đây là lựa chọn nghịch của Stiglitz và Weiss (1981).
+===
+Type $i$ gets $\bar R-p_iR$ and borrows when $R\le(\bar R-\bar u)/p_i$. Since $p_s>p_r$, the threshold of the safe type is lower, so this type leaves first.
+
+If both borrow, zero profit gives $R=\rho/\bar p$. The safe type accepts when $\bar R-p_s\rho/\bar p\ge\bar u$. So it is excluded when
+$$\rho+\bar u<\bar R<\frac{p_s}{\bar p}\rho+\bar u.$$
+This interval is nonempty because $p_s>\bar p$. Then only the risky type borrows, at $R=\rho/p_r$, and gets $\bar R-\rho>\bar u$. One interest rate cannot tell the types apart: the safe type repays more often and so subsidizes the risky type. This is the adverse selection of Stiglitz and Weiss (1981).
+@@ part 7
+Vay theo nhóm hai người: ai thành công thì trả $R$, và trả thêm $C>0$ nếu người kia thất bại. Kết quả của hai người độc lập. Viết lợi ích $u_{ij}$ của kiểu $i$ khi ghép với kiểu $j$. Chứng minh nhóm hình thành theo kiểu giống nhau, ngay cả khi người vay được trả tiền cho nhau để ghép nhóm.
+===
+Group loans for two people: whoever succeeds repays $R$, plus $C>0$ if the partner fails. Outcomes of the two are independent. Write the payoff $u_{ij}$ of type $i$ when matched with type $j$. Prove that groups form among equal types, even when borrowers can pay each other to form a group.
+@@ hint
+So phần lợi của mỗi kiểu khi đổi bạn ghép từ rủi ro sang an toàn.
+===
+Compare what each type gains from replacing a risky partner by a safe one.
+@@ sol
+$$u_{ij}=\bar R-p_iR-p_i(1-p_j)C=\bar R-p_i(R+C)+p_ip_jC.$$
+Khi đổi bạn ghép từ $r$ sang $s$, kiểu $i$ lợi thêm $p_i(p_s-p_r)C$, lớn hơn với kiểu an toàn. Giả sử có hai nhóm trộn $(s,r)$. Nếu ghép lại thành $(s,s)$ và $(r,r)$, tổng lợi ích của bốn người thay đổi một lượng
+$$2u_{ss}\!+2u_{rr}-2u_{sr}-2u_{rs}=2C\,(p_s^2+p_r^2-2p_sp_r)=2C(p_s-p_r)^2>0.$$
+Vậy dù khoản tiền trả cho nhau là bao nhiêu, nhóm trộn không ổn định: hai người an toàn cùng rời đi được phần lợi thêm lớn hơn số tiền mà kiểu rủi ro sẵn sàng trả để giữ họ. Cụ thể, kiểu rủi ro trả nhiều nhất $p_r(p_s-p_r)C$ cho một bạn an toàn, ít hơn mức $p_s(p_s-p_r)C$ mà người an toàn mất khi nhận bạn rủi ro. Số hạng $p_ip_jC$ là supermodular theo $(p_i,p_j)$, đúng điều kiện cho ghép cùng loại.
+===
+$$u_{ij}=\bar R-p_iR-p_i(1-p_j)C=\bar R-p_i(R+C)+p_ip_jC.$$
+Replacing a partner $r$ by $s$ gives type $i$ an extra $p_i(p_s-p_r)C$, which is larger for the safe type. Suppose there are two mixed groups $(s,r)$. Regrouping them as $(s,s)$ and $(r,r)$ changes the total payoff of the four people by
+$$2u_{ss}\!+2u_{rr}-2u_{sr}-2u_{rs}=2C\,(p_s^2+p_r^2-2p_sp_r)=2C(p_s-p_r)^2>0.$$
+So whatever people pay each other, a mixed group is not stable: two safe borrowers who leave together gain more than the risky type is willing to pay to keep them. In detail, a risky type pays at most $p_r(p_s-p_r)C$ for a safe partner, less than the $p_s(p_s-p_r)C$ that a safe type loses by accepting a risky partner. The term $p_ip_jC$ is supermodular in $(p_i,p_j)$, which is exactly the condition for positive sorting.
+@@ part 8
+Với nhóm giống nhau và cả hai kiểu cùng vay, viết điều kiện lợi nhuận bằng $0$ của $(R,C)$. Chứng minh khi tăng $C$ và giảm $R$ dọc theo điều kiện đó, số tiền kỳ vọng mà kiểu an toàn trả giảm và của kiểu rủi ro tăng. Tính $C$ nhỏ nhất để kiểu an toàn quay lại vay khi $p_s=0.9$, $p_r=0.6$, $\lambda=\frac12$, $\rho=1$, $\bar R=2$, $\bar u=0.85$, và kiểm tra $R+C\le R_s$.
+===
+With equal types in each group and both types borrowing, write the zero-profit condition for $(R,C)$. Prove that raising $C$ and lowering $R$ along this condition reduces the expected payment of the safe type and raises that of the risky type. Compute the smallest $C$ at which the safe type borrows again when $p_s=0.9$, $p_r=0.6$, $\lambda=\frac12$, $\rho=1$, $\bar R=2$, $\bar u=0.85$, and check that $R+C\le R_s$.
+@@ sol
+Kiểu $i$ trả kỳ vọng $L_i=p_i[R+(1-p_i)C]$. Lợi nhuận bằng $0$: $\lambda L_r+(1-\lambda)L_s=\rho$, tức
+$$\bar pR+\big[\lambda p_r(1-p_r)+(1-\lambda)p_s(1-p_s)\big]C=\rho.$$
+Lấy đạo hàm dọc theo đường này:
+$$\frac{dL_s}{dC}=p_s\Big[(1-p_s)-\frac{\lambda p_r(1-p_r)+(1-\lambda)p_s(1-p_s)}{\bar p}\Big]=-\frac{\lambda p_sp_r(p_s-p_r)}{\bar p}<0.$$
+Vì $\lambda L_r+(1-\lambda)L_s$ không đổi, $L_r$ tăng. Trách nhiệm liên đới làm lãi suất thực tế phụ thuộc vào kiểu của bạn ghép, tức là của chính mình.
+
+Số: $\bar p=0.75$. Khi $C=0$, $R=\frac43$, kiểu an toàn trả $1.2$ và nhận $0.8<0.85$, nên bị loại, dù $\bar R-\rho-\bar u=0.15>0$. Độ dốc là $-\frac{0.5\cdot0.9\cdot0.6\cdot0.3}{0.75}=-0.108$. Cần $L_s\le\bar R-\bar u=1.15$, tức $C\ge\frac{0.05}{0.108}\approx0.463$. Khi đó $R=\frac{1-0.165C}{0.75}\approx1.231$, và $R+C\approx1.694\le R_s=\frac2{0.9}\approx2.222$ (kiểu rủi ro có $R_r=\frac2{0.6}$, càng thỏa). Kiểu rủi ro trả $0.85$ và nhận $1.15>\bar u$, nên cả hai kiểu cùng vay.
+===
+Type $i$ pays in expectation $L_i=p_i[R+(1-p_i)C]$. Zero profit is $\lambda L_r+(1-\lambda)L_s=\rho$, that is
+$$\bar pR+\big[\lambda p_r(1-p_r)+(1-\lambda)p_s(1-p_s)\big]C=\rho.$$
+Differentiating along this line,
+$$\frac{dL_s}{dC}=p_s\Big[(1-p_s)-\frac{\lambda p_r(1-p_r)+(1-\lambda)p_s(1-p_s)}{\bar p}\Big]=-\frac{\lambda p_sp_r(p_s-p_r)}{\bar p}<0.$$
+Since $\lambda L_r+(1-\lambda)L_s$ is constant, $L_r$ rises. Joint liability makes the effective interest rate depend on the type of the partner, which is one's own type.
+
+Numbers: $\bar p=0.75$. At $C=0$, $R=\frac43$, the safe type pays $1.2$ and gets $0.8<0.85$, so it is excluded although $\bar R-\rho-\bar u=0.15>0$. The slope is $-\frac{0.5\cdot0.9\cdot0.6\cdot0.3}{0.75}=-0.108$. The requirement $L_s\le\bar R-\bar u=1.15$ gives $C\ge\frac{0.05}{0.108}\approx0.463$. Then $R=\frac{1-0.165C}{0.75}\approx1.231$ and $R+C\approx1.694\le R_s=\frac2{0.9}\approx2.222$ (the risky type has $R_r=\frac2{0.6}$, which satisfies it as well). The risky type pays $0.85$ and gets $1.15>\bar u$, so both types borrow.
+@@ part 4
+Nêu hai giả thiết mà kết quả trên dựa vào và cách kiểm tra chúng bằng dữ liệu. Một thí nghiệm ở Philippines chuyển ngẫu nhiên các nhóm vay sang trách nhiệm cá nhân và không thấy tỷ lệ vỡ nợ tăng. Kết quả đó có bác bỏ mô hình không?
+===
+Name two assumptions behind this result and how data could test them. An experiment in the Philippines moved borrowing groups at random to individual liability and found no increase in default. Does this reject the model?
+@@ sol
+Hai giả thiết: (i) người vay biết rủi ro của nhau, kiểm tra bằng cách hỏi họ dự đoán khả năng trả nợ của hàng xóm rồi so với kết quả; (ii) kết quả của hai người độc lập. Nếu mùa màng tương quan mạnh, $C$ gần như không bao giờ được trả đúng lúc, và nhóm mất tác dụng; kiểm tra bằng tương quan thu nhập trong nhóm. Còn có: $R+C$ không vượt khả năng trả, và hai người không thông đồng.
+
+Kết quả của Giné và Karlan (2014) đo tác động của việc đổi hợp đồng **sau khi** nhóm đã hình thành. Ở những nhóm có sẵn, sự sàng lọc đã diễn ra, nên không thấy vỡ nợ tăng vẫn phù hợp với kênh chọn bạn ghép ở đây; nó nói nhiều hơn về kênh giám sát và gây áp lực sau khi vay. Muốn kiểm tra kênh sàng lọc phải đổi hợp đồng **trước khi** nhóm hình thành. Nghiên cứu này cũng có các khu vực mới mở; ở đó vỡ nợ không đổi nhưng ít nhóm được lập hơn, một dấu hiệu về phía người cho vay chứ không về rủi ro của người vay.
+===
+Two assumptions: (i) borrowers know each other's risk; test it by asking them to predict the repayment of neighbours and comparing with outcomes; (ii) outcomes are independent within the group. If harvests are strongly correlated, $C$ is almost never paid when it is needed and the group has no effect; test it with the correlation of incomes within groups. Also: $R+C$ does not exceed what a borrower can pay, and partners do not collude.
+
+Giné and Karlan (2014) measure the effect of changing the contract **after** groups were formed. In existing groups screening has already taken place, so the absence of more default is consistent with the partner selection channel here; it says more about monitoring and pressure after the loan. A test of the screening channel has to change the contract **before** groups form. The study also has newly opened areas; there default did not change but fewer groups were created, a sign about the lender's side rather than about the risk of borrowers.
+@@ q Hàng hóa công với nhiều người | A public good with many people
+$N$ người quyết định có xây một công trình với tổng chi phí $cN$ hay không. Giá trị $v_i$ của người $i$ là thông tin riêng, độc lập, có cùng mật độ $f$ liên tục và dương trên $[\underline v,\bar v]$, $0\le\underline v<c<E[v]$. Theo nguyên lý bộc lộ, xét cơ chế trực tiếp $(q,t)$: xác suất xây $q(v)\in[0,1]$ và khoản đóng góp $t_i(v)$. Lợi ích của người $i$ là $v_iq(v)-t_i(v)$. Cơ chế phải thỏa: khai thật là cân bằng Bayes (BIC), mỗi người biết $v_i$ của mình đều tự nguyện tham gia (IR, lợi ích ít nhất $0$), và kỳ vọng tổng đóng góp ít nhất bằng kỳ vọng chi phí.
+===
+$N$ people decide whether to build a project with total cost $cN$. The value $v_i$ of person $i$ is private information, independent, with the same density $f$, continuous and positive on $[\underline v,\bar v]$, $0\le\underline v<c<E[v]$. By the revelation principle consider a direct mechanism $(q,t)$: a probability of building $q(v)\in[0,1]$ and contributions $t_i(v)$. Person $i$ gets $v_iq(v)-t_i(v)$. The mechanism must satisfy: truth-telling is a Bayesian equilibrium (BIC), every person who knows $v_i$ takes part voluntarily (IR, payoff at least $0$), and expected total contributions are at least the expected cost.
+@@ cards revelation-principle revenue-equivalence myerson-ironing vcg lln-clt
+@@ part 4
+Chứng minh xác suất để việc xây là hiệu quả tiến tới $1$ khi $N\to\infty$.
+===
+Prove that the probability that building is efficient tends to $1$ as $N\to\infty$.
+@@ sol
+Xây là hiệu quả khi $\sum_iv_i\ge cN$, tức trung bình $\bar v_N=\frac1N\sum v_i\ge c$. Theo luật số lớn $\bar v_N\to E[v]>c$ theo xác suất, nên $P(\bar v_N\ge c)\ge P(|\bar v_N-E v|\le E v-c)\to1$.
+===
+Building is efficient when $\sum_iv_i\ge cN$, that is when the mean $\bar v_N=\frac1N\sum v_i$ is at least $c$. By the law of large numbers $\bar v_N\to E[v]>c$ in probability, so $P(\bar v_N\ge c)\ge P(|\bar v_N-E v|\le E v-c)\to1$.
+@@ part 9
+Đặt $\varphi(v)=v-\frac{1-F(v)}{f(v)}$. Chứng minh ba ràng buộc kéo theo
+$$E\Big[q(v)\Big(\frac1N\sum_{i=1}^N\varphi(v_i)-c\Big)\Big]\ge0.$$
+===
+Let $\varphi(v)=v-\frac{1-F(v)}{f(v)}$. Prove that the three constraints imply
+$$E\Big[q(v)\Big(\frac1N\sum_{i=1}^N\varphi(v_i)-c\Big)\Big]\ge0.$$
+@@ hint
+Dùng công thức envelope cho lợi ích kỳ vọng $U_i(v_i)$, rồi đổi thứ tự tích phân.
+===
+Use the envelope formula for the interim payoff $U_i(v_i)$ and change the order of integration.
+@@ sol
+Đặt $Q_i(v_i)=E[q(v)\mid v_i]$ và $U_i(v_i)=v_iQ_i(v_i)-E[t_i\mid v_i]$. BIC cho $U_i(v_i)=\max_{\hat v}\{v_iQ_i(\hat v)-E[t_i\mid\hat v]\}$, cực đại của các hàm affine có độ dốc trong $[0,1]$. Do đó $U_i$ lồi, Lipschitz, và $U_i(v_i)=U_i(\underline v)+\int_{\underline v}^{v_i}Q_i(s)\,ds$. IR cho $U_i(\underline v)\ge0$. Lấy kỳ vọng và đổi thứ tự tích phân,
+$$E[U_i(v_i)]=U_i(\underline v)+\int_{\underline v}^{\bar v}Q_i(s)(1-F(s))\,ds=U_i(\underline v)+E\Big[Q_i(v_i)\frac{1-F(v_i)}{f(v_i)}\Big].$$
+Vì vậy
+$$E[t_i]=E[v_iQ_i(v_i)]-E[U_i(v_i)]=E[Q_i(v_i)\varphi(v_i)]-U_i(\underline v)\le E[q(v)\varphi(v_i)].$$
+Cộng theo $i$ và dùng ràng buộc chi phí, $cN\,E[q(v)]\le\sum_iE[t_i]\le E\big[q(v)\sum_i\varphi(v_i)\big]$. Chia cho $N$.
+===
+Let $Q_i(v_i)=E[q(v)\mid v_i]$ and $U_i(v_i)=v_iQ_i(v_i)-E[t_i\mid v_i]$. BIC gives $U_i(v_i)=\max_{\hat v}\{v_iQ_i(\hat v)-E[t_i\mid\hat v]\}$, a maximum of affine functions with slopes in $[0,1]$. Hence $U_i$ is convex and Lipschitz, and $U_i(v_i)=U_i(\underline v)+\int_{\underline v}^{v_i}Q_i(s)\,ds$. IR gives $U_i(\underline v)\ge0$. Taking expectations and changing the order of integration,
+$$E[U_i(v_i)]=U_i(\underline v)+\int_{\underline v}^{\bar v}Q_i(s)(1-F(s))\,ds=U_i(\underline v)+E\Big[Q_i(v_i)\frac{1-F(v_i)}{f(v_i)}\Big].$$
+Therefore
+$$E[t_i]=E[v_iQ_i(v_i)]-E[U_i(v_i)]=E[Q_i(v_i)\varphi(v_i)]-U_i(\underline v)\le E[q(v)\varphi(v_i)].$$
+Summing over $i$ and using the cost constraint, $cN\,E[q(v)]\le\sum_iE[t_i]\le E\big[q(v)\sum_i\varphi(v_i)\big]$. Divide by $N$.
+@@ part 7
+Chứng minh $E[\varphi(v)]=\underline v$, rồi suy ra
+$$E[q(v)]\le\frac{\operatorname{sd}(\varphi(v))}{(c-\underline v)\sqrt N}.$$
+Vậy với mọi cơ chế thỏa ba ràng buộc, xác suất xây tiến tới $0$.
+===
+Prove that $E[\varphi(v)]=\underline v$, then deduce
+$$E[q(v)]\le\frac{\operatorname{sd}(\varphi(v))}{(c-\underline v)\sqrt N}.$$
+So for every mechanism that satisfies the three constraints the probability of building tends to $0$.
+@@ sol
+$$E[\varphi(v)]=E[v]-\int_{\underline v}^{\bar v}(1-F(s))\,ds=E[v]-(E[v]-\underline v)=\underline v.$$
+$f$ liên tục và dương trên một đoạn compact nên bị chặn dưới bởi một số dương, vì vậy $\varphi$ bị chặn và có phương sai hữu hạn. Đặt $\bar\varphi_N=\frac1N\sum\varphi(v_i)$. Ý trước cho $E[q(\bar\varphi_N-c)]\ge0$, nên
+$$(c-\underline v)E[q]\le E[q(\bar\varphi_N-\underline v)]\le E|\bar\varphi_N-\underline v|\le\sqrt{\operatorname{Var}(\bar\varphi_N)}=\frac{\operatorname{sd}(\varphi)}{\sqrt N},$$
+trong đó dùng $0\le q\le1$ và bất đẳng thức Cauchy–Schwarz. Chia cho $c-\underline v>0$.
+===
+$$E[\varphi(v)]=E[v]-\int_{\underline v}^{\bar v}(1-F(s))\,ds=E[v]-(E[v]-\underline v)=\underline v.$$
+$f$ is continuous and positive on a compact interval, hence bounded below by a positive number, so $\varphi$ is bounded and has finite variance. Let $\bar\varphi_N=\frac1N\sum\varphi(v_i)$. The previous part gives $E[q(\bar\varphi_N-c)]\ge0$, so
+$$(c-\underline v)E[q]\le E[q(\bar\varphi_N-\underline v)]\le E|\bar\varphi_N-\underline v|\le\sqrt{\operatorname{Var}(\bar\varphi_N)}=\frac{\operatorname{sd}(\varphi)}{\sqrt N},$$
+using $0\le q\le1$ and the Cauchy–Schwarz inequality. Divide by $c-\underline v>0$.
+@@ part 5
+Với $v$ phân phối đều trên $[0,1]$ và $c=0.4$, tính cận trên của xác suất xây khi $N=100$ và $N=10000$. Bỏ ràng buộc nào thì đạt được kết quả gần hiệu quả, bằng cơ chế nào? Liên hệ với thỏa thuận khí hậu tự nguyện.
+===
+With $v$ uniform on $[0,1]$ and $c=0.4$, compute the upper bound on the probability of building for $N=100$ and $N=10000$. Which constraint has to be dropped to come close to efficiency, and with which mechanism? Relate this to voluntary climate agreements.
+@@ sol
+$\varphi(v)=2v-1$, phương sai $\frac4{12}=\frac13$. Cận trên là $\frac1{0.4\sqrt{3N}}$: $0.144$ khi $N=100$ và $0.014$ khi $N=10000$. Trong khi đó xác suất để việc xây là hiệu quả gần bằng $1$ ngay ở $N=100$.
+
+Bỏ ràng buộc tham gia tự nguyện: luôn xây và thu mỗi người $c$. Cơ chế này không phụ thuộc báo cáo nên BIC, cân đối ngân sách, và theo ý đầu gần hiệu quả khi $N$ lớn; người có $v_i<c$ bị thiệt. Thuế bắt buộc làm đúng việc này. BIC và ngân sách một mình không gây trở ngại (cơ chế của Arrow và d'Aspremont–Gérard-Varet còn đạt hiệu quả chính xác); quyền từ chối của từng người mới là nguyên nhân: mỗi người gần như không ảnh hưởng tới quyết định, nên không trả nhiều hơn mức của người có giá trị thấp nhất.
+
+Thỏa thuận khí hậu tự nguyện có cùng cấu trúc: nhiều bên, lợi ích riêng không quan sát được, ai cũng có quyền không ký. Mô hình dự báo đóng góp nhỏ dù tổng lợi ích lớn hơn chi phí, trừ khi có cách ràng buộc, chẳng hạn gắn với thương mại. Kết quả là của Mailath và Postlewaite (1990).
+===
+$\varphi(v)=2v-1$ has variance $\frac4{12}=\frac13$. The upper bound is $\frac1{0.4\sqrt{3N}}$: $0.144$ for $N=100$ and $0.014$ for $N=10000$. The probability that building is efficient, by contrast, is already close to $1$ at $N=100$.
+
+Drop voluntary participation: always build and charge everybody $c$. This mechanism does not depend on reports, so it is BIC, it balances the budget, and by the first part it is nearly efficient when $N$ is large; people with $v_i<c$ lose. A compulsory tax does exactly this. BIC and the budget alone are no obstacle (the mechanism of Arrow and d'Aspremont–Gérard-Varet is even exactly efficient); the right of each person to refuse is the cause: each person has almost no influence on the decision, so nobody pays more than a person with the lowest value would.
+
+Voluntary climate agreements have the same structure: many parties, private benefits that cannot be observed, and everybody may refuse to sign. The model predicts small contributions even when total benefits exceed the cost, unless there is some way to bind parties, for example a link with trade. The result is due to Mailath and Postlewaite (1990).

@@ -1,0 +1,288 @@
+@@ id matching-stable | matching-stable | 2 | 2.4 | 13 | tarski-fixed-point
+@@ title
+Ghép cặp ổn định
+===
+Stable matching
+@@ hook
+Hàng nghìn bác sĩ mới ra trường và hàng nghìn bệnh viện cần tìm nhau, không có giá nào để cân bằng. Làm sao ghép để không cặp nào muốn bỏ kết quả mà tự thỏa thuận với nhau? Và ai nên là người ngỏ lời?
+===
+Thousands of new doctors and thousands of hospitals have to find each other, and no price clears the market. How can they be matched so that no pair wants to ignore the result and deal with each other directly? And who should make the offers?
+@@ intuition
+Hãy để một bên ngỏ lời theo thứ tự mình thích. Bên kia giữ tạm lời tốt nhất và từ chối phần còn lại. Người bị từ chối đi hỏi chỗ tiếp theo. Bên nhận lời chỉ ngày càng khá lên, bên ngỏ lời chỉ đi xuống danh sách. Khi dừng, ai còn thèm muốn một chỗ khác thì đã từng bị chính chỗ đó từ chối để giữ người tốt hơn. Vì vậy không cặp nào muốn phá.
+
+Có thể có nhiều cách ghép ổn định. Bên ngỏ lời được kết quả tốt nhất trong số đó, đồng thời cho từng người, còn bên nhận lời được kết quả tệ nhất. Giữa hai đầu, lợi ích của hai bên luôn ngược nhau. Nhưng ai không được ghép thì ở mọi cách ghép ổn định đều không được ghép.
+===
+Let one side make offers in order of preference. The other side holds the best offer so far and rejects the rest. Those rejected ask their next choice. The receiving side only improves over time, and the proposing side only moves down its lists. At the end, anyone who envies another place was once rejected by that very place in favour of someone better. So no pair wants to break away.
+
+There can be many stable matchings. The proposing side gets the best of them, for each of its members at once, and the receiving side gets the worst. Between the two extremes the interests of the sides are always opposed. But whoever is unmatched in one stable matching is unmatched in all of them.
+@@ def thị trường và cách ghép | market and matching
+Hai tập hữu hạn rời nhau: ứng viên $I$ và hãng $J$, mỗi hãng một chỗ. Mỗi $i\in I$ có thứ tự sở thích **chặt** $\succ_i$ trên $J\cup\{i\}$, mỗi $j\in J$ có thứ tự chặt $\succ_j$ trên $I\cup\{j\}$. Chọn chính mình nghĩa là không được ghép. $\succeq$ cho phép trùng nhau. Một cách ghép $\mu$ gán cho mỗi người một đối tác hoặc chính họ, với $\mu(i)=j$ khi và chỉ khi $\mu(j)=i$.
+===
+Two disjoint finite sets: applicants $I$ and firms $J$, each firm with one position. Each $i\in I$ has a **strict** preference $\succ_i$ over $J\cup\{i\}$, and each $j\in J$ a strict $\succ_j$ over $I\cup\{j\}$. Choosing oneself means being unmatched. $\succeq$ allows equality. A matching $\mu$ assigns to each agent a partner or the agent itself, with $\mu(i)=j$ if and only if $\mu(j)=i$.
+@@ def ổn định | stability
+$\mu$ ổn định nếu không ai thích ở một mình hơn đối tác của mình, và không có cặp $(i,j)$ nào **chặn**: $j\succ_i\mu(i)$ và $i\succ_j\mu(j)$.
+===
+$\mu$ is stable if nobody prefers being alone to their partner, and no pair $(i,j)$ **blocks** it: $j\succ_i\mu(i)$ and $i\succ_j\mu(j)$.
+@@ def chấp nhận tạm (DA) | deferred acceptance (DA)
+Ở mỗi bước, một ứng viên chưa được ai giữ ngỏ lời với hãng tốt nhất chưa từng từ chối mình, nếu hãng đó hơn ở một mình. Hãng giữ người tốt nhất trong số người đang giữ, người mới ngỏ lời và chính mình, rồi từ chối người kia. Dừng khi không còn ai ngỏ lời; mọi lời đang giữ trở thành cặp.
+===
+At each step an applicant who is not being held proposes to the best firm that has not yet rejected them, if that firm beats being alone. The firm keeps the best among the applicant it holds, the new one and itself, and rejects the other. Stop when nobody proposes; every offer being held becomes a pair.
+@@ def nhiều chỗ | many positions
+Hãng $j$ có $q_j$ chỗ và xếp hạng từng ứng viên như trên; sở thích trên các nhóm là *responsive*: thay một người bằng người xếp hạng cao hơn, hoặc thêm một người chấp nhận được vào chỗ trống, làm nhóm tốt lên. $(i,j)$ chặn $\mu$ nếu $j\succ_i\mu(i)$, và hoặc $j$ còn chỗ trống và chấp nhận $i$, hoặc $i\succ_ji'$ với một $i'\in\mu(j)$. $\mu$ ổn định nếu không ai bị ghép với một đối tác không chấp nhận được và không có cặp nào chặn.
+===
+Firm $j$ has $q_j$ positions and ranks individual applicants as above; its preferences over groups are *responsive*: replacing a member by a higher-ranked applicant, or adding an acceptable one to an empty position, improves the group. $(i,j)$ blocks $\mu$ if $j\succ_i\mu(i)$ and either $j$ has an empty position and finds $i$ acceptable, or $i\succ_ji'$ for some $i'\in\mu(j)$. $\mu$ is stable if nobody is matched with an unacceptable partner and no pair blocks.
+@@ statement
+(a) **Gale–Shapley.** DA dừng sau nhiều nhất $|I|\cdot|J|$ lời ngỏ, và cho một cách ghép ổn định $\mu_I$.
+
+(b) **Tối ưu một phía.** Với mọi cách ghép ổn định $\nu$: $\mu_I(i)\succeq_i\nu(i)$ với mọi $i\in I$, và $\nu(j)\succeq_j\mu_I(j)$ với mọi $j\in J$. Nói riêng $\mu_I$ không phụ thuộc thứ tự ngỏ lời.
+
+(c) **Dàn (Conway).** Cho $\mu,\nu$ ổn định. Cho mỗi $i$ người mình thích hơn trong $\mu(i),\nu(i)$ và mỗi $j$ người mình thích ít hơn: kết quả $\mu\vee\nu$ là một cách ghép, và ổn định. Đổi vai hai bên được $\mu\wedge\nu$, cũng ổn định. Tập các cách ghép ổn định là một dàn phân phối. Lợi ích hai bên đối nghịch: mọi $i$ thích $\mu$ không kém $\nu$ khi và chỉ khi mọi $j$ thích $\nu$ không kém $\mu$.
+
+(d) **Bệnh viện nông thôn.** Tập những người được ghép là như nhau ở mọi cách ghép ổn định. Với nhiều chỗ và sở thích responsive (Roth 1986): mỗi hãng tuyển cùng một số người ở mọi cách ghép ổn định, và hãng còn chỗ trống tuyển đúng cùng những người đó.
+
+(e) **Nói thật.** Khi dùng $\mu_I$, khai đúng sở thích là chiến lược trội (yếu) của mỗi ứng viên. Khi mỗi bên có ít nhất hai người, không có cơ chế nào luôn cho kết quả ổn định mà khai thật là chiến lược trội với cả hai bên.
+===
+(a) **Gale–Shapley.** DA stops after at most $|I|\cdot|J|$ proposals and yields a stable matching $\mu_I$.
+
+(b) **One side gets its best.** For every stable matching $\nu$, $\mu_I(i)\succeq_i\nu(i)$ for all $i\in I$ and $\nu(j)\succeq_j\mu_I(j)$ for all $j\in J$. In particular $\mu_I$ does not depend on the order of proposals.
+
+(c) **Lattice (Conway).** Let $\mu,\nu$ be stable. Give each $i$ the partner they prefer among $\mu(i),\nu(i)$ and each $j$ the one it likes less: the result $\mu\vee\nu$ is a matching, and it is stable. Exchanging the roles of the sides gives $\mu\wedge\nu$, also stable. The set of stable matchings is a distributive lattice. Interests are opposed: every $i$ weakly prefers $\mu$ to $\nu$ if and only if every $j$ weakly prefers $\nu$ to $\mu$.
+
+(d) **Rural hospitals.** The set of matched agents is the same in every stable matching. With many positions and responsive preferences (Roth 1986), each firm hires the same number of applicants in every stable matching, and a firm with empty positions hires exactly the same applicants.
+
+(e) **Telling the truth.** When $\mu_I$ is used, reporting true preferences is a (weakly) dominant strategy for each applicant. When each side has at least two members, no mechanism that always yields a stable matching makes truth-telling a dominant strategy for both sides.
+@@ cond twosided | Hai phía tách biệt | Two separate sides
+@@ role
+Một bên ngỏ lời, bên kia giữ. Nhờ vậy một bên chỉ đi lên, một bên chỉ đi xuống, và quá trình không quay vòng.
+===
+One side proposes and the other holds. So one side only moves up, the other only moves down, and the process cannot cycle.
+@@ counter
+Bốn người chia hai phòng (Gale và Shapley 1962). A: B, C, D. B: C, A, D. C: A, B, D. D: thứ tự nào cũng được. Ai ở với D là một trong A, B, C; người đó muốn chuyển sang với người xếp mình đầu tiên, và người ấy cũng muốn vậy. Không có cách ghép ổn định nào.
+===
+Four people share two rooms (Gale and Shapley 1962). A: B, C, D. B: C, A, D. C: A, B, D. D: any order. Whoever is with D is one of A, B, C; that person wants to move in with the one who ranks them first, and that one agrees. No stable matching exists.
+@@ cond couples | Không có quan hệ bổ sung (ai cũng chỉ quan tâm đối tác của riêng mình) | No complementarities (each cares only about their own partner)
+@@ role
+Để một lời bị từ chối thì không bao giờ cần nhìn lại. Khi hai người chỉ nhận việc cùng nhau, một lời bị từ chối có thể kéo theo lời kia bị rút.
+===
+A rejected offer then never has to be reconsidered. When two people take jobs only together, the rejection of one offer can force the withdrawal of the other.
+@@ counter
+Một cặp vợ chồng $c_1,c_2$ chỉ nhận việc nếu $c_1$ vào $h_1$ và $c_2$ vào $h_2$. Người độc thân $s$ thích $h_1$ hơn $h_2$ hơn thất nghiệp. Mỗi bệnh viện một chỗ. $h_1$: $c_1$ hơn $s$. $h_2$: $s$ hơn $c_2$. Hai vợ chồng có việc: $s$ và $h_2$ chặn. $s$ ở $h_1$: hai vợ chồng cùng hai bệnh viện chặn. $s$ ở $h_2$ hoặc không có việc, hai vợ chồng không có việc: $s$ và $h_1$ chặn. Không cách nào ổn định.
+===
+A couple $c_1,c_2$ accepts jobs only if $c_1$ is at $h_1$ and $c_2$ at $h_2$. A single person $s$ prefers $h_1$ to $h_2$ to no job. Each hospital has one position. $h_1$: $c_1$ over $s$. $h_2$: $s$ over $c_2$. If the couple has jobs, $s$ and $h_2$ block. If $s$ is at $h_1$, the couple and the two hospitals block. If $s$ is at $h_2$ or has no job and the couple has none, $s$ and $h_1$ block. Nothing is stable.
+@@ weaker
+Hãng có thể xếp hạng cả nhóm, miễn là các ứng viên *thay thế* được cho nhau: người bị từ chối khi có ít lựa chọn thì cũng bị từ chối khi có nhiều hơn. Với điều kiện này Hatfield và Milgrom (2005) chứng minh sự tồn tại và cấu trúc dàn bằng định lý Tarski. (Trích dẫn.)
+===
+Firms may rank whole groups as long as applicants are *substitutes*: anyone rejected from a small set of candidates is also rejected from a larger one. Under this condition Hatfield and Milgrom (2005) prove existence and the lattice structure with Tarski's theorem. (Cited.)
+@@ cond - | Sở thích chặt (cho (b), (c), (d)) | Strict preferences (for (b), (c), (d))
+@@ role
+Để hai đối tác khác nhau thì phải có một người hơn hẳn. Mọi phép so sánh giữa hai cách ghép ổn định dựa vào điều này.
+===
+Two different partners then always differ in rank. Every comparison between two stable matchings rests on this.
+@@ counter
+Một hãng bàng quan giữa hai ứng viên, cả hai đều muốn hãng này. Có hai cách ghép ổn định, mỗi cách tuyển một người. Không cách nào tốt nhất cho cả hai ứng viên, và tập người được ghép khác nhau: (b) và (d) cùng sai.
+===
+One firm is indifferent between two applicants who both want it. There are two stable matchings, each hiring one of them. Neither is best for both applicants, and the set of matched agents differs: (b) and (d) both fail.
+@@ weaker
+Sự tồn tại vẫn đúng: phá mọi trường hợp bàng quan theo một thứ tự tùy ý rồi chạy DA. Cặp chặn theo sở thích gốc cũng chặn theo sở thích đã phá.
+===
+Existence survives: break all ties in any way and run DA. A pair that blocks under the original preferences also blocks under the broken ones.
+@@ sketch
+(a) và (b) theo dõi DA từng bước: ai bị từ chối thì bị từ chối vì một người tốt hơn, và không ai từng bị từ chối bởi một hãng có thể thuộc về mình trong một cách ghép ổn định. (c) và (d) so hai cách ghép ổn định: những ứng viên thích $\mu$ hơn được ghép một đối một với những hãng thích $\nu$ hơn. (e) dùng (d): một ứng viên khai gian được hãng $j$ thì cũng được ít nhất $j$ khi khai thật. Cuối cùng, ổn định cũng là điểm bất động của một ánh xạ tăng, và DA là phép lặp từ điểm lớn nhất.
+===
+(a) and (b) follow DA step by step: whoever is rejected is rejected for someone better, and nobody is ever rejected by a firm that could be theirs in a stable matching. (c) and (d) compare two stable matchings: the applicants who prefer $\mu$ are matched one to one with the firms that prefer $\nu$. (e) uses (d): an applicant who can get firm $j$ by lying gets at least $j$ by telling the truth. Finally, stability is also a fixed point of an increasing map, and DA is iteration from the largest point.
+@@ step 1,2
+**Bước 1.** (a).
+--
+Mỗi ứng viên ngỏ lời với mỗi hãng nhiều nhất một lần, nên có nhiều nhất $|I|\cdot|J|$ lời. Kết quả là một cách ghép, vì mỗi hãng giữ nhiều nhất một người và mỗi người được nhiều nhất một hãng giữ. Không ai có đối tác tệ hơn ở một mình. Giả sử $j\succ_i\mu_I(i)$. $j$ hơn ở một mình, và $i$ ngỏ lời theo thứ tự giảm dần, nên $i$ đã ngỏ lời với $j$ và bị từ chối để giữ người tốt hơn (hoặc để trống). Đối tác tạm của $j$ chỉ tốt lên, nên $\mu_I(j)\succ_ji$. $(i,j)$ không chặn.
+===
+**Step 1.** (a).
+--
+Each applicant proposes to each firm at most once, so there are at most $|I|\cdot|J|$ proposals. The result is a matching, since each firm holds at most one applicant and each applicant is held by at most one firm. Nobody has a partner worse than being alone. Suppose $j\succ_i\mu_I(i)$. Then $j$ beats being alone, and $i$ proposes in decreasing order, so $i$ proposed to $j$ and was rejected in favour of someone better (or of an empty position). What $j$ holds only improves, so $\mu_I(j)\succ_ji$. $(i,j)$ does not block.
+@@ step 1,2,3
+**Bước 2.** (b).
+--
+Gọi $j$ *có thể đạt* với $i$ nếu một cách ghép ổn định nào đó ghép họ. *Trong DA không ai bị một hãng có thể đạt từ chối.* Giả sử có, và xét lần đầu tiên: $j$ từ chối $i$, với $\nu$ ổn định và $\nu(i)=j$. $\nu$ ổn định nên $j$ chấp nhận $i$; vậy $j$ từ chối vì giữ một $i'\succ_ji$. Tới lúc đó $i'$ chưa bị hãng có thể đạt nào từ chối, và $i'$ đã ngỏ lời với $j$, nên $j\succeq_{i'}\nu(i')$: nếu $\nu(i')$ là một hãng tốt hơn $j$ thì $i'$ đã bị hãng đó từ chối. $\nu(i')\ne j$, nên $j\succ_{i'}\nu(i')$. $(i',j)$ chặn $\nu$, mâu thuẫn. Vậy mỗi $i$ được hãng tốt nhất trong các hãng có thể đạt; nếu không có hãng nào thì ở một mình.
+
+*Phía hãng.* Giả sử $\mu_I(j)\succ_j\nu(j)$ với $\nu$ ổn định. $\nu(j)\succeq_jj$, nên $i=\mu_I(j)$ là một ứng viên. $\nu(i)\ne j$, và theo phần trên $j=\mu_I(i)\succ_i\nu(i)$. $(i,j)$ chặn $\nu$, mâu thuẫn.
+===
+**Step 2.** (b).
+--
+Call $j$ *achievable* for $i$ if some stable matching pairs them. *In DA nobody is rejected by an achievable firm.* Suppose it happens and consider the first time: $j$ rejects $i$, with $\nu$ stable and $\nu(i)=j$. Since $\nu$ is stable, $j$ finds $i$ acceptable; so $j$ rejects because it keeps some $i'\succ_ji$. Until then $i'$ has not been rejected by any achievable firm, and $i'$ has proposed to $j$, so $j\succeq_{i'}\nu(i')$: if $\nu(i')$ were a firm better than $j$, it would already have rejected $i'$. As $\nu(i')\ne j$, $j\succ_{i'}\nu(i')$. $(i',j)$ blocks $\nu$, a contradiction. So each $i$ gets the best achievable firm, or stays alone if there is none.
+
+*The firms.* Suppose $\mu_I(j)\succ_j\nu(j)$ with $\nu$ stable. Since $\nu(j)\succeq_jj$, $i=\mu_I(j)$ is an applicant. $\nu(i)\ne j$, and by the first part $j=\mu_I(i)\succ_i\nu(i)$. $(i,j)$ blocks $\nu$, a contradiction.
+@@ step 1,2,3
+**Bước 3.** Bổ đề. Cho $\mu,\nu$ ổn định, $I_\mu=\{i:\mu(i)\succ_i\nu(i)\}$, $J_\nu=\{j:\nu(j)\succ_j\mu(j)\}$. Cả $\mu$ và $\nu$ đều là song ánh giữa $I_\mu$ và $J_\nu$.
+--
+Cho $i\in I_\mu$. $\mu(i)\succ_i\nu(i)\succeq_ii$, nên $j=\mu(i)$ là một hãng, và $\nu(j)\ne i$. Nếu $i\succ_j\nu(j)$ thì $(i,j)$ chặn $\nu$. Vậy $\nu(j)\succ_ji=\mu(j)$: $j\in J_\nu$. Ngược lại, cho $j\in J_\nu$. $\nu(j)\succ_j\mu(j)\succeq_jj$, nên $i=\nu(j)$ là một ứng viên với $\mu(i)\ne j$. Nếu $j\succ_i\mu(i)$ thì $(i,j)$ chặn $\mu$. Vậy $i\in I_\mu$. $\mu$ đưa $I_\mu$ vào $J_\nu$ và $\nu$ đưa $J_\nu$ vào $I_\mu$, cả hai đơn ánh. Hai tập hữu hạn nên cùng số phần tử, và cả hai là song ánh.
+===
+**Step 3.** A lemma. Let $\mu,\nu$ be stable, $I_\mu=\{i:\mu(i)\succ_i\nu(i)\}$, $J_\nu=\{j:\nu(j)\succ_j\mu(j)\}$. Both $\mu$ and $\nu$ are bijections between $I_\mu$ and $J_\nu$.
+--
+Let $i\in I_\mu$. $\mu(i)\succ_i\nu(i)\succeq_ii$, so $j=\mu(i)$ is a firm, and $\nu(j)\ne i$. If $i\succ_j\nu(j)$, then $(i,j)$ blocks $\nu$. So $\nu(j)\succ_ji=\mu(j)$: $j\in J_\nu$. Conversely let $j\in J_\nu$. $\nu(j)\succ_j\mu(j)\succeq_jj$, so $i=\nu(j)$ is an applicant with $\mu(i)\ne j$. If $j\succ_i\mu(i)$, then $(i,j)$ blocks $\mu$. So $i\in I_\mu$. $\mu$ maps $I_\mu$ into $J_\nu$ and $\nu$ maps $J_\nu$ into $I_\mu$, both injectively. The sets are finite, so they have the same size and both maps are bijections.
+@@ step 1,2,3
+**Bước 4.** (c).
+--
+Gọi $\lambda=\mu\vee\nu$. Bổ đề, dùng hai lần (đổi vai $\mu,\nu$), chia mọi người thành ba nhóm: $I_\mu\cup J_\nu$, $I_\nu\cup J_\mu$, và những người có cùng đối tác. Trong nhóm đầu, $\lambda$ trùng $\mu$: ứng viên chọn cái hơn là $\mu$, hãng nhận cái kém là $\mu$, và $\mu$ ghép nhóm này với chính nó. Trong nhóm hai, $\lambda$ trùng $\nu$. Vậy $\lambda$ là một cách ghép. Không ai tệ hơn ở một mình. Nếu $(i,j)$ chặn $\lambda$ thì $j$ hơn cả $\mu(i)$ và $\nu(i)$ với $i$, còn $i\succ_j\lambda(j)$, mà $\lambda(j)$ là $\mu(j)$ hoặc $\nu(j)$: $(i,j)$ chặn $\mu$ hoặc $\nu$. Mâu thuẫn. $\mu\wedge\nu$ tương tự.
+
+Các phép này là lấy max và min theo từng ứng viên trong những thứ tự toàn phần, nên phân phối. *Đối nghịch:* mọi $i$ có $\mu(i)\succeq_i\nu(i)$ nghĩa là $I_\nu=\varnothing$. Theo bổ đề đổi vai, điều đó tương đương $J_\mu=\varnothing$, tức mọi $j$ có $\nu(j)\succeq_j\mu(j)$.
+===
+**Step 4.** (c).
+--
+Let $\lambda=\mu\vee\nu$. The lemma, used twice (exchanging $\mu$ and $\nu$), divides everyone into three groups: $I_\mu\cup J_\nu$, $I_\nu\cup J_\mu$, and those with the same partner in both. In the first group $\lambda$ coincides with $\mu$: applicants take the better one, $\mu$, firms get the worse one, $\mu$, and $\mu$ matches this group with itself. In the second $\lambda$ coincides with $\nu$. So $\lambda$ is a matching. Nobody is worse off than alone. If $(i,j)$ blocks $\lambda$, then $j$ beats both $\mu(i)$ and $\nu(i)$ for $i$, and $i\succ_j\lambda(j)$, where $\lambda(j)$ is $\mu(j)$ or $\nu(j)$: $(i,j)$ blocks $\mu$ or $\nu$. Contradiction. $\mu\wedge\nu$ is similar.
+
+These operations take the maximum and minimum applicant by applicant in total orders, hence they are distributive. *Opposition:* $\mu(i)\succeq_i\nu(i)$ for all $i$ means $I_\nu=\varnothing$. By the lemma with roles exchanged this is equivalent to $J_\mu=\varnothing$, that is $\nu(j)\succeq_j\mu(j)$ for all $j$.
+@@ step 1,2,3
+**Bước 5.** (d).
+--
+*Một chỗ.* Ai có đối tác khác nhau ở $\mu$ và $\nu$ thì thuộc $I_\mu\cup J_\nu$ hoặc $I_\nu\cup J_\mu$. Theo bổ đề, họ được ghép ở cả hai.
+
+*Nhiều chỗ.* Tách mỗi hãng $j$ thành $q_j$ chỗ, mỗi chỗ xếp hạng ứng viên như $j$. Ứng viên giữ thứ tự giữa các hãng, và giữa các chỗ của cùng hãng thích chỗ số 1 nhất, rồi số 2, và cứ thế. (i) Cho $\mu$ ổn định, xếp những người trong $\mu(j)$ vào các chỗ $1,2,\dots$ theo hạng giảm dần. Kết quả $\mu'$ ổn định trong thị trường một chỗ: nếu $i$ và một chỗ của $j$ chặn mà $\mu(i)\ne j$ thì $(i,j)$ chặn $\mu$; nếu $\mu(i)=j$ thì chỗ đó có số nhỏ hơn, nên đã có người hạng cao hơn. (ii) Ngược lại, một cách ghép ổn định của các chỗ cho một $\mu$ ổn định: nếu $(i,j)$ chặn $\mu$ thì $i$ và chỗ trống, hoặc chỗ của $i'$, chặn nó. Theo trường hợp một chỗ, cùng các chỗ được lấp ở mọi $\mu'$, nên $|\mu(j)|$ như nhau.
+
+Theo (b) và (ii), có $\mu_I$ ổn định mà mọi ứng viên thích không kém mọi cách ghép ổn định $\nu$. Cho $j$ còn chỗ trống và giả sử có $i\in\mu_I(j)\setminus\nu(j)$. Khi đó $j\succ_i\nu(i)$, $j$ chấp nhận $i$ và còn chỗ ở $\nu$: $(i,j)$ chặn $\nu$. Vậy $\mu_I(j)\subseteq\nu(j)$, và cùng số người nên bằng nhau.
+===
+**Step 5.** (d).
+--
+*One position.* Whoever has different partners in $\mu$ and $\nu$ is in $I_\mu\cup J_\nu$ or in $I_\nu\cup J_\mu$. By the lemma they are matched in both.
+
+*Many positions.* Split each firm $j$ into $q_j$ seats, each ranking applicants like $j$. Applicants keep their order across firms, and among the seats of one firm prefer seat 1, then seat 2, and so on. (i) If $\mu$ is stable, place the members of $\mu(j)$ in seats $1,2,\dots$ by decreasing rank. The result $\mu'$ is stable in the one-seat market: if $i$ and a seat of $j$ block and $\mu(i)\ne j$, then $(i,j)$ blocks $\mu$; if $\mu(i)=j$, that seat has a lower number and is already held by someone of higher rank. (ii) Conversely a stable matching of seats yields a stable $\mu$: if $(i,j)$ blocks $\mu$, then $i$ and an empty seat, or the seat of $i'$, block it. By the one-position case the same seats are filled in every $\mu'$, so $|\mu(j)|$ is the same.
+
+By (b) and (ii) there is a stable $\mu_I$ that every applicant weakly prefers to every stable $\nu$. Let $j$ have an empty position and suppose $i\in\mu_I(j)\setminus\nu(j)$. Then $j\succ_i\nu(i)$, and $j$ finds $i$ acceptable and has a vacancy in $\nu$: $(i,j)$ blocks $\nu$. So $\mu_I(j)\subseteq\nu(j)$, and the sizes are equal, so the sets are.
+@@ step 1,2,3
+**Bước 6.** (e), phía ứng viên.
+--
+Giữ nguyên báo cáo của mọi người khác. Giả sử $i$ khai gian và được $j\succ_i\mu_I(i)$; gọi kết quả đó là $\sigma$. *Khai chỉ chấp nhận $j$.* $\sigma$ vẫn ổn định, vì $i$ đang có $j$ và không cặp nào khác thay đổi. Theo (d), $i$ được ghép ở mọi cách ghép ổn định của báo cáo này. *Khai thật nhưng cắt dưới $j$* (mọi hãng kém $j$ thành không chấp nhận được). Nếu một cách ghép ổn định $\rho$ của báo cáo này để $i$ một mình, thì $\rho$ cũng ổn định với báo cáo chỉ chấp nhận $j$, vì mọi cặp chặn ở đó cũng chặn ở đây. Trái với câu trên. Vậy DA với báo cáo đã cắt cho $i$ một hãng không kém $j$. *Khai thật.* DA chạy giống hệt cho tới khi $i$ bị $j$ và mọi hãng hơn $j$ từ chối, mà điều đó không xảy ra. Vậy $\mu_I(i)\succeq_ij$, mâu thuẫn.
+===
+**Step 6.** (e), the applicants.
+--
+Fix the reports of everyone else. Suppose $i$ lies and gets $j\succ_i\mu_I(i)$; call that outcome $\sigma$. *Reporting only $j$ as acceptable.* $\sigma$ is still stable, because $i$ has $j$ and no other pair changes. By (d), $i$ is matched in every stable matching of this report. *Reporting the truth cut off below $j$* (every firm worse than $j$ becomes unacceptable). If some stable matching $\rho$ of this report left $i$ alone, $\rho$ would also be stable for the report that accepts only $j$, since any pair that blocks there blocks here. This contradicts the previous sentence. So DA with the truncated report gives $i$ a firm no worse than $j$. *Reporting the truth.* DA runs identically until $i$ has been rejected by $j$ and by all firms better than $j$, which does not happen. So $\mu_I(i)\succeq_ij$, a contradiction.
+@@ step 1,2,3
+**Bước 7.** (e), không thể cho cả hai bên.
+--
+Hai ứng viên, hai hãng, ai cũng chấp nhận mọi người. $i_1$: $j_1,j_2$. $i_2$: $j_2,j_1$. $j_1$: $i_2,i_1$. $j_2$: $i_1,i_2$. Có đúng hai cách ghép ổn định: $\{i_1j_1,i_2j_2\}$ và $\{i_1j_2,i_2j_1\}$. Nếu cơ chế chọn cách đầu, $j_1$ khai chỉ chấp nhận $i_2$. Khi đó cách ghép ổn định duy nhất là cách sau, và $j_1$ được $i_2$, tốt hơn $i_1$. Nếu cơ chế chọn cách sau, $i_1$ khai chỉ chấp nhận $j_1$; cách ghép ổn định duy nhất là cách đầu, và $i_1$ được $j_1$. Dù chọn gì, có người muốn khai gian. Nếu có thêm người, cho họ và bốn người này không chấp nhận nhau: lập luận giữ nguyên.
+===
+**Step 7.** (e), impossibility for both sides.
+--
+Two applicants and two firms, everyone acceptable to everyone. $i_1$: $j_1,j_2$. $i_2$: $j_2,j_1$. $j_1$: $i_2,i_1$. $j_2$: $i_1,i_2$. There are exactly two stable matchings: $\{i_1j_1,i_2j_2\}$ and $\{i_1j_2,i_2j_1\}$. If the mechanism picks the first, $j_1$ reports that only $i_2$ is acceptable. Then the only stable matching is the second, and $j_1$ gets $i_2$, better than $i_1$. If the mechanism picks the second, $i_1$ reports that only $j_1$ is acceptable; the only stable matching is the first, and $i_1$ gets $j_1$. Whatever is chosen, someone wants to lie. If there are more agents, let them and these four find each other unacceptable: the argument is unchanged.
+@@ step 1,2,3
+**Bước 8.** Nhìn lại bằng định lý Tarski.
+--
+Cho $v$ gán tùy ý cho mỗi $i$ một phần tử của $J\cup\{i\}$ và mỗi $j$ một phần tử của $I\cup\{j\}$, không cần khớp nhau. Đặt $Fv(i)$ là phần tử tốt nhất với $i$ trong $\{j:i\succeq_jv(j)\}\cup\{i\}$, và $Fv(j)$ là phần tử tốt nhất với $j$ trong $\{i:j\succeq_iv(i)\}\cup\{j\}$. Sắp $v\ge v'$ nếu mọi $i$ thích $v$ không kém và mọi $j$ thích $v'$ không kém. Đây là tích của hữu hạn thứ tự toàn phần hữu hạn, nên là dàn đầy đủ. $F$ tăng: khi $v$ lên, các hãng có ít hơn trong tay nên tập của mỗi $i$ rộng ra; các ứng viên có nhiều hơn nên tập của mỗi $j$ hẹp lại.
+
+*Điểm bất động đúng là cách ghép ổn định.* Cho $Fv=v$. Nếu $v(i)=j$ thì $i\succeq_jv(j)$. Mặt khác $j=v(i)$ nên $i$ thuộc tập của $j$, và $v(j)\succeq_ji$. Vậy $v(j)=i$. Chiều kia tương tự, nên $v$ là cách ghép. Không ai tệ hơn ở một mình. Nếu $(i,j)$ chặn thì $j$ thuộc tập của $i$ và hơn $v(i)$, mâu thuẫn. Ngược lại, cho $v$ ổn định. $v(i)$ luôn thuộc tập của $i$ (hoặc là $i$). Một $j$ tốt hơn trong tập đó có $i\succeq_jv(j)$ và $v(j)\ne i$, nên chặn. Vậy $Fv(i)=v(i)$, và tương tự cho $j$.
+
+Thẻ Tarski, phần (a) và (b), cho lại sự tồn tại, điểm lớn nhất $\mu_I$, điểm nhỏ nhất, và cấu trúc dàn. (c) mạnh hơn một chút: các phép $\vee,\wedge$ lấy được theo từng người.
+===
+**Step 8.** The same thing through Tarski's theorem.
+--
+Let $v$ assign to each $i$ any element of $J\cup\{i\}$ and to each $j$ any element of $I\cup\{j\}$, not necessarily consistently. Let $Fv(i)$ be the best element for $i$ in $\{j:i\succeq_jv(j)\}\cup\{i\}$ and $Fv(j)$ the best for $j$ in $\{i:j\succeq_iv(i)\}\cup\{j\}$. Order $v\ge v'$ if every $i$ weakly prefers $v$ and every $j$ weakly prefers $v'$. This is a finite product of finite total orders, hence a complete lattice. $F$ is increasing: when $v$ rises, firms have less in hand, so the set of each $i$ grows; applicants have more, so the set of each $j$ shrinks.
+
+*Fixed points are exactly the stable matchings.* Let $Fv=v$. If $v(i)=j$, then $i\succeq_jv(j)$. Also $j=v(i)$, so $i$ is in the set of $j$ and $v(j)\succeq_ji$. So $v(j)=i$. The other direction is similar, so $v$ is a matching. Nobody is worse off than alone. If $(i,j)$ blocked, $j$ would be in the set of $i$ and better than $v(i)$, a contradiction. Conversely let $v$ be stable. $v(i)$ always belongs to the set of $i$ (or is $i$). A better $j$ in that set has $i\succeq_jv(j)$ and $v(j)\ne i$, so it would block. So $Fv(i)=v(i)$, and likewise for $j$.
+
+The Tarski card, parts (a) and (b), gives again existence, the largest point $\mu_I$, the smallest point and a lattice structure. (c) is slightly stronger: the operations $\vee,\wedge$ can be taken agent by agent.
+@@ use Roth (1984, 1986) về thị trường bác sĩ nội trú | Roth (1984, 1986) on the market for medical residents
+Từ đầu những năm 1950 tới lần thiết kế lại cuối những năm 1990, chương trình ghép bác sĩ nội trú ở Mỹ chạy một thuật toán mà, khi bỏ qua các trường hợp đặc biệt như cặp vợ chồng, tương đương với DA do bệnh viện ngỏ lời. Thuật toán mới, dùng từ năm 1998, chủ yếu để ứng viên ngỏ lời (Roth và Peranson 1999). Các bệnh viện ở nông thôn thiếu người, và (d) giải thích vì sao đổi sang một cách ghép ổn định khác không giúp được họ.
+===
+From the early 1950s until its redesign in the late 1990s, the program that matches medical residents in the United States ran an algorithm that, apart from special cases such as couples, was equivalent to DA with hospitals proposing. In the new algorithm, in use since 1998, it is mainly the applicants who propose (Roth and Peranson 1999). Rural hospitals were short of residents, and (d) explains why moving to another stable matching cannot help them.
+@@ use Abdulkadiroğlu và Sönmez (2003) | Abdulkadiroğlu and Sönmez (2003)
+Trong chọn trường công, thứ tự ưu tiên của trường do luật đặt ra chứ không phải sở thích. DA do học sinh ngỏ lời bảo đảm không ai bị vượt mặt bởi người có ưu tiên thấp hơn, và theo (e), sau khi tách mỗi trường thành các chỗ như ở bước 5, khai thật là an toàn. Cái giá là kết quả có thể không hiệu quả với học sinh (bài tập 2).
+===
+In public school choice the priorities of a school are set by law and are not preferences. DA with students proposing guarantees that nobody loses a seat to someone with lower priority, and by (e), after splitting each school into seats as in step 5, telling the truth is safe. The price is that the outcome may be inefficient for students (exercise 2).
+@@ pit
+**Lẫn ổn định với hiệu quả cho một bên.** Với sở thích chặt của *cả hai* bên, mọi cách ghép ổn định đều hiệu quả Pareto: nếu $\nu$ tốt hơn cho ai đó mà không ai kém đi, người đó và đối tác mới của họ đều thích nhau hơn chặt và đã chặn. Nếu chỉ tính một bên thì điều này sai, kể cả với kết quả tốt nhất cho bên đó.
+===
+**Confusing stability with efficiency for one side.** With strict preferences on *both* sides every stable matching is Pareto efficient: if $\nu$ improved someone without hurting anyone, that agent and their new partner would strictly prefer each other and would have blocked. If only one side counts this is false, even for the outcome that is best for that side.
+@@ pit
+**Cho rằng cơ chế ổn định thì ai cũng nên khai thật.** (e) chỉ bảo đảm cho bên ngỏ lời. Ở bước 7, hãng $j_1$ lợi khi khai rằng $i_1$ không chấp nhận được.
+===
+**Thinking that a stable mechanism makes truth-telling safe for all.** (e) covers only the proposing side. In step 7 firm $j_1$ gains by reporting that $i_1$ is unacceptable.
+@@ pit
+**Đọc (b) thành: ứng viên được lựa chọn đầu tiên của mình.** Tốt nhất ở đây là tốt nhất trong các cách ghép ổn định. Có khi chỉ có một cách ghép ổn định, và nó tệ với nhiều người.
+===
+**Reading (b) as: applicants get their first choice.** Best here means best among stable matchings. There may be only one, and it may be bad for many.
+@@ ex 1
+Bốn ứng viên và bốn hãng. $i_1$: 2, 4, 1, 3. $i_2$: 1, 3, 4, 2. $i_3$: 3, 4, 1, 2. $i_4$: 3, 4, 2, 1. $j_1$: 4, 3, 2, 1. $j_2$: 2, 3, 4, 1. $j_3$: 1, 2, 4, 3. $j_4$: 2, 1, 4, 3. (a) Chạy DA khi ứng viên ngỏ lời. (b) Chạy DA khi hãng ngỏ lời. (c) Viết $(a,b,c,d)$ cho cách ghép đưa $i_1,\dots,i_4$ tới các hãng $a,b,c,d$. $\mu=(4,3,2,1)$ và $\nu=(3,4,1,2)$ đều ổn định. Tính $\mu\vee\nu$ và $\mu\wedge\nu$.
+===
+Four applicants and four firms. $i_1$: 2, 4, 1, 3. $i_2$: 1, 3, 4, 2. $i_3$: 3, 4, 1, 2. $i_4$: 3, 4, 2, 1. $j_1$: 4, 3, 2, 1. $j_2$: 2, 3, 4, 1. $j_3$: 1, 2, 4, 3. $j_4$: 2, 1, 4, 3. (a) Run DA with applicants proposing. (b) Run DA with firms proposing. (c) Write $(a,b,c,d)$ for the matching that sends $i_1,\dots,i_4$ to firms $a,b,c,d$. $\mu=(4,3,2,1)$ and $\nu=(3,4,1,2)$ are both stable. Compute $\mu\vee\nu$ and $\mu\wedge\nu$.
+@@ hint
+(c) Với mỗi ứng viên, so hạng của hai hãng trong danh sách của họ.
+===
+(c) For each applicant compare the ranks of the two firms in their list.
+@@ sol
+(a) $i_1\to j_2$, $i_2\to j_1$, $i_3\to j_3$, $i_4\to j_3$. $j_3$ thích $i_4$ hơn $i_3$, nên $i_3$ sang $j_4$. Kết quả $(2,1,4,3)$ sau $5$ lời. Hạng của ứng viên: $1,1,2,1$.
+
+(b) $j_1\to i_4$, $j_2\to i_2$, $j_3\to i_1$, $j_4\to i_2$. $i_2$ thích $j_4$ hơn $j_2$, nên $j_2$ sang $i_3$. Kết quả $(3,4,2,1)$ sau $5$ lời. Hạng của ứng viên: $4,3,4,4$; hạng của hãng: $1,2,1,1$.
+
+(c) $i_1$: $4$ hạng 2, $3$ hạng 4. $i_2$: $3$ hạng 2, $4$ hạng 3. $i_3$: $1$ hạng 3, $2$ hạng 4. $i_4$: $2$ hạng 3, $1$ hạng 4. Vậy $\mu\vee\nu=(4,3,1,2)$ và $\mu\wedge\nu=(3,4,2,1)$, kết quả ở (b). $\mu$ và $\nu$ không so sánh được: $i_1,i_2$ thích $\mu$, $i_3,i_4$ thích $\nu$. Thị trường này có đúng sáu cách ghép ổn định.
+===
+(a) $i_1\to j_2$, $i_2\to j_1$, $i_3\to j_3$, $i_4\to j_3$. $j_3$ prefers $i_4$ to $i_3$, so $i_3$ goes to $j_4$. The result is $(2,1,4,3)$ after $5$ proposals. The applicants get ranks $1,1,2,1$.
+
+(b) $j_1\to i_4$, $j_2\to i_2$, $j_3\to i_1$, $j_4\to i_2$. $i_2$ prefers $j_4$ to $j_2$, so $j_2$ goes to $i_3$. The result is $(3,4,2,1)$ after $5$ proposals. The applicants get ranks $4,3,4,4$ and the firms $1,2,1,1$.
+
+(c) $i_1$: $4$ has rank 2 and $3$ rank 4. $i_2$: $3$ has rank 2 and $4$ rank 3. $i_3$: $1$ has rank 3 and $2$ rank 4. $i_4$: $2$ has rank 3 and $1$ rank 4. So $\mu\vee\nu=(4,3,1,2)$ and $\mu\wedge\nu=(3,4,2,1)$, the outcome of (b). $\mu$ and $\nu$ are not comparable: $i_1,i_2$ prefer $\mu$ and $i_3,i_4$ prefer $\nu$. This market has exactly six stable matchings.
+@@ ex 2
+**Chọn trường.** Ba học sinh, ba trường một chỗ. $i_1$: $s_2,s_1,s_3$. $i_2$: $s_1,s_2,s_3$. $i_3$: $s_1,s_2,s_3$. Ưu tiên: $s_1$: $i_1,i_3,i_2$. $s_2$ và $s_3$: $i_2,i_1,i_3$. (a) Tìm kết quả DA do học sinh ngỏ lời, và chỉ ra một cách phân tốt hơn cho học sinh. (b) *Chu trình trao đổi (TTC)*: mỗi học sinh chỉ tới trường mình thích nhất còn chỗ, mỗi trường chỉ tới học sinh còn lại có ưu tiên cao nhất; mỗi chu trình được trao đổi và rời đi; lặp lại. Tìm kết quả, và chỉ ra nó vi phạm ưu tiên của ai. (c) Chứng minh với số học sinh và số trường bằng nhau, mỗi trường một chỗ và mọi trường đều chấp nhận được, TTC hiệu quả Pareto với học sinh. (d) Chứng minh khai thật là chiến lược trội trong TTC.
+===
+**School choice.** Three students, three schools with one seat. $i_1$: $s_2,s_1,s_3$. $i_2$: $s_1,s_2,s_3$. $i_3$: $s_1,s_2,s_3$. Priorities: $s_1$: $i_1,i_3,i_2$. $s_2$ and $s_3$: $i_2,i_1,i_3$. (a) Find the outcome of DA with students proposing, and an assignment that is better for students. (b) *Top trading cycles (TTC)*: each student points to the favourite school that still has a seat, each school points to the remaining student with the highest priority; each cycle trades and leaves; repeat. Find the outcome, and say whose priority it violates. (c) Show that with equal numbers of students and schools, one seat per school and all schools acceptable, TTC is Pareto efficient for students. (d) Show that telling the truth is a dominant strategy in TTC.
+@@ hint
+(c) Quy nạp theo vòng: ai rời đi ở vòng 1 được gì?
+===
+(c) Induct over rounds: what do those who leave in round 1 get?
+@@ hint
+(d) Nếu một chuỗi mũi tên từ trường $s$ dẫn tới $i$, chuỗi đó có mất đi trước khi $i$ rời đi không?
+===
+(d) If a chain of arrows leads from school $s$ to $i$, can it disappear before $i$ leaves?
+@@ sol
+(a) $i_1\to s_2$; $i_2,i_3\to s_1$, $s_1$ giữ $i_3$. $i_2\to s_2$, đẩy $i_1$. $i_1\to s_1$, đẩy $i_3$. $i_3\to s_2$ bị từ chối, rồi $s_3$. Kết quả $i_1s_1,\ i_2s_2,\ i_3s_3$. Đổi chỗ cho $i_1$ và $i_2$: $i_1s_2,\ i_2s_1,\ i_3s_3$ tốt hơn cho cả hai và $i_3$ không đổi. DA không cho phép vì $i_3$ có ưu tiên hơn $i_2$ ở $s_1$.
+
+(b) Vòng 1: $i_1\to s_2\to i_2\to s_1\to i_1$. $i_1$ được $s_2$, $i_2$ được $s_1$, rồi $i_3$ được $s_3$. $i_3$ thích $s_1$ hơn và có ưu tiên cao hơn $i_2$ ở đó: kết quả không ổn định.
+
+(c) Mỗi vòng có ít nhất một chu trình vì đồ thị hữu hạn và ai cũng chỉ tới một nơi, nên TTC dừng và mọi học sinh có chỗ. Giả sử một cách phân khác không làm ai kém đi. Ai rời ở vòng 1 có trường thích nhất, nên phải giữ nguyên. Ai rời ở vòng 2 có trường thích nhất trong số còn lại sau vòng 1, mà các trường của vòng 1 đã có người giữ, nên cũng giữ nguyên. Tiếp tục như vậy, cách phân đó trùng với TTC.
+
+(d) Cố định báo cáo của người khác. Giả sử khi khai thật $i$ rời ở vòng $k$. Khi $i$ chưa ở trong chu trình nào, các chu trình được trao đổi không phụ thuộc $i$ chỉ đi đâu. Nếu khai gian làm $i$ rời ở vòng $r<k$ với trường $s$, thì ở vòng $r$ có một chuỗi mũi tên từ $s$ tới $i$. Khi $i$ khai thật, chuỗi này vẫn có ở vòng $r$ và còn nguyên tới khi $i$ rời, vì ai trong chuỗi cũng tiếp tục chỉ như cũ chừng nào đích còn đó. Vậy $s$ còn ở vòng $k$, và $i$ được trường thích nhất còn lại, không kém $s$. Nếu khai gian làm $i$ rời ở vòng $r\ge k$ thì tới vòng $k$ tập trường còn lại giống hệt, và $i$ nhận một trường trong đó, không hơn.
+===
+(a) $i_1\to s_2$; $i_2,i_3\to s_1$, and $s_1$ keeps $i_3$. $i_2\to s_2$ displaces $i_1$. $i_1\to s_1$ displaces $i_3$. $i_3\to s_2$ is rejected, then $s_3$. The outcome is $i_1s_1,\ i_2s_2,\ i_3s_3$. Exchanging the seats of $i_1$ and $i_2$ gives $i_1s_2,\ i_2s_1,\ i_3s_3$, better for both and the same for $i_3$. DA rules it out because $i_3$ has priority over $i_2$ at $s_1$.
+
+(b) Round 1: $i_1\to s_2\to i_2\to s_1\to i_1$. $i_1$ gets $s_2$, $i_2$ gets $s_1$, and then $i_3$ gets $s_3$. $i_3$ prefers $s_1$ and has higher priority there than $i_2$: the outcome is not stable.
+
+(c) Each round has at least one cycle, because the graph is finite and everyone points somewhere, so TTC stops and every student has a seat. Suppose another assignment hurts nobody. Those who leave in round 1 have their favourite school and must keep it. Those who leave in round 2 have their favourite among the schools left after round 1, and the schools of round 1 are taken, so they too keep theirs. Continuing, the assignment coincides with that of TTC.
+
+(d) Fix the reports of the others. Suppose that under the truth $i$ leaves in round $k$. As long as $i$ is in no cycle, the cycles that trade do not depend on where $i$ points. If a lie makes $i$ leave in round $r<k$ with school $s$, then in round $r$ there is a chain of arrows from $s$ to $i$. Under the truth this chain is also there in round $r$ and stays until $i$ leaves, because everyone in it keeps pointing as before while the target remains. So $s$ is still there in round $k$, and $i$ gets the favourite remaining school, no worse than $s$. If a lie makes $i$ leave in round $r\ge k$, the set of schools remaining at round $k$ is the same, and $i$ receives one of them, which is no better.
+@@ ex 3
+**Ghép cặp có tiền (Shapley và Shubik 1971).** Cặp $(i,j)$ tạo ra $a_{ij}\ge0$ và chia được bằng tiền tùy ý; ở một mình được $0$. Một kết quả gồm cách ghép $\mu$ và các phần $u_i,v_j$ có tổng bằng tổng giá trị của $\mu$. Nó thuộc *core* nếu $u,v\ge0$ và $u_i+v_j\ge a_{ij}$ với mọi cặp. (a) Viết bài toán chọn cách ghép có tổng giá trị lớn nhất thành quy hoạch tuyến tính và viết đối ngẫu. (b) Chứng minh core khác rỗng, và $(\mu,u,v)$ thuộc core khi và chỉ khi $\mu$ tối ưu và $(u,v)$ là nghiệm đối ngẫu. Khi đó mỗi cặp được ghép chia đúng $a_{ij}$. (c) $a=\begin{pmatrix}6&5\\4&2\end{pmatrix}$. Tìm cách ghép và mọi phần chia trong core. Kết quả nào tốt nhất cho cả hai ứng viên?
+===
+**Matching with money (Shapley and Shubik 1971).** A pair $(i,j)$ produces $a_{ij}\ge0$ and can divide it freely in money; being alone gives $0$. An outcome consists of a matching $\mu$ and shares $u_i,v_j$ whose sum equals the total value of $\mu$. It is in the *core* if $u,v\ge0$ and $u_i+v_j\ge a_{ij}$ for every pair. (a) Write the choice of a matching with the largest total value as a linear program and give its dual. (b) Show that the core is nonempty, and that $(\mu,u,v)$ is in the core if and only if $\mu$ is optimal and $(u,v)$ solves the dual. Each matched pair then divides exactly $a_{ij}$. (c) $a=\begin{pmatrix}6&5\\4&2\end{pmatrix}$. Find the matching and all shares in the core. Which outcome is best for both applicants?
+@@ hint
+Quy hoạch tuyến tính này có nghiệm gồm toàn số $0$ và $1$ (Birkhoff–von Neumann). Dùng thẻ Đối ngẫu tuyến tính.
+===
+This linear program has a solution with entries $0$ and $1$ only (Birkhoff–von Neumann). Use the card on linear programming duality.
+@@ sol
+(a) Gốc: $\max\sum_{i,j}a_{ij}x_{ij}$ với $\sum_jx_{ij}\le1$, $\sum_ix_{ij}\le1$, $x\ge0$. Đối ngẫu: $\min\sum_iu_i+\sum_jv_j$ với $u_i+v_j\ge a_{ij}$, $u,v\ge0$. Các đỉnh của tập khả thi gốc có tọa độ $0$ hoặc $1$ (trích dẫn), nên một cách ghép đạt giá trị của bài toán gốc.
+
+(b) Ràng buộc của core chính là tính khả thi đối ngẫu. $(\mu,u,v)$ thuộc core có $\sum u+\sum v=\sum_{\mu(i)=j}a_{ij}$: điểm khả thi gốc và điểm khả thi đối ngẫu cùng giá trị, nên theo đối ngẫu yếu cả hai tối ưu. Ngược lại, nếu $\mu$ tối ưu và $(u,v)$ là nghiệm đối ngẫu thì đối ngẫu mạnh cho hai tổng bằng nhau, và đó là một kết quả thuộc core. Bài toán gốc có điểm khả thi $x=0$ và giá trị hữu hạn, nên nghiệm đối ngẫu tồn tại: core khác rỗng. Theo điều kiện bù trừ, $x_{ij}=1$ kéo theo $u_i+v_j=a_{ij}$, và ai không được ghép có phần $0$.
+
+(c) $6+2=8<5+4=9$: ghép $i_1$ với $j_2$, $i_2$ với $j_1$, dù cặp $(i_1,j_1)$ có giá trị lớn nhất. $v_2=5-u_1$, $v_1=4-u_2$. Hai ràng buộc còn lại: $u_1+v_1\ge6$ cho $u_1-u_2\ge2$, và $u_2+v_2\ge2$ cho $u_1-u_2\le3$. Core: $0\le u_1\le5$, $0\le u_2\le4$, $2\le u_1-u_2\le3$. Tốt nhất cho cả hai ứng viên: $u=(5,3)$, $v=(1,0)$. Tốt nhất cho cả hai hãng: $u=(2,0)$, $v=(4,3)$. Tính đối nghịch và cấu trúc dàn vẫn còn khi có tiền.
+===
+(a) Primal: $\max\sum_{i,j}a_{ij}x_{ij}$ subject to $\sum_jx_{ij}\le1$, $\sum_ix_{ij}\le1$, $x\ge0$. Dual: $\min\sum_iu_i+\sum_jv_j$ subject to $u_i+v_j\ge a_{ij}$, $u,v\ge0$. The vertices of the primal feasible set have coordinates $0$ or $1$ (cited), so some matching attains the value of the primal.
+
+(b) The core constraints are exactly dual feasibility. If $(\mu,u,v)$ is in the core, $\sum u+\sum v=\sum_{\mu(i)=j}a_{ij}$: a primal feasible and a dual feasible point have the same value, so by weak duality both are optimal. Conversely, if $\mu$ is optimal and $(u,v)$ solves the dual, strong duality makes the two sums equal, and this is a core outcome. The primal has the feasible point $x=0$ and a finite value, so a dual solution exists: the core is nonempty. By complementary slackness, $x_{ij}=1$ implies $u_i+v_j=a_{ij}$, and whoever is unmatched has share $0$.
+
+(c) $6+2=8<5+4=9$: match $i_1$ with $j_2$ and $i_2$ with $j_1$, although the pair $(i_1,j_1)$ has the largest value. $v_2=5-u_1$, $v_1=4-u_2$. The two remaining constraints: $u_1+v_1\ge6$ gives $u_1-u_2\ge2$, and $u_2+v_2\ge2$ gives $u_1-u_2\le3$. The core is $0\le u_1\le5$, $0\le u_2\le4$, $2\le u_1-u_2\le3$. Best for both applicants: $u=(5,3)$, $v=(1,0)$. Best for both firms: $u=(2,0)$, $v=(4,3)$. Opposed interests and the lattice structure survive when there is money.
+@@ note $\mu(i)$
+đối tác của $i$, hoặc chính $i$ nếu không được ghép
+===
+partner of $i$, or $i$ itself if unmatched
+@@ note $\mu_I$
+kết quả của DA khi ứng viên ngỏ lời
+===
+outcome of DA with applicants proposing
+@@ note $\mu\vee\nu,\ \mu\wedge\nu$
+mỗi ứng viên nhận đối tác mình thích hơn, hoặc ít thích hơn, trong hai cách ghép
+===
+each applicant gets the preferred, or the less preferred, partner of the two matchings
+@@ src gale-shapley-1962 | Theorems 1 and 2; Example 3 (roommates) | - | 388 | - | verified
+@@ src mit-1416-matching | Theorems 1, 2, 3, 5 and 6 (existence, optimality, opposition, lattice, impossibility) | 13 | - | - | verified
+@@ src mit-1416-matching | Theorems 4 and 9 (rural hospitals), Theorem 8 (strategy-proofness) | 22 | - | - | verified
+@@ src abdulkadiroglu-sonmez-2003 | Example 1; Propositions 3 and 4 (TTC) | - | 736 | II | verified
+@@ src antic-hatfield-milgrom | Generalized deferred acceptance and Tarski's theorem | - | - | - | verified
+@@ src roth-peranson-1999 | The old and the new matching algorithm; first match in 1998 | - | - | - | verified
+@@ src roth-1986 | On the allocation of residents to rural hospitals | - | - | - | to_check
+@@ src shapley-shubik-1971 | The core of the assignment game | - | - | - | to_check

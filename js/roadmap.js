@@ -11,7 +11,7 @@ const YEAR = [
   { name: ['Thu, nửa đầu', 'Fall, first half'], micro: ['14.121', '2010a', ['2.1', '2.7', '2.2']], macro: ['14.451', '2010c', ['1.5', '1.6', '1.7']], metrics: ['14.380', '2120', ['1.10', '3.1']], exam: ['math-1', 'micro-1'] },
   { name: ['Thu, nửa sau', 'Fall, second half'], micro: ['14.122', '2010a', ['2.3']], macro: ['14.452', '2010c', ['2.5']], metrics: ['14.381', '2120', ['3.1', '3.2', '3.3', '3.4']], exam: [] },
   { name: ['Xuân, nửa đầu', 'Spring, first half'], micro: ['14.123', '2010b', ['2.7', '2.3', '2.12']], macro: ['14.453', '2010d', ['2.6']], metrics: ['14.382', '2140', ['3.1', '3.3']], exam: [] },
-  { name: ['Xuân, nửa sau', 'Spring, second half'], micro: ['14.124', '2010b', ['2.4', '2.8']], macro: ['14.454', '2010d', ['2.9', '2.10']], metrics: ['14.383', '2140', ['3.1', '3.5']], exam: [] },
+  { name: ['Xuân, nửa sau', 'Spring, second half'], micro: ['14.124', '2010b', ['2.4', '2.8']], macro: ['14.454', '2010d', ['2.9', '2.10']], metrics: ['14.383', '2140', ['3.1', '3.5']], exam: ['micro-2'] },
 ];
 const BEFORE = ['1.0', '1.1', '1.2', '1.3', '1.4', '1.9'], AFTER = ['1.8', '1.11', '2.8', '2.11', '3.5', '3.6', '4.2', '4.3'];
 const OFFICIAL = [['https://economics.mit.edu/academic-programs/phd-program/curriculum-and-thesis', 'MIT, Curriculum and Thesis'], ['https://catalog.mit.edu/schools/humanities-arts-social-sciences/economics/economics_subjectstext.pdf', 'MIT, Subjects'], ['https://gsas.harvard.edu/policy/economics', 'Harvard Griffin GSAS, Economics'], ['https://www.hbs.edu/doctoral/phd-programs/business-economics/program-requirements', 'HBS, Business Economics']];

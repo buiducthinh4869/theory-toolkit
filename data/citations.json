@@ -310,6 +310,66 @@
 "status": "to_check"
 },
 {
+"card": "bayesian-persuasion",
+"source_id": "kamenica-gentzkow-2011",
+"ch": "",
+"section": "",
+"result": "Proposition 1; Corollaries 1 and 2 (value and concave closure)",
+"pdf_page": null,
+"printed_page": 2595,
+"status": "verified"
+},
+{
+"card": "bayesian-persuasion",
+"source_id": "kamenica-gentzkow-2011",
+"ch": "",
+"section": "",
+"result": "Proposition 2 and Remark 1 (when the sender benefits)",
+"pdf_page": null,
+"printed_page": 2600,
+"status": "verified"
+},
+{
+"card": "bayesian-persuasion",
+"source_id": "mit-14126-cheap-talk",
+"ch": "",
+"section": "",
+"result": "Slides 15 to 21 (Crawford–Sobel), 31 to 35 (Lipnowski–Ravid, value of commitment)",
+"pdf_page": 21,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "bayesian-persuasion",
+"source_id": "dworczak-martini-2019",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1993,
+"status": "verified"
+},
+{
+"card": "bayesian-persuasion",
+"source_id": "goldstein-leitner-2018",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 34,
+"status": "verified"
+},
+{
+"card": "bayesian-persuasion",
+"source_id": "gentzkow-kamenica-2016",
+"ch": "",
+"section": "",
+"result": "Mean-preserving contractions",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "bellman-principle",
 "source_id": "acemoglu-2007",
 "ch": "",
@@ -497,6 +557,106 @@
 "result": "Theorem 3.2 and Corollary 3.7",
 "pdf_page": 6,
 "printed_page": 6,
+"status": "verified"
+},
+{
+"card": "career-concerns",
+"source_id": "holmstrom-1999",
+"ch": "",
+"section": "2.1",
+"result": "Equation (10): effort with fixed ability",
+"pdf_page": null,
+"printed_page": 172,
+"status": "verified"
+},
+{
+"card": "career-concerns",
+"source_id": "holmstrom-1999",
+"ch": "",
+"section": "2.2, 2.3",
+"result": "Propositions 1 and 2: stationary effort, monotone convergence",
+"pdf_page": null,
+"printed_page": 174,
+"status": "verified"
+},
+{
+"card": "career-concerns",
+"source_id": "heinsalu-2018",
+"ch": "",
+"section": "",
+"result": "Correction of the proof of Proposition 2",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "career-concerns",
+"source_id": "mit-14661-career-concerns",
+"ch": "",
+"section": "",
+"result": "Slides 52, 55 to 58 (weights, T periods, random walk)",
+"pdf_page": 52,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "career-concerns",
+"source_id": "gibbons-murphy-1992",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "career-concerns",
+"source_id": "gibbons-murphy-1992",
+"ch": "",
+"section": "",
+"result": "Two-period model with linear contracts",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "career-concerns",
+"source_id": "dewatripont-jewitt-tirole-1999",
+"ch": "",
+"section": "",
+"result": "Comparing information structures",
+"pdf_page": null,
+"printed_page": 183,
+"status": "to_check"
+},
+{
+"card": "career-concerns",
+"source_id": "chevalier-ellison-1999",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "career-concerns",
+"source_id": "scharfstein-stein-1990",
+"ch": "",
+"section": "",
+"result": "Herding with correlated signals",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "career-concerns",
+"source_id": "ottaviani-sorensen-2000",
+"ch": "",
+"section": "II",
+"result": "Introduction and Section II",
+"pdf_page": null,
+"printed_page": 695,
 "status": "verified"
 },
 {
@@ -1790,6 +1950,116 @@
 "status": "verified"
 },
 {
+"card": "incomplete-contracts",
+"source_id": "hart-moore-1990",
+"ch": "",
+"section": "III",
+"result": "Propositions 1, 2, 4 and 8",
+"pdf_page": null,
+"printed_page": 1130,
+"status": "verified"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "che-hausch-1999",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 125,
+"status": "verified"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "de-meza-lockwood-1998",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 361,
+"status": "verified"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "whinston-2003",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1,
+"status": "verified"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "antras-2003",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "goldstein-financial-contracting",
+"ch": "",
+"section": "",
+"result": "Slides on Aghion and Bolton (1992): control rights and debt",
+"pdf_page": 21,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "aghion-bolton-1992",
+"ch": "",
+"section": "",
+"result": "Contingent control",
+"pdf_page": null,
+"printed_page": 473,
+"status": "to_check"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "grossman-hart-1986",
+"ch": "",
+"section": "",
+"result": "The costs and benefits of ownership",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "maskin-tirole-1999",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 83,
+"status": "verified"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "baker-gibbons-murphy-2002",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 39,
+"status": "verified"
+},
+{
+"card": "incomplete-contracts",
+"source_id": "coase-2000",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 15,
+"status": "verified"
+},
+{
 "card": "indirect-utility-roy",
 "source_id": "levin-milgrom-consumer",
 "ch": "",
@@ -2338,6 +2608,86 @@
 "pdf_page": null,
 "printed_page": 205,
 "status": "verified"
+},
+{
+"card": "matching-stable",
+"source_id": "gale-shapley-1962",
+"ch": "",
+"section": "",
+"result": "Theorems 1 and 2; Example 3 (roommates)",
+"pdf_page": null,
+"printed_page": 388,
+"status": "verified"
+},
+{
+"card": "matching-stable",
+"source_id": "mit-1416-matching",
+"ch": "",
+"section": "",
+"result": "Theorems 1, 2, 3, 5 and 6 (existence, optimality, opposition, lattice, impossibility)",
+"pdf_page": 13,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "matching-stable",
+"source_id": "mit-1416-matching",
+"ch": "",
+"section": "",
+"result": "Theorems 4 and 9 (rural hospitals), Theorem 8 (strategy-proofness)",
+"pdf_page": 22,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "matching-stable",
+"source_id": "abdulkadiroglu-sonmez-2003",
+"ch": "",
+"section": "II",
+"result": "Example 1; Propositions 3 and 4 (TTC)",
+"pdf_page": null,
+"printed_page": 736,
+"status": "verified"
+},
+{
+"card": "matching-stable",
+"source_id": "antic-hatfield-milgrom",
+"ch": "",
+"section": "",
+"result": "Generalized deferred acceptance and Tarski's theorem",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "matching-stable",
+"source_id": "roth-peranson-1999",
+"ch": "",
+"section": "",
+"result": "The old and the new matching algorithm; first match in 1998",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "matching-stable",
+"source_id": "roth-1986",
+"ch": "",
+"section": "",
+"result": "On the allocation of residents to rural hospitals",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "matching-stable",
+"source_id": "shapley-shubik-1971",
+"ch": "",
+"section": "",
+"result": "The core of the assignment game",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
 },
 {
 "card": "metric-open-closed",

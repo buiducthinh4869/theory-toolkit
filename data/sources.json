@@ -2815,5 +2815,353 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "holmstrom-1999",
+  "title": "Managerial Incentive Problems: A Dynamic Perspective, Review of Economic Studies 66(1)",
+  "author": "Bengt Holmström",
+  "year": 1999,
+  "url": "https://www.nber.org/papers/w6875",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mit-14661-career-concerns",
+  "title": "14.661 Labor Economics I, unit 8: career concerns, MIT OpenCourseWare",
+  "author": "Daron Acemoglu",
+  "year": 2024,
+  "url": "https://live.ocw.mit.edu/courses/14-661-labor-economics-i-fall-2024/mit14_661_f24_unit08_career_concerns.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gibbons-murphy-1992",
+  "title": "Optimal Incentive Contracts in the Presence of Career Concerns: Theory and Evidence, Journal of Political Economy 100(3)",
+  "author": "Robert Gibbons, Kevin J. Murphy",
+  "year": 1992,
+  "url": "https://www.nber.org/papers/w3792",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dewatripont-jewitt-tirole-1999",
+  "title": "The Economics of Career Concerns, Part I: Comparing Information Structures, Review of Economic Studies 66(1)",
+  "author": "Mathias Dewatripont, Ian Jewitt, Jean Tirole",
+  "year": 1999,
+  "url": "https://econpapers.repec.org/RePEc:oup:restud:v:66:y:1999:i:1:p:183-198.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chevalier-ellison-1999",
+  "title": "Career Concerns of Mutual Fund Managers, Quarterly Journal of Economics 114(2)",
+  "author": "Judith Chevalier, Glenn Ellison",
+  "year": 1999,
+  "url": "https://www.nber.org/papers/w6394",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "scharfstein-stein-1990",
+  "title": "Herd Behavior and Investment, American Economic Review 80(3)",
+  "author": "David S. Scharfstein, Jeremy C. Stein",
+  "year": 1990,
+  "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:80:y:1990:i:3:p:465-79",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ottaviani-sorensen-2000",
+  "title": "Herd Behavior and Investment: Comment, American Economic Review 90(3)",
+  "author": "Marco Ottaviani, Peter Sørensen",
+  "year": 2000,
+  "url": "https://ideas.repec.org/a/aea/aecrev/v90y2000i3p695-704.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hart-moore-1990",
+  "title": "Property Rights and the Nature of the Firm, Journal of Political Economy 98(6)",
+  "author": "Oliver Hart, John Moore",
+  "year": 1990,
+  "url": "https://dash.harvard.edu/bitstream/1/3448675/2/Hart_PropertyRights.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "che-hausch-1999",
+  "title": "Cooperative Investments and the Value of Contracting, American Economic Review 89(1)",
+  "author": "Yeon-Koo Che, Donald B. Hausch",
+  "year": 1999,
+  "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:89:y:1999:i:1:p:125-147",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "whinston-2003",
+  "title": "On the Transaction Cost Determinants of Vertical Integration, Journal of Law, Economics, and Organization 19(1)",
+  "author": "Michael D. Whinston",
+  "year": 2003,
+  "url": "https://www.kellogg.northwestern.edu/faculty/research/detail/2003/on-the-transaction-cost-determinants-of-vertical-integration",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "antras-2003",
+  "title": "Firms, Contracts, and Trade Structure, Quarterly Journal of Economics 118(4)",
+  "author": "Pol Antràs",
+  "year": 2003,
+  "url": "https://nber.org/papers/w9740",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "goldstein-financial-contracting",
+  "title": "Financial Contracting, lecture slides, Wharton School",
+  "author": "Itay Goldstein",
+  "year": null,
+  "url": "https://finance.wharton.upenn.edu/~itayg/Files/FinancialContracting.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "aghion-bolton-1992",
+  "title": "An Incomplete Contracts Approach to Financial Contracting, Review of Economic Studies 59(3)",
+  "author": "Philippe Aghion, Patrick Bolton",
+  "year": 1992,
+  "url": "https://econpapers.repec.org/RePEc:oup:restud:v:59:y:1992:i:3:p:473-494.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "grossman-hart-1986",
+  "title": "The Costs and Benefits of Ownership: A Theory of Vertical and Lateral Integration, Journal of Political Economy 94(4)",
+  "author": "Sanford J. Grossman, Oliver D. Hart",
+  "year": 1986,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "maskin-tirole-1999",
+  "title": "Unforeseen Contingencies and Incomplete Contracts, Review of Economic Studies 66(1)",
+  "author": "Eric Maskin, Jean Tirole",
+  "year": 1999,
+  "url": "https://ideas.repec.org/a/oup/restud/v66y1999i1p83-114..html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "baker-gibbons-murphy-2002",
+  "title": "Relational Contracts and the Theory of the Firm, Quarterly Journal of Economics 117(1)",
+  "author": "George Baker, Robert Gibbons, Kevin J. Murphy",
+  "year": 2002,
+  "url": "https://ideas.repec.org/a/oup/qjecon/v117y2002i1p39-84..html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "coase-2000",
+  "title": "The Acquisition of Fisher Body by General Motors, Journal of Law and Economics 43(1)",
+  "author": "R. H. Coase",
+  "year": 2000,
+  "url": "https://ideas.repec.org/a/ucp/jlawec/v43y2000i1p15-31.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mit-14126-cheap-talk",
+  "title": "14.126 Game Theory, lecture 4: cheap talk, MIT OpenCourseWare",
+  "author": "MIT OpenCourseWare",
+  "year": 2024,
+  "url": "https://www.ocw.mit.edu/courses/14.126-game-theory-spring-2024/mit14_126_s24_lecture_4_cheap_talk.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dworczak-martini-2019",
+  "title": "The Simple Economics of Optimal Persuasion, Journal of Political Economy 127(5)",
+  "author": "Piotr Dworczak, Giorgio Martini",
+  "year": 2019,
+  "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:doi:10.1086/701813",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "goldstein-leitner-2018",
+  "title": "Stress tests and information disclosure, Journal of Economic Theory 177",
+  "author": "Itay Goldstein, Yaron Leitner",
+  "year": 2018,
+  "url": "https://econpapers.repec.org/RePEc:eee:jetheo:v:177:y:2018:i:c:p:34-69",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gentzkow-kamenica-2016",
+  "title": "A Rothschild-Stiglitz Approach to Bayesian Persuasion, American Economic Review 106(5)",
+  "author": "Matthew Gentzkow, Emir Kamenica",
+  "year": 2016,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gale-shapley-1962",
+  "title": "College Admissions and the Stability of Marriage, American Mathematical Monthly 69(1)",
+  "author": "David Gale, Lloyd S. Shapley",
+  "year": 1962,
+  "url": "https://kostochk.web.illinois.edu/math412-10/Gale-Sh.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mit-1416-matching",
+  "title": "14.16 Strategy and Information: matching, MIT OpenCourseWare",
+  "author": "Mihai Manea",
+  "year": 2016,
+  "url": "https://ocw.mit.edu/courses/14-16-strategy-and-information-spring-2016/53dbe8d681978367f9c04182aa3c9b97_MIT14_16S16_Matching.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "abdulkadiroglu-sonmez-2003",
+  "title": "School Choice: A Mechanism Design Approach, American Economic Review 93(3)",
+  "author": "Atila Abdulkadiroğlu, Tayfun Sönmez",
+  "year": 2003,
+  "url": "https://people.duke.edu/~aa88/articles/schoolchoiceaer.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "antic-hatfield-milgrom",
+  "title": "Hatfield and Milgrom (2005), Matching with Contracts: summary",
+  "author": "Nemanja Antić",
+  "year": null,
+  "url": "https://www.kellogg.northwestern.edu/faculty/antic/notes/Hatfield%20and%20Milgrom%20(2005)%20Summary.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "roth-1986",
+  "title": "On the Allocation of Residents to Rural Hospitals: A General Property of Two-Sided Matching Markets, Econometrica 54(2)",
+  "author": "Alvin E. Roth",
+  "year": 1986,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "shapley-shubik-1971",
+  "title": "The Assignment Game I: The Core, International Journal of Game Theory 1",
+  "author": "Lloyd S. Shapley, Martin Shubik",
+  "year": 1971,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "heinsalu-2018",
+  "title": "Corrigendum to Managerial Incentive Problems: A Dynamic Perspective, arXiv:1811.00455",
+  "author": "Sander Heinsalu",
+  "year": 2018,
+  "url": "https://ar5iv.labs.arxiv.org/html/1811.00455",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "roth-peranson-1999",
+  "title": "The Redesign of the Matching Market for American Physicians, American Economic Review 89(4)",
+  "author": "Alvin E. Roth, Elliott Peranson",
+  "year": 1999,
+  "url": "https://web.stanford.edu/~alroth/papers/rothperansonaer.PDF",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

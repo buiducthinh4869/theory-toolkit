@@ -1,0 +1,403 @@
+{
+ "id": "bayesian-persuasion",
+ "layer": 2,
+ "module": "2.4",
+ "order": 12,
+ "title": {
+  "vi": "Thuyết phục Bayes và bao lõm",
+  "en": "Bayesian persuasion and the concave closure"
+ },
+ "hook": {
+  "vi": "Một công tố viên muốn mọi bị cáo bị kết án. Thẩm phán hiểu rõ điều đó và chỉ kết án khi khả năng có tội đủ cao. Công tố viên không được nói dối, chỉ được chọn cách điều tra. Vì sao chọn khéo có thể nâng tỷ lệ kết án lên gấp đôi tỷ lệ có tội?",
+  "en": "A prosecutor wants every defendant convicted. The judge knows this and convicts only when guilt is likely enough. The prosecutor may not lie, but may choose how to investigate. Why can a clever choice raise the conviction rate to twice the rate of guilt?"
+ },
+ "intuition": {
+  "vi": "Người gửi không điều khiển được suy nghĩ của người nhận, nhưng chọn được người nhận sẽ học điều gì. Một thí nghiệm chia niềm tin ban đầu thành nhiều niềm tin mới. Trung bình của chúng luôn bằng niềm tin ban đầu, và đó là ràng buộc duy nhất.\n\nVì vậy người gửi gom sự nghi ngờ lại một chỗ. Một số ít bị cáo được chứng minh chắc chắn vô tội. Nhờ thế, những người còn lại trông vừa đủ đáng ngờ để bị kết án. Trên hình, lợi ích của người gửi là một đường theo niềm tin, và điều tốt nhất làm được là đường lõm nhỏ nhất nằm trên nó.",
+  "en": "The sender cannot control what the receiver thinks, but can choose what the receiver will learn. An experiment splits the prior belief into several new beliefs. Their average always equals the prior, and this is the only constraint.\n\nSo the sender concentrates suspicion. A few defendants are proved innocent for certain. As a result, the others look just suspicious enough to be convicted. In the picture, the sender's payoff is a curve over beliefs, and the best that can be done is the smallest concave curve lying above it."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trò chơi thuyết phục",
+    "en": "the persuasion game"
+   },
+   "text": {
+    "vi": "Tập trạng thái hữu hạn $\\Omega$, $|\\Omega|=n$. Niềm tin ban đầu chung $\\mu_0\\in\\Delta(\\Omega)$ dương ở mọi trạng thái. Người nhận có tập hành động hữu hạn $A$ và lợi ích $u(a,\\omega)$; người gửi có lợi ích $v(a,\\omega)$. Người gửi công bố một thí nghiệm với hữu hạn tín hiệu, tức các xác suất $\\pi(s|\\omega)$, và **cam kết** báo đúng kết quả. Người nhận thấy $\\pi$ và $s$, cập nhật theo Bayes, rồi chọn $a$.",
+    "en": "A finite set of states $\\Omega$, $|\\Omega|=n$. The common prior $\\mu_0\\in\\Delta(\\Omega)$ is positive in every state. The receiver has a finite set of actions $A$ and payoff $u(a,\\omega)$; the sender has payoff $v(a,\\omega)$. The sender announces an experiment with finitely many signals, that is probabilities $\\pi(s|\\omega)$, and is **committed** to report the result truthfully. The receiver sees $\\pi$ and $s$, updates by Bayes' rule, and chooses $a$."
+   }
+  },
+  {
+   "term": {
+    "vi": "giá trị theo niềm tin",
+    "en": "value as a function of beliefs"
+   },
+   "text": {
+    "vi": "$A^*(\\mu)=\\arg\\max_{a\\in A}\\sum_\\omega\\mu(\\omega)u(a,\\omega)$ và\n$$\\hat v(\\mu)=\\max_{a\\in A^*(\\mu)}\\sum_\\omega\\mu(\\omega)\\,v(a,\\omega).$$\nKhi bàng quan, người nhận chọn điều người gửi thích hơn.",
+    "en": "$A^*(\\mu)=\\arg\\max_{a\\in A}\\sum_\\omega\\mu(\\omega)u(a,\\omega)$ and\n$$\\hat v(\\mu)=\\max_{a\\in A^*(\\mu)}\\sum_\\omega\\mu(\\omega)\\,v(a,\\omega).$$\nWhen indifferent, the receiver chooses what the sender prefers."
+   }
+  },
+  {
+   "term": {
+    "vi": "bao lõm",
+    "en": "concave closure"
+   },
+   "text": {
+    "vi": "$\\operatorname{cav}\\hat v(\\mu)=\\sup\\big\\{\\sum_i\\tau_i\\hat v(\\mu_i)\\big\\}$, lấy trên mọi tổ hợp hữu hạn với $\\tau_i>0$, $\\sum_i\\tau_i=1$, $\\sum_i\\tau_i\\mu_i=\\mu$. Đây là hàm lõm nhỏ nhất không nằm dưới $\\hat v$.",
+    "en": "$\\operatorname{cav}\\hat v(\\mu)=\\sup\\big\\{\\sum_i\\tau_i\\hat v(\\mu_i)\\big\\}$ over all finite combinations with $\\tau_i>0$, $\\sum_i\\tau_i=1$, $\\sum_i\\tau_i\\mu_i=\\mu$. It is the smallest concave function that is nowhere below $\\hat v$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Tách niềm tin.** Một phân phối có giá hữu hạn $\\tau$ trên $\\Delta(\\Omega)$ là phân phối của niềm tin hậu nghiệm ứng với một thí nghiệm nào đó khi và chỉ khi $\\sum_\\mu\\tau(\\mu)\\,\\mu=\\mu_0$.\n\n(b) **Kamenica–Gentzkow.** Lợi ích lớn nhất của người gửi là $\\operatorname{cav}\\hat v(\\mu_0)$ và đạt được. Một thí nghiệm có không quá $\\min\\{n,|A|\\}$ tín hiệu là đủ.\n\n(c) **Chứng chỉ tối ưu.** $\\tau$ thỏa điều kiện ở (a) là tối ưu khi và chỉ khi có hàm affine $\\ell\\ge\\hat v$ trên $\\Delta(\\Omega)$ với $\\ell=\\hat v$ tại mọi niềm tin mà $\\tau$ cho xác suất dương.\n\n(d) **Khi nào thuyết phục có ích.** Người gửi có lợi hơn không nói gì khi và chỉ khi $\\operatorname{cav}\\hat v(\\mu_0)>\\hat v(\\mu_0)$. Không có lợi ở bất kỳ niềm tin ban đầu nào khi và chỉ khi $\\hat v$ lõm. Nếu $\\hat v$ lồi, tiết lộ hoàn toàn là tối ưu. Người nhận không bao giờ kém hơn so với khi không có thông tin.\n\n(e) **Khi chỉ trung bình quan trọng.** Cho $\\omega\\in[0,1]$ có hàm phân phối $F$, và lợi ích của người gửi, sau lựa chọn của người nhận, chỉ phụ thuộc trung bình hậu nghiệm $m$. Cho phép cả thí nghiệm có vô hạn tín hiệu. Phân phối $G$ của $m$ tạo ra được khi và chỉ khi $\\int_0^xG\\le\\int_0^xF$ với mọi $x\\in[0,1]$, có dấu bằng tại $x=1$: $G$ là một phép co giữ trung bình của $F$. (Trích dẫn.)",
+  "en": "(a) **Splitting.** A finitely supported distribution $\\tau$ on $\\Delta(\\Omega)$ is the distribution of posteriors of some experiment if and only if $\\sum_\\mu\\tau(\\mu)\\,\\mu=\\mu_0$.\n\n(b) **Kamenica–Gentzkow.** The highest payoff of the sender is $\\operatorname{cav}\\hat v(\\mu_0)$, and it is attained. An experiment with at most $\\min\\{n,|A|\\}$ signals is enough.\n\n(c) **Certificate of optimality.** A $\\tau$ that satisfies the condition in (a) is optimal if and only if there is an affine function $\\ell\\ge\\hat v$ on $\\Delta(\\Omega)$ with $\\ell=\\hat v$ at every belief to which $\\tau$ gives positive probability.\n\n(d) **When persuasion helps.** The sender does better than by saying nothing if and only if $\\operatorname{cav}\\hat v(\\mu_0)>\\hat v(\\mu_0)$. There is no gain at any prior if and only if $\\hat v$ is concave. If $\\hat v$ is convex, full disclosure is optimal. The receiver is never worse off than without information.\n\n(e) **When only the mean matters.** Let $\\omega\\in[0,1]$ have distribution function $F$, and let the sender's payoff, after the receiver's choice, depend only on the posterior mean $m$. Experiments with infinitely many signals are allowed. A distribution $G$ of $m$ can be produced if and only if $\\int_0^xG\\le\\int_0^xF$ for all $x\\in[0,1]$, with equality at $x=1$: $G$ is a mean-preserving contraction of $F$. (Cited.)"
+ },
+ "conditions": [
+  {
+   "viz_key": "commitment",
+   "cond": {
+    "vi": "Người gửi cam kết được",
+    "en": "The sender can commit"
+   },
+   "role": {
+    "vi": "Để tín hiệu mang đúng ý nghĩa đã công bố, kể cả khi kết quả bất lợi cho người gửi.",
+    "en": "It gives the signal exactly the announced meaning, even when the result is bad for the sender."
+   },
+   "counterexample": {
+    "vi": "Công tố viên: $\\mu_0=0{,}3$, thẩm phán kết án khi xác suất có tội ít nhất $0{,}5$. Có cam kết: tỷ lệ kết án $0{,}6$. Không cam kết, công tố viên biết sự thật rồi nói gì cũng được. Khi đó mọi lời được dùng phải cho cùng xác suất kết án $c$, vì công tố viên luôn chọn lời cho xác suất cao nhất. Nếu $c>0$, thẩm phán phải tin có tội ít nhất $0{,}5$ sau mọi lời, trái với trung bình $0{,}3$. Vậy $c=0$ ở mọi cân bằng.",
+    "en": "The prosecutor: $\\mu_0=0.3$, and the judge convicts when guilt has probability at least $0.5$. With commitment the conviction rate is $0.6$. Without it, the prosecutor learns the truth and can then say anything. All messages in use must give the same probability $c$ of conviction, because the prosecutor always picks the message with the highest one. If $c>0$, the judge must believe in guilt with probability at least $0.5$ after every message, against the average of $0.3$. So $c=0$ in every equilibrium."
+   },
+   "weaker": {
+    "vi": "Khi lợi ích của người gửi chỉ phụ thuộc hành động, không cam kết thì mức tốt nhất là bao tựa lõm của $\\hat v$ thay cho bao lõm (Lipnowski và Ravid 2020). (Trích dẫn.) Ở ví dụ này nó bằng $0$ khi $\\mu_0<0{,}5$.",
+    "en": "When the sender's payoff depends only on the action, the best attainable without commitment is the quasiconcave envelope of $\\hat v$ instead of the concave one (Lipnowski and Ravid 2020). (Cited.) In this example it is $0$ for $\\mu_0<0.5$."
+   }
+  },
+  {
+   "viz_key": "tie",
+   "cond": {
+    "vi": "Khi bàng quan, người nhận theo ý người gửi",
+    "en": "When indifferent, the receiver sides with the sender"
+   },
+   "role": {
+    "vi": "Làm $\\hat v$ nửa liên tục trên, nên cực đại đạt được.",
+    "en": "It makes $\\hat v$ upper semicontinuous, so the maximum is attained."
+   },
+   "counterexample": {
+    "vi": "Cùng ví dụ, nhưng thẩm phán tha khi xác suất đúng bằng $0{,}5$. Hậu nghiệm $0$ và $0{,}5+e$ cho tỷ lệ kết án $\\frac{0{,}3}{0{,}5+e}$: gần $0{,}6$ tùy ý nhưng không bao giờ bằng. Tại $e=0$ tỷ lệ rơi về $0$. Không có thí nghiệm tối ưu.",
+    "en": "Same example, but the judge acquits when the probability is exactly $0.5$. Posteriors $0$ and $0.5+e$ give a conviction rate of $\\frac{0.3}{0.5+e}$: as close to $0.6$ as desired but never equal to it. At $e=0$ the rate drops to $0$. There is no optimal experiment."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Hai bên có chung niềm tin ban đầu",
+    "en": "The two sides share the prior"
+   },
+   "role": {
+    "vi": "Nhờ đó, dưới mắt người gửi, trung bình niềm tin của người nhận bằng $\\mu_0$.",
+    "en": "It makes the receiver's beliefs average to $\\mu_0$ in the eyes of the sender."
+   },
+   "counterexample": {
+    "vi": "Hai trạng thái, lợi ích của người gửi bằng niềm tin của người nhận vào $\\omega_1$: hàm tuyến tính, nên khi có niềm tin chung thì thuyết phục vô ích. Nếu người gửi tin $0{,}8$ còn người nhận tin $0{,}3$, tiết lộ hoàn toàn cho người gửi kỳ vọng $0{,}8$, so với $0{,}3$ khi im lặng.",
+    "en": "Two states, and the sender's payoff equals the receiver's belief in $\\omega_1$: a linear function, so with a common prior persuasion is useless. If the sender believes $0.8$ and the receiver $0.3$, full disclosure gives the sender an expected $0.8$, against $0.3$ from silence."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mọi thí nghiệm đều được phép và không tốn gì; người gửi chưa biết $\\omega$ khi chọn",
+    "en": "Every experiment is allowed and free; the sender does not know $\\omega$ when choosing"
+   },
+   "role": {
+    "vi": "Để tập phân phối hậu nghiệm đúng bằng tập ở (a), và để việc chọn thí nghiệm tự nó không tiết lộ gì.",
+    "en": "It makes the set of posterior distributions exactly the one in (a), and it ensures that the choice of experiment reveals nothing by itself."
+   },
+   "counterexample": {
+    "vi": "Nếu công tố viên chỉ có hai cách, điều tra tới cùng hoặc không điều tra, tỷ lệ kết án tốt nhất là $0{,}3$, không phải $0{,}6$.",
+    "en": "If the prosecutor has only two options, a complete investigation or none, the best conviction rate is $0.3$ and not $0.6$."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Chọn thí nghiệm là chọn cách viết $\\mu_0$ thành trung bình của các niềm tin mới. Lợi ích là trung bình tương ứng của $\\hat v$, nên cận trên đúng là bao lõm. Tính nửa liên tục trên và compact cho sự tồn tại. Siêu phẳng tựa tại $\\mu_0$ cho chứng chỉ, và các niềm tin tối ưu nằm trên phần tiếp xúc có ít hơn một chiều, nên chỉ cần $n$ điểm. Gộp các tín hiệu dẫn tới cùng hành động cho cận $|A|$.",
+  "en": "Choosing an experiment means writing $\\mu_0$ as an average of new beliefs. The payoff is the corresponding average of $\\hat v$, so its supremum is the concave closure. Upper semicontinuity and compactness give existence. A supporting hyperplane at $\\mu_0$ gives the certificate, and the optimal beliefs lie in the contact set, which has one dimension fewer, so $n$ points are enough. Merging signals that lead to the same action gives the bound $|A|$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "*Cần.* Tín hiệu $s$ có xác suất $\\tau(s)=\\sum_\\omega\\mu_0(\\omega)\\pi(s|\\omega)$, và khi $\\tau(s)>0$ hậu nghiệm thỏa $\\tau(s)\\mu_s(\\omega)=\\mu_0(\\omega)\\pi(s|\\omega)$. Cộng theo $s$ được $\\mu_0(\\omega)$. Các tín hiệu cho cùng hậu nghiệm được cộng xác suất. *Đủ.* Lấy chính $\\mu$ làm tín hiệu với $\\pi(\\mu|\\omega)=\\tau(\\mu)\\mu(\\omega)/\\mu_0(\\omega)$: thẻ So sánh thông tin, bài tập 3(a).",
+    "en": "*Necessity.* Signal $s$ has probability $\\tau(s)=\\sum_\\omega\\mu_0(\\omega)\\pi(s|\\omega)$, and when $\\tau(s)>0$ the posterior satisfies $\\tau(s)\\mu_s(\\omega)=\\mu_0(\\omega)\\pi(s|\\omega)$. Summing over $s$ gives $\\mu_0(\\omega)$. Signals with the same posterior have their probabilities added. *Sufficiency.* Use $\\mu$ itself as the signal, with $\\pi(\\mu|\\omega)=\\tau(\\mu)\\mu(\\omega)/\\mu_0(\\omega)$: card on comparing information, exercise 3(a)."
+   },
+   "uses": [
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** $\\hat v$ bị chặn và nửa liên tục trên.",
+    "en": "**Step 2.** $\\hat v$ is bounded and upper semicontinuous."
+   },
+   "argument": {
+    "vi": "Bị chặn vì $A$ và $\\Omega$ hữu hạn. Cho $\\mu_k\\to\\mu$. Lấy một dãy con mà $\\hat v(\\mu_k)$ tiến tới $\\limsup_k\\hat v(\\mu_k)$. $A$ hữu hạn, nên lấy tiếp được dãy con mà hành động đạt $\\hat v(\\mu_k)$ luôn là cùng một $a$. $a$ tối ưu cho người nhận tại $\\mu_k$; lợi ích kỳ vọng liên tục theo niềm tin, nên $a\\in A^*(\\mu)$. Vậy $\\hat v(\\mu)\\ge\\sum_\\omega\\mu(\\omega)v(a,\\omega)=\\lim_k\\hat v(\\mu_k)$. Bất đẳng thức đầu dùng quy ước khi bàng quan.",
+    "en": "It is bounded because $A$ and $\\Omega$ are finite. Let $\\mu_k\\to\\mu$. Take a subsequence along which $\\hat v(\\mu_k)$ tends to $\\limsup_k\\hat v(\\mu_k)$. As $A$ is finite, there is a further subsequence on which the action attaining $\\hat v(\\mu_k)$ is always the same $a$. This $a$ is optimal for the receiver at $\\mu_k$; expected payoffs are continuous in beliefs, so $a\\in A^*(\\mu)$. Hence $\\hat v(\\mu)\\ge\\sum_\\omega\\mu(\\omega)v(a,\\omega)=\\lim_k\\hat v(\\mu_k)$. The first inequality uses the rule for indifference."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b), giá trị và sự tồn tại.",
+    "en": "**Step 3.** (b), value and existence."
+   },
+   "argument": {
+    "vi": "Người gửi cam kết, nên thí nghiệm có phân phối hậu nghiệm $\\tau$ cho đúng $\\sum_\\mu\\tau(\\mu)\\hat v(\\mu)$. Theo bước 1, cận trên đúng của các số này là $\\operatorname{cav}\\hat v(\\mu_0)=:V$. Bỏ tọa độ cuối, xem $\\Delta(\\Omega)$ là tập con của $\\mathbb{R}^{n-1}$. Chọn $z_0$ nhỏ hơn mọi giá trị của $\\hat v$ và đặt\n$$K=\\{(\\mu,z):\\mu\\in\\Delta(\\Omega),\\ z_0\\le z\\le\\hat v(\\mu)\\}\\subset\\mathbb{R}^n.$$\n$K$ bị chặn, và đóng theo bước 2. Bao lồi của một tập compact trong $\\mathbb{R}^n$ là compact. $V$ là cận trên đúng của các $z$ với $(\\mu_0,z)\\in\\operatorname{co}K$, nên $(\\mu_0,V)\\in\\operatorname{co}K$: $V=\\sum_i\\tau_iz_i\\le\\sum_i\\tau_i\\hat v(\\mu_i)\\le V$, với $\\sum_i\\tau_i\\mu_i=\\mu_0$. Tổ hợp này đạt $V$.",
+    "en": "The sender is committed, so an experiment with posterior distribution $\\tau$ yields exactly $\\sum_\\mu\\tau(\\mu)\\hat v(\\mu)$. By step 1 the supremum of these numbers is $\\operatorname{cav}\\hat v(\\mu_0)=:V$. Drop the last coordinate and view $\\Delta(\\Omega)$ as a subset of $\\mathbb{R}^{n-1}$. Choose $z_0$ below all values of $\\hat v$ and put\n$$K=\\{(\\mu,z):\\mu\\in\\Delta(\\Omega),\\ z_0\\le z\\le\\hat v(\\mu)\\}\\subset\\mathbb{R}^n.$$\n$K$ is bounded, and closed by step 2. The convex hull of a compact set in $\\mathbb{R}^n$ is compact. $V$ is the supremum of the $z$ with $(\\mu_0,z)\\in\\operatorname{co}K$, so $(\\mu_0,V)\\in\\operatorname{co}K$: $V=\\sum_i\\tau_iz_i\\le\\sum_i\\tau_i\\hat v(\\mu_i)\\le V$ with $\\sum_i\\tau_i\\mu_i=\\mu_0$. This combination attains $V$."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (c), và cận $n$ tín hiệu.",
+    "en": "**Step 4.** (c), and the bound of $n$ signals."
+   },
+   "argument": {
+    "vi": "*Đủ.* Với $\\tau'$ bất kỳ thỏa (a): $\\sum\\tau'\\hat v\\le\\sum\\tau'\\ell=\\ell(\\mu_0)=\\sum\\tau\\ell=\\sum\\tau\\hat v$.\n\n*Cần.* $(\\mu_0,V)$ không thuộc phần trong của $\\operatorname{co}K$, vì mọi điểm $(\\mu_0,V+e)$, $e>0$, nằm ngoài. Thẻ Siêu phẳng tách, phần (d), cho $(p,q)\\ne0$ với $p\\cdot\\mu_0+qV\\ge p\\cdot\\mu+qz$ với mọi $(\\mu,z)\\in K$. Lấy $\\mu=\\mu_0$, $z=z_0<V$: $q\\ge0$. Nếu $q=0$ thì $p\\cdot\\mu_0\\ge p\\cdot\\mu$ trên $\\Delta(\\Omega)$; $\\mu_0$ dương ở mọi trạng thái nên là điểm trong, suy ra $p=0$, mâu thuẫn. Vậy $q>0$, và $\\ell(\\mu)=V+\\frac1q\\,p\\cdot(\\mu_0-\\mu)$ là hàm affine với $\\ell\\ge\\hat v$, $\\ell(\\mu_0)=V$. Nếu $\\tau$ tối ưu thì $\\sum\\tau(\\ell-\\hat v)=V-V=0$ với các số hạng không âm, nên $\\ell=\\hat v$ ở mọi niềm tin có xác suất dương.\n\n*Cận $n$.* Cho $\\tau$ tối ưu. $\\mu_0$ là tổ hợp lồi của các niềm tin của $\\tau$ trong không gian $n-1$ chiều. Theo định lý Carathéodory, chọn được không quá $n$ niềm tin trong số đó với trọng số mới có trung bình $\\mu_0$. $\\ell=\\hat v$ tại các điểm này, nên lợi ích vẫn là $\\ell(\\mu_0)=V$.\n\nVậy $\\operatorname{cav}\\hat v(\\mu_0)$ là giá trị nhỏ nhất tại $\\mu_0$ của các hàm affine nằm trên $\\hat v$. Đó là phiên bản lõm của $f^{**}$ ở thẻ Hàm liên hợp, phần (d).",
+    "en": "*Sufficiency.* For any $\\tau'$ satisfying (a), $\\sum\\tau'\\hat v\\le\\sum\\tau'\\ell=\\ell(\\mu_0)=\\sum\\tau\\ell=\\sum\\tau\\hat v$.\n\n*Necessity.* $(\\mu_0,V)$ is not in the interior of $\\operatorname{co}K$, because every point $(\\mu_0,V+e)$ with $e>0$ lies outside. The card on separating hyperplanes, part (d), gives $(p,q)\\ne0$ with $p\\cdot\\mu_0+qV\\ge p\\cdot\\mu+qz$ for all $(\\mu,z)\\in K$. Taking $\\mu=\\mu_0$ and $z=z_0<V$ gives $q\\ge0$. If $q=0$, then $p\\cdot\\mu_0\\ge p\\cdot\\mu$ on $\\Delta(\\Omega)$; $\\mu_0$ is positive in every state and hence interior, so $p=0$, a contradiction. So $q>0$, and $\\ell(\\mu)=V+\\frac1q\\,p\\cdot(\\mu_0-\\mu)$ is affine with $\\ell\\ge\\hat v$ and $\\ell(\\mu_0)=V$. If $\\tau$ is optimal, $\\sum\\tau(\\ell-\\hat v)=V-V=0$ with nonnegative terms, so $\\ell=\\hat v$ at every belief with positive probability.\n\n*The bound $n$.* Let $\\tau$ be optimal. $\\mu_0$ is a convex combination of the beliefs of $\\tau$ in a space of dimension $n-1$. By Carathéodory's theorem at most $n$ of them, with new weights, still average to $\\mu_0$. At these points $\\ell=\\hat v$, so the payoff is still $\\ell(\\mu_0)=V$.\n\nSo $\\operatorname{cav}\\hat v(\\mu_0)$ is the smallest value at $\\mu_0$ of the affine functions lying above $\\hat v$. This is the concave version of $f^{**}$ in the card on conjugates, part (d)."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (b), cận $|A|$ tín hiệu.",
+    "en": "**Step 5.** (b), the bound of $|A|$ signals."
+   },
+   "argument": {
+    "vi": "Cho một $\\tau$ tối ưu, và với mỗi niềm tin $\\mu_i$ của nó lấy hành động $a_i$ đạt $\\hat v(\\mu_i)$. Giả sử một nhóm $I$ các niềm tin có cùng hành động $a$. Thay cả nhóm bằng $\\bar\\mu=\\sum_I\\tau_i\\mu_i/\\bar\\tau$ với xác suất $\\bar\\tau=\\sum_I\\tau_i$. Trung bình vẫn là $\\mu_0$. $a$ tối ưu tại $\\bar\\mu$, vì mỗi bất đẳng thức $\\sum_\\omega\\mu(\\omega)[u(a,\\omega)-u(a',\\omega)]\\ge0$ tuyến tính theo $\\mu$. Vậy $\\bar\\tau\\hat v(\\bar\\mu)\\ge\\bar\\tau\\sum_\\omega\\bar\\mu(\\omega)v(a,\\omega)=\\sum_I\\tau_i\\hat v(\\mu_i)$. Làm với từng hành động, còn không quá $|A|$ tín hiệu. Nếu $n\\le|A|$ dùng bước 4, ngược lại dùng bước này.",
+    "en": "Take an optimal $\\tau$, and for each of its beliefs $\\mu_i$ an action $a_i$ that attains $\\hat v(\\mu_i)$. Suppose a group $I$ of beliefs has the same action $a$. Replace the group by $\\bar\\mu=\\sum_I\\tau_i\\mu_i/\\bar\\tau$ with probability $\\bar\\tau=\\sum_I\\tau_i$. The average is still $\\mu_0$. $a$ is optimal at $\\bar\\mu$, because each inequality $\\sum_\\omega\\mu(\\omega)[u(a,\\omega)-u(a',\\omega)]\\ge0$ is linear in $\\mu$. So $\\bar\\tau\\hat v(\\bar\\mu)\\ge\\bar\\tau\\sum_\\omega\\bar\\mu(\\omega)v(a,\\omega)=\\sum_I\\tau_i\\hat v(\\mu_i)$. Doing this for each action leaves at most $|A|$ signals. If $n\\le|A|$ use step 4, otherwise use this step."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (d).",
+    "en": "**Step 6.** (d)."
+   },
+   "argument": {
+    "vi": "Câu đầu là (b), vì im lặng cho $\\hat v(\\mu_0)$. $\\operatorname{cav}\\hat v=\\hat v$ khắp nơi khi và chỉ khi $\\hat v$ lõm, vì bao lõm là hàm lõm nhỏ nhất không nằm dưới $\\hat v$. (Chỉ cần đẳng thức ở các niềm tin dương ở mọi trạng thái: nếu $\\operatorname{cav}\\hat v(\\mu)>\\hat v(\\mu)$ tại một $\\mu$ ở biên thì, vì $\\operatorname{cav}\\hat v$ lõm và $\\hat v$ nửa liên tục trên, bất đẳng thức chặt cũng có ở các điểm trong gần $\\mu$ trên một đoạn thẳng tới $\\mu$.) Nếu $\\hat v$ lồi, $\\hat v(\\mu_i)\\le\\sum_\\omega\\mu_i(\\omega)\\hat v(\\delta_\\omega)$, với $\\delta_\\omega$ là niềm tin chắc chắn vào $\\omega$; lấy trung bình theo $\\tau$ được cận trên $\\sum_\\omega\\mu_0(\\omega)\\hat v(\\delta_\\omega)$, đúng bằng giá trị của tiết lộ hoàn toàn. Người nhận luôn có thể bỏ qua tín hiệu, nên không kém hơn: im lặng là một bản làm nhiễu của mọi thí nghiệm (thẻ So sánh thông tin, phần (a)).",
+    "en": "The first sentence is (b), since silence gives $\\hat v(\\mu_0)$. $\\operatorname{cav}\\hat v=\\hat v$ everywhere if and only if $\\hat v$ is concave, because the closure is the smallest concave function nowhere below $\\hat v$. (Equality at beliefs that are positive in every state is enough: if $\\operatorname{cav}\\hat v(\\mu)>\\hat v(\\mu)$ at some $\\mu$ on the boundary, then, since $\\operatorname{cav}\\hat v$ is concave and $\\hat v$ is upper semicontinuous, the strict inequality also holds at interior points close to $\\mu$ on a segment ending at $\\mu$.) If $\\hat v$ is convex, $\\hat v(\\mu_i)\\le\\sum_\\omega\\mu_i(\\omega)\\hat v(\\delta_\\omega)$, where $\\delta_\\omega$ is certainty of $\\omega$; averaging over $\\tau$ gives the upper bound $\\sum_\\omega\\mu_0(\\omega)\\hat v(\\delta_\\omega)$, which is exactly the value of full disclosure. The receiver can always ignore the signal and is therefore no worse off: silence is a garbling of every experiment (card on comparing information, part (a))."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Goldstein và Leitner (2018)",
+    "en": "Goldstein and Leitner (2018)"
+   },
+   "where": {
+    "vi": "Cơ quan quản lý chọn trước quy tắc công bố kết quả kiểm tra sức chịu đựng của ngân hàng. Công bố quá nhiều xóa mất cơ hội chia sẻ rủi ro (hiệu ứng Hirshleifer), nhưng đôi khi phải công bố một phần thì việc chia sẻ mới xảy ra. Như ở đây, cơ quan quản lý được giả định là cam kết được với quy tắc đã công bố.",
+    "en": "A regulator chooses in advance a rule for publishing the results of bank stress tests. Too much disclosure destroys opportunities to share risk (the Hirshleifer effect), but sometimes a part has to be disclosed for risk sharing to take place at all. As here, the regulator is assumed to be able to commit to the announced rule."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Dworczak và Martini (2019)",
+    "en": "Dworczak and Martini (2019)"
+   },
+   "where": {
+    "vi": "Với (e), bài toán là chọn $G$ tốt nhất trong các phép co giữ trung bình của $F$. Họ thay hàm affine $\\ell$ ở (c) bằng một hàm giá lồi, rồi đọc bài toán như một nền kinh tế có thị trường. Bài tập 3 giải một trường hợp bằng tay.",
+    "en": "Under (e) the problem is to choose the best $G$ among the mean-preserving contractions of $F$. They replace the affine function $\\ell$ of (c) by a convex price function and read the problem as an economy with markets. Exercise 3 solves one case by hand."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nghĩ rằng thẩm phán bị lừa.** Thẩm phán hiểu hết quy tắc điều tra và cập nhật đúng. Ở ví dụ, thẩm phán được đúng bằng khi luôn tha: mọi phần lợi về tay công tố viên. Ở bài tập 2, người nhận cũng có thể được lợi thật.",
+   "en": "**Thinking that the judge is fooled.** The judge understands the investigation rule fully and updates correctly. In the example the judge gets exactly what always acquitting gives: the whole gain goes to the prosecutor. In exercise 2 the receiver can also truly gain."
+  },
+  {
+   "vi": "**Quên ràng buộc trung bình.** Không thể làm mọi bị cáo có hậu nghiệm $0{,}5$ khi $\\mu_0=0{,}3$. Muốn có hậu nghiệm cao hơn ban đầu phải trả bằng một hậu nghiệm thấp hơn.",
+   "en": "**Forgetting the average.** It is impossible to give every defendant the posterior $0.5$ when $\\mu_0=0.3$. A posterior above the prior has to be paid for with one below it."
+  },
+  {
+   "vi": "**Lấy bao lõm của sai hàm.** Phải lấy bao lõm của $\\hat v$, đã tính phản ứng của người nhận, trên toàn bộ $\\Delta(\\Omega)$. Với ba trạng thái trở lên, làm riêng từng trạng thái có thể cho kết quả sai.",
+   "en": "**Taking the closure of the wrong function.** The closure is that of $\\hat v$, which already includes the receiver's response, over the whole of $\\Delta(\\Omega)$. With three or more states, treating the states one at a time can give wrong answers."
+  }
+ ],
+ "prereqs": [
+  "convex-conjugate",
+  "blackwell-information"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "**Bảng điểm.** Một trường có $20\\%$ sinh viên giỏi. Nhà tuyển dụng nhận một sinh viên được $1$ nếu giỏi, $-2$ nếu không; không nhận được $0$. Trường muốn nhiều sinh viên được nhận nhất, và cam kết được quy tắc cho điểm. (a) Nhà tuyển dụng nhận khi nào? (b) Tìm quy tắc tối ưu và tỷ lệ được nhận. (c) So với công bố đầy đủ và với không cho điểm. (d) Nhà tuyển dụng được bao nhiêu?",
+    "en": "**Transcripts.** In a school $20\\%$ of the students are good. An employer who hires a student gets $1$ if the student is good and $-2$ if not; not hiring gives $0$. The school wants as many students hired as possible and can commit to a grading rule. (a) When does the employer hire? (b) Find the optimal rule and the hiring rate. (c) Compare with full disclosure and with no grades. (d) What does the employer get?"
+   },
+   "hints": [
+    {
+     "vi": "Hai hậu nghiệm: $0$ và ngưỡng nhận.",
+     "en": "Two posteriors: $0$ and the hiring threshold."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\mu-2(1-\\mu)\\ge0$, tức $\\mu\\ge\\tfrac23$.\n\n(b) $\\hat v=0$ khi $\\mu<\\tfrac23$ và $1$ khi $\\mu\\ge\\tfrac23$. Với $\\mu_0\\le\\frac23$, $\\operatorname{cav}\\hat v(\\mu_0)=\\tfrac32\\mu_0=0{,}3$, chứng chỉ $\\ell(\\mu)=\\tfrac32\\mu$. Mọi sinh viên giỏi được điểm A. Sinh viên còn lại được A với xác suất $z$, $\\frac{0{,}2}{0{,}2+0{,}8z}=\\frac23$, nên $z=0{,}125$. Tỷ lệ A: $0{,}2+0{,}1=0{,}3$.\n\n(c) Công bố đầy đủ: $0{,}2$. Không cho điểm: $0$, vì $0{,}2<\\tfrac23$.\n\n(d) $0{,}2\\cdot1-0{,}1\\cdot2=0$, bằng khi không có thông tin. Với công bố đầy đủ, nhà tuyển dụng được $0{,}2$.",
+    "en": "(a) $\\mu-2(1-\\mu)\\ge0$, that is $\\mu\\ge\\tfrac23$.\n\n(b) $\\hat v=0$ for $\\mu<\\tfrac23$ and $1$ for $\\mu\\ge\\tfrac23$. For $\\mu_0\\le\\frac23$, $\\operatorname{cav}\\hat v(\\mu_0)=\\tfrac32\\mu_0=0.3$, with certificate $\\ell(\\mu)=\\tfrac32\\mu$. Every good student gets an A. The others get an A with probability $z$, where $\\frac{0.2}{0.2+0.8z}=\\frac23$, so $z=0.125$. The share of A grades is $0.2+0.1=0.3$.\n\n(c) Full disclosure: $0.2$. No grades: $0$, because $0.2<\\tfrac23$.\n\n(d) $0.2\\cdot1-0.1\\cdot2=0$, the same as without information. Full disclosure would give the employer $0.2$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Ba hành động.** $\\Omega=\\{0,1\\}$, $\\mu=P(\\omega=1)$. Người nhận chọn $a\\in\\{0,1,2\\}$ với lợi ích kỳ vọng $0$, $\\mu-0{,}4$, $2\\mu-1{,}2$. Người gửi được $0$, $w$, $1$ tương ứng, $0<w<1$. (a) Tìm $\\hat v$. (b) Tìm $\\operatorname{cav}\\hat v$ theo $w$. Khi nào hành động giữa không được dùng? (c) Với $\\mu_0=0{,}6$, tìm thí nghiệm tối ưu và lợi ích hai bên khi $w=0{,}7$ và khi $w=0{,}4$.",
+    "en": "**Three actions.** $\\Omega=\\{0,1\\}$, $\\mu=P(\\omega=1)$. The receiver chooses $a\\in\\{0,1,2\\}$ with expected payoffs $0$, $\\mu-0.4$, $2\\mu-1.2$. The sender gets $0$, $w$, $1$ respectively, $0<w<1$. (a) Find $\\hat v$. (b) Find $\\operatorname{cav}\\hat v$ depending on $w$. When is the middle action not used? (c) For $\\mu_0=0.6$ find the optimal experiment and both payoffs when $w=0.7$ and when $w=0.4$."
+   },
+   "hints": [
+    {
+     "vi": "So sánh điểm $(0{,}4;\\,w)$ với đoạn nối $(0,0)$ và $(0{,}8;\\,1)$.",
+     "en": "Compare the point $(0.4,\\,w)$ with the segment from $(0,0)$ to $(0.8,\\,1)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $a=1$ hơn $a=0$ khi $\\mu\\ge0{,}4$; $a=2$ hơn $a=1$ khi $\\mu\\ge0{,}8$. $\\hat v=0$ trên $[0;\\,0{,}4)$, $w$ trên $[0{,}4;\\,0{,}8)$, $1$ trên $[0{,}8;\\,1]$.\n\n(b) Đoạn nối $(0,0)$ với $(0{,}8;\\,1)$ có giá trị $\\tfrac12$ tại $0{,}4$. Nếu $w>\\tfrac12$: bao lõm đi qua $(0,0)$, $(0{,}4;\\,w)$, $(0{,}8;\\,1)$, rồi bằng $1$. Nếu $w<\\tfrac12$: nó bằng $\\min\\{1{,}25\\mu,\\,1\\}$, hành động giữa không được dùng khi $0<\\mu_0<0{,}8$. Khi $w=\\tfrac12$, hai cách ngang nhau.\n\n(c) $w=0{,}7$: hậu nghiệm $0{,}4$ và $0{,}8$, mỗi cái xác suất $\\tfrac12$. Người gửi được $0{,}85$ so với $0{,}7$ khi im lặng. Người nhận được $\\tfrac12\\cdot0+\\tfrac12\\cdot0{,}4=0{,}2$, bằng khi im lặng ($0{,}6-0{,}4$). $w=0{,}4$: hậu nghiệm $0$ và $0{,}8$, xác suất $\\tfrac14$ và $\\tfrac34$. Người gửi được $0{,}75$ so với $0{,}4$. Người nhận được $\\tfrac34\\cdot0{,}4=0{,}3>0{,}2$: hai hậu nghiệm rơi vào vùng có lựa chọn khác lúc đầu, nên thông tin có ích thật.",
+    "en": "(a) $a=1$ beats $a=0$ when $\\mu\\ge0.4$; $a=2$ beats $a=1$ when $\\mu\\ge0.8$. $\\hat v=0$ on $[0,\\,0.4)$, $w$ on $[0.4,\\,0.8)$, $1$ on $[0.8,\\,1]$.\n\n(b) The segment from $(0,0)$ to $(0.8,\\,1)$ has the value $\\tfrac12$ at $0.4$. If $w>\\tfrac12$, the closure passes through $(0,0)$, $(0.4,\\,w)$, $(0.8,\\,1)$ and then equals $1$. If $w<\\tfrac12$, it is $\\min\\{1.25\\mu,\\,1\\}$ and the middle action is not used for $0<\\mu_0<0.8$. At $w=\\tfrac12$ the two ways are equally good.\n\n(c) $w=0.7$: posteriors $0.4$ and $0.8$, each with probability $\\tfrac12$. The sender gets $0.85$ against $0.7$ from silence. The receiver gets $\\tfrac12\\cdot0+\\tfrac12\\cdot0.4=0.2$, the same as under silence ($0.6-0.4$). $w=0.4$: posteriors $0$ and $0.8$ with probabilities $\\tfrac14$ and $\\tfrac34$. The sender gets $0.75$ against $0.4$. The receiver gets $\\tfrac34\\cdot0.4=0.3>0.2$: the posteriors fall where choices differ from the initial one, so the information is truly useful."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Trạng thái liên tục.** $\\omega$ phân phối đều trên $[0,1]$. Người nhận đầu tư khi và chỉ khi trung bình hậu nghiệm ít nhất là $t$, $\\tfrac12<t<1$. Người gửi chỉ muốn xác suất đầu tư lớn nhất. (a) Chứng minh không thí nghiệm nào cho xác suất lớn hơn $2(1-t)$. (b) Tìm thí nghiệm đạt được. (c) So với tiết lộ hoàn toàn.",
+    "en": "**A continuous state.** $\\omega$ is uniform on $[0,1]$. The receiver invests if and only if the posterior mean is at least $t$, $\\tfrac12<t<1$. The sender only wants the probability of investment to be as large as possible. (a) Show that no experiment gives a probability above $2(1-t)$. (b) Find an experiment that attains it. (c) Compare with full disclosure."
+   },
+   "hints": [
+    {
+     "vi": "Nếu sự kiện đầu tư có xác suất $q$, trung bình của $\\omega$ trên sự kiện đó lớn nhất là bao nhiêu?",
+     "en": "If the event of investing has probability $q$, how large can the mean of $\\omega$ on that event be?"
+    }
+   ],
+   "solution": {
+    "vi": "(a) Gọi $q>0$ là xác suất đầu tư. Lấy trung bình trên các tín hiệu dẫn tới đầu tư: $E[\\omega\\,|\\,\\text{invest}]\\ge t$. Trong mọi sự kiện có xác suất $q$, trung bình lớn nhất khi sự kiện là $\\{\\omega\\ge1-q\\}$, bằng $1-\\tfrac q2$. Vậy $t\\le1-\\tfrac q2$.\n\n(b) Chỉ báo $\\omega$ có vượt $2t-1$ hay không. Khi vượt, trung bình là $\\frac{(2t-1)+1}2=t$ và người nhận đầu tư, với xác suất $1-(2t-1)=2(1-t)$.\n\n(c) Tiết lộ hoàn toàn cho $1-t$, bằng một nửa.",
+    "en": "(a) Let $q>0$ be the probability of investment. Averaging over the signals that lead to investment, $E[\\omega\\,|\\,\\text{invest}]\\ge t$. Among all events of probability $q$ the mean is largest for $\\{\\omega\\ge1-q\\}$, where it equals $1-\\tfrac q2$. So $t\\le1-\\tfrac q2$.\n\n(b) Report only whether $\\omega$ exceeds $2t-1$. If it does, the mean is $\\frac{(2t-1)+1}2=t$ and the receiver invests, with probability $1-(2t-1)=2(1-t)$.\n\n(c) Full disclosure gives $1-t$, half as much."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Không cam kết: Crawford và Sobel (1982).** $\\omega$ phân phối đều trên $[0,1]$. Người gửi thấy $\\omega$, gửi một lời không tốn kém và không kiểm chứng được. Người nhận chọn $a\\in\\mathbb{R}$. Lợi ích: người nhận $-(a-\\omega)^2$, người gửi $-(a-\\omega-b)^2$, $b>0$. (a) Chứng minh ở mọi cân bằng, hai hành động khác nhau được dùng cách nhau ít nhất $2b$, và tập $\\omega$ dẫn tới mỗi hành động là một khoảng. (b) Tìm mọi cân bằng có $N$ hành động, mỗi hành động được dùng với xác suất dương. Số $N$ lớn nhất, $N(b)$, là bao nhiêu? (c) Tính tổn thất kỳ vọng của người nhận. Áp dụng cho $b=\\tfrac1{20}$. (d) Nếu người gửi cam kết được thì chọn gì?",
+    "en": "**No commitment: Crawford and Sobel (1982).** $\\omega$ is uniform on $[0,1]$. The sender sees $\\omega$ and sends a costless, unverifiable message. The receiver chooses $a\\in\\mathbb{R}$. Payoffs: the receiver $-(a-\\omega)^2$, the sender $-(a-\\omega-b)^2$, $b>0$. (a) Show that in every equilibrium two different actions in use are at least $2b$ apart, and that the set of $\\omega$ leading to each action is an interval. (b) Find all equilibria with $N$ actions, each used with positive probability. What is the largest $N$, $N(b)$? (c) Compute the receiver's expected loss. Apply it to $b=\\tfrac1{20}$. (d) What would the sender choose with commitment?"
+   },
+   "hints": [
+    {
+     "vi": "(a) Người gửi ở $\\omega$ chọn hành động gần $\\omega+b$ nhất. Người nhận chọn trung bình của các $\\omega$ dẫn tới hành động đó.",
+     "en": "(a) The sender at $\\omega$ picks the action closest to $\\omega+b$. The receiver picks the mean of the $\\omega$ that lead to that action."
+    },
+    {
+     "vi": "(b) Viết điều kiện bàng quan tại mỗi ranh giới: độ dài các khoảng tăng đều.",
+     "en": "(b) Write the indifference condition at each boundary: the lengths of the intervals grow by a constant."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Cho $a<a'$ cùng được dùng. Ai dẫn tới $a$ phải có $\\omega+b\\le\\frac{a+a'}2$. $a$ là trung bình của các $\\omega$ đó, nên $a\\le\\frac{a+a'}2-b$, tức $a'-a\\ge2b$. Các hành động nằm trong $[0,1]$, nên chỉ có hữu hạn: $a_1<\\dots<a_N$. Tập $\\omega$ mà $a_i$ gần $\\omega+b$ nhất là một khoảng.\n\n(b) Gọi các ranh giới là $0=t_0<t_1<\\dots<t_N=1$. $a_i=\\frac{t_{i-1}+t_i}2$, và người gửi ở $t_i$ bàng quan: $t_i+b=\\frac{a_i+a_{i+1}}2$. Thay vào: $t_{i+1}-t_i=(t_i-t_{i-1})+4b$. Vậy $t_i=i\\,t_1+2i(i-1)b$, và $t_N=1$ cho $t_1=\\frac{1-2N(N-1)b}N$. Có cân bằng như vậy khi và chỉ khi $t_1>0$, tức $2N(N-1)b<1$. Ngược lại, khi các ranh giới thỏa điều kiện này, mỗi $\\omega$ trong khoảng $i$ có $\\omega+b$ nằm giữa hai trung điểm kề $a_i$, nên không ai muốn đổi lời; lời không dùng thì người nhận hiểu như một lời đang dùng. Vậy\n$$N(b)=\\Big\\lceil-\\tfrac12+\\tfrac12\\sqrt{1+\\tfrac2b}\\,\\Big\\rceil,$$\nvà mọi $N$ từ $1$ tới $N(b)$ đều có cân bằng. Khi $b\\ge\\frac14$, $N(b)=1$: không lời nào có ý nghĩa.\n\n(c) Khoảng dài $l_i=t_1+4(i-1)b$ góp $l_i^3/12$. Trung bình của $l_i$ là $\\frac1N$ và độ lệch là $4b\\big(i-\\frac{N+1}2\\big)$. Dùng $\\sum_i\\big(i-\\frac{N+1}2\\big)^2=\\frac{N(N^2-1)}{12}$ và tổng lũy thừa ba của các độ lệch bằng $0$:\n$$\\sum_i\\frac{l_i^3}{12}=\\frac1{12N^2}+\\frac{b^2(N^2-1)}3.$$\nVới $b=\\frac1{20}$: $N(N-1)<10$ nên $N(b)=3$. Các khoảng dài $0{,}133$, $0{,}333$, $0{,}533$, tổn thất $0{,}0159$, so với $\\tfrac1{12}=0{,}083$ khi không ai nói gì.\n\n(d) Với cam kết, $a=E[\\omega|s]$, và lợi ích của người gửi là $-E(a-\\omega)^2-b^2$, vì $E(a-\\omega)=0$. Lớn nhất là $-b^2$, khi tiết lộ hoàn toàn. Người gửi muốn nói thật, nhưng không cam kết thì không ai tin: thiệt hại $0{,}0159$ khi $b=\\frac1{20}$ là giá của việc không cam kết được.",
+    "en": "(a) Let $a<a'$ both be in use. Whoever leads to $a$ must have $\\omega+b\\le\\frac{a+a'}2$. $a$ is the mean of those $\\omega$, so $a\\le\\frac{a+a'}2-b$, that is $a'-a\\ge2b$. Actions lie in $[0,1]$, so there are finitely many: $a_1<\\dots<a_N$. The set of $\\omega$ for which $a_i$ is closest to $\\omega+b$ is an interval.\n\n(b) Let the boundaries be $0=t_0<t_1<\\dots<t_N=1$. $a_i=\\frac{t_{i-1}+t_i}2$, and the sender at $t_i$ is indifferent: $t_i+b=\\frac{a_i+a_{i+1}}2$. Substituting, $t_{i+1}-t_i=(t_i-t_{i-1})+4b$. So $t_i=i\\,t_1+2i(i-1)b$, and $t_N=1$ gives $t_1=\\frac{1-2N(N-1)b}N$. Such an equilibrium requires $t_1>0$, that is $2N(N-1)b<1$. Conversely, when the boundaries satisfy these conditions, each $\\omega$ in interval $i$ has $\\omega+b$ between the two midpoints next to $a_i$, so nobody wants to change the message; an unused message is understood like one in use. So\n$$N(b)=\\Big\\lceil-\\tfrac12+\\tfrac12\\sqrt{1+\\tfrac2b}\\,\\Big\\rceil,$$\nand every $N$ from $1$ to $N(b)$ has an equilibrium. For $b\\ge\\frac14$, $N(b)=1$: no message means anything.\n\n(c) An interval of length $l_i=t_1+4(i-1)b$ contributes $l_i^3/12$. The mean of $l_i$ is $\\frac1N$ and the deviation is $4b\\big(i-\\frac{N+1}2\\big)$. Using $\\sum_i\\big(i-\\frac{N+1}2\\big)^2=\\frac{N(N^2-1)}{12}$ and the fact that the cubes of the deviations sum to $0$,\n$$\\sum_i\\frac{l_i^3}{12}=\\frac1{12N^2}+\\frac{b^2(N^2-1)}3.$$\nFor $b=\\frac1{20}$, $N(N-1)<10$ gives $N(b)=3$. The intervals have lengths $0.133$, $0.333$, $0.533$, and the loss is $0.0159$, against $\\tfrac1{12}=0.083$ when nothing is said.\n\n(d) With commitment $a=E[\\omega|s]$, and the sender's payoff is $-E(a-\\omega)^2-b^2$ because $E(a-\\omega)=0$. The largest value is $-b^2$, under full disclosure. The sender would like to tell the truth, but without commitment nobody would believe it: the loss of $0.0159$ at $b=\\frac1{20}$ is the price of not being able to commit."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "kamenica-gentzkow-2011",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1; Corollaries 1 and 2 (value and concave closure)",
+   "pdf_page": null,
+   "printed_page": 2595,
+   "status": "verified"
+  },
+  {
+   "source_id": "kamenica-gentzkow-2011",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 2 and Remark 1 (when the sender benefits)",
+   "pdf_page": null,
+   "printed_page": 2600,
+   "status": "verified"
+  },
+  {
+   "source_id": "mit-14126-cheap-talk",
+   "ch": "",
+   "section": "",
+   "result": "Slides 15 to 21 (Crawford–Sobel), 31 to 35 (Lipnowski–Ravid, value of commitment)",
+   "pdf_page": 21,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "dworczak-martini-2019",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1993,
+   "status": "verified"
+  },
+  {
+   "source_id": "goldstein-leitner-2018",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 34,
+   "status": "verified"
+  },
+  {
+   "source_id": "gentzkow-kamenica-2016",
+   "ch": "",
+   "section": "",
+   "result": "Mean-preserving contractions",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\hat v,\\ \\operatorname{cav}\\hat v$",
+   "meaning": {
+    "vi": "lợi ích của người gửi theo niềm tin của người nhận, và bao lõm của nó",
+    "en": "the sender's payoff as a function of the receiver's belief, and its concave closure"
+   }
+  },
+  {
+   "symbol": "$\\tau$",
+   "meaning": {
+    "vi": "phân phối của niềm tin hậu nghiệm",
+    "en": "distribution of posterior beliefs"
+   }
+  }
+ ],
+ "viz": "bayesian-persuasion"
+}
