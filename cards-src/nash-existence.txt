@@ -1,0 +1,313 @@
+@@ id nash-existence | nash-existence | 2 | 2.3 | 2 | brouwer-kakutani berge-maximum expected-utility
+@@ title
+Tồn tại cân bằng Nash
+===
+Existence of Nash equilibrium
+@@ hook
+Trong đá phạt đền, nếu thủ môn biết chắc hướng sút thì sẽ bay sang đó, và khi ấy người sút đổi hướng. Không cặp lựa chọn chắc chắn nào đứng yên. Vì sao chỉ cần cho phép chọn ngẫu nhiên là luôn có một cặp đứng yên, trong mọi trò chơi hữu hạn? Và khi nào thì không cần ngẫu nhiên, như với giá cả hay sản lượng?
+===
+In a penalty kick, a goalkeeper who knows the direction dives that way, and then the kicker switches. No pair of sure choices stands still. Why is there always a pair that does once random choices are allowed, in every finite game? And when is randomness not needed, as with prices or quantities?
+@@ intuition
+Cân bằng là một điểm bất động: mỗi người phản ứng tốt nhất trước những người khác, và vòng phản ứng quay về đúng chỗ cũ. Nếu tập phản ứng tốt nhất thay đổi liền mạch theo lựa chọn của người khác, vòng phản ứng không thể luôn né được chỗ cũ. Định lý Kakutani nói chính xác điều này.
+
+Có hai cách làm đứt sự liền mạch đó. Một: lợi ích không tựa lõm theo lựa chọn của chính mình, nên người chơi nhảy giữa hai cực và bỏ qua khoảng giữa. Trộn hai cực lấp đúng khoảng trống ấy. Hai: lợi ích không liên tục, nên phản ứng nhảy mà không có chỗ nào để đứng. Khi đó trộn có thể cũng không cứu được.
+
+Trong cân bằng hỗn hợp, người trộn bàng quan giữa các chiến lược mình dùng. Tỷ lệ trộn không làm họ lợi hơn. Nó phải đúng bằng mức khiến **người kia** bàng quan.
+===
+An equilibrium is a fixed point: each player replies as well as possible to the others, and the round of replies returns to where it started. If the set of best replies changes without breaks as the others' choices change, the round of replies cannot always miss its starting point. Kakutani's theorem says exactly this.
+
+There are two ways to break it. One: payoffs are not quasiconcave in the player's own choice, so the player jumps between two extremes and skips the middle. Mixing the extremes fills exactly this gap. Two: payoffs are not continuous, so the reply jumps with nowhere to stand. Then mixing may not help either.
+
+In a mixed equilibrium, a player who mixes is indifferent among the strategies in use. The mixing weights bring no gain to that player. They have to be exactly what makes the **other** player indifferent.
+@@ def cân bằng Nash | Nash equilibrium
+Trò chơi có người chơi $i=1,\dots,n$, tập chiến lược $S_i\ne\varnothing$ và lợi ích $u_i:S\to\mathbb{R}$, $S=\prod_iS_i$. $s^*\in S$ là cân bằng nếu $u_i(s^*)\ge u_i(s_i,s_{-i}^*)$ với mọi $i$ và mọi $s_i\in S_i$. Tập phản ứng tốt nhất: $B_i(s_{-i})=\arg\max_{s_i\in S_i}u_i(s_i,s_{-i})$, $B(s)=\prod_iB_i(s_{-i})$. Vậy $s^*$ là cân bằng khi và chỉ khi $s^*\in B(s^*)$.
+===
+A game has players $i=1,\dots,n$, strategy sets $S_i\ne\varnothing$ and payoffs $u_i:S\to\mathbb{R}$, $S=\prod_iS_i$. $s^*\in S$ is an equilibrium if $u_i(s^*)\ge u_i(s_i,s_{-i}^*)$ for all $i$ and all $s_i\in S_i$. Best replies: $B_i(s_{-i})=\arg\max_{s_i\in S_i}u_i(s_i,s_{-i})$, $B(s)=\prod_iB_i(s_{-i})$. So $s^*$ is an equilibrium if and only if $s^*\in B(s^*)$.
+@@ def chiến lược hỗn hợp | mixed strategy
+$\Delta(S_i)$ là tập các phân phối xác suất trên $S_i$; khi $S_i$ là không gian metric, đó là các độ đo xác suất Borel. Những người chơi trộn độc lập, và lợi ích của $\sigma=(\sigma_1,\dots,\sigma_n)$ là kỳ vọng $u_i(\sigma)=\int u_i\,d(\sigma_1\otimes\cdots\otimes\sigma_n)$ (thẻ Lợi ích kỳ vọng). Cân bằng hỗn hợp là cân bằng của trò chơi có tập chiến lược $\Delta(S_i)$.
+===
+$\Delta(S_i)$ is the set of probability distributions on $S_i$; when $S_i$ is a metric space these are the Borel probability measures. Players mix independently, and the payoff of $\sigma=(\sigma_1,\dots,\sigma_n)$ is the expectation $u_i(\sigma)=\int u_i\,d(\sigma_1\otimes\cdots\otimes\sigma_n)$ (card on expected utility). A mixed equilibrium is an equilibrium of the game with strategy sets $\Delta(S_i)$.
+@@ statement
+(a) **Nash.** Mọi trò chơi hữu hạn có ít nhất một cân bằng trong chiến lược hỗn hợp.
+
+(b) **Debreu, Glicksberg, Fan.** Cho mỗi $S_i\subseteq\mathbb{R}^{k_i}$ khác rỗng, compact và lồi, và mỗi $u_i$ liên tục trên $S$, tựa lõm theo $s_i$ với mỗi $s_{-i}$. Khi đó có cân bằng trong chiến lược thuần.
+
+(c) **Glicksberg.** Cho mỗi $S_i$ là không gian metric compact khác rỗng và mỗi $u_i$ liên tục trên $S$. Khi đó có cân bằng trong chiến lược hỗn hợp.
+
+(d) **Nguyên lý bàng quan.** Trong trò chơi hữu hạn, $\sigma$ là cân bằng khi và chỉ khi với mọi $i$, mọi $s_i$ có $\sigma_i(s_i)>0$ đều tối đa hóa $u_i(\cdot,\sigma_{-i})$ trên $S_i$. Nói riêng, các chiến lược mà $i$ dùng với xác suất dương cho cùng một mức lợi ích.
+
+(e) **Khi lợi ích thay đổi.** Cố định người chơi và các tập $S_i$ hữu hạn. Gọi $u\in\mathbb{R}^{n|S|}$ là véctơ mọi mức lợi ích và $E(u)$ là tập cân bằng hỗn hợp. $E$ có đồ thị đóng, giá trị khác rỗng và compact, và uhc. Nó không nhất thiết lhc.
+===
+(a) **Nash.** Every finite game has at least one equilibrium in mixed strategies.
+
+(b) **Debreu, Glicksberg, Fan.** Let each $S_i\subseteq\mathbb{R}^{k_i}$ be nonempty, compact and convex, and let each $u_i$ be continuous on $S$ and quasiconcave in $s_i$ for each $s_{-i}$. Then there is an equilibrium in pure strategies.
+
+(c) **Glicksberg.** Let each $S_i$ be a nonempty compact metric space and each $u_i$ continuous on $S$. Then there is an equilibrium in mixed strategies.
+
+(d) **Indifference principle.** In a finite game, $\sigma$ is an equilibrium if and only if for every $i$, every $s_i$ with $\sigma_i(s_i)>0$ maximizes $u_i(\cdot,\sigma_{-i})$ on $S_i$. In particular, all strategies that $i$ uses with positive probability give the same payoff.
+
+(e) **When payoffs change.** Fix the players and the finite sets $S_i$. Let $u\in\mathbb{R}^{n|S|}$ be the vector of all payoffs and $E(u)$ the set of mixed equilibria. $E$ has a closed graph and nonempty compact values, and it is uhc. It need not be lhc.
+@@ cond quasi | $u_i$ tựa lõm theo $s_i$ (cho (b)) | $u_i$ quasiconcave in $s_i$ (for (b))
+@@ role
+Làm cho tập phản ứng tốt nhất lồi: nếu hai lựa chọn cùng tốt nhất thì mọi lựa chọn ở giữa cũng vậy.
+===
+It makes the set of best replies convex: if two choices are best, so is everything between them.
+@@ counter
+$S_1=S_2=[0,1]$, $u_1(x,y)=-(x-y)^2$, $u_2(x,y)=(x-y)^2$. Người 1 muốn đứng cùng chỗ với người 2, người 2 muốn đứng xa. Nếu $x$ là phản ứng tốt nhất thì $x=y$ và $u_2=0$, trong khi đầu mút xa hơn cho người 2 ít nhất $\tfrac14$. Không có cân bằng thuần. Có cân bằng hỗn hợp, đúng như (c): người 2 chọn $0$ và $1$ với xác suất $\tfrac12$ mỗi bên, người 1 chọn $x=\tfrac12$.
+===
+$S_1=S_2=[0,1]$, $u_1(x,y)=-(x-y)^2$, $u_2(x,y)=(x-y)^2$. Player 1 wants to stand where player 2 is, player 2 wants to be far away. If $x$ is a best reply, then $x=y$ and $u_2=0$, while the farther endpoint gives player 2 at least $\tfrac14$. There is no pure equilibrium. There is a mixed one, as (c) says: player 2 chooses $0$ and $1$ with probability $\tfrac12$ each and player 1 chooses $x=\tfrac12$.
+@@ weaker
+Chứng minh chỉ dùng việc các tập $B_i(s_{-i})$ lồi. Khi chúng không lồi mà lợi ích liên tục, cho phép trộn là đủ, theo (c).
+===
+The proof only uses that the sets $B_i(s_{-i})$ are convex. When they are not but payoffs are continuous, allowing mixtures is enough, by (c).
+@@ cond cont | $u_i$ liên tục trên $S$ (cho (b), (c)) | $u_i$ continuous on $S$ (for (b), (c))
+@@ role
+Đảm bảo có phản ứng tốt nhất, và giới hạn của các phản ứng tốt nhất vẫn là phản ứng tốt nhất.
+===
+It ensures that best replies exist and that limits of best replies are best replies.
+@@ counter
+$S_1=S_2=[0,1]$, $u_1=-(x-y)^2$, $u_2=-(y-g(x))^2$ với $g(x)=0{,}8$ khi $x<\tfrac12$ và $g(x)=0{,}2$ khi $x\ge\tfrac12$. Cả hai lõm theo chiến lược của chính mình, nhưng $u_2$ nhảy theo $x$ tại $\tfrac12$. Không có cân bằng nào, **kể cả hỗn hợp**. Thật vậy, nếu người 2 trộn với trung bình $m$ thì $E\,u_1=-(x-m)^2-\operatorname{Var}(y)$, nên người 1 có đúng một phản ứng tốt nhất, $x=m$, và không trộn. Khi đó người 2 cũng có đúng một phản ứng tốt nhất, $y=g(m)$, nên $m=g(m)$. Nhưng $g(x)\ne x$ với mọi $x$.
+===
+$S_1=S_2=[0,1]$, $u_1=-(x-y)^2$, $u_2=-(y-g(x))^2$ with $g(x)=0.8$ for $x<\tfrac12$ and $g(x)=0.2$ for $x\ge\tfrac12$. Both are concave in the player's own strategy, but $u_2$ jumps in $x$ at $\tfrac12$. There is no equilibrium at all, **not even a mixed one**. Indeed, if player 2 mixes with mean $m$, then $E\,u_1=-(x-m)^2-\operatorname{Var}(y)$, so player 1 has exactly one best reply, $x=m$, and does not mix. Then player 2 also has exactly one best reply, $y=g(m)$, so $m=g(m)$. But $g(x)\ne x$ for every $x$.
+@@ weaker
+Reny (1999): nếu các $S_i$ compact, lồi, lợi ích bị chặn, tựa lõm theo chiến lược của chính mình, và trò chơi better-reply secure, thì có cân bằng thuần. Điều kiện cuối cho phép một số kiểu nhảy thường gặp trong đấu giá và cạnh tranh giá. (Trích dẫn.)
+===
+Reny (1999): if the $S_i$ are compact and convex, payoffs are bounded and quasiconcave in own strategies, and the game is better-reply secure, then a pure equilibrium exists. The last condition allows some of the jumps that are common in auctions and price competition. (Cited.)
+@@ cond - | Các tập $S_i$ compact | The sets $S_i$ are compact
+@@ role
+Để có giá trị lớn nhất, và để rút được dãy con hội tụ trong (c).
+===
+It gives maxima, and convergent subsequences in (c).
+@@ counter
+Hai người, mỗi người chọn một số tự nhiên. Số lớn hơn được $1$, số nhỏ hơn được $-1$, bằng nhau được $0$. Trước bất kỳ cách trộn nào của người kia, chọn một số đủ lớn cho lợi ích gần $1$ tùy ý. Vậy ở cân bằng, mỗi người phải được ít nhất $1$. Nhưng tổng lợi ích luôn bằng $0$. Không có cân bằng, kể cả hỗn hợp.
+===
+Two players each name a natural number. The larger number gets $1$, the smaller gets $-1$, and equal numbers get $0$. Against any mixture of the other player, a large enough number gives a payoff as close to $1$ as desired. So in equilibrium each player would get at least $1$. But payoffs always sum to $0$. There is no equilibrium, not even a mixed one.
+@@ cond - | Các tập $S_i$ lồi (cho (b)) | The sets $S_i$ are convex (for (b))
+@@ role
+Kakutani cần một tập lồi để không thể đi vòng qua điểm bất động.
+===
+Kakutani needs a convex set, so that there is no way around the fixed point.
+@@ counter
+Sấp ngửa: $S_1=S_2=\{0,1\}$, người 1 được $1$ nếu hai số giống nhau và $-1$ nếu khác, người 2 ngược lại. Ở mỗi bộ trong bốn bộ chiến lược thuần, đúng một người muốn đổi. Cho phép trộn chính là thay $\{0,1\}$ bằng một tập lồi, và khi đó $(\tfrac12,\tfrac12)$ cho cả hai là cân bằng.
+===
+Matching pennies: $S_1=S_2=\{0,1\}$, player 1 gets $1$ if the numbers agree and $-1$ if they differ, player 2 the opposite. At each of the four pure profiles exactly one player wants to switch. Allowing mixtures replaces $\{0,1\}$ by a convex set, and then $(\tfrac12,\tfrac12)$ for both players is an equilibrium.
+@@ sketch
+(b): định lý Berge cho phản ứng tốt nhất có đồ thị đóng, tựa lõm cho giá trị lồi, Kakutani cho điểm bất động. (a) là (b) áp dụng cho các đơn hình: lợi ích kỳ vọng tuyến tính theo xác suất của chính mình. (c): giải trò chơi trên những lưới hữu hạn ngày càng mịn nhờ (a), rút một dãy con hội tụ yếu, và dùng liên tục đều để chuyển bất đẳng thức cân bằng qua giới hạn. (e): cân bằng là nghiệm của hữu hạn bất đẳng thức không chặt giữa các hàm liên tục.
+===
+(b): Berge's theorem gives best replies with a closed graph, quasiconcavity gives convex values, Kakutani gives a fixed point. (a) is (b) applied to simplices: expected payoffs are linear in a player's own probabilities. (c): solve the game on finer and finer finite grids by (a), extract a weakly convergent subsequence, and use uniform continuity to pass the equilibrium inequality to the limit. (e): equilibria solve finitely many weak inequalities between continuous functions.
+@@ step 1,2,3
+**Bước 1.** Trong (b), $B$ có giá trị khác rỗng, lồi, và có đồ thị đóng.
+--
+Tập lựa chọn của $i$ là $S_i$ với mọi $s_{-i}$, một correspondence hằng, nên liên tục và có giá trị compact. $u_i$ liên tục. Theo thẻ Định lý Berge, phần (b), $B_i(s_{-i})$ khác rỗng và compact.
+
+*Lồi.* Cho $a,b\in B_i(s_{-i})$ và $\lambda\in[0,1]$. Vì $u_i$ tựa lõm theo $s_i$, $u_i(\lambda a+(1-\lambda)b,s_{-i})\ge\min\{u_i(a,s_{-i}),u_i(b,s_{-i})\}$, và vế phải là giá trị lớn nhất.
+
+*Đồ thị đóng.* Cho $s^m\to s$, $t^m\to t$, $t^m\in B(s^m)$. Với mọi $i$ và mọi $r_i\in S_i$: $u_i(t_i^m,s_{-i}^m)\ge u_i(r_i,s_{-i}^m)$. Cho $m\to\infty$, $u_i$ liên tục nên $u_i(t_i,s_{-i})\ge u_i(r_i,s_{-i})$. Vậy $t\in B(s)$.
+===
+**Step 1.** In (b), $B$ has nonempty convex values and a closed graph.
+--
+The choice set of $i$ is $S_i$ for every $s_{-i}$, a constant correspondence, hence continuous with compact values. $u_i$ is continuous. By the Berge card, part (b), $B_i(s_{-i})$ is nonempty and compact.
+
+*Convex.* Let $a,b\in B_i(s_{-i})$ and $\lambda\in[0,1]$. Since $u_i$ is quasiconcave in $s_i$, $u_i(\lambda a+(1-\lambda)b,s_{-i})\ge\min\{u_i(a,s_{-i}),u_i(b,s_{-i})\}$, and the right side is the maximum.
+
+*Closed graph.* Let $s^m\to s$, $t^m\to t$, $t^m\in B(s^m)$. For all $i$ and all $r_i\in S_i$, $u_i(t_i^m,s_{-i}^m)\ge u_i(r_i,s_{-i}^m)$. Let $m\to\infty$; since $u_i$ is continuous, $u_i(t_i,s_{-i})\ge u_i(r_i,s_{-i})$. So $t\in B(s)$.
+@@ step 3,4
+**Bước 2.** (b).
+--
+$S=\prod_iS_i$ là tích hữu hạn của các tập khác rỗng, compact, lồi, nên cũng vậy. Theo bước 1, $B:S\rightrightarrows S$ thỏa mọi giả thiết của định lý Kakutani (thẻ Brouwer và Kakutani). Có $s^*\in B(s^*)$, và đó là một cân bằng.
+===
+**Step 2.** (b).
+--
+$S=\prod_iS_i$ is a finite product of nonempty, compact, convex sets, so it has the same properties. By step 1, $B:S\rightrightarrows S$ satisfies all hypotheses of Kakutani's theorem (card on Brouwer and Kakutani). There is $s^*\in B(s^*)$, and it is an equilibrium.
+@@ step
+**Bước 3.** (a).
+--
+$\Delta(S_i)$ là đơn hình trong $\mathbb{R}^{|S_i|}$: khác rỗng, compact, lồi. $u_i(\sigma)=\sum_{s\in S}u_i(s)\prod_j\sigma_j(s_j)$ là một đa thức theo các xác suất, nên liên tục, và tuyến tính theo $\sigma_i$ khi $\sigma_{-i}$ cố định, nên tựa lõm theo $\sigma_i$. Áp dụng (b) cho trò chơi có tập chiến lược $\Delta(S_i)$.
+===
+**Step 3.** (a).
+--
+$\Delta(S_i)$ is a simplex in $\mathbb{R}^{|S_i|}$: nonempty, compact, convex. $u_i(\sigma)=\sum_{s\in S}u_i(s)\prod_j\sigma_j(s_j)$ is a polynomial in the probabilities, hence continuous, and it is linear in $\sigma_i$ for fixed $\sigma_{-i}$, hence quasiconcave in $\sigma_i$. Apply (b) to the game with strategy sets $\Delta(S_i)$.
+@@ step
+**Bước 4.** (d).
+--
+Đặt $M_i=\max_{s_i}u_i(s_i,\sigma_{-i})$. Vì $u_i(\sigma_i,\sigma_{-i})=\sum_{s_i}\sigma_i(s_i)\,u_i(s_i,\sigma_{-i})$ là trung bình có trọng số, nó không vượt quá $M_i$, và bằng $M_i$ khi và chỉ khi $\sigma_i$ chỉ đặt xác suất dương lên các $s_i$ đạt $M_i$. Vậy $M_i$ cũng là mức cao nhất mà chiến lược hỗn hợp đạt được, và $\sigma_i$ là phản ứng tốt nhất khi và chỉ khi điều kiện trong (d) đúng cho $i$.
+===
+**Step 4.** (d).
+--
+Let $M_i=\max_{s_i}u_i(s_i,\sigma_{-i})$. Since $u_i(\sigma_i,\sigma_{-i})=\sum_{s_i}\sigma_i(s_i)\,u_i(s_i,\sigma_{-i})$ is a weighted average, it is at most $M_i$, and it equals $M_i$ if and only if $\sigma_i$ puts positive probability only on strategies $s_i$ that attain $M_i$. So $M_i$ is also the most that a mixed strategy can reach, and $\sigma_i$ is a best reply if and only if the condition in (d) holds for $i$.
+@@ step 3
+**Bước 5.** (c): cân bằng trên lưới hữu hạn và dãy con hội tụ.
+--
+Mỗi $S_i$ compact nên hoàn toàn bị chặn (thẻ Tập compact, phần (a)): với mỗi $m$ có tập hữu hạn $S_i^m\subseteq S_i$ sao cho mọi điểm của $S_i$ cách một điểm của $S_i^m$ không quá $\tfrac1m$. Theo (a), trò chơi hữu hạn trên $\prod_iS_i^m$ có cân bằng hỗn hợp $\sigma^m$. Coi $\sigma_i^m$ là xác suất Borel trên $S_i$. Trên một không gian metric compact, mọi dãy xác suất Borel có dãy con hội tụ yếu (định lý Prokhorov). Lấy dãy con chung cho mọi $i$: $\sigma_i^m\to\sigma_i$ yếu.
+
+Khi đó $\int f\,d(\sigma_1^m\otimes\cdots\otimes\sigma_n^m)\to\int f\,d(\sigma_1\otimes\cdots\otimes\sigma_n)$ với mọi $f$ liên tục trên $S$. Điều này đúng khi $f$ là tổng hữu hạn của các tích $\prod_if_i(s_i)$ với $f_i$ liên tục. Các hàm này tạo thành một đại số chứa hằng số và tách điểm của $S$, nên trù mật trong $C(S)$ theo định lý Stone–Weierstrass. Thay $f$ bằng một hàm như vậy cách $f$ không quá $\eta$ theo sup norm làm mỗi tích phân đổi không quá $\eta$, nên kết luận đúng với mọi $f$.
+===
+**Step 5.** (c): equilibria on finite grids and a convergent subsequence.
+--
+Each $S_i$ is compact, hence totally bounded (card on compactness, part (a)): for each $m$ there is a finite set $S_i^m\subseteq S_i$ such that every point of $S_i$ is within $\tfrac1m$ of some point of $S_i^m$. By (a), the finite game on $\prod_iS_i^m$ has a mixed equilibrium $\sigma^m$. View $\sigma_i^m$ as a Borel probability on $S_i$. On a compact metric space every sequence of Borel probabilities has a weakly convergent subsequence (Prokhorov's theorem). Take a common subsequence for all $i$: $\sigma_i^m\to\sigma_i$ weakly.
+
+Then $\int f\,d(\sigma_1^m\otimes\cdots\otimes\sigma_n^m)\to\int f\,d(\sigma_1\otimes\cdots\otimes\sigma_n)$ for every continuous $f$ on $S$. This is true when $f$ is a finite sum of products $\prod_if_i(s_i)$ with continuous $f_i$. Such functions form an algebra that contains the constants and separates the points of $S$, so they are dense in $C(S)$ by the Stone–Weierstrass theorem. Replacing $f$ by such a function within $\eta$ in the sup norm changes each integral by at most $\eta$, so the claim holds for every $f$.
+@@ step 2,3
+**Bước 6.** (c): giới hạn là cân bằng.
+--
+Cố định $i$ và $s_i\in S_i$. Chọn $s_i^m\in S_i^m$ cách $s_i$ không quá $\tfrac1m$. Vì $\sigma^m$ là cân bằng trên lưới, $u_i(s_i^m,\sigma_{-i}^m)\le u_i(\sigma^m)$. $u_i$ liên tục trên tập compact $S$ nên liên tục đều, do đó $\varepsilon_m=\sup_{s_{-i}}|u_i(s_i^m,s_{-i})-u_i(s_i,s_{-i})|\to0$. Vậy
+$$u_i(s_i,\sigma_{-i}^m)\le u_i(\sigma^m)+\varepsilon_m.$$
+Bước 5 áp dụng cho các hàm liên tục $s\mapsto u_i(s_i,s_{-i})$ và $s\mapsto u_i(s)$ cho $u_i(s_i,\sigma_{-i})\le u_i(\sigma)$. Điều này đúng với mọi $s_i$. Lấy tích phân theo một chiến lược hỗn hợp bất kỳ của $i$ thì thấy không cách chơi nào tốt hơn $\sigma_i$.
+===
+**Step 6.** (c): the limit is an equilibrium.
+--
+Fix $i$ and $s_i\in S_i$. Choose $s_i^m\in S_i^m$ within $\tfrac1m$ of $s_i$. Since $\sigma^m$ is an equilibrium on the grid, $u_i(s_i^m,\sigma_{-i}^m)\le u_i(\sigma^m)$. $u_i$ is continuous on the compact set $S$, hence uniformly continuous, so $\varepsilon_m=\sup_{s_{-i}}|u_i(s_i^m,s_{-i})-u_i(s_i,s_{-i})|\to0$. Therefore
+$$u_i(s_i,\sigma_{-i}^m)\le u_i(\sigma^m)+\varepsilon_m.$$
+Step 5 applied to the continuous functions $s\mapsto u_i(s_i,s_{-i})$ and $s\mapsto u_i(s)$ gives $u_i(s_i,\sigma_{-i})\le u_i(\sigma)$. This holds for every $s_i$. Integrating over any mixed strategy of $i$ shows that no way of playing beats $\sigma_i$.
+@@ step
+**Bước 7.** (e).
+--
+Theo bước 4, $\sigma\in E(u)$ khi và chỉ khi $u_i(s_i,\sigma_{-i})-u_i(\sigma)\le0$ với mọi $i$ và mọi $s_i\in S_i$. Đây là hữu hạn bất đẳng thức không chặt giữa các đa thức theo $(u,\sigma)$, nên đồ thị của $E$ đóng. $\prod_i\Delta(S_i)$ compact, nên $E$ uhc với giá trị compact (thẻ Ánh xạ đa trị, phần (a)). Giá trị khác rỗng theo (a).
+
+Không lhc: người 1 chọn $U$ hoặc $D$, người 2 chọn $L$ hoặc $R$. Cả hai được $1$ tại $(U,L)$, $\epsilon$ tại $(D,R)$ và $0$ ở hai bộ còn lại. Khi $\epsilon=0$, $(D,R)$ là cân bằng. Khi $\epsilon<0$, $U$ trội chặt $D$ ($1>0$ và $0>\epsilon$), tương tự $L$ trội chặt $R$, nên $(U,L)$ là cân bằng duy nhất. Không có cân bằng nào gần $(D,R)$ khi $\epsilon$ âm và nhỏ tùy ý.
+===
+**Step 7.** (e).
+--
+By step 4, $\sigma\in E(u)$ if and only if $u_i(s_i,\sigma_{-i})-u_i(\sigma)\le0$ for all $i$ and all $s_i\in S_i$. These are finitely many weak inequalities between polynomials in $(u,\sigma)$, so the graph of $E$ is closed. $\prod_i\Delta(S_i)$ is compact, so $E$ is uhc with compact values (card on correspondences, part (a)). The values are nonempty by (a).
+
+Not lhc: player 1 chooses $U$ or $D$, player 2 chooses $L$ or $R$. Both get $1$ at $(U,L)$, $\epsilon$ at $(D,R)$ and $0$ at the other two profiles. For $\epsilon=0$, $(D,R)$ is an equilibrium. For $\epsilon<0$, $U$ strictly dominates $D$ ($1>0$ and $0>\epsilon$) and likewise $L$ strictly dominates $R$, so $(U,L)$ is the only equilibrium. There is no equilibrium near $(D,R)$ for negative $\epsilon$, however small.
+@@ use Arrow và Debreu (1954) | Arrow and Debreu (1954)
+Chứng minh tồn tại cân bằng cạnh tranh trong bài này xem nền kinh tế như một trò chơi có thêm một người chơi chọn giá. Tập ngân sách của mỗi người phụ thuộc vào giá, nên họ dùng một dạng của (b) do Debreu (1952) chứng minh, trong đó tập chiến lược khả thi của một người được phép phụ thuộc vào lựa chọn của người khác.
+===
+The existence proof for competitive equilibrium in this paper treats the economy as a game with an extra player who chooses prices. Budget sets depend on prices, so they use a version of (b) proved by Debreu (1952), in which a player's feasible strategies may depend on the choices of others.
+@@ use Dasgupta và Maskin (1986) | Dasgupta and Maskin (1986)
+Trong cạnh tranh giá có giới hạn công suất, cạnh tranh địa điểm hay thị trường bảo hiểm, lợi nhuận nhảy khi hai hãng đưa ra cùng một mức. (b) và (c) không áp dụng được. Hai bài này chứng minh tồn tại cân bằng hỗn hợp khi điểm gián đoạn chỉ nằm trên hữu hạn đường cong, tổng lợi ích nửa liên tục trên, và lợi ích từng người thỏa một dạng yếu của nửa liên tục dưới.
+===
+In price competition with capacity limits, in location games and in insurance markets, profits jump when two firms make the same offer. (b) and (c) do not apply. The two papers prove that mixed equilibria exist when the discontinuities lie on finitely many curves, the sum of payoffs is upper semicontinuous, and individual payoffs satisfy a weak form of lower semicontinuity.
+@@ use Giải trò chơi liên tục bằng lưới | Solving continuous games on a grid
+Bước 5 và 6 nói rằng với lợi ích liên tục, mọi giới hạn của cân bằng trên các lưới mịn dần là cân bằng của trò chơi gốc. Với lợi ích gián đoạn thì không có bảo đảm này. Ở trò chơi Sion–Wolfe (bài tập 4), giá trị trên các lưới hữu hạn có thể tiến tới một số nằm ngoài khoảng giữa hai giá trị $\tfrac13$ và $\tfrac37$ của trò chơi gốc (Aspect và Ewerhart 2022).
+===
+Steps 5 and 6 say that with continuous payoffs every limit of equilibria on finer and finer grids is an equilibrium of the original game. With discontinuous payoffs there is no such guarantee. In the Sion–Wolfe game (exercise 4) the values on finite grids can approach a number outside the interval between the two values $\tfrac13$ and $\tfrac37$ of the original game (Aspect and Ewerhart 2022).
+@@ pit
+**Nghĩ rằng lợi ích của mình thay đổi thì tỷ lệ trộn của mình thay đổi.** Hãng tuân thủ được $0$; trốn thuế được $1$ nếu không bị kiểm tra, $-f$ nếu bị kiểm tra. Cơ quan thuế mất $0{,}2$ khi kiểm tra, mất $1$ khi bỏ lọt. Cơ quan thuế bàng quan khi xác suất trốn là $0{,}2$. Hãng bàng quan khi xác suất kiểm tra là $\tfrac1{1+f}$. Tăng mức phạt $f$ từ $3$ lên $9$ làm kiểm tra giảm từ $25\%$ xuống $10\%$, còn trốn thuế vẫn là $20\%$.
+===
+**Expecting a change in a player's own payoffs to change that player's mix.** A firm gets $0$ if it complies; evading gives $1$ without an inspection and $-f$ with one. The tax office loses $0.2$ when it inspects and $1$ when an evader goes unnoticed. The office is indifferent when evasion has probability $0.2$. The firm is indifferent when inspection has probability $\tfrac1{1+f}$. Raising the fine $f$ from $3$ to $9$ lowers inspections from $25\%$ to $10\%$, and evasion stays at $20\%$.
+@@ pit
+**Tìm được một số chẵn cân bằng rồi dừng.** Trong hầu hết trò chơi hữu hạn (ngoài một tập lợi ích có độ đo $0$), số cân bằng là hữu hạn và lẻ (Wilson 1971, Harsanyi 1973, trích dẫn). Thấy hai cân bằng thuần thì thường còn một cân bằng hỗn hợp. Trò chơi ở bước 7 với $\epsilon=0$ thuộc tập ngoại lệ: nó có đúng hai cân bằng.
+===
+**Finding an even number of equilibria and stopping.** In almost all finite games (outside a set of payoffs of measure $0$) the number of equilibria is finite and odd (Wilson 1971, Harsanyi 1973, cited). Two pure equilibria usually mean that a mixed one is still missing. The game of step 7 with $\epsilon=0$ belongs to the exceptional set: it has exactly two equilibria.
+@@ pit
+**Đọc định lý tồn tại như một dự đoán.** Nó không nói cân bằng nào xảy ra, người chơi tới đó bằng cách nào, hay cân bằng có ổn định không. Một cân bằng cũng có thể biến mất khi lợi ích thay đổi rất ít, vì $E$ không lhc.
+===
+**Reading an existence theorem as a prediction.** It does not say which equilibrium occurs, how the players get there, or whether it is stable. An equilibrium can also disappear after a very small change in payoffs, because $E$ is not lhc.
+@@ ex 1
+**Đá phạt đền.** Người sút chọn trái hoặc phải, thủ môn đồng thời bay trái hoặc phải (theo hướng của người sút). Xác suất ghi bàn:
+$$\begin{array}{c|cc}&\text{L}&\text{R}\\\hline\text{L}&0{,}6&0{,}95\\\text{R}&0{,}9&0{,}7\end{array}$$
+với hàng là người sút. Người sút muốn ghi bàn, thủ môn muốn ngược lại. (a) Chứng minh không có cân bằng thuần. (b) Tìm cân bằng và xác suất ghi bàn. (c) Người sút tập thêm cú sút trái: khi thủ môn bay phải, xác suất ghi bàn tăng từ $0{,}95$ lên $1$. Trong cân bằng mới, họ sút trái nhiều hơn hay ít hơn?
+===
+**Penalty kicks.** The kicker chooses left or right and the goalkeeper at the same time dives left or right (as seen by the kicker). Scoring probabilities:
+$$\begin{array}{c|cc}&\text{L}&\text{R}\\\hline\text{L}&0.6&0.95\\\text{R}&0.9&0.7\end{array}$$
+where rows belong to the kicker. The kicker wants to score, the goalkeeper wants the opposite. (a) Show that there is no pure equilibrium. (b) Find the equilibrium and the scoring probability. (c) The kicker practices the left shot: when the goalkeeper dives right, the scoring probability rises from $0.95$ to $1$. In the new equilibrium, does the kicker shoot left more often or less often?
+@@ hint
+Xác suất sút trái $p$ phải làm thủ môn bàng quan, và xác suất bay trái $q$ phải làm người sút bàng quan.
+===
+The probability $p$ of shooting left has to make the goalkeeper indifferent, and the probability $q$ of diving left has to make the kicker indifferent.
+@@ sol
+(a) Nếu sút trái chắc chắn, thủ môn bay trái, và người sút đổi sang phải ($0{,}9>0{,}6$). Nếu sút phải chắc chắn, thủ môn bay phải, và người sút đổi sang trái ($0{,}95>0{,}7$).
+
+(b) Ở cân bằng cả hai phải trộn: nếu một người chọn chắc chắn thì phản ứng tốt nhất của người kia là duy nhất, trái với (a). Thủ môn bàng quan: $0{,}6p+0{,}9(1-p)=0{,}95p+0{,}7(1-p)$, tức $0{,}2=0{,}55p$, $p=\tfrac4{11}\approx0{,}364$. Người sút bàng quan: $0{,}6q+0{,}95(1-q)=0{,}9q+0{,}7(1-q)$, tức $0{,}25=0{,}55q$, $q=\tfrac5{11}\approx0{,}455$. Xác suất ghi bàn: $0{,}9-0{,}3p\approx0{,}791$.
+
+(c) Thủ môn bàng quan khi $0{,}9-0{,}3p=0{,}7+0{,}3p$, nên $p=\tfrac13$: sút trái **ít hơn**. Thủ môn bay trái nhiều hơn, $q=\tfrac12$. Xác suất ghi bàn tăng lên $0{,}8$. Người sút giỏi hơn ở bên trái có lợi nhờ thủ môn phải dè chừng bên đó, không phải nhờ sút sang đó nhiều hơn.
+===
+(a) If the kicker surely shoots left, the goalkeeper dives left and the kicker switches to the right ($0.9>0.6$). If the kicker surely shoots right, the goalkeeper dives right and the kicker switches to the left ($0.95>0.7$).
+
+(b) In equilibrium both must mix: if one player makes a sure choice, the other has a unique best reply, against (a). The goalkeeper is indifferent when $0.6p+0.9(1-p)=0.95p+0.7(1-p)$, that is $0.2=0.55p$, $p=\tfrac4{11}\approx0.364$. The kicker is indifferent when $0.6q+0.95(1-q)=0.9q+0.7(1-q)$, that is $0.25=0.55q$, $q=\tfrac5{11}\approx0.455$. The scoring probability is $0.9-0.3p\approx0.791$.
+
+(c) The goalkeeper is indifferent when $0.9-0.3p=0.7+0.3p$, so $p=\tfrac13$: the kicker shoots left **less often**. The goalkeeper dives left more often, $q=\tfrac12$. The scoring probability rises to $0.8$. A kicker who is better on the left gains because the goalkeeper has to guard that side, not by shooting there more.
+@@ ex 2
+**Ánh xạ của Nash.** Cho trò chơi hữu hạn, $g_i(s_i,\sigma)=\max\{0,\,u_i(s_i,\sigma_{-i})-u_i(\sigma)\}$ và
+$$T_i(\sigma)(s_i)=\frac{\sigma_i(s_i)+g_i(s_i,\sigma)}{1+\sum_{r\in S_i}g_i(r,\sigma)}.$$
+Chứng minh $T=(T_i)$ là ánh xạ liên tục từ $\prod_i\Delta(S_i)$ vào chính nó, và các điểm bất động của nó đúng là các cân bằng. Suy ra (a) chỉ từ định lý Brouwer.
+===
+**Nash's map.** In a finite game let $g_i(s_i,\sigma)=\max\{0,\,u_i(s_i,\sigma_{-i})-u_i(\sigma)\}$ and
+$$T_i(\sigma)(s_i)=\frac{\sigma_i(s_i)+g_i(s_i,\sigma)}{1+\sum_{r\in S_i}g_i(r,\sigma)}.$$
+Show that $T=(T_i)$ is a continuous map from $\prod_i\Delta(S_i)$ into itself and that its fixed points are exactly the equilibria. Deduce (a) from Brouwer's theorem alone.
+@@ hint
+$u_i(\sigma)$ là trung bình có trọng số của các $u_i(s_i,\sigma_{-i})$. Vậy trong các chiến lược được dùng, có ít nhất một chiến lược không tốt hơn trung bình.
+===
+$u_i(\sigma)$ is a weighted average of the $u_i(s_i,\sigma_{-i})$. So among the strategies in use, at least one is no better than the average.
+@@ sol
+Tử số không âm, và tổng theo $s_i$ của tử số bằng mẫu số, nên $T_i(\sigma)\in\Delta(S_i)$. $u_i$ là đa thức, $\max\{0,\cdot\}$ liên tục, mẫu số ít nhất là $1$, nên $T$ liên tục.
+
+Nếu $\sigma$ là cân bằng thì mọi $g_i(s_i,\sigma)=0$ và $T(\sigma)=\sigma$. Ngược lại, cho $T(\sigma)=\sigma$ và cố định $i$. Vì $u_i(\sigma)=\sum_{s_i}\sigma_i(s_i)u_i(s_i,\sigma_{-i})$, có $\bar s_i$ với $\sigma_i(\bar s_i)>0$ và $u_i(\bar s_i,\sigma_{-i})\le u_i(\sigma)$, tức $g_i(\bar s_i,\sigma)=0$. Khi đó $\sigma_i(\bar s_i)=\dfrac{\sigma_i(\bar s_i)}{1+\sum_rg_i(r,\sigma)}$, nên $\sum_rg_i(r,\sigma)=0$: không chiến lược thuần nào của $i$ tốt hơn $\sigma_i$. Điều này đúng với mọi $i$, nên $\sigma$ là cân bằng.
+
+$\prod_i\Delta(S_i)$ khác rỗng, compact, lồi. Brouwer cho một điểm bất động của $T$, tức một cân bằng.
+===
+The numerator is nonnegative, and its sum over $s_i$ equals the denominator, so $T_i(\sigma)\in\Delta(S_i)$. $u_i$ is a polynomial, $\max\{0,\cdot\}$ is continuous and the denominator is at least $1$, so $T$ is continuous.
+
+If $\sigma$ is an equilibrium, all $g_i(s_i,\sigma)=0$ and $T(\sigma)=\sigma$. Conversely, let $T(\sigma)=\sigma$ and fix $i$. Since $u_i(\sigma)=\sum_{s_i}\sigma_i(s_i)u_i(s_i,\sigma_{-i})$, there is $\bar s_i$ with $\sigma_i(\bar s_i)>0$ and $u_i(\bar s_i,\sigma_{-i})\le u_i(\sigma)$, that is $g_i(\bar s_i,\sigma)=0$. Then $\sigma_i(\bar s_i)=\dfrac{\sigma_i(\bar s_i)}{1+\sum_rg_i(r,\sigma)}$, so $\sum_rg_i(r,\sigma)=0$: no pure strategy of $i$ is better than $\sigma_i$. This holds for every $i$, so $\sigma$ is an equilibrium.
+
+$\prod_i\Delta(S_i)$ is nonempty, compact and convex. Brouwer gives a fixed point of $T$, that is an equilibrium.
+@@ ex 2
+**Cân bằng đối xứng.** Trò chơi hữu hạn đối xứng nếu mọi người có cùng tập $A$ và $u_i(a_i,a_{-i})=v(a_i;a_{-i})$ với cùng một hàm $v$ không đổi khi hoán vị các tọa độ của $a_{-i}$. (a) Chứng minh có $\sigma\in\Delta(A)$ sao cho mọi người cùng chơi $\sigma$ là một cân bằng. (b) Hai hãng cùng quyết định có gia nhập một thị trường không. Vào một mình được $2$, cùng vào thì mỗi hãng được $-1$, không vào được $0$. Tìm mọi cân bằng. Ở cân bằng đối xứng, xác suất cả hai cùng vào và không ai vào là bao nhiêu?
+===
+**Symmetric equilibria.** A finite game is symmetric if all players have the same set $A$ and $u_i(a_i,a_{-i})=v(a_i;a_{-i})$ for one function $v$ that does not change when the coordinates of $a_{-i}$ are permuted. (a) Show that there is $\sigma\in\Delta(A)$ such that everyone playing $\sigma$ is an equilibrium. (b) Two firms decide at the same time whether to enter a market. Entering alone gives $2$, entering together gives $-1$ each, staying out gives $0$. Find all equilibria. In the symmetric one, what are the probabilities that both enter and that nobody enters?
+@@ hint
+(a) Áp dụng Kakutani trên $\Delta(A)$, không phải trên $\Delta(A)^n$.
+===
+(a) Apply Kakutani on $\Delta(A)$, not on $\Delta(A)^n$.
+@@ sol
+(a) Với $\sigma\in\Delta(A)$, gọi $F(\sigma)$ là tập các $\tau\in\Delta(A)$ tối đa hóa $v(\tau;\sigma,\dots,\sigma)$, lợi ích của một người khi $n-1$ người kia cùng chơi $\sigma$. Hàm này liên tục theo $(\tau,\sigma)$ và tuyến tính theo $\tau$. Lập luận ở bước 1 cho thấy $F$ có giá trị khác rỗng, lồi và đồ thị đóng. $\Delta(A)$ khác rỗng, compact, lồi, nên có $\sigma\in F(\sigma)$. Do đối xứng, $\sigma$ là phản ứng tốt nhất của **mọi** người khi những người khác chơi $\sigma$.
+
+(b) Gọi $q$ là xác suất vào của hãng kia. Vào cho $2(1-q)-q=2-3q$, không vào cho $0$. Vào là tốt nhất khi $q\le\tfrac23$, không vào là tốt nhất khi $q\ge\tfrac23$. Các cân bằng: (vào, không vào), (không vào, vào), và mỗi hãng vào với xác suất $\tfrac23$. Cân bằng thuần đều không đối xứng. Ở cân bằng đối xứng, xác suất cùng vào là $\tfrac49$ và không ai vào là $\tfrac19$, dù hai hãng đều duy lý và biết hết về nhau.
+===
+(a) For $\sigma\in\Delta(A)$ let $F(\sigma)$ be the set of $\tau\in\Delta(A)$ that maximize $v(\tau;\sigma,\dots,\sigma)$, the payoff of one player when the other $n-1$ all play $\sigma$. This function is continuous in $(\tau,\sigma)$ and linear in $\tau$. The argument of step 1 shows that $F$ has nonempty convex values and a closed graph. $\Delta(A)$ is nonempty, compact and convex, so there is $\sigma\in F(\sigma)$. By symmetry, $\sigma$ is a best reply for **every** player when the others play $\sigma$.
+
+(b) Let $q$ be the other firm's probability of entry. Entering gives $2(1-q)-q=2-3q$ and staying out gives $0$. Entering is best when $q\le\tfrac23$ and staying out is best when $q\ge\tfrac23$. The equilibria are (enter, stay out), (stay out, enter), and entry with probability $\tfrac23$ by each firm. No pure equilibrium is symmetric. In the symmetric one, both enter with probability $\tfrac49$ and nobody enters with probability $\tfrac19$, although both firms are rational and know everything about each other.
+@@ ex 3
+**Trò chơi không có giá trị (Sion và Wolfe 1957).** Người 1 chọn $x\in[0,1]$, người 2 chọn $y\in[0,1]$. Người 1 được $K(x,y)$, người 2 được $-K(x,y)$, với $K=-1$ nếu $x<y<x+\tfrac12$, $K=0$ nếu $y=x$ hoặc $y=x+\tfrac12$, và $K=1$ trong các trường hợp còn lại. (a) Cho người 1 đặt xác suất $\tfrac13$ lên mỗi điểm $0,\tfrac12,1$. Chứng minh người 1 được ít nhất $\tfrac13$ trước mọi $y$. (b) Cho người 2 đặt xác suất $\tfrac17,\tfrac27,\tfrac47$ lên $\tfrac14,\tfrac12,1$. Chứng minh người 1 được nhiều nhất $\tfrac37$ với mọi $x$. (c) Chứng minh với mọi phân phối $F$ của người 1, có $y$ khiến người 1 được không quá $\tfrac13$. (d) Chứng minh với mọi phân phối $G$ của người 2, có $x$ cho người 1 ít nhất $\tfrac37$. (e) Suy ra không có cân bằng nào, kể cả hỗn hợp. Chứng minh của (c) trong định lý hỏng ở đâu?
+===
+**A game without a value (Sion and Wolfe 1957).** Player 1 chooses $x\in[0,1]$ and player 2 chooses $y\in[0,1]$. Player 1 gets $K(x,y)$ and player 2 gets $-K(x,y)$, where $K=-1$ if $x<y<x+\tfrac12$, $K=0$ if $y=x$ or $y=x+\tfrac12$, and $K=1$ otherwise. (a) Let player 1 put probability $\tfrac13$ on each of $0,\tfrac12,1$. Show that player 1 gets at least $\tfrac13$ against every $y$. (b) Let player 2 put probabilities $\tfrac17,\tfrac27,\tfrac47$ on $\tfrac14,\tfrac12,1$. Show that player 1 gets at most $\tfrac37$ from every $x$. (c) Show that for every distribution $F$ of player 1 there is a $y$ that holds player 1 to at most $\tfrac13$. (d) Show that for every distribution $G$ of player 2 there is an $x$ that gives player 1 at least $\tfrac37$. (e) Conclude that there is no equilibrium, not even a mixed one. Where does the proof of (c) in the theorem break down?
+@@ hint
+(c) Xét hai trường hợp $F([0,\tfrac12))\le\tfrac13$ và $>\tfrac13$.
+===
+(c) Consider the two cases $F([0,\tfrac12))\le\tfrac13$ and $>\tfrac13$.
+@@ hint
+(d) Thử $x=1$, $x=0$, và $x$ nhỏ hơn $\tfrac12$ một chút.
+===
+(d) Try $x=1$, $x=0$, and $x$ slightly below $\tfrac12$.
+@@ sol
+(a) Tổng $K(0,y)+K(\tfrac12,y)+K(1,y)$ bằng $0+1+1=2$ khi $y=0$; $-1+1+1=1$ khi $0<y<\tfrac12$; $0+0+1=1$ khi $y=\tfrac12$; $1-1+1=1$ khi $\tfrac12<y<1$; $1+0+0=1$ khi $y=1$. Chia cho $3$: luôn $\ge\tfrac13$.
+
+(b) $K(x,\tfrac14)+2K(x,\tfrac12)+4K(x,1)$ bằng $3$ khi $x=0$; $1$ khi $0<x<\tfrac14$; $2$ khi $x=\tfrac14$; $3$ khi $\tfrac14<x<\tfrac12$; $1$ khi $x=\tfrac12$; $-1$ khi $\tfrac12<x<1$; $3$ khi $x=1$. Chia cho $7$: luôn $\le\tfrac37$.
+
+(c) Nếu $F([0,\tfrac12))\le\tfrac13$, chọn $y=1$. $K(x,1)$ bằng $1$ khi $x<\tfrac12$ và không dương khi $x\ge\tfrac12$, nên người 1 được không quá $F([0,\tfrac12))\le\tfrac13$. Nếu $F([0,\tfrac12))>\tfrac13$, thì vì $[0,y)$ tăng tới $[0,\tfrac12)$ khi $y\uparrow\tfrac12$, có $y<\tfrac12$ với $F([0,y))>\tfrac13$. Với $x<y$ thì $x<y<\tfrac12\le x+\tfrac12$, nên $K=-1$. Người 1 được không quá $1-2F([0,y))<\tfrac13$.
+
+(d) Đặt $c=G(\{1\})$. Nếu $c\le\tfrac47$: $x=1$ cho $1-c\ge\tfrac37$. Nếu $c>\tfrac47$ và $G((0,\tfrac12))\le\tfrac17$: $x=0$ cho $G((\tfrac12,1])-G((0,\tfrac12))\ge c-\tfrac17>\tfrac37$. Còn lại $c>\tfrac47$ và $G((0,\tfrac12))>\tfrac17$, nên $G([\tfrac12,1))<\tfrac27$. Lấy $x=\tfrac12-\delta$. $K(x,y)=1$ khi $y<x$ và khi $y>1-\delta$, và $K\ge-1$ ở chỗ còn lại, nên người 1 được ít nhất $G([0,\tfrac12-\delta))+c-G([\tfrac12-\delta,1-\delta])$. Khi $\delta\downarrow0$, số này tiến tới $G([0,\tfrac12))+c-G([\tfrac12,1))=1-2G([\tfrac12,1))>\tfrac37$. Vậy với $\delta$ đủ nhỏ, người 1 được hơn $\tfrac37$.
+
+(e) Giả sử $(F,G)$ là cân bằng và $w$ là lợi ích của người 1. Người 2 không hạ được $w$, nên $w\le\tfrac13$ theo (c). Người 1 không tăng được $w$, nên $w\ge\tfrac37$ theo (d). Mâu thuẫn. $K$ gián đoạn trên hai đường $y=x$ và $y=x+\tfrac12$. Cân bằng trên lưới vẫn có, và vẫn có dãy con hội tụ yếu, nhưng lợi ích không còn đi theo giới hạn, nên bước 6 hỏng.
+===
+(a) The sum $K(0,y)+K(\tfrac12,y)+K(1,y)$ is $0+1+1=2$ for $y=0$; $-1+1+1=1$ for $0<y<\tfrac12$; $0+0+1=1$ for $y=\tfrac12$; $1-1+1=1$ for $\tfrac12<y<1$; $1+0+0=1$ for $y=1$. Divide by $3$: always $\ge\tfrac13$.
+
+(b) $K(x,\tfrac14)+2K(x,\tfrac12)+4K(x,1)$ is $3$ for $x=0$; $1$ for $0<x<\tfrac14$; $2$ for $x=\tfrac14$; $3$ for $\tfrac14<x<\tfrac12$; $1$ for $x=\tfrac12$; $-1$ for $\tfrac12<x<1$; $3$ for $x=1$. Divide by $7$: always $\le\tfrac37$.
+
+(c) If $F([0,\tfrac12))\le\tfrac13$, choose $y=1$. $K(x,1)$ is $1$ for $x<\tfrac12$ and not positive for $x\ge\tfrac12$, so player 1 gets at most $F([0,\tfrac12))\le\tfrac13$. If $F([0,\tfrac12))>\tfrac13$, then, since $[0,y)$ increases to $[0,\tfrac12)$ as $y\uparrow\tfrac12$, there is $y<\tfrac12$ with $F([0,y))>\tfrac13$. For $x<y$, $x<y<\tfrac12\le x+\tfrac12$, so $K=-1$. Player 1 gets at most $1-2F([0,y))<\tfrac13$.
+
+(d) Let $c=G(\{1\})$. If $c\le\tfrac47$, then $x=1$ gives $1-c\ge\tfrac37$. If $c>\tfrac47$ and $G((0,\tfrac12))\le\tfrac17$, then $x=0$ gives $G((\tfrac12,1])-G((0,\tfrac12))\ge c-\tfrac17>\tfrac37$. There remains $c>\tfrac47$ and $G((0,\tfrac12))>\tfrac17$, so that $G([\tfrac12,1))<\tfrac27$. Take $x=\tfrac12-\delta$. $K(x,y)=1$ for $y<x$ and for $y>1-\delta$, and $K\ge-1$ elsewhere, so player 1 gets at least $G([0,\tfrac12-\delta))+c-G([\tfrac12-\delta,1-\delta])$. As $\delta\downarrow0$ this tends to $G([0,\tfrac12))+c-G([\tfrac12,1))=1-2G([\tfrac12,1))>\tfrac37$. So for small $\delta$ player 1 gets more than $\tfrac37$.
+
+(e) Suppose that $(F,G)$ is an equilibrium and $w$ is the payoff of player 1. Player 2 cannot lower $w$, so $w\le\tfrac13$ by (c). Player 1 cannot raise $w$, so $w\ge\tfrac37$ by (d). Contradiction. $K$ is discontinuous on the two lines $y=x$ and $y=x+\tfrac12$. Grid equilibria still exist, and so do weakly convergent subsequences, but payoffs no longer follow the limit, so step 6 fails.
+@@ note $\sigma_i$
+chiến lược hỗn hợp của người $i$ (không phải hệ số CRRA)
+===
+mixed strategy of player $i$ (not the CRRA coefficient)
+@@ note $B_i,\ B$
+tập phản ứng tốt nhất của $i$, và tích của các tập đó
+===
+best replies of $i$, and the product of these sets
+@@ note $E(u)$
+tập cân bằng hỗn hợp khi véctơ lợi ích là $u$
+===
+set of mixed equilibria when the payoff vector is $u$
+@@ src nash-1951 | Theorem 1 (existence); condition (4) on used strategies | - | 288 | - | verified
+@@ src nash-1951 | Theorem 2 (symmetric equilibrium) | - | 289 | - | verified
+@@ src yildiz-14126 | Theorem 2.4 and Corollary 2.1 (existence); Theorem 2.5 (uhc); Theorem 2.6 (better-reply security) | - | 38 | 2.2 | verified
+@@ src glicksberg-1952 | Existence for continuous games on compact strategy spaces | - | 173 | 2 | verified
+@@ src ocw-6254-l5 | Theorems of Nash, of Debreu, Glicksberg and Fan, and of Glicksberg (slides 10, 20, 27) | 20 | - | - | verified
+@@ src harsanyi-1973-oddness | Abstract | - | 235 | - | verified
+@@ src aspect-ewerhart-2022 | Section 2 (kernel and the values 1/3 and 3/7); Abstract | - | - | 2 | verified
+@@ src dasgupta-maskin-1986 | Applications to price competition, location and insurance | - | 27 | - | to_check

@@ -1,0 +1,314 @@
+@@ id minimax-zero-sum | minimax-zero-sum | 2 | 2.3 | 3 | lp-duality nash-existence
+@@ title
+Trò chơi tổng bằng không và định lý minimax
+===
+Zero-sum games and the minimax theorem
+@@ hook
+Người sút phạt đền sợ nhất là bị đoán trước. Giả sử thủ môn biết chính xác xác suất sút trái và sút phải của họ, chỉ không biết cú sút cụ thể. Người sút mất bao nhiêu so với khi chính họ là người biết trước xác suất của thủ môn?
+===
+A penalty taker fears being predicted. Suppose the goalkeeper knows exactly the kicker's probabilities of shooting left and right, just not the actual shot. How much does the kicker lose, compared with being the one who knows the goalkeeper's probabilities?
+@@ intuition
+Khi phần được của người này là phần mất của người kia, có hai con số tự nhiên. Một là mức mà người 1 tự bảo đảm được, dù đối thủ đọc được kế hoạch của họ. Hai là mức mà người 2 giữ được người 1 không vượt quá, dù người 1 đọc được kế hoạch của người 2. Số đầu không bao giờ lớn hơn số sau: biết trước thì không thiệt.
+
+Định lý minimax nói rằng khi được trộn, hai số này bằng nhau. Bị lộ xác suất không làm mất gì, miễn là chọn đúng xác suất. Con số chung là giá trị của trò chơi, và ai cũng có thể tính chiến lược an toàn của mình mà không cần đoán về đối thủ.
+
+Hai người cũng có thể đi tới đó mà không cần tính. Nếu mỗi người tăng dần trọng số cho những hành động đã có kết quả tốt, trung bình cách chơi của họ tiến tới chiến lược an toàn.
+===
+When one player's gain is the other's loss, two numbers are natural. One is what player 1 can guarantee even if the opponent reads the plan. The other is the level above which player 2 can keep player 1 from going, even if player 1 reads the plan of player 2. The first is never larger than the second: knowing in advance does not hurt.
+
+The minimax theorem says that with mixing allowed the two numbers are equal. Having one's probabilities revealed costs nothing, provided they are the right ones. The common number is the value of the game, and each player can compute a safe strategy without guessing about the opponent.
+
+The players can also get there without computing. If each gradually raises the weight on actions that have done well, their average play approaches the safe strategies.
+@@ def trò chơi ma trận | matrix game
+$A$ là ma trận $m\times n$. Người 1 chọn hàng, người 2 chọn cột; người 1 được $a_{ij}$, người 2 được $-a_{ij}$. Chiến lược hỗn hợp: $x\in\Delta_m$, $y\in\Delta_n$, với $\Delta_k=\{z\in\mathbb{R}^k_+:\sum_iz_i=1\}$. Người 1 được kỳ vọng $x^\top Ay$.
+===
+$A$ is an $m\times n$ matrix. Player 1 picks a row, player 2 a column; player 1 gets $a_{ij}$ and player 2 gets $-a_{ij}$. Mixed strategies are $x\in\Delta_m$, $y\in\Delta_n$, with $\Delta_k=\{z\in\mathbb{R}^k_+:\sum_iz_i=1\}$. The expected payoff of player 1 is $x^\top Ay$.
+@@ def mức bảo đảm, chiến lược tối ưu | security level, optimal strategy
+$x$ bảo đảm $\min_{y\in\Delta_n}x^\top Ay=\min_j(x^\top A)_j$, vì một hàm tuyến tính trên đơn hình đạt cực tiểu tại một đỉnh. $y$ giữ người 1 không quá $\max_{x\in\Delta_m}x^\top Ay=\max_i(Ay)_i$. Chiến lược tối ưu (chiến lược an toàn) của người 1 là $x$ có mức bảo đảm lớn nhất, của người 2 là $y$ có mức chặn nhỏ nhất. Gọi các tập đó là $X^*$, $Y^*$.
+===
+$x$ guarantees $\min_{y\in\Delta_n}x^\top Ay=\min_j(x^\top A)_j$, because a linear function on a simplex attains its minimum at a vertex. $y$ holds player 1 to $\max_{x\in\Delta_m}x^\top Ay=\max_i(Ay)_i$. An optimal (security) strategy of player 1 is an $x$ with the largest guarantee, and one of player 2 is a $y$ with the smallest cap. These sets are $X^*$ and $Y^*$.
+@@ def trọng số nhân | multiplicative weights
+Trò chơi được lặp $T$ vòng, $x^1$ và $y^1$ là phân phối đều. Ở vòng $t$, người 1 chơi $x_i^t$ tỷ lệ với $\exp\big(\eta_1\sum_{s<t}(Ay^s)_i\big)$, người 2 chơi $y_j^t$ tỷ lệ với $\exp\big(-\eta_2\sum_{s<t}(A^\top x^s)_j\big)$. Trung bình: $\bar x=\frac1T\sum_tx^t$, $\bar y=\frac1T\sum_ty^t$.
+===
+The game is repeated for $T$ rounds, and $x^1$, $y^1$ are uniform. In round $t$ player 1 plays $x_i^t$ proportional to $\exp\big(\eta_1\sum_{s<t}(Ay^s)_i\big)$ and player 2 plays $y_j^t$ proportional to $\exp\big(-\eta_2\sum_{s<t}(A^\top x^s)_j\big)$. Averages: $\bar x=\frac1T\sum_tx^t$, $\bar y=\frac1T\sum_ty^t$.
+@@ statement
+(a) **Luôn đúng.** Với mọi tập khác rỗng $X,Y$ và mọi hàm $f:X\times Y\to\mathbb{R}$:
+$$\sup_{x\in X}\inf_{y\in Y}f(x,y)\le\inf_{y\in Y}\sup_{x\in X}f(x,y).$$
+
+(b) **Von Neumann.** Với mọi ma trận $A$,
+$$\max_{x\in\Delta_m}\min_{y\in\Delta_n}x^\top Ay=\min_{y\in\Delta_n}\max_{x\in\Delta_m}x^\top Ay.$$
+Số chung $v$ gọi là giá trị của trò chơi.
+
+(c) **Cân bằng là cặp chiến lược tối ưu.** $(x,y)$ là cân bằng Nash khi và chỉ khi $x\in X^*$ và $y\in Y^*$. Mọi cân bằng cho người 1 đúng $v$. Nếu $(x,y)$ và $(x',y')$ là cân bằng thì $(x,y')$ và $(x',y)$ cũng vậy. $X^*$ và $Y^*$ là các đa diện lồi (polytope) khác rỗng.
+
+(d) **Học không hối tiếc.** Cho $a_{ij}\in[0,1]$, $\eta_1=\sqrt{8\ln m/T}$, $\eta_2=\sqrt{8\ln n/T}$. Khi cả hai dùng trọng số nhân,
+$$\max_i(A\bar y)_i-\min_j(\bar x^\top A)_j\le\varepsilon_T,\qquad\varepsilon_T=\sqrt{\frac{\ln m}{2T}}+\sqrt{\frac{\ln n}{2T}}.$$
+Vì vậy ở $(\bar x,\bar y)$ không ai lợi thêm quá $\varepsilon_T$ khi đổi chiến lược, và $\bar x$ bảo đảm ít nhất $v-\varepsilon_T$.
+===
+(a) **Always true.** For all nonempty sets $X,Y$ and every function $f:X\times Y\to\mathbb{R}$,
+$$\sup_{x\in X}\inf_{y\in Y}f(x,y)\le\inf_{y\in Y}\sup_{x\in X}f(x,y).$$
+
+(b) **Von Neumann.** For every matrix $A$,
+$$\max_{x\in\Delta_m}\min_{y\in\Delta_n}x^\top Ay=\min_{y\in\Delta_n}\max_{x\in\Delta_m}x^\top Ay.$$
+The common number $v$ is the value of the game.
+
+(c) **Equilibria are pairs of optimal strategies.** $(x,y)$ is a Nash equilibrium if and only if $x\in X^*$ and $y\in Y^*$. Every equilibrium gives player 1 exactly $v$. If $(x,y)$ and $(x',y')$ are equilibria, so are $(x,y')$ and $(x',y)$. $X^*$ and $Y^*$ are nonempty convex polytopes.
+
+(d) **No-regret learning.** Let $a_{ij}\in[0,1]$, $\eta_1=\sqrt{8\ln m/T}$, $\eta_2=\sqrt{8\ln n/T}$. When both players use multiplicative weights,
+$$\max_i(A\bar y)_i-\min_j(\bar x^\top A)_j\le\varepsilon_T,\qquad\varepsilon_T=\sqrt{\frac{\ln m}{2T}}+\sqrt{\frac{\ln n}{2T}}.$$
+So at $(\bar x,\bar y)$ nobody gains more than $\varepsilon_T$ by switching, and $\bar x$ guarantees at least $v-\varepsilon_T$.
+@@ cond zerosum | Tổng lợi ích bằng không (cho (c), (d)) | Payoffs sum to zero (for (c), (d))
+@@ role
+Khiến việc hạ thấp người 1 trùng với việc làm lợi cho người 2. Vì vậy phòng thủ trước điều tệ nhất cũng là phản ứng đúng trước một đối thủ duy lý.
+===
+It makes lowering player 1's payoff the same as raising player 2's. So preparing for the worst is also the right reply to a rational opponent.
+@@ counter
+Hai người muốn gặp nhau nhưng thích hai nơi khác nhau: lợi ích $(2,1)$ nếu cùng chọn nơi thứ nhất, $(1,2)$ nếu cùng chọn nơi thứ hai, $(0,0)$ nếu lệch nhau. Người 1 chọn nơi thứ nhất với xác suất $x$ thì bảo đảm $\min\{2x,1-x\}$, lớn nhất là $\tfrac23$ tại $x=\tfrac13$. Tương tự người 2 chọn nơi thứ nhất với xác suất $\tfrac23$ và bảo đảm $\tfrac23$. Cặp này không phải cân bằng: trước $\tfrac23$, nơi thứ nhất cho người 1 $\tfrac43$, nơi thứ hai chỉ cho $\tfrac13$. Cân bằng cũng không thay được cho nhau: ghép lựa chọn của người 1 ở cân bằng này với lựa chọn của người 2 ở cân bằng kia được $(0,0)$.
+===
+Two people want to meet but prefer different places: payoffs are $(2,1)$ if both choose the first place, $(1,2)$ if both choose the second, and $(0,0)$ if they differ. If player 1 chooses the first place with probability $x$, the guarantee is $\min\{2x,1-x\}$, at most $\tfrac23$, at $x=\tfrac13$. Likewise player 2 chooses the first place with probability $\tfrac23$ and guarantees $\tfrac23$. This pair is not an equilibrium: against $\tfrac23$ the first place gives player 1 $\tfrac43$ and the second only $\tfrac13$. Equilibria are not interchangeable either: player 1's choice from one pure equilibrium with player 2's choice from the other gives $(0,0)$.
+@@ weaker
+Thêm vào lợi ích của người 2 một số $b_i$ chỉ phụ thuộc hàng, hoặc nhân nó với $\alpha>0$, không đổi phản ứng tốt nhất. Vậy khi lợi ích người 2 là $-\alpha a_{ij}+b_i$, tập cân bằng vẫn là $X^*\times Y^*$. Trò chơi có tổng không đổi là một trường hợp.
+===
+Adding to player 2's payoff a number $b_i$ that depends only on the row, or multiplying it by $\alpha>0$, does not change best replies. So when player 2's payoff is $-\alpha a_{ij}+b_i$, the set of equilibria is still $X^*\times Y^*$. Constant-sum games are one case.
+@@ cond mixed | Được dùng chiến lược hỗn hợp (cho (b)) | Mixed strategies are allowed (for (b))
+@@ role
+Làm cho các tập lựa chọn lồi và lợi ích tuyến tính theo từng người, nhờ đó đối ngẫu tuyến tính áp dụng được.
+===
+It makes the choice sets convex and payoffs linear in each player's strategy, so that linear programming duality applies.
+@@ counter
+Đá phạt đền ở thẻ Tồn tại cân bằng Nash, $A=\begin{pmatrix}0{,}6&0{,}95\\0{,}9&0{,}7\end{pmatrix}$. Với chiến lược thuần, người sút bảo đảm nhiều nhất $\max\{0{,}6;\,0{,}7\}=0{,}7$, thủ môn giữ được tốt nhất ở $\min\{0{,}9;\,0{,}95\}=0{,}9$. Khoảng cách là $0{,}2$. Khi được trộn, cả hai số bằng $\tfrac{87}{110}\approx0{,}791$.
+===
+The penalty kick of the card on existence of Nash equilibrium, $A=\begin{pmatrix}0.6&0.95\\0.9&0.7\end{pmatrix}$. With pure strategies the kicker guarantees at most $\max\{0.6,\,0.7\}=0.7$ and the goalkeeper's best cap is $\min\{0.9,\,0.95\}=0.9$. The gap is $0.2$. With mixing both numbers equal $\tfrac{87}{110}\approx0.791$.
+@@ weaker
+Điều cần là tập lồi và hàm lõm theo $x$, lồi theo $y$, không cần tuyến tính (bài tập 4). Sion (1958) chỉ đòi hỏi $f$ tựa lõm và nửa liên tục trên theo $x$, tựa lồi và nửa liên tục dưới theo $y$, và một trong hai tập lồi là compact; khi đó $\sup\inf=\inf\sup$. (Trích dẫn.)
+===
+What is needed is convex sets and a function concave in $x$ and convex in $y$, not linearity (exercise 4). Sion (1958) only asks that $f$ be quasiconcave and upper semicontinuous in $x$, quasiconvex and lower semicontinuous in $y$, and that one of the two convex sets be compact; then $\sup\inf=\inf\sup$. (Cited.)
+@@ cond - | Hữu hạn chiến lược thuần (cho (b)) | Finitely many pure strategies (for (b))
+@@ role
+Để bài toán là một quy hoạch tuyến tính hữu hạn. Với vô hạn chiến lược, cần thêm liên tục.
+===
+It makes the problem a finite linear program. With infinitely many strategies, continuity has to be added.
+@@ counter
+Trò chơi Sion–Wolfe trên $[0,1]^2$ (thẻ Tồn tại cân bằng Nash, bài tập 4): dù được trộn tùy ý, người 1 chỉ bảo đảm được $\tfrac13$, còn người 2 chỉ giữ được ở $\tfrac37$. Lợi ích ở đó gián đoạn.
+===
+The Sion–Wolfe game on $[0,1]^2$ (card on existence of Nash equilibrium, exercise 4): even with arbitrary mixing player 1 guarantees only $\tfrac13$ and player 2 holds player 1 only to $\tfrac37$. Payoffs there are discontinuous.
+@@ weaker
+Nếu hai tập chiến lược là không gian metric compact và lợi ích liên tục, thẻ Tồn tại cân bằng Nash, phần (c), cho một cân bằng hỗn hợp $(\mu,\nu)$ với lợi ích $w$. Khi đó $\inf\sup\le w\le\sup\inf$, nên cùng với (a), hai số bằng nhau.
+===
+If both strategy sets are compact metric spaces and payoffs are continuous, the card on existence of Nash equilibrium, part (c), gives a mixed equilibrium $(\mu,\nu)$ with payoff $w$. Then $\inf\sup\le w\le\sup\inf$, so together with (a) the two numbers are equal.
+@@ sketch
+(b): viết bài toán của người 2 như một quy hoạch tuyến tính. Bài toán đối ngẫu của nó chính là bài toán của người 1, nên đối ngẫu mạnh là đẳng thức cần chứng minh. (c): kẹp $x^\top Ay$ giữa mức bảo đảm và mức chặn, cả hai bằng $v$. (d): theo dõi tổng các trọng số. Nó tăng chậm nếu người chơi được ít, nhưng ít nhất phải bằng trọng số của hành động tốt nhất, nên không thể thua hành động đó nhiều. Cộng độ hối tiếc của hai người, lợi ích thực tế triệt tiêu.
+===
+(b): write player 2's problem as a linear program. Its dual is exactly player 1's problem, so strong duality is the equality to be shown. (c): squeeze $x^\top Ay$ between the guarantee and the cap, both equal to $v$. (d): follow the sum of the weights. It grows slowly if the player earns little, but it is at least the weight of the best action, so the player cannot fall far behind that action. Adding the regrets of the two players, realized payoffs cancel.
+@@ step
+**Bước 1.** (a).
+--
+Với mọi $x_0\in X$, $y_0\in Y$: $\inf_yf(x_0,y)\le f(x_0,y_0)\le\sup_xf(x,y_0)$. Lấy sup theo $x_0$ ở vế trái, rồi inf theo $y_0$ ở vế phải.
+===
+**Step 1.** (a).
+--
+For all $x_0\in X$, $y_0\in Y$, $\inf_yf(x_0,y)\le f(x_0,y_0)\le\sup_xf(x,y_0)$. Take the sup over $x_0$ on the left, then the inf over $y_0$ on the right.
+@@ step 2,3
+**Bước 2.** (b).
+--
+Cộng cùng một hằng số $k$ vào mọi $a_{ij}$ làm $x^\top Ay$, và do đó cả hai vế, tăng đúng $k$. Vậy có thể coi mọi $a_{ij}>0$. Xét cặp bài toán của thẻ Đối ngẫu trong quy hoạch tuyến tính, với $b=\mathbf 1_m$, $c=\mathbf 1_n$:
+$$\max\ \mathbf 1\cdot p\ \text{ s.t. }Ap\le\mathbf 1,\ p\ge0;\qquad\min\ \mathbf 1\cdot q\ \text{ s.t. }A^\top q\ge\mathbf 1,\ q\ge0.$$
+$p=0$ khả thi. Vì $A>0$, $Ap\le\mathbf 1$ buộc $p_j\le1/a_{1j}$, nên mục tiêu bị chặn. Theo phần (b) của thẻ đó, có nghiệm $p,q$ với $\mathbf 1\cdot p=\mathbf 1\cdot q=w$. Vì $p$ dương đủ nhỏ cũng khả thi, $w>0$. Đặt $y^*=p/w\in\Delta_n$, $x^*=q/w\in\Delta_m$. Khi đó mọi tọa độ của $Ay^*$ không quá $\tfrac1w$ và mọi tọa độ của $A^\top x^*$ không dưới $\tfrac1w$:
+$$\min_y\max_xx^\top Ay\le\max_i(Ay^*)_i\le\tfrac1w\le\min_j(x^{*\top}A)_j\le\max_x\min_yx^\top Ay.$$
+Các max, min đạt được vì $\min_j(x^\top A)_j$ và $\max_i(Ay)_i$ liên tục trên các đơn hình compact. Cùng với (a), mọi dấu là đẳng thức và $v=\tfrac1w$.
+===
+**Step 2.** (b).
+--
+Adding the same constant $k$ to every $a_{ij}$ raises $x^\top Ay$, and hence both sides, by exactly $k$. So assume that all $a_{ij}>0$. Consider the pair of problems of the card on linear programming duality, with $b=\mathbf 1_m$, $c=\mathbf 1_n$:
+$$\max\ \mathbf 1\cdot p\ \text{ s.t. }Ap\le\mathbf 1,\ p\ge0;\qquad\min\ \mathbf 1\cdot q\ \text{ s.t. }A^\top q\ge\mathbf 1,\ q\ge0.$$
+$p=0$ is feasible. Since $A>0$, $Ap\le\mathbf 1$ forces $p_j\le1/a_{1j}$, so the objective is bounded. By part (b) of that card there are solutions $p,q$ with $\mathbf 1\cdot p=\mathbf 1\cdot q=w$. Small positive $p$ are also feasible, so $w>0$. Put $y^*=p/w\in\Delta_n$ and $x^*=q/w\in\Delta_m$. Then every coordinate of $Ay^*$ is at most $\tfrac1w$ and every coordinate of $A^\top x^*$ is at least $\tfrac1w$:
+$$\min_y\max_xx^\top Ay\le\max_i(Ay^*)_i\le\tfrac1w\le\min_j(x^{*\top}A)_j\le\max_x\min_yx^\top Ay.$$
+The maxima and minima are attained because $\min_j(x^\top A)_j$ and $\max_i(Ay)_i$ are continuous on compact simplices. Together with (a), all signs are equalities and $v=\tfrac1w$.
+@@ step 1,2,3
+**Bước 3.** (c).
+--
+Cho $x\in X^*$, $y\in Y^*$. Theo (b), $v=\min_j(x^\top A)_j\le x^\top Ay\le\max_i(Ay)_i=v$. Vậy $x^\top Ay=v$. Người 1 không được hơn $\max_i(Ay)_i=v$ trước $y$, và người 2 không hạ được người 1 dưới $\min_j(x^\top A)_j=v$ trước $x$. Đó là cân bằng.
+
+Ngược lại, cho $(x,y)$ là cân bằng và $w=x^\top Ay$. Người 1 không tăng được: $w=\max_i(Ay)_i\ge v$. Người 2 được $-x^\top Ay$ và không tăng được: $w=\min_j(x^\top A)_j\le v$. Vậy $w=v$, $x$ bảo đảm $v$ và $y$ chặn ở $v$: $x\in X^*$, $y\in Y^*$.
+
+Tập cân bằng là tích $X^*\times Y^*$, nên đổi chéo được. $X^*=\{x\in\Delta_m:(x^\top A)_j\ge v\ \forall j\}$ và $Y^*=\{y\in\Delta_n:(Ay)_i\le v\ \forall i\}$ là các tập bị chặn cho bởi hữu hạn bất đẳng thức tuyến tính, khác rỗng theo bước 2.
+===
+**Step 3.** (c).
+--
+Let $x\in X^*$, $y\in Y^*$. By (b), $v=\min_j(x^\top A)_j\le x^\top Ay\le\max_i(Ay)_i=v$. So $x^\top Ay=v$. Player 1 cannot get more than $\max_i(Ay)_i=v$ against $y$, and player 2 cannot push player 1 below $\min_j(x^\top A)_j=v$ against $x$. This is an equilibrium.
+
+Conversely, let $(x,y)$ be an equilibrium and $w=x^\top Ay$. Player 1 cannot improve: $w=\max_i(Ay)_i\ge v$. Player 2 gets $-x^\top Ay$ and cannot improve: $w=\min_j(x^\top A)_j\le v$. So $w=v$, $x$ guarantees $v$ and $y$ caps at $v$: $x\in X^*$, $y\in Y^*$.
+
+The set of equilibria is the product $X^*\times Y^*$, hence the interchange. $X^*=\{x\in\Delta_m:(x^\top A)_j\ge v\ \forall j\}$ and $Y^*=\{y\in\Delta_n:(Ay)_i\le v\ \forall i\}$ are bounded sets given by finitely many linear inequalities, nonempty by step 2.
+@@ step 3
+**Bước 4.** Biên hối tiếc: với mọi dãy $g^1,\dots,g^T\in[0,1]^m$, kể cả khi $g^t$ được chọn sau khi thấy $x^1,\dots,x^t$, nếu $x_i^t$ tỷ lệ với $\exp(\eta\sum_{s<t}g_i^s)$ và $\eta=\sqrt{8\ln m/T}$ thì $\max_i\sum_tg_i^t-\sum_tx^t\cdot g^t\le\sqrt{\tfrac{T\ln m}2}$.
+--
+*Bổ đề (Hoeffding).* Nếu $Z\in[0,1]$ là biến ngẫu nhiên thì $\psi(\eta)=\ln Ee^{\eta Z}\le\eta EZ+\tfrac{\eta^2}8$. Thật vậy $\psi(0)=0$, $\psi'(0)=EZ$, và $\psi''(\eta)$ là phương sai của $Z$ dưới phân phối có trọng số tỷ lệ với $e^{\eta Z}$. Một biến trên $[0,1]$ có phương sai không quá $E(Z-\tfrac12)^2\le\tfrac14$. Khai triển Taylor bậc hai cho kết luận.
+
+Nếu $m=1$ thì hối tiếc bằng $0$. Cho $m\ge2$. Đặt $W_t=\sum_i\exp(\eta\sum_{s\le t}g_i^s)$, $W_0=m$. Khi đó $\dfrac{W_t}{W_{t-1}}=\sum_ix_i^te^{\eta g_i^t}$, nên theo bổ đề $\ln W_t-\ln W_{t-1}\le\eta\,x^t\cdot g^t+\tfrac{\eta^2}8$. Cộng theo $t$, và dùng $\ln W_T\ge\eta\max_i\sum_tg_i^t$:
+$$\eta\max_i\sum_tg_i^t-\ln m\le\eta\sum_tx^t\cdot g^t+\frac{\eta^2T}8.$$
+Chia cho $\eta$: hối tiếc không quá $\tfrac{\ln m}\eta+\tfrac{\eta T}8$, và với $\eta$ đã chọn số này là $\sqrt{T\ln m/2}$.
+===
+**Step 4.** The regret bound: for every sequence $g^1,\dots,g^T\in[0,1]^m$, even if $g^t$ is chosen after seeing $x^1,\dots,x^t$, if $x_i^t$ is proportional to $\exp(\eta\sum_{s<t}g_i^s)$ and $\eta=\sqrt{8\ln m/T}$, then $\max_i\sum_tg_i^t-\sum_tx^t\cdot g^t\le\sqrt{\tfrac{T\ln m}2}$.
+--
+*Lemma (Hoeffding).* If $Z\in[0,1]$ is a random variable, then $\psi(\eta)=\ln Ee^{\eta Z}\le\eta EZ+\tfrac{\eta^2}8$. Indeed $\psi(0)=0$, $\psi'(0)=EZ$, and $\psi''(\eta)$ is the variance of $Z$ under the distribution reweighted in proportion to $e^{\eta Z}$. A variable on $[0,1]$ has variance at most $E(Z-\tfrac12)^2\le\tfrac14$. A second-order Taylor expansion gives the claim.
+
+If $m=1$ the regret is $0$. Let $m\ge2$. Put $W_t=\sum_i\exp(\eta\sum_{s\le t}g_i^s)$, $W_0=m$. Then $\dfrac{W_t}{W_{t-1}}=\sum_ix_i^te^{\eta g_i^t}$, so by the lemma $\ln W_t-\ln W_{t-1}\le\eta\,x^t\cdot g^t+\tfrac{\eta^2}8$. Add over $t$ and use $\ln W_T\ge\eta\max_i\sum_tg_i^t$:
+$$\eta\max_i\sum_tg_i^t-\ln m\le\eta\sum_tx^t\cdot g^t+\frac{\eta^2T}8.$$
+Divide by $\eta$: the regret is at most $\tfrac{\ln m}\eta+\tfrac{\eta T}8$, which equals $\sqrt{T\ln m/2}$ for the chosen $\eta$.
+@@ step 1,3
+**Bước 5.** (d), và chứng minh thứ hai cho (b).
+--
+Áp dụng bước 4 cho người 1 với $g^t=Ay^t$, và cho người 2 với $g^t=\mathbf 1-A^\top x^t$ (thêm hằng số không đổi trọng số đã chuẩn hóa). Chia cho $T$:
+$$\max_i(A\bar y)_i-\frac1T\sum_tx^{t\top}Ay^t\le\sqrt{\frac{\ln m}{2T}},\qquad\frac1T\sum_tx^{t\top}Ay^t-\min_j(\bar x^\top A)_j\le\sqrt{\frac{\ln n}{2T}}.$$
+Cộng lại, trung bình thực tế triệt tiêu vì người 2 mất đúng những gì người 1 được. Đó là bất đẳng thức trong (d). $\bar x^\top A\bar y$ nằm giữa $\min_j(\bar x^\top A)_j$ và $\max_i(A\bar y)_i$, nên đổi chiến lược lợi không quá $\varepsilon_T$. Vì $\max_i(A\bar y)_i\ge v$, $\bar x$ bảo đảm ít nhất $v-\varepsilon_T$.
+
+Bất đẳng thức này được chứng minh mà không dùng (b). Nó cho $\min_y\max_x-\max_x\min_y\le\varepsilon_T$ với mọi $T$. Cho $T\to\infty$ và dùng (a) thì được (b), cho ma trận có phần tử trong $[0,1]$. Ma trận bất kỳ quy về trường hợp này bằng cách cộng hằng số và nhân với một số dương.
+===
+**Step 5.** (d), and a second proof of (b).
+--
+Apply step 4 to player 1 with $g^t=Ay^t$ and to player 2 with $g^t=\mathbf 1-A^\top x^t$ (an added constant does not change normalized weights). Divide by $T$:
+$$\max_i(A\bar y)_i-\frac1T\sum_tx^{t\top}Ay^t\le\sqrt{\frac{\ln m}{2T}},\qquad\frac1T\sum_tx^{t\top}Ay^t-\min_j(\bar x^\top A)_j\le\sqrt{\frac{\ln n}{2T}}.$$
+In the sum the realized average cancels, because player 2 loses exactly what player 1 gains. This is the inequality in (d). $\bar x^\top A\bar y$ lies between $\min_j(\bar x^\top A)_j$ and $\max_i(A\bar y)_i$, so switching gains at most $\varepsilon_T$. Since $\max_i(A\bar y)_i\ge v$ holds, $\bar x$ guarantees at least $v-\varepsilon_T$.
+
+The inequality was proved without using (b). It gives $\min_y\max_x-\max_x\min_y\le\varepsilon_T$ for every $T$. Letting $T\to\infty$ and using (a) gives (b) for matrices with entries in $[0,1]$. Any matrix is brought to this case by adding a constant and multiplying by a positive number.
+@@ use Chiappori, Levitt và Groseclose (2002) | Chiappori, Levitt and Groseclose (2002)
+Đá phạt đền gần với một trò chơi tổng bằng không và số liệu quan sát được. Theo (c) và nguyên lý bàng quan, một người sút trộn nhiều hướng phải có cùng xác suất ghi bàn ở mọi hướng họ dùng. Bài báo suy ra các dự đoán kiểu này khi người chơi khác nhau, rồi đối chiếu với số liệu các cú phạt đền.
+===
+Penalty kicks are close to a zero-sum game and can be observed. By (c) and the indifference principle, a kicker who mixes several directions must have the same scoring probability in every direction in use. The paper derives predictions of this kind when players differ, and confronts them with data on penalty kicks.
+@@ use Quyết định bền vững (Hansen và Sargent) | Decisions under model doubt (Hansen and Sargent)
+Người ra quyết định không tin hẳn vào mô hình của mình và chọn như đang chơi với một đối thủ làm méo xác suất để hạ lợi ích của họ, có phạt theo entropy tương đối. Khi đổi được thứ tự max và min, lựa chọn bền vững cũng là lựa chọn tối ưu thông thường trước một phân phối xấu nhất cố định. Hansen, Sargent, Turmuhambetova và Williams (2002) đặt việc đổi thứ tự này thành giả thiết tường minh. Bài tập 4 chứng minh nó trong trường hợp tĩnh.
+===
+A decision maker who does not fully trust a model chooses as if playing against an opponent who distorts probabilities to lower the payoff, at a cost given by relative entropy. When max and min can be exchanged, the cautious choice is also an ordinary optimal choice against one fixed worst-case distribution. Hansen, Sargent, Turmuhambetova and Williams (2002) state this exchange as an explicit assumption. Exercise 4 proves it in the static case.
+@@ use Tính lời giải của trò chơi lớn | Solving large games
+Bước 2 cho cách giải chính xác bằng quy hoạch tuyến tính. Khi ma trận quá lớn, (d) cho một cách gần đúng: số vòng cần để đạt sai số $\varepsilon$ chỉ tăng theo $\ln m$ và $\ln n$. Freund và Schapire (1996) dùng lập luận này vừa để chứng minh định lý minimax, vừa để giải thích thuật toán boosting.
+===
+Step 2 gives an exact solution by linear programming. When the matrix is too large, (d) gives an approximate one: the number of rounds needed for an error $\varepsilon$ grows only with $\ln m$ and $\ln n$. Freund and Schapire (1996) use this argument both to prove the minimax theorem and to explain boosting algorithms.
+@@ pit
+**Dùng chiến lược an toàn như một dự đoán trong trò chơi bất kỳ.** Mức bảo đảm chỉ dùng lợi ích của chính mình, nên không biết gì về động cơ của người kia. Ở phản ví dụ gặp nhau, hai chiến lược an toàn là $\tfrac13$ và $\tfrac23$, còn cân bằng hỗn hợp là $\tfrac23$ và $\tfrac13$. Cả hai cặp cùng cho mỗi người $\tfrac23$, nên chỉ nhìn lợi ích thì không thấy lỗi.
+===
+**Using security strategies as a prediction in any game.** A guarantee uses only a player's own payoffs and knows nothing about the other's motives. In the meeting counterexample the security strategies are $\tfrac13$ and $\tfrac23$, while the mixed equilibrium is $\tfrac23$ and $\tfrac13$. Both pairs give each player $\tfrac23$, so looking at payoffs alone hides the error.
+@@ pit
+**Nghĩ rằng chiến lược tối ưu khai thác được đối thủ kém.** Nó chỉ bảo đảm $v$. Nếu thủ môn luôn bay phải, người sút trộn $\tfrac4{11}$ vẫn chỉ ghi bàn với xác suất $0{,}791$, trong khi luôn sút trái cho $0{,}95$.
+===
+**Thinking that an optimal strategy exploits a weak opponent.** It only guarantees $v$. If the goalkeeper always dives right, a kicker who mixes with $\tfrac4{11}$ still scores with probability $0.791$, while always shooting left gives $0.95$.
+@@ pit
+**Đọc (d) như sự hội tụ của cách chơi hiện tại.** Phần (d) nói về trung bình $\bar x,\bar y$. Bản thân $x^t,y^t$ có thể đi vòng quanh cân bằng mà không tới.
+===
+**Reading (d) as convergence of current play.** Part (d) is about the averages $\bar x,\bar y$. The strategies $x^t,y^t$ themselves may circle around the equilibrium without reaching it.
+@@ ex 1
+$A=\begin{pmatrix}1&4&6\\5&2&1\end{pmatrix}$. (a) Tìm mức tốt nhất mà mỗi người đạt được bằng chiến lược thuần. (b) Tìm giá trị và các chiến lược tối ưu. (c) Đổi $a_{23}$ từ $1$ thành $-1$. Giá trị mới là bao nhiêu?
+===
+$A=\begin{pmatrix}1&4&6\\5&2&1\end{pmatrix}$. (a) Find the best level that each player reaches with pure strategies. (b) Find the value and the optimal strategies. (c) Change $a_{23}$ from $1$ to $-1$. What is the new value?
+@@ hint
+Vẽ ba đường $(x^\top A)_j$ theo xác suất chọn hàng 1, rồi tìm điểm cao nhất của đường bao dưới.
+===
+Draw the three lines $(x^\top A)_j$ against the probability of row 1 and find the highest point of the lower envelope.
+@@ sol
+(a) Người 1: $\max\{1,1\}=1$. Người 2: $\min\{5,4,6\}=4$.
+
+(b) Gọi $x$ là xác suất hàng 1. Ba cột cho $5-4x$, $2+2x$, $1+5x$. Hai đường đầu cắt nhau tại $x=\tfrac12$, ở mức $3$, và cột 3 cho $3{,}5>3$ ở đó. Đường đầu giảm, đường thứ hai tăng, nên đường bao dưới cao nhất tại $x=\tfrac12$ và $v=3$. Vì cột 3 cho nhiều hơn $v$ trước $x^*$, người 2 không dùng nó. Với xác suất $y$ cho cột 1: $4-3y=2+3y$, $y=\tfrac13$. Vậy $x^*=(\tfrac12,\tfrac12)$, $y^*=(\tfrac13,\tfrac23,0)$. Kiểm tra: $Ay^*=(3,3)$.
+
+(c) Cột 3 thành $7x-1$, bằng $2{,}5<3$ tại $x=\tfrac12$, nên ràng buộc. Cắt với cột 1: $5-4x=7x-1$, $x=\tfrac6{11}$, mức $\tfrac{31}{11}\approx2{,}82$; cột 2 ở đó cho $\tfrac{34}{11}$, cao hơn. Giá trị mới là $\tfrac{31}{11}$, đạt với $y^*=(\tfrac7{11},0,\tfrac4{11})$: $Ay^*=(\tfrac{31}{11},\tfrac{31}{11})$.
+===
+(a) Player 1: $\max\{1,1\}=1$. Player 2: $\min\{5,4,6\}=4$.
+
+(b) Let $x$ be the probability of row 1. The three columns give $5-4x$, $2+2x$, $1+5x$. The first two lines cross at $x=\tfrac12$, at level $3$, where column 3 gives $3.5>3$. The first line falls and the second rises, so the lower envelope is highest at $x=\tfrac12$ and $v=3$. Column 3 gives more than $v$ against $x^*$, so player 2 does not use it. With probability $y$ on column 1, $4-3y=2+3y$, $y=\tfrac13$. So $x^*=(\tfrac12,\tfrac12)$, $y^*=(\tfrac13,\tfrac23,0)$. Check: $Ay^*=(3,3)$.
+
+(c) Column 3 becomes $7x-1$, which is $2.5<3$ at $x=\tfrac12$, so it binds. It meets column 1 where $5-4x=7x-1$, $x=\tfrac6{11}$, at level $\tfrac{31}{11}\approx2.82$; column 2 gives $\tfrac{34}{11}$ there, which is higher. The new value is $\tfrac{31}{11}$, attained with $y^*=(\tfrac7{11},0,\tfrac4{11})$: $Ay^*=(\tfrac{31}{11},\tfrac{31}{11})$.
+@@ ex 2
+**Trò chơi đối xứng.** (a) Cho $A^\top=-A$. Chứng minh $v=0$ và $X^*=Y^*$. (b) Oẳn tù tì có mức thưởng khác nhau: búa thắng kéo được $a$, bao thắng búa được $b$, kéo thắng bao được $c$, với $a,b,c>0$, người thua mất đúng số đó. Tìm mọi chiến lược tối ưu. (c) Khi búa thắng được nhiều hơn ($a$ tăng), búa được chơi nhiều hơn hay ít hơn?
+===
+**Symmetric games.** (a) Let $A^\top=-A$. Show that $v=0$ and $X^*=Y^*$. (b) Rock, paper, scissors with different stakes: rock beats scissors for $a$, paper beats rock for $b$, scissors beat paper for $c$, with $a,b,c>0$, and the loser loses the same amount. Find all optimal strategies. (c) When rock wins more ($a$ rises), is rock played more or less often?
+@@ hint
+(b) Tìm $x$ với $x^\top A=0$. Để chứng minh duy nhất, dùng việc $x$ đó dương ở mọi tọa độ.
+===
+(b) Find $x$ with $x^\top A=0$. For uniqueness, use that this $x$ is positive in every coordinate.
+@@ sol
+(a) $\min_yx^\top Ay=\min_y(-y^\top Ax)=-\max_yy^\top Ax$, vì $x^\top Ay=y^\top A^\top x=-y^\top Ax$. Lấy max theo $x$: $v=-\min_x\max_yy^\top Ax=-v$, nên $v=0$. $x\in X^*$ khi và chỉ khi $x^\top A\ge0$, tức $-Ax\ge0$, tức $Ax\le0$, tức $x\in Y^*$.
+
+(b) Thứ tự búa, bao, kéo:
+$$A=\begin{pmatrix}0&-b&a\\b&0&-c\\-a&c&0\end{pmatrix}.$$
+$x^\top A=0$ cho $bx_2=ax_3$, $bx_1=cx_3$, $ax_1=cx_2$, nên $x^*=\tfrac{1}{a+b+c}(c,a,b)$. Nó bảo đảm $0=v$, nên tối ưu cho cả hai người. Duy nhất: cho $y$ tối ưu, tức $Ay\le0$. Vì $x^{*\top}Ay=0$ và mọi $x_i^*>0$, phải có $Ay=0$. Hệ này có hạng $2$ (hai hàng đầu độc lập vì $a,b,c>0$), nên nghiệm trong đơn hình là duy nhất.
+
+(c) Xác suất của búa là $\tfrac c{a+b+c}$, **giảm** khi $a$ tăng. Bao, thứ khắc búa, được chơi nhiều hơn.
+===
+(a) $\min_yx^\top Ay=\min_y(-y^\top Ax)=-\max_yy^\top Ax$, because $x^\top Ay=y^\top A^\top x=-y^\top Ax$. Maximize over $x$: $v=-\min_x\max_yy^\top Ax=-v$, so $v=0$. $x\in X^*$ if and only if $x^\top A\ge0$, that is $-Ax\ge0$, that is $Ax\le0$, that is $x\in Y^*$.
+
+(b) In the order rock, paper, scissors,
+$$A=\begin{pmatrix}0&-b&a\\b&0&-c\\-a&c&0\end{pmatrix}.$$
+$x^\top A=0$ gives $bx_2=ax_3$, $bx_1=cx_3$, $ax_1=cx_2$, so $x^*=\tfrac{1}{a+b+c}(c,a,b)$. It guarantees $0=v$, so it is optimal for both players. Uniqueness: let $y$ be optimal, that is $Ay\le0$. Since $x^{*\top}Ay=0$ and all $x_i^*>0$, $Ay=0$. This system has rank $2$ (the first two rows are independent because $a,b,c>0$), so its solution in the simplex is unique.
+
+(c) The probability of rock is $\tfrac c{a+b+c}$, which **falls** when $a$ rises. Paper, which beats rock, is played more often.
+@@ ex 2
+**Dùng biên hối tiếc.** Cho $a_{ij}\in[0,1]$ và người 1 dùng trọng số nhân như ở bước 4. (a) Chứng minh dù người 2 chơi thế nào, lợi ích trung bình của người 1 ít nhất là $v-\sqrt{\tfrac{\ln m}{2T}}$. (b) Nếu người 2 luôn chơi cùng một $y$, có thể khẳng định gì mạnh hơn? (c) $T$ không biết trước. Chia thời gian thành các khối dài $1,2,4,8,\dots$, ở đầu mỗi khối bắt đầu lại với $\eta$ ứng với độ dài khối. Chứng minh hối tiếc sau $T$ vòng không quá $\tfrac{\sqrt2}{\sqrt2-1}\sqrt{\tfrac{T\ln m}2}$ với mọi $T\ge1$.
+===
+**Using the regret bound.** Let $a_{ij}\in[0,1]$ and let player 1 use multiplicative weights as in step 4. (a) Show that however player 2 plays, player 1's average payoff is at least $v-\sqrt{\tfrac{\ln m}{2T}}$. (b) If player 2 always plays the same $y$, what stronger claim holds? (c) $T$ is not known in advance. Split time into blocks of length $1,2,4,8,\dots$ and restart at the beginning of each block with the $\eta$ for that block length. Show that the regret after $T$ rounds is at most $\tfrac{\sqrt2}{\sqrt2-1}\sqrt{\tfrac{T\ln m}2}$ for every $T\ge1$.
+@@ hint
+(a) $\max_i(A\bar y)_i\ge v$ với mọi $\bar y\in\Delta_n$. (c) Khối cuối có thể chưa xong; xem lại biên $\tfrac{\ln m}\eta+\tfrac{\eta t}8$ với $t$ nhỏ hơn độ dài khối.
+===
+(a) $\max_i(A\bar y)_i\ge v$ for every $\bar y\in\Delta_n$. (c) The last block may be unfinished; look again at the bound $\tfrac{\ln m}\eta+\tfrac{\eta t}8$ with $t$ below the block length.
+@@ sol
+(a) Bước 4 với $g^t=Ay^t$: lợi ích trung bình ít nhất là $\max_i(A\bar y)_i-\sqrt{\tfrac{\ln m}{2T}}$, và $\max_i(A\bar y)_i\ge\min_y\max_i(Ay)_i=v$.
+
+(b) Khi đó $\bar y=y$, nên lợi ích trung bình ít nhất là $\max_i(Ay)_i-\sqrt{\tfrac{\ln m}{2T}}$: gần như bằng phản ứng tốt nhất trước $y$. Khác với chiến lược tối ưu cố định, cách học này khai thác được đối thủ kém.
+
+(c) Cho $2^K\le T<2^{K+1}$: các khối $0,\dots,K$ dài $2^0,\dots,2^K$, khối $K$ có thể chưa xong. Trong khối $k$, sau $t\le2^k$ vòng, hối tiếc không quá $\tfrac{\ln m}\eta+\tfrac{\eta t}8\le\tfrac{\ln m}\eta+\tfrac{\eta2^k}8=\sqrt{2^k\ln m/2}$. Giá trị lớn nhất của một tổng không quá tổng các giá trị lớn nhất, nên hối tiếc toàn bộ không quá tổng theo khối:
+$$\sqrt{\tfrac{\ln m}2}\sum_{k=0}^K2^{k/2}\le\sqrt{\tfrac{\ln m}2}\cdot\frac{\sqrt2\cdot2^{K/2}}{\sqrt2-1}\le\frac{\sqrt2}{\sqrt2-1}\sqrt{\tfrac{T\ln m}2}.$$
+===
+(a) Step 4 with $g^t=Ay^t$: the average payoff is at least $\max_i(A\bar y)_i-\sqrt{\tfrac{\ln m}{2T}}$, and $\max_i(A\bar y)_i\ge\min_y\max_i(Ay)_i=v$.
+
+(b) Then $\bar y=y$, so the average payoff is at least $\max_i(Ay)_i-\sqrt{\tfrac{\ln m}{2T}}$: nearly that of a best reply to $y$. Unlike a fixed optimal strategy, this way of learning does exploit a weak opponent.
+
+(c) Let $2^K\le T<2^{K+1}$: blocks $0,\dots,K$ have lengths $2^0,\dots,2^K$, and block $K$ may be unfinished. In block $k$, after $t\le2^k$ rounds, the regret is at most $\tfrac{\ln m}\eta+\tfrac{\eta t}8\le\tfrac{\ln m}\eta+\tfrac{\eta2^k}8=\sqrt{2^k\ln m/2}$. The maximum of a sum is at most the sum of the maxima, so the total regret is at most the sum over blocks:
+$$\sqrt{\tfrac{\ln m}2}\sum_{k=0}^K2^{k/2}\le\sqrt{\tfrac{\ln m}2}\cdot\frac{\sqrt2\cdot2^{K/2}}{\sqrt2-1}\le\frac{\sqrt2}{\sqrt2-1}\sqrt{\tfrac{T\ln m}2}.$$
+@@ ex 3
+**Quyết định bền vững.** (a) Cho $X\subseteq\mathbb{R}^k$, $Y\subseteq\mathbb{R}^l$ khác rỗng, compact, lồi, và $f$ liên tục trên $X\times Y$, lõm theo $x$, lồi theo $y$. Dùng thẻ Tồn tại cân bằng Nash, phần (b), chứng minh có $(x^*,y^*)$ với $f(x,y^*)\le f(x^*,y^*)\le f(x^*,y)$ với mọi $x,y$, và suy ra $\max\min=\min\max$. (b) Một người chọn $x\in X$, có $S$ trạng thái, lợi ích $u(x,s)$ liên tục và lõm theo $x$, niềm tin tham chiếu $p$ dương ở mọi trạng thái, $\theta>0$. Người đó giải
+$$\max_{x\in X}\min_{q\in\Delta_S}\sum_sq_su(x,s)+\theta\sum_sq_s\ln\frac{q_s}{p_s}.$$
+Chứng minh bài toán bên trong có giá trị $-\theta\ln\sum_sp_se^{-u(x,s)/\theta}$ và tìm $q$ xấu nhất. (c) Chứng minh có một phân phối $q^*$ cố định sao cho lựa chọn bền vững $x^*$ tối đa hóa lợi ích kỳ vọng thông thường theo $q^*$. (d) Tính với $p=(\tfrac12,\tfrac12)$, $u=(1,0)$, $\theta=1$.
+===
+**Decisions under model doubt.** (a) Let $X\subseteq\mathbb{R}^k$, $Y\subseteq\mathbb{R}^l$ be nonempty, compact and convex, and let $f$ be continuous on $X\times Y$, concave in $x$ and convex in $y$. Use the card on existence of Nash equilibrium, part (b), to show that there is $(x^*,y^*)$ with $f(x,y^*)\le f(x^*,y^*)\le f(x^*,y)$ for all $x,y$, and deduce $\max\min=\min\max$. (b) A person chooses $x\in X$; there are $S$ states, payoffs $u(x,s)$ continuous and concave in $x$, a reference belief $p$ positive in every state, and $\theta>0$. The person solves
+$$\max_{x\in X}\min_{q\in\Delta_S}\sum_sq_su(x,s)+\theta\sum_sq_s\ln\frac{q_s}{p_s}.$$
+Show that the inner problem has value $-\theta\ln\sum_sp_se^{-u(x,s)/\theta}$ and find the worst $q$. (c) Show that there is one fixed distribution $q^*$ such that the choice $x^*$ maximizes ordinary expected utility under $q^*$. (d) Compute for $p=(\tfrac12,\tfrac12)$, $u=(1,0)$, $\theta=1$.
+@@ hint
+(b) Đặt $\hat q_s$ tỷ lệ với $p_se^{-u(x,s)/\theta}$ và viết mục tiêu theo entropy tương đối của $q$ so với $\hat q$.
+===
+(b) Let $\hat q_s$ be proportional to $p_se^{-u(x,s)/\theta}$ and write the objective in terms of the relative entropy of $q$ with respect to $\hat q$.
+@@ sol
+(a) Trò chơi hai người với $u_1=f$, $u_2=-f$: hai tập khác rỗng, compact, lồi, lợi ích liên tục, $f$ lõm theo $x$ và $-f$ lõm theo $y$. Có cân bằng $(x^*,y^*)$, tức hai bất đẳng thức đã nêu. Khi đó $\min_y\max_xf\le\max_xf(x,y^*)=f(x^*,y^*)=\min_yf(x^*,y)\le\max_x\min_yf$, và (a) của định lý cho chiều còn lại.
+
+(b) Đặt $Z=\sum_sp_se^{-u(x,s)/\theta}$, $\hat q_s=p_se^{-u(x,s)/\theta}/Z>0$. Vì $\ln\tfrac{\hat q_s}{p_s}=-\tfrac{u(x,s)}\theta-\ln Z$, mục tiêu bằng
+$$\theta\sum_sq_s\ln\frac{q_s}{\hat q_s}-\theta\ln Z.$$
+Tổng đầu không âm theo bất đẳng thức Jensen cho hàm $\ln$, và bằng $0$ khi và chỉ khi $q=\hat q$. Vậy giá trị là $-\theta\ln Z$, đạt tại $\hat q$: trạng thái có lợi ích thấp được đẩy xác suất lên.
+
+(c) Với quy ước $0\ln0=0$, mục tiêu $f(x,q)$ liên tục trên $X\times\Delta_S$, lõm theo $x$ (tổng có trọng số không âm của các hàm lõm) và lồi theo $q$ (vì $z\ln z$ lồi). Theo (a) có điểm yên ngựa $(x^*,q^*)$. $x^*$ giải bài toán max min, và $x^*$ tối đa hóa $f(\cdot,q^*)$. Số hạng entropy không phụ thuộc $x$, nên $x^*$ tối đa hóa $\sum_sq_s^*u(x,s)$.
+
+(d) $Z=\tfrac12(e^{-1}+1)=0{,}684$, giá trị $-\ln Z=0{,}380$, thấp hơn $0{,}5$ khi tin hẳn vào $p$. Phân phối xấu nhất đặt $\tfrac{e^{-1}}{1+e^{-1}}=0{,}269$ lên trạng thái tốt.
+===
+(a) Take the two-player game with $u_1=f$, $u_2=-f$: both sets are nonempty, compact and convex, payoffs are continuous, $f$ is concave in $x$ and $-f$ is concave in $y$. There is an equilibrium $(x^*,y^*)$, which is the pair of inequalities. Then $\min_y\max_xf\le\max_xf(x,y^*)=f(x^*,y^*)=\min_yf(x^*,y)\le\max_x\min_yf$, and (a) of the theorem gives the other direction.
+
+(b) Let $Z=\sum_sp_se^{-u(x,s)/\theta}$ and $\hat q_s=p_se^{-u(x,s)/\theta}/Z>0$. Since $\ln\tfrac{\hat q_s}{p_s}=-\tfrac{u(x,s)}\theta-\ln Z$, the objective equals
+$$\theta\sum_sq_s\ln\frac{q_s}{\hat q_s}-\theta\ln Z.$$
+The first sum is nonnegative by Jensen's inequality for $\ln$, and it is $0$ if and only if $q=\hat q$. So the value is $-\theta\ln Z$, attained at $\hat q$: states with low payoffs receive more probability.
+
+(c) With $0\ln0=0$, the objective $f(x,q)$ is continuous on $X\times\Delta_S$, concave in $x$ (a sum of concave functions with nonnegative weights) and convex in $q$ (because $z\ln z$ is convex). By (a) there is a saddle point $(x^*,q^*)$. $x^*$ solves the max min problem, and $x^*$ maximizes $f(\cdot,q^*)$. The entropy term does not depend on $x$, so $x^*$ maximizes $\sum_sq_s^*u(x,s)$.
+
+(d) $Z=\tfrac12(e^{-1}+1)=0.684$ and the value is $-\ln Z=0.380$, below the $0.5$ obtained by trusting $p$ fully. The worst distribution puts $\tfrac{e^{-1}}{1+e^{-1}}=0.269$ on the good state.
+@@ note $v,\ X^*,\ Y^*$
+giá trị của trò chơi, và tập chiến lược tối ưu của hai người
+===
+value of the game, and the sets of optimal strategies of the two players
+@@ note $\varepsilon_T$
+biên sai số sau $T$ vòng học
+===
+error bound after $T$ rounds of learning
+@@ note $\theta$
+trong bài tập 4: giá của việc làm méo xác suất; $\theta$ lớn nghĩa là tin mô hình tham chiếu nhiều
+===
+in exercise 4: the price of distorting probabilities; a large $\theta$ means much trust in the reference model
+@@ src cmu-15451-lp-duality | Corollary 1 (minimax theorem from LP duality) | - | 8 | 4 | verified
+@@ src freund-schapire-1996 | Corollary 2 (regret); proof of the minmax theorem | - | - | 2.4, 2.5 | verified
+@@ src sion-1958 | Theorem 3.4 and Corollary 3.5 | - | 174 | 3 | verified
+@@ src hstw-2002 | Definition 3.4 (multiplier problem) and Assumption 3.7 (exchange of max and min) | - | 6 | 3 | verified
+@@ src chiappori-levitt-groseclose-2002 | Predictions and tests | - | 1138 | - | to_check
+@@ src von-neumann-1928 | The original minimax theorem | - | - | - | to_check

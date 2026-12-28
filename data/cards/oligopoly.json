@@ -1,0 +1,444 @@
+{
+ "id": "oligopoly",
+ "layer": 2,
+ "module": "2.3",
+ "order": 5,
+ "title": {
+  "vi": "Độc quyền nhóm: Cournot, Bertrand, Hotelling",
+  "en": "Oligopoly: Cournot, Bertrand, Hotelling"
+ },
+ "hook": {
+  "vi": "Một thị trường chỉ có hai hãng. Giá sẽ gần giá độc quyền hay gần chi phí? Câu trả lời đổi hẳn tùy theo hãng chọn sản lượng hay chọn giá, có bị giới hạn công suất không, và hàng của họ có giống nhau không.",
+  "en": "A market has only two firms. Will the price be close to the monopoly price or close to cost? The answer changes completely with whether firms choose quantities or prices, whether capacity is limited, and whether their goods are the same."
+ },
+ "intuition": {
+  "vi": "Khi hàng giống hệt nhau và hãng chọn giá, hạ giá một chút kéo về toàn bộ khách. Lợi ích của việc cắt giá không nhỏ dần, nên cuộc cắt giá chỉ dừng ở chi phí. Hai hãng đã đủ để xóa lợi nhuận. Đó là nghịch lý Bertrand.\n\nBa thứ làm bước nhảy này biến mất hoặc yếu đi. Nếu hãng cam kết sản lượng (Cournot), bán thêm chỉ hạ giá một chút, và mỗi hãng cân nhắc phần giá giảm trên lượng mình bán. Nếu công suất có hạn, hãng giá thấp không phục vụ hết được mọi người, nên hãng giá cao vẫn còn khách. Nếu sản phẩm khác nhau, một số khách ở lại dù giá cao hơn.\n\nVì vậy số hãng không nói lên tất cả. Mức giá phụ thuộc vào chỗ cạnh tranh diễn ra: ở giá, ở công suất, hay ở vị trí sản phẩm.",
+  "en": "With identical goods and price setting, a slightly lower price attracts all customers. The gain from undercutting does not become small, so undercutting stops only at cost. Two firms are enough to remove profits. This is the Bertrand paradox.\n\nThree things remove or weaken this jump. If firms commit to quantities (Cournot), selling more lowers the price only a little, and each firm weighs the price fall on the units it sells. If capacity is limited, the cheaper firm cannot serve everyone, so the dearer firm still has customers. If products differ, some customers stay even at a higher price.\n\nSo the number of firms does not tell everything. The price depends on where competition takes place: in prices, in capacities or in the location of products."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "Cournot",
+    "en": "Cournot"
+   },
+   "text": {
+    "vi": "$n$ hãng cùng chọn $q_i\\ge0$. $Q=\\sum_iq_i$, giá $P(Q)$, lợi nhuận $q_iP(Q)-c_i(q_i)$. Thị phần $s_i=q_i/Q$, độ co giãn của cầu $\\epsilon=-\\dfrac{P(Q)}{QP'(Q)}$, chỉ số tập trung $\\mathrm{HHI}=\\sum_is_i^2$.",
+    "en": "$n$ firms choose $q_i\\ge0$ at the same time. $Q=\\sum_iq_i$, the price is $P(Q)$ and profits are $q_iP(Q)-c_i(q_i)$. Market shares are $s_i=q_i/Q$, the elasticity of demand is $\\epsilon=-\\dfrac{P(Q)}{QP'(Q)}$, and the concentration index is $\\mathrm{HHI}=\\sum_is_i^2$."
+   }
+  },
+  {
+   "term": {
+    "vi": "Bertrand",
+    "en": "Bertrand"
+   },
+   "text": {
+    "vi": "$n\\ge2$ hãng có cùng chi phí biên $c\\ge0$ cùng chọn giá. Cầu $D(p)\\in[0,\\infty)$ không tăng, và $D(p)>0$ với một $p>c$ nào đó. Các hãng có giá thấp nhất chia đều $D$, các hãng khác bán $0$.",
+    "en": "$n\\ge2$ firms with the same marginal cost $c\\ge0$ choose prices at the same time. Demand $D(p)\\in[0,\\infty)$ is nonincreasing, and $D(p)>0$ for some $p>c$. The firms with the lowest price share $D$ equally and the others sell $0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "giới hạn công suất, phân bổ hiệu quả",
+    "en": "capacity limits, efficient rationing"
+   },
+   "text": {
+    "vi": "Hai hãng đặt giá $p_i\\ge0$, mỗi hãng bán được tối đa $k>0$. Hãng giá thấp $p_1<p_2$ bán $\\min\\{k,D(p_1)\\}$ cho những người đánh giá cao nhất, hãng kia bán $\\min\\{k,\\max(0,D(p_2)-k)\\}$. Khi giá bằng nhau, mỗi hãng bán $\\min\\{k,D(p)/2\\}$.",
+    "en": "Two firms charge prices $p_i\\ge0$ and can each sell at most $k>0$. The cheaper firm, $p_1<p_2$, sells $\\min\\{k,D(p_1)\\}$ to those with the highest valuations, and the other sells $\\min\\{k,\\max(0,D(p_2)-k)\\}$. At equal prices each sells $\\min\\{k,D(p)/2\\}$."
+   }
+  },
+  {
+   "term": {
+    "vi": "Hotelling",
+    "en": "Hotelling"
+   },
+   "text": {
+    "vi": "Khách phân bố đều trên $[0,1]$, mỗi người mua đúng một đơn vị. Hãng 1 ở $a$, hãng 2 ở $1-b$, với $a,b\\ge0$, $a+b\\le1$, cùng chi phí biên $c$. Khách ở $x$ trả giá cộng chi phí đi lại, là $t\\cdot$(khoảng cách)$^2$ hoặc $t\\cdot$(khoảng cách), $t>0$, và chọn hãng rẻ hơn.",
+    "en": "Customers are uniform on $[0,1]$ and each buys exactly one unit. Firm 1 is at $a$ and firm 2 at $1-b$, with $a,b\\ge0$, $a+b\\le1$, and the same marginal cost $c$. A customer at $x$ pays the price plus a travel cost, $t\\cdot$(distance)$^2$ or $t\\cdot$(distance), $t>0$, and chooses the cheaper firm."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Cournot: tồn tại và duy nhất.** Cho $P$ liên tục trên $[0,\\infty)$, và có $\\bar Q>0$ sao cho $P=0$ trên $[\\bar Q,\\infty)$, còn trên $[0,\\bar Q)$ thì $P>0$, $P$ khả vi liên tục hai lần, $P'<0$ và $P'(Q)+QP''(Q)\\le0$. Cho $c_i(0)=0$, $c_i$ khả vi liên tục hai lần, lồi, $c_i'(q)>0$ khi $q>0$, và $c_i'(0)<P(0)$ với ít nhất một $i$. Khi đó có đúng một cân bằng thuần.\n\n(b) **Cournot: chênh lệch giá và chi phí.** Ở cân bằng, mỗi hãng có $q_i>0$ thỏa\n$$\\frac{P-c_i'(q_i)}P=\\frac{s_i}\\epsilon,\\qquad\\Longrightarrow\\qquad\\sum_is_i\\frac{P-c_i'(q_i)}P=\\frac{\\mathrm{HHI}}\\epsilon.$$\nNếu $n$ hãng có cùng chi phí biên không đổi $c\\in(0,P(0))$ thì giá tiến tới $c$ khi $n\\to\\infty$.\n\n(c) **Gia nhập tự do.** Cho $P(Q)=\\max\\{a-bQ,0\\}$, $b>0$, chi phí biên $c\\in(0,a)$ và chi phí gia nhập $F>0$; hãng gia nhập trước rồi chơi Cournot. Gọi $n^e$ là số hãng lớn nhất mà lợi nhuận ròng không âm, $n^o$ là một số hãng nguyên tối đa hóa tổng thặng dư. Nếu $n^o\\ge2$ thì $n^e\\ge n^o$. Bỏ qua ràng buộc số nguyên, và khi $n^e>0$: $n^o+1=(n^e+1)^{2/3}$, nên $n^o<n^e$.\n\n(d) **Bertrand.** Trong mọi cân bằng thuần, giá thấp nhất bằng $c$ và có ít nhất hai hãng đặt giá $c$. Nếu thêm $\\sup_p(p-c)D(p)<\\infty$ thì trong mọi cân bằng hỗn hợp, mọi hãng có lợi nhuận kỳ vọng $0$ và giá thấp nhất bằng $c$ với xác suất $1$.\n\n(e) **Giới hạn công suất.** Cho $c=0$, $D(p)=\\max\\{1-p,0\\}$, hai hãng cùng công suất $k$. Có cân bằng giá thuần khi và chỉ khi $k\\le\\tfrac13$ (cả hai đặt $1-2k$) hoặc $k\\ge1$ (cả hai đặt $0$). Kreps và Scheinkman (1983): nếu hai hãng chọn công suất trước rồi cạnh tranh giá, cầu lõm, chi phí công suất lồi và phân bổ hiệu quả, thì kết quả duy nhất là của Cournot. (Phần của Kreps và Scheinkman được trích dẫn.)\n\n(f) **Hotelling.** Với chi phí đi lại bậc hai và $a+b<1$, có đúng một cân bằng giá thuần:\n$$p_1=c+t(1-a-b)\\Big(1+\\frac{a-b}3\\Big),\\qquad p_2=c+t(1-a-b)\\Big(1+\\frac{b-a}3\\Big).$$\nNếu hãng chọn vị trí trước, biết giá sẽ như vậy (và bằng $c$ khi cùng chỗ), thì cân bằng thuần duy nhất của vòng chọn vị trí, không kể đổi tên hai hãng, là hai đầu mút. Với chi phí đi lại tuyến tính, vị trí $a=b$ và $\\tfrac14<a<\\tfrac12$, không có cân bằng giá thuần.",
+  "en": "(a) **Cournot: existence and uniqueness.** Let $P$ be continuous on $[0,\\infty)$, and let there be $\\bar Q>0$ with $P=0$ on $[\\bar Q,\\infty)$, while on $[0,\\bar Q)$ $P>0$, $P$ is twice continuously differentiable, $P'<0$ and $P'(Q)+QP''(Q)\\le0$. Let $c_i(0)=0$, let $c_i$ be twice continuously differentiable and convex, $c_i'(q)>0$ for $q>0$, and $c_i'(0)<P(0)$ for at least one $i$. Then there is exactly one pure equilibrium.\n\n(b) **Cournot: markups.** In equilibrium, each firm with $q_i>0$ satisfies\n$$\\frac{P-c_i'(q_i)}P=\\frac{s_i}\\epsilon,\\qquad\\Longrightarrow\\qquad\\sum_is_i\\frac{P-c_i'(q_i)}P=\\frac{\\mathrm{HHI}}\\epsilon.$$\nIf $n$ firms have the same constant marginal cost $c\\in(0,P(0))$, the price tends to $c$ as $n\\to\\infty$.\n\n(c) **Free entry.** Let $P(Q)=\\max\\{a-bQ,0\\}$, $b>0$, with marginal cost $c\\in(0,a)$ and entry cost $F>0$; firms enter first and then play Cournot. Let $n^e$ be the largest number of firms with nonnegative net profit and $n^o$ a whole number of firms that maximizes total surplus. If $n^o\\ge2$, then $n^e\\ge n^o$. Ignoring the integer constraint, and when $n^e>0$, $n^o+1=(n^e+1)^{2/3}$, so $n^o<n^e$.\n\n(d) **Bertrand.** In every pure equilibrium the lowest price is $c$ and at least two firms charge $c$. If also $\\sup_p(p-c)D(p)<\\infty$, then in every mixed equilibrium all firms have expected profit $0$ and the lowest price is $c$ with probability $1$.\n\n(e) **Capacity limits.** Let $c=0$, $D(p)=\\max\\{1-p,0\\}$, and let both firms have capacity $k$. A pure price equilibrium exists if and only if $k\\le\\tfrac13$ (both charge $1-2k$) or $k\\ge1$ (both charge $0$). Kreps and Scheinkman (1983): if two firms first choose capacities and then compete in prices, with concave demand, convex capacity costs and efficient rationing, the unique outcome is that of Cournot. (The part of Kreps and Scheinkman is cited.)\n\n(f) **Hotelling.** With quadratic travel costs and $a+b<1$ there is exactly one pure price equilibrium:\n$$p_1=c+t(1-a-b)\\Big(1+\\frac{a-b}3\\Big),\\qquad p_2=c+t(1-a-b)\\Big(1+\\frac{b-a}3\\Big).$$\nIf firms choose locations first, foreseeing these prices (and the price $c$ at a common location), the only pure equilibrium of the location stage, up to renaming the firms, is the two endpoints. With linear travel costs, locations $a=b$ and $\\tfrac14<a<\\tfrac12$, there is no pure price equilibrium."
+ },
+ "conditions": [
+  {
+   "viz_key": "homogeneous",
+   "cond": {
+    "vi": "Hàng hóa giống hệt nhau (cho (d))",
+    "en": "Homogeneous goods (for (d))"
+   },
+   "role": {
+    "vi": "Làm cho giá thấp hơn một chút cũng kéo về toàn bộ khách.",
+    "en": "It makes a slightly lower price attract all customers."
+   },
+   "counterexample": {
+    "vi": "Hai hãng ở hai đầu đoạn đường ($a=b=0$), $c=0{,}2$, $t=0{,}3$. Theo (f), cả hai đặt giá $0{,}5$ và mỗi hãng lãi $0{,}15$, dù chỉ cạnh tranh bằng giá. Khi $t\\to0$, giá trở về chi phí.",
+    "en": "Two firms at the two ends of the street ($a=b=0$), $c=0.2$, $t=0.3$. By (f) both charge $0.5$ and each earns $0.15$, although they compete only in prices. As $t\\to0$ the price returns to cost."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": "capacity",
+   "cond": {
+    "vi": "Không giới hạn công suất (cho (d))",
+    "en": "No capacity limits (for (d))"
+   },
+   "role": {
+    "vi": "Để hãng cắt giá phục vụ được toàn bộ khách mà nó kéo về.",
+    "en": "It lets a firm that undercuts serve all the customers it attracts."
+   },
+   "counterexample": {
+    "vi": "$c=0$, $D=1-p$, $k=\\tfrac12$. Ở giá $0$ cả hai không lãi, trong khi hãng nâng giá lên $\\tfrac14$ vẫn bán được $1-\\tfrac14-\\tfrac12=\\tfrac14$ và lãi $\\tfrac1{16}$. Vậy giá bằng chi phí không phải là cân bằng, và theo (e) không cặp giá nào là cân bằng. Cân bằng hỗn hợp cho mỗi hãng $\\tfrac1{16}$, với giá từ $\\tfrac18$ tới $\\tfrac14$ (bài tập 4).",
+    "en": "$c=0$, $D=1-p$, $k=\\tfrac12$. At price $0$ neither firm earns anything, while a firm that raises its price to $\\tfrac14$ still sells $1-\\tfrac14-\\tfrac12=\\tfrac14$ and earns $\\tfrac1{16}$. So pricing at cost is not an equilibrium, and by (e) no pair of prices is. The mixed equilibrium gives each firm $\\tfrac1{16}$, with prices from $\\tfrac18$ to $\\tfrac14$ (exercise 4)."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Cùng một chi phí biên (cho (d))",
+    "en": "The same marginal cost (for (d))"
+   },
+   "role": {
+    "vi": "Để hai hãng cùng sẵn sàng bán ở giá $c$.",
+    "en": "It makes two firms willing to sell at the price $c$."
+   },
+   "counterexample": {
+    "vi": "$c_1=1$, $c_2=2$, $D=\\max\\{10-p,0\\}$, chia đều khi hòa. Nếu $p_2\\le5{,}5$ (giá độc quyền của hãng 1), hãng 1 muốn đặt ngay dưới $p_2$, nhưng không có số lớn nhất nhỏ hơn $p_2$. Nếu $p_2>5{,}5$, hãng 1 đặt $5{,}5$ và hãng 2 muốn đặt thấp hơn. Khi $p_2\\le1$, hãng 2 lỗ nếu bán được, còn nếu không thì hãng 1 lỗ hoặc muốn nâng giá. Không có cân bằng thuần. Nếu quy ước hãng chi phí thấp được cả thị trường khi hòa, thì $p_1=p_2=2$ là cân bằng: hãng 1 bán $8$ và lãi $8$. Giá bị chặn bởi chi phí của đối thủ, không phải bởi chi phí của chính mình.",
+    "en": "$c_1=1$, $c_2=2$, $D=\\max\\{10-p,0\\}$, equal sharing at ties. If $p_2\\le5.5$ (firm 1's monopoly price), firm 1 wants to price just below $p_2$, but there is no largest number below $p_2$. If $p_2>5.5$, firm 1 charges $5.5$ and firm 2 wants to undercut. When $p_2\\le1$, firm 2 makes a loss if it sells, and otherwise firm 1 makes a loss or wants to raise its price. No pure equilibrium exists. If the low-cost firm is assumed to win ties, $p_1=p_2=2$ is an equilibrium: firm 1 sells $8$ and earns $8$. The price is limited by the rival's cost, not by the firm's own."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$P'(Q)+QP''(Q)\\le0$ (cho (a))",
+    "en": "$P'(Q)+QP''(Q)\\le0$ (for (a))"
+   },
+   "role": {
+    "vi": "Làm cho phần mà mỗi hãng muốn chiếm giảm khi tổng sản lượng tăng, và làm lợi nhuận lõm. Cầu tuyến tính và mọi cầu lõm đều thỏa.",
+    "en": "It makes the share that each firm wants fall as total output rises, and makes profits concave. Linear demand and every concave inverse demand satisfy it."
+   },
+   "counterexample": {
+    "vi": "$n=2$, chi phí biên $0{,}1$, $P(Q)=7-3Q$ khi $Q\\le2$ và $P(Q)=\\max\\{1{,}4-0{,}2Q,0\\}$ khi $Q>2$: cầu gãy vào trong tại $Q=2$. Có hai cân bằng đối xứng: $q_i=\\tfrac{6{,}9}9=0{,}77$ với giá $2{,}4$, và $q_i=\\tfrac{1{,}3}{0{,}6}=2{,}17$ với giá $0{,}53$. Ở cân bằng đầu mỗi hãng lãi $1{,}763$, còn nhảy sang đoạn thoải cho nhiều nhất $1{,}644$. Ở cân bằng sau, hãng kia đã bán hơn $2$ nên không quay lại đoạn dốc được. Làm trơn chỗ gãy trên một khoảng rất nhỏ vẫn giữ cả hai.",
+    "en": "$n=2$, marginal cost $0.1$, $P(Q)=7-3Q$ for $Q\\le2$ and $P(Q)=\\max\\{1.4-0.2Q,0\\}$ for $Q>2$: demand has an inward kink at $Q=2$. There are two symmetric equilibria: $q_i=\\tfrac{6.9}9=0.77$ with price $2.4$, and $q_i=\\tfrac{1.3}{0.6}=2.17$ with price $0.53$. In the first each firm earns $1.763$, while jumping to the flat part gives at most $1.644$. In the second the other firm already sells more than $2$, so the steep part cannot be reached. Smoothing the kink over a very short interval keeps both."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a): cố định tổng $Q$ và hỏi mỗi hãng muốn thị phần bao nhiêu. Thị phần này giảm theo $Q$, nên tổng các thị phần bằng $1$ tại đúng một $Q$. (b) là điều kiện bậc nhất chia cho giá. (c): hãng mới lấy bớt khách của hãng cũ, nên lợi nhuận riêng lớn hơn đóng góp xã hội. (d): ở mọi giá trên chi phí, có hãng được không quá nửa lợi nhuận chung và muốn cắt giá. (e) xét từng trường hợp. (f): cầu tuyến tính theo giá cho giá cân bằng; thay vào thì lợi nhuận tăng khi lùi ra xa đối thủ.",
+  "en": "(a): fix the total $Q$ and ask what share each firm wants. This share falls in $Q$, so the shares add up to $1$ at exactly one $Q$. (b) is the first-order condition divided by the price. (c): an entrant takes customers from incumbents, so private profit exceeds the social contribution. (d): at any price above cost, some firm gets at most half of total profit and wants to undercut. (e) goes through the cases. (f): demand linear in prices gives equilibrium prices; after substitution, profit rises as a firm moves away from its rival."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "*Điều kiện bậc nhất là đủ.* Cho $q\\le Q<\\bar Q$. Nếu $P''(Q)\\le0$ thì $P'+qP''\\le P'<0$; nếu $P''(Q)>0$ thì $P'+qP''\\le P'+QP''\\le0$. Vậy với tổng sản lượng $R<\\bar Q$ của các hãng khác, trên $q\\in[0,\\bar Q-R)$ lợi nhuận của hãng $i$ có đạo hàm bậc hai $2P'+qP''-c_i''<0$. Khi $q\\ge\\bar Q-R$, giá bằng $0$ và lợi nhuận là $-c_i(q)<0$. Do đó $q_i$ là phản ứng tốt nhất khi và chỉ khi $q_i+R<\\bar Q$ và $P+q_iP'-c_i'(q_i)\\le0$, với dấu bằng nếu $q_i>0$. Ở cân bằng, $Q<\\bar Q$, vì nếu $P=0$ thì hãng có $q_i>0$ bị lỗ. Và $Q>0$, vì hãng có $c_i'(0)<P(0)$ muốn sản xuất khi $Q=0$.\n\n*Thị phần mong muốn.* Với $Q\\in(0,\\bar Q)$ và $s\\ge0$, đặt $\\varphi_i(s,Q)=P(Q)+sQP'(Q)-c_i'(sQ)$. Nó giảm chặt theo $s$ và tiến tới $-\\infty$. Đặt $s_i(Q)=0$ nếu $P(Q)\\le c_i'(0)$; nếu không, $s_i(Q)>0$ là nghiệm duy nhất của $\\varphi_i=0$. Hàm $s_i$ liên tục. Cân bằng có tổng $Q$ khi và chỉ khi $q_i=s_i(Q)Q$ và $\\sum_is_i(Q)=1$. Vì\n$$\\frac{\\partial\\varphi_i}{\\partial Q}=P'+s(P'+QP'')-s\\,c_i''(sQ)\\le P'<0,$$\n$s_i$ giảm chặt ở nơi nó dương, và khi đã bằng $0$ thì giữ nguyên bằng $0$. Vậy $\\sum_is_i$ giảm chặt ở nơi nó dương.\n\n*Hai đầu.* Khi $Q\\to0$, hãng có $c_i'(0)<P(0)$ có $s_i(Q)Q$ tiến tới một giới hạn dương, là nghiệm của $P(0)+qP'(0)=c_i'(q)$, nên $s_i(Q)\\to\\infty$. Khi $Q\\to\\bar Q$, $c_i'(s_iQ)\\le P(Q)\\to0$ khi $s_i>0$; vì $c_i'>0$ ngoài $0$ và không giảm, $s_iQ\\to0$. Vậy $\\sum_is_i(Q)$ đi từ $\\infty$ về $0$, và bằng $1$ tại đúng một $Q$.",
+    "en": "*The first-order condition is sufficient.* Let $q\\le Q<\\bar Q$. If $P''(Q)\\le0$, then $P'+qP''\\le P'<0$; if $P''(Q)>0$, then $P'+qP''\\le P'+QP''\\le0$. So when the other firms produce $R<\\bar Q$ in total, firm $i$'s profit has second derivative $2P'+qP''-c_i''<0$ on $q\\in[0,\\bar Q-R)$. For $q\\ge\\bar Q-R$ the price is $0$ and profit is $-c_i(q)<0$. Hence $q_i$ is a best reply if and only if $q_i+R<\\bar Q$ and $P+q_iP'-c_i'(q_i)\\le0$, with equality if $q_i>0$. In equilibrium $Q<\\bar Q$, because at $P=0$ a firm with $q_i>0$ makes a loss. And $Q>0$, because a firm with $c_i'(0)<P(0)$ wants to produce when $Q=0$.\n\n*Desired shares.* For $Q\\in(0,\\bar Q)$ and $s\\ge0$ let $\\varphi_i(s,Q)=P(Q)+sQP'(Q)-c_i'(sQ)$. It is strictly decreasing in $s$ and tends to $-\\infty$. Put $s_i(Q)=0$ if $P(Q)\\le c_i'(0)$; otherwise $s_i(Q)>0$ is the unique solution of $\\varphi_i=0$. The function $s_i$ is continuous. There is an equilibrium with total $Q$ if and only if $q_i=s_i(Q)Q$ and $\\sum_is_i(Q)=1$. Since\n$$\\frac{\\partial\\varphi_i}{\\partial Q}=P'+s(P'+QP'')-s\\,c_i''(sQ)\\le P'<0,$$\n$s_i$ is strictly decreasing where it is positive, and once it is $0$ it stays $0$. So $\\sum_is_i$ is strictly decreasing where it is positive.\n\n*The two ends.* As $Q\\to0$, a firm with $c_i'(0)<P(0)$ has $s_i(Q)Q$ tending to a positive limit, the solution of $P(0)+qP'(0)=c_i'(q)$, so $s_i(Q)\\to\\infty$. As $Q\\to\\bar Q$, $c_i'(s_iQ)\\le P(Q)\\to0$ whenever $s_i>0$; since $c_i'$ is positive away from $0$ and nondecreasing, $s_iQ\\to0$. So $\\sum_is_i(Q)$ goes from $\\infty$ to $0$ and equals $1$ at exactly one $Q$."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b).",
+    "en": "**Step 2.** (b)."
+   },
+   "argument": {
+    "vi": "Với $q_i>0$: $P-c_i'(q_i)=-q_iP'(Q)=s_i\\cdot(-QP'(Q))$. Chia cho $P$ được công thức đầu. Nhân với $s_i$ rồi cộng được công thức sau.\n\nVới $n$ hãng giống nhau, cân bằng duy nhất phải đối xứng, $q_i=Q/n$, và $P(Q)>c$. Gọi $Q^c$ là điểm có $P(Q^c)=c$; $Q^c<\\bar Q$ vì $c>0$. Vậy $Q\\in(0,Q^c)$, và trên đoạn compact $[0,Q^c]$, $|P'|\\le M$. Do đó $0<P-c=-\\tfrac QnP'(Q)\\le\\tfrac{Q^cM}n\\to0$.",
+    "en": "For $q_i>0$, $P-c_i'(q_i)=-q_iP'(Q)=s_i\\cdot(-QP'(Q))$. Dividing by $P$ gives the first formula. Multiplying by $s_i$ and adding gives the second.\n\nWith $n$ identical firms the unique equilibrium must be symmetric, $q_i=Q/n$, and $P(Q)>c$. Let $Q^c$ satisfy $P(Q^c)=c$; $Q^c<\\bar Q$ because $c>0$. So $Q\\in(0,Q^c)$, and on the compact interval $[0,Q^c]$, $|P'|\\le M$. Hence $0<P-c=-\\tfrac QnP'(Q)\\le\\tfrac{Q^cM}n\\to0$."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (c).",
+    "en": "**Step 3.** (c)."
+   },
+   "argument": {
+    "vi": "Đặt $A=a-c$. Với $n$ hãng, $q=\\tfrac{A}{b(n+1)}$, lợi nhuận gộp mỗi hãng $\\tfrac{A^2}{b(n+1)^2}$, và tổng thặng dư (thặng dư người mua $\\tfrac b2(nq)^2$ cộng lợi nhuận) là\n$$W(n)=\\frac{A^2}{2b}\\Big(1-\\frac1{(n+1)^2}\\Big)-nF.$$\n$n^e$ là số nguyên lớn nhất có $\\tfrac{A^2}{b(n+1)^2}\\ge F$ (bằng $0$ nếu không có $n\\ge1$ nào). Nếu $n^o\\ge2$ tối ưu thì $W(n^o)-W(n^o-1)\\ge0$:\n$$F\\le\\frac{A^2}{2b}\\Big(\\frac1{n^2}-\\frac1{(n+1)^2}\\Big)=\\frac{A^2}{b(n+1)^2}\\cdot\\frac{2n+1}{2n^2}\\qquad(n=n^o).$$\nVới $n\\ge2$, $2n+1\\le2n^2$, nên $F\\le\\tfrac{A^2}{b(n^o+1)^2}$: hãng thứ $n^o$ không lỗ, và $n^e\\ge n^o$.\n\nKhi $n$ là số thực: lợi nhuận bằng $0$ cho $(n^e+1)^2=\\tfrac{A^2}{bF}$. $W'(n)=\\tfrac{A^2}{b(n+1)^3}-F=0$ cho $(n^o+1)^3=\\tfrac{A^2}{bF}$, và $W$ lõm. Vậy $n^o+1=(n^e+1)^{2/3}$. Lý do kinh tế: lợi nhuận của hãng mới gồm cả phần lấy từ hãng cũ, vì $q$ giảm theo $n$.",
+    "en": "Let $A=a-c$. With $n$ firms, $q=\\tfrac{A}{b(n+1)}$, gross profit per firm is $\\tfrac{A^2}{b(n+1)^2}$, and total surplus (consumer surplus $\\tfrac b2(nq)^2$ plus profits) is\n$$W(n)=\\frac{A^2}{2b}\\Big(1-\\frac1{(n+1)^2}\\Big)-nF.$$\n$n^e$ is the largest integer with $\\tfrac{A^2}{b(n+1)^2}\\ge F$ ($0$ if no $n\\ge1$ qualifies). If $n^o\\ge2$ is optimal, then $W(n^o)-W(n^o-1)\\ge0$:\n$$F\\le\\frac{A^2}{2b}\\Big(\\frac1{n^2}-\\frac1{(n+1)^2}\\Big)=\\frac{A^2}{b(n+1)^2}\\cdot\\frac{2n+1}{2n^2}\\qquad(n=n^o).$$\nFor $n\\ge2$, $2n+1\\le2n^2$, so $F\\le\\tfrac{A^2}{b(n^o+1)^2}$: the $n^o$th firm does not lose money, and $n^e\\ge n^o$.\n\nWhen $n$ is a real number, zero profit gives $(n^e+1)^2=\\tfrac{A^2}{bF}$. $W'(n)=\\tfrac{A^2}{b(n+1)^3}-F=0$ gives $(n^o+1)^3=\\tfrac{A^2}{bF}$, and $W$ is concave. So $n^o+1=(n^e+1)^{2/3}$. The economic reason: an entrant's profit includes business taken from incumbents, because $q$ falls in $n$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (d), chiến lược thuần.",
+    "en": "**Step 4.** (d), pure strategies."
+   },
+   "argument": {
+    "vi": "Gọi $\\underline p$ là giá thấp nhất. Nếu $\\underline p<c$ thì $D(\\underline p)>0$, hãng bán ở $\\underline p$ bị lỗ, và đặt giá $c$ thì không lỗ. Nếu $\\underline p>c$ và $D(\\underline p)=0$, mọi hãng được $0$; đặt một giá $p>c$ có $D(p)>0$ (khi đó $p<\\underline p$) thì có lãi. Nếu $\\underline p>c$ và $D(\\underline p)>0$, tổng lợi nhuận là $\\Pi=(\\underline p-c)D(\\underline p)$, nên có hãng được không quá $\\Pi/2$. Hãng đó đặt $\\underline p-\\eta$ thì được $(\\underline p-\\eta-c)D(\\underline p-\\eta)\\ge(\\underline p-\\eta-c)D(\\underline p)\\to\\Pi$ khi $\\eta\\to0$. Vậy $\\underline p=c$. Nếu chỉ một hãng đặt $c$, nó được $0$ và có thể nâng giá lên một mức dưới giá thấp nhất của các hãng khác, với $D>0$, để có lãi. Vậy có ít nhất hai hãng ở $c$. Ngược lại, khi có hai hãng ở $c$ và không ai thấp hơn, không hãng nào có thể có lãi: đó là cân bằng.",
+    "en": "Let $\\underline p$ be the lowest price. If $\\underline p<c$, then $D(\\underline p)>0$, a firm selling at $\\underline p$ makes a loss, and charging $c$ avoids it. If $\\underline p>c$ and $D(\\underline p)=0$, all firms get $0$; charging a price $p>c$ with $D(p)>0$ (so that $p<\\underline p$) gives a profit. If $\\underline p>c$ and $D(\\underline p)>0$, total profit is $\\Pi=(\\underline p-c)D(\\underline p)$, so some firm gets at most $\\Pi/2$. By charging $\\underline p-\\eta$ it gets $(\\underline p-\\eta-c)D(\\underline p-\\eta)\\ge(\\underline p-\\eta-c)D(\\underline p)\\to\\Pi$ as $\\eta\\to0$. So $\\underline p=c$. If only one firm charges $c$, it earns $0$ and can raise its price to a level below the lowest price of the others, with $D>0$, and make a profit. So at least two firms charge $c$. Conversely, when two firms charge $c$ and none charges less, no firm can make a profit: this is an equilibrium."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d), chiến lược hỗn hợp.",
+    "en": "**Step 5.** (d), mixed strategies."
+   },
+   "argument": {
+    "vi": "Đặt $M=\\sup_p(p-c)D(p)<\\infty$, và $\\pi_i\\ge0$ là lợi nhuận cân bằng (đặt $c$ luôn cho $0$). Giả sử $\\pi_1>0$.\n\n*Mọi $\\pi_j>0$.* Với xác suất dương, hãng 1 bán được ở một giá trên $c$, và khi đó mọi giá khác cũng trên $c$. Vậy $P(p_l>c)>0$ với mọi $l$. Chọn $p'>c$ đủ gần $c$ để $D(p')>0$ và $P(p_l>p')>0$ với mọi $l$. Hãng $j$ đặt $p'$ được ít nhất $(p'-c)D(p')\\prod_{l\\ne j}P(p_l>p')>0$.\n\n*Mâu thuẫn ở giá cao nhất.* Gọi $\\bar p\\in(c,\\infty]$ là cận trên của mọi giá được dùng, đạt bởi hãng $i$: có những giá tối ưu $p_m\\to\\bar p$ của $i$. Vì $\\pi_i\\le M\\cdot P(p_l\\ge p_m\\ \\forall l\\ne i)$, xác suất này không về $0$. Nên $\\bar p<\\infty$ và mỗi hãng $l\\ne i$ đặt đúng $\\bar p$ với xác suất dương. Lấy một hãng $j\\ne i$ như vậy. $\\bar p$ là giá tối ưu của $j$, nên lập luận trên cho $j$ cho thấy $\\rho=P(p_l=\\bar p\\ \\forall l\\ne j)>0$. Ở $\\bar p$, hãng $j$ được $\\pi_j=\\tfrac\\rho n(\\bar p-c)D(\\bar p)>0$. Đặt $\\bar p-\\eta$ thì được ít nhất $\\rho(\\bar p-\\eta-c)D(\\bar p)$, lớn hơn khi $\\eta$ nhỏ. Mâu thuẫn. Vậy mọi $\\pi_i=0$.\n\n*Giá thấp nhất.* Vì $\\pi_i=0$, với mọi $p>c$ có $D(p)>0$, xác suất mọi $p_l>p$, $l\\ne i$, bằng $0$, nên có $l\\ne i$ với $p_l\\le p$ chắc chắn. Cho $p\\downarrow c$; số hãng hữu hạn, nên có $l\\ne i$ với $p_l\\le c$ chắc chắn. Vậy $\\underline p\\le c$ chắc chắn. Tổng lợi nhuận $E[(\\underline p-c)D(\\underline p)]=0$ với $D(\\underline p)>0$, nên $\\underline p=c$ với xác suất $1$.",
+    "en": "Let $M=\\sup_p(p-c)D(p)<\\infty$, and let $\\pi_i\\ge0$ be equilibrium profits (charging $c$ always gives $0$). Suppose $\\pi_1>0$.\n\n*All $\\pi_j>0$.* With positive probability firm 1 sells at a price above $c$, and then all other prices are above $c$ too. So $P(p_l>c)>0$ for every $l$. Choose $p'>c$ close enough to $c$ that $D(p')>0$ and $P(p_l>p')>0$ for every $l$. Firm $j$ charging $p'$ gets at least $(p'-c)D(p')\\prod_{l\\ne j}P(p_l>p')>0$.\n\n*A contradiction at the highest price.* Let $\\bar p\\in(c,\\infty]$ be the supremum of all prices in use, reached by firm $i$: there are optimal prices $p_m\\to\\bar p$ of $i$. Since $\\pi_i\\le M\\cdot P(p_l\\ge p_m\\ \\forall l\\ne i)$, this probability does not go to $0$. So $\\bar p<\\infty$, and every firm $l\\ne i$ charges exactly $\\bar p$ with positive probability. Take one such firm $j\\ne i$. $\\bar p$ is an optimal price of $j$, so the same argument for $j$ shows that $\\rho=P(p_l=\\bar p\\ \\forall l\\ne j)>0$. At $\\bar p$ firm $j$ earns $\\pi_j=\\tfrac\\rho n(\\bar p-c)D(\\bar p)>0$. Charging $\\bar p-\\eta$ gives at least $\\rho(\\bar p-\\eta-c)D(\\bar p)$, which is larger for small $\\eta$. Contradiction. So all $\\pi_i=0$.\n\n*The lowest price.* Since $\\pi_i=0$, for every $p>c$ with $D(p)>0$ the probability that all $p_l>p$, $l\\ne i$, is $0$, so some $l\\ne i$ has $p_l\\le p$ for sure. Let $p\\downarrow c$; there are finitely many firms, so some $l\\ne i$ has $p_l\\le c$ for sure. Hence $\\underline p\\le c$ for sure. Total profit is $E[(\\underline p-c)D(\\underline p)]=0$ with $D(\\underline p)>0$, so $\\underline p=c$ with probability $1$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (e).",
+    "en": "**Step 6.** (e)."
+   },
+   "argument": {
+    "vi": "Cho $p_1\\le p_2$ là cân bằng.\n\n*$p_1<p_2$ không thể.* Nếu $k<1-p_1$, hãng 1 bán $k$ và nâng giá một chút vẫn bán $k$. Nếu $k\\ge1-p_1$, hãng 2 bán $0$ vì $1-p_2-k<0$. Khi $p_1>0$, hãng 2 đặt $\\tfrac12\\min\\{p_1,1\\}$ thì có lãi. Khi $p_1=0$, hãng 1 được $0$ và có lãi nếu đặt $\\tfrac12\\min\\{p_2,1\\}$.\n\n*$p_1=p_2=p$.* Nếu $p<1-2k$, mỗi hãng bán $k$ và nâng giá một chút vẫn bán $k$. Nếu $p\\ge1$, đặt $\\tfrac12$ có lãi. Nếu $0<p<1$ và $p>1-2k$, mỗi hãng bán $\\tfrac{1-p}2<k$; hạ giá rất ít thì bán gần $\\min\\{k,1-p\\}$, nhiều hơn hẳn. Nếu $p=0>1-2k$, cả hai được $0$; đó là cân bằng khi và chỉ khi giá cao hơn không bán được gì, tức $1-k\\le0$. Còn lại $p=1-2k\\ge0$: mỗi hãng bán $k$, hạ giá không bán thêm được, còn đặt $p'>p$ cho $p'(1-k-p')$, có đạo hàm $1-k-2p'$, bằng $3k-1$ tại $p'=p$ và giảm. Vậy đây là cân bằng khi và chỉ khi $k\\le\\tfrac13$.",
+    "en": "Let $p_1\\le p_2$ be an equilibrium.\n\n*$p_1<p_2$ is impossible.* If $k<1-p_1$, firm 1 sells $k$, and still sells $k$ after a small price increase. If $k\\ge1-p_1$, firm 2 sells $0$ because $1-p_2-k<0$. When $p_1>0$, firm 2 makes a profit by charging $\\tfrac12\\min\\{p_1,1\\}$. When $p_1=0$, firm 1 gets $0$ and makes a profit by charging $\\tfrac12\\min\\{p_2,1\\}$.\n\n*$p_1=p_2=p$.* If $p<1-2k$, each firm sells $k$, and still does after a small price increase. If $p\\ge1$, charging $\\tfrac12$ gives a profit. If $0<p<1$ and $p>1-2k$, each sells $\\tfrac{1-p}2<k$; a tiny price cut raises sales to nearly $\\min\\{k,1-p\\}$, a discrete gain. If $p=0>1-2k$, both get $0$; this is an equilibrium if and only if a higher price sells nothing, that is $1-k\\le0$. There remains $p=1-2k\\ge0$: each sells $k$, a lower price sells no more, and $p'>p$ gives $p'(1-k-p')$ with derivative $1-k-2p'$, which is $3k-1$ at $p'=p$ and decreasing. So this is an equilibrium if and only if $k\\le\\tfrac13$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 7.** (f), chi phí bậc hai: giá.",
+    "en": "**Step 7.** (f), quadratic costs: prices."
+   },
+   "argument": {
+    "vi": "Đặt $\\delta=1-a-b>0$. Khách ở $x$ bàng quan khi $p_1+t(x-a)^2=p_2+t(1-b-x)^2$, tức\n$$\\hat x=a+\\frac\\delta2+\\frac{p_2-p_1}{2t\\delta}.$$\nCầu của hãng 1 là $\\hat x$ cắt vào $[0,1]$, của hãng 2 là phần còn lại. Ở cân bằng cả hai có cầu dương. Thật vậy, giả sử hãng 2 không có khách. Đặt giá đủ gần $c$ và trên $c$ cũng không giúp được, nên khách ở $1$ thích hãng 1 kể cả khi $p_2=c$: $p_1\\le c+tb^2-t(1-a)^2=c-t\\delta(1-a+b)<c$. Khi đó hãng 1 bị lỗ và có thể đặt giá $c$. Trường hợp kia đối xứng.\n\nVì vậy $0<\\hat x<1$, và điều kiện bậc nhất đúng: $p_1-c=2t\\delta\\hat x$, $p_2-c=2t\\delta(1-\\hat x)$. Cộng và trừ hai phương trình cho đúng hai giá đã nêu, và $\\hat x=\\tfrac12+\\tfrac{a-b}6\\in(0,1)$. Đó là cân bằng: khi $p_i\\ge c$, lợi nhuận của mỗi hãng tăng khi còn phục vụ mọi khách, rồi là một parabol lõm, rồi bằng $0$, nên điểm thỏa điều kiện bậc nhất là cực đại toàn cục.",
+    "en": "Let $\\delta=1-a-b>0$. The customer at $x$ is indifferent when $p_1+t(x-a)^2=p_2+t(1-b-x)^2$, that is\n$$\\hat x=a+\\frac\\delta2+\\frac{p_2-p_1}{2t\\delta}.$$\nFirm 1's demand is $\\hat x$ truncated to $[0,1]$, and firm 2 has the rest. In equilibrium both have positive demand. Suppose firm 2 has no customers. Then a price above $c$ but close to $c$ does not help either, so the customer at $1$ prefers firm 1 even when $p_2=c$: $p_1\\le c+tb^2-t(1-a)^2=c-t\\delta(1-a+b)<c$. Then firm 1 makes a loss and could charge $c$. The other case is symmetric.\n\nSo $0<\\hat x<1$ and the first-order conditions hold: $p_1-c=2t\\delta\\hat x$, $p_2-c=2t\\delta(1-\\hat x)$. Adding and subtracting them gives exactly the two stated prices, and $\\hat x=\\tfrac12+\\tfrac{a-b}6\\in(0,1)$. This is an equilibrium: for $p_i\\ge c$ each profit rises while all customers are served, then is a concave parabola, then is $0$, so the point that satisfies the first-order condition is a global maximum."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 8.** (f), vị trí, và chi phí tuyến tính.",
+    "en": "**Step 8.** (f), locations, and linear costs."
+   },
+   "argument": {
+    "vi": "*Vị trí.* Lợi nhuận hãng 1 là $\\pi_1=2t\\delta\\hat x^2=\\tfrac t{18}(1-a-b)(3+a-b)^2$, và\n$$\\frac{\\partial\\pi_1}{\\partial a}=-\\frac t{18}(3+a-b)(1+3a+b)<0.$$\nKhi ở bên trái đối thủ, hãng 1 muốn lùi tới $0$; đối xứng, hãng ở bên phải muốn tới $1$. Cùng một chỗ thì lợi nhuận bằng $0$, trong khi rời đi có lãi. Vậy cân bằng chỉ có thể là hai đầu mút. Đó là cân bằng: khi đối thủ ở $1$, mọi vị trí khác đều nằm bên trái nó, và $0$ là tốt nhất.\n\n*Chi phí tuyến tính, $a=b$, $\\delta=1-2a$.* Khi $|p_1-p_2|<t\\delta$, cầu là $\\tfrac12\\pm\\tfrac{p_2-p_1}{2t}$, và hai điều kiện bậc nhất cho $p_1=p_2=c+t$ với lợi nhuận $\\tfrac t2$. Đặt $c+t-t\\delta-\\eta$ thì được mọi khách, lợi nhuận $2at-\\eta>\\tfrac t2$ khi $a>\\tfrac14$ và $\\eta$ nhỏ. Không phải cân bằng.\n\nKhi $p_1<p_2-t\\delta$, hãng 2 không có khách. Nếu $p_1<c$, hãng 1 lỗ; nếu không, nâng $p_1$ một chút vẫn giữ mọi khách. Khi $p_1=p_2-t\\delta$, khách trong $[1-a,1]$ bàng quan. Nếu $p_1<c$, hãng 1 lỗ. Nếu $p_1=c$, hãng 1 được $0$, và đặt $c+\\tfrac{t\\delta}2$ thì có lãi. Nếu $p_1>c$: hoặc một phần khách này mua của hãng 2, và hãng 1 hạ giá chút ít thì được trọn; hoặc hãng 2 không có khách, và hạ giá chút ít thì được ít nhất $a$ khách với giá trên $c$. Trường hợp $p_2\\le p_1-t\\delta$ đối xứng. Vậy không có cân bằng thuần.",
+    "en": "*Locations.* Firm 1's profit is $\\pi_1=2t\\delta\\hat x^2=\\tfrac t{18}(1-a-b)(3+a-b)^2$, and\n$$\\frac{\\partial\\pi_1}{\\partial a}=-\\frac t{18}(3+a-b)(1+3a+b)<0.$$\nTo the left of its rival, firm 1 wants to move back to $0$; by symmetry the firm on the right wants to go to $1$. At a common location profit is $0$, while leaving gives a profit. So only the two endpoints can be an equilibrium. They are one: when the rival is at $1$, every other location is to its left, and $0$ is best.\n\n*Linear costs, $a=b$, $\\delta=1-2a$.* When $|p_1-p_2|<t\\delta$, demands are $\\tfrac12\\pm\\tfrac{p_2-p_1}{2t}$, and the two first-order conditions give $p_1=p_2=c+t$ with profit $\\tfrac t2$. Charging $c+t-t\\delta-\\eta$ attracts all customers, with profit $2at-\\eta>\\tfrac t2$ when $a>\\tfrac14$ and $\\eta$ is small. Not an equilibrium.\n\nWhen $p_1<p_2-t\\delta$, firm 2 has no customers. If $p_1<c$, firm 1 makes a loss; otherwise raising $p_1$ slightly keeps all customers. When $p_1=p_2-t\\delta$, customers in $[1-a,1]$ are indifferent. If $p_1<c$, firm 1 makes a loss. If $p_1=c$, firm 1 gets $0$ and makes a profit by charging $c+\\tfrac{t\\delta}2$. If $p_1>c$, either some of these customers buy from firm 2, and firm 1 gets all of them with a slightly lower price; or firm 2 has no customers, and with a slightly lower price it gets at least $a$ customers at a price above $c$. The case $p_2\\le p_1-t\\delta$ is symmetric. So there is no pure equilibrium."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Chính sách cạnh tranh và HHI",
+    "en": "Competition policy and the HHI"
+   },
+   "where": {
+    "vi": "Cơ quan cạnh tranh dùng HHI để sàng lọc các vụ sáp nhập. Phần (b) là cơ sở lý thuyết quen thuộc: trong Cournot, HHI chia cho độ co giãn bằng mức chênh trung bình theo thị phần. Đẳng thức này đúng ở mỗi cân bằng. Nó không nói HHI tăng thì phúc lợi giảm (xem bẫy).",
+    "en": "Competition authorities use the HHI to screen mergers. Part (b) is the usual theoretical basis: under Cournot, the HHI divided by the elasticity equals the share-weighted average markup. The identity holds at each equilibrium. It does not say that a higher HHI means lower welfare (see the pitfalls)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Kreps và Scheinkman (1983)",
+    "en": "Kreps and Scheinkman (1983)"
+   },
+   "where": {
+    "vi": "Bài này giải thích vì sao Cournot có thể là mô tả tốt dù hãng đặt giá: công suất được chọn trước, và giá sau đó làm thị trường vừa bán hết công suất. Với $D=1-p$ và chi phí công suất bằng $0$, công suất Cournot là $\\tfrac13$, đúng mức lớn nhất mà (e) còn cho cân bằng giá thuần.",
+    "en": "This paper explains why Cournot can be a good description although firms set prices: capacities are chosen first, and prices then just sell the capacity. With $D=1-p$ and zero capacity cost the Cournot capacity is $\\tfrac13$, exactly the largest level at which (e) still has a pure price equilibrium."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Mankiw và Whinston (1986)",
+    "en": "Mankiw and Whinston (1986)"
+   },
+   "where": {
+    "vi": "Họ chứng minh kết quả gia nhập quá mức cho lớp mô hình rộng hơn (c). Điều kiện chính là hãng mới làm hãng cũ giảm sản lượng. Khi sản phẩm khác biệt, hãng mới còn mang lại sự đa dạng mà nó không thu hết giá trị, nên gia nhập có thể quá ít.",
+    "en": "They prove excess entry for a wider class of models than (c). The key condition is that an entrant makes incumbents cut output. With differentiated products an entrant also brings variety whose value it does not fully capture, so entry can be too low."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nói rằng Bertrand luôn cho lợi nhuận bằng 0.** Với chiến lược hỗn hợp, điều đó cần lợi nhuận độc quyền bị chặn. Cho $c=0$, $D(p)=p^{-1/2}$ khi $p>0$ (giá $0$ cho lợi nhuận $0$), hai hãng. Với bất kỳ $K>0$, cùng chọn giá theo $F(p)=1-K/\\sqrt p$ trên $[K^2,\\infty)$ là một cân bằng: mọi giá $p\\ge K^2$ cho $\\sqrt p\\,(1-F(p))=K$, và giá thấp hơn cho $\\sqrt p<K$. Baye và Morgan (1999) tổng quát hóa hiện tượng này.",
+   "en": "**Saying that Bertrand always gives zero profit.** With mixed strategies this needs bounded monopoly profit. Let $c=0$, $D(p)=p^{-1/2}$ for $p>0$ (price $0$ gives profit $0$), two firms. For any $K>0$, drawing prices from $F(p)=1-K/\\sqrt p$ on $[K^2,\\infty)$ is an equilibrium: every price $p\\ge K^2$ gives $\\sqrt p\\,(1-F(p))=K$, and a lower price gives $\\sqrt p<K$. Baye and Morgan (1999) generalize this phenomenon."
+  },
+  {
+   "vi": "**Đọc HHI như nguyên nhân.** Cho $P=1-Q$, hai hãng có $c_1=c_2=0{,}4$: giá $0{,}6$, HHI $0{,}5$. Hãng 1 giảm chi phí xuống $0{,}2$: giá giảm còn $0{,}533$, còn HHI tăng lên $0{,}592$. HHI cao hơn vì hãng tốt hơn lớn lên, và người mua được lợi.",
+   "en": "**Reading the HHI as a cause.** Let $P=1-Q$ and $c_1=c_2=0.4$: the price is $0.6$ and the HHI is $0.5$. Firm 1 lowers its cost to $0.2$: the price falls to $0.533$ and the HHI rises to $0.592$. Concentration is higher because the better firm grows, and buyers gain."
+  },
+  {
+   "vi": "**Kết luận rằng hai hãng luôn dồn về giữa.** Lập luận đó giữ giá cố định. Khi giá phản ứng theo vị trí, ở gần nhau làm cạnh tranh giá gay gắt. Với chi phí bậc hai, (f) cho kết quả ngược hẳn. Với chi phí tuyến tính, hai hãng ở quá gần nhưng không cùng một chỗ thì cân bằng giá thuần không còn (d'Aspremont, Gabszewicz và Thisse 1979).",
+   "en": "**Concluding that two firms always move to the middle.** That argument holds prices fixed. When prices respond to locations, being close makes price competition fierce. With quadratic costs (f) gives the exact opposite. With linear costs, a pure price equilibrium no longer exists when the firms are too close but not at the same point (d'Aspremont, Gabszewicz and Thisse 1979)."
+  }
+ ],
+ "prereqs": [
+  "nash-existence",
+  "production-profit"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$P=1-Q$, hai hãng, $c_1=0{,}2$, $c_2=0{,}4$, chọn sản lượng. (a) Tìm sản lượng, giá, thị phần và HHI. (b) Kiểm tra công thức mức chênh trung bình ở (b). (c) Nếu hai hãng chọn giá, hàng giống nhau, và hãng chi phí thấp được cả thị trường khi hòa, cặp giá $(0{,}4;\\,0{,}4)$ có là cân bằng không?",
+    "en": "$P=1-Q$, two firms, $c_1=0.2$, $c_2=0.4$, choosing quantities. (a) Find outputs, price, shares and the HHI. (b) Check the average markup formula in (b). (c) If the firms choose prices, goods are identical and the low-cost firm wins ties, is the pair of prices $(0.4,\\,0.4)$ an equilibrium?"
+   },
+   "hints": [
+    {
+     "vi": "$P-c_i=q_i$ khi cầu là $1-Q$.",
+     "en": "$P-c_i=q_i$ when demand is $1-Q$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $q_i=P-c_i$. Cộng: $1-P=2P-0{,}6$, $P=\\tfrac{1{,}6}3=0{,}533$. $q_1=0{,}333$, $q_2=0{,}133$, $Q=0{,}467$. Thị phần $\\tfrac57$ và $\\tfrac27$, HHI $=\\tfrac{29}{49}=0{,}592$.\n\n(b) $\\epsilon=P/Q=\\tfrac87$. Mức chênh: $\\tfrac{0{,}333}{0{,}533}=0{,}625$ và $\\tfrac{0{,}133}{0{,}533}=0{,}25$. Trung bình $\\tfrac57\\cdot0{,}625+\\tfrac27\\cdot0{,}25=0{,}518$, bằng $\\tfrac{29}{49}\\cdot\\tfrac78$.\n\n(c) Có. Hãng 1 bán $0{,}6$ và lãi $0{,}12$. Nâng giá thì mất hết khách; hạ giá thì $(p-0{,}2)(1-p)$ giảm, vì hàm này tăng tới $p=0{,}6$. Hãng 2 không có khách ở giá $0{,}4$ và lỗ nếu đặt thấp hơn.",
+    "en": "(a) $q_i=P-c_i$. Adding, $1-P=2P-0.6$, $P=\\tfrac{1.6}3=0.533$. $q_1=0.333$, $q_2=0.133$, $Q=0.467$. Shares are $\\tfrac57$ and $\\tfrac27$, and the HHI is $\\tfrac{29}{49}=0.592$.\n\n(b) $\\epsilon=P/Q=\\tfrac87$. Markups: $\\tfrac{0.333}{0.533}=0.625$ and $\\tfrac{0.133}{0.533}=0.25$. The average is $\\tfrac57\\cdot0.625+\\tfrac27\\cdot0.25=0.518$, equal to $\\tfrac{29}{49}\\cdot\\tfrac78$.\n\n(c) Yes. Firm 1 sells $0.6$ and earns $0.12$. A higher price loses all customers; a lower one reduces $(p-0.2)(1-p)$, which increases up to $p=0.6$. Firm 2 has no customers at $0.4$ and makes a loss below it."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Sáp nhập trong Cournot (Salant, Switzer và Reynolds 1983).** $n$ hãng giống nhau, cầu $a-bQ$, chi phí biên $c$. $m$ hãng, $2\\le m\\le n$, sáp nhập và hành động như một hãng có cùng chi phí biên. (a) Chứng minh sáp nhập có lợi cho các hãng tham gia khi và chỉ khi $m+\\sqrt m>n+1$. (b) Suy ra sáp nhập hai hãng không bao giờ có lợi khi $n\\ge3$, và sáp nhập dưới $80\\%$ số hãng không bao giờ có lợi. (c) Ai được lợi, và vì sao?",
+    "en": "**Mergers under Cournot (Salant, Switzer and Reynolds 1983).** $n$ identical firms, demand $a-bQ$, marginal cost $c$. $m$ firms, $2\\le m\\le n$, merge and act as one firm with the same marginal cost. (a) Show that the merger benefits its members if and only if $m+\\sqrt m>n+1$. (b) Deduce that a merger of two firms never pays when $n\\ge3$, and that a merger of fewer than $80\\%$ of the firms never pays. (c) Who gains, and why?"
+   },
+   "hints": [
+    {
+     "vi": "Đặt $y=\\sqrt m$ và phân tích $y^3-(n+2)y+(n+1)$ thành nhân tử.",
+     "en": "Put $y=\\sqrt m$ and factor $y^3-(n+2)y+(n+1)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Lợi nhuận mỗi hãng khi có $N$ hãng là $\\tfrac{A^2}{b(N+1)^2}$. Sau sáp nhập $N=n-m+1$. Có lợi khi $\\tfrac1{(n-m+2)^2}>\\tfrac m{(n+1)^2}$, tức $n+1>y(n+2-y^2)$, tức $y^3-(n+2)y+(n+1)=(y-1)\\big(y^2+y-(n+1)\\big)>0$. Vì $y>1$, điều kiện là $m+\\sqrt m>n+1$.\n\n(b) $m=2$: $2+\\sqrt2=3{,}41>n+1$ chỉ khi $n=2$. Nói chung, nếu có lợi thì $n<m+\\sqrt m-1$, nên $\\tfrac nm<1+\\tfrac{\\sqrt m-1}m$. Với $y=\\sqrt m$, $\\tfrac{y-1}{y^2}\\le\\tfrac14$ vì $(y-2)^2\\ge0$. Vậy $\\tfrac nm<\\tfrac54$ và $\\tfrac mn>0{,}8$.\n\n(c) Hãng sáp nhập giảm sản lượng, giá tăng, và các hãng ở ngoài tăng sản lượng theo. Người ở ngoài hưởng giá cao mà không phải cắt giảm. Mô hình bỏ qua tiết kiệm chi phí và cho hãng mới cùng quy mô với một hãng cũ; đó là chỗ cần xem lại trước khi dùng cho thực tế.",
+    "en": "(a) With $N$ firms each earns $\\tfrac{A^2}{b(N+1)^2}$, $A=a-c$. After the merger $N=n-m+1$. The merger pays when $\\tfrac1{(n-m+2)^2}>\\tfrac m{(n+1)^2}$, that is $n+1>y(n+2-y^2)$, that is $y^3-(n+2)y+(n+1)=(y-1)\\big(y^2+y-(n+1)\\big)>0$. Since $y>1$, the condition is $m+\\sqrt m>n+1$.\n\n(b) $m=2$: $2+\\sqrt2=3.41>n+1$ only for $n=2$. In general, if the merger pays, then $n<m+\\sqrt m-1$, so $\\tfrac nm<1+\\tfrac{\\sqrt m-1}m$. With $y=\\sqrt m$, $\\tfrac{y-1}{y^2}\\le\\tfrac14$ because $(y-2)^2\\ge0$. So $\\tfrac nm<\\tfrac54$ and $\\tfrac mn>0.8$.\n\n(c) The merged firm cuts output, the price rises, and the outsiders expand. Outsiders enjoy the higher price without cutting back. The model ignores cost savings and gives the new firm the same size as one old firm; this is what to reconsider before applying it."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Stackelberg.** Cầu $a-bQ$, chi phí biên $c$, $A=a-c>0$. Hãng 1 chọn $q_1$ trước, hãng 2 quan sát rồi chọn $q_2$. (a) Tìm kết quả khi hãng 2 luôn phản ứng tốt nhất. (b) So sánh sản lượng, giá và lợi nhuận với Cournot. (c) Hãng 1 có đang phản ứng tốt nhất trước $q_2$ không? Điều gì làm lợi thế đi trước có thật?",
+    "en": "**Stackelberg.** Demand $a-bQ$, marginal cost $c$, $A=a-c>0$. Firm 1 chooses $q_1$ first; firm 2 observes it and chooses $q_2$. (a) Find the outcome when firm 2 always replies best. (b) Compare output, price and profits with Cournot. (c) Is firm 1 playing a best reply to $q_2$? What makes the first-mover advantage real?"
+   },
+   "hints": [
+    {
+     "vi": "Thay $q_2=\\tfrac{A-bq_1}{2b}$ vào lợi nhuận của hãng 1.",
+     "en": "Substitute $q_2=\\tfrac{A-bq_1}{2b}$ into firm 1's profit."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Lợi nhuận hãng 1 là $q_1(A-bq_1-bq_2)=\\tfrac12q_1(A-bq_1)$ (với $bq_1\\le A$; sản lượng lớn hơn bị lỗ). Lớn nhất tại $q_1=\\tfrac A{2b}$, và $q_2=\\tfrac A{4b}$.\n\n(b) Tổng $\\tfrac{3A}{4b}$ so với $\\tfrac{2A}{3b}$, nên giá thấp hơn: $c+\\tfrac A4$ so với $c+\\tfrac A3$. Lợi nhuận: hãng 1 $\\tfrac{A^2}{8b}$, hãng 2 $\\tfrac{A^2}{16b}$, so với $\\tfrac{A^2}{9b}$ ở Cournot. Hãng đi trước được lợi, hãng đi sau bị thiệt.\n\n(c) Không. Trước $q_2=\\tfrac A{4b}$, phản ứng tốt nhất là $\\tfrac{3A}{8b}<\\tfrac A{2b}$. Hãng 1 muốn giảm sản lượng sau khi hãng 2 đã chọn. Lợi thế có thật chỉ khi hãng 1 không thể rút lại, và hãng 2 thấy điều đó.",
+    "en": "(a) Firm 1's profit is $q_1(A-bq_1-bq_2)=\\tfrac12q_1(A-bq_1)$ (for $bq_1\\le A$; larger outputs make a loss). It is largest at $q_1=\\tfrac A{2b}$, and $q_2=\\tfrac A{4b}$.\n\n(b) Total output is $\\tfrac{3A}{4b}$ against $\\tfrac{2A}{3b}$, so the price is lower: $c+\\tfrac A4$ against $c+\\tfrac A3$. Profits: firm 1 $\\tfrac{A^2}{8b}$, firm 2 $\\tfrac{A^2}{16b}$, against $\\tfrac{A^2}{9b}$ under Cournot. The leader gains and the follower loses.\n\n(c) No. Against $q_2=\\tfrac A{4b}$ the best reply is $\\tfrac{3A}{8b}<\\tfrac A{2b}$. Firm 1 would like to cut output after firm 2 has chosen. The advantage is real only if firm 1 cannot go back and firm 2 sees this."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Cân bằng hỗn hợp của Edgeworth.** Trong mô hình ở (e) với $\\tfrac13<k<1$. (a) Hãng nào chắc chắn có giá cao hơn thì được nhiều nhất bao nhiêu? Đặt $\\pi=\\tfrac{(1-k)^2}4$, $\\bar p=\\tfrac{1-k}2$, $\\underline p=\\tfrac\\pi k$. (b) Chứng minh mỗi hãng chọn giá theo\n$$F(p)=\\frac{pk-\\pi}{p(2k-1+p)},\\qquad p\\in[\\underline p,\\bar p],$$\nlà một cân bằng với lợi nhuận $\\pi$. (c) Điều gì xảy ra khi $k\\to\\tfrac13$ và khi $k\\to1$?",
+    "en": "**Edgeworth's mixed equilibrium.** Take the model of (e) with $\\tfrac13<k<1$. (a) What is the most that a firm can earn when it is sure to have the higher price? Put $\\pi=\\tfrac{(1-k)^2}4$, $\\bar p=\\tfrac{1-k}2$, $\\underline p=\\tfrac\\pi k$. (b) Show that it is an equilibrium with profit $\\pi$ for each firm to draw its price from\n$$F(p)=\\frac{pk-\\pi}{p(2k-1+p)},\\qquad p\\in[\\underline p,\\bar p].$$\n(c) What happens as $k\\to\\tfrac13$ and as $k\\to1$?"
+   },
+   "hints": [
+    {
+     "vi": "Khi đối thủ theo $F$, lợi nhuận tại $p$ là $p\\big[(1-F(p))k+F(p)(1-p-k)\\big]$. Kiểm tra trước rằng hãng giá thấp luôn bán hết $k$.",
+     "en": "When the rival follows $F$, profit at $p$ is $p\\big[(1-F(p))k+F(p)(1-p-k)\\big]$. First check that the cheaper firm always sells all of $k$."
+    },
+    {
+     "vi": "Để chứng minh $F$ tăng, viết $F(p)=\\dfrac{k-\\pi/p}{2k-1+p}$ và xét dấu của $\\pi(2k-1)+2\\pi p-kp^2$.",
+     "en": "To show that $F$ increases, write $F(p)=\\dfrac{k-\\pi/p}{2k-1+p}$ and look at the sign of $\\pi(2k-1)+2\\pi p-kp^2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Hãng giá cao bán $\\max(0,1-p-k)$, khi số này không quá $k$, tức ở giá $p\\ge1-2k$. $p(1-k-p)$ lớn nhất tại $\\bar p$, bằng $\\pi$. Ở giá dương thấp hơn $1-2k$, hãng bán $k<1-p-k$ và cũng được ít hơn $\\pi$. Vì $k>\\tfrac13$, $\\bar p>1-2k$.\n\n(b) *Đại lượng hợp lệ.* Với $p\\le\\bar p$, $1-p\\ge\\tfrac{1+k}2>k$, nên hãng giá thấp bán đúng $k$. $\\underline p<\\bar p$ tương đương $\\tfrac{1-k}{2k}<1$, tức $k>\\tfrac13$. $\\underline p-(1-2k)=\\tfrac{(1-k)^2-4k(1-2k)}{4k}=\\tfrac{(3k-1)^2}{4k}>0$, nên $2k-1+p>0$ và hãng giá cao bán $1-p-k<k$ trên cả đoạn.\n\n*$F$ là hàm phân phối.* $F(\\underline p)=0$. Tại $\\bar p$: tử số $\\tfrac{(1-k)k}2-\\tfrac{(1-k)^2}4=\\tfrac{(1-k)(3k-1)}4$, mẫu số $\\tfrac{1-k}2\\cdot\\tfrac{3k-1}2$, nên $F(\\bar p)=1$. Dấu của $F'$ là dấu của $\\tfrac\\pi{p^2}(2k-1+p)-k+\\tfrac\\pi p$, tức của $g(p)=\\pi(2k-1)+2\\pi p-kp^2$. $g$ lõm, nên chỉ cần kiểm tra hai đầu. Vì $\\pi=\\bar p^2$ và $1-k=2\\bar p$: $g(\\bar p)=\\bar p^2(2k-1+2\\bar p-k)=0$. Vì $k\\underline p=\\pi$: $g(\\underline p)=\\pi(2k-1+\\underline p)>0$. Vậy $F'>0$ trong $(\\underline p,\\bar p)$.\n\n*Không ai muốn đổi.* $F$ liên tục, nên hòa có xác suất $0$. Trên $[\\underline p,\\bar p]$ lợi nhuận là $p\\big[k-F(p)(2k-1+p)\\big]=pk-(pk-\\pi)=\\pi$. Dưới $\\underline p$, lợi nhuận không quá $pk<\\pi$. Trên $\\bar p$, hãng chắc chắn có giá cao hơn và được không quá $\\pi$ theo (a), nếu $1-p-k\\le k$, đúng vì $p>\\bar p>1-2k$.\n\n(c) $k\\to\\tfrac13$: $\\underline p$ và $\\bar p$ cùng tiến tới $\\tfrac13=1-2k$, giá Cournot. $k\\to1$: $\\bar p\\to0$ và lợi nhuận về $0$, kết quả Bertrand. Công suất nối liền hai mô hình.",
+    "en": "(a) The dearer firm sells $\\max(0,1-p-k)$ when this is at most $k$, that is at prices $p\\ge1-2k$. $p(1-k-p)$ is largest at $\\bar p$, where it equals $\\pi$. At a positive price below $1-2k$ the firm sells $k<1-p-k$ and also earns less than $\\pi$. Since $k>\\tfrac13$, $\\bar p>1-2k$.\n\n(b) *The formula makes sense.* For $p\\le\\bar p$, $1-p\\ge\\tfrac{1+k}2>k$, so the cheaper firm sells exactly $k$. $\\underline p<\\bar p$ is equivalent to $\\tfrac{1-k}{2k}<1$, that is $k>\\tfrac13$. $\\underline p-(1-2k)=\\tfrac{(1-k)^2-4k(1-2k)}{4k}=\\tfrac{(3k-1)^2}{4k}>0$, so $2k-1+p>0$ and the dearer firm sells $1-p-k<k$ on the whole interval.\n\n*$F$ is a distribution function.* $F(\\underline p)=0$. At $\\bar p$ the numerator is $\\tfrac{(1-k)k}2-\\tfrac{(1-k)^2}4=\\tfrac{(1-k)(3k-1)}4$ and the denominator $\\tfrac{1-k}2\\cdot\\tfrac{3k-1}2$, so $F(\\bar p)=1$. The sign of $F'$ is the sign of $\\tfrac\\pi{p^2}(2k-1+p)-k+\\tfrac\\pi p$, that is of $g(p)=\\pi(2k-1)+2\\pi p-kp^2$. $g$ is concave, so it is enough to check the two ends. Since $\\pi=\\bar p^2$ and $1-k=2\\bar p$, $g(\\bar p)=\\bar p^2(2k-1+2\\bar p-k)=0$. Since $k\\underline p=\\pi$, $g(\\underline p)=\\pi(2k-1+\\underline p)>0$. So $F'>0$ on $(\\underline p,\\bar p)$.\n\n*Nobody wants to change.* $F$ is continuous, so ties have probability $0$. On $[\\underline p,\\bar p]$ profit is $p\\big[k-F(p)(2k-1+p)\\big]=pk-(pk-\\pi)=\\pi$. Below $\\underline p$ profit is at most $pk<\\pi$. Above $\\bar p$ the firm surely has the higher price and gets at most $\\pi$ by (a), which applies because $p>\\bar p>1-2k$.\n\n(c) $k\\to\\tfrac13$: $\\underline p$ and $\\bar p$ both tend to $\\tfrac13=1-2k$, the Cournot price. $k\\to1$: $\\bar p\\to0$ and profits vanish, the Bertrand outcome. Capacity connects the two models."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "dgt-1979",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1 (linear costs); quadratic costs, prices and locations",
+   "pdf_page": 3,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "kreps-scheinkman-1983",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 326,
+   "status": "verified"
+  },
+  {
+   "source_id": "mankiw-whinston-1986",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 48,
+   "status": "verified"
+  },
+  {
+   "source_id": "salant-switzer-reynolds-1983",
+   "ch": "",
+   "section": "III",
+   "result": "Section III, properties B and E (losses; the 80 percent bound)",
+   "pdf_page": null,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "baye-morgan-1999",
+   "ch": "",
+   "section": "",
+   "result": "Mixed equilibria with positive profits",
+   "pdf_page": null,
+   "printed_page": 59,
+   "status": "to_check"
+  },
+  {
+   "source_id": "mwg",
+   "ch": "",
+   "section": "12",
+   "result": "Oligopoly: Cournot, Bertrand, capacity, entry",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$s_i,\\ \\epsilon$",
+   "meaning": {
+    "vi": "trong thẻ này: thị phần, và độ co giãn của cầu thị trường (giá trị dương)",
+    "en": "in this card: market share, and the elasticity of market demand (a positive number)"
+   }
+  },
+  {
+   "symbol": "$\\delta$",
+   "meaning": {
+    "vi": "trong bước 7 và 8: khoảng cách giữa hai hãng (không phải khấu hao)",
+    "en": "in steps 7 and 8: the distance between the firms (not depreciation)"
+   }
+  },
+  {
+   "symbol": "$t$",
+   "meaning": {
+    "vi": "mức chi phí đi lại, tức mức khác biệt của sản phẩm",
+    "en": "travel cost, that is the degree of product differentiation"
+   }
+  }
+ ],
+ "viz": "oligopoly"
+}

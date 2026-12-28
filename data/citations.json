@@ -1110,6 +1110,106 @@
 "status": "to_check"
 },
 {
+"card": "dominance-rationalizability",
+"source_id": "yildiz-14126",
+"ch": "",
+"section": "2.1.2",
+"result": "Theorem 2.1 (never a best reply iff strictly dominated)",
+"pdf_page": null,
+"printed_page": 28,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "yildiz-14126",
+"ch": "",
+"section": "2.1.3",
+"result": "Theorem 2.3 (the rationalizable set is the largest one with the best reply property)",
+"pdf_page": null,
+"printed_page": 33,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "osborne-rubinstein-g05",
+"ch": "",
+"section": "",
+"result": "Lemma and Proposition on never-best responses and iterated elimination; example of order dependence",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "bernheim-1984",
+"ch": "",
+"section": "3, 5",
+"result": "Definition 3.3; Cournot with three or more firms",
+"pdf_page": null,
+"printed_page": 1014,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "pearce-1984",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1029,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "brandenburger-dekel-1987",
+"ch": "",
+"section": "2",
+"result": "Correlated rationalizability; Proposition 2.1",
+"pdf_page": null,
+"printed_page": 1394,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "dufwenberg-stegeman-2002",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 2007,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "nagel-1995",
+"ch": "",
+"section": "",
+"result": "Theoretical part; first-period choices (Figure 1B)",
+"pdf_page": null,
+"printed_page": 1314,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "marx-swinkels-1997",
+"ch": "",
+"section": "",
+"result": "Abstract (discussion paper version)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "dominance-rationalizability",
+"source_id": "abreu-matsushima-1992",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 993,
+"status": "verified"
+},
+{
 "card": "eigen-diagonalization",
 "source_id": "axler",
 "ch": "",
@@ -2740,6 +2840,66 @@
 "status": "verified"
 },
 {
+"card": "minimax-zero-sum",
+"source_id": "cmu-15451-lp-duality",
+"ch": "",
+"section": "4",
+"result": "Corollary 1 (minimax theorem from LP duality)",
+"pdf_page": null,
+"printed_page": 8,
+"status": "verified"
+},
+{
+"card": "minimax-zero-sum",
+"source_id": "freund-schapire-1996",
+"ch": "",
+"section": "2.4, 2.5",
+"result": "Corollary 2 (regret); proof of the minmax theorem",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "minimax-zero-sum",
+"source_id": "sion-1958",
+"ch": "",
+"section": "3",
+"result": "Theorem 3.4 and Corollary 3.5",
+"pdf_page": null,
+"printed_page": 174,
+"status": "verified"
+},
+{
+"card": "minimax-zero-sum",
+"source_id": "hstw-2002",
+"ch": "",
+"section": "3",
+"result": "Definition 3.4 (multiplier problem) and Assumption 3.7 (exchange of max and min)",
+"pdf_page": null,
+"printed_page": 6,
+"status": "verified"
+},
+{
+"card": "minimax-zero-sum",
+"source_id": "chiappori-levitt-groseclose-2002",
+"ch": "",
+"section": "",
+"result": "Predictions and tests",
+"pdf_page": null,
+"printed_page": 1138,
+"status": "to_check"
+},
+{
+"card": "minimax-zero-sum",
+"source_id": "von-neumann-1928",
+"ch": "",
+"section": "",
+"result": "The original minimax theorem",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "monotone-convergence",
 "source_id": "lebl",
 "ch": "",
@@ -2985,6 +3145,146 @@
 "ch": "",
 "section": "",
 "result": "Linear equilibrium of the double auction",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "nash-existence",
+"source_id": "nash-1951",
+"ch": "",
+"section": "",
+"result": "Theorem 1 (existence); condition (4) on used strategies",
+"pdf_page": null,
+"printed_page": 288,
+"status": "verified"
+},
+{
+"card": "nash-existence",
+"source_id": "nash-1951",
+"ch": "",
+"section": "",
+"result": "Theorem 2 (symmetric equilibrium)",
+"pdf_page": null,
+"printed_page": 289,
+"status": "verified"
+},
+{
+"card": "nash-existence",
+"source_id": "yildiz-14126",
+"ch": "",
+"section": "2.2",
+"result": "Theorem 2.4 and Corollary 2.1 (existence); Theorem 2.5 (uhc); Theorem 2.6 (better-reply security)",
+"pdf_page": null,
+"printed_page": 38,
+"status": "verified"
+},
+{
+"card": "nash-existence",
+"source_id": "glicksberg-1952",
+"ch": "",
+"section": "2",
+"result": "Existence for continuous games on compact strategy spaces",
+"pdf_page": null,
+"printed_page": 173,
+"status": "verified"
+},
+{
+"card": "nash-existence",
+"source_id": "ocw-6254-l5",
+"ch": "",
+"section": "",
+"result": "Theorems of Nash, of Debreu, Glicksberg and Fan, and of Glicksberg (slides 10, 20, 27)",
+"pdf_page": 20,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "nash-existence",
+"source_id": "harsanyi-1973-oddness",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 235,
+"status": "verified"
+},
+{
+"card": "nash-existence",
+"source_id": "aspect-ewerhart-2022",
+"ch": "",
+"section": "2",
+"result": "Section 2 (kernel and the values 1/3 and 3/7); Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "nash-existence",
+"source_id": "dasgupta-maskin-1986",
+"ch": "",
+"section": "",
+"result": "Applications to price competition, location and insurance",
+"pdf_page": null,
+"printed_page": 27,
+"status": "to_check"
+},
+{
+"card": "oligopoly",
+"source_id": "dgt-1979",
+"ch": "",
+"section": "",
+"result": "Proposition 1 (linear costs); quadratic costs, prices and locations",
+"pdf_page": 3,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "oligopoly",
+"source_id": "kreps-scheinkman-1983",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 326,
+"status": "verified"
+},
+{
+"card": "oligopoly",
+"source_id": "mankiw-whinston-1986",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 48,
+"status": "verified"
+},
+{
+"card": "oligopoly",
+"source_id": "salant-switzer-reynolds-1983",
+"ch": "",
+"section": "III",
+"result": "Section III, properties B and E (losses; the 80 percent bound)",
+"pdf_page": null,
+"printed_page": 7,
+"status": "verified"
+},
+{
+"card": "oligopoly",
+"source_id": "baye-morgan-1999",
+"ch": "",
+"section": "",
+"result": "Mixed equilibria with positive profits",
+"pdf_page": null,
+"printed_page": 59,
+"status": "to_check"
+},
+{
+"card": "oligopoly",
+"source_id": "mwg",
+"ch": "",
+"section": "12",
+"result": "Oligopoly: Cournot, Bertrand, capacity, entry",
 "pdf_page": null,
 "printed_page": null,
 "status": "to_check"
@@ -4547,6 +4847,66 @@
 "result": "",
 "pdf_page": null,
 "printed_page": null,
+"status": "to_check"
+},
+{
+"card": "supermodular-games",
+"source_id": "milgrom-roberts-1990",
+"ch": "",
+"section": "",
+"result": "Theorem 5 (extreme equilibria bound serially undominated strategies)",
+"pdf_page": null,
+"printed_page": 1265,
+"status": "verified"
+},
+{
+"card": "supermodular-games",
+"source_id": "milgrom-roberts-1990",
+"ch": "",
+"section": "",
+"result": "Theorem 6 (comparative statics); Theorem 7 (welfare)",
+"pdf_page": null,
+"printed_page": 1267,
+"status": "verified"
+},
+{
+"card": "supermodular-games",
+"source_id": "yildiz-14126",
+"ch": "",
+"section": "5.3",
+"result": "Theorem 5.5 and Corollary 5.2; Theorem 5.6",
+"pdf_page": null,
+"printed_page": 151,
+"status": "verified"
+},
+{
+"card": "supermodular-games",
+"source_id": "vives-vravosinos-2024",
+"ch": "",
+"section": "2.1, 2.2",
+"result": "Extremal equilibria and monotone dynamics; reversing one strategy with two players",
+"pdf_page": 2,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "supermodular-games",
+"source_id": "topkis-1979",
+"ch": "",
+"section": "",
+"result": "Existence of extreme equilibrium points",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "supermodular-games",
+"source_id": "vives-1990",
+"ch": "",
+"section": "",
+"result": "Lattice structure of equilibria and best-reply dynamics",
+"pdf_page": null,
+"printed_page": 305,
 "status": "to_check"
 },
 {

@@ -1,0 +1,389 @@
+{
+ "id": "supermodular-games",
+ "layer": 2,
+ "module": "2.3",
+ "order": 4,
+ "title": {
+  "vi": "Trò chơi supermodular: bổ sung chiến lược",
+  "en": "Supermodular games: strategic complements"
+ },
+ "hook": {
+  "vi": "Người gửi tiền rút tiền vì sợ người khác rút. Hãng tăng giá khi đối thủ tăng giá. Người ta sản xuất nhiều hơn khi dễ tìm được người trao đổi. Khi người này làm nhiều khiến người kia cũng muốn làm nhiều, có thể có nhiều cân bằng. Vậy còn nói được gì chắc chắn về kết quả, và về tác động của một chính sách?",
+  "en": "Depositors withdraw because they fear that others will. A firm raises its price when rivals raise theirs. People produce more when trading partners are easy to find. When more by one makes others want more, there can be many equilibria. What can still be said for certain about the outcome, and about the effect of a policy?"
+ },
+ "intuition": {
+  "vi": "Cho mọi người bắt đầu ở mức cao nhất có thể. Mỗi người phản ứng tốt nhất, và mức của ai cũng chỉ có thể giảm. Vì người khác giảm, lần sau mình lại giảm hoặc giữ nguyên. Dãy này đi một chiều nên phải dừng, và chỗ dừng là cân bằng lớn nhất. Bắt đầu từ mức thấp nhất thì tới cân bằng nhỏ nhất.\n\nLập luận này cũng là một phép loại chiến lược. Khi không ai chơi trên một mức, không ai có lý do chơi trên phản ứng tốt nhất trước mức đó. Vì vậy mọi thứ rationalizable nằm giữa hai cân bằng ngoài cùng.\n\nKhông cần hàm lõm hay tập lồi. Ngoài tính liên tục và compact, chỉ thứ tự được dùng: phản ứng tốt nhất không giảm theo lựa chọn của người khác.",
+  "en": "Let everyone start at the highest possible level. Each replies as well as possible, and every level can only fall. Since the others have come down, the next reply falls again or stays. The sequence moves one way, so it must settle, and where it settles is the greatest equilibrium. Starting from the lowest level leads to the least equilibrium.\n\nThis argument is also an elimination of strategies. If nobody plays above some level, nobody has a reason to play above the best reply to that level. So everything rationalizable lies between the two outer equilibria.\n\nNeither concave functions nor convex sets are needed. Apart from continuity and compactness, only order is used: best replies do not fall when the others do more."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trò chơi supermodular",
+    "en": "supermodular game"
+   },
+   "text": {
+    "vi": "Người chơi $i=1,\\dots,n$, và với mỗi $i$:\n\n(i) $S_i\\subseteq\\mathbb{R}^{k_i}$ khác rỗng, compact, và là lattice (thẻ Định lý Topkis);\n\n(ii) $u_i$ liên tục trên $S=\\prod_iS_i$;\n\n(iii) $u_i$ supermodular theo $s_i$ với mỗi $s_{-i}$;\n\n(iv) $u_i$ có increasing differences theo $(s_i;s_{-i})$: với $s_i'\\ge s_i$, hiệu $u_i(s_i',s_{-i})-u_i(s_i,s_{-i})$ không giảm theo $s_{-i}$.\n\nThứ tự luôn là thứ tự theo tọa độ. $[a,b]=\\{s\\in S:a\\le s\\le b\\}$. Ví dụ: $S_i$ là một đoạn và $\\partial^2u_i/\\partial s_i\\partial s_j\\ge0$ với mọi $j\\ne i$.",
+    "en": "Players $i=1,\\dots,n$, and for each $i$:\n\n(i) $S_i\\subseteq\\mathbb{R}^{k_i}$ is nonempty, compact and a lattice (Topkis card);\n\n(ii) $u_i$ is continuous on $S=\\prod_iS_i$;\n\n(iii) $u_i$ is supermodular in $s_i$ for each $s_{-i}$;\n\n(iv) $u_i$ has increasing differences in $(s_i;s_{-i})$: for $s_i'\\ge s_i$, the difference $u_i(s_i',s_{-i})-u_i(s_i,s_{-i})$ is nondecreasing in $s_{-i}$.\n\nThe order is always coordinatewise. $[a,b]=\\{s\\in S:a\\le s\\le b\\}$. Example: $S_i$ is an interval and $\\partial^2u_i/\\partial s_i\\partial s_j\\ge0$ for all $j\\ne i$."
+   }
+  },
+  {
+   "term": {
+    "vi": "phản ứng lớn nhất, nhỏ nhất",
+    "en": "greatest and least best replies"
+   },
+   "text": {
+    "vi": "$B_i(s_{-i})$ là tập phản ứng tốt nhất. $\\bar B_i(s_{-i})$ và $\\underline B_i(s_{-i})$ là phần tử lớn nhất và nhỏ nhất của nó (bước 1 chứng minh chúng tồn tại). $\\bar B(s)=(\\bar B_i(s_{-i}))_i$, và tương tự cho $\\underline B$.",
+    "en": "$B_i(s_{-i})$ is the set of best replies. $\\bar B_i(s_{-i})$ and $\\underline B_i(s_{-i})$ are its greatest and least elements (step 1 shows that they exist). $\\bar B(s)=(\\bar B_i(s_{-i}))_i$, and likewise for $\\underline B$."
+   }
+  },
+  {
+   "term": {
+    "vi": "chiến lược còn lại khi loại lặp",
+    "en": "serially undominated strategies"
+   },
+   "text": {
+    "vi": "$S^0=S$. $S_i^{k+1}$ gồm các $s_i\\in S_i^k$ mà không chiến lược nào của $S_i$, thuần hay hỗn hợp, cho lợi ích cao hơn chặt trước mọi $s_{-i}\\in S_{-i}^k$. $S^\\infty=\\bigcap_kS^k$. Với trò chơi hữu hạn, đây là tập $S^\\infty$ của thẻ Loại chiến lược bị trội.",
+    "en": "$S^0=S$. $S_i^{k+1}$ consists of the $s_i\\in S_i^k$ such that no strategy of $S_i$, pure or mixed, gives a strictly higher payoff against every $s_{-i}\\in S_{-i}^k$. $S^\\infty=\\bigcap_kS^k$. For finite games this is the set $S^\\infty$ of the card on iterated dominance."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho một trò chơi supermodular.\n\n(a) **Hai cân bằng ngoài cùng.** Có cân bằng thuần $\\bar s$ lớn nhất và $\\underline s$ nhỏ nhất: mọi cân bằng thuần $s$ thỏa $\\underline s\\le s\\le\\bar s$.\n\n(b) **Chặn rationalizability.** $\\underline s,\\bar s\\in S^\\infty\\subseteq[\\underline s,\\bar s]$. Mọi chiến lược thuộc giá (support) của một cân bằng hỗn hợp cũng nằm giữa $\\underline s_i$ và $\\bar s_i$.\n\n(c) **So sánh tĩnh.** Cho $u_i(s,t)$ phụ thuộc tham số $t$ trong một tập sắp thứ tự, trò chơi là supermodular với mỗi $t$, và $u_i$ có increasing differences theo $(s_i;t)$ với mỗi $s_{-i}$. Khi đó $\\bar s(t)$ và $\\underline s(t)$ không giảm theo $t$.\n\n(d) **Động học.** Đặt $z^0=\\max S$, $z^{k+1}=\\bar B(z^k)$, và $y^0=\\min S$, $y^{k+1}=\\underline B(y^k)$. Dãy $z^k$ giảm dần tới $\\bar s$, dãy $y^k$ tăng dần tới $\\underline s$. Nếu chỉ có một cân bằng thuần $s^*$ thì $S^\\infty=\\{s^*\\}$: trò chơi giải được bằng trội.\n\n(e) **Xếp hạng phúc lợi.** Nếu mọi $u_i$ không giảm theo $s_{-i}$ thì mỗi người đều có lợi ích ở $\\bar s$ không thấp hơn ở bất kỳ cân bằng thuần nào khác.",
+  "en": "Let the game be supermodular.\n\n(a) **Two outer equilibria.** There are a greatest pure equilibrium $\\bar s$ and a least one $\\underline s$: every pure equilibrium $s$ satisfies $\\underline s\\le s\\le\\bar s$.\n\n(b) **Bounds on rationalizability.** $\\underline s,\\bar s\\in S^\\infty\\subseteq[\\underline s,\\bar s]$. Every strategy in the support of a mixed equilibrium also lies between $\\underline s_i$ and $\\bar s_i$.\n\n(c) **Comparative statics.** Let $u_i(s,t)$ depend on a parameter $t$ in an ordered set, let the game be supermodular for each $t$, and let $u_i$ have increasing differences in $(s_i;t)$ for each $s_{-i}$. Then $\\bar s(t)$ and $\\underline s(t)$ are nondecreasing in $t$.\n\n(d) **Dynamics.** Put $z^0=\\max S$, $z^{k+1}=\\bar B(z^k)$, and $y^0=\\min S$, $y^{k+1}=\\underline B(y^k)$. The sequence $z^k$ decreases to $\\bar s$ and $y^k$ increases to $\\underline s$. If there is only one pure equilibrium $s^*$, then $S^\\infty=\\{s^*\\}$: the game is dominance solvable.\n\n(e) **Welfare ranking.** If every $u_i$ is nondecreasing in $s_{-i}$, then every player's payoff at $\\bar s$ is at least as high as at any other pure equilibrium."
+ },
+ "conditions": [
+  {
+   "viz_key": "complements",
+   "cond": {
+    "vi": "Increasing differences theo $(s_i;s_{-i})$",
+    "en": "Increasing differences in $(s_i;s_{-i})$"
+   },
+   "role": {
+    "vi": "Làm cho phản ứng tốt nhất không giảm theo lựa chọn của người khác.",
+    "en": "It makes best replies nondecreasing in the others' choices."
+   },
+   "counterexample": {
+    "vi": "Hai người, $S_i=\\{0,1\\}$. $u_1=1$ nếu $s_1=s_2$, $u_2=1$ nếu $s_1\\ne s_2$, còn lại là $0$. Khi $s_1$ tăng từ $0$ lên $1$, lợi thêm của người 2 khi chọn $1$ thay cho $0$ giảm từ $1$ xuống $-1$. Không có cân bằng thuần. Trong mô phỏng, phản ứng của cả hai đi xuống, có ba cân bằng $(0{,}145;\\,0{,}855)$, $(0{,}5;\\,0{,}5)$, $(0{,}855;\\,0{,}145)$, và không cái nào lớn nhất.",
+    "en": "Two players, $S_i=\\{0,1\\}$. $u_1=1$ if $s_1=s_2$, $u_2=1$ if $s_1\\ne s_2$, and $0$ otherwise. When $s_1$ rises from $0$ to $1$, player 2's gain from choosing $1$ instead of $0$ falls from $1$ to $-1$. There is no pure equilibrium. In the simulation both replies slope down, there are three equilibria $(0.145,\\,0.855)$, $(0.5,\\,0.5)$, $(0.855,\\,0.145)$, and none is the greatest."
+   },
+   "weaker": {
+    "vi": "Hai người có lợi ích với decreasing differences: đổi dấu chiến lược của một người ($r_2=-s_2$) thì trò chơi trở thành supermodular. Mẹo này không dùng được cho ba người mà ai cũng là thay thế của nhau (xem bẫy). Theo một hướng khác, có thể thay supermodular và increasing differences bằng quasisupermodular và single crossing (Milgrom và Shannon 1994). (Trích dẫn.)",
+    "en": "With two players whose payoffs have decreasing differences, reversing the sign of one player's strategy ($r_2=-s_2$) makes the game supermodular. The trick does not work for three players who are all substitutes for each other (see the pitfalls). In another direction, supermodularity and increasing differences can be replaced by quasisupermodularity and single crossing (Milgrom and Shannon 1994). (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$u_i$ supermodular theo $s_i$",
+    "en": "$u_i$ supermodular in $s_i$"
+   },
+   "role": {
+    "vi": "Khi một người chọn nhiều thứ cùng lúc, điều này cho tập phản ứng tốt nhất một phần tử lớn nhất. Khi $S_i\\subseteq\\mathbb{R}$ nó luôn đúng.",
+    "en": "When a player chooses several things at once, it gives the set of best replies a greatest element. When $S_i\\subseteq\\mathbb{R}$ it always holds."
+   },
+   "counterexample": {
+    "vi": "Một người chơi, $S_1=\\{0,1\\}^2$, $u(1,0)=u(0,1)=1$, $u(0,0)=u(1,1)=0$. Hai cân bằng $(1,0)$ và $(0,1)$ không so sánh được. Không có cân bằng lớn nhất.",
+    "en": "One player, $S_1=\\{0,1\\}^2$, $u(1,0)=u(0,1)=1$, $u(0,0)=u(1,1)=0$. The two equilibria $(1,0)$ and $(0,1)$ cannot be compared. There is no greatest equilibrium."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$u_i$ liên tục",
+    "en": "$u_i$ continuous"
+   },
+   "role": {
+    "vi": "Để giới hạn của dãy phản ứng lặp là một cân bằng.",
+    "en": "It makes the limit of iterated replies an equilibrium."
+   },
+   "counterexample": {
+    "vi": "Hai người, $S_i=[0,1]$, $u_i=-(s_i-f(s_j))^2$, với $f(x)=\\tfrac14$ khi $x\\le\\tfrac12$ và $f(x)=\\tfrac12(x+\\tfrac12)$ khi $x>\\tfrac12$. $f$ không giảm nên có increasing differences, nhưng $u_i$ nhảy theo $s_j$ tại $\\tfrac12$. Cân bằng duy nhất là $(\\tfrac14,\\tfrac14)$. Lặp từ trên cho $1,\\tfrac34,\\tfrac58,\\dots\\to\\tfrac12$, không phải cân bằng vì $f(\\tfrac12)=\\tfrac14$. Hơn nữa, $\\tfrac12$ là phản ứng tốt nhất trước một niềm tin trộn $\\tfrac14$ với một mức nhỉnh hơn $\\tfrac12$, nên nó còn lại sau mọi vòng: $S^\\infty\\not\\subseteq[\\underline s,\\bar s]$.",
+    "en": "Two players, $S_i=[0,1]$, $u_i=-(s_i-f(s_j))^2$, with $f(x)=\\tfrac14$ for $x\\le\\tfrac12$ and $f(x)=\\tfrac12(x+\\tfrac12)$ for $x>\\tfrac12$. $f$ is nondecreasing, so increasing differences hold, but $u_i$ jumps in $s_j$ at $\\tfrac12$. The only equilibrium is $(\\tfrac14,\\tfrac14)$. Iterating from the top gives $1,\\tfrac34,\\tfrac58,\\dots\\to\\tfrac12$, which is not an equilibrium because $f(\\tfrac12)=\\tfrac14$. Moreover, $\\tfrac12$ is a best reply to a belief that mixes $\\tfrac14$ with a level slightly above $\\tfrac12$, so it survives every round: $S^\\infty\\not\\subseteq[\\underline s,\\bar s]$."
+   },
+   "weaker": {
+    "vi": "Phần (a) và (c) không cần liên tục theo $s_{-i}$. Khi phản ứng tốt nhất luôn có phần tử lớn nhất và nhỏ nhất, $\\bar B$ và $\\underline B$ là hàm tăng từ $S$ vào $S$, và thẻ Tarski, phần (a), (c), cho cân bằng ngoài cùng cùng so sánh tĩnh.",
+    "en": "Parts (a) and (c) do not need continuity in $s_{-i}$. Whenever best replies have a greatest and a least element, $\\bar B$ and $\\underline B$ are increasing functions from $S$ to $S$, and the Tarski card, parts (a) and (c), gives the outer equilibria and the comparative statics."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$S_i$ là lattice compact",
+    "en": "$S_i$ is a compact lattice"
+   },
+   "role": {
+    "vi": "Để có điểm xuất phát cao nhất và thấp nhất, và để có phản ứng tốt nhất.",
+    "en": "It provides the highest and lowest starting points, and best replies."
+   },
+   "counterexample": {
+    "vi": "Hai người, $S_i=[0,\\infty)$, $u_i=s_is_j-\\tfrac12s_i^2$. Phản ứng tốt nhất là $s_i=s_j$, nên mọi $(s,s)$ với $s\\ge0$ là cân bằng. Không có cân bằng lớn nhất.",
+    "en": "Two players, $S_i=[0,\\infty)$, $u_i=s_is_j-\\tfrac12s_i^2$. The best reply is $s_i=s_j$, so every $(s,s)$ with $s\\ge0$ is an equilibrium. There is no greatest one."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Topkis cho phản ứng lớn nhất $\\bar B$ tăng. Lặp $\\bar B$ từ $\\max S$ cho dãy giảm; liên tục khiến giới hạn là cân bằng, và quy nạp cho thấy không cân bằng nào vượt được dãy. Với loại lặp: nếu mọi người khác không vượt $z$, mọi chiến lược không nằm dưới $\\bar B_i(z_{-i})$ bị một chiến lược cụ thể trội chặt. Vậy vòng loại thứ $k$ nằm trong khoảng giữa $y^k$ và $z^k$.",
+  "en": "Topkis makes the greatest reply $\\bar B$ increasing. Iterating $\\bar B$ from $\\max S$ gives a decreasing sequence; continuity makes its limit an equilibrium, and induction shows that no equilibrium gets above the sequence. For elimination: if the others do not exceed $z$, every strategy that is not below $\\bar B_i(z_{-i})$ is strictly dominated by a specific one. So the $k$th round lies between $y^k$ and $z^k$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** $\\bar B_i$ và $\\underline B_i$ tồn tại và không giảm theo $s_{-i}$.",
+    "en": "**Step 1.** $\\bar B_i$ and $\\underline B_i$ exist and are nondecreasing in $s_{-i}$."
+   },
+   "argument": {
+    "vi": "*Lattice compact $L\\subseteq\\mathbb{R}^k$ khác rỗng có phần tử lớn nhất.* Với mỗi tọa độ $\\ell$, chọn $x^\\ell\\in L$ có tọa độ $\\ell$ lớn nhất ($L$ compact). $x^1\\vee\\cdots\\vee x^k\\in L$ và không nhỏ hơn mọi phần tử của $L$. Phần tử nhỏ nhất tương tự.\n\n$u_i(\\cdot,s_{-i})$ liên tục trên $S_i$ compact, nên $B_i(s_{-i})$ khác rỗng và compact. Thẻ Định lý Topkis áp dụng với tham số $\\theta=s_{-i}$ và tập lựa chọn cố định $S_i$: nếu $s_{-i}\\le s_{-i}'$, $x\\in B_i(s_{-i})$, $x'\\in B_i(s_{-i}')$ thì $x\\wedge x'\\in B_i(s_{-i})$ và $x\\vee x'\\in B_i(s_{-i}')$. Lấy $s_{-i}=s_{-i}'$: $B_i(s_{-i})$ là lattice, nên $\\bar B_i$, $\\underline B_i$ tồn tại. Lấy $x=\\bar B_i(s_{-i})$, $x'=\\bar B_i(s_{-i}')$: $x\\vee x'\\in B_i(s_{-i}')$ nên $x\\vee x'\\le x'$, tức $x\\le x'$. Lấy hai phần tử nhỏ nhất: $x\\wedge x'\\in B_i(s_{-i})$ nên $x\\le x\\wedge x'\\le x'$.",
+    "en": "*A nonempty compact lattice $L\\subseteq\\mathbb{R}^k$ has a greatest element.* For each coordinate $\\ell$ choose $x^\\ell\\in L$ with the largest $\\ell$th coordinate ($L$ is compact). $x^1\\vee\\cdots\\vee x^k\\in L$ is no smaller than any element of $L$. The least element is similar.\n\n$u_i(\\cdot,s_{-i})$ is continuous on the compact $S_i$, so $B_i(s_{-i})$ is nonempty and compact. Apply the Topkis card with parameter $\\theta=s_{-i}$ and the fixed choice set $S_i$: if $s_{-i}\\le s_{-i}'$, $x\\in B_i(s_{-i})$, $x'\\in B_i(s_{-i}')$, then $x\\wedge x'\\in B_i(s_{-i})$ and $x\\vee x'\\in B_i(s_{-i}')$. With $s_{-i}=s_{-i}'$, $B_i(s_{-i})$ is a lattice, so $\\bar B_i$ and $\\underline B_i$ exist. With $x=\\bar B_i(s_{-i})$, $x'=\\bar B_i(s_{-i}')$, $x\\vee x'\\in B_i(s_{-i}')$, so $x\\vee x'\\le x'$, that is $x\\le x'$. With the two least elements, $x\\wedge x'\\in B_i(s_{-i})$, so $x\\le x\\wedge x'\\le x'$."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a) và phần đầu của (d).",
+    "en": "**Step 2.** (a) and the first part of (d)."
+   },
+   "argument": {
+    "vi": "$z^1\\le z^0=\\max S$. Nếu $z^{k}\\le z^{k-1}$ thì $z^{k+1}=\\bar B(z^k)\\le\\bar B(z^{k-1})=z^k$ theo bước 1. Dãy giảm trong tập compact $S$, nên hội tụ tới $\\bar s\\in S$. Với mọi $i$ và $r_i\\in S_i$: $u_i(z_i^{k+1},z_{-i}^k)\\ge u_i(r_i,z_{-i}^k)$. Cho $k\\to\\infty$: $u_i(\\bar s)\\ge u_i(r_i,\\bar s_{-i})$. Vậy $\\bar s$ là cân bằng.\n\nCho $s$ là một cân bằng thuần. $s\\le z^0$. Nếu $s\\le z^k$ thì $s_i\\le\\bar B_i(s_{-i})\\le\\bar B_i(z_{-i}^k)=z_i^{k+1}$. Vậy $s\\le z^k$ với mọi $k$, và $s\\le\\bar s$. Phần cho $y^k$ và $\\underline s$ đối xứng.",
+    "en": "$z^1\\le z^0=\\max S$. If $z^{k}\\le z^{k-1}$, then $z^{k+1}=\\bar B(z^k)\\le\\bar B(z^{k-1})=z^k$ by step 1. The sequence decreases in the compact set $S$, so it converges to some $\\bar s\\in S$. For all $i$ and $r_i\\in S_i$, $u_i(z_i^{k+1},z_{-i}^k)\\ge u_i(r_i,z_{-i}^k)$. Let $k\\to\\infty$: $u_i(\\bar s)\\ge u_i(r_i,\\bar s_{-i})$. So $\\bar s$ is an equilibrium.\n\nLet $s$ be a pure equilibrium. $s\\le z^0$. If $s\\le z^k$, then $s_i\\le\\bar B_i(s_{-i})\\le\\bar B_i(z_{-i}^k)=z_i^{k+1}$. So $s\\le z^k$ for every $k$, and $s\\le\\bar s$. The argument for $y^k$ and $\\underline s$ is symmetric."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Cho $z\\in S$, $\\beta_i=\\bar B_i(z_{-i})$, và $s_i\\in S_i$ với $s_i\\not\\le\\beta_i$. Khi đó $s_i\\wedge\\beta_i$ cho lợi ích cao hơn chặt so với $s_i$ trước mọi $s_{-i}\\le z_{-i}$.",
+    "en": "**Step 3.** Let $z\\in S$, $\\beta_i=\\bar B_i(z_{-i})$, and $s_i\\in S_i$ with $s_i\\not\\le\\beta_i$. Then $s_i\\wedge\\beta_i$ gives a strictly higher payoff than $s_i$ against every $s_{-i}\\le z_{-i}$."
+   },
+   "argument": {
+    "vi": "Với $s_{-i}\\le z_{-i}$:\n$$u_i(s_i,s_{-i})-u_i(s_i\\wedge\\beta_i,s_{-i})\\le u_i(s_i,z_{-i})-u_i(s_i\\wedge\\beta_i,z_{-i})\\le u_i(s_i\\vee\\beta_i,z_{-i})-u_i(\\beta_i,z_{-i})<0.$$\nDấu đầu là increasing differences, vì $s_i\\ge s_i\\wedge\\beta_i$. Dấu thứ hai là supermodular theo $s_i$. Dấu cuối: $s_i\\not\\le\\beta_i$ nên $s_i\\vee\\beta_i\\ge\\beta_i$ và khác $\\beta_i$. Vì $\\beta_i$ là phản ứng tốt nhất lớn nhất trước $z_{-i}$, $s_i\\vee\\beta_i$ không là phản ứng tốt nhất.",
+    "en": "For $s_{-i}\\le z_{-i}$,\n$$u_i(s_i,s_{-i})-u_i(s_i\\wedge\\beta_i,s_{-i})\\le u_i(s_i,z_{-i})-u_i(s_i\\wedge\\beta_i,z_{-i})\\le u_i(s_i\\vee\\beta_i,z_{-i})-u_i(\\beta_i,z_{-i})<0.$$\nThe first inequality is increasing differences, since $s_i\\ge s_i\\wedge\\beta_i$. The second is supermodularity in $s_i$. For the last, $s_i\\not\\le\\beta_i$ implies that $s_i\\vee\\beta_i\\ge\\beta_i$ differs from $\\beta_i$. As $\\beta_i$ is the greatest best reply to $z_{-i}$, $s_i\\vee\\beta_i$ is not a best reply."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (b).",
+    "en": "**Step 4.** (b)."
+   },
+   "argument": {
+    "vi": "$S^k\\subseteq[y^k,z^k]$ với mọi $k$, bằng quy nạp. Đúng với $k=0$. Cho đúng với $k$ và $s_i\\in S_i^{k+1}$. Mọi $s_{-i}\\in S_{-i}^k$ thỏa $s_{-i}\\le z_{-i}^k$. Nếu $s_i\\not\\le\\bar B_i(z_{-i}^k)=z_i^{k+1}$ thì theo bước 3 nó bị trội chặt trước $S_{-i}^k$, mâu thuẫn. Tương tự $s_i\\ge y_i^{k+1}$. Lấy giao theo $k$ và dùng bước 2: $S^\\infty\\subseteq[\\underline s,\\bar s]$.\n\nCho $\\sigma$ là cân bằng, thuần hay hỗn hợp. Hàm $s_i\\mapsto u_i(s_i,\\sigma_{-i})$ liên tục, nên tập phản ứng tốt nhất trước $\\sigma_{-i}$ đóng. Nó có xác suất $1$ dưới $\\sigma_i$, nên chứa giá của $\\sigma_i$. Giả sử giá của mọi $\\sigma_j$ nằm trong $S_j^k$. Nếu một chiến lược trội chặt $s_i\\in\\operatorname{supp}\\sigma_i$ trước mọi $s_{-i}\\in S_{-i}^k$, lấy tích phân theo $\\sigma_{-i}$ cho thấy $s_i$ không là phản ứng tốt nhất, mâu thuẫn. Vậy giá của $\\sigma_i$ nằm trong $S_i^{k+1}$, và do đó trong $S_i^\\infty$. Áp dụng cho $\\underline s$, $\\bar s$ được phần còn lại của (b).",
+    "en": "$S^k\\subseteq[y^k,z^k]$ for all $k$, by induction. It holds for $k=0$. Let it hold for $k$ and let $s_i\\in S_i^{k+1}$. Every $s_{-i}\\in S_{-i}^k$ satisfies $s_{-i}\\le z_{-i}^k$. If $s_i\\not\\le\\bar B_i(z_{-i}^k)=z_i^{k+1}$, then by step 3 it is strictly dominated against $S_{-i}^k$, a contradiction. Likewise $s_i\\ge y_i^{k+1}$. Intersect over $k$ and use step 2: $S^\\infty\\subseteq[\\underline s,\\bar s]$.\n\nLet $\\sigma$ be an equilibrium, pure or mixed. The function $s_i\\mapsto u_i(s_i,\\sigma_{-i})$ is continuous, so the set of best replies to $\\sigma_{-i}$ is closed. It has probability $1$ under $\\sigma_i$, so it contains the support of $\\sigma_i$. Suppose the support of every $\\sigma_j$ lies in $S_j^k$. If some strategy strictly dominated $s_i\\in\\operatorname{supp}\\sigma_i$ against all $s_{-i}\\in S_{-i}^k$, integrating over $\\sigma_{-i}$ would show that $s_i$ is not a best reply, a contradiction. So the support of $\\sigma_i$ lies in $S_i^{k+1}$, and hence in $S_i^\\infty$. Applied to $\\underline s$ and $\\bar s$ this gives the rest of (b)."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (c), phần cuối của (d), và (e).",
+    "en": "**Step 5.** (c), the last part of (d), and (e)."
+   },
+   "argument": {
+    "vi": "(c): cho $t\\le t'$. Áp dụng Topkis với tham số $t$: $\\bar B(s;t)\\le\\bar B(s;t')$, như ở bước 1. Hai dãy bắt đầu từ cùng $\\max S$. Nếu $z^k(t)\\le z^k(t')$ thì\n$$z^{k+1}(t)=\\bar B(z^k(t);t)\\le\\bar B(z^k(t');t)\\le\\bar B(z^k(t');t')=z^{k+1}(t').$$\nLấy giới hạn: $\\bar s(t)\\le\\bar s(t')$. Với $\\underline s$ làm tương tự.\n\n(d): nếu chỉ có một cân bằng thuần thì $\\underline s=\\bar s=s^*$, và (b) cho $S^\\infty=\\{s^*\\}$.\n\n(e): cho $s$ là cân bằng thuần. $u_i(\\bar s)\\ge u_i(s_i,\\bar s_{-i})\\ge u_i(s_i,s_{-i})$: dấu đầu vì $\\bar s$ là cân bằng, dấu sau vì $\\bar s_{-i}\\ge s_{-i}$.",
+    "en": "(c): let $t\\le t'$. Topkis with parameter $t$ gives $\\bar B(s;t)\\le\\bar B(s;t')$, as in step 1. Both sequences start at the same $\\max S$. If $z^k(t)\\le z^k(t')$, then\n$$z^{k+1}(t)=\\bar B(z^k(t);t)\\le\\bar B(z^k(t');t)\\le\\bar B(z^k(t');t')=z^{k+1}(t').$$\nIn the limit, $\\bar s(t)\\le\\bar s(t')$. The argument for $\\underline s$ is similar.\n\n(d): if there is only one pure equilibrium, then $\\underline s=\\bar s=s^*$, and (b) gives $S^\\infty=\\{s^*\\}$.\n\n(e): let $s$ be a pure equilibrium. $u_i(\\bar s)\\ge u_i(s_i,\\bar s_{-i})\\ge u_i(s_i,s_{-i})$: the first because $\\bar s$ is an equilibrium, the second because $\\bar s_{-i}\\ge s_{-i}$."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Diamond (1982), kinh tế tìm kiếm",
+    "en": "Diamond (1982), a search economy"
+   },
+   "where": {
+    "vi": "Mỗi người gặp một cơ hội sản xuất với chi phí ngẫu nhiên và nhận nếu chi phí dưới một ngưỡng. Sản phẩm chỉ có giá trị khi tìm được người trao đổi, và điều đó dễ hơn khi nhiều người khác cũng sản xuất. Ngưỡng của mỗi người vì vậy tăng theo mức hoạt động chung, nên có thể có nhiều cân bằng, và theo (e) cân bằng hoạt động cao tốt hơn cho mọi người. Milgrom và Roberts (1990) xét một dạng của mô hình này.",
+    "en": "Each person meets a production opportunity with a random cost and takes it if the cost is below a threshold. Output has value only if a trading partner is found, which is easier when many others produce too. Each person's threshold therefore rises with overall activity, so there can be several equilibria, and by (e) the one with high activity is better for everyone. Milgrom and Roberts (1990) treat a version of this model."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Cạnh tranh giá với sản phẩm khác biệt",
+    "en": "Price competition with differentiated products"
+   },
+   "where": {
+    "vi": "Khi giá đối thủ tăng làm hãng muốn tăng giá, trò chơi giá là supermodular, đôi khi sau khi lấy loga. Theo (c), thuế hay chi phí tăng ở một hãng không làm giá nào ở hai cân bằng ngoài cùng giảm. Milgrom và Roberts (1990) chỉ ra với cầu logit và CES, dưới những điều kiện về tham số, cân bằng là duy nhất, nên theo (d) trò chơi giải được bằng trội.",
+    "en": "When a higher rival price makes a firm want to raise its own, the price game is supermodular, sometimes after taking logs. By (c), a tax or a cost increase at one firm lowers no price in the two outer equilibria. Milgrom and Roberts (1990) show for logit and CES demand, under restrictions on the parameters, that the equilibrium is unique, so by (d) the game is dominance solvable."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Rút tiền hàng loạt và tấn công tiền tệ",
+    "en": "Bank runs and currency attacks"
+   },
+   "where": {
+    "vi": "Rút tiền hấp dẫn hơn khi nhiều người khác rút. Dưới thông tin đầy đủ có hai cân bằng ngoài cùng, và (b) chỉ cho hai mức chặn: riêng tính duy lý không chọn được cân bằng nào. Trò chơi toàn cục (Morris và Shin 1998) thêm nhiễu nhỏ vào thông tin, và hai cân bằng ngoài cùng của trò chơi mới trùng nhau. Khi đó loại lặp chỉ để lại một kết quả, giống như ở (d).",
+    "en": "Withdrawing is more attractive when many others withdraw. With complete information there are two outer equilibria, and (b) gives no more than bounds: rationality alone selects neither. Global games (Morris and Shin 1998) add a little noise to the information, and the two outer equilibria of the new game coincide. Iterated elimination then leaves a single outcome, as in (d)."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đi tìm tính lõm.** Không giả thiết nào nói về độ cong của $u_i$ theo $s_i$. Phản ứng tốt nhất có thể nhảy, miễn là nhảy lên. Vì vậy cân bằng thuần tồn tại ngay cả khi thẻ Tồn tại cân bằng Nash, phần (b), không áp dụng được.",
+   "en": "**Looking for concavity.** No hypothesis concerns the curvature of $u_i$ in $s_i$. Best replies may jump, as long as they jump up. So pure equilibria exist even where part (b) of the card on existence of Nash equilibrium does not apply."
+  },
+  {
+   "vi": "**Áp dụng so sánh tĩnh cho mọi cân bằng.** (c) chỉ nói về $\\bar s$ và $\\underline s$. Trong mô phỏng với $b=1$, khi $t$ tăng từ $0$ lên $0{,}02$, hai cân bằng ngoài cùng tăng từ $0{,}145$ và $0{,}855$ lên $0{,}190$ và $0{,}882$, còn cân bằng giữa giảm từ $0{,}5$ xuống $0{,}393$. Tới $t=0{,}04$, hai cân bằng thấp biến mất và $\\underline s$ nhảy lên $0{,}900$. Cân bằng giữa không ổn định: lệch một chút là phản ứng lặp rời xa nó.",
+   "en": "**Applying the comparative statics to every equilibrium.** (c) is only about $\\bar s$ and $\\underline s$. In the simulation with $b=1$, when $t$ rises from $0$ to $0.02$, the outer equilibria rise from $0.145$ and $0.855$ to $0.190$ and $0.882$, while the middle one falls from $0.5$ to $0.393$. At $t=0.04$ the two lower equilibria are gone and $\\underline s$ has jumped to $0.900$. The middle equilibrium is unstable: after a small deviation, iterated replies move away from it."
+  },
+  {
+   "vi": "**Dùng mẹo đổi dấu cho Cournot có từ ba hãng.** Với hai hãng và cầu tuyến tính, $u_1=q_1(A-q_1-q_2)$; đặt $r=-q_2$ thì lợi ích biên của hãng 1 tăng theo $r$, và ngược lại. Với ba hãng, mỗi cặp phải có đúng một hãng bị đổi dấu. Hai trong ba hãng luôn có cùng dấu, nên không làm được.",
+   "en": "**Using the sign trick for Cournot with three or more firms.** With two firms and linear demand, $u_1=q_1(A-q_1-q_2)$; with $r=-q_2$, firm 1's marginal profit rises in $r$, and vice versa. With three firms, each pair would need exactly one firm with a reversed sign. Two of the three always have the same sign, so it cannot be done."
+  }
+ ],
+ "prereqs": [
+  "topkis",
+  "tarski-fixed-point",
+  "nash-existence",
+  "dominance-rationalizability"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Hai hãng chọn mức áp dụng công nghệ $s_i\\in\\{0,1,2\\}$, $u_i=s_is_j-c(s_i)$ với $c(0)=0$, $c(1)=0{,}5$, $c(2)=2{,}2$. (a) Kiểm tra trò chơi supermodular và tìm mọi cân bằng thuần. (b) Loại lặp để lại gì? Cân bằng nào tốt nhất? (c) Đổi $c(2)$ thành $2{,}8$. Lặp phản ứng từ $(2,2)$ và tìm $S^\\infty$.",
+    "en": "Two firms choose a level of technology adoption $s_i\\in\\{0,1,2\\}$, $u_i=s_is_j-c(s_i)$ with $c(0)=0$, $c(1)=0.5$, $c(2)=2.2$. (a) Check that the game is supermodular and find all pure equilibria. (b) What does iterated elimination leave? Which equilibrium is best? (c) Change $c(2)$ to $2.8$. Iterate replies from $(2,2)$ and find $S^\\infty$."
+   },
+   "hints": [
+    {
+     "vi": "Lập bảng lợi ích của $s_i=0,1,2$ trước từng $s_j$.",
+     "en": "Tabulate the payoffs of $s_i=0,1,2$ against each $s_j$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Tập chiến lược hữu hạn một chiều. Với $s_i'\\ge s_i$, hiệu lợi ích $(s_i'-s_i)s_j-c(s_i')+c(s_i)$ không giảm theo $s_j$. Lợi ích của $0,1,2$: trước $s_j=0$ là $0;\\,-0{,}5;\\,-2{,}2$; trước $1$ là $0;\\,0{,}5;\\,-0{,}2$; trước $2$ là $0;\\,1{,}5;\\,1{,}8$. Phản ứng tốt nhất lần lượt là $0,1,2$. Cân bằng thuần: $(0,0)$, $(1,1)$, $(2,2)$.\n\n(b) Mỗi chiến lược là phản ứng tốt nhất trước chính nó, nên không gì bị loại: $S^\\infty=\\{0,1,2\\}^2$, đúng bằng khoảng giữa hai cân bằng ngoài cùng. $u_i$ không giảm theo $s_j$, nên theo (e) $(2,2)$ tốt nhất: lợi ích $1{,}8$ so với $0{,}5$ và $0$.\n\n(c) Trước $s_j=2$: $0;\\,1{,}5;\\,1{,}2$. Phản ứng tốt nhất là $1$. Dãy từ trên: $(2,2)\\to(1,1)\\to(1,1)$, nên $\\bar s=(1,1)$. $s_i=2$ bị $1$ trội chặt: $-2{,}8<-0{,}5$; $-0{,}8<0{,}5$; $1{,}2<1{,}5$. $S^\\infty=\\{0,1\\}^2$.",
+    "en": "(a) The strategy sets are finite and one-dimensional. For $s_i'\\ge s_i$ the payoff difference $(s_i'-s_i)s_j-c(s_i')+c(s_i)$ is nondecreasing in $s_j$. Payoffs of $0,1,2$: against $s_j=0$ they are $0$, $-0.5$, $-2.2$; against $1$: $0$, $0.5$, $-0.2$; against $2$: $0$, $1.5$, $1.8$. Best replies are $0,1,2$ in turn. Pure equilibria: $(0,0)$, $(1,1)$, $(2,2)$.\n\n(b) Each strategy is a best reply to itself, so nothing is eliminated: $S^\\infty=\\{0,1,2\\}^2$, exactly the interval between the outer equilibria. $u_i$ is nondecreasing in $s_j$, so by (e) $(2,2)$ is best: payoff $1.8$ against $0.5$ and $0$.\n\n(c) Against $s_j=2$: $0$, $1.5$, $1.2$. The best reply is $1$. The sequence from the top is $(2,2)\\to(1,1)\\to(1,1)$, so $\\bar s=(1,1)$. $s_i=2$ is strictly dominated by $1$: $-2.8<-0.5$; $-0.8<0.5$; $1.2<1.5$. $S^\\infty=\\{0,1\\}^2$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Bertrand với sản phẩm khác biệt.** Hai hãng chọn $p_i\\in[c,1]$, cầu $D_i=1-p_i+d\\,p_j$ với $0<d<1$, chi phí biên $c\\ge0$, $c+d\\le1$, lợi nhuận $\\pi_i=(p_i-c)D_i$. (a) Chứng minh trò chơi supermodular và tìm cân bằng. Nó có giải được bằng trội không? (b) Hãng 1 chịu thêm thuế $\\tau$ trên mỗi đơn vị, với $\\tau$ nhỏ. Tính tác động lên hai giá. (c) Hai hãng sáp nhập và tối đa hóa tổng lợi nhuận. Không giải bài toán, dùng (c) của định lý chứng minh cả hai giá không giảm. Kiểm tra với $d=0{,}4$, $c=0{,}2$.",
+    "en": "**Bertrand with differentiated products.** Two firms choose $p_i\\in[c,1]$, with demand $D_i=1-p_i+d\\,p_j$, $0<d<1$, marginal cost $c\\ge0$, $c+d\\le1$, and profit $\\pi_i=(p_i-c)D_i$. (a) Show that the game is supermodular and find the equilibrium. Is it dominance solvable? (b) Firm 1 pays an additional unit tax $\\tau$, with $\\tau$ small. Compute the effect on the two prices. (c) The firms merge and maximize total profit. Without solving, use (c) of the theorem to show that neither price falls. Check with $d=0.4$, $c=0.2$."
+   },
+   "hints": [
+    {
+     "vi": "(c) Xét trò chơi với lợi ích $\\pi_i+t\\,\\pi_j$, $t\\in\\{0,1\\}$. Với $t=1$ cả hai có cùng mục tiêu.",
+     "en": "(c) Consider the game with payoffs $\\pi_i+t\\,\\pi_j$, $t\\in\\{0,1\\}$. With $t=1$ both have the same objective."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\partial^2\\pi_i/\\partial p_i\\partial p_j=d>0$, $S_i$ là đoạn, $\\pi_i$ liên tục. $\\pi_i$ lõm chặt theo $p_i$, và phản ứng tốt nhất $\\tfrac12(1+c+d\\,p_j)$ nằm trong $[c,1]$ vì $c+d\\le1$. Hiệu của hai điều kiện bậc nhất cho $(2+d)(p_1-p_2)=0$, nên cân bằng duy nhất là $p_1=p_2=\\tfrac{1+c}{2-d}$. Theo (d), trò chơi giải được bằng trội.\n\n(b) $2p_1=1+c+\\tau+d\\,p_2$, $2p_2=1+c+d\\,p_1$ (nghiệm vẫn ở trong khi $\\tau$ nhỏ và $\\tfrac{1+c}{2-d}<1$). Đạo hàm theo $\\tau$: $\\dfrac{dp_1}{d\\tau}=\\dfrac2{4-d^2}$, $\\dfrac{dp_2}{d\\tau}=\\dfrac d{4-d^2}$. Giá của hãng không bị thuế cũng tăng.\n\n(c) Lợi ích $\\pi_i+t\\pi_j$. Số hạng thêm $t(p_j-c)(1-p_j+d\\,p_i)$ có đạo hàm theo $p_i$ là $t\\,d(p_j-c)\\ge0$, không giảm theo $t$ và theo $p_j$. Vậy trò chơi supermodular với mỗi $t$, và có increasing differences theo $(p_i;t)$. Khi $t=1$, cặp giá tối đa hóa tổng lợi nhuận là một cân bằng. Tổng lợi nhuận lõm chặt (Hessian có đường chéo $-2$, phần tử còn lại $2d$, $d<1$), nên mỗi cân bằng của trò chơi $t=1$, thỏa điều kiện bậc nhất theo từng giá trên một hình hộp, là cực đại toàn cục, và cực đại này duy nhất. Theo (c), giá sáp nhập không thấp hơn. Với số đã cho: trước $\\tfrac{1{,}2}{1{,}6}=0{,}75$; sau $\\tfrac c2+\\tfrac1{2(1-d)}=0{,}1+0{,}833=0{,}933$.",
+    "en": "(a) $\\partial^2\\pi_i/\\partial p_i\\partial p_j=d>0$, $S_i$ is an interval and $\\pi_i$ is continuous. $\\pi_i$ is strictly concave in $p_i$, and the best reply $\\tfrac12(1+c+d\\,p_j)$ lies in $[c,1]$ because $c+d\\le1$. Subtracting the two first-order conditions gives $(2+d)(p_1-p_2)=0$, so the only equilibrium is $p_1=p_2=\\tfrac{1+c}{2-d}$. By (d) the game is dominance solvable.\n\n(b) $2p_1=1+c+\\tau+d\\,p_2$, $2p_2=1+c+d\\,p_1$ (the solution stays interior for small $\\tau$ when $\\tfrac{1+c}{2-d}<1$). Differentiating in $\\tau$: $\\dfrac{dp_1}{d\\tau}=\\dfrac2{4-d^2}$, $\\dfrac{dp_2}{d\\tau}=\\dfrac d{4-d^2}$. The price of the untaxed firm rises too.\n\n(c) Take payoffs $\\pi_i+t\\pi_j$. The extra term $t(p_j-c)(1-p_j+d\\,p_i)$ has derivative $t\\,d(p_j-c)\\ge0$ in $p_i$, nondecreasing in $t$ and in $p_j$. So the game is supermodular for each $t$ and has increasing differences in $(p_i;t)$. For $t=1$, prices that maximize total profit form an equilibrium. Total profit is strictly concave (its Hessian has diagonal $-2$ and off-diagonal $2d$, $d<1$), so every equilibrium of the game with $t=1$, which satisfies the first-order conditions in each price on a box, is a global maximum, and this maximum is unique. By (c) the merged prices are not lower. With the given numbers: before, $\\tfrac{1.2}{1.6}=0.75$; after, $\\tfrac c2+\\tfrac1{2(1-d)}=0.1+0.833=0.933$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Khi nào cân bằng duy nhất?** Cho trò chơi supermodular với $S_i=[a_i,b_i]\\subseteq\\mathbb{R}$, $u_i$ khả vi liên tục hai lần, và **đường chéo trội**, tức với mọi $i$ và mọi $s$:\n$$-\\frac{\\partial^2u_i}{\\partial s_i^2}(s)>\\sum_{j\\ne i}\\frac{\\partial^2u_i}{\\partial s_i\\partial s_j}(s).$$\n(a) Chứng minh chỉ có một cân bằng, kể cả hỗn hợp, và $S^\\infty$ có đúng một phần tử. (b) $n$ hãng cạnh tranh giá với $D_i=a-\\beta p_i+d\\sum_{j\\ne i}p_j$, $\\beta,d>0$, chi phí biên không đổi, và giá trong những đoạn compact mà công thức lợi nhuận $(p_i-c_i)D_i$ áp dụng. Điều kiện trở thành gì? (c) Dùng Cournot để cho thấy vì sao phải có giả thiết supermodular: với cầu $A-Q$, chi phí $0$, khi nào $-\\partial_{ii}u_i>\\sum_{j\\ne i}|\\partial_{ij}u_i|$?",
+    "en": "**When is the equilibrium unique?** Let the game be supermodular with $S_i=[a_i,b_i]\\subseteq\\mathbb{R}$, $u_i$ twice continuously differentiable, and **dominant diagonal**:\n$$-\\frac{\\partial^2u_i}{\\partial s_i^2}(s)>\\sum_{j\\ne i}\\frac{\\partial^2u_i}{\\partial s_i\\partial s_j}(s)\\qquad\\text{for all }i,s.$$\n(a) Show that there is only one equilibrium, mixed ones included, and that $S^\\infty$ has exactly one element. (b) $n$ firms compete in prices with $D_i=a-\\beta p_i+d\\sum_{j\\ne i}p_j$, $\\beta,d>0$, constant marginal costs, and prices in compact intervals on which the profit formula $(p_i-c_i)D_i$ applies. What does the condition become? (c) Compare with Cournot: with demand $A-Q$ and zero cost, when does $-\\partial_{ii}u_i>\\sum_{j\\ne i}|\\partial_{ij}u_i|$ hold?"
+   },
+   "hints": [
+    {
+     "vi": "Giả sử $\\underline s\\ne\\bar s$ và xét người $i$ có $\\bar s_i-\\underline s_i$ lớn nhất.",
+     "en": "Suppose $\\underline s\\ne\\bar s$ and look at the player $i$ with the largest $\\bar s_i-\\underline s_i$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Giả sử $\\underline s\\ne\\bar s$. Chọn $i$ có $\\delta=\\bar s_i-\\underline s_i>0$ lớn nhất. Vì $\\bar s_i>a_i$, tối ưu của $\\bar s_i$ cho $\\partial_iu_i(\\bar s)\\ge0$. Vì $\\underline s_i<b_i$, tối ưu của $\\underline s_i$ cho $\\partial_iu_i(\\underline s)\\le0$. Áp dụng định lý giá trị trung bình cho $\\partial_iu_i$ dọc đoạn thẳng nối $\\underline s$ và $\\bar s$, có một điểm $\\xi$ trên đoạn với\n$$0\\le\\partial_iu_i(\\bar s)-\\partial_iu_i(\\underline s)=\\partial_{ii}u_i(\\xi)\\,\\delta+\\sum_{j\\ne i}\\partial_{ij}u_i(\\xi)(\\bar s_j-\\underline s_j)\\le\\delta\\Big(\\partial_{ii}u_i(\\xi)+\\sum_{j\\ne i}\\partial_{ij}u_i(\\xi)\\Big)<0.$$\nDấu $\\le$ thứ hai dùng $\\partial_{ij}u_i\\ge0$ và $0\\le\\bar s_j-\\underline s_j\\le\\delta$. Mâu thuẫn. Vậy $\\underline s=\\bar s$, và (b) của định lý cho cả hai kết luận.\n\n(b) $\\partial_{ii}\\pi_i=-2\\beta$, $\\partial_{ij}\\pi_i=d$. Điều kiện: $2\\beta>(n-1)d$.\n\n(c) $\\partial_{ii}u_i=-2$, $\\partial_{ij}u_i=-1$. Điều kiện: $2>n-1$, tức $n=2$. Đây đúng là trường hợp mà IESDS giải được Cournot (thẻ Loại chiến lược bị trội, bài tập 2). Với $n\\ge3$, trò chơi không supermodular và loại lặp để lại cả một khoảng, dù cân bằng vẫn duy nhất.",
+    "en": "(a) Suppose $\\underline s\\ne\\bar s$. Choose $i$ with the largest $\\delta=\\bar s_i-\\underline s_i>0$. Since $\\bar s_i>a_i$, optimality of $\\bar s_i$ gives $\\partial_iu_i(\\bar s)\\ge0$. Since $\\underline s_i<b_i$, optimality of $\\underline s_i$ gives $\\partial_iu_i(\\underline s)\\le0$. The mean value theorem for $\\partial_iu_i$ along the segment from $\\underline s$ to $\\bar s$ gives a point $\\xi$ on it with\n$$0\\le\\partial_iu_i(\\bar s)-\\partial_iu_i(\\underline s)=\\partial_{ii}u_i(\\xi)\\,\\delta+\\sum_{j\\ne i}\\partial_{ij}u_i(\\xi)(\\bar s_j-\\underline s_j)\\le\\delta\\Big(\\partial_{ii}u_i(\\xi)+\\sum_{j\\ne i}\\partial_{ij}u_i(\\xi)\\Big)<0.$$\nThe second $\\le$ uses $\\partial_{ij}u_i\\ge0$ and $0\\le\\bar s_j-\\underline s_j\\le\\delta$. Contradiction. So $\\underline s=\\bar s$, and (b) of the theorem gives both conclusions.\n\n(b) $\\partial_{ii}\\pi_i=-2\\beta$, $\\partial_{ij}\\pi_i=d$. The condition is $2\\beta>(n-1)d$.\n\n(c) $\\partial_{ii}u_i=-2$, $\\partial_{ij}u_i=-1$. The condition is $2>n-1$, that is $n=2$. This is exactly the case in which IESDS solves Cournot (card on iterated dominance, exercise 2). For $n\\ge3$ the game is not supermodular and elimination leaves a whole interval, although the equilibrium is still unique."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "milgrom-roberts-1990",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 5 (extreme equilibria bound serially undominated strategies)",
+   "pdf_page": null,
+   "printed_page": 1265,
+   "status": "verified"
+  },
+  {
+   "source_id": "milgrom-roberts-1990",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 6 (comparative statics); Theorem 7 (welfare)",
+   "pdf_page": null,
+   "printed_page": 1267,
+   "status": "verified"
+  },
+  {
+   "source_id": "yildiz-14126",
+   "ch": "",
+   "section": "5.3",
+   "result": "Theorem 5.5 and Corollary 5.2; Theorem 5.6",
+   "pdf_page": null,
+   "printed_page": 151,
+   "status": "verified"
+  },
+  {
+   "source_id": "vives-vravosinos-2024",
+   "ch": "",
+   "section": "2.1, 2.2",
+   "result": "Extremal equilibria and monotone dynamics; reversing one strategy with two players",
+   "pdf_page": 2,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "topkis-1979",
+   "ch": "",
+   "section": "",
+   "result": "Existence of extreme equilibrium points",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "vives-1990",
+   "ch": "",
+   "section": "",
+   "result": "Lattice structure of equilibria and best-reply dynamics",
+   "pdf_page": null,
+   "printed_page": 305,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\beta_i,\\ \\beta$",
+   "meaning": {
+    "vi": "trong thẻ này: $\\beta_i=\\bar B_i(z_{-i})$ ở bước 3; $\\beta$ ở bài tập 3 là độ dốc của cầu (không phải hệ số chiết khấu)",
+    "en": "in this card: $\\beta_i=\\bar B_i(z_{-i})$ in step 3; $\\beta$ in exercise 3 is the slope of demand (not the discount factor)"
+   }
+  },
+  {
+   "symbol": "$z^k,\\ y^k$",
+   "meaning": {
+    "vi": "phản ứng lặp từ mức cao nhất và từ mức thấp nhất",
+    "en": "iterated replies from the highest and from the lowest level"
+   }
+  }
+ ],
+ "viz": "supermodular-games"
+}

@@ -1,0 +1,327 @@
+@@ id dominance-rationalizability | dominance-rationalizability | 2 | 2.3 | 1 | expected-utility farkas-lemma separating-hyperplane
+@@ title
+Loại chiến lược bị trội và rationalizability
+===
+Iterated dominance and rationalizability
+@@ hook
+Hai hãng cùng chọn sản lượng. Không hãng nào biết hãng kia sẽ làm gì. Mỗi hãng chỉ biết hãng kia duy lý, biết rằng điều đó cũng được biết, và cứ thế. Chừng đó có đủ để dự đoán sản lượng không? Vì sao có thêm hãng thứ ba thì dự đoán gần như biến mất?
+===
+Two firms choose output at the same time. Neither knows what the other will do. Each knows only that the other is rational, that this is known, and so on. Is that enough to predict output? And why does the prediction almost disappear when a third firm enters?
+@@ intuition
+Một người duy lý không bao giờ dùng một chiến lược luôn kém hơn một cách chơi khác, bất kể người kia làm gì. Nếu ai cũng biết điều này thì có thể gạch bỏ các chiến lược đó, và trong trò chơi nhỏ hơn lại có thêm chiến lược trở nên luôn kém. Phần còn lại, khi không gạch được nữa, là những gì mà hiểu biết chung về tính duy lý cho phép.
+
+Có hai cách nói một chiến lược là tồi. Một: không có niềm tin nào về người khác khiến nó đáng chọn. Hai: có một cách trộn các chiến lược khác thắng nó trong mọi trường hợp. Hai cách nói này là một. Nếu không cách trộn nào thắng được nó, một siêu phẳng tách cho ra đúng niềm tin biện hộ cho nó.
+
+Khi chỉ gạch chiến lược bị trội chặt, thứ tự gạch không quan trọng: chiến lược đã tồi thì vẫn tồi khi người khác còn ít lựa chọn hơn. Trội yếu thì khác. Chiến lược chỉ bị trội yếu vẫn là lựa chọn tốt nhất với một niềm tin nào đó, nên gạch nó là giả định nhiều hơn tính duy lý.
+===
+A rational player never uses a strategy that does worse than some other way of playing whatever the others do. If everyone knows this, such strategies can be crossed out, and in the smaller game further strategies become bad. What is left when nothing more can be crossed out is what common knowledge of rationality allows.
+
+There are two ways to say that a strategy is bad. One: no belief about the others makes it worth choosing. Two: some mixture of other strategies beats it in every case. The two are the same. If no mixture beats the strategy, a separating hyperplane supplies the belief that justifies it.
+
+As long as only strictly dominated strategies are crossed out, the order does not matter: what is bad stays bad when the others have fewer options. Weak dominance is different. A strategy that is only weakly dominated is still a best choice for some belief, so crossing it out assumes more than rationality.
+@@ def trò chơi hữu hạn, niềm tin | finite game, beliefs
+$G$ gồm người chơi $i=1,\dots,n$, tập chiến lược hữu hạn $S_i\ne\varnothing$ và lợi ích $u_i:S\to\mathbb{R}$, $S=\prod_iS_i$. Kết quả ngẫu nhiên được đánh giá bằng lợi ích kỳ vọng (thẻ Lợi ích kỳ vọng). Chiến lược hỗn hợp là $\sigma_i\in\Delta(S_i)$. Niềm tin của $i$ là một phân phối $\mu\in\Delta(S_{-i})$ trên các **bộ** chiến lược của những người khác, nên có thể tương quan. $u_i(\sigma_i,\mu)$ là lợi ích kỳ vọng. Cân bằng Nash là bộ $\sigma$ mà mỗi $\sigma_i$ là phản ứng tốt nhất trước $\sigma_{-i}$, khi những người khác trộn độc lập.
+===
+$G$ has players $i=1,\dots,n$, finite strategy sets $S_i\ne\varnothing$ and payoffs $u_i:S\to\mathbb{R}$, $S=\prod_iS_i$. Random outcomes are evaluated by expected utility (card on expected utility). A mixed strategy is $\sigma_i\in\Delta(S_i)$. A belief of $i$ is a distribution $\mu\in\Delta(S_{-i})$ over **profiles** of the others' strategies, so it may be correlated. $u_i(\sigma_i,\mu)$ is the expected payoff. A Nash equilibrium is a profile $\sigma$ in which each $\sigma_i$ is a best reply to $\sigma_{-i}$, the others mixing independently.
+@@ def bị trội chặt, bị trội yếu | strictly and weakly dominated
+Cho $R=\prod_iR_i$ với $\varnothing\ne R_i\subseteq S_i$. $s_i\in R_i$ **bị trội chặt** trong $R$ nếu có $\sigma_i\in\Delta(R_i)$ với $u_i(\sigma_i,s_{-i})>u_i(s_i,s_{-i})$ với mọi $s_{-i}\in R_{-i}$. Nó **bị trội yếu** nếu dấu $\ge$ đúng với mọi $s_{-i}\in R_{-i}$ và dấu $>$ đúng với ít nhất một.
+===
+Let $R=\prod_iR_i$ with $\varnothing\ne R_i\subseteq S_i$. $s_i\in R_i$ is **strictly dominated** in $R$ if some $\sigma_i\in\Delta(R_i)$ has $u_i(\sigma_i,s_{-i})>u_i(s_i,s_{-i})$ for all $s_{-i}\in R_{-i}$. It is **weakly dominated** if $\ge$ holds for all $s_{-i}\in R_{-i}$ and $>$ for at least one.
+@@ def loại lặp chiến lược bị trội chặt (IESDS) | iterated elimination of strictly dominated strategies (IESDS)
+Dãy $S=R^0\supsetneq R^1\supsetneq\cdots\supsetneq R^K$ trong đó mọi chiến lược bị bỏ khi đi từ $R^k$ sang $R^{k+1}$ đều bị trội chặt trong $R^k$, và trong $R^K$ không còn chiến lược nào bị trội chặt. Mỗi vòng có thể bỏ một, vài hoặc tất cả chiến lược bị trội.
+===
+A sequence $S=R^0\supsetneq R^1\supsetneq\cdots\supsetneq R^K$ in which every strategy removed between $R^k$ and $R^{k+1}$ is strictly dominated in $R^k$, and nothing is strictly dominated in $R^K$. A round may remove one, some or all of the dominated strategies.
+@@ def rationalizable | rationalizable
+$Z=\prod_iZ_i$, $Z_i\subseteq S_i$, có **tính chất phản ứng tốt nhất** nếu mỗi $s_i\in Z_i$ là phản ứng tốt nhất, so với **mọi** chiến lược trong $S_i$, trước một niềm tin $\mu\in\Delta(Z_{-i})$. Chiến lược $s_i$ là rationalizable (hợp lý hóa được) nếu nó thuộc một $Z$ như vậy. Lấy hợp theo từng người chơi vẫn giữ tính chất này, nên các chiến lược rationalizable tạo thành tập lớn nhất $Z^*=\prod_iZ_i^*$ có nó. Bernheim (1984) và Pearce (1984) đòi hỏi $\mu$ độc lập giữa các đối thủ (điều kiện 4).
+===
+$Z=\prod_iZ_i$, $Z_i\subseteq S_i$, has the **best reply property** if each $s_i\in Z_i$ is a best reply, compared with **all** strategies in $S_i$, to some belief $\mu\in\Delta(Z_{-i})$. A strategy $s_i$ is rationalizable if it belongs to such a $Z$. Taking unions player by player keeps the property, so the rationalizable strategies form the largest set $Z^*=\prod_iZ_i^*$ that has it. Bernheim (1984) and Pearce (1984) require $\mu$ to be independent across opponents (condition 4).
+@@ statement
+Cho $G$ là một trò chơi hữu hạn.
+
+(a) **Thứ tự không quan trọng.** Mọi dãy IESDS đều hữu hạn, mọi $R_i^k$ khác rỗng, và mọi dãy kết thúc ở cùng một tập $S^\infty=\prod_iS_i^\infty$.
+
+(b) **Niềm tin và chiến lược hỗn hợp.** Cho $R=\prod_iR_i$ như trên và $s_i\in R_i$.
+
+(i) $s_i$ bị trội chặt trong $R$ khi và chỉ khi nó không là phản ứng tốt nhất trong $R_i$ trước niềm tin $\mu\in\Delta(R_{-i})$ nào.
+
+(ii) $s_i$ bị trội yếu trong $R$ khi và chỉ khi nó không là phản ứng tốt nhất trong $R_i$ trước niềm tin nào có $\mu(s_{-i})>0$ với mọi $s_{-i}\in R_{-i}$.
+
+(c) **Rationalizability.** $S^\infty=Z^*$. Mọi chiến lược được dùng với xác suất dương trong một cân bằng Nash đều thuộc $S^\infty$.
+
+(d) **Trò chơi giải được bằng trội.** Nếu $S^\infty=\{s^*\}$ thì $s^*$ là cân bằng Nash duy nhất, kể cả khi cho phép chiến lược hỗn hợp, và là cân bằng chặt: $u_i(s_i^*,s_{-i}^*)>u_i(s_i,s_{-i}^*)$ với mọi $i$ và mọi $s_i\ne s_i^*$.
+===
+Let $G$ be a finite game.
+
+(a) **The order does not matter.** Every IESDS sequence is finite, every $R_i^k$ is nonempty, and all sequences end at the same set $S^\infty=\prod_iS_i^\infty$.
+
+(b) **Beliefs and mixtures.** Let $R=\prod_iR_i$ be as above and $s_i\in R_i$.
+
+(i) $s_i$ is strictly dominated in $R$ if and only if it is not a best reply within $R_i$ to any belief $\mu\in\Delta(R_{-i})$.
+
+(ii) $s_i$ is weakly dominated in $R$ if and only if it is not a best reply within $R_i$ to any belief with $\mu(s_{-i})>0$ for all $s_{-i}\in R_{-i}$.
+
+(c) **Rationalizability.** $S^\infty=Z^*$. Every strategy that has positive probability in some Nash equilibrium belongs to $S^\infty$.
+
+(d) **Dominance solvable games.** If $S^\infty=\{s^*\}$, then $s^*$ is the only Nash equilibrium, mixed strategies included, and it is strict: $u_i(s_i^*,s_{-i}^*)>u_i(s_i,s_{-i}^*)$ for all $i$ and all $s_i\ne s_i^*$.
+@@ cond strict | Chỉ loại chiến lược bị trội chặt (cho (a), (c)) | Only strictly dominated strategies are removed (for (a), (c))
+@@ role
+Dấu $>$ với mọi $s_{-i}$ vẫn đúng khi tập của người khác nhỏ đi, nên lý do để loại không bao giờ mất. Với trội yếu, dấu $>$ có thể chỉ đúng ở một $s_{-i}$, và lý do đó biến mất khi $s_{-i}$ bị loại trước.
+===
+A strict inequality for all $s_{-i}$ survives when the others' sets shrink, so a reason for removal is never lost. With weak dominance the inequality may be strict at a single $s_{-i}$, and that reason disappears if $s_{-i}$ is removed first.
+@@ counter
+Trò chơi của mô phỏng, với $m=1$:
+$$\begin{array}{c|cc}&L&R\\\hline U&3,\,1&0,\,1\\M&1,\,2&1,\,1\\D&0,\,2&3,\,2\\W&2,\,1&-1,\,2\end{array}$$
+Cho phép loại cả chiến lược bị trội yếu. Loại $M$ trước (nó thua $\tfrac12U+\tfrac12D$): khi đó $L$ hòa với $R$ ở $U$, $D$ và thua ở $W$, nên $L$ bị loại, rồi $U$ và $W$ bị loại. Còn $(D,R)$. Loại $W$ trước (nó thua $U$): khi đó $R$ hòa ở $U$, $D$ và thua ở $M$, nên $R$ bị loại, rồi $M$ và $D$ bị loại. Còn $(U,L)$. Nếu chỉ loại chiến lược bị trội chặt, mọi thứ tự đều dừng ở $\{U,D\}\times\{L,R\}$.
+===
+The game of the simulation with $m=1$:
+$$\begin{array}{c|cc}&L&R\\\hline U&3,\,1&0,\,1\\M&1,\,2&1,\,1\\D&0,\,2&3,\,2\\W&2,\,1&-1,\,2\end{array}$$
+Allow weakly dominated strategies to be removed as well. Remove $M$ first (it loses to $\tfrac12U+\tfrac12D$): then $L$ ties with $R$ at $U$ and $D$ and loses at $W$, so $L$ goes, and then $U$ and $W$ go. What is left is $(D,R)$. Remove $W$ first (it loses to $U$): then $R$ ties at $U$ and $D$ and loses at $M$, so $R$ goes, and then $M$ and $D$ go. What is left is $(U,L)$. If only strictly dominated strategies are removed, every order stops at $\{U,D\}\times\{L,R\}$.
+@@ weaker
+Kết quả của loại lặp yếu nói chung phụ thuộc thứ tự. Marx và Swinkels (1997) đưa ra một lớp trò chơi quan trọng mà ở đó thứ tự không còn ảnh hưởng. (Trích dẫn.)
+===
+The result of iterated weak dominance depends on the order in general. Marx and Swinkels (1997) identify an important class of games in which the order no longer matters. (Cited.)
+@@ cond mixed | Chiến lược trội được phép là hỗn hợp (cho (b), (c)) | The dominating strategy may be mixed (for (b), (c))
+@@ role
+Các mức lợi ích đạt được nhờ trộn tạo thành một tập lồi, đúng thứ mà phép tách cần. Thiếu phép trộn, có chiến lược không niềm tin nào biện hộ được mà vẫn không bị loại.
+===
+The payoff vectors that mixtures reach form a convex set, which is what separation needs. Without mixtures some strategies that no belief justifies are never removed.
+@@ counter
+Vẫn trò chơi trên. $M$ cho $1$ dù người 2 làm gì. $U$ kém hơn khi gặp $R$ ($0$), $D$ kém hơn khi gặp $L$ ($0$), $W$ kém hơn khi gặp $R$ ($-1$). Vậy không chiến lược thuần nào trội $M$. Nhưng nếu xác suất của $L$ là $q$ thì $U$ cho $3q$ và $D$ cho $3(1-q)$, nên lựa chọn tốt hơn trong hai cái cho ít nhất $1{,}5>1$. $M$ không là phản ứng tốt nhất trước niềm tin nào. Nếu chỉ xét chiến lược trội thuần, IESDS dừng ở $\{U,M,D\}\times\{L,R\}$, lớn hơn $Z^*$.
+===
+The same game. $M$ gives $1$ whatever player 2 does. $U$ does worse against $R$ ($0$), $D$ does worse against $L$ ($0$), and $W$ does worse against $R$ ($-1$). So no pure strategy dominates $M$. But if $L$ has probability $q$, then $U$ gives $3q$ and $D$ gives $3(1-q)$, so the better of the two gives at least $1.5>1$. $M$ is not a best reply to any belief. If only pure dominators are considered, IESDS stops at $\{U,M,D\}\times\{L,R\}$, which is larger than $Z^*$.
+@@ cond - | Tập chiến lược hữu hạn | Finite strategy sets
+@@ role
+Trước mỗi niềm tin luôn có một phản ứng tốt nhất, kể cả trong trò chơi đã thu nhỏ, và quá trình loại kết thúc sau hữu hạn vòng.
+===
+Every belief has a best reply, also in each reduced game, and the elimination ends after finitely many rounds.
+@@ counter
+Một người chơi, $S_1=(0,1)$, $u_1(s)=s$. Mọi $s$ đều bị trội chặt bởi $\tfrac{1+s}2$. Loại hết thì không còn gì. Loại tất cả trừ $\tfrac12$ trong một vòng cũng hợp lệ, và sau đó $\tfrac12$ không còn bị trội nữa. Loại tất cả trừ $\tfrac13$ cho một kết quả khác. Trong cả ba cách, phần còn lại không chứa lựa chọn tốt nhất nào.
+===
+One player, $S_1=(0,1)$, $u_1(s)=s$. Every $s$ is strictly dominated by $\tfrac{1+s}2$. Removing everything leaves nothing. Removing everything except $\tfrac12$ in one round is also allowed, and then $\tfrac12$ is no longer dominated. Removing everything except $\tfrac13$ gives yet another result. In none of the three cases does the remainder contain a best choice.
+@@ weaker
+Nếu các tập chiến lược compact và lợi ích liên tục theo mọi chiến lược, tập còn lại cuối cùng vẫn tồn tại, duy nhất và khác rỗng (Dufwenberg và Stegeman 2002). (Trích dẫn.)
+===
+If strategy sets are compact and payoffs are continuous in all strategies, the final reduction still exists, is unique and is nonempty (Dufwenberg and Stegeman 2002). (Cited.)
+@@ cond - | Niềm tin được phép tương quan (cho (b), (c) khi có từ ba người) | Beliefs may be correlated (for (b), (c) with three or more players)
+@@ role
+Siêu phẳng tách cho một phân phối trên các bộ chiến lược của những người khác. Không có gì buộc nó là tích của các phân phối riêng.
+===
+The separating hyperplane gives a distribution over profiles of the others' strategies. Nothing forces it to be a product.
+@@ counter
+Người 1 chọn $T$ hoặc $B$, người 2 chọn $L$ hoặc $R$, cả hai luôn được $0$. Người 3 chọn $a,b,c,d$: $a$ cho $2$ tại $(T,L)$; $c$ cho $2$ tại $(B,R)$; $b$ cho $1$ tại cả hai bộ đó; mọi trường hợp khác cho $0$; riêng $d$ luôn cho $0{,}6$. Với niềm tin $(T,L)$ và $(B,R)$ mỗi bộ xác suất $\tfrac12$, $a,b,c$ cùng cho $1$, nên $b$ rationalizable. Với niềm tin độc lập, $P(T)=p$, $P(L)=q$: $b$ không kém $a$ cần $(1-p)(1-q)\ge pq$, không kém $c$ cần $pq\ge(1-p)(1-q)$. Vậy hai tích bằng nhau, $p+q=1$, và $b$ cho $2p(1-p)\le\tfrac12<0{,}6$. $b$ không là phản ứng tốt nhất trước niềm tin độc lập nào, dù không bị trội chặt.
+===
+Player 1 picks $T$ or $B$, player 2 picks $L$ or $R$, and both always get $0$. Player 3 picks $a,b,c,d$: $a$ gives $2$ at $(T,L)$; $c$ gives $2$ at $(B,R)$; $b$ gives $1$ at each of these two profiles; all other cases give $0$, except that $d$ always gives $0.6$. If $(T,L)$ and $(B,R)$ have probability $\tfrac12$ each, then $a,b,c$ all give $1$, so $b$ is rationalizable. With independent beliefs $P(T)=p$, $P(L)=q$, $b$ is no worse than $a$ only if $(1-p)(1-q)\ge pq$ and no worse than $c$ only if $pq\ge(1-p)(1-q)$. So the two products are equal, $p+q=1$, and $b$ gives $2p(1-p)\le\tfrac12<0.6$. $b$ is not a best reply to any independent belief, although it is not strictly dominated.
+@@ weaker
+Với hai người chơi thì không có gì khác biệt. Với từ ba người, tập rationalizable theo nghĩa niềm tin độc lập luôn nằm trong $S^\infty$ (bước 4 vẫn đúng) và có thể nhỏ hơn chặt, như ở trên.
+===
+With two players there is no difference. With three or more, the set of strategies that are rationalizable with independent beliefs is always contained in $S^\infty$ (step 4 still applies) and can be strictly smaller, as above.
+@@ sketch
+Phần (b) là định lý tách: hoặc các mức lợi thêm của những cách trộn chạm vào góc dương, hoặc có một siêu phẳng, tức một niềm tin, ngăn chúng lại. Sau đó một lập luận cho cả (a) và (c). Tập có tính chất phản ứng tốt nhất không bao giờ bị đụng tới. Phần còn lại cuối cùng lại có chính tính chất đó. Vậy nó là tập lớn nhất như vậy, và tập này không biết gì về thứ tự loại.
+===
+Part (b) is separation: either the gains from some mixture reach the positive corner, or a hyperplane, that is a belief, keeps them out. Then one argument gives both (a) and (c). A set with the best reply property is never touched by elimination. What is left at the end has that very property. So it is the largest such set, and this set knows nothing about the order of removal.
+@@ step 2,3,4
+**Bước 1.** (b)(i).
+--
+Đặt $m=|R_{-i}|$ và, với $\sigma_i\in\Delta(R_i)$, $d(\sigma_i)=\big(u_i(\sigma_i,s_{-i})-u_i(s_i,s_{-i})\big)_{s_{-i}\in R_{-i}}\in\mathbb{R}^m$. Tập $D$ các véctơ $d(\sigma_i)$ là ảnh của một đơn hình qua một ánh xạ affine, nên lồi. $s_i$ bị trội chặt khi và chỉ khi $D\cap\mathbb{R}^m_{++}\ne\varnothing$. Với niềm tin $\mu$, $\mu\cdot d(\sigma_i)=u_i(\sigma_i,\mu)-u_i(s_i,\mu)$, nên $s_i$ là phản ứng tốt nhất trong $R_i$ trước $\mu$ khi và chỉ khi $\mu\cdot d\le0$ với mọi $d\in D$.
+
+Nếu có $d\in D\cap\mathbb{R}^m_{++}$ thì $\mu\cdot d>0$ với mọi $\mu$, nên không niềm tin nào biện hộ cho $s_i$. Ngược lại, cho $D\cap\mathbb{R}^m_{++}=\varnothing$. Hai tập này lồi, khác rỗng, rời nhau, nên theo thẻ Siêu phẳng tách, phần (e), có $p\ne0$ và $c$ với $p\cdot a\ge c\ge p\cdot d$ với mọi $a\in\mathbb{R}^m_{++}$, $d\in D$. Cho một tọa độ của $a$ tới $+\infty$: $p\ge0$. Cho $a\to0$: $c\le0$. Vậy $\mu=p/\sum_jp_j$ là một niềm tin và $\mu\cdot d\le0$ trên $D$.
+===
+**Step 1.** (b)(i).
+--
+Let $m=|R_{-i}|$ and, for $\sigma_i\in\Delta(R_i)$, $d(\sigma_i)=\big(u_i(\sigma_i,s_{-i})-u_i(s_i,s_{-i})\big)_{s_{-i}\in R_{-i}}\in\mathbb{R}^m$. The set $D$ of all $d(\sigma_i)$ is the image of a simplex under an affine map, hence convex. $s_i$ is strictly dominated if and only if $D\cap\mathbb{R}^m_{++}\ne\varnothing$. For a belief $\mu$, $\mu\cdot d(\sigma_i)=u_i(\sigma_i,\mu)-u_i(s_i,\mu)$, so $s_i$ is a best reply within $R_i$ to $\mu$ if and only if $\mu\cdot d\le0$ for all $d\in D$.
+
+If there is $d\in D\cap\mathbb{R}^m_{++}$, then $\mu\cdot d>0$ for every $\mu$, so no belief justifies $s_i$. Conversely, let $D\cap\mathbb{R}^m_{++}=\varnothing$. The two sets are convex, nonempty and disjoint, so by the card on separating hyperplanes, part (e), there are $p\ne0$ and $c$ with $p\cdot a\ge c\ge p\cdot d$ for all $a\in\mathbb{R}^m_{++}$, $d\in D$. Letting one coordinate of $a$ go to $+\infty$ gives $p\ge0$. Letting $a\to0$ gives $c\le0$. So $\mu=p/\sum_jp_j$ is a belief and $\mu\cdot d\le0$ on $D$.
+@@ step 2,3,4
+**Bước 2.** (b)(ii).
+--
+Nếu $\sigma_i$ trội yếu $s_i$ thì $\mu\cdot d(\sigma_i)>0$ với mọi $\mu$ dương ở mọi tọa độ, nên $s_i$ không là phản ứng tốt nhất trước $\mu$. Ngược lại, cho $s_i$ không bị trội yếu. Gọi $M$ là ma trận có hàng $s_{-i}\in R_{-i}$, cột $r\in R_i$ và phần tử $u_i(r,s_{-i})-u_i(s_i,s_{-i})$. Cố định một hàng $j$. Hệ $x\ge0$, $Mx\ge0$, $(Mx)_j>0$ vô nghiệm: một nghiệm phải khác $0$, và $x/\sum_rx_r$ sẽ trội yếu $s_i$. Thẻ Bổ đề Farkas, phần (c), áp dụng cho $-Mx\le0$, $-x\le0$ và mục tiêu $-(Mx)_j<0$, cho $y,z\ge0$ với $-M^\top y-z-M^\top e_j=0$. Đặt $\mu^j=y+e_j\ge0$. Tọa độ thứ $j$ của $\mu^j$ ít nhất là $1$, và $M^\top\mu^j=-z\le0$. Cộng theo $j$: $\sum_j\mu^j$ dương ở mọi tọa độ và $M^\top\sum_j\mu^j\le0$. Chia cho tổng các tọa độ được một niềm tin dương ở mọi $s_{-i}$ mà trước đó $s_i$ là phản ứng tốt nhất.
+===
+**Step 2.** (b)(ii).
+--
+If $\sigma_i$ weakly dominates $s_i$, then $\mu\cdot d(\sigma_i)>0$ for every $\mu$ with all coordinates positive, so $s_i$ is not a best reply to $\mu$. Conversely, let $s_i$ not be weakly dominated. Let $M$ be the matrix with rows $s_{-i}\in R_{-i}$, columns $r\in R_i$ and entries $u_i(r,s_{-i})-u_i(s_i,s_{-i})$. Fix a row $j$. The system $x\ge0$, $Mx\ge0$, $(Mx)_j>0$ has no solution: a solution is nonzero, and $x/\sum_rx_r$ would weakly dominate $s_i$. The Farkas card, part (c), applied to $-Mx\le0$, $-x\le0$ and the objective $-(Mx)_j<0$, gives $y,z\ge0$ with $-M^\top y-z-M^\top e_j=0$. Put $\mu^j=y+e_j\ge0$. Its $j$th coordinate is at least $1$, and $M^\top\mu^j=-z\le0$. Add over $j$: $\sum_j\mu^j$ is positive in every coordinate and $M^\top\sum_j\mu^j\le0$. Dividing by the sum of the coordinates gives a belief that is positive at every $s_{-i}$ and to which $s_i$ is a best reply.
+@@ step 3
+**Bước 3.** Mọi dãy IESDS hữu hạn, và mọi $R_i^k$ khác rỗng.
+--
+Mỗi vòng bỏ ít nhất một trong $\sum_i|S_i|$ chiến lược, nên dãy hữu hạn. Giả sử mọi $R_i^k$ khác rỗng. Lấy một niềm tin bất kỳ $\mu\in\Delta(R_{-i}^k)$. Vì $R_i^k$ hữu hạn, có một phản ứng tốt nhất trong $R_i^k$ trước $\mu$. Theo bước 1 nó không bị trội chặt trong $R^k$, nên vẫn còn trong $R_i^{k+1}$.
+===
+**Step 3.** Every IESDS sequence is finite, and every $R_i^k$ is nonempty.
+--
+Each round removes at least one of the $\sum_i|S_i|$ strategies, so the sequence is finite. Suppose every $R_i^k$ is nonempty. Take any belief $\mu\in\Delta(R_{-i}^k)$. Since $R_i^k$ is finite, it contains a best reply within $R_i^k$ to $\mu$. By step 1 this strategy is not strictly dominated in $R^k$, so it is still in $R_i^{k+1}$.
+@@ step 1
+**Bước 4.** Nếu $Z$ có tính chất phản ứng tốt nhất thì $Z\subseteq R^k$ với mọi $k$ và mọi dãy.
+--
+Quy nạp theo $k$. $Z\subseteq S=R^0$. Cho $Z\subseteq R^k$ và $s_i\in Z_i$. Có $\mu\in\Delta(Z_{-i})\subseteq\Delta(R_{-i}^k)$ mà $u_i(\sigma_i,\mu)\le u_i(s_i,\mu)$ với mọi $\sigma_i\in\Delta(S_i)$. Nếu một $\sigma_i\in\Delta(R_i^k)$ trội chặt $s_i$ trong $R^k$ thì lấy kỳ vọng theo $\mu$ được $u_i(\sigma_i,\mu)>u_i(s_i,\mu)$, mâu thuẫn. Vậy $s_i$ không bị bỏ, và $Z\subseteq R^{k+1}$.
+===
+**Step 4.** If $Z$ has the best reply property, then $Z\subseteq R^k$ for every $k$ and every sequence.
+--
+By induction on $k$. $Z\subseteq S=R^0$. Let $Z\subseteq R^k$ and $s_i\in Z_i$. There is $\mu\in\Delta(Z_{-i})\subseteq\Delta(R_{-i}^k)$ with $u_i(\sigma_i,\mu)\le u_i(s_i,\mu)$ for all $\sigma_i\in\Delta(S_i)$. If some $\sigma_i\in\Delta(R_i^k)$ strictly dominated $s_i$ in $R^k$, taking expectations over $\mu$ would give $u_i(\sigma_i,\mu)>u_i(s_i,\mu)$, a contradiction. So $s_i$ is not removed, and $Z\subseteq R^{k+1}$.
+@@ step 1,2,3,4
+**Bước 5.** $R^K$ có tính chất phản ứng tốt nhất. Suy ra (a) và $S^\infty=Z^*$.
+--
+Cho $s_i\in R_i^K$. Nó không bị trội chặt trong $R^K$, nên theo bước 1 có $\mu\in\Delta(R_{-i}^K)$ mà $s_i$ là phản ứng tốt nhất **trong $R_i^K$**. Cần so với cả $S_i$. Gọi $\hat s_i$ là một phản ứng tốt nhất trong $S_i$ trước $\mu$; nó tồn tại vì $S_i$ hữu hạn. Nếu $\hat s_i\notin R_i^K$ thì nó bị bỏ ở một vòng $k$ nào đó: có $\sigma_i\in\Delta(R_i^k)$ thắng chặt $\hat s_i$ trước mọi $s_{-i}\in R_{-i}^k\supseteq R_{-i}^K$. Lấy kỳ vọng theo $\mu$: $u_i(\sigma_i,\mu)>u_i(\hat s_i,\mu)$, trái với cách chọn $\hat s_i$. Vậy $\hat s_i\in R_i^K$, và $u_i(s_i,\mu)\ge u_i(\hat s_i,\mu)$: $s_i$ là phản ứng tốt nhất trong cả $S_i$.
+
+Do đó $R^K\subseteq Z^*$. Bước 4 với $Z=Z^*$ cho $Z^*\subseteq R^K$. Vậy $R^K=Z^*$ với mọi dãy, mà $Z^*$ được định nghĩa không qua dãy nào.
+===
+**Step 5.** $R^K$ has the best reply property. Hence (a) and $S^\infty=Z^*$.
+--
+Let $s_i\in R_i^K$. It is not strictly dominated in $R^K$, so by step 1 there is $\mu\in\Delta(R_{-i}^K)$ to which $s_i$ is a best reply **within $R_i^K$**. It has to be compared with all of $S_i$. Let $\hat s_i$ be a best reply within $S_i$ to $\mu$; it exists because $S_i$ is finite. If $\hat s_i\notin R_i^K$, it was removed in some round $k$: some $\sigma_i\in\Delta(R_i^k)$ does strictly better than $\hat s_i$ against every $s_{-i}\in R_{-i}^k\supseteq R_{-i}^K$. Taking expectations over $\mu$, $u_i(\sigma_i,\mu)>u_i(\hat s_i,\mu)$, against the choice of $\hat s_i$. So $\hat s_i\in R_i^K$ and $u_i(s_i,\mu)\ge u_i(\hat s_i,\mu)$: $s_i$ is a best reply within all of $S_i$.
+
+Hence $R^K\subseteq Z^*$. Step 4 with $Z=Z^*$ gives $Z^*\subseteq R^K$. So $R^K=Z^*$ for every sequence, and $Z^*$ was defined without reference to any sequence.
+@@ step 1,3
+**Bước 6.** Phần còn lại của (c), và (d).
+--
+Cho $\sigma$ là cân bằng Nash và $Z_i=\{s_i:\sigma_i(s_i)>0\}$. Mỗi $s_i\in Z_i$ là phản ứng tốt nhất trước $\sigma_{-i}$; nếu không, chuyển xác suất của nó sang một chiến lược tốt hơn sẽ có lợi. $\sigma_{-i}$ là một niềm tin trên $Z_{-i}$, nên $Z$ có tính chất phản ứng tốt nhất và $Z\subseteq S^\infty$ theo bước 4.
+
+(d): cho $S^\infty=\{s^*\}$. Theo phần vừa rồi, mọi cân bằng đặt toàn bộ xác suất lên $s^*$. Lấy $s_i\ne s_i^*$. Nó bị bỏ ở một vòng $k$: có $\sigma_i\in\Delta(R_i^k)$ thắng chặt nó trước mọi $s_{-i}\in R_{-i}^k$, trong đó có $s_{-i}^*$. Vậy $s_i$ không là phản ứng tốt nhất trước $s_{-i}^*$. $S_i$ hữu hạn nên có phản ứng tốt nhất, và nó chỉ có thể là $s_i^*$. Vì vậy $s^*$ là cân bằng, và là cân bằng chặt.
+===
+**Step 6.** The rest of (c), and (d).
+--
+Let $\sigma$ be a Nash equilibrium and $Z_i=\{s_i:\sigma_i(s_i)>0\}$. Each $s_i\in Z_i$ is a best reply to $\sigma_{-i}$; otherwise moving its probability to a better strategy would pay. $\sigma_{-i}$ is a belief on $Z_{-i}$, so $Z$ has the best reply property and $Z\subseteq S^\infty$ by step 4.
+
+(d): let $S^\infty=\{s^*\}$. By what was just shown, every equilibrium puts all probability on $s^*$. Take $s_i\ne s_i^*$. It was removed in some round $k$: some $\sigma_i\in\Delta(R_i^k)$ does strictly better against every $s_{-i}\in R_{-i}^k$, among them $s_{-i}^*$. So $s_i$ is not a best reply to $s_{-i}^*$. $S_i$ is finite, so a best reply exists, and it can only be $s_i^*$. Hence $s^*$ is an equilibrium, and a strict one.
+@@ use Nagel (1995), trò đoán số | Nagel (1995), the guessing game
+Mỗi người chọn một số trong $[0,100]$; ai gần $\tfrac23$ trung bình nhất thì thắng. Loại lặp (ở đây là trội yếu, xem bài tập 3) chỉ để lại số $0$. Trong thí nghiệm, trung vị vòng đầu là $33$ và trung bình là $36{,}73$. Dữ liệu khớp với người bắt đầu từ $50$ rồi đi một hoặc hai bước ($33{,}3$ và $22{,}2$), không khớp với hiểu biết chung về tính duy lý.
+===
+Each player picks a number in $[0,100]$ and the one closest to $\tfrac23$ of the average wins. Iterated elimination (here of weakly dominated strategies, see exercise 3) leaves only $0$. In the experiment the median first choice is $33$ and the mean is $36.73$. The data fit players who start from $50$ and take one or two steps ($33.3$ and $22.2$), not common knowledge of rationality.
+@@ use Abreu và Matsushima (1992), thực thi quy tắc xã hội | Abreu and Matsushima (1992), implementation
+Với thông tin đầy đủ, từ ba người chơi và những hạn chế yếu trên miền sở thích, mọi hàm lựa chọn xã hội có thể được thực thi gần đúng tùy ý bằng một cơ chế mà nghiệm là loại lặp chiến lược bị trội chặt. Phần (a) làm cho khái niệm nghiệm này có nghĩa. Phần (c) cho thấy khi loại lặp chỉ để lại một kết quả thì mọi cân bằng Nash của cơ chế, kể cả hỗn hợp, cũng cho kết quả đó.
+===
+With complete information and three or more players, under weak restrictions on the domain, any social choice function can be implemented as closely as desired by a mechanism whose solution is iterated elimination of strictly dominated strategies. Part (a) is what makes this solution concept well defined. Part (c) shows that when the elimination leaves a single outcome, every Nash equilibrium of the mechanism, mixed ones included, has that outcome.
+@@ use Trò chơi supermodular và trò chơi toàn cục | Supermodular games and global games
+Khi các chiến lược bổ sung nhau, $S^\infty$ nằm giữa cân bằng nhỏ nhất và cân bằng lớn nhất (Milgrom và Roberts 1990, thẻ Trò chơi supermodular). Nếu hai cân bằng này trùng nhau, trò chơi giải được bằng trội. Lập luận chọn cân bằng của trò chơi toàn cục cũng là loại lặp, bắt đầu từ những tín hiệu mà ở đó một hành động là trội.
+===
+When strategies are complements, $S^\infty$ lies between the smallest and the largest equilibrium (Milgrom and Roberts 1990, card on supermodular games). If the two coincide, the game is dominance solvable. The equilibrium selection argument of global games is also an iterated elimination, started from the signals at which one action is dominant.
+@@ pit
+**Cho rằng đấu giá kín giá thứ hai chỉ có một kết quả vì khai đúng giá trị là chiến lược trội.** Khai đúng chỉ trội yếu. Hai người mua có giá trị $1$ và $2$, giá trả là số nguyên từ $0$ tới $3$. Trả $3$ và $0$ là một cân bằng: người có giá trị $1$ thắng và trả $0$, còn người kia muốn thắng phải trả $3$. Theo (c), IESDS không loại được chiến lược nào trong cân bằng này.
+===
+**Thinking that a second-price auction has a single outcome because bidding one's value is dominant.** It is only weakly dominant. Two bidders have values $1$ and $2$, and bids are integers from $0$ to $3$. The bids $3$ and $0$ form an equilibrium: the bidder with value $1$ wins and pays $0$, and the other would have to pay $3$ to win. By (c), IESDS removes none of the strategies in this equilibrium.
+@@ pit
+**Loại một chiến lược chỉ vì nó không bao giờ đứng đầu ở cột nào.** Cho $U=(3,0)$, $D=(0,3)$, $M=(2,2)$. $M$ không tốt nhất trước $L$, cũng không tốt nhất trước $R$. Nhưng trước niềm tin $(\tfrac12,\tfrac12)$, $M$ cho $2$ còn hai chiến lược kia cho $1{,}5$. Trọng số trộn phải giống nhau ở mọi cột, và không cách trộn nào của $U$, $D$ cho hơn $2$ ở cả hai cột, vì tổng hai cột chỉ là $3$.
+===
+**Removing a strategy because it is never the best in any column.** Let $U=(3,0)$, $D=(0,3)$, $M=(2,2)$. $M$ is best neither against $L$ nor against $R$. But against the belief $(\tfrac12,\tfrac12)$, $M$ gives $2$ and the other two give $1.5$. The mixing weights have to be the same in every column, and no mixture of $U$ and $D$ gives more than $2$ in both columns, since its two entries sum to only $3$.
+@@ pit
+**Đọc $S^\infty$ như một dự đoán về cân bằng.** Mỗi chiến lược còn lại được một niềm tin nào đó biện hộ, nhưng niềm tin của hai người không cần khớp nhau. Trong trò chơi phối hợp với lợi ích $1$ khi hai người chọn giống nhau và $0$ khi khác nhau, không chiến lược nào bị loại, nên cả việc chọn khác nhau cũng rationalizable.
+===
+**Reading $S^\infty$ as a prediction of equilibrium.** Each surviving strategy is justified by some belief, but the beliefs of two players need not agree. In a coordination game that pays $1$ when the choices match and $0$ otherwise, nothing is removed, so even a mismatch is rationalizable.
+@@ ex 1
+Người 1 chọn hàng, người 2 chọn cột:
+$$\begin{array}{c|ccc}&L&C&R\\\hline T&2,\,0&3,\,4&0,\,1\\M&1,\,3&2,\,0&1,\,1\\B&0,\,3&0,\,2&5,\,1\end{array}$$
+(a) Tìm $S^\infty$. Với mỗi chiến lược bị loại, chỉ ra chiến lược trội nó. (b) Chứng minh $R$ không bị trội chặt bởi chiến lược thuần nào. (c) Tìm mọi cân bằng Nash.
+===
+Player 1 picks a row and player 2 a column:
+$$\begin{array}{c|ccc}&L&C&R\\\hline T&2,\,0&3,\,4&0,\,1\\M&1,\,3&2,\,0&1,\,1\\B&0,\,3&0,\,2&5,\,1\end{array}$$
+(a) Find $S^\infty$. For each strategy that is removed, name one that dominates it. (b) Show that no pure strategy strictly dominates $R$. (c) Find all Nash equilibria.
+@@ hint
+Bắt đầu từ người 2: thử trộn $L$ và $C$.
+===
+Start with player 2: try mixing $L$ and $C$.
+@@ sol
+(a) Vòng 1: trước $T,M,B$, cách trộn $\tfrac12L+\tfrac12C$ cho $(2;\,1{,}5;\,2{,}5)$, còn $R$ cho $(1;1;1)$. Loại $R$. Vòng 2: trước $L,C$, $B$ cho $(0;0)$, $T$ cho $(2;3)$. Loại $B$. Vòng 3: $M$ cho $(1;2)$, vẫn thua $T$. Loại $M$. Vòng 4: trước $T$, $C$ cho $4$, $L$ cho $0$. Loại $L$. $S^\infty=\{(T,C)\}$ với lợi ích $(3,4)$.
+
+Có thứ tự khác: ngay vòng 1, $M$ cho $(1;2;1)$ đã thua $\tfrac34T+\tfrac14B$, cho $(1{,}5;\,2{,}25;\,1{,}25)$. Theo (a) của định lý, kết quả không đổi.
+
+(b) $L$ thua $R$ trước $T$ ($0<1$). $C$ thua $R$ trước $M$ ($0<1$).
+
+(c) Theo (d), $(T,C)$ là cân bằng duy nhất, kể cả khi cho phép chiến lược hỗn hợp.
+===
+(a) Round 1: against $T,M,B$ the mixture $\tfrac12L+\tfrac12C$ gives $(2,\,1.5,\,2.5)$, while $R$ gives $(1,1,1)$. Remove $R$. Round 2: against $L,C$, $B$ gives $(0,0)$ and $T$ gives $(2,3)$. Remove $B$. Round 3: $M$ gives $(1,2)$ and also loses to $T$. Remove $M$. Round 4: against $T$, $C$ gives $4$ and $L$ gives $0$. Remove $L$. $S^\infty=\{(T,C)\}$ with payoffs $(3,4)$.
+
+Another order is possible: already in round 1, $M$ gives $(1,2,1)$ and loses to $\tfrac34T+\tfrac14B$, which gives $(1.5,\,2.25,\,1.25)$. By (a) of the theorem the result is the same.
+
+(b) $L$ loses to $R$ against $T$ ($0<1$). $C$ loses to $R$ against $M$ ($0<1$).
+
+(c) By (d), $(T,C)$ is the only equilibrium, mixed strategies included.
+@@ ex 2
+**Cournot.** Hãng $i$ chọn $q_i\in[0,A]$ và có lợi nhuận $q_i(A-q_i-Q_{-i})$, trong đó $Q_{-i}$ là tổng sản lượng của các hãng khác và $A>0$. (a) Hai hãng, mỗi vòng loại tất cả chiến lược bị trội chặt. Chứng minh sau $k$ vòng còn lại đoạn $[l_k,h_k]$ với $l_0=0$, $h_0=A$, $h_{k+1}=\tfrac12(A-l_k)$, $l_{k+1}=\tfrac12(A-h_k)$. Tìm phần còn lại sau mọi vòng. (b) Ba hãng: chứng minh mọi sản lượng trong $[0,\tfrac A2]$ đều rationalizable. (c) Vì sao hãng thứ ba thay đổi kết luận?
+===
+**Cournot.** Firm $i$ chooses $q_i\in[0,A]$ and earns $q_i(A-q_i-Q_{-i})$, where $Q_{-i}$ is the total output of the other firms and $A>0$. (a) Two firms; every round removes all strictly dominated strategies. Show that after $k$ rounds the interval $[l_k,h_k]$ is left, with $l_0=0$, $h_0=A$, $h_{k+1}=\tfrac12(A-l_k)$ and $l_{k+1}=\tfrac12(A-h_k)$. Find what is left after all rounds. (b) Three firms: show that every output in $[0,\tfrac A2]$ is rationalizable. (c) Why does the third firm change the conclusion?
+@@ hint
+Với $q>h$, tính $u(h,q_j)-u(q,q_j)$ và phân tích thành nhân tử. Ở (b), tìm một tập có tính chất phản ứng tốt nhất.
+===
+For $q>h$ compute $u(h,q_j)-u(q,q_j)$ and factor it. In (b), find a set with the best reply property.
+@@ sol
+(a) Quy nạp, kèm theo $l_{k+1}\ge l_k$ và $h_{k+1}\le h_k$ (đúng với $k=0$ và truyền qua công thức). Viết $h=h_{k+1}$, $l=l_{k+1}$, và cho $q_j\in[l_k,h_k]$. Với $q>h$:
+$$u(h,q_j)-u(q,q_j)=(h-q)(A-h-q-q_j)>0,$$
+vì $h-q<0$ và $A-h-q-q_j<A-2h-q_j=l_k-q_j\le0$. Với $q<l$: $u(l,q_j)-u(q,q_j)=(l-q)(A-l-q-q_j)>0$, vì $A-l-q-q_j>A-2l-q_j=h_k-q_j\ge0$. Vậy mọi $q$ ngoài $[l,h]$ bị loại, bởi $h$ hoặc $l$, là những chiến lược vẫn còn. Mỗi $q\in[l,h]$ là phản ứng tốt nhất trước $q_j=A-2q\in[l_k,h_k]$, nên không bị loại.
+
+Các đoạn là $[0,A]$, $[0,\tfrac A2]$, $[\tfrac A4,\tfrac A2]$, $[\tfrac A4,\tfrac{3A}8]$, $[\tfrac{5A}{16},\tfrac{3A}8]$, và tiếp tục. Độ dài giảm một nửa mỗi vòng, $h_{k+1}-l_{k+1}=\tfrac12(h_k-l_k)$. Điểm $\tfrac A3=\tfrac12(A-\tfrac A3)$ luôn nằm trong đoạn. Vậy chỉ còn $q_1=q_2=\tfrac A3$, đúng sản lượng cân bằng Cournot.
+
+(b) Cho $Z_i=[0,\tfrac A2]$ với mọi $i$. Sản lượng $q_i\in Z_i$ là phản ứng tốt nhất trước $Q_{-i}=A-2q_i\in[0,A]$, đạt được khi mỗi hãng kia chọn $\tfrac12(A-2q_i)\in[0,\tfrac A2]$. Vậy $Z$ có tính chất phản ứng tốt nhất. Bước 4 không dùng tính hữu hạn, nên không vòng nào loại được gì trong $Z$. (Sản lượng trên $\tfrac A2$ bị $\tfrac A2$ trội chặt, giống ở (a).)
+
+(c) Phản ứng tốt nhất có độ dốc $-\tfrac12$ theo $Q_{-i}$. Với hai hãng, một khoảng dài $\ell$ của $q_j$ chỉ cho khoảng dài $\tfrac\ell2$ của $q_i$, nên các đoạn co lại. Với ba hãng, $Q_{-i}$ là tổng của hai sản lượng và chạy trên khoảng dài $2\ell$, nên khoảng của $q_i$ lại dài $\ell$. Không còn gì co lại.
+===
+(a) By induction, together with $l_{k+1}\ge l_k$ and $h_{k+1}\le h_k$ (true for $k=0$ and passed on by the formulas). Write $h=h_{k+1}$, $l=l_{k+1}$ and let $q_j\in[l_k,h_k]$. For $q>h$,
+$$u(h,q_j)-u(q,q_j)=(h-q)(A-h-q-q_j)>0,$$
+because $h-q<0$ and $A-h-q-q_j<A-2h-q_j=l_k-q_j\le0$. For $q<l$, $u(l,q_j)-u(q,q_j)=(l-q)(A-l-q-q_j)>0$, because $A-l-q-q_j>A-2l-q_j=h_k-q_j\ge0$. So every $q$ outside $[l,h]$ is removed, by $h$ or by $l$, which are still available. Each $q\in[l,h]$ is the best reply to $q_j=A-2q\in[l_k,h_k]$, so it is not removed.
+
+The intervals are $[0,A]$, $[0,\tfrac A2]$, $[\tfrac A4,\tfrac A2]$, $[\tfrac A4,\tfrac{3A}8]$, $[\tfrac{5A}{16},\tfrac{3A}8]$, and so on. The length halves every round, $h_{k+1}-l_{k+1}=\tfrac12(h_k-l_k)$. The point $\tfrac A3=\tfrac12(A-\tfrac A3)$ is always inside. So only $q_1=q_2=\tfrac A3$ is left, the Cournot equilibrium output.
+
+(b) Let $Z_i=[0,\tfrac A2]$ for all $i$. The output $q_i\in Z_i$ is the best reply to $Q_{-i}=A-2q_i\in[0,A]$, which arises when each other firm chooses $\tfrac12(A-2q_i)\in[0,\tfrac A2]$. So $Z$ has the best reply property. Step 4 does not use finiteness, so no round removes anything in $Z$. (Outputs above $\tfrac A2$ are strictly dominated by $\tfrac A2$, as in (a).)
+
+(c) The best reply has slope $-\tfrac12$ in $Q_{-i}$. With two firms, a range of length $\ell$ for $q_j$ gives a range of length $\tfrac\ell2$ for $q_i$, so the intervals shrink. With three firms, $Q_{-i}$ is a sum of two outputs and moves over a range of length $2\ell$, so the range of $q_i$ has length $\ell$ again. Nothing shrinks.
+@@ ex 2
+**Đoán số.** Có $n\ge2$ người, mỗi người chọn $s_i\in[0,100]$. Cho $p=\tfrac23$. (a) Lợi ích là $-(s_i-p\,m_i)^2$, với $m_i$ là trung bình của những người khác. Tìm phần còn lại sau $k$ vòng IESDS và giới hạn của nó. (b) Trong thí nghiệm của Nagel (1995), ai gần $p$ lần trung bình chung nhất được một giải thưởng, hòa thì chia đều. Chứng minh khi đó không số nào trong khoảng $(100p,100)$ bị trội chặt.
+===
+**Guessing numbers.** There are $n\ge2$ players and each chooses $s_i\in[0,100]$. Let $p=\tfrac23$. (a) The payoff is $-(s_i-p\,m_i)^2$, where $m_i$ is the average of the others. Find what is left after $k$ rounds of IESDS, and the limit. (b) In the experiment of Nagel (1995) the player closest to $p$ times the average of all numbers wins a prize, shared equally in case of a tie. Show that then no number in the interval $(100p,100)$ is strictly dominated.
+@@ hint
+(b) Để chứng minh $s$ không bị trội chặt, chỉ cần một bộ lựa chọn của những người khác mà ở đó không ai làm được hơn $s$.
+===
+(b) To show that $s$ is not strictly dominated, it is enough to find one profile of the others at which nothing does better than $s$.
+@@ sol
+(a) $m_i\in[0,100]$ nên mục tiêu $p\,m_i$ thuộc $[0,100p]$. Với $s>100p$: $s-p\,m_i>100p-p\,m_i\ge0$, nên $100p$ trội chặt $s$. Mỗi $s\in[0,100p]$ là phản ứng tốt nhất khi $m_i=s/p\in[0,100]$, nên còn lại. Lặp lại, sau $k$ vòng còn $[0,100p^k]$: $66{,}7$; $44{,}4$; $29{,}6$; $19{,}8$. Giao của các đoạn là $\{0\}$. Trung vị $33$ trong thí nghiệm còn lại sau hai vòng nhưng không qua được vòng ba.
+
+(b) Cho mọi người khác chọn $100$, và $s\in(100p,100)$. Mục tiêu là $t=p\cdot\tfrac{100(n-1)+s}n\le100p<s$. Vậy $s$ cách mục tiêu $s-t<100-t$: người chọn $s$ thắng một mình và được trọn giải. Không cách chơi nào, kể cả hỗn hợp, được nhiều hơn trọn giải trước bộ này. Nên $s$ không bị trội chặt. Muốn tới số $0$ trong thí nghiệm phải loại cả chiến lược bị trội yếu, như Nagel ghi rõ.
+===
+(a) $m_i\in[0,100]$, so the target $p\,m_i$ lies in $[0,100p]$. For $s>100p$, $s-p\,m_i>100p-p\,m_i\ge0$, so $100p$ strictly dominates $s$. Each $s\in[0,100p]$ is the best reply when $m_i=s/p\in[0,100]$, so it stays. Repeating this, $[0,100p^k]$ is left after $k$ rounds: $66.7$, $44.4$, $29.6$, $19.8$. The intersection of the intervals is $\{0\}$. The experimental median of $33$ survives two rounds but not the third.
+
+(b) Let all others choose $100$ and let $s\in(100p,100)$. The target is $t=p\cdot\tfrac{100(n-1)+s}n\le100p<s$. So $s$ is at distance $s-t<100-t$ from the target: the player who chooses $s$ wins alone and gets the whole prize. No way of playing, mixed or not, gets more than the whole prize against this profile. So $s$ is not strictly dominated. To reach $0$ in the experiment, weakly dominated strategies have to be removed too, as Nagel states.
+@@ ex 3
+**Hiểu biết chung về tính duy lý.** Một mô hình niềm tin cho $G$ gồm các tập kiểu hữu hạn $T_i\ne\varnothing$. Kiểu $t_i$ chơi $s_i(t_i)\in S_i$ và có niềm tin $\pi_i(t_i)\in\Delta(T_{-i})$. Kiểu $t_i$ duy lý nếu $s_i(t_i)$ là phản ứng tốt nhất trong $S_i$ trước phân phối của $s_{-i}(t_{-i})$ khi $t_{-i}\sim\pi_i(t_i)$. (a) Giả sử mọi kiểu của mọi người đều duy lý. Chứng minh $s_i(t_i)\in S_i^\infty$ với mọi $t_i$. (b) Dựng một mô hình trong đó mọi kiểu đều duy lý và mỗi chiến lược trong $S^\infty$ được một kiểu chơi. (c) Đặt $T_i^1$ là tập các kiểu duy lý và $T_i^{k+1}=\{t_i\in T_i^k:\pi_i(t_i)(T_{-i}^k)=1\}$. Gọi $S^k$ là phần còn lại sau $k$ vòng khi mỗi vòng loại tất cả chiến lược bị trội chặt. Chứng minh $s_i(T_i^k)\subseteq S_i^k$ với mọi $k\ge1$.
+===
+**Common knowledge of rationality.** A belief model for $G$ has finite type sets $T_i\ne\varnothing$. Type $t_i$ plays $s_i(t_i)\in S_i$ and holds the belief $\pi_i(t_i)\in\Delta(T_{-i})$. Type $t_i$ is rational if $s_i(t_i)$ is a best reply within $S_i$ to the distribution of $s_{-i}(t_{-i})$ when $t_{-i}\sim\pi_i(t_i)$. (a) Suppose that all types of all players are rational. Show that $s_i(t_i)\in S_i^\infty$ for all $t_i$. (b) Construct a model in which all types are rational and every strategy in $S^\infty$ is played by some type. (c) Let $T_i^1$ be the set of rational types and $T_i^{k+1}=\{t_i\in T_i^k:\pi_i(t_i)(T_{-i}^k)=1\}$. Let $S^k$ be what is left after $k$ rounds when each round removes all strictly dominated strategies. Show that $s_i(T_i^k)\subseteq S_i^k$ for all $k\ge1$.
+@@ hint
+(a) Tập $Z_i=s_i(T_i)$ có tính chất gì?
+===
+(a) What property does the set $Z_i=s_i(T_i)$ have?
+@@ hint
+(c) Chứng minh trước: phản ứng tốt nhất trong $S_i$ trước một niềm tin trên $S_{-i}^k$ thì thuộc $S_i^{k+1}$.
+===
+(c) First show that a best reply within $S_i$ to a belief on $S_{-i}^k$ belongs to $S_i^{k+1}$.
+@@ sol
+(a) Đặt $Z_i=s_i(T_i)$. Với $t_i\in T_i$, phân phối của $s_{-i}(t_{-i})$ theo $\pi_i(t_i)$ là một niềm tin trên $Z_{-i}$, và $s_i(t_i)$ là phản ứng tốt nhất trong $S_i$ trước nó. Vậy $Z$ có tính chất phản ứng tốt nhất, và $Z\subseteq Z^*=S^\infty$.
+
+(b) Cho $T_i=S_i^\infty$ và $s_i(t_i)=t_i$. Vì $S^\infty=Z^*$ có tính chất phản ứng tốt nhất, mỗi $t_i\in S_i^\infty$ là phản ứng tốt nhất trước một $\mu\in\Delta(S_{-i}^\infty)$. Đặt $\pi_i(t_i)=\mu$. Mọi kiểu đều duy lý, và mọi chiến lược trong $S^\infty$ được chơi.
+
+(c) Cho $s_i$ là phản ứng tốt nhất trong $S_i$ trước $\mu\in\Delta(S_{-i}^k)$. Vì $S_{-i}^k\subseteq S_{-i}^j$ với mọi $j\le k$, lấy kỳ vọng theo $\mu$ cho thấy $s_i$ không bị trội chặt trong $S^j$. Vậy nó không bị loại ở vòng nào trong $k+1$ vòng đầu, tức $s_i\in S_i^{k+1}$. Với $k=1$: kiểu duy lý chơi một phản ứng tốt nhất trước một niềm tin trên $S_{-i}=S_{-i}^0$, nên $s_i(t_i)\in S_i^1$. Giả sử $s_j(T_j^k)\subseteq S_j^k$ với mọi $j$. Nếu $t_i\in T_i^{k+1}$ thì niềm tin của nó đặt xác suất $1$ lên $T_{-i}^k$, nên phân phối của $s_{-i}$ nằm trên $S_{-i}^k$. $t_i$ duy lý, nên $s_i(t_i)\in S_i^{k+1}$.
+
+Vòng loại thứ $k$ vì vậy ứng với tầng thứ $k$ của câu: mọi người duy lý, mọi người tin chắc điều đó, và cứ thế. Khi có từ ba người, mô hình cho phép niềm tin tương quan. Đòi hỏi $\pi_i(t_i)$ là phân phối tích sẽ dẫn tới khái niệm của Bernheim và Pearce, có thể nhỏ hơn (điều kiện 4).
+===
+(a) Let $Z_i=s_i(T_i)$. For $t_i\in T_i$, the distribution of $s_{-i}(t_{-i})$ under $\pi_i(t_i)$ is a belief on $Z_{-i}$, and $s_i(t_i)$ is a best reply within $S_i$ to it. So $Z$ has the best reply property, and $Z\subseteq Z^*=S^\infty$.
+
+(b) Let $T_i=S_i^\infty$ and $s_i(t_i)=t_i$. Since $S^\infty=Z^*$ has the best reply property, each $t_i\in S_i^\infty$ is a best reply to some $\mu\in\Delta(S_{-i}^\infty)$. Put $\pi_i(t_i)=\mu$. All types are rational and every strategy in $S^\infty$ is played.
+
+(c) Let $s_i$ be a best reply within $S_i$ to $\mu\in\Delta(S_{-i}^k)$. Since $S_{-i}^k\subseteq S_{-i}^j$ for all $j\le k$, taking expectations over $\mu$ shows that $s_i$ is not strictly dominated in $S^j$. So it is not removed in any of the first $k+1$ rounds, that is $s_i\in S_i^{k+1}$. For $k=1$: a rational type plays a best reply to a belief on $S_{-i}=S_{-i}^0$, so $s_i(t_i)\in S_i^1$. Suppose $s_j(T_j^k)\subseteq S_j^k$ for all $j$. If $t_i\in T_i^{k+1}$, its belief puts probability $1$ on $T_{-i}^k$, so the distribution of $s_{-i}$ lives on $S_{-i}^k$. $t_i$ is rational, so $s_i(t_i)\in S_i^{k+1}$.
+
+The $k$th round of elimination therefore corresponds to the $k$th layer of the sentence: everyone is rational, everyone is certain of it, and so on. With three or more players the model allows correlated beliefs. Requiring $\pi_i(t_i)$ to be a product distribution leads to the concept of Bernheim and Pearce, which can be smaller (condition 4).
+@@ note $\sigma_i$
+chiến lược hỗn hợp của người $i$ (không phải hệ số CRRA)
+===
+mixed strategy of player $i$ (not the CRRA coefficient)
+@@ note $\mu$
+niềm tin của một người về bộ chiến lược của những người khác
+===
+a player's belief about the profile of the others' strategies
+@@ note $S^\infty,\ Z^*$
+phần còn lại sau IESDS, và tập các chiến lược rationalizable
+===
+what is left after IESDS, and the set of rationalizable strategies
+@@ src yildiz-14126 | Theorem 2.1 (never a best reply iff strictly dominated) | - | 28 | 2.1.2 | verified
+@@ src yildiz-14126 | Theorem 2.3 (the rationalizable set is the largest one with the best reply property) | - | 33 | 2.1.3 | verified
+@@ src osborne-rubinstein-g05 | Lemma and Proposition on never-best responses and iterated elimination; example of order dependence | - | - | - | verified
+@@ src bernheim-1984 | Definition 3.3; Cournot with three or more firms | - | 1014 | 3, 5 | verified
+@@ src pearce-1984 | Abstract | - | 1029 | - | verified
+@@ src brandenburger-dekel-1987 | Correlated rationalizability; Proposition 2.1 | - | 1394 | 2 | verified
+@@ src dufwenberg-stegeman-2002 | Abstract | - | 2007 | - | verified
+@@ src nagel-1995 | Theoretical part; first-period choices (Figure 1B) | - | 1314 | - | verified
+@@ src marx-swinkels-1997 | Abstract (discussion paper version) | - | - | - | verified
+@@ src abreu-matsushima-1992 | Abstract | - | 993 | - | verified

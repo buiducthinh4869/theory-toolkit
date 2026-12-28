@@ -3163,5 +3163,365 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "yildiz-14126",
+  "title": "14.126 Game Theory, lecture notes (Spring 2024)",
+  "author": "Muhamet Yildiz",
+  "year": 2024,
+  "url": "https://live.ocw.mit.edu/courses/14.126-game-theory-spring-2024/mit14_126_s24_yildiz-lecture-notes.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-rubinstein-g05",
+  "title": "Lecture 5: Rationalizability and Iterated Elimination of Dominated Actions",
+  "author": "Martin J. Osborne, Ariel Rubinstein",
+  "year": 2005,
+  "url": "https://arielrubinstein.tau.ac.il/econt2/lectures/G05.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bernheim-1984",
+  "title": "Rationalizable Strategic Behavior, Econometrica 52(4)",
+  "author": "B. Douglas Bernheim",
+  "year": 1984,
+  "url": "https://parisschoolofeconomics.eu/docs/guesnerie-roger/bernheim84.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "pearce-1984",
+  "title": "Rationalizable Strategic Behavior and the Problem of Perfection, Econometrica 52(4)",
+  "author": "David G. Pearce",
+  "year": 1984,
+  "url": "https://econometricsociety.org/publications/econometrica/1984/07/01/rationalizable-strategic-behavior-and-problem-perfection",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dufwenberg-stegeman-2002",
+  "title": "Existence and Uniqueness of Maximal Reductions Under Iterated Strict Dominance, Econometrica 70(5)",
+  "author": "Martin Dufwenberg, Mark Stegeman",
+  "year": 2002,
+  "url": "https://econometricsociety.org/publications/econometrica/browse/2002/09/01/existence-and-uniqueness-maximal-reductions-under-iterated",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "nagel-1995",
+  "title": "Unraveling in Guessing Games: An Experimental Study, American Economic Review 85(5)",
+  "author": "Rosemarie Nagel",
+  "year": 1995,
+  "url": "https://extranet.parisschoolofeconomics.eu/docs/guesnerie-roger/nagel95.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "brandenburger-dekel-1987",
+  "title": "Rationalizability and Correlated Equilibria, Econometrica 55(6)",
+  "author": "Adam Brandenburger, Eddie Dekel",
+  "year": 1987,
+  "url": "https://cet.econ.northwestern.edu/dekel/pdf/rationalizability-and-correlated-equilibria.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "marx-swinkels-1997",
+  "title": "Order Independence for Iterated Weak Dominance, Games and Economic Behavior 18(2)",
+  "author": "Leslie M. Marx, Jeroen M. Swinkels",
+  "year": 1997,
+  "url": "https://ideas.repec.org/p/nwu/cmsems/1066.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "abreu-matsushima-1992",
+  "title": "Virtual Implementation in Iteratively Undominated Strategies: Complete Information, Econometrica 60(5)",
+  "author": "Dilip Abreu, Hitoshi Matsushima",
+  "year": 1992,
+  "url": "https://econometricsociety.org/publications/econometrica/1992/09/01/virtual-implementation-iteratively-undominated-strategies",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "nash-1951",
+  "title": "Non-Cooperative Games, Annals of Mathematics 54(2)",
+  "author": "John Nash",
+  "year": 1951,
+  "url": "https://irving.vassar.edu/faculty/gj/FTU/io/literature/Nash51.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "glicksberg-1952",
+  "title": "A Further Generalization of the Kakutani Fixed Point Theorem, with Application to Nash Equilibrium Points, Proceedings of the American Mathematical Society 3(1)",
+  "author": "Irving L. Glicksberg",
+  "year": 1952,
+  "url": "https://community.ams.org/journals/proc/1952-003-01/S0002-9939-1952-0046638-5/S0002-9939-1952-0046638-5.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "harsanyi-1973-oddness",
+  "title": "Oddness of the Number of Equilibrium Points: A New Proof, International Journal of Game Theory 2",
+  "author": "John C. Harsanyi",
+  "year": 1973,
+  "url": "https://link.springer.com/article/10.1007/BF01737572",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ocw-6254-l5",
+  "title": "6.254 Game Theory with Engineering Applications, Lecture 5: Existence of a Nash Equilibrium",
+  "author": "Asuman Ozdaglar",
+  "year": 2010,
+  "url": "https://live.ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/bf82ebe9ffcd2401d5c59df93ee9a200_MIT6_254S10_lec05.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "aspect-ewerhart-2022",
+  "title": "Finite Approximations of the Sion-Wolfe Game, Mathematics of Operations Research",
+  "author": "Leopold Aspect, Christian Ewerhart",
+  "year": 2022,
+  "url": "https://pubsonline.informs.org/doi/10.1287/moor.2022.0254",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dasgupta-maskin-1986",
+  "title": "The Existence of Equilibrium in Discontinuous Economic Games, II: Applications, Review of Economic Studies 53(1)",
+  "author": "Partha Dasgupta, Eric Maskin",
+  "year": 1986,
+  "url": "https://econpapers.repec.org/RePEc:cep:stitep:55",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "von-neumann-1928",
+  "title": "Zur Theorie der Gesellschaftsspiele, Mathematische Annalen 100",
+  "author": "John von Neumann",
+  "year": 1928,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "freund-schapire-1996",
+  "title": "Game Theory, On-line Prediction and Boosting, Proceedings of the Ninth Annual Conference on Computational Learning Theory",
+  "author": "Yoav Freund, Robert E. Schapire",
+  "year": 1996,
+  "url": "https://www2.stat.duke.edu/courses/Spring04/sta226/freund96game.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "cmu-15451-lp-duality",
+  "title": "15-451 Algorithm Design and Analysis, Lecture 16: Linear Programming Duality",
+  "author": "Carnegie Mellon University",
+  "year": 2025,
+  "url": "https://www.cs.cmu.edu/~15451-s25/notes/lecture16.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sion-1958",
+  "title": "On General Minimax Theorems, Pacific Journal of Mathematics 8(1)",
+  "author": "Maurice Sion",
+  "year": 1958,
+  "url": "https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hstw-2002",
+  "title": "Robustness and Uncertainty Aversion, working paper",
+  "author": "Lars Peter Hansen, Thomas J. Sargent, Gauhar A. Turmuhambetova, Noah Williams",
+  "year": 2002,
+  "url": "https://pages.stern.nyu.edu/~dbackus/Exotic/1Robustness/HSTW%20robust%20Apr%2002.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chiappori-levitt-groseclose-2002",
+  "title": "Testing Mixed-Strategy Equilibria When Players Are Heterogeneous: The Case of Penalty Kicks in Soccer, American Economic Review 92(4)",
+  "author": "Pierre-André Chiappori, Steven Levitt, Timothy Groseclose",
+  "year": 2002,
+  "url": "https://ideas.repec.org/a/aea/aecrev/v92y2002i4p1138-1151.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "milgrom-roberts-1990",
+  "title": "Rationalizability, Learning, and Equilibrium in Games with Strategic Complementarities, Econometrica 58(6)",
+  "author": "Paul Milgrom, John Roberts",
+  "year": 1990,
+  "url": "https://extranet.parisschoolofeconomics.eu/docs/guesnerie-roger/milgromroberts90.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "vives-vravosinos-2024",
+  "title": "Strategic Complementarity in Games, Journal of Mathematical Economics",
+  "author": "Xavier Vives, Orestis Vravosinos",
+  "year": 2024,
+  "url": "https://blog.iese.edu/xvives/files/2024/06/JME_Strategic-complementarity-in-games.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "topkis-1979",
+  "title": "Equilibrium Points in Nonzero-Sum n-Person Submodular Games, SIAM Journal on Control and Optimization 17(6)",
+  "author": "Donald M. Topkis",
+  "year": 1979,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "vives-1990",
+  "title": "Nash Equilibrium with Strategic Complementarities, Journal of Mathematical Economics 19(3)",
+  "author": "Xavier Vives",
+  "year": 1990,
+  "url": "https://econpapers.repec.org/RePEc:eee:mateco:v:19:y:1990:i:3:p:305-321",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dgt-1979",
+  "title": "On Hotelling's Stability in Competition, Econometrica 47(5)",
+  "author": "Claude d'Aspremont, Jean Jaskold Gabszewicz, Jacques-François Thisse",
+  "year": 1979,
+  "url": "https://www.di.ens.fr/~aspremon/Claude/PDFs/dAsp79a.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "baye-morgan-1999",
+  "title": "A Folk Theorem for One-Shot Bertrand Games, Economics Letters 65(1)",
+  "author": "Michael R. Baye, John Morgan",
+  "year": 1999,
+  "url": "https://ideas.repec.org/a/eee/ecolet/v65y1999i1p59-65.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kreps-scheinkman-1983",
+  "title": "Quantity Precommitment and Bertrand Competition Yield Cournot Outcomes, Bell Journal of Economics 14(2)",
+  "author": "David M. Kreps, José A. Scheinkman",
+  "year": 1983,
+  "url": "https://ideas.repec.org/a/rje/bellje/v14y1983iautumnp326-337.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mankiw-whinston-1986",
+  "title": "Free Entry and Social Inefficiency, RAND Journal of Economics 17(1)",
+  "author": "N. Gregory Mankiw, Michael D. Whinston",
+  "year": 1986,
+  "url": "https://econpapers.repec.org/RePEc:rje:randje:v:17:y:1986:i:spring:p:48-58",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "salant-switzer-reynolds-1983",
+  "title": "Losses from Horizontal Merger, Quarterly Journal of Economics 98(2) (FTC working paper version, 1980)",
+  "author": "Stephen W. Salant, Sheldon Switzer, Robert J. Reynolds",
+  "year": 1983,
+  "url": "https://www.ftc.gov/system/files/documents/reports/losses-merger-effects-change-industry-structure-cournot-nash-equilibrium/wp031.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]
