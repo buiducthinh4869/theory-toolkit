@@ -3523,5 +3523,245 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "blanchard-kahn-1980",
+  "title": "The Solution of Linear Difference Models under Rational Expectations, Econometrica 48(5)",
+  "author": "Olivier J. Blanchard, Charles M. Kahn",
+  "year": 1980,
+  "url": "https://ideas.repec.org/a/ecm/emetrp/v48y1980i5p1305-11.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "klein-2000",
+  "title": "Using the Generalized Schur Form to Solve a Multivariate Linear Rational Expectations Model, Journal of Economic Dynamics and Control 24(10)",
+  "author": "Paul Klein",
+  "year": 2000,
+  "url": "https://ideas.repec.org/a/eee/dyncon/v24y2000i10p1405-1423.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sims-2002",
+  "title": "Solving Linear Rational Expectations Models, version of January 2000 (published in Computational Economics 20, 2002)",
+  "author": "Christopher A. Sims",
+  "year": 2002,
+  "url": "https://faculty.wcas.northwestern.edu/lchrist/d16/d1602/solution.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mccallum-1983",
+  "title": "On Non-Uniqueness in Rational Expectations Models: An Attempt at Perspective, NBER Working Paper 684 (published in Journal of Monetary Economics 11, 1983)",
+  "author": "Bennett T. McCallum",
+  "year": 1983,
+  "url": "https://www.nber.org/papers/w0684.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "cochrane-2011",
+  "title": "Determinacy and Identification with Taylor Rules, NBER Working Paper 13410 (published in Journal of Political Economy 119, 2011)",
+  "author": "John H. Cochrane",
+  "year": 2011,
+  "url": "https://www.nber.org/papers/w13410.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "lucas-1976",
+  "title": "Econometric Policy Evaluation: A Critique, Carnegie-Rochester Conference Series on Public Policy 1",
+  "author": "Robert E. Lucas Jr.",
+  "year": 1976,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "varthalitis-notes",
+  "title": "Monetary and Fiscal Policy Interactions, lecture slides",
+  "author": "Petros Varthalitis",
+  "year": null,
+  "url": "https://eclass.aueb.gr/modules/document/file.php/OIK385/Macro_PubFin_Lecture1.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "leeper-1991",
+  "title": "Equilibria under Active and Passive Monetary and Fiscal Policies, Journal of Monetary Economics 27(1)",
+  "author": "Eric M. Leeper",
+  "year": 1991,
+  "url": "https://econpapers.repec.org/RePEc:eee:moneco:v:27:y:1991:i:1:p:129-147",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "king-rebelo-1999",
+  "title": "Resuscitating Real Business Cycles, NBER Working Paper 7534 (published in Handbook of Macroeconomics 1B, 1999)",
+  "author": "Robert G. King, Sergio T. Rebelo",
+  "year": 1999,
+  "url": "https://www.nber.org/papers/w7534",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sims-e-rbc-facts",
+  "title": "Graduate Macro Theory II: Stylized Business Cycle Facts and the RBC Model",
+  "author": "Eric Sims",
+  "year": 2017,
+  "url": "https://sites.nd.edu/esims/files/2023/05/stylized_facts_rbc_sp17.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sims-e-rbc-quant",
+  "title": "Graduate Macro Theory II: Business Cycle Facts and the Quantitative Performance of the RBC Model",
+  "author": "Eric Sims",
+  "year": 2024,
+  "url": "https://sites.nd.edu/esims/files/2024/01/notes_rbc_quant_sp2024.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rebelo-2005",
+  "title": "Real Business Cycle Models: Past, Present and Future, NBER Working Paper 11401",
+  "author": "Sergio Rebelo",
+  "year": 2005,
+  "url": "https://www.nber.org/papers/w11401.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "basu-fernald-kimball-2006",
+  "title": "Are Technology Improvements Contractionary?, NBER Working Paper 10592 (published in American Economic Review 96, 2006)",
+  "author": "Susanto Basu, John G. Fernald, Miles S. Kimball",
+  "year": 2006,
+  "url": "https://nber.org/papers/w10592",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chari-kehoe-mcgrattan-2007",
+  "title": "Business Cycle Accounting, Federal Reserve Bank of Minneapolis Staff Report 328 (published in Econometrica 75, 2007)",
+  "author": "V. V. Chari, Patrick J. Kehoe, Ellen R. McGrattan",
+  "year": 2007,
+  "url": "https://www.minneapolisfed.org/research/staff-reports/business-cycle-accounting",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hansen-1985",
+  "title": "Indivisible Labor and the Business Cycle, Journal of Monetary Economics 16(3)",
+  "author": "Gary D. Hansen",
+  "year": 1985,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "blundell-pistaferri-preston-2008",
+  "title": "Consumption Inequality and Partial Insurance, American Economic Review 98(5)",
+  "author": "Richard Blundell, Luigi Pistaferri, Ian Preston",
+  "year": 2008,
+  "url": "https://www.homepages.ucl.ac.uk/~uctp39a/aer_final.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "campbell-deaton-1989",
+  "title": "Is Consumption Too Smooth?, NBER Working Paper 2134 (published as Why Is Consumption So Smooth?, Review of Economic Studies 56, 1989)",
+  "author": "John Y. Campbell, Angus Deaton",
+  "year": 1989,
+  "url": "https://www.nber.org/papers/w2134",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gourinchas-consumption-notes",
+  "title": "Notes on Consumption, Economics 202A",
+  "author": "Pierre-Olivier Gourinchas",
+  "year": 2014,
+  "url": "https://eml.berkeley.edu/~webfac/gourinchas/e202a_f14/Notes_Consumption_pog.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "caballero-1990",
+  "title": "Consumption Puzzles and Precautionary Savings, Journal of Monetary Economics 25(1)",
+  "author": "Ricardo J. Caballero",
+  "year": 1990,
+  "url": "https://economics.mit.edu/sites/default/files/publications/Consumption%20Puzzles%20and%20Precautionary%20Savings.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "parker-souleles-johnson-mcclelland-2013",
+  "title": "Consumer Spending and the Economic Stimulus Payments of 2008, American Economic Review 103(6)",
+  "author": "Jonathan A. Parker, Nicholas S. Souleles, David S. Johnson, Robert McClelland",
+  "year": 2013,
+  "url": "https://ideas.repec.org/a/aea/aecrev/v103y2013i6p2530-53.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

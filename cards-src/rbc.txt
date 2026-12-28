@@ -1,0 +1,286 @@
+@@ id rbc | rbc | 2 | 2.6 | 2 | stochastic-bellman linear-rational-expectations first-welfare-theorem ramsey-equilibrium
+@@ title
+Mô hình chu kỳ kinh doanh thực
+===
+The real business cycle model
+@@ hook
+Nếu năng suất lên xuống thất thường còn thị trường hoạt động hoàn hảo, nền kinh tế có tự sinh ra thứ trông giống chu kỳ kinh doanh không: đầu tư dao động mạnh, tiêu dùng êm, giờ làm tăng giảm cùng sản lượng?
+===
+If productivity moves erratically and markets work perfectly, does the economy by itself produce something that looks like a business cycle: volatile investment, smooth consumption, and hours that rise and fall with output?
+@@ intuition
+Năng suất cao hôm nay làm hộ gia đình giàu hơn và làm lao động hôm nay đáng giá hơn. Vì muốn tiêu dùng đều, họ để dành phần lớn khoản thu nhập thêm, nên đầu tư tăng mạnh. Tiền lương cao thúc đẩy làm việc, còn sự giàu có làm người ta muốn nghỉ. Hai lực này kéo ngược nhau, và giờ làm tăng bao nhiêu tùy lực nào thắng.
+
+Không có thất bại thị trường nào, nên dao động ở đây là phản ứng tối ưu. Mô hình khuếch đại cú sốc qua giờ làm, nhưng gần như không tự kéo dài nó. Độ bền của chu kỳ đến từ độ bền của chính năng suất.
+===
+High productivity today makes households richer and makes labor today more valuable. Because they want smooth consumption they save most of the extra income, so investment rises sharply. A high wage encourages work, while being richer makes people want leisure. The two forces pull in opposite directions, and how much hours rise depends on which one wins.
+
+There is no market failure, so the fluctuations are optimal responses. The model amplifies shocks through hours, but it hardly prolongs them. The persistence of the cycle comes from the persistence of productivity itself.
+@@ def nền kinh tế | the economy
+Hộ gia đình đại diện tối đa hóa $E_0\sum_t\beta^t\big[\ln C_t-v(N_t)\big]$, $v(N)=\chi\dfrac{N^{1+1/\nu}}{1+1/\nu}$, $\beta\in(0,1)$, $\chi,\nu>0$, $N_t\in[0,1]$. Công nghệ $Y_t=z_tK_t^\alpha N_t^{1-\alpha}$, $\alpha\in(0,1)$. Nguồn lực: $C_t+K_{t+1}=Y_t+(1-\delta)K_t$, $C_t>0$, $K_{t+1}\ge0$, $\delta\in(0,1]$, $K_0>0$. $z_t$ là quá trình Markov có giá trị trong một đoạn compact của $(0,\infty)$. $C_t,N_t,K_{t+1}$ chọn khi đã biết $z_0,\dots,z_t$. **Kế hoạch xã hội** là phân bổ khả thi có lợi ích lớn nhất.
+===
+A representative household maximizes $E_0\sum_t\beta^t\big[\ln C_t-v(N_t)\big]$, $v(N)=\chi\dfrac{N^{1+1/\nu}}{1+1/\nu}$, $\beta\in(0,1)$, $\chi,\nu>0$, $N_t\in[0,1]$. Technology is $Y_t=z_tK_t^\alpha N_t^{1-\alpha}$, $\alpha\in(0,1)$. Resources: $C_t+K_{t+1}=Y_t+(1-\delta)K_t$, $C_t>0$, $K_{t+1}\ge0$, $\delta\in(0,1]$, $K_0>0$. $z_t$ is a Markov process with values in a compact interval of $(0,\infty)$. $C_t,N_t,K_{t+1}$ are chosen knowing $z_0,\dots,z_t$. The **planner's solution** is the feasible allocation with the highest utility.
+@@ def độ co giãn Frisch | Frisch elasticity
+$\nu$ là độ co giãn của giờ làm theo tiền lương khi giữ lợi ích biên của tiêu dùng cố định: $\chi N^{1/\nu}=w/C$.
+===
+$\nu$ is the elasticity of hours with respect to the wage at a fixed marginal utility of consumption: $\chi N^{1/\nu}=w/C$.
+@@ def cân bằng cạnh tranh | competitive equilibrium
+Các quá trình giá $w_t,r_t$ và phân bổ sao cho: (1) hộ gia đình tối đa hóa lợi ích với $c_t+k_{t+1}=w_tn_t+(r_t+1-\delta)k_t$, $k_{t+1}\ge0$, $k_0=K_0$; (2) hãng tối đa hóa $Y-wN-rK$; (3) $c=C$, $n=N$, $k=K$. **Cân bằng đệ quy** là khi giá và quy tắc là hàm của trạng thái: $w(K,z)$, $r(K,z)$, luật $K'=G(K,z)$ mà hộ gia đình coi là cho trước, và quy tắc tối ưu $g(k;K,z)$ của hộ thỏa $g(K;K,z)=G(K,z)$. Dãy giá và lượng do nó sinh ra là một cân bằng cạnh tranh.
+===
+Processes for prices $w_t,r_t$ and an allocation such that: (1) the household maximizes utility subject to $c_t+k_{t+1}=w_tn_t+(r_t+1-\delta)k_t$, $k_{t+1}\ge0$, $k_0=K_0$; (2) firms maximize $Y-wN-rK$; (3) $c=C$, $n=N$, $k=K$. In a **recursive equilibrium** prices and rules are functions of the state: $w(K,z)$, $r(K,z)$, a law $K'=G(K,z)$ that the household takes as given, and an optimal household rule $g(k;K,z)$ with $g(K;K,z)=G(K,z)$. The sequence of prices and quantities that it generates is a competitive equilibrium.
+@@ statement
+(a) **Cân bằng và kế hoạch xã hội.** (i) Phân bổ của mọi cân bằng cạnh tranh là lời giải của kế hoạch xã hội. (ii) Cho một phân bổ khả thi có $N_t\in(0,1)$, $K_{t+1}>0$, $E[1/C_t]<\infty$, thỏa
+$$\chi N_t^{1/\nu}C_t=(1-\alpha)\frac{Y_t}{N_t},\qquad\frac1{C_t}=\beta E_t\Big[\frac1{C_{t+1}}\Big(\alpha\frac{Y_{t+1}}{K_{t+1}}+1-\delta\Big)\Big],\tag{1}$$
+và $\beta^tE[K_{t+1}/C_t]\to0$. Khi đó nó là lời giải duy nhất của kế hoạch xã hội, và là cân bằng cạnh tranh với $w_t=(1-\alpha)Y_t/N_t$, $r_t=\alpha Y_t/K_t$.
+
+(b) **Nghiệm đóng khi $\delta=1$.** Nếu $\chi>\frac{1-\alpha}{1-\alpha\beta}$, lời giải là
+$$K_{t+1}=\alpha\beta Y_t,\quad C_t=(1-\alpha\beta)Y_t,\quad N_t=\bar N=\Big[\frac{1-\alpha}{\chi(1-\alpha\beta)}\Big]^{\nu/(1+\nu)}.$$
+Tỷ lệ tiết kiệm và giờ làm không phản ứng với năng suất.
+
+(c) **Log-tuyến tính hóa.** Chữ thường là độ lệch loga khỏi trạng thái dừng với $z=1$; $z_t=\rho_zz_{t-1}+\varepsilon_t$ (loga), $|\rho_z|<1$. Đặt $r=\tfrac1\beta-1+\delta$, $\eta=\dfrac\nu{1+\alpha\nu}$, $\theta=\dfrac{1+\nu}{1+\alpha\nu}$, $s_c=1-\dfrac{\alpha\delta}r$. Khi đó (1) cho
+$$n_t=\eta(z_t+\alpha k_t-c_t),\qquad y_t=\theta(z_t+\alpha k_t)-(1-\alpha)\eta c_t,$$
+$$k_{t+1}=(1-\delta+r\theta)k_t+\tfrac r\alpha\theta z_t-\tfrac r\alpha\big[(1-\alpha)\eta+s_c\big]c_t,$$
+$$E_tc_{t+1}=c_t+\beta r\,E_t[y_{t+1}-k_{t+1}].$$
+Với mọi $\alpha,\beta\in(0,1)$, $\delta\in(0,1]$, $\nu>0$, hệ có một trị riêng trong $(0,1)$ và một trị riêng lớn hơn $1$, nên có đúng một nghiệm bị chặn: $c_t=c_kk_t+c_zz_t$.
+
+(d) **Giờ làm.** Tại $k_t=0$, giờ làm tăng theo năng suất khi và chỉ khi $c_z<1$: tiêu dùng tăng ít hơn năng suất. Khi $\delta=1$, $c_z=1$ và giờ làm đứng yên với mọi $\nu$, $\rho_z$.
+
+(e) **Kết quả số**, không phải định lý. $\alpha=\tfrac13$, $\beta=0{,}99$, $\delta=0{,}025$, $\nu=4$, $\rho_z=0{,}979$, độ lệch chuẩn của $\varepsilon$ là $0{,}72\%$, dữ liệu quý, lọc HP với tham số $1600$. Trị riêng: $0{,}945$ và $1{,}069$. $c_k=0{,}526$, $c_z=0{,}562$. Khi năng suất tăng $1\%$: $y=1{,}50$, $n=0{,}75$, $c=0{,}56$, đầu tư $4{,}51$ (phần trăm). Sản lượng có độ lệch chuẩn $1{,}41\%$. Tỷ số độ lệch chuẩn so với sản lượng, mô hình và dữ liệu Mỹ 1948–2010: tiêu dùng $0{,}41$ và $0{,}53$; đầu tư $3{,}00$ và $2{,}76$; giờ làm $0{,}50$ và $1{,}12$; tiền lương $0{,}52$ và $0{,}53$. Mô hình đạt thứ tự biến động của tiêu dùng, sản lượng và đầu tư, nhưng giờ làm dao động chưa bằng một nửa.
+===
+(a) **Equilibrium and planner.** (i) The allocation of every competitive equilibrium solves the planner's problem. (ii) Take a feasible allocation with $N_t\in(0,1)$, $K_{t+1}>0$, $E[1/C_t]<\infty$ that satisfies
+$$\chi N_t^{1/\nu}C_t=(1-\alpha)\frac{Y_t}{N_t},\qquad\frac1{C_t}=\beta E_t\Big[\frac1{C_{t+1}}\Big(\alpha\frac{Y_{t+1}}{K_{t+1}}+1-\delta\Big)\Big],\tag{1}$$
+and $\beta^tE[K_{t+1}/C_t]\to0$. Then it is the unique planner's solution, and it is a competitive equilibrium with $w_t=(1-\alpha)Y_t/N_t$, $r_t=\alpha Y_t/K_t$.
+
+(b) **Closed form when $\delta=1$.** If $\chi>\frac{1-\alpha}{1-\alpha\beta}$, the solution is
+$$K_{t+1}=\alpha\beta Y_t,\quad C_t=(1-\alpha\beta)Y_t,\quad N_t=\bar N=\Big[\frac{1-\alpha}{\chi(1-\alpha\beta)}\Big]^{\nu/(1+\nu)}.$$
+The saving rate and hours do not respond to productivity.
+
+(c) **Log-linearization.** Lower case letters are log deviations from the steady state with $z=1$; $z_t=\rho_zz_{t-1}+\varepsilon_t$ (in logs), $|\rho_z|<1$. Let $r=\tfrac1\beta-1+\delta$, $\eta=\dfrac\nu{1+\alpha\nu}$, $\theta=\dfrac{1+\nu}{1+\alpha\nu}$, $s_c=1-\dfrac{\alpha\delta}r$. Then (1) gives
+$$n_t=\eta(z_t+\alpha k_t-c_t),\qquad y_t=\theta(z_t+\alpha k_t)-(1-\alpha)\eta c_t,$$
+$$k_{t+1}=(1-\delta+r\theta)k_t+\tfrac r\alpha\theta z_t-\tfrac r\alpha\big[(1-\alpha)\eta+s_c\big]c_t,$$
+$$E_tc_{t+1}=c_t+\beta r\,E_t[y_{t+1}-k_{t+1}].$$
+For all $\alpha,\beta\in(0,1)$, $\delta\in(0,1]$, $\nu>0$ the system has one eigenvalue in $(0,1)$ and one above $1$, so there is exactly one bounded solution, $c_t=c_kk_t+c_zz_t$.
+
+(d) **Hours.** At $k_t=0$ hours rise with productivity if and only if $c_z<1$: consumption rises by less than productivity. When $\delta=1$, $c_z=1$ and hours do not move, for any $\nu$ and $\rho_z$.
+
+(e) **Numerical results**, not a theorem. $\alpha=\tfrac13$, $\beta=0.99$, $\delta=0.025$, $\nu=4$, $\rho_z=0.979$, standard deviation of $\varepsilon$ equal to $0.72\%$, quarterly data, HP filter with parameter $1600$. Eigenvalues: $0.945$ and $1.069$. $c_k=0.526$, $c_z=0.562$. When productivity rises by $1\%$: $y=1.50$, $n=0.75$, $c=0.56$, investment $4.51$ (percent). Output has standard deviation $1.41\%$. Standard deviations relative to output, model and American data 1948–2010: consumption $0.41$ and $0.53$; investment $3.00$ and $2.76$; hours $0.50$ and $1.12$; the wage $0.52$ and $0.53$. The model gets the ranking of volatility of consumption, output and investment, but hours move less than half as much as in the data.
+@@ cond labor | Cung lao động co giãn: $\nu>0$ | Elastic labor supply: $\nu>0$
+@@ role
+Cho phép giờ làm phản ứng, nên sản lượng tăng nhiều hơn chính năng suất.
+===
+It lets hours respond, so that output rises by more than productivity itself.
+@@ counter
+$\nu\to0$: $\eta\to0$, $\theta\to1$, và $y_t=z_t+\alpha k_t$. Năng suất tăng $1\%$ làm sản lượng tăng đúng $1\%$ thay vì $1{,}50\%$. Độ lệch chuẩn của sản lượng giảm từ $1{,}41\%$ xuống $0{,}94\%$.
+===
+$\nu\to0$: $\eta\to0$, $\theta\to1$ and $y_t=z_t+\alpha k_t$. A $1\%$ rise in productivity raises output by exactly $1\%$ instead of $1.50\%$. The standard deviation of output falls from $1.41\%$ to $0.94\%$.
+@@ weaker
+Độ co giãn cần có là của tổng giờ làm, không phải của từng người. Bài tập 3 cho $\nu=\infty$ ở mức tổng dù không ai điều chỉnh số giờ của mình.
+===
+The elasticity needed is that of total hours, not of each person. Exercise 3 gives $\nu=\infty$ in the aggregate although nobody adjusts the length of their own workday.
+@@ cond persistence | Năng suất bền: $\rho_z$ gần $1$ | Persistent productivity: $\rho_z$ close to $1$
+@@ role
+Mang gần như toàn bộ độ bền của sản lượng. Vốn chỉ truyền tiếp một phần rất nhỏ.
+===
+It carries almost all the persistence of output. Capital passes on only a very small part.
+@@ counter
+$\rho_z=0$, tham số khác như (e): sản lượng tăng $2{,}01\%$ ở quý đầu, rồi chỉ còn $0{,}02\%$ ở quý sau. Tự tương quan bậc một của sản lượng sau lọc HP là $-0{,}07$, so với $0{,}72$ khi $\rho_z=0{,}979$ và $0{,}85$ trong dữ liệu.
+===
+$\rho_z=0$ with the other parameters of (e): output rises by $2.01\%$ in the first quarter and is only $0.02\%$ above in the next. The first-order autocorrelation of HP-filtered output is $-0.07$, against $0.72$ with $\rho_z=0.979$ and $0.85$ in the data.
+@@ cond - | Khấu hao toàn phần (cho (b)) | Full depreciation (for (b))
+@@ role
+Làm lợi suất của vốn tỷ lệ với sản lượng ngày mai. Khi đó hiệu ứng thu nhập và thay thế của năng suất tương lai triệt tiêu trong phương trình Euler.
+===
+It makes the return on capital proportional to output tomorrow. The income and substitution effects of future productivity then cancel in the Euler equation.
+@@ counter
+$\delta=0{,}025$: năng suất tăng $1\%$ làm tỷ lệ tiết kiệm tăng khoảng $3{,}0\%$ giá trị của nó, từ $23{,}7\%$ lên $24{,}5\%$ sản lượng, và giờ làm tăng $0{,}75\%$.
+===
+$\delta=0.025$: a $1\%$ rise in productivity raises the saving rate by about $3.0\%$ of its value, from $23.7\%$ to $24.5\%$ of output, and hours rise by $0.75\%$.
+@@ cond - | Thị trường không méo mó (cho (a)) | Undistorted markets (for (a))
+@@ role
+Hộ gia đình và hãng cùng đối mặt một giá, bằng năng suất biên.
+===
+Households and firms face the same price, equal to the marginal product.
+@@ counter
+Thuế $10\%$ lên lương, hoàn lại cố định: $w(1-\tau)$ thay cho $w$ ở điều kiện lao động. Với $\delta=1$, $\nu=4$, giờ làm thấp hơn kế hoạch xã hội $8{,}1\%$ (bài tập 2).
+===
+A $10\%$ tax on wages, returned as a lump sum, puts $w(1-\tau)$ in place of $w$ in the labor condition. With $\delta=1$, $\nu=4$ hours are $8.1\%$ below the planner's level (exercise 2).
+@@ sketch
+Chiều cân bằng đến kế hoạch xã hội là lập luận của định lý phúc lợi: với lợi suất không đổi, mọi phân bổ khả thi đều nằm trong ngân sách của hộ. Chiều ngược dùng bất đẳng thức gradient và triệt tiêu từng cặp nhờ phương trình Euler, như thẻ Phương trình Euler. (b) là kiểm tra trực tiếp. (c) là đạo hàm loga rồi xét dấu đa thức đặc trưng tại $0$ và $1$.
+===
+From equilibrium to planner is the argument of the welfare theorem: with constant returns every feasible allocation is affordable for the household. The other direction uses gradient inequalities and pairwise cancellation through the Euler equation, as in the card on Euler equations. (b) is a direct check. (c) takes log derivatives and then the sign of the characteristic polynomial at $0$ and $1$.
+@@ step 4
+**Bước 1.** (a)(i): cân bằng là tối ưu xã hội.
+--
+Lợi suất không đổi nên lợi nhuận tối đa là $0$, và $\tilde Y\le w_t\tilde N+r_t\tilde K$ với mọi cặp đầu vào. Cho $(\tilde C,\tilde N,\tilde K)$ là một phân bổ khả thi bất kỳ. Khi đó
+$$\tilde C_t+\tilde K_{t+1}=\tilde Y_t+(1-\delta)\tilde K_t\le w_t\tilde N_t+(r_t+1-\delta)\tilde K_t.$$
+Vậy hộ gia đình mua được $(\tilde N,\tilde K)$ cùng với mức tiêu dùng không thấp hơn $\tilde C$. Hộ đã chọn phân bổ cân bằng, nên phân bổ này có lợi ích không kém. Bản thân nó khả thi: cộng ràng buộc ngân sách với lợi nhuận bằng $0$.
+===
+**Step 1.** (a)(i): equilibrium is socially optimal.
+--
+With constant returns maximal profit is $0$, so $\tilde Y\le w_t\tilde N+r_t\tilde K$ for every pair of inputs. Let $(\tilde C,\tilde N,\tilde K)$ be any feasible allocation. Then
+$$\tilde C_t+\tilde K_{t+1}=\tilde Y_t+(1-\delta)\tilde K_t\le w_t\tilde N_t+(r_t+1-\delta)\tilde K_t.$$
+So the household can afford $(\tilde N,\tilde K)$ together with consumption no lower than $\tilde C$. It chose the equilibrium allocation, whose utility is therefore at least as high. That allocation is itself feasible: add the budget constraint and zero profits.
+@@ step 4
+**Bước 2.** (a)(ii): (1) và transversality là đủ.
+--
+Với giá đã cho, hãng tối ưu: hàm sản xuất lõm, thuần nhất bậc một, và giá bằng năng suất biên. Xét hộ gia đình và một kế hoạch $(\tilde c,\tilde n,\tilde k)$ trong ngân sách; đặt $R_t=r_t+1-\delta$. *Mọi kỳ vọng dưới đây hữu hạn:* Euler cho $\beta^tE\big[\tfrac{\tilde k_{t+1}}{C_t}\big]=\beta^{t+1}E\big[\tfrac{R_{t+1}\tilde k_{t+1}}{C_{t+1}}\big]$ (các biến không âm), còn ngân sách và $w_t/C_t=\chi N_t^{1/\nu}\le\chi$ cho $\beta^tE\big[\tfrac{\tilde c_t+\tilde k_{t+1}}{C_t}\big]\le\beta^tE\big[\tfrac{R_t\tilde k_t}{C_t}\big]+\beta^t\chi$; quy nạp từ $R_0K_0/C_0$. $\ln$ lõm, $v$ lồi, và $v'(N_t)=w_t/C_t$, nên
+$$\ln\tilde c_t-v(\tilde n_t)-\ln C_t+v(N_t)\le\frac{(\tilde c_t-C_t)-w_t(\tilde n_t-N_t)}{C_t}$$
+$$=\frac{R_t(\tilde k_t-K_t)-(\tilde k_{t+1}-K_{t+1})}{C_t}.$$
+Nhân $\beta^t$, lấy kỳ vọng, cộng tới $T$. Phương trình Euler và kỳ vọng lặp cho $\beta^tE\big[\tfrac{\tilde k_{t+1}-K_{t+1}}{C_t}\big]=\beta^{t+1}E\big[\tfrac{R_{t+1}(\tilde k_{t+1}-K_{t+1})}{C_{t+1}}\big]$: các số hạng triệt tiêu từng cặp, và $\tilde k_0=K_0$. Còn lại $-\beta^TE\big[\tfrac{\tilde k_{T+1}-K_{T+1}}{C_T}\big]\le\beta^TE\big[\tfrac{K_{T+1}}{C_T}\big]\to0$. Vậy hộ gia đình tối ưu, và đây là cân bằng. Theo bước 1, nó giải kế hoạch xã hội.
+
+*Duy nhất.* Lợi ích lớn nhất là hữu hạn: vốn khả thi bị chặn trên, còn kế hoạch luôn làm $N=\tfrac12$, tiêu dùng nửa sản lượng và đầu tư nửa kia giữ $K_t$ và $C_t$ trên một số dương. $\ln$ lõm ngặt và $v$ lồi ngặt. Nếu một phân bổ khả thi khác có cùng lợi ích mà khác $C_t$ hoặc $N_t$, trung bình của hai phân bổ khả thi (công nghệ lõm) và tốt hơn hẳn, mâu thuẫn. Vậy $C_t,N_t$ trùng nhau ở mọi kỳ, và ràng buộc nguồn lực khi đó cho cùng $K_{t+1}$.
+===
+**Step 2.** (a)(ii): (1) and transversality are sufficient.
+--
+At the given prices firms optimize: the production function is concave and homogeneous of degree one, and prices equal marginal products. Consider the household and a plan $(\tilde c,\tilde n,\tilde k)$ within its budget; let $R_t=r_t+1-\delta$. *All expectations below are finite:* Euler gives $\beta^tE\big[\tfrac{\tilde k_{t+1}}{C_t}\big]=\beta^{t+1}E\big[\tfrac{R_{t+1}\tilde k_{t+1}}{C_{t+1}}\big]$ (nonnegative variables), while the budget and $w_t/C_t=\chi N_t^{1/\nu}\le\chi$ give $\beta^tE\big[\tfrac{\tilde c_t+\tilde k_{t+1}}{C_t}\big]\le\beta^tE\big[\tfrac{R_t\tilde k_t}{C_t}\big]+\beta^t\chi$; use induction from $R_0K_0/C_0$. $\ln$ is concave, $v$ is convex and $v'(N_t)=w_t/C_t$, so
+$$\ln\tilde c_t-v(\tilde n_t)-\ln C_t+v(N_t)\le\frac{(\tilde c_t-C_t)-w_t(\tilde n_t-N_t)}{C_t}$$
+$$=\frac{R_t(\tilde k_t-K_t)-(\tilde k_{t+1}-K_{t+1})}{C_t}.$$
+Multiply by $\beta^t$, take expectations and add up to $T$. The Euler equation and iterated expectations give $\beta^tE\big[\tfrac{\tilde k_{t+1}-K_{t+1}}{C_t}\big]=\beta^{t+1}E\big[\tfrac{R_{t+1}(\tilde k_{t+1}-K_{t+1})}{C_{t+1}}\big]$: terms cancel in pairs, and $\tilde k_0=K_0$. What remains is $-\beta^TE\big[\tfrac{\tilde k_{T+1}-K_{T+1}}{C_T}\big]\le\beta^TE\big[\tfrac{K_{T+1}}{C_T}\big]\to0$. So the household optimizes, and this is an equilibrium. By step 1 it solves the planner's problem.
+
+*Uniqueness.* The highest utility is finite: feasible capital is bounded above, and the plan that always works $N=\tfrac12$, consumes half of output and invests the other half keeps $K_t$ and $C_t$ above a positive number. $\ln$ is strictly concave and $v$ strictly convex. If another feasible allocation had the same utility but a different $C_t$ or $N_t$, the average of the two would be feasible (the technology is concave) and strictly better, a contradiction. So $C_t,N_t$ agree at every date, and the resource constraint then gives the same $K_{t+1}$.
+@@ step 3
+**Bước 3.** (b).
+--
+Kiểm tra (1). Lao động: $\chi\bar N^{1+1/\nu}(1-\alpha\beta)=1-\alpha$, đúng với $\bar N$ đã cho, và $\bar N<1$ nhờ điều kiện lên $\chi$. Euler: với $\delta=1$,
+$$\beta E_t\Big[\frac{\alpha Y_{t+1}}{K_{t+1}(1-\alpha\beta)Y_{t+1}}\Big]=\frac{\alpha\beta}{(1-\alpha\beta)K_{t+1}}=\frac1{(1-\alpha\beta)Y_t}=\frac1{C_t}.$$
+$Y_{t+1}$ triệt tiêu trước khi lấy kỳ vọng, nên quy luật của $z$ không có vai trò. Transversality: $K_{t+1}/C_t=\alpha\beta/(1-\alpha\beta)$ là hằng số. $\ln K_{t+1}=\alpha\ln K_t+{}$(số hạng bị chặn), nên $K_t$, $C_t$ nằm giữa hai số dương. Bước 2 kết thúc chứng minh.
+
+Cùng kết quả qua phương trình Bellman (thẻ Quy hoạch động ngẫu nhiên): thử $V(K,z)=\frac\alpha{1-\alpha\beta}\ln K+B(z)$. Vế phải là $\max\ \ln(Y-K')-v(N)+\frac{\alpha\beta}{1-\alpha\beta}\ln K'+\beta E[B(z')|z]$, lõm theo $K'$, cho $K'=\alpha\beta Y$. Hệ số của $\ln Y$ là $1+\frac{\alpha\beta}{1-\alpha\beta}=\frac1{1-\alpha\beta}$, khớp với $V$ vì $Y$ tỷ lệ với $K^\alpha$. Lợi ích $\ln$ không bị chặn, nên bước 2 mới là phần xác nhận tối ưu.
+===
+**Step 3.** (b).
+--
+Check (1). Labor: $\chi\bar N^{1+1/\nu}(1-\alpha\beta)=1-\alpha$ holds at the stated $\bar N$, and $\bar N<1$ by the condition on $\chi$. Euler: with $\delta=1$,
+$$\beta E_t\Big[\frac{\alpha Y_{t+1}}{K_{t+1}(1-\alpha\beta)Y_{t+1}}\Big]=\frac{\alpha\beta}{(1-\alpha\beta)K_{t+1}}=\frac1{(1-\alpha\beta)Y_t}=\frac1{C_t}.$$
+$Y_{t+1}$ cancels before the expectation is taken, so the law of $z$ plays no role. Transversality: $K_{t+1}/C_t=\alpha\beta/(1-\alpha\beta)$ is constant. $\ln K_{t+1}=\alpha\ln K_t+{}$(a bounded term), so $K_t$ and $C_t$ stay between two positive numbers. Step 2 completes the proof.
+
+The Bellman equation gives the same answer (card on stochastic dynamic programming): try $V(K,z)=\frac\alpha{1-\alpha\beta}\ln K+B(z)$. The right side is $\max\ \ln(Y-K')-v(N)+\frac{\alpha\beta}{1-\alpha\beta}\ln K'+\beta E[B(z')|z]$, concave in $K'$, which gives $K'=\alpha\beta Y$. The coefficient on $\ln Y$ is $1+\frac{\alpha\beta}{1-\alpha\beta}=\frac1{1-\alpha\beta}$, consistent with $V$ because $Y$ is proportional to $K^\alpha$. Utility $\ln$ is unbounded, so it is step 2 that confirms optimality.
+@@ step 1
+**Bước 4.** Các phương trình ở (c).
+--
+Trạng thái dừng: Euler cho $\alpha Y/K=r$. Vậy $K/Y=\alpha/r$, $I/Y=\alpha\delta/r$, $C/Y=s_c$. Lấy loga điều kiện lao động: $\tfrac1\nu n+c=y-n$. Thế $y=z+\alpha k+(1-\alpha)n$: $\big(\tfrac1\nu+\alpha\big)n=z+\alpha k-c$, cho $n$ với $\eta=\nu/(1+\alpha\nu)$, rồi $y$ với $\theta=1+(1-\alpha)\eta$. Vi phân ràng buộc nguồn lực và chia cho $K$: $k_{t+1}=(1-\delta)k_t+\tfrac r\alpha(y_t-s_cc_t)$, vì $Y/K=r/\alpha$. Euler: $R=1/\beta$ ở trạng thái dừng, nên độ lệch của $\ln R_{t+1}$ là $\beta r(y_{t+1}-k_{t+1})$. Đây là xấp xỉ bậc nhất: $E_t$ của tích được thay bằng tổng các độ lệch, bỏ số hạng bậc hai.
+===
+**Step 4.** The equations in (c).
+--
+Steady state: Euler gives $\alpha Y/K=r$. So $K/Y=\alpha/r$, $I/Y=\alpha\delta/r$, $C/Y=s_c$. Logs of the labor condition: $\tfrac1\nu n+c=y-n$. Substitute $y=z+\alpha k+(1-\alpha)n$: $\big(\tfrac1\nu+\alpha\big)n=z+\alpha k-c$, which gives $n$ with $\eta=\nu/(1+\alpha\nu)$, and then $y$ with $\theta=1+(1-\alpha)\eta$. Differentiate the resource constraint and divide by $K$: $k_{t+1}=(1-\delta)k_t+\tfrac r\alpha(y_t-s_cc_t)$, because $Y/K=r/\alpha$. Euler: $R=1/\beta$ in steady state, so the deviation of $\ln R_{t+1}$ is $\beta r(y_{t+1}-k_{t+1})$. This is a first-order approximation: $E_t$ of the product is replaced by the sum of deviations, dropping second-order terms.
+@@ step
+**Bước 5.** Trị riêng và nghiệm duy nhất.
+--
+Đặt $a_1=1-\delta+r\theta$, $a_2=-\tfrac r\alpha[(1-\alpha)\eta+s_c]<0$, $m=\beta r\tfrac{1-\alpha}{1+\alpha\nu}>0$, $D=1+\beta r(1-\alpha)\eta>1$. Vì $1-\alpha\theta=\tfrac{1-\alpha}{1+\alpha\nu}$, thế $y_{t+1}$ vào Euler cho $D\,E_tc_{t+1}=c_t-mk_{t+1}+\beta r\theta\rho_zz_t$. Phần thuần nhất có ma trận
+$$A=\begin{pmatrix}a_1&a_2\\-ma_1/D&(1-ma_2)/D\end{pmatrix},\quad\det A=\frac{a_1}D,\quad\operatorname{tr}A=a_1+\frac{1-ma_2}D.$$
+Đa thức đặc trưng $p$ có $p(1)=\dfrac{(1-a_1)(D-1)+ma_2}D$. $1-a_1=\delta-r\theta<0$ vì $r>\delta$, $\theta\ge1$. Vậy $p(1)<0$. $p(0)=\det A>0$ vì $a_1>0$. Do đó có một nghiệm trong $(0,1)$ và một nghiệm trên $1$. $k$ định trước, $c$ nhảy. Điều kiện hạng: nếu $W=(1,0)$ là véctơ riêng trái thì $a_2=0$, sai. Thẻ Kỳ vọng hợp lý tuyến tính, phần (b), cho nghiệm duy nhất và công thức của $c_k,c_z$.
+===
+**Step 5.** Eigenvalues and the unique solution.
+--
+Let $a_1=1-\delta+r\theta$, $a_2=-\tfrac r\alpha[(1-\alpha)\eta+s_c]<0$, $m=\beta r\tfrac{1-\alpha}{1+\alpha\nu}>0$, $D=1+\beta r(1-\alpha)\eta>1$. Since $1-\alpha\theta=\tfrac{1-\alpha}{1+\alpha\nu}$, substituting $y_{t+1}$ into Euler gives $D\,E_tc_{t+1}=c_t-mk_{t+1}+\beta r\theta\rho_zz_t$. The homogeneous part has the matrix
+$$A=\begin{pmatrix}a_1&a_2\\-ma_1/D&(1-ma_2)/D\end{pmatrix},\quad\det A=\frac{a_1}D,\quad\operatorname{tr}A=a_1+\frac{1-ma_2}D.$$
+The characteristic polynomial $p$ has $p(1)=\dfrac{(1-a_1)(D-1)+ma_2}D$. $1-a_1=\delta-r\theta<0$ because $r>\delta$ and $\theta\ge1$. So $p(1)<0$. $p(0)=\det A>0$ because $a_1>0$. Hence one root lies in $(0,1)$ and one above $1$. $k$ is predetermined and $c$ jumps. Rank condition: if $W=(1,0)$ were a left eigenvector then $a_2=0$, which is false. Part (b) of the card on linear rational expectations gives the unique solution and the formulas for $c_k,c_z$.
+@@ step 1,2,3
+**Bước 6.** (d).
+--
+Tại $k_t=0$: $n_t=\eta(1-c_z)z_t$ và $\eta>0$. Với $\delta=1$: (b) cho $\ln C_t=\ln Y_t+$ hằng số và $N$ cố định, nên $c_t=y_t=z_t+\alpha k_t$, $c_z=1$. Đường này thỏa hệ tuyến tính và bị chặn, nên là nghiệm duy nhất. Tiền lương tăng $1\%$ thúc đẩy làm việc, tiêu dùng tăng $1\%$ làm giảm giá trị của tiền lương đúng bằng thế. Với tham số ở (e), $\delta<1$: hộ để dành nhiều hơn khi năng suất tạm cao, $c$ tăng ít hơn năng suất, và giờ làm tăng. Phản ứng tức thời của giờ làm là $1{,}52$ khi $\rho_z=0$; $1{,}14$ khi $\rho_z=0{,}9$; $0{,}75$ khi $\rho_z=0{,}979$; và gần $0{,}50$ khi $\rho_z\to1$: cú sốc càng bền, người ta càng thấy mình giàu.
+===
+**Step 6.** (d).
+--
+At $k_t=0$, $n_t=\eta(1-c_z)z_t$ with $\eta>0$. With $\delta=1$, (b) gives $\ln C_t=\ln Y_t+$ a constant and fixed $N$, so $c_t=y_t=z_t+\alpha k_t$ and $c_z=1$. This path satisfies the linear system and is bounded, so it is the unique solution. A wage higher by $1\%$ encourages work; consumption higher by $1\%$ lowers the value of the wage by just as much. With the parameters of (e), where $\delta<1$, the household saves more while productivity is temporarily high, $c$ rises by less than productivity, and hours rise. The impact response of hours is $1.52$ for $\rho_z=0$, $1.14$ for $\rho_z=0.9$, $0.75$ for $\rho_z=0.979$, and close to $0.50$ as $\rho_z\to1$: the more persistent the shock, the richer people feel.
+@@ use Chari, Kehoe và McGrattan (2007): kế toán chu kỳ | Chari, Kehoe and McGrattan (2007): business cycle accounting
+Dùng (1) như thước đo. Phần dữ liệu lệch khỏi từng phương trình là một wedge: hiệu quả, lao động, đầu tư, chi tiêu chính phủ. Với Đại khủng hoảng và suy thoái 1982, wedge hiệu quả và lao động giải thích gần hết biến động, wedge đầu tư có vai trò nhỏ.
+===
+It uses (1) as a measuring device. The part of the data that departs from each equation is a wedge: efficiency, labor, investment, government consumption. For the Great Depression and the 1982 recession the efficiency and labor wedges account for almost all of the fluctuations, and the investment wedge plays a minor role.
+@@ use King và Rebelo (1999) | King and Rebelo (1999)
+Mô hình cơ bản cần cú sốc năng suất lớn. Cho phép mức sử dụng vốn thay đổi làm tăng khuếch đại, nên cú sốc nhỏ hơn và hiếm khi âm cũng tạo được chu kỳ.
+===
+The basic model needs large productivity shocks. Letting capital utilization vary raises amplification, so that smaller shocks, seldom negative, can also generate cycles.
+@@ use Cú sốc tin tức | News shocks
+Nếu tin về năng suất tương lai đến trước, hộ gia đình giàu lên khi $z$ và $k$ chưa đổi. Nếu $c$ tăng thì $n=-\eta c$ giảm và sản lượng giảm ngay. Với tham số ở (e), tin năng suất sẽ tăng $1\%$ sau $4$ quý làm $c$ tăng $0{,}38\%$ và giờ làm giảm $0{,}64\%$ hôm nay. Tin tốt khi đó gây suy thoái; các mô hình về tin tức phải thêm cơ chế khác.
+===
+If news about future productivity arrives early, the household is richer while $z$ and $k$ have not changed. If $c$ rises, $n=-\eta c$ falls and output falls at once. With the parameters of (e), news that productivity will rise by $1\%$ in $4$ quarters raises $c$ by $0.38\%$ and lowers hours by $0.64\%$ today. Good news then causes a recession; models of news need additional mechanisms.
+@@ pit
+**Coi phần dư Solow là công nghệ.** Phần dư còn chứa mức sử dụng vốn và cường độ làm việc. Nếu máy chạy nhiều hơn $1\%$ mà không được đo, phần dư tăng $\alpha\%$ dù công nghệ đứng yên. Basu, Fernald và Kimball (2006) hiệu chỉnh điều này và thấy khi công nghệ cải thiện, lượng đầu vào giảm lúc đầu.
+===
+**Taking the Solow residual to be technology.** The residual also contains capital utilization and work effort. If machines run $1\%$ more and this is not measured, the residual rises by $\alpha\%$ with unchanged technology. Basu, Fernald and Kimball (2006) correct for this and find that input use falls at first when technology improves.
+@@ pit
+**Coi giờ làm tăng sau cú sốc công nghệ là sự thật đã rõ.** Đó là dự báo của mô hình. Galí (1999) dùng VAR cấu trúc và thấy giờ làm giảm. Kết quả này còn tranh luận: có tác giả phản đối cách xử lý chuỗi giờ làm và cách nhận dạng (Rebelo 2005 tóm tắt).
+===
+**Taking a rise in hours after a technology shock as an established fact.** It is a prediction of the model. Galí (1999) uses a structural VAR and finds that hours fall. The result is debated: some authors object to the treatment of hours and to the identification (summary in Rebelo 2005).
+@@ pit
+**So mô hình chưa lọc với dữ liệu đã lọc.** Bộ lọc HP làm thay đổi độ lệch chuẩn và tự tương quan, và có thể tạo ra dao động từ chuỗi không có chu kỳ. Hai bên phải qua cùng một bộ lọc, như ở (e).
+===
+**Comparing an unfiltered model with filtered data.** The HP filter changes standard deviations and autocorrelations and can create oscillations in series that have no cycle. Both sides must pass through the same filter, as in (e).
+@@ ex 1
+$\alpha=\tfrac13$, $\beta=0{,}99$, $\delta=1$, $\nu=1$, $\chi=4$, $\ln z_t=0{,}9\ln z_{t-1}+\varepsilon_t$. (a) Tính tỷ lệ tiết kiệm và $\bar N$. (b) Viết động học của $y_t$ (độ lệch loga). (c) Phản ứng của $y$ với $\varepsilon_0=1\%$ ở kỳ $0,1,2$?
+===
+$\alpha=\tfrac13$, $\beta=0.99$, $\delta=1$, $\nu=1$, $\chi=4$, $\ln z_t=0.9\ln z_{t-1}+\varepsilon_t$. (a) Compute the saving rate and $\bar N$. (b) Write the dynamics of $y_t$ (log deviation). (c) What is the response of $y$ to $\varepsilon_0=1\%$ at dates $0,1,2$?
+@@ hint
+$k_{t+1}=y_t$ theo độ lệch loga.
+===
+$k_{t+1}=y_t$ in log deviations.
+@@ sol
+(a) $\alpha\beta=0{,}33$. $\bar N=\sqrt{\tfrac{2/3}{4\cdot0{,}67}}=0{,}499$. (b) $y_t=\alpha y_{t-1}+z_t$. Khử $z$: $y_t=(\alpha+0{,}9)y_{t-1}-0{,}9\alpha y_{t-2}+\varepsilon_t$, một AR(2) có nghiệm $\tfrac13$ và $0{,}9$. (c) $1$; $\tfrac13+0{,}9=1{,}233$; $\tfrac19+0{,}3+0{,}81=1{,}221$ (phần trăm). Phản ứng có dạng bướu nhờ vốn.
+===
+(a) $\alpha\beta=0.33$. $\bar N=\sqrt{\tfrac{2/3}{4\cdot0.67}}=0.499$. (b) $y_t=\alpha y_{t-1}+z_t$. Eliminating $z$: $y_t=(\alpha+0.9)y_{t-1}-0.9\alpha y_{t-2}+\varepsilon_t$, an AR(2) with roots $\tfrac13$ and $0.9$. (c) $1$; $\tfrac13+0.9=1.233$; $\tfrac19+0.3+0.81=1.221$ (percent). The response is hump-shaped because of capital.
+@@ ex 2
+**Wedge lao động.** Chính phủ thu thuế tỷ lệ $\tau\in(0,1)$ trên lương và trả lại một khoản cố định. $\delta=1$. (a) Tìm cân bằng. (b) So sánh giờ làm, sản lượng ngay lập tức và sản lượng dài hạn với $\tau=0$ khi $\tau=0{,}1$, $\nu=4$, $\alpha=\tfrac13$. (c) Một người chỉ thấy $C,N,Y$ và biết $\chi,\nu,\alpha$. Làm sao tìm được $\tau$? (d) Bước nào trong chứng minh (a)(i) hỏng?
+===
+**The labor wedge.** The government taxes wages at the rate $\tau\in(0,1)$ and returns the revenue as a lump sum. $\delta=1$. (a) Find the equilibrium. (b) Compare hours, output at once and output in the long run with $\tau=0$ when $\tau=0.1$, $\nu=4$, $\alpha=\tfrac13$. (c) An observer sees only $C,N,Y$ and knows $\chi,\nu,\alpha$. How can $\tau$ be found? (d) Which step in the proof of (a)(i) fails?
+@@ hint
+Phương trình Euler không đổi, nên tỷ lệ tiết kiệm không đổi.
+===
+The Euler equation is unchanged, and so is the saving rate.
+@@ sol
+(a) Điều kiện lao động thành $\chi N^{1/\nu}C=(1-\tau)(1-\alpha)Y/N$. $K'=\alpha\beta Y$, $C=(1-\alpha\beta)Y$ vẫn thỏa Euler và transversality, nên $N=\bar N(1-\tau)^{\nu/(1+\nu)}$.
+
+(b) Giờ làm nhân với $0{,}9^{0{,}8}=0{,}919$, giảm $8{,}1\%$. Khi vốn chưa đổi, sản lượng nhân với $0{,}919^{2/3}=0{,}945$. Dài hạn $K$ tỷ lệ với $Y$, nên $Y$ tỷ lệ với $N$ và nhân với $0{,}919$.
+
+(c) $1-\tau=\dfrac{\chi N^{1+1/\nu}C}{(1-\alpha)Y}$. Đây là wedge lao động. Nó gộp mọi thứ làm tỷ lệ thay thế biên giữa nghỉ ngơi và tiêu dùng khác năng suất biên của lao động: thuế, sức mạnh thị trường, lương cứng nhắc.
+
+(d) Ngân sách của hộ có $(1-\tau)w\tilde N$ cộng một khoản cố định mà hộ coi là cho trước. Phân bổ khả thi có $\tilde N>N$ không còn nằm trong ngân sách.
+===
+(a) The labor condition becomes $\chi N^{1/\nu}C=(1-\tau)(1-\alpha)Y/N$. $K'=\alpha\beta Y$, $C=(1-\alpha\beta)Y$ still satisfy Euler and transversality, so $N=\bar N(1-\tau)^{\nu/(1+\nu)}$.
+
+(b) Hours are multiplied by $0.9^{0.8}=0.919$, a fall of $8.1\%$. With capital unchanged, output is multiplied by $0.919^{2/3}=0.945$. In the long run $K$ is proportional to $Y$, so $Y$ is proportional to $N$ and is multiplied by $0.919$.
+
+(c) $1-\tau=\dfrac{\chi N^{1+1/\nu}C}{(1-\alpha)Y}$. This is the labor wedge. It collects everything that separates the marginal rate of substitution between leisure and consumption from the marginal product of labor: taxes, market power, rigid wages.
+
+(d) The household's budget contains $(1-\tau)w\tilde N$ plus a lump sum that it takes as given. A feasible allocation with $\tilde N>N$ need no longer be affordable.
+@@ ex 3
+**Lao động không chia nhỏ được (Hansen 1985, Rogerson 1988).** Có vô số người giống nhau, mỗi người chỉ có thể làm $0$ hoặc $\bar h\in(0,1)$ giờ, lợi ích $\ln c-v(h)$, $v(0)=0<v(\bar h)$, $v$ bất kỳ. Xã hội rút thăm: mỗi người làm việc với xác suất $\pi$, và chia tiêu dùng $c_1$ (làm việc), $c_0$ (không). (a) Cho tổng tiêu dùng $C$. Chứng minh nên có $c_1=c_0=C$. (b) Viết lợi ích kỳ vọng theo $C$ và $N=\pi\bar h$. Độ co giãn Frisch ở mức tổng là bao nhiêu? (c) Tính $\eta,\theta$ và so sánh các con số ở (e) khi $\nu=\infty$. (d) Ai kém may mắn sau khi rút thăm? Vì sao độ co giãn nhỏ đo được ở từng người đang làm việc không bác bỏ mô hình?
+===
+**Indivisible labor (Hansen 1985, Rogerson 1988).** There is a continuum of identical people, each of whom can work only $0$ or $\bar h\in(0,1)$ hours, with utility $\ln c-v(h)$, $v(0)=0<v(\bar h)$ and $v$ otherwise arbitrary. Society draws lots: each person works with probability $\pi$, and consumption is $c_1$ (work) or $c_0$ (no work). (a) Given total consumption $C$, show that $c_1=c_0=C$ is best. (b) Write expected utility in terms of $C$ and $N=\pi\bar h$. What is the aggregate Frisch elasticity? (c) Compute $\eta,\theta$ and compare the numbers in (e) when $\nu=\infty$. (d) Who is unlucky after the draw? Why does a small elasticity measured for each working person not refute the model?
+@@ hint
+(a) Jensen. (c) Cho $\nu\to\infty$ trong công thức của (c).
+===
+(a) Jensen. (c) Let $\nu\to\infty$ in the formulas of (c).
+@@ sol
+(a) $\pi\ln c_1+(1-\pi)\ln c_0\le\ln(\pi c_1+(1-\pi)c_0)=\ln C$, với đẳng thức khi $c_1=c_0$ (nếu $0<\pi<1$). Phần $v$ không phụ thuộc tiêu dùng.
+
+(b) $\ln C-\pi v(\bar h)=\ln C-\chi N$ với $\chi=v(\bar h)/\bar h$. Tuyến tính theo $N$, tức $\nu=\infty$, dù $v$ là gì.
+
+(c) $\eta\to1/\alpha=3$, $\theta\to1/\alpha=3$. Phản ứng tức thời với $1\%$: $y=1{,}77$, $n=1{,}15$. Độ lệch chuẩn của sản lượng là $1{,}66\%$ thay vì $1{,}41\%$, và của giờ làm so với sản lượng là $0{,}65$ thay vì $0{,}50$. Vẫn thấp hơn $1{,}12$ trong dữ liệu. Điều kiện lao động là $w=\chi C$, nên lương và tiêu dùng dao động bằng nhau, đều $0{,}38$.
+
+(d) Người phải làm việc: cùng tiêu dùng nhưng mất $v(\bar h)$. Bảo hiểm đầy đủ san bằng tiêu dùng, không san bằng lợi ích. Người đang làm việc luôn làm đúng $\bar h$ giờ, nên độ co giãn của họ là $0$; mọi thay đổi của $N$ đến từ số người làm việc.
+===
+(a) $\pi\ln c_1+(1-\pi)\ln c_0\le\ln(\pi c_1+(1-\pi)c_0)=\ln C$, with equality when $c_1=c_0$ (if $0<\pi<1$). The part with $v$ does not depend on consumption.
+
+(b) $\ln C-\pi v(\bar h)=\ln C-\chi N$ with $\chi=v(\bar h)/\bar h$. It is linear in $N$, that is $\nu=\infty$, whatever $v$ is.
+
+(c) $\eta\to1/\alpha=3$, $\theta\to1/\alpha=3$. The impact response to $1\%$ is $y=1.77$, $n=1.15$. The standard deviation of output is $1.66\%$ instead of $1.41\%$, and that of hours relative to output is $0.65$ instead of $0.50$. This is still below $1.12$ in the data. The labor condition is $w=\chi C$, so the wage and consumption are equally volatile, both $0.38$.
+
+(d) Those who have to work: they consume the same but lose $v(\bar h)$. Full insurance equalizes consumption, not utility. A working person always works exactly $\bar h$ hours, so their elasticity is $0$; all changes in $N$ come from the number of people at work.
+@@ note $\nu,\ \chi$
+độ co giãn Frisch, trọng số của lao động trong lợi ích
+===
+Frisch elasticity, weight of labor in utility
+@@ note $\rho_z$
+hệ số tự hồi quy của năng suất; không phải tỷ lệ chiết khấu $\rho$
+===
+autoregressive coefficient of productivity, not the discount rate $\rho$
+@@ note $c_k,\ c_z$
+độ co giãn của tiêu dùng theo vốn và theo năng suất
+===
+elasticities of consumption with respect to capital and productivity
+@@ src sims-e-rbc-facts | HP-filtered moments, 1948 to 2010 | 2 | 2 | - | verified
+@@ src sims-e-rbc-quant | Propagation without persistent productivity | - | 17 | 5.3 | verified
+@@ src king-rebelo-1999 | Abstract | - | - | - | verified
+@@ src rebelo-2005 | Indivisible labor; hours after technology shocks | - | 17 | - | verified
+@@ src basu-fernald-kimball-2006 | Abstract | - | - | - | verified
+@@ src chari-kehoe-mcgrattan-2007 | Abstract | - | - | - | verified
+@@ src hansen-1985 | Indivisible labor | - | - | - | to_check

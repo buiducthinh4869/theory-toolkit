@@ -1,0 +1,412 @@
+{
+ "id": "permanent-income",
+ "layer": 2,
+ "module": "2.6",
+ "order": 3,
+ "title": {
+  "vi": "Thu nhập thường xuyên và tiêu dùng martingale",
+  "en": "Permanent income and the consumption martingale"
+ },
+ "hook": {
+  "vi": "Hai người cùng nhận thêm một triệu. Một người trúng thưởng, một người được tăng lương vĩnh viễn. Ai tiêu nhiều hơn, nhiều hơn bao nhiêu lần, và dữ liệu có đồng ý không?",
+  "en": "Two people receive an extra thousand. One wins a prize, the other gets a permanent raise. Who spends more, by what factor, and do the data agree?"
+ },
+ "intuition": {
+  "vi": "Người muốn tiêu dùng đều nhìn vào tổng của cải, gồm tài sản và mọi thu nhập tương lai, rồi mỗi kỳ chỉ tiêu phần lãi. Tiền thưởng một lần làm của cải tăng một ít, nên tiêu dùng chỉ tăng bằng tiền lãi của nó. Tăng lương vĩnh viễn làm tiêu dùng tăng đúng bằng cả khoản tăng.\n\nĐiều đã biết trước thì đã được tính vào tiêu dùng hôm nay. Vì vậy thay đổi tiêu dùng chỉ đến từ tin mới và không dự đoán được. Kết luận này cần hai thứ: rủi ro không làm người ta để dành thêm, và người ta vay được dựa trên thu nhập tương lai.",
+  "en": "Someone who wants smooth consumption looks at total wealth, that is assets plus all future income, and spends only the interest on it each period. A one-time prize raises wealth a little, so consumption rises only by the interest on the prize. A permanent raise lifts consumption by the whole amount.\n\nWhat is already known is already built into consumption today. So changes in consumption come only from news and cannot be predicted. This conclusion needs two things: risk does not make people save more, and people can borrow against future income."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "bài toán",
+    "en": "the problem"
+   },
+   "text": {
+    "vi": "$E_t=E[\\cdot|\\mathcal F_t]$, $R=1+r>1$, $\\beta\\in(0,1)$. Chọn $(c_t)$ để tối đa hóa $E_0\\sum_t\\beta^tu(c_t)$ với $a_{t+1}=R(a_t+y_t-c_t)$, $a_0$ cho trước. Lợi ích bậc hai: $u(c)=-\\tfrac12(\\bar c-c)^2$, $c\\in\\mathbb{R}$. $\\|X\\|=\\sqrt{E[X^2]}$. Thu nhập biết ở ngày $t$ và $\\|y_t\\|$ tăng không nhanh hơn một đa thức của $t$. Kế hoạch **chấp nhận được** nếu $c_t$ biết ở ngày $t$, $\\|c_t\\|<\\infty$, và\n$$\\beta^{t/2}\\|a_t\\|\\to0.$$",
+    "en": "$E_t=E[\\cdot|\\mathcal F_t]$, $R=1+r>1$, $\\beta\\in(0,1)$. Choose $(c_t)$ to maximize $E_0\\sum_t\\beta^tu(c_t)$ subject to $a_{t+1}=R(a_t+y_t-c_t)$ with $a_0$ given. Quadratic utility: $u(c)=-\\tfrac12(\\bar c-c)^2$, $c\\in\\mathbb{R}$. $\\|X\\|=\\sqrt{E[X^2]}$. Income is known at date $t$ and $\\|y_t\\|$ grows no faster than a polynomial in $t$. A plan is **admissible** if $c_t$ is known at date $t$, $\\|c_t\\|<\\infty$, and\n$$\\beta^{t/2}\\|a_t\\|\\to0.$$"
+   }
+  },
+  {
+   "term": {
+    "vi": "vì sao chặn cả hai phía",
+    "en": "why both sides are bounded"
+   },
+   "text": {
+    "vi": "Điều kiện này loại trò Ponzi, tức nợ đảo mãi. Nó cũng loại việc tích lũy mãi không tiêu. Với lợi ích bậc hai cần cả hai, vì người có $c>\\bar c$ sẽ muốn vứt bớt của cải.",
+    "en": "The condition rules out Ponzi schemes, that is debt rolled over forever. It also rules out accumulating forever without spending. With quadratic utility both are needed, because a person with $c>\\bar c$ would like to throw wealth away."
+   }
+  },
+  {
+   "term": {
+    "vi": "của cải nhân lực và cú sốc",
+    "en": "human wealth and shocks"
+   },
+   "text": {
+    "vi": "$H_t=\\sum_{j\\ge0}R^{-j}E_ty_{t+j}$, tổng của cải $W_t=a_t+H_t$. Khi $y_t$ là một dãy xác định cộng với tổng các cú sốc $\\varepsilon_1,\\dots,\\varepsilon_t$, $E_{t-1}\\varepsilon_t=0$, gọi $\\psi_j$ là tác động của $\\varepsilon_t$ lên $y_{t+j}$, với $\\sum_jR^{-j}|\\psi_j|<\\infty$.",
+    "en": "$H_t=\\sum_{j\\ge0}R^{-j}E_ty_{t+j}$, and total wealth is $W_t=a_t+H_t$. When $y_t$ is a deterministic sequence plus a sum of effects of shocks $\\varepsilon_1,\\dots,\\varepsilon_t$ with $E_{t-1}\\varepsilon_t=0$, let $\\psi_j$ be the effect of $\\varepsilon_t$ on $y_{t+j}$, with $\\sum_jR^{-j}|\\psi_j|<\\infty$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Tương đương chắc chắn và martingale.** Cho $u$ bậc hai và $\\beta R=1$. Kế hoạch tối ưu duy nhất là\n$$c_t=\\frac r{1+r}\\Big[a_t+\\sum_{j\\ge0}(1+r)^{-j}E_ty_{t+j}\\Big],$$\nvà $E_tc_{t+1}=c_t$. Chỉ trung bình của thu nhập tương lai có vai trò.\n\n(b) **Phản ứng với tin mới.** Trong (a),\n$$c_{t+1}-c_t=\\frac r{1+r}\\sum_{j\\ge0}(1+r)^{-j}(E_{t+1}-E_t)y_{t+1+j}=m\\,\\varepsilon_{t+1},$$\n$$m=\\frac r{1+r}\\sum_{j\\ge0}(1+r)^{-j}\\psi_j.$$\n\nCú sốc một kỳ ($\\psi_0=1$, còn lại bằng $0$): $m=\\dfrac r{1+r}$.\n\nAR(1), $\\psi_j=\\rho_y^j$, $0\\le\\rho_y\\le1$: $m=\\dfrac r{1+r-\\rho_y}$. Nghiệm đơn vị cho $m=1$.\n\n$\\Delta y_t=\\varphi\\Delta y_{t-1}+\\varepsilon_t$ (cộng hằng số), $0<\\varphi<1$: $m=\\dfrac{1+r}{1+r-\\varphi}>1$.\n\n(c) **Bảo hiểm một phần** (Blundell, Pistaferri và Preston 2008). Cho hộ $i$: $\\Delta y_t=\\zeta_t+\\varepsilon_t-\\varepsilon_{t-1}$ và $\\Delta c_t=\\phi\\zeta_t+\\psi\\varepsilon_t+\\xi_t$, trong đó $\\zeta,\\varepsilon,\\xi$ có trung bình $0$, không tương quan với nhau và theo thời gian, phương sai $\\sigma_\\zeta^2,\\sigma_\\varepsilon^2>0$ không đổi. Khi đó\n$$\\psi=\\frac{\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t+1})}{\\operatorname{Cov}(\\Delta y_t,\\Delta y_{t+1})},\\qquad\\phi=\\frac{\\operatorname{Cov}(\\Delta c_t,\\ \\Delta y_{t-1}+\\Delta y_t+\\Delta y_{t+1})}{\\operatorname{Cov}(\\Delta y_t,\\ \\Delta y_{t-1}+\\Delta y_t+\\Delta y_{t+1})}.$$\nMô hình ở (a), viết theo mức, cho $\\phi=1$, $\\psi=\\frac r{1+r}$.\n\n(d) **Hai cách kiểm định.** Trong (a): (i) hệ số hồi quy của $\\Delta c_{t+1}$ lên mọi biến đã biết ở ngày $t$, có phương sai hữu hạn và dương, bằng $0$; khác $0$ là **quá nhạy** (excess sensitivity). (ii) $\\operatorname{Var}(\\Delta c_t)=m^2\\operatorname{Var}(\\varepsilon_t)$; nhỏ hơn là **quá êm** (excess smoothness).",
+  "en": "(a) **Certainty equivalence and the martingale.** Let $u$ be quadratic and $\\beta R=1$. The unique optimal plan is\n$$c_t=\\frac r{1+r}\\Big[a_t+\\sum_{j\\ge0}(1+r)^{-j}E_ty_{t+j}\\Big],$$\nand $E_tc_{t+1}=c_t$. Only the mean of future income matters.\n\n(b) **Response to news.** In (a),\n$$c_{t+1}-c_t=\\frac r{1+r}\\sum_{j\\ge0}(1+r)^{-j}(E_{t+1}-E_t)y_{t+1+j}=m\\,\\varepsilon_{t+1},$$\n$$m=\\frac r{1+r}\\sum_{j\\ge0}(1+r)^{-j}\\psi_j.$$\n\nA one-period shock ($\\psi_0=1$, the rest $0$): $m=\\dfrac r{1+r}$.\n\nAR(1), $\\psi_j=\\rho_y^j$, $0\\le\\rho_y\\le1$: $m=\\dfrac r{1+r-\\rho_y}$. A unit root gives $m=1$.\n\n$\\Delta y_t=\\varphi\\Delta y_{t-1}+\\varepsilon_t$ (plus a constant), $0<\\varphi<1$: $m=\\dfrac{1+r}{1+r-\\varphi}>1$.\n\n(c) **Partial insurance** (Blundell, Pistaferri and Preston 2008). For household $i$ let $\\Delta y_t=\\zeta_t+\\varepsilon_t-\\varepsilon_{t-1}$ and $\\Delta c_t=\\phi\\zeta_t+\\psi\\varepsilon_t+\\xi_t$, where $\\zeta,\\varepsilon,\\xi$ have mean $0$, are uncorrelated with each other and over time, and have constant variances with $\\sigma_\\zeta^2,\\sigma_\\varepsilon^2>0$. Then\n$$\\psi=\\frac{\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t+1})}{\\operatorname{Cov}(\\Delta y_t,\\Delta y_{t+1})},\\qquad\\phi=\\frac{\\operatorname{Cov}(\\Delta c_t,\\ \\Delta y_{t-1}+\\Delta y_t+\\Delta y_{t+1})}{\\operatorname{Cov}(\\Delta y_t,\\ \\Delta y_{t-1}+\\Delta y_t+\\Delta y_{t+1})}.$$\nThe model in (a), written in levels, gives $\\phi=1$, $\\psi=\\frac r{1+r}$.\n\n(d) **Two tests.** In (a): (i) the coefficient in a regression of $\\Delta c_{t+1}$ on any variable that is known at date $t$ and has a finite positive variance is $0$; a nonzero one is **excess sensitivity**. (ii) $\\operatorname{Var}(\\Delta c_t)=m^2\\operatorname{Var}(\\varepsilon_t)$; a smaller one is **excess smoothness**."
+ },
+ "conditions": [
+  {
+   "viz_key": "quadratic",
+   "cond": {
+    "vi": "Lợi ích bậc hai: $u'''=0$",
+    "en": "Quadratic utility: $u'''=0$"
+   },
+   "role": {
+    "vi": "Làm $u'$ tuyến tính, nên $E_tu'(c_{t+1})=u'(E_tc_{t+1})$ và rủi ro biến mất khỏi quyết định.",
+    "en": "It makes $u'$ linear, so $E_tu'(c_{t+1})=u'(E_tc_{t+1})$ and risk drops out of the decision."
+   },
+   "counterexample": {
+    "vi": "CARA $u=-\\tfrac1\\gamma e^{-\\gamma c}$ với $\\gamma=0{,}5$, $\\beta R=1$, thu nhập là bước ngẫu nhiên có cú sốc $N(0;\\,0{,}25)$. Bài tập 4: $E_tc_{t+1}-c_t=\\tfrac12\\gamma\\sigma^2=0{,}0625$ mỗi kỳ. Với $r=4\\%$, tiêu dùng ban đầu thấp hơn công thức (a) đúng $0{,}0625/0{,}04=1{,}56$. Phản ứng với cú sốc vẫn là $m=1$.",
+    "en": "CARA $u=-\\tfrac1\\gamma e^{-\\gamma c}$ with $\\gamma=0.5$, $\\beta R=1$, and income a random walk with shocks $N(0,\\,0.25)$. By exercise 4, $E_tc_{t+1}-c_t=\\tfrac12\\gamma\\sigma^2=0.0625$ each period. With $r=4\\%$ initial consumption is below formula (a) by exactly $0.0625/0.04=1.56$. The response to a shock is still $m=1$."
+   },
+   "weaker": {
+    "vi": "Với $u'''\\ge0$ và nghiệm trong, thẻ Tiết kiệm phòng ngừa, phần (f), cho $E_tc_{t+1}\\ge c_t$. Điều còn lại đúng với mọi $u$ là $u'(c_t)$ là martingale khi $\\beta R=1$.",
+    "en": "With $u'''\\ge0$ and an interior solution, part (f) of the card on precautionary saving gives $E_tc_{t+1}\\ge c_t$. What remains true for every $u$ is that $u'(c_t)$ is a martingale when $\\beta R=1$."
+   }
+  },
+  {
+   "viz_key": "borrow",
+   "cond": {
+    "vi": "Vay được dựa trên thu nhập tương lai",
+    "en": "Borrowing against future income is possible"
+   },
+   "role": {
+    "vi": "Để tiêu dùng phản ứng ngay khi có tin, không phải chờ tới khi tiền về.",
+    "en": "It lets consumption respond when the news arrives, not when the money does."
+   },
+   "counterexample": {
+    "vi": "Không có rủi ro, $r=4\\%$, $a_0=0$. Thu nhập là $10$ tới kỳ $14$ và $12$ từ kỳ $15$, biết từ đầu. (a) cho $c=10+2\\cdot1{,}04^{-15}=11{,}11$ mãi mãi. Nếu cấm nợ, $a_t\\ge0$, thì $c=10$ rồi nhảy lên $12$ ở kỳ $15$, dù không có tin gì mới. Một khoản bất ngờ $1$ ở kỳ $5$ làm tiêu dùng tăng $0{,}12$ thay vì $0{,}04$, vì được chia đều cho $10$ kỳ tới kỳ $14$.",
+    "en": "No risk, $r=4\\%$, $a_0=0$. Income is $10$ up to period $14$ and $12$ from period $15$, known from the start. (a) gives $c=10+2\\cdot1.04^{-15}=11.11$ forever. If debt is not allowed, $a_t\\ge0$, then $c=10$ and jumps to $12$ in period $15$ although nothing new is learned. A windfall of $1$ in period $5$ raises consumption by $0.12$ instead of $0.04$, because it is spread evenly over the $10$ periods up to $14$."
+   },
+   "weaker": {
+    "vi": "Khi có giới hạn vay, phương trình Euler thành $u'(c_t)\\ge\\beta RE_tu'(c_{t+1})$. Dấu bằng giữ ở những kỳ ràng buộc không chặt.",
+    "en": "With a borrowing limit the Euler equation becomes $u'(c_t)\\ge\\beta RE_tu'(c_{t+1})$, with equality in periods in which the limit does not bind."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$\\beta R=1$",
+    "en": "$\\beta R=1$"
+   },
+   "role": {
+    "vi": "Làm tiêu dùng không có xu hướng do kiên nhẫn hay nôn nóng.",
+    "en": "It removes any trend in consumption due to patience or impatience."
+   },
+   "counterexample": {
+    "vi": "$\\beta=0{,}9$, $R=1{,}04$, $\\bar c=20$, $c_t=10$: Euler cho $20-c_t=0{,}936\\,(20-E_tc_{t+1})$, nên $E_tc_{t+1}=9{,}32$. Tiêu dùng giảm $0{,}68$ theo kỳ vọng.",
+    "en": "$\\beta=0.9$, $R=1.04$, $\\bar c=20$, $c_t=10$: Euler gives $20-c_t=0.936\\,(20-E_tc_{t+1})$, so $E_tc_{t+1}=9.32$. Consumption is expected to fall by $0.68$."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Ràng buộc ngân sách cộng dồn nói rằng giá trị hiện tại của tiêu dùng bằng tổng của cải. Nếu tiêu dùng là martingale thì vế trái là $c_t\\frac{1+r}r$, cho ngay công thức. Tính lõm và phép triệt tiêu từng cặp cho thấy martingale ấy là tối ưu. (b) là tính phần mới của $W$. (c) là tính hiệp phương sai.",
+  "en": "The accumulated budget says that the present value of consumption equals total wealth. If consumption is a martingale, the left side is $c_t\\frac{1+r}r$, which gives the formula at once. Concavity and pairwise cancellation show that this martingale is optimal. (b) computes the news in $W$. (c) is a computation of covariances."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** Với mọi kế hoạch chấp nhận được, $\\sum_{j\\ge0}R^{-j}E_tc_{t+j}=W_t$ (giới hạn trong $L^1$ của các tổng riêng).",
+    "en": "**Step 1.** For every admissible plan $\\sum_{j\\ge0}R^{-j}E_tc_{t+j}=W_t$ (the $L^1$ limit of partial sums)."
+   },
+   "argument": {
+    "vi": "Lặp ngân sách: $\\sum_{j<T}R^{-j}c_{t+j}=a_t+\\sum_{j<T}R^{-j}y_{t+j}-R^{-T}a_{t+T}$. Lấy $E_t$. $\\beta R=1$ nên $R^{-T}\\|a_{t+T}\\|=\\beta^T\\|a_{t+T}\\|\\to0$. $H_t$ hội tụ vì $\\|y_t\\|$ chỉ tăng theo đa thức.",
+    "en": "Iterate the budget: $\\sum_{j<T}R^{-j}c_{t+j}=a_t+\\sum_{j<T}R^{-j}y_{t+j}-R^{-T}a_{t+T}$. Take $E_t$. Since $\\beta R=1$, $R^{-T}\\|a_{t+T}\\|=\\beta^T\\|a_{t+T}\\|\\to0$. $H_t$ converges because $\\|y_t\\|$ grows only polynomially."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** Quy tắc $c_t=\\frac rRW_t$ là chấp nhận được, và $W_t$, $c_t$ là martingale. Phần (b).",
+    "en": "**Step 2.** The rule $c_t=\\frac rRW_t$ is admissible, and $W_t$ and $c_t$ are martingales. Part (b)."
+   },
+   "argument": {
+    "vi": "$E_tH_{t+1}=R(H_t-y_t)$. Đặt $\\xi_{t+1}=H_{t+1}-E_tH_{t+1}$. Khi đó\n$$W_{t+1}=R(a_t+y_t-c_t)+R(H_t-y_t)+\\xi_{t+1}$$\n$$=RW_t-rW_t+\\xi_{t+1}=W_t+\\xi_{t+1}.$$\nVậy $E_tW_{t+1}=W_t$ và $c_{t+1}-c_t=\\frac rR\\xi_{t+1}$, với $\\xi_{t+1}=\\sum_jR^{-j}(E_{t+1}-E_t)y_{t+1+j}=\\sum_jR^{-j}\\psi_j\\,\\varepsilon_{t+1}$. $\\|\\xi_t\\|\\le2\\|H_t\\|$ tăng theo đa thức, nên $\\|W_t\\|\\le\\|W_0\\|+\\sum_{s\\le t}\\|\\xi_s\\|$ và $\\|a_t\\|=\\|W_t-H_t\\|$ cũng vậy: quy tắc chấp nhận được.\n\nBa trường hợp: $\\sum_jR^{-j}\\rho_y^j=\\frac R{R-\\rho_y}$. Với $\\Delta y$ là AR(1), $\\psi_j=1+\\varphi+\\dots+\\varphi^j$ và $\\sum_jR^{-j}\\psi_j=\\frac1{(1-\\varphi/R)(1-1/R)}$. Nhân với $\\frac rR=1-\\frac1R$ được $\\frac R{R-\\varphi}$.",
+    "en": "$E_tH_{t+1}=R(H_t-y_t)$. Let $\\xi_{t+1}=H_{t+1}-E_tH_{t+1}$. Then\n$$W_{t+1}=R(a_t+y_t-c_t)+R(H_t-y_t)+\\xi_{t+1}$$\n$$=RW_t-rW_t+\\xi_{t+1}=W_t+\\xi_{t+1}.$$\nSo $E_tW_{t+1}=W_t$ and $c_{t+1}-c_t=\\frac rR\\xi_{t+1}$, with $\\xi_{t+1}=\\sum_jR^{-j}(E_{t+1}-E_t)y_{t+1+j}=\\sum_jR^{-j}\\psi_j\\,\\varepsilon_{t+1}$. $\\|\\xi_t\\|\\le2\\|H_t\\|$ grows polynomially, hence so do $\\|W_t\\|\\le\\|W_0\\|+\\sum_{s\\le t}\\|\\xi_s\\|$ and $\\|a_t\\|=\\|W_t-H_t\\|$: the rule is admissible.\n\nThe three cases: $\\sum_jR^{-j}\\rho_y^j=\\frac R{R-\\rho_y}$. When $\\Delta y$ is an AR(1), $\\psi_j=1+\\varphi+\\dots+\\varphi^j$ and $\\sum_jR^{-j}\\psi_j=\\frac1{(1-\\varphi/R)(1-1/R)}$. Multiplying by $\\frac rR=1-\\frac1R$ gives $\\frac R{R-\\varphi}$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Quy tắc đó là tối ưu duy nhất.",
+    "en": "**Step 3.** This rule is the unique optimum."
+   },
+   "argument": {
+    "vi": "Gọi $(c^*,a^*)$ là kế hoạch ở bước 2, $(c,a)$ là một kế hoạch chấp nhận được khác, $\\Delta_t=a_t-a^*_t$, $\\Delta_0=0$. $c_t-c^*_t=\\Delta_t-\\beta\\Delta_{t+1}$ vì $1/R=\\beta$. $u$ bậc hai nên\n$$u(c_t)-u(c^*_t)=(\\bar c-c^*_t)(c_t-c^*_t)-\\tfrac12(c_t-c^*_t)^2.$$\n$\\bar c-c^*_t$ là martingale và $\\Delta_{t+1}$ biết ở ngày $t$, nên $E[(\\bar c-c^*_t)\\Delta_{t+1}]=E[(\\bar c-c^*_{t+1})\\Delta_{t+1}]$. Cộng tới $T$, các số hạng triệt tiêu từng cặp:\n$$E\\sum_{t\\le T}\\beta^t[u(c_t)-u(c^*_t)]=-\\beta^{T+1}E[(\\bar c-c^*_T)\\Delta_{T+1}]-\\tfrac12\\sum_{t\\le T}\\beta^tE(c_t-c^*_t)^2.$$\nSố hạng đầu không quá $\\beta^{(T+1)/2}\\|\\bar c-c^*_T\\|\\cdot\\beta^{(T+1)/2}\\|\\Delta_{T+1}\\|\\to0$. Vậy kế hoạch khác không tốt hơn, và kém hơn chặt nếu $c_t\\ne c^*_t$ với xác suất dương ở một kỳ. Công thức chỉ chứa $E_ty_{t+j}$, nên phương sai của thu nhập không có vai trò.",
+    "en": "Let $(c^*,a^*)$ be the plan of step 2, $(c,a)$ another admissible plan, $\\Delta_t=a_t-a^*_t$, $\\Delta_0=0$. $c_t-c^*_t=\\Delta_t-\\beta\\Delta_{t+1}$ because $1/R=\\beta$. As $u$ is quadratic,\n$$u(c_t)-u(c^*_t)=(\\bar c-c^*_t)(c_t-c^*_t)-\\tfrac12(c_t-c^*_t)^2.$$\n$\\bar c-c^*_t$ is a martingale and $\\Delta_{t+1}$ is known at date $t$, so $E[(\\bar c-c^*_t)\\Delta_{t+1}]=E[(\\bar c-c^*_{t+1})\\Delta_{t+1}]$. Adding up to $T$, terms cancel in pairs:\n$$E\\sum_{t\\le T}\\beta^t[u(c_t)-u(c^*_t)]=-\\beta^{T+1}E[(\\bar c-c^*_T)\\Delta_{T+1}]-\\tfrac12\\sum_{t\\le T}\\beta^tE(c_t-c^*_t)^2.$$\nThe first term is at most $\\beta^{(T+1)/2}\\|\\bar c-c^*_T\\|\\cdot\\beta^{(T+1)/2}\\|\\Delta_{T+1}\\|\\to0$ in absolute value. So the other plan is no better, and strictly worse if $c_t\\ne c^*_t$ with positive probability at some date. The formula contains only $E_ty_{t+j}$, so the variance of income plays no role."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** Phần (c).",
+    "en": "**Step 4.** Part (c)."
+   },
+   "argument": {
+    "vi": "$\\Delta y_{t+1}=\\zeta_{t+1}+\\varepsilon_{t+1}-\\varepsilon_t$, nên $\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t+1})=-\\psi\\sigma_\\varepsilon^2$ và $\\operatorname{Cov}(\\Delta y_t,\\Delta y_{t+1})=-\\sigma_\\varepsilon^2$: tỷ số là $\\psi$. Tổng ba kỳ $S=\\zeta_{t-1}+\\zeta_t+\\zeta_{t+1}+\\varepsilon_{t+1}-\\varepsilon_{t-2}$ không chứa $\\varepsilon_t$, $\\varepsilon_{t-1}$. Vậy $\\operatorname{Cov}(\\Delta c_t,S)=\\phi\\sigma_\\zeta^2$, $\\operatorname{Cov}(\\Delta y_t,S)=\\sigma_\\zeta^2$. Với mô hình ở (a), $\\zeta_t$ có $\\psi_j=1$ và $\\varepsilon_t$ là cú sốc một kỳ, nên (b) cho $\\phi=1$, $\\psi=\\frac r{1+r}$.",
+    "en": "$\\Delta y_{t+1}=\\zeta_{t+1}+\\varepsilon_{t+1}-\\varepsilon_t$, so $\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t+1})=-\\psi\\sigma_\\varepsilon^2$ and $\\operatorname{Cov}(\\Delta y_t,\\Delta y_{t+1})=-\\sigma_\\varepsilon^2$: the ratio is $\\psi$. The three-period sum $S=\\zeta_{t-1}+\\zeta_t+\\zeta_{t+1}+\\varepsilon_{t+1}-\\varepsilon_{t-2}$ contains neither $\\varepsilon_t$ nor $\\varepsilon_{t-1}$. So $\\operatorname{Cov}(\\Delta c_t,S)=\\phi\\sigma_\\zeta^2$ and $\\operatorname{Cov}(\\Delta y_t,S)=\\sigma_\\zeta^2$. In the model of (a), $\\zeta_t$ has $\\psi_j=1$ and $\\varepsilon_t$ is a one-period shock, so (b) gives $\\phi=1$, $\\psi=\\frac r{1+r}$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** Phần (d).",
+    "en": "**Step 5.** Part (d)."
+   },
+   "argument": {
+    "vi": "Nếu $x$ biết ở ngày $t$ và $\\|x\\|<\\infty$ thì $E[x\\,\\Delta c_{t+1}]=E[xE_t\\Delta c_{t+1}]=0$, nên hiệp phương sai và hệ số hồi quy bằng $0$. (ii) là (b).",
+    "en": "If $x$ is known at date $t$ and $\\|x\\|<\\infty$, then $E[x\\,\\Delta c_{t+1}]=E[xE_t\\Delta c_{t+1}]=0$, so the covariance and the regression coefficient are $0$. (ii) is (b)."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Campbell và Deaton (1989): câu đố quá êm",
+    "en": "Campbell and Deaton (1989): the excess smoothness puzzle"
+   },
+   "where": {
+    "vi": "Thu nhập lao động quý ở Mỹ được mô tả tốt bằng trường hợp thứ ba của (b), nên tiêu dùng phải dao động mạnh hơn cú sốc thu nhập. Dữ liệu cho điều ngược lại. Hai tác giả nối điều này với kết quả quá nhạy của Flavin (1981): tiêu dùng phản ứng quá ít với tin mới và quá nhiều với thay đổi đã biết.",
+    "en": "Quarterly American labor income is described well by the third case of (b), so consumption should move more than income shocks. The data show the opposite. The authors link this to the excess sensitivity found by Flavin (1981): consumption responds too little to news and too much to changes already known."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Blundell, Pistaferri và Preston (2008)",
+    "en": "Blundell, Pistaferri and Preston (2008)"
+   },
+   "where": {
+    "vi": "Dùng (c) với loga và số liệu hộ gia đình Mỹ, trong đó cú sốc tạm thời được phép kéo dài thêm một kỳ (MA(1)). Cú sốc vĩnh viễn đi vào tiêu dùng khoảng $64\\%$, không phải $100\\%$: có bảo hiểm một phần. Cú sốc tạm thời gần như được san bằng, trừ ở hộ có ít của cải.",
+    "en": "They use (c) in logs with American household data and allow the transitory shock to last one more period (an MA(1)). About $64\\%$ of a permanent shock passes into consumption, not $100\\%$: there is partial insurance. Transitory shocks are almost fully smoothed, except by households with little wealth."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Deaton và Paxson (1994): bất bình đẳng theo tuổi",
+    "en": "Deaton and Paxson (1994): inequality and age"
+   },
+   "where": {
+    "vi": "Trong một nhóm cùng năm sinh, $c_{t+1}=c_t+m\\varepsilon_{t+1}$. Nếu cú sốc là riêng của từng hộ và không tương quan với $c_t$ trong nhóm, phương sai của tiêu dùng tăng thêm $m^2\\sigma^2$ mỗi năm. Bất bình đẳng tiêu dùng tăng theo tuổi là dự báo của lý thuyết.",
+    "en": "Within a birth cohort $c_{t+1}=c_t+m\\varepsilon_{t+1}$. If shocks are specific to households and uncorrelated with $c_t$ in the cohort, the variance of consumption rises by $m^2\\sigma^2$ each year. Consumption inequality that grows with age is a prediction of the theory."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Hoàn thuế",
+    "en": "Tax rebates"
+   },
+   "where": {
+    "vi": "Theo (b), một khoản hoàn thuế một lần chỉ nâng chi tiêu mỗi kỳ khoảng $\\frac r{1+r}$. Parker và cộng sự (2013) ước lượng các hộ Mỹ chi $12$ đến $30\\%$ khoản nhận năm 2008 cho hàng không lâu bền trong ba tháng.",
+    "en": "By (b) a one-time rebate raises spending per period by only about $\\frac r{1+r}$. Parker and coauthors (2013) estimate that American households spent $12$ to $30\\%$ of the 2008 payments on nondurable goods within three months."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Bác bỏ mô hình vì tiêu dùng tăng theo thu nhập.** Mô hình cũng cho tương quan dương, vì thu nhập mang tin mới. Điều bị cấm là phản ứng với phần thu nhập đã dự báo được.",
+   "en": "**Rejecting the model because consumption rises with income.** The model also gives a positive correlation, because income carries news. What it forbids is a response to the part of income that was predictable."
+  },
+  {
+   "vi": "**Dùng chi tiêu cho hàng lâu bền.** Nếu dòng dịch vụ tỷ lệ với lượng hàng đang có $D_t=(1-\\delta)D_{t-1}+x_t$ và $D_t$ là martingale, chi tiêu mua mới có $\\Delta x_t=\\Delta D_t-(1-\\delta)\\Delta D_{t-1}$: thay đổi của $x$ dự đoán được dù mô hình đúng.",
+   "en": "**Using spending on durable goods.** If services are proportional to the stock $D_t=(1-\\delta)D_{t-1}+x_t$ and $D_t$ is a martingale, purchases satisfy $\\Delta x_t=\\Delta D_t-(1-\\delta)\\Delta D_{t-1}$: changes in $x$ are predictable although the model is right."
+  },
+  {
+   "vi": "**Gọi mọi độ lệch là phi lý.** Thận trọng, giới hạn vay và $\\beta R\\ne1$ đều làm $\\Delta c$ dự đoán được mà mọi người vẫn tối ưu. Kiểm định bác bỏ cả gói giả thiết, không chỉ ra giả thiết nào sai.",
+   "en": "**Calling every departure irrational.** Prudence, borrowing limits and $\\beta R\\ne1$ all make $\\Delta c$ predictable while everyone optimizes. The test rejects the whole package of assumptions and does not say which one is wrong."
+  }
+ ],
+ "prereqs": [
+  "euler-tvc",
+  "martingales",
+  "prudence-saving"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$r=4\\%$, $u$ bậc hai, $\\beta R=1$. (a) Tính $m$ với cú sốc một kỳ, AR(1) hệ số $0{,}9$, nghiệm đơn vị, và $\\Delta y$ là AR(1) hệ số $0{,}3$. (b) Người có $a=50$, thu nhập kỳ vọng $10$ mãi mãi. Tính $c$. (c) Người này trúng $26$. Tiêu dùng và tài sản kỳ sau?",
+    "en": "$r=4\\%$, $u$ quadratic, $\\beta R=1$. (a) Compute $m$ for a one-period shock, an AR(1) with coefficient $0.9$, a unit root, and $\\Delta y$ an AR(1) with coefficient $0.3$. (b) A person has $a=50$ and expected income $10$ forever. Compute $c$. (c) This person wins $26$. What are consumption and next period's assets?"
+   },
+   "hints": [
+    {
+     "vi": "$\\frac r{1+r}\\sum_j(1+r)^{-j}\\cdot10=10$.",
+     "en": "$\\frac r{1+r}\\sum_j(1+r)^{-j}\\cdot10=10$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $0{,}038$; $\\tfrac{0{,}04}{0{,}14}=0{,}286$; $1$; $\\tfrac{1{,}04}{0{,}74}=1{,}405$. (b) $c=\\tfrac{0{,}04}{1{,}04}\\cdot50+10=11{,}92$. (c) $c$ tăng $\\tfrac{0{,}04}{1{,}04}\\cdot26=1$ lên $12{,}92$. Tài sản: $1{,}04(50+26+10-12{,}92)=76$, và từ đó giữ nguyên nếu thu nhập là $10$: tiền thưởng được giữ mãi, chỉ tiêu lãi.",
+    "en": "(a) $0.038$; $\\tfrac{0.04}{0.14}=0.286$; $1$; $\\tfrac{1.04}{0.74}=1.405$. (b) $c=\\tfrac{0.04}{1.04}\\cdot50+10=11.92$. (c) $c$ rises by $\\tfrac{0.04}{1.04}\\cdot26=1$ to $12.92$. Assets: $1.04(50+26+10-12.92)=76$, and they stay there if income is $10$: the prize is kept forever and only the interest is spent."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Người tiêu theo thu nhập.** Tỷ lệ $\\lambda$ của thu nhập thuộc về các hộ tiêu hết thu nhập mỗi kỳ, phần còn lại thuộc về các hộ như (a). $\\Delta y_t=\\varphi\\Delta y_{t-1}+\\varepsilon_t$ là tổng thu nhập, $\\varepsilon_t$ độc lập cùng phân phối. (a) Viết $\\Delta c_t$. (b) Tìm hệ số hồi quy của $\\Delta c_t$ lên $\\Delta y_{t-1}$ và lên $\\Delta y_t$. (c) Đề xuất cách ước lượng $\\lambda$ vững. (d) Tính với $\\lambda=0{,}5$, $\\varphi=0{,}4$, $r=4\\%$.",
+    "en": "**Rule-of-thumb consumers.** A share $\\lambda$ of income goes to households that spend all their income each period, the rest to households as in (a). $\\Delta y_t=\\varphi\\Delta y_{t-1}+\\varepsilon_t$ is aggregate income, with $\\varepsilon_t$ independent and identically distributed. (a) Write $\\Delta c_t$. (b) Find the regression coefficients of $\\Delta c_t$ on $\\Delta y_{t-1}$ and on $\\Delta y_t$. (c) Propose a consistent estimator of $\\lambda$. (d) Compute them for $\\lambda=0.5$, $\\varphi=0.4$, $r=4\\%$."
+   },
+   "hints": [
+    {
+     "vi": "$\\operatorname{Var}\\Delta y=\\sigma^2/(1-\\varphi^2)$.",
+     "en": "$\\operatorname{Var}\\Delta y=\\sigma^2/(1-\\varphi^2)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\Delta c_t=\\lambda\\Delta y_t+(1-\\lambda)m\\varepsilon_t$, $m=\\frac{1+r}{1+r-\\varphi}$.\n\n(b) Lên $\\Delta y_{t-1}$: $\\lambda\\varphi$, vì $\\varepsilon_t$ không tương quan với quá khứ. Lên $\\Delta y_t$: $\\lambda+(1-\\lambda)m(1-\\varphi^2)$, chệch lên so với $\\lambda$ vì thu nhập hôm nay chứa tin mới.\n\n(c) Dùng $\\Delta y_{t-1}$ làm biến công cụ cho $\\Delta y_t$: $\\frac{\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t-1})}{\\operatorname{Cov}(\\Delta y_t,\\Delta y_{t-1})}=\\lambda$. Cần $\\varphi\\ne0$. Đây là ý tưởng của Campbell và Mankiw (1989).\n\n(d) $m=1{,}04/0{,}64=1{,}625$. Lên trễ: $0{,}2$. OLS: $0{,}5+0{,}5\\cdot1{,}625\\cdot0{,}84=1{,}18$, trong khi $\\lambda=0{,}5$.",
+    "en": "(a) $\\Delta c_t=\\lambda\\Delta y_t+(1-\\lambda)m\\varepsilon_t$, $m=\\frac{1+r}{1+r-\\varphi}$.\n\n(b) On $\\Delta y_{t-1}$: $\\lambda\\varphi$, because $\\varepsilon_t$ is uncorrelated with the past. On $\\Delta y_t$: $\\lambda+(1-\\lambda)m(1-\\varphi^2)$, biased upward relative to $\\lambda$ because income today contains news.\n\n(c) Use $\\Delta y_{t-1}$ as an instrument for $\\Delta y_t$: $\\frac{\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t-1})}{\\operatorname{Cov}(\\Delta y_t,\\Delta y_{t-1})}=\\lambda$. This needs $\\varphi\\ne0$. It is the idea of Campbell and Mankiw (1989).\n\n(d) $m=1.04/0.64=1.625$. On the lag: $0.2$. OLS: $0.5+0.5\\cdot1.625\\cdot0.84=1.18$, while $\\lambda=0.5$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Đọc bảo hiểm từ hiệp phương sai.** Trong một mẫu hộ gia đình (loga): $\\operatorname{Var}\\Delta y=0{,}08$, $\\operatorname{Cov}(\\Delta y_t,\\Delta y_{t+1})=-0{,}03$, $\\operatorname{Cov}(\\Delta c_t,\\Delta y_t)=0{,}0143$, $\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t+1})=-0{,}0015$, $\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t-1})=0$. (a) Tìm $\\sigma_\\zeta^2,\\sigma_\\varepsilon^2,\\phi,\\psi$. (b) Người ta biết trước một kỳ một nửa của cú sốc vĩnh viễn, tức $\\zeta_t=\\zeta^A_{t}+\\zeta^B_{t}$ với $\\zeta^A_t$ biết từ $t-1$, hai phần không tương quan và cùng phương sai. Tiêu dùng theo $\\Delta c_t=\\zeta^A_{t+1}+\\zeta^B_t+\\psi\\varepsilon_t$. Công thức của $\\phi$ và $\\psi$ ở (c) cho gì?",
+    "en": "**Reading insurance from covariances.** In a sample of households (logs): $\\operatorname{Var}\\Delta y=0.08$, $\\operatorname{Cov}(\\Delta y_t,\\Delta y_{t+1})=-0.03$, $\\operatorname{Cov}(\\Delta c_t,\\Delta y_t)=0.0143$, $\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t+1})=-0.0015$, $\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t-1})=0$. (a) Find $\\sigma_\\zeta^2,\\sigma_\\varepsilon^2,\\phi,\\psi$. (b) People learn half of the permanent shock one period ahead, that is $\\zeta_t=\\zeta^A_{t}+\\zeta^B_{t}$ with $\\zeta^A_t$ known at $t-1$, and the two parts uncorrelated with equal variances. Consumption follows $\\Delta c_t=\\zeta^A_{t+1}+\\zeta^B_t+\\psi\\varepsilon_t$. What do the formulas for $\\phi$ and $\\psi$ in (c) give?"
+   },
+   "hints": [
+    {
+     "vi": "$\\operatorname{Var}\\Delta y=\\sigma_\\zeta^2+2\\sigma_\\varepsilon^2$.",
+     "en": "$\\operatorname{Var}\\Delta y=\\sigma_\\zeta^2+2\\sigma_\\varepsilon^2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\sigma_\\varepsilon^2=0{,}03$, $\\sigma_\\zeta^2=0{,}08-0{,}06=0{,}02$. $\\psi=\\tfrac{0{,}0015}{0{,}03}=0{,}05$. $\\phi=\\tfrac{0+0{,}0143-0{,}0015}{0{,}02}=0{,}64$.\n\n(b) $\\operatorname{Cov}(\\Delta c_t,S)=\\operatorname{Var}\\zeta^A+\\operatorname{Var}\\zeta^B=\\sigma_\\zeta^2$, nên $\\phi=1$: tổng ba kỳ vẫn bắt được. Nhưng $\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t+1})=\\tfrac12\\sigma_\\zeta^2-\\psi\\sigma_\\varepsilon^2$, nên công thức của $\\psi$ cho $\\psi-\\dfrac{\\sigma_\\zeta^2}{2\\sigma_\\varepsilon^2}$, có thể âm. Với số ở (a): $0{,}05-0{,}33=-0{,}28$. Biết trước lâu hơn một kỳ thì công thức của $\\phi$ cũng sai và trông như có bảo hiểm.",
+    "en": "(a) $\\sigma_\\varepsilon^2=0.03$, $\\sigma_\\zeta^2=0.08-0.06=0.02$. $\\psi=\\tfrac{0.0015}{0.03}=0.05$. $\\phi=\\tfrac{0+0.0143-0.0015}{0.02}=0.64$.\n\n(b) $\\operatorname{Cov}(\\Delta c_t,S)=\\operatorname{Var}\\zeta^A+\\operatorname{Var}\\zeta^B=\\sigma_\\zeta^2$, so $\\phi=1$: the three-period sum still captures it. But $\\operatorname{Cov}(\\Delta c_t,\\Delta y_{t+1})=\\tfrac12\\sigma_\\zeta^2-\\psi\\sigma_\\varepsilon^2$, so the formula for $\\psi$ gives $\\psi-\\dfrac{\\sigma_\\zeta^2}{2\\sigma_\\varepsilon^2}$, which can be negative. With the numbers in (a) it is $0.05-0.33=-0.28$. If people know more than one period ahead, the formula for $\\phi$ fails too and looks like insurance."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**CARA và phòng ngừa (theo Caballero 1990).** $u(c)=-\\tfrac1\\gamma e^{-\\gamma c}$, $\\gamma>0$, $\\beta R=1$, $\\varepsilon_t\\sim N(0,\\sigma^2)$ độc lập, $\\psi_j$ và $m$ như (b). (a) Thử $c_t=\\tfrac rRW_t-\\Pi$ và tìm $\\Pi$ để phương trình Euler đúng. (b) So sánh độ dốc của tiêu dùng, phản ứng với cú sốc và động học của $W_t$ với trường hợp bậc hai. (c) $r=4\\%$, $\\gamma=2$, $\\sigma=0{,}1$: so sánh $\\Pi$ khi $\\rho_y=1$ và $\\rho_y=0{,}9$. (d) Trong một nhóm hộ có cùng $W_0$ và cú sốc riêng, phương sai của $c_t$ là bao nhiêu? Vì sao kết quả này gây khó cho việc có một phân phối dừng của của cải?",
+    "en": "**CARA and precaution (after Caballero 1990).** $u(c)=-\\tfrac1\\gamma e^{-\\gamma c}$, $\\gamma>0$, $\\beta R=1$, $\\varepsilon_t\\sim N(0,\\sigma^2)$ independent, $\\psi_j$ and $m$ as in (b). (a) Try $c_t=\\tfrac rRW_t-\\Pi$ and find $\\Pi$ so that the Euler equation holds. (b) Compare the slope of consumption, the response to shocks and the dynamics of $W_t$ with the quadratic case. (c) $r=4\\%$, $\\gamma=2$, $\\sigma=0.1$: compare $\\Pi$ for $\\rho_y=1$ and $\\rho_y=0.9$. (d) In a group of households with the same $W_0$ and their own shocks, what is the variance of $c_t$? Why does this make a stationary distribution of wealth problematic?"
+   },
+   "hints": [
+    {
+     "vi": "$W_{t+1}=W_t+R\\Pi+\\xi_{t+1}$, và $Ee^{-\\gamma x}=e^{-\\gamma\\mu+\\gamma^2s^2/2}$ khi $x\\sim N(\\mu,s^2)$.",
+     "en": "$W_{t+1}=W_t+R\\Pi+\\xi_{t+1}$, and $Ee^{-\\gamma x}=e^{-\\gamma\\mu+\\gamma^2s^2/2}$ when $x\\sim N(\\mu,s^2)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Như bước 2, $W_{t+1}=RW_t-Rc_t+\\xi_{t+1}=W_t+R\\Pi+\\xi_{t+1}$, nên $c_{t+1}-c_t=r\\Pi+m\\varepsilon_{t+1}$. Euler: $1=E_te^{-\\gamma(c_{t+1}-c_t)}=e^{-\\gamma r\\Pi+\\gamma^2m^2\\sigma^2/2}$. Vậy $\\Pi=\\dfrac{\\gamma m^2\\sigma^2}{2r}$. Gọi $a'$ là tài sản của một kế hoạch khác. Kế hoạch này tối ưu so với mọi kế hoạch có $\\beta^tE[u'(c_t)|a'_{t+1}-a_{t+1}|]$ hữu hạn và tiến tới $0$, theo cùng phép triệt tiêu như bước 3 với bất đẳng thức gradient.\n\n(b) Độ dốc là $\\tfrac12\\gamma m^2\\sigma^2>0$ thay vì $0$. Phản ứng $m$ không đổi: phòng ngừa làm dịch mức, không làm đổi độ nhạy. $W_t$ là bước ngẫu nhiên có trôi $R\\Pi$.\n\n(c) $\\rho_y=1$: $m=1$, $\\Pi=\\tfrac{2\\cdot0{,}01}{0{,}08}=0{,}25$. $\\rho_y=0{,}9$: $m^2=0{,}0816$, $\\Pi=0{,}0204$, nhỏ hơn khoảng $12$ lần. Độ bền của rủi ro rất quan trọng, không chỉ $\\sigma$.\n\n(d) $c_t=c_0+tr\\Pi+m\\sum_{s\\le t}\\varepsilon_s$ có phương sai $m^2\\sigma^2t$, tăng không giới hạn; trung bình cũng tăng. Mô hình này không có phân phối dừng của của cải. Cách thường dùng để có là giới hạn vay cùng với $\\beta R<1$, điểm xuất phát của các mô hình tác nhân không đồng nhất.",
+    "en": "(a) As in step 2, $W_{t+1}=RW_t-Rc_t+\\xi_{t+1}=W_t+R\\Pi+\\xi_{t+1}$, so $c_{t+1}-c_t=r\\Pi+m\\varepsilon_{t+1}$. Euler: $1=E_te^{-\\gamma(c_{t+1}-c_t)}=e^{-\\gamma r\\Pi+\\gamma^2m^2\\sigma^2/2}$. Hence $\\Pi=\\dfrac{\\gamma m^2\\sigma^2}{2r}$. Let $a'$ denote the assets of another plan. The plan is optimal against all plans for which $\\beta^tE[u'(c_t)|a'_{t+1}-a_{t+1}|]$ is finite and tends to $0$, by the same cancellation as in step 3 with the gradient inequality.\n\n(b) The slope is $\\tfrac12\\gamma m^2\\sigma^2>0$ instead of $0$. The response $m$ is unchanged: precaution shifts the level, not the sensitivity. $W_t$ is a random walk with drift $R\\Pi$.\n\n(c) $\\rho_y=1$: $m=1$, $\\Pi=\\tfrac{2\\cdot0.01}{0.08}=0.25$. $\\rho_y=0.9$: $m^2=0.0816$, $\\Pi=0.0204$, about $12$ times smaller. The persistence of risk matters a great deal, not only $\\sigma$.\n\n(d) $c_t=c_0+tr\\Pi+m\\sum_{s\\le t}\\varepsilon_s$ has variance $m^2\\sigma^2t$, which grows without bound; the mean grows too. This model has no stationary distribution of wealth. The usual way to obtain one is a borrowing limit together with $\\beta R<1$, the starting point of heterogeneous agent models."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "gourinchas-consumption-notes",
+   "ch": "",
+   "section": "3.2",
+   "result": "Certainty equivalent consumption rule and response to income news",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "gourinchas-consumption-notes",
+   "ch": "",
+   "section": "3.3.1",
+   "result": "Test of the martingale property (excess sensitivity)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "blundell-pistaferri-preston-2008",
+   "ch": "",
+   "section": "3.1, 3.2",
+   "result": "Income process, insurance coefficients",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "campbell-deaton-1989",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "caballero-1990",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1 (exponential utility)",
+   "pdf_page": null,
+   "printed_page": 117,
+   "status": "verified"
+  },
+  {
+   "source_id": "parker-souleles-johnson-mcclelland-2013",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "hall-1978",
+   "ch": "",
+   "section": "",
+   "result": "Consumption as a random walk",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$W_t,\\ H_t$",
+   "meaning": {
+    "vi": "tổng của cải, giá trị hiện tại kỳ vọng của thu nhập",
+    "en": "total wealth, expected present value of income"
+   }
+  },
+  {
+   "symbol": "$m$",
+   "meaning": {
+    "vi": "thay đổi của tiêu dùng khi cú sốc thu nhập tăng $1$",
+    "en": "change in consumption when the income shock rises by $1$"
+   }
+  },
+  {
+   "symbol": "$\\phi,\\ \\psi;\\ \\psi_j$",
+   "meaning": {
+    "vi": "phần của cú sốc vĩnh viễn và tạm thời đi vào tiêu dùng; $\\psi_j$ là tác động của cú sốc lên thu nhập sau $j$ kỳ",
+    "en": "shares of permanent and transitory shocks that pass into consumption; $\\psi_j$ is the effect of a shock on income after $j$ periods"
+   }
+  },
+  {
+   "symbol": "$\\gamma,\\ \\rho_y$",
+   "meaning": {
+    "vi": "hệ số CARA, hệ số tự hồi quy của thu nhập",
+    "en": "CARA coefficient, autoregressive coefficient of income"
+   }
+  }
+ ],
+ "viz": "permanent-income"
+}

@@ -1,0 +1,368 @@
+@@ id linear-rational-expectations | linear-rational-expectations | 2 | 2.6 | 1 | stable-manifold stationary-ergodic conditional-expectation eigen-diagonalization martingales
+@@ title
+Kỳ vọng hợp lý tuyến tính và điều kiện Blanchard–Kahn
+===
+Linear rational expectations and the Blanchard–Kahn conditions
+@@ hook
+Ngân hàng trung ương tăng lãi suất khi lạm phát tăng. Vì sao phản ứng đủ mạnh cho đúng một đường lạm phát, còn phản ứng yếu cho vô số đường, kể cả những đường chỉ do tin đồn?
+===
+A central bank raises the interest rate when inflation rises. Why does a strong response leave exactly one path for inflation, while a weak one leaves infinitely many, some of them driven by rumours alone?
+@@ intuition
+Hôm nay phụ thuộc kỳ vọng về ngày mai, ngày mai phụ thuộc kỳ vọng về ngày kia. Nếu tương lai được chiết khấu, thế dần về phía trước cho một con số: tổng có trọng số của mọi điều được dự báo. Nếu tương lai không được chiết khấu, kỳ vọng tự nuôi chính nó và nhiều niềm tin khác nhau cùng đúng.
+
+Trong một hệ, mỗi trị riêng nằm ngoài đường tròn đơn vị là một hướng mà mọi sai lệch đều nổ tung. Muốn không nổ, nền kinh tế phải thỏa một phương trình cho mỗi hướng như vậy. Ẩn số là các biến nhảy, vì biến định trước đã cố định. Đủ phương trình thì nghiệm duy nhất, thiếu thì vô số, thừa thì nói chung vô nghiệm.
+===
+Today depends on what is expected for tomorrow, and tomorrow on what is expected for the day after. If the future is discounted, substituting forward gives one number: a weighted sum of everything that is forecast. If the future is not discounted, expectations feed on themselves and many different beliefs are all correct.
+
+In a system, each eigenvalue outside the unit circle is a direction in which every deviation explodes. To avoid the explosion the economy has to satisfy one equation for each such direction. The unknowns are the jump variables, since the predetermined ones are already fixed. With as many equations as unknowns the solution is unique, with fewer there are infinitely many, with more there is in general none.
+@@ def thông tin, quá trình bị chặn | information, bounded processes
+$\mathcal F_0\subseteq\mathcal F_1\subseteq\cdots$ là thông tin, $E_t=E[\,\cdot\,|\mathcal F_t]$. Mọi quá trình ở ngày $t$ đều khả tích và biết được ở ngày $t$. Quá trình $x_t$ **bị chặn** (theo trung bình) nếu $\sup_{t\ge0}E|x_t|<\infty$. Nhiễu ngoại sinh $z_t$ luôn bị chặn. Hai nghiệm bằng nhau hầu chắc chắn được coi là một.
+===
+$\mathcal F_0\subseteq\mathcal F_1\subseteq\cdots$ is the information and $E_t=E[\,\cdot\,|\mathcal F_t]$. Every process at date $t$ is integrable and known at date $t$. A process $x_t$ is **bounded** (in mean) if $\sup_{t\ge0}E|x_t|<\infty$. The exogenous disturbance $z_t$ is always bounded. Solutions that are equal almost surely count as one.
+@@ def sai số kỳ vọng, sunspot | expectational error, sunspot
+Sai số kỳ vọng là quá trình $\eta_{t+1}$ có $E_t\eta_{t+1}=0$, ví dụ $x_{t+1}-E_tx_{t+1}$. Sunspot là một biến ngẫu nhiên không có mặt trong phương trình nào của mô hình nhưng vẫn làm nghiệm thay đổi.
+===
+An expectational error is a process $\eta_{t+1}$ with $E_t\eta_{t+1}=0$, for example $x_{t+1}-E_tx_{t+1}$. A sunspot is a random variable that appears in no equation of the model and yet moves the solution.
+@@ def biến định trước, biến nhảy, hệ Blanchard–Kahn | predetermined and jump variables, the Blanchard–Kahn system
+$k_t\in\mathbb{R}^{n_k}$ là biến **định trước**: $k_0$ là một véctơ cho sẵn và $k_{t+1}$ biết được từ ngày $t$. $c_t\in\mathbb{R}^{n_c}$ là biến **nhảy**: $c_t$ được xác định ở ngày $t$ và $c_0$ không cho sẵn. Với $y_t=(k_t,c_t)$, $n=n_k+n_c$, hệ là
+$$\begin{pmatrix}k_{t+1}\\E_tc_{t+1}\end{pmatrix}=A\begin{pmatrix}k_t\\c_t\end{pmatrix}+Bz_t,\qquad t\ge0.$$
+===
+$k_t\in\mathbb{R}^{n_k}$ is **predetermined**: $k_0$ is a given vector and $k_{t+1}$ is known at date $t$. $c_t\in\mathbb{R}^{n_c}$ is a **jump** variable: $c_t$ is determined at date $t$ and $c_0$ is not given. With $y_t=(k_t,c_t)$ and $n=n_k+n_c$ the system is
+$$\begin{pmatrix}k_{t+1}\\E_tc_{t+1}\end{pmatrix}=A\begin{pmatrix}k_t\\c_t\end{pmatrix}+Bz_t,\qquad t\ge0.$$
+@@ def các hướng không ổn định | unstable directions
+$n_u$ là số trị riêng của $A$ có mô đun lớn hơn $1$, tính cả bội. Khi $A$ không có trị riêng mô đun $1$, có ma trận thực $W=(W_k,W_c)$ cỡ $n_u\times n$, hạng $n_u$, và $J$ cỡ $n_u\times n_u$ với $WA=JW$, trong đó trị riêng của $J$ là đúng $n_u$ trị riêng ấy (bước 3). Khi chúng thực và khác nhau, lấy các hàng của $W$ là véctơ riêng trái.
+===
+$n_u$ is the number of eigenvalues of $A$ with modulus above $1$, counted with multiplicity. When $A$ has no eigenvalue of modulus $1$, there are a real $n_u\times n$ matrix $W=(W_k,W_c)$ of rank $n_u$ and an $n_u\times n_u$ matrix $J$ with $WA=JW$, where the eigenvalues of $J$ are exactly these $n_u$ eigenvalues (step 3). When they are real and distinct, the rows of $W$ can be taken to be left eigenvectors.
+@@ statement
+(a) **Một biến.** $x_t=a\,E_tx_{t+1}+b\,z_t$ với $a\ne0$, $t\ge0$.
+
+Nếu $|a|<1$: có đúng một nghiệm bị chặn, $x_t=b\sum_{j\ge0}a^jE_tz_{t+j}$. Mọi nghiệm khác bằng nghiệm này cộng $a^{-t}M_t$, với $M_t$ là một martingale không đồng nhất bằng $0$, và không bị chặn.
+
+Nếu $|a|>1$: có vô số nghiệm bị chặn. Đó là mọi quá trình $x_{t+1}=a^{-1}(x_t-bz_t)+\eta_{t+1}$, với $x_0$ tùy ý và $\eta$ là sai số kỳ vọng bị chặn tùy ý.
+
+Nếu $|a|=1$: không bao giờ có đúng một nghiệm bị chặn. Hoặc không có nghiệm nào, hoặc có vô số: từ một nghiệm bị chặn $x_t$, các nghiệm bị chặn khác là $x_t+a^{-t}M_t$ với $M_t$ là một martingale bị chặn khác $0$.
+
+(b) **Hệ Blanchard–Kahn.** Cho $A$ không có trị riêng mô đun $1$.
+
+(i) Có nghiệm bị chặn với mọi $k_0$ khi và chỉ khi $\operatorname{rank}W_c=n_u$. Điều này đòi hỏi $n_u\le n_c$. Nếu $\operatorname{rank}W_c<n_u$, không có nghiệm bị chặn với hầu hết $k_0$.
+
+(ii) Khi $\operatorname{rank}W_c=n_u$, nghiệm bị chặn là duy nhất khi và chỉ khi $n_u=n_c$. Nếu $n_u<n_c$, có vô số nghiệm, xác định bởi $n_c-n_u$ tọa độ tự do của $c_0$ và một sai số kỳ vọng bị chặn tùy ý trong $\mathbb{R}^{n_c-n_u}$.
+
+(iii) Cho $n_u=n_c$, $W_c$ khả nghịch, và $z_{t+1}=Rz_t+\varepsilon_{t+1}$ với $\rho(R)<1$, $E_t\varepsilon_{t+1}=0$. Nghiệm bị chặn duy nhất là
+$$c_t=-W_c^{-1}\big(W_kk_t+\Psi z_t\big),\qquad J\Psi-\Psi R=WB,$$
+trong đó phương trình sau có đúng một nghiệm $\Psi$. Khi $z_t$ là một số và $R=\rho_z$: $\Psi=(J-\rho_zI)^{-1}WB$. Khi đó $k_{t+1}=Pk_t+Qz_t$, và trị riêng của $P$ là đúng $n_k$ trị riêng của $A$ nằm trong đường tròn đơn vị.
+
+(c) **Ma trận dẫn suy biến.** Nhiều mô hình có dạng $\Gamma_0E_ty_{t+1}=\Gamma_1y_t+\Gamma_2z_t$ với $\Gamma_0$ suy biến, vì chứa cả phương trình trong cùng một kỳ. Giả sử $\det(\zeta\Gamma_0-\Gamma_1)$ không đồng nhất bằng $0$ theo $\zeta$. Klein (2000) dùng phân tích Schur suy rộng và xếp trị riêng suy rộng vô hạn vào nhóm không ổn định. Nếu không có trị riêng suy rộng nào có mô đun $1$, và khối nối các hướng ổn định với các biến định trước là ma trận vuông khả nghịch, thì có đúng một nghiệm ổn định. Sims (2002) viết thẳng sai số kỳ vọng vào hệ nên không cần xếp loại biến. Nghiệm tồn tại khi sai số kỳ vọng khử được tác động của mọi cú sốc lên khối không ổn định, và duy nhất khi khối đó xác định trọn vẹn tác động của sai số kỳ vọng lên khối ổn định. (Trích dẫn.)
+
+(d) **Hệ số bất định.** Trong (a), cho $z_{t+1}=\rho_zz_t+\varepsilon_{t+1}$ với $|\rho_z|<1$, $E_t\varepsilon_{t+1}=0$, $z_t$ không đồng nhất bằng $0$, và $a\rho_z\ne1$.
+
+(i) Thử $x_t=\psi z_t$ cho đúng một nghiệm, $\psi=\dfrac b{1-a\rho_z}$, dù $|a|$ nhỏ hay lớn hơn $1$.
+
+(ii) Thử $x_t=\alpha x_{t-1}+\psi_0z_t+\psi_1z_{t-1}$, $t\ge1$, cho thêm cả một họ nghiệm: $\alpha=\dfrac1a$, $\psi_1=-\dfrac ba-\rho_z\psi_0$, với $\psi_0$ và $x_0$ tùy ý. Nếu $|a|>1$, cả họ bị chặn. Nếu $|a|<1$, chỉ thành viên trùng với (i) bị chặn.
+
+McCallum (1983) đề nghị chọn nghiệm dùng ít biến trạng thái nhất, ở đây là (i). Đó là một tiêu chí chọn, không phải một chứng minh tính duy nhất. (Trích dẫn.)
+===
+(a) **One variable.** $x_t=a\,E_tx_{t+1}+b\,z_t$ with $a\ne0$, $t\ge0$.
+
+If $|a|<1$: there is exactly one bounded solution, $x_t=b\sum_{j\ge0}a^jE_tz_{t+j}$. Every other solution equals this one plus $a^{-t}M_t$, where $M_t$ is a martingale that is not identically $0$, and is not bounded.
+
+If $|a|>1$: there are infinitely many bounded solutions. They are all processes $x_{t+1}=a^{-1}(x_t-bz_t)+\eta_{t+1}$ with any $x_0$ and any bounded expectational error $\eta$.
+
+If $|a|=1$: there is never exactly one bounded solution. Either there is none, or there are infinitely many: from one bounded solution $x_t$ the others are $x_t+a^{-t}M_t$ with $M_t$ a bounded martingale other than $0$.
+
+(b) **The Blanchard–Kahn system.** Let $A$ have no eigenvalue of modulus $1$.
+
+(i) A bounded solution exists for every $k_0$ if and only if $\operatorname{rank}W_c=n_u$. This requires $n_u\le n_c$. If $\operatorname{rank}W_c<n_u$, there is no bounded solution for almost every $k_0$.
+
+(ii) When $\operatorname{rank}W_c=n_u$, the bounded solution is unique if and only if $n_u=n_c$. If $n_u<n_c$ there are infinitely many, indexed by $n_c-n_u$ free coordinates of $c_0$ and an arbitrary bounded expectational error in $\mathbb{R}^{n_c-n_u}$.
+
+(iii) Let $n_u=n_c$, $W_c$ invertible, and $z_{t+1}=Rz_t+\varepsilon_{t+1}$ with $\rho(R)<1$ and $E_t\varepsilon_{t+1}=0$. The unique bounded solution is
+$$c_t=-W_c^{-1}\big(W_kk_t+\Psi z_t\big),\qquad J\Psi-\Psi R=WB,$$
+where the second equation has exactly one solution $\Psi$. When $z_t$ is a number and $R=\rho_z$, $\Psi=(J-\rho_zI)^{-1}WB$. Then $k_{t+1}=Pk_t+Qz_t$, and the eigenvalues of $P$ are exactly the $n_k$ eigenvalues of $A$ inside the unit circle.
+
+(c) **Singular lead matrix.** Many models have the form $\Gamma_0E_ty_{t+1}=\Gamma_1y_t+\Gamma_2z_t$ with $\Gamma_0$ singular, because they include equations within a period. Suppose $\det(\zeta\Gamma_0-\Gamma_1)$ is not identically $0$ in $\zeta$. Klein (2000) uses the generalized Schur decomposition and counts infinite generalized eigenvalues as unstable. If no generalized eigenvalue has modulus $1$, and the block that links the stable directions to the predetermined variables is a square invertible matrix, there is exactly one stable solution. Sims (2002) writes expectational errors directly into the system, so variables need not be classified. A solution exists when the expectational errors can offset the effect of every shock on the unstable block, and it is unique when that block fully determines the effect of the expectational errors on the stable block. (Cited.)
+
+(d) **Undetermined coefficients.** In (a) let $z_{t+1}=\rho_zz_t+\varepsilon_{t+1}$ with $|\rho_z|<1$, $E_t\varepsilon_{t+1}=0$, $z_t$ not identically $0$, and $a\rho_z\ne1$.
+
+(i) The guess $x_t=\psi z_t$ gives exactly one solution, $\psi=\dfrac b{1-a\rho_z}$, whether $|a|$ is below or above $1$.
+
+(ii) The guess $x_t=\alpha x_{t-1}+\psi_0z_t+\psi_1z_{t-1}$, $t\ge1$, adds a whole family of solutions: $\alpha=\dfrac1a$, $\psi_1=-\dfrac ba-\rho_z\psi_0$, with any $\psi_0$ and any $x_0$. If $|a|>1$ the whole family is bounded. If $|a|<1$ only the member that coincides with (i) is bounded.
+
+McCallum (1983) proposes to select the solution that uses the smallest set of state variables, here (i). That is a selection criterion, not a proof of uniqueness. (Cited.)
+@@ cond few | Đủ trị riêng ngoài đường tròn đơn vị: $n_u\ge n_c$ | Enough eigenvalues outside the unit circle: $n_u\ge n_c$
+@@ role
+Mỗi trị riêng như vậy cho một phương trình ràng buộc biến nhảy. Ít phương trình hơn ẩn thì còn tự do, và tự do đó có thể do sunspot điều khiển.
+===
+Each of them gives one equation for the jump variables. With fewer equations than unknowns some freedom is left, and sunspots can drive it.
+@@ counter
+$x_t=2E_tx_{t+1}$: một biến nhảy, trị riêng $\tfrac12$, nên $n_u=0<1$. Ngoài $x_t\equiv0$ còn có: $x_t\in\{1,-1\}$, mỗi kỳ giữ nguyên với xác suất $\tfrac34$ và đổi dấu với xác suất $\tfrac14$. Khi đó $E_tx_{t+1}=\tfrac34x_t-\tfrac14x_t=\tfrac12x_t$, đúng với phương trình ở mọi kỳ. Đồng xu quyết định $x$ không có mặt trong mô hình.
+===
+$x_t=2E_tx_{t+1}$: one jump variable with eigenvalue $\tfrac12$, so $n_u=0<1$. Besides $x_t\equiv0$ there is $x_t\in\{1,-1\}$ that stays with probability $\tfrac34$ and changes sign with probability $\tfrac14$ each period. Then $E_tx_{t+1}=\tfrac34x_t-\tfrac14x_t=\tfrac12x_t$, and the equation holds at every date. The coin that decides $x$ appears nowhere in the model.
+@@ cond many | Không thừa trị riêng ngoài đường tròn đơn vị: $n_u\le n_c$ | No surplus of eigenvalues outside the unit circle: $n_u\le n_c$
+@@ role
+Số phương trình phải thỏa không được nhiều hơn số biến nhảy. Biến định trước không thể nhảy để giúp.
+===
+There must not be more equations to satisfy than jump variables. Predetermined variables cannot jump to help.
+@@ counter
+$k_{t+1}=1{,}1k_t+0{,}4c_t$, $E_tc_{t+1}=1{,}5c_t$. Trị riêng $1{,}1$ và $1{,}5$, nên $n_u=2>n_c=1$. Muốn bị chặn phải có $c_t=0$ ở mọi kỳ, và khi đó $k_t=1{,}1^tk_0$ nổ với mọi $k_0\ne0$. Đây là hệ của mô phỏng khi phá điều kiện này, với $k$ là nợ công và $c$ là lạm phát.
+===
+$k_{t+1}=1.1k_t+0.4c_t$, $E_tc_{t+1}=1.5c_t$. The eigenvalues are $1.1$ and $1.5$, so $n_u=2>n_c=1$. A bounded path needs $c_t=0$ at every date, and then $k_t=1.1^tk_0$ explodes for every $k_0\ne0$. This is the system in the simulation when this condition is broken, with $k$ public debt and $c$ inflation.
+@@ cond - | $W_c$ có hạng $n_u$ | $W_c$ has rank $n_u$
+@@ role
+Đếm chưa đủ: biến nhảy phải thực sự tác động được lên các hướng không ổn định.
+===
+Counting is not enough: the jump variables must actually be able to move the unstable directions.
+@@ counter
+$k_{t+1}=1{,}5k_t$, $E_tc_{t+1}=0{,}5c_t$. $n_u=1=n_c$, nhưng $W=(1,0)$ và $W_c=0$. Với $k_0\ne0$, $k_t$ nổ dù chọn $c_0$ nào. Với $k_0=0$ thì ngược lại, mọi $c_0$ đều cho nghiệm bị chặn.
+===
+$k_{t+1}=1.5k_t$, $E_tc_{t+1}=0.5c_t$. $n_u=1=n_c$, but $W=(1,0)$ and $W_c=0$. For $k_0\ne0$, $k_t$ explodes whatever $c_0$ is. For $k_0=0$ the opposite happens: every $c_0$ gives a bounded solution.
+@@ cond - | Chỉ nhận nghiệm bị chặn | Only bounded solutions are accepted
+@@ role
+Đây là điều loại bỏ phần $a^{-t}M_t$. Nó nằm trong khái niệm nghiệm, không suy ra từ phương trình.
+===
+This is what removes the term $a^{-t}M_t$. It is part of the solution concept and does not follow from the equation.
+@@ counter
+$x_t=\tfrac12E_tx_{t+1}$ có nghiệm bị chặn duy nhất $x_t=0$, nhưng $x_t=2^t$ cũng thỏa phương trình ở mọi kỳ.
+===
+$x_t=\tfrac12E_tx_{t+1}$ has the unique bounded solution $x_t=0$, but $x_t=2^t$ also satisfies the equation at every date.
+@@ weaker
+Blanchard và Kahn (1980) chỉ cấm kỳ vọng tăng theo cấp số nhân, nên trị riêng có mô đun đúng bằng $1$ được đếm là ổn định. Tổng quát hơn, nếu cho phép đường đi tăng tới tốc độ $\xi^t$ thì đếm các trị riêng có mô đun lớn hơn $\xi$. Sims (2002) làm theo cách này.
+===
+Blanchard and Kahn (1980) only rule out exponential growth of expectations, so an eigenvalue of modulus exactly $1$ is counted as stable. More generally, if paths may grow at rates up to $\xi^t$, count the eigenvalues with modulus above $\xi$. Sims (2002) proceeds in this way.
+@@ sketch
+Theo một hướng không ổn định, giải về phía trước: sai lệch ở ngày $t$ bằng kỳ vọng của sai lệch rất xa chia cho một số rất lớn, nên phải bằng $0$ nếu bị chặn. Tách hệ thành khối ổn định và khối không ổn định. Khối sau cho đúng $n_u$ phương trình $W_kk_t+W_cc_t=\Phi_t$ với vế phải đã biết. Phần còn lại là đếm nghiệm của một hệ tuyến tính, và kiểm tra rằng mọi cách chọn đều dựng được thành một nghiệm bị chặn.
+===
+Along an unstable direction, solve forward: the deviation at date $t$ equals the expected deviation far ahead divided by a very large number, so it must be $0$ if it is bounded. Split the system into a stable and an unstable block. The latter gives exactly $n_u$ equations $W_kk_t+W_cc_t=\Phi_t$ with a known right-hand side. What is left is to count solutions of a linear system, and to check that every choice can be completed to a bounded solution.
+@@ step 4
+**Bước 1.** Cho $J$ là ma trận có mọi trị riêng nằm ngoài đường tròn đơn vị và $h_t$ bị chặn. Phương trình $E_tw_{t+1}=Jw_t+h_t$, $t\ge0$, có đúng một nghiệm bị chặn, $w_t=-\sum_{j\ge0}J^{-(j+1)}E_th_{t+j}$.
+--
+Trị riêng của $J^{-1}$ nằm trong đường tròn, nên $\|J^{-j}\|\le Cq^j$ với $q<1$ (chứng minh phần (c) của thẻ Trị riêng và chéo hóa). Đặt $H=\sup_tE\|h_t\|$. $E\|J^{-(j+1)}E_th_{t+j}\|\le Cq^{j+1}H$, nên chuỗi hội tụ trong $L^1$ và $w_t$ bị chặn. $E_t$ không làm tăng chuẩn $L^1$, nên lấy được qua từng số hạng. Với kỳ vọng lặp:
+$$E_tw_{t+1}=-\sum_{i\ge1}J^{-i}E_th_{t+i},\qquad Jw_t=-h_t-\sum_{i\ge1}J^{-i}E_th_{t+i},$$
+nên $E_tw_{t+1}=Jw_t+h_t$.
+
+*Duy nhất.* Hiệu $d_t$ của hai nghiệm bị chặn có $d_t=J^{-1}E_td_{t+1}=\dots=J^{-m}E_td_{t+m}$, nên $E\|d_t\|\le Cq^m\sup_sE\|d_s\|$. Cho $m\to\infty$.
+===
+**Step 1.** Let $J$ be a matrix with all eigenvalues outside the unit circle and $h_t$ bounded. The equation $E_tw_{t+1}=Jw_t+h_t$, $t\ge0$, has exactly one bounded solution, $w_t=-\sum_{j\ge0}J^{-(j+1)}E_th_{t+j}$.
+--
+The eigenvalues of $J^{-1}$ lie inside the circle, so $\|J^{-j}\|\le Cq^j$ with $q<1$ (proof of part (c) of the card on eigenvalues and diagonalization). Let $H=\sup_tE\|h_t\|$. $E\|J^{-(j+1)}E_th_{t+j}\|\le Cq^{j+1}H$, so the series converges in $L^1$ and $w_t$ is bounded. $E_t$ does not raise the $L^1$ norm, so it can be taken term by term. With iterated expectations,
+$$E_tw_{t+1}=-\sum_{i\ge1}J^{-i}E_th_{t+i},\qquad Jw_t=-h_t-\sum_{i\ge1}J^{-i}E_th_{t+i},$$
+so $E_tw_{t+1}=Jw_t+h_t$.
+
+*Uniqueness.* The difference $d_t$ of two bounded solutions satisfies $d_t=J^{-1}E_td_{t+1}=\dots=J^{-m}E_td_{t+m}$, so $E\|d_t\|\le Cq^m\sup_sE\|d_s\|$. Let $m\to\infty$.
+@@ step 4
+**Bước 2.** Phần (a).
+--
+*$|a|<1$.* Viết phương trình thành $E_tx_{t+1}=a^{-1}x_t-a^{-1}bz_t$ và dùng bước 1 với $J=a^{-1}$, $h_t=-a^{-1}bz_t$. Hiệu $d_t$ của hai nghiệm bất kỳ thỏa $d_t=aE_td_{t+1}$, tương đương với $M_t=a^td_t$ có $E_tM_{t+1}=M_t$. Vậy mọi nghiệm là nghiệm bị chặn cộng $a^{-t}M_t$. Theo bước 1, nó không bị chặn trừ khi $M\equiv0$.
+
+*$|a|>1$.* $x$ là nghiệm khi và chỉ khi $\eta_{t+1}=x_{t+1}-a^{-1}(x_t-bz_t)$ có $E_t\eta_{t+1}=0$. Nếu $\eta$ bị chặn thì $E|x_{t+1}|\le|a|^{-1}E|x_t|+K$ với một hằng số $K$, nên $E|x_t|\le E|x_0|+K/(1-|a|^{-1})$. Ngược lại, nếu $x$ bị chặn thì $E|\eta_{t+1}|=E|x_{t+1}-E_tx_{t+1}|\le2\sup_sE|x_s|$. Mỗi số $x_0$ cho một nghiệm khác nhau.
+
+*$|a|=1$.* Như trên, hiệu của hai nghiệm là $a^{-t}M_t$, và $|a^{-t}M_t|=|M_t|$, nên hiệu bị chặn khi và chỉ khi $M$ bị chặn. Khi đã có một nghiệm bị chặn, mỗi hằng số $M_t\equiv m$ cho thêm một nghiệm. Có thể không có nghiệm nào: $a=b=1$, $z_t\equiv1$ cho $E[x_t]=E[x_0]-t$.
+===
+**Step 2.** Part (a).
+--
+*$|a|<1$.* Write the equation as $E_tx_{t+1}=a^{-1}x_t-a^{-1}bz_t$ and use step 1 with $J=a^{-1}$, $h_t=-a^{-1}bz_t$. The difference $d_t$ of any two solutions satisfies $d_t=aE_td_{t+1}$, which is equivalent to $E_tM_{t+1}=M_t$ for $M_t=a^td_t$. So every solution is the bounded one plus $a^{-t}M_t$. By step 1 it is not bounded unless $M\equiv0$.
+
+*$|a|>1$.* $x$ is a solution if and only if $\eta_{t+1}=x_{t+1}-a^{-1}(x_t-bz_t)$ satisfies $E_t\eta_{t+1}=0$. If $\eta$ is bounded, then $E|x_{t+1}|\le|a|^{-1}E|x_t|+K$ for a constant $K$, so $E|x_t|\le E|x_0|+K/(1-|a|^{-1})$. Conversely, if $x$ is bounded then $E|\eta_{t+1}|=E|x_{t+1}-E_tx_{t+1}|\le2\sup_sE|x_s|$. Each number $x_0$ gives a different solution.
+
+*$|a|=1$.* As above, the difference of two solutions is $a^{-t}M_t$, and $|a^{-t}M_t|=|M_t|$, so the difference is bounded if and only if $M$ is. Once there is one bounded solution, each constant $M_t\equiv m$ gives another. There may be none: $a=b=1$, $z_t\equiv1$ gives $E[x_t]=E[x_0]-t$.
+@@ step
+**Bước 3.** Tách $A$: có ma trận thực khả nghịch với các khối hàng $U$ và $W$ sao cho $UA=SU$, $WA=JW$, $\rho(S)<1$, và mọi trị riêng của $J$ nằm ngoài đường tròn đơn vị.
+--
+Trị riêng phức của ma trận thực đi thành cặp liên hợp, có cùng mô đun. Dạng Jordan do đó cho $\mathbb{R}^n=E^s\oplus E^u$, hai không gian con thực, bất biến qua $A$, ứng với các trị riêng ở trong và ở ngoài đường tròn; $\dim E^u=n_u$. Lấy $V_s$, $V_u$ có các cột là cơ sở của $E^s$, $E^u$. Khi đó $A(V_s,V_u)=(V_s,V_u)\operatorname{diag}(S,J)$. Gọi $U,W$ là hai khối hàng của $(V_s,V_u)^{-1}$. Nhân hai phía với nghịch đảo này được kết luận. Thêm nữa, $Wy=0$ khi và chỉ khi $y\in E^s$. Nên không gian hàng của $W$, và hạng của $W_c$, không phụ thuộc cách chọn cơ sở.
+===
+**Step 3.** Splitting $A$: there is a real invertible matrix with row blocks $U$ and $W$ such that $UA=SU$, $WA=JW$, $\rho(S)<1$, and all eigenvalues of $J$ lie outside the unit circle.
+--
+Complex eigenvalues of a real matrix come in conjugate pairs with the same modulus. The Jordan form therefore gives $\mathbb{R}^n=E^s\oplus E^u$, two real subspaces invariant under $A$ that belong to the eigenvalues inside and outside the circle; $\dim E^u=n_u$. Let the columns of $V_s$ and $V_u$ be bases of $E^s$ and $E^u$. Then $A(V_s,V_u)=(V_s,V_u)\operatorname{diag}(S,J)$. Let $U,W$ be the two row blocks of $(V_s,V_u)^{-1}$. Multiplying by this inverse on both sides gives the claim. Moreover $Wy=0$ if and only if $y\in E^s$. So the row space of $W$, and the rank of $W_c$, do not depend on the choice of bases.
+@@ step 2,3,4
+**Bước 4.** Điều kiện cần. Mọi nghiệm bị chặn thỏa
+$$W_kk_t+W_cc_t=\Phi_t,\qquad\Phi_t=-\sum_{j\ge0}J^{-(j+1)}WB\,E_tz_{t+j},\qquad t\ge0.\tag{1}$$
+Nếu $\operatorname{rank}W_c<n_u$, không có nghiệm bị chặn với hầu hết $k_0$.
+--
+$k_{t+1}$ biết được ở ngày $t$, nên hệ là $E_ty_{t+1}=Ay_t+Bz_t$. Với $w_t=Wy_t$: $E_tw_{t+1}=Jw_t+WBz_t$ và $w_t$ bị chặn. Bước 1 cho $w_t=\Phi_t$, tức (1).
+
+Nếu $\operatorname{rank}W_c<n_u$ (luôn xảy ra khi $n_u>n_c$), có véctơ hàng $\ell\ne0$ với $\ell W_c=0$. $W$ có hạng $n_u$ nên $\ell W\ne0$, do đó $\ell W_k\ne0$. Tại $t=0$, (1) đòi hỏi $\ell W_kk_0=\ell\Phi_0$. $\Phi_0$ không phụ thuộc $k_0$. Vậy nếu $k_0$ và $k_0'$ đều có nghiệm bị chặn thì $\ell W_k(k_0-k_0')=0$: tập các $k_0$ như vậy nằm trong một siêu phẳng affine, có độ đo $0$.
+===
+**Step 4.** Necessity. Every bounded solution satisfies
+$$W_kk_t+W_cc_t=\Phi_t,\qquad\Phi_t=-\sum_{j\ge0}J^{-(j+1)}WB\,E_tz_{t+j},\qquad t\ge0.\tag{1}$$
+If $\operatorname{rank}W_c<n_u$, there is no bounded solution for almost every $k_0$.
+--
+$k_{t+1}$ is known at date $t$, so the system is $E_ty_{t+1}=Ay_t+Bz_t$. For $w_t=Wy_t$, $E_tw_{t+1}=Jw_t+WBz_t$ and $w_t$ is bounded. Step 1 gives $w_t=\Phi_t$, which is (1).
+
+If $\operatorname{rank}W_c<n_u$ (always the case when $n_u>n_c$), there is a row vector $\ell\ne0$ with $\ell W_c=0$. $W$ has rank $n_u$, so $\ell W\ne0$ and hence $\ell W_k\ne0$. At $t=0$, (1) requires $\ell W_kk_0=\ell\Phi_0$. $\Phi_0$ does not depend on $k_0$. So if $k_0$ and $k_0'$ both admit a bounded solution, then $\ell W_k(k_0-k_0')=0$: the set of such $k_0$ lies in an affine hyperplane, which has measure $0$.
+@@ step 1,3,4
+**Bước 5.** Điều kiện đủ và đếm nghiệm, khi $\operatorname{rank}W_c=n_u$.
+--
+Đặt $G=W_c^\top(W_cW_c^\top)^{-1}$, nên $W_cG=I$, và $N$ là ma trận có các cột là cơ sở của $\ker W_c$, $n_c-n_u$ cột. Lấy $c_0=G(\Phi_0-W_kk_0)+Ne_0$ với $e_0$ tùy ý, và sai số kỳ vọng bị chặn $\zeta_t\in\mathbb{R}^{n_c-n_u}$ tùy ý. Dựng lần lượt
+$$y_{t+1}=Ay_t+Bz_t+\begin{pmatrix}0\\\eta_{t+1}\end{pmatrix},\qquad\eta_{t+1}=G(\Phi_{t+1}-E_t\Phi_{t+1})+N\zeta_{t+1}.$$
+$E_t\eta_{t+1}=0$ và $k_{t+1}$ biết được ở ngày $t$, nên hệ được thỏa. *Bị chặn:* $Wy_0=\Phi_0$. Nếu $Wy_t=\Phi_t$ thì $Wy_{t+1}=J\Phi_t+WBz_t+\Phi_{t+1}-E_t\Phi_{t+1}=\Phi_{t+1}$, vì $E_t\Phi_{t+1}=J\Phi_t+WBz_t$ theo bước 1. Vậy $Wy_t=\Phi_t$ ở mọi kỳ, bị chặn. $v_t=Uy_t$ thỏa $v_{t+1}=Sv_t+{}$(số hạng bị chặn) với $\rho(S)<1$, nên cũng bị chặn. Ma trận ghép từ $U$ và $W$ khả nghịch, nên $y_t$ bị chặn.
+
+*Mọi nghiệm bị chặn đều có dạng này.* Đặt $\eta_{t+1}=c_{t+1}-E_tc_{t+1}$. Vì $k_{t+1}$ biết được ở ngày $t$, (1) cho $W_c\eta_{t+1}=\Phi_{t+1}-E_t\Phi_{t+1}$, nên $\eta_{t+1}-G(\Phi_{t+1}-E_t\Phi_{t+1})\in\ker W_c$, tức bằng $N\zeta_{t+1}$ với đúng một $\zeta_{t+1}$. Tương tự với $c_0$.
+
+Nếu $n_u=n_c$ thì $\ker W_c=\{0\}$, $N$ không có cột nào, và nghiệm duy nhất. Nếu $n_u<n_c$, mỗi $e_0$ cho một nghiệm khác nhau. Cùng với bước 4, (i) và (ii) đã xong.
+===
+**Step 5.** Sufficiency and the count, when $\operatorname{rank}W_c=n_u$.
+--
+Let $G=W_c^\top(W_cW_c^\top)^{-1}$, so that $W_cG=I$, and let the columns of $N$ be a basis of $\ker W_c$, with $n_c-n_u$ columns. Take $c_0=G(\Phi_0-W_kk_0)+Ne_0$ with any $e_0$, and any bounded expectational error $\zeta_t\in\mathbb{R}^{n_c-n_u}$. Build recursively
+$$y_{t+1}=Ay_t+Bz_t+\begin{pmatrix}0\\\eta_{t+1}\end{pmatrix},\qquad\eta_{t+1}=G(\Phi_{t+1}-E_t\Phi_{t+1})+N\zeta_{t+1}.$$
+$E_t\eta_{t+1}=0$ and $k_{t+1}$ is known at date $t$, so the system holds. *Boundedness:* $Wy_0=\Phi_0$. If $Wy_t=\Phi_t$, then $Wy_{t+1}=J\Phi_t+WBz_t+\Phi_{t+1}-E_t\Phi_{t+1}=\Phi_{t+1}$, because $E_t\Phi_{t+1}=J\Phi_t+WBz_t$ by step 1. So $Wy_t=\Phi_t$ at every date, which is bounded. $v_t=Uy_t$ satisfies $v_{t+1}=Sv_t+{}$(a bounded term) with $\rho(S)<1$, so it is bounded too. The matrix that stacks $U$ and $W$ is invertible, so $y_t$ is bounded.
+
+*Every bounded solution has this form.* Let $\eta_{t+1}=c_{t+1}-E_tc_{t+1}$. As $k_{t+1}$ is known at date $t$, (1) gives $W_c\eta_{t+1}=\Phi_{t+1}-E_t\Phi_{t+1}$, so $\eta_{t+1}-G(\Phi_{t+1}-E_t\Phi_{t+1})\in\ker W_c$, that is, it equals $N\zeta_{t+1}$ for exactly one $\zeta_{t+1}$. The same holds for $c_0$.
+
+If $n_u=n_c$ then $\ker W_c=\{0\}$, $N$ has no columns, and the solution is unique. If $n_u<n_c$, each $e_0$ gives a different solution. Together with step 4 this proves (i) and (ii).
+@@ step 1,2,3,4
+**Bước 6.** Công thức (iii).
+--
+$E_tz_{t+j}=R^jz_t$, nên $\Phi_t=-\Psi z_t$ với $\Psi=\sum_{j\ge0}J^{-(j+1)}WBR^j$. Nhân trái với $J$: $J\Psi=WB+\sum_{j\ge1}J^{-j}WBR^j=WB+\Psi R$. Nếu $J\Delta=\Delta R$ thì $\Delta=J^{-1}\Delta R=J^{-m}\Delta R^m\to0$, nên $\Psi$ là nghiệm duy nhất. (1) cho công thức của $c_t$. Khi $R=\rho_z$ là một số, phương trình là $(J-\rho_zI)\Psi=WB$, và $\rho_z$ không phải trị riêng của $J$.
+
+Thế $c_t$ vào các hàng đầu của hệ: $P=A_{kk}-A_{kc}W_c^{-1}W_k$. Ánh xạ $Tk=(k,-W_c^{-1}W_kk)$ là đẳng cấu từ $\mathbb{R}^{n_k}$ lên $\{y:Wy=0\}=E^s$. $ATk\in E^s$ và có khối đầu $Pk$, nên $ATk=TPk$. Vậy $P$ đồng dạng với $A$ thu hẹp trên $E^s$.
+===
+**Step 6.** The formulas in (iii).
+--
+$E_tz_{t+j}=R^jz_t$, so $\Phi_t=-\Psi z_t$ with $\Psi=\sum_{j\ge0}J^{-(j+1)}WBR^j$. Multiplying by $J$ from the left, $J\Psi=WB+\sum_{j\ge1}J^{-j}WBR^j=WB+\Psi R$. If $J\Delta=\Delta R$ then $\Delta=J^{-1}\Delta R=J^{-m}\Delta R^m\to0$, so $\Psi$ is the only solution. (1) gives the formula for $c_t$. When $R=\rho_z$ is a number the equation is $(J-\rho_zI)\Psi=WB$, and $\rho_z$ is not an eigenvalue of $J$.
+
+Substitute $c_t$ into the first rows of the system: $P=A_{kk}-A_{kc}W_c^{-1}W_k$. The map $Tk=(k,-W_c^{-1}W_kk)$ is an isomorphism from $\mathbb{R}^{n_k}$ onto $\{y:Wy=0\}=E^s$. $ATk\in E^s$ and its first block is $Pk$, so $ATk=TPk$. Hence $P$ is similar to the restriction of $A$ to $E^s$.
+@@ step 4
+**Bước 7.** Phần (d).
+--
+(i) $E_tx_{t+1}=\psi\rho_zz_t$, nên phương trình đúng khi và chỉ khi $\big(\psi(1-a\rho_z)-b\big)z_t=0$.
+
+(ii) $E_tx_{t+1}=\alpha x_t+(\rho_z\psi_0+\psi_1)z_t$, nên phương trình là $(1-a\alpha)x_t=\big(a(\rho_z\psi_0+\psi_1)+b\big)z_t$. Nếu $a\alpha\ne1$ thì $x_t$ tỷ lệ với $z_t$, tức quay về (i). Nếu $\alpha=1/a$, phương trình đúng khi $\psi_1=-\tfrac ba-\rho_z\psi_0$, với mọi $\psi_0$, $x_0$. Các nghiệm này là nghiệm trong (a) với sai số kỳ vọng $\eta_{t+1}=\psi_0\varepsilon_{t+1}$. Khi $|a|>1$, (a) nói chúng bị chặn. Khi $|a|<1$, chỉ có một nghiệm bị chặn, và (i) là một nghiệm bị chặn.
+===
+**Step 7.** Part (d).
+--
+(i) $E_tx_{t+1}=\psi\rho_zz_t$, so the equation holds if and only if $\big(\psi(1-a\rho_z)-b\big)z_t=0$.
+
+(ii) $E_tx_{t+1}=\alpha x_t+(\rho_z\psi_0+\psi_1)z_t$, so the equation is $(1-a\alpha)x_t=\big(a(\rho_z\psi_0+\psi_1)+b\big)z_t$. If $a\alpha\ne1$, $x_t$ is proportional to $z_t$, which is case (i) again. If $\alpha=1/a$, the equation holds when $\psi_1=-\tfrac ba-\rho_z\psi_0$, for all $\psi_0$ and $x_0$. These are the solutions in (a) with expectational error $\eta_{t+1}=\psi_0\varepsilon_{t+1}$. When $|a|>1$, (a) says that they are bounded. When $|a|<1$ there is only one bounded solution, and (i) is a bounded solution.
+@@ use Cagan (1956), Sargent và Wallace (1973): siêu lạm phát | Cagan (1956), Sargent and Wallace (1973): hyperinflation
+Cầu tiền $m_t-p_t=-\eta_mE_t(p_{t+1}-p_t)$ với $\eta_m>0$ cho $p_t=aE_tp_{t+1}+(1-a)m_t$, $a=\frac{\eta_m}{1+\eta_m}<1$. Theo (a), mức giá là tổng chiết khấu của lượng tiền tương lai. Vì vậy một đợt tăng $m$ vĩnh viễn thêm $1$, được báo trước $T$ kỳ, làm giá nhảy ngay hôm nay đúng $a^T$, trước khi tiền thay đổi. Cagan dùng kỳ vọng thích nghi; bản với kỳ vọng hợp lý là của Sargent và Wallace.
+===
+Money demand $m_t-p_t=-\eta_mE_t(p_{t+1}-p_t)$ with $\eta_m>0$ gives $p_t=aE_tp_{t+1}+(1-a)m_t$, $a=\frac{\eta_m}{1+\eta_m}<1$. By (a) the price level is a discounted sum of future money. So a permanent rise of $m$ by $1$ announced $T$ periods ahead makes the price level jump today by exactly $a^T$, before money changes. Cagan used adaptive expectations; the version with rational expectations is due to Sargent and Wallace.
+@@ use Giá cổ phiếu | Stock prices
+$p_t=\beta E_t(p_{t+1}+d_{t+1})$ là (a) với $a=\beta$. Nghiệm bị chặn là giá trị hiện tại của cổ tức. Phần cộng thêm $\beta^{-t}M_t$ là bong bóng hợp lý, tăng trung bình với tốc độ $1/\beta$ mỗi kỳ.
+===
+$p_t=\beta E_t(p_{t+1}+d_{t+1})$ is (a) with $a=\beta$. The bounded solution is the present value of dividends. The extra term $\beta^{-t}M_t$ is a rational bubble, which grows on average by the factor $1/\beta$ each period.
+@@ use Nguyên lý Taylor | The Taylor principle
+Phương trình Fisher $i_t=r_t+E_t\pi_{t+1}$ và quy tắc $i_t=\phi\pi_t+v_t$ cho $\pi_t=\phi^{-1}E_t\pi_{t+1}+\phi^{-1}(r_t-v_t)$. Ở đây $a=1/\phi$: nghiệm bị chặn là duy nhất khi và chỉ khi $|\phi|>1$. Với $\phi>0$, điều đó nghĩa là lãi suất tăng nhiều hơn lạm phát.
+===
+The Fisher equation $i_t=r_t+E_t\pi_{t+1}$ and the rule $i_t=\phi\pi_t+v_t$ give $\pi_t=\phi^{-1}E_t\pi_{t+1}+\phi^{-1}(r_t-v_t)$. Here $a=1/\phi$: the bounded solution is unique if and only if $|\phi|>1$. For $\phi>0$ this means that the interest rate rises by more than inflation.
+@@ use Mô hình RBC | The RBC model
+Sau khi log-tuyến tính hóa, vốn là biến định trước và tiêu dùng là biến nhảy. Một trị riêng ở trong, một ở ngoài. (b)(iii) cho quy tắc tiêu dùng và động học của vốn (thẻ Mô hình chu kỳ kinh doanh thực).
+===
+After log-linearization capital is predetermined and consumption jumps. One eigenvalue lies inside and one outside. (b)(iii) gives the consumption rule and the dynamics of capital (card on the real business cycle model).
+@@ pit
+**Coi bị chặn và transversality là một.** Bị chặn là một giả thiết về nghiệm. Transversality là một điều kiện tối ưu, nói về giá trị thực của tài sản. Với giá cổ phiếu, một người sống mãi nắm giữ bong bóng sẽ vi phạm transversality. Trong mô hình Fisher–Taylor, đường $\pi_t=\phi^t\pi_0$ không vi phạm điều kiện tối ưu nào, vì lạm phát là biến danh nghĩa. Cochrane (2011) dựa vào điểm này để cho rằng phản ứng mạnh của lãi suất chưa đủ xác định lạm phát.
+===
+**Treating boundedness and transversality as the same thing.** Boundedness is an assumption about the solution. Transversality is an optimality condition about the real value of assets. For stock prices, an infinitely lived holder of a bubble would violate transversality. In the Fisher–Taylor model the path $\pi_t=\phi^t\pi_0$ violates no optimality condition, because inflation is a nominal variable. Cochrane (2011) uses this point to argue that a strong response of the interest rate is not enough to pin down inflation.
+@@ pit
+**Nhầm định trước với ngoại sinh.** Vốn là nội sinh nhưng định trước. Năng suất là ngoại sinh nhưng không định trước theo nghĩa của Blanchard và Kahn, vì mỗi kỳ có một phần mới. Klein (2000) gộp cả hai: điều cần là sai số dự báo của biến đó được cho từ ngoài mô hình.
+===
+**Confusing predetermined with exogenous.** Capital is endogenous but predetermined. Productivity is exogenous but not predetermined in the sense of Blanchard and Kahn, because each period brings something new. Klein (2000) covers both: what matters is that the forecast error of the variable is given from outside the model.
+@@ pit
+**Tìm được một nghiệm rồi coi là nghiệm duy nhất.** Hệ số bất định luôn trả về một con số gọn gàng, kể cả khi có vô số nghiệm. Theo (d), khi $|a|>1$ ngay cả phản ứng tức thời $\psi_0$ với cú sốc cơ bản cũng không được mô hình xác định. Phải đếm trị riêng trước.
+===
+**Finding one solution and calling it the solution.** Undetermined coefficients always return a tidy number, even when there are infinitely many solutions. By (d), when $|a|>1$ not even the impact response $\psi_0$ to a fundamental shock is determined by the model. Count eigenvalues first.
+@@ ex 1
+$k_{t+1}=k_t-\tfrac12c_t+z_t$, $E_tc_{t+1}=-k_t+\tfrac32c_t$, $k$ định trước, $c$ nhảy, $z_{t+1}=\tfrac12z_t+\varepsilon_{t+1}$. (a) Kiểm tra điều kiện Blanchard–Kahn. (b) Tìm $c_t$ và $k_{t+1}$ theo $(k_t,z_t)$. (c) $k_0=1$, không có cú sốc. Điều gì xảy ra nếu $c_0=1{,}1$ thay vì giá trị đúng?
+===
+$k_{t+1}=k_t-\tfrac12c_t+z_t$, $E_tc_{t+1}=-k_t+\tfrac32c_t$, with $k$ predetermined, $c$ a jump variable and $z_{t+1}=\tfrac12z_t+\varepsilon_{t+1}$. (a) Check the Blanchard–Kahn conditions. (b) Find $c_t$ and $k_{t+1}$ in terms of $(k_t,z_t)$. (c) Let $k_0=1$ and suppose there are no shocks. What happens if $c_0=1.1$ instead of the right value?
+@@ hint
+Vết $\tfrac52$, định thức $1$. Tìm véctơ riêng trái của trị riêng $2$.
+===
+The trace is $\tfrac52$ and the determinant $1$. Find the left eigenvector for the eigenvalue $2$.
+@@ sol
+(a) $\lambda^2-\tfrac52\lambda+1=0$ cho $\lambda=2$ và $\tfrac12$: $n_u=1=n_c$. $(w_1,w_2)A=2(w_1,w_2)$ cho $w_1-w_2=2w_1$, nên $W=(1,-1)$. $W_c=-1\ne0$.
+
+(b) $WB=1$, $\Psi=\dfrac1{2-1/2}=\tfrac23$. $c_t=-W_c^{-1}(k_t+\tfrac23z_t)=k_t+\tfrac23z_t$, và $k_{t+1}=\tfrac12k_t+\tfrac23z_t$. Hệ số $\tfrac12$ đúng là trị riêng trong.
+
+(c) $c_0$ đúng là $1$. $w_t=k_t-c_t$ thỏa $w_{t+1}=2w_t$, nên $w_t=-0{,}1\cdot2^t$. Véctơ riêng trái của $\tfrac12$ là $(2,1)$, nên $2k_t+c_t=3{,}1\cdot2^{-t}$. Cộng lại: $k_t=\tfrac13(3{,}1\cdot2^{-t}-0{,}1\cdot2^t)$, bằng $0{,}125$ ở $t=2$ và $-0{,}1375$ ở $t=3$. Sai lệch $10\%$ ban đầu làm vốn âm sau ba kỳ.
+===
+(a) $\lambda^2-\tfrac52\lambda+1=0$ gives $\lambda=2$ and $\tfrac12$, so $n_u=1=n_c$. $(w_1,w_2)A=2(w_1,w_2)$ gives $w_1-w_2=2w_1$, so $W=(1,-1)$. $W_c=-1\ne0$.
+
+(b) $WB=1$ and $\Psi=\dfrac1{2-1/2}=\tfrac23$. $c_t=-W_c^{-1}(k_t+\tfrac23z_t)=k_t+\tfrac23z_t$, and $k_{t+1}=\tfrac12k_t+\tfrac23z_t$. The coefficient $\tfrac12$ is indeed the inner eigenvalue.
+
+(c) The right value is $c_0=1$. $w_t=k_t-c_t$ satisfies $w_{t+1}=2w_t$, so $w_t=-0.1\cdot2^t$. The left eigenvector for $\tfrac12$ is $(2,1)$, so $2k_t+c_t=3.1\cdot2^{-t}$. Adding up, $k_t=\tfrac13(3.1\cdot2^{-t}-0.1\cdot2^t)$, which is $0.125$ at $t=2$ and $-0.1375$ at $t=3$. An initial error of $10\%$ makes capital negative after three periods.
+@@ ex 2
+**Ai quyết định lạm phát?** (theo Leeper 1991) Độ lệch khỏi trạng thái dừng, lãi suất thực cố định: $i_t=E_t\pi_{t+1}$; quy tắc tiền tệ $i_t=\phi\pi_t+v_t$. $\ell_t$ là nợ công danh nghĩa đáo hạn ở ngày $t$ tính theo giá của ngày $t-1$ (loga), nên giá trị thực của nó là $\ell_t-\pi_t$. Thặng dư ngân sách sơ cấp (độ lệch, tính theo tỷ lệ phần nợ còn lại sau khi trừ thặng dư ở trạng thái dừng) là $\gamma(\ell_t-\pi_t)+\tau_t$. Khi đó $\ell_{t+1}=(\beta^{-1}-\gamma)(\ell_t-\pi_t)-\tau_t+i_t$. (a) Viết hệ Blanchard–Kahn, tìm trị riêng. (b) Cho $\phi\ge0$, $\gamma\le\beta^{-1}$, không trị riêng nào bằng $1$. Có bao nhiêu nghiệm bị chặn trong bốn trường hợp? (c) Trong hai trường hợp có nghiệm duy nhất, lạm phát phản ứng thế nào với một đợt tăng thuế bất ngờ $\tau_0=1$ kéo dài một kỳ?
+===
+**Who controls inflation?** (after Leeper 1991) In deviations from steady state with a constant real rate: $i_t=E_t\pi_{t+1}$, and the monetary rule is $i_t=\phi\pi_t+v_t$. $\ell_t$ is nominal public debt maturing at date $t$ measured in prices of date $t-1$ (in logs), so its real value is $\ell_t-\pi_t$. The primary surplus (its deviation, as a share of the steady-state debt that remains after the surplus is paid) is $\gamma(\ell_t-\pi_t)+\tau_t$. Then $\ell_{t+1}=(\beta^{-1}-\gamma)(\ell_t-\pi_t)-\tau_t+i_t$. (a) Write the Blanchard–Kahn system and find the eigenvalues. (b) Let $\phi\ge0$, $\gamma\le\beta^{-1}$, with no eigenvalue equal to $1$. How many bounded solutions are there in the four cases? (c) In the two cases with a unique solution, how does inflation respond to a surprise tax increase $\tau_0=1$ that lasts one period?
+@@ hint
+Đặt $g=\beta^{-1}-\gamma$. Ma trận là tam giác. Với trị riêng $g$, thử $W=(1,-1)$.
+===
+Let $g=\beta^{-1}-\gamma$. The matrix is triangular. For the eigenvalue $g$ try $W=(1,-1)$.
+@@ sol
+(a) $\ell$ định trước, $\pi$ nhảy: $\begin{pmatrix}\ell_{t+1}\\E_t\pi_{t+1}\end{pmatrix}=\begin{pmatrix}g&\phi-g\\0&\phi\end{pmatrix}\begin{pmatrix}\ell_t\\\pi_t\end{pmatrix}+\begin{pmatrix}v_t-\tau_t\\v_t\end{pmatrix}$. Trị riêng $\phi$ (véctơ riêng trái $(0,1)$) và $g$ (véctơ riêng trái $(1,-1)$). Cả hai có tọa độ thứ hai khác $0$, nên điều kiện hạng thỏa khi chỉ một trị riêng ở ngoài.
+
+(b) $\phi>1>g$: duy nhất, tiền tệ chủ động, tài khóa thụ động. $\phi<1<g$: duy nhất, tài khóa chủ động. $\phi,g<1$: vô số. $\phi,g>1$: không có với hầu hết $\ell_0$, vì $n_u=2>1$.
+
+(c) *Tiền tệ chủ động.* $W=(0,1)$ nên $\pi_t=-\sum_j\phi^{-(j+1)}E_tv_{t+j}$: thuế không ảnh hưởng tới lạm phát. *Tài khóa chủ động.* $W=(1,-1)$, $WB$ nhân với cú sốc là $-\tau_t$, nên $\ell_t-\pi_t=\sum_jg^{-(j+1)}E_t\tau_{t+j}$: giá trị thực của nợ bằng tổng chiết khấu của phần thặng dư không phụ thuộc nợ. $\ell_0$ cho sẵn, nên $\pi_0$ thấp hơn đúng $1/g$ so với khi không tăng thuế. Đây là lý thuyết tài khóa về mức giá.
+===
+(a) $\ell$ is predetermined and $\pi$ jumps: $\begin{pmatrix}\ell_{t+1}\\E_t\pi_{t+1}\end{pmatrix}=\begin{pmatrix}g&\phi-g\\0&\phi\end{pmatrix}\begin{pmatrix}\ell_t\\\pi_t\end{pmatrix}+\begin{pmatrix}v_t-\tau_t\\v_t\end{pmatrix}$. The eigenvalues are $\phi$ (left eigenvector $(0,1)$) and $g$ (left eigenvector $(1,-1)$). Both have a nonzero second coordinate, so the rank condition holds when only one eigenvalue lies outside.
+
+(b) $\phi>1>g$: unique, with active monetary and passive fiscal policy. $\phi<1<g$: unique, with active fiscal policy. $\phi,g<1$: infinitely many. $\phi,g>1$: none for almost every $\ell_0$, because $n_u=2>1$.
+
+(c) *Active monetary policy.* $W=(0,1)$, so $\pi_t=-\sum_j\phi^{-(j+1)}E_tv_{t+j}$: taxes do not affect inflation. *Active fiscal policy.* $W=(1,-1)$, and $WB$ times the shocks is $-\tau_t$, so $\ell_t-\pi_t=\sum_jg^{-(j+1)}E_t\tau_{t+j}$: the real value of debt is the discounted sum of the part of the surplus that does not depend on debt. $\ell_0$ is given, so $\pi_0$ is lower by exactly $1/g$ than without the tax increase. This is the fiscal theory of the price level.
+@@ ex 3
+**Phê phán Lucas.** Đường Phillips $\pi_t=\beta E_t\pi_{t+1}+\kappa x_t$ với $\beta=0{,}99$, $\kappa=0{,}05$. Chính sách giữ cho $x_t=\rho_xx_{t-1}+\varepsilon_t$, $\varepsilon_t$ độc lập cùng phân phối. (a) Một nhà kinh tế có mẫu rất dài và hồi quy $\pi_t$ lên $x_t$. Độ dốc là bao nhiêu khi $\rho_x=\tfrac12$? (b) Người đó dùng độ dốc này để dự báo tác động của việc nâng $x$ lên $1$ mãi mãi, và của việc nâng $x$ lên $1$ trong đúng một kỳ. So với dự báo đúng của mô hình. (c) Từ dữ liệu của một chế độ chính sách, làm sao tìm được $\kappa$ nếu biết $\beta$?
+===
+**The Lucas critique.** The Phillips curve is $\pi_t=\beta E_t\pi_{t+1}+\kappa x_t$ with $\beta=0.99$, $\kappa=0.05$. Policy keeps $x_t=\rho_xx_{t-1}+\varepsilon_t$ with $\varepsilon_t$ independent and identically distributed. (a) An economist has a very long sample and regresses $\pi_t$ on $x_t$. What is the slope when $\rho_x=\tfrac12$? (b) The economist uses this slope to predict the effect of raising $x$ to $1$ forever, and of raising $x$ to $1$ for exactly one period. Compare with the correct predictions of the model. (c) From data of a single policy regime, how can $\kappa$ be found if $\beta$ is known?
+@@ hint
+Dùng (a) của định lý với từng quá trình của $x$.
+===
+Use part (a) of the theorem for each process of $x$.
+@@ sol
+(a) $\pi_t=\kappa\sum_j\beta^j\rho_x^jx_t=\dfrac{\kappa}{1-\beta\rho_x}x_t$, khớp hoàn hảo. Độ dốc là $\dfrac{0{,}05}{0{,}505}=0{,}099$.
+
+(b) Vĩnh viễn: dự báo $0{,}099$, mô hình cho $\dfrac{\kappa}{1-\beta}=5$, gấp khoảng $50$ lần. Một kỳ: dự báo $0{,}099$, mô hình cho $\kappa=0{,}05$, bằng khoảng một nửa. Độ dốc trộn $\kappa$ với $\rho_x$, là đặc điểm của chính sách cũ.
+
+(c) Ước lượng $\rho_x$ từ quá trình của $x$ và độ dốc $s$ từ hồi quy. Kỳ vọng hợp lý cho ràng buộc giữa hai phương trình: $\kappa=s(1-\beta\rho_x)=0{,}099\cdot0{,}505=0{,}05$. Lucas (1976) nêu lập luận này với tiêu dùng, thuế đầu tư và đường Phillips. Đường Phillips ở đây khác đường trong bài gốc.
+===
+(a) $\pi_t=\kappa\sum_j\beta^j\rho_x^jx_t=\dfrac{\kappa}{1-\beta\rho_x}x_t$, a perfect fit. The slope is $\dfrac{0.05}{0.505}=0.099$.
+
+(b) Permanent: the prediction is $0.099$ and the model gives $\dfrac{\kappa}{1-\beta}=5$, about $50$ times as much. One period: the prediction is $0.099$ and the model gives $\kappa=0.05$, about half. The slope mixes $\kappa$ with $\rho_x$, which is a feature of the old policy.
+
+(c) Estimate $\rho_x$ from the process of $x$ and the slope $s$ from the regression. Rational expectations impose a restriction across the two equations: $\kappa=s(1-\beta\rho_x)=0.099\cdot0.505=0.05$. Lucas (1976) makes the argument for consumption, investment taxes and the Phillips curve. The Phillips curve used here differs from the one in his paper.
+@@ ex 3
+**Sunspot dừng và cận của phương sai.** $x_t=aE_tx_{t+1}$, $a\ne0$. (a) $s_t$ là chuỗi Markov $N$ trạng thái theo thông tin $\mathcal F_t$, ma trận chuyển $Q$, trạng thái nào cũng có xác suất xuất hiện dương, và $x_t=x(s_t)$. Chứng minh có nghiệm $x\ne0$ như vậy khi và chỉ khi $1/a$ là trị riêng của $Q$. Suy ra phải có $|a|\ge1$. (b) Với hai trạng thái và $|a|>1$, tìm mọi $Q$ dùng được, và một chuỗi đối xứng có $x=\pm\bar x$. (c) Với $|a|>1$, chứng minh nghiệm dừng theo hiệp phương sai có thể có phương sai lớn tùy ý. Nếu biết thêm $|x_t|\le\bar x$, phương sai lớn nhất là bao nhiêu?
+===
+**Stationary sunspots and a variance bound.** $x_t=aE_tx_{t+1}$, $a\ne0$. (a) $s_t$ is an $N$-state Markov chain relative to $\mathcal F_t$ with transition matrix $Q$, every state occurs with positive probability, and $x_t=x(s_t)$. Show that such a solution with $x\ne0$ exists if and only if $1/a$ is an eigenvalue of $Q$. Conclude that $|a|\ge1$ is necessary. (b) With two states and $|a|>1$, find all $Q$ that work, and a symmetric chain with $x=\pm\bar x$. (c) For $|a|>1$ show that a covariance stationary solution can have any variance. If in addition $|x_t|\le\bar x$, what is the largest variance?
+@@ hint
+(a) $E_tx_{t+1}=(Qx)(s_t)$, và hàng của $Q$ có tổng $1$.
+===
+(a) $E_tx_{t+1}=(Qx)(s_t)$, and the rows of $Q$ sum to $1$.
+@@ sol
+(a) Phương trình ở mọi trạng thái là $x=aQx$, tức $Qx=\tfrac1ax$. Nếu $Qx=\lambda x$ và $|x(i)|$ lớn nhất tại $i$ thì $|\lambda||x(i)|\le\sum_jQ(i,j)|x(j)|\le|x(i)|$. Vậy $|\lambda|\le1$ và $|a|\ge1$, khớp với (a) của định lý.
+
+(b) Trị riêng của $Q$ là $1$ và $Q_{11}+Q_{22}-1$. Cần $Q_{11}+Q_{22}=1+\tfrac1a$, với cả hai trong $[0,1]$. Đối xứng: xác suất giữ nguyên $q=\tfrac12\big(1+\tfrac1a\big)\in(0,1)$ và $x=\pm\bar x$ với $\bar x$ tùy ý. $a=2$ cho $q=\tfrac34$; $a=-2$ cho $q=\tfrac14$.
+
+(c) Trong mọi nghiệm có phương sai hữu hạn, $x_{t+1}=\tfrac1ax_t+\eta_{t+1}$ với $\eta_{t+1}$ không tương quan với $x_t$. Dừng cho $E[x]=0$ (vì $E[x]=aE[x]$, $a\ne1$) và $\operatorname{Var}x=\dfrac{\operatorname{Var}\eta}{1-a^{-2}}$, với $\operatorname{Var}\eta$ tùy ý: lấy $\eta$ độc lập cùng phân phối và $x_0$ từ phân phối dừng (thẻ Quá trình dừng, phần (a)). Nếu $|x_t|\le\bar x$ thì $\operatorname{Var}x=E[x^2]\le\bar x^2$, và chuỗi ở (b) đạt cận này. Mô hình không tự giới hạn sunspot. Giới hạn phải đến từ ràng buộc khác, như lãi suất hay giá không âm.
+===
+(a) The equation in every state is $x=aQx$, that is $Qx=\tfrac1ax$. If $Qx=\lambda x$ and $|x(i)|$ is largest at $i$, then $|\lambda||x(i)|\le\sum_jQ(i,j)|x(j)|\le|x(i)|$. So $|\lambda|\le1$ and $|a|\ge1$, in line with (a) of the theorem.
+
+(b) The eigenvalues of $Q$ are $1$ and $Q_{11}+Q_{22}-1$. What is needed is $Q_{11}+Q_{22}=1+\tfrac1a$ with both in $[0,1]$. Symmetric: stay with probability $q=\tfrac12\big(1+\tfrac1a\big)\in(0,1)$ and $x=\pm\bar x$ with any $\bar x$. $a=2$ gives $q=\tfrac34$ and $a=-2$ gives $q=\tfrac14$.
+
+(c) In every solution with finite variance $x_{t+1}=\tfrac1ax_t+\eta_{t+1}$ with $\eta_{t+1}$ uncorrelated with $x_t$. Stationarity gives $E[x]=0$ (because $E[x]=aE[x]$ and $a\ne1$) and $\operatorname{Var}x=\dfrac{\operatorname{Var}\eta}{1-a^{-2}}$, with $\operatorname{Var}\eta$ arbitrary: take $\eta$ independent and identically distributed and $x_0$ from the stationary distribution (card on stationary processes, part (a)). If $|x_t|\le\bar x$ then $\operatorname{Var}x=E[x^2]\le\bar x^2$, and the chain in (b) attains this bound. The model itself puts no limit on sunspots. A limit has to come from another restriction, such as nonnegative interest rates or prices.
+@@ note $n_k,\ n_c,\ n_u$
+số biến định trước, số biến nhảy, số trị riêng ngoài đường tròn đơn vị
+===
+number of predetermined variables, of jump variables, of eigenvalues outside the unit circle
+@@ note $\rho_z$
+hệ số tự hồi quy của cú sốc; không phải tỷ lệ chiết khấu $\rho$. $\rho(R)$ là bán kính phổ
+===
+autoregressive coefficient of the shock, not the discount rate $\rho$. $\rho(R)$ is the spectral radius
+@@ note $\eta_t$
+sai số kỳ vọng, $E_t\eta_{t+1}=0$
+===
+expectational error, $E_t\eta_{t+1}=0$
+@@ note $\phi,\ \gamma,\ \eta_m$
+phản ứng của lãi suất với lạm phát, của thặng dư với nợ, độ nhạy của cầu tiền với lạm phát kỳ vọng
+===
+response of the interest rate to inflation, of the surplus to debt, sensitivity of money demand to expected inflation
+@@ src klein-2000 | Theorem 4.1 (existence and uniqueness) | - | 1413 | 4 | verified
+@@ src klein-2000 | Definition 4.3 (backward-looking variables) | - | 1411 | 4 | verified
+@@ src sims-2002 | Existence and uniqueness conditions (A) and (B) | - | 13 | 4 | verified
+@@ src mccallum-1983 | Minimal set of state variables | - | 10 | III | verified
+@@ src cochrane-2011 | Nominal explosions and transversality | - | 6 | 2.1 | verified
+@@ src varthalitis-notes | Four regions of monetary and fiscal policy | - | - | Monetary and fiscal policy interactions | verified
+@@ src lucas-1976 | Phillips curves | - | 38 | 5.3 | verified
+@@ src blanchard-kahn-1980 | Counting unstable eigenvalues | - | 1305 | - | to_check
+@@ src leeper-1991 | Active and passive policies | - | 129 | - | to_check

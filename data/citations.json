@@ -2510,6 +2510,96 @@
 "status": "verified"
 },
 {
+"card": "linear-rational-expectations",
+"source_id": "klein-2000",
+"ch": "",
+"section": "4",
+"result": "Theorem 4.1 (existence and uniqueness)",
+"pdf_page": null,
+"printed_page": 1413,
+"status": "verified"
+},
+{
+"card": "linear-rational-expectations",
+"source_id": "klein-2000",
+"ch": "",
+"section": "4",
+"result": "Definition 4.3 (backward-looking variables)",
+"pdf_page": null,
+"printed_page": 1411,
+"status": "verified"
+},
+{
+"card": "linear-rational-expectations",
+"source_id": "sims-2002",
+"ch": "",
+"section": "4",
+"result": "Existence and uniqueness conditions (A) and (B)",
+"pdf_page": null,
+"printed_page": 13,
+"status": "verified"
+},
+{
+"card": "linear-rational-expectations",
+"source_id": "mccallum-1983",
+"ch": "",
+"section": "III",
+"result": "Minimal set of state variables",
+"pdf_page": null,
+"printed_page": 10,
+"status": "verified"
+},
+{
+"card": "linear-rational-expectations",
+"source_id": "cochrane-2011",
+"ch": "",
+"section": "2.1",
+"result": "Nominal explosions and transversality",
+"pdf_page": null,
+"printed_page": 6,
+"status": "verified"
+},
+{
+"card": "linear-rational-expectations",
+"source_id": "varthalitis-notes",
+"ch": "",
+"section": "Monetary and fiscal policy interactions",
+"result": "Four regions of monetary and fiscal policy",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "linear-rational-expectations",
+"source_id": "lucas-1976",
+"ch": "",
+"section": "5.3",
+"result": "Phillips curves",
+"pdf_page": null,
+"printed_page": 38,
+"status": "verified"
+},
+{
+"card": "linear-rational-expectations",
+"source_id": "blanchard-kahn-1980",
+"ch": "",
+"section": "",
+"result": "Counting unstable eigenvalues",
+"pdf_page": null,
+"printed_page": 1305,
+"status": "to_check"
+},
+{
+"card": "linear-rational-expectations",
+"source_id": "leeper-1991",
+"ch": "",
+"section": "",
+"result": "Active and passive policies",
+"pdf_page": null,
+"printed_page": 129,
+"status": "to_check"
+},
+{
 "card": "linear-systems-2d",
 "source_id": "teschl",
 "ch": "",
@@ -3290,6 +3380,76 @@
 "status": "to_check"
 },
 {
+"card": "permanent-income",
+"source_id": "gourinchas-consumption-notes",
+"ch": "",
+"section": "3.2",
+"result": "Certainty equivalent consumption rule and response to income news",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "permanent-income",
+"source_id": "gourinchas-consumption-notes",
+"ch": "",
+"section": "3.3.1",
+"result": "Test of the martingale property (excess sensitivity)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "permanent-income",
+"source_id": "blundell-pistaferri-preston-2008",
+"ch": "",
+"section": "3.1, 3.2",
+"result": "Income process, insurance coefficients",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "permanent-income",
+"source_id": "campbell-deaton-1989",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "permanent-income",
+"source_id": "caballero-1990",
+"ch": "",
+"section": "",
+"result": "Proposition 1 (exponential utility)",
+"pdf_page": null,
+"printed_page": 117,
+"status": "verified"
+},
+{
+"card": "permanent-income",
+"source_id": "parker-souleles-johnson-mcclelland-2013",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "permanent-income",
+"source_id": "hall-1978",
+"ch": "",
+"section": "",
+"result": "Consumption as a random walk",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "perron-frobenius",
 "source_id": "qe-eigen-2",
 "ch": "",
@@ -3798,6 +3958,76 @@
 "pdf_page": null,
 "printed_page": 62,
 "status": "verified"
+},
+{
+"card": "rbc",
+"source_id": "sims-e-rbc-facts",
+"ch": "",
+"section": "",
+"result": "HP-filtered moments, 1948 to 2010",
+"pdf_page": 2,
+"printed_page": 2,
+"status": "verified"
+},
+{
+"card": "rbc",
+"source_id": "sims-e-rbc-quant",
+"ch": "",
+"section": "5.3",
+"result": "Propagation without persistent productivity",
+"pdf_page": null,
+"printed_page": 17,
+"status": "verified"
+},
+{
+"card": "rbc",
+"source_id": "king-rebelo-1999",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rbc",
+"source_id": "rebelo-2005",
+"ch": "",
+"section": "",
+"result": "Indivisible labor; hours after technology shocks",
+"pdf_page": null,
+"printed_page": 17,
+"status": "verified"
+},
+{
+"card": "rbc",
+"source_id": "basu-fernald-kimball-2006",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rbc",
+"source_id": "chari-kehoe-mcgrattan-2007",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rbc",
+"source_id": "hansen-1985",
+"ch": "",
+"section": "",
+"result": "Indivisible labor",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
 },
 {
 "card": "revealed-preference-afriat",
