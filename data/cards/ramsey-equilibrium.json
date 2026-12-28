@@ -1,0 +1,383 @@
+{
+ "id": "ramsey-equilibrium",
+ "layer": 2,
+ "module": "2.5",
+ "order": 3,
+ "title": {
+  "vi": "Mô hình Ramsey phi tập trung",
+  "en": "The decentralized Ramsey model"
+ },
+ "hook": {
+  "vi": "Chính phủ công bố hôm nay rằng mười năm nữa sẽ đánh thuế thu nhập từ vốn. Tiêu dùng thay đổi khi nào: hôm nay, hay ngày thuế có hiệu lực?",
+  "en": "The government announces today that income from capital will be taxed starting ten years from now. When does consumption change: today, or on the day the tax takes effect?"
+ },
+ "intuition": {
+  "vi": "Trong mô hình Solow tỷ lệ tiết kiệm cho sẵn. Ở đây mỗi hộ tự chọn, và chỉ nhìn vào hai thứ: lãi suất và tổng của cải, tức tài sản cộng giá trị hiện tại của tiền lương. Lãi suất quyết định tiêu dùng tăng nhanh hay chậm. Của cải quyết định mức. Không hộ nào phải biết nền kinh tế sẽ đi về đâu; giá mang thông tin đó.\n\nKhi thị trường cạnh tranh và không có ngoại ứng, lãi suất bằng đúng lợi suất xã hội của vốn. Vì vậy hàng triệu quyết định riêng lẻ tạo ra cùng một đường đi mà một nhà kế hoạch tốt bụng sẽ chọn. Và vì hộ gia đình nhìn trước, tin tức làm tiêu dùng nhảy ngay khi nó tới, không phải khi điều được báo trước xảy ra.",
+  "en": "In the Solow model the saving rate is given. Here each household chooses, and it looks at only two things: the interest rate and total wealth, that is assets plus the present value of wages. The interest rate decides how fast consumption grows. Wealth decides its level. No household has to know where the economy is heading; prices carry that information.\n\nWhen markets are competitive and there are no externalities, the interest rate equals the social return to capital. So millions of separate decisions produce the path that a benevolent planner would choose. And because households look ahead, news moves consumption when it arrives, not when the announced event happens."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hộ gia đình dạng dòng họ",
+    "en": "dynastic household"
+   },
+   "text": {
+    "vi": "Dòng họ có $L=e^{nt}$ người, mỗi người có một đơn vị lao động, và hiệu quả lao động là $A=e^{gt}$. Mục tiêu cộng lợi ích của mọi thành viên, chiết khấu với tỷ lệ $\\rho$: $\\int_0^\\infty e^{-\\rho t}L\\,u\\big(\\tfrac CL\\big)dt$, $u$ dạng CRRA với hệ số $\\sigma>0$. Viết $c=\\frac C{AL}$ và bỏ hằng số cộng khi $\\sigma=1$, mục tiêu là\n$$\\int_0^\\infty e^{-\\hat\\rho t}u(c)\\,dt,\\qquad\\hat\\rho=\\rho-n-(1-\\sigma)g.$$\nNếu mục tiêu chỉ tính lợi ích bình quân đầu người, bỏ thừa số $L$, thì thay $\\rho-n$ bằng $\\rho$.",
+    "en": "The dynasty has $L=e^{nt}$ members, each with one unit of labor, and labor efficiency is $A=e^{gt}$. The objective adds up the utility of all members, discounted at rate $\\rho$: $\\int_0^\\infty e^{-\\rho t}L\\,u\\big(\\tfrac CL\\big)dt$, with $u$ CRRA with coefficient $\\sigma>0$. With $c=\\frac C{AL}$, and dropping an additive constant when $\\sigma=1$, the objective is\n$$\\int_0^\\infty e^{-\\hat\\rho t}u(c)\\,dt,\\qquad\\hat\\rho=\\rho-n-(1-\\sigma)g.$$\nIf the objective counts only average utility per person, without the factor $L$, replace $\\rho-n$ by $\\rho$."
+   }
+  },
+  {
+   "term": {
+    "vi": "bài toán của hộ",
+    "en": "household problem"
+   },
+   "text": {
+    "vi": "Cho lãi suất $r(t)$ và tiền lương trên đơn vị hiệu quả $w(t)\\ge0$ liên tục từng khúc. Tài sản trên đơn vị hiệu quả thỏa $\\dot a=(r-n-g)a+w-c$, $a(0)=a_0$. Đặt $q(t)=\\exp\\big(-\\int_0^t(r-n-g)\\,d\\tau\\big)$. Kế hoạch $(c,a)$, $c\\ge0$ liên tục từng khúc, là khả thi nếu thỏa **điều kiện không Ponzi** $\\liminf_{t\\to\\infty}q(t)a(t)\\ge0$. Tối ưu hiểu theo nghĩa của thẻ Sơ đồ pha Ramsey: $\\liminf_T\\int_0^Te^{-\\hat\\rho t}[u(c)-u(\\tilde c)]dt\\ge0$ với mọi kế hoạch khả thi $\\tilde c$.",
+    "en": "Take piecewise continuous paths of the interest rate $r(t)$ and the wage per efficiency unit $w(t)\\ge0$. Assets per efficiency unit satisfy $\\dot a=(r-n-g)a+w-c$, $a(0)=a_0$. Let $q(t)=\\exp\\big(-\\int_0^t(r-n-g)\\,d\\tau\\big)$. A plan $(c,a)$ with piecewise continuous $c\\ge0$ is feasible if it satisfies the **no-Ponzi condition** $\\liminf_{t\\to\\infty}q(t)a(t)\\ge0$. Optimality is as in the card on the Ramsey phase diagram: $\\liminf_T\\int_0^Te^{-\\hat\\rho t}[u(c)-u(\\tilde c)]dt\\ge0$ for every feasible plan $\\tilde c$."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng cạnh tranh",
+    "en": "competitive equilibrium"
+   },
+   "text": {
+    "vi": "Các đường $(k,c,a,r,w)$, $k(0)=k_0$, sao cho $(c,a)$ tối ưu với hộ ở giá $(r,w)$; hãng tối đa hóa lợi nhuận, tức $r+\\delta=f'(k)$, $w=f(k)-kf'(k)$; và thị trường vốn khớp, $a=k$.",
+    "en": "Paths $(k,c,a,r,w)$ with $k(0)=k_0$ such that $(c,a)$ is optimal for the household at prices $(r,w)$; firms maximize profit, that is $r+\\delta=f'(k)$, $w=f(k)-kf'(k)$; and the capital market clears, $a=k$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "$f$ như trong thẻ Solow, thêm $f(0)=0$. Cho $n,g\\ge0$, $\\delta>0$ và đặt $m=n+g+\\delta$.\n\n(a) **Hộ gia đình.** Giả sử tổng của cải $W=a_0+\\int_0^\\infty qw\\,dt$ hữu hạn và dương. Một kế hoạch khả thi có $c>0$ tối ưu khi và chỉ khi có hai điều sau, và khi đó nó là nghiệm duy nhất:\n\n(i) có $\\kappa>0$ với $e^{-\\hat\\rho t}c(t)^{-\\sigma}=\\kappa\\,q(t)$, tức $c$ liên tục và $\\dfrac{\\dot c}c=\\dfrac{r-\\rho-\\sigma g}\\sigma$;\n\n(ii) $\\lim_{t\\to\\infty}q(t)a(t)=0$ (transversality).\n\n(b) **Tương đương.** Nếu $\\hat\\rho>0$, một đường $(k,c)$ dương là phân bổ của một cân bằng cạnh tranh khi và chỉ khi nó là nghiệm của bài toán xã hội $\\max\\int_0^\\infty e^{-\\hat\\rho t}u(c)dt$ với $\\dot k=f(k)-mk-c$, $k,c\\ge0$, $k(0)=k_0$. Có đúng một đường như vậy: đường yên ngựa.\n\n(c) **Trạng thái dừng.** Đường đó tiến về $(k^*,c^*)$ với\n$$f'(k^*)=\\delta+\\rho+\\sigma g,\\qquad r^*=\\rho+\\sigma g,\\qquad c^*=f(k^*)-mk^*.$$\n$\\hat\\rho>0$ tương đương $r^*>n+g$, tức $k^*$ nhỏ hơn mức quy tắc vàng.\n\n(d) **Tin tức.** Nền kinh tế đang ở $(k^*,c^*)$.\n\n(i) $\\rho$ giảm bất ngờ và vĩnh viễn, vẫn có $\\hat\\rho>0$: $c$ nhảy xuống ngay, rồi $k$ và $c$ tăng về một trạng thái dừng có cả hai cao hơn.\n\n(ii) Tại $t=0$ có công bố: từ $t=T\\ge0$, thu nhập ròng của vốn $r$ bị đánh thuế suất $\\tau\\in(0,1)$ mãi mãi, doanh thu trả lại một lần cho hộ. Có đúng một cân bằng. Nó hội tụ về trạng thái dừng mới, nơi $(1-\\tau)(f'(k_N)-\\delta)=\\rho+\\sigma g$ và $k_N<k^*$. Trong đó $c$ nhảy lên tại $t=0$ và liên tục về sau, kể cả tại $T$. Bước nhảy khi $T>0$ nhỏ hơn khi $T=0$, và $k$ giảm dần.\n\n(e) **Tốc độ hội tụ.** Gần trạng thái dừng, $k(t)-k^*$ tắt dần với tốc độ $|\\lambda_s|$:\n$$\\lambda_s=\\frac{\\hat\\rho-\\sqrt{\\hat\\rho^2-4f''(k^*)c^*/\\sigma}}2,\\qquad -\\frac{f''(k^*)c^*}\\sigma=\\frac{(1-\\alpha)(r^*+\\delta)}\\sigma\\Big[\\frac{r^*+\\delta}\\alpha-m\\Big]\\ \\text{ (}f=k^\\alpha\\text{)}.$$",
+  "en": "$f$ is as in the Solow card, with $f(0)=0$ in addition. Let $n,g\\ge0$, $\\delta>0$ and $m=n+g+\\delta$.\n\n(a) **Household.** Suppose total wealth $W=a_0+\\int_0^\\infty qw\\,dt$ is finite and positive. A feasible plan with $c>0$ is optimal if and only if the following two conditions hold, and then it is the unique solution:\n\n(i) there is $\\kappa>0$ with $e^{-\\hat\\rho t}c(t)^{-\\sigma}=\\kappa\\,q(t)$, that is, $c$ is continuous and $\\dfrac{\\dot c}c=\\dfrac{r-\\rho-\\sigma g}\\sigma$;\n\n(ii) $\\lim_{t\\to\\infty}q(t)a(t)=0$ (transversality).\n\n(b) **Equivalence.** If $\\hat\\rho>0$, a positive path $(k,c)$ is the allocation of a competitive equilibrium if and only if it solves the social problem $\\max\\int_0^\\infty e^{-\\hat\\rho t}u(c)dt$ subject to $\\dot k=f(k)-mk-c$, $k,c\\ge0$, $k(0)=k_0$. There is exactly one such path: the saddle path.\n\n(c) **Steady state.** That path tends to $(k^*,c^*)$ with\n$$f'(k^*)=\\delta+\\rho+\\sigma g,\\qquad r^*=\\rho+\\sigma g,\\qquad c^*=f(k^*)-mk^*.$$\n$\\hat\\rho>0$ is equivalent to $r^*>n+g$, that is, $k^*$ is below the golden rule level.\n\n(d) **News.** The economy is at $(k^*,c^*)$.\n\n(i) An unexpected permanent fall in $\\rho$ that keeps $\\hat\\rho>0$: $c$ jumps down at once, then $k$ and $c$ rise towards a steady state in which both are higher.\n\n(ii) At $t=0$ it is announced that from $t=T\\ge0$ on, net capital income $r$ is taxed at rate $\\tau\\in(0,1)$ forever, with the revenue returned lump sum. There is exactly one equilibrium. It converges to the new steady state, where $(1-\\tau)(f'(k_N)-\\delta)=\\rho+\\sigma g$ and $k_N<k^*$. In it $c$ jumps up at $t=0$ and is continuous afterwards, including at $T$. The jump is smaller for $T>0$ than for $T=0$, and $k$ falls throughout.\n\n(e) **Speed of convergence.** Near the steady state $k(t)-k^*$ dies out at rate $|\\lambda_s|$:\n$$\\lambda_s=\\frac{\\hat\\rho-\\sqrt{\\hat\\rho^2-4f''(k^*)c^*/\\sigma}}2,\\qquad -\\frac{f''(k^*)c^*}\\sigma=\\frac{(1-\\alpha)(r^*+\\delta)}\\sigma\\Big[\\frac{r^*+\\delta}\\alpha-m\\Big]\\ \\text{ (}f=k^\\alpha\\text{)}.$$"
+ },
+ "conditions": [
+  {
+   "viz_key": "ponzi",
+   "cond": {
+    "vi": "Điều kiện không Ponzi",
+    "en": "The no-Ponzi condition"
+   },
+   "role": {
+    "vi": "Biến chuỗi ràng buộc từng thời điểm thành một ngân sách trọn đời $\\int qc\\,dt\\le W$. Đây là ràng buộc do người cho vay đặt ra, không phải một tính chất của lời giải.",
+    "en": "It turns the flow constraints into one lifetime budget $\\int qc\\,dt\\le W$. It is a constraint imposed by lenders, not a property of the solution."
+   },
+   "counterexample": {
+    "vi": "Ở giá của trạng thái dừng, $q=e^{-\\hat\\rho t}$. Hộ tiêu dùng $(1+x)c^*$ mãi mãi, $x>0$, và vay phần thiếu. $a(t)=k^*-xc^*\\frac{e^{\\hat\\rho t}-1}{\\hat\\rho}\\to-\\infty$, và $q(t)a(t)\\to-\\frac{xc^*}{\\hat\\rho}<0$. Nếu không cấm, mọi $x$ đều được, và $x$ lớn hơn luôn tốt hơn: bài toán không có nghiệm, nên cũng không có cân bằng.",
+    "en": "At steady-state prices $q=e^{-\\hat\\rho t}$. The household consumes $(1+x)c^*$ forever, $x>0$, and borrows the difference. $a(t)=k^*-xc^*\\frac{e^{\\hat\\rho t}-1}{\\hat\\rho}\\to-\\infty$ and $q(t)a(t)\\to-\\frac{xc^*}{\\hat\\rho}<0$. If this is not forbidden, every $x$ is allowed and a larger $x$ is always better: the problem has no solution, so there is no equilibrium either."
+   },
+   "weaker": {
+    "vi": "Giới hạn vay tự nhiên $a(t)\\ge-\\int_t^\\infty\\frac{q(\\tau)}{q(t)}w(\\tau)d\\tau$ tương đương với không Ponzi khi $c\\ge0$ và $W$ hữu hạn. Giới hạn chặt hơn, như $a\\ge0$, có thể thay đổi lời giải.",
+    "en": "The natural borrowing limit $a(t)\\ge-\\int_t^\\infty\\frac{q(\\tau)}{q(t)}w(\\tau)d\\tau$ is equivalent to no-Ponzi when $c\\ge0$ and $W$ is finite. A tighter limit, such as $a\\ge0$, can change the solution."
+   }
+  },
+  {
+   "viz_key": "finite",
+   "cond": {
+    "vi": "$\\hat\\rho>0$, tức $\\rho-n>(1-\\sigma)g$",
+    "en": "$\\hat\\rho>0$, that is $\\rho-n>(1-\\sigma)g$"
+   },
+   "role": {
+    "vi": "Làm mục tiêu và giá trị của tiền lương tương lai hữu hạn, và đặt lãi suất dừng trên tốc độ tăng $n+g$ của nền kinh tế.",
+    "en": "It keeps the objective and the value of future wages finite, and puts the steady-state interest rate above the growth rate $n+g$ of the economy."
+   },
+   "counterexample": {
+    "vi": "$\\rho=n=1\\%$, $\\sigma=0{,}75$, $g=2\\%$: $\\hat\\rho=-0{,}5\\%$. Điểm dừng theo Euler có $r^*=1\\%+1{,}5\\%=2{,}5\\%<n+g=3\\%$. Ở giá đó $\\int_0^Tqw\\,dt=w\\frac{e^{0{,}005T}-1}{0{,}005}\\to\\infty$: hộ có ngân sách vô hạn và không có kế hoạch tốt nhất. Vốn ở điểm đó cũng vượt quy tắc vàng.",
+    "en": "$\\rho=n=1\\%$, $\\sigma=0.75$, $g=2\\%$: $\\hat\\rho=-0.5\\%$. The Euler rest point has $r^*=1\\%+1.5\\%=2.5\\%<n+g=3\\%$. At those prices $\\int_0^Tqw\\,dt=w\\frac{e^{0.005T}-1}{0.005}\\to\\infty$: the household has an unlimited budget and no best plan. Capital at that point is also above the golden rule."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Thị trường cạnh tranh, không ngoại ứng, thuế không méo mó (cho (b))",
+    "en": "Competitive markets, no externalities, no distorting taxes (for (b))"
+   },
+   "role": {
+    "vi": "Để lợi suất mà hộ nhận bằng lợi suất xã hội $f'(k)-\\delta$.",
+    "en": "It makes the return received by the household equal to the social return $f'(k)-\\delta$."
+   },
+   "counterexample": {
+    "vi": "Thuế ở (d)(ii): cân bằng dừng tại $k_N<k^*$. Với $f=k^{1/3}$, $\\delta=5\\%$, $\\rho=2\\%$, $g=2\\%$, $\\sigma=2$, $\\tau=30\\%$: lãi suất trước thuế là $\\frac{6\\%}{0{,}7}=8{,}57\\%$ và $\\frac{k_N}{k^*}=\\big(\\frac{0{,}11}{0{,}1357}\\big)^{3/2}=0{,}73$, dù toàn bộ tiền thuế được trả lại.",
+    "en": "The tax in (d)(ii): the equilibrium settles at $k_N<k^*$. With $f=k^{1/3}$, $\\delta=5\\%$, $\\rho=2\\%$, $g=2\\%$, $\\sigma=2$, $\\tau=30\\%$, the pre-tax interest rate is $\\frac{6\\%}{0.7}=8.57\\%$ and $\\frac{k_N}{k^*}=\\big(\\frac{0.11}{0.1357}\\big)^{3/2}=0.73$, although all revenue is handed back."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Không Ponzi gộp mọi ràng buộc thành một ngân sách trọn đời. Tính lõm của $u$ cho chiều đủ; chiều cần đến từ việc dời tiêu dùng giữa hai thời điểm và tiêu nốt phần của cải để thừa. (b) Thay $r=f'(k)-\\delta$ và $a=k$ vào điều kiện của hộ được đúng điều kiện của bài toán xã hội, tức bài toán trong thẻ Sơ đồ pha Ramsey với khấu hao $m$ và tỷ lệ chiết khấu $\\hat\\rho$. (d) Trước $T$ hệ cũ còn hiệu lực, sau $T$ phải nằm trên đường yên ngựa mới, và $c$ không được nhảy vào một ngày đã biết trước. Chỉ một $c(0)$ khớp cả ba điều.",
+  "en": "(a) No-Ponzi merges all constraints into one lifetime budget. Concavity of $u$ gives sufficiency; necessity comes from moving consumption between two dates and from spending wealth that would be left over. (b) Substituting $r=f'(k)-\\delta$ and $a=k$ into the household conditions gives exactly the conditions of the social problem, which is the problem of the card on the Ramsey phase diagram with depreciation $m$ and discount rate $\\hat\\rho$. (d) Before $T$ the old dynamics hold, after $T$ the economy must be on the new saddle path, and $c$ cannot jump on a date known in advance. Only one $c(0)$ fits all three."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a): ngân sách trọn đời và chiều đủ.",
+    "en": "**Step 1.** (a): the lifetime budget and sufficiency."
+   },
+   "argument": {
+    "vi": "$\\frac d{dt}(qa)=q(w-c)$, nên $q(T)a(T)=a_0+\\int_0^Tq(w-c)dt$. Vì $\\int qw$ hội tụ và $\\int_0^Tqc$ tăng theo $T$, $\\lim q(T)a(T)=W-\\int_0^\\infty qc\\,dt$ tồn tại (có thể là $-\\infty$). Vậy không Ponzi tương đương với $\\int_0^\\infty qc\\,dt\\le W$.\n\nCho $(c,a)$ thỏa (i), (ii) và $\\tilde c$ khả thi với tài sản $\\tilde a$. $u$ lõm, nên\n$$\\int_0^Te^{-\\hat\\rho t}[u(c)-u(\\tilde c)]dt\\ge\\kappa\\int_0^Tq(c-\\tilde c)dt=\\kappa\\big[q(T)\\tilde a(T)-q(T)a(T)\\big].$$\nGiới hạn dưới của vế phải không âm, theo không Ponzi cho $\\tilde a$ và (ii) cho $a$. Nếu $\\tilde c\\ne c$ trên một khoảng, tính lõm chặt làm hiệu lớn hơn một số dương cố định khi $T$ lớn, nên $\\tilde c$ không tối ưu.",
+    "en": "$\\frac d{dt}(qa)=q(w-c)$, so $q(T)a(T)=a_0+\\int_0^Tq(w-c)dt$. Since $\\int qw$ converges and $\\int_0^Tqc$ increases with $T$, $\\lim q(T)a(T)=W-\\int_0^\\infty qc\\,dt$ exists (possibly $-\\infty$). So no-Ponzi is equivalent to $\\int_0^\\infty qc\\,dt\\le W$.\n\nLet $(c,a)$ satisfy (i) and (ii), and let $\\tilde c$ be feasible with assets $\\tilde a$. $u$ is concave, so\n$$\\int_0^Te^{-\\hat\\rho t}[u(c)-u(\\tilde c)]dt\\ge\\kappa\\int_0^Tq(c-\\tilde c)dt=\\kappa\\big[q(T)\\tilde a(T)-q(T)a(T)\\big].$$\nThe lower limit of the right side is nonnegative, by no-Ponzi for $\\tilde a$ and (ii) for $a$. If $\\tilde c\\ne c$ on an interval, strict concavity keeps the difference above a fixed positive number for large $T$, so $\\tilde c$ is not optimal."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a): chiều cần.",
+    "en": "**Step 2.** (a): necessity."
+   },
+   "argument": {
+    "vi": "Cho $(c,a)$ tối ưu, $c>0$. Đặt $\\phi(t)=e^{-\\hat\\rho t}c(t)^{-\\sigma}/q(t)$. Giả sử $\\phi(t_1)>\\phi(t_2)$ tại hai điểm liên tục của $c$. Tăng $c$ một chút trên một khoảng nhỏ quanh $t_1$ và giảm quanh $t_2$ sao cho $\\int qc$ không đổi. Kế hoạch mới khả thi, và đạo hàm của lợi ích theo quy mô thay đổi tỷ lệ với $\\phi(t_1)-\\phi(t_2)>0$ khi các khoảng đủ nhỏ. Mâu thuẫn. Vậy $\\phi$ là hằng số $\\kappa$. Vì $q$ liên tục, $c$ liên tục (sau khi sửa giá trị tại các điểm nhảy). Lấy log rồi đạo hàm: $-\\hat\\rho-\\sigma\\frac{\\dot c}c=-(r-n-g)$, tức (i).\n\nNếu $\\lim qa=W-\\int qc=z>0$, tăng $c$ trên $[0,1]$ sao cho $\\int qc$ tăng ít hơn $z$: vẫn khả thi và tốt hơn. Vậy $z=0$.",
+    "en": "Let $(c,a)$ be optimal with $c>0$. Put $\\phi(t)=e^{-\\hat\\rho t}c(t)^{-\\sigma}/q(t)$. Suppose $\\phi(t_1)>\\phi(t_2)$ at two continuity points of $c$. Raise $c$ slightly on a short interval around $t_1$ and lower it around $t_2$ so that $\\int qc$ is unchanged. The new plan is feasible, and the derivative of utility in the size of the change is proportional to $\\phi(t_1)-\\phi(t_2)>0$ for short enough intervals. Contradiction. So $\\phi$ is a constant $\\kappa$. Since $q$ is continuous, $c$ is continuous (after correcting its values at jump points). Take logs and differentiate: $-\\hat\\rho-\\sigma\\frac{\\dot c}c=-(r-n-g)$, which is (i).\n\nIf $\\lim qa=W-\\int qc=z>0$, raise $c$ on $[0,1]$ so that $\\int qc$ grows by less than $z$: this is feasible and better. So $z=0$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b) và (c).",
+    "en": "**Step 3.** (b) and (c)."
+   },
+   "argument": {
+    "vi": "Bài toán xã hội là bài toán của thẻ Sơ đồ pha Ramsey với $\\delta$ thay bằng $m$ và $\\rho$ thay bằng $\\hat\\rho>0$. Euler của nó là $\\frac{\\dot c}c=\\frac{f'(k)-m-\\hat\\rho}\\sigma=\\frac{f'(k)-\\delta-\\rho-\\sigma g}\\sigma$. Phần (b) của thẻ đó cho đúng một nghiệm, trên đường yên ngựa, hội tụ về $(k^*,c^*)$ với $f'(k^*)=m+\\hat\\rho=\\delta+\\rho+\\sigma g$. Quy tắc vàng là $f'(k_G)=m$, nên $k^*<k_G$ khi và chỉ khi $\\hat\\rho>0$, khi và chỉ khi $r^*=n+g+\\hat\\rho>n+g$.\n\n*Từ cân bằng tới kế hoạch.* Với $a=k$: $\\dot k=(f'(k)-\\delta-n-g)k+f(k)-kf'(k)-c=f(k)-mk-c$. Euler của hộ với $r=f'(k)-\\delta$ là Euler xã hội. Theo (i), $q=e^{-\\hat\\rho t}c^{-\\sigma}/\\kappa$, nên (ii) là $e^{-\\hat\\rho t}u'(c)k\\to0$, điều kiện transversality trong phần (a) của thẻ đó. Vậy đường này là nghiệm xã hội. Nếu $W$ vô hạn, Euler vẫn cần (bước 2 chỉ dời tiêu dùng trong một khoảng hữu hạn), nên $(k,c)$ là một đường của hệ. Hai đường $k=k^*$ và $c=f(k)-mk$ chia mặt phẳng thành bốn miền, và trong mỗi miền $k$, $c$ đơn điệu. Không đường nào rời được hai miền $\\{k<k^*,c>f(k)-mk\\}$ và $\\{k>k^*,c<f(k)-mk\\}$. Vì vậy một đường không hội tụ về $(k^*,c^*)$ có một trong hai kết cục. Hoặc nó vào miền thứ nhất: ở đó $\\dot k<0$ và $\\ddot k=(f'(k)-m)\\dot k-\\dot c<0$, nên $k$ cạn sau thời gian hữu hạn, trái với $k>0$. Hoặc $c\\to0$ và $k\\to\\bar k$ với $f(\\bar k)=m\\bar k$, nên $r\\to f'(\\bar k)-\\delta<n+g$ và $qk\\to\\infty$. Trên đường yên ngựa $W<\\infty$. Trong kết cục thứ hai hộ tăng được $c$ trên $[0,1]$ mà vẫn thỏa không Ponzi, nên kế hoạch không tối ưu. Vậy ở cân bằng $W$ hữu hạn.\n\n*Từ kế hoạch tới cân bằng.* Cho nghiệm xã hội $(k,c)$, đặt $r=f'(k)-\\delta$, $w=f(k)-kf'(k)$, $a=k$. $F$ lõm và thuần nhất bậc $1$, nên hãng tối đa hóa lợi nhuận, bằng $0$. Euler xã hội cho $q=e^{-\\hat\\rho t}(c/c(0))^{-\\sigma}$. $c$ và $w$ hội tụ về số dương, nên $\\int qw<\\infty$ và $qk\\to0$. Theo (a), $(c,k)$ tối ưu với hộ.",
+    "en": "The social problem is the problem of the card on the Ramsey phase diagram with $\\delta$ replaced by $m$ and $\\rho$ by $\\hat\\rho>0$. Its Euler equation is $\\frac{\\dot c}c=\\frac{f'(k)-m-\\hat\\rho}\\sigma=\\frac{f'(k)-\\delta-\\rho-\\sigma g}\\sigma$. Part (b) of that card gives exactly one solution, on the saddle path, which converges to $(k^*,c^*)$ with $f'(k^*)=m+\\hat\\rho=\\delta+\\rho+\\sigma g$. The golden rule is $f'(k_G)=m$, so $k^*<k_G$ if and only if $\\hat\\rho>0$, if and only if $r^*=n+g+\\hat\\rho>n+g$.\n\n*From equilibrium to planner.* With $a=k$: $\\dot k=(f'(k)-\\delta-n-g)k+f(k)-kf'(k)-c=f(k)-mk-c$. The household Euler equation with $r=f'(k)-\\delta$ is the social one. By (i), $q=e^{-\\hat\\rho t}c^{-\\sigma}/\\kappa$, so (ii) reads $e^{-\\hat\\rho t}u'(c)k\\to0$, the transversality condition in part (a) of that card. So the path is the social solution. If $W$ were infinite, Euler would still be necessary (step 2 only moves consumption within a finite interval), so $(k,c)$ is a path of the system. The curves $k=k^*$ and $c=f(k)-mk$ cut the plane into four regions, and in each of them $k$ and $c$ are monotone. No path can leave $\\{k<k^*,c>f(k)-mk\\}$ or $\\{k>k^*,c<f(k)-mk\\}$. So a path that does not converge to $(k^*,c^*)$ has one of two fates. Either it enters the first region: there $\\dot k<0$ and $\\ddot k=(f'(k)-m)\\dot k-\\dot c<0$, so $k$ runs out in finite time, against $k>0$. Or $c\\to0$ and $k\\to\\bar k$ with $f(\\bar k)=m\\bar k$, so $r\\to f'(\\bar k)-\\delta<n+g$ and $qk\\to\\infty$. On the saddle path $W<\\infty$. In the second case the household could raise $c$ on $[0,1]$ without violating no-Ponzi, so the plan is not optimal. Hence $W$ is finite in equilibrium.\n\n*From planner to equilibrium.* Given the social solution $(k,c)$, let $r=f'(k)-\\delta$, $w=f(k)-kf'(k)$, $a=k$. $F$ is concave and homogeneous of degree $1$, so firms maximize profit, which is $0$. The social Euler equation gives $q=e^{-\\hat\\rho t}(c/c(0))^{-\\sigma}$. $c$ and $w$ converge to positive numbers, so $\\int qw<\\infty$ and $qk\\to0$. By (a), $(c,k)$ is optimal for the household."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (d)(i) và (e).",
+    "en": "**Step 4.** (d)(i) and (e)."
+   },
+   "argument": {
+    "vi": "$\\rho$ giảm làm $k^*$ tăng lên $k_1>k^*$, vẫn dưới $k_G$. Theo (b), $c$ nhảy tới đường yên ngựa mới tại $k^*$. Vì $k^*<k_1$, thẻ Sơ đồ pha Ramsey (bước 4) cho $0<c<f(k^*)-mk^*=c^*$ tại đó, và sau đó $k$, $c$ cùng tăng. $f(k)-mk$ tăng dưới $k_G$, nên $c_1>c^*$.\n\nMa trận Jacobi của hệ tại $(k^*,c^*)$ có vết $f'(k^*)-m=\\hat\\rho$ và định thức $c^*f''(k^*)/\\sigma<0$, nên $\\lambda_s$ là nghiệm âm của $\\lambda^2-\\hat\\rho\\lambda+c^*f''(k^*)/\\sigma=0$. Với $f=k^\\alpha$: $-f''(k^*)k^*=(1-\\alpha)f'(k^*)=(1-\\alpha)(r^*+\\delta)$ và $\\frac{c^*}{k^*}=\\frac{r^*+\\delta}\\alpha-m$.",
+    "en": "A lower $\\rho$ raises $k^*$ to $k_1>k^*$, still below $k_G$. By (b), $c$ jumps to the new saddle path at $k^*$. Since $k^*<k_1$, the card on the Ramsey phase diagram (step 4) gives $0<c<f(k^*)-mk^*=c^*$ there, and afterwards $k$ and $c$ both rise. $f(k)-mk$ increases below $k_G$, so $c_1>c^*$.\n\nThe Jacobian of the system at $(k^*,c^*)$ has trace $f'(k^*)-m=\\hat\\rho$ and determinant $c^*f''(k^*)/\\sigma<0$, so $\\lambda_s$ is the negative root of $\\lambda^2-\\hat\\rho\\lambda+c^*f''(k^*)/\\sigma=0$. With $f=k^\\alpha$: $-f''(k^*)k^*=(1-\\alpha)f'(k^*)=(1-\\alpha)(r^*+\\delta)$ and $\\frac{c^*}{k^*}=\\frac{r^*+\\delta}\\alpha-m$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d)(ii): các điều kiện của cân bằng có thuế.",
+    "en": "**Step 5.** (d)(ii): conditions for an equilibrium with the tax."
+   },
+   "argument": {
+    "vi": "Doanh thu thuế trả lại một lần, nên $\\dot k=f(k)-mk-c$ không đổi. Hộ nhận lợi suất $f'(k)-\\delta$ trước $T$ và $(1-\\tau)(f'(k)-\\delta)$ sau $T$. Theo (a)(i), $c$ liên tục với $t>0$, vì $q$ liên tục dù $r$ nhảy; tại $t=0$ thông tin mới tới nên $c$ được chọn lại. Hệ sau $T$ có một trạng thái dừng $k_N<k^*$, $c_N=f(k_N)-mk_N$, là điểm yên ngựa. Lập luận của thẻ Sơ đồ pha Ramsey chỉ dùng việc lợi suất giảm theo $k$, nên đường yên ngựa mới là đồ thị một hàm tăng $c=\\varphi(k)$ trên $(0,\\infty)$, với $\\varphi(k)>f(k)-mk$ khi $k>k_N$, $\\varphi(k)<f(k)-mk$ khi $k<k_N$. Mọi cân bằng phải có $c(T)=\\varphi(k(T))$: theo lập luận ở bước 3, các đường khác làm $k$ cạn, hoặc có $k\\to\\bar k$. Ở $\\bar k$ lợi suất sau thuế cũng nhỏ hơn $n+g$, vì $f'(\\bar k)-\\delta<n+g$ và $n+g\\ge0$, nên $qk\\to\\infty$ và hộ còn tăng được tiêu dùng. Ngược lại, đường như vậy thỏa (i), và lợi suất sau thuế về $\\rho+\\sigma g>n+g$, nên $W<\\infty$ và (ii) đúng. Với $T=0$: $c(0)=\\varphi(k^*)>c^*$.",
+    "en": "Revenue is returned lump sum, so $\\dot k=f(k)-mk-c$ is unchanged. The household earns $f'(k)-\\delta$ before $T$ and $(1-\\tau)(f'(k)-\\delta)$ after $T$. By (a)(i), $c$ is continuous for $t>0$, because $q$ is continuous even when $r$ jumps; at $t=0$ new information arrives and $c$ is chosen afresh. The system after $T$ has one steady state $k_N<k^*$, $c_N=f(k_N)-mk_N$, which is a saddle point. The argument in the card on the Ramsey phase diagram uses only that the return falls with $k$, so the new saddle path is the graph of an increasing function $c=\\varphi(k)$ on $(0,\\infty)$, with $\\varphi(k)>f(k)-mk$ for $k>k_N$ and $\\varphi(k)<f(k)-mk$ for $k<k_N$. Every equilibrium must have $c(T)=\\varphi(k(T))$: by the argument of step 3, on any other path $k$ runs out or $k\\to\\bar k$. At $\\bar k$ the after-tax return is also below $n+g$, because $f'(\\bar k)-\\delta<n+g$ and $n+g\\ge0$, so $qk\\to\\infty$ and the household could still consume more. Conversely, such a path satisfies (i), and the after-tax return tends to $\\rho+\\sigma g>n+g$, so $W<\\infty$ and (ii) holds. For $T=0$: $c(0)=\\varphi(k^*)>c^*$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (d)(ii): đúng một $c(0)$ khi $T>0$.",
+    "en": "**Step 6.** (d)(ii): exactly one $c(0)$ when $T>0$."
+   },
+   "argument": {
+    "vi": "Cho hệ cũ chạy từ $(k^*,c_0)$ với $c_0>c^*$. Khi đó $k$ giảm và $c$ tăng: $c>f(k)-mk$ được giữ vì vế phải giảm theo $k$ dưới $k_G$, và $f'(k)>f'(k^*)$ khi $k<k^*$. So hai điểm đầu $c_0<c_0'$: chừng nào $c'>c$ thì $k'<k$, nên $\\frac{c'}c$ không giảm. Vậy tại $T$, $c$ tăng chặt và $k$ giảm chặt theo $c_0$. Hàm $D(c_0)=c(T)-\\varphi(k(T))$ vì thế tăng chặt, và có nhiều nhất một nghiệm. Với $c_0\\le c^*$: tại $c^*$ nền kinh tế đứng yên, $D=c^*-\\varphi(k^*)<0$, và thấp hơn thì $D$ càng nhỏ.\n\nTồn tại: xét $c_0=\\varphi(k^*)$. Tại một điểm trên đường $\\varphi$, hệ cũ và mới có cùng $\\dot k$, còn $\\frac{\\dot c}c$ của hệ cũ lớn hơn $\\frac{\\tau(f'(k)-\\delta)}\\sigma>0$. Nên đường đi lên phía trên $\\varphi$ ngay và không cắt lại. Vậy $D>0$, hoặc $k$ cạn trước $T$. Trong trường hợp sau, khi $c_0$ tăng tới mức đầu tiên làm $k(T)\\to0$ thì $c(T)\\ge c^*$ còn $\\varphi(k(T))\\to0$, nên cũng có $D>0$. $D$ liên tục, nên có nghiệm $c_0\\in(c^*,\\varphi(k^*))$: bước nhảy dương và nhỏ hơn khi $T=0$. Cuối cùng $c(T)>f(k(T))-mk(T)$ buộc $k(T)>k_N$, nên sau $T$ vốn tiếp tục giảm về $k_N$.",
+    "en": "Run the old system from $(k^*,c_0)$ with $c_0>c^*$. Then $k$ falls and $c$ rises: $c>f(k)-mk$ is preserved because the right side falls with $k$ below $k_G$, and $f'(k)>f'(k^*)$ when $k<k^*$. Compare two starting points $c_0<c_0'$: as long as $c'>c$ one has $k'<k$, so $\\frac{c'}c$ does not fall. Hence at $T$, $c$ is strictly increasing and $k$ strictly decreasing in $c_0$. The function $D(c_0)=c(T)-\\varphi(k(T))$ is therefore strictly increasing and has at most one zero. For $c_0\\le c^*$: at $c^*$ the economy stands still and $D=c^*-\\varphi(k^*)<0$, and lower values make $D$ smaller.\n\nExistence: take $c_0=\\varphi(k^*)$. At a point on the curve $\\varphi$ the old and new systems have the same $\\dot k$, while $\\frac{\\dot c}c$ is larger in the old one by $\\frac{\\tau(f'(k)-\\delta)}\\sigma>0$. So the path moves above $\\varphi$ at once and does not cross back. Hence $D>0$, or $k$ runs out before $T$. In the latter case, as $c_0$ rises to the first value that sends $k(T)\\to0$, $c(T)\\ge c^*$ while $\\varphi(k(T))\\to0$, so again $D>0$ occurs. $D$ is continuous, so there is a zero $c_0\\in(c^*,\\varphi(k^*))$: the jump is positive and smaller than for $T=0$. Finally $c(T)>f(k(T))-mk(T)$ forces $k(T)>k_N$, so after $T$ capital keeps falling towards $k_N$."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Mô hình chu kỳ kinh doanh thực",
+    "en": "Real business cycle models"
+   },
+   "where": {
+    "vi": "Nhờ (b), có thể giải một bài toán tối ưu duy nhất của nhà kế hoạch rồi đọc giá từ sản phẩm biên. Khi thêm thuế, giá cứng hay ngoại ứng, lối tắt này không còn, và phải giải trực tiếp các điều kiện cân bằng như ở (d)(ii).",
+    "en": "Thanks to (b), one can solve a single planning problem and read prices from marginal products. With taxes, sticky prices or externalities the shortcut is gone, and the equilibrium conditions have to be solved directly, as in (d)(ii)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Nordhaus (2006), về Stern Review",
+    "en": "Nordhaus (2006) on the Stern Review"
+   },
+   "where": {
+    "vi": "$r^*=\\rho+\\sigma g$ là trung tâm của tranh luận về chiết khấu thiệt hại khí hậu. Với $\\rho=0{,}1\\%$, $g=1{,}3\\%$: $\\sigma=1$ cho $r=1{,}4\\%$, còn $\\sigma=2{,}25$ cho $3{,}0\\%$. Nordhaus lập luận rằng nếu giữ $\\rho$ gần $0$ thì $\\sigma$ phải cao hơn nhiều mới khớp lợi suất quan sát được.",
+    "en": "$r^*=\\rho+\\sigma g$ is at the center of the debate on discounting climate damages. With $\\rho=0.1\\%$, $g=1.3\\%$: $\\sigma=1$ gives $r=1.4\\%$, and $\\sigma=2.25$ gives $3.0\\%$. Nordhaus argues that if $\\rho$ is kept near $0$, $\\sigma$ has to be much higher to match observed returns."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Tính trung lập của nợ công",
+    "en": "Neutrality of public debt"
+   },
+   "where": {
+    "vi": "Trong (a), thuế một lần chỉ vào $W$ qua giá trị hiện tại. Với một đường chi tiêu công cho trước, trả bằng thuế hôm nay hay vay rồi đánh thuế sau không đổi $W$, nên không đổi $c$. Lập luận cần hộ sống mãi, thuế một lần và không có giới hạn vay chặt.",
+    "en": "In (a) lump-sum taxes enter $W$ only through their present value. For a given path of public spending, paying with taxes today or borrowing and taxing later leaves $W$ and hence $c$ unchanged. The argument needs an infinitely lived household, lump-sum taxes and no tight borrowing limit."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Quên rằng $c$ là trên đơn vị hiệu quả.** Khi $c$ đứng yên, tiêu dùng mỗi người vẫn tăng với tốc độ $g$. Euler theo tiêu dùng mỗi người là $\\frac{r-\\rho}\\sigma$; theo đơn vị hiệu quả phải trừ $g$.",
+   "en": "**Forgetting that $c$ is per efficiency unit.** When $c$ is constant, consumption per person still grows at rate $g$. The Euler equation for consumption per person is $\\frac{r-\\rho}\\sigma$; per efficiency unit, $g$ has to be subtracted."
+  },
+  {
+   "vi": "**Trộn $\\rho$ với $\\rho-n$.** Dòng họ tính mọi thành viên chiết khấu lợi ích đầu người với $\\rho-n$, nhưng $n$ không có trong $r^*=\\rho+\\sigma g$. Nếu mục tiêu là $\\int e^{-\\rho t}u(C/L)dt$ thì $r^*=\\rho+n+\\sigma g$. Cần xem mục tiêu trước khi chép công thức.",
+   "en": "**Mixing $\\rho$ and $\\rho-n$.** A dynasty that counts every member discounts per capita utility at $\\rho-n$, yet $n$ does not appear in $r^*=\\rho+\\sigma g$. If the objective is $\\int e^{-\\rho t}u(C/L)dt$, then $r^*=\\rho+n+\\sigma g$. Check the objective before copying a formula."
+  },
+  {
+   "vi": "**Cho $c$ nhảy vào ngày chính sách có hiệu lực.** Nếu ngày đó đã biết trước, bước nhảy là một cơ hội dời tiêu dùng mà hộ đã bỏ qua. Thứ nhảy tại $T$ là tốc độ tăng của $c$.",
+   "en": "**Letting $c$ jump on the day a policy takes effect.** If that day is known in advance, a jump is an opportunity to shift consumption that the household has missed. What jumps at $T$ is the growth rate of $c$."
+  }
+ ],
+ "prereqs": [
+  "ramsey-phase",
+  "pontryagin",
+  "first-welfare-theorem",
+  "solow"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$f=k^{1/3}$, $\\delta=0{,}05$, $n=0{,}01$, $g=0{,}02$, $\\rho=0{,}02$, $\\sigma=3$. (a) Kiểm tra $\\hat\\rho>0$. Tính $r^*$, $K/Y$ và tỷ lệ tiết kiệm dừng, và so với quy tắc vàng. (b) Tính tốc độ hội tụ, và so với mô hình Solow có cùng trạng thái dừng.",
+    "en": "$f=k^{1/3}$, $\\delta=0.05$, $n=0.01$, $g=0.02$, $\\rho=0.02$, $\\sigma=3$. (a) Check $\\hat\\rho>0$. Compute $r^*$, $K/Y$ and the steady-state saving rate, and compare with the golden rule. (b) Compute the speed of convergence, and compare with a Solow model that has the same steady state."
+   },
+   "hints": [
+    {
+     "vi": "$\\frac KY=\\frac\\alpha{f'(k)}$ và $s=m\\frac KY$.",
+     "en": "$\\frac KY=\\frac\\alpha{f'(k)}$ and $s=m\\frac KY$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\hat\\rho=0{,}01+2\\cdot0{,}02=0{,}05$. $r^*=0{,}02+0{,}06=8\\%$. $\\frac KY=\\frac{1/3}{0{,}13}=2{,}56$, $s^*=0{,}08\\cdot2{,}56=20{,}5\\%$. Quy tắc vàng: $r=3\\%$, $\\frac KY=4{,}17$, $s=33{,}3\\%$.\n\n(b) $-\\frac{f''c^*}\\sigma=\\frac{\\frac23\\cdot0{,}13}3\\,(0{,}39-0{,}08)=0{,}00896$. $\\lambda_s=\\frac{0{,}05-\\sqrt{0{,}0025+0{,}03582}}2=-0{,}0729$: $7{,}3\\%$ một năm, nửa đời $9{,}5$ năm. Solow: $\\frac23\\cdot0{,}08=5{,}3\\%$, $13$ năm. Ở đây tỷ lệ tiết kiệm cao hơn mức dừng khi $k<k^*$ (bài tập 3), nên hội tụ nhanh hơn.",
+    "en": "(a) $\\hat\\rho=0.01+2\\cdot0.02=0.05$. $r^*=0.02+0.06=8\\%$. $\\frac KY=\\frac{1/3}{0.13}=2.56$, $s^*=0.08\\cdot2.56=20.5\\%$. Golden rule: $r=3\\%$, $\\frac KY=4.17$, $s=33.3\\%$.\n\n(b) $-\\frac{f''c^*}\\sigma=\\frac{\\frac23\\cdot0.13}3\\,(0.39-0.08)=0.00896$. $\\lambda_s=\\frac{0.05-\\sqrt{0.0025+0.03582}}2=-0.0729$: $7.3\\%$ a year, a half-life of $9.5$ years. Solow: $\\frac23\\cdot0.08=5.3\\%$, $13$ years. Here the saving rate is above its steady-state value when $k<k^*$ (exercise 3), so convergence is faster."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Chi tiêu công.** Nền kinh tế ở $(k^*,c^*)$. Chính phủ mua $G\\in(0,c^*)$ trên đơn vị hiệu quả, không ảnh hưởng tới lợi ích hay sản xuất, trả bằng thuế một lần. (a) $G$ tăng từ $0$ bất ngờ và vĩnh viễn. Tìm đường đi mới. (b) $G$ tăng bất ngờ tại $0$ nhưng ai cũng biết nó trở về $0$ tại $T$. Mô tả $c$, $k$, $r$ và chứng minh $c(0)$ giảm ít hơn $G$. (c) Nếu chính phủ vay thay vì đánh thuế trong khoảng $[0,T]$ thì có gì khác?",
+    "en": "**Public spending.** The economy is at $(k^*,c^*)$. The government buys $G\\in(0,c^*)$ per efficiency unit, with no effect on utility or production, paid for by lump-sum taxes. (a) $G$ rises from $0$ unexpectedly and permanently. Find the new path. (b) $G$ rises unexpectedly at $0$, but everyone knows that it returns to $0$ at $T$. Describe $c$, $k$, $r$ and show that $c(0)$ falls by less than $G$. (c) What changes if the government borrows instead of taxing during $[0,T]$?"
+   },
+   "hints": [
+    {
+     "vi": "$\\dot k=f(k)-mk-c-G$, và Euler không đổi. Trong (b), $c$ liên tục tại $T$.",
+     "en": "$\\dot k=f(k)-mk-c-G$, and the Euler equation is unchanged. In (b), $c$ is continuous at $T$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $k=k^*$, $c=c^*-G$ là trạng thái dừng của hệ mới: thỏa Euler, thị trường khớp, và (ii) đúng vì $q=e^{-\\hat\\rho t}$. $c$ giảm ngay đúng bằng $G$, còn $k$ và $r$ không đổi. Thuế làm $W$ giảm $\\frac G{\\hat\\rho}$, và hộ trả bằng $\\hat\\rho$ lần số đó mỗi thời điểm.\n\n(b) Tại $T$ nền kinh tế phải ở trên đường yên ngựa cũ $\\varphi_0$, tăng và qua $(k^*,c^*)$. Nếu $c(0)=c^*-G$ thì mọi thứ đứng yên tới $T$ và $c(T)=c^*-G<\\varphi_0(k^*)$: không khớp. Nếu $c(0)<c^*-G$ thì $k$ tăng, $c$ giảm, và $c(T)<\\varphi_0(k(T))$. Nếu $c(0)\\ge c^*$ thì $k$ giảm, $c$ tăng, và $c(T)>c^*>\\varphi_0(k(T))$. Vậy $c^*-G<c(0)<c^*$. Khi đó $\\dot k(0)=c^*-c(0)-G<0$. Tới $T$, $k$ giảm và $c$ tăng dần; sau $T$, cả hai tăng về $(k^*,c^*)$ dọc $\\varphi_0$. Lãi suất tăng dần tới $T$ rồi trở về. Hộ biết gánh nặng là tạm thời nên trải nó ra bằng cách ăn bớt vốn.\n\n(c) Không có gì khác: giá trị hiện tại của thuế bằng giá trị hiện tại của $G$ trong cả hai cách, nên $W$ và các điều kiện cân bằng giữ nguyên. Phần tiết kiệm thêm của hộ đúng bằng lượng nợ mới.",
+    "en": "(a) $k=k^*$, $c=c^*-G$ is the steady state of the new system: it satisfies Euler, markets clear, and (ii) holds since $q=e^{-\\hat\\rho t}$. $c$ falls at once by exactly $G$, while $k$ and $r$ do not change. Taxes lower $W$ by $\\frac G{\\hat\\rho}$, and the household pays $\\hat\\rho$ times that at every date.\n\n(b) At $T$ the economy has to be on the old saddle path $\\varphi_0$, which is increasing and passes through $(k^*,c^*)$. If $c(0)=c^*-G$, nothing moves until $T$ and $c(T)=c^*-G<\\varphi_0(k^*)$: no match. If $c(0)<c^*-G$, $k$ rises, $c$ falls, and $c(T)<\\varphi_0(k(T))$. If $c(0)\\ge c^*$, $k$ falls, $c$ rises, and $c(T)>c^*>\\varphi_0(k(T))$. So $c^*-G<c(0)<c^*$. Then $\\dot k(0)=c^*-c(0)-G<0$. Until $T$, $k$ falls and $c$ rises gradually; after $T$ both rise towards $(k^*,c^*)$ along $\\varphi_0$. The interest rate climbs until $T$ and then returns. The household knows that the burden is temporary and spreads it by running down capital.\n\n(c) Nothing: the present value of taxes equals the present value of $G$ in both cases, so $W$ and the equilibrium conditions are the same. The extra saving of the household equals the new debt."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Khi nào tỷ lệ tiết kiệm của Solow là tối ưu?** $f=k^\\alpha$, $\\hat\\rho>0$, $s=1-\\frac cy$ trên đường yên ngựa, và $s^*$ là giá trị dừng. (a) Chứng minh $s^*=\\frac{\\alpha m}{\\delta+\\rho+\\sigma g}$. (b) Tìm phương trình của $z=\\frac cy$, và chứng minh $s$ không đổi dọc cả đường đi khi $s^*=\\frac1\\sigma$. (c) Cho $k_0<k^*$. Chứng minh $s$ giảm dần khi $s^*<\\frac1\\sigma$ và tăng dần khi $s^*>\\frac1\\sigma$.",
+    "en": "**When is a constant Solow saving rate optimal?** $f=k^\\alpha$, $\\hat\\rho>0$, $s=1-\\frac cy$ on the saddle path, and $s^*$ is its steady-state value. (a) Show that $s^*=\\frac{\\alpha m}{\\delta+\\rho+\\sigma g}$. (b) Find the equation of $z=\\frac cy$, and show that $s$ is constant along the whole path when $s^*=\\frac1\\sigma$. (c) Let $k_0<k^*$. Show that $s$ falls over time when $s^*<\\frac1\\sigma$ and rises when $s^*>\\frac1\\sigma$."
+   },
+   "hints": [
+    {
+     "vi": "$\\frac{\\dot z}z=\\frac{\\dot c}c-\\alpha\\frac{\\dot k}k$ và $\\frac{\\dot k}k=(1-z)k^{\\alpha-1}-m$.",
+     "en": "$\\frac{\\dot z}z=\\frac{\\dot c}c-\\alpha\\frac{\\dot k}k$ and $\\frac{\\dot k}k=(1-z)k^{\\alpha-1}-m$."
+    },
+    {
+     "vi": "(c) $k^{\\alpha-1}$ giảm theo thời gian. Nếu $\\dot z$ đã sai dấu thì nó giữ dấu đó mãi.",
+     "en": "(c) $k^{\\alpha-1}$ falls over time. Once $\\dot z$ has the wrong sign, it keeps it forever."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $s^*=\\frac{mk^*}{f(k^*)}=\\frac{\\alpha m}{f'(k^*)}$. Thay $f'(k^*)=\\delta+\\rho+\\sigma g=:R$.\n\n(b) Thay vào gợi ý:\n$$\\frac{\\dot z}z=\\alpha k^{\\alpha-1}\\Big[z-\\Big(1-\\frac1\\sigma\\Big)\\Big]+R\\Big(s^*-\\frac1\\sigma\\Big).$$\nKhi $s^*=\\frac1\\sigma$, $z=1-\\frac1\\sigma$ làm vế phải bằng $0$. Khi đó $\\dot k=\\frac1\\sigma k^\\alpha-mk$ là phương trình Solow, hội tụ về $k^*$, và $c=(1-\\frac1\\sigma)k^\\alpha$ thỏa Euler. Theo tính duy nhất ở (b) của định lý, đây là đường yên ngựa. (Vì $s^*<\\alpha<1$, trường hợp này cần $\\sigma>\\frac1\\alpha$.)\n\n(c) Cho $s^*<\\frac1\\sigma$, nên hằng số cuối âm, và $z\\to1-s^*>1-\\frac1\\sigma$. $k$ tăng, nên $k^{\\alpha-1}$ giảm. Nếu có lúc $z\\le1-\\frac1\\sigma$ thì $\\frac{\\dot z}z\\le R(s^*-\\frac1\\sigma)<0$ từ đó về sau, và $z\\to0$: mâu thuẫn. Vậy ngoặc vuông luôn dương. Nếu có lúc $\\dot z\\le0$, thì từ đó $z$ không tăng và $k^{\\alpha-1}$ giảm, nên vế phải giảm chặt và cuối cùng nhỏ hơn một số âm cố định, trái với $z$ hội tụ về số dương. Vậy $\\dot z>0$: $s$ giảm. Khi $s^*>\\frac1\\sigma$, mọi dấu đảo lại: ngoặc luôn âm, vì nếu không $\\frac{\\dot z}z\\ge R(s^*-\\frac1\\sigma)>0$ mãi và $z$ vượt $1$, tức $k$ giảm; và nếu có lúc $\\dot z\\ge0$ thì vế phải tăng chặt và $z$ không hội tụ. Vậy $s$ tăng. Trong bài tập 1, $s^*=0{,}205<\\frac13$, nên $s$ giảm dần từ trên xuống.",
+    "en": "(a) $s^*=\\frac{mk^*}{f(k^*)}=\\frac{\\alpha m}{f'(k^*)}$. Substitute $f'(k^*)=\\delta+\\rho+\\sigma g=:R$.\n\n(b) Substitute in the hint:\n$$\\frac{\\dot z}z=\\alpha k^{\\alpha-1}\\Big[z-\\Big(1-\\frac1\\sigma\\Big)\\Big]+R\\Big(s^*-\\frac1\\sigma\\Big).$$\nWhen $s^*=\\frac1\\sigma$, $z=1-\\frac1\\sigma$ makes the right side $0$. Then $\\dot k=\\frac1\\sigma k^\\alpha-mk$ is a Solow equation that converges to $k^*$, and $c=(1-\\frac1\\sigma)k^\\alpha$ satisfies Euler. By the uniqueness in (b) of the theorem this is the saddle path. (Since $s^*<\\alpha<1$, this case needs $\\sigma>\\frac1\\alpha$.)\n\n(c) Let $s^*<\\frac1\\sigma$, so the last constant is negative and $z\\to1-s^*>1-\\frac1\\sigma$. $k$ rises, so $k^{\\alpha-1}$ falls. If at some date $z\\le1-\\frac1\\sigma$, then $\\frac{\\dot z}z\\le R(s^*-\\frac1\\sigma)<0$ from then on and $z\\to0$: contradiction. So the bracket is always positive. If at some date $\\dot z\\le0$, then from there $z$ does not rise and $k^{\\alpha-1}$ falls, so the right side falls strictly and ends up below a fixed negative number, against convergence of $z$ to a positive number. So $\\dot z>0$: $s$ falls. When $s^*>\\frac1\\sigma$ all signs are reversed: the bracket is always negative, since otherwise $\\frac{\\dot z}z\\ge R(s^*-\\frac1\\sigma)>0$ forever and $z$ would exceed $1$, which means that $k$ falls; and if at some date $\\dot z\\ge0$, the right side rises strictly and $z$ does not converge. So $s$ rises. In exercise 1, $s^*=0.205<\\frac13$, so $s$ falls gradually from above."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "acemoglu-14452-ramsey",
+   "ch": "",
+   "section": "",
+   "result": "No-Ponzi, Euler and transversality, equilibrium",
+   "pdf_page": 40,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "acemoglu-14452-ramsey",
+   "ch": "",
+   "section": "",
+   "result": "Equivalence with the planner, steady state with growth, capital taxes",
+   "pdf_page": 51,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "nordhaus-2006-stern",
+   "ch": "",
+   "section": "",
+   "result": "Ramsey equation and alternative calibration",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "koopmans-1963",
+   "ch": "",
+   "section": "",
+   "result": "Optimal growth: saddle path and discounting",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "judd-1985",
+   "ch": "",
+   "section": "",
+   "result": "Anticipated and unanticipated tax changes",
+   "pdf_page": null,
+   "printed_page": 298,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$k,\\ c,\\ a,\\ w$",
+   "meaning": {
+    "vi": "vốn, tiêu dùng, tài sản, tiền lương trên đơn vị lao động hiệu quả $AL$",
+    "en": "capital, consumption, assets, wage per unit of effective labor $AL$"
+   }
+  },
+  {
+   "symbol": "$\\hat\\rho$",
+   "meaning": {
+    "vi": "$\\rho-n-(1-\\sigma)g$, tỷ lệ chiết khấu trong đơn vị hiệu quả",
+    "en": "$\\rho-n-(1-\\sigma)g$, the discount rate in efficiency units"
+   }
+  },
+  {
+   "symbol": "$q(t)$",
+   "meaning": {
+    "vi": "giá tại $0$ của một đơn vị tài sản trên đơn vị hiệu quả ở $t$",
+    "en": "the date $0$ price of a unit of assets per efficiency unit at $t$"
+   }
+  },
+  {
+   "symbol": "$\\varphi$",
+   "meaning": {
+    "vi": "đường yên ngựa của hệ có thuế",
+    "en": "saddle path of the system with the tax"
+   }
+  }
+ ],
+ "viz": "ramsey-equilibrium"
+}

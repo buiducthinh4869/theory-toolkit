@@ -280,6 +280,96 @@
 "status": "to_check"
 },
 {
+"card": "balanced-growth-uzawa",
+"source_id": "schlicht-2006",
+"ch": "",
+"section": "",
+"result": "Theorem: Harrod-neutral representation along the path",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "balanced-growth-uzawa",
+"source_id": "jones-scrimgeour-2008",
+"ch": "",
+"section": "2",
+"result": "Theorem 2.1 and the Cobb–Douglas remark",
+"pdf_page": null,
+"printed_page": 4,
+"status": "verified"
+},
+{
+"card": "balanced-growth-uzawa",
+"source_id": "acemoglu-14452-solow",
+"ch": "",
+"section": "",
+"result": "Uzawa's theorem and implications for factor shares",
+"pdf_page": 65,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "balanced-growth-uzawa",
+"source_id": "boppart-krusell-2020",
+"ch": "",
+"section": "",
+"result": "Theorem 1",
+"pdf_page": null,
+"printed_page": 22,
+"status": "verified"
+},
+{
+"card": "balanced-growth-uzawa",
+"source_id": "greenwood-hercowitz-krusell-1997",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 342,
+"status": "verified"
+},
+{
+"card": "balanced-growth-uzawa",
+"source_id": "karabarbounis-neiman-2014",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 61,
+"status": "verified"
+},
+{
+"card": "balanced-growth-uzawa",
+"source_id": "grossman-helpman-oberfield-sampson-2017",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "balanced-growth-uzawa",
+"source_id": "uzawa-1961",
+"ch": "",
+"section": "",
+"result": "Neutral inventions and steady growth",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "balanced-growth-uzawa",
+"source_id": "king-plosser-rebelo-1988",
+"ch": "",
+"section": "",
+"result": "Preferences consistent with balanced growth",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "banach-fixed-point",
 "source_id": "lebl",
 "ch": "",
@@ -3680,6 +3770,76 @@
 "status": "to_check"
 },
 {
+"card": "olg-diamond",
+"source_id": "diamond-1965",
+"ch": "",
+"section": "9, 10",
+"result": "Competitive solution and its possible inefficiency; Cobb–Douglas example",
+"pdf_page": null,
+"printed_page": 1134,
+"status": "verified"
+},
+{
+"card": "olg-diamond",
+"source_id": "diamond-1965",
+"ch": "",
+"section": "14",
+"result": "Effect of internal debt on utility, equation (29)",
+"pdf_page": null,
+"printed_page": 1143,
+"status": "verified"
+},
+{
+"card": "olg-diamond",
+"source_id": "abel-mankiw-summers-zeckhauser-1989",
+"ch": "",
+"section": "",
+"result": "Proposition 1 (cash-flow criterion) and Tables 1, 3",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "olg-diamond",
+"source_id": "chattopadhyay-2008",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "olg-diamond",
+"source_id": "blanchard-2019",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "olg-diamond",
+"source_id": "tirole-1985",
+"ch": "",
+"section": "",
+"result": "Proposition 1",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "olg-diamond",
+"source_id": "cass-1972",
+"ch": "",
+"section": "",
+"result": "Criterion for capital overaccumulation",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "oligopoly",
 "source_id": "dgt-1979",
 "ch": "",
@@ -4288,6 +4448,56 @@
 "pdf_page": null,
 "printed_page": null,
 "status": "verified"
+},
+{
+"card": "ramsey-equilibrium",
+"source_id": "acemoglu-14452-ramsey",
+"ch": "",
+"section": "",
+"result": "No-Ponzi, Euler and transversality, equilibrium",
+"pdf_page": 40,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ramsey-equilibrium",
+"source_id": "acemoglu-14452-ramsey",
+"ch": "",
+"section": "",
+"result": "Equivalence with the planner, steady state with growth, capital taxes",
+"pdf_page": 51,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ramsey-equilibrium",
+"source_id": "nordhaus-2006-stern",
+"ch": "",
+"section": "",
+"result": "Ramsey equation and alternative calibration",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ramsey-equilibrium",
+"source_id": "koopmans-1963",
+"ch": "",
+"section": "",
+"result": "Optimal growth: saddle path and discounting",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "ramsey-equilibrium",
+"source_id": "judd-1985",
+"ch": "",
+"section": "",
+"result": "Anticipated and unanticipated tax changes",
+"pdf_page": null,
+"printed_page": 298,
+"status": "to_check"
 },
 {
 "card": "ramsey-phase",
@@ -5128,6 +5338,86 @@
 "pdf_page": null,
 "printed_page": null,
 "status": "to_check"
+},
+{
+"card": "solow",
+"source_id": "solow-1956",
+"ch": "",
+"section": "III",
+"result": "Equation (6), stability, multiple and missing equilibria",
+"pdf_page": null,
+"printed_page": 69,
+"status": "verified"
+},
+{
+"card": "solow",
+"source_id": "solow-1956",
+"ch": "",
+"section": "IV",
+"result": "Examples 2 and 3: Cobb–Douglas and CES",
+"pdf_page": null,
+"printed_page": 76,
+"status": "verified"
+},
+{
+"card": "solow",
+"source_id": "acemoglu-14452-solow",
+"ch": "",
+"section": "",
+"result": "Steady state, golden rule, dynamic inefficiency, global stability",
+"pdf_page": 26,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "solow",
+"source_id": "mankiw-romer-weil-1992",
+"ch": "",
+"section": "",
+"result": "Steady-state equation, Table II, convergence rate",
+"pdf_page": null,
+"printed_page": 410,
+"status": "verified"
+},
+{
+"card": "solow",
+"source_id": "hall-jones-1999",
+"ch": "",
+"section": "",
+"result": "Equation (3) and levels accounting",
+"pdf_page": null,
+"printed_page": 88,
+"status": "verified"
+},
+{
+"card": "solow",
+"source_id": "caselli-2005",
+"ch": "",
+"section": "2.2",
+"result": "Table 1 (success of the factor-only model)",
+"pdf_page": 9,
+"printed_page": 9,
+"status": "verified"
+},
+{
+"card": "solow",
+"source_id": "kremer-willis-you-2021",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "solow",
+"source_id": "caselli-esquivel-lefort-1996",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
 },
 {
 "card": "spectral-theorem",

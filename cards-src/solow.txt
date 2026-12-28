@@ -1,0 +1,304 @@
+@@ id solow | solow | 2 | 2.5 | 1 | fixed-point-stability-1d homogeneous-functions linear-ode
+@@ title
+Mô hình tăng trưởng Solow
+===
+The Solow growth model
+@@ hook
+Một nước nâng tỷ lệ đầu tư từ $20\%$ lên $30\%$ sản lượng. Cuối cùng nó giàu thêm bao nhiêu, mất bao lâu, và có tăng trưởng nhanh hơn mãi mãi không?
+===
+A country raises investment from $20\%$ to $30\%$ of output. How much richer does it end up, how long does that take, and does it grow faster forever?
+@@ intuition
+Mỗi năm một phần sản lượng trở thành vốn mới. Cùng lúc đó vốn cũ hỏng đi, số lao động tăng và mỗi người làm việc hiệu quả hơn, nên phải có một lượng đầu tư chỉ để giữ nguyên vốn trên mỗi đơn vị lao động hiệu quả. Khi vốn còn ít, mỗi đơn vị vốn tạo ra nhiều sản lượng và đầu tư vượt mức phải bù. Khi vốn đã nhiều, đầu tư không theo kịp. Hai lực cân nhau tại đúng một điểm.
+
+Vì vậy tiết kiệm nhiều hơn nâng mức thu nhập, không nâng tốc độ tăng dài hạn. Tốc độ dài hạn đến từ tiến bộ kỹ thuật, mà mô hình này coi là cho trước. Cũng có thể tiết kiệm quá nhiều: vốn lớn tới mức phần sản lượng nó tạo thêm không đủ để duy trì chính nó.
+===
+Every year part of output becomes new capital. At the same time old capital wears out, the labor force grows and each worker becomes more efficient, so some investment is needed just to keep capital per unit of effective labor constant. When capital is scarce, each unit produces a lot and investment exceeds what is needed. When capital is abundant, investment falls short. The two forces balance at exactly one point.
+
+So a higher saving rate raises the level of income and leaves long-run growth unchanged. Long-run growth comes from technical progress, which this model takes as given. It is also possible to save too much: capital can be so large that the extra output it yields does not cover its own upkeep.
+@@ def hàm sản xuất tân cổ điển | neoclassical production function
+$F(K,E)$ liên tục trên $\mathbb{R}^2_+$, không âm, thuần nhất bậc $1$, khả vi liên tục cấp hai trên $\mathbb{R}^2_{++}$ với $F_K>0$, $F_{KK}<0$, và thỏa **Inada**: với mỗi $E>0$, $\lim_{K\to0}F_K=\infty$, $\lim_{K\to\infty}F_K=0$.
+===
+$F(K,E)$ is continuous on $\mathbb{R}^2_+$, nonnegative, homogeneous of degree $1$, twice continuously differentiable on $\mathbb{R}^2_{++}$ with $F_K>0$, $F_{KK}<0$, and satisfies **Inada**: for each $E>0$, $\lim_{K\to0}F_K=\infty$ and $\lim_{K\to\infty}F_K=0$.
+@@ def mô hình Solow | the Solow model
+$Y=F(K,AL)$, $\dot L=nL$, $\dot A=gA$, $\dot K=sY-\delta K$, với $s$ không đổi. Đặt $k=\dfrac K{AL}$, $f(k)=F(k,1)$, $y=f(k)$, $\alpha(k)=\dfrac{kf'(k)}{f(k)}$, và $m=n+g+\delta$. $\alpha(k)$ là phần thu nhập của vốn khi vốn được trả theo sản phẩm biên. $m$ là tỷ lệ đầu tư trên vốn cần có để $k$ không đổi.
+===
+$Y=F(K,AL)$, $\dot L=nL$, $\dot A=gA$, $\dot K=sY-\delta K$, with $s$ constant. Let $k=\dfrac K{AL}$, $f(k)=F(k,1)$, $y=f(k)$, $\alpha(k)=\dfrac{kf'(k)}{f(k)}$ and $m=n+g+\delta$. $\alpha(k)$ is the income share of capital when capital is paid its marginal product. $m$ is the investment per unit of capital that keeps $k$ constant.
+@@ def kém hiệu quả động | dynamic inefficiency
+Một đường khả thi từ $k_0$ gồm $k\ge0$ liên tục và $c\ge0$ liên tục từng khúc với $k(0)=k_0$, $\dot k=f(k)-mk-c$. Nó kém hiệu quả động nếu có một đường khả thi khác từ cùng $k_0$ cho tiêu dùng không thấp hơn ở mọi thời điểm và cao hơn trên một khoảng thời gian. Đường đi Solow có $c=(1-s)f(k)$.
+===
+A feasible path from $k_0$ consists of a continuous $k\ge0$ and a piecewise continuous $c\ge0$ with $k(0)=k_0$ and $\dot k=f(k)-mk-c$. It is dynamically inefficient if another feasible path from the same $k_0$ gives consumption that is no lower at any date and higher on some interval. The Solow path has $c=(1-s)f(k)$.
+@@ statement
+Cho $F$ tân cổ điển, $0<s<1$, $m>0$ và $k(0)=k_0>0$.
+
+(a) **Trạng thái dừng.** Có đúng một $k^*>0$ với $sf(k^*)=mk^*$. Từ mọi $k_0>0$, nghiệm của $\dot k=sf(k)-mk$ tồn tại với mọi $t\ge0$, đơn điệu và tiến về $k^*$. Tại $k^*$: $\dfrac KY=\dfrac sm$, $Y$ tăng với tốc độ $n+g$, và $\dfrac YL$ tăng với tốc độ $g$ dù $s$ là bao nhiêu. Với thời gian rời rạc, $k_{t+1}=G(k_t)=\dfrac{sf(k_t)+(1-\delta)k_t}{(1+n)(1+g)}$ $n,g>-1$ và $0\le\delta\le1$, kết luận giữ nguyên với $m=(1+n)(1+g)-1+\delta$, trong đó $Y$ được nhân với $(1+n)(1+g)$ mỗi kỳ.
+
+(b) **So sánh tĩnh và quy tắc vàng.** $k^*$ chỉ phụ thuộc $s/m$. Với $y^*=f(k^*)$,
+$$\frac{\partial\ln y^*}{\partial\ln s}=-\frac{\partial\ln y^*}{\partial\ln m}=\frac{\alpha(k^*)}{1-\alpha(k^*)}.$$
+Tiêu dùng dừng $(1-s)f(k^*)$ lớn nhất tại đúng một tỷ lệ tiết kiệm $s_G$. Trạng thái dừng $k_G$ của nó thỏa $f'(k_G)=n+g+\delta$, và $s_G=\alpha(k_G)$. Với mọi $k_0>0$, đường đi Solow kém hiệu quả động khi và chỉ khi $s>s_G$.
+
+(c) **Tốc độ hội tụ.** Đặt $\lambda=(1-\alpha(k^*))(n+g+\delta)$. Với mọi $k_0\ne k^*$, $e^{\lambda t}(k(t)-k^*)$ tiến về một số hữu hạn khác $0$. Khi $f(k)=k^\alpha$ có công thức đúng, với $x=K/Y$:
+$$x(t)=\frac sm+\Big(x(0)-\frac sm\Big)e^{-\lambda t},\qquad\lambda=(1-\alpha)(n+g+\delta).$$
+
+(d) **Hội tụ có điều kiện.** $\dot k/k$ giảm chặt theo $k$, và trên $(0,k^*]$ thì $\dot y/y$ cũng giảm chặt theo $k$. Khi $f(k)=k^\alpha$, thu nhập trên lao động $\tilde y=Y/L$ thỏa
+$$\frac1T\ln\frac{\tilde y(T)}{\tilde y(0)}=g+\frac{1-e^{-\lambda T}}T\Big[\ln A(0)+\frac{\alpha}{1-\alpha}\ln\frac{s}{n+g+\delta}-\ln\tilde y(0)\Big]$$
+với sai số cỡ bình phương của $\ln(y(0)/y^*)$.
+
+(e) **Bằng chứng giữa các nước.** (Trích dẫn.) Mankiw, Romer và Weil (1992), $98$ nước: hồi quy $\ln\tilde y$ theo $\ln s$ và $\ln(n+g+\delta)$ có $R^2$ khoảng $0{,}59$, nhưng $\alpha$ suy ra là $0{,}60$. Thêm vốn con người: $R^2$ khoảng $0{,}78$, các phần thu nhập suy ra là $0{,}31$ cho vốn vật chất và $0{,}28$ cho vốn con người. Hall và Jones (1999), với $\alpha=\tfrac13$: năm nước giàu nhất có sản lượng trên lao động gấp $31{,}7$ lần năm nước nghèo nhất, trong đó $K/Y$ góp hệ số $1{,}8$, vốn con người $2{,}2$, năng suất $8{,}3$. Caselli (2005): vốn vật chất và vốn con người giải thích khoảng $40\%$ phương sai của log thu nhập.
+===
+Let $F$ be neoclassical, $0<s<1$, $m>0$ and $k(0)=k_0>0$.
+
+(a) **Steady state.** There is exactly one $k^*>0$ with $sf(k^*)=mk^*$. From every $k_0>0$ the solution of $\dot k=sf(k)-mk$ exists for all $t\ge0$, is monotone and tends to $k^*$. At $k^*$: $\dfrac KY=\dfrac sm$, $Y$ grows at rate $n+g$, and $\dfrac YL$ grows at rate $g$ whatever $s$ is. In discrete time, $k_{t+1}=G(k_t)=\dfrac{sf(k_t)+(1-\delta)k_t}{(1+n)(1+g)}$ with $n,g>-1$ and $0\le\delta\le1$, the same conclusions hold with $m=(1+n)(1+g)-1+\delta$, where $Y$ is multiplied by $(1+n)(1+g)$ each period.
+
+(b) **Comparative statics and the golden rule.** $k^*$ depends only on $s/m$. With $y^*=f(k^*)$,
+$$\frac{\partial\ln y^*}{\partial\ln s}=-\frac{\partial\ln y^*}{\partial\ln m}=\frac{\alpha(k^*)}{1-\alpha(k^*)}.$$
+Steady-state consumption $(1-s)f(k^*)$ is largest at exactly one saving rate $s_G$. Its steady state $k_G$ satisfies $f'(k_G)=n+g+\delta$, and $s_G=\alpha(k_G)$. For every $k_0>0$ the Solow path is dynamically inefficient if and only if $s>s_G$.
+
+(c) **Speed of convergence.** Let $\lambda=(1-\alpha(k^*))(n+g+\delta)$. For every $k_0\ne k^*$, $e^{\lambda t}(k(t)-k^*)$ tends to a finite nonzero number. When $f(k)=k^\alpha$ there is an exact formula, with $x=K/Y$:
+$$x(t)=\frac sm+\Big(x(0)-\frac sm\Big)e^{-\lambda t},\qquad\lambda=(1-\alpha)(n+g+\delta).$$
+
+(d) **Conditional convergence.** $\dot k/k$ is strictly decreasing in $k$, and on $(0,k^*]$ so is $\dot y/y$. When $f(k)=k^\alpha$, income per worker $\tilde y=Y/L$ satisfies
+$$\frac1T\ln\frac{\tilde y(T)}{\tilde y(0)}=g+\frac{1-e^{-\lambda T}}T\Big[\ln A(0)+\frac{\alpha}{1-\alpha}\ln\frac{s}{n+g+\delta}-\ln\tilde y(0)\Big]$$
+up to an error of the order of the square of $\ln(y(0)/y^*)$.
+
+(e) **Evidence across countries.** (Cited.) Mankiw, Romer and Weil (1992), $98$ countries: a regression of $\ln\tilde y$ on $\ln s$ and $\ln(n+g+\delta)$ has an $R^2$ of about $0.59$, but the implied $\alpha$ is $0.60$. With human capital added, $R^2$ is about $0.78$ and the implied income shares are $0.31$ for physical and $0.28$ for human capital. Hall and Jones (1999), with $\alpha=\tfrac13$: output per worker in the five richest countries is $31.7$ times that in the five poorest, to which $K/Y$ contributes a factor $1.8$, human capital $2.2$ and productivity $8.3$. Caselli (2005): physical and human capital account for about $40\%$ of the variance of log income.
+@@ cond inada | Inada: $F_K\to\infty$ khi $K\to0$ và $F_K\to0$ khi $K\to\infty$ | Inada: $F_K\to\infty$ as $K\to0$ and $F_K\to0$ as $K\to\infty$
+@@ role
+Đưa sản phẩm bình quân $f(k)/k$ đi từ $\infty$ về $0$, nên đường đầu tư chắc chắn cắt đường phải bù. Nó cho sự tồn tại.
+===
+It takes the average product $f(k)/k$ from $\infty$ down to $0$, so the investment curve must cross the break-even line. It delivers existence.
+@@ counter
+CES với độ co giãn thay thế $\varepsilon$: $f(k)=\big[\tfrac12k^{(\varepsilon-1)/\varepsilon}+\tfrac12\big]^{\varepsilon/(\varepsilon-1)}$, và $m=0{,}08$. Với $\varepsilon=2$, $f(k)/k=\tfrac14(1+k^{-1/2})^2$ giảm về $\tfrac14$, không về $0$. Nếu $s=0{,}4$ thì $\dot k/k>0{,}4\cdot\tfrac14-0{,}08=0{,}02$ mãi mãi: không có trạng thái dừng, và tiết kiệm nâng tốc độ tăng dài hạn. Ngưỡng là $s=0{,}32$. Với $\varepsilon=\tfrac12$, $f(k)/k=\tfrac2{1+k}<2$. Nếu $s=0{,}03$ thì $\dot k/k<0{,}06-0{,}08=-0{,}02$, và $k\to0$. Ngưỡng là $s=0{,}04$.
+===
+CES with elasticity of substitution $\varepsilon$: $f(k)=\big[\tfrac12k^{(\varepsilon-1)/\varepsilon}+\tfrac12\big]^{\varepsilon/(\varepsilon-1)}$, and $m=0.08$. For $\varepsilon=2$, $f(k)/k=\tfrac14(1+k^{-1/2})^2$ falls to $\tfrac14$, not to $0$. If $s=0.4$, then $\dot k/k>0.4\cdot\tfrac14-0.08=0.02$ forever: there is no steady state, and saving raises long-run growth. The threshold is $s=0.32$. For $\varepsilon=\tfrac12$, $f(k)/k=\tfrac2{1+k}<2$. If $s=0.03$, then $\dot k/k<0.06-0.08=-0.02$ and $k\to0$. The threshold is $s=0.04$.
+@@ weaker
+Với $f$ lõm chặt, $k^*>0$ tồn tại khi và chỉ khi $\lim_{k\to0}\frac{f(k)}k>\frac ms>\lim_{k\to\infty}\frac{f(k)}k$. Với CES có trọng số $a$ của vốn, giới hạn hữu hạn khác $0$ là $a^{\varepsilon/(\varepsilon-1)}$, ở $k\to\infty$ khi $\varepsilon>1$ và ở $k\to0$ khi $\varepsilon<1$.
+===
+For strictly concave $f$, some $k^*>0$ exists if and only if $\lim_{k\to0}\frac{f(k)}k>\frac ms>\lim_{k\to\infty}\frac{f(k)}k$. For a CES function with weight $a$ on capital the finite nonzero limit is $a^{\varepsilon/(\varepsilon-1)}$, at $k\to\infty$ when $\varepsilon>1$ and at $k\to0$ when $\varepsilon<1$.
+@@ cond diminish | Sản phẩm biên của vốn giảm: $F_{KK}<0$ | Diminishing marginal product of capital: $F_{KK}<0$
+@@ role
+Làm $f(k)/k$ giảm chặt, nên hai đường cắt nhau đúng một lần và $k$ luôn đi về giao điểm đó.
+===
+It makes $f(k)/k$ strictly decreasing, so the two lines cross exactly once and $k$ always moves towards the crossing.
+@@ counter
+Năng suất chung tăng khi vốn bình quân đủ lớn: $f(k)=B(k)\sqrt k$ với $B(k)=\max\{1,\ 4-7{,}5/\sqrt k\}$, tức $f(k)=\max\{\sqrt k,\ 4\sqrt k-7{,}5\}$. Lấy $s=0{,}2$, $m=0{,}1$. Có ba trạng thái dừng $k=4;\ 9;\ 25$, với $f=2;\ 4{,}5;\ 12{,}5$. Từ dưới $9$ nền kinh tế về $4$, từ trên $9$ nó về $25$: một bẫy nghèo. $f'$ vẫn đi từ $\infty$ về $0$, nhưng nhảy từ $0{,}2$ lên $0{,}8$ tại $k=6{,}25$. Một ví dụ khác, nhưng vi phạm cả Inada, là $f(k)=Ak$ với $sA>m$: $k$ tăng mãi.
+===
+Overall productivity rises once average capital is large enough: $f(k)=B(k)\sqrt k$ with $B(k)=\max\{1,\ 4-7.5/\sqrt k\}$, that is $f(k)=\max\{\sqrt k,\ 4\sqrt k-7.5\}$. Take $s=0.2$, $m=0.1$. There are three steady states $k=4,\ 9,\ 25$, with $f=2,\ 4.5,\ 12.5$. From below $9$ the economy goes to $4$, from above $9$ it goes to $25$: a poverty trap. $f'$ still runs from $\infty$ to $0$, but it jumps from $0.2$ to $0.8$ at $k=6.25$. Another example, which violates Inada as well, is $f(k)=Ak$ with $sA>m$: $k$ grows forever.
+@@ weaker
+Không cần $f$ lõm: chỉ cần $f(k)/k$ giảm chặt. Khi $F$ thuần nhất bậc $1$, điều đó có nghĩa là $F_E\ge0$ và $F_E$ không bằng $0$ trên cả một khoảng nào của $k$. Vì vậy bẫy nghèo với $s$ không đổi phải đến từ ngoài công nghệ của từng hãng: ngoại ứng như $B(k)$, tiết kiệm hoặc sinh đẻ phụ thuộc thu nhập.
+===
+Concavity of $f$ is not needed: it is enough that $f(k)/k$ is strictly decreasing. When $F$ is homogeneous of degree $1$ this means that $F_E\ge0$ and that $F_E$ is not $0$ on a whole interval of $k$. So a poverty trap with constant $s$ has to come from outside the technology of the single firm: an externality such as $B(k)$, or saving or fertility that depends on income.
+@@ cond - | $F$ thuần nhất bậc $1$ theo $(K,AL)$ | $F$ is homogeneous of degree $1$ in $(K,AL)$
+@@ role
+Cho phép mô tả cả nền kinh tế bằng một biến $k$, dù $K$, $L$, $A$ đều tăng.
+===
+It lets a single variable $k$ describe the whole economy although $K$, $L$ and $A$ all grow.
+@@ counter
+Thêm đất cố định: $Y=K^{1/3}(AL)^{1/3}$, lợi suất giảm theo $(K,AL)$. Trên đường có $K/Y$ không đổi, $g_Y=\tfrac13g_Y+\tfrac13(n+g)$, nên $g_Y=\tfrac{n+g}2$ và $Y/L$ tăng với tốc độ $\tfrac{g-n}2$, không phải $g$. Với $n=2\%$, $g=1\%$, thu nhập trên lao động giảm $0{,}5\%$ một năm.
+===
+Add land in fixed supply: $Y=K^{1/3}(AL)^{1/3}$, with decreasing returns in $(K,AL)$. On a path with constant $K/Y$, $g_Y=\tfrac13g_Y+\tfrac13(n+g)$, so $g_Y=\tfrac{n+g}2$ and $Y/L$ grows at rate $\tfrac{g-n}2$, not $g$. With $n=2\%$ and $g=1\%$, income per worker falls by $0.5\%$ a year.
+@@ sketch
+Mọi thứ nằm ở sản phẩm bình quân $f(k)/k$. Nó giảm chặt từ $\infty$ về $0$, và $\dot k/k=s\frac{f(k)}k-m$. Tồn tại, duy nhất, ổn định và hội tụ có điều kiện đều đọc được từ một đường giảm cắt một đường ngang. Quy tắc vàng là cực đại của hàm lõm $f(k)-mk$. Nếu $s>s_G$, giảm tiết kiệm cho thêm tiêu dùng ở mọi thời điểm. Nếu $s\le s_G$, ai tiêu dùng thêm ở một lúc sẽ thiếu vốn ngày càng nhiều, cho tới khi cạn. Tốc độ hội tụ đến từ đạo hàm của $\dot k$ tại $k^*$; với Cobb–Douglas, $K/Y$ thỏa một phương trình tuyến tính.
+===
+Everything rests on the average product $f(k)/k$. It falls strictly from $\infty$ to $0$, and $\dot k/k=s\frac{f(k)}k-m$. Existence, uniqueness, stability and conditional convergence can all be read from a falling curve that crosses a horizontal line. The golden rule is the maximum of the concave function $f(k)-mk$. If $s>s_G$, saving less gives more consumption at every date. If $s\le s_G$, anyone who consumes more at some date runs short of capital by an ever larger amount until none is left. The speed of convergence is the derivative of $\dot k$ at $k^*$; in the Cobb–Douglas case $K/Y$ solves a linear equation.
+@@ step 1,2,3
+**Bước 1.** $\dot k=sf(k)-mk$, $0<\alpha(k)<1$, và $f(k)/k$ giảm chặt từ $\infty$ về $0$.
+--
+Thuần nhất bậc $1$ cho $F(K,E)=Ef(K/E)$. Vậy $\dfrac{\dot k}k=\dfrac{\dot K}K-n-g=\dfrac{sY}K-m=\dfrac{sf(k)}k-m$. Lấy đạo hàm: $F_K=f'(k)$, $F_{KK}=f''(k)/E$, $F_E=f(k)-kf'(k)$. Vì $f''<0$, $f$ lõm chặt trên $[0,\infty)$, nên $f(k)-kf'(k)>f(0)\ge0$, tức $F_E>0$. Do đó $\alpha(k)\in(0,1)$ và $\big(\tfrac{f(k)}k\big)'=-\tfrac{f(k)-kf'(k)}{k^2}<0$. Khi $k\to0$, $\tfrac{f(k)}k>f'(k)\to\infty$. Khi $k\to\infty$: với $\eta>0$ bất kỳ, chọn $k_1$ có $f'(k_1)\le\eta$. Tính lõm cho $f(k)\le f(k_1)+\eta(k-k_1)$, nên $\limsup f(k)/k\le\eta$.
+===
+**Step 1.** $\dot k=sf(k)-mk$, $0<\alpha(k)<1$, and $f(k)/k$ falls strictly from $\infty$ to $0$.
+--
+Homogeneity of degree $1$ gives $F(K,E)=Ef(K/E)$. So $\dfrac{\dot k}k=\dfrac{\dot K}K-n-g=\dfrac{sY}K-m=\dfrac{sf(k)}k-m$. Differentiate: $F_K=f'(k)$, $F_{KK}=f''(k)/E$, $F_E=f(k)-kf'(k)$. Since $f''<0$, $f$ is strictly concave on $[0,\infty)$, so $f(k)-kf'(k)>f(0)\ge0$, that is $F_E>0$. Hence $\alpha(k)\in(0,1)$ and $\big(\tfrac{f(k)}k\big)'=-\tfrac{f(k)-kf'(k)}{k^2}<0$. As $k\to0$, $\tfrac{f(k)}k>f'(k)\to\infty$. As $k\to\infty$: given $\eta>0$, choose $k_1$ with $f'(k_1)\le\eta$. Concavity gives $f(k)\le f(k_1)+\eta(k-k_1)$, so $\limsup f(k)/k\le\eta$.
+@@ step 1,2,3
+**Bước 2.** (a).
+--
+$\psi(k)=s\frac{f(k)}k-m$ liên tục, giảm chặt từ $\infty$ về $-m<0$, nên có đúng một nghiệm $k^*$. Hàm $sf(k)-mk$ khả vi liên tục trên $(0,\infty)$, nên hai nghiệm khác nhau không cắt nhau. Cho $k_0<k^*$. Vì $k\equiv k^*$ là một nghiệm, $k(t)<k^*$ với mọi $t$, và ở đó $\dot k=k\psi(k)>0$. $k$ tăng và bị chặn, nên nghiệm tồn tại mãi và có giới hạn $\ell\in(k_0,k^*]$. Nếu $\ell<k^*$ thì $\dot k\to\ell\psi(\ell)>0$, và $k$ sẽ vượt $\ell$. Vậy $\ell=k^*$. Trường hợp $k_0>k^*$ tương tự. Tại $k^*$, $K=ALk^*$ và $Y=ALf(k^*)$ tăng với tốc độ $n+g$, và $K/Y=k^*/f(k^*)=s/m$.
+
+Rời rạc: $G$ tăng chặt, và $G(k)/k=\frac{sf(k)/k+1-\delta}{(1+n)(1+g)}$ giảm chặt, bằng $1$ chỉ tại $k^*$. Nếu $k_t<k^*$ thì $k_t<G(k_t)<G(k^*)=k^*$. Dãy tăng, bị chặn, và giới hạn là một điểm bất động dương, tức $k^*$. Từ phía trên cũng vậy.
+===
+**Step 2.** (a).
+--
+$\psi(k)=s\frac{f(k)}k-m$ is continuous and falls strictly from $\infty$ to $-m<0$, so it has exactly one zero $k^*$. The function $sf(k)-mk$ is continuously differentiable on $(0,\infty)$, so two different solutions do not cross. Let $k_0<k^*$. Since $k\equiv k^*$ is a solution, $k(t)<k^*$ for all $t$, and there $\dot k=k\psi(k)>0$. $k$ increases and is bounded, so the solution exists forever and has a limit $\ell\in(k_0,k^*]$. If $\ell<k^*$ then $\dot k\to\ell\psi(\ell)>0$ and $k$ would pass $\ell$. So $\ell=k^*$. The case $k_0>k^*$ is similar. At $k^*$, $K=ALk^*$ and $Y=ALf(k^*)$ grow at rate $n+g$, and $K/Y=k^*/f(k^*)=s/m$.
+
+Discrete time: $G$ is strictly increasing, and $G(k)/k=\frac{sf(k)/k+1-\delta}{(1+n)(1+g)}$ is strictly decreasing and equals $1$ only at $k^*$. If $k_t<k^*$ then $k_t<G(k_t)<G(k^*)=k^*$. The sequence increases, is bounded, and its limit is a positive fixed point, which is $k^*$. From above the argument is the same.
+@@ step 1,2
+**Bước 3.** (b): so sánh tĩnh và quy tắc vàng.
+--
+$k^*$ là nghiệm của $h(k)=\frac k{f(k)}=\frac sm$. $\frac{d\ln h}{d\ln k}=1-\alpha(k)>0$, nên $k^*$ là hàm khả vi của $s/m$ với độ co giãn $\frac1{1-\alpha(k^*)}$. Nhân với độ co giãn $\alpha(k^*)$ của $f$ được công thức. Khi $s$ đi từ $0$ tới $1$, $k^*$ tăng chặt từ $0$ tới $\bar k$, với $f(\bar k)=m\bar k$, và tiêu dùng dừng là $f(k^*)-mk^*$. Hàm $f(k)-mk$ lõm chặt. $f'$ liên tục, giảm chặt từ $\infty$ về $0$, nên có đúng một $k_G$ với $f'(k_G)=m$, và đó là điểm cực đại. Theo bước 1, $\frac{f(k_G)}{k_G}>f'(k_G)=m$, nên $k_G<\bar k$ và $k_G$ là trạng thái dừng của $s_G=\frac{mk_G}{f(k_G)}=\frac{k_Gf'(k_G)}{f(k_G)}=\alpha(k_G)$.
+===
+**Step 3.** (b): comparative statics and the golden rule.
+--
+$k^*$ solves $h(k)=\frac k{f(k)}=\frac sm$. $\frac{d\ln h}{d\ln k}=1-\alpha(k)>0$, so $k^*$ is a differentiable function of $s/m$ with elasticity $\frac1{1-\alpha(k^*)}$. Multiply by the elasticity $\alpha(k^*)$ of $f$ to get the formula. As $s$ goes from $0$ to $1$, $k^*$ rises strictly from $0$ to $\bar k$, where $f(\bar k)=m\bar k$, and steady-state consumption is $f(k^*)-mk^*$. The function $f(k)-mk$ is strictly concave. $f'$ is continuous and falls strictly from $\infty$ to $0$, so there is exactly one $k_G$ with $f'(k_G)=m$, and it is the maximizer. By step 1, $\frac{f(k_G)}{k_G}>f'(k_G)=m$, so $k_G<\bar k$ and $k_G$ is the steady state of $s_G=\frac{mk_G}{f(k_G)}=\frac{k_Gf'(k_G)}{f(k_G)}=\alpha(k_G)$.
+@@ step 1,2
+**Bước 4.** (b): $s>s_G$ thì kém hiệu quả động.
+--
+Đặt $c_G=f(k_G)-mk_G$ và $c^*=(1-s)f(k^*)$. Vì $k^*>k_G$, bước 3 cho $c^*<c_G$. Theo (a), $k(t)\to k^*$ và $c(t)\to c^*$, nên có $T_0$ với $k(T_0)>k_G$ và $c(t)<c_G$ với mọi $t\ge T_0$. Giữ nguyên đường đi tới $T_0$, rồi tiết kiệm theo $s_G$. Theo (a), vốn mới $\hat k$ giảm về $k_G$ và luôn lớn hơn $k_G$, nên $\hat c=(1-s_G)f(\hat k)>(1-s_G)f(k_G)=c_G>c(t)$ với mọi $t\ge T_0$.
+===
+**Step 4.** (b): if $s>s_G$ the path is dynamically inefficient.
+--
+Let $c_G=f(k_G)-mk_G$ and $c^*=(1-s)f(k^*)$. Since $k^*>k_G$, step 3 gives $c^*<c_G$. By (a), $k(t)\to k^*$ and $c(t)\to c^*$, so there is $T_0$ with $k(T_0)>k_G$ and $c(t)<c_G$ for all $t\ge T_0$. Keep the path unchanged until $T_0$, then save at rate $s_G$. By (a) the new capital $\hat k$ falls towards $k_G$ and stays above it, so $\hat c=(1-s_G)f(\hat k)>(1-s_G)f(k_G)=c_G>c(t)$ for all $t\ge T_0$.
+@@ step 1,2
+**Bước 5.** (b): $s\le s_G$ thì không kém hiệu quả động.
+--
+Giả sử $(\hat k,\hat c)$ khả thi từ $k_0$, $\hat c\ge c$, và $\hat c>c$ trên một khoảng. Đặt $z=\hat k-k$ và $e(t)=\exp\int_0^t(f'(k)-m)d\tau$. Tính lõm cho $f(\hat k)\le f(k)+f'(k)z$, nên $\dot z\le(f'(k)-m)z-(\hat c-c)$, tức $\frac d{dt}\frac ze\le-\frac{\hat c-c}e\le0$. Vì $z(0)=0$, có $\eta>0$ và $T_1$ với $z(t)\le-\eta e(t)$ khi $t\ge T_1$.
+
+Nếu $s<s_G$: $f'(k(t))-m\to f'(k^*)-m>0$, nên $e(t)\to\infty$ và $z\to-\infty$. Nhưng $z\ge-k(t)$ bị chặn dưới. Mâu thuẫn.
+
+Nếu $s=s_G$: $k(t)\to k_G$ với tốc độ mũ (bước 6), nên $\int_0^\infty|f'(k)-m|\,dt<\infty$ và $e(t)$ nằm giữa hai hằng số dương. Vậy $z\le-b$ với $b>0$ nào đó khi $t\ge T_1$. Hàm $f(k)+f'(k)z-f(k+z)$ liên tục và dương trên tập compact gồm các $(k,z)$ với $k$ trong miền giá trị của đường đi và $-k\le z\le-b$ (tính lõm chặt), nên không nhỏ hơn một $\omega>0$. Khi đó $\frac d{dt}\frac ze\le-\frac\omega e$, nên $z\to-\infty$. Mâu thuẫn.
+===
+**Step 5.** (b): if $s\le s_G$ the path is not dynamically inefficient.
+--
+Suppose $(\hat k,\hat c)$ is feasible from $k_0$, $\hat c\ge c$, and $\hat c>c$ on an interval. Let $z=\hat k-k$ and $e(t)=\exp\int_0^t(f'(k)-m)d\tau$. Concavity gives $f(\hat k)\le f(k)+f'(k)z$, so $\dot z\le(f'(k)-m)z-(\hat c-c)$, that is $\frac d{dt}\frac ze\le-\frac{\hat c-c}e\le0$. Since $z(0)=0$, there are $\eta>0$ and $T_1$ with $z(t)\le-\eta e(t)$ for $t\ge T_1$.
+
+If $s<s_G$: $f'(k(t))-m\to f'(k^*)-m>0$, so $e(t)\to\infty$ and $z\to-\infty$. But $z\ge-k(t)$ is bounded below. Contradiction.
+
+If $s=s_G$: $k(t)\to k_G$ exponentially fast (step 6), so $\int_0^\infty|f'(k)-m|\,dt<\infty$ and $e(t)$ stays between two positive constants. Hence $z\le-b$ for some $b>0$ when $t\ge T_1$. The function $f(k)+f'(k)z-f(k+z)$ is continuous and positive on the compact set of $(k,z)$ with $k$ in the range of the path and $-k\le z\le-b$ (strict concavity), so it is at least some $\omega>0$. Then $\frac d{dt}\frac ze\le-\frac\omega e$ and $z\to-\infty$. Contradiction.
+@@ step 1,2
+**Bước 6.** (c).
+--
+Đặt $\varphi(k)=sf(k)-mk$. Vì $s=mk^*/f(k^*)$, $\varphi'(k^*)=sf'(k^*)-m=-(1-\alpha(k^*))m=-\lambda$. $f$ khả vi liên tục cấp hai, nên gần $k^*$ có $\frac{\varphi(k)}{k-k^*}=-\lambda+R(k)$ với $|R(k)|\le M|k-k^*|$. Với $k_0\ne k^*$, $k(t)\ne k^*$ ở mọi $t$, và $\frac d{dt}\ln|k-k^*|=-\lambda+R(k(t))$. Vì $k(t)\to k^*$, vế phải cuối cùng nhỏ hơn $-\lambda/2$, nên $|k-k^*|$ giảm theo tốc độ mũ, $\int^\infty|R(k(t))|dt<\infty$, và $\ln|k-k^*|+\lambda t$ có giới hạn hữu hạn. Lấy mũ được kết luận. Rời rạc: hệ số co mỗi kỳ là $G'(k^*)=1-\frac{(1-\alpha(k^*))m}{(1+n)(1+g)}\in(0,1)$ (thẻ Ổn định của trạng thái dừng một chiều, phần (a)).
+
+Khi $f=k^\alpha$: $x=k^{1-\alpha}$, $\dot x=(1-\alpha)k^{-\alpha}\dot k=(1-\alpha)(s-mx)$. Đây là phương trình tuyến tính hệ số hằng (thẻ Phương trình vi phân tuyến tính, phần (b)).
+===
+**Step 6.** (c).
+--
+Let $\varphi(k)=sf(k)-mk$. Since $s=mk^*/f(k^*)$, $\varphi'(k^*)=sf'(k^*)-m=-(1-\alpha(k^*))m=-\lambda$. $f$ is twice continuously differentiable, so near $k^*$, $\frac{\varphi(k)}{k-k^*}=-\lambda+R(k)$ with $|R(k)|\le M|k-k^*|$. For $k_0\ne k^*$, $k(t)\ne k^*$ at every $t$, and $\frac d{dt}\ln|k-k^*|=-\lambda+R(k(t))$. Since $k(t)\to k^*$, the right side is eventually below $-\lambda/2$, so $|k-k^*|$ falls exponentially, $\int^\infty|R(k(t))|dt<\infty$, and $\ln|k-k^*|+\lambda t$ has a finite limit. Exponentiate. In discrete time the factor per period is $G'(k^*)=1-\frac{(1-\alpha(k^*))m}{(1+n)(1+g)}\in(0,1)$ (card on the stability of a one-dimensional steady state, part (a)).
+
+When $f=k^\alpha$: $x=k^{1-\alpha}$ and $\dot x=(1-\alpha)k^{-\alpha}\dot k=(1-\alpha)(s-mx)$. This is a linear equation with constant coefficients (card on linear differential equations, part (b)).
+@@ step 1,2
+**Bước 7.** (d).
+--
+$\dot k/k=\psi(k)$ giảm chặt theo bước 1. $\dot y/y=\alpha(k)\psi(k)=sf'(k)-m\frac{kf'(k)}{f(k)}$. Lấy đạo hàm rồi nhóm lại:
+$$\frac{d}{dk}\frac{\dot y}y=\frac{kf''(k)}{f(k)}\,\psi(k)-m\frac{f'(k)}{f(k)}(1-\alpha(k)).$$
+Trên $(0,k^*]$ có $\psi\ge0$, nên số hạng đầu không dương, còn số hạng sau âm. Trên $k^*$ kết luận có thể sai: với $f(k)=\frac{2k}{1+k}$, $\dot y/y$ tăng trở lại theo $k$ khi $1+k>\frac{4s}m$. (Hàm này không thỏa Inada tại $0$. Cộng thêm $0{,}01\sqrt k$ thì thỏa, và với $s=0{,}3$, $m=0{,}08$, $\dot y/y$ vẫn tăng khi $k$ đi từ $20$ tới $60$.)
+
+Khi $f=k^\alpha$, đặt $v=\ln(y/y^*)$, $\kappa=\frac{1-\alpha}\alpha$. Khi đó $x/x^*=e^{\kappa v}$, và (c) thành $e^{\kappa v(T)}=1+e^{-\lambda T}(e^{\kappa v(0)}-1)$, nên $v(T)=e^{-\lambda T}v(0)$ cộng một sai số cỡ $v(0)^2$. Thay $\ln y=\ln\tilde y-\ln A$, $\ln A(T)=\ln A(0)+gT$ và $\ln y^*=\frac\alpha{1-\alpha}\ln\frac sm$.
+===
+**Step 7.** (d).
+--
+$\dot k/k=\psi(k)$ is strictly decreasing by step 1. $\dot y/y=\alpha(k)\psi(k)=sf'(k)-m\frac{kf'(k)}{f(k)}$. Differentiate and collect terms:
+$$\frac{d}{dk}\frac{\dot y}y=\frac{kf''(k)}{f(k)}\,\psi(k)-m\frac{f'(k)}{f(k)}(1-\alpha(k)).$$
+On $(0,k^*]$, $\psi\ge0$, so the first term is not positive and the second is negative. Above $k^*$ the conclusion can fail: with $f(k)=\frac{2k}{1+k}$, $\dot y/y$ rises again with $k$ once $1+k>\frac{4s}m$. (This $f$ fails Inada at $0$. Adding $0.01\sqrt k$ repairs that, and for $s=0.3$, $m=0.08$, $\dot y/y$ still rises as $k$ goes from $20$ to $60$.)
+
+When $f=k^\alpha$, let $v=\ln(y/y^*)$ and $\kappa=\frac{1-\alpha}\alpha$. Then $x/x^*=e^{\kappa v}$, and (c) becomes $e^{\kappa v(T)}=1+e^{-\lambda T}(e^{\kappa v(0)}-1)$, so $v(T)=e^{-\lambda T}v(0)$ plus an error of order $v(0)^2$. Substitute $\ln y=\ln\tilde y-\ln A$, $\ln A(T)=\ln A(0)+gT$ and $\ln y^*=\frac\alpha{1-\alpha}\ln\frac sm$.
+@@ use Mankiw, Romer và Weil (1992) | Mankiw, Romer and Weil (1992)
+Từ (b), $\ln\tilde y=\ln A+\frac\alpha{1-\alpha}[\ln s-\ln(n+g+\delta)]$ ở trạng thái dừng. Đưa $\ln A(0)$ vào sai số thì OLS chỉ đúng nếu $\ln A(0)$ không tương quan với $s$ và $n$. Nước có thể chế tốt hơn thường vừa có $A$ cao vừa đầu tư nhiều. Khi đó hệ số của $\ln s$ gồm cả ảnh hưởng của $A$, và $\alpha$ suy ra bị phóng đại.
+===
+By (b), $\ln\tilde y=\ln A+\frac\alpha{1-\alpha}[\ln s-\ln(n+g+\delta)]$ in steady state. With $\ln A(0)$ in the error term, OLS is right only if $\ln A(0)$ is uncorrelated with $s$ and $n$. Countries with better institutions tend to have both a high $A$ and high investment. Then the coefficient on $\ln s$ also picks up the effect of $A$, and the implied $\alpha$ is too large.
+@@ use Hall và Jones (1999) | Hall and Jones (1999)
+Bài này viết $\frac YL=\big(\frac KY\big)^{\alpha/(1-\alpha)}hA$, với $h$ là vốn con người trên lao động, thay vì dùng $K/L$. Lý do là (a): ở trạng thái dừng $K/Y=s/m$ không phụ thuộc $A$. Phần vốn tích lũy thêm chỉ vì $A$ cao nhờ vậy được tính cho $A$.
+===
+The paper writes $\frac YL=\big(\frac KY\big)^{\alpha/(1-\alpha)}hA$, with $h$ human capital per worker, and avoids $K/L$. The reason is (a): in steady state $K/Y=s/m$ does not depend on $A$. Capital that was accumulated only because $A$ is high is therefore credited to $A$.
+@@ use Kremer, Willis và You (2022) | Kremer, Willis and You (2022)
+(d) chỉ nói về hội tụ có điều kiện. Trong dữ liệu trước thập niên 1990, nước nghèo nói chung không tăng nhanh hơn nước giàu. Bài này thấy xu hướng hội tụ không điều kiện từ khoảng năm 1990 và hội tụ từ năm 2000, trong khi vốn con người, chính sách và thể chế, những thứ quyết định $y^*$, cũng xích lại gần nhau.
+===
+(d) is only about conditional convergence. In data from before the 1990s, poor countries did not in general grow faster than rich ones. The paper finds a trend towards unconditional convergence since about 1990 and convergence since 2000, while human capital, policies and institutions, which determine $y^*$, moved closer together as well.
+@@ pit
+**Lẫn hội tụ có điều kiện với hội tụ tuyệt đối.** Một nước có $y=1$ và $y^*=1{,}1$ tăng chậm hơn một nước có $y=2$ và $y^*=4$, với cùng $\lambda$. Khoảng cách tới trạng thái dừng của chính mình quyết định tốc độ, không phải khoảng cách tới nước giàu.
+===
+**Confusing conditional with absolute convergence.** A country with $y=1$ and $y^*=1.1$ grows more slowly than one with $y=2$ and $y^*=4$, for the same $\lambda$. What sets the speed is the distance to a country's own steady state, not the distance to rich countries.
+@@ pit
+**Đọc hạch toán tăng trưởng như quan hệ nhân quả.** Ở trạng thái dừng, $K/L$ và $Y/L$ cùng tăng với tốc độ $g$. Hạch toán gán $\alpha g$ cho vốn và $(1-\alpha)g$ cho năng suất. Nhưng nếu $A$ ngừng tăng thì cả hai phần cùng về $0$: vốn chỉ đang chạy theo $A$.
+===
+**Reading growth accounting as causal.** In steady state $K/L$ and $Y/L$ both grow at rate $g$. Accounting assigns $\alpha g$ to capital and $(1-\alpha)g$ to productivity. But if $A$ stopped growing both parts would go to $0$: capital is only following $A$.
+@@ pit
+**Coi quy tắc vàng là tối ưu.** (b) chỉ nói $s>s_G$ là lãng phí. Khi $s<s_G$, nâng $s$ lên $s_G$ làm tiêu dùng hôm nay giảm, và người sống hôm nay có thể không kịp hưởng (bài tập 1). Muốn chọn thì cần một mục tiêu có chiết khấu, như trong mô hình Ramsey.
+===
+**Treating the golden rule as optimal.** (b) only says that $s>s_G$ is wasteful. When $s<s_G$, raising $s$ to $s_G$ lowers consumption today, and people alive today may not live to see the gain (exercise 1). A choice needs an objective with discounting, as in the Ramsey model.
+@@ ex 1
+$f(k)=k^{1/3}$, $n=0{,}01$, $g=0{,}02$, $\delta=0{,}05$. Nền kinh tế đang ở trạng thái dừng với $s=0{,}2$. Từ $t=0$, $s$ tăng lên $0{,}3$ mãi mãi. (a) $K/Y$ và $Y/L$ cuối cùng thay đổi thế nào so với đường cũ? (b) Mất bao lâu để $K/Y$ đi được nửa đường, và $90\%$ đường? Ngay sau $t=0$, $Y/L$ tăng với tốc độ bao nhiêu? (c) Tiêu dùng trên lao động so với đường cũ ngay lúc đó, sau rất lâu, và khi nào nó trở lại mức cũ? (d) Đường cũ có kém hiệu quả động không?
+===
+$f(k)=k^{1/3}$, $n=0.01$, $g=0.02$, $\delta=0.05$. The economy is in steady state with $s=0.2$. From $t=0$ on, $s$ is $0.3$ forever. (a) How do $K/Y$ and $Y/L$ change in the end, relative to the old path? (b) How long does $K/Y$ take to cover half of the way, and $90\%$ of it? How fast does $Y/L$ grow just after $t=0$? (c) Compare consumption per worker with the old path at once, in the very long run, and find when it is back at the old level. (d) Was the old path dynamically inefficient?
+@@ hint
+$y=x^{1/2}$ với $x=K/Y$.
+===
+$y=x^{1/2}$ with $x=K/Y$.
+@@ sol
+(a) $m=0{,}08$. $K/Y$ đi từ $\tfrac{0{,}2}{0{,}08}=2{,}5$ tới $3{,}75$. $Y/L$ cao hơn đường cũ $\sqrt{1{,}5}=1{,}225$ lần: thêm $22{,}5\%$.
+
+(b) $\lambda=\tfrac23\cdot0{,}08=0{,}0533$. Nửa đường: $\ln2/\lambda=13{,}0$ năm. $90\%$: $\ln10/\lambda=43{,}2$ năm. Ngay sau $t=0$: $\dot k/k=\tfrac{0{,}3}{2{,}5}-0{,}08=0{,}04$, nên $Y/L$ tăng $g+\tfrac13\cdot0{,}04=3{,}3\%$ một năm, rồi giảm dần về $2\%$.
+
+(c) Tỷ số so với đường cũ là $\tfrac{0{,}7}{0{,}8}\sqrt{x(t)/2{,}5}$. Lúc đầu là $0{,}875$: giảm $12{,}5\%$. Sau rất lâu là $0{,}875\cdot1{,}225=1{,}072$. Nó bằng $1$ khi $x=\tfrac{2{,}5}{0{,}875^2}=3{,}265$, tức $3{,}75-1{,}25e^{-\lambda t}=3{,}265$, $t=17{,}8$ năm.
+
+(d) Không: $s=0{,}2<s_G=\tfrac13$. Theo (b) không có cách nào cho thêm tiêu dùng ở một lúc mà không bớt ở lúc khác. Chọn giữa hai đường là chọn giữa các thế hệ.
+===
+(a) $m=0.08$. $K/Y$ goes from $\tfrac{0.2}{0.08}=2.5$ to $3.75$. $Y/L$ ends up $\sqrt{1.5}=1.225$ times the old path: $22.5\%$ more.
+
+(b) $\lambda=\tfrac23\cdot0.08=0.0533$. Half of the way: $\ln2/\lambda=13.0$ years. $90\%$: $\ln10/\lambda=43.2$ years. Just after $t=0$, $\dot k/k=\tfrac{0.3}{2.5}-0.08=0.04$, so $Y/L$ grows at $g+\tfrac13\cdot0.04=3.3\%$ a year, falling gradually to $2\%$.
+
+(c) The ratio to the old path is $\tfrac{0.7}{0.8}\sqrt{x(t)/2.5}$. At first it is $0.875$: a fall of $12.5\%$. In the very long run it is $0.875\cdot1.225=1.072$. It equals $1$ when $x=\tfrac{2.5}{0.875^2}=3.265$, that is $3.75-1.25e^{-\lambda t}=3.265$, $t=17.8$ years.
+
+(d) No: $s=0.2<s_G=\tfrac13$. By (b) consumption cannot be raised at one date without lowering it at another. Choosing between the two paths is choosing between generations.
+@@ ex 2
+**Vốn con người.** $Y=K^\alpha H^\eta(AL)^{1-\alpha-\eta}$, $\alpha,\eta>0$, $\alpha+\eta<1$, $\dot K=s_kY-\delta K$, $\dot H=s_hY-\delta H$, và $s_k,s_h>0$. Viết $k,h,y$ theo đơn vị $AL$. (a) Tìm trạng thái dừng dương và $\ln y^*$. (b) Chứng minh mọi đường đi từ $k_0,h_0>0$ hội tụ về đó. (c) Tìm tốc độ hội tụ gần trạng thái dừng. Tính nửa đời khi $\alpha=\eta=\tfrac13$, $m=0{,}06$, và so với khi $\eta=0$.
+===
+**Human capital.** $Y=K^\alpha H^\eta(AL)^{1-\alpha-\eta}$, $\alpha,\eta>0$, $\alpha+\eta<1$, $\dot K=s_kY-\delta K$, $\dot H=s_hY-\delta H$, with $s_k,s_h>0$. Let $k,h,y$ be measured per unit of $AL$. (a) Find the positive steady state and $\ln y^*$. (b) Show that every path from $k_0,h_0>0$ converges to it. (c) Find the speed of convergence near the steady state. Compute the half-life for $\alpha=\eta=\tfrac13$, $m=0.06$, and compare with $\eta=0$.
+@@ hint
+Đặt $z=k/s_k$, $w=h/s_h$. $z-w$ thỏa phương trình nào?
+===
+Let $z=k/s_k$ and $w=h/s_h$. Which equation does $z-w$ satisfy?
+@@ hint
+(b) Kẹp $y$ giữa hai lũy thừa của $\min\{z,w\}$ và $\max\{z,w\}$.
+===
+(b) Bound $y$ between powers of $\min\{z,w\}$ and $\max\{z,w\}$.
+@@ sol
+(a) $\dot z=y-mz$, $\dot w=y-mw$, $y=Bz^\alpha w^\eta$ với $B=s_k^\alpha s_h^\eta$. Trạng thái dừng có $z=w=y/m$, nên $y^*=B(y^*/m)^{\alpha+\eta}$ và
+$$\ln y^*=\frac\alpha{1-\alpha-\eta}\ln s_k+\frac\eta{1-\alpha-\eta}\ln s_h-\frac{\alpha+\eta}{1-\alpha-\eta}\ln(n+g+\delta).$$
+
+(b) $z-w$ thỏa $\frac d{dt}(z-w)=-m(z-w)$, nên giữ nguyên dấu và về $0$. Gọi $a\le b$ là $\min$ và $\max$ của $z,w$: luôn là cùng một biến, nên khả vi. $Ba^{\alpha+\eta}\le y\le Bb^{\alpha+\eta}$ cho $\dot a\ge Ba^{\alpha+\eta}-ma$ và $\dot b\le Bb^{\alpha+\eta}-mb$. Vậy $a$ không nằm dưới, và $b$ không nằm trên, nghiệm của phương trình Solow $\dot q=Bq^{\alpha+\eta}-mq$ có cùng điểm đầu. Theo (a) của định lý, hai nghiệm này cùng về $q^*=y^*/m$. Vì $a\le b$, cả $z$ và $w$ về $q^*$.
+
+(c) Tại trạng thái dừng $\partial y/\partial z=\alpha m$, $\partial y/\partial w=\eta m$. Ma trận Jacobi của $(\dot z,\dot w)$ có vết $-(2-\alpha-\eta)m$ và định thức $(1-\alpha-\eta)m^2$, nên các giá trị riêng là $-m$ và $-(1-\alpha-\eta)m$. Tốc độ là $\lambda=(1-\alpha-\eta)m=0{,}02$, nửa đời $34{,}7$ năm. Với $\eta=0$: $\lambda=0{,}04$, $17{,}3$ năm. Vốn theo nghĩa rộng chiếm phần thu nhập lớn hơn, nên lợi suất giảm chậm hơn và hội tụ chậm hơn.
+===
+(a) $\dot z=y-mz$, $\dot w=y-mw$, $y=Bz^\alpha w^\eta$ with $B=s_k^\alpha s_h^\eta$. In steady state $z=w=y/m$, so $y^*=B(y^*/m)^{\alpha+\eta}$ and
+$$\ln y^*=\frac\alpha{1-\alpha-\eta}\ln s_k+\frac\eta{1-\alpha-\eta}\ln s_h-\frac{\alpha+\eta}{1-\alpha-\eta}\ln(n+g+\delta).$$
+
+(b) $z-w$ satisfies $\frac d{dt}(z-w)=-m(z-w)$, so it keeps its sign and tends to $0$. Let $a\le b$ be the $\min$ and $\max$ of $z,w$: each is always the same variable, hence differentiable. $Ba^{\alpha+\eta}\le y\le Bb^{\alpha+\eta}$ gives $\dot a\ge Ba^{\alpha+\eta}-ma$ and $\dot b\le Bb^{\alpha+\eta}-mb$. So $a$ is never below, and $b$ never above, the solution of the Solow equation $\dot q=Bq^{\alpha+\eta}-mq$ with the same starting point. By (a) of the theorem both solutions tend to $q^*=y^*/m$. Since $a\le b$, both $z$ and $w$ tend to $q^*$.
+
+(c) At the steady state $\partial y/\partial z=\alpha m$ and $\partial y/\partial w=\eta m$. The Jacobian of $(\dot z,\dot w)$ has trace $-(2-\alpha-\eta)m$ and determinant $(1-\alpha-\eta)m^2$, so its eigenvalues are $-m$ and $-(1-\alpha-\eta)m$. The speed is $\lambda=(1-\alpha-\eta)m=0.02$, with half-life $34.7$ years. With $\eta=0$: $\lambda=0.04$, $17.3$ years. Broad capital has a larger income share, so returns diminish more slowly and convergence is slower.
+@@ ex 3
+**Nhận dạng tốc độ hội tụ.** Các nước có chung $g$, $\lambda$ và $y^*$. Đặt $a_i=\ln A_i(0)$ (không quan sát được), $v_i=\ln(y_i(0)/y^*)$, với $\operatorname{Var}a_i=\sigma_a^2$, $\operatorname{Var}v_i=\sigma_v^2>0$, $\operatorname{Cov}(a_i,v_i)=0$. Dùng công thức ở (d) như đẳng thức. (a) Hồi quy tốc độ tăng bình quân trong $T$ năm theo $\ln\tilde y_i(0)$ và hằng số. Hệ số hội tụ về đâu? (b) Lấy $\lambda=0{,}0533$, $T=30$, $\sigma_a^2=\sigma_v^2$. Người bỏ qua $a_i$ suy ra $\lambda$ bằng bao nhiêu? (c) Dùng dữ liệu bảng để bỏ $a_i$. Mỗi nước có ba kỳ, $q_{i,t+1}=\theta q_{i,t}+\mu_i+u_{i,t+1}$, với $q$ là $\ln\tilde y$ trừ xu thế, $\theta=e^{-\lambda T}$, $u$ độc lập theo $i$ và $t$ với phương sai $\sigma_u^2>0$, và $q$ dừng. Ước lượng $\theta$ bằng cách hồi quy $\Delta q_{i,2}$ theo $\Delta q_{i,1}$. Nó hội tụ về đâu? Đề xuất một ước lượng vững.
+===
+**Identifying the speed of convergence.** Countries share $g$, $\lambda$ and $y^*$. Let $a_i=\ln A_i(0)$ (not observed) and $v_i=\ln(y_i(0)/y^*)$, with $\operatorname{Var}a_i=\sigma_a^2$, $\operatorname{Var}v_i=\sigma_v^2>0$, $\operatorname{Cov}(a_i,v_i)=0$. Use the formula in (d) as an equality. (a) Regress average growth over $T$ years on $\ln\tilde y_i(0)$ and a constant. What does the coefficient converge to? (b) Take $\lambda=0.0533$, $T=30$, $\sigma_a^2=\sigma_v^2$. Which $\lambda$ is inferred by someone who ignores $a_i$? (c) Use panel data to remove $a_i$. Each country has three dates, $q_{i,t+1}=\theta q_{i,t}+\mu_i+u_{i,t+1}$, where $q$ is $\ln\tilde y$ minus trend, $\theta=e^{-\lambda T}$, $u$ is independent across $i$ and $t$ with variance $\sigma_u^2>0$, and $q$ is stationary. Estimate $\theta$ by regressing $\Delta q_{i,2}$ on $\Delta q_{i,1}$. What does it converge to? Suggest a consistent estimator.
+@@ hint
+(a) Tốc độ tăng là $g-bv_i$ với $b=\frac{1-e^{-\lambda T}}T$.
+===
+(a) Growth equals $g-bv_i$ with $b=\frac{1-e^{-\lambda T}}T$.
+@@ hint
+(c) $\Delta u_{i,2}=u_{i,2}-u_{i,1}$, và $\Delta q_{i,1}$ chứa $u_{i,1}$.
+===
+(c) $\Delta u_{i,2}=u_{i,2}-u_{i,1}$, and $\Delta q_{i,1}$ contains $u_{i,1}$.
+@@ sol
+(a) $\ln\tilde y_i(0)=\ln y^*+a_i+v_i$, nên hiệp phương sai với $g-bv_i$ là $-b\sigma_v^2$. Hệ số hội tụ về $-b\,\frac{\sigma_v^2}{\sigma_v^2+\sigma_a^2}$: bị kéo về $0$. Nước có $A$ cao trông giàu, nhưng không vì thế mà ở gần trạng thái dừng của mình hơn.
+
+(b) $b=\frac{1-e^{-1{,}6}}{30}=0{,}0266$. Hệ số ước lượng là $-0{,}0133$. Giải $\frac{1-e^{-30\hat\lambda}}{30}=0{,}0133$: $\hat\lambda=0{,}017$. Tốc độ $5{,}3\%$ một năm hiện ra như $1{,}7\%$. Đưa $s$ và $n$ vào hồi quy không sửa được lỗi này, vì $a_i$ vẫn nằm trong $\ln\tilde y_i(0)$.
+
+(c) Với $q$ dừng khi cho trước $\mu_i$, đặt $V=\frac{\sigma_u^2}{1-\theta^2}$ là phương sai của $q$ quanh trung bình của nước đó. $\operatorname{Var}\Delta q_{i,1}=2(1-\theta)V$ và $\operatorname{Cov}(\Delta q_{i,2},\Delta q_{i,1})=(2\theta-1-\theta^2)V=-(1-\theta)^2V$. Hệ số hội tụ về $-\frac{1-\theta}2<0$: thấp hơn $\theta$, tức tốc độ hội tụ bị phóng đại, tới mức không có $\lambda$ hữu hạn nào khớp. Đây là độ chệch Nickell ở dạng nặng nhất, khi chỉ có hai hiệu. Một ước lượng vững dùng $q_{i,0}$ làm biến công cụ cho $\Delta q_{i,1}$: $\operatorname{Cov}(q_{i,0},\Delta u_{i,2})=0$, và $\operatorname{Cov}(q_{i,0},\Delta q_{i,1})=-(1-\theta)V\ne0$. Trong hai mô hình này, hồi quy chéo đánh giá thấp $\lambda$, còn khử hiệu ứng cố định với ít kỳ thì đánh giá cao. Caselli, Esquivel và Lefort (1996) dùng GMM theo ý này và được khoảng $10\%$ một năm.
+===
+(a) $\ln\tilde y_i(0)=\ln y^*+a_i+v_i$, so its covariance with $g-bv_i$ is $-b\sigma_v^2$. The coefficient converges to $-b\,\frac{\sigma_v^2}{\sigma_v^2+\sigma_a^2}$: it is pulled towards $0$. A country with a high $A$ looks rich, but that does not bring it closer to its own steady state.
+
+(b) $b=\frac{1-e^{-1.6}}{30}=0.0266$. The estimated coefficient is $-0.0133$. Solve $\frac{1-e^{-30\hat\lambda}}{30}=0.0133$: $\hat\lambda=0.017$. A speed of $5.3\%$ a year shows up as $1.7\%$. Adding $s$ and $n$ to the regression does not cure this, because $a_i$ is still inside $\ln\tilde y_i(0)$.
+
+(c) With $q$ stationary given $\mu_i$, let $V=\frac{\sigma_u^2}{1-\theta^2}$ be the variance of $q$ around that country's mean. $\operatorname{Var}\Delta q_{i,1}=2(1-\theta)V$ and $\operatorname{Cov}(\Delta q_{i,2},\Delta q_{i,1})=(2\theta-1-\theta^2)V=-(1-\theta)^2V$. The coefficient converges to $-\frac{1-\theta}2<0$: below $\theta$, so the speed of convergence is overstated, so much that no finite $\lambda$ fits. This is the Nickell bias in its worst form, with only two differences. A consistent estimator uses $q_{i,0}$ as an instrument for $\Delta q_{i,1}$: $\operatorname{Cov}(q_{i,0},\Delta u_{i,2})=0$ and $\operatorname{Cov}(q_{i,0},\Delta q_{i,1})=-(1-\theta)V\ne0$. In these two models the cross-section understates $\lambda$, and removing fixed effects with few periods overstates it. Caselli, Esquivel and Lefort (1996) apply GMM along these lines and obtain about $10\%$ a year.
+@@ note $k,\ y,\ c$
+vốn, sản lượng, tiêu dùng trên một đơn vị lao động hiệu quả $AL$; $\tilde y=Y/L$ là trên một lao động
+===
+capital, output, consumption per unit of effective labor $AL$; $\tilde y=Y/L$ is per worker
+@@ note $m$
+$n+g+\delta$, đầu tư trên vốn cần có để giữ $k$
+===
+$n+g+\delta$, the investment per unit of capital that keeps $k$ constant
+@@ note $k_G,\ s_G$
+vốn và tỷ lệ tiết kiệm của quy tắc vàng
+===
+capital and saving rate of the golden rule
+@@ note $\varepsilon$
+độ co giãn thay thế giữa vốn và lao động trong hàm CES
+===
+elasticity of substitution between capital and labor in the CES function
+@@ src solow-1956 | Equation (6), stability, multiple and missing equilibria | - | 69 | III | verified
+@@ src solow-1956 | Examples 2 and 3: Cobb–Douglas and CES | - | 76 | IV | verified
+@@ src acemoglu-14452-solow | Steady state, golden rule, dynamic inefficiency, global stability | 26 | - | - | verified
+@@ src mankiw-romer-weil-1992 | Steady-state equation, Table II, convergence rate | - | 410 | - | verified
+@@ src hall-jones-1999 | Equation (3) and levels accounting | - | 88 | - | verified
+@@ src caselli-2005 | Table 1 (success of the factor-only model) | 9 | 9 | 2.2 | verified
+@@ src kremer-willis-you-2021 | Abstract | - | - | - | verified
+@@ src caselli-esquivel-lefort-1996 | Abstract | - | - | - | verified

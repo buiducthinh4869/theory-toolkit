@@ -1,0 +1,280 @@
+@@ id balanced-growth-uzawa | balanced-growth-uzawa | 2 | 2.5 | 2 | solow homogeneous-functions
+@@ title
+Tăng trưởng cân bằng và định lý Uzawa
+===
+Balanced growth and Uzawa's theorem
+@@ hook
+Máy móc rẻ đi và tốt lên rất nhanh. Vậy vì sao hầu hết mô hình tăng trưởng giả định rằng công nghệ chỉ làm người lao động, chứ không làm máy, hiệu quả hơn?
+===
+Machines get cheaper and better very fast. Why, then, do most growth models assume that technology makes workers, and not machines, more productive?
+@@ intuition
+Vốn được tích lũy từ sản lượng, nên khi tăng trưởng đều, vốn tăng cùng tốc độ với sản lượng. Lao động không tích lũy được theo cách đó: nó chỉ tăng theo dân số. Với lợi suất không đổi theo quy mô, sản lượng tăng cùng tốc độ với vốn chỉ khi đầu vào còn lại cũng theo kịp. Tiến bộ kỹ thuật phải bù đúng phần mà lao động thiếu. Đó là tiến bộ tăng cường lao động.
+
+Nếu vốn cũng ngày càng hiệu quả, một đầu vào sẽ dồi dào dần so với đầu vào kia và phần thu nhập của vốn trôi đi. Cobb–Douglas là ngoại lệ: phần thu nhập của nó cố định dù tỷ lệ hai đầu vào thay đổi.
+===
+Capital is accumulated out of output, so under steady growth it grows as fast as output. Labor cannot be accumulated that way: it only grows with population. With constant returns, output can grow as fast as capital only if the other input keeps up. Technical progress has to supply exactly what labor lacks. That is labor-augmenting progress.
+
+If capital also becomes more efficient over time, one input becomes abundant relative to the other and the capital share drifts. Cobb–Douglas is the exception: its shares stay fixed whatever the ratio of the two inputs.
+@@ def đường tăng trưởng cân bằng (BGP) | balanced growth path (BGP)
+Một đường đi mà từ thời điểm $\tau$ trở đi, $Y,K,C>0$ tăng với các tốc độ không đổi $g_Y,g_K,g_C$, có thể khác nhau, và $L$ tăng với tốc độ $n$.
+===
+A path along which, from some date $\tau$ on, $Y,K,C>0$ grow at constant rates $g_Y,g_K,g_C$, possibly different, and $L$ grows at rate $n$.
+@@ def các sự kiện Kaldor | the Kaldor facts
+Trong dài hạn, gần đúng: $Y/L$ và $K/L$ tăng đều, $K/Y$, lợi suất của vốn và các phần thu nhập không có xu hướng. Đây là quy luật thực nghiệm mà BGP mô phỏng, không phải định lý.
+===
+Over long periods, approximately: $Y/L$ and $K/L$ grow steadily, while $K/Y$, the return to capital and the income shares have no trend. This is the empirical regularity that a BGP imitates, not a theorem.
+@@ def các dạng tiến bộ kỹ thuật | forms of technical progress
+Trong $Y=F(BK,AL)$, $A$ tăng cường lao động (trung tính Harrod) và $B$ tăng cường vốn (trung tính Solow). $Y=A\,F(K,L)$ là trung tính Hicks.
+===
+In $Y=F(BK,AL)$, $A$ is labor-augmenting (Harrod neutral) and $B$ is capital-augmenting (Solow neutral). $Y=A\,F(K,L)$ is Hicks neutral.
+@@ statement
+Cho $Y=\tilde F(K,L,t)$, với $\tilde F(\cdot,\cdot,t)$ thuần nhất bậc $1$ ở mỗi $t$, và $\dot K=Y-C-\delta K$. Xét một BGP từ $\tau$.
+
+(a) **Cùng tốc độ.** Nếu đầu tư gộp $\dot K+\delta K$ khác $0$ thì $g_Y=g_K=g_C$. $K/Y$ và $C/Y$ không đổi.
+
+(b) **Uzawa.** Trong trường hợp (a), đặt $F(K,E)=\tilde F(K,E,\tau)$ và $A(t)=e^{(g_Y-n)(t-\tau)}$. Khi đó dọc đường đi
+$$Y(t)=F\big(K(t),A(t)L(t)\big)\qquad(t\ge\tau).$$
+Nếu thêm $\tilde F$ khả vi theo $(K,L)$ dọc đường đi và $\tilde F_KK/Y$ không đổi, thì các sản phẩm biên cũng khớp: $\tilde F_K=F_K(K,AL)$ và $\tilde F_L=A\,F_E(K,AL)$.
+
+(c) **Khi vốn cũng hiệu quả hơn.** Cho $Y=F(BK,AL)$, $F>0$ liên tục, thuần nhất bậc $1$, $f(x)=F(x,1)$, và $A,B$ tăng với tốc độ không đổi $a$ và $b\ne0$. Nếu có BGP với $g_Y=g_K$, thì có $\alpha$ và $D>0$ để $f(x)=Dx^\alpha$ tại mọi $x=\frac{BK}{AL}$ mà đường đi qua, một khoảng không bị chặn trên hoặc chạm tới $0$. Ngược lại, với Cobb–Douglas,
+$$(BK)^\alpha(AL)^{1-\alpha}=K^\alpha\big(B^{\alpha/(1-\alpha)}A\,L\big)^{1-\alpha},$$
+nên tiến bộ tăng cường vốn luôn viết lại được thành tăng cường lao động.
+
+(d) **Sở thích.** Cho $u(c,h)$ khả vi liên tục cấp hai với $c>0$, giờ làm $h$ trong một khoảng mở, $u_c>0$. Cho $g>0$ và tỷ lệ chiết khấu $\rho$. Giả sử với mọi $(c_0,h)$ có tiền lương đầu $w_0$ và lãi suất $r$ sao cho $c(t)=c_0e^{gt}$ và $h$ không đổi thỏa ở mọi $t\ge0$
+$$-\frac{u_h}{u_c}=w_0e^{gt},\qquad\frac d{dt}\ln u_c=\rho-r.$$
+Điều này đúng khi và chỉ khi, sai khác một hằng số cộng, có $\sigma$ và $v>0$ (hoặc $\kappa>0$ và $D$) khả vi hai lần với
+$$u=\frac{\big(c\,v(h)\big)^{1-\sigma}}{1-\sigma}\ (\sigma\ne1)$$
+hoặc
+$$u=\kappa\ln c+D(h).$$
+Đây là lớp sở thích của King, Plosser và Rebelo (1988), viết tắt KPR.
+
+(e) **Giờ làm giảm đều.** (Trích dẫn.) Boppart và Krusell (2020) mở rộng (d): thay $v(h)$ bằng $v\big(h\,c^{\nu/(1-\nu)}\big)$, $\nu<1$. Khi lương tăng với tốc độ $g$, tiêu dùng tăng $(1-\nu)g$ và giờ làm thay đổi $-\nu g$. KPR là trường hợp $\nu=0$.
+===
+Let $Y=\tilde F(K,L,t)$, with $\tilde F(\cdot,\cdot,t)$ homogeneous of degree $1$ at each $t$, and $\dot K=Y-C-\delta K$. Consider a BGP from $\tau$ on.
+
+(a) **Equal rates.** If gross investment $\dot K+\delta K$ is not $0$, then $g_Y=g_K=g_C$. $K/Y$ and $C/Y$ are constant.
+
+(b) **Uzawa.** In case (a), let $F(K,E)=\tilde F(K,E,\tau)$ and $A(t)=e^{(g_Y-n)(t-\tau)}$. Then along the path
+$$Y(t)=F\big(K(t),A(t)L(t)\big)\quad\text{for all }t\ge\tau.$$
+If in addition $\tilde F$ is differentiable in $(K,L)$ along the path and $\tilde F_KK/Y$ is constant, the marginal products agree as well: $\tilde F_K=F_K(K,AL)$ and $\tilde F_L=A\,F_E(K,AL)$.
+
+(c) **When capital improves too.** Let $Y=F(BK,AL)$ with $F>0$ continuous and homogeneous of degree $1$, $f(x)=F(x,1)$, and let $A,B$ grow at constant rates $a$ and $b\ne0$. If there is a BGP with $g_Y=g_K$, there are $\alpha$ and $D>0$ with $f(x)=Dx^\alpha$ at every $x=\frac{BK}{AL}$ that the path visits, an interval that is unbounded above or reaches down to $0$. Conversely, with Cobb–Douglas,
+$$(BK)^\alpha(AL)^{1-\alpha}=K^\alpha\big(B^{\alpha/(1-\alpha)}A\,L\big)^{1-\alpha},$$
+so capital-augmenting progress can always be rewritten as labor-augmenting.
+
+(d) **Preferences.** Let $u(c,h)$ be twice continuously differentiable for $c>0$ and hours $h$ in an open interval, with $u_c>0$. Let $g>0$ and let $\rho$ be the discount rate. Suppose that for every $(c_0,h)$ there are an initial wage $w_0$ and an interest rate $r$ such that $c(t)=c_0e^{gt}$ and constant $h$ satisfy at all $t\ge0$
+$$-\frac{u_h}{u_c}=w_0e^{gt},\qquad\frac d{dt}\ln u_c=\rho-r.$$
+This holds if and only if, up to an additive constant, there are $\sigma$ and $v>0$ (or $\kappa>0$ and $D$), twice differentiable, with
+$$u=\frac{\big(c\,v(h)\big)^{1-\sigma}}{1-\sigma}\ (\sigma\ne1)\qquad\text{or}\qquad u=\kappa\ln c+D(h).$$
+This is the class of King, Plosser and Rebelo (1988), KPR for short.
+
+(e) **Steadily falling hours.** (Cited.) Boppart and Krusell (2020) extend (d): replace $v(h)$ by $v\big(h\,c^{\nu/(1-\nu)}\big)$, $\nu<1$. When the wage grows at rate $g$, consumption grows at $(1-\nu)g$ and hours change at $-\nu g$. KPR is the case $\nu=0$.
+@@ cond augment | Tiến bộ kỹ thuật chỉ tăng cường lao động ($b=0$) | Technical progress is purely labor-augmenting ($b=0$)
+@@ role
+Trên BGP, giữ tỷ lệ hai đầu vào hiệu quả $\frac{BK}{AL}$ không đổi, nên mọi tỷ số trong nền kinh tế đứng yên với bất kỳ $F$ nào.
+===
+On a BGP it keeps the ratio of effective inputs $\frac{BK}{AL}$ constant, so every ratio in the economy stays put for any $F$.
+@@ counter
+CES với độ co giãn thay thế $\varepsilon=\tfrac12$: $f(x)=\frac{2x}{1+x}$, phần của vốn là $\frac1{1+x}$. Cho $A,L$ không đổi, $B$ tăng $2\%$ một năm, và phần của vốn ban đầu là $\tfrac13$ ($x=2$). Giữ $K/Y$ không đổi thì $1+x=2B\frac KY$, nên phần của vốn giảm đúng $2\%$ một năm: còn $\tfrac16$ sau $\ln2/0{,}02=35$ năm. $Y/L$ tỷ lệ với $\frac{2x}{1+x}$, nên cả tương lai chỉ tăng thêm được nhiều nhất $50\%$.
+===
+CES with elasticity of substitution $\varepsilon=\tfrac12$: $f(x)=\frac{2x}{1+x}$, with capital share $\frac1{1+x}$. Let $A,L$ be constant, let $B$ grow at $2\%$ a year, and let the initial capital share be $\tfrac13$ ($x=2$). If $K/Y$ is held constant, $1+x=2B\frac KY$, so the capital share falls at exactly $2\%$ a year: it is $\tfrac16$ after $\ln2/0.02=35$ years. $Y/L$ is proportional to $\frac{2x}{1+x}$, so over the whole future it can rise by at most $50\%$.
+@@ weaker
+Có thể có BGP với $b\ne0$ và $\varepsilon<1$ nếu một đầu vào thứ ba, như số năm đi học, được chọn để bù cho phần trôi (Grossman, Helpman, Oberfield và Sampson 2017). (Trích dẫn.)
+===
+A BGP with $b\ne0$ and $\varepsilon<1$ is possible if a third input, such as years of schooling, is chosen so as to offset the drift (Grossman, Helpman, Oberfield and Sampson 2017). (Cited.)
+@@ cond cobb | Cobb–Douglas, nếu $b\ne0$ | Cobb–Douglas, if $b\ne0$
+@@ role
+Làm phần thu nhập không phụ thuộc $\frac{BK}{AL}$, nên tỷ lệ này thay đổi mà không gây hại.
+===
+It makes income shares independent of $\frac{BK}{AL}$, so that ratio can move without consequence.
+@@ counter
+CES với $\varepsilon=2$: $f(x)=\tfrac14(1+\sqrt x)^2$, phần của vốn là $\frac{\sqrt x}{1+\sqrt x}$, bằng $\tfrac13$ tại $x=\tfrac14$. $\frac YK=B\,\frac{f(x)}x$, và $\frac{f(x)}x=\tfrac14(1+x^{-1/2})^2$ đi từ $\tfrac94$ xuống nhưng luôn lớn hơn $\tfrac14$. Khi $B$ tăng $2\%$ một năm, $K/Y$ chỉ giữ không đổi được trong ít hơn $\ln9/0{,}02=110$ năm.
+===
+CES with $\varepsilon=2$: $f(x)=\tfrac14(1+\sqrt x)^2$, with capital share $\frac{\sqrt x}{1+\sqrt x}$, equal to $\tfrac13$ at $x=\tfrac14$. $\frac YK=B\,\frac{f(x)}x$, and $\frac{f(x)}x=\tfrac14(1+x^{-1/2})^2$ falls from $\tfrac94$ but always exceeds $\tfrac14$. With $B$ growing at $2\%$ a year, $K/Y$ can be held constant for less than $\ln9/0.02=110$ years.
+@@ cond - | $\tilde F$ thuần nhất bậc $1$ theo $(K,L)$ | $\tilde F$ is homogeneous of degree $1$ in $(K,L)$
+@@ role
+Cho phép nhân cả hai đầu vào với cùng một số để đi từ $\tau$ tới $t$ trong (b).
+===
+It allows both inputs to be scaled by the same number to go from $\tau$ to $t$ in (b).
+@@ counter
+Thêm đất cố định: $Y=K^{1/3}(ZL)^{1/3}$, $Z$ tăng $3\%$, $n=1\%$. Trên BGP $g_Y=\tfrac13g_Y+\tfrac13\cdot4\%$, nên $g_Y=2\%$ và $g_Y-n=1\%$. Hiệu quả lao động phải tăng $3\%$ để thu nhập mỗi người tăng $1\%$: công thức $A=e^{(g_Y-n)(t-\tau)}$ ở (b) sai.
+===
+Add land in fixed supply: $Y=K^{1/3}(ZL)^{1/3}$, with $Z$ growing at $3\%$ and $n=1\%$. On a BGP $g_Y=\tfrac13g_Y+\tfrac13\cdot4\%$, so $g_Y=2\%$ and $g_Y-n=1\%$. Labor efficiency has to grow at $3\%$ for income per person to grow at $1\%$: the formula $A=e^{(g_Y-n)(t-\tau)}$ in (b) fails.
+@@ cond - | Đầu tư gộp khác $0$ (cho (a)) | Gross investment is not $0$ (for (a))
+@@ role
+Nối tốc độ của $K$ với tốc độ của $Y$ và $C$.
+===
+It ties the growth rate of $K$ to those of $Y$ and $C$.
+@@ counter
+$C=Y$ mãi mãi, $\delta=0{,}05$, và $Y=e^{0{,}02t}$ nhờ tiến bộ kỹ thuật. Khi đó $K=K_0e^{-0{,}05t}$. Cả ba tốc độ không đổi, nhưng $g_K=-5\%$ còn $g_Y=g_C=2\%$.
+===
+$C=Y$ forever, $\delta=0.05$, and $Y=e^{0.02t}$ thanks to technical progress. Then $K=K_0e^{-0.05t}$. All three rates are constant, but $g_K=-5\%$ while $g_Y=g_C=2\%$.
+@@ sketch
+(a) Phương trình vốn là một quan hệ tuyến tính giữa ba hàm mũ; nó chỉ đúng mãi nếu ba số mũ bằng nhau. (b) Lấy hàm sản xuất tại $\tau$, nhân cả hai đầu vào với hệ số tăng của sản lượng, rồi đọc kết quả tại $t$: vốn khớp vì $g_K=g_Y$, lao động thiếu đúng $A(t)$. (c) Dọc BGP, cả $x$ và $f(x)$ là hàm mũ của thời gian, nên $f$ là hàm lũy thừa. (d) Điều kiện về lương cho dạng của $u_h/u_c$, điều kiện về lãi suất cho dạng của $u_c$ theo $c$; buộc hai điều này khớp nhau thì chỉ còn KPR.
+===
+(a) The capital equation is a linear relation among three exponentials; it can hold forever only if the exponents are equal. (b) Take the production function at $\tau$, scale both inputs by the growth factor of output, and read the result at $t$: capital fits because $g_K=g_Y$, and labor falls short by exactly $A(t)$. (c) Along a BGP both $x$ and $f(x)$ are exponentials in time, so $f$ is a power function. (d) The wage condition gives the form of $u_h/u_c$, the interest rate condition gives the form of $u_c$ in $c$; making the two agree leaves only KPR.
+@@ step 4
+**Bước 1.** (a).
+--
+Với $t=\tau+q$, phương trình vốn là $Y_\tau e^{g_Yq}-C_\tau e^{g_Cq}-(g_K+\delta)K_\tau e^{g_Kq}=0$ với mọi $q\ge0$. Cả ba hệ số khác $0$, vì $\dot K+\delta K=(g_K+\delta)K\ne0$. Các hàm mũ có số mũ khác nhau độc lập tuyến tính trên $[0,\infty)$. Nếu ba tốc độ không bằng nhau hết thì có một tốc độ khác cả hai tốc độ còn lại. Hệ số của hàm mũ đó phải bằng $0$. Mâu thuẫn.
+===
+**Step 1.** (a).
+--
+With $t=\tau+q$ the capital equation reads $Y_\tau e^{g_Yq}-C_\tau e^{g_Cq}-(g_K+\delta)K_\tau e^{g_Kq}=0$ for all $q\ge0$. All three coefficients are nonzero, since $\dot K+\delta K=(g_K+\delta)K\ne0$. Exponentials with different exponents are linearly independent on $[0,\infty)$. If the three rates are not all equal, one of them differs from both others. The coefficient of that exponential must be $0$. Contradiction.
+@@ step 3,4
+**Bước 2.** (b): biểu diễn.
+--
+Nhân $Y(\tau)=\tilde F(K(\tau),L(\tau),\tau)$ với $\gamma=e^{g_Y(t-\tau)}$ và dùng tính thuần nhất: $Y(t)=\tilde F(\gamma K(\tau),\gamma L(\tau),\tau)$. Theo (a), $\gamma K(\tau)=K(t)$. Vì $L(\tau)=e^{-n(t-\tau)}L(t)$, $\gamma L(\tau)=A(t)L(t)$.
+===
+**Step 2.** (b): the representation.
+--
+Multiply $Y(\tau)=\tilde F(K(\tau),L(\tau),\tau)$ by $\gamma=e^{g_Y(t-\tau)}$ and use homogeneity: $Y(t)=\tilde F(\gamma K(\tau),\gamma L(\tau),\tau)$. By (a), $\gamma K(\tau)=K(t)$. Since $L(\tau)=e^{-n(t-\tau)}L(t)$, $\gamma L(\tau)=A(t)L(t)$.
+@@ step 3,4
+**Bước 3.** (b): sản phẩm biên.
+--
+$K/Y$ và $\tilde F_KK/Y$ không đổi, nên $\tilde F_K(K(t),L(t),t)=\tilde F_K(K(\tau),L(\tau),\tau)=F_K(K(\tau),L(\tau))$. Đạo hàm riêng của hàm thuần nhất bậc $1$ thuần nhất bậc $0$ (thẻ Hàm thuần nhất, phần (b)), và $(K(t),A(t)L(t))=\gamma(K(\tau),L(\tau))$, nên số này bằng $F_K(K(t),A(t)L(t))$. Theo Euler (phần (a) của thẻ đó), $\tilde F_LL=Y-\tilde F_KK=Y-F_KK=F_EAL$, nên $\tilde F_L=AF_E$.
+===
+**Step 3.** (b): marginal products.
+--
+$K/Y$ and $\tilde F_KK/Y$ are constant, so $\tilde F_K(K(t),L(t),t)=\tilde F_K(K(\tau),L(\tau),\tau)=F_K(K(\tau),L(\tau))$. Partial derivatives of a function homogeneous of degree $1$ are homogeneous of degree $0$ (card on homogeneous functions, part (b)), and $(K(t),A(t)L(t))=\gamma(K(\tau),L(\tau))$, so this number equals $F_K(K(t),A(t)L(t))$. By Euler (part (a) of that card), $\tilde F_LL=Y-\tilde F_KK=Y-F_KK=F_EAL$, hence $\tilde F_L=AF_E$.
+@@ step 1,2,3
+**Bước 4.** (c).
+--
+$Y=AL\,f(x)$, nên $x(t)$ tăng với tốc độ không đổi $\xi=b+g_Y-a-n$ và $f(x(t))$ với tốc độ $\eta=g_Y-a-n=\xi-b$. Nếu $\xi=0$ thì $x$ không đổi, nên $f(x)$ không đổi, $\eta=0$ và $b=0$, trái giả thiết. Vậy $\xi\ne0$ và $x(t)$ quét $[x(\tau),\infty)$ hoặc $(0,x(\tau)]$. Trên khoảng đó $e^{t-\tau}=(x/x(\tau))^{1/\xi}$, nên $f(x)=f(x(\tau))\big(\tfrac x{x(\tau)}\big)^{\eta/\xi}$. Chiều ngược lại là một phép nhân lũy thừa.
+===
+**Step 4.** (c).
+--
+$Y=AL\,f(x)$, so $x(t)$ grows at the constant rate $\xi=b+g_Y-a-n$ and $f(x(t))$ at the rate $\eta=g_Y-a-n=\xi-b$. If $\xi=0$, then $x$ is constant, so $f(x)$ is constant, $\eta=0$ and $b=0$, against the assumption. Hence $\xi\ne0$ and $x(t)$ sweeps $[x(\tau),\infty)$ or $(0,x(\tau)]$. On that interval $e^{t-\tau}=(x/x(\tau))^{1/\xi}$, so $f(x)=f(x(\tau))\big(\tfrac x{x(\tau)}\big)^{\eta/\xi}$. The converse is multiplication of powers.
+@@ step
+**Bước 5.** (d): hai điều kiện cho dạng của $u_c$ và $u_h$.
+--
+Đặt $M(c,h)=-u_h/u_c$. Điều kiện đầu tại $t=0$ cho $w_0=M(c_0,h)$, nên $M(\lambda c_0,h)=\lambda M(c_0,h)$ với mọi $c_0>0$, $\lambda\ge1$. Thay $c_0$ bằng $c_0/\lambda$ được cả $\lambda<1$. Vậy $M(c,h)=c\,\mu(h)$. Điều kiện sau là $g\,c\,\frac{u_{cc}}{u_c}=\rho-r$ dọc $c\ge c_0$, với mọi $c_0$, nên $-c\,u_{cc}/u_c$ chỉ phụ thuộc $h$; gọi nó là $\sigma(h)$. Tích phân theo $c$: $u_c=B(h)c^{-\sigma(h)}$, với $B(h)=u_c(1,h)>0$. Vì $u_c$ khả vi liên tục, $B$ và $\sigma(h)=-\ln\big(u_c(2,h)/B(h)\big)/\ln2$ cũng vậy. Và $u_h=-\mu(h)B(h)c^{1-\sigma(h)}$.
+===
+**Step 5.** (d): the two conditions give the form of $u_c$ and $u_h$.
+--
+Let $M(c,h)=-u_h/u_c$. The first condition at $t=0$ gives $w_0=M(c_0,h)$, so $M(\lambda c_0,h)=\lambda M(c_0,h)$ for all $c_0>0$, $\lambda\ge1$. Replacing $c_0$ by $c_0/\lambda$ covers $\lambda<1$. So $M(c,h)=c\,\mu(h)$. The second condition is $g\,c\,\frac{u_{cc}}{u_c}=\rho-r$ along $c\ge c_0$, for every $c_0$, so $-c\,u_{cc}/u_c$ depends only on $h$; call it $\sigma(h)$. Integrate in $c$: $u_c=B(h)c^{-\sigma(h)}$ with $B(h)=u_c(1,h)>0$. Since $u_c$ is continuously differentiable, so are $B$ and $\sigma(h)=-\ln\big(u_c(2,h)/B(h)\big)/\ln2$. And $u_h=-\mu(h)B(h)c^{1-\sigma(h)}$.
+@@ step
+**Bước 6.** (d): chỉ còn KPR.
+--
+Đạo hàm chéo bằng nhau: $\partial_hu_c=\partial_cu_h$, tức
+$$\big(B'-B\,\sigma'\ln c\big)c^{-\sigma}=-(1-\sigma)\mu B\,c^{-\sigma}\qquad(c>0).$$
+Vế phải chia cho $c^{-\sigma}$ không phụ thuộc $c$, nên $\sigma'(h)=0$: $\sigma$ là hằng số. Nếu $\sigma\ne1$: $\mu B=-\frac{B'}{1-\sigma}$, nên $u_h=\frac{B'(h)c^{1-\sigma}}{1-\sigma}$ và $u_c=B(h)c^{-\sigma}$, tức $u=\frac{B(h)c^{1-\sigma}}{1-\sigma}$ cộng hằng số. Đặt $v=B^{1/(1-\sigma)}$. Nếu $\sigma=1$: $B'=0$, $u_c=\kappa/c$, và $u_h$ không phụ thuộc $c$, nên $u=\kappa\ln c+D(h)$.
+
+Chiều ngược lại: với KPR, $-u_h/u_c$ bằng $-c\,v'(h)/v(h)$ hoặc $-c\,D'(h)/\kappa$, tỷ lệ với $c$, và $\frac d{dt}\ln u_c=-\sigma g$, nên chọn $r=\rho+\sigma g$. Để hai điều kiện này đủ cho tối ưu, cần thêm $u$ lõm.
+===
+**Step 6.** (d): only KPR is left.
+--
+Cross derivatives agree: $\partial_hu_c=\partial_cu_h$, that is
+$$\big(B'-B\,\sigma'\ln c\big)c^{-\sigma}=-(1-\sigma)\mu B\,c^{-\sigma}\quad\text{for all }c>0.$$
+The right side divided by $c^{-\sigma}$ does not depend on $c$, so $\sigma'(h)=0$: $\sigma$ is constant. If $\sigma\ne1$: $\mu B=-\frac{B'}{1-\sigma}$, so $u_h=\frac{B'(h)c^{1-\sigma}}{1-\sigma}$ and $u_c=B(h)c^{-\sigma}$, that is $u=\frac{B(h)c^{1-\sigma}}{1-\sigma}$ plus a constant. Let $v=B^{1/(1-\sigma)}$. If $\sigma=1$: $B'=0$, $u_c=\kappa/c$, and $u_h$ does not depend on $c$, so $u=\kappa\ln c+D(h)$.
+
+Conversely, with KPR $-u_h/u_c$ equals $-c\,v'(h)/v(h)$ or $-c\,D'(h)/\kappa$, proportional to $c$, and $\frac d{dt}\ln u_c=-\sigma g$, so take $r=\rho+\sigma g$. For the two conditions to be sufficient for an optimum, $u$ must also be concave.
+@@ use Greenwood, Hercowitz và Krusell (1997) | Greenwood, Hercowitz and Krusell (1997)
+Hàng đầu tư ngày càng rẻ so với hàng tiêu dùng, một dạng tiến bộ gắn với vốn. Vì (c), bài này cần Cobb–Douglas để có BGP. Kết luận định lượng của bài là loại tiến bộ này tạo ra phần lớn tăng trưởng sau chiến tranh ở Hoa Kỳ. Bài tập 2 dựng lại BGP đó.
+===
+Investment goods become cheaper relative to consumption goods, a form of progress tied to capital. Because of (c), the paper needs Cobb–Douglas to have a BGP. Its quantitative finding is that this type of progress accounts for the major part of postwar growth in the United States. Exercise 2 rebuilds that BGP.
+@@ use Karabarbounis và Neiman (2014) | Karabarbounis and Neiman (2014)
+Phần của lao động giảm ở nhiều nước từ đầu thập niên 1980. Bài này quy khoảng một nửa cho giá hàng đầu tư giảm. Lập luận chính là (c) đọc ngược: giá giảm làm $\frac{BK}{AL}$ tăng, và phần của vốn chỉ tăng theo nếu $\varepsilon>1$.
+===
+The labor share has fallen in many countries since the early 1980s. The paper attributes about half of the fall to cheaper investment goods. The logic is (c) read backwards: the price fall raises $\frac{BK}{AL}$, and the capital share rises with it only if $\varepsilon>1$.
+@@ use Mô hình chu kỳ kinh doanh thực | Real business cycle models
+Các mô hình này được viết quanh một BGP, nên lợi ích thường là $\ln c+D(h)$ hoặc dạng KPR khác. (d) cho biết đó là cái giá của việc giữ giờ làm không đổi trong dài hạn dù lương tăng.
+===
+These models are written around a BGP, so utility is usually $\ln c+D(h)$ or another KPR form. (d) says that this is the price of keeping hours constant in the long run although wages grow.
+@@ pit
+**Đọc Uzawa như một định lý về công nghệ.** (b) chỉ nói về các điểm trên đường đi. Lấy $\tilde F=K^{\alpha(t)}(A(t)L)^{1-\alpha(t)}$ và một đường có $K=AL$. Khi đó $Y=K=AL$ với mọi hàm $\alpha(t)$. BGP có mặt và biểu diễn ở (b) đúng, nhưng phần của vốn $\alpha(t)$ thay đổi tùy ý. Vì vậy phần thứ hai của (b) phải giả thiết phần thu nhập không đổi.
+===
+**Reading Uzawa as a theorem about technology.** (b) is only about points on the path. Take $\tilde F=K^{\alpha(t)}(A(t)L)^{1-\alpha(t)}$ and a path with $K=AL$. Then $Y=K=AL$ for every function $\alpha(t)$. There is a BGP and the representation in (b) holds, but the capital share $\alpha(t)$ moves arbitrarily. This is why the second part of (b) has to assume a constant share.
+@@ pit
+**Dùng $\frac{c^{1-\sigma}}{1-\sigma}-\frac{h^{1+\varphi}}{1+\varphi}$ với $\sigma\ne1$ trong mô hình có tăng trưởng.** $h^\varphi c^\sigma=w$. Nếu $c$ và $w$ cùng tăng với tốc độ $g$ thì $h$ tăng với tốc độ $\frac{(1-\sigma)g}\varphi\ne0$. Lợi ích tách được theo $c$ và $h$ chỉ hợp với giờ làm không đổi khi là $\ln c$.
+===
+**Using $\frac{c^{1-\sigma}}{1-\sigma}-\frac{h^{1+\varphi}}{1+\varphi}$ with $\sigma\ne1$ in a growing economy.** $h^\varphi c^\sigma=w$. If $c$ and $w$ both grow at rate $g$, then $h$ grows at rate $\frac{(1-\sigma)g}\varphi\ne0$. Utility that is separable in $c$ and $h$ is consistent with constant hours only when it is $\ln c$.
+@@ ex 1
+Một nền kinh tế có $Y/L$ tăng $2\%$, $n=1\%$, $\delta=5\%$, $K/Y=3$, phần của vốn $\alpha=\tfrac13$. (a) Tỷ lệ đầu tư gộp trên BGP là bao nhiêu? (b) Hàm là Cobb–Douglas. Tốc độ tiến bộ cần có nếu nó hoàn toàn tăng cường lao động, hoàn toàn trung tính Hicks, hoàn toàn tăng cường vốn? (c) Nếu $a=1\%$, thì $b$ bằng bao nhiêu? Dữ liệu tổng hợp trên BGP có tách được $a$ và $b$ không?
+===
+In an economy $Y/L$ grows at $2\%$, $n=1\%$, $\delta=5\%$, $K/Y=3$, and the capital share is $\alpha=\tfrac13$. (a) What is the gross investment rate on a BGP? (b) The function is Cobb–Douglas. What rate of progress is needed if it is purely labor-augmenting, purely Hicks neutral, purely capital-augmenting? (c) If $a=1\%$, what is $b$? Can aggregate data on a BGP separate $a$ from $b$?
+@@ hint
+Viết mọi dạng thành $K^\alpha(\cdot\,L)^{1-\alpha}$.
+===
+Write every form as $K^\alpha(\cdot\,L)^{1-\alpha}$.
+@@ sol
+(a) $\frac IY=(g_K+\delta)\frac KY=(0{,}03+0{,}05)\cdot3=24\%$.
+
+(b) Tốc độ tăng cường lao động tương đương phải là $g_Y-n=2\%$. Tăng cường lao động: $a=2\%$. Hicks: $(1-\alpha)\cdot2\%=1{,}33\%$. Tăng cường vốn: $b\,\frac\alpha{1-\alpha}=2\%$, $b=4\%$.
+
+(c) $a+\frac\alpha{1-\alpha}b=2\%$ cho $b=2\%$. Không tách được: với Cobb–Douglas mọi cặp $(a,b)$ có cùng $a+\frac\alpha{1-\alpha}b$ cho cùng một đường $Y,K,C$. Cần thêm thông tin, như giá tương đối của hàng đầu tư.
+===
+(a) $\frac IY=(g_K+\delta)\frac KY=(0.03+0.05)\cdot3=24\%$.
+
+(b) The equivalent labor-augmenting rate must be $g_Y-n=2\%$. Labor-augmenting: $a=2\%$. Hicks: $(1-\alpha)\cdot2\%=1.33\%$. Capital-augmenting: $b\,\frac\alpha{1-\alpha}=2\%$, $b=4\%$.
+
+(c) $a+\frac\alpha{1-\alpha}b=2\%$ gives $b=2\%$. They cannot be separated: with Cobb–Douglas all pairs $(a,b)$ with the same $a+\frac\alpha{1-\alpha}b$ give the same path of $Y,K,C$. More information is needed, such as the relative price of investment goods.
+@@ ex 2
+**Tiến bộ gắn với đầu tư.** $Y=F(K,AL)=C+I$, $\dot K=qI-\delta K$, với $q=e^{\gamma t}$, $\gamma>0$: một đơn vị sản lượng mua được ngày càng nhiều máy. $L$ và $A$ tăng với tốc độ $n$ và $a$, $I=sY$, $0<s<1$. (a) Cho $F$ Cobb–Douglas. Tìm $g_Y$ và $g_K$ trên BGP. Vì sao kết luận $g_K=g_Y$ của (a) trong định lý không áp dụng? (b) Tỷ số nào giữa vốn và sản lượng không đổi? Tính với $\alpha=\tfrac13$, $n=1\%$, $a=1\%$, $\gamma=3\%$. (c) Cho $F$ bất kỳ, liên tục, dương, thuần nhất bậc $1$. Chứng minh nếu $Y$ và $K$ tăng với tốc độ không đổi thì $f(x)=F(x,1)$ là hàm lũy thừa trên miền mà $x=\frac K{AL}$ đi qua.
+===
+**Investment-specific progress.** $Y=F(K,AL)=C+I$, $\dot K=qI-\delta K$, with $q=e^{\gamma t}$, $\gamma>0$: a unit of output buys more and more machines. $L$ and $A$ grow at rates $n$ and $a$, $I=sY$, $0<s<1$. (a) Let $F$ be Cobb–Douglas. Find $g_Y$ and $g_K$ on a BGP. Why does the conclusion $g_K=g_Y$ of (a) in the theorem not apply? (b) Which capital-output ratio is constant? Compute for $\alpha=\tfrac13$, $n=1\%$, $a=1\%$, $\gamma=3\%$. (c) Let $F$ be any continuous, positive function, homogeneous of degree $1$. Show that if $Y$ and $K$ grow at constant rates, then $f(x)=F(x,1)$ is a power function on the range visited by $x=\frac K{AL}$.
+@@ hint
+$\frac{\dot K}K+\delta=\frac{sqY}K$ phải không đổi.
+===
+$\frac{\dot K}K+\delta=\frac{sqY}K$ must be constant.
+@@ sol
+(a) Vì $g_K$ không đổi, $\frac{qY}K$ không đổi, nên $g_K=g_Y+\gamma$. Cobb–Douglas: $g_Y=\alpha(g_Y+\gamma)+(1-\alpha)(n+a)$, nên $g_Y=n+a+\frac{\alpha\gamma}{1-\alpha}$. Phần (a) dùng $\dot K=Y-C-\delta K$, trong đó một đơn vị sản lượng luôn đổi được một đơn vị vốn. Ở đây tỷ lệ đổi là $q$.
+
+(b) Giá của một máy theo hàng tiêu dùng là $1/q$. Giá trị vốn trên sản lượng, $\frac K{qY}$, không đổi, còn $K/Y$ tính theo số máy tăng với tốc độ $\gamma$. $g_Y=1\%+1\%+\tfrac12\cdot3\%=3{,}5\%$, $g_K=6{,}5\%$, và $Y/L$ tăng $2{,}5\%$, trong đó $1{,}5$ điểm phần trăm đến từ máy rẻ đi.
+
+(c) $x$ tăng với tốc độ không đổi $\xi=g_Y+\gamma-n-a$, và $f(x)=\frac Y{AL}$ với tốc độ $\xi-\gamma$. Nếu $\xi=0$ thì $f(x)$ không đổi, nên $\gamma=0$, trái giả thiết. Vậy $\xi\ne0$, và như ở bước 4, $f$ tỷ lệ với $x^{(\xi-\gamma)/\xi}$ trên miền đó.
+===
+(a) Since $g_K$ is constant, $\frac{qY}K$ is constant, so $g_K=g_Y+\gamma$. Cobb–Douglas: $g_Y=\alpha(g_Y+\gamma)+(1-\alpha)(n+a)$, so $g_Y=n+a+\frac{\alpha\gamma}{1-\alpha}$. Part (a) uses $\dot K=Y-C-\delta K$, in which a unit of output always turns into one unit of capital. Here the rate of exchange is $q$.
+
+(b) The price of a machine in consumption goods is $1/q$. The value of capital over output, $\frac K{qY}$, is constant, while $K/Y$ counted in machines grows at rate $\gamma$. $g_Y=1\%+1\%+\tfrac12\cdot3\%=3.5\%$, $g_K=6.5\%$, and $Y/L$ grows at $2.5\%$, of which $1.5$ percentage points come from cheaper machines.
+
+(c) $x$ grows at the constant rate $\xi=g_Y+\gamma-n-a$, and $f(x)=\frac Y{AL}$ at rate $\xi-\gamma$. If $\xi=0$, then $f(x)$ is constant, so $\gamma=0$, against the assumption. So $\xi\ne0$, and as in step 4, $f$ is proportional to $x^{(\xi-\gamma)/\xi}$ on that range.
+@@ ex 3
+**Giờ làm giảm dần.** Lương tăng với tốc độ $g>0$. (a) Cho $u=\frac{(c\,v(z))^{1-\sigma}}{1-\sigma}$, $z=h\,c^{\nu/(1-\nu)}$, $\nu<1$, $\sigma\ne1$, $v>0$ khả vi, và giả sử $v+\frac\nu{1-\nu}zv'>0$. Kiểm tra rằng dọc $c\propto e^{(1-\nu)gt}$, $h\propto e^{-\nu gt}$, vế trái của điều kiện lao động $-u_h/u_c$ tăng với tốc độ $g$, thu nhập lao động trên tiêu dùng không đổi, và lãi suất không đổi. (b) Chứng minh $\frac{c^{1-\sigma}}{1-\sigma}-\frac{h^{1+\varphi}}{1+\varphi}$, $\sigma\ne1$, $\sigma>0$, $\varphi>0$, thuộc lớp này, và tìm $\nu$. (c) Với $\sigma=2$, $\varphi=2$, $g=2\%$, giờ làm thay đổi thế nào?
+===
+**Falling hours.** The wage grows at rate $g>0$. (a) Let $u=\frac{(c\,v(z))^{1-\sigma}}{1-\sigma}$, $z=h\,c^{\nu/(1-\nu)}$, $\nu<1$, $\sigma\ne1$, $v>0$ differentiable, and assume $v+\frac\nu{1-\nu}zv'>0$. Check that along $c\propto e^{(1-\nu)gt}$, $h\propto e^{-\nu gt}$, the left side of the labor condition $-u_h/u_c$ grows at rate $g$, labor income over consumption is constant, and the interest rate is constant. (b) Show that $\frac{c^{1-\sigma}}{1-\sigma}-\frac{h^{1+\varphi}}{1+\varphi}$, $\sigma\ne1$, $\sigma>0$, $\varphi>0$, belongs to this class, and find $\nu$. (c) For $\sigma=2$, $\varphi=2$, $g=2\%$, how do hours change?
+@@ hint
+Đặt $\mu=\frac\nu{1-\nu}$, nên $1+\mu=\frac1{1-\nu}$. $z$ không đổi dọc đường đi.
+===
+Let $\mu=\frac\nu{1-\nu}$, so $1+\mu=\frac1{1-\nu}$. $z$ is constant along the path.
+@@ hint
+(b) Đưa $\frac{c^{1-\sigma}}{1-\sigma}$ ra ngoài làm nhân tử.
+===
+(b) Factor out $\frac{c^{1-\sigma}}{1-\sigma}$.
+@@ sol
+(a) $\frac{\dot z}z=-\nu g+\mu(1-\nu)g=0$. $u_c=(cv)^{-\sigma}[v+\mu zv']$ và $u_h=(cv)^{-\sigma}c^{1+\mu}v'$, nên $-\frac{u_h}{u_c}=-c^{1+\mu}\frac{v'}{v+\mu zv'}$. Phân số không đổi, và $c^{1+\mu}$ tăng với tốc độ $\frac{(1-\nu)g}{1-\nu}=g$. $\frac{wh}c$ có tốc độ $g-\nu g-(1-\nu)g=0$. $u_c$ giảm với tốc độ $\sigma(1-\nu)g$, nên $r=\rho+\sigma(1-\nu)g$.
+
+(b) $u=\frac{c^{1-\sigma}}{1-\sigma}\Big[1-\frac{1-\sigma}{1+\varphi}h^{1+\varphi}c^{\sigma-1}\Big]$ và $h^{1+\varphi}c^{\sigma-1}=z^{1+\varphi}$ với $\mu=\frac{\sigma-1}{1+\varphi}$. Vậy $v(z)=\big[1-\frac{1-\sigma}{1+\varphi}z^{1+\varphi}\big]^{1/(1-\sigma)}$, ở nơi ngoặc vuông dương, và $\nu=\frac\mu{1+\mu}=\frac{\sigma-1}{\sigma+\varphi}$. Khi $\sigma>1$, ngoặc luôn dương và $\nu>0$: hiệu ứng thu nhập thắng, giờ làm giảm.
+
+(c) $\nu=\tfrac14$: giờ làm giảm $0{,}5\%$ một năm, tiêu dùng tăng $1{,}5\%$. Boppart và Krusell báo cáo mức giảm giờ làm trong dữ liệu dài hạn hơi dưới $0{,}5\%$ một năm.
+===
+(a) $\frac{\dot z}z=-\nu g+\mu(1-\nu)g=0$. $u_c=(cv)^{-\sigma}[v+\mu zv']$ and $u_h=(cv)^{-\sigma}c^{1+\mu}v'$, so $-\frac{u_h}{u_c}=-c^{1+\mu}\frac{v'}{v+\mu zv'}$. The fraction is constant, and $c^{1+\mu}$ grows at rate $\frac{(1-\nu)g}{1-\nu}=g$. $\frac{wh}c$ has growth rate $g-\nu g-(1-\nu)g=0$. $u_c$ falls at rate $\sigma(1-\nu)g$, so $r=\rho+\sigma(1-\nu)g$.
+
+(b) $u=\frac{c^{1-\sigma}}{1-\sigma}\Big[1-\frac{1-\sigma}{1+\varphi}h^{1+\varphi}c^{\sigma-1}\Big]$ and $h^{1+\varphi}c^{\sigma-1}=z^{1+\varphi}$ with $\mu=\frac{\sigma-1}{1+\varphi}$. So $v(z)=\big[1-\frac{1-\sigma}{1+\varphi}z^{1+\varphi}\big]^{1/(1-\sigma)}$, where the bracket is positive, and $\nu=\frac\mu{1+\mu}=\frac{\sigma-1}{\sigma+\varphi}$. When $\sigma>1$ the bracket is always positive and $\nu>0$: the income effect wins and hours fall.
+
+(c) $\nu=\tfrac14$: hours fall by $0.5\%$ a year and consumption grows by $1.5\%$. Boppart and Krusell report a fall in hours of slightly less than $0.5\%$ a year in long-run data.
+@@ note $\tilde F,\ F$
+hàm sản xuất thay đổi theo thời gian, và hàm cố định dùng để biểu diễn đường đi
+===
+the production function that shifts over time, and the fixed function that represents the path
+@@ note $a,\ b$
+tốc độ tăng của $A$ (tăng cường lao động) và $B$ (tăng cường vốn)
+===
+growth rates of $A$ (labor-augmenting) and $B$ (capital-augmenting)
+@@ note $h,\ \nu$
+giờ làm; tham số cho tốc độ giảm giờ làm $\nu g$
+===
+hours worked; the parameter behind the rate of decline $\nu g$ of hours
+@@ note $\varepsilon$
+độ co giãn thay thế giữa vốn và lao động (sách vở thường viết $\sigma$)
+===
+elasticity of substitution between capital and labor (often written $\sigma$ in the literature)
+@@ src schlicht-2006 | Theorem: Harrod-neutral representation along the path | - | - | - | verified
+@@ src jones-scrimgeour-2008 | Theorem 2.1 and the Cobb–Douglas remark | - | 4 | 2 | verified
+@@ src acemoglu-14452-solow | Uzawa's theorem and implications for factor shares | 65 | - | - | verified
+@@ src boppart-krusell-2020 | Theorem 1 | - | 22 | - | verified
+@@ src greenwood-hercowitz-krusell-1997 | Abstract | - | 342 | - | verified
+@@ src karabarbounis-neiman-2014 | Abstract | - | 61 | - | verified
+@@ src grossman-helpman-oberfield-sampson-2017 | Abstract | - | - | - | verified
+@@ src uzawa-1961 | Neutral inventions and steady growth | - | - | - | to_check
+@@ src king-plosser-rebelo-1988 | Preferences consistent with balanced growth | - | - | - | to_check

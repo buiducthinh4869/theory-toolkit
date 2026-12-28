@@ -1,0 +1,291 @@
+@@ id olg-diamond | olg-diamond | 2 | 2.5 | 4 | solow first-welfare-theorem marshallian-demand
+@@ title
+Mô hình thế hệ gối nhau của Diamond
+===
+Diamond's overlapping generations model
+@@ hook
+Người trẻ hôm nay đóng lương hưu cho người già hôm nay, và chờ người trẻ mai sau đóng cho mình. Hệ thống đó là một món quà cho mọi thế hệ, hay là một món nợ chuyển cho con cháu?
+===
+Today's young pay the pensions of today's old and count on tomorrow's young to pay theirs. Is such a system a gift to every generation, or a debt passed on to the children?
+@@ intuition
+Mỗi người chỉ sống hai kỳ và để dành cho tuổi già bằng cách mua vốn. Không ai chọn tổng lượng vốn, và không ai lo cho các thế hệ sau. Nếu người ta rất muốn để dành mà không có tài sản nào khác, vốn có thể nhiều tới mức nó sinh lời thấp hơn cả tốc độ tăng dân số.
+
+Khi đó có một cách giữ của tốt hơn vốn: mỗi người trẻ đưa cho người già cùng thời, rồi khi già nhận từ một thế hệ đông hơn. Cách này sinh lời đúng bằng $n$ và không cần máy móc nào. Nó chỉ chạy được vì không có thế hệ cuối. Khi vốn sinh lời cao hơn $n$, câu chuyện đảo lại: người già đầu tiên được lợi, và mọi thế hệ về sau trả tiền.
+===
+Each person lives for two periods and provides for old age by buying capital. Nobody chooses the total amount of capital, and nobody cares about later generations. If people are eager to save and have no other asset, capital can become so abundant that it earns less than the growth rate of the population.
+
+Then there is a better store of value than capital: each young person gives to the old of the same date, and in old age receives from a larger generation. This earns exactly $n$ and needs no machines. It works only because there is no last generation. When capital earns more than $n$ the story turns around: the first old gain, and all later generations pay.
+@@ def nền kinh tế | the economy
+Thời gian $t=1,2,\dots$ Thế hệ $t$ có $N_t=(1+n)^t$ người, $n>-1$. Mỗi người làm việc một đơn vị khi trẻ, tiêu dùng $c_{1t}$ khi trẻ và $c_{2,t+1}$ khi già, lợi ích $u(c_{1t})+\beta u(c_{2,t+1})$, $u$ tăng chặt và lõm chặt, $\beta>0$. Người già ở ngày $1$ sở hữu $K_1>0$. $F$ tân cổ điển (thẻ Solow), $f(0)=0$, $0\le\delta\le1$, $k_t=K_t/N_t$. Khả thi: $N_tc_{1t}+N_{t-1}c_{2t}+K_{t+1}\le F(K_t,N_t)+(1-\delta)K_t$.
+===
+Dates are $t=1,2,\dots$ Generation $t$ has $N_t=(1+n)^t$ members, $n>-1$. Each works one unit when young, consumes $c_{1t}$ when young and $c_{2,t+1}$ when old, and has utility $u(c_{1t})+\beta u(c_{2,t+1})$, with $u$ strictly increasing and strictly concave, $\beta>0$. The old at date $1$ own $K_1>0$. $F$ is neoclassical (Solow card), $f(0)=0$, $0\le\delta\le1$, $k_t=K_t/N_t$. Feasibility: $N_tc_{1t}+N_{t-1}c_{2t}+K_{t+1}\le F(K_t,N_t)+(1-\delta)K_t$.
+@@ def cân bằng | equilibrium
+$R_t=1+r_t=1-\delta+f'(k_t)$, $w_t=w(k_t)=f(k_t)-k_tf'(k_t)$. Người trẻ chọn tiết kiệm $s(w_t,R_{t+1})$ tối đa hóa $u(w_t-s)+\beta u(R_{t+1}s)$. Vốn ngày mai là tiết kiệm hôm nay: $(1+n)k_{t+1}=s(w_t,R_{t+1})$.
+===
+$R_t=1+r_t=1-\delta+f'(k_t)$, $w_t=w(k_t)=f(k_t)-k_tf'(k_t)$. The young choose saving $s(w_t,R_{t+1})$ to maximize $u(w_t-s)+\beta u(R_{t+1}s)$. Capital tomorrow is saving today: $(1+n)k_{t+1}=s(w_t,R_{t+1})$.
+@@ def lương hưu trả theo dòng thu (PAYG) | pay-as-you-go pension (PAYG)
+Người trẻ đóng $\tau w_t$, $0\le\tau<1$. Tiền này trả ngay cho người già, mỗi người nhận $(1+n)\tau w_t$.
+===
+The young pay $\tau w_t$, $0\le\tau<1$. The money goes at once to the old, each of whom receives $(1+n)\tau w_t$.
+@@ statement
+(a) **Động học.** Cho $u=\ln c$. Khi đó $k_{t+1}=\theta w(k_t)$, $\theta=\dfrac{\beta}{(1+\beta)(1+n)}$, và $k_t$ đơn điệu. Nếu $w(k)/k$ giảm chặt từ $\infty$ về $0$, có đúng một trạng thái dừng $k^*>0$, và $k_t\to k^*$ từ mọi $k_1>0$. Với $f=k^\alpha$ điều này đúng, và $k^*=[\theta(1-\alpha)]^{1/(1-\alpha)}$. Với $u$ CRRA có $\sigma\le1$, mỗi $k_t>0$ cho đúng một $k_{t+1}>0$.
+
+(b) **Hiệu quả.** Đặt $p_1=1$, $p_{t+1}=p_t/R_{t+1}$.
+
+(i) Nếu tổng giá trị lao động $\sum_tp_tN_tw_t$ hữu hạn, cân bằng hiệu quả Pareto. Điều này đúng khi $k_t\to k^*>0$ và $r^*>n$.
+
+(ii) Nếu $k_t\to k^*>0$ và $r^*<n$, cân bằng không hiệu quả: bỏ bớt một ít vốn từ một ngày nào đó cho phép mọi người từ đó tiêu dùng nhiều hơn.
+
+(iii) (Trích dẫn, Cass 1972.) Với các điều kiện về độ cong của $f$, tích lũy vốn là quá mức khi và chỉ khi $\sum_t\frac1{p_tN_t}<\infty$.
+
+(c) **Lương hưu và nợ công.** Cho $u=\ln c$, $f=k^\alpha$, $\delta=1$. Với thuế suất $\tau$ không đổi,
+$$k_{t+1}=\frac{\alpha\beta(1-\alpha)(1-\tau)}{(1+n)\,[\alpha(1+\beta)+\tau(1-\alpha)]}\,k_t^\alpha,\qquad\frac{1+r^*}{1+n}=\frac{\alpha(1+\beta)+\tau(1-\alpha)}{\beta(1-\alpha)(1-\tau)}.$$
+Vốn dừng giảm và lãi suất dừng tăng theo $\tau$. Lợi ích dừng tăng theo $\tau$ khi $r^*<n$ và giảm khi $r^*>n$; nó lớn nhất trên $[0,1)$ tại $\tau_G=\max\big\{0,\ \frac\beta{1+\beta}-\frac\alpha{1-\alpha}\big\}$. Bắt đầu một $\tau>0$ đủ nhỏ từ trạng thái dừng không có lương hưu: nếu $r^*<n$, mọi thế hệ đều lợi; nếu $r^*>n$, người già ban đầu lợi, còn mọi thế hệ từ một ngày nào đó trở đi đều thiệt. Cùng phân bổ đó đạt được bằng nợ công cộng với thuế lên người trẻ.
+
+(d) **Kiểm tra trên dữ liệu.** Ở trạng thái dừng, thu nhập gộp của vốn trừ đầu tư gộp bằng $(r^*-n)K$. (Trích dẫn.) Abel, Mankiw, Summers và Zeckhauser (1989) mở rộng ra môi trường bất định: nếu thu nhập của vốn trừ đầu tư không nhỏ hơn một tỷ lệ cố định $\epsilon>0$ của giá trị thị trường của vốn, ở mọi thời điểm và trạng thái, thì nền kinh tế hiệu quả động. Họ thấy thu nhập của vốn vượt đầu tư ở Hoa Kỳ mọi năm từ 1929 tới 1985, và ở sáu nước G7 còn lại từ 1960 tới 1984. Chattopadhyay (2008) chỉ ra một lỗi trong chứng minh và đưa ra những nền kinh tế có bất định mà phép kiểm tra cho kết quả sai. Vì vậy khi có rủi ro, nó là bằng chứng chứ không phải định lý.
+===
+(a) **Dynamics.** Let $u=\ln c$. Then $k_{t+1}=\theta w(k_t)$, $\theta=\dfrac{\beta}{(1+\beta)(1+n)}$, and $k_t$ is monotone. If $w(k)/k$ falls strictly from $\infty$ to $0$, there is exactly one steady state $k^*>0$, and $k_t\to k^*$ from every $k_1>0$. This holds for $f=k^\alpha$, with $k^*=[\theta(1-\alpha)]^{1/(1-\alpha)}$. With CRRA $u$ and $\sigma\le1$, each $k_t>0$ gives exactly one $k_{t+1}>0$.
+
+(b) **Efficiency.** Let $p_1=1$, $p_{t+1}=p_t/R_{t+1}$.
+
+(i) If the total value of labor $\sum_tp_tN_tw_t$ is finite, the equilibrium is Pareto efficient. This holds when $k_t\to k^*>0$ and $r^*>n$.
+
+(ii) If $k_t\to k^*>0$ and $r^*<n$, the equilibrium is not efficient: removing a little capital from some date on lets everyone from then on consume more.
+
+(iii) (Cited, Cass 1972.) Under curvature conditions on $f$, capital is overaccumulated if and only if $\sum_t\frac1{p_tN_t}<\infty$.
+
+(c) **Pensions and public debt.** Let $u=\ln c$, $f=k^\alpha$, $\delta=1$. With a constant tax rate $\tau$,
+$$k_{t+1}=\frac{\alpha\beta(1-\alpha)(1-\tau)}{(1+n)\,[\alpha(1+\beta)+\tau(1-\alpha)]}\,k_t^\alpha,\qquad\frac{1+r^*}{1+n}=\frac{\alpha(1+\beta)+\tau(1-\alpha)}{\beta(1-\alpha)(1-\tau)}.$$
+Steady-state capital falls and the steady-state interest rate rises with $\tau$. Steady-state utility rises with $\tau$ when $r^*<n$ and falls when $r^*>n$; it is largest on $[0,1)$ at $\tau_G=\max\big\{0,\ \frac\beta{1+\beta}-\frac\alpha{1-\alpha}\big\}$. Start a small enough $\tau>0$ from the steady state without a pension: if $r^*<n$, every generation gains; if $r^*>n$, the initial old gain and all generations from some date on lose. The same allocation can be reached with public debt and a tax on the young.
+
+(d) **Checking the data.** In steady state gross capital income minus gross investment equals $(r^*-n)K$. (Cited.) Abel, Mankiw, Summers and Zeckhauser (1989) extend this to uncertainty: if capital income minus investment is at least a fixed fraction $\epsilon>0$ of the market value of capital at all dates and in all states, the economy is dynamically efficient. They find that capital income exceeds investment in the United States in every year from 1929 to 1985, and in the other six G7 countries from 1960 to 1984. Chattopadhyay (2008) finds an error in their proof and gives stochastic economies in which the test errs, so under risk it is evidence and not a theorem.
+@@ cond efficient | $r^*\ge n$ | $r^*\ge n$
+@@ role
+Làm giá trị hiện tại của toàn bộ lao động tương lai hữu hạn (khi $r^*>n$), nên lập luận của định lý phúc lợi thứ nhất chạy được.
+===
+It makes the present value of all future labor finite (when $r^*>n$), so the argument of the first welfare theorem goes through.
+@@ counter
+$u=\ln c$, $f=k^\alpha$, $\delta=1$, $\alpha=0{,}2$, $\beta=0{,}9$, $n=0{,}35$. $\frac{1+r^*}{1+n}=\frac{0{,}2\cdot1{,}9}{0{,}9\cdot0{,}8}=0{,}53$: vốn mất giá trị so với nền kinh tế. Lương hưu $\tau=5\%$ làm tiêu dùng trọn đời tăng tương đương $9{,}2\%$ cho thế hệ trẻ đầu tiên và $6{,}7\%$ cho các thế hệ về sau. Không ai thiệt.
+===
+$u=\ln c$, $f=k^\alpha$, $\delta=1$, $\alpha=0.2$, $\beta=0.9$, $n=0.35$. $\frac{1+r^*}{1+n}=\frac{0.2\cdot1.9}{0.9\cdot0.8}=0.53$: capital earns less than the economy grows. A pension with $\tau=5\%$ is worth a rise in lifetime consumption of $9.2\%$ for the first young generation and $6.7\%$ for the distant ones. Nobody loses.
+@@ weaker
+Khi $r^*=n$, (i) và (ii) đều không áp dụng. Nếu $k_t=k^*$ ở mọi ngày, tổng trong (iii) là vô hạn, nên vốn không quá mức.
+===
+When $r^*=n$ neither (i) nor (ii) applies. If $k_t=k^*$ at every date, the sum in (iii) is infinite, so capital is not overaccumulated.
+@@ cond unique | $w(k)/k$ giảm chặt từ $\infty$ về $0$ (cho (a)) | $w(k)/k$ falls strictly from $\infty$ to $0$ (for (a))
+@@ role
+Làm đồ thị $\theta w(k)$ cắt đường $45^\circ$ đúng một lần, từ trên xuống.
+===
+It makes the graph of $\theta w(k)$ cross the $45^\circ$ line exactly once, from above.
+@@ counter
+CES với độ co giãn thay thế $\tfrac12$: $f(k)=\frac{9k}{1+k}$, nên $w(k)=\frac{9k^2}{(1+k)^2}$ và $\frac{w(k)}k=\frac{9k}{(1+k)^2}$ tăng rồi giảm. Với $\beta=1$, $n=0$: $k_{t+1}=\frac{4{,}5k_t^2}{(1+k_t)^2}$, có trạng thái dừng $0$, $\tfrac12$ và $2$. Độ dốc tại đó là $0$, $\tfrac43$, $\tfrac23$. Từ dưới $\tfrac12$ vốn về $0$; từ trên $\tfrac12$ về $2$. Ở đây $f'(0)=9$, nên Inada tại $0$ cũng không đúng, nhưng đó không phải nguyên nhân: cộng $0{,}01\sqrt k$ vào $f$ thì Inada đúng, và vẫn có ba trạng thái dừng dương, khoảng $0{,}000006$; $0{,}495$ và $2{,}01$.
+===
+CES with elasticity of substitution $\tfrac12$: $f(k)=\frac{9k}{1+k}$, so $w(k)=\frac{9k^2}{(1+k)^2}$ and $\frac{w(k)}k=\frac{9k}{(1+k)^2}$ rises and then falls. With $\beta=1$, $n=0$: $k_{t+1}=\frac{4.5k_t^2}{(1+k_t)^2}$, with steady states $0$, $\tfrac12$ and $2$. The slopes there are $0$, $\tfrac43$, $\tfrac23$. From below $\tfrac12$ capital goes to $0$; from above $\tfrac12$ it goes to $2$. Here $f'(0)=9$, so Inada at $0$ fails too, but that is not the cause: adding $0.01\sqrt k$ to $f$ restores Inada and leaves three positive steady states, near $0.000006$, $0.495$ and $2.01$.
+@@ weaker
+Vì $\frac{w(k)}k=(1-\alpha(k))\frac{f(k)}k$, đủ là phần của lao động $1-\alpha(k)$ không tăng theo $k$, như CES có độ co giãn từ $1$ trở lên, cùng với các giới hạn ở hai đầu.
+===
+Since $\frac{w(k)}k=(1-\alpha(k))\frac{f(k)}k$, it is enough that the labor share $1-\alpha(k)$ does not rise with $k$, as for CES with elasticity at least $1$, together with the limits at the two ends.
+@@ cond - | Không có thế hệ cuối | There is no last generation
+@@ role
+Cho phép mỗi người già được trả lại bởi một thế hệ trẻ hơn trong (ii).
+===
+It allows every old person to be repaid by a younger generation in (ii).
+@@ counter
+Nếu thế giới kết thúc sau thế hệ $T$, thế hệ này đóng $\tau w_T$ khi trẻ mà không nhận gì khi già. Khi có hữu hạn thế hệ, tổng ở (i) hữu hạn với mọi $r$, nên cân bằng hiệu quả ngay cả khi $r<n$.
+===
+If the world ends after generation $T$, that generation pays $\tau w_T$ when young and receives nothing when old. With finitely many generations the sum in (i) is finite for any $r$, so the equilibrium is efficient even when $r<n$.
+@@ sketch
+(a) Với lợi ích loga, tiết kiệm là một phần cố định của lương, nên mô hình là một phương trình sai phân một chiều. (b)(i) là chứng minh của định lý phúc lợi thứ nhất có thêm sản xuất: phân bổ tốt hơn phải đắt hơn, nhưng tối đa hóa lợi nhuận chặn giá trị của mọi phân bổ khả thi. (ii) Vốn thừa sinh lời ít hơn phần phải để dành cho lực lượng lao động mới, nên bỏ nó đi giải phóng hàng ở mọi ngày. (c) Tính trực tiếp nhờ hai dạng hàm, rồi lấy đạo hàm của lợi ích từng thế hệ theo $\tau$.
+===
+(a) With log utility, saving is a fixed fraction of the wage, so the model is a one-dimensional difference equation. (b)(i) is the proof of the first welfare theorem with production added: a better allocation has to cost more, but profit maximization bounds the value of every feasible allocation. (ii) Excess capital earns less than what has to be set aside for the new workers, so removing it frees goods at every date. (c) A direct computation thanks to the two functional forms, then the derivative of each generation's utility in $\tau$.
+@@ step 2
+**Bước 1.** (a).
+--
+Người trẻ tối đa hóa $\ln(w-s)+\beta\ln(Rs)$: $\frac1{w-s}=\frac\beta s$, nên $s=\frac\beta{1+\beta}w$, không phụ thuộc $R$. Vậy $k_{t+1}=\theta w(k_t)$. $w'(k)=-kf''(k)>0$, nên $k_{t+1}-k_t$ giữ cùng dấu ở mọi $t$. Nếu $\frac{w(k)}k$ giảm chặt từ $\infty$ về $0$, có đúng một $k^*$ với $\frac{\theta w(k^*)}{k^*}=1$. Khi $k_t<k^*$: $k_t<\theta w(k_t)<\theta w(k^*)=k^*$, nên dãy tăng, bị chặn, và tới điểm bất động dương $k^*$. Từ phía trên tương tự. Với $f=k^\alpha$, $\frac{w(k)}k=(1-\alpha)k^{\alpha-1}$.
+
+CRRA: $s(w,R)=\frac w{1+\beta^{-1/\sigma}R^{(\sigma-1)/\sigma}}$, không giảm theo $R$ khi $\sigma\le1$. $R(k')$ giảm theo $k'$, nên $(1+n)k'-s(w_t,R(k'))$ tăng chặt theo $k'$. Nó âm khi $k'$ gần $0$, vì $s$ không nhỏ hơn giá trị của nó tại một $R$ cố định, và dương khi $(1+n)k'>w_t$. Vậy có đúng một nghiệm.
+===
+**Step 1.** (a).
+--
+The young maximize $\ln(w-s)+\beta\ln(Rs)$: $\frac1{w-s}=\frac\beta s$, so $s=\frac\beta{1+\beta}w$, independent of $R$. Hence $k_{t+1}=\theta w(k_t)$. $w'(k)=-kf''(k)>0$, so $k_{t+1}-k_t$ keeps the same sign at all $t$. If $\frac{w(k)}k$ falls strictly from $\infty$ to $0$, there is exactly one $k^*$ with $\frac{\theta w(k^*)}{k^*}=1$. When $k_t<k^*$: $k_t<\theta w(k_t)<\theta w(k^*)=k^*$, so the sequence increases, is bounded and reaches in the limit the positive fixed point $k^*$. From above it is similar. With $f=k^\alpha$, $\frac{w(k)}k=(1-\alpha)k^{\alpha-1}$.
+
+CRRA: $s(w,R)=\frac w{1+\beta^{-1/\sigma}R^{(\sigma-1)/\sigma}}$, nondecreasing in $R$ when $\sigma\le1$. $R(k')$ falls with $k'$, so $(1+n)k'-s(w_t,R(k'))$ is strictly increasing in $k'$. It is negative for $k'$ near $0$, because $s$ is at least its value at some fixed $R$, and positive when $(1+n)k'>w_t$. So there is exactly one solution.
+@@ step 1,3
+**Bước 2.** (b)(i).
+--
+Giả sử phân bổ khả thi $(\tilde c,\tilde K)$, $\tilde K_1=K_1$, tốt không kém cho mọi người và tốt hơn cho một người. Theo bước 1 và 2 của thẻ Định lý phúc lợi thứ nhất, $p_t\tilde c_{1t}+p_{t+1}\tilde c_{2,t+1}\ge p_tw_t$ cho mỗi thế hệ $t\ge1$, và người già ban đầu có $N_0\tilde c_{21}\ge R_1K_1$, với ít nhất một dấu chặt. Tối đa hóa lợi nhuận cho $F(K,N_t)+(1-\delta)K\le R_tK+w_tN_t$ với mọi $K$. Dùng tính khả thi rồi bất đẳng thức này, cùng $p_{t-1}=p_tR_t$:
+$$\sum_{t=1}^Tp_t(N_t\tilde c_{1t}+N_{t-1}\tilde c_{2t})\le\sum_{t=1}^Tp_t(R_t\tilde K_t+w_tN_t-\tilde K_{t+1})=R_1K_1-p_T\tilde K_{T+1}+\sum_{t=1}^Tp_tw_tN_t.$$
+Cho $T\to\infty$. Mọi số hạng bên trái không âm, nên được nhóm lại theo thế hệ: $N_0\tilde c_{21}+\sum_tN_t(p_t\tilde c_{1t}+p_{t+1}\tilde c_{2,t+1})\le R_1K_1+\sum_tp_tw_tN_t$. Vế phải hữu hạn, nên cộng các bất đẳng thức của từng người cho dấu ngược lại, chặt. Mâu thuẫn. Khi $k_t\to k^*$, tỷ số hai số hạng liên tiếp của $\sum p_tN_tw_t$ về $\frac{1+n}{1+r^*}$, nhỏ hơn $1$ khi $r^*>n$.
+===
+**Step 2.** (b)(i).
+--
+Suppose a feasible allocation $(\tilde c,\tilde K)$, $\tilde K_1=K_1$, is at least as good for everyone and better for someone. By steps 1 and 2 of the card on the first welfare theorem, $p_t\tilde c_{1t}+p_{t+1}\tilde c_{2,t+1}\ge p_tw_t$ for each generation $t\ge1$, and the initial old have $N_0\tilde c_{21}\ge R_1K_1$, with at least one strict inequality. Profit maximization gives $F(K,N_t)+(1-\delta)K\le R_tK+w_tN_t$ for all $K$. Use feasibility, then this inequality, and $p_{t-1}=p_tR_t$:
+$$\sum_{t=1}^Tp_t(N_t\tilde c_{1t}+N_{t-1}\tilde c_{2t})\le\sum_{t=1}^Tp_t(R_t\tilde K_t+w_tN_t-\tilde K_{t+1})=R_1K_1-p_T\tilde K_{T+1}+\sum_{t=1}^Tp_tw_tN_t.$$
+Let $T\to\infty$. All terms on the left are nonnegative, so they can be regrouped by generation: $N_0\tilde c_{21}+\sum_tN_t(p_t\tilde c_{1t}+p_{t+1}\tilde c_{2,t+1})\le R_1K_1+\sum_tp_tw_tN_t$. The right side is finite, so adding up the individual inequalities gives the opposite, strict inequality. Contradiction. When $k_t\to k^*$, the ratio of successive terms of $\sum p_tN_tw_t$ tends to $\frac{1+n}{1+r^*}$, which is below $1$ when $r^*>n$.
+@@ step 1,3
+**Bước 3.** (b)(ii).
+--
+Chọn $\epsilon>0$ với $f'(k^*-2\epsilon)-\delta<n$, rồi $T$ với $k_t>k^*-\epsilon$ khi $t\ge T$. Thay $k_t$ bằng $k_t-\epsilon$ với mọi $t>T$, giữ nguyên tiêu dùng khi trẻ. Tại $T$, đầu tư giảm $(1+n)\epsilon$ trên mỗi người trẻ, nên có thêm hàng. Tại $t>T$, hàng cho tiêu dùng trên mỗi người trẻ thay đổi
+$$(1+n)\epsilon-(1-\delta)\epsilon-[f(k_t)-f(k_t-\epsilon)]\ge\epsilon\,[n+\delta-f'(k_t-\epsilon)]>0,$$
+vì $f$ lõm và $k_t-\epsilon>k^*-2\epsilon$. Đưa hết phần thêm cho người già ở mỗi ngày $t\ge T$: mọi thế hệ từ $T-1$ trở đi tốt hơn, và không ai kém đi.
+===
+**Step 3.** (b)(ii).
+--
+Choose $\epsilon>0$ with $f'(k^*-2\epsilon)-\delta<n$, then $T$ with $k_t>k^*-\epsilon$ for $t\ge T$. Replace $k_t$ by $k_t-\epsilon$ for all $t>T$ and leave consumption when young unchanged. At $T$ investment falls by $(1+n)\epsilon$ per young person, so there are more goods. At $t>T$ the goods available for consumption per young person change by
+$$(1+n)\epsilon-(1-\delta)\epsilon-[f(k_t)-f(k_t-\epsilon)]\ge\epsilon\,[n+\delta-f'(k_t-\epsilon)]>0,$$
+because $f$ is concave and $k_t-\epsilon>k^*-2\epsilon$. Give all of the extra goods to the old at each date $t\ge T$: every generation from $T-1$ on is better off, and nobody is worse off.
+@@ step
+**Bước 4.** (c): động học và trạng thái dừng.
+--
+Của cải trọn đời là $M_t=(1-\tau)w_t+\frac{(1+n)\tau w_{t+1}}{R_{t+1}}$, và $c_{1t}=\frac{M_t}{1+\beta}$. Với $\delta=1$, $\frac{w_{t+1}}{R_{t+1}}=\frac{1-\alpha}\alpha k_{t+1}$. Tiết kiệm là
+$$(1+n)k_{t+1}=(1-\tau)w_t-c_{1t}=\frac\beta{1+\beta}(1-\tau)w_t-\frac{(1+n)\tau}{1+\beta}\,\frac{1-\alpha}\alpha\,k_{t+1}.$$
+Giải ra $k_{t+1}$, rồi đặt $1+r^*=\alpha k^{*\alpha-1}$. Tử số của $\frac{1+r^*}{1+n}$ tăng và mẫu số giảm theo $\tau$, nên $r^*$ tăng và $k^*$ giảm. $r^*=n$ khi $\tau(1-\alpha)(1+\beta)=\beta(1-\alpha)-\alpha(1+\beta)$, tức $\tau=\frac\beta{1+\beta}-\frac\alpha{1-\alpha}$, số này nhỏ hơn $1$.
+
+Lợi ích dừng $V$: theo định lý bao, chỉ cần đạo hàm của ngân sách. Với $w'(k)=-kf''$, $R'(k)=f''$ và $c_2-(1+n)\tau w=R(1+n)k$, sau khi gộp,
+$$\frac1{u'(c_1)}\frac{dV}{d\tau}=\Big(\frac{1+n}{1+r^*}-1\Big)\Big[w+(1-\tau)k^*f''(k^*)\frac{dk^*}{d\tau}\Big].$$
+Ngoặc vuông dương vì $f''<0$ và $\frac{dk^*}{d\tau}<0$. Vậy dấu là dấu của $n-r^*$.
+===
+**Step 4.** (c): dynamics and steady state.
+--
+Lifetime wealth is $M_t=(1-\tau)w_t+\frac{(1+n)\tau w_{t+1}}{R_{t+1}}$, and $c_{1t}=\frac{M_t}{1+\beta}$. With $\delta=1$, $\frac{w_{t+1}}{R_{t+1}}=\frac{1-\alpha}\alpha k_{t+1}$. Saving is
+$$(1+n)k_{t+1}=(1-\tau)w_t-c_{1t}=\frac\beta{1+\beta}(1-\tau)w_t-\frac{(1+n)\tau}{1+\beta}\,\frac{1-\alpha}\alpha\,k_{t+1}.$$
+Solve for $k_{t+1}$, then use $1+r^*=\alpha k^{*\alpha-1}$. The numerator of $\frac{1+r^*}{1+n}$ rises and the denominator falls with $\tau$, so $r^*$ rises and $k^*$ falls. $r^*=n$ when $\tau(1-\alpha)(1+\beta)=\beta(1-\alpha)-\alpha(1+\beta)$, that is $\tau=\frac\beta{1+\beta}-\frac\alpha{1-\alpha}$, which is below $1$.
+
+Steady-state utility $V$: by the envelope theorem only the budget has to be differentiated. With $w'(k)=-kf''$, $R'(k)=f''$ and $c_2-(1+n)\tau w=R(1+n)k$, collecting terms,
+$$\frac1{u'(c_1)}\frac{dV}{d\tau}=\Big(\frac{1+n}{1+r^*}-1\Big)\Big[w+(1-\tau)k^*f''(k^*)\frac{dk^*}{d\tau}\Big].$$
+The bracket is positive because $f''<0$ and $\frac{dk^*}{d\tau}<0$. So the sign is that of $n-r^*$.
+@@ step
+**Bước 5.** (c): bắt đầu lương hưu, và nợ công.
+--
+Người già ban đầu nhận thêm $(1+n)\tau w_1$. Đặt $\omega=\frac{\alpha(1+\beta)}{\beta(1-\alpha)}=\frac{1+r^*}{1+n}$ tại $\tau=0$. Lợi ích của thế hệ $t$ là $U_t=(1+\beta)\ln M_t+\beta\ln R_{t+1}$ cộng hằng số. Thay bước 4 vào, mọi thứ là hàm của $\ln k_t$ và $\tau$. Gọi $x_t$ là đạo hàm của $\ln k_t$ theo $\tau$ tại $0$: $x_1=0$, $x_{t+1}=\alpha x_t-\frac{1+\alpha\beta}{\alpha(1+\beta)}$, và
+$$\frac{dU_t}{d\tau}\Big|_0=(1+\beta)\Big(\frac1\omega-1\Big)+(1+\alpha\beta)\Big(\frac1\omega+\alpha x_t\Big).$$
+$x_t$ giảm về $-\frac{1+\alpha\beta}{\alpha(1-\alpha)(1+\beta)}$, nên các đạo hàm giảm theo $t$ về $\big(\frac1\omega-1\big)\big[1+\beta+\frac{1+\alpha\beta}{1-\alpha}\big]$. Nếu $\omega<1$, tất cả lớn hơn số dương này. $\ln k_t$ bằng $\ln k_1$ cộng một hàm trơn của $\tau$ nhân với $\frac{1-\alpha^{t-1}}{1-\alpha}\in[0,\frac1{1-\alpha}]$, nên đạo hàm bậc hai của $U_t$ bị chặn đều theo $t$, và mọi thế hệ lợi khi $\tau$ đủ nhỏ. Nếu $\omega>1$, giới hạn âm, nên các thế hệ từ một ngày nào đó đều thiệt.
+
+*Nợ công.* Tại ngày $1$ người già nhận $(1+n)\tau w_1$, trả bằng khoản vay và thuế của ngày đó. Cho chính phủ vay $d_t=\frac{(1+n)\tau w_{t+1}}{R_{t+1}}$ từ mỗi người trẻ, thu thuế $\tau w_t-d_t$ từ họ, và trả $R_{t+1}d_t=(1+n)\tau w_{t+1}$ khi họ già. Dòng tiền của mỗi người giống hệt lương hưu, và ngân sách nhà nước cân bằng mỗi ngày: $N_td_t+N_t(\tau w_t-d_t)=N_{t-1}(1+n)\tau w_t$. Nợ chiếm chỗ của vốn trong tiết kiệm.
+===
+**Step 5.** (c): starting the pension, and public debt.
+--
+The initial old receive an extra $(1+n)\tau w_1$. Let $\omega=\frac{\alpha(1+\beta)}{\beta(1-\alpha)}=\frac{1+r^*}{1+n}$ at $\tau=0$. The utility of generation $t$ is $U_t=(1+\beta)\ln M_t+\beta\ln R_{t+1}$ plus a constant. Substituting step 4, everything is a function of $\ln k_t$ and $\tau$. Let $x_t$ be the derivative of $\ln k_t$ in $\tau$ at $0$: $x_1=0$, $x_{t+1}=\alpha x_t-\frac{1+\alpha\beta}{\alpha(1+\beta)}$, and
+$$\frac{dU_t}{d\tau}\Big|_0=(1+\beta)\Big(\frac1\omega-1\Big)+(1+\alpha\beta)\Big(\frac1\omega+\alpha x_t\Big).$$
+$x_t$ falls to $-\frac{1+\alpha\beta}{\alpha(1-\alpha)(1+\beta)}$, so the derivatives fall with $t$ to $\big(\frac1\omega-1\big)\big[1+\beta+\frac{1+\alpha\beta}{1-\alpha}\big]$. If $\omega<1$, all of them exceed this positive number. $\ln k_t$ is $\ln k_1$ plus a smooth function of $\tau$ times $\frac{1-\alpha^{t-1}}{1-\alpha}\in[0,\frac1{1-\alpha}]$, so the second derivatives of $U_t$ are bounded uniformly in $t$, and every generation gains for small enough $\tau$. If $\omega>1$ the limit is negative, so the generations from some date on all lose.
+
+*Public debt.* At date $1$ the old receive $(1+n)\tau w_1$, paid from that day's borrowing and tax. Let the government borrow $d_t=\frac{(1+n)\tau w_{t+1}}{R_{t+1}}$ from each young person, collect a tax $\tau w_t-d_t$ from them, and pay $R_{t+1}d_t=(1+n)\tau w_{t+1}$ when they are old. Each person's cash flow is exactly that of the pension, and the public budget balances at each date: $N_td_t+N_t(\tau w_t-d_t)=N_{t-1}(1+n)\tau w_t$. Debt takes the place of capital in saving.
+@@ step
+**Bước 6.** (d): đẳng thức ở trạng thái dừng.
+--
+Khi $K_{t+1}=(1+n)K_t$, đầu tư gộp là $(n+\delta)K$. Thu nhập gộp của vốn là $f'(k^*)K=(r^*+\delta)K$. Hiệu là $(r^*-n)K$. Chia cho $Y$: $r^*>n$ khi và chỉ khi phần thu nhập gộp của vốn lớn hơn tỷ lệ đầu tư gộp.
+===
+**Step 6.** (d): the steady-state identity.
+--
+When $K_{t+1}=(1+n)K_t$, gross investment is $(n+\delta)K$. Gross capital income is $f'(k^*)K=(r^*+\delta)K$. The difference is $(r^*-n)K$. Divide by $Y$: $r^*>n$ if and only if the gross capital share exceeds the gross investment rate.
+@@ use Diamond (1965) | Diamond (1965)
+Bài gốc hỏi nợ công làm gì với tích lũy vốn. Trả lời: nợ trong nước thay chỗ vốn trong danh mục của người trẻ, nên làm giảm lợi ích dừng khi $r>n$, và có thể nâng nó khi $r<n$. Đó là (c).
+===
+The original paper asks what public debt does to capital accumulation. Its answer is that internal debt replaces capital in the portfolios of the young, so it lowers steady-state utility when $r>n$ and can raise it when $r<n$. This is (c).
+@@ use Blanchard (2019) | Blanchard (2019)
+Lãi suất an toàn ở Hoa Kỳ thường thấp hơn tốc độ tăng trưởng, trong khi lợi suất trung bình của vốn cao hơn. Khi có rủi ro, hai lãi suất này không còn là một như trong (b) và (c). Bài này lập luận rằng cả hai cùng quyết định tác động phúc lợi của nợ. Vì vậy lãi suất an toàn thấp cho thấy nợ có thể rẻ, chứ chưa chứng minh nền kinh tế thừa vốn.
+===
+The safe interest rate in the United States has usually been below the growth rate, while the average return to capital has been above it. With risk these two rates are no longer the single rate of (b) and (c). The paper argues that both matter for the welfare effect of debt. So a low safe rate suggests that debt may be cheap, and does not prove that there is too much capital.
+@@ use Tirole (1985) | Tirole (1985)
+Khi $r^*<n$ trong nền kinh tế không có bong bóng, một tài sản không sinh lợi tức có thể có giá dương mãi mãi. Bong bóng làm đúng việc của lương hưu: rút bớt tiết kiệm khỏi vốn. Bài tập 3 dựng lại kết quả này dưới dạng đóng.
+===
+When $r^*<n$ in the economy without bubbles, an asset that pays nothing can have a positive price forever. The bubble does the work of the pension: it draws saving away from capital. Exercise 3 rebuilds the result in closed form.
+@@ pit
+**So $r^*$ với $0$ thay vì với $n$.** Lãi suất dương vẫn có thể đi cùng thừa vốn. Khi có thêm tiến bộ kỹ thuật tốc độ $g$ và lợi ích CRRA, ngưỡng là $(1+n)(1+g)-1$, xấp xỉ $n+g$.
+===
+**Comparing $r^*$ with $0$ instead of $n$.** A positive interest rate can go with too much capital. With technical progress at rate $g$ and CRRA utility, the threshold is $(1+n)(1+g)-1$, about $n+g$.
+@@ pit
+**Suy từ lợi ích dừng thấp hơn ra cải cách có lợi cho mọi người.** Khi $r^*>n$, bỏ lương hưu nâng lợi ích dừng. Nhưng thế hệ chuyển tiếp phải trả hai lần, và không có cách bù nào làm mọi người cùng lợi (bài tập 2).
+===
+**Inferring from lower steady-state utility that a reform can benefit everyone.** When $r^*>n$, abolishing the pension raises steady-state utility. But the transition generation has to pay twice, and no compensation makes everyone better off (exercise 2).
+@@ pit
+**Đổ lỗi cho thị trường thiếu.** Ở (ii) mọi người đều coi giá là cho trước, không có ngoại ứng, và mọi giao dịch có lợi giữa những người đang sống đều đã diễn ra. Thứ hỏng là giả thiết tổng giá trị hữu hạn trong phần (d) của thẻ Định lý phúc lợi thứ nhất.
+===
+**Blaming missing markets.** In (ii) everyone takes prices as given, there are no externalities, and all gainful trades among people alive at the same time have taken place. What fails is the assumption of finite total value in part (d) of the card on the first welfare theorem.
+@@ ex 1
+$u=\ln c$, $f=k^\alpha$, $\delta=1$, một kỳ là $30$ năm, $n=0{,}35$. (a) Với $\alpha=\tfrac14$, $\beta=\tfrac34$: tính $\frac{1+r^*}{1+n}$, $r^*$ và lãi suất theo năm, $\tau_G$. (b) Làm lại với $\alpha=\tfrac13$, $\beta=\tfrac12$. Trong trường hợp nào cân bằng hiệu quả?
+===
+$u=\ln c$, $f=k^\alpha$, $\delta=1$, one period is $30$ years, $n=0.35$. (a) For $\alpha=\tfrac14$, $\beta=\tfrac34$ compute $\frac{1+r^*}{1+n}$, $r^*$ and the annual interest rate, and $\tau_G$. (b) Repeat for $\alpha=\tfrac13$, $\beta=\tfrac12$. In which case is the equilibrium efficient?
+@@ hint
+Đặt $\tau=0$ trong (c).
+===
+Set $\tau=0$ in (c).
+@@ sol
+(a) $\frac{0{,}25\cdot1{,}75}{0{,}75\cdot0{,}75}=0{,}778$, nên $1+r^*=1{,}05$: $0{,}16\%$ một năm, so với dân số tăng $1{,}0\%$ một năm. Không hiệu quả. $\tau_G=\tfrac37-\tfrac13=\tfrac2{21}=9{,}5\%$.
+
+(b) $\frac{\frac13\cdot1{,}5}{0{,}5\cdot\frac23}=1{,}5$, $1+r^*=2{,}025$: $2{,}4\%$ một năm. $r^*>n$, nên hiệu quả theo (b)(i), và $\tau_G=0$.
+===
+(a) $\frac{0.25\cdot1.75}{0.75\cdot0.75}=0.778$, so $1+r^*=1.05$: $0.16\%$ a year, against population growth of $1.0\%$ a year. Not efficient. $\tau_G=\tfrac37-\tfrac13=\tfrac2{21}=9.5\%$.
+
+(b) $\frac{\frac13\cdot1.5}{0.5\cdot\frac23}=1.5$, $1+r^*=2.025$: $2.4\%$ a year. $r^*>n$, so it is efficient by (b)(i), and $\tau_G=0$.
+@@ ex 2
+**Bỏ lương hưu.** Một nước có lương hưu PAYG với $\tau>0$ và cân bằng hội tụ về trạng thái dừng có $r^*>n$. (a) Chứng minh cân bằng có lương hưu là hiệu quả Pareto, với $w_t$, $R_t$ là giá của cân bằng đó. (b) Suy ra không có cải cách nào, dù dùng nợ và thuế một lần cho từng thế hệ, làm mọi thế hệ cùng lợi. (c) Một chuyên gia nói: lợi ích dừng cao hơn khi không có lương hưu, vậy nên bỏ. Chỉ ra ai trả tiền. (d) Điều gì thay đổi nếu $\tau$ được thu bằng thuế làm méo lựa chọn giờ làm?
+===
+**Abolishing a pension.** A country has a PAYG pension with $\tau>0$, and its equilibrium converges to a steady state with $r^*>n$. (a) Show that the equilibrium with the pension is Pareto efficient, with $w_t$, $R_t$ the prices of that equilibrium. (b) Deduce that no reform, even with debt and lump-sum taxes for each generation, benefits every generation. (c) An expert says: steady-state utility is higher without the pension, so abolish it. Point out who pays. (d) What changes if $\tau$ is raised by a tax that distorts the choice of hours?
+@@ hint
+Trong bước 2, thay ngân sách của mỗi thế hệ. Tổng giá trị các khoản đóng và nhận triệt tiêu nhau.
+===
+In step 2, change the budget of each generation. The total values of contributions and benefits cancel.
+@@ sol
+(a) Thế hệ $t\ge1$ có ngân sách $p_tw_t-p_t\tau w_t+p_{t+1}(1+n)\tau w_{t+1}$, và người già ban đầu có $R_1K_1+N_0(1+n)\tau w_1$. Đặt $H_t=p_tN_t\tau w_t$. Vì $N_t(1+n)=N_{t+1}$, thế hệ $t$ đóng $H_t$ và nhận $H_{t+1}$, người già ban đầu nhận $H_1$. Tổng các khoản ròng tới $T$ là $H_{T+1}$, về $0$ vì $\sum p_tN_tw_t<\infty$ khi $r^*>n$. Vậy tổng ngân sách vẫn là $R_1K_1+\sum p_tN_tw_t<\infty$, và chặn trên từ tối đa hóa lợi nhuận không đổi. Bước 2 cho hiệu quả.
+
+(b) Mọi cải cách dẫn tới một phân bổ khả thi khác từ cùng $K_1$. Theo (a), nếu ai đó lợi thì có người thiệt.
+
+(c) Người già lúc bỏ lương hưu đã đóng mà không được nhận. Nếu bù cho họ bằng nợ, các thế hệ sau trả lãi. Ở giá của cân bằng cũ, tổng giá trị các khoản đóng ròng mà các thế hệ sau được miễn, $\sum_{t\ge1}(H_t-H_{t+1})$, đúng bằng phần bù $H_1$. Lợi ích dừng cao hơn vì gánh nặng đã đổ hết lên các thế hệ chuyển tiếp, không phải vì có thêm hàng miễn phí.
+
+(d) Khi đó cân bằng ban đầu không còn hiệu quả vì chênh giữa lương và lợi suất biên của lao động. Bỏ méo mó tạo ra phần lợi thật, và có thể đủ để bù cho thế hệ chuyển tiếp. Kết luận (b) chỉ đúng khi lao động cố định hoặc khoản đóng là một lần.
+===
+(a) Generation $t\ge1$ has budget $p_tw_t-p_t\tau w_t+p_{t+1}(1+n)\tau w_{t+1}$, and the initial old have $R_1K_1+N_0(1+n)\tau w_1$. Let $H_t=p_tN_t\tau w_t$. Since $N_t(1+n)=N_{t+1}$, generation $t$ pays $H_t$ and receives $H_{t+1}$, and the initial old receive $H_1$. The net payments up to $T$ add up to $H_{T+1}$, which tends to $0$ because $\sum p_tN_tw_t<\infty$ when $r^*>n$. So the budgets still add up to $R_1K_1+\sum p_tN_tw_t<\infty$, and the upper bound from profit maximization is unchanged. Step 2 gives efficiency.
+
+(b) Every reform leads to another feasible allocation from the same $K_1$. By (a), if someone gains, someone loses.
+
+(c) The old at the time of abolition have paid in and receive nothing. If they are compensated with debt, later generations pay the interest. At the prices of the old equilibrium, the net contributions that later generations are spared, $\sum_{t\ge1}(H_t-H_{t+1})$, are worth exactly the compensation $H_1$. Steady-state utility is higher because the burden has fallen entirely on the transition generations, not because there are extra goods for free.
+
+(d) Then the initial equilibrium is no longer efficient, because of the wedge between the wage received and the marginal product of labor. Removing the distortion creates a real gain, which may be enough to compensate the transition generation. Conclusion (b) holds only when labor is fixed or contributions are lump sum.
+@@ ex 3
+**Bong bóng.** $u=\ln c$, $f=k^\alpha$, $\delta=1$, không có lương hưu. Có thêm một tài sản với lượng cố định, không bao giờ trả lợi tức. Gọi $b_t\ge0$ là giá trị của nó trên mỗi người trẻ, và $S_t=\frac\beta{1+\beta}w_t$ là tiết kiệm. (a) Viết điều kiện để người trẻ giữ cả hai tài sản, và chứng minh $x_t=b_t/S_t$ thỏa $x_{t+1}=\frac{\omega x_t}{1-x_t}$ với $\omega=\frac{\alpha(1+\beta)}{\beta(1-\alpha)}$. (b) Tìm mọi cân bằng theo $x_1$. Khi nào có bong bóng? (c) Chứng minh rằng với bong bóng lớn nhất có thể, $k_t$ về quy tắc vàng. So với lương hưu.
+===
+**Bubbles.** $u=\ln c$, $f=k^\alpha$, $\delta=1$, no pension. There is one more asset, in fixed supply, that never pays anything. Let $b_t\ge0$ be its value per young person, and $S_t=\frac\beta{1+\beta}w_t$ saving. (a) Write the condition for the young to hold both assets, and show that $x_t=b_t/S_t$ satisfies $x_{t+1}=\frac{\omega x_t}{1-x_t}$ with $\omega=\frac{\alpha(1+\beta)}{\beta(1-\alpha)}$. (b) Find all equilibria in terms of $x_1$. When is there a bubble? (c) Show that with the largest possible bubble $k_t$ tends to the golden rule. Compare with the pension.
+@@ hint
+Tổng giá trị của tài sản tăng với tốc độ $R_{t+1}$, nên $(1+n)b_{t+1}=R_{t+1}b_t$. Và $(1+n)k_{t+1}=S_t-b_t$.
+===
+The total value of the asset grows by the factor $R_{t+1}$, so $(1+n)b_{t+1}=R_{t+1}b_t$. And $(1+n)k_{t+1}=S_t-b_t$.
+@@ hint
+(b) Tìm các điểm bất động và độ dốc tại đó.
+===
+(b) Find the fixed points and the slopes there.
+@@ sol
+(a) Hai tài sản phải có cùng lợi suất, cho hai phương trình ở gợi ý. $R_{t+1}=\alpha k_{t+1}^{\alpha-1}$ và $S_{t+1}=\frac{\beta(1-\alpha)}{1+\beta}k_{t+1}^\alpha$, nên $\frac{R_{t+1}}{S_{t+1}}=\frac\omega{k_{t+1}}$. Vậy $x_{t+1}=\frac{R_{t+1}b_t}{(1+n)S_{t+1}}=\frac{\omega x_tS_t}{(1+n)k_{t+1}}=\frac{\omega x_tS_t}{S_t(1-x_t)}$.
+
+(b) Cần $x_t\in[0,1)$ mãi, vì $k_{t+1}>0$. Đặt $g(x)=\frac{\omega x}{1-x}$, tăng và lồi trên $[0,1)$. Điểm bất động là $0$ và $\bar x=1-\omega$. Nếu $\omega\ge1$, $g(x)>x$ với mọi $x\in(0,1)$, nên $x_t$ tăng; nó không thể hội tụ vì không có điểm bất động trong $(0,1)$, và cũng không thể tiến tới $1$ mà ở dưới $1$, vì $g(x)\to\infty$ khi $x\to1$. Vậy nó vượt $1$ sau hữu hạn ngày: không có bong bóng. Nếu $\omega<1$: $x_1>\bar x$ vượt $1$ như trên; $x_1=\bar x$ đứng yên; $0<x_1<\bar x$ cho $x_t$ giảm về $0$, bong bóng tan dần so với nền kinh tế. Theo (c), $\omega=\frac{1+r^*}{1+n}$ ở nền kinh tế không bong bóng, nên bong bóng có mặt khi và chỉ khi $r^*<n$.
+
+(c) Với $x_t=1-\omega$: $(1+n)k_{t+1}=\omega S_t=\alpha k_t^\alpha$, nên $k_t$ hội tụ và ở giới hạn $\alpha k^{\alpha-1}=1+n$, tức $r=n$. Bong bóng thay đúng phần vốn thừa, như lương hưu $\tau_G$. Khác biệt: giá trị của bong bóng dựa vào niềm tin rằng thế hệ sau sẽ mua, và mọi $x_1$ từ $0$ tới $1-\omega$ đều là cân bằng.
+===
+(a) The two assets must earn the same return, which gives the two equations in the hint. $R_{t+1}=\alpha k_{t+1}^{\alpha-1}$ and $S_{t+1}=\frac{\beta(1-\alpha)}{1+\beta}k_{t+1}^\alpha$, so $\frac{R_{t+1}}{S_{t+1}}=\frac\omega{k_{t+1}}$. Hence $x_{t+1}=\frac{R_{t+1}b_t}{(1+n)S_{t+1}}=\frac{\omega x_tS_t}{(1+n)k_{t+1}}=\frac{\omega x_tS_t}{S_t(1-x_t)}$.
+
+(b) $x_t\in[0,1)$ is needed forever, because $k_{t+1}>0$. Let $g(x)=\frac{\omega x}{1-x}$, increasing and convex on $[0,1)$. The fixed points are $0$ and $\bar x=1-\omega$. If $\omega\ge1$, $g(x)>x$ for all $x\in(0,1)$, so $x_t$ increases; it cannot converge inside $(0,1)$, where there is no fixed point, nor approach $1$ from below, because $g(x)\to\infty$ as $x\to1$. So it passes $1$ after finitely many dates: there is no bubble. If $\omega<1$: $x_1>\bar x$ passes $1$ in the same way; $x_1=\bar x$ stays put; $0<x_1<\bar x$ makes $x_t$ fall to $0$, and the bubble fades relative to the economy. By (c), $\omega=\frac{1+r^*}{1+n}$ in the economy without a bubble, so bubbles exist if and only if $r^*<n$.
+
+(c) With $x_t=1-\omega$: $(1+n)k_{t+1}=\omega S_t=\alpha k_t^\alpha$, so $k_t$ converges and in the limit $\alpha k^{\alpha-1}=1+n$, that is $r=n$. The bubble replaces exactly the excess capital, as the pension $\tau_G$ does. The difference: the value of the bubble rests on the belief that the next generation will buy it, and every $x_1$ from $0$ to $1-\omega$ is an equilibrium.
+@@ note $R_t,\ r_t$
+lợi suất gộp $1-\delta+f'(k_t)$ và lãi suất ròng $R_t-1$, tính cho một thế hệ
+===
+gross return $1-\delta+f'(k_t)$ and net rate $R_t-1$, per generation
+@@ note $\theta$
+phần lương trở thành vốn trên đầu người ở kỳ sau
+===
+the fraction of the wage that becomes next period's capital per worker
+@@ note $\omega$
+$\frac{1+r^*}{1+n}$ khi không có lương hưu
+===
+$\frac{1+r^*}{1+n}$ without a pension
+@@ note $\tau$
+thuế suất đóng lương hưu trên lương
+===
+pension contribution rate on wages
+@@ src diamond-1965 | Competitive solution and its possible inefficiency; Cobb–Douglas example | - | 1134 | 9, 10 | verified
+@@ src diamond-1965 | Effect of internal debt on utility, equation (29) | - | 1143 | 14 | verified
+@@ src abel-mankiw-summers-zeckhauser-1989 | Proposition 1 (cash-flow criterion) and Tables 1, 3 | - | - | - | verified
+@@ src chattopadhyay-2008 | Abstract | - | - | - | verified
+@@ src blanchard-2019 | Abstract | - | - | - | verified
+@@ src tirole-1985 | Proposition 1 | - | - | - | verified
+@@ src cass-1972 | Criterion for capital overaccumulation | - | - | - | to_check

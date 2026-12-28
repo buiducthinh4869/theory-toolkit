@@ -4183,5 +4183,305 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "solow-1956",
+  "title": "A Contribution to the Theory of Economic Growth, Quarterly Journal of Economics 70(1)",
+  "author": "Robert M. Solow",
+  "year": 1956,
+  "url": "https://msuweb.montclair.edu/~lebelp/SolowContToThOfEcGrowth1956QJEpdf.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "acemoglu-14452-solow",
+  "title": "14.452 Economic Growth, Lectures 2 and 3: The Solow Growth Model",
+  "author": "Daron Acemoglu",
+  "year": 2022,
+  "url": "https://economics.mit.edu/sites/default/files/inline-files/Economic%20Growth%20Lectures%202%20and%203%202022_0.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mankiw-romer-weil-1992",
+  "title": "A Contribution to the Empirics of Economic Growth, Quarterly Journal of Economics 107(2)",
+  "author": "N. Gregory Mankiw, David Romer, David N. Weil",
+  "year": 1992,
+  "url": "https://pages.nyu.edu/debraj/Courses/Readings/MankiwRomerWeil.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hall-jones-1999",
+  "title": "Why Do Some Countries Produce So Much More Output per Worker than Others?, Quarterly Journal of Economics 114(1)",
+  "author": "Robert E. Hall, Charles I. Jones",
+  "year": 1999,
+  "url": "https://gwern.net/doc/economics/1999-hall.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "caselli-2005",
+  "title": "Accounting for Cross-Country Income Differences, NBER Working Paper 10828 (Handbook of Economic Growth, 2005)",
+  "author": "Francesco Caselli",
+  "year": 2005,
+  "url": "https://www.nber.org/papers/w10828.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kremer-willis-you-2021",
+  "title": "Converging to Convergence, NBER Working Paper 29484 (NBER Macroeconomics Annual 2021)",
+  "author": "Michael Kremer, Jack Willis, Yang You",
+  "year": 2021,
+  "url": "https://www.nber.org/papers/w29484",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "caselli-esquivel-lefort-1996",
+  "title": "Reopening the Convergence Debate: A New Look at Cross-Country Growth Empirics, Journal of Economic Growth 1(3)",
+  "author": "Francesco Caselli, Gerardo Esquivel, Fernando Lefort",
+  "year": 1996,
+  "url": "https://ideas.repec.org/a/kap/jecgro/v1y1996i3p363-89.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "schlicht-2006",
+  "title": "A Variant of Uzawa's Theorem, Economics Bulletin 5(6)",
+  "author": "Ekkehart Schlicht",
+  "year": 2006,
+  "url": "https://epub.ub.uni-muenchen.de/897/1/schlicht_uzawas_theorem.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "jones-scrimgeour-2008",
+  "title": "The Steady-State Growth Theorem: Understanding Uzawa (1961), NBER Working Paper 10921 (published in Review of Economics and Statistics 90(1), 2008)",
+  "author": "Charles I. Jones, Dean Scrimgeour",
+  "year": 2004,
+  "url": "https://nber.org/system/files/working_papers/w10921/w10921.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "boppart-krusell-2020",
+  "title": "Labor Supply in the Past, Present, and Future: A Balanced-Growth Perspective, NBER Working Paper 22215 (published in Journal of Political Economy 128(1), 2020)",
+  "author": "Timo Boppart, Per Krusell",
+  "year": 2020,
+  "url": "https://www.nber.org/system/files/working_papers/w22215/w22215.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "greenwood-hercowitz-krusell-1997",
+  "title": "Long-Run Implications of Investment-Specific Technological Change, American Economic Review 87(3)",
+  "author": "Jeremy Greenwood, Zvi Hercowitz, Per Krusell",
+  "year": 1997,
+  "url": "https://ideas.repec.org/a/aea/aecrev/v87y1997i3p342-62.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "karabarbounis-neiman-2014",
+  "title": "The Global Decline of the Labor Share, Quarterly Journal of Economics 129(1)",
+  "author": "Loukas Karabarbounis, Brent Neiman",
+  "year": 2014,
+  "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:129:y:2014:i:1:p:61-103",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "grossman-helpman-oberfield-sampson-2017",
+  "title": "Balanced Growth Despite Uzawa, NBER Working Paper 21861 (published in American Economic Review 107(4), 2017)",
+  "author": "Gene M. Grossman, Elhanan Helpman, Ezra Oberfield, Thomas Sampson",
+  "year": 2017,
+  "url": "https://www.nber.org/papers/w21861",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "uzawa-1961",
+  "title": "Neutral Inventions and the Stability of Growth Equilibrium, Review of Economic Studies 28(2)",
+  "author": "Hirofumi Uzawa",
+  "year": 1961,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "king-plosser-rebelo-1988",
+  "title": "Production, Growth and Business Cycles: I. The Basic Neoclassical Model, Journal of Monetary Economics 21(2-3)",
+  "author": "Robert G. King, Charles I. Plosser, Sergio T. Rebelo",
+  "year": 1988,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "acemoglu-14452-ramsey",
+  "title": "14.452 Economic Growth, Lectures 5 and 6: Neoclassical Growth",
+  "author": "Daron Acemoglu",
+  "year": 2016,
+  "url": "https://ocw.mit.edu/courses/14-452-economic-growth-fall-2016/8ceedd0a6769d25c00ad6c028a8476e2_MIT14_452F16_Lec5and6.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "nordhaus-2006-stern",
+  "title": "The Stern Review on the Economics of Climate Change, NBER Working Paper 12741",
+  "author": "William D. Nordhaus",
+  "year": 2006,
+  "url": "https://www.nber.org/papers/w12741.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "koopmans-1963",
+  "title": "On the Concept of Optimal Economic Growth, Cowles Foundation Discussion Paper 163",
+  "author": "Tjalling C. Koopmans",
+  "year": 1963,
+  "url": "https://ideas.repec.org/p/cwl/cwldpp/163.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "judd-1985",
+  "title": "Short-Run Analysis of Fiscal Policy in a Simple Perfect Foresight Model, Journal of Political Economy 93(2)",
+  "author": "Kenneth L. Judd",
+  "year": 1985,
+  "url": "https://ideas.repec.org/p/nwu/cmsems/559.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "diamond-1965",
+  "title": "National Debt in a Neoclassical Growth Model, American Economic Review 55(5)",
+  "author": "Peter A. Diamond",
+  "year": 1965,
+  "url": "https://assets.aeaweb.org/asset-server/journals/aer/top20/55.5.1126-1150.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "abel-mankiw-summers-zeckhauser-1989",
+  "title": "Assessing Dynamic Efficiency: Theory and Evidence, NBER Working Paper 2097 (published in Review of Economic Studies 56(1), 1989)",
+  "author": "Andrew B. Abel, N. Gregory Mankiw, Lawrence H. Summers, Richard J. Zeckhauser",
+  "year": 1989,
+  "url": "https://www.nber.org/papers/w2097.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "blanchard-2019",
+  "title": "Public Debt and Low Interest Rates, NBER Working Paper 25621 (published in American Economic Review 109(4), 2019)",
+  "author": "Olivier J. Blanchard",
+  "year": 2019,
+  "url": "https://www.nber.org/papers/w25621",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "tirole-1985",
+  "title": "Asset Bubbles and Overlapping Generations, Econometrica 53(6)",
+  "author": "Jean Tirole",
+  "year": 1985,
+  "url": "https://ms.mcmaster.ca/~grasselli/Tirole85.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "cass-1972",
+  "title": "On Capital Overaccumulation in the Aggregative, Neoclassical Model of Economic Growth: A Complete Characterization, Journal of Economic Theory 4(2)",
+  "author": "David Cass",
+  "year": 1972,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chattopadhyay-2008",
+  "title": "The Cass criterion, the net dividend criterion, and optimality, Journal of Economic Theory 139(1), 335-352",
+  "author": "Subir Chattopadhyay",
+  "year": 2008,
+  "url": "https://ideas.repec.org/a/eee/jetheo/v139y2008i1p335-352.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]
