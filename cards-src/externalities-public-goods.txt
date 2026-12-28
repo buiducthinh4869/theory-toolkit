@@ -1,0 +1,296 @@
+@@ id externalities-public-goods | externalities-public-goods | 2 | 2.8 | 4 | first-welfare-theorem nash-existence quasiconcavity marshallian-demand
+@@ title
+Ngoại ứng và hàng hóa công
+===
+Externalities and public goods
+@@ hook
+Một nhà máy xả khói xuống khu dân cư. Nên đánh thuế, giao quyền rồi để hai bên mặc cả, hay phát một số giấy phép cố định? Khi nào ba cách cho cùng kết quả?
+===
+A factory sends smoke over a neighbourhood. Should there be a tax, a right that the two sides can bargain over, or a fixed number of permits? When do the three give the same result?
+@@ intuition
+Người gây ngoại ứng dừng lại khi lợi ích biên của mình bằng $0$. Ở điểm đó, bớt đi một chút hầu như không làm họ mất gì, mà người khác được lợi rõ rệt. Vì thế thị trường không có giá cho khói luôn cho quá nhiều khói. Thuế, mặc cả và giấy phép đều là cách đặt ra cái giá còn thiếu.
+
+Hàng hóa công là cùng một chuyện nhìn từ phía ngược lại. Ai đóng góp cũng làm lợi cho mọi người, nên khi mỗi người chỉ tính phần của mình thì hàng hóa công bị cung cấp quá ít. Mức hiệu quả đòi cộng dồn lợi ích biên của tất cả mọi người.
+
+Ba cách sửa tương đương khi mọi thứ đều biết trước và lợi ích tựa tuyến tính. Khi việc có quyền làm người ta giàu lên, mặc cả cho kết quả khác. Khi chi phí chưa biết, thuế và hạn ngạch sai theo hai kiểu khác nhau.
+===
+A person who causes an externality stops when their own marginal benefit is $0$. At that point doing a little less costs them almost nothing, while others gain visibly. So a market without a price for smoke always produces too much smoke. A tax, bargaining and permits are all ways to create the missing price.
+
+A public good is the same story seen from the other side. Whoever contributes benefits everyone, so when each person counts only their own share, too little is provided. The efficient level requires adding up the marginal benefits of all the people.
+
+The three remedies are equivalent when everything is known and utility is quasilinear. When holding a right makes people richer, bargaining gives a different result. When costs are not yet known, a tax and a quota go wrong in two different ways.
+@@ def nền kinh tế có ngoại ứng | economy with an externality
+Người 1 chọn $h\ge0$, $u_1=m_1+b(h)$. Những người $j=2,\dots,n$ có $u_j=m_j-d_j(h)$. $m_i\in\mathbb{R}$ là tiền, tổng tiền cố định. Đặt $D=\sum_{j\ge2}d_j$. Giả sử $b$ khả vi liên tục, lõm chặt, $D$ khả vi liên tục, lồi, tăng; $b'(h^e)=0$ tại một $h^e>0$, $D'(h^e)>0$, và $b'(0)>D'(0)$.
+===
+Person 1 chooses $h\ge0$ with $u_1=m_1+b(h)$. The others, $j=2,\dots,n$, have $u_j=m_j-d_j(h)$. $m_i\in\mathbb{R}$ is money, with a fixed total. Let $D=\sum_{j\ge2}d_j$. Assume that $b$ is continuously differentiable and strictly concave, $D$ is continuously differentiable, convex and increasing, $b'(h^e)=0$ at some $h^e>0$, $D'(h^e)>0$, and $b'(0)>D'(0)$.
+@@ def hàng hóa công, MRS | public good, MRS
+Mỗi người có $u_i(x_i,G)$: $x_i$ là tiêu dùng riêng, $G$ là lượng hàng hóa công, mọi người dùng chung. Làm $G$ tốn $c(G)$ đơn vị hàng riêng, nên phân bổ khả thi khi $\sum_ix_i+c(G)\le W$. $MRS_i=\dfrac{\partial u_i/\partial G}{\partial u_i/\partial x_i}$ là số hàng riêng mà $i$ sẵn sàng bỏ ra cho thêm một đơn vị $G$.
+===
+Each person has $u_i(x_i,G)$: $x_i$ is private consumption and $G$ is the amount of the public good, shared by all. Producing $G$ takes $c(G)$ units of the private good, so an allocation is feasible when $\sum_ix_i+c(G)\le W$. $MRS_i=\dfrac{\partial u_i/\partial G}{\partial u_i/\partial x_i}$ is the amount of the private good that $i$ would give up for one more unit of $G$.
+@@ def trò chơi đóng góp tự nguyện | voluntary contribution game
+Người $i$ có thu nhập $w_i>0$, chọn $g_i\in[0,w_i]$, $x_i=w_i-g_i$, $G=\sum_ig_i$ (tức $c(G)=G$). $u_i$ liên tục, tăng chặt, tựa lõm chặt trên $\mathbb{R}^2_+$. Gọi $f_i(y)$ là lượng $G$ mà $i$ chọn khi có thu nhập $y$ và mua cả hai hàng với giá $1$. **Cả hai hàng đều thông thường** nghĩa là $f_i(y)$ và $y-f_i(y)$ tăng chặt theo $y\ge0$.
+===
+Person $i$ has income $w_i>0$ and chooses $g_i\in[0,w_i]$, with $x_i=w_i-g_i$ and $G=\sum_ig_i$ (that is, $c(G)=G$). $u_i$ is continuous, strictly increasing and strictly quasiconcave on $\mathbb{R}^2_+$. Let $f_i(y)$ be the $G$ that $i$ would choose with income $y$ when buying both goods at price $1$. **Both goods are normal** means that $f_i(y)$ and $y-f_i(y)$ are strictly increasing in $y\ge0$.
+@@ statement
+(a) **Pigou.** Trong nền kinh tế có ngoại ứng, không có giá cho $h$ thì người 1 chọn $h^e$. Các phân bổ hiệu quả là đúng các phân bổ có $h=h^*$, nghiệm duy nhất của $b'(h)=D'(h)$, và $0<h^*<h^e$. Thuế $t=D'(h^*)$ trên mỗi đơn vị $h$, doanh thu trả lại như khoản cố định, làm người 1 chọn $h^*$.
+
+(b) **Coase.** Nếu hai bên đạt một thỏa thuận hiệu quả Pareto về $h$ và tiền, thì trong nền kinh tế trên $h=h^*$, bất kể ai có quyền. Khi lợi ích không tựa tuyến tính, kết quả vẫn hiệu quả nhưng $h$ có thể phụ thuộc vào việc ai có quyền.
+
+(c) **Samuelson, Lindahl.** Cho $u_i$ khả vi liên tục trên $\mathbb{R}^2_{++}$ với đạo hàm riêng dương, $c$ khả vi. Nếu phân bổ có mọi $x_i>0$, $G>0$ và hiệu quả, thì
+$$\sum_iMRS_i=c'(G).$$
+Ngược lại, nếu các $u_i$ tựa lõm, $c$ lồi, phân bổ dùng hết nguồn lực và thỏa điều kiện này, thì không phân bổ khả thi nào với $x_i,G>0$ cải thiện Pareto được. Khi đó, với giá riêng $p_i=MRS_i$ (giá Lindahl) và thu nhập $x_i+p_iG$, giỏ $(x_i,G)$ là một lựa chọn tối ưu của mỗi người $i$ trong các giỏ dương, và $\sum_ip_i=c'(G)$: mọi người cùng chấp nhận một lượng $G$.
+
+(d) **Bergstrom, Blume và Varian (1986).** Nếu cả hai hàng đều thông thường với mọi người, trò chơi đóng góp có đúng một cân bằng Nash. Chia lại thu nhập giữa những người đang đóng góp, sao cho không ai mất nhiều hơn phần mình đang đóng, thì $G$ và mọi $x_i$ không đổi. Nếu nhà nước thu của mỗi người đóng góp một khoản không quá $g_i$ để làm thêm $G$, đóng góp tự nguyện giảm đúng bằng khoản đó.
+
+(e) **Giá hay lượng: Weitzman (1974).** Lợi ích xã hội $B(q)$ và chi phí $C(q,\theta)$ là các hàm bậc hai theo $q\in\mathbb{R}$ quanh $\hat q$:
+$$B=B_0+B'(q-\hat q)+\tfrac12B''(q-\hat q)^2,\qquad C=C_0(\theta)+(C'+\theta)(q-\hat q)+\tfrac12C''(q-\hat q)^2,$$
+với $B'=C'$, $B''\le0<C''$, $E\theta=0$, $E\theta^2=\sigma^2$. Nhà nước chọn trước khi biết $\theta$; doanh nghiệp chọn $q$ sau khi biết $\theta$. Lợi thế kỳ vọng của mức giá tốt nhất so với mức lượng tốt nhất là
+$$\Delta=\frac{\sigma^2(B''+C'')}{2C''^2}.$$
+Giá tốt hơn khi và chỉ khi $C''>|B''|$ (với $\sigma^2>0$).
+===
+(a) **Pigou.** In the economy with an externality, without a price for $h$ person 1 chooses $h^e$. The efficient allocations are exactly those with $h=h^*$, the unique solution of $b'(h)=D'(h)$, and $0<h^*<h^e$. A tax $t=D'(h^*)$ per unit of $h$, with the revenue returned as a lump sum, makes person 1 choose $h^*$.
+
+(b) **Coase.** If the parties reach a Pareto efficient agreement on $h$ and money, then in the economy above $h=h^*$, whoever holds the right. When utility is not quasilinear the outcome is still efficient, but $h$ may depend on who holds the right.
+
+(c) **Samuelson, Lindahl.** Let $u_i$ be continuously differentiable on $\mathbb{R}^2_{++}$ with positive partial derivatives and let $c$ be differentiable. If an allocation has all $x_i>0$, $G>0$ and is efficient, then
+$$\sum_iMRS_i=c'(G).$$
+Conversely, if the $u_i$ are quasiconcave, $c$ is convex, and the allocation uses all resources and satisfies this condition, no feasible allocation with $x_i,G>0$ is a Pareto improvement. In that case, at the personal prices $p_i=MRS_i$ (Lindahl prices) and income $x_i+p_iG$, the bundle $(x_i,G)$ is an optimal choice for each person $i$ among positive bundles, and $\sum_ip_i=c'(G)$: everyone agrees to the same amount $G$.
+
+(d) **Bergstrom, Blume and Varian (1986).** If both goods are normal for everyone, the contribution game has exactly one Nash equilibrium. Redistributing income among current contributors, so that nobody loses more than their contribution, leaves $G$ and every $x_i$ unchanged. If the government takes from each contributor at most $g_i$ and uses it to provide $G$, voluntary contributions fall by exactly that amount.
+
+(e) **Prices or quantities: Weitzman (1974).** The social benefit $B(q)$ and the cost $C(q,\theta)$ are quadratic in $q\in\mathbb{R}$ around $\hat q$:
+$$B=B_0+B'(q-\hat q)+\tfrac12B''(q-\hat q)^2,\qquad C=C_0(\theta)+(C'+\theta)(q-\hat q)+\tfrac12C''(q-\hat q)^2,$$
+with $B'=C'$, $B''\le0<C''$, $E\theta=0$, $E\theta^2=\sigma^2$. The government chooses before $\theta$ is known; the firm chooses $q$ after learning $\theta$. The expected advantage of the best price over the best quantity is
+$$\Delta=\frac{\sigma^2(B''+C'')}{2C''^2}.$$
+Prices are better if and only if $C''>|B''|$ (for $\sigma^2>0$).
+@@ cond internal | Ngoại ứng có giá, hoặc được mặc cả tới một thỏa thuận hiệu quả | The externality is priced, or bargained to an efficient agreement
+@@ role
+Để người quyết định $h$ gánh cả phần thiệt hại $D'(h)$. Định lý phúc lợi thứ nhất cần đúng điều này.
+===
+The person who decides $h$ then bears the damage $D'(h)$ too. This is exactly what the first welfare theorem needs.
+@@ counter
+$b=4h-h^2$, $D=h^2$. Không có giá: $h^e=2$, $b-D=4-4=0$. Hiệu quả: $4-2h=2h$, $h^*=1$, $b-D=3-1=2$. Thuế đúng là $D'(1)=2$.
+===
+$b=4h-h^2$, $D=h^2$. Without a price $h^e=2$ and $b-D=4-4=0$. Efficient: $4-2h=2h$, $h^*=1$, $b-D=3-1=2$. The right tax is $D'(1)=2$.
+@@ weaker
+Kết luận quá nhiều ngoại ứng không cần tựa tuyến tính: chỉ cần tại cân bằng $\partial u_1/\partial h=0$, $\partial u_2/\partial h<0$, và cả hai muốn thêm tiền. Bớt $\varepsilon$ đơn vị $h$ làm người 1 thiệt cỡ nhỏ hơn hẳn $\varepsilon$, còn người 2 lợi cỡ $\varepsilon$ và bù được.
+===
+The conclusion that there is too much of the externality does not need quasilinearity: it is enough that in equilibrium $\partial u_1/\partial h=0$, $\partial u_2/\partial h<0$, and both want more money. Reducing $h$ by $\varepsilon$ costs person 1 an amount of smaller order than $\varepsilon$, while person 2 gains an amount of order $\varepsilon$ and can compensate.
+@@ cond quasi | Lợi ích tựa tuyến tính theo tiền (cho mức $h$ bất biến ở (b)) | Utility is quasilinear in money (for the invariance of $h$ in (b))
+@@ role
+Tiền chuyển qua lại không đổi giá trị biên của $h$, nên chỉ có một mức $h$ hiệu quả.
+===
+Transfers of money do not change the marginal value of $h$, so there is a single efficient level of $h$.
+@@ counter
+$u_1=m_1(1+h)$, $u_2=m_2(2-h)$, $h\in[0,1]$, mỗi người có $1$ đơn vị tiền. Hiệu quả ở phần trong đòi $\frac{m_1}{1+h}=\frac{m_2}{2-h}$, tức $m_1=\frac23(1+h)$, $m_2=\frac23(2-h)$: mỗi cách chia tiền có một mức $h$ riêng. Nếu người 2 có quyền được sạch (hiện trạng $h=0$, lợi ích $1$ và $2$), thỏa thuận mà cả hai chấp nhận có $h$ từ $0{,}22$ tới $0{,}27$. Nếu người 1 có quyền gây ngoại ứng (hiện trạng $h=1$, lợi ích $2$ và $1$), $h$ từ $0{,}73$ tới $0{,}78$.
+===
+$u_1=m_1(1+h)$, $u_2=m_2(2-h)$, $h\in[0,1]$, and each person has $1$ unit of money. Interior efficiency requires $\frac{m_1}{1+h}=\frac{m_2}{2-h}$, that is $m_1=\frac23(1+h)$, $m_2=\frac23(2-h)$: each division of money has its own level of $h$. If person 2 has the right to clean air (status quo $h=0$, utilities $1$ and $2$), the efficient agreements that both accept have $h$ from $0.22$ to $0.27$. If person 1 has the right to emit (status quo $h=1$, utilities $2$ and $1$), $h$ runs from $0.73$ to $0.78$.
+@@ cond - | Cả hai hàng đều thông thường (cho (d)) | Both goods are normal (for (d))
+@@ role
+Làm cho phần đóng góp của mỗi người giảm chặt theo tổng $G$, nên chỉ có một tổng tự khớp.
+===
+It makes each person's contribution strictly decreasing in the total $G$, so only one total is consistent with itself.
+@@ counter
+Hai người có $u_i=x_i+2\sqrt G$, $w_i=2$. Ai cũng muốn $G=1$ dù thu nhập bao nhiêu (miễn là đủ), nên $f_i$ không tăng. Mọi $(g_1,g_2)$ không âm với $g_1+g_2=1$ đều là cân bằng: $G$ xác định, nhưng ai trả thì không.
+===
+Two people have $u_i=x_i+2\sqrt G$, $w_i=2$. Each wants $G=1$ whatever their income (as long as it is enough), so $f_i$ is not increasing. Every nonnegative $(g_1,g_2)$ with $g_1+g_2=1$ is an equilibrium: $G$ is determined, but who pays is not.
+@@ cond - | Thiệt hại lồi, lợi ích lõm (cho (a)) | Convex damage, concave benefit (for (a))
+@@ role
+Để điều kiện bậc nhất $b'=D'$ chỉ ra đúng cực đại toàn cục.
+===
+The first-order condition $b'=D'$ then identifies the global maximum.
+@@ counter
+$b=4h-h^2$, $D=\min\{5h,3\}$: khi đã quá bẩn, thêm khói không gây hại thêm. Tổng $b-D$ bằng $0$ tại $h=0$ và bằng $1$ tại $h=2$, nên $h=2$ hiệu quả. Nhưng tại $h=0$ thiệt hại biên là $5>b'(0)=4$: thuế $5$ giữ người 1 ở $h=0$ và khớp với thiệt hại biên tại đó. Kiểm tra thuế bằng thiệt hại biên không đủ để biết mình ở điểm tốt nhất.
+===
+$b=4h-h^2$, $D=\min\{5h,3\}$: once the air is dirty enough, more smoke does no further harm. The total $b-D$ is $0$ at $h=0$ and $1$ at $h=2$, so $h=2$ is efficient. But at $h=0$ marginal damage is $5>b'(0)=4$: a tax of $5$ keeps person 1 at $h=0$ and matches marginal damage there. Checking that the tax equals marginal damage is not enough to know that one is at the best point.
+@@ weaker
+Starrett (1972) chỉ ra ngoại ứng tiêu cực đủ mạnh tự nó tạo ra tính không lồi: người chịu thiệt hại luôn có thể ngừng hoạt động, nên thiệt hại không thể tăng mãi. Khi đó thị trường cho quyền gây ngoại ứng có thể không có giá cân bằng. (Trích dẫn.)
+===
+Starrett (1972) shows that strong negative externalities create nonconvexities by themselves: the victim can always shut down, so damage cannot grow forever. A market for rights to emit may then have no equilibrium price. (Cited.)
+@@ sketch
+(a), (b): với lợi ích tựa tuyến tính, hiệu quả nghĩa là tối đa hóa tổng $b-D$, một hàm lõm chặt. (c): dời một đơn vị nhỏ hàng riêng sang hàng công, hoặc ngược lại; chiều đủ dùng siêu phẳng tựa như trong định lý phúc lợi thứ nhất. (d): viết đóng góp của mỗi người như một hàm giảm của tổng $G$; cân bằng là giao của một đường giảm với đường $45$ độ. (e): đặt giá thì $q$ chạy theo $\theta$, đặt lượng thì không; tính kỳ vọng của hai hàm bậc hai.
+===
+(a), (b): with quasilinear utility efficiency means maximizing the total $b-D$, a strictly concave function. (c): move a small unit from the private to the public good or back; the converse uses supporting prices as in the first welfare theorem. (d): write each person's contribution as a decreasing function of the total $G$; the equilibrium is where a decreasing curve meets the $45$ degree line. (e): with a price $q$ follows $\theta$, with a quantity it does not; compute the expectations of two quadratic functions.
+@@ step 1,2,4
+**Bước 1.** (a) và (b).
+--
+Không có giá, người 1 tối đa hóa $b$, lõm chặt với $b'(h^e)=0$, nên chọn $h^e$. Tổng lợi ích là tổng tiền cộng $b(h)-D(h)$. Tiền chuyển được không giới hạn giữa mọi người, nên phân bổ hiệu quả khi và chỉ khi $h$ tối đa hóa $b-D$: nếu có $h'$ cho tổng lớn hơn, chia phần tăng thêm bằng tiền thì ai cũng lợi; nếu $h$ đã tối đa hóa, không thể tăng tổng nên không thể cải thiện Pareto. $b-D$ lõm chặt, đạo hàm dương tại $0$ và bằng $-D'(h^e)<0$ tại $h^e$, nên có đúng một điểm cực đại $h^*\in(0,h^e)$ với $b'(h^*)=D'(h^*)$. Dưới thuế $t=D'(h^*)$, người 1 tối đa hóa $b(h)-th$, lõm chặt, với điều kiện bậc nhất $b'(h)=t$, thỏa tại $h^*$. Khoản trả lại cố định không đổi lựa chọn.
+
+(b): một thỏa thuận hiệu quả có $h=h^*$ theo đoạn trên, còn quyền chỉ quyết định hiện trạng, tức mức lợi ích tối thiểu mỗi bên chấp nhận, và do đó số tiền. Phần không tựa tuyến tính là phản ví dụ của điều kiện 2: cho $m_1+m_2=2$, dưới ràng buộc $m_2=\bar u/(2-h)$, cực đại hóa $m_1(1+h)$ cho điều kiện đã nêu. Thay vào: $u_1=\frac23(1+h)^2$, $u_2=\frac23(2-h)^2$. Quyền của người 2: $(1+h)^2\ge\frac32$ và $(2-h)^2\ge3$, tức $h\in[\sqrt{1{,}5}-1,\,2-\sqrt3]$. Quyền của người 1: $h\in[\sqrt3-1,\,2-\sqrt{1{,}5}]$.
+===
+**Step 1.** (a) and (b).
+--
+Without a price person 1 maximizes $b$, which is strictly concave with $b'(h^e)=0$, so $h^e$ is chosen. Total utility is total money plus $b(h)-D(h)$. Money can be transferred without limit, so an allocation is efficient if and only if $h$ maximizes $b-D$: if some $h'$ gives a larger total, sharing the increase in money benefits everyone; if $h$ is already a maximizer, the total cannot rise and no Pareto improvement is possible. $b-D$ is strictly concave, its derivative is positive at $0$ and equals $-D'(h^e)<0$ at $h^e$, so it has exactly one maximizer $h^*\in(0,h^e)$, with $b'(h^*)=D'(h^*)$. Under the tax $t=D'(h^*)$ person 1 maximizes $b(h)-th$, strictly concave, with first-order condition $b'(h)=t$, which holds at $h^*$. The lump-sum refund does not change the choice.
+
+(b): an efficient agreement has $h=h^*$ by the paragraph above, while the right only fixes the status quo, that is the minimum utility each side accepts, and hence the payment. The part without quasilinearity is the counterexample of condition 2: with $m_1+m_2=2$ and the constraint $m_2=\bar u/(2-h)$, maximizing $m_1(1+h)$ gives the condition stated there. Substituting, $u_1=\frac23(1+h)^2$ and $u_2=\frac23(2-h)^2$. Right of person 2: $(1+h)^2\ge\frac32$ and $(2-h)^2\ge3$, that is $h\in[\sqrt{1.5}-1,\,2-\sqrt3]$. Right of person 1: $h\in[\sqrt3-1,\,2-\sqrt{1.5}]$.
+@@ step
+**Bước 2.** (c).
+--
+*Cần.* Giả sử $\sum_iMRS_i>c'(G)$. Tăng $G$ một lượng $\varepsilon$ và lấy của mỗi người $(MRS_i-\eta)\varepsilon$ với $\eta>0$ nhỏ sao cho $\sum_i(MRS_i-\eta)>c'(G)$. Với $\varepsilon$ nhỏ, số thu được đủ trả $c(G+\varepsilon)-c(G)$, và $u_i$ thay đổi xấp xỉ $\frac{\partial u_i}{\partial x_i}\eta\varepsilon>0$. Đó là cải thiện Pareto. Nếu $\sum_iMRS_i<c'(G)$, giảm $G$ và trả $(MRS_i+\eta)\varepsilon$ cho mỗi người.
+
+*Đủ.* Đặt $p_i=MRS_i$ tại $(x_i,G)$. Gradient của $u_i$ tỷ lệ với $(1,p_i)$ và khác $0$. Theo thẻ Hàm tựa lõm, phần (c): $u_i(y_i,G')\ge u_i(x_i,G)$ kéo theo $y_i+p_iG'\ge x_i+p_iG$. Nếu $u_i(y_i,G')>u_i(x_i,G)$ thì bất đẳng thức chặt: bớt $y_i$ một chút, $u_i$ vẫn không kém, nên giỏ rẻ hơn đó cũng thỏa bất đẳng thức. Giả sử $(y,G')$ cải thiện Pareto. Cộng lại, $\sum_iy_i+c'(G)G'>\sum_ix_i+c'(G)G$. Nhưng khả thi và $c$ lồi cho $\sum_iy_i\le W-c(G')\le W-c(G)-c'(G)(G'-G)=\sum_ix_i-c'(G)(G'-G)$. Mâu thuẫn. Câu cuối của (c) là cùng bất đẳng thức chặt: giỏ nào tốt hơn cho $i$ đều đắt hơn $x_i+p_iG$ ở giá $(1,p_i)$.
+===
+**Step 2.** (c).
+--
+*Necessity.* Suppose $\sum_iMRS_i>c'(G)$. Raise $G$ by $\varepsilon$ and take $(MRS_i-\eta)\varepsilon$ from each person, with $\eta>0$ small enough that $\sum_i(MRS_i-\eta)>c'(G)$. For small $\varepsilon$ the amount collected covers $c(G+\varepsilon)-c(G)$, and $u_i$ changes by approximately $\frac{\partial u_i}{\partial x_i}\eta\varepsilon>0$. This is a Pareto improvement. If $\sum_iMRS_i<c'(G)$, reduce $G$ and pay $(MRS_i+\eta)\varepsilon$ to each person.
+
+*Sufficiency.* Let $p_i=MRS_i$ at $(x_i,G)$. The gradient of $u_i$ is proportional to $(1,p_i)$ and nonzero. By part (c) of the card on quasiconcavity, $u_i(y_i,G')\ge u_i(x_i,G)$ implies $y_i+p_iG'\ge x_i+p_iG$. If $u_i(y_i,G')>u_i(x_i,G)$ the inequality is strict: reduce $y_i$ slightly, $u_i$ is still no lower, so that cheaper bundle satisfies the inequality too. Suppose $(y,G')$ is a Pareto improvement. Adding up, $\sum_iy_i+c'(G)G'>\sum_ix_i+c'(G)G$. But feasibility and convexity of $c$ give $\sum_iy_i\le W-c(G')\le W-c(G)-c'(G)(G'-G)=\sum_ix_i-c'(G)(G'-G)$. Contradiction. The last sentence of (c) is the same strict inequality: every bundle that is better for $i$ costs more than $x_i+p_iG$ at the prices $(1,p_i)$.
+@@ step 3
+**Bước 3.** (d): tồn tại và duy nhất.
+--
+Cho $G_{-i}=\sum_{j\ne i}g_j$. Người $i$ chọn $G\ge G_{-i}$ trên đường ngân sách $x_i+G=w_i+G_{-i}$. Vì $u_i$ tựa lõm chặt, lựa chọn là $G=\max\{f_i(w_i+G_{-i}),\,G_{-i}\}$. $f_i$ liên tục (thẻ Cầu Marshall, phần (d)) và $f_i(0)=0$. Với $G$ trong tập giá trị của $f_i$, đặt $e_i(G)=f_i^{-1}(G)-G$: tiêu dùng riêng đi kèm với lượng $G$ trên đường mở rộng. Vì $y-f_i(y)$ tăng chặt, $e_i$ tăng chặt, và $e_i(0)=0$. Với $G$ lớn hơn mọi giá trị của $f_i$, đặt $e_i(G)=\infty$; $e_i\to\infty$ khi $G$ tiến tới cận trên đó nếu cận hữu hạn.
+
+Trong một cân bằng có tổng $G$: nếu $g_i>0$ thì $f_i(w_i+G-g_i)=G$, tức $g_i=w_i-e_i(G)$; nếu $g_i=0$ thì $f_i(w_i+G)\le G$, tức $w_i\le e_i(G)$. Gộp lại, $g_i=\max\{0,w_i-e_i(G)\}$. Vậy $G=\Phi(G)$ với $\Phi(G)=\sum_i\max\{0,w_i-e_i(G)\}$. Ngược lại, mỗi nghiệm của $G=\Phi(G)$ cho một cân bằng, vì các bước trên đảo được, và $0\le g_i\le w_i$ do $e_i\ge0$. $\Phi$ liên tục, không tăng, $\Phi(0)=\sum_iw_i>0$, nên $G-\Phi(G)$ tăng chặt, âm tại $0$ và dương với $G>\sum_iw_i$: có đúng một nghiệm.
+===
+**Step 3.** (d): existence and uniqueness.
+--
+Let $G_{-i}=\sum_{j\ne i}g_j$. Person $i$ chooses $G\ge G_{-i}$ on the budget line $x_i+G=w_i+G_{-i}$. Since $u_i$ is strictly quasiconcave, the choice is $G=\max\{f_i(w_i+G_{-i}),\,G_{-i}\}$. $f_i$ is continuous (card on Marshallian demand, part (d)) and $f_i(0)=0$. For $G$ in the range of $f_i$ let $e_i(G)=f_i^{-1}(G)-G$: the private consumption that goes with $G$ on the expansion path. Since $y-f_i(y)$ is strictly increasing, so is $e_i$, and $e_i(0)=0$. For $G$ above all values of $f_i$ put $e_i(G)=\infty$; $e_i\to\infty$ as $G$ approaches that upper bound if it is finite.
+
+In an equilibrium with total $G$: if $g_i>0$, then $f_i(w_i+G-g_i)=G$, that is $g_i=w_i-e_i(G)$; if $g_i=0$, then $f_i(w_i+G)\le G$, that is $w_i\le e_i(G)$. Together, $g_i=\max\{0,w_i-e_i(G)\}$. So $G=\Phi(G)$ with $\Phi(G)=\sum_i\max\{0,w_i-e_i(G)\}$. Conversely, each solution of $G=\Phi(G)$ gives an equilibrium, because the steps can be reversed, and $0\le g_i\le w_i$ since $e_i\ge0$. $\Phi$ is continuous and nonincreasing with $\Phi(0)=\sum_iw_i>0$, so $G-\Phi(G)$ is strictly increasing, negative at $0$ and positive for $G>\sum_iw_i$: there is exactly one solution.
+@@ step 3
+**Bước 4.** (d): trung lập và lấn át.
+--
+Cho $w'$ có cùng tổng với $w$, chỉ khác ở những người đang đóng góp, và $w_i'\ge w_i-g_i=e_i(G)$ với họ. Với $G$ cũ, $\sum_i\max\{0,w_i'-e_i(G)\}=\sum_{g_i>0}(w_i'-e_i(G))=\sum_{g_i>0}(w_i-e_i(G))=G$. Vậy $G$ cũ vẫn là nghiệm, và theo tính duy nhất là nghiệm duy nhất. Tiêu dùng của người đóng góp là $e_i(G)$, không đổi; những người khác giữ nguyên.
+
+Nếu nhà nước thu $\tau_i\le g_i$ của người đóng góp và cung cấp $G_0=\sum_i\tau_i$, thì lập luận của bước 3 cho $G=G_0+\sum_i\max\{0,w_i-\tau_i-e_i(G)\}$. $G$ cũ thỏa: vế phải là $G_0+\sum_{g_i>0}(g_i-\tau_i)=G$. Vế phải không tăng theo $G$, nên nghiệm duy nhất. Đóng góp tự nguyện giảm đúng $G_0$.
+===
+**Step 4.** (d): neutrality and crowding out.
+--
+Let $w'$ have the same total as $w$, differ only for current contributors, and satisfy $w_i'\ge w_i-g_i=e_i(G)$ for them. At the old $G$, $\sum_i\max\{0,w_i'-e_i(G)\}=\sum_{g_i>0}(w_i'-e_i(G))=\sum_{g_i>0}(w_i-e_i(G))=G$. So the old $G$ is still a solution, and by uniqueness the only one. The consumption of a contributor is $e_i(G)$, unchanged; everyone else is unaffected.
+
+If the government takes $\tau_i\le g_i$ from contributors and provides $G_0=\sum_i\tau_i$, the argument of step 3 gives $G=G_0+\sum_i\max\{0,w_i-\tau_i-e_i(G)\}$. The old $G$ satisfies this: the right side is $G_0+\sum_{g_i>0}(g_i-\tau_i)=G$. The right side is nonincreasing in $G$, so the solution is unique. Voluntary contributions fall by exactly $G_0$.
+@@ step
+**Bước 5.** (e).
+--
+Đặt $x=q-\hat q$. Phúc lợi, bỏ phần không phụ thuộc chính sách, là $-\theta x-\frac12(C''-B'')x^2$, vì $B'=C'$. *Lượng:* $x$ cố định trước khi biết $\theta$, nên kỳ vọng là $-\frac12(C''-B'')x^2$, lớn nhất tại $x=0$, bằng $0$. *Giá* $p=C'+a$: doanh nghiệp chọn $p=C'+\theta+C''x$, nên $x=\frac{a-\theta}{C''}$. Khi đó $E[-\theta x]=\frac{\sigma^2}{C''}$ và $E[x^2]=\frac{a^2+\sigma^2}{C''^2}$. Kỳ vọng lớn nhất tại $a=0$, bằng
+$$\frac{\sigma^2}{C''}-\frac{(C''-B'')\sigma^2}{2C''^2}=\frac{\sigma^2(B''+C'')}{2C''^2}.$$
+===
+**Step 5.** (e).
+--
+Let $x=q-\hat q$. Welfare, apart from terms that do not depend on policy, is $-\theta x-\frac12(C''-B'')x^2$, because $B'=C'$. *Quantity:* $x$ is fixed before $\theta$ is known, so the expectation is $-\frac12(C''-B'')x^2$, which is largest at $x=0$ and equals $0$. *Price* $p=C'+a$: the firm sets $p=C'+\theta+C''x$, so $x=\frac{a-\theta}{C''}$. Then $E[-\theta x]=\frac{\sigma^2}{C''}$ and $E[x^2]=\frac{a^2+\sigma^2}{C''^2}$. The expectation is largest at $a=0$ and equals
+$$\frac{\sigma^2}{C''}-\frac{(C''-B'')\sigma^2}{2C''^2}=\frac{\sigma^2(B''+C'')}{2C''^2}.$$
+@@ use Định giá carbon | Carbon pricing
+Thiệt hại khí hậu phụ thuộc lượng tích tụ qua nhiều thập kỷ, nên thiệt hại biên của phát thải trong một năm gần như phẳng: $|B''|$ nhỏ. Theo (e), điều này nghiêng về thuế hơn là hạn ngạch hằng năm cố định. Kết luận dựa vào mô hình một kỳ, trong đó chính sách không được điều chỉnh khi có thông tin mới.
+===
+Climate damage depends on the stock accumulated over decades, so the marginal damage of emissions within one year is nearly flat: $|B''|$ is small. By (e) this favours a tax over a fixed annual quota. The conclusion rests on a one-period model in which policy is not revised as information arrives.
+@@ use Andreoni (1990), quyên góp từ thiện | Andreoni (1990), charitable giving
+Phần (d) dự đoán chi tiêu công lấn át quyên góp một đổi một và, khi mọi người có cùng sở thích, chỉ những người giàu nhất đóng góp. Dữ liệu cho thấy lấn át không hoàn toàn. Mô hình thêm niềm vui từ chính việc cho (warm glow); bài tập 4 chỉ ra tính trung lập biến mất.
+===
+Part (d) predicts that public spending crowds out donations one for one and, when everyone has the same preferences, that only the richest people give. In the data crowding out is incomplete. The model adds pleasure from the act of giving (warm glow); exercise 4 shows that neutrality disappears.
+@@ use Cơ chế Vickrey–Clarke–Groves | Vickrey–Clarke–Groves mechanisms
+Điều kiện Samuelson cần biết $MRS_i$ của từng người, và một người có thể được lợi khi khai thấp để trả giá Lindahl thấp. Các cơ chế Groves làm cho khai thật là tốt nhất khi lợi ích tựa tuyến tính, nhưng nói chung không cân bằng được ngân sách.
+===
+The Samuelson condition requires knowing each person's $MRS_i$, and a person can gain by understating it to pay a lower Lindahl price. Groves mechanisms make truth-telling optimal when utility is quasilinear, but in general they do not balance the budget.
+@@ pit
+**Đánh thuế bằng thiệt hại biên đang quan sát.** Thuế đúng là thiệt hại biên tại điểm hiệu quả. Với $b=4h-h^2$, $D=h^2$, thiệt hại biên khi chưa có thuế là $D'(2)=4$; thuế $4$ đưa $h$ về $0$, quá tay.
+===
+**Taxing at the marginal damage now observed.** The right tax is marginal damage at the efficient point. With $b=4h-h^2$, $D=h^2$, marginal damage before the tax is $D'(2)=4$; a tax of $4$ pushes $h$ to $0$, which is too far.
+@@ pit
+**Đọc Coase như lời khuyên không cần can thiệp.** Phần (b) giả định hai bên đã đạt thỏa thuận hiệu quả. Khi có nhiều người chịu thiệt hại, hoặc giá trị là thông tin riêng, thương lượng thường không tới được đó.
+===
+**Reading Coase as advice against intervention.** Part (b) assumes that the parties have reached an efficient agreement. With many victims, or with privately known values, bargaining often does not get there.
+@@ pit
+**Chuyển thẳng thuế Pigou sang nền kinh tế có thuế khác.** Khi ngân sách đã phải dựa vào thuế lao động gây méo mó, thuế môi trường cũng làm giảm lương thực và thu hẹp cơ sở thuế. Bovenberg và de Mooij (1994) chỉ ra trong mô hình của họ rằng thuế môi trường tối ưu khi đó thường thấp hơn thiệt hại biên.
+===
+**Carrying the Pigou tax over to an economy with other taxes.** When the budget already relies on a distorting labour tax, an environmental tax also lowers the real wage and narrows the tax base. Bovenberg and de Mooij (1994) show in their model that the optimal environmental tax is then typically below marginal damage.
+@@ ex 1
+Ba người có lợi ích $x_i+a_iG-\frac12G^2$ với $a=(10,8,6)$, $G\in[0,6]$, thu nhập đủ lớn. Mỗi đơn vị $G$ tốn $6$ đơn vị hàng riêng. (a) Tìm $G$ hiệu quả. (b) Tìm giá Lindahl. (c) Tìm $G$ khi mỗi người tự nguyện mua $G$ với giá $6$. Ai trả?
+===
+Three people have utility $x_i+a_iG-\frac12G^2$ with $a=(10,8,6)$, $G\in[0,6]$ and enough income. Each unit of $G$ costs $6$ units of the private good. (a) Find the efficient $G$. (b) Find the Lindahl prices. (c) Find $G$ when people voluntarily buy $G$ at price $6$. Who pays?
+@@ hint
+$MRS_i=a_i-G$.
+===
+$MRS_i=a_i-G$.
+@@ sol
+(a) $\sum_iMRS_i=24-3G=6$ cho $G=6$.
+
+(b) $p=(4,2,0)$, tổng $6$. Ở giá $4$, người 1 chọn $10-G=4$, tức $G=6$; tương tự với hai người kia.
+
+(c) Người 1 muốn tổng $G$ thỏa $10-G=6$, tức $4$; người 2 muốn $2$; người 3 muốn $0$. Cân bằng: $G=4$, người 1 trả hết. Khi đó $\sum_iMRS_i=12>6$: quá ít.
+===
+(a) $\sum_iMRS_i=24-3G=6$ gives $G=6$.
+
+(b) $p=(4,2,0)$, with sum $6$. At price $4$ person 1 chooses $10-G=4$, so $G=6$; the same holds for the other two.
+
+(c) Person 1 wants a total with $10-G=6$, that is $4$; person 2 wants $2$; person 3 wants $0$. Equilibrium: $G=4$, and person 1 pays for everything. Then $\sum_iMRS_i=12>6$: too little.
+@@ ex 2
+**Tài nguyên dùng chung và đóng góp.** (a) $n$ người đánh cá chọn nỗ lực $x_i\ge0$, $X=\sum_ix_i$. Sản lượng $X(a-X)$ chia theo tỷ lệ $x_i/X$, mỗi đơn vị nỗ lực tốn $c<a$. Tìm cân bằng đối xứng, mức $X$ hiệu quả, và thuế trên nỗ lực để đạt nó. Khi $n\to\infty$ thì sao? (b) Trong trò chơi đóng góp, $u_i=\ln x_i+\ln G$, $w=(6,4)$. Tìm cân bằng. Chuyển $0{,}5$ rồi $2$ đơn vị thu nhập từ người 2 sang người 1: $G$ đổi thế nào?
+===
+**Commons and contributions.** (a) $n$ fishers choose effort $x_i\ge0$, $X=\sum_ix_i$. Output $X(a-X)$ is shared in proportion to $x_i/X$, and each unit of effort costs $c<a$. Find the symmetric equilibrium, the efficient $X$, and the tax on effort that achieves it. What happens as $n\to\infty$? (b) In the contribution game $u_i=\ln x_i+\ln G$, $w=(6,4)$. Find the equilibrium. Move $0.5$ and then $2$ units of income from person 2 to person 1: how does $G$ change?
+@@ hint
+(b) $f_i(y)=y/2$, nên $e_i(G)=G$.
+===
+(b) $f_i(y)=y/2$, so $e_i(G)=G$.
+@@ sol
+(a) Người $i$ tối đa hóa $x_i(a-X)-cx_i$: $a-c-X-x_i=0$, nên $X^e=\frac{n(a-c)}{n+1}$. Hiệu quả: tối đa hóa $X(a-X)-cX$, $X^*=\frac{a-c}2$. Thuế $\tau$ thay $c$ bằng $c+\tau$: $\frac{n(a-c-\tau)}{n+1}=\frac{a-c}2$ cho $\tau=\frac{(n-1)(a-c)}{2n}$, đúng bằng thiệt hại $\sum_{j\ne i}x_j$ mà một đơn vị nỗ lực gây cho người khác tại $X^*$. Khi $n\to\infty$, $X^e\to a-c$ và tô của ngư trường về $0$.
+
+(b) Hàm $\ln$ không xác định ở biên, nhưng bước 3 chỉ cần lựa chọn có dạng $\max\{f_i,G_{-i}\}$ với $f_i$ liên tục, và điều đó đúng ở đây. $G=\max\{0,6-G\}+\max\{0,4-G\}$ cho $G=\frac{10}3$, $g=(\frac83,\frac23)$, $x_i=\frac{10}3$. Chuyển $0{,}5\le\frac23$: $w=(6{,}5;\,3{,}5)$, $G$ vẫn là $\frac{10}3$, tiêu dùng không đổi. Chuyển $2$: $w=(8,2)$; người 2 không đóng nữa, $G=8-G=4$. $G$ tăng vì khoản chuyển vượt quá phần người 2 đang đóng.
+===
+(a) Person $i$ maximizes $x_i(a-X)-cx_i$: $a-c-X-x_i=0$, so $X^e=\frac{n(a-c)}{n+1}$. Efficiency: maximize $X(a-X)-cX$, $X^*=\frac{a-c}2$. A tax $\tau$ replaces $c$ by $c+\tau$: $\frac{n(a-c-\tau)}{n+1}=\frac{a-c}2$ gives $\tau=\frac{(n-1)(a-c)}{2n}$, exactly the damage $\sum_{j\ne i}x_j$ that a unit of effort does to the others at $X^*$. As $n\to\infty$, $X^e\to a-c$ and the rent of the fishery goes to $0$.
+
+(b) The logarithm is not defined on the boundary, but step 3 only needs the choice to be $\max\{f_i,G_{-i}\}$ with $f_i$ continuous, which holds here. $G=\max\{0,6-G\}+\max\{0,4-G\}$ gives $G=\frac{10}3$, $g=(\frac83,\frac23)$, $x_i=\frac{10}3$. Moving $0.5\le\frac23$: $w=(6.5,\,3.5)$, $G$ is still $\frac{10}3$ and consumption is unchanged. Moving $2$: $w=(8,2)$; person 2 stops contributing and $G=8-G=4$. $G$ rises because the transfer exceeds what person 2 was contributing.
+@@ ex 2
+**Thuế hay giấy phép.** $q$ là lượng khí thải cắt giảm. Lợi ích biên $100-q$, chi phí biên $20+3q+\theta$, $\theta=\pm9$ với xác suất bằng nhau. (a) Tìm mức lượng tốt nhất và mức giá tốt nhất đặt trước khi biết $\theta$. (b) Khi $\theta=9$, tính mức cắt giảm hiệu quả, mức đạt được dưới giá và dưới lượng, và phần mất của mỗi cách. (c) Kiểm tra với công thức ở (e).
+===
+**Tax or permits.** $q$ is emissions abatement. Marginal benefit is $100-q$ and marginal cost is $20+3q+\theta$, with $\theta=\pm9$ equally likely. (a) Find the best quantity and the best price set before $\theta$ is known. (b) For $\theta=9$ compute efficient abatement, abatement under the price and under the quantity, and the loss of each. (c) Check against the formula in (e).
+@@ hint
+Phần mất là diện tích tam giác: $\tfrac12\,(C''-B'')\,(q-q^*)^2$.
+===
+The loss is the area of a triangle: $\tfrac12\,(C''-B'')\,(q-q^*)^2$.
+@@ sol
+(a) $100-q=20+3q$: $\hat q=20$, $p=80$.
+
+(b) $100-q=29+3q$: $q^*=17{,}75$. Dưới giá $80$: $29+3q=80$, $q=17$. Dưới lượng: $q=20$. Phần mất: $\frac12\cdot4\cdot0{,}75^2=1{,}125$ và $\frac12\cdot4\cdot2{,}25^2=10{,}125$.
+
+(c) Trường hợp $\theta=-9$ đối xứng, nên lợi thế của giá là $10{,}125-1{,}125=9$. Công thức: $\Delta=\frac{81\cdot(-1+3)}{2\cdot9}=9$.
+===
+(a) $100-q=20+3q$: $\hat q=20$, $p=80$.
+
+(b) $100-q=29+3q$: $q^*=17.75$. At the price $80$: $29+3q=80$, $q=17$. Under the quantity: $q=20$. Losses: $\frac12\cdot4\cdot0.75^2=1.125$ and $\frac12\cdot4\cdot2.25^2=10.125$.
+
+(c) The case $\theta=-9$ is symmetric, so the advantage of the price is $10.125-1.125=9$. The formula: $\Delta=\frac{81\cdot(-1+3)}{2\cdot9}=9$.
+@@ ex 3
+**Niềm vui từ việc cho (Andreoni 1990).** $n\ge2$ người giống nhau, thu nhập $w$, $u=(1-\alpha-\gamma)\ln x+\alpha\ln G+\gamma\ln g$, $\alpha>0$, $\gamma\ge0$, $\alpha+\gamma<1$; $g$ là khoản tự nguyện của chính mình. Nhà nước thu $\tau\ge0$ của mỗi người và cung cấp $n\tau$, nên $G=n\tau+\sum_jg_j$. Đặt $s=g+\tau$. (a) Viết điều kiện bậc nhất ở cân bằng đối xứng có $g>0$. (b) Chứng minh khi $\gamma=0$ thì $s$ không phụ thuộc $\tau$ (miễn là $g>0$). (c) Chứng minh khi $\gamma>0$ thì $0<\frac{ds}{d\tau}<1$: lấn át một phần. (d) Tính với $\alpha=\gamma=0{,}2$, $n=10$, $w=100$, $\tau=0$ và $\tau=10$.
+===
+**Warm glow (Andreoni 1990).** There are $n\ge2$ identical people with income $w$ and $u=(1-\alpha-\gamma)\ln x+\alpha\ln G+\gamma\ln g$, $\alpha>0$, $\gamma\ge0$, $\alpha+\gamma<1$; $g$ is one's own voluntary gift. The government takes $\tau\ge0$ from each person and provides $n\tau$, so $G=n\tau+\sum_jg_j$. Let $s=g+\tau$. (a) Write the first-order condition in a symmetric equilibrium with $g>0$. (b) Show that for $\gamma=0$, $s$ does not depend on $\tau$ (as long as $g>0$). (c) Show that for $\gamma>0$, $0<\frac{ds}{d\tau}<1$: crowding out is partial. (d) Compute the case $\alpha=\gamma=0.2$, $n=10$, $w=100$ for $\tau=0$ and $\tau=10$.
+@@ hint
+Viết điều kiện thành $H(s)=\gamma/(s-\tau)$ với $H$ tăng.
+===
+Write the condition as $H(s)=\gamma/(s-\tau)$ with $H$ increasing.
+@@ sol
+(a) $x=w-\tau-g=w-s$, $G=ns$. Lợi ích lõm chặt theo $g$, nên điều kiện bậc nhất là cần và đủ: $H(s):=\dfrac{1-\alpha-\gamma}{w-s}-\dfrac\alpha{ns}=\dfrac\gamma{g}=\dfrac\gamma{s-\tau}$.
+
+(b) $\gamma=0$: $H(s)=0$ xác định $s$ mà không có $\tau$. Mỗi đồng nhà nước chi thay đúng một đồng tự nguyện, như ở (d) của thẻ.
+
+(c) $H'(s)=\frac{1-\alpha-\gamma}{(w-s)^2}+\frac\alpha{ns^2}>0$. Lấy vi phân: $H'ds=-\frac\gamma{g^2}(ds-d\tau)$, nên $\dfrac{ds}{d\tau}=\dfrac{\gamma/g^2}{H'(s)+\gamma/g^2}\in(0,1)$. Người ta không coi đồng thuế của mình là đồng mình cho.
+
+(d) $\tau=0$: $\frac{0{,}6}{100-s}=\frac{0{,}02+0{,}2}{s}$ cho $s=\frac{22}{0{,}82}\approx26{,}8$, $G\approx268$. $\tau=10$: giải số được $g\approx23{,}7$, $G\approx337$. Nhà nước chi thêm $100$, đóng góp tự nguyện giảm khoảng $32$, $G$ tăng khoảng $68$.
+===
+(a) $x=w-\tau-g=w-s$ and $G=ns$. Utility is strictly concave in $g$, so the first-order condition is necessary and sufficient: $H(s):=\dfrac{1-\alpha-\gamma}{w-s}-\dfrac\alpha{ns}=\dfrac\gamma{g}=\dfrac\gamma{s-\tau}$.
+
+(b) $\gamma=0$: $H(s)=0$ determines $s$ without $\tau$. Each unit of public spending replaces exactly one voluntary unit, as in part (d) of the card.
+
+(c) $H'(s)=\frac{1-\alpha-\gamma}{(w-s)^2}+\frac\alpha{ns^2}>0$. Differentiating, $H'ds=-\frac\gamma{g^2}(ds-d\tau)$, so $\dfrac{ds}{d\tau}=\dfrac{\gamma/g^2}{H'(s)+\gamma/g^2}\in(0,1)$. People do not regard their taxes as their own gifts.
+
+(d) $\tau=0$: $\frac{0.6}{100-s}=\frac{0.02+0.2}{s}$ gives $s=\frac{22}{0.82}\approx26.8$, $G\approx268$. $\tau=10$: solving numerically, $g\approx23.7$ and $G\approx337$. The government spends $100$ more, voluntary gifts fall by about $32$, and $G$ rises by about $68$.
+@@ note $h^e,\ h^*$
+mức ngoại ứng khi không có giá; mức hiệu quả
+===
+the level of the externality without a price; the efficient level
+@@ note $B',B'',C',C''$
+các hằng số trong (e): độ dốc và độ cong tại $\hat q$
+===
+constants in (e): slope and curvature at $\hat q$
+@@ note $\sigma^2$
+phương sai của cú sốc chi phí biên $\theta$
+===
+variance of the marginal cost shock $\theta$
+@@ src ocw-14471-corrective | Corrective tax equal to marginal damage | 2 | - | - | verified
+@@ src bergstrom-blume-varian-1986 | Abstract (neutrality and uniqueness) | - | - | - | verified
+@@ src andreoni-bergstrom-1996 | Neutrality and its limits (introduction, Theorem 4, p. 300) | - | 295 | - | verified
+@@ src pizer-prest-2016 | Equation (5): Weitzman's formula | - | 5 | - | verified
+@@ src weitzman-1974 | Comparative advantage of prices | - | - | - | to_check
+@@ src samuelson-1954 | Condition for the optimal public good | - | 387 | - | to_check
+@@ src hurwicz-1995 | Quasilinearity and the invariance claim | - | 49 | - | to_check
+@@ src andreoni-1990 | Warm glow | - | - | - | to_check
+@@ src bovenberg-demooij-1994 | Second-best environmental tax | - | - | - | to_check

@@ -1,0 +1,436 @@
+{
+ "id": "median-voter",
+ "layer": 2,
+ "module": "2.8",
+ "order": 3,
+ "title": {
+  "vi": "Cử tri trung vị",
+  "en": "The median voter"
+ },
+ "hook": {
+  "vi": "Trong một nền dân chủ, thuế suất sẽ dừng ở đâu: ở mức mà người có thu nhập trung bình muốn, người có thu nhập trung vị muốn, hay không dừng ở đâu cả?",
+  "en": "In a democracy, where does the tax rate settle: where the person with mean income wants it, where the person with median income wants it, or nowhere?"
+ },
+ "intuition": {
+  "vi": "Đặt các chính sách trên một đường thẳng và cho mỗi cử tri một điểm lý tưởng. Đứng ở điểm trung vị, hơn một nửa số cử tri không muốn đi sang trái và hơn một nửa không muốn đi sang phải. Vì vậy không đề xuất nào được quá bán. Người ở rìa có cực đoan hơn nữa cũng không đổi được gì: chỉ thứ tự là quan trọng, không phải khoảng cách.\n\nHai ứng viên chỉ muốn thắng cử thì cùng bị kéo về điểm đó, như hai quán kem trên một bãi biển.\n\nKết quả đẹp này dựa vào một chiều. Trên mặt phẳng, hầu như điểm nào cũng bị một điểm khác đánh bại. Muốn có dự đoán, phải thêm cấu trúc: cử tri có thể sắp theo một loại (single crossing), hoặc lá phiếu có phần ngẫu nhiên làm kết quả thay đổi trơn.",
+  "en": "Place policies on a line and give each voter an ideal point. At the median point more than half of the voters do not want to move left, and more than half do not want to move right. So no proposal gets a majority. If the voters at the edges become more extreme, nothing changes: only the order matters, not the distances.\n\nTwo candidates who only want to win are both pulled to that point, like two ice cream stands on a beach.\n\nThis neat result depends on having one dimension. In a plane almost every point is defeated by some other point. To obtain predictions more structure is needed: voters can be ordered by a type (single crossing), or votes contain a random part that makes the outcome change smoothly."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "thắng theo đa số, phương án thắng Condorcet",
+    "en": "majority win, Condorcet winner"
+   },
+   "text": {
+    "vi": "$X$ là tập chính sách, $n$ cử tri có lợi ích $u_1,\\dots,u_n$ trên $X$. $x$ thắng $y$ nếu số người có $u_i(x)>u_i(y)$ lớn hơn số người có $u_i(y)>u_i(x)$. $x$ là phương án thắng Condorcet nếu nó thắng mọi $y\\ne x$ trong $X$.",
+    "en": "$X$ is the set of policies and $n$ voters have utilities $u_1,\\dots,u_n$ on $X$. $x$ beats $y$ if more people have $u_i(x)>u_i(y)$ than have $u_i(y)>u_i(x)$. $x$ is a Condorcet winner if it beats every $y\\ne x$ in $X$."
+   }
+  },
+  {
+   "term": {
+    "vi": "một đỉnh",
+    "en": "single-peaked"
+   },
+   "text": {
+    "vi": "$X\\subseteq\\mathbb{R}$. $u_i$ một đỉnh nếu có $p_i\\in X$ sao cho $y<x\\le p_i$ hoặc $p_i\\le x<y$ đều kéo theo $u_i(x)>u_i(y)$. Với $n$ lẻ, $p_m$ là trung vị của $p_1,\\dots,p_n$.",
+    "en": "$X\\subseteq\\mathbb{R}$. $u_i$ is single-peaked if there is $p_i\\in X$ such that $y<x\\le p_i$ and $p_i\\le x<y$ each imply $u_i(x)>u_i(y)$. For odd $n$, $p_m$ is the median of $p_1,\\dots,p_n$."
+   }
+  },
+  {
+   "term": {
+    "vi": "một lần cắt (single crossing)",
+    "en": "single crossing"
+   },
+   "text": {
+    "vi": "$X\\subseteq\\mathbb{R}$, cử tri được đánh số $1,\\dots,n$ theo loại. Với mọi $x<x'$ và $i<j$: $u_i(x')\\ge u_i(x)$ kéo theo $u_j(x')\\ge u_j(x)$, và $u_i(x')>u_i(x)$ kéo theo $u_j(x')>u_j(x)$. Đây là SCP của thẻ Milgrom–Shannon, với $i$ là tham số.",
+    "en": "$X\\subseteq\\mathbb{R}$ and voters are numbered $1,\\dots,n$ by type. For all $x<x'$ and $i<j$: $u_i(x')\\ge u_i(x)$ implies $u_j(x')\\ge u_j(x)$, and $u_i(x')>u_i(x)$ implies $u_j(x')>u_j(x)$. This is the SCP of the Milgrom–Shannon card with $i$ as the parameter."
+   }
+  },
+  {
+   "term": {
+    "vi": "trò chơi Downs",
+    "en": "Downs game"
+   },
+   "text": {
+    "vi": "Hai ứng viên $A$, $B$ cùng lúc cam kết $x_A,x_B\\in X$. Mọi cử tri đều đi bầu cho người có chính sách mình thích hơn; ai bàng quan thì chia đôi lá phiếu. Người nhiều phiếu hơn thắng, hòa thì tung đồng xu. Mỗi ứng viên tối đa hóa xác suất thắng.",
+    "en": "Two candidates $A$ and $B$ simultaneously commit to $x_A,x_B\\in X$. Every voter turns out and votes for the candidate whose policy they prefer; indifferent voters split their vote in half. The candidate with more votes wins, and a tie is settled by a coin. Each candidate maximizes the probability of winning."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Black (1948).** Cho $X\\subseteq\\mathbb{R}$, $n$ lẻ, mọi $u_i$ một đỉnh. Đỉnh trung vị $p_m$ là phương án thắng Condorcet.\n\n(b) **Downs (1957).** Dưới giả thiết của (a), trò chơi Downs có đúng một cân bằng Nash thuần: $x_A=x_B=p_m$.\n\n(c) **Một lần cắt: Gans và Smart (1996).** Cho $n$ lẻ, các $u_i$ thỏa điều kiện một lần cắt, $m=\\frac{n+1}2$. Với mọi $x,y\\in X$: nếu $u_m(x)>u_m(y)$ thì $x$ thắng $y$. Do đó, nếu $u_m$ có đúng một điểm cực đại $x_m$ thì $x_m$ là phương án thắng Condorcet.\n\n(d) **Thuế và bất bình đẳng: Meltzer và Richard (1981), bản tựa tuyến tính.** Người có lương $w_i>0$ chọn lao động $l\\ge0$ để tối đa hóa $c-\\frac{l^{1+1/e}}{1+1/e}$ với $c=(1-t)w_il+T$, $e>0$. Thuế suất $t\\in[0,1]$ và khoản chuyển đều $T$ cân bằng ngân sách. $n$ lẻ. Gọi $q$ là tỷ số giữa thu nhập trước thuế trung vị và trung bình; $q$ không phụ thuộc $t<1$. Thuế suất thắng Condorcet là\n$$t^*=\\frac{1-q}{1-q+e}$$\nnếu $q<1$, và $t^*=0$ nếu $q\\ge1$.\n\n(e) **Nhiều chiều.** Cho $X=\\mathbb{R}^2$, $n$ lẻ, $u_i(x)=-\\|x-p_i\\|$, các $p_i$ khác nhau. Một điểm $x^*$ không thua điểm nào chỉ khi $x^*$ là một $p_i$ và những người còn lại chia được thành các cặp, hai người trong một cặp nằm trên cùng một đường thẳng qua $x^*$ và ở hai phía của $x^*$ (Plott 1967). Khi không có điểm như vậy, từ bất kỳ $x$ nào cũng tới được bất kỳ $y$ nào bằng một chuỗi hữu hạn bước, mỗi bước thắng bước trước theo đa số (McKelvey 1976). (Trích dẫn. Bài tập 4 chứng minh cho ba cử tri.)\n\n(f) **Bỏ phiếu xác suất: Lindbeck và Weibull (1987), bản có cú sốc chung.** Cho $X$ compact với số chiều bất kỳ, các nhóm $j=1,\\dots,J$ chiếm tỷ lệ $n_j$, lợi ích $W_j$ liên tục. Cử tri $i$ thuộc nhóm $j$ bầu $A$ khi $W_j(x_A)>W_j(x_B)+\\sigma_{ij}+\\delta$. $\\sigma_{ij}$ phân phối đều trên $[-\\frac1{2\\phi_j},\\frac1{2\\phi_j}]$, mỗi nhóm là một continuum; $\\delta$ là cú sốc chung, độc lập, có hàm phân phối $G$ liên tục. Giả sử $|W_j(x)-W_j(y)-\\delta|<\\frac1{2\\phi_j}$ với mọi $x,y,j$ và mọi $\\delta$ có thể xảy ra, và $G$ tăng chặt trên một lân cận của $0$. Khi đó $(x_A,x_B)$ là cân bằng Nash của trò chơi tối đa hóa xác suất thắng khi và chỉ khi cả hai đều tối đa hóa\n$$S(x)=\\sum_jn_j\\phi_jW_j(x).$$",
+  "en": "(a) **Black (1948).** Let $X\\subseteq\\mathbb{R}$, $n$ odd and every $u_i$ single-peaked. The median peak $p_m$ is a Condorcet winner.\n\n(b) **Downs (1957).** Under the assumptions of (a) the Downs game has exactly one pure Nash equilibrium: $x_A=x_B=p_m$.\n\n(c) **Single crossing: Gans and Smart (1996).** Let $n$ be odd, let the $u_i$ satisfy single crossing and let $m=\\frac{n+1}2$. For all $x,y\\in X$: if $u_m(x)>u_m(y)$, then $x$ beats $y$. Hence, if $u_m$ has exactly one maximizer $x_m$, then $x_m$ is a Condorcet winner.\n\n(d) **Taxes and inequality: Meltzer and Richard (1981), quasilinear version.** A person with wage $w_i>0$ chooses labour $l\\ge0$ to maximize $c-\\frac{l^{1+1/e}}{1+1/e}$ with $c=(1-t)w_il+T$, $e>0$. The tax rate $t\\in[0,1]$ and the uniform transfer $T$ balance the budget. $n$ is odd. Let $q$ be the ratio of median to mean income before tax; $q$ does not depend on $t<1$. The Condorcet winning tax rate is\n$$t^*=\\frac{1-q}{1-q+e}$$\nif $q<1$, and $t^*=0$ if $q\\ge1$.\n\n(e) **Several dimensions.** Let $X=\\mathbb{R}^2$, $n$ odd, $u_i(x)=-\\|x-p_i\\|$ with distinct $p_i$. A point $x^*$ that loses to no other point exists only if $x^*$ is one of the $p_i$ and the remaining people can be divided into pairs, the two members of a pair lying on one line through $x^*$ and on opposite sides of $x^*$ (Plott 1967). When there is no such point, any $y$ can be reached from any $x$ by a finite chain of steps, each beating the previous one by majority (McKelvey 1976). (Cited. Exercise 4 gives a proof for three voters.)\n\n(f) **Probabilistic voting: Lindbeck and Weibull (1987), version with a common shock.** Let $X$ be compact, of any dimension, let groups $j=1,\\dots,J$ have population shares $n_j$ and let the utilities $W_j$ be continuous. Voter $i$ in group $j$ votes for $A$ when $W_j(x_A)>W_j(x_B)+\\sigma_{ij}+\\delta$. $\\sigma_{ij}$ is uniform on $[-\\frac1{2\\phi_j},\\frac1{2\\phi_j}]$ and each group is a continuum; $\\delta$ is an independent common shock with continuous distribution function $G$. Suppose that $|W_j(x)-W_j(y)-\\delta|<\\frac1{2\\phi_j}$ for all $x,y,j$ and all possible $\\delta$, and that $G$ is strictly increasing on a neighbourhood of $0$. Then $(x_A,x_B)$ is a Nash equilibrium of the game of maximizing the probability of winning if and only if both maximize\n$$S(x)=\\sum_jn_j\\phi_jW_j(x).$$"
+ },
+ "conditions": [
+  {
+   "viz_key": "peaked",
+   "cond": {
+    "vi": "Mọi sở thích một đỉnh (cho (a), (b))",
+    "en": "All preferences are single-peaked (for (a), (b))"
+   },
+   "role": {
+    "vi": "Ai có đỉnh ở bên phải $p_m$, hoặc tại $p_m$, đều thích $p_m$ hơn mọi điểm bên trái nó. Vì vậy hơn một nửa số người chặn được mọi bước đi sang trái, và tương tự ở bên phải.",
+    "en": "Everyone whose peak is at $p_m$ or to its right prefers $p_m$ to every point on its left. So more than half of the people block every move to the left, and likewise on the right."
+   },
+   "counterexample": {
+    "vi": "Chi cho trường công: $x\\in\\{0;\\,0{,}6;\\,1\\}$. $u_1=-x$, $u_2=-|x-0{,}6|$, $u_3=|x-0{,}4|$ (người thứ ba cho con học trường tư nếu trường công không thật tốt, nên ghét mức ở giữa). $0$ thắng $0{,}6$ nhờ người 1 và 3; $0{,}6$ thắng $1$ nhờ 1 và 2; $1$ thắng $0$ nhờ 2 và 3. Không có phương án thắng Condorcet. Trên cả đoạn $[0,1]$ cũng vậy.",
+    "en": "Spending on public schools: $x\\in\\{0,\\,0.6,\\,1\\}$. $u_1=-x$, $u_2=-|x-0.6|$, $u_3=|x-0.4|$ (the third person uses a private school unless the public school is really good, and so dislikes the middle). $0$ beats $0.6$ through persons 1 and 3; $0.6$ beats $1$ through 1 and 2; $1$ beats $0$ through 2 and 3. There is no Condorcet winner. The same is true on the whole interval $[0,1]$."
+   },
+   "weaker": {
+    "vi": "Điều kiện một lần cắt ở (c) là một lối khác. Hai điều kiện không bao hàm nhau: một lần cắt hạn chế các cử tri so với nhau, còn một đỉnh hạn chế từng cử tri.",
+    "en": "Single crossing in (c) is another route. Neither condition implies the other: single crossing restricts voters relative to each other, while single-peakedness restricts each voter separately."
+   }
+  },
+  {
+   "viz_key": "onedim",
+   "cond": {
+    "vi": "Chính sách có một chiều (cho (a), (b), (c))",
+    "en": "Policy has one dimension (for (a), (b), (c))"
+   },
+   "role": {
+    "vi": "Để mọi thay đổi chỉ là sang trái hoặc sang phải, và mọi cử tri xếp được trên cùng một trục.",
+    "en": "Every change is then a move to the left or to the right, and all voters can be placed on one axis."
+   },
+   "counterexample": {
+    "vi": "Ba điểm lý tưởng $(0,0)$, $(1,0)$, $(0{,}5;\\,0{,}8)$ trên mặt phẳng, lợi ích là trừ khoảng cách. Từ điểm $(0{,}5;\\,0{,}3)$, đề xuất $(0{,}5;\\,0)$ gần hơn với hai người đầu nên thắng 2:1. $(0{,}5;\\,0)$ lại thua $(0{,}4;\\,0{,}1)$: người 1 (khoảng cách $0{,}41<0{,}5$) và người 3 ($0{,}71<0{,}8$) thích điểm mới. Chuỗi này không bao giờ dừng.",
+    "en": "Three ideal points $(0,0)$, $(1,0)$, $(0.5,\\,0.8)$ in the plane, with utility equal to minus the distance. From $(0.5,\\,0.3)$ the proposal $(0.5,\\,0)$ is closer to the first two people and wins 2 to 1. $(0.5,\\,0)$ in turn loses to $(0.4,\\,0.1)$: person 1 (distance $0.41<0.5$) and person 3 ($0.71<0.8$) prefer the new point. This chain never ends."
+   },
+   "weaker": {
+    "vi": "Nhiều chiều không sao nếu mọi người chỉ khác nhau ở một số $\\theta_i$ và $u_i(x)=A(x)+\\theta_iB(x)$ (intermediate preferences, Grandmont 1978). Khi đó $u_i(x)-u_i(y)$ là hàm affine của $\\theta_i$: nếu nó dương ở $\\theta$ trung vị thì cũng dương ở mọi $\\theta$ về một phía, nên điều người trung vị thích hơn chặt được đa số ủng hộ. Hoặc dùng (f): khi lá phiếu có phần ngẫu nhiên đủ rộng, số chiều không còn quan trọng.",
+    "en": "Several dimensions do no harm if people differ only in one number $\\theta_i$ and $u_i(x)=A(x)+\\theta_iB(x)$ (intermediate preferences, Grandmont 1978). Then $u_i(x)-u_i(y)$ is affine in $\\theta_i$: if it is positive at the median $\\theta$, it is positive at every $\\theta$ on one side, so what the median person strictly prefers has a majority. Or use (f): when the random part of the vote is wide enough, the number of dimensions no longer matters."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Hai ứng viên chỉ quan tâm tới việc thắng (cho (b))",
+    "en": "Two candidates who care only about winning (for (b))"
+   },
+   "role": {
+    "vi": "Trò chơi có tổng xác suất bằng $1$, nên ai bảo đảm được một nửa thì không bao giờ chấp nhận ít hơn.",
+    "en": "The probabilities of winning sum to $1$, so a candidate who can secure one half never accepts less."
+   },
+   "counterexample": {
+    "vi": "Ba ứng viên cùng đứng ở $p_m$, cử tri trải đều trên $[0,1]$, mỗi người tối đa hóa tỷ lệ phiếu. Mỗi người được $\\tfrac13$. Một người bước sang phải một chút thì được gần $\\tfrac12$. Đứng chung ở trung vị không còn là cân bằng.",
+    "en": "Three candidates all stand at $p_m$, voters are uniform on $[0,1]$, and each maximizes the vote share. Each gets $\\tfrac13$. One who steps slightly to the right gets almost $\\tfrac12$. Standing together at the median is no longer an equilibrium."
+   },
+   "weaker": {
+    "vi": "Nếu ứng viên cũng quan tâm tới chính sách nhưng biết chắc vị trí trung vị, họ vẫn hội tụ, miễn là điểm lý tưởng của họ nằm ở hai phía của trung vị. Họ có thể tách ra khi vừa quan tâm tới chính sách, vừa không biết chắc trung vị ở đâu (Wittman 1983, Calvert 1985). Bài tập 3 tính một trường hợp.",
+    "en": "If candidates also care about policy but know the median for certain, they still converge, provided that their ideal points lie on opposite sides of the median. They may move apart when they both care about policy and are uncertain about the median (Wittman 1983, Calvert 1985). Exercise 3 computes a case."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$n$ lẻ, ai cũng đi bầu và bầu thật",
+    "en": "$n$ odd, everyone votes and votes sincerely"
+   },
+   "role": {
+    "vi": "$n$ lẻ làm trung vị duy nhất. Đi bầu đầy đủ làm cho cử tri trung vị trong dân số cũng là trung vị trong thùng phiếu.",
+    "en": "Odd $n$ makes the median unique. Full turnout makes the median of the population the median of the ballots."
+   },
+   "counterexample": {
+    "vi": "Năm đỉnh $1,2,3,4,5$: trung vị $3$. Nếu người ở $1$ và $2$ không đi bầu, trung vị của người đi bầu là $4$. Với hai cử tri có đỉnh $0$ và $1$, $u_i=-|x-p_i|$, hai điểm bất kỳ trong $[0,1]$ luôn hòa nhau: không ai thắng.",
+    "en": "Five peaks $1,2,3,4,5$ have median $3$. If the people at $1$ and $2$ stay at home, the median of those who vote is $4$. With two voters with peaks $0$ and $1$ and $u_i=-|x-p_i|$, any two points in $[0,1]$ tie: nobody wins."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) đếm người ở hai phía. (b): ai cũng tự bảo đảm được xác suất $\\tfrac12$ bằng cách đứng ở $p_m$, nên ở cân bằng cả hai được đúng $\\tfrac12$, và đứng chỗ khác thì bị đánh bại. (c): điều kiện một lần cắt làm ý kiến của người $m$ lan sang mọi người ở một phía. (d) tính lợi ích gián tiếp theo thuế và thấy nó một đỉnh, với đỉnh giảm theo thu nhập. (f): với phân phối đều, tỷ lệ phiếu tuyến tính theo chênh lệch lợi ích, nên xác suất thắng chỉ phụ thuộc $S(x_A)-S(x_B)$.",
+  "en": "(a) counts people on the two sides. (b): each candidate can secure probability $\\tfrac12$ by standing at $p_m$, so in equilibrium both get exactly $\\tfrac12$, and standing elsewhere means defeat. (c): single crossing spreads the opinion of person $m$ to everyone on one side. (d) computes indirect utility as a function of the tax and finds a single peak, which falls with income. (f): with uniform distributions vote shares are linear in utility differences, so the probability of winning depends only on $S(x_A)-S(x_B)$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**(a).**",
+    "en": "**(a).**"
+   },
+   "argument": {
+    "vi": "Cho $y\\in X$, $y<p_m$. Mọi người có $p_i\\ge p_m$ thỏa $y<p_m\\le p_i$, nên $u_i(p_m)>u_i(y)$. Có ít nhất $\\frac{n+1}2$ người như vậy, nhiều hơn một nửa. Trường hợp $y>p_m$ đối xứng.",
+    "en": "Let $y\\in X$, $y<p_m$. Everyone with $p_i\\ge p_m$ satisfies $y<p_m\\le p_i$, so $u_i(p_m)>u_i(y)$. There are at least $\\frac{n+1}2$ such people, more than half. The case $y>p_m$ is symmetric."
+   },
+   "uses": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(b).**",
+    "en": "**(b).**"
+   },
+   "argument": {
+    "vi": "Theo (a), ứng viên đứng ở $p_m$ thắng chắc nếu đối thủ đứng chỗ khác, và thắng với xác suất $\\tfrac12$ nếu đối thủ cũng ở $p_m$. Vậy $(p_m,p_m)$ là cân bằng: rời đi thì xác suất thắng từ $\\tfrac12$ xuống $0$. Cho một cân bằng bất kỳ $(x_A,x_B)$. Mỗi người chuyển về $p_m$ được ít nhất $\\tfrac12$, nên xác suất thắng ở cân bằng của mỗi người ít nhất là $\\tfrac12$; tổng bằng $1$ nên cả hai đúng $\\tfrac12$. Nếu $x_B\\ne p_m$, $A$ chuyển về $p_m$ thì thắng chắc, mâu thuẫn. Tương tự với $x_A$.",
+    "en": "By (a) a candidate at $p_m$ wins for sure if the opponent stands elsewhere, and wins with probability $\\tfrac12$ if the opponent is also at $p_m$. So $(p_m,p_m)$ is an equilibrium: leaving lowers the probability of winning from $\\tfrac12$ to $0$. Let $(x_A,x_B)$ be any equilibrium. Each candidate gets at least $\\tfrac12$ by moving to $p_m$, so each wins with probability at least $\\tfrac12$ in equilibrium; the sum is $1$, so both get exactly $\\tfrac12$. If $x_B\\ne p_m$, $A$ could move to $p_m$ and win for sure, a contradiction. The same holds for $x_A$."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(c).**",
+    "en": "**(c).**"
+   },
+   "argument": {
+    "vi": "Cho $u_m(x)>u_m(y)$. Nếu $x>y$: theo điều kiện một lần cắt, $u_j(x)>u_j(y)$ với mọi $j>m$. Nếu $x<y$: giả sử có $i<m$ với $u_i(y)\\ge u_i(x)$; khi đó $u_m(y)\\ge u_m(x)$, mâu thuẫn. Vậy $u_i(x)>u_i(y)$ với mọi $i<m$. Trong cả hai trường hợp, kể cả $m$, có ít nhất $\\frac{n+1}2$ người thích $x$ hơn.",
+    "en": "Let $u_m(x)>u_m(y)$. If $x>y$, single crossing gives $u_j(x)>u_j(y)$ for all $j>m$. If $x<y$, suppose some $i<m$ has $u_i(y)\\ge u_i(x)$; then $u_m(y)\\ge u_m(x)$, a contradiction. So $u_i(x)>u_i(y)$ for all $i<m$. In both cases, counting $m$, at least $\\frac{n+1}2$ people prefer $x$."
+   },
+   "uses": [
+    2,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(d).**",
+    "en": "**(d).**"
+   },
+   "argument": {
+    "vi": "Bài toán của người $i$ lõm theo $l$. Với $t<1$, điều kiện bậc nhất $l^{1/e}=(1-t)w_i$ cho $l_i=((1-t)w_i)^e$ và thu nhập trước thuế $(1-t)^ey_i$ với $y_i=w_i^{1+e}$. Tỷ số giữa hai thu nhập không phụ thuộc $t$, nên $q$ cũng vậy. Gọi $\\bar y$ là trung bình của các $y_i$. Ngân sách cân bằng cho $T=t(1-t)^e\\bar y$. Thay vào, lợi ích gián tiếp là\n$$V_i(t)=\\frac{(1-t)^{1+e}y_i}{1+e}+t(1-t)^e\\bar y,\\qquad V_i'(t)=(1-t)^{e-1}\\big[(1-t)(\\bar y-y_i)-et\\bar y\\big].$$\nDấu của $V_i'$ trên $[0,1)$ là dấu của ngoặc vuông, một hàm affine của $t$, bằng $\\bar y-y_i$ tại $t=0$ và $-e\\bar y<0$ tại $t=1$. Nếu $y_i<\\bar y$, nó đổi dấu đúng một lần từ dương sang âm, tại $t_i=\\frac{1-y_i/\\bar y}{1-y_i/\\bar y+e}$. Nếu $y_i\\ge\\bar y$, nó âm trên $(0,1)$ và $t_i=0$. $V_i$ liên tục tại $t=1$, nơi mọi người có lợi ích $0$. Vậy $V_i$ một đỉnh trên $[0,1]$. $t_i$ không tăng theo $y_i$, nên đỉnh trung vị là đỉnh của người có thu nhập trung vị, $y_i/\\bar y=q$. Áp dụng (a).",
+    "en": "Person $i$'s problem is concave in $l$. For $t<1$ the first-order condition $l^{1/e}=(1-t)w_i$ gives $l_i=((1-t)w_i)^e$ and income before tax $(1-t)^ey_i$ with $y_i=w_i^{1+e}$. The ratio of two incomes does not depend on $t$, so neither does $q$. Let $\\bar y$ be the mean of the $y_i$. Budget balance gives $T=t(1-t)^e\\bar y$. Substituting, indirect utility is\n$$V_i(t)=\\frac{(1-t)^{1+e}y_i}{1+e}+t(1-t)^e\\bar y,\\qquad V_i'(t)=(1-t)^{e-1}\\big[(1-t)(\\bar y-y_i)-et\\bar y\\big].$$\nThe sign of $V_i'$ on $[0,1)$ is the sign of the square bracket, an affine function of $t$ equal to $\\bar y-y_i$ at $t=0$ and $-e\\bar y<0$ at $t=1$. If $y_i<\\bar y$ it changes sign exactly once, from positive to negative, at $t_i=\\frac{1-y_i/\\bar y}{1-y_i/\\bar y+e}$. If $y_i\\ge\\bar y$ it is negative on $(0,1)$ and $t_i=0$. $V_i$ is continuous at $t=1$, where everyone has utility $0$. So $V_i$ is single-peaked on $[0,1]$. $t_i$ is nonincreasing in $y_i$, so the median peak is the peak of the person with median income, $y_i/\\bar y=q$. Apply (a)."
+   },
+   "uses": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(f).**",
+    "en": "**(f).**"
+   },
+   "argument": {
+    "vi": "Cho trước $\\delta$, tỷ lệ người trong nhóm $j$ bầu $A$ là $P(\\sigma_{ij}<W_j(x_A)-W_j(x_B)-\\delta)=\\frac12+\\phi_j\\big(W_j(x_A)-W_j(x_B)-\\delta\\big)$, vì giá trị này nằm trong $(0,1)$ theo giả thiết. Lấy trung bình với trọng số $n_j$, đặt $\\Phi=\\sum_jn_j\\phi_j$: tỷ lệ phiếu của $A$ là $\\frac12+S(x_A)-S(x_B)-\\Phi\\delta$. Tỷ lệ này lớn hơn $\\tfrac12$ khi và chỉ khi $\\delta<\\Delta/\\Phi$, với $\\Delta=S(x_A)-S(x_B)$. $G$ liên tục nên hòa có xác suất $0$, và $A$ thắng với xác suất $G(\\Delta/\\Phi)$.\n\n$G$ không giảm, nên điểm cực đại $\\hat x$ của $S$ (tồn tại vì $X$ compact, $S$ liên tục) là phản ứng tốt nhất của $A$ trước mọi $x_B$, và tương tự với $B$. Do đó mọi cặp điểm cực đại là cân bằng. Ngược lại, cho một cân bằng $(x_A,x_B)$. $A$ có thể chọn $x_B$ để được $G(0)$, nên $G(\\Delta/\\Phi)\\ge G(0)$; vì $G$ tăng chặt quanh $0$, $\\Delta\\ge0$. Lập luận tương tự cho $B$ cho $\\Delta\\le0$. Vậy $S(x_A)=S(x_B)$. Nếu giá trị chung này nhỏ hơn $S(\\hat x)$, $A$ chuyển sang $\\hat x$ thì được nhiều hơn $G(0)$ chặt, mâu thuẫn.",
+    "en": "Given $\\delta$, the share of group $j$ that votes for $A$ is $P(\\sigma_{ij}<W_j(x_A)-W_j(x_B)-\\delta)=\\frac12+\\phi_j\\big(W_j(x_A)-W_j(x_B)-\\delta\\big)$, because this value lies in $(0,1)$ by assumption. Averaging with weights $n_j$ and writing $\\Phi=\\sum_jn_j\\phi_j$, the vote share of $A$ is $\\frac12+S(x_A)-S(x_B)-\\Phi\\delta$. It exceeds $\\tfrac12$ if and only if $\\delta<\\Delta/\\Phi$, with $\\Delta=S(x_A)-S(x_B)$. $G$ is continuous, so ties have probability $0$ and $A$ wins with probability $G(\\Delta/\\Phi)$.\n\n$G$ is nondecreasing, so a maximizer $\\hat x$ of $S$ (which exists because $X$ is compact and $S$ is continuous) is a best reply of $A$ to every $x_B$, and likewise for $B$. Hence every pair of maximizers is an equilibrium. Conversely, let $(x_A,x_B)$ be an equilibrium. $A$ can choose $x_B$ and get $G(0)$, so $G(\\Delta/\\Phi)\\ge G(0)$; since $G$ is strictly increasing around $0$, $\\Delta\\ge0$. The same argument for $B$ gives $\\Delta\\le0$. So $S(x_A)=S(x_B)$. If this common value were below $S(\\hat x)$, $A$ would get strictly more than $G(0)$ by moving to $\\hat x$, a contradiction."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Meltzer và Richard (1981), quy mô nhà nước",
+    "en": "Meltzer and Richard (1981), the size of government"
+   },
+   "where": {
+    "vi": "Phần (d) là lõi của mô hình. Mở rộng quyền bầu cử cho người nghèo làm thu nhập của cử tri trung vị giảm so với trung bình, nên $q$ giảm và thuế tăng. Dữ liệu giữa các nước chỉ ủng hộ một phần: nhiều nước bất bình đẳng cao lại tái phân phối ít.",
+    "en": "Part (d) is the core of the model. Extending the vote to poorer people lowers the income of the median voter relative to the mean, so $q$ falls and the tax rises. Evidence across countries gives only partial support: many countries with high inequality redistribute little."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Persson và Tabellini (2000), chính sách nhắm vào từng nhóm",
+    "en": "Persson and Tabellini (2000), targeted policies"
+   },
+   "where": {
+    "vi": "Khi chính sách gồm nhiều khoản chuyển cho nhiều nhóm, không có phương án thắng Condorcet, nên các mô hình này dùng (f). Trọng số của nhóm $j$ là $n_j\\phi_j$: nhóm có nhiều cử tri dao động ($\\phi_j$ lớn) được nhiều hơn, không phải vì họ nghèo hay đông (bài tập 2).",
+    "en": "When policy consists of transfers to many groups there is no Condorcet winner, so these models use (f). The weight of group $j$ is $n_j\\phi_j$: a group with many swing voters (large $\\phi_j$) gets more per head, whether or not it is poor or large (exercise 2)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Kinh tế học về thiết kế nghị trình",
+    "en": "Agenda control"
+   },
+   "where": {
+    "vi": "Khi đa số có thể đi vòng, ai quyết định thứ tự biểu quyết thì quyết định kết quả. Đây là lý do các mô hình về quốc hội mô tả rõ ủy ban nào đề xuất và phương án nào là hiện trạng.",
+    "en": "When majority can cycle, whoever sets the order of votes decides the outcome. This is why models of legislatures specify which committee proposes and which policy is the status quo."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Lẫn trung vị với trung bình.** Đỉnh trung vị không tối đa hóa tổng lợi ích. Với đỉnh $0,0,1$ và $u_i=-(x-p_i)^2$, đa số chọn $0$, còn tổng lợi ích lớn nhất tại $\\tfrac13$.",
+   "en": "**Confusing the median with the mean.** The median peak does not maximize total utility. With peaks $0,0,1$ and $u_i=-(x-p_i)^2$, majority chooses $0$, while total utility is largest at $\\tfrac13$."
+  },
+  {
+   "vi": "**Lấy thu nhập trung vị của dân số.** Điều quyết định là trung vị của những người đi bầu. Nếu người nghèo ít đi bầu, thuế thấp hơn mức tính từ dân số.",
+   "en": "**Using the median income of the population.** What counts is the median of those who vote. If poorer people vote less, the tax is lower than the one computed from the population."
+  },
+  {
+   "vi": "**Đọc (f) như một định lý phúc lợi.** Hai đảng tối đa hóa một tổng có trọng số, nhưng trọng số đến từ sự nhạy cảm của lá phiếu, không từ một tiêu chuẩn đạo đức. Ngoài ra, nếu phần ngẫu nhiên của lá phiếu hẹp, tỷ lệ phiếu không còn tuyến tính và cân bằng thuần có thể không tồn tại.",
+   "en": "**Reading (f) as a welfare theorem.** The two parties maximize a weighted sum, but the weights come from how responsive votes are, not from an ethical standard. Moreover, if the random part of the vote is narrow, vote shares are no longer linear and a pure equilibrium may fail to exist."
+  }
+ ],
+ "prereqs": [
+  "arrow-impossibility",
+  "oligopoly",
+  "milgrom-shannon"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Năm cử tri có đỉnh $1,2,4,7,11$ và $u_i=-|x-p_i|$. (a) Tìm phương án thắng Condorcet và kiểm tra nó với đỉnh trung bình. (b) Cử tri cuối đổi đỉnh thành $20$. Kết quả nào đổi? (c) Ứng viên $A$ đứng ở $3$. Những vị trí nào giúp $B$ thắng chắc?",
+    "en": "Five voters have peaks $1,2,4,7,11$ and $u_i=-|x-p_i|$. (a) Find the Condorcet winner and check it against the mean peak. (b) The last voter's peak becomes $20$. Which result changes? (c) Candidate $A$ stands at $3$. Which positions let $B$ win for sure?"
+   },
+   "hints": [
+    {
+     "vi": "(c) $B$ cần ba phiếu. Phiếu quyết định là của người có đỉnh $4$.",
+     "en": "(c) $B$ needs three votes. The decisive vote is that of the person with peak $4$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Trung vị $4$, trung bình $5$. Giữa $4$ và $5$, điểm giữa là $4{,}5$: các cử tri $1,2,4$ chọn $4$, thắng 3:2.\n\n(b) Trung bình thành $6{,}8$. Trung vị vẫn là $4$.\n\n(c) $B$ đứng ở $x>3$ được phiếu của $7$ và $11$ khi chưa đi quá xa, và thắng khi người có đỉnh $4$ cũng bầu $B$: $|x-4|<1$, tức $3<x<5$. Khi đó $7$ và $11$ cũng gần $x$ hơn. Với $x\\ge5$, người có đỉnh $4$ không thích $B$ hơn, và người có đỉnh $1$, $2$ bầu $A$, nên $B$ không thắng chắc. Với $x<3$, ba người có đỉnh $4,7,11$ bầu $A$. Vậy $3<x<5$.",
+    "en": "(a) The median is $4$ and the mean is $5$. Between $4$ and $5$ the midpoint is $4.5$: voters $1,2,4$ choose $4$, which wins 3 to 2.\n\n(b) The mean becomes $6.8$. The median is still $4$.\n\n(c) At $x>3$, $B$ gets the votes of $7$ and $11$ as long as $x$ is not too far, and wins when the person with peak $4$ also votes for $B$: $|x-4|<1$, that is $3<x<5$. Then $7$ and $11$ are closer to $x$ too. For $x\\ge5$ the person with peak $4$ does not prefer $B$, and those with peaks $1$ and $2$ vote for $A$, so $B$ does not win for sure. For $x<3$ the three people with peaks $4,7,11$ vote for $A$. Hence $3<x<5$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Hai mô hình về tái phân phối.** (a) Trong (d) lấy $e=0{,}5$. Tính $t^*$ khi $q=0{,}8$ và $q=0{,}6$, và so với thuế suất cho doanh thu lớn nhất. (b) Trong (f), với mọi giả thiết của phần đó, $W_j=\\ln c_j$ và chính sách là $(c_1,\\dots,c_J)$ với $\\sum_jn_jc_j=1$, $c_j\\ge\\underline c>0$ đủ nhỏ. Tìm cân bằng. Với hai nhóm bằng nhau, $\\phi_1=2\\phi_2$, ai được bao nhiêu? Cử tri trung vị có vai trò gì?",
+    "en": "**Two models of redistribution.** (a) In (d) let $e=0.5$. Compute $t^*$ for $q=0.8$ and $q=0.6$ and compare with the revenue-maximizing rate. (b) In (f), under all the assumptions of that part, let $W_j=\\ln c_j$ and let the policy be $(c_1,\\dots,c_J)$ with $\\sum_jn_jc_j=1$, $c_j\\ge\\underline c>0$ small enough. Find the equilibrium. With two equal groups and $\\phi_1=2\\phi_2$, who gets how much? What role does the median voter play?"
+   },
+   "hints": [
+    {
+     "vi": "(b) Tối đa hóa $\\sum_jn_j\\phi_j\\ln c_j$ dưới ràng buộc ngân sách.",
+     "en": "(b) Maximize $\\sum_jn_j\\phi_j\\ln c_j$ subject to the budget constraint."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $q=0{,}8$: $t^*=\\frac{0{,}2}{0{,}7}\\approx0{,}286$. $q=0{,}6$: $\\frac{0{,}4}{0{,}9}\\approx0{,}444$. Doanh thu tỷ lệ với $t(1-t)^{0{,}5}$, lớn nhất tại $\\frac1{1+e}=\\frac23$, cũng là giới hạn của $t^*$ khi $q\\to0$. Người trung vị không muốn đi xa tới đó vì họ cũng đóng thuế.\n\n(b) Lagrangian: $\\frac{n_j\\phi_j}{c_j}=\\lambda n_j$, nên $c_j=\\phi_j/\\lambda$. Ngân sách cho $\\lambda=\\sum_kn_k\\phi_k$. Hàm mục tiêu lõm chặt, nên nghiệm duy nhất: $c_j=\\phi_j/\\sum_kn_k\\phi_k$. Với hai nhóm bằng nhau, $c_1=\\frac43$, $c_2=\\frac23$. Với mức trung bình $\\sum_kn_k\\phi_k$ cho trước, quy mô của một nhóm không ảnh hưởng tới phần mỗi đầu người, và trung vị không có vai trò gì: chỉ độ nhạy của lá phiếu là quan trọng.",
+    "en": "(a) $q=0.8$: $t^*=\\frac{0.2}{0.7}\\approx0.286$. $q=0.6$: $\\frac{0.4}{0.9}\\approx0.444$. Revenue is proportional to $t(1-t)^{0.5}$ and is largest at $\\frac1{1+e}=\\frac23$, which is also the limit of $t^*$ as $q\\to0$. The median person does not want to go that far because they pay the tax as well.\n\n(b) Lagrangian: $\\frac{n_j\\phi_j}{c_j}=\\lambda n_j$, so $c_j=\\phi_j/\\lambda$. The budget gives $\\lambda=\\sum_kn_k\\phi_k$. The objective is strictly concave, so the solution is unique: $c_j=\\phi_j/\\sum_kn_k\\phi_k$. With two equal groups $c_1=\\frac43$ and $c_2=\\frac23$. For a given average $\\sum_kn_k\\phi_k$ the size of a group does not affect the amount per head, and the median plays no role: only the responsiveness of votes matters."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Ứng viên có quan điểm (Wittman, Calvert).** Đỉnh trung vị là ngẫu nhiên, đều trên $[-a,a]$, $0<a\\le1$; cử tri bầu người đứng gần mình hơn, nên ứng viên có vị trí gần trung vị hơn thắng. Ứng viên $L$ có lợi ích $-|x+1|$ và $R$ có $-|x-1|$ từ chính sách $x$ được thực hiện, cộng $\\varphi\\ge0$ nếu thắng. Chính sách nằm trong $[-1,1]$. Chứng minh: (a) nếu $\\varphi<2a$ thì $x_R=-x_L=a-\\frac\\varphi2$ là một cân bằng; (b) nếu $\\varphi\\ge2a$ thì $x_L=x_R=0$ là một cân bằng. Diễn giải.",
+    "en": "**Candidates with opinions (Wittman, Calvert).** The median peak is random, uniform on $[-a,a]$ with $0<a\\le1$; voters choose the closer candidate, so the candidate closer to the median wins. From the policy $x$ that is carried out candidate $L$ gets $-|x+1|$ and $R$ gets $-|x-1|$, plus $\\varphi\\ge0$ for winning. Policies lie in $[-1,1]$. Show: (a) if $\\varphi<2a$, then $x_R=-x_L=a-\\frac\\varphi2$ is an equilibrium; (b) if $\\varphi\\ge2a$, then $x_L=x_R=0$ is an equilibrium. Interpret."
+   },
+   "hints": [
+    {
+     "vi": "Khi $x_L<x_R$, $L$ thắng với xác suất $P=\\frac12+\\frac{x_L+x_R}{4a}$ (nếu giá trị này nằm trong $[0,1]$), và lợi ích là $-1-x_R+P\\,(x_R-x_L+\\varphi)$.",
+     "en": "When $x_L<x_R$, $L$ wins with probability $P=\\frac12+\\frac{x_L+x_R}{4a}$ (if this lies in $[0,1]$), and utility is $-1-x_R+P\\,(x_R-x_L+\\varphi)$."
+    }
+   ],
+   "solution": {
+    "vi": "Theo đối xứng chỉ cần xét $L$, cho $x_R=r=\\max\\{a-\\frac\\varphi2,0\\}$. Lợi ích hơn $-1-r$ một lượng $g(x_L)=P\\,(r-x_L+\\varphi)$ khi $x_L<r$. Đạo hàm là $g'=\\frac{r-x_L+\\varphi}{4a}-P=\\frac{\\varphi-2x_L-2a}{4a}$, giảm theo $x_L$. Khi $P=0$ thì $g=0$, không tốt hơn điểm nào có $P>0$.\n\n(a) $g'=0$ tại $x_L=\\frac\\varphi2-a=-r$, nơi $P=\\frac12$ và $g=\\frac12(2r+\\varphi)=a$. Nếu $x_L=r$: hai người hòa, $g=\\frac\\varphi2<a$. Nếu $x_L>r$: $L$ là người đứng bên phải, thắng khi trung vị lớn hơn điểm giữa. Vì điểm giữa lớn hơn $r$, xác suất này nhỏ hơn $\\frac{a-r}{2a}=\\frac\\varphi{4a}$, và phần thêm $r-x_L+\\varphi<\\varphi$, nên $g\\le\\frac{\\varphi^2}{4a}<a$. Vậy $-r$ là phản ứng tốt nhất.\n\n(b) $r=0$. Đứng ở $0$ cho $g=\\frac\\varphi2$. Với $x_L<0$, $g'(x_L)=\\frac{\\varphi-2a-2x_L}{4a}>0$, nên $g(x_L)<\\lim_{x\\to0^-}g(x)=\\frac\\varphi2$. Với $x_L>0$, xác suất thắng nhỏ hơn $\\frac12$ và phần thêm nhỏ hơn $\\varphi$.\n\nKhoảng cách giữa hai cương lĩnh là $2a-\\varphi$: tăng theo sự bất định về trung vị, giảm theo giá trị của ghế. Khi $a\\to0$ hai người hội tụ về trung vị dù vẫn có quan điểm riêng.",
+    "en": "By symmetry it is enough to study $L$, given $x_R=r=\\max\\{a-\\frac\\varphi2,0\\}$. Utility exceeds $-1-r$ by $g(x_L)=P\\,(r-x_L+\\varphi)$ when $x_L<r$. The derivative is $g'=\\frac{r-x_L+\\varphi}{4a}-P=\\frac{\\varphi-2x_L-2a}{4a}$, decreasing in $x_L$. When $P=0$, $g=0$, no better than any point with $P>0$.\n\n(a) $g'=0$ at $x_L=\\frac\\varphi2-a=-r$, where $P=\\frac12$ and $g=\\frac12(2r+\\varphi)=a$. If $x_L=r$, the two tie and $g=\\frac\\varphi2<a$. If $x_L>r$, $L$ stands on the right and wins when the median exceeds the midpoint. The midpoint is above $r$, so this probability is less than $\\frac{a-r}{2a}=\\frac\\varphi{4a}$, and the extra term is $r-x_L+\\varphi<\\varphi$, so $g\\le\\frac{\\varphi^2}{4a}<a$. Hence $-r$ is the best reply.\n\n(b) $r=0$. Standing at $0$ gives $g=\\frac\\varphi2$. For $x_L<0$, $g'(x_L)=\\frac{\\varphi-2a-2x_L}{4a}>0$, so $g(x_L)<\\lim_{x\\to0^-}g(x)=\\frac\\varphi2$. For $x_L>0$ the probability of winning is below $\\frac12$ and the extra term is below $\\varphi$.\n\nThe distance between the platforms is $2a-\\varphi$: it grows with uncertainty about the median and falls with the value of office. As $a\\to0$ the two converge to the median even though they still hold opinions."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Hỗn loạn với ba cử tri.** $X=\\mathbb{R}^2$, $u_i(x)=-\\|x-p_i\\|$, $p_1,p_2,p_3$ không thẳng hàng. (a) Chứng minh nếu $x$ không nằm trên đoạn $[p_i,p_j]$ thì có $y$ mà cả $i$ và $j$ thích hơn chặt. Suy ra mọi $x$ đều thua một điểm khác. (b) Chứng minh từ bất kỳ $x$ nào, với mọi $M$, có một chuỗi hữu hạn các điểm, mỗi điểm thắng điểm trước theo đa số, kết thúc ở một điểm có chuẩn lớn hơn $M$. Suy ra từ $x$ tới được bất kỳ $y$ nào.",
+    "en": "**Chaos with three voters.** $X=\\mathbb{R}^2$, $u_i(x)=-\\|x-p_i\\|$, and $p_1,p_2,p_3$ are not collinear. (a) Show that if $x$ is not on the segment $[p_i,p_j]$, some $y$ is strictly preferred by both $i$ and $j$. Deduce that every $x$ loses to some other point. (b) Show that from any $x$ and for every $M$ there is a finite chain of points, each beating the previous one by majority, that ends at a point with norm larger than $M$. Deduce that every $y$ can be reached from $x$."
+   },
+   "hints": [
+    {
+     "vi": "(b) Phép đối xứng qua đường thẳng $p_ip_j$ giữ nguyên khoảng cách tới $p_i$ và $p_j$. Hợp của ba phép đối xứng qua ba cạnh của một tam giác là một phép đối xứng trượt với véctơ trượt khác $0$.",
+     "en": "(b) Reflection in the line $p_ip_j$ preserves the distances to $p_i$ and $p_j$. The composition of the reflections in the three sides of a triangle is a glide reflection with a nonzero translation."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Nếu $x$ không nằm trên đường thẳng $p_ip_j$, gọi $f$ là hình chiếu của $x$ lên đường đó. Với mọi $p$ trên đường và $s\\in(0,2)$, điểm $y=x+s(f-x)$ có $\\|y-p\\|^2=\\|f-p\\|^2+(1-s)^2\\|x-f\\|^2<\\|x-p\\|^2$. Nếu $x$ nằm trên đường thẳng nhưng ngoài đoạn, đi một chút về phía đoạn thì gần cả hai hơn. Một điểm $x$ không thể nằm trên cả ba cạnh của tam giác, nên có một cặp $i,j$ mà $x\\notin[p_i,p_j]$, và $x$ thua với ít nhất 2 phiếu chống.\n\n(b) Gọi $\\rho_1,\\rho_2,\\rho_3$ là các phép đối xứng qua ba cạnh. $T=\\rho_3\\rho_2\\rho_1$ là một phép đối xứng trượt với véctơ trượt $v\\ne0$, vì ba đường thẳng không đồng quy và không song song, nên $T^2$ là phép tịnh tiến theo $2v$ và $\\|T^{2k}x\\|\\to\\infty$. Chọn $k$ với $\\|T^{2k}x\\|>M+1$. Đó là $6k$ phép đối xứng. Thay mỗi phép đối xứng $\\rho$ bằng $x\\mapsto x+s(f-x)$ với $s<2$ gần $2$. Mỗi bước này được ít nhất 2 phiếu trên 3 theo (a), trừ khi điểm đang xét nằm đúng trên đường thẳng, khi đó phép đối xứng không dời điểm và bỏ qua bước này. Kết quả sau $6k$ bước là hàm liên tục của $s$ và bằng $T^{2k}x$ khi $s=2$, nên với $s$ đủ gần $2$, chuẩn của điểm cuối $z$ lớn hơn $M$. Cho $y$ bất kỳ, lấy $M=\\|y\\|+2\\max_i\\|p_i\\|$. Khi đó $\\|z-p_i\\|\\ge\\|z\\|-\\|p_i\\|>\\|y\\|+\\|p_i\\|\\ge\\|y-p_i\\|$ với mọi $i$, nên cả ba thích $y$ hơn $z$: thêm một bước là tới $y$. Đa số có thể đưa chính sách tới nơi mà cả ba cử tri đều ghét.",
+    "en": "(a) If $x$ is not on the line $p_ip_j$, let $f$ be its projection onto that line. For every $p$ on the line and $s\\in(0,2)$ the point $y=x+s(f-x)$ has $\\|y-p\\|^2=\\|f-p\\|^2+(1-s)^2\\|x-f\\|^2<\\|x-p\\|^2$. If $x$ is on the line but outside the segment, a small move towards the segment is closer to both. A point $x$ cannot lie on all three sides of the triangle, so for some pair $i,j$ it is not in $[p_i,p_j]$, and at least 2 of the 3 vote against $x$.\n\n(b) Let $\\rho_1,\\rho_2,\\rho_3$ be the reflections in the three sides. $T=\\rho_3\\rho_2\\rho_1$ is a glide reflection with translation vector $v\\ne0$, because the three lines are neither concurrent nor parallel, so $T^2$ is the translation by $2v$ and $\\|T^{2k}x\\|\\to\\infty$. Choose $k$ with $\\|T^{2k}x\\|>M+1$. This is $6k$ reflections. Replace each reflection $\\rho$ by $x\\mapsto x+s(f-x)$ with $s<2$ close to $2$. Each such step wins at least 2 votes of 3 by (a), unless the current point lies exactly on the line, in which case the reflection does not move it and the step is skipped. The result after $6k$ steps is a continuous function of $s$ and equals $T^{2k}x$ at $s=2$, so for $s$ close enough to $2$ the norm of the last point $z$ exceeds $M$. For any $y$ take $M=\\|y\\|+2\\max_i\\|p_i\\|$. Then $\\|z-p_i\\|\\ge\\|z\\|-\\|p_i\\|>\\|y\\|+\\|p_i\\|\\ge\\|y-p_i\\|$ for every $i$, so all three prefer $y$ to $z$ and one more step reaches $y$. Majority can lead policy to places that all three voters detest."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "squintani-lecture-1",
+   "ch": "",
+   "section": "",
+   "result": "Black and Gans–Smart (ordinal preferences); Downs; Plott and McKelvey",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "persson-lectures-2020",
+   "ch": "",
+   "section": "",
+   "result": "Slides 9–10 (single crossing), 15 (convergence), 21 (weighted utilitarian objective)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "dougherty-dimensions",
+   "ch": "",
+   "section": "",
+   "result": "Plott conditions, slide 36; McKelvey's theorem, slide 44",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "black-1948",
+   "ch": "",
+   "section": "",
+   "result": "Single-peaked preferences and the median",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "gans-smart-1996",
+   "ch": "",
+   "section": "",
+   "result": "Majority voting with single crossing",
+   "pdf_page": null,
+   "printed_page": 219,
+   "status": "to_check"
+  },
+  {
+   "source_id": "meltzer-richard-1981",
+   "ch": "",
+   "section": "",
+   "result": "Tax rate and the median to mean income ratio",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "lindbeck-weibull-1987",
+   "ch": "",
+   "section": "",
+   "result": "Weighted objective of vote-seeking parties",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "mckelvey-1976",
+   "ch": "",
+   "section": "",
+   "result": "Global intransitivity",
+   "pdf_page": null,
+   "printed_page": 472,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$p_i,\\ p_m$",
+   "meaning": {
+    "vi": "đỉnh của cử tri $i$; đỉnh trung vị",
+    "en": "the peak of voter $i$; the median peak"
+   }
+  },
+  {
+   "symbol": "$e$",
+   "meaning": {
+    "vi": "độ co giãn của cung lao động theo lương sau thuế",
+    "en": "elasticity of labour supply with respect to the wage after tax"
+   }
+  },
+  {
+   "symbol": "$\\phi_j$",
+   "meaning": {
+    "vi": "mật độ của thiên hướng chính trị trong nhóm $j$: càng lớn, nhóm càng có nhiều cử tri dao động",
+    "en": "density of political leanings in group $j$: the larger it is, the more swing voters the group has"
+   }
+  }
+ ],
+ "viz": "median-voter"
+}

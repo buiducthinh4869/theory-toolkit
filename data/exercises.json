@@ -385,5 +385,21 @@
 {"card":"subjective-ambiguity","n":3,"level":3,"lead":{"vi":"So sánh mức ngại mơ hồ","en":"Comparing ambiguity aversion"}},
 {"card":"blackwell-information","n":1,"level":1,"lead":{"vi":"$P=\\begin{pmatrix}0{,}8&0{,}2\\\\0{,}3&0{,}7\\end{pmatrix}$, niềm tin ban đầu $(\\tfrac12,\\tfrac12)$.","en":"$P=\\begin{pmatrix}0.8&0.2\\\\0.3&0.7\\end{pmatrix}$, prior $(\\tfrac12,\\tfrac12)$."}},
 {"card":"blackwell-information","n":2,"level":2,"lead":{"vi":"Giá trị của độ chính xác","en":"The value of precision"}},
-{"card":"blackwell-information","n":3,"level":3,"lead":{"vi":"Phân phối của niềm tin","en":"Distributions of beliefs"}}
+{"card":"blackwell-information","n":3,"level":3,"lead":{"vi":"Phân phối của niềm tin","en":"Distributions of beliefs"}},
+{"card":"arrow-impossibility","n":1,"level":1,"lead":{"vi":"Năm cử tri: ba người xếp $a\\succ b\\succ c$, hai người xếp $b\\succ c\\succ a$.","en":"Five voters: three rank $a\\succ b\\succ c$ and two rank $b\\succ c\\succ a$."}},
+{"card":"arrow-impossibility","n":2,"level":2,"lead":{"vi":"Xác suất có vòng Condorcet","en":"The probability of a Condorcet cycle"}},
+{"card":"arrow-impossibility","n":3,"level":2,"lead":{"vi":"Nghịch lý tự do của Sen (1970)","en":"Sen's liberal paradox (1970)"}},
+{"card":"arrow-impossibility","n":4,"level":3,"lead":{"vi":"Siêu lọc và vô hạn cử tri (Kirman và Sondermann 1972)","en":"Ultrafilters and infinitely many voters (Kirman and Sondermann 1972)"}},
+{"card":"gibbard-satterthwaite","n":1,"level":1,"lead":{"vi":"Ba nhà nằm trên một con đường ở km $2$, $3$ và $10$.","en":"Three houses stand along a road at km $2$, $3$ and $10$."}},
+{"card":"gibbard-satterthwaite","n":2,"level":2,"lead":{"vi":"Phương án thắng Condorcet","en":"The Condorcet winner"}},
+{"card":"gibbard-satterthwaite","n":3,"level":3,"lead":{"vi":"Mọi hình thức trò chơi (Gibbard 1973)","en":"All game forms (Gibbard 1973)"}},
+{"card":"gibbard-satterthwaite","n":4,"level":3,"lead":{"vi":"Trung bình cộng khi mọi người chơi chiến lược (Renault và Trannoy 2005)","en":"The mean when everyone is strategic (Renault and Trannoy 2005)"}},
+{"card":"median-voter","n":1,"level":1,"lead":{"vi":"Năm cử tri có đỉnh $1,2,4,7,11$ và $u_i=-|x-p_i|$.","en":"Five voters have peaks $1,2,4,7,11$ and $u_i=-|x-p_i|$."}},
+{"card":"median-voter","n":2,"level":2,"lead":{"vi":"Hai mô hình về tái phân phối","en":"Two models of redistribution"}},
+{"card":"median-voter","n":3,"level":2,"lead":{"vi":"Ứng viên có quan điểm (Wittman, Calvert)","en":"Candidates with opinions (Wittman, Calvert)"}},
+{"card":"median-voter","n":4,"level":3,"lead":{"vi":"Hỗn loạn với ba cử tri","en":"Chaos with three voters"}},
+{"card":"externalities-public-goods","n":1,"level":1,"lead":{"vi":"Ba người có lợi ích $x_i+a_iG-\\frac12G^2$ với $a=(10,8,6)$, $G\\in[0,6]$, thu nhập đủ lớn.","en":"Three people have utility $x_i+a_iG-\\frac12G^2$ with $a=(10,8,6)$, $G\\in[0,6]$ and enough income."}},
+{"card":"externalities-public-goods","n":2,"level":2,"lead":{"vi":"Tài nguyên dùng chung và đóng góp","en":"Commons and contributions"}},
+{"card":"externalities-public-goods","n":3,"level":2,"lead":{"vi":"Thuế hay giấy phép","en":"Tax or permits"}},
+{"card":"externalities-public-goods","n":4,"level":3,"lead":{"vi":"Niềm vui từ việc cho (Andreoni 1990)","en":"Warm glow (Andreoni 1990)"}}
 ]

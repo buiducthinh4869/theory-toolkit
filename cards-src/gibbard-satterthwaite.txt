@@ -1,0 +1,309 @@
+@@ id gibbard-satterthwaite | gibbard-satterthwaite | 2 | 2.8 | 2 | arrow-impossibility
+@@ title
+Định lý Gibbard–Satterthwaite
+===
+The Gibbard–Satterthwaite theorem
+@@ hook
+Một cuộc bầu chọn có ba ứng viên. Có luật bầu nào mà không cử tri nào, trong bất kỳ hoàn cảnh nào, được lợi khi bầu trái với ý mình?
+===
+An election has three candidates. Is there a voting rule under which no voter, in any situation, gains by voting against their true opinion?
+@@ intuition
+Với hai ứng viên thì dễ: bầu theo đa số, và bỏ phiếu cho người mình không thích chỉ giúp người đó. Từ ba ứng viên trở lên, một lá phiếu làm nhiều việc cùng lúc. Người thích $a$ nhất nhưng thấy $a$ không thắng nổi $b$ có thể dìm $b$ xuống cuối, dù trong lòng xếp $b$ thứ hai.
+
+Định lý nói không thể vá luật bầu để hết chuyện này. Nếu khai thật luôn tốt nhất thì kết quả phải giữ nguyên mỗi khi phương án đang được chọn được mọi người xếp cao hơn trước. Tính chất đó buộc mỗi cặp phương án được phân định riêng, và đưa bài toán trở lại thế giới của định lý Arrow, nơi chỉ còn nhà độc tài.
+
+Có hai lối thoát chính. Một là sở thích có cấu trúc: khi mọi người có một đỉnh trên một trục, chọn trung vị của các đỉnh thì không ai nên nói dối. Hai là thêm tiền hoặc xổ số vào kết quả.
+===
+With two candidates it is easy: use majority, and a vote for the candidate one dislikes only helps that candidate. With three or more, one ballot does several jobs at once. A person who likes $a$ best but sees that $a$ cannot beat $b$ may push $b$ to the bottom, although they really rank $b$ second.
+
+The theorem says that no repair of the voting rule removes this. If telling the truth is always best, the outcome must stay the same whenever the chosen alternative moves up in everyone's ranking. This property forces each pair of alternatives to be settled on its own, which leads back to the world of Arrow's theorem, where only a dictator is left.
+
+There are two main ways out. One is structure in preferences: when everyone has a single peak on an axis and the median of the peaks is chosen, nobody should lie. The other is to add money or lotteries to the outcome.
+@@ def quy tắc chọn, tập kết quả | choice rule, range
+$X$ hữu hạn, $N=\{1,\dots,n\}$ hữu hạn, $\mathcal L$ là tập các thứ tự chặt trên $X$. Quy tắc chọn là hàm $f:\mathcal L^n\to X$. Hồ sơ viết là $\succ=(\succ_1,\dots,\succ_n)=(\succ_i,\succ_{-i})$. Tập kết quả là $R=f(\mathcal L^n)$, gồm các phương án thật sự có thể được chọn.
+===
+$X$ is finite, $N=\{1,\dots,n\}$ is finite and $\mathcal L$ is the set of strict orders on $X$. A choice rule is a function $f:\mathcal L^n\to X$. A profile is written $\succ=(\succ_1,\dots,\succ_n)=(\succ_i,\succ_{-i})$. The range is $R=f(\mathcal L^n)$, the alternatives that can actually be chosen.
+@@ def không thao túng được (strategy-proof) | strategy-proof
+Với mọi $i$, mọi hồ sơ $\succ$ và mọi $\succ_i'\in\mathcal L$: hoặc $f(\succ_i',\succ_{-i})=f(\succ)$, hoặc $f(\succ)\succ_if(\succ_i',\succ_{-i})$. Nói cách khác, khai thật luôn là một phản ứng tốt nhất.
+===
+For every $i$, every profile $\succ$ and every $\succ_i'\in\mathcal L$, either $f(\succ_i',\succ_{-i})=f(\succ)$ or $f(\succ)\succ_if(\succ_i',\succ_{-i})$. In other words, telling the truth is always a best reply.
+@@ def đơn điệu (Maskin) | monotone (Maskin)
+Nếu $f(\succ)=x$ và hồ sơ $\succ'$ thỏa: $x\succ_iy$ kéo theo $x\succ_i'y$ với mọi $i$ và mọi $y$, thì $f(\succ')=x$.
+===
+If $f(\succ)=x$ and the profile $\succ'$ satisfies: $x\succ_iy$ implies $x\succ_i'y$ for all $i$ and all $y$, then $f(\succ')=x$.
+@@ def độc tài | dictatorial
+Có $d$ sao cho $f(\succ)$ luôn là phương án mà $\succ_d$ xếp cao nhất trong $R$.
+===
+There is $d$ such that $f(\succ)$ is always the alternative of $R$ ranked highest by $\succ_d$.
+@@ def sở thích một đỉnh trên đường thẳng, trung vị có cử tri ảo | single-peaked preferences on a line, median with phantom voters
+$X=\mathbb{R}$. Sở thích của $i$ là một đỉnh nếu có đỉnh $p_i$ sao cho $y<x\le p_i$ hoặc $p_i\le x<y$ đều kéo theo $x\succ_iy$. Với các số cố định $\alpha_1,\dots,\alpha_{n-1}\in[-\infty,\infty]$, đặt
+$$m(p_1,\dots,p_n)=\operatorname{med}(p_1,\dots,p_n,\alpha_1,\dots,\alpha_{n-1}),$$
+trung vị của $2n-1$ số. Các $\alpha_j$ gọi là cử tri ảo. Kết quả luôn hữu hạn vì có ít hơn một nửa là số ảo.
+===
+$X=\mathbb{R}$. The preference of $i$ is single-peaked if there is a peak $p_i$ such that $y<x\le p_i$ and $p_i\le x<y$ each imply $x\succ_iy$. For fixed numbers $\alpha_1,\dots,\alpha_{n-1}\in[-\infty,\infty]$ let
+$$m(p_1,\dots,p_n)=\operatorname{med}(p_1,\dots,p_n,\alpha_1,\dots,\alpha_{n-1}),$$
+the median of $2n-1$ numbers. The $\alpha_j$ are called phantom voters. The outcome is always finite because fewer than half of the numbers are phantoms.
+@@ statement
+(a) **Gibbard–Satterthwaite.** Cho $f:\mathcal L^n\to X$.
+
+(i) $f$ không thao túng được khi và chỉ khi $f$ đơn điệu (Muller và Satterthwaite 1977).
+
+(ii) Nếu $f$ không thao túng được và $R$ có ít nhất ba phương án thì $f$ độc tài. Chiều ngược lại cũng đúng: mọi quy tắc độc tài đều không thao túng được.
+
+(b) **Hai phương án.** Cho $X=\{x,y\}$. $f$ không thao túng được khi và chỉ khi có một họ $\mathcal W$ các nhóm cử tri, đóng với phép thêm người ($G\in\mathcal W$, $G\subseteq H$ kéo theo $H\in\mathcal W$), sao cho $f(\succ)=x$ đúng khi $\{i:x\succ_iy\}\in\mathcal W$. Với $n\ge3$ lẻ, quy tắc đa số thuộc loại này và không độc tài.
+
+(c) **Một đỉnh: Moulin (1980).** Trên miền sở thích một đỉnh, với mọi $\alpha_1,\dots,\alpha_{n-1}$, quy tắc $m$ không thao túng được. Hơn nữa, không nhóm nào có thể cùng khai sai mà mọi thành viên đều được lợi chặt. Ngược lại, trong các quy tắc chỉ dùng các đỉnh, những quy tắc ẩn danh, hiệu quả Pareto và không thao túng được là đúng các quy tắc $m$ này. (Chiều ngược lại: trích dẫn.)
+
+(d) **Xổ số: Gibbard (1977).** Cho $X$ có ít nhất ba phương án và quy tắc gán cho mỗi hồ sơ trong $\mathcal L^n$ một xổ số trên $X$. Giả sử khai thật tối đa hóa lợi ích kỳ vọng với mọi hàm lợi ích khớp với thứ hạng, và một phương án bị mọi người xếp dưới một phương án khác thì có xác suất $0$. Khi đó quy tắc là độc tài ngẫu nhiên: có các trọng số cố định $\lambda_i\ge0$, $\sum_i\lambda_i=1$, và phương án đứng đầu của $i$ được chọn với xác suất $\lambda_i$. (Trích dẫn.)
+===
+(a) **Gibbard–Satterthwaite.** Let $f:\mathcal L^n\to X$.
+
+(i) $f$ is strategy-proof if and only if $f$ is monotone (Muller and Satterthwaite 1977).
+
+(ii) If $f$ is strategy-proof and $R$ has at least three alternatives, then $f$ is dictatorial. Conversely, every dictatorial rule is strategy-proof.
+
+(b) **Two alternatives.** Let $X=\{x,y\}$. $f$ is strategy-proof if and only if there is a family $\mathcal W$ of groups of voters, closed under adding people ($G\in\mathcal W$ and $G\subseteq H$ imply $H\in\mathcal W$), such that $f(\succ)=x$ exactly when $\{i:x\succ_iy\}\in\mathcal W$. For odd $n\ge3$ majority rule is of this kind and is not dictatorial.
+
+(c) **Single peaks: Moulin (1980).** On the domain of single-peaked preferences the rule $m$ is strategy-proof for all $\alpha_1,\dots,\alpha_{n-1}$. Moreover, no group can misreport together so that every member strictly gains. Conversely, among the rules that use only the peaks, those that are anonymous, Pareto efficient and strategy-proof are exactly these rules $m$. (Converse: cited.)
+
+(d) **Lotteries: Gibbard (1977).** Let $X$ have at least three alternatives and let a rule assign to each profile in $\mathcal L^n$ a lottery over $X$. Suppose that telling the truth maximizes expected utility for every utility function that agrees with the ranking, and that an alternative which everyone ranks below some other alternative has probability $0$. Then the rule is a random dictatorship: there are fixed weights $\lambda_i\ge0$, $\sum_i\lambda_i=1$, and the top alternative of $i$ is chosen with probability $\lambda_i$. (Cited.)
+@@ cond three | $R$ có ít nhất ba phương án | $R$ has at least three alternatives
+@@ role
+Để áp dụng định lý Arrow cho quy tắc gộp dựng trên $R$. Đếm các kết quả có thể xảy ra, không đếm $X$.
+===
+It allows Arrow's theorem to be applied to an aggregation rule built on $R$. What counts is the outcomes that can occur, not $X$.
+@@ counter
+Hai phương án, ba cử tri, đa số. Nếu $x$ đang thắng 2:1, người bầu $y$ đổi sang $x$ chỉ làm tỷ số thành 3:0; người bầu $x$ đổi sang $y$ làm $y$ thắng, tức là thiệt cho mình. Không ai nên nói dối và không có nhà độc tài.
+===
+Two alternatives, three voters, majority. If $x$ leads 2 to 1, the voter for $y$ who switches to $x$ only makes it 3 to 0; a voter for $x$ who switches to $y$ makes $y$ win and is worse off. Nobody should lie, and there is no dictator.
+@@ weaker
+$X$ có thể có nhiều hơn ba phương án mà định lý vẫn không áp dụng, nếu quy tắc chỉ bao giờ chọn hai trong số đó: chẳng hạn đa số giữa $a$ và $b$, bỏ qua mọi điều khác trên lá phiếu.
+===
+$X$ may have more than three alternatives and the theorem still does not apply if the rule only ever selects two of them: for example majority between $a$ and $b$, ignoring everything else on the ballot.
+@@ cond domain | Mọi thứ tự chặt đều có thể là sở thích thật | Every strict order can be a true preference
+@@ role
+Chứng minh cần những sở thích dựng riêng, như đưa hai phương án bất kỳ lên đầu. Khi các sở thích đó bị loại trừ, lập luận dừng lại.
+===
+The proof needs specially built preferences, such as moving any two alternatives to the top. When these preferences are ruled out, the argument stops.
+@@ counter
+Sở thích một đỉnh trên đường thẳng, ba cử tri có đỉnh $0{,}3$; $0{,}2$; $0{,}7$; chọn trung vị $0{,}3$. Cử tri có đỉnh $0{,}7$ khai $1$ hay $0{,}5$ thì trung vị vẫn là $0{,}3$; khai $0{,}1$ thì trung vị là $0{,}2$, xa mình hơn. Không ai lợi khi nói dối, và không ai độc tài.
+
+Miền hẹp chưa đủ, còn cần đúng quy tắc. Với trung bình cộng, kết quả là $0{,}4$. Cử tri có đỉnh $0{,}3$ khai $0$ thì được đúng $0{,}3$.
+===
+Single-peaked preferences on a line, three voters with peaks $0.3$, $0.2$, $0.7$; the median $0.3$ is chosen. If the voter with peak $0.7$ reports $1$ or $0.5$ the median is still $0.3$; reporting $0.1$ makes the median $0.2$, which is farther away. Nobody gains by lying, and nobody is a dictator.
+
+A narrow domain is not enough; the right rule is needed too. With the arithmetic mean the outcome is $0.4$. The voter with peak $0.3$ who reports $0$ obtains exactly $0.3$.
+@@ weaker
+Trục không nhất thiết là đường thẳng số: (c) dùng được khi $X$ là một tập hữu hạn xếp trên một trục. Giả thiết chỉ dùng các đỉnh ở chiều ngược lại của (c) cũng bỏ được: nó suy ra từ hai tính chất hiệu quả và không thao túng được (Barberà và Jackson 1994, trích dẫn). Điều kiện chung hơn là mọi hồ sơ được xét đều có phương án thắng mọi đối thủ theo đa số (bài tập 2).
+===
+The axis need not be the real line: (c) also works when $X$ is a finite set placed on an axis. The restriction to rules that use only the peaks in the converse of (c) can be dropped too: it follows from efficiency and strategy-proofness (Barberà and Jackson 1994, cited). A more general condition is that every admitted profile has an alternative that beats all rivals by majority (exercise 2).
+@@ cond - | Kết quả là một phương án chắc chắn | The outcome is a sure alternative
+@@ role
+Nằm trong định nghĩa của $f$. Khi cho phép xổ số, độc tài ngẫu nhiên xuất hiện.
+===
+It is part of the definition of $f$. Once lotteries are allowed, random dictatorships appear.
+@@ counter
+Rút ngẫu nhiên một lá phiếu và chọn phương án đứng đầu lá đó. Với hai cử tri, mỗi người quyết định với xác suất $\tfrac12$. Khai sai chỉ thay phần xác suất $\tfrac12$ của mình bằng một phương án kém hơn. Không ai nên nói dối và không ai có toàn quyền, nhưng kết quả có thể là phương án mà mọi người trừ một người đều xếp cuối.
+===
+Draw one ballot at random and choose the alternative at its top. With two voters each one decides with probability $\tfrac12$. A lie only replaces one's own share $\tfrac12$ by a worse alternative. Nobody should lie and nobody has all the power, but the outcome may be an alternative that everyone except one person ranks last.
+@@ sketch
+Không thao túng được tương đương với đơn điệu. Từ $f$, dựng một thứ hạng xã hội: để so $x$ với $y$, đưa hai phương án này lên đầu mọi lá phiếu và xem $f$ chọn cái nào. Tính đơn điệu cho IIA và bắc cầu, còn tính không thao túng được cho Pareto. Định lý Arrow cho nhà độc tài của thứ hạng đó, và người này cũng là nhà độc tài của $f$. Phần (c): muốn kéo trung vị về phía mình thì phải khai sang phía bên kia của trung vị, mà ai đã ở bên kia thì không kéo thêm được.
+===
+Strategy-proofness is equivalent to monotonicity. Build a social ranking from $f$: to compare $x$ with $y$, move the two to the top of every ballot and see which one $f$ selects. Monotonicity gives IIA and transitivity, and strategy-proofness gives Pareto. Arrow's theorem supplies a dictator for that ranking, who is also a dictator for $f$. Part (c): the median can be moved only by reporting a point on its other side, and someone whose peak lies on one side cannot pull it any further towards that side.
+@@ step 2
+**Bước 1.** (a)(i): không thao túng được $\iff$ đơn điệu.
+--
+($\Rightarrow$) Cho $f(\succ)=x$ và $\succ'$ như trong định nghĩa đơn điệu. Đổi từng cử tri một, nên chỉ cần xét khi một người $i$ đổi. Gọi $y=f(\succ_i',\succ_{-i})$ và giả sử $y\ne x$. Khi sở thích thật là $\succ_i$, khai $\succ_i'$ không có lợi, nên $x\succ_iy$, do đó $x\succ_i'y$. Nhưng khi sở thích thật là $\succ_i'$, khai $\succ_i$ đổi $y$ thành $x$, tốt hơn. Mâu thuẫn.
+
+($\Leftarrow$) Giả sử $f(\succ)=x$, $f(\succ_i',\succ_{-i})=y$ và $y\succ_ix$. Lấy $\succ_i''$ xếp $y$ thứ nhất, $x$ thứ hai. Phương án nào $\succ_i$ xếp dưới $x$ thì khác $y$, nên $\succ_i''$ cũng xếp dưới $x$. Theo tính đơn điệu $f(\succ_i'',\succ_{-i})=x$. Mặt khác $\succ_i''$ xếp $y$ trên tất cả, nên đơn điệu áp dụng từ $\succ_i'$ cho $f(\succ_i'',\succ_{-i})=y$. Mâu thuẫn.
+===
+**Step 1.** (a)(i): strategy-proof $\iff$ monotone.
+--
+($\Rightarrow$) Let $f(\succ)=x$ and let $\succ'$ be as in the definition of monotonicity. Change voters one at a time, so it is enough to consider a change by one person $i$. Let $y=f(\succ_i',\succ_{-i})$ and suppose $y\ne x$. When the true preference is $\succ_i$, reporting $\succ_i'$ does not pay, so $x\succ_iy$ and therefore $x\succ_i'y$. But when the true preference is $\succ_i'$, reporting $\succ_i$ turns $y$ into $x$, which is better. Contradiction.
+
+($\Leftarrow$) Suppose $f(\succ)=x$, $f(\succ_i',\succ_{-i})=y$ and $y\succ_ix$. Take $\succ_i''$ with $y$ first and $x$ second. An alternative that $\succ_i$ ranks below $x$ is not $y$, so $\succ_i''$ also ranks it below $x$. By monotonicity $f(\succ_i'',\succ_{-i})=x$. On the other hand $\succ_i''$ ranks $y$ above everything, so monotonicity applied from $\succ_i'$ gives $f(\succ_i'',\succ_{-i})=y$. Contradiction.
+@@ step 2
+**Bước 2.** Cho $f$ không thao túng được, $Y\subseteq X$ và $Y\cap R\ne\varnothing$. Nếu mọi cử tri xếp mọi phương án trong $Y$ trên mọi phương án ngoài $Y$, thì $f(\succ)\in Y$.
+--
+Lấy một hồ sơ $\succ^0$ với $f(\succ^0)\in Y$ và đổi từng cử tri từ $\succ_i^0$ sang $\succ_i$. Nếu kết quả cuối nằm ngoài $Y$, có một người $i$ mà khi đổi thì kết quả đi từ $y\in Y$ sang $z\notin Y$. Người có sở thích thật $\succ_i$ xếp $y\succ_iz$, nên có lợi khi khai $\succ_i^0$. Mâu thuẫn.
+===
+**Step 2.** Let $f$ be strategy-proof, $Y\subseteq X$ and $Y\cap R\ne\varnothing$. If all voters rank every alternative in $Y$ above every alternative outside $Y$, then $f(\succ)\in Y$.
+--
+Take a profile $\succ^0$ with $f(\succ^0)\in Y$ and change voters one at a time from $\succ_i^0$ to $\succ_i$. If the final outcome is outside $Y$, there is a person $i$ whose change moves the outcome from $y\in Y$ to $z\notin Y$. Someone with true preference $\succ_i$ has $y\succ_iz$ and gains by reporting $\succ_i^0$. Contradiction.
+@@ step 1,2
+**Bước 3.** Thứ hạng xã hội sinh từ $f$ thỏa bốn yêu cầu của định lý Arrow trên $R$.
+--
+Với hồ sơ $\succ$ và $S\subseteq R$, gọi $\succ^S$ là hồ sơ có được khi mỗi cử tri đưa các phương án của $S$ lên đầu, giữ nguyên thứ tự giữa chúng và giữa các phương án còn lại. Với $x\ne y$ trong $R$, $f(\succ^{\{x,y\}})\in\{x,y\}$ theo bước 2. Đặt $x\,F\,y$ khi $f(\succ^{\{x,y\}})=x$. Với mỗi cặp, đúng một trong $x\,F\,y$, $y\,F\,x$ xảy ra.
+
+*IIA.* Nếu hai hồ sơ có cùng thứ hạng cá nhân giữa $x$ và $y$, thì trong hai hồ sơ đã đưa $\{x,y\}$ lên đầu, phương án được chọn đứng trên đúng những phương án như nhau. Theo tính đơn điệu, $f$ chọn như nhau.
+
+*Pareto.* Nếu mọi người có $x\succ_iy$, thì $x$ đứng đầu mọi lá phiếu trong $\succ^{\{x,y\}}$, và bước 2 với $Y=\{x\}$ cho $x\,F\,y$.
+
+*Bắc cầu.* Cho $x\,F\,y$ và $y\,F\,z$, với $x,y,z$ khác nhau. Theo bước 2, $f(\succ^{\{x,y,z\}})\in\{x,y,z\}$. Phương án được chọn ở đây, gọi là $u$, thắng hai phương án kia theo $F$: với $v$ là một trong hai, từ $\succ^{\{x,y,z\}}$ đẩy phương án thứ ba $w$ xuống ngay dưới $u$ và $v$. $u$ không mất chỗ so với ai, nên vẫn được chọn, và $\{u,v\}$ đứng đầu mọi lá phiếu, nên $u\,F\,v$ theo IIA. Vì $x\,F\,y$ nên $u\ne y$, và vì $y\,F\,z$ nên $u\ne z$. Vậy $u=x$ và $x\,F\,z$.
+
+Kết quả chỉ phụ thuộc cách mỗi người xếp các phương án trong $R$ (theo IIA). Mỗi thứ tự chặt trên $R$ mở rộng được ra $X$, nên $F$ là một quy tắc gộp nhận mọi hồ sơ chặt trên $R$.
+===
+**Step 3.** The social ranking generated by $f$ satisfies the four requirements of Arrow's theorem on $R$.
+--
+For a profile $\succ$ and $S\subseteq R$, let $\succ^S$ be the profile in which every voter moves the alternatives in $S$ to the top, keeping the order among them and the order among the rest. For $x\ne y$ in $R$, $f(\succ^{\{x,y\}})\in\{x,y\}$ by step 2. Write $x\,F\,y$ when $f(\succ^{\{x,y\}})=x$. For each pair exactly one of $x\,F\,y$, $y\,F\,x$ holds.
+
+*IIA.* If two profiles have the same individual rankings of $x$ against $y$, then in the two profiles with $\{x,y\}$ moved to the top the chosen alternative stands above exactly the same alternatives. By monotonicity $f$ makes the same choice.
+
+*Pareto.* If everyone has $x\succ_iy$, then $x$ is at the top of every ballot in $\succ^{\{x,y\}}$, and step 2 with $Y=\{x\}$ gives $x\,F\,y$.
+
+*Transitivity.* Let $x\,F\,y$ and $y\,F\,z$ with $x,y,z$ distinct. By step 2, $f(\succ^{\{x,y,z\}})\in\{x,y,z\}$. The alternative chosen here, call it $u$, beats the other two under $F$: let $v$ be one of them, and starting from $\succ^{\{x,y,z\}}$ push the third alternative $w$ to just below $u$ and $v$. $u$ loses its place against nobody, so it is still chosen, and $\{u,v\}$ is at the top of every ballot, so $u\,F\,v$ by IIA. Since $x\,F\,y$, $u\ne y$; since $y\,F\,z$, $u\ne z$. Hence $u=x$ and $x\,F\,z$.
+
+The result depends only on how people rank the alternatives in $R$ (by IIA). Every strict order on $R$ extends to $X$, so $F$ is an aggregation rule that admits all strict profiles on $R$.
+@@ step 1,2
+**Bước 4.** (a)(ii).
+--
+$R$ có ít nhất ba phương án, nên thẻ Định lý bất khả Arrow, phần (a), cho một $d$ sao cho $x\succ_dy$ kéo theo $x\,F\,y$ với mọi $x,y\in R$. Cho hồ sơ $\succ$ bất kỳ, $x=f(\succ)$, và giả sử có $y\in R$ với $y\succ_dx$. Từ $\succ$ sang $\succ^{\{x,y\}}$, $x$ không mất chỗ so với phương án nào, nên $f(\succ^{\{x,y\}})=x$, tức $x\,F\,y$. Nhưng $y\succ_dx$ cho $y\,F\,x$. Mâu thuẫn. Vậy $f(\succ)$ là phương án tốt nhất của $d$ trong $R$.
+
+Ngược lại, dưới quy tắc độc tài, $d$ khai thật thì được phương án tốt nhất trong $R$, còn những người khác không ảnh hưởng tới kết quả.
+===
+**Step 4.** (a)(ii).
+--
+$R$ has at least three alternatives, so part (a) of the card on Arrow's impossibility theorem gives a $d$ such that $x\succ_dy$ implies $x\,F\,y$ for all $x,y\in R$. Take any profile $\succ$, let $x=f(\succ)$, and suppose some $y\in R$ has $y\succ_dx$. From $\succ$ to $\succ^{\{x,y\}}$ the alternative $x$ loses its place against nobody, so $f(\succ^{\{x,y\}})=x$, that is $x\,F\,y$. But $y\succ_dx$ gives $y\,F\,x$. Contradiction. So $f(\succ)$ is the best alternative of $d$ in $R$.
+
+Conversely, under a dictatorial rule $d$ obtains the best alternative in $R$ by telling the truth, and nobody else affects the outcome.
+@@ step
+**Bước 5.** (b).
+--
+Hồ sơ trên hai phương án được xác định bởi $G=\{i:x\succ_iy\}$. Gọi $\mathcal W$ là họ các $G$ mà tại đó $f=x$. Tính đơn điệu nói: nếu $f=x$ tại $G$ và $H\supseteq G$ thì $f=x$ tại $H$; và nếu $f=y$ tại $G$ và $H\subseteq G$ thì $f=y$ tại $H$. Câu thứ hai là phản đảo của câu thứ nhất, và câu thứ nhất nói $\mathcal W$ đóng với phép thêm người. Áp dụng (a)(i). Đa số: $\mathcal W=\{G:|G|>n/2\}$, và một người đứng một mình thua khi $n\ge3$.
+===
+**Step 5.** (b).
+--
+A profile on two alternatives is determined by $G=\{i:x\succ_iy\}$. Let $\mathcal W=\{G:f=x\text{ at }G\}$. Monotonicity says: if $f=x$ at $G$ and $H\supseteq G$, then $f=x$ at $H$; and if $f=y$ at $G$ and $H\subseteq G$, then $f=y$ at $H$. The second statement is the contrapositive of the first, and the first says that $\mathcal W$ is closed under adding people. Apply (a)(i). For majority, $\mathcal W=\{G:|G|>n/2\}$, and one person alone loses when $n\ge3$.
+@@ step
+**Bước 6.** (c), phần không thao túng được.
+--
+Cho $x=m(p_1,\dots,p_n)$, và một nhóm $S\ne\varnothing$ khai khác đi làm kết quả thành $x'$. Giả sử mọi người trong $S$ được lợi chặt. Khi đó $x'\ne x$; xét $x'>x$ (trường hợp kia đối xứng). Nếu một người trong $S$ có $p_i\le x<x'$ thì người đó thích $x$ hơn $x'$, mâu thuẫn. Vậy mọi người trong $S$ có $p_i>x$. Vì $x$ là trung vị của $2n-1$ số, có ít nhất $n$ số không vượt quá $x$. Không số nào trong đó là của $S$, nên chúng giữ nguyên khi $S$ khai khác đi. Trung vị mới vẫn không vượt quá $x$, trái với $x'>x$. Trường hợp $S=\{i\}$ là tính không thao túng được.
+===
+**Step 6.** (c), strategy-proofness.
+--
+Let $x=m(p_1,\dots,p_n)$ and let a group $S\ne\varnothing$ change its reports so that the outcome becomes $x'$. Suppose every member of $S$ strictly gains. Then $x'\ne x$; take $x'>x$ (the other case is symmetric). If some member of $S$ had $p_i\le x<x'$, that person would prefer $x$ to $x'$, a contradiction. So all members of $S$ have $p_i>x$. Since $x$ is the median of $2n-1$ numbers, at least $n$ of them are at most $x$. None of these belongs to $S$, so they do not change when $S$ changes its reports. The new median is still at most $x$, against $x'>x$. The case $S=\{i\}$ is strategy-proofness.
+@@ use Thiết kế cơ chế có tiền chuyển giao | Mechanism design with transfers
+Khi lợi ích là $v_i(x)-t_i$, một kết quả gồm cả phương án và số tiền, và ai cũng thích trả ít hơn. Miền sở thích như vậy hẹp hơn nhiều so với mọi thứ tự, nên định lý không áp dụng. Đấu giá giá thứ hai là một quy tắc không thao túng được và không độc tài; các cơ chế Vickrey–Clarke–Groves mở rộng ý này.
+===
+When utility is $v_i(x)-t_i$, an outcome consists of an alternative and payments, and everyone prefers to pay less. This domain is much smaller than the set of all orders, so the theorem does not apply. The second-price auction is strategy-proof and not dictatorial; the Vickrey–Clarke–Groves mechanisms extend the idea.
+@@ use Abdulkadiroğlu và Sönmez (2003), phân bổ chỗ học | Abdulkadiroğlu and Sönmez (2003), school choice
+Mỗi học sinh chỉ quan tâm tới trường của chính mình, nên miền sở thích trên các cách phân bổ là hẹp. Nhờ vậy có cơ chế mà học sinh không thao túng được và không ai độc tài, như thuật toán chấp nhận tạm thời do học sinh đề nghị. Cơ chế Boston thì khuyến khích xếp trường dễ vào lên trước.
+===
+Each student cares only about their own school, so the domain of preferences over assignments is narrow. This makes room for mechanisms that are strategy-proof for students and have no dictator, such as student-proposing deferred acceptance. The Boston mechanism instead rewards ranking an easier school first.
+@@ use Sprumont (1991), chia một khối lượng công việc | Sprumont (1991), dividing a fixed task
+Khi mỗi người có một mức lý tưởng và sở thích một đỉnh về phần của mình, quy tắc chia đều có điều chỉnh (uniform rule) là quy tắc duy nhất hiệu quả, ẩn danh và không thao túng được. Đây là bản sao của (c) cho bài toán chia phần.
+===
+When each person has an ideal amount and single-peaked preferences over their own share, the uniform rule is the only rule that is efficient, anonymous and strategy-proof. It is the counterpart of (c) for division problems.
+@@ pit
+**Hiểu thao túng được là lúc nào cũng bị thao túng.** Định lý chỉ nói có ít nhất một hồ sơ mà một người có lợi khi khai sai. Với ba cử tri, ba phương án và điểm Borda (hòa thì theo bảng chữ cái), điều đó xảy ra ở 51 trong 216 hồ sơ. Người thao túng còn phải biết phiếu của người khác.
+===
+**Reading manipulable as always manipulated.** The theorem only says that at some profile someone gains by misreporting. With three voters, three alternatives and Borda points (ties broken alphabetically) this happens at 51 of the 216 profiles. The manipulator also has to know the other ballots.
+@@ pit
+**Tưởng rằng sở thích một đỉnh làm mọi quy tắc trở nên an toàn.** Nó làm cho trung vị an toàn. Trung bình cộng vẫn khuyến khích khai cực đoan, và bài tập 4 tính xem điều đó dẫn tới đâu.
+===
+**Thinking that single-peaked preferences make every rule safe.** They make the median safe. The arithmetic mean still rewards extreme reports, and exercise 4 computes where that leads.
+@@ pit
+**Kết luận rằng không thể thực thi gì cả.** Định lý đòi khai thật là tốt nhất trước mọi hành vi của người khác. Nếu chỉ cần cân bằng Nash hoặc Bayes–Nash thì làm được nhiều hơn.
+===
+**Concluding that nothing can be implemented.** The theorem requires truth to be best against every behaviour of the others. If only Nash or Bayes–Nash equilibrium is required, more can be done.
+@@ ex 1
+Ba nhà nằm trên một con đường ở km $2$, $3$ và $10$. Mỗi người muốn trạm xe buýt càng gần nhà càng tốt. (a) Tính vị trí trạm theo quy tắc trung vị và quy tắc trung bình. (b) Dưới quy tắc trung bình, báo cáo phải nằm trong $[0,10]$ và hai người kia khai thật. Người ở km $3$ nên khai gì? (c) Thành phố thêm hai cử tri ảo ở km $4$ và km $6$. Trạm ở đâu? Người ở km $3$ có kéo trạm về gần mình được không?
+===
+Three houses stand along a road at km $2$, $3$ and $10$. Each person wants the bus stop as close to home as possible. (a) Compute the location under the median rule and the mean rule. (b) Under the mean rule reports must lie in $[0,10]$ and the other two tell the truth. What should the person at km $3$ report? (c) The city adds two phantom voters at km $4$ and km $6$. Where is the stop? Can the person at km $3$ pull it closer?
+@@ hint
+(b) Kết quả là $(12+r)/3$.
+===
+(b) The outcome is $(12+r)/3$.
+@@ sol
+(a) Trung vị: $3$. Trung bình: $15/3=5$.
+
+(b) $(12+r)/3\ge4>3$ với mọi $r\ge0$, và tăng theo $r$, nên tốt nhất là khai $r=0$: trạm ở km $4$ thay vì km $5$.
+
+(c) Trung vị của $2,3,4,6,10$ là $4$. Người ở km $3$ khai bất kỳ số nào $\le4$ thì trung vị vẫn là $4$; khai lớn hơn $4$ thì trung vị lớn hơn $4$. Không kéo gần lại được.
+===
+(a) Median: $3$. Mean: $15/3=5$.
+
+(b) $(12+r)/3\ge4>3$ for all $r\ge0$, and it increases in $r$, so the best report is $r=0$: the stop is at km $4$ instead of km $5$.
+
+(c) The median of $2,3,4,6,10$ is $4$. If the person at km $3$ reports any number $\le4$ the median stays at $4$; a report above $4$ makes the median larger than $4$. It cannot be pulled closer.
+@@ ex 2
+**Phương án thắng Condorcet.** $n$ lẻ, sở thích chặt. $\mathcal C\subseteq\mathcal L^n$ là tập các hồ sơ có một phương án thắng mọi phương án khác theo đa số; $c(\succ)$ là phương án đó. (a) Chứng minh: nếu $\succ\in\mathcal C$ và $(\succ_i',\succ_{-i})\in\mathcal C$ thì $i$ không được lợi khi khai $\succ_i'$. (b) Mở rộng $c$ ra toàn bộ $\mathcal L^3$ với $X=\{a,b,c\}$ bằng cách chọn $a$ khi không có phương án thắng. Vì sao chắc chắn có người thao túng được? Tìm một ví dụ.
+===
+**The Condorcet winner.** $n$ is odd and preferences are strict. $\mathcal C\subseteq\mathcal L^n$ is the set of profiles at which one alternative beats every other by majority; $c(\succ)$ is that alternative. (a) Show: if $\succ\in\mathcal C$ and $(\succ_i',\succ_{-i})\in\mathcal C$, then $i$ does not gain by reporting $\succ_i'$. (b) Extend $c$ to all of $\mathcal L^3$ with $X=\{a,b,c\}$ by choosing $a$ when there is no winner. Why can someone certainly manipulate? Find an example.
+@@ hint
+(a) Nếu $i$ thích $y$ hơn $x$ thì phiếu của $i$ ở cặp $(x,y)$ đã thuộc về $y$.
+===
+(a) If $i$ prefers $y$ to $x$, the vote of $i$ on the pair $(x,y)$ already goes to $y$.
+@@ sol
+(a) Đặt $x=c(\succ)$, $y=c(\succ_i',\succ_{-i})$ và giả sử $y\succ_ix$. Ở $\succ$, đa số xếp $x$ trên $y$, và $i$ không thuộc đa số đó. Khi $i$ đổi lá phiếu, đa số đó còn nguyên, nên $x$ vẫn thắng $y$. Vậy $y$ không thể là phương án thắng Condorcet. Mâu thuẫn. Hồ sơ một đỉnh với $n$ lẻ thuộc $\mathcal C$, và quy tắc này chính là trung vị.
+
+(b) Quy tắc mở rộng có ba kết quả và không độc tài (một người đứng một mình thua hai người có cùng thứ tự). Theo (a) của thẻ, nó thao túng được. Ví dụ: $abc$, $bca$, $cab$ có vòng, nên $a$ được chọn, và đó là phương án tệ nhất của cử tri 2. Cử tri 2 khai $cba$: $c$ thắng $a$ và thắng $b$ đều 2:1, nên $c$ được chọn, và cử tri 2 thích $c$ hơn $a$.
+===
+(a) Let $x=c(\succ)$, $y=c(\succ_i',\succ_{-i})$ and suppose $y\succ_ix$. At $\succ$ a majority ranks $x$ above $y$, and $i$ is not in that majority. When $i$ changes the ballot the majority is intact, so $x$ still beats $y$. So $y$ cannot be the Condorcet winner. Contradiction. Single-peaked profiles with odd $n$ belong to $\mathcal C$, and there the rule is the median.
+
+(b) The extended rule has three outcomes and is not dictatorial (one person alone loses to two people with the same order). By part (a) of the card it is manipulable. Example: $abc$, $bca$, $cab$ cycles, so $a$ is chosen, which is the worst alternative of voter 2. Voter 2 reports $cba$: $c$ beats $a$ and $b$, each 2 to 1, so $c$ is chosen, and voter 2 prefers $c$ to $a$.
+@@ ex 3
+**Mọi hình thức trò chơi (Gibbard 1973).** Người $i$ chọn hành động $s_i\in S_i$ bất kỳ, không nhất thiết là một lá phiếu, và kết quả là $g(s_1,\dots,s_n)\in X$, $X$ hữu hạn. Giả sử với mỗi sở thích chặt $\succ_i$, người $i$ có một hành động $\sigma_i(\succ_i)$ là phản ứng tốt nhất trước mọi $s_{-i}$. Cho $g$ có ít nhất ba kết quả. (a) Đặt $f(\succ)=g(\sigma_1(\succ_1),\dots,\sigma_n(\succ_n))$. Chứng minh $f$ không thao túng được và có cùng tập kết quả với $g$. (b) Suy ra có $d$ sao cho với mỗi kết quả $x$ của $g$, $d$ có một hành động buộc được $x$ bất kể người khác làm gì.
+===
+**All game forms (Gibbard 1973).** Person $i$ chooses any action $s_i\in S_i$, not necessarily a ballot, and the outcome is $g(s_1,\dots,s_n)\in X$, $X$ finite. Suppose that for every strict preference $\succ_i$ person $i$ has an action $\sigma_i(\succ_i)$ that is a best reply to every $s_{-i}$. Let $g$ have at least three outcomes. (a) Let $f(\succ)=g(\sigma_1(\succ_1),\dots,\sigma_n(\succ_n))$. Show that $f$ is strategy-proof and has the same range as $g$. (b) Deduce that there is $d$ such that for each outcome $x$ of $g$, $d$ has an action that forces $x$ whatever the others do.
+@@ hint
+Nếu $g(s)=x$ và mọi người có $x$ đứng đầu, thay từng $s_i$ bằng $\sigma_i(\succ_i)$. Kết quả có đổi không?
+===
+If $g(s)=x$ and everyone has $x$ at the top, replace each $s_i$ by $\sigma_i(\succ_i)$ in turn. Does the outcome change?
+@@ sol
+(a) Khai $\succ_i'$ thay cho $\succ_i$ là chơi $\sigma_i(\succ_i')$ thay cho $\sigma_i(\succ_i)$. Hành động sau là phản ứng tốt nhất trước mọi hành vi của người khác, nên khai sai không có lợi. Cho $x=g(s)$ và một hồ sơ mà mọi người đều xếp $x$ đầu. Thay $s_1$ bằng $\sigma_1(\succ_1)$: kết quả không kém hơn đối với người 1, nên vẫn là $x$. Lặp lại với người $2,\dots,n$: $f(\succ)=x$. Vậy $f$ đạt mọi kết quả của $g$.
+
+(b) Theo (a)(ii) của thẻ, $f$ có nhà độc tài $d$. Cho $\succ_d$ xếp $x$ đầu và $s_d=\sigma_d(\succ_d)$. Giả sử có $s_{-d}$ với $g(s_d,s_{-d})=y\ne x$. Cho mọi người khác xếp $y$ đầu, rồi thay từng $s_j$ bằng $\sigma_j(\succ_j)$ như trên: kết quả vẫn là $y$. Nhưng khi đó $f(\succ)=y$, trong khi $d$ độc tài cho $f(\succ)=x$. Mâu thuẫn.
+===
+(a) Reporting $\succ_i'$ instead of $\succ_i$ means playing $\sigma_i(\succ_i')$ instead of $\sigma_i(\succ_i)$. The latter is a best reply to every behaviour of the others, so misreporting does not pay. Let $x=g(s)$ and take a profile in which everyone ranks $x$ first. Replace $s_1$ by $\sigma_1(\succ_1)$: the outcome is no worse for person 1, so it is still $x$. Repeat with persons $2,\dots,n$: $f(\succ)=x$. So $f$ attains every outcome of $g$.
+
+(b) By (a)(ii) of the card $f$ has a dictator $d$. Let $\succ_d$ rank $x$ first and let $s_d=\sigma_d(\succ_d)$. Suppose some $s_{-d}$ has $g(s_d,s_{-d})=y\ne x$. Let everyone else rank $y$ first and replace each $s_j$ by $\sigma_j(\succ_j)$ as above: the outcome is still $y$. But then $f(\succ)=y$, while the dictatorship of $d$ gives $f(\succ)=x$. Contradiction.
+@@ ex 3
+**Trung bình cộng khi mọi người chơi chiến lược (Renault và Trannoy 2005).** $n\ge2$ cử tri có sở thích một đỉnh trên $[0,1]$, đỉnh $p_i$. Mỗi người khai $r_i\in[0,1]$, kết quả là $x=\frac1n\sum_ir_i$. (a) Chứng minh ở mọi cân bằng Nash, $p_i>x$ kéo theo $r_i=1$ và $p_i<x$ kéo theo $r_i=0$. (b) Chứng minh có cân bằng, và kết quả cân bằng duy nhất là
+$$x^*=\operatorname{med}\Big(p_1,\dots,p_n,\tfrac1n,\tfrac2n,\dots,\tfrac{n-1}n\Big).$$
+(c) Tính với $p=(0{,}2;\,0{,}3;\,0{,}7)$ và so với kết quả khi mọi người khai thật.
+===
+**The mean when everyone is strategic (Renault and Trannoy 2005).** $n\ge2$ voters have single-peaked preferences on $[0,1]$ with peaks $p_i$. Each reports $r_i\in[0,1]$ and the outcome is $x=\frac1n\sum_ir_i$. (a) Show that in every Nash equilibrium $p_i>x$ implies $r_i=1$ and $p_i<x$ implies $r_i=0$. (b) Show that an equilibrium exists and that the unique equilibrium outcome is
+$$x^*=\operatorname{med}\Big(p_1,\dots,p_n,\tfrac1n,\tfrac2n,\dots,\tfrac{n-1}n\Big).$$
+(c) Compute it for $p=(0.2,\,0.3,\,0.7)$ and compare with the outcome under truthful reports.
+@@ hint
+(b) Viết điều kiện cân bằng thành $\#\{i:p_i>x\}\le nx\le\#\{i:p_i\ge x\}$.
+===
+(b) Write the equilibrium condition as $\#\{i:p_i>x\}\le nx\le\#\{i:p_i\ge x\}$.
+@@ sol
+(a) Nếu $p_i>x$ và $r_i<1$, tăng $r_i$ một chút đưa $x$ lại gần $p_i$ mà chưa vượt qua, nên $i$ được lợi. Trường hợp kia đối xứng.
+
+(b) Theo (a), ở cân bằng người có $p_i>x$ khai $1$, người có $p_i<x$ khai $0$, người có $p_i=x$ khai số bất kỳ. Vậy $\#\{p_i>x\}\le nx\le\#\{p_i\ge x\}$ (1). Ngược lại, nếu $x\in[0,1]$ thỏa (1) thì chọn được các báo cáo như vậy có tổng $nx$, và đó là cân bằng: người có $p_i>x$ đã khai mức cao nhất nên không kéo $x$ lên được nữa, tương tự ở phía dưới, còn người có $p_i=x$ đã được điều tốt nhất.
+
+Duy nhất: nếu $x<x'$ cùng thỏa (1) thì $nx'\le\#\{p_i\ge x'\}\le\#\{p_i>x\}\le nx$, mâu thuẫn.
+
+$x^*$ thỏa (1): trong $2n-1$ số, có nhiều nhất $n-1$ số lớn hơn $x^*$ và ít nhất $n$ số không nhỏ hơn $x^*$. Khi $0<x^*<1$, số cử tri ảo lớn hơn $x^*$ là $n-1-\lfloor nx^*\rfloor$, nên $\#\{p_i>x^*\}\le\lfloor nx^*\rfloor\le nx^*$. Số cử tri ảo không nhỏ hơn $x^*$ là $n-\lceil nx^*\rceil$, nên $\#\{p_i\ge x^*\}\ge\lceil nx^*\rceil\ge nx^*$. Khi $x^*=0$, cả $n-1$ cử tri ảo đều lớn hơn $0$, nên không có $p_i>0$, và (1) đúng. Khi $x^*=1$, không cử tri ảo nào đạt $1$, nên cả $n$ đỉnh bằng $1$, và (1) đúng.
+
+(c) $\operatorname{med}(0{,}2;\,0{,}3;\,\tfrac13;\,\tfrac23;\,0{,}7)=\tfrac13$, với báo cáo $0,0,1$. Khai thật cho $0{,}4$. Sau khi mọi người thao túng, quy tắc trung bình cho đúng kết quả của một quy tắc trung vị có cử tri ảo, là loại quy tắc không thao túng được ở (c).
+===
+(a) If $p_i>x$ and $r_i<1$, a small increase in $r_i$ moves $x$ towards $p_i$ without passing it, so $i$ gains. The other case is symmetric.
+
+(b) By (a), in equilibrium those with $p_i>x$ report $1$, those with $p_i<x$ report $0$, and those with $p_i=x$ report anything. So $\#\{p_i>x\}\le nx\le\#\{p_i\ge x\}$ (1). Conversely, if $x\in[0,1]$ satisfies (1), such reports can be chosen with sum $nx$, and they form an equilibrium: those with $p_i>x$ already report the maximum and cannot pull $x$ up any further, similarly from below, and those with $p_i=x$ have their best outcome.
+
+Uniqueness: if $x<x'$ both satisfy (1), then $nx'\le\#\{p_i\ge x'\}\le\#\{p_i>x\}\le nx$, a contradiction.
+
+$x^*$ satisfies (1): of the $2n-1$ numbers at most $n-1$ are larger than $x^*$ and at least $n$ are no smaller than $x^*$. When $0<x^*<1$, the number of phantoms larger than $x^*$ is $n-1-\lfloor nx^*\rfloor$, so $\#\{p_i>x^*\}\le\lfloor nx^*\rfloor\le nx^*$. The number of phantoms no smaller than $x^*$ is $n-\lceil nx^*\rceil$, so $\#\{p_i\ge x^*\}\ge\lceil nx^*\rceil\ge nx^*$. When $x^*=0$, all $n-1$ phantoms are larger than $0$, so no $p_i>0$, and (1) holds. When $x^*=1$, no phantom reaches $1$, so all $n$ peaks equal $1$, and (1) holds.
+
+(c) $\operatorname{med}(0.2,\,0.3,\,\tfrac13,\,\tfrac23,\,0.7)=\tfrac13$, with reports $0,0,1$. Truthful reports give $0.4$. Once everyone manipulates, the mean rule yields exactly the outcome of a median rule with phantom voters, the kind of rule that part (c) shows to be strategy-proof.
+@@ note $\succ_{-i}$
+các lá phiếu của mọi người trừ $i$
+===
+the ballots of everyone except $i$
+@@ note $R$
+tập các phương án mà $f$ có thể chọn
+===
+the set of alternatives that $f$ can choose
+@@ src reny-2001 | Theorem A, p. 100; Proposition, p. 104; Corollary (Gibbard–Satterthwaite) | - | 105 | - | verified
+@@ src osborne-rubinstein-micro | Proposition 20.2 (Gibbard–Satterthwaite) | - | 340 | 20 | verified
+@@ src elkind-lackner-peters-2022 | Theorem 3.7 (Moulin) | 17 | - | 3.2 | verified
+@@ src renault-trannoy-2005 | Proposition 3.1 (equilibrium outcome as a median) | 10 | 10 | - | verified
+@@ src gibbard-1973 | Manipulation of voting schemes | - | 587 | - | to_check
+@@ src satterthwaite-1975 | Strategy-proofness and Arrow's conditions | - | 187 | - | to_check
+@@ src moulin-1980 | Medians with fixed ballots | - | 437 | - | to_check
+@@ src brandl-brandt-suksompong-2016 | Gibbard's theorem for anonymous rules | - | - | 3 | verified
+@@ src gibbard-1977 | Random dictatorship | - | 665 | - | to_check

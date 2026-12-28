@@ -1,0 +1,376 @@
+@@ id arrow-impossibility | arrow-impossibility | 2 | 2.8 | 1 | preference-utility expected-utility farkas-lemma
+@@ title
+Định lý bất khả Arrow
+===
+Arrow's impossibility theorem
+@@ hook
+Một hội đồng ba người xếp hạng ba dự án. Thứ tự của từng người đều nhất quán. Có cách nào ghép ba thứ tự đó thành một thứ tự chung, dùng được cho mọi hồ sơ, mà không trao toàn quyền cho một người?
+===
+A committee of three ranks three projects. Each member's ranking is consistent. Is there a way to combine the three rankings into one, usable whatever the rankings turn out to be, without handing all the power to one member?
+@@ intuition
+Đa số theo từng cặp là cách ghép tự nhiên nhất. Nhưng ba người với $a\succ b\succ c$, $b\succ c\succ a$, $c\succ a\succ b$ cho một vòng: $a$ thắng $b$, $b$ thắng $c$, $c$ thắng $a$, đều với tỷ số 2:1. Không có thứ tự chung nào ở đây cả.
+
+Định lý Arrow nói khó khăn này không phải lỗi riêng của quy tắc đa số. Tính độc lập bắt mỗi cặp được quyết định riêng, còn tính bắc cầu nối các cặp lại với nhau. Hai đòi hỏi này làm quyền lực lan ra: nhóm nào áp được ý mình ở một cặp thì áp được ở mọi cặp. Rồi nhóm đó co lại được, mỗi lần bỏ đi một phần, cho tới khi còn đúng một người.
+
+Vì vậy có ba lối thoát: nhận ít hồ sơ hơn (sở thích một đỉnh), cho thứ hạng của một cặp phụ thuộc phương án thứ ba (điểm Borda), hoặc dùng nhiều thông tin hơn thứ hạng, như các con số lợi ích so sánh được giữa người với người.
+===
+Pairwise majority is the most natural way to combine rankings. But three people with $a\succ b\succ c$, $b\succ c\succ a$ and $c\succ a\succ b$ produce a cycle: $a$ beats $b$, $b$ beats $c$ and $c$ beats $a$, each by 2 to 1. There is no common ranking here at all.
+
+Arrow's theorem says that this is not a defect of majority rule alone. Independence forces every pair to be decided on its own, and transitivity ties the pairs together. The two demands make power spread: a group that can impose its view on one pair can impose it on every pair. Then the group can be shrunk, a part at a time, until exactly one person is left.
+
+This leaves three ways out: admit fewer profiles (single-peaked preferences), let the ranking of a pair depend on a third option (Borda points), or use more information than rankings, such as utility numbers that can be compared between people.
+@@ def hồ sơ sở thích | preference profile
+$X$ là tập phương án, $N=\{1,\dots,n\}$ là tập cử tri. $\mathcal R$ là tập các quan hệ đầy đủ và bắc cầu trên $X$, cho phép bàng quan. $\mathcal L\subseteq\mathcal R$ là tập các thứ tự chặt: với $x\ne y$ luôn có $x\succ y$ hoặc $y\succ x$. Hồ sơ là một bộ $(\succsim_1,\dots,\succsim_n)$.
+===
+$X$ is the set of alternatives and $N=\{1,\dots,n\}$ the set of voters. $\mathcal R$ is the set of complete and transitive relations on $X$, with indifference allowed. $\mathcal L\subseteq\mathcal R$ is the set of strict orders: for $x\ne y$ either $x\succ y$ or $y\succ x$. A profile is a list $(\succsim_1,\dots,\succsim_n)$.
+@@ def quy tắc gộp | aggregation rule
+$F$ gán cho mỗi hồ sơ trong miền $\mathcal D\subseteq\mathcal R^n$ một quan hệ đầy đủ $\succsim$ trên $X$, gọi là thứ hạng xã hội. $x\succ y$ nghĩa là $x\succsim y$ và không có $y\succsim x$; $x\sim y$ nghĩa là có cả hai chiều.
+===
+$F$ assigns to each profile in the domain $\mathcal D\subseteq\mathcal R^n$ a complete relation $\succsim$ on $X$, called the social ranking. $x\succ y$ means $x\succsim y$ and not $y\succsim x$; $x\sim y$ means that both directions hold.
+@@ def nhà độc tài | dictator
+Cử tri $d$ sao cho ở mọi hồ sơ và với mọi cặp $x,y$: $x\succ_dy$ kéo theo $x\succ y$.
+===
+A voter $d$ such that at every profile and for every pair $x,y$, $x\succ_dy$ implies $x\succ y$.
+@@ def nhóm quyết định | decisive group
+Nhóm $G\subseteq N$ **quyết định** cặp có thứ tự $(x,y)$ nếu $x\succ y$ ở mọi hồ sơ mà mọi người trong $G$ có $x\succ_iy$. $G$ **quyết định yếu** cặp $(x,y)$ nếu $x\succ y$ ở mọi hồ sơ mà mọi người trong $G$ có $x\succ_iy$ và mọi người ngoài $G$ có $y\succ_ix$. Nhà độc tài là nhóm một người quyết định mọi cặp.
+===
+A group $G\subseteq N$ is **decisive** over the ordered pair $(x,y)$ if $x\succ y$ at every profile in which all members of $G$ have $x\succ_iy$. $G$ is **weakly decisive** over $(x,y)$ if $x\succ y$ at every profile in which all members of $G$ have $x\succ_iy$ and everyone outside $G$ has $y\succ_ix$. A dictator is a one-person group that is decisive over every pair.
+@@ def đa số theo từng cặp, điểm Borda, một đỉnh | pairwise majority, Borda points, single-peaked
+**Đa số:** $x\succsim y$ khi số người có $x\succ_iy$ không ít hơn số người có $y\succ_ix$. **Borda** (sở thích chặt, $X$ hữu hạn): từ mỗi cử tri, $x$ nhận số điểm bằng số phương án đứng dưới $x$; xếp theo tổng điểm. **Một đỉnh:** đặt $X$ trên một trục. Thứ tự chặt $\succ_i$ là một đỉnh nếu với mọi ba phương án, phương án nằm giữa trên trục không đứng cuối trong ba.
+===
+**Majority:** $x\succsim y$ when at least as many people have $x\succ_iy$ as have $y\succ_ix$. **Borda** (strict preferences, finite $X$): from each voter $x$ receives as many points as there are alternatives ranked below $x$; rank by total points. **Single-peaked:** place $X$ on an axis. A strict order $\succ_i$ is single-peaked if, for every three alternatives, the one in the middle of the axis is not ranked last of the three.
+@@ statement
+Bốn yêu cầu đối với quy tắc gộp $F$:
+
+**U (nhận mọi hồ sơ).** $\mathcal D=\mathcal R^n$ hoặc $\mathcal D=\mathcal L^n$.
+
+**T (bắc cầu).** Thứ hạng xã hội bắc cầu ở mọi hồ sơ trong $\mathcal D$.
+
+**P (Pareto yếu).** Nếu $x\succ_iy$ với mọi $i$ thì $x\succ y$.
+
+**IIA (độc lập).** Nếu ở hai hồ sơ trong $\mathcal D$ mỗi cử tri xếp $x$ và $y$ như nhau, thì hai hồ sơ cho cùng thứ hạng xã hội giữa $x$ và $y$.
+
+(a) **Arrow.** Cho $X$ có ít nhất ba phương án và $N$ hữu hạn. Nếu $F$ thỏa U, T, P và IIA thì có nhà độc tài. Trên $\mathcal D=\mathcal L^n$, các quy tắc thỏa cả bốn yêu cầu là đúng $n$ quy tắc chép lại thứ tự của một cử tri cố định.
+
+(b) **Không yêu cầu nào thừa.** Cho $X$ hữu hạn có ít nhất ba phương án, $n\ge3$ lẻ, sở thích cá nhân chặt. Bốn quy tắc sau không có nhà độc tài, và mỗi quy tắc vi phạm đúng một yêu cầu: đa số theo từng cặp chỉ nhận hồ sơ một đỉnh trên một trục cố định (U); điểm Borda trên $\mathcal L^n$ (IIA); một thứ tự chặt cố định cho mọi hồ sơ (P); đa số theo từng cặp trên $\mathcal L^n$ (T).
+
+(c) **Hai phương án: May.** Cho $X=\{x,y\}$ và $\mathcal D=\mathcal R^n$. Ghi $D_i=1,0,-1$ khi cử tri $i$ có $x\succ_iy$, $x\sim_iy$, $y\succ_ix$, và ghi kết quả xã hội $f(D)\in\{1,0,-1\}$ theo cùng cách. Đa số $f(D)=\operatorname{sign}\sum_iD_i$ là quy tắc duy nhất **ẩn danh** ($f$ không đổi khi hoán vị các $D_i$), **trung lập** ($f(-D)=-f(D)$) và **đáp ứng dương** (nếu $f(D)\ge0$, $D'\ge D$, $D'\ne D$ thì $f(D')=1$).
+
+(d) **Vô hạn cử tri.** Khi $N$ vô hạn, có quy tắc thỏa U, T, P, IIA mà không có nhà độc tài (Fishburn 1970). (Trích dẫn. Bài tập 4 dựng một quy tắc như vậy từ một siêu lọc.)
+
+(e) **Nhiều thông tin hơn thứ hạng: Harsanyi (1955).** Cho $X$ hữu hạn. Mỗi người $i$ và xã hội có sở thích trên tập xổ số $\Delta(X)$ thỏa ba tiên đề A1, A2, A3 của thẻ Lợi ích kỳ vọng, với hàm lợi ích $u_1,\dots,u_n$ và $w$. Nếu $p\succsim_iq$ với mọi $i$ luôn kéo theo $p\succsim q$, thì có $a_1,\dots,a_n\ge0$ và $b\in\mathbb{R}$ sao cho $w(x)=\sum_ia_iu_i(x)+b$ với mọi $x\in X$.
+===
+Four requirements on an aggregation rule $F$:
+
+**U (all profiles).** $\mathcal D=\mathcal R^n$ or $\mathcal D=\mathcal L^n$.
+
+**T (transitivity).** The social ranking is transitive at every profile in $\mathcal D$.
+
+**P (weak Pareto).** If $x\succ_iy$ for all $i$, then $x\succ y$.
+
+**IIA (independence).** If every voter ranks $x$ against $y$ in the same way at two profiles in $\mathcal D$, the two profiles give the same social ranking of $x$ against $y$.
+
+(a) **Arrow.** Let $X$ have at least three alternatives and let $N$ be finite. If $F$ satisfies U, T, P and IIA, there is a dictator. On $\mathcal D=\mathcal L^n$ the rules that satisfy all four requirements are exactly the $n$ rules that copy the order of one fixed voter.
+
+(b) **No requirement is redundant.** Let $X$ be finite with at least three alternatives, $n\ge3$ odd, and individual preferences strict. The following four rules have no dictator, and each violates exactly one requirement: pairwise majority that admits only profiles that are single-peaked on a fixed axis (U); Borda points on $\mathcal L^n$ (IIA); one fixed strict order for every profile (P); pairwise majority on $\mathcal L^n$ (T).
+
+(c) **Two alternatives: May.** Let $X=\{x,y\}$ and $\mathcal D=\mathcal R^n$. Write $D_i=1,0,-1$ when voter $i$ has $x\succ_iy$, $x\sim_iy$, $y\succ_ix$, and write the social result $f(D)\in\{1,0,-1\}$ in the same way. Majority, $f(D)=\operatorname{sign}\sum_iD_i$, is the only rule that is **anonymous** ($f$ does not change when the $D_i$ are permuted), **neutral** ($f(-D)=-f(D)$) and **positively responsive** (if $f(D)\ge0$, $D'\ge D$ and $D'\ne D$, then $f(D')=1$).
+
+(d) **Infinitely many voters.** When $N$ is infinite, some rule satisfies U, T, P and IIA and has no dictator (Fishburn 1970). (Cited. Exercise 4 builds such a rule from an ultrafilter.)
+
+(e) **More information than rankings: Harsanyi (1955).** Let $X$ be finite. Each person $i$ and society have preferences over the set of lotteries $\Delta(X)$ that satisfy the axioms A1, A2 and A3 of the card on expected utility, with utility functions $u_1,\dots,u_n$ and $w$. If $p\succsim_iq$ for all $i$ always implies $p\succsim q$, then there are $a_1,\dots,a_n\ge0$ and $b\in\mathbb{R}$ with $w(x)=\sum_ia_iu_i(x)+b$ for all $x\in X$.
+@@ cond domain | Nhận mọi hồ sơ (U) | All profiles are admitted (U)
+@@ role
+Chứng minh tự dựng hồ sơ: đặt phương án thứ ba vào đúng chỗ để chuyển quyền quyết định từ cặp này sang cặp khác.
+===
+The proof builds its own profiles: it places a third alternative where it is needed to carry decisive power from one pair to another.
+@@ counter
+Viết $abc$ cho $a\succ b\succ c$. Trục $a,b,c$; chỉ nhận bốn thứ tự một đỉnh $abc$, $bac$, $bca$, $cba$. Với ba cử tri $abc$, $bca$, $cba$: $b$ thắng $a$, $b$ thắng $c$, $c$ thắng $a$, đều 2:1, nên xã hội xếp $bca$. Ở cả $4^3=64$ hồ sơ, đa số cho một thứ tự bắc cầu, thỏa P và IIA. Không ai độc tài: người đứng một mình luôn thua 2:1.
+===
+Write $abc$ for $a\succ b\succ c$. Take the axis $a,b,c$ and admit only the four single-peaked orders $abc$, $bac$, $bca$, $cba$. With three voters $abc$, $bca$, $cba$, $b$ beats $a$, $b$ beats $c$ and $c$ beats $a$, each by 2 to 1, so society ranks $bca$. At all $4^3=64$ profiles majority gives a transitive order and satisfies P and IIA. There is no dictator: a person who stands alone always loses 2 to 1.
+@@ weaker
+Trên $\mathcal L^n$, chứng minh chỉ dùng các hồ sơ mà mỗi cử tri đặt ba phương án lên đầu theo thứ tự tùy ý, phần còn lại xếp cố định. Miền nào trong $\mathcal L^n$ chứa mọi hồ sơ kiểu đó thì định lý vẫn đúng. Theo hướng ngược lại, với $n$ lẻ và sở thích chặt, đa số vẫn bắc cầu khi trong mỗi bộ ba có một phương án mà không ai xếp đầu, hoặc không ai xếp giữa, hoặc không ai xếp cuối (Sen 1966, trích dẫn). Một đỉnh là trường hợp không ai xếp cuối.
+===
+On $\mathcal L^n$ the proof uses only profiles in which each voter puts three alternatives on top in any order and leaves the rest in a fixed order. The theorem holds on every domain inside $\mathcal L^n$ that contains all profiles of this kind. In the other direction, with $n$ odd and strict preferences, majority is still transitive when each triple contains an alternative that nobody ranks first, or nobody ranks in the middle, or nobody ranks last (Sen 1966, cited). Single-peakedness is the case in which nobody ranks it last.
+@@ cond iia | Độc lập với phương án thứ ba (IIA) | Independence of third alternatives (IIA)
+@@ role
+Kết quả của một cặp ở một hồ sơ dựng sẵn được chép sang mọi hồ sơ có cùng thứ hạng cá nhân trên cặp đó.
+===
+The result for a pair at one constructed profile carries over to every profile with the same individual rankings of that pair.
+@@ counter
+Điểm Borda 2, 1, 0 với ba cử tri $abc$, $abc$, $bca$: $a$ được 4, $b$ được 4, $c$ được 1, nên $a\sim b$. Cử tri thứ ba đổi thành $bac$: điểm là 5, 4, 0, nên $a\succ b$. Không ai đổi ý về $a$ và $b$; chỉ có $c$ dời chỗ.
+===
+Borda points 2, 1, 0 with three voters $abc$, $abc$, $bca$: $a$ gets 4, $b$ gets 4 and $c$ gets 1, so $a\sim b$. The third voter changes to $bac$: the points are 5, 4, 0, so $a\succ b$. Nobody changed their mind about $a$ and $b$; only $c$ moved.
+@@ weaker
+Maskin (2025) thay IIA bằng một điều kiện yếu hơn, cho phép thứ hạng của một cặp tính tới cường độ sở thích, và cùng một số tiên đề khác thu được đúng quy tắc Borda. (Trích dẫn.) Một lối khác là lấy đầu vào là các con số lợi ích. Quy tắc xếp theo tổng $\sum_iu_i$ chỉ cần các con số tại $x$ và $y$ để xếp $x$ với $y$. Nhưng nó cần so sánh lợi ích giữa người với người: trên $\{x,y\}$, $u_1=(1,0)$ và $u_2=(0,3)$ cho $y$ đứng trên; thay $u_2$ bằng $(0,\tfrac12)$, vẫn cùng thứ hạng cá nhân, thì $x$ đứng trên.
+===
+Maskin (2025) replaces IIA by a weaker condition that lets the ranking of a pair take account of preference intensity and, together with some other axioms, obtains exactly the Borda rule. (Cited.) Another way is to take utility numbers as the input. Ranking by the sum $\sum_iu_i$ needs only the numbers at $x$ and at $y$ to rank $x$ against $y$. But it requires comparing utility between people: on $\{x,y\}$, $u_1=(1,0)$ and $u_2=(0,3)$ put $y$ on top; replace $u_2$ by $(0,\tfrac12)$, which has the same individual ranking, and $x$ is on top.
+@@ cond pareto | Pareto yếu (P) | Weak Pareto (P)
+@@ role
+Cho nhóm quyết định đầu tiên, là cả $N$, và cho biết xã hội xếp phương án thứ ba ở đâu khi mọi người cùng xếp nó trên, hoặc cùng xếp nó dưới.
+===
+It supplies the first decisive group, all of $N$, and tells where society places the third alternative when everyone puts it above, or everyone puts it below.
+@@ counter
+Xã hội luôn xếp $abc$, bất kể ai nghĩ gì. U, T, IIA đều đúng và không ai độc tài. Khi cả ba cử tri xếp $cba$, xã hội vẫn đặt $a$ trên $c$.
+===
+Society always ranks $abc$, whatever people think. U, T and IIA hold and nobody is a dictator. When all three voters rank $cba$, society still puts $a$ above $c$.
+@@ weaker
+Wilson (1972) giữ U, T, IIA và thay P bằng: với mọi $x\ne y$ có một hồ sơ cho $x\succsim y$. Khi đó quy tắc là độc tài, hoặc độc tài ngược (xã hội luôn nói ngược một người), hoặc luôn bàng quan. (Trích dẫn.)
+===
+Wilson (1972) keeps U, T and IIA and replaces P by: for all $x\ne y$ some profile gives $x\succsim y$. The rule is then dictatorial, or inversely dictatorial (society always says the opposite of one person), or always indifferent. (Cited.)
+@@ cond - | Thứ hạng xã hội bắc cầu (T) | The social ranking is transitive (T)
+@@ role
+Nối các cặp với nhau. Bỏ nó thì mỗi cặp có thể được quyết định riêng bằng đa số.
+===
+It ties the pairs together. Without it each pair can be settled on its own by majority.
+@@ counter
+Ba cử tri $abc$, $bca$, $cab$ (nghịch lý Condorcet). $a$ thắng $b$ nhờ cử tri 1 và 3, $b$ thắng $c$ nhờ 1 và 2, $c$ thắng $a$ nhờ 2 và 3. Đa số thỏa U, P, IIA, không có nhà độc tài, và cho một vòng.
+===
+Three voters $abc$, $bca$, $cab$ (the Condorcet paradox). $a$ beats $b$ through voters 1 and 3, $b$ beats $c$ through 1 and 2, $c$ beats $a$ through 2 and 3. Majority satisfies U, P and IIA, has no dictator, and gives a cycle.
+@@ weaker
+Chỉ đòi phần chặt $\succ$ bắc cầu thì không còn nhà độc tài, nhưng có một nhóm đầu sỏ: nhóm này cùng muốn gì thì được nấy, và mỗi thành viên có quyền phủ quyết (Gibbard 1969, trích dẫn). Quy tắc $x\succ y$ khi mọi người đều có $x\succ_iy$, còn lại là $x\sim y$, là ví dụ: nhóm đầu sỏ là $N$.
+===
+If only the strict part $\succ$ has to be transitive, there need not be a dictator, but there is an oligarchy: what its members jointly want they get, and each member has a veto (Gibbard 1969, cited). An example is the rule $x\succ y$ when everyone has $x\succ_iy$ and $x\sim y$ otherwise: the oligarchy is $N$.
+@@ cond - | Ít nhất ba phương án, hữu hạn cử tri | At least three alternatives, finitely many voters
+@@ role
+Phương án thứ ba là chiếc cầu giữa các cặp. Số cử tri hữu hạn thì việc thu nhỏ nhóm phải dừng lại.
+===
+The third alternative is the bridge between pairs. With finitely many voters the shrinking of the group has to stop.
+@@ counter
+Hai phương án, ba cử tri, đa số: $D=(1,1,-1)$ cho $f=1$ và $D=(-1,-1,1)$ cho $f=-1$. Cả bốn yêu cầu đều đúng, và ai đứng một mình cũng thua. Vô hạn cử tri: phần (d) và bài tập 4.
+===
+Two alternatives, three voters, majority: $D=(1,1,-1)$ gives $f=1$ and $D=(-1,-1,1)$ gives $f=-1$. All four requirements hold, and anyone who stands alone loses. Infinitely many voters: part (d) and exercise 4.
+@@ sketch
+Quyền lực lan ra rồi co lại. Bước 1: nếu một nhóm thắng ở một cặp khi mọi người khác chống lại, thì nhờ phương án thứ ba làm cầu, nhóm đó quyết định mọi cặp. Bước 2: lấy nhóm quyết định nhỏ nhất, chia làm hai phần và xét một hồ sơ kiểu Condorcet. Một trong hai phần phải thắng ở một cặp khi mọi người khác chống lại, nên nhóm nhỏ nhất chỉ có một người. Các phần (b), (c) kiểm tra trực tiếp. Phần (e) là bổ đề Farkas áp dụng cho hiệu của hai xổ số.
+===
+Power spreads and then shrinks. Step 1: if a group wins on one pair against the opposition of everyone else, then, with a third alternative as a bridge, it is decisive over every pair. Step 2: take the smallest decisive group, split it in two and look at a profile of the Condorcet type. One of the two parts must win on some pair against everyone else, so the smallest group has a single member. Parts (b) and (c) are checked directly. Part (e) is the Farkas lemma applied to differences of two lotteries.
+@@ step 1,2,3,4,5
+**Bước 1.** Cho $F$ thỏa U, T, P, IIA và $X$ có ít nhất ba phương án. Nếu $G$ quyết định yếu một cặp $(x,y)$ thì $G$ quyết định mọi cặp.
+--
+Lấy $z\notin\{x,y\}$.
+
+*Từ $(x,y)$ sang $(x,z)$.* Xét một hồ sơ bất kỳ mà mọi người trong $G$ có $x\succ_iz$. Dựng một hồ sơ mới, giữ nguyên cách mỗi người xếp $x$ với $z$: người trong $G$ xếp $x\succ_iy\succ_iz$; người ngoài $G$ đặt $y$ trên cả $x$ và $z$; các phương án khác nằm dưới cùng theo một thứ tự cố định. Ở hồ sơ mới, $x\succ y$ vì $G$ quyết định yếu $(x,y)$, và $y\succ z$ vì mọi người đều xếp $y$ trên $z$ (P). Theo T, $x\succ z$. Theo IIA, $x\succ z$ ở hồ sơ ban đầu. Vậy $G$ quyết định $(x,z)$.
+
+*Từ $(x,y)$ sang $(z,y)$.* Xét một hồ sơ bất kỳ mà mọi người trong $G$ có $z\succ_iy$. Dựng hồ sơ mới, giữ nguyên cách mỗi người xếp $z$ với $y$: người trong $G$ xếp $z\succ_ix\succ_iy$; người ngoài $G$ đặt $x$ dưới cả $y$ và $z$. Khi đó $z\succ x$ theo P, $x\succ y$ vì $G$ quyết định yếu $(x,y)$, nên $z\succ y$ theo T, và IIA chuyển kết quả về hồ sơ ban đầu.
+
+Quyết định thì quyết định yếu, nên hai phép chuyển lặp lại được: từ $(x,z)$ sang $(y,z)$, từ $(y,z)$ sang $(y,x)$, từ $(z,y)$ sang $(z,x)$, và từ $(x,z)$ về $(x,y)$. Vậy $G$ quyết định cả sáu cặp của $\{x,y,z\}$, với mọi $z$. Cho $(u,v)$ bất kỳ, $u\ne v$. Nếu $u$ hoặc $v$ thuộc $\{x,y\}$, cặp này nằm trong một bộ ba $\{x,y,z\}$. Nếu không, $G$ quyết định $(x,u)$, và lập luận trên áp dụng cho bộ ba $\{x,u,v\}$.
+===
+**Step 1.** Let $F$ satisfy U, T, P and IIA and let $X$ have at least three alternatives. If $G$ is weakly decisive over one pair $(x,y)$, then $G$ is decisive over every pair.
+--
+Take $z\notin\{x,y\}$.
+
+*From $(x,y)$ to $(x,z)$.* Consider any profile in which all members of $G$ have $x\succ_iz$. Build a new profile that keeps each person's ranking of $x$ against $z$: members of $G$ rank $x\succ_iy\succ_iz$; people outside $G$ put $y$ above both $x$ and $z$; all other alternatives go to the bottom in a fixed order. At the new profile $x\succ y$ because $G$ is weakly decisive over $(x,y)$, and $y\succ z$ because everyone ranks $y$ above $z$ (P). By T, $x\succ z$. By IIA, $x\succ z$ at the original profile. So $G$ is decisive over $(x,z)$.
+
+*From $(x,y)$ to $(z,y)$.* Consider any profile in which all members of $G$ have $z\succ_iy$. Build a new profile that keeps each person's ranking of $z$ against $y$: members of $G$ rank $z\succ_ix\succ_iy$; people outside $G$ put $x$ below both $y$ and $z$. Then $z\succ x$ by P, $x\succ y$ because $G$ is weakly decisive over $(x,y)$, hence $z\succ y$ by T, and IIA carries the result back to the original profile.
+
+A decisive group is weakly decisive, so the two moves can be repeated: from $(x,z)$ to $(y,z)$, from $(y,z)$ to $(y,x)$, from $(z,y)$ to $(z,x)$, and from $(x,z)$ back to $(x,y)$. So $G$ is decisive over all six pairs of $\{x,y,z\}$, for every $z$. Let $(u,v)$ be any pair with $u\ne v$. If $u$ or $v$ belongs to $\{x,y\}$, the pair lies in some triple $\{x,y,z\}$. If not, $G$ is decisive over $(x,u)$, and the argument above applies to the triple $\{x,u,v\}$.
+@@ step 1,2,3,4,5
+**Bước 2.** (a): một người quyết định mọi cặp.
+--
+Theo P, $N$ quyết định mọi cặp. Nhóm rỗng thì không: nếu nó quyết định cả $(x,y)$ lẫn $(y,x)$ thì $x\succ y$ và $y\succ x$ ở cùng một hồ sơ. Vì $N$ hữu hạn, có một nhóm $G$ ít người nhất trong các nhóm quyết định mọi cặp, và $|G|\ge1$. Giả sử $|G|\ge2$. Chia $G=A\cup B$ với $A$, $B$ khác rỗng và rời nhau. Lấy ba phương án $x,y,z$ và hồ sơ
+
+$$A:\ x\succ y\succ z,\qquad B:\ y\succ z\succ x,\qquad N\setminus G:\ z\succ x\succ y,$$
+
+các phương án khác nằm dưới cùng. $G$ quyết định $(y,z)$, nên $y\succ z$. Thứ hạng xã hội đầy đủ, nên có hai trường hợp.
+
+Nếu $x\succ z$: chỉ người trong $A$ xếp $x$ trên $z$, mọi người khác xếp $z$ trên $x$. Theo IIA, $A$ quyết định yếu $(x,z)$. Theo bước 1, $A$ quyết định mọi cặp, trái với cách chọn $G$.
+
+Nếu $z\succsim x$: cùng với $y\succ z$, T cho $y\succ x$. Chỉ người trong $B$ xếp $y$ trên $x$. Vậy $B$ quyết định yếu $(y,x)$, và lại quyết định mọi cặp, trái với cách chọn $G$.
+
+Vậy $G=\{d\}$, và $d$ là nhà độc tài. Trên $\mathcal L^n$, với $x\ne y$ luôn có $x\succ_dy$ hoặc $y\succ_dx$, nên thứ hạng xã hội trùng với $\succ_d$. Ngược lại, quy tắc chép lại $\succ_d$ thỏa T vì $\succ_d$ bắc cầu, thỏa P vì $d$ là một trong mọi người, và thỏa IIA vì nó chỉ đọc $\succ_d$ trên từng cặp.
+===
+**Step 2.** (a): one person is decisive over every pair.
+--
+By P, $N$ is decisive over every pair. The empty group is not: if it were decisive over both $(x,y)$ and $(y,x)$, then $x\succ y$ and $y\succ x$ at the same profile. Since $N$ is finite, among the groups that are decisive over every pair there is one, $G$, with the fewest members, and $|G|\ge1$. Suppose $|G|\ge2$. Split $G=A\cup B$ with $A$ and $B$ nonempty and disjoint. Take three alternatives $x,y,z$ and the profile
+
+$$A:\ x\succ y\succ z,\qquad B:\ y\succ z\succ x,\qquad N\setminus G:\ z\succ x\succ y,$$
+
+with all other alternatives at the bottom. $G$ is decisive over $(y,z)$, so $y\succ z$. The social ranking is complete, so there are two cases.
+
+If $x\succ z$: only members of $A$ rank $x$ above $z$, and everyone else ranks $z$ above $x$. By IIA, $A$ is weakly decisive over $(x,z)$. By step 1, $A$ is decisive over every pair, against the choice of $G$.
+
+If $z\succsim x$: together with $y\succ z$, T gives $y\succ x$. Only members of $B$ rank $y$ above $x$. So $B$ is weakly decisive over $(y,x)$ and again decisive over every pair, against the choice of $G$.
+
+Hence $G=\{d\}$ and $d$ is a dictator. On $\mathcal L^n$, for $x\ne y$ either $x\succ_dy$ or $y\succ_dx$, so the social ranking coincides with $\succ_d$. Conversely, the rule that copies $\succ_d$ satisfies T because $\succ_d$ is transitive, P because $d$ is one of all the people, and IIA because it only reads $\succ_d$ on each pair.
+@@ step
+**Bước 3.** (b).
+--
+*Đa số trên miền một đỉnh.* $n$ lẻ và sở thích chặt, nên mỗi cặp có đúng một bên thắng. Một quan hệ như vậy bắc cầu khi không có vòng ba phương án: nếu $x\succ y\succ z$ mà không có $x\succ z$ thì $z\succ x$. Cho $l,m,r$ theo thứ tự trên trục. Giả sử $l\succ m\succ r\succ l$. Đa số cử tri có $l\succ_im$. Vì $m$ không đứng cuối, những người này có $m\succ_ir$, do đó $l\succ_ir$. Vậy $l$ thắng $r$, mâu thuẫn. Vòng ngược lại $r\succ m\succ l\succ r$ bị loại theo cùng cách, đổi vai $l$ và $r$. P đúng vì bên được mọi người chọn thắng $n:0$. IIA đúng vì chỉ đếm phiếu trên từng cặp. Không ai độc tài: khi $d$ xếp theo trục từ trái sang phải và mọi người khác xếp từ phải sang trái, $d$ thua ở mọi cặp.
+
+*Borda.* Xếp theo tổng điểm thì bắc cầu. Nếu $x\succ_iy$ thì mọi phương án dưới $y$ cũng dưới $x$, và chính $y$ dưới $x$, nên $x$ hơn $y$ ít nhất một điểm từ cử tri $i$. Vậy P đúng. IIA sai: cho $\frac{n+1}2$ cử tri xếp $a\succ b\succ c$ và $\frac{n-1}2$ cử tri xếp $b\succ c\succ a$, các phương án khác nằm dưới. Điểm của $a$ trừ điểm của $b$ là $\frac{n+1}2-2\cdot\frac{n-1}2=\frac{3-n}2\le0$. Khi nhóm sau đổi thành $b\succ a\succ c$, hiệu đó là $\frac{n+1}2-\frac{n-1}2=1$. Không ai độc tài: nếu $d$ xếp $x$ ngay trên $y$ còn mọi người khác đặt $y$ đầu, $x$ cuối, thì $y$ hơn $x$ đúng $(n-1)(|X|-1)-1>0$ điểm.
+
+*Thứ tự cố định* thỏa T và IIA vì kết quả không phụ thuộc hồ sơ. Khi mọi cử tri xếp ngược lại, mọi ý kiến đều bị gạt: P sai, và không ai độc tài.
+
+*Đa số trên $\mathcal L^n$* thỏa P và IIA như trên, và người đứng một mình thua $1:n-1$. T sai: lấy $abc$, $bca$, $cab$, rồi thêm $\frac{n-3}2$ cặp cử tri có thứ tự ngược nhau. Các cặp thêm vào triệt tiêu nhau, nên vòng vẫn còn.
+===
+**Step 3.** (b).
+--
+*Majority on the single-peaked domain.* With $n$ odd and strict preferences each pair has exactly one winner. Such a relation is transitive when no three alternatives form a cycle: if $x\succ y\succ z$ and not $x\succ z$, then $z\succ x$. Let $l,m,r$ be in this order on the axis. Suppose $l\succ m\succ r\succ l$. A majority of voters have $l\succ_im$. Since $m$ is not ranked last, these voters have $m\succ_ir$ and therefore $l\succ_ir$. So $l$ beats $r$, a contradiction. The opposite cycle $r\succ m\succ l\succ r$ is excluded in the same way with $l$ and $r$ exchanged. P holds because an alternative that everyone prefers wins $n$ to $0$. IIA holds because only votes on the pair are counted. Nobody is a dictator: when $d$ ranks from left to right along the axis and everyone else from right to left, $d$ loses on every pair.
+
+*Borda.* Ranking by total points is transitive. If $x\succ_iy$, every alternative below $y$ is below $x$, and $y$ itself is below $x$, so $x$ gets at least one more point than $y$ from voter $i$. Hence P holds. IIA fails: let $\frac{n+1}2$ voters rank $a\succ b\succ c$ and $\frac{n-1}2$ voters rank $b\succ c\succ a$, with all other alternatives below. The points of $a$ minus the points of $b$ are $\frac{n+1}2-2\cdot\frac{n-1}2=\frac{3-n}2\le0$. When the second group changes to $b\succ a\succ c$, the difference is $\frac{n+1}2-\frac{n-1}2=1$. Nobody is a dictator: if $d$ ranks $x$ just above $y$ and everyone else puts $y$ first and $x$ last, $y$ leads $x$ by exactly $(n-1)(|X|-1)-1>0$ points.
+
+*A fixed order* satisfies T and IIA because the result does not depend on the profile. When all voters have the opposite order, every opinion is overruled: P fails, and nobody is a dictator.
+
+*Majority on $\mathcal L^n$* satisfies P and IIA as above, and a person who stands alone loses $1$ to $n-1$. T fails: take $abc$, $bca$, $cab$ and add $\frac{n-3}2$ pairs of voters with opposite orders. The added pairs cancel, so the cycle remains.
+@@ step
+**Bước 4.** (c).
+--
+Đa số ẩn danh và trung lập. Nó đáp ứng dương: nếu $\sum_iD_i\ge0$, $D'\ge D$ và $D'\ne D$ thì $\sum_iD'_i\ge\sum_iD_i+1>0$.
+
+Ngược lại, cho $f$ có ba tính chất. Theo tính ẩn danh, $f(D)$ chỉ phụ thuộc $n_+$ và $n_-$, số phiếu bằng $1$ và bằng $-1$. Nếu $n_+=n_-$ thì $-D$ là một hoán vị của $D$, nên $f(D)=f(-D)=-f(D)$ và $f(D)=0$. Nếu $n_+>n_-$, đổi $n_+-n_-$ phiếu $1$ thành $0$ để được $D^0$. Khi đó $f(D^0)=0$, $D\ge D^0$ và $D\ne D^0$, nên $f(D)=1$. Nếu $n_+<n_-$, tính trung lập cho $f(D)=-f(-D)=-1$.
+===
+**Step 4.** (c).
+--
+Majority is anonymous and neutral. It is positively responsive: if $\sum_iD_i\ge0$, $D'\ge D$ and $D'\ne D$, then $\sum_iD'_i\ge\sum_iD_i+1>0$.
+
+Conversely, let $f$ have the three properties. By anonymity $f(D)$ depends only on $n_+$ and $n_-$, the numbers of votes equal to $1$ and to $-1$. If $n_+=n_-$, then $-D$ is a permutation of $D$, so $f(D)=f(-D)=-f(D)$ and $f(D)=0$. If $n_+>n_-$, change $n_+-n_-$ votes from $1$ to $0$ to obtain $D^0$. Then $f(D^0)=0$, $D\ge D^0$ and $D\ne D^0$, so $f(D)=1$. If $n_+<n_-$, neutrality gives $f(D)=-f(-D)=-1$.
+@@ step
+**Bước 5.** (e).
+--
+Coi các hàm trên $X$ là véctơ trong $\mathbb{R}^{|X|}$ và $\mathbf 1=(1,\dots,1)$. Cho $m\in\mathbb{R}^{|X|}$ với $\mathbf 1\cdot m=0$ và $u_i\cdot m\ge0$ với mọi $i$. Cần chỉ ra $w\cdot m\ge0$. Nếu $m=0$ thì đúng. Nếu $m\ne0$, đặt $s=\sum_xm^+(x)=\sum_xm^-(x)>0$, $p=m^+/s$, $q=m^-/s$. Đây là hai xổ số và $p-q=m/s$. Vậy $u_i\cdot p\ge u_i\cdot q$, tức $p\succsim_iq$ với mọi $i$. Theo giả thiết $p\succsim q$, nên $w\cdot m=s\,w\cdot(p-q)\ge0$.
+
+Do đó hệ $-u_i\cdot m\le0$ $(i=1,\dots,n)$, $\mathbf 1\cdot m\le0$, $-\mathbf 1\cdot m\le0$, $w\cdot m<0$ vô nghiệm. Theo thẻ Bổ đề Farkas, phần (c), có $a_i\ge0$ và $b_1,b_2\ge0$ với $-\sum_ia_iu_i+(b_1-b_2)\mathbf 1+w=0$. Đặt $b=b_2-b_1$.
+===
+**Step 5.** (e).
+--
+Treat functions on $X$ as vectors in $\mathbb{R}^{|X|}$ and let $\mathbf 1=(1,\dots,1)$. Let $m\in\mathbb{R}^{|X|}$ satisfy $\mathbf 1\cdot m=0$ and $u_i\cdot m\ge0$ for all $i$. The claim is $w\cdot m\ge0$. It holds if $m=0$. If $m\ne0$, put $s=\sum_xm^+(x)=\sum_xm^-(x)>0$, $p=m^+/s$, $q=m^-/s$. These are two lotteries and $p-q=m/s$. So $u_i\cdot p\ge u_i\cdot q$, that is $p\succsim_iq$ for all $i$. By assumption $p\succsim q$, hence $w\cdot m=s\,w\cdot(p-q)\ge0$.
+
+Therefore the system $-u_i\cdot m\le0$ $(i=1,\dots,n)$, $\mathbf 1\cdot m\le0$, $-\mathbf 1\cdot m\le0$, $w\cdot m<0$ has no solution. By part (c) of the card on the Farkas lemma there are $a_i\ge0$ and $b_1,b_2\ge0$ with $-\sum_ia_iu_i+(b_1-b_2)\mathbf 1+w=0$. Put $b=b_2-b_1$.
+@@ use Định lý Gibbard–Satterthwaite | The Gibbard–Satterthwaite theorem
+Mỗi quy tắc chọn không thao túng được, với ít nhất ba kết quả, sinh ra một quy tắc gộp thỏa T, P và IIA trên các thứ tự chặt. Phần (a) cho ngay nhà độc tài. Xem thẻ Gibbard–Satterthwaite.
+===
+Every choice rule that cannot be manipulated and has at least three outcomes generates an aggregation rule that satisfies T, P and IIA on strict orders. Part (a) then supplies the dictator. See the card on Gibbard–Satterthwaite.
+@@ use Mirrlees (1971), hàm phúc lợi xã hội trong thuế thu nhập tối ưu | Mirrlees (1971), the social welfare function in optimal income taxation
+Nhà hoạch định cực đại hóa một tổng $\int G(u)\,dF$ theo lợi ích của mọi người. Mục tiêu này dùng các con số lợi ích so sánh được giữa người với người. Phần (a) cho biết vì sao phải làm vậy: chỉ với thứ hạng cá nhân thì không có mục tiêu xã hội nào thỏa bốn yêu cầu mà không chép ý một người. Hàm $G$ là một lựa chọn về giá trị, không suy ra được từ sở thích.
+===
+The planner maximizes a sum $\int G(u)\,dF$ over people's utilities. This objective uses utility numbers that are comparable between people. Part (a) explains why: with individual rankings alone, no social objective meets the four requirements without copying one person. The function $G$ is a value judgement and cannot be deduced from preferences.
+@@ use Shepsle và Weingast (1981), cân bằng do cấu trúc tạo ra | Shepsle and Weingast (1981), structure-induced equilibrium
+Vì đa số thuần túy có thể đi vòng, sự ổn định của các quyết định lập pháp được giải thích bằng thể chế: ủy ban nào được đề xuất, thứ tự biểu quyết, quyền sửa đổi. Điểm xuất phát là phản ví dụ cho điều kiện T.
+===
+Because pure majority rule can cycle, the stability of legislative decisions is explained by institutions: which committee may propose, the order of votes, the right to amend. The starting point is the counterexample to condition T.
+@@ pit
+**Nhầm IIA của Arrow với IIA của Nash.** IIA ở đây so hai hồ sơ sở thích trên cùng một tập phương án. Tiên đề cùng tên trong bài toán mặc cả của Nash, cũng như tính chất $\alpha$ ở thẻ Lựa chọn và WARP, giữ sở thích cố định và so hai tập phương án. Tiên đề độc lập của lợi ích kỳ vọng lại là một chuyện khác nữa.
+===
+**Confusing Arrow's IIA with Nash's.** Here IIA compares two preference profiles over the same set of alternatives. The axiom of the same name in Nash's bargaining problem, like property $\alpha$ in the card on choice and WARP, holds preferences fixed and compares two sets of alternatives. The independence axiom of expected utility is something else again.
+@@ pit
+**Đọc định lý như một câu về bỏ phiếu chiến lược.** Trong thẻ này sở thích coi như đã biết, không ai khai báo gì. Câu hỏi ai có lợi khi khai sai thuộc thẻ Gibbard–Satterthwaite.
+===
+**Reading the theorem as a statement about strategic voting.** In this card preferences are taken as known and nobody reports anything. Who gains from misreporting is the subject of the card on Gibbard–Satterthwaite.
+@@ pit
+**Nghĩ rằng đa số luôn đi vòng.** Định lý nói về một quy tắc phải dùng được ở mọi hồ sơ. Ở một hồ sơ cụ thể đa số có thể cho một thứ tự rõ ràng. Với ba cử tri, ba phương án và các thứ tự lấy ngẫu nhiên đều, xác suất có vòng là $\tfrac1{18}$ (bài tập 2).
+===
+**Thinking that majority always cycles.** The theorem is about a rule that has to work at every profile. At a particular profile majority may give a clear order. With three voters, three alternatives and orders drawn uniformly at random, the probability of a cycle is $\tfrac1{18}$ (exercise 2).
+@@ ex 1
+Năm cử tri: ba người xếp $a\succ b\succ c$, hai người xếp $b\succ c\succ a$. (a) Tìm thứ hạng theo đa số từng cặp. (b) Tính điểm Borda (2, 1, 0) và thứ hạng. (c) Hai cử tri sau đổi thành $b\succ a\succ c$. Tính lại cả hai. Quy tắc nào vi phạm IIA, và vì sao?
+===
+Five voters: three rank $a\succ b\succ c$ and two rank $b\succ c\succ a$. (a) Find the pairwise majority ranking. (b) Compute the Borda points (2, 1, 0) and the ranking. (c) The last two voters change to $b\succ a\succ c$. Compute both again. Which rule violates IIA, and why?
+@@ hint
+Ở (c), kiểm tra xem có ai đổi thứ hạng giữa $a$ và $b$ không.
+===
+In (c), check whether anyone changed their ranking of $a$ against $b$.
+@@ sol
+(a) $a$ thắng $b$ 3:2, $b$ thắng $c$ 5:0, $a$ thắng $c$ 3:2. Thứ hạng: $a\succ b\succ c$.
+
+(b) $a$: $3\cdot2=6$. $b$: $3\cdot1+2\cdot2=7$. $c$: $2\cdot1=2$. Thứ hạng: $b\succ a\succ c$, dù $a$ thắng mọi đối thủ trong các cuộc đối đầu.
+
+(c) $a$: $6+2=8$, $b$: $7$, $c$: $0$, nên Borda cho $a\succ b\succ c$. Đa số vẫn cho $a$ thắng $b$ 3:2, $b$ thắng $c$ 5:0, và $a$ thắng $c$ 5:0. Không cử tri nào đổi thứ hạng giữa $a$ và $b$, nhưng Borda đổi thứ hạng xã hội của cặp này. Borda vi phạm IIA. Đa số không vi phạm vì chỉ đếm phiếu trên từng cặp.
+===
+(a) $a$ beats $b$ 3 to 2, $b$ beats $c$ 5 to 0, $a$ beats $c$ 3 to 2. The ranking is $a\succ b\succ c$.
+
+(b) $a$: $3\cdot2=6$. $b$: $3\cdot1+2\cdot2=7$. $c$: $2\cdot1=2$. The ranking is $b\succ a\succ c$, although $a$ beats every rival head to head.
+
+(c) $a$: $6+2=8$, $b$: $7$, $c$: $0$, so Borda gives $a\succ b\succ c$. Majority still has $a$ beating $b$ 3 to 2 and $b$ beating $c$ 5 to 0, and $a$ beats $c$ 5 to 0. No voter changed the ranking of $a$ against $b$, yet Borda changed the social ranking of this pair. Borda violates IIA. Majority does not, because it only counts votes on each pair.
+@@ ex 2
+**Xác suất có vòng Condorcet.** Ba phương án, $n$ cử tri, $n$ lẻ. Mỗi cử tri độc lập nhận một trong sáu thứ tự chặt với xác suất bằng nhau. (a) Tính xác suất đa số có vòng khi $n=3$. (b) Tính giới hạn của xác suất đó khi $n\to\infty$.
+===
+**The probability of a Condorcet cycle.** Three alternatives and $n$ voters, $n$ odd. Each voter independently receives one of the six strict orders with equal probability. (a) Compute the probability that majority cycles when $n=3$. (b) Compute the limit of this probability as $n\to\infty$.
+@@ hint
+(a) Với một thứ tự chặt, nhiều nhất hai trong ba câu $a\succ b$, $b\succ c$, $c\succ a$ là đúng.
+===
+(a) For one strict order at most two of the three statements $a\succ b$, $b\succ c$, $c\succ a$ are true.
+@@ hint
+(b) Nếu $(Z_1,Z_2,Z_3)$ chuẩn, trung bình $0$, tương quan $\rho_{ij}$ với $|\rho_{ij}|<1$, thì $P(Z_1,Z_2,Z_3>0)=\frac18+\frac1{4\pi}\sum_{i<j}\arcsin\rho_{ij}$.
+===
+(b) If $(Z_1,Z_2,Z_3)$ is normal with mean $0$ and correlations $\rho_{ij}$, $|\rho_{ij}|<1$, then $P(Z_1,Z_2,Z_3>0)=\frac18+\frac1{4\pi}\sum_{i<j}\arcsin\rho_{ij}$.
+@@ sol
+(a) Vòng $a\succ b\succ c\succ a$ cần mỗi câu trong ba câu $a\succ b$, $b\succ c$, $c\succ a$ được ít nhất hai cử tri ủng hộ, tức ít nhất sáu lượt ủng hộ. Mỗi cử tri ủng hộ nhiều nhất hai câu, nên mỗi người ủng hộ đúng hai câu và mỗi câu có đúng hai người. Câu bị mỗi người bác bỏ phải khác nhau, nên ba thứ tự là $abc$, $bca$, $cab$, mỗi thứ tự một người: $3!=6$ hồ sơ. Vòng ngược lại cũng có $6$ hồ sơ. Xác suất là $\dfrac{12}{6^3}=\dfrac1{18}\approx0{,}056$.
+
+(b) Với cử tri $i$ đặt $S_{ab}=1$ nếu $a\succ_ib$ và $-1$ nếu ngược lại, tương tự $S_{bc}$, $S_{ca}$. Trung bình $0$, phương sai $1$. $S_{ab}=S_{bc}$ chỉ xảy ra ở $abc$ và $cba$, xác suất $\tfrac13$, nên $E[S_{ab}S_{bc}]=\tfrac13-\tfrac23=-\tfrac13$. Hai cặp còn lại cũng vậy do đối xứng. Theo thẻ Giới hạn trung tâm nhiều chiều, phần (c), tổng chuẩn hóa hội tụ về véctơ chuẩn có mọi tương quan bằng $-\tfrac13$. Biên của góc phần tám có xác suất $0$ dưới giới hạn, nên xác suất hội tụ. Cộng hai chiều của vòng:
+$$2\Big(\frac18-\frac3{4\pi}\arcsin\frac13\Big)=\frac14-\frac3{2\pi}\arcsin\frac13\approx0{,}088.$$
+Với $n=5$ xác suất là $\tfrac5{72}\approx0{,}069$. Nhiều cử tri hơn không làm vòng biến mất.
+===
+(a) The cycle $a\succ b\succ c\succ a$ needs each of the three statements $a\succ b$, $b\succ c$, $c\succ a$ to be supported by at least two voters, so at least six supports in total. Each voter supports at most two statements, so each supports exactly two and each statement has exactly two supporters. The statements rejected by the three voters must differ, so the three orders are $abc$, $bca$, $cab$, one voter each: $3!=6$ profiles. The opposite cycle also has $6$ profiles. The probability is $\dfrac{12}{6^3}=\dfrac1{18}\approx0.056$.
+
+(b) For voter $i$ let $S_{ab}=1$ if $a\succ_ib$ and $-1$ otherwise, and define $S_{bc}$, $S_{ca}$ in the same way. They have mean $0$ and variance $1$. $S_{ab}=S_{bc}$ happens only for $abc$ and $cba$, with probability $\tfrac13$, so $E[S_{ab}S_{bc}]=\tfrac13-\tfrac23=-\tfrac13$. By symmetry the other two pairs are the same. By part (c) of the card on the multivariate central limit theorem the normalized sum converges to a normal vector with all correlations equal to $-\tfrac13$. The boundary of the orthant has probability $0$ under the limit, so the probabilities converge. Adding the two directions of the cycle gives
+$$2\Big(\frac18-\frac3{4\pi}\arcsin\frac13\Big)=\frac14-\frac3{2\pi}\arcsin\frac13\approx0.088.$$
+For $n=5$ the probability is $\tfrac5{72}\approx0.069$. More voters do not make cycles disappear.
+@@ ex 2
+**Nghịch lý tự do của Sen (1970).** Quy tắc gộp $F$ nhận mọi hồ sơ trong $\mathcal L^n$ và thỏa P. Không giả thiết T hay IIA. Thay vào đó, mỗi người có một chuyện riêng: người 1 quyết định cả $(x,y)$ và $(y,x)$, người 2 quyết định cả $(z,w)$ và $(w,z)$. (a) Cho $x,y,z,w$ khác nhau. Dựng một hồ sơ mà thứ hạng xã hội có vòng $x\succ y\succ z\succ w\succ x$. (b) Làm lại khi người 1 quyết định trên $\{x,y\}$ và người 2 trên $\{y,z\}$. (c) Vì sao ở các hồ sơ này xã hội không có lựa chọn tốt nhất?
+===
+**Sen's liberal paradox (1970).** The aggregation rule $F$ admits every profile in $\mathcal L^n$ and satisfies P. Neither T nor IIA is assumed. Instead each of two people has a private matter: person 1 is decisive over both $(x,y)$ and $(y,x)$, and person 2 over both $(z,w)$ and $(w,z)$. (a) Let $x,y,z,w$ be distinct. Build a profile at which the social ranking has the cycle $x\succ y\succ z\succ w\succ x$. (b) Do the same when person 1 is decisive on $\{x,y\}$ and person 2 on $\{y,z\}$. (c) Why does society have no best choice at these profiles?
+@@ hint
+Hai mắt xích của vòng do hai người quyết định. Các mắt xích còn lại phải được mọi người đồng ý.
+===
+Two links of the cycle are settled by the two people. The remaining links must be agreed by everyone.
+@@ sol
+Ở cả hai câu, các phương án khác, nếu có, nằm dưới cùng trên mọi lá phiếu.
+
+(a) Người 1: $w\succ x\succ y\succ z$. Người 2 và mọi người khác: $y\succ z\succ w\succ x$. Người 1 cho $x\succ y$. Người 2 cho $z\succ w$. Mọi người đều có $y\succ_iz$ và $w\succ_ix$, nên P cho $y\succ z$ và $w\succ x$.
+
+(b) Người 1: $z\succ x\succ y$. Người 2 và mọi người khác: $y\succ z\succ x$. Người 1 cho $x\succ y$, người 2 cho $y\succ z$, P cho $z\succ x$.
+
+(c) Mỗi phương án trong vòng đều thua chặt một phương án khác, và phương án ngoài vòng thua chặt mọi phương án trong vòng theo P. Vậy không phương án nào thỏa $x^*\succsim y$ với mọi $y$. Quyền tự quyết ở chuyện riêng và nguyên tắc Pareto xung đột vì P tính cả ý kiến của mọi người về chuyện riêng của nhau.
+===
+In both parts all other alternatives, if there are any, are at the bottom of every ballot.
+
+(a) Person 1: $w\succ x\succ y\succ z$. Person 2 and everyone else: $y\succ z\succ w\succ x$. Person 1 yields $x\succ y$. Person 2 yields $z\succ w$. Everyone has $y\succ_iz$ and $w\succ_ix$, so P yields $y\succ z$ and $w\succ x$.
+
+(b) Person 1: $z\succ x\succ y$. Person 2 and everyone else: $y\succ z\succ x$. Person 1 yields $x\succ y$, person 2 yields $y\succ z$, and P yields $z\succ x$.
+
+(c) Each alternative in the cycle is strictly worse than another one, and by P any alternative outside the cycle is strictly worse than all of those in it. So none satisfies $x^*\succsim y$ for all $y$. Control over private matters and the Pareto principle conflict because P also counts people's opinions about each other's private matters.
+@@ ex 3
+**Siêu lọc và vô hạn cử tri (Kirman và Sondermann 1972).** Một siêu lọc trên $N$ là họ $\mathcal U$ các tập con của $N$ sao cho: $N\in\mathcal U$ và $\varnothing\notin\mathcal U$; $A\in\mathcal U$ và $A\subseteq B$ kéo theo $B\in\mathcal U$; $A,B\in\mathcal U$ kéo theo $A\cap B\in\mathcal U$; với mọi $A$, $A\in\mathcal U$ hoặc $N\setminus A\in\mathcal U$. Sở thích cá nhân chặt, $X$ có ít nhất ba phương án, $N$ tùy ý, hữu hạn hay vô hạn. (a) Cho $F$ thỏa U, T, P, IIA. Chứng minh họ các nhóm quyết định mọi cặp là một siêu lọc. (b) Suy ra định lý Arrow khi $N$ hữu hạn. (c) Cho $N=\mathbb N$ và $\mathcal U$ là một siêu lọc không chứa tập hữu hạn nào (tồn tại nhờ tiên đề chọn). Đặt $x\succ y$ khi $\{i:x\succ_iy\}\in\mathcal U$. Chứng minh quy tắc này thỏa U, T, P, IIA và không có nhà độc tài. (d) Chia $N$ thành $k$ phần rời nhau bất kỳ. Chứng minh có đúng một phần quyết định mọi cặp.
+===
+**Ultrafilters and infinitely many voters (Kirman and Sondermann 1972).** An ultrafilter on $N$ is a family $\mathcal U$ of subsets of $N$ such that: $N\in\mathcal U$ and $\varnothing\notin\mathcal U$; $A\in\mathcal U$ and $A\subseteq B$ imply $B\in\mathcal U$; $A,B\in\mathcal U$ imply $A\cap B\in\mathcal U$; for every $A$, $A\in\mathcal U$ or $N\setminus A\in\mathcal U$. Individual preferences are strict, $X$ has at least three alternatives, and $N$ is arbitrary, finite or infinite. (a) Let $F$ satisfy U, T, P and IIA. Show that the groups that are decisive over every pair form an ultrafilter. (b) Deduce Arrow's theorem for finite $N$. (c) Let $N=\mathbb N$ and let $\mathcal U$ be an ultrafilter that contains no finite set (one exists by the axiom of choice). Put $x\succ y$ when $\{i:x\succ_iy\}\in\mathcal U$. Show that this rule satisfies U, T, P and IIA and has no dictator. (d) Divide $N$ into any $k$ disjoint parts. Show that exactly one part is decisive over every pair.
+@@ hint
+(a) Bước 1 không dùng việc $N$ hữu hạn. Với tính chất cuối, dùng lại hồ sơ ở bước 2 với $G=N$.
+===
+(a) Step 1 does not use that $N$ is finite. For the last property use the profile of step 2 again with $G=N$.
+@@ sol
+(a) Gọi họ này là $\mathcal U$. $N\in\mathcal U$ theo P, và $\varnothing\notin\mathcal U$ như ở bước 2. Nếu $A$ quyết định mọi cặp và $B\supseteq A$ thì $B$ cũng vậy: khi mọi người trong $B$ có $x\succ_iy$ thì mọi người trong $A$ cũng có. Giao: cho $G_1,G_2\in\mathcal U$ và hồ sơ $G_1\cap G_2$: $x\succ y\succ z$; $G_1\setminus G_2$: $z\succ x\succ y$; $G_2\setminus G_1$: $y\succ z\succ x$; những người khác: $z\succ y\succ x$. $G_1$ cho $x\succ y$, $G_2$ cho $y\succ z$, nên $x\succ z$. Chỉ $G_1\cap G_2$ xếp $x$ trên $z$, nên nhóm này quyết định yếu $(x,z)$, và theo bước 1 thuộc $\mathcal U$. Tính chất cuối: cho $A$ và $B=N\setminus A$, đều khác rỗng (nếu một nhóm rỗng thì nhóm kia là $N$). Lấy $A$: $x\succ y\succ z$, $B$: $y\succ z\succ x$. P cho $y\succ z$. Nếu $x\succ z$ thì $A$ quyết định yếu $(x,z)$. Nếu không, $z\succsim x$ và $y\succ x$, nên $B$ quyết định yếu $(y,x)$. Bước 1 kết thúc.
+
+(b) Nếu không có $\{i\}$ nào thuộc $\mathcal U$ thì mọi $N\setminus\{i\}$ thuộc $\mathcal U$. Giao của hữu hạn tập này là $\varnothing$, mâu thuẫn. Vậy $\{d\}\in\mathcal U$ với một $d$, và $d$ là nhà độc tài.
+
+(c) Với $x\ne y$, hai tập $\{i:x\succ_iy\}$ và $\{i:y\succ_ix\}$ bù nhau. Ít nhất một tập thuộc $\mathcal U$, và không thể cả hai vì giao của chúng rỗng. Vậy đúng một trong $x\succ y$, $y\succ x$ xảy ra. T: nếu $x\succ y$ và $y\succ z$ thì $\{i:x\succ_iz\}\supseteq\{i:x\succ_iy\}\cap\{i:y\succ_iz\}\in\mathcal U$. P: $N\in\mathcal U$. IIA: chỉ dùng thứ hạng trên cặp $x,y$. Nếu $d$ có $x\succ_dy$ và mọi người khác có $y\succ_ix$, thì $\{d\}\notin\mathcal U$ nên $N\setminus\{d\}\in\mathcal U$ và $y\succ x$: $d$ không độc tài.
+
+(d) Nếu không phần nào thuộc $\mathcal U$ thì mọi phần bù thuộc $\mathcal U$, và giao của chúng là $\varnothing$, mâu thuẫn. Hai phần rời nhau không thể cùng thuộc $\mathcal U$. Vậy dù chia cử tri nhỏ tới đâu, luôn có một mảnh quyết định thay cho tất cả. Bỏ tính hữu hạn thì hết nhà độc tài, nhưng quyền lực không hề được chia đều.
+===
+(a) Call this family $\mathcal U$. $N\in\mathcal U$ by P, and $\varnothing\notin\mathcal U$ as in step 2. If $A$ is decisive over every pair and $B\supseteq A$, so is $B$: when everyone in $B$ has $x\succ_iy$, so does everyone in $A$. Intersections: let $G_1,G_2\in\mathcal U$ and take the profile $G_1\cap G_2$: $x\succ y\succ z$; $G_1\setminus G_2$: $z\succ x\succ y$; $G_2\setminus G_1$: $y\succ z\succ x$; everyone else: $z\succ y\succ x$. $G_1$ gives $x\succ y$ and $G_2$ gives $y\succ z$, so $x\succ z$. Only $G_1\cap G_2$ ranks $x$ above $z$, so it is weakly decisive over $(x,z)$ and belongs to $\mathcal U$ by step 1. Last property: let $A$ and $B=N\setminus A$ both be nonempty (if one group is empty the other is $N$). Take $A$: $x\succ y\succ z$ and $B$: $y\succ z\succ x$. P gives $y\succ z$. If $x\succ z$, $A$ is weakly decisive over $(x,z)$. If not, $z\succsim x$ and $y\succ x$, so $B$ is weakly decisive over $(y,x)$. Step 1 finishes the argument.
+
+(b) If no $\{i\}$ belongs to $\mathcal U$, every $N\setminus\{i\}$ does. The intersection of these finitely many sets is $\varnothing$, a contradiction. So $\{d\}\in\mathcal U$ for some $d$, and $d$ is a dictator.
+
+(c) For $x\ne y$ the sets $\{i:x\succ_iy\}$ and $\{i:y\succ_ix\}$ are complements. At least one of them belongs to $\mathcal U$, and not both, because their intersection is empty. So exactly one of $x\succ y$, $y\succ x$ holds. T: if $x\succ y$ and $y\succ z$, then $\{i:x\succ_iz\}\supseteq\{i:x\succ_iy\}\cap\{i:y\succ_iz\}\in\mathcal U$. P: $N\in\mathcal U$. IIA: only the rankings of the pair $x,y$ are used. If $d$ has $x\succ_dy$ and everyone else has $y\succ_ix$, then $\{d\}\notin\mathcal U$, so $N\setminus\{d\}\in\mathcal U$ and $y\succ x$: $d$ is not a dictator.
+
+(d) If no part belongs to $\mathcal U$, all complements do, and their intersection is $\varnothing$, a contradiction. Two disjoint parts cannot both belong to $\mathcal U$. So however finely the voters are divided, one piece always decides for everybody. Dropping finiteness removes the dictator, but power is not shared equally at all.
+@@ note $\mathcal R,\ \mathcal L$
+tập các sở thích đầy đủ và bắc cầu; tập các thứ tự chặt
+===
+the set of complete and transitive preferences; the set of strict orders
+@@ note $\succsim_i,\ \succsim$
+thứ hạng của cử tri $i$; thứ hạng xã hội (không có chỉ số)
+===
+the ranking of voter $i$; the social ranking (no index)
+@@ note $abc$
+viết tắt của $a\succ b\succ c$
+===
+short for $a\succ b\succ c$
+@@ src arrow-1950 | Possibility theorem | - | 342 | - | verified
+@@ src geanakoplos-2005 | Arrow's theorem | - | 212 | - | verified
+@@ src osborne-rubinstein-micro | Proposition 20.1 (Arrow); Problem 1 (May), p. 342 | - | 335 | 20 | verified
+@@ src eastaugh-2023 | Theorems 1.2 (Fishburn) and 1.3 (Kirman and Sondermann) | - | - | 1 | verified
+@@ src morreau-arrow | Oligarchies when only strict social preference is transitive | - | - | 4.2 | verified
+@@ src tanaka-2003 | Wilson's theorem, as stated in the introduction | 1 | 1 | 1 | verified
+@@ src fleurbaey-mongin-2016 | Lemma 3 (Pareto indifference gives an affine aggregation, with weights of either sign) | 14 | 14 | - | verified
+@@ src maskin-2025 | Abstract | - | 385 | - | verified
+@@ src harsanyi-1955 | Theorem V | - | - | - | to_check
+@@ src sen-1970-liberal | Theorem II | - | - | - | to_check

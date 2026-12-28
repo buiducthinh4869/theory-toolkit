@@ -3763,5 +3763,425 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "geanakoplos-2005",
+  "title": "Three Brief Proofs of Arrow's Impossibility Theorem, Economic Theory 26(1)",
+  "author": "John Geanakoplos",
+  "year": 2005,
+  "url": "https://doi.org/10.1007/s00199-004-0556-7",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-rubinstein-micro",
+  "title": "Models in Microeconomic Theory, expanded 2nd ed.",
+  "author": "Martin J. Osborne, Ariel Rubinstein",
+  "year": 2023,
+  "url": "https://books.openbookpublishers.com/10.11647/obp.0361.20.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "arrow-1950",
+  "title": "A Difficulty in the Concept of Social Welfare, Journal of Political Economy 58(4)",
+  "author": "Kenneth J. Arrow",
+  "year": 1950,
+  "url": "https://www.iasi.cnr.it/~vbonifaci/semcn/Arrow1950.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "eastaugh-2023",
+  "title": "Arrow's Theorem, Ultrafilters, and Reverse Mathematics, Review of Symbolic Logic",
+  "author": "Benedict Eastaugh",
+  "year": 2023,
+  "url": "https://arxiv.org/pdf/2306.06471",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "fleurbaey-mongin-2016",
+  "title": "The Utilitarian Relevance of the Aggregation Theorem, American Economic Journal: Microeconomics 8(3)",
+  "author": "Marc Fleurbaey, Philippe Mongin",
+  "year": 2016,
+  "url": "https://people.hec.edu/mongin/wp-content/uploads/sites/36/2018/08/FleurbaeyMongin-AEJMicro-15.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "may-1952",
+  "title": "A Set of Independent Necessary and Sufficient Conditions for Simple Majority Decision, Econometrica 20(4)",
+  "author": "Kenneth O. May",
+  "year": 1952,
+  "url": "https://www.jstor.org/stable/1907651",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "maskin-2025",
+  "title": "Borda's Rule and Arrow's Independence Condition, Journal of Political Economy 133(2)",
+  "author": "Eric Maskin",
+  "year": 2025,
+  "url": "https://ideas.repec.org/a/ucp/jpolec/doi10.1086-732892.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "morreau-arrow",
+  "title": "Arrow's Theorem, Stanford Encyclopedia of Philosophy",
+  "author": "Michael Morreau",
+  "year": 2014,
+  "url": "https://plato.stanford.edu/archives/sum2016/entries/arrows-theorem/",
+  "type": {
+   "vi": "trang web",
+   "en": "website"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sen-1970-liberal",
+  "title": "The Impossibility of a Paretian Liberal, Journal of Political Economy 78(1)",
+  "author": "Amartya Sen",
+  "year": 1970,
+  "url": "https://www.jstor.org/stable/1829633",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "tanaka-2003",
+  "title": "A Necessary and Sufficient Condition for Wilson's Impossibility Theorem with Strict Non-Imposition, Economics Bulletin 4(17)",
+  "author": "Yasuhito Tanaka",
+  "year": 2003,
+  "url": "https://www.accessecon.com/pubs/EB/2003/Volume4/EB-02D70020A.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "reny-2001",
+  "title": "Arrow's Theorem and the Gibbard-Satterthwaite Theorem: A Unified Approach, Economics Letters 70(1)",
+  "author": "Philip J. Reny",
+  "year": 2001,
+  "url": "https://ideas.repec.org/a/eee/ecolet/v70y2001i1p99-105.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gibbard-1973",
+  "title": "Manipulation of Voting Schemes: A General Result, Econometrica 41(4)",
+  "author": "Allan Gibbard",
+  "year": 1973,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "satterthwaite-1975",
+  "title": "Strategy-Proofness and Arrow's Conditions, Journal of Economic Theory 10(2)",
+  "author": "Mark A. Satterthwaite",
+  "year": 1975,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "moulin-1980",
+  "title": "On Strategy-Proofness and Single Peakedness, Public Choice 35(4)",
+  "author": "Hervé Moulin",
+  "year": 1980,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "elkind-lackner-peters-2022",
+  "title": "Preference Restrictions in Computational Social Choice: A Survey",
+  "author": "Edith Elkind, Martin Lackner, Dominik Peters",
+  "year": 2022,
+  "url": "https://arxiv.org/pdf/2205.09092",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "renault-trannoy-2005",
+  "title": "Protecting Minorities through the Average Voting Rule, Journal of Public Economic Theory 7(2)",
+  "author": "Régis Renault, Alain Trannoy",
+  "year": 2005,
+  "url": "https://perso.amse-aixmarseille.fr/trannoy/documents/RENAULT-TRANNOYREVREV.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gibbard-1977",
+  "title": "Manipulation of Schemes That Mix Voting with Chance, Econometrica 45(3)",
+  "author": "Allan Gibbard",
+  "year": 1977,
+  "url": "https://econometricsociety.org/publications/econometrica/1977/04/01/manipulation-schemes-mix-voting-chance",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "brandl-brandt-suksompong-2016",
+  "title": "The Impossibility of Extending Random Dictatorship to Weak Preferences, Economics Letters 141",
+  "author": "Florian Brandl, Felix Brandt, Warut Suksompong",
+  "year": 2016,
+  "url": "https://arxiv.org/pdf/1510.07424",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "persson-lectures-2020",
+  "title": "Political Economics II, Lecture 1: Electoral Competition and Voter Behavior",
+  "author": "Torsten Persson",
+  "year": 2020,
+  "url": "https://www.iies.su.se/~perssont/courses/politec2020/Lecture1200129.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "squintani-lecture-1",
+  "title": "Voting and Elections, Lecture 1",
+  "author": "Francesco Squintani",
+  "year": null,
+  "url": "https://warwick.ac.uk/fac/soc/economics/staff/fsquintani/teaching/lecture_1.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dougherty-dimensions",
+  "title": "Voting in Multiple Dimensions",
+  "author": "Keith L. Dougherty",
+  "year": null,
+  "url": "https://spia.uga.edu/faculty_pages/dougherk/irc_multiple_dimensions.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "black-1948",
+  "title": "On the Rationale of Group Decision-Making, Journal of Political Economy 56(1)",
+  "author": "Duncan Black",
+  "year": 1948,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gans-smart-1996",
+  "title": "Majority Voting with Single-Crossing Preferences, Journal of Public Economics 59(2)",
+  "author": "Joshua S. Gans, Michael Smart",
+  "year": 1996,
+  "url": "https://ideas.repec.org/a/eee/pubeco/v59y1996i2p219-237.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "meltzer-richard-1981",
+  "title": "A Rational Theory of the Size of Government, Journal of Political Economy 89(5)",
+  "author": "Allan H. Meltzer, Scott F. Richard",
+  "year": 1981,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "lindbeck-weibull-1987",
+  "title": "Balanced-Budget Redistribution as the Outcome of Political Competition, Public Choice 52(3)",
+  "author": "Assar Lindbeck, Jörgen W. Weibull",
+  "year": 1987,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mckelvey-1976",
+  "title": "Intransitivities in Multidimensional Voting Models and Some Implications for Agenda Control, Journal of Economic Theory 12(3)",
+  "author": "Richard D. McKelvey",
+  "year": 1976,
+  "url": "https://econpapers.repec.org/RePEc:eee:jetheo:v:12:y:1976:i:3:p:472-482",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bergstrom-blume-varian-1986",
+  "title": "On the Private Provision of Public Goods, Journal of Public Economics 29(1)",
+  "author": "Theodore C. Bergstrom, Lawrence E. Blume, Hal R. Varian",
+  "year": 1986,
+  "url": "https://deepblue.lib.umich.edu/items/7bc24986-0949-4f42-83d0-79390063dbce",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "andreoni-bergstrom-1996",
+  "title": "Do Government Subsidies Increase the Private Supply of Public Goods?, Public Choice 88",
+  "author": "James Andreoni, Theodore C. Bergstrom",
+  "year": 1996,
+  "url": "https://econweb.ucsd.edu/~jandreon/PhilanthropyAndFundraising/Volume%201/10%20Andreoni%20Bergstrom%201996.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "pizer-prest-2016",
+  "title": "Prices versus Quantities with Policy Updating, NBER Working Paper 22379",
+  "author": "William A. Pizer, Brian Prest",
+  "year": 2016,
+  "url": "https://www.nber.org/papers/w22379.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ocw-14471-corrective",
+  "title": "14.471 Public Economics I, Lecture Notes: Corrective Taxation",
+  "author": "MIT OpenCourseWare",
+  "year": 2012,
+  "url": "https://ocw.mit.edu/courses/14-471-public-economics-i-fall-2012/5928e0f253b074483ed9a6cfc81d8684_MIT14_471F12_corrective_tax.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hurwicz-1995",
+  "title": "What Is the Coase Theorem?, Japan and the World Economy 7(1)",
+  "author": "Leonid Hurwicz",
+  "year": 1995,
+  "url": "https://ideas.repec.org/a/eee/japwor/v7y1995i1p49-74.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "weitzman-1974",
+  "title": "Prices vs. Quantities, Review of Economic Studies 41(4)",
+  "author": "Martin L. Weitzman",
+  "year": 1974,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "samuelson-1954",
+  "title": "The Pure Theory of Public Expenditure, Review of Economics and Statistics 36(4)",
+  "author": "Paul A. Samuelson",
+  "year": 1954,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "andreoni-1990",
+  "title": "Impure Altruism and Donations to Public Goods: A Theory of Warm-Glow Giving, Economic Journal 100(401)",
+  "author": "James Andreoni",
+  "year": 1990,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bovenberg-demooij-1994",
+  "title": "Environmental Levies and Distortionary Taxation, American Economic Review 84(4)",
+  "author": "A. Lans Bovenberg, Ruud A. de Mooij",
+  "year": 1994,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

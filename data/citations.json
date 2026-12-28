@@ -160,6 +160,106 @@
 "status": "to_check"
 },
 {
+"card": "arrow-impossibility",
+"source_id": "arrow-1950",
+"ch": "",
+"section": "",
+"result": "Possibility theorem",
+"pdf_page": null,
+"printed_page": 342,
+"status": "verified"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "geanakoplos-2005",
+"ch": "",
+"section": "",
+"result": "Arrow's theorem",
+"pdf_page": null,
+"printed_page": 212,
+"status": "verified"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "osborne-rubinstein-micro",
+"ch": "",
+"section": "20",
+"result": "Proposition 20.1 (Arrow); Problem 1 (May), p. 342",
+"pdf_page": null,
+"printed_page": 335,
+"status": "verified"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "eastaugh-2023",
+"ch": "",
+"section": "1",
+"result": "Theorems 1.2 (Fishburn) and 1.3 (Kirman and Sondermann)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "morreau-arrow",
+"ch": "",
+"section": "4.2",
+"result": "Oligarchies when only strict social preference is transitive",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "tanaka-2003",
+"ch": "",
+"section": "1",
+"result": "Wilson's theorem, as stated in the introduction",
+"pdf_page": 1,
+"printed_page": 1,
+"status": "verified"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "fleurbaey-mongin-2016",
+"ch": "",
+"section": "",
+"result": "Lemma 3 (Pareto indifference gives an affine aggregation, with weights of either sign)",
+"pdf_page": 14,
+"printed_page": 14,
+"status": "verified"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "maskin-2025",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 385,
+"status": "verified"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "harsanyi-1955",
+"ch": "",
+"section": "",
+"result": "Theorem V",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "arrow-impossibility",
+"source_id": "sen-1970-liberal",
+"ch": "",
+"section": "",
+"result": "Theorem II",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "arzela-schauder",
 "source_id": "lebl-web",
 "ch": "",
@@ -1540,6 +1640,96 @@
 "status": "to_check"
 },
 {
+"card": "externalities-public-goods",
+"source_id": "ocw-14471-corrective",
+"ch": "",
+"section": "",
+"result": "Corrective tax equal to marginal damage",
+"pdf_page": 2,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "externalities-public-goods",
+"source_id": "bergstrom-blume-varian-1986",
+"ch": "",
+"section": "",
+"result": "Abstract (neutrality and uniqueness)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "externalities-public-goods",
+"source_id": "andreoni-bergstrom-1996",
+"ch": "",
+"section": "",
+"result": "Neutrality and its limits (introduction, Theorem 4, p. 300)",
+"pdf_page": null,
+"printed_page": 295,
+"status": "verified"
+},
+{
+"card": "externalities-public-goods",
+"source_id": "pizer-prest-2016",
+"ch": "",
+"section": "",
+"result": "Equation (5): Weitzman's formula",
+"pdf_page": null,
+"printed_page": 5,
+"status": "verified"
+},
+{
+"card": "externalities-public-goods",
+"source_id": "weitzman-1974",
+"ch": "",
+"section": "",
+"result": "Comparative advantage of prices",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "externalities-public-goods",
+"source_id": "samuelson-1954",
+"ch": "",
+"section": "",
+"result": "Condition for the optimal public good",
+"pdf_page": null,
+"printed_page": 387,
+"status": "to_check"
+},
+{
+"card": "externalities-public-goods",
+"source_id": "hurwicz-1995",
+"ch": "",
+"section": "",
+"result": "Quasilinearity and the invariance claim",
+"pdf_page": null,
+"printed_page": 49,
+"status": "to_check"
+},
+{
+"card": "externalities-public-goods",
+"source_id": "andreoni-1990",
+"ch": "",
+"section": "",
+"result": "Warm glow",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "externalities-public-goods",
+"source_id": "bovenberg-demooij-1994",
+"ch": "",
+"section": "",
+"result": "Second-best environmental tax",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "farkas-lemma",
 "source_id": "border-alternative",
 "ch": "",
@@ -1788,6 +1978,96 @@
 "pdf_page": null,
 "printed_page": 196,
 "status": "verified"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "reny-2001",
+"ch": "",
+"section": "",
+"result": "Theorem A, p. 100; Proposition, p. 104; Corollary (Gibbard–Satterthwaite)",
+"pdf_page": null,
+"printed_page": 105,
+"status": "verified"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "osborne-rubinstein-micro",
+"ch": "",
+"section": "20",
+"result": "Proposition 20.2 (Gibbard–Satterthwaite)",
+"pdf_page": null,
+"printed_page": 340,
+"status": "verified"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "elkind-lackner-peters-2022",
+"ch": "",
+"section": "3.2",
+"result": "Theorem 3.7 (Moulin)",
+"pdf_page": 17,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "renault-trannoy-2005",
+"ch": "",
+"section": "",
+"result": "Proposition 3.1 (equilibrium outcome as a median)",
+"pdf_page": 10,
+"printed_page": 10,
+"status": "verified"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "gibbard-1973",
+"ch": "",
+"section": "",
+"result": "Manipulation of voting schemes",
+"pdf_page": null,
+"printed_page": 587,
+"status": "to_check"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "satterthwaite-1975",
+"ch": "",
+"section": "",
+"result": "Strategy-proofness and Arrow's conditions",
+"pdf_page": null,
+"printed_page": 187,
+"status": "to_check"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "moulin-1980",
+"ch": "",
+"section": "",
+"result": "Medians with fixed ballots",
+"pdf_page": null,
+"printed_page": 437,
+"status": "to_check"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "brandl-brandt-suksompong-2016",
+"ch": "",
+"section": "3",
+"result": "Gibbard's theorem for anonymous rules",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "gibbard-satterthwaite",
+"source_id": "gibbard-1977",
+"ch": "",
+"section": "",
+"result": "Random dictatorship",
+"pdf_page": null,
+"printed_page": 665,
+"status": "to_check"
 },
 {
 "card": "global-games",
@@ -2877,6 +3157,86 @@
 "result": "The core of the assignment game",
 "pdf_page": null,
 "printed_page": null,
+"status": "to_check"
+},
+{
+"card": "median-voter",
+"source_id": "squintani-lecture-1",
+"ch": "",
+"section": "",
+"result": "Black and Gans–Smart (ordinal preferences); Downs; Plott and McKelvey",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "median-voter",
+"source_id": "persson-lectures-2020",
+"ch": "",
+"section": "",
+"result": "Slides 9–10 (single crossing), 15 (convergence), 21 (weighted utilitarian objective)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "median-voter",
+"source_id": "dougherty-dimensions",
+"ch": "",
+"section": "",
+"result": "Plott conditions, slide 36; McKelvey's theorem, slide 44",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "median-voter",
+"source_id": "black-1948",
+"ch": "",
+"section": "",
+"result": "Single-peaked preferences and the median",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "median-voter",
+"source_id": "gans-smart-1996",
+"ch": "",
+"section": "",
+"result": "Majority voting with single crossing",
+"pdf_page": null,
+"printed_page": 219,
+"status": "to_check"
+},
+{
+"card": "median-voter",
+"source_id": "meltzer-richard-1981",
+"ch": "",
+"section": "",
+"result": "Tax rate and the median to mean income ratio",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "median-voter",
+"source_id": "lindbeck-weibull-1987",
+"ch": "",
+"section": "",
+"result": "Weighted objective of vote-seeking parties",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "median-voter",
+"source_id": "mckelvey-1976",
+"ch": "",
+"section": "",
+"result": "Global intransitivity",
+"pdf_page": null,
+"printed_page": 472,
 "status": "to_check"
 },
 {
