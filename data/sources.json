@@ -2287,5 +2287,533 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "yildiz-2024",
+  "title": "14.126 Game Theory: Lecture Notes, MIT OpenCourseWare",
+  "author": "Muhamet Yildiz",
+  "year": 2024,
+  "url": "https://live.ocw.mit.edu/courses/14.126-game-theory-spring-2024/mit14_126_s24_yildiz-lecture-notes.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "levin-bayesian",
+  "title": "Games of Incomplete Information",
+  "author": "Jonathan Levin",
+  "year": 2002,
+  "url": "https://web.stanford.edu/~jdlevin/Econ%20203/Bayesian.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "harsanyi-1973",
+  "title": "Games with Randomly Disturbed Payoffs: A New Rationale for Mixed-Strategy Equilibrium Points, International Journal of Game Theory 2(1)",
+  "author": "John C. Harsanyi",
+  "year": 1973,
+  "url": "https://link.springer.com/doi/10.1007/BF01737554",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "athey-2001",
+  "title": "Single Crossing Properties and the Existence of Pure Strategy Equilibria in Games of Incomplete Information, Econometrica 69(4)",
+  "author": "Susan Athey",
+  "year": 2001,
+  "url": "https://ideas.repec.org/a/ecm/emetrp/v69y2001i4p861-89.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "aumann-1976",
+  "title": "Agreeing to Disagree, Annals of Statistics 4(6)",
+  "author": "Robert J. Aumann",
+  "year": 1976,
+  "url": "https://www.jstor.org/stable/2958591",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "milgrom-stokey-1982",
+  "title": "Information, Trade and Common Knowledge, Journal of Economic Theory 26(1)",
+  "author": "Paul Milgrom, Nancy Stokey",
+  "year": 1982,
+  "url": "https://people.hec.edu/lovo/wp-content/uploads/sites/28/2019/03/Information-trade-and-common-knowledge.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "feddersen-pesendorfer-1998",
+  "title": "Convicting the Innocent: The Inferiority of Unanimous Jury Verdicts under Strategic Voting, American Political Science Review 92(1)",
+  "author": "Timothy Feddersen, Wolfgang Pesendorfer",
+  "year": 1998,
+  "url": "https://www.cambridge.org/core/journals/american-political-science-review/article/convicting-the-innocent-the-inferiority-of-unanimous-jury-verdicts-under-strategic-voting/2464A10255F23A692DFDC6B92E46E1A9",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rubinstein-1989",
+  "title": "The Electronic Mail Game: Strategic Behavior under Almost Common Knowledge, American Economic Review 79(3)",
+  "author": "Ariel Rubinstein",
+  "year": 1989,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "osborne-rubinstein-1994",
+  "title": "A Course in Game Theory",
+  "author": "Martin J. Osborne, Ariel Rubinstein",
+  "year": 1994,
+  "url": "https://sites.math.rutgers.edu/~zeilberg/EM20/OsborneRubinsteinMasterpiece.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kreps-wilson-1982",
+  "title": "Sequential Equilibria, Econometrica 50(4)",
+  "author": "David M. Kreps, Robert Wilson",
+  "year": 1982,
+  "url": "https://econometricsociety.org/publications/econometrica/1982/07/01/sequential-equilibria",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "blume-zame-1994",
+  "title": "The Algebraic Geometry of Perfect and Sequential Equilibrium, Econometrica 62(4)",
+  "author": "Lawrence E. Blume, William R. Zame",
+  "year": 1994,
+  "url": "https://ideas.repec.org/a/ecm/emetrp/v62y1994i4p783-94.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hendon-jacobsen-sloth-1996",
+  "title": "The One-Shot-Deviation Principle for Sequential Rationality, Games and Economic Behavior 12(2)",
+  "author": "Ebbe Hendon, Hans Jørgen Jacobsen, Birgitte Sloth",
+  "year": 1996,
+  "url": "https://econpapers.repec.org/RePEc:kud:kuiedp:9205",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kreps-wilson-reputation-1982",
+  "title": "Reputation and Imperfect Information, Journal of Economic Theory 27(2)",
+  "author": "David M. Kreps, Robert Wilson",
+  "year": 1982,
+  "url": "https://www.gsb.stanford.edu/faculty-research/publications/reputation-imperfect-information",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "selten-1975",
+  "title": "Reexamination of the Perfectness Concept for Equilibrium Points in Extensive Games, International Journal of Game Theory 4(1)",
+  "author": "Reinhard Selten",
+  "year": 1975,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "morris-shin-2003",
+  "title": "Global Games: Theory and Applications, Advances in Economics and Econometrics (Eighth World Congress), Cambridge University Press",
+  "author": "Stephen Morris, Hyun Song Shin",
+  "year": 2003,
+  "url": "https://people.duke.edu/~qc2/BA532/2003%20Global%20games%20Morris%20and%20Shin.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "angeletos-werning-2006",
+  "title": "Crises and Prices: Information Aggregation, Multiplicity, and Volatility, American Economic Review 96(5)",
+  "author": "George-Marios Angeletos, Iván Werning",
+  "year": 2006,
+  "url": "https://economics.mit.edu/sites/default/files/inline-files/crises%20and%20prices.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "carlsson-van-damme-1993",
+  "title": "Global Games and Equilibrium Selection, Econometrica 61(5)",
+  "author": "Hans Carlsson, Eric van Damme",
+  "year": 1993,
+  "url": "https://econpapers.repec.org/RePEc:ecm:emetrp:v:61:y:1993:i:5:p:989-1018",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "levin-global-games",
+  "title": "A Note on Global Games",
+  "author": "Jonathan Levin",
+  "year": null,
+  "url": "https://web.stanford.edu/~jdlevin/Econ%20286/Global%20Games.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "morris-shin-1998",
+  "title": "Unique Equilibrium in a Model of Self-Fulfilling Currency Attacks, American Economic Review 88(3)",
+  "author": "Stephen Morris, Hyun Song Shin",
+  "year": 1998,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "goldstein-pauzner-2005",
+  "title": "Demand-Deposit Contracts and the Probability of Bank Runs, Journal of Finance 60(3)",
+  "author": "Itay Goldstein, Ady Pauzner",
+  "year": 2005,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "maskin-1999",
+  "title": "Nash Equilibrium and Welfare Optimality, Review of Economic Studies 66(1)",
+  "author": "Eric Maskin",
+  "year": 1999,
+  "url": "https://ideas.repec.org/a/oup/restud/v66y1999i1p23-38..html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "maskin-sjostrom-2002",
+  "title": "Implementation Theory, Handbook of Social Choice and Welfare 1, Chapter 5",
+  "author": "Eric Maskin, Tomas Sjöström",
+  "year": 2002,
+  "url": "https://scholar.harvard.edu/sites/scholar.harvard.edu/files/maskin/files/implementation_theory_published_version.pdf",
+  "type": {
+   "vi": "giáo trình (bản thảo)",
+   "en": "textbook (draft)"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bester-strausz-2001",
+  "title": "Contracting with Imperfect Commitment and the Revelation Principle: The Single Agent Case, Econometrica 69(4)",
+  "author": "Helmut Bester, Roland Strausz",
+  "year": 2001,
+  "url": "https://econometricsociety.org/publications/econometrica/2001/07/01/contracting-imperfect-commitment-and-revelation-principle",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "green-laffont-1986",
+  "title": "Partially Verifiable Information and Mechanism Design, Review of Economic Studies 53(3)",
+  "author": "Jerry R. Green, Jean-Jacques Laffont",
+  "year": 1986,
+  "url": "https://ideas.repec.org/a/oup/restud/v53y1986i3p447-456..html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "laffont-tirole-1988",
+  "title": "The Dynamics of Incentive Contracts, Econometrica 56(5); MIT working paper 397",
+  "author": "Jean-Jacques Laffont, Jean Tirole",
+  "year": 1988,
+  "url": "https://dspace.mit.edu/bitstream/handle/1721.1/63447/dynamicsofincent00laff.pdf?sequence=1",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "cremer-mclean-1988",
+  "title": "Full Extraction of the Surplus in Bayesian and Dominant Strategy Auctions, Econometrica 56(6)",
+  "author": "Jacques Crémer, Richard P. McLean",
+  "year": 1988,
+  "url": "https://econometricsociety.org/publications/econometrica/1988/11/01/full-extraction-surplus-bayesian-and-dominant-strategy-auctions",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "glazer-ma-1989",
+  "title": "Efficient Allocation of a Prize: King Solomon's Dilemma, Games and Economic Behavior 1(3)",
+  "author": "Jacob Glazer, Ching-to Albert Ma",
+  "year": 1989,
+  "url": "https://ideas.repec.org/a/eee/gamebe/v1y1989i3p222-233.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "levin-optimal-auctions",
+  "title": "Optimal Auctions (Economics 285, slides)",
+  "author": "Jonathan Levin",
+  "year": 2009,
+  "url": "https://web.stanford.edu/~jdlevin/Econ%20285/Optimal%20Auctions.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "doval-skreta-2022",
+  "title": "Mechanism Design with Limited Commitment, Econometrica 90(4)",
+  "author": "Laura Doval, Vasiliki Skreta",
+  "year": 2022,
+  "url": "https://arxiv.org/html/1811.03579",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "levin-auctions",
+  "title": "Auction Theory (Economics 286)",
+  "author": "Jonathan Levin",
+  "year": 2004,
+  "url": "https://web.stanford.edu/%7Ejdlevin/Econ%20286/Auctions.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "milgrom-weber-1982",
+  "title": "A Theory of Auctions and Competitive Bidding, Econometrica 50(5)",
+  "author": "Paul Milgrom, Robert Weber",
+  "year": 1982,
+  "url": "https://www.cs.princeton.edu/courses/archive/spr08/cos444/papers/milgrom_weber82.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "maskin-riley-2000",
+  "title": "Asymmetric Auctions, Review of Economic Studies 67(3)",
+  "author": "Eric Maskin, John Riley",
+  "year": 2000,
+  "url": "https://maskin.scholars.harvard.edu/resource/pdf-38",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bulow-klemperer-1996",
+  "title": "Auctions Versus Negotiations, American Economic Review 86(1); NBER Working Paper 4608",
+  "author": "Jeremy Bulow, Paul Klemperer",
+  "year": 1996,
+  "url": "https://www.nber.org/papers/w4608.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "guerre-perrigne-vuong-2000",
+  "title": "Optimal Nonparametric Estimation of First-Price Auctions, Econometrica 68(3)",
+  "author": "Emmanuel Guerre, Isabelle Perrigne, Quang Vuong",
+  "year": 2000,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ausubel-milgrom-2006",
+  "title": "The Lovely but Lonely Vickrey Auction, in Combinatorial Auctions (MIT Press)",
+  "author": "Lawrence M. Ausubel, Paul Milgrom",
+  "year": 2006,
+  "url": "https://ranger.uta.edu/~weems/NOTES6319/PAPERSONE/ausubelMilgrom.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "holmstrom-1979-groves",
+  "title": "Groves' Scheme on Restricted Domains, Econometrica 47(5)",
+  "author": "Bengt Holmström",
+  "year": 1979,
+  "url": "https://econometricsociety.org/publications/econometrica/1979/09/01/groves-scheme-restricted-domains",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "harstad-mechanism-notes",
+  "title": "Mechanism Design, lecture notes ECON5200/9200",
+  "author": "Bård Harstad",
+  "year": 2018,
+  "url": "https://www.sv.uio.no/econ/personer/vit/bardh/dokumenter/econ5200-notes-harstad.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "edelman-ostrovsky-schwarz-2007",
+  "title": "Internet Advertising and the Generalized Second-Price Auction, American Economic Review 97(1)",
+  "author": "Benjamin Edelman, Michael Ostrovsky, Michael Schwarz",
+  "year": 2007,
+  "url": "https://web.stanford.edu/~ost/papers/gsp-final.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "daspremont-gerard-varet-1979",
+  "title": "Incentives and Incomplete Information, Journal of Public Economics 11(1)",
+  "author": "Claude d'Aspremont, Louis-André Gérard-Varet",
+  "year": 1979,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "myerson-satterthwaite-1983",
+  "title": "Efficient Mechanisms for Bilateral Trading, Journal of Economic Theory 29(2)",
+  "author": "Roger B. Myerson, Mark A. Satterthwaite",
+  "year": 1983,
+  "url": "https://www.cs.princeton.edu/courses/archive/spr08/cos444/papers/myerson_satterthwaite83.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "cramton-gibbons-klemperer-1987",
+  "title": "Dissolving a Partnership Efficiently, Econometrica 55(3)",
+  "author": "Peter Cramton, Robert Gibbons, Paul Klemperer",
+  "year": 1987,
+  "url": "https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/87econ-dissolving-a-partnership-efficiently.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rustichini-satterthwaite-williams-1994",
+  "title": "Convergence to Efficiency in a Simple Market with Incomplete Information, Econometrica 62(5)",
+  "author": "Aldo Rustichini, Mark A. Satterthwaite, Steven R. Williams",
+  "year": 1994,
+  "url": "https://econometricsociety.org/publications/econometrica/1994/09/01/convergence-efficiency-simple-market-incomplete-information",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hagerty-rogerson-1987",
+  "title": "Robust Trading Mechanisms, Journal of Economic Theory 42(1)",
+  "author": "Kathleen M. Hagerty, William P. Rogerson",
+  "year": 1987,
+  "url": "https://www.kellogg.northwestern.edu/faculty/research/detail/1987/robust-trading-mechanisms",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chatterjee-samuelson-1983",
+  "title": "Bargaining under Incomplete Information, Operations Research 31(5)",
+  "author": "Kalyan Chatterjee, William Samuelson",
+  "year": 1983,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

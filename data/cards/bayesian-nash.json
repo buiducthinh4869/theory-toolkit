@@ -1,0 +1,509 @@
+{
+ "id": "bayesian-nash",
+ "layer": 2,
+ "module": "2.3",
+ "order": 9,
+ "title": {
+  "vi": "Cân bằng Bayes–Nash",
+  "en": "Bayesian Nash equilibrium"
+ },
+ "hook": {
+  "vi": "Một hãng phải chọn sản lượng mà không biết chi phí của đối thủ. Đối thủ biết điều đó, hãng biết rằng đối thủ biết, và cứ thế. Phân tích một chuỗi phỏng đoán như vậy bằng cách nào?",
+  "en": "A firm has to choose its output without knowing its rival's cost. The rival knows this, the firm knows that the rival knows, and so on. How can such a chain of guesses be analysed?"
+ },
+ "intuition": {
+  "vi": "Harsanyi thay chuỗi phỏng đoán bằng một nước đi của tự nhiên. Tự nhiên rút **loại** của mỗi người từ một phân phối, rồi mỗi người chỉ thấy loại của mình. Mỗi loại cư xử như một người chơi riêng, và cân bằng là cân bằng Nash giữa các loại.\n\nCách viết này cho ba kết quả. Nếu loại cao hơn luôn có lý do mạnh hơn để hành động, lựa chọn tối ưu là một ngưỡng. Chiến lược hỗn hợp có thể đọc là chiến lược thuần của những người có sở thích hơi khác nhau mà đối thủ không thấy. Và nếu mọi người xuất phát từ cùng một phân phối, thì việc có người sẵn lòng cược với mình đã là tin xấu: tính cả tin đó, không ai còn muốn cược.",
+  "en": "Harsanyi replaces the chain of guesses by a move of nature. Nature draws a **type** for each player from a distribution, and each player sees only their own type. Every type behaves like a separate player, and an equilibrium is a Nash equilibrium among the types.\n\nThis gives three results. If higher types always have a stronger reason to act, the best choice is a threshold. A mixed strategy can be read as the pure strategy of people whose tastes differ slightly in ways the opponent cannot see. And if everyone starts from the same distribution, the fact that someone is willing to bet is already bad news: once this is taken into account, nobody wants the bet."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trò chơi Bayes",
+    "en": "Bayesian game"
+   },
+   "text": {
+    "vi": "Người chơi $i=1,\\dots,n$ có tập hành động $A_i$, tập loại $\\Theta_i$, lợi ích $u_i(a,\\theta)$ với $a=(a_1,\\dots,a_n)$, $\\theta=(\\theta_1,\\dots,\\theta_n)$, và xác suất ban đầu $P_i$ trên $\\Theta_1\\times\\dots\\times\\Theta_n$. Người $i$ chỉ thấy $\\theta_i$. Trò chơi hữu hạn khi mọi $A_i$, $\\Theta_i$ hữu hạn. **Xác suất ban đầu chung** (common prior): $P_1=\\dots=P_n=P$. Khi $P_i(\\theta_i)>0$, $P_i(\\theta_{-i}|\\theta_i)$ là niềm tin của loại $\\theta_i$ về loại của những người khác.",
+    "en": "Player $i=1,\\dots,n$ has an action set $A_i$, a type set $\\Theta_i$, a payoff $u_i(a,\\theta)$ with $a=(a_1,\\dots,a_n)$ and $\\theta=(\\theta_1,\\dots,\\theta_n)$, and a prior $P_i$ on $\\Theta_1\\times\\dots\\times\\Theta_n$. Player $i$ observes only $\\theta_i$. The game is finite when all $A_i$ and $\\Theta_i$ are finite. A **common prior** means $P_1=\\dots=P_n=P$. When $P_i(\\theta_i)>0$, $P_i(\\theta_{-i}|\\theta_i)$ is the belief of type $\\theta_i$ about the types of the others."
+   }
+  },
+  {
+   "term": {
+    "vi": "chiến lược và lợi ích",
+    "en": "strategies and payoffs"
+   },
+   "text": {
+    "vi": "Chiến lược $\\sigma_i$ gán cho mỗi loại một phân phối $\\sigma_i(\\cdot|\\theta_i)$ trên $A_i$. Chiến lược thuần là một hàm $s_i:\\Theta_i\\to A_i$. Lợi ích của loại $\\theta_i$ khi chọn $a_i$ (interim, đã biết loại của mình) và lợi ích ex ante (chưa biết loại) là\n$$\\begin{aligned}V_i(a_i,\\theta_i;\\sigma_{-i})&=\\sum_{\\theta_{-i}}P_i(\\theta_{-i}|\\theta_i)\\,u_i\\big(a_i,\\sigma_{-i}(\\theta_{-i}),\\theta\\big),\\\\U_i(\\sigma)&=\\sum_\\theta P_i(\\theta)\\,u_i(\\sigma(\\theta),\\theta),\\end{aligned}$$\ntrong đó $u_i(\\sigma(\\theta),\\theta)$ là kỳ vọng theo các phân phối của chiến lược. Khi loại liên tục, tổng thay bằng tích phân.",
+    "en": "A strategy $\\sigma_i$ assigns to each type a distribution $\\sigma_i(\\cdot|\\theta_i)$ on $A_i$. A pure strategy is a function $s_i:\\Theta_i\\to A_i$. The payoff of type $\\theta_i$ from $a_i$ (interim, own type known) and the ex ante payoff (own type not yet known) are\n$$\\begin{aligned}V_i(a_i,\\theta_i;\\sigma_{-i})&=\\sum_{\\theta_{-i}}P_i(\\theta_{-i}|\\theta_i)\\,u_i\\big(a_i,\\sigma_{-i}(\\theta_{-i}),\\theta\\big),\\\\U_i(\\sigma)&=\\sum_\\theta P_i(\\theta)\\,u_i(\\sigma(\\theta),\\theta),\\end{aligned}$$\nwhere $u_i(\\sigma(\\theta),\\theta)$ is the expectation over the randomization in the strategies. With continuous types the sums become integrals."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng Bayes–Nash",
+    "en": "Bayesian Nash equilibrium"
+   },
+   "text": {
+    "vi": "$\\sigma$ là cân bằng Bayes–Nash (BNE) nếu với mọi $i$ và mọi loại $\\theta_i$, $\\sigma_i(\\cdot|\\theta_i)$ chỉ đặt xác suất dương lên những hành động tối đa hóa $V_i(\\cdot,\\theta_i;\\sigma_{-i})$. $\\sigma$ là cân bằng ex ante nếu với mọi $i$, $\\sigma_i$ tối đa hóa $U_i(\\cdot,\\sigma_{-i})$ trên tập mọi chiến lược.",
+    "en": "$\\sigma$ is a Bayesian Nash equilibrium (BNE) if for every $i$ and every type $\\theta_i$, $\\sigma_i(\\cdot|\\theta_i)$ puts positive probability only on actions that maximize $V_i(\\cdot,\\theta_i;\\sigma_{-i})$. $\\sigma$ is an ex ante equilibrium if for every $i$, $\\sigma_i$ maximizes $U_i(\\cdot,\\sigma_{-i})$ over all strategies."
+   }
+  },
+  {
+   "term": {
+    "vi": "kiến thức chung",
+    "en": "common knowledge"
+   },
+   "text": {
+    "vi": "$\\Omega$ hữu hạn. Thông tin của $i$ là một phân hoạch $\\Pi_i$: tại $\\omega$, người $i$ chỉ biết sự thật nằm trong ô $\\Pi_i(\\omega)$, và biết biến cố $E$ nếu $\\Pi_i(\\omega)\\subseteq E$. $K(E)$ là tập các $\\omega$ mà tại đó mọi người đều biết $E$. $E$ là **kiến thức chung** tại $\\omega$ nếu $\\omega$ thuộc $K(E)$, $K(K(E))$, và mọi lần lặp sau đó. $M(\\omega)$ là tập các trạng thái nối được với $\\omega$ bằng một chuỗi hữu hạn mà hai trạng thái liền nhau luôn chung một ô của người nào đó. Các tập $M(\\omega)$ là phân hoạch mịn nhất trong số các phân hoạch thô hơn mọi $\\Pi_i$ (the meet).",
+    "en": "$\\Omega$ is finite. The information of $i$ is a partition $\\Pi_i$: at $\\omega$, player $i$ knows only that the truth lies in the cell $\\Pi_i(\\omega)$, and knows the event $E$ if $\\Pi_i(\\omega)\\subseteq E$. $K(E)$ is the set of $\\omega$ at which everyone knows $E$. $E$ is **common knowledge** at $\\omega$ if $\\omega$ belongs to $K(E)$, $K(K(E))$ and all further iterates. $M(\\omega)$ is the set of states linked to $\\omega$ by a finite chain in which consecutive states always share a cell of some player. The sets $M(\\omega)$ form the finest partition among those coarser than every $\\Pi_i$ (the meet)."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Hai cách định nghĩa trùng nhau.** Cho trò chơi hữu hạn, $P_i(\\theta_i)>0$ với mọi $i$ và mọi $\\theta_i$. $\\sigma$ là cân bằng ex ante khi và chỉ khi $\\sigma$ là BNE, và BNE tồn tại. Không cần xác suất ban đầu chung.\n\n(b) **Chiến lược đơn điệu.** Cho $A_i\\subseteq\\mathbb{R}$ hữu hạn, $\\Theta_i\\subseteq\\mathbb{R}$.\n\n(b1) Nếu $V_i(a_i,\\theta_i;\\sigma_{-i})$ có single crossing property (SCP) theo $(a_i;\\theta_i)$, thì tập phản ứng tốt nhất trước $\\sigma_{-i}$ tăng theo strong set order khi $\\theta_i$ tăng, và phản ứng tốt nhất lớn nhất không giảm theo loại.\n\n(b2) Cho $\\Theta_i=[0,1]$, $A_i=\\{0,1\\}$, và khi biết loại của mình, phân phối loại của từng người khác không có nguyên tử. Gọi $D_i(\\theta_i;k_{-i})$ là phần lợi thêm của hành động $1$ so với $0$ khi mỗi $j\\ne i$ chọn $1$ đúng khi $\\theta_j\\ge k_j$. Nếu mọi $D_i$ liên tục trên $[0,1]^n$ và tăng ngặt theo $\\theta_i$, thì có BNE mà mỗi người dùng một ngưỡng.\n\n(b3) **Athey.** Cho lợi ích bị chặn, loại có mật độ đồng thời bị chặn trên một hình hộp compact. Nếu giả thiết của (b1) đúng với mọi $i$ và mọi bộ chiến lược thuần không giảm của những người khác, thì có BNE gồm các chiến lược thuần không giảm. (Trích dẫn.)\n\n*Ví dụ góp quỹ.* Hai người, mỗi người được $1$ nếu có ít nhất một người góp. Người góp chịu chi phí $c_i$, chỉ mình biết, độc lập và đều trên $[0,2]$. BNE duy nhất, sai khác ở đúng một loại: góp khi $c_i\\le\\tfrac23$.\n\n(c) **Thuần hóa** (purification). Trong trò chơi $2\\times2$, người 1 chọn $T$ với xác suất $x$, người 2 chọn $L$ với xác suất $y$. $\\Delta_1(y)$ là phần lợi thêm của $T$ so với $B$, $\\Delta_2(x)$ là của $L$ so với $R$. Cho $(x^*,y^*)\\in(0,1)^2$ là cân bằng Nash, và $\\Delta_1,\\Delta_2$ không phải hàm hằng. Với $\\varepsilon>0$, cộng $\\varepsilon\\eta_1$ vào lợi ích của $T$, $\\varepsilon\\eta_2$ vào lợi ích của $L$. Chỉ $i$ thấy $\\eta_i$; $\\eta_1,\\eta_2$ độc lập, hàm phân phối $F_i$ liên tục và tăng ngặt trên một khoảng có xác suất $1$. Khi đó có $C,\\bar\\varepsilon>0$ sao cho với mọi $\\varepsilon\\in(0,\\bar\\varepsilon)$ có một BNE thuần dạng ngưỡng, trong đó hầu hết mọi loại có đúng một phản ứng tốt nhất, và các xác suất $x_\\varepsilon,y_\\varepsilon$ của $T$, $L$ thỏa $|x_\\varepsilon-x^*|+|y_\\varepsilon-y^*|\\le C\\varepsilon$.\n\n(d) **Kiến thức chung và cược.** Cho $\\Omega$ hữu hạn, xác suất ban đầu chung $P$, $P(\\omega)>0$ với mọi $\\omega$.\n\n(d1) **Aumann.** Cho $X:\\Omega\\to\\mathbb{R}$. Nếu tại một trạng thái, việc $E[X|\\Pi_i]=r_i$ với mọi $i$ là kiến thức chung, thì $r_1=\\dots=r_n$. Với $X=1_A$: không thể là kiến thức chung rằng hai người có hai xác suất khác nhau cho $A$.\n\n(d2) **Không có giao dịch.** Người $i$ có lợi ích $u_i(c,\\omega)$ và phân bổ ban đầu $e_i(\\omega)$. Giao dịch $t=(t_i)$ khả thi nếu ở mọi trạng thái $\\sum_it_i(\\omega)=0$ và $e_i(\\omega)+t_i(\\omega)$ thuộc tập tiêu dùng. Giả sử $e$ hiệu quả ex ante: không giao dịch khả thi nào làm $E[u_i]$ không giảm với mọi $i$ và tăng với một $i$. Nếu tại $\\omega^*$ là kiến thức chung rằng $E[u_i(e_i+t_i,\\omega)|\\Pi_i]\\ge E[u_i(e_i,\\omega)|\\Pi_i]$ với mọi $i$, thì tại $\\omega^*$ mọi người bàng quan giữa $t$ và không giao dịch. Nói riêng, không thể là kiến thức chung rằng người 1 kỳ vọng $X$ dương và người 2 kỳ vọng $-X$ dương.",
+  "en": "(a) **The two definitions agree.** Take a finite game with $P_i(\\theta_i)>0$ for all $i$ and all $\\theta_i$. Then $\\sigma$ is an ex ante equilibrium if and only if it is a BNE, and a BNE exists. A common prior is not needed.\n\n(b) **Monotone strategies.** Let $A_i\\subseteq\\mathbb{R}$ be finite and $\\Theta_i\\subseteq\\mathbb{R}$.\n\n(b1) If $V_i(a_i,\\theta_i;\\sigma_{-i})$ has the single crossing property (SCP) in $(a_i;\\theta_i)$, the set of best replies to $\\sigma_{-i}$ is ascending in the strong set order as $\\theta_i$ rises, and the greatest best reply is nondecreasing in the type.\n\n(b2) Let $\\Theta_i=[0,1]$, $A_i=\\{0,1\\}$, and suppose that, given one's own type, the distribution of each other player's type has no atoms. Let $D_i(\\theta_i;k_{-i})$ be the gain from action $1$ over $0$ when each $j\\ne i$ plays $1$ exactly when $\\theta_j\\ge k_j$. If every $D_i$ is continuous on $[0,1]^n$ and strictly increasing in $\\theta_i$, there is a BNE in which every player uses a threshold.\n\n(b3) **Athey.** Let payoffs be bounded and types distributed with a bounded joint density on a compact box. If the hypothesis of (b1) holds for every $i$ and every profile of nondecreasing pure strategies of the others, there is a BNE in nondecreasing pure strategies. (Cited.)\n\n*Public good example.* Each of two people gets $1$ if at least one contributes. A contributor bears a cost $c_i$, privately known, independent and uniform on $[0,2]$. The unique BNE, up to one type, is to contribute when $c_i\\le\\tfrac23$.\n\n(c) **Purification.** In a $2\\times2$ game player 1 plays $T$ with probability $x$ and player 2 plays $L$ with probability $y$. $\\Delta_1(y)$ is the gain from $T$ over $B$ and $\\Delta_2(x)$ the gain from $L$ over $R$. Let $(x^*,y^*)\\in(0,1)^2$ be a Nash equilibrium, with $\\Delta_1$ and $\\Delta_2$ not constant. For $\\varepsilon>0$ add $\\varepsilon\\eta_1$ to the payoff of $T$ and $\\varepsilon\\eta_2$ to the payoff of $L$. Only $i$ observes $\\eta_i$; $\\eta_1,\\eta_2$ are independent, with distribution functions $F_i$ that are continuous and strictly increasing on an interval of probability $1$. Then there are $C,\\bar\\varepsilon>0$ such that for every $\\varepsilon\\in(0,\\bar\\varepsilon)$ there is a pure BNE in thresholds, in which almost every type has exactly one best reply and the probabilities $x_\\varepsilon,y_\\varepsilon$ of $T$ and $L$ satisfy $|x_\\varepsilon-x^*|+|y_\\varepsilon-y^*|\\le C\\varepsilon$.\n\n(d) **Common knowledge and bets.** Let $\\Omega$ be finite, with a common prior $P$ and $P(\\omega)>0$ for all $\\omega$.\n\n(d1) **Aumann.** Let $X:\\Omega\\to\\mathbb{R}$. If at some state it is common knowledge that $E[X|\\Pi_i]=r_i$ for all $i$, then $r_1=\\dots=r_n$. With $X=1_A$: it cannot be common knowledge that two people assign different probabilities to $A$.\n\n(d2) **No trade.** Player $i$ has utility $u_i(c,\\omega)$ and an initial allocation $e_i(\\omega)$. A trade $t=(t_i)$ is feasible if in every state $\\sum_it_i(\\omega)=0$ and $e_i(\\omega)+t_i(\\omega)$ lies in the consumption set. Suppose that $e$ is ex ante efficient: no feasible trade leaves every $E[u_i]$ at least as high and raises one of them. If at $\\omega^*$ it is common knowledge that $E[u_i(e_i+t_i,\\omega)|\\Pi_i]\\ge E[u_i(e_i,\\omega)|\\Pi_i]$ for all $i$, then at $\\omega^*$ everyone is indifferent between $t$ and no trade. In particular, it cannot be common knowledge that player 1 expects $X$ to be positive and player 2 expects $-X$ to be positive."
+ },
+ "conditions": [
+  {
+   "viz_key": "prior",
+   "cond": {
+    "vi": "Xác suất ban đầu chung (cho (d))",
+    "en": "A common prior (for (d))"
+   },
+   "role": {
+    "vi": "Trên biến cố là kiến thức chung, mọi người lấy trung bình với cùng trọng số. Vì vậy các đánh giá đã là kiến thức chung phải bằng nhau, và lãi kỳ vọng của hai bên một vụ cược cộng lại bằng $0$.",
+    "en": "On the event that is common knowledge everyone averages with the same weights. So assessments that are common knowledge coincide, and the expected gains of the two sides of a bet add up to $0$."
+   },
+   "counterexample": {
+    "vi": "Tài sản trả $\\omega\\in\\{0,1\\}$, giá $0{,}5$. Người mua tin khả năng trả $1$ là $0{,}7$, người bán tin là $0{,}3$, và cả hai biết chung điều này. Mỗi bên kỳ vọng lãi $0{,}2$. Vụ cược còn sống cả khi mỗi người thấy thêm một tín hiệu riêng $x_i=\\omega+z_i$, $z_i\\sim N(0,1)$: có BNE trong đó người mua nhận lời khi $x_1\\ge0{,}39$, người bán khi $x_2\\le0{,}61$, và cả hai cùng nhận lời với xác suất $0{,}25$ (mô phỏng).",
+    "en": "An asset pays $\\omega\\in\\{0,1\\}$ and costs $0.5$. The buyer believes that it pays $1$ with probability $0.7$, the seller with probability $0.3$, and this is common knowledge. Each side expects a gain of $0.2$. The bet survives even if each person also sees a private signal $x_i=\\omega+z_i$ with $z_i\\sim N(0,1)$: there is a BNE in which the buyer accepts when $x_1\\ge0.39$, the seller when $x_2\\le0.61$, and both accept with probability $0.25$ (simulation)."
+   },
+   "weaker": {
+    "vi": "Có chiều ngược. Với hai người, nếu không có xác suất ban đầu nào khớp với hậu nghiệm của cả hai, thì có một vụ cược mà ở mọi trạng thái cả hai cùng kỳ vọng lãi (bài tập 5). Mặt khác, (d2) vẫn đúng khi mỗi người có xác suất ban đầu riêng, miễn là $e$ hiệu quả theo chính các xác suất đó, tức là họ đã cược với nhau hết mức trước khi có thông tin.",
+    "en": "There is a converse. With two people, if no prior is consistent with the posteriors of both, there is a bet from which both expect to gain in every state (exercise 5). On the other hand, (d2) still holds with different priors, provided that $e$ is efficient under those priors, that is, if people have already exhausted their bets before the information arrives."
+   }
+  },
+  {
+   "viz_key": "crossing",
+   "cond": {
+    "vi": "Single crossing của lợi ích interim (cho (b))",
+    "en": "Single crossing of the interim payoff (for (b))"
+   },
+   "role": {
+    "vi": "Khi loại tăng, phần lợi thêm của hành động cao hơn chỉ được đổi dấu một lần, từ âm sang dương.",
+    "en": "As the type rises, the gain from the higher action may change sign only once, from negative to positive."
+   },
+   "counterexample": {
+    "vi": "Tài sản trả $\\omega\\in\\{0,1\\}$ với xác suất bằng nhau, giá $0{,}6$. Người mua thấy $x=\\omega+z$, $z$ có phân phối Cauchy, đuôi rất dày. Giả sử bên bán luôn nhận lời. Xác suất hậu nghiệm của $\\omega=1$ là\n$$\\frac{1+x^2}{(1+x^2)+1+(x-1)^2},$$\nbằng $\\tfrac13$ tại $x=0$, $\\tfrac23$ tại $x=1$, nhưng chỉ $0{,}55$ tại $x=10$: số đo quá cao gần như chỉ phản ánh nhiễu. Người mua nhận lời khi $0{,}76\\le x\\le5{,}24$. Phản ứng tốt nhất không phải một ngưỡng.",
+    "en": "An asset pays $\\omega\\in\\{0,1\\}$ with equal probability and costs $0.6$. The buyer sees $x=\\omega+z$, where $z$ is Cauchy, with very thick tails. Suppose that the seller always accepts. The posterior probability of $\\omega=1$ is\n$$\\frac{1+x^2}{(1+x^2)+1+(x-1)^2},$$\nwhich is $\\tfrac13$ at $x=0$ and $\\tfrac23$ at $x=1$, but only $0.55$ at $x=10$: a very high reading is almost pure noise. The buyer accepts when $0.76\\le x\\le5.24$. The best reply is not a threshold."
+   },
+   "weaker": {
+    "vi": "Một điều kiện đủ dễ kiểm tra: các loại độc lập và $u_i$ có increasing differences theo $(a_i;\\theta_i)$. Trung bình với trọng số không phụ thuộc $\\theta_i$ giữ nguyên increasing differences. McAdams (2003) và Reny (2011) mở rộng (b3) cho hành động và loại nhiều chiều. (Trích dẫn.)",
+    "en": "A sufficient condition that is easy to check: types are independent and $u_i$ has increasing differences in $(a_i;\\theta_i)$. Averaging with weights that do not depend on $\\theta_i$ preserves increasing differences. McAdams (2003) and Reny (2011) extend (b3) to multidimensional actions and types. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mọi loại có xác suất dương (cho (a))",
+    "en": "Every type has positive probability (for (a))"
+   },
+   "role": {
+    "vi": "Để lợi ích ex ante nhìn thấy lựa chọn của từng loại.",
+    "en": "So that the ex ante payoff registers the choice of every type."
+   },
+   "counterexample": {
+    "vi": "Một người, hai loại, $P(\\theta=H)=0$. Ở loại $H$, hành động $B$ cho ít hơn $A$ đúng $5$. Chiến lược chọn $B$ ở loại $H$ vẫn tối ưu ex ante, vì $U$ không phụ thuộc lựa chọn đó. Nó không tối ưu với loại $H$.",
+    "en": "One person, two types, $P(\\theta=H)=0$. At type $H$ action $B$ pays $5$ less than $A$. A strategy that plays $B$ at $H$ is still ex ante optimal, because $U$ does not depend on that choice. It is not optimal for type $H$."
+   },
+   "weaker": {
+    "vi": "Với loại liên tục, từng loại có xác suất $0$. Phát biểu đúng khi đó là: chiến lược tối ưu ex ante khi và chỉ khi hầu hết mọi loại chọn tối ưu, với các hàm đo được cần thiết.",
+    "en": "With continuous types each single type has probability $0$. The correct statement is then that a strategy is ex ante optimal if and only if almost every type chooses optimally, given the required measurability."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Nhiễu độc lập, có phân phối liên tục (cho (c))",
+    "en": "Independent shocks with continuous distributions (for (c))"
+   },
+   "role": {
+    "vi": "Độc lập để niềm tin về đối thủ không đổi theo loại của mình. Liên tục để mọi xác suất trong $(0,1)$ ứng với một ngưỡng, và ngưỡng đó thay đổi liên tục.",
+    "en": "Independence keeps beliefs about the opponent the same for all types. Continuity makes every probability in $(0,1)$ correspond to a threshold that moves continuously."
+   },
+   "counterexample": {
+    "vi": "Trong trò chơi của bài tập 2, $x^*=\\tfrac13$. Cho $\\eta_i=\\pm1$ với xác suất bằng nhau. Một chiến lược thuần chỉ tạo được các xác suất $0$, $\\tfrac12$, $1$, nên không thể tới gần $\\tfrac13$. Khi $\\varepsilon<\\tfrac12$, trò chơi có nhiễu không có BNE thuần nào.",
+    "en": "In the game of exercise 2, $x^*=\\tfrac13$. Let $\\eta_i=\\pm1$ with equal probability. A pure strategy can only generate the probabilities $0$, $\\tfrac12$ and $1$, so it cannot come close to $\\tfrac13$. For $\\varepsilon<\\tfrac12$ the game with shocks has no pure BNE at all."
+   },
+   "weaker": {
+    "vi": "Harsanyi (1973) xét trò chơi hữu hạn bất kỳ, với nhiễu độc lập giữa những người chơi: dưới các giả thiết của bài đó, trong hầu hết mọi trò chơi, mọi cân bằng Nash đều là giới hạn của các cân bằng thuần của trò chơi có nhiễu. (Trích dẫn.)",
+    "en": "Harsanyi (1973) treats general finite games with shocks that are independent across players: under the assumptions of that paper, in almost all games every Nash equilibrium is a limit of pure equilibria of the game with shocks. (Cited.)"
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Lợi ích ex ante là tổng có trọng số dương của lợi ích từng loại, nên tối đa hóa được theo từng loại. (b) Định lý Milgrom–Shannon cho từng người, rồi điểm bất động Brouwer trên các ngưỡng. (c) Điều kiện bàng quan của loại ở ngưỡng là một ánh xạ gần như hằng quanh $(x^*,y^*)$. (d) Cộng theo ô: $M(\\omega^*)$ vừa là hợp các ô của người này, vừa là hợp các ô của người kia.",
+  "en": "(a) The ex ante payoff is a sum of the payoffs of the types with positive weights, so it can be maximized type by type. (b) The Milgrom–Shannon theorem for each player, then Brouwer's theorem on the thresholds. (c) The indifference of the threshold types is a map that is almost constant near $(x^*,y^*)$. (d) Sum over cells: $M(\\omega^*)$ is a union of cells of one player and also a union of cells of the other."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a): cân bằng ex ante và BNE trùng nhau.",
+    "en": "**Step 1.** (a): ex ante equilibria and BNE coincide."
+   },
+   "argument": {
+    "vi": "Gộp các số hạng theo loại của $i$:\n$$U_i(\\sigma_i',\\sigma_{-i})=\\sum_{\\theta_i}P_i(\\theta_i)\\sum_{a_i}\\sigma_i'(a_i|\\theta_i)\\,V_i(a_i,\\theta_i;\\sigma_{-i}).$$\nCác phân phối $\\sigma_i'(\\cdot|\\theta_i)$ được chọn riêng cho từng loại, và $P_i(\\theta_i)>0$. Vậy $U_i$ lớn nhất khi và chỉ khi với mỗi $\\theta_i$, tổng trong theo $a_i$ lớn nhất. Tổng đó là trung bình có trọng số của các số $V_i(a_i,\\theta_i;\\sigma_{-i})$, nên lớn nhất khi và chỉ khi trọng số chỉ đặt lên các hành động tối đa hóa $V_i$.",
+    "en": "Group the terms by the type of $i$:\n$$U_i(\\sigma_i',\\sigma_{-i})=\\sum_{\\theta_i}P_i(\\theta_i)\\sum_{a_i}\\sigma_i'(a_i|\\theta_i)\\,V_i(a_i,\\theta_i;\\sigma_{-i}).$$\nThe distributions $\\sigma_i'(\\cdot|\\theta_i)$ are chosen separately for each type, and $P_i(\\theta_i)>0$. So $U_i$ is maximal if and only if the inner sum over $a_i$ is maximal for each $\\theta_i$. That sum is a weighted average of the numbers $V_i(a_i,\\theta_i;\\sigma_{-i})$, so it is maximal if and only if the weights fall only on actions that maximize $V_i$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a): BNE tồn tại.",
+    "en": "**Step 2.** (a): a BNE exists."
+   },
+   "argument": {
+    "vi": "Xét trò chơi mà mỗi cặp $(i,\\theta_i)$ là một người chơi với tập hành động $A_i$. Khi mỗi $(j,\\theta_j)$ chọn $a_j^{\\theta_j}$, lợi ích của $(i,\\theta_i)$ là\n$$\\sum_{\\theta_{-i}}P_i(\\theta_{-i}|\\theta_i)\\,u_i\\big(a_i^{\\theta_i},(a_j^{\\theta_j})_{j\\ne i},\\theta\\big).$$\nĐây là trò chơi hữu hạn, nên có cân bằng Nash trong chiến lược hỗn hợp (thẻ Tồn tại cân bằng Nash, phần (a)). Trong mỗi số hạng, mỗi $j\\ne i$ có mặt với đúng một loại. Vì vậy khi các người chơi $(j,\\theta_j)$ trộn độc lập theo $\\sigma_j(\\cdot|\\theta_j)$, lợi ích kỳ vọng của $(i,\\theta_i)$ khi chọn $a_i$ đúng bằng $V_i(a_i,\\theta_i;\\sigma_{-i})$. Cân bằng Nash của trò chơi này là BNE.",
+    "en": "Consider the game in which every pair $(i,\\theta_i)$ is a player with action set $A_i$. When each $(j,\\theta_j)$ plays $a_j^{\\theta_j}$, the payoff of $(i,\\theta_i)$ is\n$$\\sum_{\\theta_{-i}}P_i(\\theta_{-i}|\\theta_i)\\,u_i\\big(a_i^{\\theta_i},(a_j^{\\theta_j})_{j\\ne i},\\theta\\big).$$\nThis is a finite game, so it has a Nash equilibrium in mixed strategies (card Existence of Nash equilibrium, part (a)). In each term every $j\\ne i$ appears with exactly one type. Hence, when the players $(j,\\theta_j)$ mix independently according to $\\sigma_j(\\cdot|\\theta_j)$, the expected payoff of $(i,\\theta_i)$ from $a_i$ is exactly $V_i(a_i,\\theta_i;\\sigma_{-i})$. A Nash equilibrium of this game is a BNE."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b1).",
+    "en": "**Step 3.** (b1)."
+   },
+   "argument": {
+    "vi": "$A_i\\subseteq\\mathbb{R}$, nên chỉ cần SCP để dùng định lý Milgrom–Shannon (thẻ cùng tên, (i) $\\Rightarrow$ (ii) và phần (c)) với tập lựa chọn cố định $A_i$: tập phản ứng tốt nhất $B(\\theta_i)$ tăng theo strong set order. $A_i$ hữu hạn nên $B(\\theta_i)\\ne\\varnothing$. Với $\\theta_i<\\theta_i'$, $a=\\max B(\\theta_i)$ và $a'=\\max B(\\theta_i')$, ta có $\\max\\{a,a'\\}\\in B(\\theta_i')$, nên $a\\le a'$.",
+    "en": "$A_i\\subseteq\\mathbb{R}$, so the SCP is all that is needed to apply the Milgrom–Shannon theorem (card of that name, (i) $\\Rightarrow$ (ii) and part (c)) with the fixed choice set $A_i$: the set of best replies $B(\\theta_i)$ is ascending in the strong set order. $A_i$ is finite, so $B(\\theta_i)\\ne\\varnothing$. For $\\theta_i<\\theta_i'$, $a=\\max B(\\theta_i)$ and $a'=\\max B(\\theta_i')$, the element $\\max\\{a,a'\\}$ belongs to $B(\\theta_i')$, so $a\\le a'$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (b2).",
+    "en": "**Step 4.** (b2)."
+   },
+   "argument": {
+    "vi": "Vì $D_i(\\cdot;k_{-i})$ tăng ngặt và liên tục, có đúng một điểm $\\kappa_i(k_{-i})\\in[0,1]$ sao cho $D_i<0$ bên trái và $D_i>0$ bên phải nó (điểm đó là $0$ nếu $D_i$ luôn dương, là $1$ nếu $D_i$ luôn âm).\n\n$\\kappa_i$ liên tục. Nếu không, có $k^m\\to k$ với $\\kappa_i(k^m_{-i})\\to\\kappa'\\ne\\kappa=\\kappa_i(k_{-i})$ ($[0,1]$ compact). Nếu $\\kappa'<\\kappa$, lấy $\\theta\\in(\\kappa',\\kappa)$. Với $m$ lớn, $\\theta>\\kappa_i(k^m_{-i})$ nên $D_i(\\theta;k^m_{-i})>0$, và qua giới hạn $D_i(\\theta;k_{-i})\\ge0$, trái với $\\theta<\\kappa$. Trường hợp $\\kappa'>\\kappa$ tương tự.\n\nVậy $k\\mapsto(\\kappa_i(k_{-i}))_i$ liên tục từ $[0,1]^n$ vào chính nó và có điểm bất động $k^*$ (Brouwer). Cho loại $\\theta_i>k_i^*$ chọn $1$, loại $\\theta_i<k_i^*$ chọn $0$, loại $k_i^*$ chọn một phản ứng tốt nhất. Lựa chọn của riêng loại $k_i^*$ không ảnh hưởng tới ai khác vì phân phối không có nguyên tử. Mọi loại đều tối ưu.",
+    "en": "Since $D_i(\\cdot;k_{-i})$ is strictly increasing and continuous, there is exactly one point $\\kappa_i(k_{-i})\\in[0,1]$ with $D_i<0$ to its left and $D_i>0$ to its right (it is $0$ if $D_i$ is always positive and $1$ if $D_i$ is always negative).\n\n$\\kappa_i$ is continuous. Otherwise there is $k^m\\to k$ with $\\kappa_i(k^m_{-i})\\to\\kappa'\\ne\\kappa=\\kappa_i(k_{-i})$ ($[0,1]$ is compact). If $\\kappa'<\\kappa$, take $\\theta\\in(\\kappa',\\kappa)$. For large $m$, $\\theta>\\kappa_i(k^m_{-i})$, so $D_i(\\theta;k^m_{-i})>0$, and in the limit $D_i(\\theta;k_{-i})\\ge0$, against $\\theta<\\kappa$. The case $\\kappa'>\\kappa$ is similar.\n\nSo $k\\mapsto(\\kappa_i(k_{-i}))_i$ is a continuous map of $[0,1]^n$ into itself and has a fixed point $k^*$ (Brouwer). Let types $\\theta_i>k_i^*$ play $1$, types $\\theta_i<k_i^*$ play $0$, and type $k_i^*$ play a best reply. What the single type $k_i^*$ does affects nobody else because distributions have no atoms. Every type is optimal."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** Ví dụ góp quỹ: giải trọn.",
+    "en": "**Step 5.** The public good example, solved in full."
+   },
+   "argument": {
+    "vi": "Cho người $j$ dùng chiến lược bất kỳ, và $y$ là xác suất $j$ góp. Người $i$ góp thì được $1-c_i$, không góp thì được $y$. Vậy $i$ góp khi $c_i<1-y$, không góp khi $c_i>1-y$: mọi phản ứng tốt nhất đều là ngưỡng, và $i$ góp với xác suất $\\frac{1-y}2$. Gọi $x$ là xác suất người 1 góp. Cân bằng: $x=\\frac{1-y}2$, $y=\\frac{1-x}2$, có nghiệm duy nhất $x=y=\\tfrac13$, ngưỡng $1-y=\\tfrac23$. Quỹ được góp với xác suất $1-(\\tfrac23)^2=\\tfrac59$. Hiệu quả đòi hỏi luôn có người góp, vì tổng lợi ích là $2$ và chi phí không quá $2$. Thiếu hụt $\\tfrac49$ là do mỗi người chờ người kia.",
+    "en": "Let player $j$ use any strategy and let $y$ be the probability that $j$ contributes. Contributing gives $i$ a payoff $1-c_i$, not contributing gives $y$. So $i$ contributes when $c_i<1-y$ and does not when $c_i>1-y$: every best reply is a threshold, and $i$ contributes with probability $\\frac{1-y}2$. Let $x$ be the probability that player 1 contributes. In equilibrium $x=\\frac{1-y}2$ and $y=\\frac{1-x}2$, with the unique solution $x=y=\\tfrac13$ and threshold $1-y=\\tfrac23$. The good is provided with probability $1-(\\tfrac23)^2=\\tfrac59$. Efficiency requires that someone always contributes, because the total benefit is $2$ and a cost never exceeds $2$. The shortfall of $\\tfrac49$ comes from each waiting for the other."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (c).",
+    "en": "**Step 6.** (c)."
+   },
+   "argument": {
+    "vi": "Người 1 trộn thật sự ở $(x^*,y^*)$ nên $\\Delta_1(y^*)=0$. $\\Delta_1$ là hàm affine không hằng, vậy $\\Delta_1(y)=\\alpha_1(y-y^*)$ với $\\alpha_1\\ne0$. Tương tự $\\Delta_2(x)=\\alpha_2(x-x^*)$ với $\\alpha_2\\ne0$. Với $z\\in(0,1)$, gọi $G_i(z)$ là số $k$ duy nhất có $P(\\eta_i\\ge k)=z$. Theo giả thiết về $F_i$, $G_i$ xác định và liên tục trên $(0,1)$.\n\nVì $\\eta_1,\\eta_2$ độc lập, loại $\\eta_1$ có phần lợi thêm khi chọn $T$ là $\\alpha_1(y-y^*)+\\varepsilon\\eta_1$, tăng ngặt theo $\\eta_1$. Vậy $(x,y)$ ứng với một BNE có ngưỡng $G_1(x)$, $G_2(y)$ nếu các loại ở ngưỡng bàng quan:\n$$\\alpha_1(y-y^*)+\\varepsilon G_1(x)=0,\\qquad\\alpha_2(x-x^*)+\\varepsilon G_2(y)=0.$$\nĐây là điểm bất động của $H(x,y)=\\big(x^*-\\tfrac{\\varepsilon}{\\alpha_2}G_2(y),\\ y^*-\\tfrac{\\varepsilon}{\\alpha_1}G_1(x)\\big)$. Chọn $r>0$ để hình vuông đóng $S$ tâm $(x^*,y^*)$, nửa cạnh $r$, nằm trong $(0,1)^2$. Trên $S$, $|G_1(x)|$ và $|G_2(y)|$ không vượt quá một số $m>0$. Khi $\\varepsilon\\le\\bar\\varepsilon=r\\min_i|\\alpha_i|/m$, $H$ liên tục và đưa $S$ vào $S$, nên có điểm bất động $(x_\\varepsilon,y_\\varepsilon)\\in S$ (Brouwer). Từ chính công thức của $H$: $|x_\\varepsilon-x^*|+|y_\\varepsilon-y^*|\\le\\varepsilon m\\big(\\tfrac1{|\\alpha_1|}+\\tfrac1{|\\alpha_2|}\\big)$. Chỉ loại ở đúng ngưỡng bàng quan, và loại đó có xác suất $0$.",
+    "en": "Player 1 truly mixes at $(x^*,y^*)$, so $\\Delta_1(y^*)=0$. $\\Delta_1$ is affine and not constant, hence $\\Delta_1(y)=\\alpha_1(y-y^*)$ with $\\alpha_1\\ne0$. Likewise $\\Delta_2(x)=\\alpha_2(x-x^*)$ with $\\alpha_2\\ne0$. For $z\\in(0,1)$ let $G_i(z)$ be the unique number $k$ with $P(\\eta_i\\ge k)=z$. By the assumption on $F_i$, $G_i$ is well defined and continuous on $(0,1)$.\n\nBecause $\\eta_1,\\eta_2$ are independent, type $\\eta_1$ gains $\\alpha_1(y-y^*)+\\varepsilon\\eta_1$ from $T$, which is strictly increasing in $\\eta_1$. So $(x,y)$ corresponds to a BNE with thresholds $G_1(x)$ and $G_2(y)$ if the threshold types are indifferent:\n$$\\alpha_1(y-y^*)+\\varepsilon G_1(x)=0,\\qquad\\alpha_2(x-x^*)+\\varepsilon G_2(y)=0.$$\nThis is a fixed point of $H(x,y)=\\big(x^*-\\tfrac{\\varepsilon}{\\alpha_2}G_2(y),\\ y^*-\\tfrac{\\varepsilon}{\\alpha_1}G_1(x)\\big)$. Choose $r>0$ so that the closed square $S$ with centre $(x^*,y^*)$ and half-side $r$ lies in $(0,1)^2$. On $S$, $|G_1(x)|$ and $|G_2(y)|$ are bounded by some $m>0$. When $\\varepsilon\\le\\bar\\varepsilon=r\\min_i|\\alpha_i|/m$, $H$ is continuous and maps $S$ into $S$, so it has a fixed point $(x_\\varepsilon,y_\\varepsilon)\\in S$ (Brouwer). The formula for $H$ itself gives $|x_\\varepsilon-x^*|+|y_\\varepsilon-y^*|\\le\\varepsilon m\\big(\\tfrac1{|\\alpha_1|}+\\tfrac1{|\\alpha_2|}\\big)$. Only the type exactly at the threshold is indifferent, and it has probability $0$."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 7.** $E$ là kiến thức chung tại $\\omega$ khi và chỉ khi $M(\\omega)\\subseteq E$.",
+    "en": "**Step 7.** $E$ is common knowledge at $\\omega$ if and only if $M(\\omega)\\subseteq E$."
+   },
+   "argument": {
+    "vi": "Theo định nghĩa bằng chuỗi, $M(\\omega)$ là hợp các ô của $\\Pi_i$, với mọi $i$. Nếu $M(\\omega)\\subseteq E$ thì tại mọi điểm của $M(\\omega)$, ô của mỗi người nằm trong $M(\\omega)\\subseteq E$, nên $M(\\omega)\\subseteq K(E)$. Lặp lại, $M(\\omega)$ nằm trong mọi lần lặp của $K$.\n\nNgược lại, $K(E)\\subseteq E$, nên các lần lặp tạo thành dãy tập giảm. $\\Omega$ hữu hạn, nên từ một lúc nào đó dãy không đổi, bằng $E_\\infty$ với $K(E_\\infty)=E_\\infty$. Vậy tại mỗi điểm của $E_\\infty$, ô của mỗi người nằm trong $E_\\infty$. Một chuỗi bắt đầu từ $\\omega\\in E_\\infty$ do đó không thể ra khỏi $E_\\infty$, và $M(\\omega)\\subseteq E_\\infty\\subseteq E$.",
+    "en": "By the definition with chains, $M(\\omega)$ is a union of cells of $\\Pi_i$ for every $i$. If $M(\\omega)\\subseteq E$, then at every point of $M(\\omega)$ each player's cell lies in $M(\\omega)\\subseteq E$, so $M(\\omega)\\subseteq K(E)$. Repeating the argument, $M(\\omega)$ lies in all iterates of $K$.\n\nConversely, $K(E)\\subseteq E$, so the iterates form a decreasing sequence of sets. $\\Omega$ is finite, so the sequence is eventually constant and equal to some $E_\\infty$ with $K(E_\\infty)=E_\\infty$. Thus at each point of $E_\\infty$ each player's cell lies in $E_\\infty$. A chain that starts at $\\omega\\in E_\\infty$ can therefore never leave $E_\\infty$, and $M(\\omega)\\subseteq E_\\infty\\subseteq E$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 8.** (d1) và (d2).",
+    "en": "**Step 8.** (d1) and (d2)."
+   },
+   "argument": {
+    "vi": "Đặt $C=M(\\omega^*)$. Theo bước 7, điều đang là kiến thức chung tại $\\omega^*$ đúng ở mọi trạng thái của $C$, và với mỗi $i$, $C$ là hợp rời của các ô $\\pi$ của $\\Pi_i$.\n\n(d1) Với mỗi $i$: $E[X1_C]=\\sum_{\\pi\\subseteq C}P(\\pi)\\,E[X|\\pi]=\\sum_{\\pi\\subseteq C}P(\\pi)\\,r_i=P(C)\\,r_i$. Vế trái không phụ thuộc $i$ vì $P$ là chung, và $P(C)>0$. Vậy mọi $r_i$ bằng $E[X|C]$.\n\n(d2) Đặt $t'=t$ trên $C$ và $t'=0$ ngoài $C$. $t'$ khả thi vì ở mỗi trạng thái nó bằng $t$ hoặc bằng $0$. Với mỗi $i$,\n$$E[u_i(e_i+t_i',\\omega)]-E[u_i(e_i,\\omega)]=\\sum_{\\pi\\subseteq C}P(\\pi)\\Big(E[u_i(e_i+t_i,\\omega)|\\pi]-E[u_i(e_i,\\omega)|\\pi]\\Big)\\ge0.$$\nNếu có một số hạng dương thì $t'$ cải thiện Pareto so với $e$, trái giả thiết. Vậy mọi số hạng bằng $0$, kể cả số hạng của ô chứa $\\omega^*$. Câu cuối: nếu $E[X|\\Pi_1]>0$ và $E[-X|\\Pi_2]>0$ ở mọi trạng thái của $C$, cộng theo ô cho $E[X1_C]>0$ và $E[X1_C]<0$.",
+    "en": "Let $C=M(\\omega^*)$. By step 7, what is common knowledge at $\\omega^*$ is true in every state of $C$, and for each $i$, $C$ is a disjoint union of cells $\\pi$ of $\\Pi_i$.\n\n(d1) For each $i$, $E[X1_C]=\\sum_{\\pi\\subseteq C}P(\\pi)\\,E[X|\\pi]=\\sum_{\\pi\\subseteq C}P(\\pi)\\,r_i=P(C)\\,r_i$. The left side does not depend on $i$ because $P$ is common, and $P(C)>0$. So every $r_i$ equals $E[X|C]$.\n\n(d2) Let $t'=t$ on $C$ and $t'=0$ outside $C$. It is feasible because in each state it equals $t$ or $0$. For each $i$,\n$$E[u_i(e_i+t_i',\\omega)]-E[u_i(e_i,\\omega)]=\\sum_{\\pi\\subseteq C}P(\\pi)\\Big(E[u_i(e_i+t_i,\\omega)|\\pi]-E[u_i(e_i,\\omega)|\\pi]\\Big)\\ge0.$$\nIf one term were positive, $t'$ would be a Pareto improvement on $e$, against the assumption. So all terms are $0$, including the one for the cell of $\\omega^*$. For the last sentence: if $E[X|\\Pi_1]>0$ and $E[-X|\\Pi_2]>0$ in every state of $C$, summing over cells gives $E[X1_C]>0$ and $E[X1_C]<0$."
+   },
+   "uses": [
+    1
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Đấu giá: Vickrey (1961), Milgrom và Weber (1982)",
+    "en": "Auctions: Vickrey (1961), Milgrom and Weber (1982)"
+   },
+   "where": {
+    "vi": "Trong đấu giá giá một với giá trị riêng độc lập, người có giá trị $v$ đặt $b$ được $(v-b)\\Pr(\\text{win}|b)$. Xác suất thắng không giảm theo $b$, nên hàm này có increasing differences theo $(b;v)$. Phản ứng tốt nhất vì thế tăng theo giá trị như ở (b1), và lý thuyết đấu giá tìm cân bằng trong các hàm đặt giá tăng.",
+    "en": "In a first-price auction with independent private values, a bidder with value $v$ who bids $b$ gets $(v-b)\\Pr(\\text{win}|b)$. The probability of winning is nondecreasing in $b$, so this function has increasing differences in $(b;v)$. Best replies therefore rise with the value as in (b1), and auction theory looks for equilibria in increasing bid functions."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Kyle (1985), Glosten và Milgrom (1985)",
+    "en": "Kyle (1985), Glosten and Milgrom (1985)"
+   },
+   "where": {
+    "vi": "Các mô hình vi cấu trúc thị trường có thêm những người giao dịch vì lý do ngoài thông tin (thanh khoản). (d2) giải thích vì sao phải có họ: nếu mọi người chỉ khác nhau về thông tin và phân bổ ban đầu đã hiệu quả, không ai được lợi từ giao dịch.",
+    "en": "Models of market microstructure include people who trade for reasons other than information (liquidity). (d2) explains why they are needed: if people differ only in information and the initial allocation is already efficient, nobody gains from trade."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Ước lượng mô hình gia nhập thị trường: Seim (2006)",
+    "en": "Empirical entry models: Seim (2006)"
+   },
+   "where": {
+    "vi": "Mỗi hãng có một cú sốc lợi nhuận mà chỉ hãng đó biết. Với quyết định vào hay không, cân bằng là BNE dạng ngưỡng như ở (c) với $\\varepsilon$ cố định, viết thành điểm bất động của các xác suất gia nhập. Khi cú sốc nhận mọi giá trị thực, mọi cấu hình thị trường có xác suất dương, và mô hình ước lượng được.",
+    "en": "Each firm has a profit shock that only the firm observes. When the decision is whether to enter, the equilibrium is a BNE in thresholds as in (c) with $\\varepsilon$ fixed, written as a fixed point in entry probabilities. When the shocks take all real values, every market configuration has positive probability, and the model can be estimated."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Chỉ tìm lựa chọn của loại thật sự xảy ra.** Chiến lược là một hàm trên mọi loại. Đối thủ không biết loại nào đang có mặt nên đáp lại cả hàm đó, kể cả lựa chọn của những loại không xảy ra.",
+   "en": "**Solving only for the type that actually occurs.** A strategy is a function on all types. The opponent does not know which type is present and replies to the whole function, including the choices of types that did not occur."
+  },
+  {
+   "vi": "**Quên điều kiện hóa theo sự kiện làm cho lựa chọn có tác dụng.** Giá đặt chỉ có tác dụng khi thắng, lời nhận cược khi bên kia cũng nhận, lá phiếu khi hai bên đang ngang nhau (Feddersen và Pesendorfer 1996: cử tri ít thông tin có thể bỏ phiếu trắng dù bỏ phiếu không tốn gì). Trong mô phỏng (nhiễu chuẩn, phương sai $1$), người mua thấy $x_1=0{,}5$ tin $\\omega=1$ với xác suất $0{,}5$. Nếu người bán chỉ nhận lời khi $x_2\\le0{,}5$, xác suất đúng để dùng là $0{,}31$.",
+   "en": "**Forgetting to condition on the event in which the choice matters.** A bid matters only when it wins, accepting a bet when the other side accepts, a vote when the two sides are tied (Feddersen and Pesendorfer 1996: poorly informed voters may abstain even when voting is free). In the simulation (normal noise, variance $1$) a buyer who sees $x_1=0.5$ believes $\\omega=1$ with probability $0.5$. If the seller accepts only when $x_2\\le0.5$, the right probability to use is $0.31$."
+  },
+  {
+   "vi": "**Coi hối tiếc sau khi biết kết quả là bằng chứng chống lại cân bằng.** Trong ví dụ góp quỹ, với xác suất $\\tfrac19$ cả hai cùng góp và mỗi người ước mình đã không góp. BNE chỉ đòi hỏi tối ưu theo thông tin lúc chọn.",
+   "en": "**Treating regret after the fact as evidence against equilibrium.** In the public good example both contribute with probability $\\tfrac19$, and each then wishes they had not. BNE only requires optimality given the information at the time of choice."
+  },
+  {
+   "vi": "**Kiểm tra SCP với từng hành động của đối thủ rồi kết luận cho kỳ vọng.** Trước hành động thứ nhất của đối thủ, phần lợi thêm của loại thấp và loại cao là $3$ và $1$; trước hành động thứ hai là $-1$ và $-3$. Mỗi trường hợp đều có SCP. Nếu hai hành động có xác suất bằng nhau, trung bình là $1$ và $-1$: loại thấp hành động còn loại cao thì không.",
+   "en": "**Checking the SCP for each action of the opponent and concluding for the expectation.** Against the opponent's first action the gains of the low and high types are $3$ and $1$; against the second they are $-1$ and $-3$. Each case has the SCP. If the two actions are equally likely, the averages are $1$ and $-1$: the low type acts and the high type does not."
+  }
+ ],
+ "prereqs": [
+  "nash-existence",
+  "conditional-expectation",
+  "milgrom-shannon"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "**Cournot với chi phí chưa biết.** Giá là $14-q_1-q_2$. Chi phí biên của hãng 1 là $2$, ai cũng biết. Chi phí biên của hãng 2 là $1$ hoặc $3$, xác suất bằng nhau, chỉ hãng 2 biết. (a) Tìm BNE. (b) So với khi chi phí của hãng 2 được công bố. (c) Nếu hãng 2 có thể công bố chi phí một cách kiểm chứng được, điều gì xảy ra?",
+    "en": "**Cournot with an unknown cost.** The price is $14-q_1-q_2$. Firm 1 has marginal cost $2$, known to all. Firm 2 has marginal cost $1$ or $3$ with equal probability, known only to firm 2. (a) Find the BNE. (b) Compare with the case in which firm 2's cost is public. (c) What happens if firm 2 can disclose its cost in a verifiable way?"
+   },
+   "hints": [
+    {
+     "vi": "Hãng 1 chỉ quan tâm tới sản lượng trung bình của hãng 2. Lợi nhuận của hãng 2 là $q_2^2$.",
+     "en": "Firm 1 cares only about the average output of firm 2. Firm 2's profit is $q_2^2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $q_2(c)=\\frac{14-c-q_1}2$, $q_1=\\frac{12-E q_2}2$. Vì $Ec=2$, $Eq_2=\\frac{12-q_1}2$, nên $q_1=4$, $q_2(1)=4{,}5$, $q_2(3)=3{,}5$.\n\n(b) Khi $c$ được công bố: $q_1=\\frac{10+c}3$, $q_2=\\frac{16-2c}3$, tức $(3{,}67;\\,4{,}67)$ với $c=1$ và $(4{,}33;\\,3{,}33)$ với $c=3$. Hãng 1 không phân biệt được hai loại nên chọn mức ở giữa. Vì vậy loại chi phí thấp sản xuất ít hơn, loại chi phí cao nhiều hơn so với khi có thông tin đầy đủ.\n\n(c) Loại chi phí thấp được $21{,}78$ nếu công bố, $20{,}25$ nếu không, nên công bố. Khi đó im lặng tiết lộ rằng chi phí cao, và loại chi phí cao chỉ còn $11{,}11$ thay vì $12{,}25$. Thông tin lộ ra hoàn toàn.",
+    "en": "(a) $q_2(c)=\\frac{14-c-q_1}2$ and $q_1=\\frac{12-E q_2}2$. As $Ec=2$, $Eq_2=\\frac{12-q_1}2$, so $q_1=4$, $q_2(1)=4.5$ and $q_2(3)=3.5$.\n\n(b) When $c$ is public, $q_1=\\frac{10+c}3$ and $q_2=\\frac{16-2c}3$, that is $(3.67,\\,4.67)$ for $c=1$ and $(4.33,\\,3.33)$ for $c=3$. Firm 1 cannot tell the two types apart and chooses a level in between. So the low-cost type produces less, and the high-cost type more, than under complete information.\n\n(c) The low-cost type earns $21.78$ if it discloses and $20.25$ if it does not, so it discloses. Silence then reveals a high cost, and the high-cost type earns only $11.11$ instead of $12.25$. The information comes out completely."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Thuần hóa, tính bằng tay.** Người 1 chọn $T$ hoặc $B$, người 2 chọn $L$ hoặc $R$. Lợi ích $(u_1,u_2)$ là $(1,0)$ ở $(T,L)$, $(0,2)$ ở $(T,R)$, $(0,1)$ ở $(B,L)$, $(1,0)$ ở $(B,R)$. (a) Tìm mọi cân bằng Nash. (b) Cộng $\\varepsilon\\eta_1$ vào lợi ích của $T$ và $\\varepsilon\\eta_2$ vào lợi ích của $L$, với $\\eta_1,\\eta_2$ độc lập, đều trên $[-1,1]$, chỉ người liên quan biết. Với mỗi $\\varepsilon>0$, tìm BNE mà cả hai xác suất nằm trong $(0,1)$, rồi cho $\\varepsilon\\to0$.",
+    "en": "**Purification by hand.** Player 1 chooses $T$ or $B$ and player 2 chooses $L$ or $R$. The payoffs $(u_1,u_2)$ are $(1,0)$ at $(T,L)$, $(0,2)$ at $(T,R)$, $(0,1)$ at $(B,L)$ and $(1,0)$ at $(B,R)$. (a) Find all Nash equilibria. (b) Add $\\varepsilon\\eta_1$ to the payoff of $T$ and $\\varepsilon\\eta_2$ to the payoff of $L$, where $\\eta_1,\\eta_2$ are independent, uniform on $[-1,1]$ and privately observed. For each $\\varepsilon>0$ find the BNE in which both probabilities lie in $(0,1)$, then let $\\varepsilon\\to0$."
+   },
+   "hints": [
+    {
+     "vi": "$\\Delta_1(y)=2y-1$, $\\Delta_2(x)=1-3x$. Xác suất chọn $T$ là $P\\big(\\eta_1\\ge-\\Delta_1(y)/\\varepsilon\\big)$.",
+     "en": "$\\Delta_1(y)=2y-1$ and $\\Delta_2(x)=1-3x$. The probability of $T$ is $P\\big(\\eta_1\\ge-\\Delta_1(y)/\\varepsilon\\big)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Ở mỗi ô có đúng một người muốn đổi, nên không có cân bằng thuần. Nếu một người chọn chắc chắn thì người kia có một phản ứng tốt nhất duy nhất, cũng chắc chắn. Vậy cả hai trộn: $2y-1=0$, $1-3x=0$, tức $(x^*,y^*)=(\\tfrac13,\\tfrac12)$.\n\n(b) $x=\\frac12\\big(1+\\frac{2y-1}\\varepsilon\\big)$ và $y=\\frac12\\big(1+\\frac{1-3x}\\varepsilon\\big)$, tức $2y-1=\\varepsilon(2x-1)$ và $1-3x=\\varepsilon(2y-1)$. Thế vào nhau, $1-3x=\\varepsilon^2(2x-1)$, nên\n$$x_\\varepsilon=\\frac{1+\\varepsilon^2}{3+2\\varepsilon^2},\\qquad y_\\varepsilon=\\frac12-\\frac{\\varepsilon}{2(3+2\\varepsilon^2)}.$$\nCả hai nằm trong $(0,1)$ với mọi $\\varepsilon>0$. Với $\\varepsilon=0{,}5$: $(0{,}357;\\,0{,}429)$. Khi $\\varepsilon\\to0$: $(\\tfrac13,\\tfrac12)$.",
+    "en": "(a) In each cell exactly one player wants to deviate, so there is no pure equilibrium. If one player chooses for sure, the other has a unique best reply, also for sure. So both mix: $2y-1=0$ and $1-3x=0$, that is $(x^*,y^*)=(\\tfrac13,\\tfrac12)$.\n\n(b) $x=\\frac12\\big(1+\\frac{2y-1}\\varepsilon\\big)$ and $y=\\frac12\\big(1+\\frac{1-3x}\\varepsilon\\big)$, that is $2y-1=\\varepsilon(2x-1)$ and $1-3x=\\varepsilon(2y-1)$. Substituting, $1-3x=\\varepsilon^2(2x-1)$, so\n$$x_\\varepsilon=\\frac{1+\\varepsilon^2}{3+2\\varepsilon^2},\\qquad y_\\varepsilon=\\frac12-\\frac{\\varepsilon}{2(3+2\\varepsilon^2)}.$$\nBoth lie in $(0,1)$ for every $\\varepsilon>0$. For $\\varepsilon=0.5$ this is $(0.357,\\,0.429)$. As $\\varepsilon\\to0$ it tends to $(\\tfrac13,\\tfrac12)$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Bồi thẩm đoàn và quy tắc nhất trí.** $n\\ge3$ bồi thẩm. Bị cáo có tội ($G$) hoặc vô tội ($I$) với xác suất bằng nhau. Mỗi người có tín hiệu $g$ hoặc $i$, đúng với xác suất $q\\in(\\tfrac12,1)$, độc lập khi biết sự thật. Kết án khi và chỉ khi cả $n$ phiếu đều kết án. Mọi người được $0$ nếu phán quyết đúng, $-1$ nếu sai. (a) Chứng minh bỏ phiếu theo tín hiệu không phải là BNE. (b) Tìm BNE đối xứng mà người có $g$ luôn bỏ phiếu kết án, người có $i$ bỏ phiếu kết án với xác suất $z\\in(0,1)$. (c) Tính xác suất kết án người vô tội khi $q=0{,}7$, $n=3$, và khi $n\\to\\infty$.",
+    "en": "**Juries and the unanimity rule.** There are $n\\ge3$ jurors. The defendant is guilty ($G$) or innocent ($I$) with equal probability. Each juror has a signal $g$ or $i$, correct with probability $q\\in(\\tfrac12,1)$ and independent given the truth. The defendant is convicted if and only if all $n$ votes are to convict. Everyone gets $0$ for a correct verdict and $-1$ for a wrong one. (a) Show that voting according to the signal is not a BNE. (b) Find the symmetric BNE in which jurors with $g$ always vote to convict and jurors with $i$ do so with probability $z\\in(0,1)$. (c) Compute the probability of convicting an innocent defendant for $q=0.7$, $n=3$, and as $n\\to\\infty$."
+   },
+   "hints": [
+    {
+     "vi": "Lá phiếu chỉ có tác dụng khi $n-1$ người kia đều bỏ phiếu kết án.",
+     "en": "A vote matters only when the other $n-1$ jurors all vote to convict."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Nếu những người khác theo tín hiệu, lá phiếu chỉ có tác dụng khi cả $n-1$ người kia có $g$. Với người có $i$, tỷ lệ có tội trên vô tội khi đó là $\\big(\\frac q{1-q}\\big)^{n-1}\\frac{1-q}q=\\big(\\frac q{1-q}\\big)^{n-2}>1$. Người này muốn kết án, trái với tín hiệu của mình.\n\n(b) Mỗi người khác bỏ phiếu kết án với xác suất $q+(1-q)z$ nếu $G$, $1-q+qz$ nếu $I$. Người có $i$ bàng quan khi $\\frac{1-q}q\\big(\\frac{q+(1-q)z}{1-q+qz}\\big)^{n-1}=1$. Đặt $\\ell=\\big(\\frac q{1-q}\\big)^{1/(n-1)}$:\n$$z=\\frac{q-\\ell(1-q)}{\\ell q-(1-q)}.$$\nVì $1<\\ell<\\frac q{1-q}$, tử số dương; mẫu trừ tử bằng $\\ell-1>0$. Vậy $0<z<1$. Với người có $g$, tỷ lệ là $\\big(\\frac q{1-q}\\big)^2>1$, nên kết án là tối ưu chặt.\n\n(c) $n=3$: $\\ell=1{,}528$, $z=0{,}314$, xác suất là $(0{,}3+0{,}7z)^3=0{,}141$, so với $0{,}027$ nếu mọi người theo tín hiệu. Khi $n\\to\\infty$, $1-z=\\frac{\\ell-1}{\\ell q-(1-q)}$ và $\\ell-1\\sim\\frac1n\\ln\\frac q{1-q}$, nên $n(1-z)\\to\\frac1{2q-1}\\ln\\frac q{1-q}$ và\n$$\\big(1-q(1-z)\\big)^n\\to\\Big(\\frac{1-q}q\\Big)^{q/(2q-1)}=0{,}227.$$\nThêm người không làm sai lầm này biến mất. Dưới quy tắc đa số với $n$ lẻ, lá phiếu có tác dụng khi các tín hiệu khác chia đôi, nên bỏ phiếu theo tín hiệu là BNE, và cả hai loại sai lầm về $0$ theo luật số lớn.",
+    "en": "(a) If the others follow their signals, the vote matters only when all $n-1$ of them have $g$. For a juror with $i$ the odds of guilt are then $\\big(\\frac q{1-q}\\big)^{n-1}\\frac{1-q}q=\\big(\\frac q{1-q}\\big)^{n-2}>1$. This juror wants to convict, against the signal.\n\n(b) Each other juror votes to convict with probability $q+(1-q)z$ under $G$ and $1-q+qz$ under $I$. A juror with $i$ is indifferent when $\\frac{1-q}q\\big(\\frac{q+(1-q)z}{1-q+qz}\\big)^{n-1}=1$. With $\\ell=\\big(\\frac q{1-q}\\big)^{1/(n-1)}$,\n$$z=\\frac{q-\\ell(1-q)}{\\ell q-(1-q)}.$$\nSince $1<\\ell<\\frac q{1-q}$, the numerator is positive; the denominator minus the numerator is $\\ell-1>0$. So $0<z<1$. For a juror with $g$ the odds are $\\big(\\frac q{1-q}\\big)^2>1$, so convicting is strictly optimal.\n\n(c) For $n=3$: $\\ell=1.528$, $z=0.314$, and the probability is $(0.3+0.7z)^3=0.141$, against $0.027$ if everyone followed the signal. As $n\\to\\infty$, $1-z=\\frac{\\ell-1}{\\ell q-(1-q)}$ and $\\ell-1\\sim\\frac1n\\ln\\frac q{1-q}$, so $n(1-z)\\to\\frac1{2q-1}\\ln\\frac q{1-q}$ and\n$$\\big(1-q(1-z)\\big)^n\\to\\Big(\\frac{1-q}q\\Big)^{q/(2q-1)}=0.227.$$\nAdding jurors does not make this error vanish. Under majority rule with $n$ odd, a vote matters when the other signals split evenly, so voting according to the signal is a BNE, and both kinds of error go to $0$ by the law of large numbers."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Trò chơi thư điện tử** (theo Rubinstein 1989). Hai người cùng chọn đầu tư hay không. Trạng thái tốt có xác suất $p\\le\\tfrac12$. Không đầu tư được $0$. Đầu tư khi trạng thái xấu mất $\\ell$. Khi trạng thái tốt, đầu tư được $m$ nếu người kia cũng đầu tư và mất $\\ell$ nếu không, $\\ell>m>0$. Chỉ người 1 biết trạng thái. Nếu tốt, máy của người 1 gửi một thư cho người 2, và mỗi máy nhận được thư thì tự động trả lời. Mỗi thư bị lạc với xác suất $\\varepsilon\\in(0,1)$, độc lập. Người $i$ chỉ thấy $T_i$, số thư máy mình đã gửi. (a) Tìm niềm tin của mỗi loại về loại của người kia. (b) Chứng minh trong BNE duy nhất không loại nào đầu tư. (c) So với khi trạng thái tốt là kiến thức chung. Vì sao khác nhau dù $\\varepsilon$ nhỏ tùy ý?",
+    "en": "**The electronic mail game** (after Rubinstein 1989). Two people choose whether to invest. The state is good with probability $p\\le\\tfrac12$. Not investing pays $0$. Investing in the bad state costs $\\ell$. In the good state investing pays $m$ if the other also invests and costs $\\ell$ otherwise, with $\\ell>m>0$. Only player 1 knows the state. If it is good, player 1's computer sends a message to player 2, and each computer that receives a message automatically replies. Each message is lost with probability $\\varepsilon\\in(0,1)$, independently. Player $i$ sees only $T_i$, the number of messages sent by their own computer. (a) Find the belief of each type about the type of the other. (b) Show that in the unique BNE no type invests. (c) Compare with the case in which it is common knowledge that the state is good. Why do they differ even for arbitrarily small $\\varepsilon$?"
+   },
+   "hints": [
+    {
+     "vi": "Xếp các loại theo thứ tự $T_1=0,\\ T_2=0,\\ T_1=1,\\ T_2=1,\\ T_1=2,\\dots$ và quy nạp.",
+     "en": "Order the types as $T_1=0,\\ T_2=0,\\ T_1=1,\\ T_2=1,\\ T_1=2,\\dots$ and use induction."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Nếu trạng thái tốt và thư thứ $s$ bị lạc (xác suất $(1-\\varepsilon)^{s-1}\\varepsilon$), thì $T_1=\\lceil s/2\\rceil$, $T_2=\\lfloor s/2\\rfloor$. Loại $T_1=0$ biết trạng thái xấu. Với loại $T_1=t\\ge1$, hoặc thư thứ $t$ của mình lạc ($T_2=t-1$), hoặc thư trả lời lạc ($T_2=t$), theo tỷ lệ $1:(1-\\varepsilon)$. Vậy $P(T_2=t-1|T_1=t)=\\frac1{2-\\varepsilon}>\\tfrac12$. Tương tự $P(T_1=t|T_2=t)=\\frac1{2-\\varepsilon}$ với $t\\ge1$. Loại $T_2=0$ cho trạng thái xấu xác suất $\\frac{1-p}{1-p+p\\varepsilon}>\\tfrac12$.\n\n(b) Loại $T_1=0$ không đầu tư vì chắc chắn mất $\\ell$. Loại $T_2=0$ mất $\\ell$ với xác suất lớn hơn $\\tfrac12$ và được nhiều nhất $m<\\ell$ trong trường hợp còn lại, nên không đầu tư. Mỗi loại sau đó tin với xác suất $\\frac1{2-\\varepsilon}$ rằng người kia là loại đứng ngay trước mình, loại này không đầu tư theo giả thiết quy nạp. Đầu tư cho nhiều nhất $\\frac{-\\ell+(1-\\varepsilon)m}{2-\\varepsilon}<0$. Vậy không loại nào đầu tư, trong mọi BNE. Lập luận chỉ dùng loại bỏ lặp các chiến lược bị trội chặt.\n\n(c) Nếu trạng thái tốt là kiến thức chung, cả hai cùng đầu tư là một cân bằng, mỗi người được $m$. Khi $\\varepsilon$ nhỏ và trạng thái tốt, thường có rất nhiều thư: hai người biết trạng thái tốt, biết rằng người kia biết, và cứ thế nhiều bậc. Nhưng dù $T_i$ lớn bao nhiêu, mỗi loại vẫn tin với xác suất hơn $\\tfrac12$ rằng người kia đứng trước mình một bậc, và chuỗi niềm tin đó luôn dẫn về $T_1=0$. So với trường hợp kiến thức chung, một loại $T_1=t$ rất lớn có cùng lợi ích và cũng biết trạng thái tốt. Chỉ niềm tin bậc cao khác nhau, và chừng đó đủ để đổi kết quả.",
+    "en": "(a) If the state is good and message number $s$ is lost (probability $(1-\\varepsilon)^{s-1}\\varepsilon$), then $T_1=\\lceil s/2\\rceil$ and $T_2=\\lfloor s/2\\rfloor$. Type $T_1=0$ knows that the state is bad. For type $T_1=t\\ge1$, either its own message number $t$ was lost ($T_2=t-1$) or the reply was ($T_2=t$), with odds $1:(1-\\varepsilon)$. So $P(T_2=t-1|T_1=t)=\\frac1{2-\\varepsilon}>\\tfrac12$. Similarly $P(T_1=t|T_2=t)=\\frac1{2-\\varepsilon}$ for $t\\ge1$. Type $T_2=0$ gives the bad state probability $\\frac{1-p}{1-p+p\\varepsilon}>\\tfrac12$.\n\n(b) Type $T_1=0$ does not invest because it would lose $\\ell$ for sure. Type $T_2=0$ would lose $\\ell$ with probability above $\\tfrac12$ and gain at most $m<\\ell$ otherwise, so it does not invest. Every later type believes with probability $\\frac1{2-\\varepsilon}$ that the other is the type just before it, which does not invest by the induction hypothesis. Investing yields at most $\\frac{-\\ell+(1-\\varepsilon)m}{2-\\varepsilon}<0$. Hence no type invests in any BNE. The argument uses only iterated elimination of strictly dominated strategies.\n\n(c) If it is common knowledge that the state is good, both investing is an equilibrium and each gets $m$. When $\\varepsilon$ is small and the state is good, there are usually many messages: both know that the state is good, know that the other knows, and so on for many levels. But however large $T_i$ is, each type believes with probability above $\\tfrac12$ that the other is one step behind, and this chain of beliefs always leads back to $T_1=0$. Compared with common knowledge, a type $T_1=t$ with a very large $t$ has the same payoffs and also knows that the state is good. Only beliefs of high order differ, and that is enough to change the outcome."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Không có xác suất ban đầu chung thì có vụ cược** (Morris 1994, Samet 1998, trường hợp hai người). $\\Omega$ hữu hạn, phân hoạch $\\Pi_1$, $\\Pi_2$. Tại ô $\\pi\\in\\Pi_i$, người $i$ có hậu nghiệm $q_i(\\cdot|\\pi)$, một phân phối tập trung trên $\\pi$. $Q_i$ là tập các xác suất ban đầu khớp với người $i$: mọi phân phối $\\sum_{\\pi\\in\\Pi_i}\\lambda_\\pi q_i(\\cdot|\\pi)$ với $\\lambda_\\pi\\ge0$, $\\sum_\\pi\\lambda_\\pi=1$. Chứng minh: $Q_1\\cap Q_2=\\varnothing$ khi và chỉ khi có $X:\\Omega\\to\\mathbb{R}$ mà ở mọi trạng thái, người 1 kỳ vọng $X$ dương và người 2 kỳ vọng $-X$ dương.",
+    "en": "**Without a common prior there is a bet** (Morris 1994, Samet 1998, two-person case). $\\Omega$ is finite, with partitions $\\Pi_1$ and $\\Pi_2$. In the cell $\\pi\\in\\Pi_i$ player $i$ has the posterior $q_i(\\cdot|\\pi)$, a distribution concentrated on $\\pi$. $Q_i$ is the set of priors consistent with player $i$: all distributions $\\sum_{\\pi\\in\\Pi_i}\\lambda_\\pi q_i(\\cdot|\\pi)$ with $\\lambda_\\pi\\ge0$, $\\sum_\\pi\\lambda_\\pi=1$. Show that $Q_1\\cap Q_2=\\varnothing$ if and only if there is $X:\\Omega\\to\\mathbb{R}$ such that in every state player 1 expects $X$ to be positive and player 2 expects $-X$ to be positive."
+   },
+   "hints": [
+    {
+     "vi": "$Q_1$ và $Q_2$ là hai tập lồi compact trong $\\mathbb{R}^\\Omega$.",
+     "en": "$Q_1$ and $Q_2$ are compact convex sets in $\\mathbb{R}^\\Omega$."
+    }
+   ],
+   "solution": {
+    "vi": "Nếu có $q\\in Q_1\\cap Q_2$ thì không có $X$ như vậy: viết $q$ theo các ô của người 1, $E_q[X]=\\sum_\\pi\\lambda_\\pi E_1[X|\\pi]>0$; viết theo các ô của người 2, $E_q[X]<0$.\n\nGiả sử $Q_1\\cap Q_2=\\varnothing$. $Q_i$ là ảnh của một đơn hình qua ánh xạ tuyến tính, nên lồi và compact. Theo định lý tách mạnh (thẻ Siêu phẳng tách và siêu phẳng tựa, phần (c)) có $f\\in\\mathbb{R}^\\Omega$ và số $c$ với $f\\cdot q>c$ trên $Q_1$, $f\\cdot q<c$ trên $Q_2$. Đặt $X=f-c$. Mỗi hậu nghiệm $q_1(\\cdot|\\pi)$ thuộc $Q_1$, nên $E_1[X|\\pi]=f\\cdot q_1(\\cdot|\\pi)-c>0$ ở mọi ô của người 1. Tương tự $E_2[X|\\pi]<0$ ở mọi ô của người 2. Điều này đúng ở mọi trạng thái, nên là kiến thức chung. Siêu phẳng tách chính là vụ cược. Ở phản ví dụ thứ nhất: $f=(1,0)$ và $c$ là giá $0{,}5$.",
+    "en": "If there is $q\\in Q_1\\cap Q_2$ then there is no such $X$: writing $q$ over the cells of player 1, $E_q[X]=\\sum_\\pi\\lambda_\\pi E_1[X|\\pi]>0$; writing it over the cells of player 2, $E_q[X]<0$.\n\nSuppose $Q_1\\cap Q_2=\\varnothing$. $Q_i$ is the image of a simplex under a linear map, so it is convex and compact. By strong separation (card on separating and supporting hyperplanes, part (c)) there are $f\\in\\mathbb{R}^\\Omega$ and a number $c$ with $f\\cdot q>c$ on $Q_1$ and $f\\cdot q<c$ on $Q_2$. Let $X=f-c$. Each posterior $q_1(\\cdot|\\pi)$ belongs to $Q_1$, so $E_1[X|\\pi]=f\\cdot q_1(\\cdot|\\pi)-c>0$ in every cell of player 1. Similarly $E_2[X|\\pi]<0$ in every cell of player 2. This holds in every state, so it is common knowledge. The separating hyperplane is the bet. In the first counterexample $f=(1,0)$ and $c$ is the price $0.5$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "yildiz-2024",
+   "ch": "",
+   "section": "3.2",
+   "result": "Fact 3.1, Corollary 3.1 (interim and ex ante equilibria, existence)",
+   "pdf_page": null,
+   "printed_page": 73,
+   "status": "verified"
+  },
+  {
+   "source_id": "yildiz-2024",
+   "ch": "",
+   "section": "9.1",
+   "result": "Corollary 9.1 (agreeing to disagree)",
+   "pdf_page": null,
+   "printed_page": 269,
+   "status": "verified"
+  },
+  {
+   "source_id": "yildiz-2024",
+   "ch": "",
+   "section": "9.2",
+   "result": "Theorem 9.4 (no trade)",
+   "pdf_page": null,
+   "printed_page": 280,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-bayesian",
+   "ch": "",
+   "section": "3, 4.1",
+   "result": "Definition 3, Proposition 1 (BNE, public good with a privately known cost)",
+   "pdf_page": 5,
+   "printed_page": 5,
+   "status": "verified"
+  },
+  {
+   "source_id": "harsanyi-1973",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "athey-2001",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 861,
+   "status": "verified"
+  },
+  {
+   "source_id": "aumann-1976",
+   "ch": "",
+   "section": "",
+   "result": "Proposition",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "milgrom-stokey-1982",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1",
+   "pdf_page": null,
+   "printed_page": 21,
+   "status": "verified"
+  },
+  {
+   "source_id": "feddersen-pesendorfer-1998",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 23,
+   "status": "verified"
+  },
+  {
+   "source_id": "rubinstein-1989",
+   "ch": "",
+   "section": "",
+   "result": "The electronic mail game",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\theta_i,\\ P_i$",
+   "meaning": {
+    "vi": "loại của người $i$, và xác suất ban đầu của người $i$",
+    "en": "the type of player $i$, and the prior of player $i$"
+   }
+  },
+  {
+   "symbol": "$\\sigma_i,\\ s_i$",
+   "meaning": {
+    "vi": "chiến lược (hỗn hợp theo từng loại), và chiến lược thuần",
+    "en": "strategy (mixed type by type), and pure strategy"
+   }
+  },
+  {
+   "symbol": "$\\Pi_i(\\omega),\\ M(\\omega)$",
+   "meaning": {
+    "vi": "ô thông tin của người $i$ tại $\\omega$, và ô của phân hoạch kiến thức chung",
+    "en": "the information cell of player $i$ at $\\omega$, and the cell of the common knowledge partition"
+   }
+  }
+ ],
+ "viz": "bayesian-nash"
+}

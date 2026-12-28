@@ -1,0 +1,398 @@
+{
+ "id": "global-games",
+ "layer": 2,
+ "module": "2.3",
+ "order": 11,
+ "title": {
+  "vi": "Global games: nhiễu nhỏ chọn cân bằng",
+  "en": "Global games: small noise selects an equilibrium"
+ },
+ "hook": {
+  "vi": "Một đồng tiền có thể sụp đổ chỉ vì mọi người tin rằng nó sẽ sụp đổ. Nếu cả hai kết cục đều là cân bằng, mô hình dự đoán được gì, và chính sách có tác dụng gì?",
+  "en": "A currency may collapse only because everyone believes that it will. If both outcomes are equilibria, what can a model predict, and what can policy do?"
+ },
+ "intuition": {
+  "vi": "Khi mọi người cùng biết chính xác nền tảng của nền kinh tế, họ có thể phối hợp trên bất kỳ niềm tin nào. Chỉ cần mỗi người thấy nền tảng với một chút nhiễu riêng, sự phối hợp hoàn hảo đó biến mất. Người thấy tín hiệu rất yếu chắc chắn tấn công. Người thấy tín hiệu nhỉnh hơn một chút biết điều đó, nên cũng tấn công, và cứ thế. Từ phía tín hiệu mạnh cũng có một chuỗi ngược lại. Hai chuỗi gặp nhau ở một ngưỡng.\n\nMột tín hiệu công khai làm việc ngược lại: ai cũng thấy nó và biết người khác thấy nó, nên nó cho mọi người một điểm tựa chung để phối hợp. Nếu nó đủ chính xác so với tín hiệu riêng, nhiều cân bằng quay trở lại.",
+  "en": "When everyone knows the fundamentals exactly, people can coordinate on any belief. If each of them sees the fundamentals with a little private noise, this perfect coordination is gone. Someone with a very weak signal attacks for sure. Someone with a slightly better signal knows this and attacks too, and so on. From the side of strong signals a similar chain runs the other way. The two chains meet at one threshold.\n\nA public signal works in the opposite direction: everyone sees it and knows that others see it, so it gives people a common point on which to coordinate. If it is precise enough relative to private signals, multiple equilibria come back."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trò chơi thay đổi chế độ",
+    "en": "regime change game"
+   },
+   "text": {
+    "vi": "Có một khối người liên tục với tổng khối lượng $1$. Mỗi người tấn công hoặc không. $A\\in[0,1]$ là khối lượng tấn công, $\\theta\\in\\mathbb{R}$ là sức mạnh của chế độ. Chế độ sụp đổ khi và chỉ khi $A\\ge\\theta$. Tấn công được $1-c$ nếu chế độ sụp đổ, $-c$ nếu không, với $0<c<1$. Không tấn công được $0$.",
+    "en": "There is a continuum of people with total mass $1$. Each attacks or does not. $A\\in[0,1]$ is the mass that attacks and $\\theta\\in\\mathbb{R}$ is the strength of the regime. The regime falls if and only if $A\\ge\\theta$. Attacking pays $1-c$ if the regime falls and $-c$ if it does not, with $0<c<1$. Not attacking pays $0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "tín hiệu riêng",
+    "en": "private signals"
+   },
+   "text": {
+    "vi": "Người $i$ chỉ thấy $x_i=\\theta+s\\varepsilon_i$, $s>0$. Các $\\varepsilon_i$ độc lập, độc lập với $\\theta$, có hàm phân phối $F$ liên tục, tăng ngặt trên $\\mathbb{R}$. Xác suất ban đầu của $\\theta$ đều trên cả $\\mathbb{R}$ (improper): khi thấy $x$, $\\theta$ có phân phối của $x-s\\varepsilon$, tức $P(\\theta\\le t|x)=1-F\\big(\\tfrac{x-t}s\\big)$. Quy ước luật số lớn: khi mọi người tấn công lúc $x_i\\le k$, khối lượng tấn công tại $\\theta$ đúng bằng $F\\big(\\tfrac{k-\\theta}s\\big)$.",
+    "en": "Person $i$ sees only $x_i=\\theta+s\\varepsilon_i$ with $s>0$. The $\\varepsilon_i$ are independent of each other and of $\\theta$, with a distribution function $F$ that is continuous and strictly increasing on $\\mathbb{R}$. The prior of $\\theta$ is uniform on all of $\\mathbb{R}$ (improper): after seeing $x$, $\\theta$ has the distribution of $x-s\\varepsilon$, that is $P(\\theta\\le t|x)=1-F\\big(\\tfrac{x-t}s\\big)$. By the usual law of large numbers convention, when everyone attacks if $x_i\\le k$, the mass that attacks at $\\theta$ is exactly $F\\big(\\tfrac{k-\\theta}s\\big)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "tín hiệu công khai",
+    "en": "public signal"
+   },
+   "text": {
+    "vi": "Trong phần (c), $x_i=\\theta+\\varepsilon_i/\\sqrt{\\tau_x}$, và mọi người cùng thấy $y=\\theta+\\eta/\\sqrt{\\tau_y}$, với $\\varepsilon_i,\\eta$ là $N(0,1)$ độc lập. $\\tau_x,\\tau_y>0$ là độ chính xác. $\\Phi$ là hàm phân phối của $N(0,1)$. Theo thẻ Cập nhật Gauss, khi thấy $(x,y)$, $\\theta$ có phân phối chuẩn với trung bình $\\frac{\\tau_xx+\\tau_yy}{\\tau_x+\\tau_y}$ và độ chính xác $\\tau_x+\\tau_y$.",
+    "en": "In part (c), $x_i=\\theta+\\varepsilon_i/\\sqrt{\\tau_x}$, and everyone sees the same $y=\\theta+\\eta/\\sqrt{\\tau_y}$, where $\\varepsilon_i,\\eta$ are independent $N(0,1)$. $\\tau_x,\\tau_y>0$ are precisions. $\\Phi$ is the distribution function of $N(0,1)$. By the card on Gaussian updating, after $(x,y)$, $\\theta$ is normal with mean $\\frac{\\tau_xx+\\tau_yy}{\\tau_x+\\tau_y}$ and precision $\\tau_x+\\tau_y$."
+   }
+  },
+  {
+   "term": {
+    "vi": "trội rủi ro",
+    "en": "risk dominance"
+   },
+   "text": {
+    "vi": "Trò chơi $2\\times2$ có hai cân bằng Nash chặt $(I,I)$ và $(N,N)$. Gọi $l_i$ là phần người $i$ mất khi một mình rời $(I,I)$, $m_i$ là phần mất khi một mình rời $(N,N)$. $(I,I)$ trội rủi ro nếu $l_1l_2>m_1m_2$.",
+    "en": "A $2\\times2$ game has two strict Nash equilibria $(I,I)$ and $(N,N)$. Let $l_i$ be the loss of player $i$ from leaving $(I,I)$ alone and $m_i$ the loss from leaving $(N,N)$ alone. $(I,I)$ is risk dominant if $l_1l_2>m_1m_2$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Thông tin đầy đủ.** Nếu ai cũng biết $\\theta$: khi $\\theta\\le0$, tấn công trội chặt; khi $\\theta>1$, không tấn công trội chặt; khi $0<\\theta\\le1$, có đúng hai cân bằng, mọi người cùng tấn công và không ai tấn công (sai khác trên tập người có khối lượng $0$).\n\n(b) **Chỉ có tín hiệu riêng.** Với mọi $s>0$, loại bỏ lặp các lựa chọn bị trội chặt chỉ để lại một ngưỡng: tấn công nếu $x_i<k^*$, không tấn công nếu $x_i>k^*$, với\n$$\\theta^*=1-c,\\qquad k^*=\\theta^*+sF^{-1}(1-c).$$\nChế độ sụp đổ khi và chỉ khi $\\theta\\le\\theta^*$. $\\theta^*$ không phụ thuộc $s$ và $F$.\n\n(c) **Thêm tín hiệu công khai.** Với $y$ cho trước, các cân bằng dạng ngưỡng tương ứng một một với các nghiệm $\\hat\\theta\\in(0,1)$ của\n$$\\tau_y\\hat\\theta-\\sqrt{\\tau_x}\\,\\Phi^{-1}(\\hat\\theta)=\\tau_yy+\\sqrt{\\tau_x+\\tau_y}\\,\\Phi^{-1}(c).\\qquad(1)$$\nNếu $\\frac{\\tau_y}{\\sqrt{\\tau_x}}\\le\\sqrt{2\\pi}$, thì với mọi $y$ có đúng một nghiệm, và chỉ ngưỡng đó sống sót qua loại bỏ lặp. Nếu $\\frac{\\tau_y}{\\sqrt{\\tau_x}}>\\sqrt{2\\pi}$, thì với mọi $c$ có một khoảng mở các $y$ mà (1) có ba nghiệm. Vậy điều kiện này cần và đủ để cân bằng duy nhất **với mọi** $y$; khi nó sai, vẫn có những $y$ cho cân bằng duy nhất. Cố định $\\tau_y$ và $y$, khi $\\tau_x\\to\\infty$ nghiệm duy nhất tiến về $1-c$.\n\n(d) **Niềm tin Laplace và trội rủi ro.**\n\n(d1) Trong (b), nếu mọi người tấn công khi $x_i\\le k$, thì với bất kỳ $k$ nào, người thấy đúng $x_i=k$ tin rằng $A$ có phân phối đều trên $[0,1]$.\n\n(d2) Hai người đầu tư hoặc không. Đầu tư được $\\theta$ nếu người kia cũng đầu tư, $\\theta-1$ nếu không. Không đầu tư được $0$. Mỗi người thấy $x_i=\\theta+s\\varepsilon_i$ như trên, thêm $E\\varepsilon_i=0$. Với mọi $s>0$, loại bỏ lặp chỉ để lại: đầu tư nếu $x_i>\\tfrac12$, không nếu $x_i<\\tfrac12$. Khi $0<\\theta<1$, $\\theta\\ne\\tfrac12$ và $s\\to0$, đó là cân bằng trội rủi ro tại $\\theta$.\n\n(d3) **Carlsson và van Damme (1993).** Kết luận của (d2) khi nhiễu tiến về $0$ mở rộng ra một lớp rộng các trò chơi $2\\times2$, kể cả không đối xứng, có tham số được quan sát với nhiễu, dưới các điều kiện kỹ thuật nêu trong bài gốc: ở trò chơi có hai cân bằng chặt, loại bỏ lặp chọn cân bằng trội rủi ro, và giới hạn này không phụ thuộc phân phối của nhiễu. (Trích dẫn.)",
+  "en": "(a) **Complete information.** Suppose everyone knows $\\theta$. For $\\theta\\le0$ attacking is strictly dominant; for $\\theta>1$ not attacking is strictly dominant; for $0<\\theta\\le1$ there are exactly two equilibria, everyone attacks and nobody attacks (up to a set of people of mass $0$).\n\n(b) **Private signals only.** For every $s>0$, iterated elimination of strictly dominated choices leaves only one threshold: attack if $x_i<k^*$ and do not attack if $x_i>k^*$, where\n$$\\theta^*=1-c,\\qquad k^*=\\theta^*+sF^{-1}(1-c).$$\nThe regime falls if and only if $\\theta\\le\\theta^*$. $\\theta^*$ does not depend on $s$ or $F$.\n\n(c) **Adding a public signal.** For given $y$, the threshold equilibria correspond one to one to the solutions $\\hat\\theta\\in(0,1)$ of\n$$\\tau_y\\hat\\theta-\\sqrt{\\tau_x}\\,\\Phi^{-1}(\\hat\\theta)=\\tau_yy+\\sqrt{\\tau_x+\\tau_y}\\,\\Phi^{-1}(c).\\qquad(1)$$\nIf $\\frac{\\tau_y}{\\sqrt{\\tau_x}}\\le\\sqrt{2\\pi}$, there is exactly one solution for every $y$, and only that threshold survives iterated elimination. If $\\frac{\\tau_y}{\\sqrt{\\tau_x}}>\\sqrt{2\\pi}$, then for every $c$ there is an open interval of $y$ for which (1) has three solutions. So the condition is necessary and sufficient for a unique equilibrium **for all** $y$; when it fails, there are still values of $y$ with a unique equilibrium. For fixed $\\tau_y$ and $y$, the unique solution tends to $1-c$ as $\\tau_x\\to\\infty$.\n\n(d) **Laplacian beliefs and risk dominance.**\n\n(d1) In (b), if everyone attacks when $x_i\\le k$, then for any $k$ a person who sees exactly $x_i=k$ believes that $A$ is uniform on $[0,1]$.\n\n(d2) Two people invest or not. Investing pays $\\theta$ if the other invests and $\\theta-1$ otherwise. Not investing pays $0$. Each sees $x_i=\\theta+s\\varepsilon_i$ as above, and $E\\varepsilon_i=0$. For every $s>0$ iterated elimination leaves only: invest if $x_i>\\tfrac12$, do not invest if $x_i<\\tfrac12$. For $0<\\theta<1$ with $\\theta\\ne\\tfrac12$, as $s\\to0$ this is the risk dominant equilibrium at $\\theta$.\n\n(d3) **Carlsson and van Damme (1993).** The conclusion of (d2) as the noise vanishes extends to a wide class of $2\\times2$ games, asymmetric ones included, whose parameter is observed with noise, under technical conditions given in the original paper: where the game has two strict equilibria, iterated elimination selects the risk dominant one, and this limit does not depend on the distribution of the noise. (Cited.)"
+ },
+ "conditions": [
+  {
+   "viz_key": "private",
+   "cond": {
+    "vi": "Tín hiệu riêng đủ chính xác so với tín hiệu công khai",
+    "en": "Private signals precise enough relative to the public signal"
+   },
+   "role": {
+    "vi": "Giữ cho mỗi người đủ không chắc về niềm tin của người khác. Tín hiệu công khai rất chính xác gần như là kiến thức chung.",
+    "en": "It keeps each person uncertain enough about the beliefs of others. A very precise public signal is almost common knowledge."
+   },
+   "counterexample": {
+    "vi": "$c=\\tfrac12$, $y=\\tfrac12$, $\\tau_x=1$, $\\tau_y=4>\\sqrt{2\\pi}=2{,}51$. (1) thành $4(\\hat\\theta-\\tfrac12)=\\Phi^{-1}(\\hat\\theta)$, có ba nghiệm $0{,}03$; $0{,}5$; $0{,}97$. Cùng một tín hiệu công khai, chế độ có $\\theta=0{,}8$ sụp đổ ở một cân bằng và đứng vững ở hai cân bằng kia.",
+    "en": "$c=\\tfrac12$, $y=\\tfrac12$, $\\tau_x=1$, $\\tau_y=4>\\sqrt{2\\pi}=2.51$. Equation (1) becomes $4(\\hat\\theta-\\tfrac12)=\\Phi^{-1}(\\hat\\theta)$, with three solutions $0.03$, $0.5$ and $0.97$. With the same public signal, a regime with $\\theta=0.8$ falls in one equilibrium and survives in the other two."
+   },
+   "weaker": {
+    "vi": "Không cần nhiễu riêng nhỏ: (b) đúng với mọi $s$. Điều kiện chỉ nói về $\\tau_y$ so với $\\sqrt{\\tau_x}$.",
+    "en": "Private noise need not be small: (b) holds for every $s$. The condition concerns only $\\tau_y$ relative to $\\sqrt{\\tau_x}$."
+   }
+  },
+  {
+   "viz_key": "dominance",
+   "cond": {
+    "vi": "Có vùng trội ở cả hai phía",
+    "en": "Dominance regions on both sides"
+   },
+   "role": {
+    "vi": "Cho hai chuỗi loại bỏ một điểm bắt đầu: $\\theta\\le0$ thì chế độ sụp đổ dù không ai tấn công, $\\theta>1$ thì đứng vững dù mọi người tấn công.",
+    "en": "It gives the two chains of elimination a starting point: for $\\theta\\le0$ the regime falls even if nobody attacks, for $\\theta>1$ it survives even if everyone does."
+   },
+   "counterexample": {
+    "vi": "Đổi luật: chế độ sụp đổ khi và chỉ khi $A\\ge\\max\\{\\theta,\\,0{,}1\\}$. Khi đó không ai tấn công là cân bằng với mọi tín hiệu: chế độ không bao giờ sụp đổ, và tấn công chỉ mất $c$. Với $c=\\tfrac12$, ngưỡng $\\theta^*=\\tfrac12$ vẫn là một cân bằng khác. Chuỗi từ phía tín hiệu thấp không bắt đầu được.",
+    "en": "Change the rule: the regime falls if and only if $A\\ge\\max\\{\\theta,\\,0.1\\}$. Then nobody attacking is an equilibrium whatever the signals: the regime never falls, and attacking only costs $c$. With $c=\\tfrac12$ the threshold $\\theta^*=\\tfrac12$ is still another equilibrium. The chain from the side of low signals cannot start."
+   },
+   "weaker": {
+    "vi": "Vùng trội có thể ở rất xa và có xác suất rất nhỏ. Điều cần là nó tồn tại và chuỗi tín hiệu nối tới được nó.",
+    "en": "The dominance regions may be far away and very unlikely. What matters is that they exist and that the chain of signals reaches them."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Có nhiễu riêng, $s>0$",
+    "en": "There is private noise, $s>0$"
+   },
+   "role": {
+    "vi": "Phá kiến thức chung về $\\theta$, nối người ở vùng giữa với các vùng trội.",
+    "en": "It destroys common knowledge of $\\theta$ and links people in the middle to the dominance regions."
+   },
+   "counterexample": {
+    "vi": "$s=0$, $\\theta=0{,}3$, $c=\\tfrac12$: mọi người tấn công ($1\\ge0{,}3$, mỗi người được $\\tfrac12$) và không ai tấn công ($0<0{,}3$, tấn công một mình mất $\\tfrac12$) đều là cân bằng. Với mọi $s>0$, chế độ này luôn sụp đổ. Tập cân bằng nhảy tại $s=0$.",
+    "en": "$s=0$, $\\theta=0.3$, $c=\\tfrac12$: everyone attacks ($1\\ge0.3$, each gets $\\tfrac12$) and nobody attacks ($0<0.3$, a lone attacker loses $\\tfrac12$) are both equilibria. For every $s>0$ this regime always falls. The set of equilibria jumps at $s=0$."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Nếu biết chắc người có tín hiệu dưới $k$ sẽ tấn công, chế độ sụp đổ ít nhất tới một mức $\\hat\\theta(k)$, nên người có tín hiệu dưới một mức mới $\\beta(k)$ cũng tấn công. Hàm $\\beta$ tăng và liên tục. Lặp từ hai đầu thì hội tụ về điểm bất động nhỏ nhất và lớn nhất của $\\beta$. Phần còn lại là đếm điểm bất động: một ở (b), và ở (c) số nghiệm của (1), tùy độ dốc của vế trái.",
+  "en": "If people with signals below $k$ are sure to attack, the regime falls at least up to some $\\hat\\theta(k)$, so people with signals below a new level $\\beta(k)$ attack too. The function $\\beta$ is increasing and continuous. Iterating from both ends converges to the least and the greatest fixed point of $\\beta$. What remains is to count fixed points: one in (b), and in (c) the number of solutions of (1), which depends on the slope of its left side."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "$\\theta\\le0$: $A\\ge0\\ge\\theta$, chế độ luôn sụp đổ, tấn công được $1-c>0$. $\\theta>1$: $A\\le1<\\theta$, tấn công được $-c<0$. Với $0<\\theta\\le1$: một người có khối lượng $0$ nên không đổi được $A$. Ở cân bằng, nếu $A\\ge\\theta$ thì hầu hết mọi người phải tấn công, nên $A=1$, và $1\\ge\\theta$ đúng. Nếu $A<\\theta$ thì hầu hết không tấn công, nên $A=0$, và $0<\\theta$ đúng.",
+    "en": "$\\theta\\le0$: $A\\ge0\\ge\\theta$, the regime always falls and attacking pays $1-c>0$. $\\theta>1$: $A\\le1<\\theta$ and attacking pays $-c<0$. For $0<\\theta\\le1$: one person has mass $0$ and cannot change $A$. In equilibrium, if $A\\ge\\theta$ then almost everyone must attack, so $A=1$, and indeed $1\\ge\\theta$. If $A<\\theta$ then almost nobody attacks, so $A=0$, and indeed $0<\\theta$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** Hai hàm $\\hat\\theta(k)$ và $\\beta(k)$.",
+    "en": "**Step 2.** The functions $\\hat\\theta(k)$ and $\\beta(k)$."
+   },
+   "argument": {
+    "vi": "Cho $k\\in\\mathbb{R}$. Khi mọi người tấn công lúc $x_i\\le k$, chế độ sụp đổ khi $F\\big(\\frac{k-\\theta}s\\big)\\ge\\theta$. Vế trái giảm ngặt theo $\\theta$ và nằm trong $(0,1)$, vế phải tăng ngặt, nên điều này tương đương $\\theta\\le\\hat\\theta(k)$, với $\\hat\\theta(k)\\in(0,1)$ là nghiệm duy nhất của $\\theta=F\\big(\\frac{k-\\theta}s\\big)$. Từ đó\n$$k=\\hat\\theta+sF^{-1}(\\hat\\theta).\\qquad(2)$$\nVế phải của (2) tăng ngặt, liên tục, đi từ $-\\infty$ tới $\\infty$, nên $\\hat\\theta(k)$ tăng ngặt và liên tục, có giới hạn $0$ và $1$ ở hai đầu. Đặt $\\hat\\theta(-\\infty)=0$, $\\hat\\theta(\\infty)=1$: đúng là mức sụp đổ khi không ai, hoặc mọi người, tấn công.\n\nNgười thấy $x$ được $P(\\theta\\le\\hat\\theta(k)|x)-c=1-F\\big(\\frac{x-\\hat\\theta(k)}s\\big)-c$. Số này giảm ngặt theo $x$ và bằng $0$ đúng tại $\\beta(k)=\\hat\\theta(k)+sF^{-1}(1-c)$. $\\beta$ tăng, liên tục, và hữu hạn cả tại $k=\\pm\\infty$.",
+    "en": "Let $k\\in\\mathbb{R}$. When everyone attacks if $x_i\\le k$, the regime falls when $F\\big(\\frac{k-\\theta}s\\big)\\ge\\theta$. The left side is strictly decreasing in $\\theta$ and lies in $(0,1)$, the right side is strictly increasing, so this is equivalent to $\\theta\\le\\hat\\theta(k)$, where $\\hat\\theta(k)\\in(0,1)$ is the unique solution of $\\theta=F\\big(\\frac{k-\\theta}s\\big)$. Hence\n$$k=\\hat\\theta+sF^{-1}(\\hat\\theta).\\qquad(2)$$\nThe right side of (2) is strictly increasing, continuous and runs from $-\\infty$ to $\\infty$, so $\\hat\\theta(k)$ is strictly increasing and continuous, with limits $0$ and $1$ at the two ends. Put $\\hat\\theta(-\\infty)=0$ and $\\hat\\theta(\\infty)=1$: these are the levels at which the regime falls when nobody, or everybody, attacks.\n\nA person who sees $x$ gets $P(\\theta\\le\\hat\\theta(k)|x)-c=1-F\\big(\\frac{x-\\hat\\theta(k)}s\\big)-c$. This is strictly decreasing in $x$ and is $0$ exactly at $\\beta(k)=\\hat\\theta(k)+sF^{-1}(1-c)$. $\\beta$ is increasing, continuous, and finite even at $k=\\pm\\infty$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Loại bỏ lặp từ hai phía.",
+    "en": "**Step 3.** Iterated elimination from both sides."
+   },
+   "argument": {
+    "vi": "Đặt $\\underline k_0=-\\infty$, $\\bar k_0=\\infty$, $\\underline k_{n+1}=\\beta(\\underline k_n)$, $\\bar k_{n+1}=\\beta(\\bar k_n)$. Quy nạp: sau $n$ vòng, mọi chiến lược còn lại đều tấn công khi $x<\\underline k_n$ và không tấn công khi $x>\\bar k_n$. Đúng với $n=0$. Nếu đúng với $n$, thì tại mỗi $\\theta$, $A\\ge F\\big(\\frac{\\underline k_n-\\theta}s\\big)$, nên chế độ sụp đổ ít nhất khi $\\theta\\le\\hat\\theta(\\underline k_n)$. Người thấy $x<\\beta(\\underline k_n)$ được lợi dương khi tấn công, dù những người khác dùng chiến lược còn lại nào: không tấn công bị trội chặt. Phía trên tương tự, với $A\\le F\\big(\\frac{\\bar k_n-\\theta}s\\big)$.\n\n$\\underline k_1>\\underline k_0$ và $\\beta$ tăng, nên $\\underline k_n$ tăng; $\\bar k_n$ giảm; và $\\underline k_n\\le\\bar k_n$. Cả hai hội tụ. Vì $\\beta$ liên tục, giới hạn $\\underline k_\\infty\\le\\bar k_\\infty$ là các điểm bất động của $\\beta$, và mọi điểm bất động nằm giữa chúng.",
+    "en": "Let $\\underline k_0=-\\infty$, $\\bar k_0=\\infty$, $\\underline k_{n+1}=\\beta(\\underline k_n)$, $\\bar k_{n+1}=\\beta(\\bar k_n)$. Induction: after $n$ rounds every remaining strategy attacks when $x<\\underline k_n$ and does not attack when $x>\\bar k_n$. This is true for $n=0$. If it is true for $n$, then at each $\\theta$, $A\\ge F\\big(\\frac{\\underline k_n-\\theta}s\\big)$, so the regime falls at least when $\\theta\\le\\hat\\theta(\\underline k_n)$. A person who sees $x<\\beta(\\underline k_n)$ gains from attacking whatever remaining strategies the others use: not attacking is strictly dominated. The upper side is similar, with $A\\le F\\big(\\frac{\\bar k_n-\\theta}s\\big)$.\n\n$\\underline k_1>\\underline k_0$ and $\\beta$ is increasing, so $\\underline k_n$ is increasing; $\\bar k_n$ is decreasing; and $\\underline k_n\\le\\bar k_n$. Both converge. As $\\beta$ is continuous, the limits $\\underline k_\\infty\\le\\bar k_\\infty$ are fixed points of $\\beta$, and all fixed points lie between them."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (b) và (d1).",
+    "en": "**Step 4.** (b) and (d1)."
+   },
+   "argument": {
+    "vi": "$k=\\beta(k)$ cùng với (2) cho $\\hat\\theta+sF^{-1}(\\hat\\theta)=\\hat\\theta+sF^{-1}(1-c)$, tức $\\hat\\theta=1-c$. $\\beta$ có đúng một điểm bất động $k^*$, nên $\\underline k_\\infty=\\bar k_\\infty=k^*$. Ngưỡng này đúng là cân bằng: khi mọi người dùng nó, người thấy $x<k^*$ được lợi dương, $x>k^*$ được lợi âm.\n\n(d1): người thấy $x_i=k$ biết $\\theta=k-s\\varepsilon_i$, nên $A=F\\big(\\frac{k-\\theta}s\\big)=F(\\varepsilon_i)$. $F$ liên tục nên $F(\\varepsilon_i)$ đều trên $[0,1]$. Đọc lại (b): tại $\\theta^*$ khối lượng tấn công là $\\theta^*$. Người ở ngưỡng cho $A\\ge\\theta^*$ xác suất $1-\\theta^*$, và bàng quan khi số này bằng $c$. Vì vậy $F$ và $s$ không có vai trò gì.",
+    "en": "$k=\\beta(k)$ together with (2) gives $\\hat\\theta+sF^{-1}(\\hat\\theta)=\\hat\\theta+sF^{-1}(1-c)$, that is $\\hat\\theta=1-c$. $\\beta$ has exactly one fixed point $k^*$, so $\\underline k_\\infty=\\bar k_\\infty=k^*$. This threshold is an equilibrium: when everyone uses it, a person who sees $x<k^*$ gains from attacking and one who sees $x>k^*$ loses.\n\n(d1): a person who sees $x_i=k$ knows that $\\theta=k-s\\varepsilon_i$, so $A=F\\big(\\frac{k-\\theta}s\\big)=F(\\varepsilon_i)$. $F$ is continuous, so $F(\\varepsilon_i)$ is uniform on $[0,1]$. Reading (b) again: at $\\theta^*$ the mass that attacks is $\\theta^*$. The person at the threshold gives $A\\ge\\theta^*$ probability $1-\\theta^*$ and is indifferent when this equals $c$. This is why $F$ and $s$ play no role."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (c): phương trình (1) và số nghiệm.",
+    "en": "**Step 5.** (c): equation (1) and the number of solutions."
+   },
+   "argument": {
+    "vi": "Viết $\\tau=\\tau_x+\\tau_y$. Với $y$ cho trước, bước 2 và 3 giữ nguyên, với $F=\\Phi$, $s=1/\\sqrt{\\tau_x}$, chỉ đổi niềm tin: $P(\\theta\\le t|x,y)=\\Phi\\big(\\sqrt\\tau\\,t-\\frac{\\tau_xx+\\tau_yy}{\\sqrt\\tau}\\big)$, vẫn giảm ngặt theo $x$ từ $1$ về $0$, và tăng ngặt theo $t$. Vậy $\\beta$ xác định, tăng, liên tục, hữu hạn tại $\\pm\\infty$. Tại điểm bất động $k$, $\\sqrt\\tau\\,\\hat\\theta-\\frac{\\tau_xk+\\tau_yy}{\\sqrt\\tau}=\\Phi^{-1}(c)$. Nhân với $\\sqrt\\tau$ và thay $k=\\hat\\theta+\\Phi^{-1}(\\hat\\theta)/\\sqrt{\\tau_x}$ từ (2) thì được (1). Ngược lại, mỗi nghiệm của (1) cho một $k$ với $\\beta(k)=k$, tức một cân bằng ngưỡng.\n\nGọi $G(\\hat\\theta)$ là vế trái của (1). $G\\to\\infty$ khi $\\hat\\theta\\to0$, $G\\to-\\infty$ khi $\\hat\\theta\\to1$, và\n$$G'(\\hat\\theta)=\\tau_y-\\frac{\\sqrt{\\tau_x}}{\\varphi_N(\\Phi^{-1}(\\hat\\theta))},$$\nvới $\\varphi_N\\le\\frac1{\\sqrt{2\\pi}}$ là mật độ của $N(0,1)$, đạt cực đại đúng tại $\\hat\\theta=\\tfrac12$. Nếu $\\tau_y\\le\\sqrt{2\\pi\\tau_x}$ thì $G'\\le0$, bằng $0$ nhiều nhất tại một điểm: $G$ giảm ngặt, (1) có đúng một nghiệm, và theo bước 3 chỉ ngưỡng đó sống sót.\n\nNếu $\\tau_y>\\sqrt{2\\pi\\tau_x}$ thì $G'>0$ trên một khoảng quanh $\\tfrac12$ và âm ở hai bên. $G$ có một cực tiểu địa phương $g_1$ rồi một cực đại địa phương $g_2>g_1$. Mỗi mức trong $(g_1,g_2)$ đạt tại đúng ba điểm. Vế phải của (1) nhận mọi giá trị thực khi $y$ chạy, nên các $y$ có ba nghiệm là một khoảng mở. Mức ngoài $[g_1,g_2]$ cho một nghiệm.",
+    "en": "Write $\\tau=\\tau_x+\\tau_y$. For given $y$, steps 2 and 3 are unchanged, with $F=\\Phi$ and $s=1/\\sqrt{\\tau_x}$, except for beliefs: $P(\\theta\\le t|x,y)=\\Phi\\big(\\sqrt\\tau\\,t-\\frac{\\tau_xx+\\tau_yy}{\\sqrt\\tau}\\big)$, still strictly decreasing in $x$ from $1$ to $0$ and strictly increasing in $t$. So $\\beta$ is well defined, increasing, continuous and finite at $\\pm\\infty$. At a fixed point $k$, $\\sqrt\\tau\\,\\hat\\theta-\\frac{\\tau_xk+\\tau_yy}{\\sqrt\\tau}=\\Phi^{-1}(c)$. Multiplying by $\\sqrt\\tau$ and inserting $k=\\hat\\theta+\\Phi^{-1}(\\hat\\theta)/\\sqrt{\\tau_x}$ from (2) gives (1). Conversely, each solution of (1) gives a $k$ with $\\beta(k)=k$, that is a threshold equilibrium.\n\nLet $G(\\hat\\theta)$ be the left side of (1). $G\\to\\infty$ as $\\hat\\theta\\to0$, $G\\to-\\infty$ as $\\hat\\theta\\to1$, and\n$$G'(\\hat\\theta)=\\tau_y-\\frac{\\sqrt{\\tau_x}}{\\varphi_N(\\Phi^{-1}(\\hat\\theta))},$$\nwhere $\\varphi_N\\le\\frac1{\\sqrt{2\\pi}}$ is the density of $N(0,1)$, maximal exactly at $\\hat\\theta=\\tfrac12$. If $\\tau_y\\le\\sqrt{2\\pi\\tau_x}$, then $G'\\le0$, with equality at one point at most: $G$ is strictly decreasing, (1) has exactly one solution, and by step 3 only that threshold survives.\n\nIf $\\tau_y>\\sqrt{2\\pi\\tau_x}$, then $G'>0$ on an interval around $\\tfrac12$ and $G'<0$ on both sides. $G$ has a local minimum $g_1$ and then a local maximum $g_2>g_1$. Every level in $(g_1,g_2)$ is attained at exactly three points. The right side of (1) takes all real values as $y$ varies, so the $y$ with three solutions form an open interval. Levels outside $[g_1,g_2]$ give one solution."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (c): giới hạn khi $\\tau_x\\to\\infty$.",
+    "en": "**Step 6.** (c): the limit as $\\tau_x\\to\\infty$."
+   },
+   "argument": {
+    "vi": "Chia (1) cho $\\sqrt{\\tau_x}$: $\\Phi^{-1}(\\hat\\theta)=\\frac{\\tau_y(\\hat\\theta-y)}{\\sqrt{\\tau_x}}-\\sqrt{1+\\tfrac{\\tau_y}{\\tau_x}}\\,\\Phi^{-1}(c)$. Vì $\\hat\\theta\\in(0,1)$, số hạng đầu tiến về $0$. Vậy $\\Phi^{-1}(\\hat\\theta)\\to-\\Phi^{-1}(c)$ và $\\hat\\theta\\to1-c$. Nếu thay vào đó $\\tau_y$ tăng cùng $\\tau_x$ sao cho $\\frac{\\tau_y}{\\sqrt{\\tau_x}}\\to\\kappa\\in(0,\\sqrt{2\\pi})$, cân bằng vẫn duy nhất, nhưng giới hạn thỏa $\\kappa\\hat\\theta-\\Phi^{-1}(\\hat\\theta)=\\kappa y+\\Phi^{-1}(c)$ và phụ thuộc $y$.",
+    "en": "Divide (1) by $\\sqrt{\\tau_x}$: $\\Phi^{-1}(\\hat\\theta)=\\frac{\\tau_y(\\hat\\theta-y)}{\\sqrt{\\tau_x}}-\\sqrt{1+\\tfrac{\\tau_y}{\\tau_x}}\\,\\Phi^{-1}(c)$. As $\\hat\\theta\\in(0,1)$, the first term tends to $0$. So $\\Phi^{-1}(\\hat\\theta)\\to-\\Phi^{-1}(c)$ and $\\hat\\theta\\to1-c$. If instead $\\tau_y$ grows with $\\tau_x$ so that $\\frac{\\tau_y}{\\sqrt{\\tau_x}}\\to\\kappa\\in(0,\\sqrt{2\\pi})$, the equilibrium is still unique, but the limit solves $\\kappa\\hat\\theta-\\Phi^{-1}(\\hat\\theta)=\\kappa y+\\Phi^{-1}(c)$ and depends on $y$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 7.** (d2).",
+    "en": "**Step 7.** (d2)."
+   },
+   "argument": {
+    "vi": "Gọi $H$ là hàm phân phối của $\\varepsilon_j-\\varepsilon_i$: liên tục, và $H(0)=\\tfrac12$ do đối xứng. Khi thấy $x_i=x$, $E[\\theta|x]=x$ và $x_j=x+s(\\varepsilon_j-\\varepsilon_i)$. Nếu người kia đầu tư đúng khi $x_j\\ge k$, phần lợi từ đầu tư là $x-H\\big(\\frac{k-x}s\\big)$, tăng ngặt và liên tục theo $x$, có đúng một nghiệm $b(k)\\in[0,1]$. $b$ tăng và liên tục, $b(-\\infty)=0$, $b(\\infty)=1$. Lặp như bước 3: người thấy $x<0$ không đầu tư, $x>1$ đầu tư, rồi hai biên $\\underline k_{n+1}=b(\\underline k_n)$, $\\bar k_{n+1}=b(\\bar k_n)$ hội tụ về các điểm bất động của $b$. Điểm bất động thỏa $k=H(0)=\\tfrac12$, nên duy nhất.\n\nKhi $0<\\theta<1$, rời $(I,I)$ một mình mất $\\theta$, rời $(N,N)$ một mình mất $1-\\theta$. $(I,I)$ trội rủi ro khi và chỉ khi $\\theta^2>(1-\\theta)^2$, tức $\\theta>\\tfrac12$.",
+    "en": "Let $H$ be the distribution function of $\\varepsilon_j-\\varepsilon_i$: it is continuous, and $H(0)=\\tfrac12$ by symmetry. After seeing $x_i=x$, $E[\\theta|x]=x$ and $x_j=x+s(\\varepsilon_j-\\varepsilon_i)$. If the other invests exactly when $x_j\\ge k$, the gain from investing is $x-H\\big(\\frac{k-x}s\\big)$, strictly increasing and continuous in $x$, with exactly one zero $b(k)\\in[0,1]$. $b$ is increasing and continuous, $b(-\\infty)=0$ and $b(\\infty)=1$. Iterate as in step 3: a person who sees $x<0$ does not invest, one who sees $x>1$ does, and then the bounds $\\underline k_{n+1}=b(\\underline k_n)$ and $\\bar k_{n+1}=b(\\bar k_n)$ converge to fixed points of $b$. A fixed point satisfies $k=H(0)=\\tfrac12$, so it is unique.\n\nFor $0<\\theta<1$, leaving $(I,I)$ alone costs $\\theta$ and leaving $(N,N)$ alone costs $1-\\theta$. $(I,I)$ is risk dominant if and only if $\\theta^2>(1-\\theta)^2$, that is $\\theta>\\tfrac12$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Tấn công tiền tệ: Morris và Shin (1998)",
+    "en": "Currency attacks: Morris and Shin (1998)"
+   },
+   "where": {
+    "vi": "Với thông tin đầy đủ, khi dự trữ ở mức trung bình, tỷ giá cố định có thể đứng vững hoặc sụp đổ. Với tín hiệu riêng, ngưỡng sụp đổ là duy nhất, nên có thể hỏi phí giao dịch hay lượng vốn đầu cơ làm nó dời đi bao nhiêu. Ở đây tăng $c$ thêm $0{,}1$ làm $\\theta^*$ giảm đúng $0{,}1$.",
+    "en": "With complete information and reserves at an intermediate level, a currency peg may survive or fall. With private signals the threshold is unique, so one can ask how far transaction costs or the amount of speculative capital move it. Here raising $c$ by $0.1$ lowers $\\theta^*$ by exactly $0.1$."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Rút tiền ngân hàng: Goldstein và Pauzner (2005)",
+    "en": "Bank runs: Goldstein and Pauzner (2005)"
+   },
+   "where": {
+    "vi": "Mô hình Diamond–Dybvig có hai cân bằng. Thêm tín hiệu riêng thì có một ngưỡng, và xác suất rút tiền ồ ạt trở thành hàm của lãi suất tiền gửi. Bước 3 không dùng thẳng được: khi ngân hàng đã cạn tiền, có thêm người rút làm lợi ích của việc rút giảm đi. Họ chứng minh tính duy nhất bằng một lập luận khác, dựa trên single crossing và nhiễu đều.",
+    "en": "The Diamond–Dybvig model has two equilibria. With private signals there is one threshold, and the probability of a run becomes a function of the deposit rate. Step 3 cannot be used directly: once the bank has run out of money, additional withdrawals reduce the gain from withdrawing. They prove uniqueness by a different argument, based on single crossing and uniform noise."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Cho rằng nhiễu nhỏ luôn chọn một cân bằng.** Điều quyết định là $\\tau_y/\\sqrt{\\tau_x}$. Nếu cả hai độ chính xác cùng tăng vô hạn mà $\\tau_y$ tăng nhanh hơn $\\sqrt{\\tau_x}$, tính nhiều cân bằng còn nguyên dù ai cũng biết $\\theta$ gần như chính xác.",
+   "en": "**Thinking that small noise always selects an equilibrium.** What matters is $\\tau_y/\\sqrt{\\tau_x}$. If both precisions grow without bound and $\\tau_y$ grows faster than $\\sqrt{\\tau_x}$, multiplicity persists although everyone knows $\\theta$ almost exactly."
+  },
+  {
+   "vi": "**Cho rằng kết quả không bao giờ phụ thuộc dạng nhiễu.** $\\theta^*=1-c$ không phụ thuộc $F$ nhờ (d1). Với trò chơi có nhiều hành động hơn, Frankel, Morris và Pauzner (2003) cho ví dụ mà cân bằng được chọn phụ thuộc phân phối của nhiễu. (Trích dẫn.)",
+   "en": "**Thinking that the result never depends on the shape of the noise.** $\\theta^*=1-c$ does not depend on $F$ because of (d1). For games with more actions, Frankel, Morris and Pauzner (2003) give an example in which the selected equilibrium depends on the distribution of the noise. (Cited.)"
+  },
+  {
+   "vi": "**Đọc duy nhất thành hiệu quả.** Trong (d2) người ta vẫn có thể bỏ lỡ kết cục tốt hơn: khi $0<\\theta<\\tfrac12$ và nhiễu rất nhỏ, thường không ai đầu tư, dù cả hai cùng đầu tư cho mỗi người $\\theta>0$.",
+   "en": "**Reading unique as efficient.** In (d2) the better outcome can still be missed: when $0<\\theta<\\tfrac12$ and the noise is very small, usually nobody invests, although both investing would give each of them $\\theta>0$."
+  }
+ ],
+ "prereqs": [
+  "bayesian-nash",
+  "supermodular-games",
+  "gaussian-bayes"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$c=0{,}4$, $\\varepsilon_i\\sim N(0,1)$, $s=0{,}1$. (a) Tìm $\\theta^*$ và $k^*$. (b) Tính khối lượng tấn công tại $\\theta=0{,}55$ và $\\theta=0{,}65$. Chế độ có sụp đổ không? (c) So với thông tin đầy đủ tại hai điểm đó.",
+    "en": "$c=0.4$, $\\varepsilon_i\\sim N(0,1)$, $s=0.1$. (a) Find $\\theta^*$ and $k^*$. (b) Compute the mass that attacks at $\\theta=0.55$ and $\\theta=0.65$. Does the regime fall? (c) Compare with complete information at these two points."
+   },
+   "hints": [
+    {
+     "vi": "$\\Phi^{-1}(0{,}6)=0{,}253$.",
+     "en": "$\\Phi^{-1}(0.6)=0.253$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\theta^*=0{,}6$, $k^*=0{,}6+0{,}1\\cdot0{,}253=0{,}625$.\n\n(b) $\\Phi\\big(\\frac{0{,}625-0{,}55}{0{,}1}\\big)=0{,}77\\ge0{,}55$: sụp đổ. $\\Phi\\big(\\frac{0{,}625-0{,}65}{0{,}1}\\big)=0{,}40<0{,}65$: đứng vững.\n\n(c) Với thông tin đầy đủ, cả hai điểm nằm trong $(0,1]$ nên đều có hai cân bằng. Tín hiệu riêng chọn mọi người tấn công ở điểm đầu và không ai tấn công ở điểm sau, chính xác khi $s\\to0$.",
+    "en": "(a) $\\theta^*=0.6$ and $k^*=0.6+0.1\\cdot0.253=0.625$.\n\n(b) $\\Phi\\big(\\frac{0.625-0.55}{0.1}\\big)=0.77\\ge0.55$: it falls. $\\Phi\\big(\\frac{0.625-0.65}{0.1}\\big)=0.40<0.65$: it survives.\n\n(c) With complete information both points lie in $(0,1]$, so each has two equilibria. Private signals select everyone attacking at the first point and nobody attacking at the second, exactly so as $s\\to0$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Chi phí khác nhau.** Trong (b), khối lượng $m_g>0$ người có chi phí $c_g\\in(0,1)$, $g=1,\\dots,G$, $\\sum_gm_g=1$. (a) Tìm mọi cân bằng mà mỗi nhóm dùng một ngưỡng $k_g$ hữu hạn. (b) Chính phủ có thể tăng chi phí của một nhóm. Nên chọn nhóm nào? (c) Khi $s\\to0$, hai nhóm có hành xử khác nhau không?",
+    "en": "**Different costs.** In (b), a mass $m_g>0$ of people has cost $c_g\\in(0,1)$, $g=1,\\dots,G$, $\\sum_gm_g=1$. (a) Find all equilibria in which each group uses a finite threshold $k_g$. (b) The government can raise the cost of one group. Which one should it choose? (c) Do the groups behave differently as $s\\to0$?"
+   },
+   "hints": [
+    {
+     "vi": "Khối lượng tấn công vẫn giảm theo $\\theta$, nên có một mức sụp đổ chung $\\hat\\theta$. Viết điều kiện bàng quan của từng nhóm.",
+     "en": "The mass that attacks is still decreasing in $\\theta$, so there is a common level $\\hat\\theta$ at which the regime falls. Write the indifference condition of each group."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Khối lượng $\\sum_gm_gF\\big(\\frac{k_g-\\theta}s\\big)$ giảm ngặt theo $\\theta$, nên chế độ sụp đổ khi và chỉ khi $\\theta\\le\\hat\\theta$. Nhóm $g$ bàng quan tại $k_g$: $1-F\\big(\\frac{k_g-\\hat\\theta}s\\big)=c_g$. Tại $\\hat\\theta$ khối lượng tấn công bằng $\\hat\\theta$:\n$$\\hat\\theta=\\sum_gm_gF\\Big(\\frac{k_g-\\hat\\theta}s\\Big)=\\sum_gm_g(1-c_g)=1-\\bar c,\\qquad\\bar c=\\sum_gm_gc_g.$$\nVậy có đúng một cân bằng như vậy, với $k_g=1-\\bar c+sF^{-1}(1-c_g)$.\n\n(b) $\\hat\\theta$ chỉ phụ thuộc chi phí trung bình. Tăng cùng một mức chi phí mỗi người cho nhóm đông nhất có tác dụng lớn nhất; chi phí hiện tại của nhóm không quan trọng.\n\n(c) $k_g\\to1-\\bar c$ với mọi $g$. Khi nhiễu nhỏ, cả nhóm có chi phí cao lẫn thấp gần như cùng đổi hành vi tại một điểm, vì mỗi người theo kết cục chứ không theo chi phí riêng của mình.",
+    "en": "(a) The mass $\\sum_gm_gF\\big(\\frac{k_g-\\theta}s\\big)$ is strictly decreasing in $\\theta$, so the regime falls if and only if $\\theta\\le\\hat\\theta$. Group $g$ is indifferent at $k_g$: $1-F\\big(\\frac{k_g-\\hat\\theta}s\\big)=c_g$. At $\\hat\\theta$ the mass that attacks equals $\\hat\\theta$:\n$$\\hat\\theta=\\sum_gm_gF\\Big(\\frac{k_g-\\hat\\theta}s\\Big)=\\sum_gm_g(1-c_g)=1-\\bar c,\\qquad\\bar c=\\sum_gm_gc_g.$$\nSo there is exactly one such equilibrium, with $k_g=1-\\bar c+sF^{-1}(1-c_g)$.\n\n(b) $\\hat\\theta$ depends only on the average cost. The same increase per person has the largest effect on the largest group; the group's current cost does not matter.\n\n(c) $k_g\\to1-\\bar c$ for every $g$. With small noise, groups with high and low costs switch at almost the same point, because everyone follows the outcome rather than their own cost."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Giá làm tín hiệu công khai** (Angeletos và Werning 2006). Trước khi tấn công, những người này giao dịch một tài sản trả $\\theta$, giá $p$. Mỗi người thấy $x_i$ (độ chính xác $\\tau_x$, như ở (c)) và $p$, có lợi ích CARA với hệ số $\\gamma>0$, nên cầu là $\\frac{E[\\theta|x_i,p]-p}{\\gamma\\operatorname{Var}(\\theta|x_i,p)}$. Cung là $u\\sim N(0,1/\\tau_u)$, độc lập với mọi biến khác, không ai thấy. (a) Tìm cân bằng giá có dạng $p=\\theta-\\lambda u$. (b) Sau đó họ chơi trò chơi thay đổi chế độ, $p$ là tín hiệu công khai duy nhất. Khi nào cân bằng duy nhất với mọi $p$? (c) Điều gì xảy ra khi $\\tau_x\\to\\infty$? So với (c) của định lý.",
+    "en": "**A price as the public signal** (Angeletos and Werning 2006). Before attacking, these people trade an asset that pays $\\theta$ at price $p$. Each sees $x_i$ (precision $\\tau_x$, as in (c)) and $p$, and has CARA utility with coefficient $\\gamma>0$, so demand is $\\frac{E[\\theta|x_i,p]-p}{\\gamma\\operatorname{Var}(\\theta|x_i,p)}$. Supply is $u\\sim N(0,1/\\tau_u)$, independent of everything else and unobserved. (a) Find an equilibrium price of the form $p=\\theta-\\lambda u$. (b) They then play the regime change game with $p$ as the only public signal. When is the equilibrium unique for all $p$? (c) What happens as $\\tau_x\\to\\infty$? Compare with (c) of the theorem."
+   },
+   "hints": [
+    {
+     "vi": "Với $p=\\theta-\\lambda u$, $p$ là tín hiệu công khai có độ chính xác $\\tau_p=\\tau_u/\\lambda^2$.",
+     "en": "With $p=\\theta-\\lambda u$, $p$ is a public signal with precision $\\tau_p=\\tau_u/\\lambda^2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $E[\\theta|x_i,p]-p=\\frac{\\tau_xx_i+\\tau_pp}{\\tau_x+\\tau_p}-p=\\frac{\\tau_x(x_i-p)}{\\tau_x+\\tau_p}$ và phương sai là $\\frac1{\\tau_x+\\tau_p}$, nên cầu của $i$ là $\\frac{\\tau_x(x_i-p)}\\gamma$. Cộng lại, trung bình của $x_i$ là $\\theta$: $\\frac{\\tau_x(\\theta-p)}\\gamma=u$, tức $p=\\theta-\\frac\\gamma{\\tau_x}u$. Vậy $\\lambda=\\gamma/\\tau_x$ và $\\tau_p=\\frac{\\tau_u\\tau_x^2}{\\gamma^2}$.\n\n(b) Đây đúng là (c) với $y=p$, $\\tau_y=\\tau_p$. Duy nhất với mọi $p$ khi và chỉ khi\n$$\\frac{\\tau_p}{\\sqrt{\\tau_x}}=\\frac{\\tau_u\\,\\tau_x^{3/2}}{\\gamma^2}\\le\\sqrt{2\\pi}.$$\n\n(c) Vế trái tiến ra $\\infty$. Thông tin riêng tốt hơn làm người ta giao dịch mạnh hơn theo nó, và giá trở nên chính xác nhanh hơn $\\sqrt{\\tau_x}$. Vì vậy khi nhiễu riêng nhỏ, nhiều cân bằng quay lại, trái với trường hợp $\\tau_y$ cố định. Với $\\gamma=\\tau_u=1$, điều này bắt đầu khi $\\tau_x>(2\\pi)^{1/3}=1{,}85$.",
+    "en": "(a) $E[\\theta|x_i,p]-p=\\frac{\\tau_xx_i+\\tau_pp}{\\tau_x+\\tau_p}-p=\\frac{\\tau_x(x_i-p)}{\\tau_x+\\tau_p}$ and the variance is $\\frac1{\\tau_x+\\tau_p}$, so the demand of $i$ is $\\frac{\\tau_x(x_i-p)}\\gamma$. Aggregating, the average of $x_i$ is $\\theta$: $\\frac{\\tau_x(\\theta-p)}\\gamma=u$, that is $p=\\theta-\\frac\\gamma{\\tau_x}u$. So $\\lambda=\\gamma/\\tau_x$ and $\\tau_p=\\frac{\\tau_u\\tau_x^2}{\\gamma^2}$.\n\n(b) This is exactly (c) with $y=p$ and $\\tau_y=\\tau_p$. The equilibrium is unique for all $p$ if and only if\n$$\\frac{\\tau_p}{\\sqrt{\\tau_x}}=\\frac{\\tau_u\\,\\tau_x^{3/2}}{\\gamma^2}\\le\\sqrt{2\\pi}.$$\n\n(c) The left side tends to $\\infty$. Better private information makes people trade more aggressively on it, and the price becomes precise faster than $\\sqrt{\\tau_x}$. So when private noise is small, multiple equilibria return, in contrast with the case of fixed $\\tau_y$. With $\\gamma=\\tau_u=1$ this starts at $\\tau_x>(2\\pi)^{1/3}=1.85$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "morris-shin-2003",
+   "ch": "",
+   "section": "2.2",
+   "result": "Proposition 2.1 (continuum of players, Laplacian threshold)",
+   "pdf_page": null,
+   "printed_page": 21,
+   "status": "verified"
+  },
+  {
+   "source_id": "morris-shin-2003",
+   "ch": "",
+   "section": "4.1",
+   "result": "Risk dominance and noise independence in larger games",
+   "pdf_page": null,
+   "printed_page": 54,
+   "status": "verified"
+  },
+  {
+   "source_id": "angeletos-werning-2006",
+   "ch": "",
+   "section": "I, II",
+   "result": "Proposition 1 (exogenous public signal), Proposition 3 (price)",
+   "pdf_page": null,
+   "printed_page": 1724,
+   "status": "verified"
+  },
+  {
+   "source_id": "carlsson-van-damme-1993",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 989,
+   "status": "verified"
+  },
+  {
+   "source_id": "levin-global-games",
+   "ch": "",
+   "section": "1",
+   "result": "Proposition 1 (two-player investment game)",
+   "pdf_page": null,
+   "printed_page": 2,
+   "status": "verified"
+  },
+  {
+   "source_id": "morris-shin-1998",
+   "ch": "",
+   "section": "",
+   "result": "Unique threshold for currency attacks",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "goldstein-pauzner-2005",
+   "ch": "",
+   "section": "",
+   "result": "Unique threshold for bank runs",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\hat\\theta(k),\\ \\beta(k)$",
+   "meaning": {
+    "vi": "mức sụp đổ khi mọi người dùng ngưỡng $k$, và ngưỡng phản ứng tốt nhất",
+    "en": "the level at which the regime falls when everyone uses the threshold $k$, and the best reply threshold"
+   }
+  },
+  {
+   "symbol": "$\\tau_x,\\ \\tau_y$",
+   "meaning": {
+    "vi": "độ chính xác (nghịch đảo phương sai) của tín hiệu riêng và công khai",
+    "en": "precisions (inverse variances) of the private and the public signal"
+   }
+  }
+ ],
+ "viz": "global-games"
+}

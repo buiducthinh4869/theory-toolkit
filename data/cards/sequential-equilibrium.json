@@ -1,0 +1,440 @@
+{
+ "id": "sequential-equilibrium",
+ "layer": 2,
+ "module": "2.3",
+ "order": 10,
+ "title": {
+  "vi": "Cân bằng tuần tự",
+  "en": "Sequential equilibrium"
+ },
+ "hook": {
+  "vi": "Một hãng dọa sẽ đánh trả bất kỳ ai gia nhập thị trường. Không ai gia nhập, nên lời dọa không bao giờ bị thử. Khi nào thì nên tin lời dọa đó?",
+  "en": "A firm threatens to fight anyone who enters its market. Nobody enters, so the threat is never tested. When should it be believed?"
+ },
+ "intuition": {
+  "vi": "Cân bằng Nash chỉ kiểm tra lựa chọn ở những chỗ thật sự được đi tới. Subgame perfection kiểm tra cả những chỗ khác, nhưng chỉ khi tại đó bắt đầu một trò chơi con. Nếu người ra quyết định không biết mình đang ở nút nào thì không có trò chơi con, và câu hỏi lựa chọn này có hợp lý không chỉ có nghĩa khi biết người đó đang tin gì.\n\nKreps và Wilson đưa niềm tin vào khái niệm cân bằng: mỗi tập thông tin có một niềm tin, và mọi lựa chọn phải tối ưu với niềm tin đó. Ở những chỗ có xác suất dương, niềm tin tính theo Bayes. Ở những chỗ có xác suất $0$, Bayes im lặng. Cách lấp chỗ trống là cho mọi người run tay một chút: khi đó mọi chỗ đều được đi tới, niềm tin tính được ở khắp nơi, rồi cho độ run về $0$.",
+  "en": "Nash equilibrium checks choices only where play actually goes. Subgame perfection checks other places too, but only where a subgame begins. If the person who decides does not know which node has been reached, there is no subgame, and the question whether a choice is sensible has a meaning only once that person's beliefs are known.\n\nKreps and Wilson make beliefs part of the equilibrium: every information set carries a belief, and every choice must be optimal given that belief. Where the probability is positive, beliefs follow from Bayes' rule. Where it is $0$, Bayes' rule is silent. The gap is filled by letting everyone tremble a little: then every place is reached, beliefs can be computed everywhere, and the trembles are sent to $0$."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "trò chơi và chiến lược",
+    "en": "game and strategies"
+   },
+   "text": {
+    "vi": "Trò chơi dạng mở rộng hữu hạn, có perfect recall (nhớ hoàn hảo): mọi nút của một tập thông tin $h$ của người $i$ có cùng dãy tập thông tin và hành động trước đó của $i$. Các nước đi của tự nhiên có xác suất dương. $H_i$ là họ các tập thông tin của $i$, $A(h)$ là tập hành động tại $h$. Chiến lược (hành vi) $\\sigma_i$ gán cho mỗi $h\\in H_i$ một phân phối $\\sigma_i(h)$ trên $A(h)$. $P_\\sigma(x)$ là xác suất tới nút $x$, và $P_\\sigma(h)=\\sum_{x\\in h}P_\\sigma(x)$.",
+    "en": "A finite extensive form game with perfect recall: all nodes in an information set $h$ of player $i$ have the same sequence of earlier information sets and actions of $i$. Moves of nature have positive probability. $H_i$ is the collection of information sets of $i$ and $A(h)$ the set of actions at $h$. A (behavioral) strategy $\\sigma_i$ assigns to each $h\\in H_i$ a distribution $\\sigma_i(h)$ on $A(h)$. $P_\\sigma(x)$ is the probability of reaching node $x$, and $P_\\sigma(h)=\\sum_{x\\in h}P_\\sigma(x)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "cặp chiến lược và niềm tin (assessment)",
+    "en": "assessment"
+   },
+   "text": {
+    "vi": "$(\\sigma,\\mu)$ với $\\mu(h)$ là một phân phối trên các nút của $h$. $U_i(\\sigma|h,\\mu)$ là lợi ích kỳ vọng của $i$ khi đang ở $h$, nút hiện tại có phân phối $\\mu(h)$, và mọi người theo $\\sigma$ từ đó. $U_i(a|h;\\sigma,\\mu)$ là lợi ích khi $i$ chọn $a$ tại $h$ rồi theo $\\sigma$.",
+    "en": "$(\\sigma,\\mu)$, where $\\mu(h)$ is a distribution over the nodes of $h$. $U_i(\\sigma|h,\\mu)$ is the expected payoff of $i$ when $h$ has been reached, the current node has distribution $\\mu(h)$, and everyone follows $\\sigma$ from there. $U_i(a|h;\\sigma,\\mu)$ is the payoff when $i$ plays $a$ at $h$ and then follows $\\sigma$."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng tuần tự và weak PBE",
+    "en": "sequential equilibrium and weak PBE"
+   },
+   "text": {
+    "vi": "$(\\sigma,\\mu)$ **hợp lý tuần tự** nếu $U_i(\\sigma|h,\\mu)\\ge U_i(\\tau_i,\\sigma_{-i}|h,\\mu)$ với mọi $i$, mọi $h\\in H_i$ và mọi chiến lược $\\tau_i$. $(\\sigma,\\mu)$ **nhất quán** nếu có dãy $\\sigma^m\\to\\sigma$, trong đó mọi hành động có xác suất dương, sao cho $\\mu^m\\to\\mu$, với $\\mu^m(x)=P_{\\sigma^m}(x)/P_{\\sigma^m}(h)$ khi $x\\in h$. **Cân bằng tuần tự** là cặp vừa hợp lý tuần tự vừa nhất quán. **Weak PBE** (cân bằng Bayes hoàn hảo yếu) là cặp hợp lý tuần tự mà niềm tin chỉ phải theo Bayes tại các $h$ có $P_\\sigma(h)>0$.",
+    "en": "$(\\sigma,\\mu)$ is **sequentially rational** if $U_i(\\sigma|h,\\mu)\\ge U_i(\\tau_i,\\sigma_{-i}|h,\\mu)$ for all $i$, all $h\\in H_i$ and all strategies $\\tau_i$. It is **consistent** if there is a sequence $\\sigma^m\\to\\sigma$, in which every action has positive probability, such that $\\mu^m\\to\\mu$, where $\\mu^m(x)=P_{\\sigma^m}(x)/P_{\\sigma^m}(h)$ for $x\\in h$. A **sequential equilibrium** is an assessment that is both sequentially rational and consistent. A **weak PBE** (weak perfect Bayesian equilibrium) is a sequentially rational assessment whose beliefs only have to follow Bayes' rule at those $h$ with $P_\\sigma(h)>0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng bàn tay run",
+    "en": "trembling-hand perfect equilibrium"
+   },
+   "text": {
+    "vi": "Coi mỗi tập thông tin $h\\in H_i$ là một người chơi riêng có lợi ích của $i$ (agent normal form). $\\sigma$ là cân bằng bàn tay run (Selten 1975) nếu có dãy $\\sigma^m\\to\\sigma$, trong đó mọi hành động có xác suất dương, sao cho với mọi $m$ và mọi $h$, $\\sigma(h)$ là phản ứng tốt nhất của người chơi $h$ trước $\\sigma^m$.",
+    "en": "Treat each information set $h\\in H_i$ as a separate player with the payoff of $i$ (the agent normal form). $\\sigma$ is trembling-hand perfect (Selten 1975) if there is a sequence $\\sigma^m\\to\\sigma$, in which every action has positive probability, such that for all $m$ and all $h$, $\\sigma(h)$ is a best reply of player $h$ to $\\sigma^m$."
+   }
+  },
+  {
+   "term": {
+    "vi": "trò chơi gia nhập",
+    "en": "the entry game"
+   },
+   "text": {
+    "vi": "Người 1 đứng ngoài, lợi ích $(0,2)$, hoặc vào. Nếu vào, người 1 chọn mềm $S$ hoặc cứng $T$. Người 2 chỉ biết người 1 đã vào, và chọn nhường $A$ hoặc đánh $F$. Lợi ích là $(2,1)$ ở $(S,A)$, $(-1,0)$ ở $(S,F)$, $(1,-1)$ ở $(T,A)$, $(-2,0)$ ở $(T,F)$. Gọi $\\mu$ là niềm tin của người 2 rằng người 1 đã chọn $T$. $F$ tối ưu khi và chỉ khi $0\\ge1-2\\mu$, tức $\\mu\\ge\\tfrac12$.",
+    "en": "Player 1 stays out, with payoffs $(0,2)$, or enters. After entering, player 1 chooses soft $S$ or tough $T$. Player 2 knows only that player 1 has entered and chooses to accommodate, $A$, or to fight, $F$. Payoffs are $(2,1)$ at $(S,A)$, $(-1,0)$ at $(S,F)$, $(1,-1)$ at $(T,A)$ and $(-2,0)$ at $(T,F)$. Let $\\mu$ be the belief of player 2 that player 1 chose $T$. $F$ is optimal if and only if $0\\ge1-2\\mu$, that is $\\mu\\ge\\tfrac12$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Tồn tại.** Trò chơi nào cũng có cân bằng bàn tay run. Với mọi cân bằng bàn tay run $\\sigma$, có $\\mu$ để $(\\sigma,\\mu)$ là cân bằng tuần tự. Vậy cân bằng tuần tự luôn tồn tại (Selten; Kreps và Wilson).\n\n(b) **Quan hệ với các khái niệm khác.** Cân bằng tuần tự là weak PBE, và chiến lược của nó là subgame perfect (SPE). Chiến lược của một weak PBE là cân bằng Nash. Các chiều ngược đều sai: có weak PBE không phải SPE, có SPE không thuộc cân bằng tuần tự nào, có cân bằng tuần tự không phải bàn tay run. Với cây cho trước và hầu hết mọi lợi ích, tập chiến lược của các cân bằng tuần tự trùng với tập cân bằng bàn tay run (Blume và Zame 1994). (Trích dẫn.)\n\n(c) **Nguyên lý một lần lệch.** Cho $(\\sigma,\\mu)$ nhất quán. $(\\sigma,\\mu)$ hợp lý tuần tự khi và chỉ khi $U_i(a|h;\\sigma,\\mu)\\le U_i(\\sigma|h,\\mu)$ với mọi $i$, mọi $h\\in H_i$, mọi $a\\in A(h)$.\n\n(d) **Không có suy luận tiến** (forward induction). Có trò chơi với một cân bằng tuần tự mà niềm tin ngoài đường đi chỉ hợp lý nếu đối thủ vừa chọn một chiến lược bị trội chặt.\n\n*Ví dụ: con ngựa của Selten.* Người 1 chọn $C$ hoặc $D$. Sau $C$, người 2 chọn $c$ hoặc $d$. $(C,c)$ kết thúc với $(1,1,1)$. Sau $D$ hoặc sau $(C,d)$, người 3 chọn $L$ hoặc $R$ mà không biết là trường hợp nào. Sau $D$: $L$ cho $(3,3,2)$, $R$ cho $(0,0,0)$. Sau $(C,d)$: $L$ cho $(4,4,0)$, $R$ cho $(0,0,1)$. Có hai họ cân bằng Nash:\n\n(i) người 1 chọn $D$, người 3 chọn $L$, và $P(d)\\le\\tfrac23$;\n\n(ii) người 1 chọn $C$, người 2 chọn $c$, và $P(L)\\le\\tfrac14$.\n\nTất cả đều là SPE. Chỉ họ (ii) thuộc cân bằng tuần tự. Niềm tin của người 3 rằng $D$ đã xảy ra là $\\alpha\\le\\tfrac13$ tùy ý nếu $P(L)=0$, và $\\alpha=\\tfrac13$ nếu $0<P(L)\\le\\tfrac14$.",
+  "en": "(a) **Existence.** Every such game has a trembling-hand perfect equilibrium. For every trembling-hand perfect equilibrium $\\sigma$ there is $\\mu$ such that $(\\sigma,\\mu)$ is a sequential equilibrium. Hence sequential equilibria always exist (Selten; Kreps and Wilson).\n\n(b) **Relation to other concepts.** A sequential equilibrium is a weak PBE, and its strategies are subgame perfect (SPE). The strategies of a weak PBE form a Nash equilibrium. All converses fail: there are weak PBE that are not SPE, SPE that belong to no sequential equilibrium, and sequential equilibria that are not trembling-hand perfect. For a given tree and almost all payoffs, the strategies of the sequential equilibria are exactly the trembling-hand perfect equilibria (Blume and Zame 1994). (Cited.)\n\n(c) **One-shot deviation principle.** Let $(\\sigma,\\mu)$ be consistent. Then $(\\sigma,\\mu)$ is sequentially rational if and only if $U_i(a|h;\\sigma,\\mu)\\le U_i(\\sigma|h,\\mu)$ for all $i$, all $h\\in H_i$ and all $a\\in A(h)$.\n\n(d) **No forward induction.** There are games with a sequential equilibrium whose beliefs off the path make sense only if the opponent has just chosen a strictly dominated strategy.\n\n*Example: Selten's horse.* Player 1 chooses $C$ or $D$. After $C$, player 2 chooses $c$ or $d$. $(C,c)$ ends the game with $(1,1,1)$. After $D$ or after $(C,d)$, player 3 chooses $L$ or $R$ without knowing which of the two happened. After $D$, $L$ gives $(3,3,2)$ and $R$ gives $(0,0,0)$. After $(C,d)$, $L$ gives $(4,4,0)$ and $R$ gives $(0,0,1)$. There are two families of Nash equilibria:\n\n(i) player 1 plays $D$, player 3 plays $L$, and $P(d)\\le\\tfrac23$;\n\n(ii) player 1 plays $C$, player 2 plays $c$, and $P(L)\\le\\tfrac14$.\n\nAll of them are SPE. Only family (ii) belongs to sequential equilibria. Player 3's belief that $D$ happened is any $\\alpha\\le\\tfrac13$ if $P(L)=0$, and $\\alpha=\\tfrac13$ if $0<P(L)\\le\\tfrac14$."
+ },
+ "conditions": [
+  {
+   "viz_key": "consistent",
+   "cond": {
+    "vi": "Niềm tin nhất quán",
+    "en": "Consistent beliefs"
+   },
+   "role": {
+    "vi": "Nối niềm tin ở những chỗ không được đi tới với chính chiến lược $\\sigma$, và nối niềm tin ở các tập thông tin khác nhau với nhau.",
+    "en": "It ties beliefs at unreached places to the strategies $\\sigma$ themselves, and ties beliefs at different information sets to each other."
+   },
+   "counterexample": {
+    "vi": "Trong trò chơi gia nhập, cho người 1 đứng ngoài và dự định $S$ nếu vào, người 2 chọn $F$ với $\\mu=1$. Đây là weak PBE: tập thông tin của người 2 có xác suất $0$, nên niềm tin nào cũng được phép. Nhưng sau khi vào, $S$ trội chặt $T$, trò chơi con chỉ có cân bằng Nash $(S,A)$, nên đây không phải SPE. Nhất quán buộc $\\mu=0$: nếu người 1 run tay và vào với xác suất $\\delta$, rồi chọn $T$ với xác suất $\\delta'$, thì $\\mu=\\frac{\\delta\\delta'}{\\delta}=\\delta'\\to0$.",
+    "en": "In the entry game let player 1 stay out and plan $S$ after entry, and let player 2 play $F$ with $\\mu=1$. This is a weak PBE: the information set of player 2 has probability $0$, so any belief is allowed. But after entry $S$ strictly dominates $T$, the subgame has the unique Nash equilibrium $(S,A)$, and so this is not an SPE. Consistency forces $\\mu=0$: if player 1 trembles and enters with probability $\\delta$ and then plays $T$ with probability $\\delta'$, then $\\mu=\\frac{\\delta\\delta'}{\\delta}=\\delta'\\to0$."
+   },
+   "weaker": {
+    "vi": "Với (c), chỉ cần niềm tin được cập nhật theo Bayes từ một tập thông tin sang tập thông tin sau của cùng một người mỗi khi xác suất chuyển dương (bước 1; Hendon, Jacobsen và Sloth 1996). Với trò chơi nhiều giai đoạn có hành động quan sát được, Fudenberg và Tirole (1991) định nghĩa PBE bằng các điều kiện trực tiếp trên niềm tin, không cần dãy $\\sigma^m$. (Trích dẫn.)",
+    "en": "For (c) it is enough that beliefs are updated by Bayes' rule from one information set to a later one of the same player whenever the transition has positive probability (step 1; Hendon, Jacobsen and Sloth 1996). For multistage games with observed actions, Fudenberg and Tirole (1991) define PBE by direct conditions on beliefs, without the sequence $\\sigma^m$. (Cited.)"
+   }
+  },
+  {
+   "viz_key": "rational",
+   "cond": {
+    "vi": "Tối ưu tại mọi tập thông tin",
+    "en": "Optimality at every information set"
+   },
+   "role": {
+    "vi": "Loại các lời đe dọa rỗng ở những chỗ không được đi tới.",
+    "en": "It rules out empty threats at places that are not reached."
+   },
+   "counterexample": {
+    "vi": "Cùng các chiến lược đó trong trò chơi gia nhập, nhưng với $\\mu=0$, tức niềm tin nhất quán. Người 1 không muốn vào vì $-1<0$, và người 2 không bị hỏi tới, nên đây là cân bằng Nash. Nhưng với $\\mu=0$, $F$ cho người 2 lợi ích $0$ còn $A$ cho $1$: nếu bị hỏi thật, người 2 sẽ không đánh.",
+    "en": "Take the same strategies in the entry game with $\\mu=0$, the consistent belief. Player 1 does not want to enter because $-1<0$, and player 2 is never asked, so this is a Nash equilibrium. But at $\\mu=0$, $F$ gives player 2 a payoff of $0$ and $A$ gives $1$: if really asked, player 2 would not fight."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Perfect recall",
+    "en": "Perfect recall"
+   },
+   "role": {
+    "vi": "Để xác suất các nước đi trước của chính mình triệt tiêu trong niềm tin, và để mỗi đường đi gặp mỗi tập thông tin nhiều nhất một lần.",
+    "en": "It makes the probabilities of one's own earlier moves cancel out of beliefs, and ensures that a path meets each information set at most once."
+   },
+   "counterexample": {
+    "vi": "Một người chọn $L$ hoặc $R$, quên mất mình đã chọn gì, rồi chọn $l$ hoặc $r$. Lợi ích là $1$ ở $(L,l)$, $2$ ở $(R,r)$, $0$ nếu không khớp. Với chiến lược $(L,l)$, niềm tin nhất quán ở lần chọn sau đặt xác suất $1$ lên $L$. Lệch một lần ở chỗ nào cũng chỉ được $0<1$. Nhưng lệch ở cả hai chỗ được $2$. Phần (c) sai.",
+    "en": "One person chooses $L$ or $R$, forgets the choice, and then chooses $l$ or $r$. The payoff is $1$ at $(L,l)$, $2$ at $(R,r)$ and $0$ if the choices do not match. With the strategy $(L,l)$, the consistent belief at the second choice puts probability $1$ on $L$. A single deviation at either place gives only $0<1$. But deviating at both places gives $2$. Part (c) fails."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Bước 1 là chìa khóa: với niềm tin nhất quán, lợi ích tại một tập thông tin tách được thành tổng các lợi ích tại những tập thông tin kế tiếp của cùng người đó, như một phương trình Bellman. Từ đó (c) là quy nạp ngược. Sự tồn tại lấy từ các trò chơi mà mỗi hành động phải có xác suất ít nhất $\\varepsilon_m$, rồi cho $\\varepsilon_m\\to0$. (b) là các hệ quả của công thức Bayes và ba ví dụ nhỏ.",
+  "en": "Step 1 is the key: with consistent beliefs, the payoff at an information set splits into the payoffs at the next information sets of the same player, like a Bellman equation. Then (c) is backward induction. Existence comes from games in which every action must have probability at least $\\varepsilon_m$, letting $\\varepsilon_m\\to0$. (b) follows from Bayes' rule and three small examples."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** Cho $(\\sigma,\\mu)$ nhất quán và $h\\in H_i$. Gọi $N(h,a)$ là các tập thông tin của $i$ tới được từ $h$ sau $a$ mà không qua tập thông tin nào khác của $i$. Với mọi $\\tau_i$:\n$$U_i(\\tau_i,\\sigma_{-i}|h,\\mu)=\\sum_{a\\in A(h)}\\tau_i(h)(a)\\Big[R(h,a)+\\sum_{h'\\in N(h,a)}q(h'|h,a)\\,U_i(\\tau_i,\\sigma_{-i}|h',\\mu)\\Big],\\qquad(*)$$\ntrong đó $q(h'|h,a)$ là xác suất tới $h'$, $R(h,a)$ là phần lợi ích ở các nút cuối tới được mà không qua $N(h,a)$. Cả hai không phụ thuộc $\\tau_i$.",
+    "en": "**Step 1.** Let $(\\sigma,\\mu)$ be consistent and $h\\in H_i$. Let $N(h,a)$ be the information sets of $i$ that can be reached from $h$ after $a$ without passing through another information set of $i$. For every $\\tau_i$,\n$$U_i(\\tau_i,\\sigma_{-i}|h,\\mu)=\\sum_{a\\in A(h)}\\tau_i(h)(a)\\Big[R(h,a)+\\sum_{h'\\in N(h,a)}q(h'|h,a)\\,U_i(\\tau_i,\\sigma_{-i}|h',\\mu)\\Big],\\qquad(*)$$\nwhere $q(h'|h,a)$ is the probability of reaching $h'$ and $R(h,a)$ is the part of the payoff at terminal nodes reached without passing through $N(h,a)$. Neither depends on $\\tau_i$."
+   },
+   "argument": {
+    "vi": "Theo perfect recall, nếu một nút của $h'\\in N(h,a)$ tới từ $h$ qua $a$ thì mọi nút của $h'$ cũng vậy. Với $y\\in h'$, gọi $x(y)\\in h$ là nút đứng trước nó, và $P^m(y|x(y),a)$ là xác suất đi từ $x(y)$ qua $a$ tới $y$ theo $\\sigma^m$. Trên đoạn này chỉ có nước đi của người khác và của tự nhiên. Vậy $P_{\\sigma^m}(y)=P_{\\sigma^m}(x(y))\\,\\sigma_i^m(h)(a)\\,P^m(y|x(y),a)$. Chia cho tổng theo mọi nút của $h'$, các thừa số $\\sigma_i^m(h)(a)$ và $P_{\\sigma^m}(h)$ triệt tiêu:\n$$\\mu^m(y)=\\frac{\\mu^m(x(y))\\,P^m(y|x(y),a)}{q^m(h'|h,a)},\\qquad q^m(h'|h,a)=\\sum_{y\\in h'}\\mu^m(x(y))\\,P^m(y|x(y),a).$$\nCho $m\\to\\infty$. Nếu $q(h'|h,a)>0$, thì $\\mu(h')$ đúng là cập nhật Bayes của $\\mu(h)$, nên phần lợi ích của các đường đi qua $h'$ bằng $q(h'|h,a)\\,U_i(\\tau_i,\\sigma_{-i}|h',\\mu)$. Nếu $q(h'|h,a)=0$, phần đó bằng $0$. Cộng lại được $(*)$.",
+    "en": "By perfect recall, if one node of $h'\\in N(h,a)$ comes from $h$ through $a$, all nodes of $h'$ do. For $y\\in h'$ let $x(y)\\in h$ be the node that precedes it, and let $P^m(y|x(y),a)$ be the probability of going from $x(y)$ through $a$ to $y$ under $\\sigma^m$. On this stretch only others and nature move. So $P_{\\sigma^m}(y)=P_{\\sigma^m}(x(y))\\,\\sigma_i^m(h)(a)\\,P^m(y|x(y),a)$. Dividing by the sum over all nodes of $h'$, the factors $\\sigma_i^m(h)(a)$ and $P_{\\sigma^m}(h)$ cancel:\n$$\\mu^m(y)=\\frac{\\mu^m(x(y))\\,P^m(y|x(y),a)}{q^m(h'|h,a)},\\qquad q^m(h'|h,a)=\\sum_{y\\in h'}\\mu^m(x(y))\\,P^m(y|x(y),a).$$\nLet $m\\to\\infty$. If $q(h'|h,a)>0$, then $\\mu(h')$ is exactly the Bayesian update of $\\mu(h)$, so the payoff on the paths through $h'$ is $q(h'|h,a)\\,U_i(\\tau_i,\\sigma_{-i}|h',\\mu)$. If $q(h'|h,a)=0$, that part is $0$. Adding up gives $(*)$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (c).",
+    "en": "**Step 2.** (c)."
+   },
+   "argument": {
+    "vi": "Chiều thuận hiển nhiên, vì chọn $a$ tại $h$ rồi theo $\\sigma$ cũng là một chiến lược. Chiều ngược: giả sử không lần lệch đơn lẻ nào có lợi. Chứng minh $U_i(\\tau_i,\\sigma_{-i}|h,\\mu)\\le U_i(\\sigma|h,\\mu)$ với mọi $\\tau_i$, quy nạp theo số tập thông tin của $i$ còn có thể gặp sau $h$. Theo giả thiết quy nạp, thay mỗi $U_i(\\tau_i,\\sigma_{-i}|h',\\mu)$ trong $(*)$ bằng $U_i(\\sigma|h',\\mu)$ chỉ làm vế phải tăng hoặc giữ nguyên (khi không còn $h'$ nào thì không có gì để thay). Ngoặc vuông sau khi thay là $U_i(a|h;\\sigma,\\mu)$, theo $(*)$ áp dụng cho chiến lược chọn $a$ tại $h$ rồi theo $\\sigma$. Vậy\n$$U_i(\\tau_i,\\sigma_{-i}|h,\\mu)\\le\\sum_a\\tau_i(h)(a)\\,U_i(a|h;\\sigma,\\mu)\\le U_i(\\sigma|h,\\mu).$$",
+    "en": "One direction is immediate, because playing $a$ at $h$ and then following $\\sigma$ is itself a strategy. For the other, suppose that no single deviation is profitable. The claim $U_i(\\tau_i,\\sigma_{-i}|h,\\mu)\\le U_i(\\sigma|h,\\mu)$ for all $\\tau_i$ is proved by induction on the number of information sets of $i$ that can still be met after $h$. By the induction hypothesis, replacing each $U_i(\\tau_i,\\sigma_{-i}|h',\\mu)$ in $(*)$ by $U_i(\\sigma|h',\\mu)$ can only raise the right side (if no $h'$ is left there is nothing to replace). After the replacement the bracket is $U_i(a|h;\\sigma,\\mu)$, by $(*)$ applied to the strategy that plays $a$ at $h$ and then follows $\\sigma$. So\n$$U_i(\\tau_i,\\sigma_{-i}|h,\\mu)\\le\\sum_a\\tau_i(h)(a)\\,U_i(a|h;\\sigma,\\mu)\\le U_i(\\sigma|h,\\mu).$$"
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (a): có cân bằng bàn tay run.",
+    "en": "**Step 3.** (a): a trembling-hand perfect equilibrium exists."
+   },
+   "argument": {
+    "vi": "Lấy $\\varepsilon_m\\to0$, $0<\\varepsilon_m<1/|A(h)|$ với mọi $h$. Coi mỗi tập thông tin $h$ là một người chơi phải chọn $\\sigma(h)$ trong $\\Delta_m(h)=\\{p\\in\\Delta(A(h)):p(a)\\ge\\varepsilon_m\\ \\forall a\\}$, một tập khác rỗng, lồi, compact. Theo perfect recall, mỗi đường đi gặp $h$ nhiều nhất một lần, nên lợi ích kỳ vọng tuyến tính theo $\\sigma(h)$ và liên tục theo tất cả. Vậy có cân bằng $\\sigma^m$ (thẻ Tồn tại cân bằng Nash, phần (b)). Trong $\\sigma^m$, hành động không phải phản ứng tốt nhất nhận đúng xác suất $\\varepsilon_m$, vì nếu nhiều hơn thì chuyển phần dư sang một phản ứng tốt nhất sẽ có lợi.\n\nLấy dãy con để $\\sigma^m\\to\\sigma$. Nếu $\\sigma(h)(a)>0$ thì $\\sigma^m(h)(a)>\\varepsilon_m$ khi $m$ lớn, nên $a$ là phản ứng tốt nhất trước $\\sigma^m$. Chỉ có hữu hạn $h$ và $a$, nên từ một $m$ nào đó, $\\sigma(h)$ là phản ứng tốt nhất trước $\\sigma^m$ với mọi $h$.",
+    "en": "Take $\\varepsilon_m\\to0$ with $0<\\varepsilon_m<1/|A(h)|$ for all $h$. Treat each information set $h$ as a player who must choose $\\sigma(h)$ in $\\Delta_m(h)=\\{p\\in\\Delta(A(h)):p(a)\\ge\\varepsilon_m\\ \\forall a\\}$, a nonempty, convex and compact set. By perfect recall a path meets $h$ at most once, so expected payoffs are linear in $\\sigma(h)$ and jointly continuous. Hence there is an equilibrium $\\sigma^m$ (card Existence of Nash equilibrium, part (b)). In $\\sigma^m$ an action that is not a best reply has probability exactly $\\varepsilon_m$: otherwise it would pay to move the excess to a best reply.\n\nPass to a subsequence with $\\sigma^m\\to\\sigma$. If $\\sigma(h)(a)>0$, then $\\sigma^m(h)(a)>\\varepsilon_m$ for large $m$, so $a$ is a best reply to $\\sigma^m$. There are finitely many $h$ and $a$, so from some $m$ on, $\\sigma(h)$ is a best reply to $\\sigma^m$ for every $h$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (a): từ bàn tay run tới cân bằng tuần tự.",
+    "en": "**Step 4.** (a): from trembling-hand perfection to sequential equilibrium."
+   },
+   "argument": {
+    "vi": "Cho $\\sigma$ là cân bằng bàn tay run với dãy $\\sigma^m$. Trong $\\sigma^m$ mọi nút có xác suất dương, nên $\\mu^m$ xác định. Lấy dãy con để $\\mu^m\\to\\mu$; $(\\sigma,\\mu)$ nhất quán. Khi người chơi $h\\in H_i$ chọn $a$ trước $\\sigma^m$, lợi ích kỳ vọng là $c^m+P_{\\sigma^m}(h)\\,U_i(a|h;\\sigma^m,\\mu^m)$, với $c^m$ là phần của các đường đi không qua $h$. $c^m$ và $P_{\\sigma^m}(h)>0$ không phụ thuộc $a$. Vậy nếu $\\sigma(h)(a)>0$ thì $U_i(a|h;\\sigma^m,\\mu^m)\\ge U_i(b|h;\\sigma^m,\\mu^m)$ với mọi $b\\in A(h)$. Qua giới hạn, điều này đúng với $(\\sigma,\\mu)$: không lần lệch đơn lẻ nào có lợi. Theo (c), $(\\sigma,\\mu)$ hợp lý tuần tự.",
+    "en": "Let $\\sigma$ be trembling-hand perfect with the sequence $\\sigma^m$. Under $\\sigma^m$ every node has positive probability, so $\\mu^m$ is well defined. Pass to a subsequence with $\\mu^m\\to\\mu$; then $(\\sigma,\\mu)$ is consistent. When player $h\\in H_i$ plays $a$ against $\\sigma^m$, the expected payoff is $c^m+P_{\\sigma^m}(h)\\,U_i(a|h;\\sigma^m,\\mu^m)$, where $c^m$ comes from the paths that do not pass through $h$. Neither $c^m$ nor $P_{\\sigma^m}(h)>0$ depends on $a$. So if $\\sigma(h)(a)>0$, then $U_i(a|h;\\sigma^m,\\mu^m)\\ge U_i(b|h;\\sigma^m,\\mu^m)$ for all $b\\in A(h)$. In the limit this holds for $(\\sigma,\\mu)$: no single deviation is profitable. By (c), $(\\sigma,\\mu)$ is sequentially rational."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (b): các chiều đúng.",
+    "en": "**Step 5.** (b): the implications that hold."
+   },
+   "argument": {
+    "vi": "*Cân bằng tuần tự là weak PBE.* Nếu $P_\\sigma(h)>0$ thì $\\mu(x)=\\lim P_{\\sigma^m}(x)/P_{\\sigma^m}(h)=P_\\sigma(x)/P_\\sigma(h)$, đúng công thức Bayes.\n\n*Weak PBE cho cân bằng Nash.* Gọi $H_i^1$ là các tập thông tin của $i$ không có tập thông tin nào khác của $i$ đứng trước. Xác suất tới chúng không phụ thuộc chiến lược của $i$. Gọi $R_0$ là phần lợi ích của các đường đi không gặp $H_i$. Với mọi $\\tau_i$,\n$$U_i(\\tau_i,\\sigma_{-i})=R_0+\\sum_{h\\in H_i^1,\\,P_\\sigma(h)>0}P_\\sigma(h)\\,U_i(\\tau_i,\\sigma_{-i}|h,\\mu)\\le R_0+\\sum_{h\\in H_i^1,\\,P_\\sigma(h)>0}P_\\sigma(h)\\,U_i(\\sigma|h,\\mu)=U_i(\\sigma),$$\nvì tại các $h$ này $\\mu(h)$ theo Bayes và $\\sigma_i$ tối ưu.\n\n*Cân bằng tuần tự cho SPE.* Xét trò chơi con bắt đầu ở nút $x$. Mỗi tập thông tin $h$ của nó chỉ gồm $x$ hoặc các nút đứng sau $x$, nên $P_{\\sigma^m}(y)/P_{\\sigma^m}(h)$ bằng tỷ số của các xác suất có điều kiện khi đã tới $x$. Vậy phần của $(\\sigma,\\mu)$ trong trò chơi con nhất quán ở đó, và vẫn hợp lý tuần tự. Theo hai đoạn trên, nó cho một cân bằng Nash của trò chơi con.",
+    "en": "*A sequential equilibrium is a weak PBE.* If $P_\\sigma(h)>0$, then $\\mu(x)=\\lim P_{\\sigma^m}(x)/P_{\\sigma^m}(h)=P_\\sigma(x)/P_\\sigma(h)$, which is Bayes' rule.\n\n*A weak PBE gives a Nash equilibrium.* Let $H_i^1$ be the information sets of $i$ that are not preceded by another information set of $i$. The probability of reaching them does not depend on the strategy of $i$. Let $R_0$ be the part of the payoff on paths that never meet $H_i$. For every $\\tau_i$,\n$$U_i(\\tau_i,\\sigma_{-i})=R_0+\\sum_{h\\in H_i^1,\\,P_\\sigma(h)>0}P_\\sigma(h)\\,U_i(\\tau_i,\\sigma_{-i}|h,\\mu)\\le R_0+\\sum_{h\\in H_i^1,\\,P_\\sigma(h)>0}P_\\sigma(h)\\,U_i(\\sigma|h,\\mu)=U_i(\\sigma),$$\nbecause at these $h$ the belief $\\mu(h)$ follows Bayes' rule and $\\sigma_i$ is optimal.\n\n*A sequential equilibrium gives an SPE.* Consider the subgame that starts at node $x$. Each of its information sets $h$ contains only $x$ or nodes that follow $x$, so $P_{\\sigma^m}(y)/P_{\\sigma^m}(h)$ equals the ratio of the probabilities conditional on $x$. Hence the part of $(\\sigma,\\mu)$ in the subgame is consistent there, and it remains sequentially rational. By the two paragraphs above it gives a Nash equilibrium of the subgame."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** Con ngựa của Selten, và các chiều sai của (b).",
+    "en": "**Step 6.** Selten's horse, and the converses that fail in (b)."
+   },
+   "argument": {
+    "vi": "Đặt $p=P(D)$, $r=P(d)$, $l=P(L)$. Người 1 được $3l$ từ $D$ và $(1-r)+4rl$ từ $C$. Người 2, nếu được hỏi, được $4l$ từ $d$ và $1$ từ $c$. Người 3 so $2p$ (từ $L$) với $(1-p)r$ (từ $R$).\n\n*Cân bằng Nash.* Nếu $p=1$ thì $l=1$, và $D$ tối ưu khi $3\\ge1+3r$, tức $r\\le\\tfrac23$: họ (i). Nếu $p=0$ và $r>0$ thì $l=0$, khi đó người 2 muốn $c$, mâu thuẫn. Vậy $p=0$ kéo theo $r=0$, cần $4l\\le1$, và khi đó $3l\\le1$: họ (ii). Nếu $0<p<1$ thì $3l=(1-r)+4rl$ và người 2 được hỏi với xác suất dương. $r=0$ cho $l=\\tfrac13$, nhưng $4l>1$. $r=1$ cho $l=0$, nhưng $0<1$. $0<r<1$ đòi $l=\\tfrac14$, khi đó $\\tfrac34=1$. Đều mâu thuẫn.\n\n*Cân bằng tuần tự.* Trò chơi không có trò chơi con nào khác chính nó, nên mọi cân bằng Nash là SPE. Ở họ (i), tập thông tin của người 2 chỉ có một nút, và $d$ cho $4>1$: không hợp lý tuần tự. Ở họ (ii), người 3 chọn $R$ chắc chắn khi $2\\alpha\\le1-\\alpha$, và trộn khi $\\alpha=\\tfrac13$. Mọi $\\alpha\\in[0,1)$ nhất quán: cho $D$ xác suất $\\frac{\\alpha}{m}+\\frac1{m^2}$ và $d$ xác suất $\\frac{1-\\alpha}m$.\n\n*Các chiều sai.* Weak PBE không phải SPE: phản ví dụ của điều kiện thứ nhất. SPE không thuộc cân bằng tuần tự nào: họ (i). Cân bằng tuần tự không phải bàn tay run: hai người chọn đồng thời, lợi ích là $(1,1)$ ở $(U,L)$ và $(0,0)$ ở ba ô còn lại. $(D,R)$ với niềm tin đúng là cân bằng tuần tự, vì trước $R$ hai hành động của người 1 cùng cho $0$, và ngược lại. Nhưng khi $L$ có xác suất dương, chỉ $U$ là phản ứng tốt nhất.",
+    "en": "Let $p=P(D)$, $r=P(d)$ and $l=P(L)$. Player 1 gets $3l$ from $D$ and $(1-r)+4rl$ from $C$. Player 2, if asked, gets $4l$ from $d$ and $1$ from $c$. Player 3 compares $2p$ (from $L$) with $(1-p)r$ (from $R$).\n\n*Nash equilibria.* If $p=1$ then $l=1$, and $D$ is optimal when $3\\ge1+3r$, that is $r\\le\\tfrac23$: family (i). If $p=0$ and $r>0$ then $l=0$, and player 2 prefers $c$, a contradiction. So $p=0$ implies $r=0$, which needs $4l\\le1$, and then $3l\\le1$: family (ii). If $0<p<1$, then $3l=(1-r)+4rl$ and player 2 is asked with positive probability. $r=0$ gives $l=\\tfrac13$, but then $4l>1$. $r=1$ gives $l=0$, but $0<1$. $0<r<1$ requires $l=\\tfrac14$, and then $\\tfrac34=1$. All are contradictions.\n\n*Sequential equilibria.* The game has no subgame other than itself, so every Nash equilibrium is an SPE. In family (i) the information set of player 2 has a single node, and $d$ gives $4>1$: not sequentially rational. In family (ii) player 3 plays $R$ for sure when $2\\alpha\\le1-\\alpha$ and mixes when $\\alpha=\\tfrac13$. Every $\\alpha\\in[0,1)$ is consistent: give $D$ probability $\\frac{\\alpha}{m}+\\frac1{m^2}$ and $d$ probability $\\frac{1-\\alpha}m$.\n\n*The failing converses.* A weak PBE that is not an SPE: the counterexample for the first condition. An SPE that belongs to no sequential equilibrium: family (i). A sequential equilibrium that is not trembling-hand perfect: two players move simultaneously, with payoffs $(1,1)$ at $(U,L)$ and $(0,0)$ in the other three cells. $(D,R)$ with correct beliefs is a sequential equilibrium, because against $R$ both actions of player 1 give $0$, and vice versa. But when $L$ has positive probability only $U$ is a best reply."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 7.** (d).",
+    "en": "**Step 7.** (d)."
+   },
+   "argument": {
+    "vi": "Người 1 đứng ngoài, mỗi người được $2$, hoặc vào. Nếu vào, hai người chọn đồng thời: $(T,L)$ cho $(3,1)$, $(B,R)$ cho $(1,3)$, hai ô còn lại cho $(0,0)$. Cho người 1 đứng ngoài và dự định $B$, người 2 chọn $R$ và tin rằng người vào chọn $B$. Niềm tin này nhất quán vì nó khớp với dự định của người 1. $B$ và $R$ là phản ứng tốt nhất của nhau, và vào chỉ được $1<2$. Vậy đây là cân bằng tuần tự.\n\nNhưng vào rồi chọn $B$ được nhiều nhất $1$, bị trội chặt bởi đứng ngoài. Người vào chỉ có lý nếu định chọn $T$ để được $3$. Nếu người 2 suy luận như vậy thì chọn $L$, và người 1 sẽ vào. Định nghĩa cân bằng tuần tự không đòi hỏi suy luận này (Kohlberg và Mertens 1986).",
+    "en": "Player 1 stays out, and each player gets $2$, or enters. After entry both choose simultaneously: $(T,L)$ gives $(3,1)$, $(B,R)$ gives $(1,3)$, and the other two cells give $(0,0)$. Let player 1 stay out and plan $B$, and let player 2 play $R$ and believe that an entrant plays $B$. This belief is consistent because it agrees with player 1's plan. $B$ and $R$ are best replies to each other, and entering yields only $1<2$. So this is a sequential equilibrium.\n\nBut entering and then playing $B$ yields at most $1$ and is strictly dominated by staying out. Entering makes sense only with the plan $T$, which aims at $3$. If player 2 reasons in this way, player 2 plays $L$, and player 1 enters. The definition of sequential equilibrium does not require this reasoning (Kohlberg and Mertens 1986)."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Tín hiệu: Spence (1973), Cho và Kreps (1987)",
+    "en": "Signaling: Spence (1973), Cho and Kreps (1987)"
+   },
+   "where": {
+    "vi": "Trong trò chơi tín hiệu, tự nhiên chọn loại $\\theta$ với xác suất $\\pi(\\theta)>0$, người gửi chọn một thông điệp, người nhận đáp lại. Sau một thông điệp không ai dùng, mọi niềm tin $b$ đều nhất quán: cho loại $\\theta$ run tay với xác suất tỷ lệ với $b(\\theta)/\\pi(\\theta)$, và với xác suất nhỏ hơn hẳn nếu $b(\\theta)=0$. Vì vậy cân bằng tuần tự trùng với weak PBE, và thường có rất nhiều. Tiêu chí trực giác của Cho và Kreps được đưa ra để loại bớt, theo tinh thần của (d).",
+    "en": "In a signaling game nature draws a type $\\theta$ with probability $\\pi(\\theta)>0$, the sender picks a message and the receiver replies. After a message that nobody uses, every belief $b$ is consistent: let type $\\theta$ tremble with probability proportional to $b(\\theta)/\\pi(\\theta)$, and with a probability of smaller order if $b(\\theta)=0$. So sequential equilibrium coincides with weak PBE, and there are usually many. The intuitive criterion of Cho and Kreps was introduced to remove some of them, in the spirit of (d)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Danh tiếng: Kreps và Wilson (1982), Milgrom và Roberts (1982)",
+    "en": "Reputation: Kreps and Wilson (1982), Milgrom and Roberts (1982)"
+   },
+   "where": {
+    "vi": "Trong nghịch lý chuỗi cửa hàng, một xác suất rất nhỏ rằng hãng cũ là loại luôn đánh trả đủ để ngăn hầu hết các vụ gia nhập khi chuỗi thị trường đủ dài. Cân bằng tuần tự buộc niềm tin về loại của hãng thay đổi theo hành vi, và (c) cho phép kiểm tra từng thị trường một (bài tập 3).",
+    "en": "In the chain store paradox a tiny probability that the incumbent is a type that always fights is enough to deter most entry when there are many markets. Sequential equilibrium forces beliefs about the incumbent's type to move with behaviour, and (c) allows the check to be made one market at a time (exercise 3)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Giả thuyết Coase: Gul, Sonnenschein và Wilson (1986)",
+    "en": "The Coase conjecture: Gul, Sonnenschein and Wilson (1986)"
+   },
+   "where": {
+    "vi": "Người bán không biết giá trị của người mua và sau mỗi lần bị từ chối lại đề nghị giá mới. Mỗi lần từ chối làm người bán hạ niềm tin về giá trị. Trong các cân bằng dừng, khi khoảng cách giữa hai lần đề nghị tiến về $0$, giá đầu tiên tiến về giá trị thấp nhất của người mua, nếu giá trị này cao hơn chi phí. (Trích dẫn.)",
+    "en": "A seller does not know the buyer's value and makes a new offer after each rejection. Every rejection lowers the seller's belief about the value. In stationary equilibria, as the time between offers goes to $0$, the first price tends to the buyer's lowest value if that value exceeds the cost. (Cited.)"
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Chỉ viết chiến lược.** Một cân bằng tuần tự là cặp chiến lược và niềm tin. Cùng một chiến lược có thể đúng với niềm tin này và sai với niềm tin khác, như $F$ trong trò chơi gia nhập.",
+   "en": "**Writing down only the strategies.** A sequential equilibrium is a pair of strategies and beliefs. The same strategies can be right with one belief and wrong with another, like $F$ in the entry game."
+  },
+  {
+   "vi": "**Nghĩ rằng ngoài đường đi thì niềm tin nào cũng được.** Điều này đúng trong trò chơi tín hiệu, sai nói chung. Trong trò chơi gia nhập, niềm tin của người 2 phải khớp với dự định của người 1 ở nước sau, dù nước đó không bao giờ được đi tới.",
+   "en": "**Thinking that any belief is allowed off the path.** This is true in signaling games and false in general. In the entry game the belief of player 2 must agree with player 1's plan at the second move, even though that move is never reached."
+  },
+  {
+   "vi": "**Đọc nhất quán thành hợp lý.** Nhất quán chỉ nói niềm tin là giới hạn của các niềm tin Bayes khi mọi người run tay. Nó không hỏi vì sao đối thủ lại lệch, nên giữ lại những niềm tin khó bảo vệ như ở (d).",
+   "en": "**Reading consistent as plausible.** Consistency only says that beliefs are limits of Bayesian beliefs when everyone trembles. It does not ask why an opponent would deviate, so it keeps beliefs that are hard to defend, as in (d)."
+  }
+ ],
+ "prereqs": [
+  "bayesian-nash",
+  "subgame-perfection"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "**Bịp trong một ván bài.** Người 1 nhận lá cao ($H$) hoặc thấp ($W$) với xác suất bằng nhau và chỉ mình thấy. Bỏ qua thì người 1 được $1$ với $H$ và $-1$ với $W$. Đặt cược thì người 2 chọn theo hoặc bỏ. Người 2 bỏ: người 1 được $1$. Người 2 theo: người 1 được $2$ với $H$ và $-2$ với $W$. Lợi ích của người 2 là số đối. (a) Tìm mọi cân bằng tuần tự. (b) Vì sao ở đây niềm tin không gây khó khăn?",
+    "en": "**Bluffing in a card game.** Player 1 gets a high ($H$) or a weak ($W$) card with equal probability and is the only one to see it. Passing gives player 1 a payoff of $1$ with $H$ and $-1$ with $W$. After a bet, player 2 calls or folds. If player 2 folds, player 1 gets $1$. If player 2 calls, player 1 gets $2$ with $H$ and $-2$ with $W$. Player 2's payoff is the negative. (a) Find all sequential equilibria. (b) Why do beliefs cause no difficulty here?"
+   },
+   "hints": [
+    {
+     "vi": "Gọi $c$ là xác suất người 2 theo và $b$ là xác suất người 1 đặt cược với $W$. Xét $c=0$, $c=1$, rồi $0<c<1$.",
+     "en": "Let $c$ be the probability that player 2 calls and $b$ the probability that player 1 bets with $W$. Consider $c=0$, $c=1$ and then $0<c<1$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Với $W$, đặt cược cho $(1-c)-2c=1-3c$, bỏ qua cho $-1$. Với $H$, đặt cược cho $1+c$, bỏ qua cho $1$.\n\nNếu $c=1$: $W$ bỏ qua, $H$ đặt cược, nên người 2 biết là $H$ và muốn bỏ. Mâu thuẫn. Nếu $c=0$: $W$ đặt cược chắc chắn, nên khi thấy cược, xác suất của $H$ không quá $\\tfrac12$. Theo cho người 2 ít nhất $0>-1$. Mâu thuẫn. Vậy $0<c<1$, và $H$ đặt cược chắc chắn. Niềm tin vào $H$ sau khi thấy cược là $\\alpha=\\frac1{1+b}$. Người 2 bàng quan khi $-2\\alpha+2(1-\\alpha)=-1$, tức $\\alpha=\\tfrac34$, $b=\\tfrac13$. $W$ bàng quan khi $1-3c=-1$, tức $c=\\tfrac23$. Đây là cân bằng duy nhất. Người 1 được $\\tfrac12\\cdot\\tfrac53-\\tfrac12=\\tfrac13$.\n\n(b) Trong cân bằng, mọi tập thông tin được đi tới với xác suất dương, nên Bayes xác định mọi niềm tin. Khi đó cân bằng Nash, weak PBE và cân bằng tuần tự là một.",
+    "en": "(a) With $W$, betting gives $(1-c)-2c=1-3c$ and passing gives $-1$. With $H$, betting gives $1+c$ and passing gives $1$.\n\nIf $c=1$, $W$ passes and $H$ bets, so player 2 knows that the card is $H$ and prefers to fold. Contradiction. If $c=0$, $W$ bets for sure, so after a bet the probability of $H$ is at most $\\tfrac12$. Calling gives player 2 at least $0>-1$. Contradiction. So $0<c<1$, and $H$ bets for sure. After a bet the belief in $H$ is $\\alpha=\\frac1{1+b}$. Player 2 is indifferent when $-2\\alpha+2(1-\\alpha)=-1$, that is $\\alpha=\\tfrac34$ and $b=\\tfrac13$. $W$ is indifferent when $1-3c=-1$, that is $c=\\tfrac23$. This is the unique equilibrium. Player 1 gets $\\tfrac12\\cdot\\tfrac53-\\tfrac12=\\tfrac13$.\n\n(b) In equilibrium every information set is reached with positive probability, so Bayes' rule determines all beliefs. Nash equilibrium, weak PBE and sequential equilibrium then coincide."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Vẽ lại cây.** Trong trò chơi gia nhập, gộp hai nước đi của người 1 thành một: người 1 chọn ngay một trong ba hành động đứng ngoài, $S$, $T$. Người 2 chỉ biết người 1 có đứng ngoài hay không. Lợi ích như cũ. (a) Tìm mọi cân bằng tuần tự của hai cây. (b) Cây mới có dạng chuẩn rút gọn giống cây cũ. Kết quả nói gì về khái niệm cân bằng tuần tự? (c) Vì sao niềm tin $\\mu\\ge\\tfrac12$ trong cây mới vẫn đáng ngờ?",
+    "en": "**Redrawing the tree.** In the entry game merge the two moves of player 1 into one: player 1 chooses at once among staying out, $S$ and $T$. Player 2 knows only whether player 1 stayed out. Payoffs are unchanged. (a) Find all sequential equilibria of both trees. (b) The new tree has the same reduced normal form as the old one. What does the result say about sequential equilibrium? (c) Why is a belief $\\mu\\ge\\tfrac12$ in the new tree still suspicious?"
+   },
+   "hints": [
+    {
+     "vi": "Gọi $s$ là xác suất người 2 đánh. $S$ cho người 1 $2-3s$, $T$ cho $1-3s$.",
+     "en": "Let $s$ be the probability that player 2 fights. $S$ gives player 1 $2-3s$ and $T$ gives $1-3s$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) *Cây cũ.* Sau khi vào, $S$ trội chặt $T$, nên $\\mu=0$, người 2 chọn $A$, và người 1 vào vì $2>0$. Đây là cân bằng tuần tự duy nhất.\n\n*Cây mới.* $T$ không bao giờ được chọn vì kém $S$ đúng $1$. Nếu $S$ có xác suất dương thì $\\mu=0$, người 2 chọn $A$, và người 1 chọn $S$ chắc chắn: cân bằng thứ nhất. Nếu người 1 đứng ngoài, cần $2-3s\\le0$, tức $s\\ge\\tfrac23$. Người 2 chọn như vậy khi $\\mu\\ge\\tfrac12$ (với $s=1$) hoặc $\\mu=\\tfrac12$ (với $\\tfrac23\\le s<1$). Mọi $\\mu\\in[0,1]$ nhất quán, vì người 1 có thể run tay sang $S$ và $T$ theo tỷ lệ bất kỳ. Vậy có thêm một họ cân bằng tuần tự mà người 1 đứng ngoài.\n\n(b) Khái niệm này phụ thuộc cách vẽ cây, dù hai cây mô tả cùng một tình huống chiến lược. Kohlberg và Mertens (1986) coi đây là một khiếm khuyết và đòi hỏi nghiệm chỉ phụ thuộc dạng chuẩn rút gọn.\n\n(c) $T$ là một sai lầm đắt hơn $S$. Nếu sai lầm đắt hơn thì hiếm hơn hẳn, như trong cân bằng proper của Myerson (1978), thì $\\mu\\to0$ và họ cân bằng thứ hai biến mất.",
+    "en": "(a) *Old tree.* After entry $S$ strictly dominates $T$, so $\\mu=0$, player 2 plays $A$, and player 1 enters because $2>0$. This is the unique sequential equilibrium.\n\n*New tree.* $T$ is never chosen because it pays exactly $1$ less than $S$. If $S$ has positive probability, then $\\mu=0$, player 2 plays $A$, and player 1 plays $S$ for sure: the first equilibrium. If player 1 stays out, $2-3s\\le0$ is needed, that is $s\\ge\\tfrac23$. Player 2 behaves in this way when $\\mu\\ge\\tfrac12$ (with $s=1$) or $\\mu=\\tfrac12$ (with $\\tfrac23\\le s<1$). Every $\\mu\\in[0,1]$ is consistent, because player 1 may tremble to $S$ and $T$ in any proportion. So there is an additional family of sequential equilibria in which player 1 stays out.\n\n(b) The concept depends on how the tree is drawn, even though both trees describe the same strategic situation. Kohlberg and Mertens (1986) regard this as a defect and ask that a solution depend only on the reduced normal form.\n\n(c) $T$ is a costlier mistake than $S$. If costlier mistakes are much rarer, as in the proper equilibrium of Myerson (1978), then $\\mu\\to0$ and the second family disappears."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Danh tiếng** (Kreps và Wilson 1982). Một hãng gặp lần lượt $N$ người có thể gia nhập, mỗi người ở một thị trường. $n$ là số thị trường còn lại, kể cả thị trường đang xét. Người gia nhập được $0$ nếu đứng ngoài, $b$ nếu vào và hãng nhường, $b-1$ nếu bị đánh, $0<b<1$. Ở mỗi thị trường hãng được $a>1$ nếu không ai vào, $0$ nếu nhường, $-1$ nếu đánh. Với xác suất ban đầu $p_N\\in(0,1)$ hãng là loại cứng, một cỗ máy luôn đánh. Mọi diễn biến đều công khai. Gọi $p_n$ là niềm tin rằng hãng là loại cứng. (a) Chứng minh cặp sau là cân bằng tuần tự. *Người gia nhập $n$:* đứng ngoài nếu $p_n>b^n$, vào nếu $p_n<b^n$, đứng ngoài với xác suất $\\frac1a$ nếu $p_n=b^n$. *Hãng thường, khi có người vào:* nhường nếu $n=1$; với $n>1$, đánh nếu $p_n\\ge b^{n-1}$, và nếu $p_n<b^{n-1}$ thì đánh với xác suất $y_n=\\frac{p_n(1-b^{n-1})}{(1-p_n)b^{n-1}}$. *Niềm tin:* không đổi nếu không ai vào; về $0$ và ở đó sau một lần nhường; bằng $\\max\\{p_n,b^{n-1}\\}$ sau một lần đánh khi $p_n>0$. (b) Cho $b=\\tfrac12$, $p_N=0{,}01$, $N=100$. Bao nhiêu thị trường đầu tiên chắc chắn yên ổn?",
+    "en": "**Reputation** (Kreps and Wilson 1982). An incumbent faces $N$ potential entrants in turn, one in each market. $n$ is the number of markets left, including the current one. An entrant gets $0$ by staying out, $b$ by entering if the incumbent accommodates and $b-1$ if it fights, with $0<b<1$. In each market the incumbent gets $a>1$ if there is no entry, $0$ if it accommodates and $-1$ if it fights. With prior probability $p_N\\in(0,1)$ the incumbent is tough, a machine that always fights. Everything is public. Let $p_n$ be the belief that the incumbent is tough. (a) Show that the following assessment is a sequential equilibrium. *Entrant $n$:* stay out if $p_n>b^n$, enter if $p_n<b^n$, stay out with probability $\\frac1a$ if $p_n=b^n$. *Ordinary incumbent, after entry:* accommodate if $n=1$; for $n>1$ fight if $p_n\\ge b^{n-1}$, and if $p_n<b^{n-1}$ fight with probability $y_n=\\frac{p_n(1-b^{n-1})}{(1-p_n)b^{n-1}}$. *Beliefs:* unchanged if there is no entry; $0$ from then on after an accommodation; equal to $\\max\\{p_n,b^{n-1}\\}$ after a fight when $p_n>0$. (b) Let $b=\\tfrac12$, $p_N=0.01$, $N=100$. How many of the first markets are peaceful for sure?"
+   },
+   "hints": [
+    {
+     "vi": "Gọi $v_n(p)$ là lợi ích kỳ vọng của hãng thường khi còn $n$ thị trường. Chứng minh $v_n(p)=0$ nếu $p<b^n$, $v_n(b^n)=1$, $v_n(p)\\ge a$ nếu $p>b^n$.",
+     "en": "Let $v_n(p)$ be the expected payoff of the ordinary incumbent with $n$ markets left. Show that $v_n(p)=0$ if $p<b^n$, $v_n(b^n)=1$ and $v_n(p)\\ge a$ if $p>b^n$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) *Niềm tin.* Nếu $p_n<b^{n-1}$, xác suất bị đánh là $p_n+(1-p_n)y_n=p_n/b^{n-1}$, nên sau một lần đánh, Bayes cho $b^{n-1}$. Nếu $p_n\\ge b^{n-1}$, cả hai loại đều đánh và niềm tin không đổi. Loại cứng không bao giờ nhường, nên sau khi nhường niềm tin bằng $0$ mãi mãi, kể cả khi hãng thường run tay. Ở các diễn biến chưa từng nhường, hậu nghiệm là $\\frac{p_N}{p_N+(1-p_N)\\prod y^m}$, tích lấy trên các thị trường có người vào. Biểu thức này liên tục theo các xác suất đánh $y^m$, nên giới hạn khi hết run tay là niềm tin đã cho. Vậy cặp này nhất quán.\n\n*Người gia nhập.* Vào được $b-p_n/b^{n-1}$ nếu $p_n<b^{n-1}$, dương khi và chỉ khi $p_n<b^n$, bằng $0$ khi $p_n=b^n$. Nếu $p_n\\ge b^{n-1}$, vào được $b-1<0$.\n\n*Hãng thường.* Quy nạp theo $n$ cho các giá trị trong gợi ý. $n=1$: có người vào thì nhường, được $0$, nên $v_1(p)$ là $0$, $\\frac1a\\cdot a=1$, $a$ trong ba trường hợp. Giả sử đúng với $n-1$. Khi có người vào, nhường cho $0+v_{n-1}(0)=0$. Đánh khi $p_n<b^{n-1}$ cho $-1+v_{n-1}(b^{n-1})=0$: bàng quan, nên trộn là tối ưu. Đánh khi $p_n\\ge b^{n-1}$ cho $-1+v_{n-1}(p_n)\\ge0$: đánh là tối ưu. Vậy $v_n(p)=0$ nếu $p<b^n$; $v_n(b^n)=\\frac1a(a+v_{n-1}(b^n))=1$ vì $b^n<b^{n-1}$; và $v_n(p)=a+v_{n-1}(p)\\ge a$ nếu $p>b^n$. Không lần lệch đơn lẻ nào có lợi, nên theo (c) cặp này hợp lý tuần tự.\n\n(b) $b^6=0{,}0156>0{,}01>b^7=0{,}0078$. Không ai vào khi $n\\ge7$, tức ở $94$ thị trường đầu. Người thứ $95$ ($n=6$) vào chắc chắn, và hãng thường đánh với xác suất $y_6=0{,}31$. Nếu $p_N=0$, quy nạp ngược cho kết quả trái hẳn: mọi người đều vào và hãng luôn nhường.",
+    "en": "(a) *Beliefs.* If $p_n<b^{n-1}$, the probability of a fight is $p_n+(1-p_n)y_n=p_n/b^{n-1}$, so after a fight Bayes' rule gives $b^{n-1}$. If $p_n\\ge b^{n-1}$, both types fight and the belief does not change. The tough type never accommodates, so after an accommodation the belief is $0$ forever, even when the ordinary incumbent trembles. After histories without accommodation the posterior is $\\frac{p_N}{p_N+(1-p_N)\\prod y^m}$, with the product over the markets in which entry occurred. This is continuous in the fighting probabilities $y^m$, so its limit as the trembles vanish is the stated belief. The assessment is consistent.\n\n*Entrants.* Entering yields $b-p_n/b^{n-1}$ if $p_n<b^{n-1}$, which is positive if and only if $p_n<b^n$ and is $0$ at $p_n=b^n$. If $p_n\\ge b^{n-1}$, entering yields $b-1<0$.\n\n*Ordinary incumbent.* Induction on $n$ gives the values in the hint. For $n=1$ it accommodates an entrant and gets $0$, so $v_1(p)$ is $0$, $\\frac1a\\cdot a=1$ and $a$ in the three cases. Suppose the claim holds for $n-1$. After entry, accommodating yields $0+v_{n-1}(0)=0$. Fighting when $p_n<b^{n-1}$ yields $-1+v_{n-1}(b^{n-1})=0$: indifference, so mixing is optimal. Fighting when $p_n\\ge b^{n-1}$ yields $-1+v_{n-1}(p_n)\\ge0$: fighting is optimal. Hence $v_n(p)=0$ if $p<b^n$; $v_n(b^n)=\\frac1a(a+v_{n-1}(b^n))=1$ because $b^n<b^{n-1}$; and $v_n(p)=a+v_{n-1}(p)\\ge a$ if $p>b^n$. No single deviation is profitable, so by (c) the assessment is sequentially rational.\n\n(b) $b^6=0.0156>0.01>b^7=0.0078$. Nobody enters while $n\\ge7$, that is in the first $94$ markets. Entrant number $95$ ($n=6$) enters for sure, and the ordinary incumbent fights with probability $y_6=0.31$. If $p_N=0$, backward induction gives the opposite: everyone enters and the incumbent always accommodates."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "osborne-rubinstein-1994",
+   "ch": "",
+   "section": "12.1, 12.2",
+   "result": "Definitions 222.1, 224.1, 224.2, 225.1; Example 225.2 (Selten's horse)",
+   "pdf_page": null,
+   "printed_page": 222,
+   "status": "verified"
+  },
+  {
+   "source_id": "osborne-rubinstein-1994",
+   "ch": "",
+   "section": "12.2",
+   "result": "Exercise 227.1 (one-deviation property), Example 226.2 (two trees)",
+   "pdf_page": null,
+   "printed_page": 226,
+   "status": "verified"
+  },
+  {
+   "source_id": "osborne-rubinstein-1994",
+   "ch": "",
+   "section": "12.5",
+   "result": "Proposition 251.2, Corollary 253.2 (existence)",
+   "pdf_page": null,
+   "printed_page": 251,
+   "status": "verified"
+  },
+  {
+   "source_id": "kreps-wilson-1982",
+   "ch": "",
+   "section": "",
+   "result": "Sequential equilibrium, existence, relation to perfect equilibrium",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "blume-zame-1994",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 783,
+   "status": "verified"
+  },
+  {
+   "source_id": "hendon-jacobsen-sloth-1996",
+   "ch": "",
+   "section": "",
+   "result": "Abstract of the working paper version",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "kreps-wilson-reputation-1982",
+   "ch": "",
+   "section": "",
+   "result": "Equilibrium of the chain store game with a small prior on the tough type",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "yildiz-2024",
+   "ch": "",
+   "section": "4.1, 4.6",
+   "result": "Definitions 4.4 to 4.6; forward induction",
+   "pdf_page": null,
+   "printed_page": 104,
+   "status": "verified"
+  },
+  {
+   "source_id": "selten-1975",
+   "ch": "",
+   "section": "",
+   "result": "Perfect equilibrium, existence",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\sigma_i(h)(a)$",
+   "meaning": {
+    "vi": "xác suất chọn $a$ tại tập thông tin $h$",
+    "en": "the probability of $a$ at the information set $h$"
+   }
+  },
+  {
+   "symbol": "$\\mu(h),\\ \\alpha$",
+   "meaning": {
+    "vi": "niềm tin tại $h$; $\\alpha$ là niềm tin của người 3 vào nút sau $D$ trong con ngựa của Selten",
+    "en": "the belief at $h$; $\\alpha$ is player 3's belief in the node after $D$ in Selten's horse"
+   }
+  },
+  {
+   "symbol": "$\\sigma^m,\\ \\varepsilon_m$",
+   "meaning": {
+    "vi": "dãy chiến lược mà mọi hành động có xác suất dương, và xác suất tối thiểu ở bước 3",
+    "en": "a sequence of strategies in which every action has positive probability, and the minimal probability in step 3"
+   }
+  }
+ ],
+ "viz": "sequential-equilibrium"
+}

@@ -1,0 +1,371 @@
+{
+ "id": "vcg",
+ "layer": 2,
+ "module": "2.4",
+ "order": 7,
+ "title": {
+  "vi": "Cơ chế Vickrey–Clarke–Groves",
+  "en": "The Vickrey–Clarke–Groves mechanism"
+ },
+ "hook": {
+  "vi": "Một khu dân cư cần quyết định công viên rộng bao nhiêu. Ai thích thì nói quá, ai không thích thì nói bớt. Có cách thu tiền nào làm cho nói thật luôn có lợi, dù người khác nói gì?",
+  "en": "A neighbourhood has to decide how large a park to build. Those who like it exaggerate, those who do not understate. Is there a way of charging people that makes the truth always pay, whatever the others say?"
+ },
+ "intuition": {
+  "vi": "Người ta nói sai vì họ chỉ tính lợi ích của mình. Hãy bắt mỗi người trả đúng phần thiệt mà lời khai của họ gây ra cho những người còn lại. Khi đó mục tiêu của mỗi người trùng với tổng lợi ích của cả nhóm. Muốn nhóm chọn đúng, họ phải nói thật.\n\nKhoản trả chỉ phụ thuộc lời khai của mình qua quyết định được chọn. Vì vậy nói thật là tốt nhất với mọi lời khai của người khác, không cần đoán ai nghĩ gì.\n\nCái giá nằm ở tiền. Tổng các khoản trả nói chung không bằng $0$: có lúc thừa, có lúc thiếu. Trả lại toàn bộ phần thừa cho chính những người tham gia thì nói chung động cơ hỏng. Muốn cân bằng ngân sách, nói chung phải bỏ chiến lược trội, và thường phải bỏ cả quyền từ chối tham gia.",
+  "en": "People misreport because they count only their own benefit. Make each person pay exactly the loss that their report causes to everyone else. The objective of each person then coincides with the total benefit of the group. To have the group choose well, they must tell the truth.\n\nThe payment depends on one's own report only through the decision that is taken. So the truth is best against every report of the others, with no need to guess what they think.\n\nThe cost lies in the money. The payments do not add up to $0$ in general: sometimes there is a surplus, sometimes a deficit. Returning the whole surplus to the participants destroys the incentives in general. Balancing the budget usually means giving up dominant strategies, and often the right to stay out as well."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "môi trường",
+    "en": "environment"
+   },
+   "text": {
+    "vi": "$n\\ge2$ người, tập quyết định $K$, chi phí $C(k)$ ai cũng biết. Người $i$ có loại $\\theta_i\\in\\Theta_i$ và lợi ích **tựa tuyến tính** $w_i(k,\\theta_i)-t_i$; $t_i$ là khoản người $i$ trả, âm nghĩa là nhận. Tổng lợi ích ròng lớn nhất là\n$$W(\\theta)=\\max_{k\\in K}\\Big[\\sum_iw_i(k,\\theta_i)-C(k)\\Big],$$\ngiả thiết đạt được với mọi $\\theta$. $k^*(\\theta)$ là một quyết định đạt mức đó, gọi là **hiệu quả**. Cân bằng ngân sách nghĩa là $\\sum_it_i(\\theta)=C(k^*(\\theta))$ với mọi $\\theta$.",
+    "en": "There are $n\\ge2$ agents, a set of decisions $K$ and a commonly known cost $C(k)$. Agent $i$ has type $\\theta_i\\in\\Theta_i$ and **quasilinear** utility $w_i(k,\\theta_i)-t_i$; $t_i$ is what $i$ pays, and a negative $t_i$ is a receipt. The largest total net benefit is\n$$W(\\theta)=\\max_{k\\in K}\\Big[\\sum_iw_i(k,\\theta_i)-C(k)\\Big],$$\nassumed to be attained for every $\\theta$. $k^*(\\theta)$ is a decision that attains it, called **efficient**. Budget balance means $\\sum_it_i(\\theta)=C(k^*(\\theta))$ for all $\\theta$."
+   }
+  },
+  {
+   "term": {
+    "vi": "Groves và Clarke",
+    "en": "Groves and Clarke"
+   },
+   "text": {
+    "vi": "Cơ chế Groves chọn $k^*(\\hat\\theta)$ theo lời khai $\\hat\\theta$ và thu\n$$t_i(\\hat\\theta)=h_i(\\hat\\theta_{-i})-\\Big[\\sum_{j\\ne i}w_j(k^*(\\hat\\theta),\\hat\\theta_j)-C(k^*(\\hat\\theta))\\Big],$$\nvới $h_i$ là hàm bất kỳ không phụ thuộc $\\hat\\theta_i$. Cơ chế **pivot** (Clarke) lấy $h_i=W_{-i}$, trong đó $W_{-i}(\\theta_{-i})=\\max_{k\\in K_{-i}}[\\sum_{j\\ne i}w_j(k,\\theta_j)-C(k)]$ và $K_{-i}\\subseteq K$ là các quyết định làm được khi không có người $i$; giả thiết mức lớn nhất này cũng đạt được.",
+    "en": "A Groves mechanism chooses $k^*(\\hat\\theta)$ given the reports $\\hat\\theta$ and charges\n$$t_i(\\hat\\theta)=h_i(\\hat\\theta_{-i})-\\Big[\\sum_{j\\ne i}w_j(k^*(\\hat\\theta),\\hat\\theta_j)-C(k^*(\\hat\\theta))\\Big],$$\nwhere $h_i$ is any function that does not depend on $\\hat\\theta_i$. The **pivot** (Clarke) mechanism takes $h_i=W_{-i}$, where $W_{-i}(\\theta_{-i})=\\max_{k\\in K_{-i}}[\\sum_{j\\ne i}w_j(k,\\theta_j)-C(k)]$ and $K_{-i}\\subseteq K$ is the set of decisions available without agent $i$; this maximum is assumed to be attained as well."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Groves.** Mọi cơ chế Groves là DSIC và luôn chọn quyết định hiệu quả.\n\n(b) **Pivot.** Trong cơ chế pivot, người $i$ được đúng $W(\\theta)-W_{-i}(\\theta_{-i})$ khi khai thật.\n\n(b1) Nếu $w_i(k,\\theta_i)\\ge0$ với mọi $k\\in K_{-i}$ thì người $i$ không bao giờ thiệt khi tham gia.\n\n(b2) $t_i(\\theta)\\ge0$ khi và chỉ khi, không có $i$, những người khác vẫn đạt được tổng lợi ích ròng không thấp hơn mức họ có ở $k^*(\\theta)$. Điều này luôn đúng khi $K_{-i}=K$, và khi bán các món hàng sẵn có, vì có thể bỏ phần của $i$ mà giữ nguyên phần của người khác. Nếu nó đúng với mọi $i$ và $C=0$ thì không bao giờ thâm hụt.\n\n(c) **Duy nhất.** Cho $\\Theta_i$ là một đoạn, $w_i(k,\\cdot)$ khả vi với đạo hàm bị chặn đều theo $k$. Mọi cơ chế DSIC chọn $k^*$ đều là cơ chế Groves. Holmström (1979) mở rộng cho miền liên thông trơn nhiều chiều. (Phần mở rộng: trích dẫn.)\n\n(d) **Ngân sách.** Một cơ chế Groves cân bằng ngân sách khi và chỉ khi $\\sum_ih_i(\\theta_{-i})=(n-1)W(\\theta)$ với mọi $\\theta$. Vậy nếu $W$ không viết được thành tổng của các hàm, mỗi hàm thiếu ít nhất một $\\theta_i$, thì dưới giả thiết của (c) không có cơ chế nào vừa DSIC, vừa hiệu quả, vừa cân bằng ngân sách.\n\n(e) **Ngoại ứng kỳ vọng** (Arrow; d'Aspremont và Gérard-Varet). Cho $C=0$ (chi phí, nếu có, đã chia vào các $w_i$), các loại độc lập, $\\xi_i(\\theta_i)=E_{\\theta_{-i}}\\big[\\sum_{j\\ne i}w_j(k^*(\\theta),\\theta_j)\\big]$ hữu hạn. Khoản trả\n$$t_i(\\theta)=-\\xi_i(\\theta_i)+\\frac1{n-1}\\sum_{j\\ne i}\\xi_j(\\theta_j)$$\nlàm $k^*$ BIC và luôn có $\\sum_it_i=0$. Nhưng có loại có thể bị thiệt khi tham gia.",
+  "en": "(a) **Groves.** Every Groves mechanism is DSIC and always takes an efficient decision.\n\n(b) **Pivot.** In the pivot mechanism agent $i$ gets exactly $W(\\theta)-W_{-i}(\\theta_{-i})$ from truthful reports.\n\n(b1) If $w_i(k,\\theta_i)\\ge0$ for all $k\\in K_{-i}$, agent $i$ never loses by taking part.\n\n(b2) $t_i(\\theta)\\ge0$ if and only if, without $i$, the others can still attain a total net benefit no lower than what they have at $k^*(\\theta)$. This always holds when $K_{-i}=K$, and when existing goods are sold, because the share of $i$ can be dropped while the others keep theirs. If it holds for every $i$ and $C=0$, there is never a deficit.\n\n(c) **Uniqueness.** Let $\\Theta_i$ be an interval and let $w_i(k,\\cdot)$ be differentiable with a derivative bounded uniformly in $k$. Every DSIC mechanism that chooses $k^*$ is a Groves mechanism. Holmström (1979) extends this to smoothly connected domains in many dimensions. (Extension: cited.)\n\n(d) **The budget.** A Groves mechanism balances the budget if and only if $\\sum_ih_i(\\theta_{-i})=(n-1)W(\\theta)$ for all $\\theta$. So if $W$ cannot be written as a sum of functions each of which omits at least one $\\theta_i$, then under the hypotheses of (c) no mechanism is at once DSIC, efficient and budget balanced.\n\n(e) **Expected externality** (Arrow; d'Aspremont and Gérard-Varet). Let $C=0$ (any cost has been divided into the $w_i$), let types be independent, and let $\\xi_i(\\theta_i)=E_{\\theta_{-i}}\\big[\\sum_{j\\ne i}w_j(k^*(\\theta),\\theta_j)\\big]$ be finite. The payments\n$$t_i(\\theta)=-\\xi_i(\\theta_i)+\\frac1{n-1}\\sum_{j\\ne i}\\xi_j(\\theta_j)$$\nmake $k^*$ BIC, and $\\sum_it_i=0$ always. But some types may lose by taking part."
+ },
+ "conditions": [
+  {
+   "viz_key": "quasi",
+   "cond": {
+    "vi": "Lợi ích tựa tuyến tính",
+    "en": "Quasilinear utility"
+   },
+   "role": {
+    "vi": "Một đồng phải trả trừ đúng một đơn vị lợi ích, nên khoản trả có thể đưa nguyên lợi ích của người khác vào mục tiêu của mình.",
+    "en": "A unit of money paid subtracts exactly one unit of utility, so the payment can put the benefits of the others unchanged into one's own objective."
+   },
+   "counterexample": {
+    "vi": "Công viên cỡ $k\\ge0$, $w_i=\\theta_ik-\\tfrac14k^2$ (đã trừ nửa chi phí), hai người. $k^*=\\theta_1+\\theta_2$, và khoản pivot của người 1 là $\\tfrac14(z-\\theta_2)^2$ khi khai $z$. Cho $\\theta_1=1$, $\\theta_2=0$, và người 1 phải vay để nộp: nộp $t$ mất $t+2t^2$. Khai thật được $1-\\tfrac14-\\tfrac14-\\tfrac18=0{,}375$. Khai $0{,}8$ được $0{,}8-0{,}16-0{,}16-0{,}0512=0{,}429$.",
+    "en": "A park of size $k\\ge0$, $w_i=\\theta_ik-\\tfrac14k^2$ (net of half the cost), two agents. $k^*=\\theta_1+\\theta_2$, and the pivot payment of agent 1 who reports $z$ is $\\tfrac14(z-\\theta_2)^2$. Let $\\theta_1=1$, $\\theta_2=0$, and suppose that agent 1 must borrow to pay: a payment $t$ costs $t+2t^2$. The truth gives $1-\\tfrac14-\\tfrac14-\\tfrac18=0.375$. Reporting $0.8$ gives $0.8-0.16-0.16-0.0512=0.429$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": "budget",
+   "cond": {
+    "vi": "Không đòi các khoản trả bằng đúng chi phí",
+    "en": "Payments need not add up to the cost"
+   },
+   "role": {
+    "vi": "Để lại hàm $h_i$ tự do và giữ khoản trả của mỗi người chỉ gắn với ngoại ứng của chính họ.",
+    "en": "It leaves $h_i$ free and keeps each payment tied only to one's own externality."
+   },
+   "counterexample": {
+    "vi": "Cùng công viên. Hai người trả tổng cộng $\\tfrac12(\\theta_1-\\theta_2)^2$. Nếu chia đều số tiền này trả lại, khoản nộp ròng của người 1 bằng $0$ với mọi lời khai, nên người 1 tối đa hóa $\\theta_1k-\\tfrac14k^2$ và khai $2\\theta_1-\\theta_2$. Với $\\theta_1=0{,}6$, $\\theta_2=0{,}4$: khai thật được $0{,}35$, khai $0{,}8$ được $0{,}36$. Không cách trả lại nào khác cứu được: $W=\\tfrac12(\\theta_1+\\theta_2)^2$ có $W(1,1)+W(0,0)=2$ nhưng $W(1,0)+W(0,1)=1$, nên $W$ không tách thành tổng một hàm của $\\theta_1$ và một hàm của $\\theta_2$, và (d) áp dụng.",
+    "en": "The same park. The two agents pay $\\tfrac12(\\theta_1-\\theta_2)^2$ in total. If this money is returned in equal shares, the net payment of agent 1 is $0$ for every report, so agent 1 maximizes $\\theta_1k-\\tfrac14k^2$ and reports $2\\theta_1-\\theta_2$. With $\\theta_1=0.6$, $\\theta_2=0.4$ the truth gives $0.35$ and the report $0.8$ gives $0.36$. No other way of returning the money helps: $W=\\tfrac12(\\theta_1+\\theta_2)^2$ has $W(1,1)+W(0,0)=2$ but $W(1,0)+W(0,1)=1$, so $W$ is not a function of $\\theta_1$ plus a function of $\\theta_2$, and (d) applies."
+   },
+   "weaker": {
+    "vi": "Có những miền mà cân bằng được: bài tập 3 dựng một cơ chế như vậy cho lợi ích bậc hai với ba người.",
+    "en": "On some domains balance is possible: exercise 3 builds such a mechanism for quadratic benefits with three agents."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Vắng một người, những người khác không kém đi (cho (b2))",
+    "en": "Without one agent the others are no worse off (for (b2))"
+   },
+   "role": {
+    "vi": "Khi đó mỗi người chỉ gây thiệt cho người khác, không ai phải được trả tiền để góp mặt.",
+    "en": "Then each agent can only impose costs on the others, and nobody has to be paid for being present."
+   },
+   "counterexample": {
+    "vi": "Một người bán có chi phí $c$, một người mua có giá trị $v>c$. Vắng người bán thì không có hàng. Pivot: người mua trả $c$, người bán nhận $v$. Thâm hụt là $v-c$, bằng toàn bộ lợi ích của giao dịch. Thẻ Định lý Myerson–Satterthwaite cho thấy đây không phải lỗi riêng của cơ chế pivot.",
+    "en": "One seller with cost $c$ and one buyer with value $v>c$. Without the seller there is no good. Pivot: the buyer pays $c$ and the seller receives $v$. The deficit is $v-c$, the entire gain from trade. The card on the Myerson–Satterthwaite theorem shows that this is not a defect of the pivot mechanism alone."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Các loại độc lập (cho (e))",
+    "en": "Independent types (for (e))"
+   },
+   "role": {
+    "vi": "Để kỳ vọng ngoại ứng $\\xi_i$ tính theo lời khai đúng với niềm tin của mọi loại thật.",
+    "en": "The expected externality $\\xi_i$ computed from the report is then correct under the beliefs of every true type."
+   },
+   "counterexample": {
+    "vi": "Công viên ở trên, mỗi $\\theta_i$ đều trên $[0,1]$ nhưng $\\theta_1=\\theta_2$. Dùng công thức (e) tính như thể độc lập: $\\xi_1(z)=\\tfrac14(1+z-z^2)$. Người 1 có loại $\\theta$ khai $z$ được $\\theta(z+\\theta)-\\tfrac14(z+\\theta)^2+\\xi_1(z)$ cộng hằng số, lớn nhất tại $z=\\tfrac12\\theta+\\tfrac14$, không phải $\\theta$.",
+    "en": "The park above, with each $\\theta_i$ uniform on $[0,1]$ but $\\theta_1=\\theta_2$. Use formula (e) computed as if types were independent: $\\xi_1(z)=\\tfrac14(1+z-z^2)$. Agent 1 with type $\\theta$ who reports $z$ gets $\\theta(z+\\theta)-\\tfrac14(z+\\theta)^2+\\xi_1(z)$ plus a constant, highest at $z=\\tfrac12\\theta+\\tfrac14$ rather than at $\\theta$."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Cộng khoản trả vào lợi ích của người $i$ thì được tổng lợi ích của cả nhóm trừ một hằng số: khai thật tối đa hóa nó theo định nghĩa của $k^*$. Tính duy nhất là tương đương lợi ích áp dụng cho từng $\\theta_{-i}$. Cộng các khoản trả Groves cho điều kiện ngân sách. (e) thay ngoại ứng thật bằng kỳ vọng của nó, nên người khác có thể đóng góp phần tiền này mà không làm hỏng động cơ của mình.",
+  "en": "Adding the payment to the utility of agent $i$ gives the total benefit of the group minus a constant: the truth maximizes it by the definition of $k^*$. Uniqueness is payoff equivalence applied to each $\\theta_{-i}$. Summing the Groves payments gives the budget condition. (e) replaces the actual externality by its expectation, so that others can finance it without spoiling their own incentives."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "Loại thật $\\theta_i$, những người khác khai $\\hat\\theta_{-i}$ bất kỳ. Khai $z$ dẫn tới $k=k^*(z,\\hat\\theta_{-i})$ và lợi ích\n$$w_i(k,\\theta_i)+\\sum_{j\\ne i}w_j(k,\\hat\\theta_j)-C(k)-h_i(\\hat\\theta_{-i})\\le W(\\theta_i,\\hat\\theta_{-i})-h_i(\\hat\\theta_{-i}).$$\nKhai thật đạt đúng vế phải. Vậy khai thật là tối ưu với mọi $\\hat\\theta_{-i}$. Viết được tổng này là nhờ tiền vào lợi ích một đổi một.",
+    "en": "Let the true type be $\\theta_i$ and let the others report any $\\hat\\theta_{-i}$. Reporting $z$ leads to $k=k^*(z,\\hat\\theta_{-i})$ and utility\n$$w_i(k,\\theta_i)+\\sum_{j\\ne i}w_j(k,\\hat\\theta_j)-C(k)-h_i(\\hat\\theta_{-i})\\le W(\\theta_i,\\hat\\theta_{-i})-h_i(\\hat\\theta_{-i}).$$\nThe truth attains the right side. So it is optimal against every $\\hat\\theta_{-i}$. The sum can be written because money enters utility one for one."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b).",
+    "en": "**Step 2.** (b)."
+   },
+   "argument": {
+    "vi": "Thay $h_i=W_{-i}$ vào bước 1: lợi ích là $W(\\theta)-W_{-i}(\\theta_{-i})$.\n\n(b1) Gọi $k'\\in K_{-i}$ là quyết định đạt $W_{-i}$. Vì $K_{-i}\\subseteq K$ và $w_i(k',\\theta_i)\\ge0$: $W(\\theta)\\ge w_i(k',\\theta_i)+W_{-i}(\\theta_{-i})\\ge W_{-i}(\\theta_{-i})$.\n\n(b2) $t_i=W_{-i}(\\theta_{-i})-[\\sum_{j\\ne i}w_j(k^*(\\theta),\\theta_j)-C(k^*(\\theta))]$, đúng là so sánh nêu trong phát biểu. Khi $K_{-i}=K$, $k^*(\\theta)\\in K_{-i}$ nên hiệu này không âm. Khi bán hàng sẵn có, bỏ phần của $i$ cho một quyết định thuộc $K_{-i}$ có cùng lợi ích với những người khác. Cộng theo $i$: $\\sum_it_i\\ge0=C$.",
+    "en": "Put $h_i=W_{-i}$ in step 1: utility is $W(\\theta)-W_{-i}(\\theta_{-i})$.\n\n(b1) Let $k'\\in K_{-i}$ attain $W_{-i}$. Since $K_{-i}\\subseteq K$ and $w_i(k',\\theta_i)\\ge0$, $W(\\theta)\\ge w_i(k',\\theta_i)+W_{-i}(\\theta_{-i})\\ge W_{-i}(\\theta_{-i})$.\n\n(b2) $t_i=W_{-i}(\\theta_{-i})-[\\sum_{j\\ne i}w_j(k^*(\\theta),\\theta_j)-C(k^*(\\theta))]$, which is the comparison in the statement. When $K_{-i}=K$, $k^*(\\theta)\\in K_{-i}$ and the difference is nonnegative. When existing goods are sold, dropping the share of $i$ gives a decision in $K_{-i}$ with the same benefit for the others. Sum over $i$: $\\sum_it_i\\ge0=C$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (c).",
+    "en": "**Step 3.** (c)."
+   },
+   "argument": {
+    "vi": "Cho $(k^*,t)$ là DSIC, và lấy một cơ chế Groves $(k^*,t^0)$ có cùng $k^*$ làm mốc, ví dụ với $h_i=0$. Cố định $\\theta_{-i}$. Theo thẻ Tương đương doanh thu, phần (a) dạng DSIC, lợi ích của $i$ trong hai cơ chế bằng cùng một tích phân theo $\\theta_i$, sai khác một số $c_i(\\theta_{-i})$. Cùng quyết định $k^*$, nên $t_i(\\theta)=t_i^0(\\theta)+c_i(\\theta_{-i})$. Vậy $t$ có dạng Groves với $h_i$ cộng thêm $c_i$.",
+    "en": "Let $(k^*,t)$ be DSIC and take any Groves mechanism $(k^*,t^0)$ with the same $k^*$ as a benchmark, for example with $h_i=0$. Fix $\\theta_{-i}$. By the card on revenue equivalence, part (a) in the DSIC version, the utility of $i$ in both mechanisms equals the same integral over $\\theta_i$ up to a number $c_i(\\theta_{-i})$. The decision $k^*$ is the same, so $t_i(\\theta)=t_i^0(\\theta)+c_i(\\theta_{-i})$. Hence $t$ has the Groves form with $c_i$ added to $h_i$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (d).",
+    "en": "**Step 4.** (d)."
+   },
+   "argument": {
+    "vi": "Cộng các khoản trả Groves tại $k=k^*(\\theta)$. Mỗi $w_j$ xuất hiện $n-1$ lần và $C$ xuất hiện $n$ lần:\n$$\\sum_it_i-C=\\sum_ih_i(\\theta_{-i})-(n-1)\\sum_jw_j+(n-1)C=\\sum_ih_i(\\theta_{-i})-(n-1)W(\\theta).$$\nVế trái bằng $0$ với mọi $\\theta$ khi và chỉ khi $\\sum_ih_i=(n-1)W$. Theo (c), dưới giả thiết của (c) mọi cơ chế DSIC và hiệu quả đều có dạng này. Với $n=2$, điều kiện là $W(\\theta_1,\\theta_2)=h_1(\\theta_2)+h_2(\\theta_1)$, kéo theo $W(\\theta)+W(\\theta')=W(\\theta_1,\\theta_2')+W(\\theta_1',\\theta_2)$ với mọi $\\theta,\\theta'$: một phép thử bốn điểm.",
+    "en": "Add the Groves payments at $k=k^*(\\theta)$. Each $w_j$ appears $n-1$ times and $C$ appears $n$ times:\n$$\\sum_it_i-C=\\sum_ih_i(\\theta_{-i})-(n-1)\\sum_jw_j+(n-1)C=\\sum_ih_i(\\theta_{-i})-(n-1)W(\\theta).$$\nThe left side is $0$ for all $\\theta$ if and only if $\\sum_ih_i=(n-1)W$. By (c), under its hypotheses every DSIC and efficient mechanism has this form. For $n=2$ the condition is $W(\\theta_1,\\theta_2)=h_1(\\theta_2)+h_2(\\theta_1)$, which implies $W(\\theta)+W(\\theta')=W(\\theta_1,\\theta_2')+W(\\theta_1',\\theta_2)$ for all $\\theta,\\theta'$: a test on four points."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (e).",
+    "en": "**Step 5.** (e)."
+   },
+   "argument": {
+    "vi": "*Ngân sách.* Mỗi $\\xi_j$ xuất hiện một lần với hệ số $-1$ và $n-1$ lần với hệ số $\\frac1{n-1}$: tổng bằng $0$.\n\n*BIC.* Khi những người khác khai thật, loại $\\theta_i$ khai $z$ nhận, sau khi lấy kỳ vọng theo $\\theta_{-i}$ (không phụ thuộc $\\theta_i$ vì độc lập),\n$$E_{\\theta_{-i}}\\Big[w_i(k^*(z,\\theta_{-i}),\\theta_i)+\\sum_{j\\ne i}w_j(k^*(z,\\theta_{-i}),\\theta_j)\\Big]-\\frac1{n-1}\\sum_{j\\ne i}E[\\xi_j(\\theta_j)].$$\nVới từng $\\theta_{-i}$, biểu thức trong ngoặc lớn nhất khi $z=\\theta_i$ như ở bước 1. Số hạng cuối không phụ thuộc $z$.\n\n*Có loại bị thiệt.* Hai người, một cây cầu chi phí $1$ chia đôi: $w_i=(\\theta_i-\\tfrac12)k$, $k\\in\\{0,1\\}$, $\\theta_i$ độc lập, đều trên $[0,1]$. Xây khi $\\theta_1+\\theta_2\\ge1$. $\\xi(\\theta)=\\int_{1-\\theta}^1(y-\\tfrac12)dy=\\tfrac12\\theta(1-\\theta)$, $E\\xi=\\tfrac1{12}$. Lợi ích kỳ vọng là $(\\theta-\\tfrac12)\\theta+\\tfrac12\\theta(1-\\theta)-\\tfrac1{12}=\\tfrac12\\theta^2-\\tfrac1{12}$, âm khi $\\theta<\\tfrac1{\\sqrt6}\\approx0{,}41$. Đây không phải lỗi của riêng (e): theo thẻ Tương đương doanh thu, trong mọi cơ chế BIC có cùng quyết định, lợi ích kỳ vọng là $U_i(0)+\\tfrac12\\theta^2$. Muốn $U_i(0)\\ge0$ với cả hai người thì tổng lợi ích kỳ vọng ít nhất là $\\tfrac13$, trong khi cây cầu chỉ tạo ra $E(\\theta_1+\\theta_2-1)^+=\\tfrac16$. Cần trợ cấp kỳ vọng $\\tfrac16$.",
+    "en": "*Budget.* Each $\\xi_j$ appears once with coefficient $-1$ and $n-1$ times with coefficient $\\frac1{n-1}$: the sum is $0$.\n\n*BIC.* When the others are truthful, type $\\theta_i$ who reports $z$ gets, after taking expectations over $\\theta_{-i}$ (which do not depend on $\\theta_i$ by independence),\n$$E_{\\theta_{-i}}\\Big[w_i(k^*(z,\\theta_{-i}),\\theta_i)+\\sum_{j\\ne i}w_j(k^*(z,\\theta_{-i}),\\theta_j)\\Big]-\\frac1{n-1}\\sum_{j\\ne i}E[\\xi_j(\\theta_j)].$$\nFor each $\\theta_{-i}$ the expression in brackets is highest at $z=\\theta_i$, as in step 1. The last term does not depend on $z$.\n\n*Some types lose.* Two agents and a bridge of cost $1$, split equally: $w_i=(\\theta_i-\\tfrac12)k$, $k\\in\\{0,1\\}$, $\\theta_i$ independent and uniform on $[0,1]$. Build when $\\theta_1+\\theta_2\\ge1$. $\\xi(\\theta)=\\int_{1-\\theta}^1(y-\\tfrac12)dy=\\tfrac12\\theta(1-\\theta)$ and $E\\xi=\\tfrac1{12}$. Expected utility is $(\\theta-\\tfrac12)\\theta+\\tfrac12\\theta(1-\\theta)-\\tfrac1{12}=\\tfrac12\\theta^2-\\tfrac1{12}$, negative for $\\theta<\\tfrac1{\\sqrt6}\\approx0.41$. This is not a defect of (e) alone: by the card on revenue equivalence, every BIC mechanism with the same decision gives expected utility $U_i(0)+\\tfrac12\\theta^2$. If $U_i(0)\\ge0$ for both agents, their expected utilities sum to at least $\\tfrac13$, while the bridge creates only $E(\\theta_1+\\theta_2-1)^+=\\tfrac16$. An expected subsidy of $\\tfrac16$ is needed."
+   },
+   "uses": [
+    1,
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Edelman, Ostrovsky và Schwarz (2007)",
+    "en": "Edelman, Ostrovsky and Schwarz (2007)"
+   },
+   "where": {
+    "vi": "Quảng cáo tìm kiếm bán các vị trí bằng đấu giá GSP: mỗi người trả giá của người ngay dưới, cho mỗi lượt nhấp. Nó giống Vickrey nhưng không phải VCG. Ví dụ: hai vị trí có $100$ và $90$ lượt nhấp, ba người có giá trị $10$, $6$, $1$ mỗi lượt. Khi hai người kia trả đúng giá trị, người đầu trả $10$ được $(10-6)\\cdot100=400$, còn trả $5$ được $(10-1)\\cdot90=810$. Bài này chỉ ra một cân bằng của GSP có vị trí và khoản trả như VCG.",
+    "en": "Search engines sell positions by the GSP auction: each advertiser pays the bid of the one just below, per click. It resembles Vickrey but is not VCG. Example: two positions with $100$ and $90$ clicks and three advertisers with values $10$, $6$, $1$ per click. When the other two bid their values, the first gets $(10-6)\\cdot100=400$ from bidding $10$ and $(10-1)\\cdot90=810$ from bidding $5$. The paper finds an equilibrium of GSP with the positions and payments of VCG."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Ausubel và Milgrom (2006)",
+    "en": "Ausubel and Milgrom (2006)"
+   },
+   "where": {
+    "vi": "Giải thích vì sao VCG hiếm khi được dùng để bán nhiều giấy phép cùng lúc: khi các món hàng bổ sung cho nhau, doanh thu có thể rất thấp, giảm khi thêm người mua, và những người thua có thể thông đồng để thắng. Bài tập 2 tính một ví dụ.",
+    "en": "Explains why VCG is rarely used to sell many licences at once: when goods are complements, revenue can be very low, can fall when a bidder is added, and losers can collude to win. Exercise 2 computes an example."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Chính sách carbon và hàng hóa công",
+    "en": "Carbon policy and public goods"
+   },
+   "where": {
+    "vi": "Khoản trả pivot là thuế Pigou được tính từ lời khai: mỗi người trả đúng tổng thiệt hại mà mình gây ra cho những người khác. Nhà nước không cần biết trước thiệt hại, nhưng phải giữ khoản thu ngoài tay những người khai, hoặc chấp nhận (e).",
+    "en": "The pivot payment is a Pigou tax computed from reports: each agent pays exactly the total harm caused to the others. The state need not know the harm in advance, but it has to keep the revenue away from those who report, or settle for (e)."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Tưởng VCG tối đa hóa doanh thu.** VCG tối đa hóa tổng lợi ích. Trong đấu giá một món hàng nó là đấu giá thứ hai không có giá sàn, có thể thu ít hơn cơ chế tối ưu ở thẻ Virtual value và ironing.",
+   "en": "**Thinking that VCG maximizes revenue.** VCG maximizes total benefit. For a single object it is the second-price auction without a reserve, which can raise less than the optimal mechanism in the card on virtual values and ironing."
+  },
+  {
+   "vi": "**Tính khoản trả từ giá mình khai.** Khoản pivot là tổng lợi ích người khác có được khi vắng mình, trừ phần họ có khi có mình. Giá của mình chỉ ảnh hưởng tới khoản trả qua việc mình nhận được gì.",
+   "en": "**Computing the payment from one's own bid.** The pivot payment is what the others would have without the agent minus what they have with the agent. One's own bid affects the payment only through what one receives."
+  },
+  {
+   "vi": "**Dùng quyết định gần đúng.** Nếu $k^*$ được thay bằng một nghiệm xấp xỉ, công thức khoản trả vẫn tính được nhưng bước 1 mất chỗ dựa: khai sai có thể dẫn tới quyết định tốt hơn cho cả nhóm, nên cho chính mình.",
+   "en": "**Using an approximate decision.** If $k^*$ is replaced by an approximate solution, the payment formula can still be computed but step 1 loses its support: a false report may lead to a better decision for the group, and hence for oneself."
+  }
+ ],
+ "prereqs": [
+  "revelation-principle",
+  "revenue-equivalence"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Bán hai đơn vị giống nhau. Giá trị biên của đơn vị thứ nhất và thứ hai: $A$ là $(10,9)$, $B$ là $(8,3)$, $C$ là $(7,0)$. Tìm phân bổ hiệu quả, khoản trả VCG và lợi ích của từng người.",
+    "en": "Two identical units are for sale. Marginal values of the first and second unit: $A$ has $(10,9)$, $B$ has $(8,3)$, $C$ has $(7,0)$. Find the efficient allocation, the VCG payments and each bidder's utility."
+   },
+   "hints": [
+    {
+     "vi": "Vắng $A$, hai đơn vị đi về đâu?",
+     "en": "Without $A$, where do the two units go?"
+    }
+   ],
+   "solution": {
+    "vi": "Hai giá trị biên cao nhất là $10$ và $9$, đều của $A$, nên $A$ nhận cả hai. Vắng $A$: $B$ và $C$ mỗi người một đơn vị, tổng $15$. Khi có $A$, $B$ và $C$ được $0$. Vậy $A$ trả $15$ và được $19-15=4$. Vắng $B$ hoặc $C$ thì phân bổ không đổi, nên họ trả $0$ và được $0$. $A$ trả hai giá trị bị loại cao nhất, $8+7$, không phải $2\\times8$.",
+    "en": "The two highest marginal values are $10$ and $9$, both of $A$, so $A$ receives both units. Without $A$, $B$ and $C$ get one unit each, a total of $15$. With $A$ present they get $0$. So $A$ pays $15$ and gets $19-15=4$. Without $B$ or without $C$ the allocation is unchanged, so they pay $0$ and get $0$. $A$ pays the two highest rejected values, $8+7$, not $2\\times8$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Doanh thu không đơn điệu và thông đồng.** Bán hai giấy phép. Người 1 chỉ cần cả hai, giá trị $10$. Người 2 và 3 mỗi người chỉ cần một, giá trị $9$. (a) Tính khoản trả và doanh thu VCG khi chỉ có người 1 và 2, rồi khi có cả ba. (b) Khi có cả ba, người bán và người 1 có muốn thỏa thuận riêng không? (c) Đổi giá trị của người 2 và 3 thành $4$. Khai thật thì ai thắng? Nếu cả hai cùng khai $10$ thì sao?",
+    "en": "**Nonmonotonic revenue and collusion.** Two licences are for sale. Bidder 1 wants only the pair, with value $10$. Bidders 2 and 3 each want one licence, with value $9$. (a) Compute VCG payments and revenue with bidders 1 and 2 only, and then with all three. (b) With all three, would the seller and bidder 1 like a private deal? (c) Change the values of bidders 2 and 3 to $4$. Who wins under truthful reports? What if both report $10$?"
+   },
+   "hints": [
+    {
+     "vi": "Người 2 trả: tổng lớn nhất của những người khác khi vắng người 2, trừ phần họ được khi có người 2.",
+     "en": "Bidder 2 pays the largest total of the others without bidder 2, minus what they get with bidder 2."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Người 1 và 2: $10>9$, người 1 thắng và trả $9$. Doanh thu $9$. Cả ba: $9+9=18>10$, người 2 và 3 thắng. Vắng người 2: $\\max\\{10,9\\}=10$; có người 2, người 3 được $9$. Người 2 trả $1$, người 3 cũng vậy. Doanh thu $2$: thêm một người mua làm doanh thu giảm từ $9$ xuống $2$.\n\n(b) Có. Người 1 sẵn lòng trả bất kỳ giá nào dưới $10$ cho cả hai giấy phép, và người bán chỉ nhận $2$. Kết quả VCG không nằm trong core. (Người 2 và 3 cũng có thể trả thêm, nên thỏa thuận cuối cùng còn tùy thương lượng.)\n\n(c) Khai thật: $4+4=8<10$, người 1 thắng và trả $8$. Nếu người 2 và 3 cùng khai $10$: họ thắng, mỗi người trả $\\max\\{10,10\\}-10=0$ và được $4$. Hai người thua đã thông đồng thành người thắng không mất tiền. Từng người lệch một mình thì không có lợi, đúng như (a) của phát biểu.",
+    "en": "(a) Bidders 1 and 2: $10>9$, so bidder 1 wins and pays $9$. Revenue is $9$. All three: $9+9=18>10$, so bidders 2 and 3 win. Without bidder 2: $\\max\\{10,9\\}=10$; with bidder 2, bidder 3 gets $9$. Bidder 2 pays $1$, and so does bidder 3. Revenue is $2$: adding a bidder lowers revenue from $9$ to $2$.\n\n(b) Yes. Bidder 1 would pay any price below $10$ for the pair, and the seller receives only $2$. The VCG outcome is not in the core. (Bidders 2 and 3 could also pay more, so the final deal depends on the bargaining.)\n\n(c) Truthful reports: $4+4=8<10$, bidder 1 wins and pays $8$. If bidders 2 and 3 both report $10$, they win, each pays $\\max\\{10,10\\}-10=0$ and gets $4$. Two losers have colluded into winning for free. Neither gains by deviating alone, as (a) of the statement says."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Khi ngân sách cân bằng được.** $n$ người, $w_i=\\theta_ik-\\tfrac1{2n}k^2$, $k\\ge0$, $\\theta_i\\in[0,1]$, $C=0$ (chi phí $\\tfrac12k^2$ đã chia đều). (a) Tính $k^*$ và $W$. (b) Với $n=2$, chứng minh không có cơ chế nào DSIC, hiệu quả và cân bằng ngân sách. (c) Với $n=3$, tìm $h_1,h_2,h_3$ để cân bằng ngân sách. (d) Với $n=3$ và $\\theta=(1,0,0)$, tính khoản trả và lợi ích của từng người. Ai cũng muốn tham gia không, nếu không tham gia thì được $0$?",
+    "en": "**When the budget can be balanced.** $n$ agents, $w_i=\\theta_ik-\\tfrac1{2n}k^2$, $k\\ge0$, $\\theta_i\\in[0,1]$, $C=0$ (the cost $\\tfrac12k^2$ has been split equally). (a) Compute $k^*$ and $W$. (b) For $n=2$, show that no mechanism is DSIC, efficient and budget balanced. (c) For $n=3$, find $h_1,h_2,h_3$ that balance the budget. (d) For $n=3$ and $\\theta=(1,0,0)$, compute the payments and utilities. Does everyone want to take part if staying out gives $0$?"
+   },
+   "hints": [
+    {
+     "vi": "(c) Khai triển $2W=(\\theta_1+\\theta_2+\\theta_3)^2$. Mỗi số hạng chứa nhiều nhất hai loại, nên luôn thiếu một người.",
+     "en": "(c) Expand $2W=(\\theta_1+\\theta_2+\\theta_3)^2$. Every term contains at most two types, so some agent is always missing."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Với $S=\\sum_i\\theta_i$: $\\max_kSk-\\tfrac12k^2$ cho $k^*=S$, $W=\\tfrac12S^2$.\n\n(b) $W(1,1)+W(0,0)=2\\ne1=W(1,0)+W(0,1)$. Trên $[0,1]$ và với $k$ trong $[0,2]$, $|\\partial w_i/\\partial\\theta_i|=k\\le2$, nên (c) và (d) của phát biểu áp dụng. (Quyết định ngoài $[0,2]$ không bao giờ được chọn.)\n\n(c) Cần $\\sum_ih_i=2W=\\sum_i\\theta_i^2+2(\\theta_1\\theta_2+\\theta_1\\theta_3+\\theta_2\\theta_3)$. Lấy $h_i=\\tfrac12\\sum_{j\\ne i}\\theta_j^2+2\\prod_{j\\ne i}\\theta_j$. Mỗi $\\theta_j^2$ xuất hiện ở hai hàm với hệ số $\\tfrac12$; mỗi tích hai loại xuất hiện ở đúng hàm của người thứ ba. Groves và Loeb (1975) nhận ra điều này cho lợi ích bậc hai.\n\n(d) $k^*=1$. $t_1=h_1-[(\\theta_2+\\theta_3)k-\\tfrac13k^2]=0+\\tfrac13=\\tfrac13$. $t_2=t_3=\\tfrac12-[1-\\tfrac13]=-\\tfrac16$. Tổng bằng $0$. Lợi ích: người 1 được $1-\\tfrac16-\\tfrac13=\\tfrac12$; người 2 và 3 được $-\\tfrac16+\\tfrac16=0$. Ở đây không ai thiệt. Nhưng với $\\theta=(0,1,1)$: $k^*=2$, $t_1=(\\tfrac12+\\tfrac12+2)-[4-\\tfrac43]=\\tfrac13$, và người 1 được $-\\tfrac46-\\tfrac13=-1$. Cơ chế này cần quyền bắt buộc tham gia.",
+    "en": "(a) With $S=\\sum_i\\theta_i$, $\\max_kSk-\\tfrac12k^2$ gives $k^*=S$ and $W=\\tfrac12S^2$.\n\n(b) $W(1,1)+W(0,0)=2\\ne1=W(1,0)+W(0,1)$. For types in $[0,1]$ and $k$ in $[0,2]$, $|\\partial w_i/\\partial\\theta_i|=k\\le2$, so (c) and (d) of the statement apply. (Decisions outside $[0,2]$ are never chosen.)\n\n(c) One needs $\\sum_ih_i=2W=\\sum_i\\theta_i^2+2(\\theta_1\\theta_2+\\theta_1\\theta_3+\\theta_2\\theta_3)$. Take $h_i=\\tfrac12\\sum_{j\\ne i}\\theta_j^2+2\\prod_{j\\ne i}\\theta_j$. Each $\\theta_j^2$ appears in two functions with coefficient $\\tfrac12$, and each product of two types appears in the function of the third agent only. Groves and Loeb (1975) noticed this for quadratic benefits.\n\n(d) $k^*=1$. $t_1=h_1-[(\\theta_2+\\theta_3)k-\\tfrac13k^2]=0+\\tfrac13=\\tfrac13$. $t_2=t_3=\\tfrac12-[1-\\tfrac13]=-\\tfrac16$. The sum is $0$. Utilities: agent 1 gets $1-\\tfrac16-\\tfrac13=\\tfrac12$; agents 2 and 3 get $-\\tfrac16+\\tfrac16=0$. Nobody loses here. But at $\\theta=(0,1,1)$, $k^*=2$, $t_1=(\\tfrac12+\\tfrac12+2)-[4-\\tfrac43]=\\tfrac13$, and agent 1 gets $-\\tfrac46-\\tfrac13=-1$. This mechanism needs the power to compel participation."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "holmstrom-1979-groves",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1137,
+   "status": "verified"
+  },
+  {
+   "source_id": "ausubel-milgrom-2006",
+   "ch": "",
+   "section": "3",
+   "result": "Theorem 2 (uniqueness of VCG)",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "ausubel-milgrom-2006",
+   "ch": "",
+   "section": "4",
+   "result": "Low and nonmonotonic revenue, collusion by losers",
+   "pdf_page": 11,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "source_id": "edelman-ostrovsky-schwarz-2007",
+   "ch": "",
+   "section": "II, III",
+   "result": "Remark 3 (truth-telling is not dominant), Theorem 1",
+   "pdf_page": null,
+   "printed_page": 11,
+   "status": "verified"
+  },
+  {
+   "source_id": "harstad-mechanism-notes",
+   "ch": "",
+   "section": "",
+   "result": "VCG, budget balance, expected externality mechanism",
+   "pdf_page": 10,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "daspremont-gerard-varet-1979",
+   "ch": "",
+   "section": "",
+   "result": "Expected externality payments",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$h_i(\\theta_{-i})$",
+   "meaning": {
+    "vi": "phần của khoản trả không phụ thuộc lời khai của $i$",
+    "en": "the part of the payment that does not depend on the report of $i$"
+   }
+  },
+  {
+   "symbol": "$W,\\ W_{-i}$",
+   "meaning": {
+    "vi": "tổng lợi ích ròng lớn nhất, khi có đủ mọi người và khi vắng người $i$",
+    "en": "largest total net benefit, with everyone present and without agent $i$"
+   }
+  },
+  {
+   "symbol": "$\\xi_i(\\theta_i)$",
+   "meaning": {
+    "vi": "kỳ vọng của tổng lợi ích những người khác, khi $i$ có loại $\\theta_i$",
+    "en": "expected total benefit of the others when $i$ has type $\\theta_i$"
+   }
+  }
+ ],
+ "viz": "vcg"
+}

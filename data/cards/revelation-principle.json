@@ -1,0 +1,437 @@
+{
+ "id": "revelation-principle",
+ "layer": 2,
+ "module": "2.4",
+ "order": 4,
+ "title": {
+  "vi": "Revelation principle và giới hạn của nó",
+  "en": "The revelation principle and its limits"
+ },
+ "hook": {
+  "vi": "Nhà nước muốn giao một mỏ cát cho doanh nghiệp làm tốt nhất. Có vô số thể lệ: đấu giá kín, đấu giá công khai, đàm phán, nộp hồ sơ. Làm sao xét được tất cả, kể cả những thể lệ chưa ai nghĩ ra?",
+  "en": "A government wants to give a quarry licence to the firm that will use it best. The possible procedures are endless: sealed bids, open auctions, negotiation, application files. How can all of them be examined, including those nobody has thought of yet?"
+ },
+ "intuition": {
+  "vi": "Trong mọi thể lệ, mỗi người tự tính nên gửi đi điều gì khi biết thông tin riêng của mình. Hãy giao việc đó cho một chiếc máy: người chơi khai thông tin với máy, máy gửi thay đúng thông điệp mà người đó vốn sẽ gửi. Kết quả không đổi. Không ai muốn nói dối máy, vì nói dối chỉ khiến máy gửi một thông điệp mà người đó đã có thể gửi và đã không muốn gửi.\n\nVì vậy, để biết điều gì làm được, chỉ cần xét các thể lệ hỏi thẳng thông tin và làm cho khai thật là có lợi. Việc tìm trên mọi thể lệ trở thành một bài toán tối ưu với các bất đẳng thức.\n\nLập luận dựa vào hai chỗ dễ quên. Máy phải làm đúng điều đã hứa, dù bây giờ nó biết nhiều hơn. Và nó chỉ chép lại một cân bằng: thể lệ hỏi thẳng có thể còn những cân bằng khác, rất tệ.",
+  "en": "In any procedure, each person works out what to send given their private information. Hand this task to a machine: the person reports the information, and the machine sends exactly the message that the person would have sent. The outcome does not change. Nobody wants to lie to the machine, because a lie only makes it send a message that the person could have sent before and chose not to.\n\nSo, to learn what can be achieved, it is enough to study procedures that ask for the information directly and make telling the truth worthwhile. A search over all procedures becomes an optimization problem with inequalities.\n\nThe argument rests on two points that are easy to forget. The machine must do what it promised, although it now knows more. And it copies one equilibrium only: the procedure that asks directly may have other equilibria, and they can be very bad."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "cơ chế",
+    "en": "mechanism"
+   },
+   "text": {
+    "vi": "Có $n$ người. Người $i$ biết loại $\\theta_i\\in\\Theta_i$ của mình, có niềm tin $P_i(\\theta_{-i}|\\theta_i)$ về loại của những người khác, và lợi ích $u_i(x,\\theta)$ khi kết quả là $x\\in X$ ($x$ gồm cả tiền trả). Với một phân phối $y$ trên $X$, $u_i(y,\\theta)$ là kỳ vọng. Cơ chế $\\Gamma=(M_1,\\dots,M_n,g)$ gồm các tập thông điệp $M_i$ và hàm kết quả $g:M_1\\times\\dots\\times M_n\\to\\Delta(X)$. Cùng với các loại, $\\Gamma$ là một trò chơi Bayes (thẻ Cân bằng Bayes–Nash) với chiến lược $m_i(\\theta_i)$, có thể hỗn hợp. Các kỳ vọng được giả thiết là xác định, điều luôn đúng khi mọi tập hữu hạn.",
+    "en": "There are $n$ agents. Agent $i$ knows the type $\\theta_i\\in\\Theta_i$, has beliefs $P_i(\\theta_{-i}|\\theta_i)$ about the types of the others, and has utility $u_i(x,\\theta)$ when the outcome is $x\\in X$ ($x$ includes payments). For a distribution $y$ on $X$, $u_i(y,\\theta)$ is the expectation. A mechanism $\\Gamma=(M_1,\\dots,M_n,g)$ consists of message sets $M_i$ and an outcome function $g:M_1\\times\\dots\\times M_n\\to\\Delta(X)$. Together with the types, $\\Gamma$ is a Bayesian game (card on Bayesian Nash equilibrium) with strategies $m_i(\\theta_i)$, possibly mixed. Expectations are assumed to be well defined, which is automatic when all sets are finite."
+   }
+  },
+  {
+   "term": {
+    "vi": "quy tắc và thực hiện",
+    "en": "social choice function and implementation"
+   },
+   "text": {
+    "vi": "Quy tắc (social choice function) là hàm $f:\\Theta\\to\\Delta(X)$, $\\Theta=\\Theta_1\\times\\dots\\times\\Theta_n$. $\\Gamma$ **thực hiện** $f$ theo BNE nếu có một BNE $m^*$ với $g(m^*(\\theta))=f(\\theta)$ với mọi $\\theta$. $\\Gamma$ thực hiện $f$ bằng chiến lược trội nếu có $m^*$ như vậy mà $m_i^*(\\theta_i)$ tối ưu với loại $\\theta_i$, dù những người khác gửi thông điệp nào và có loại nào.",
+    "en": "A social choice function is a map $f:\\Theta\\to\\Delta(X)$ with $\\Theta=\\Theta_1\\times\\dots\\times\\Theta_n$. $\\Gamma$ **implements** $f$ in BNE if it has a BNE $m^*$ with $g(m^*(\\theta))=f(\\theta)$ for all $\\theta$. $\\Gamma$ implements $f$ in dominant strategies if there is such an $m^*$ in which $m_i^*(\\theta_i)$ is optimal for type $\\theta_i$ whatever messages the others send and whatever their types are."
+   }
+  },
+  {
+   "term": {
+    "vi": "cơ chế trực tiếp, BIC, DSIC",
+    "en": "direct mechanism, BIC, DSIC"
+   },
+   "text": {
+    "vi": "Cơ chế trực tiếp của $f$ có $M_i=\\Theta_i$ và $g=f$. $f$ là **BIC** (Bayesian incentive compatible) nếu mọi người khai thật là một BNE. $f$ là **DSIC** (dominant strategy incentive compatible) nếu $u_i\\big(f(\\theta_i,\\hat\\theta_{-i}),\\theta\\big)\\ge u_i\\big(f(\\hat\\theta_i,\\hat\\theta_{-i}),\\theta\\big)$ với mọi $i$, mọi loại thật $\\theta$ và mọi lời khai $\\hat\\theta$. Khi $n=1$, hai khái niệm là một, gọi chung là incentive compatible (IC).",
+    "en": "The direct mechanism of $f$ has $M_i=\\Theta_i$ and $g=f$. $f$ is **BIC** (Bayesian incentive compatible) if truth-telling by everyone is a BNE. $f$ is **DSIC** (dominant strategy incentive compatible) if $u_i\\big(f(\\theta_i,\\hat\\theta_{-i}),\\theta\\big)\\ge u_i\\big(f(\\hat\\theta_i,\\hat\\theta_{-i}),\\theta\\big)$ for all $i$, all true types $\\theta$ and all reports $\\hat\\theta$. When $n=1$ the two notions coincide and are called incentive compatibility (IC)."
+   }
+  },
+  {
+   "term": {
+    "vi": "thực hiện đầy đủ, đơn điệu Maskin",
+    "en": "full implementation, Maskin monotonicity"
+   },
+   "text": {
+    "vi": "Dùng cho (c). Mọi người đều biết trạng thái $\\theta\\in\\Theta$, chỉ người thiết kế không biết. Ở trạng thái $\\theta$, người $i$ có một sở thích đầy đủ và bắc cầu trên $X$; $L_i(x,\\theta)$ là tập các kết quả mà $i$ không thích hơn $x$. $F$ gán cho mỗi $\\theta$ một tập khác rỗng $F(\\theta)\\subseteq X$. $\\Gamma$ với $g:M\\to X$ **thực hiện đầy đủ** $F$ nếu ở mỗi $\\theta$, tập kết quả của các cân bằng Nash thuần bằng đúng $F(\\theta)$. $F$ **đơn điệu** nếu: khi $x\\in F(\\theta)$ và $L_i(x,\\theta)\\subseteq L_i(x,\\theta')$ với mọi $i$ thì $x\\in F(\\theta')$. $F$ thỏa **no veto power** nếu $x\\in F(\\theta)$ mỗi khi ít nhất $n-1$ người coi $x$ là tốt nhất ở $\\theta$.",
+    "en": "Used in (c). Everyone knows the state $\\theta\\in\\Theta$ except the designer. In state $\\theta$ agent $i$ has a complete and transitive preference on $X$, and $L_i(x,\\theta)$ is the set of outcomes that $i$ does not prefer to $x$. $F$ assigns to each $\\theta$ a nonempty set $F(\\theta)\\subseteq X$. $\\Gamma$ with $g:M\\to X$ **fully implements** $F$ if in every state $\\theta$ the set of outcomes of pure Nash equilibria is exactly $F(\\theta)$. $F$ is **monotonic** if $x\\in F(\\theta)$ and $L_i(x,\\theta)\\subseteq L_i(x,\\theta')$ for all $i$ imply $x\\in F(\\theta')$. $F$ satisfies **no veto power** if $x\\in F(\\theta)$ whenever at least $n-1$ agents rank $x$ at the top in $\\theta$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Revelation principle.** Nếu một cơ chế nào đó thực hiện $f$ theo BNE (thuần hay hỗn hợp) thì $f$ là BIC. Nếu một cơ chế nào đó thực hiện $f$ bằng chiến lược trội thì $f$ là DSIC. Hai chiều ngược lại đúng với chính cơ chế trực tiếp.\n\n(b) **Taxation principle.** Cho $n=1$.\n\n(b1) $f:\\Theta\\to X$ là IC khi và chỉ khi có một thực đơn $A\\subseteq X$ khác rỗng sao cho $f(\\theta)$ là lựa chọn tốt nhất trong $A$ của loại $\\theta$, với mọi $\\theta$.\n\n(b2) Cho $x=(q,t)$, với $u$ giảm ngặt theo khoản trả $t$. $(q(\\cdot),t(\\cdot))$ là IC khi và chỉ khi có một biểu giá $T:Q_0\\to\\mathbb{R}$ sao cho với mọi $\\theta$, $q(\\theta)$ tối đa hóa $u(q,T(q),\\theta)$ trên $Q_0$ và $t(\\theta)=T(q(\\theta))$. Nói riêng, hai loại nhận cùng $q$ thì trả như nhau.\n\n(b3) Với $n$ người và $u_i$ chỉ phụ thuộc $(x,\\theta_i)$: $f:\\Theta\\to X$ là DSIC khi và chỉ khi với mọi $i$, $\\theta_{-i}$ có một thực đơn $A_i(\\theta_{-i})$, không phụ thuộc $\\theta_i$, mà $f(\\theta)$ là lựa chọn tốt nhất trong đó của loại $\\theta_i$.\n\n(c) **Đòi mọi cân bằng (Maskin).** Nếu $F$ được thực hiện đầy đủ theo cân bằng Nash thì $F$ đơn điệu. Ngược lại, nếu $n\\ge3$, $F$ đơn điệu và thỏa no veto power thì $F$ được thực hiện đầy đủ. (Chiều ngược: trích dẫn.)\n\n(d) **Khi khai thật không còn đủ.**\n\n(d1) *Lời khai phải có bằng chứng.* Một người; loại $\\theta$ chỉ gửi được thông điệp trong $R(\\theta)\\subseteq\\Theta$, với $\\theta\\in R(\\theta)$. Với mọi $X$ và $u$, mọi $f$ thực hiện được bằng một $g:\\Theta\\to X$ cũng thực hiện được với khai thật, khi và chỉ khi $R$ **lồng nhau**: $\\theta'\\in R(\\theta)$ kéo theo $R(\\theta')\\subseteq R(\\theta)$ (Green và Laffont 1986).\n\n(d2) *Cam kết có hạn.* Một người, hữu hạn loại, và người thiết kế không cam kết được một phần quyết định. Khi tìm cơ chế tốt nhất cho người thiết kế, vẫn có thể lấy tập thông điệp là $\\Theta$ và để khai thật là một lựa chọn tối ưu, nhưng có thể phải cho người đó khai sai với xác suất dương (Bester và Strausz 2001). (Trích dẫn.)",
+  "en": "(a) **Revelation principle.** If some mechanism implements $f$ in BNE (pure or mixed), then $f$ is BIC. If some mechanism implements $f$ in dominant strategies, then $f$ is DSIC. Both converses hold with the direct mechanism itself.\n\n(b) **Taxation principle.** Let $n=1$.\n\n(b1) $f:\\Theta\\to X$ is IC if and only if there is a nonempty menu $A\\subseteq X$ such that $f(\\theta)$ is a best choice from $A$ for type $\\theta$, for every $\\theta$.\n\n(b2) Let $x=(q,t)$ with $u$ strictly decreasing in the payment $t$. $(q(\\cdot),t(\\cdot))$ is IC if and only if there is a tariff $T:Q_0\\to\\mathbb{R}$ such that for every $\\theta$, $q(\\theta)$ maximizes $u(q,T(q),\\theta)$ on $Q_0$ and $t(\\theta)=T(q(\\theta))$. In particular, two types that receive the same $q$ pay the same.\n\n(b3) With $n$ agents and $u_i$ depending only on $(x,\\theta_i)$: $f:\\Theta\\to X$ is DSIC if and only if for all $i$ and $\\theta_{-i}$ there is a menu $A_i(\\theta_{-i})$, not depending on $\\theta_i$, from which $f(\\theta)$ is a best choice for type $\\theta_i$.\n\n(c) **Asking for every equilibrium (Maskin).** If $F$ is fully implementable in Nash equilibrium, then $F$ is monotonic. Conversely, if $n\\ge3$ and $F$ is monotonic and satisfies no veto power, then $F$ is fully implementable. (Converse: cited.)\n\n(d) **When truth-telling is no longer enough.**\n\n(d1) *Reports need evidence.* One agent; type $\\theta$ can send only messages in $R(\\theta)\\subseteq\\Theta$, with $\\theta\\in R(\\theta)$. For all $X$ and $u$, every $f$ that some $g:\\Theta\\to X$ implements can also be implemented with truthful reports, if and only if $R$ is **nested**: $\\theta'\\in R(\\theta)$ implies $R(\\theta')\\subseteq R(\\theta)$ (Green and Laffont 1986).\n\n(d2) *Limited commitment.* One agent, finitely many types, and a designer who cannot commit to some of the decisions. In the search for the mechanism that is best for the designer, the message set can still be $\\Theta$ with truth-telling an optimal choice, but the agent may have to misreport with positive probability (Bester and Strausz 2001). (Cited.)"
+ },
+ "conditions": [
+  {
+   "viz_key": "commitment",
+   "cond": {
+    "vi": "Người thiết kế cam kết được $g$",
+    "en": "The designer commits to $g$"
+   },
+   "role": {
+    "vi": "Bước 1 thay thông điệp bằng lời khai nhưng giữ nguyên hàm kết quả. Nếu có quyết định được chọn sau khi đọc lời khai, hàm kết quả sẽ đổi theo điều vừa biết.",
+    "en": "Step 1 replaces messages by reports but keeps the outcome function. If some decision is taken after the reports are read, the outcome function changes with what has just been learned."
+   },
+   "counterexample": {
+    "vi": "Một người mua có giá trị $v\\in[0,1]$ cho mỗi đơn vị. Biểu giá $T(q)=\\tfrac12q^2$, $q\\in[0,1]$: người đó mua $q=v$ và trả $\\tfrac12v^2$. Cơ chế trực tiếp: khai $z$, nhận $q=z$, trả $\\tfrac12z^2$. Lợi ích $vz-\\tfrac12z^2$ lớn nhất tại $z=v$. Giờ thêm ngày mai, có trọng số $\\beta>0$: người bán còn một đơn vị nữa và đòi đúng giá trị đã khai. Lợi ích thành $vz-\\tfrac12z^2+\\beta\\max\\{v-z,0\\}$, lớn nhất tại $z=\\max\\{v-\\beta,0\\}$. Với $v=0{,}7$, $\\beta=0{,}3$: khai thật được $0{,}245$, khai $0{,}4$ được $0{,}29$.",
+    "en": "A buyer has value $v\\in[0,1]$ for each unit. Under the tariff $T(q)=\\tfrac12q^2$, $q\\in[0,1]$, the buyer takes $q=v$ and pays $\\tfrac12v^2$. The direct mechanism: report $z$, receive $q=z$, pay $\\tfrac12z^2$. The payoff $vz-\\tfrac12z^2$ is highest at $z=v$. Now add tomorrow, with weight $\\beta>0$: the seller has one more unit and asks for exactly the reported value. The payoff becomes $vz-\\tfrac12z^2+\\beta\\max\\{v-z,0\\}$, highest at $z=\\max\\{v-\\beta,0\\}$. For $v=0.7$ and $\\beta=0.3$ the truth pays $0.245$ and the report $0.4$ pays $0.29$."
+   },
+   "weaker": {
+    "vi": "Nguyên lý sống lại nếu lời khai đi vào một thiết bị trung gian và người thiết kế chỉ nhận được một niềm tin cập nhật về loại, không nhận chính lời khai. Doval và Skreta (2022) chứng minh có thể chỉ xét các cơ chế như vậy, và khi đó người chơi khai thật chắc chắn. (Trích dẫn.)",
+    "en": "The principle is restored if reports go to an intermediate device and the designer receives only an updated belief about the type, not the report itself. Doval and Skreta (2022) prove that it is enough to consider such mechanisms, and that the agent then reports truthfully with certainty. (Cited.)"
+   }
+  },
+  {
+   "viz_key": "all",
+   "cond": {
+    "vi": "Chỉ đòi một cân bằng tốt",
+    "en": "One good equilibrium is enough"
+   },
+   "role": {
+    "vi": "(a) chuyển một cân bằng của cơ chế gốc sang cơ chế trực tiếp. Nó không nói gì về các cân bằng khác của cơ chế trực tiếp.",
+    "en": "(a) carries one equilibrium of the original mechanism over to the direct one. It says nothing about the other equilibria of the direct mechanism."
+   },
+   "counterexample": {
+    "vi": "Hai người mua đều biết giá trị chung $v\\in[0,1]$, người bán không biết. Mỗi người khai $r_i\\in[0,1]$, nhận món hàng với xác suất $\\tfrac12$, khi nhận thì trả số mà người kia khai, và luôn nộp phạt $\\tfrac12|r_1-r_2|$. Lợi ích là $\\tfrac12(v-r_j)-\\tfrac12|r_i-r_j|$, và $r_i$ chỉ nằm trong khoản phạt. Vậy $(r_1,r_2)$ là cân bằng Nash khi và chỉ khi $r_1=r_2$. Khai thật là một cân bằng, với doanh thu $v$. Cùng khai $0$ cũng là cân bằng, với doanh thu $0$, và khi $v>0$ cả hai người mua đều thích nó hơn.",
+    "en": "Two buyers both know the common value $v\\in[0,1]$; the seller does not. Each reports $r_i\\in[0,1]$, receives the object with probability $\\tfrac12$, pays the other's report when receiving it, and always pays a fine $\\tfrac12|r_1-r_2|$. The payoff is $\\tfrac12(v-r_j)-\\tfrac12|r_i-r_j|$, and $r_i$ enters only the fine. So $(r_1,r_2)$ is a Nash equilibrium if and only if $r_1=r_2$. The truth is an equilibrium, with revenue $v$. Both reporting $0$ is also an equilibrium, with revenue $0$, and when $v>0$ both buyers prefer it."
+   },
+   "weaker": {
+    "vi": "Khi mọi người đều biết $\\theta$ và $n\\ge3$, đòi một cân bằng tốt là quá dễ: chọn $f(\\theta)$ khi có ít nhất $n-1$ người cùng khai $\\theta$, thì một người đổi lời khai không đổi được gì, nên $f$ nào cũng có cân bằng khai thật. Đòi mọi cân bằng mới là ràng buộc thật, và đó là nội dung của (c).",
+    "en": "When everyone knows $\\theta$ and $n\\ge3$, one good equilibrium is too little to ask: choose $f(\\theta)$ whenever at least $n-1$ agents report $\\theta$. A single change of report then changes nothing, so every $f$ has a truthful equilibrium. Asking for every equilibrium is the real restriction, and this is the content of (c)."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Loại nào cũng gửi được mọi thông điệp",
+    "en": "Every type can send every message"
+   },
+   "role": {
+    "vi": "Trong bước 1, khai $\\theta_i'$ nghĩa là gửi thông điệp mà loại $\\theta_i'$ gửi. Phải chắc rằng loại $\\theta_i$ vốn đã gửi được thông điệp đó.",
+    "en": "In step 1, reporting $\\theta_i'$ means sending the message of type $\\theta_i'$. Type $\\theta_i$ must have been able to send that message in the first place."
+   },
+   "counterexample": {
+    "vi": "Ba loại, $R(1)=\\{1,2\\}$, $R(2)=\\{2,3\\}$, $R(3)=\\{3\\}$. Ai cũng thích được cấp phép hơn là không. Nếu chỉ thông điệp $3$ được cấp phép, loại 1 không được, loại 2 và 3 được. Cơ chế khai thật cho cùng kết quả phải cấp phép cho lời khai $2$, và loại 1 sẽ khai $2$. Ở đây $2\\in R(1)$ nhưng $3\\in R(2)\\setminus R(1)$: $R$ không lồng nhau.",
+    "en": "Three types with $R(1)=\\{1,2\\}$, $R(2)=\\{2,3\\}$, $R(3)=\\{3\\}$. Everyone prefers a permit to no permit. If only message $3$ earns the permit, type 1 does not get it and types 2 and 3 do. A truthful mechanism with the same outcome has to grant the permit to the report $2$, and then type 1 reports $2$. Here $2\\in R(1)$ but $3\\in R(2)\\setminus R(1)$: $R$ is not nested."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) là một phép thế: khai $\\theta_i'$ trong cơ chế trực tiếp bằng đúng việc bắt chước loại $\\theta_i'$ trong cơ chế gốc, và cân bằng đã nói rằng bắt chước không có lợi. (b) đọc cùng điều đó như lựa chọn từ một thực đơn. (c): nếu không ai có lệch lợi ở $\\theta$, và ở $\\theta'$ mỗi kết quả với tới được vẫn không tốt hơn, thì cân bằng cũ vẫn là cân bằng ở $\\theta'$. (d1): lồng nhau chính là điều cho phép bắt chước hai lần liên tiếp.",
+  "en": "(a) is a substitution: reporting $\\theta_i'$ in the direct mechanism is the same as imitating type $\\theta_i'$ in the original one, and equilibrium already says that imitation does not pay. (b) reads the same fact as a choice from a menu. (c): if nobody can gain by deviating in $\\theta$, and in $\\theta'$ every outcome within reach is still no better, the old equilibrium remains an equilibrium in $\\theta'$. (d1): nestedness is exactly what allows two successive imitations."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a) với BNE.",
+    "en": "**Step 1.** (a) for BNE."
+   },
+   "argument": {
+    "vi": "Cho $m^*$ là BNE của $\\Gamma$ và $f(\\theta)=g(m^*(\\theta))$, tức phân phối của kết quả khi thông điệp được rút độc lập theo $m_j^*(\\theta_j)$. Trong cơ chế trực tiếp, khi những người khác khai thật, loại $\\theta_i$ khai $\\theta_i'$ nhận\n$$\\sum_{\\theta_{-i}}P_i(\\theta_{-i}|\\theta_i)\\,u_i\\big(f(\\theta_i',\\theta_{-i}),\\theta\\big)=\\sum_{\\theta_{-i}}P_i(\\theta_{-i}|\\theta_i)\\,u_i\\big(g(m_i^*(\\theta_i'),m_{-i}^*(\\theta_{-i})),\\theta\\big).$$\nVế phải là lợi ích của loại $\\theta_i$ trong $\\Gamma$ khi gửi $m_i^*(\\theta_i')$. Loại $\\theta_i$ gửi được thông điệp này (điều kiện 3), và $g$ vẫn là hàm cũ (điều kiện 1). Vì $m^*$ là cân bằng, không thông điệp nào, nên không phân phối nào trên thông điệp, cho hơn $m_i^*(\\theta_i)$. Giá trị của $m_i^*(\\theta_i)$ chính là lợi ích khi khai thật. Vậy $f$ là BIC. Loại liên tục: thay tổng bằng tích phân. Chiều ngược: nếu $f$ là BIC, cơ chế trực tiếp có cân bằng khai thật với kết quả $f(\\theta)$.",
+    "en": "Let $m^*$ be a BNE of $\\Gamma$ and $f(\\theta)=g(m^*(\\theta))$, the distribution of the outcome when messages are drawn independently from $m_j^*(\\theta_j)$. In the direct mechanism, when the others tell the truth, type $\\theta_i$ who reports $\\theta_i'$ obtains\n$$\\sum_{\\theta_{-i}}P_i(\\theta_{-i}|\\theta_i)\\,u_i\\big(f(\\theta_i',\\theta_{-i}),\\theta\\big)=\\sum_{\\theta_{-i}}P_i(\\theta_{-i}|\\theta_i)\\,u_i\\big(g(m_i^*(\\theta_i'),m_{-i}^*(\\theta_{-i})),\\theta\\big).$$\nThe right side is the payoff of type $\\theta_i$ in $\\Gamma$ from sending $m_i^*(\\theta_i')$. Type $\\theta_i$ is able to send it (condition 3), and $g$ is still the same function (condition 1). Since $m^*$ is an equilibrium, no message, hence no distribution over messages, does better than $m_i^*(\\theta_i)$. The value of $m_i^*(\\theta_i)$ is the payoff from the truth. So $f$ is BIC. With continuous types, replace the sum by an integral. Conversely, if $f$ is BIC, the direct mechanism has the truthful equilibrium with outcome $f(\\theta)$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a) với chiến lược trội.",
+    "en": "**Step 2.** (a) for dominant strategies."
+   },
+   "argument": {
+    "vi": "Bây giờ $u_i(g(m_i^*(\\theta_i),m_{-i}),\\theta)\\ge u_i(g(m_i,m_{-i}),\\theta)$ với mọi $m_i$, mọi $m_{-i}$ và mọi $\\theta$ có thành phần thứ $i$ là $\\theta_i$. Lấy lời khai $\\hat\\theta$ bất kỳ, thay $m_{-i}=m_{-i}^*(\\hat\\theta_{-i})$, $m_i=m_i^*(\\hat\\theta_i)$ (với chiến lược hỗn hợp thì lấy trung bình hai vế). Được $u_i(f(\\theta_i,\\hat\\theta_{-i}),\\theta)\\ge u_i(f(\\hat\\theta_i,\\hat\\theta_{-i}),\\theta)$, đúng là DSIC. Chiều ngược như bước 1.",
+    "en": "Now $u_i(g(m_i^*(\\theta_i),m_{-i}),\\theta)\\ge u_i(g(m_i,m_{-i}),\\theta)$ for all $m_i$, all $m_{-i}$ and all $\\theta$ whose $i$-th component is $\\theta_i$. Take any reports $\\hat\\theta$ and substitute $m_{-i}=m_{-i}^*(\\hat\\theta_{-i})$, $m_i=m_i^*(\\hat\\theta_i)$ (with mixed strategies, average both sides). This gives $u_i(f(\\theta_i,\\hat\\theta_{-i}),\\theta)\\ge u_i(f(\\hat\\theta_i,\\hat\\theta_{-i}),\\theta)$, which is DSIC. The converse is as in step 1."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b).",
+    "en": "**Step 3.** (b)."
+   },
+   "argument": {
+    "vi": "(b1) Nếu $f$ là IC, lấy $A=f(\\Theta)$: khai $\\theta'$ chính là chọn $f(\\theta')$ từ $A$. Ngược lại, nếu $f(\\theta)$ tốt nhất trong $A$ với mọi $\\theta$ thì $f(\\theta')\\in A$, nên loại $\\theta$ không thích $f(\\theta')$ hơn $f(\\theta)$.\n\n(b2) Cho $(q,t)$ là IC và $q(\\theta)=q(\\theta')$. Loại $\\theta$ không muốn khai $\\theta'$, và $u$ giảm ngặt theo khoản trả, nên $t(\\theta)\\le t(\\theta')$. Đổi vai được dấu bằng. Vậy đặt được $T(q(\\theta))=t(\\theta)$ trên $Q_0=q(\\Theta)$, và IC nói đúng rằng $q(\\theta)$ tối đa hóa $u(q,T(q),\\theta)$ trên $Q_0$. Chiều ngược là (b1) với $A=\\{(q,T(q)):q\\in Q_0\\}$.\n\n(b3) DSIC nghĩa là với mỗi $\\theta_{-i}$ cố định, hàm $\\theta_i\\mapsto f(\\theta_i,\\theta_{-i})$ là IC đối với người $i$. Áp dụng (b1) với $A_i(\\theta_{-i})=f(\\Theta_i,\\theta_{-i})$.",
+    "en": "(b1) If $f$ is IC, take $A=f(\\Theta)$: reporting $\\theta'$ is the same as choosing $f(\\theta')$ from $A$. Conversely, if $f(\\theta)$ is best in $A$ for every $\\theta$, then $f(\\theta')\\in A$, so type $\\theta$ does not prefer $f(\\theta')$ to $f(\\theta)$.\n\n(b2) Let $(q,t)$ be IC with $q(\\theta)=q(\\theta')$. Type $\\theta$ does not want to report $\\theta'$ and $u$ is strictly decreasing in the payment, so $t(\\theta)\\le t(\\theta')$. Exchanging roles gives equality. So $T(q(\\theta))=t(\\theta)$ is well defined on $Q_0=q(\\Theta)$, and IC says exactly that $q(\\theta)$ maximizes $u(q,T(q),\\theta)$ on $Q_0$. The converse is (b1) with $A=\\{(q,T(q)):q\\in Q_0\\}$.\n\n(b3) DSIC means that for each fixed $\\theta_{-i}$ the function $\\theta_i\\mapsto f(\\theta_i,\\theta_{-i})$ is IC for agent $i$. Apply (b1) with $A_i(\\theta_{-i})=f(\\Theta_i,\\theta_{-i})$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (c), chiều cần.",
+    "en": "**Step 4.** (c), necessity."
+   },
+   "argument": {
+    "vi": "Cho $\\Gamma$ thực hiện đầy đủ $F$, $x\\in F(\\theta)$, và $L_i(x,\\theta)\\subseteq L_i(x,\\theta')$ với mọi $i$. Có cân bằng Nash thuần $m$ ở trạng thái $\\theta$ với $g(m)=x$. Mọi kết quả mà người $i$ với tới bằng cách đổi một mình, $g(m_i',m_{-i})$, đều thuộc $L_i(x,\\theta)$, nên thuộc $L_i(x,\\theta')$. Vậy ở $\\theta'$ cũng không ai muốn đổi: $m$ là cân bằng Nash ở $\\theta'$. Vì $\\Gamma$ thực hiện đầy đủ $F$, $x=g(m)\\in F(\\theta')$.",
+    "en": "Let $\\Gamma$ fully implement $F$, let $x\\in F(\\theta)$, and let $L_i(x,\\theta)\\subseteq L_i(x,\\theta')$ for all $i$. There is a pure Nash equilibrium $m$ in state $\\theta$ with $g(m)=x$. Every outcome $g(m_i',m_{-i})$ that agent $i$ can reach alone lies in $L_i(x,\\theta)$, hence in $L_i(x,\\theta')$. So nobody wants to deviate in $\\theta'$ either: $m$ is a Nash equilibrium in $\\theta'$. Since $\\Gamma$ fully implements $F$, $x=g(m)\\in F(\\theta')$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d1).",
+    "en": "**Step 5.** (d1)."
+   },
+   "argument": {
+    "vi": "*Lồng nhau là đủ.* Cho $g$ thực hiện $f$, tức mỗi loại $\\theta$ có một thông điệp $\\phi(\\theta)\\in R(\\theta)$ tốt nhất trong $R(\\theta)$ với $g(\\phi(\\theta))=f(\\theta)$. Dùng $f$ làm hàm kết quả mới. Loại $\\theta$ khai $\\theta'\\in R(\\theta)$ nhận $g(\\phi(\\theta'))$, mà $\\phi(\\theta')\\in R(\\theta')\\subseteq R(\\theta)$, tức một thông điệp loại $\\theta$ vốn đã gửi được. Nó không tốt hơn $\\phi(\\theta)$, nên khai thật là tối ưu.\n\n*Lồng nhau là cần.* Giả sử có $\\theta_2\\in R(\\theta_1)$ và $\\theta_3\\in R(\\theta_2)\\setminus R(\\theta_1)$. Lấy $X=\\{a,b\\}$, mọi loại thích $b$ hơn $a$ một cách ngặt, $g(\\theta_3)=b$ và $g=a$ ở các thông điệp khác. Loại $\\theta_1$ nhận $a$, loại $\\theta_2$ nhận $b$. Cơ chế khai thật cho cùng kết quả phải có $f(\\theta_1)=a$, $f(\\theta_2)=b$, và loại $\\theta_1$ sẽ khai $\\theta_2$.",
+    "en": "*Nestedness is sufficient.* Let $g$ implement $f$: each type $\\theta$ has a message $\\phi(\\theta)\\in R(\\theta)$ that is best in $R(\\theta)$ and satisfies $g(\\phi(\\theta))=f(\\theta)$. Use $f$ as the new outcome function. Type $\\theta$ who reports $\\theta'\\in R(\\theta)$ receives $g(\\phi(\\theta'))$, and $\\phi(\\theta')\\in R(\\theta')\\subseteq R(\\theta)$ is a message that type $\\theta$ could already send. It is no better than $\\phi(\\theta)$, so the truth is optimal.\n\n*Nestedness is necessary.* Suppose $\\theta_2\\in R(\\theta_1)$ and $\\theta_3\\in R(\\theta_2)\\setminus R(\\theta_1)$. Take $X=\\{a,b\\}$ with every type strictly preferring $b$ to $a$, $g(\\theta_3)=b$ and $g=a$ at all other messages. Type $\\theta_1$ receives $a$ and type $\\theta_2$ receives $b$. A truthful mechanism with the same outcome has $f(\\theta_1)=a$ and $f(\\theta_2)=b$, and then type $\\theta_1$ reports $\\theta_2$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Myerson (1981), đấu giá tối ưu",
+    "en": "Myerson (1981), optimal auctions"
+   },
+   "where": {
+    "vi": "Người bán chọn trong mọi thể lệ đấu giá có thể có. Nhờ (a), chỉ cần chọn xác suất thắng và khoản trả theo lời khai, với ràng buộc khai thật và tham gia. Thẻ Virtual value và ironing bắt đầu từ đúng chỗ này.",
+    "en": "The seller chooses among all conceivable auction rules. By (a) it is enough to choose winning probabilities and payments as functions of the reports, subject to truth-telling and participation. The card on virtual values and ironing starts from exactly this point."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Thuế thu nhập phi tuyến (Mirrlees 1971)",
+    "en": "Nonlinear income taxation (Mirrlees 1971)"
+   },
+   "where": {
+    "vi": "Nhà nước không thấy năng suất, chỉ thấy thu nhập $y$. Theo (b2), chọn một biểu thuế $T(y)$ cũng là chọn thu nhập và khoản thuế cho từng loại với ràng buộc khai thật. Vì vậy bài toán tìm biểu thuế tốt nhất viết được bằng các ràng buộc IC, không cần đến $T$.",
+    "en": "The state does not observe productivity, only income $y$. By (b2), choosing a tax schedule $T(y)$ is the same as choosing an income and a tax for each type subject to truth-telling. So the search for the best schedule can be written with IC constraints, without mentioning $T$."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Laffont và Tirole (1988)",
+    "en": "Laffont and Tirole (1988)"
+   },
+   "where": {
+    "vi": "Nhà nước quản lý một doanh nghiệp có chi phí riêng qua hai kỳ và không cam kết được luật chơi của kỳ sau. Bài này chứng minh rằng khi loại liên tục, không hợp đồng kỳ đầu nào khiến mọi loại tách nhau hoàn toàn. Đây là chỗ điều kiện 1 hỏng. Bài tập 3 chứng minh một phiên bản đơn giản.",
+    "en": "A regulator deals with a firm that has a private cost over two periods and cannot commit to the rules of the second. The paper proves that with a continuum of types no first-period contract separates all types. This is where condition 1 fails. Exercise 3 proves a simple version."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc (a) như lời khuyên nên hỏi thẳng.** Nguyên lý nói tập các kết quả làm được là như nhau, để người nghiên cứu chỉ phải xét cơ chế trực tiếp. Trong thực tế một biểu giá hay một phiên đấu giá có thể đòi hỏi ít thông tin hơn, và có ít cân bằng xấu hơn.",
+   "en": "**Reading (a) as advice to ask directly.** The principle says that the set of attainable outcomes is the same, so that a researcher only has to study direct mechanisms. In practice a tariff or an auction may ask for less information and may have fewer bad equilibria."
+  },
+  {
+   "vi": "**Coi BIC như DSIC.** Cơ chế trực tiếp tạo từ một BNE dùng niềm tin của người chơi. Lấy hai người mua, giá trị đều trên $[0,1]$: lời khai cao hơn thắng và trả nửa lời khai. Khai thật là cân bằng, vì $z(v-\\tfrac z2)$ lớn nhất tại $z=v$. Thêm người mua thứ ba mà giữ thể lệ: lợi ích là $z^2(v-\\tfrac z2)$, và với $v\\le\\tfrac34$ lời khai tốt nhất là $\\tfrac43v$.",
+   "en": "**Treating BIC as DSIC.** A direct mechanism built from a BNE uses the beliefs of the players. Take two buyers with values uniform on $[0,1]$; the higher report wins and pays half of it. Truth-telling is an equilibrium, because $z(v-\\tfrac z2)$ is highest at $z=v$. Add a third buyer and keep the rules: the payoff is $z^2(v-\\tfrac z2)$, and for $v\\le\\tfrac34$ the best report is $\\tfrac43v$."
+  },
+  {
+   "vi": "**Khai báo thiếu loại.** Loại phải gồm mọi điều người chơi biết riêng: giá trị, niềm tin về người khác, và cả những đề nghị họ đã nhận từ nơi khác. Nếu mô hình chỉ hỏi giá trị trong khi niềm tin cũng khác nhau, (a) không áp dụng cho cơ chế trực tiếp đó.",
+   "en": "**Leaving out part of the type.** The type must contain everything the player knows privately: the value, the beliefs about others, and any offers received elsewhere. If a model asks only for the value while beliefs differ too, (a) does not apply to that direct mechanism."
+  }
+ ],
+ "prereqs": [
+  "bayesian-nash",
+  "nash-existence"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "**Từ đấu giá sang cơ chế trực tiếp.** Hai người mua, giá trị độc lập, đều trên $[0,1]$, đấu giá kín giá thứ nhất. (a) Kiểm tra trả giá $\\tfrac v2$ là cân bằng, viết cơ chế trực tiếp, và kiểm tra khai thật là tối ưu. (b) Cơ chế này có DSIC không? (c) Tìm một khoản trả làm cơ chế DSIC mà lợi ích kỳ vọng khi khai $z$ vẫn như cũ.",
+    "en": "**From an auction to a direct mechanism.** Two buyers with values independent and uniform on $[0,1]$ take part in a first-price sealed-bid auction. (a) Check that bidding $\\tfrac v2$ is an equilibrium, write the direct mechanism, and check that the truth is optimal. (b) Is this mechanism DSIC? (c) Find a payment that makes the mechanism DSIC and leaves the expected payoff from reporting $z$ unchanged."
+   },
+   "hints": [
+    {
+     "vi": "(a) Khi người kia trả $\\tfrac{v_j}2$, trả giá $b\\le\\tfrac12$ thắng với xác suất $2b$. (c) Để người thắng trả lời khai của người kia.",
+     "en": "(a) When the other bids $\\tfrac{v_j}2$, a bid $b\\le\\tfrac12$ wins with probability $2b$. (c) Let the winner pay the other's report."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Lợi ích $2b(v-b)$ lớn nhất tại $b=\\tfrac v2$, và trả hơn $\\tfrac12$ không tăng cơ hội thắng. Cơ chế trực tiếp: lời khai cao hơn thắng và trả nửa lời khai. Khai $z$ được $z(v-\\tfrac z2)=vz-\\tfrac12z^2$, lớn nhất tại $z=v$.\n\n(b) Không. Nếu $v=0{,}8$ và người kia khai $0{,}2$, khai thật được $0{,}8-0{,}4=0{,}4$, còn khai $0{,}3$ được $0{,}8-0{,}15=0{,}65$.\n\n(c) Người thắng trả lời khai $z_j$ của người kia. Thực đơn của người $i$ là lấy món hàng với giá $z_j$, hoặc không lấy. Thực đơn này không phụ thuộc lời khai của $i$, nên cơ chế DSIC theo (b3). Khai $z$ được $\\int_0^z(v-y)\\,dy=vz-\\tfrac12z^2$, như cũ.",
+    "en": "(a) The payoff $2b(v-b)$ is highest at $b=\\tfrac v2$, and bidding more than $\\tfrac12$ does not raise the chance of winning. The direct mechanism: the higher report wins and pays half of it. Reporting $z$ gives $z(v-\\tfrac z2)=vz-\\tfrac12z^2$, highest at $z=v$.\n\n(b) No. If $v=0.8$ and the other reports $0.2$, the truth gives $0.8-0.4=0.4$ while reporting $0.3$ gives $0.8-0.15=0.65$.\n\n(c) The winner pays the other's report $z_j$. The menu of agent $i$ is to take the object at price $z_j$ or not to take it. This menu does not depend on the report of $i$, so the mechanism is DSIC by (b3). Reporting $z$ gives $\\int_0^z(v-y)\\,dy=vz-\\tfrac12z^2$, as before."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Vua Solomon.** Hai phụ nữ $A$, $B$ cùng nhận một đứa trẻ. Cả hai biết ai là mẹ, nhà vua thì không. Kết quả: $a$ (giao cho $A$), $b$ (giao cho $B$), $c$ (chia đôi đứa trẻ). Ở trạng thái $\\alpha$, $A$ là mẹ: $A$ xếp $a\\succ b\\succ c$, $B$ xếp $b\\succ c\\succ a$. Ở trạng thái $\\beta$, $B$ là mẹ: $A$ xếp $a\\succ c\\succ b$, $B$ xếp $b\\succ a\\succ c$. (a) Quy tắc giao con cho mẹ có thực hiện đầy đủ theo cân bằng Nash được không? (b) Bây giờ có tiền. Mẹ định giá việc được nuôi con là $10$, người kia là $4$, lợi ích tuyến tính theo tiền. Xét thể lệ: $A$ nói con của mình hay con của $B$. Nếu nói của $B$, giao cho $B$, hết. Nếu nói của mình, $B$ chọn đồng ý (giao cho $A$) hoặc phản đối (giao cho $B$, $B$ nộp $6$ và $A$ nộp $1$). Tìm cân bằng hoàn hảo trên trò chơi con ở mỗi trạng thái. (c) Nhà vua cần biết gì để đặt ra thể lệ này?",
+    "en": "**King Solomon.** Two women $A$ and $B$ claim a child. Both know who the mother is; the king does not. Outcomes: $a$ (give the child to $A$), $b$ (give it to $B$), $c$ (cut the child in half). In state $\\alpha$, $A$ is the mother: $A$ ranks $a\\succ b\\succ c$ and $B$ ranks $b\\succ c\\succ a$. In state $\\beta$, $B$ is the mother: $A$ ranks $a\\succ c\\succ b$ and $B$ ranks $b\\succ a\\succ c$. (a) Can the rule that gives the child to the mother be fully implemented in Nash equilibrium? (b) Now there is money. The mother values raising the child at $10$ and the other woman at $4$, with utility linear in money. Consider these rules: $A$ says that the child is hers or that it is $B$'s. If $B$'s, the child goes to $B$ and the game ends. If hers, $B$ either agrees (the child goes to $A$) or objects (the child goes to $B$, $B$ pays $6$ and $A$ pays $1$). Find the subgame perfect equilibrium in each state. (c) What does the king have to know to set up these rules?"
+   },
+   "hints": [
+    {
+     "vi": "(a) So sánh $L_i(a,\\alpha)$ với $L_i(a,\\beta)$.",
+     "en": "(a) Compare $L_i(a,\\alpha)$ with $L_i(a,\\beta)$."
+    },
+    {
+     "vi": "(b) Quy nạp ngược: ai chịu trả $6$ để được nuôi đứa trẻ?",
+     "en": "(b) Backward induction: who is willing to pay $6$ to raise the child?"
+    }
+   ],
+   "solution": {
+    "vi": "(a) Không. $F(\\alpha)=\\{a\\}$, $F(\\beta)=\\{b\\}$. $L_A(a,\\alpha)=\\{a,b,c\\}=L_A(a,\\beta)$ và $L_B(a,\\alpha)=\\{a\\}\\subseteq\\{a,c\\}=L_B(a,\\beta)$. Nếu $F$ đơn điệu thì $a\\in F(\\beta)$, sai. Theo (c), không thể lệ nào mà ở mỗi trạng thái đều có cân bằng Nash thuần và mọi cân bằng như vậy đều giao con cho mẹ.\n\n(b) Ở $\\alpha$: $B$ phản đối thì được $4-6=-2<0$, nên $B$ đồng ý. $A$ nói của mình được $10$, nói của $B$ được $0$. $A$ được nuôi con, không ai nộp tiền. Ở $\\beta$: $B$ phản đối được $10-6=4>0$, nên $B$ phản đối. $A$ nói của mình thì mất $1$, nói của $B$ thì được $0$, nên nói thật. $B$ được nuôi con, không ai nộp tiền. Không có chỗ nào bàng quan, nên cân bằng ở mỗi trạng thái là duy nhất.\n\n(c) Chỉ cần một con số nằm hẳn giữa hai giá trị, $4<6<10$, và một khoản phạt dương cho $A$, không cần biết ai là mẹ. Kết quả ở (a) không cản thể lệ này vì khái niệm cân bằng đã đổi. Glazer và Ma (1989) nghiên cứu bài toán này.",
+    "en": "(a) No. $F(\\alpha)=\\{a\\}$ and $F(\\beta)=\\{b\\}$. $L_A(a,\\alpha)=\\{a,b,c\\}=L_A(a,\\beta)$ and $L_B(a,\\alpha)=\\{a\\}\\subseteq\\{a,c\\}=L_B(a,\\beta)$. If $F$ were monotonic, $a\\in F(\\beta)$, which is false. By (c), no rules have a pure Nash equilibrium in every state with all of them giving the child to the mother.\n\n(b) In $\\alpha$: objecting gives $B$ the payoff $4-6=-2<0$, so $B$ agrees. $A$ gets $10$ by saying hers and $0$ by saying $B$'s. $A$ raises the child and nobody pays. In $\\beta$: objecting gives $B$ the payoff $10-6=4>0$, so $B$ objects. Saying hers costs $A$ $1$, saying $B$'s gives $0$, so $A$ tells the truth. $B$ raises the child and nobody pays. There is no indifference anywhere, so the equilibrium in each state is unique.\n\n(c) Only a number strictly between the two values, $4<6<10$, and a positive fine for $A$; not who the mother is. The result in (a) does not rule out these rules because the equilibrium concept has changed. Glazer and Ma (1989) study this problem."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Hiệu ứng bánh cóc (ratchet effect).** Trong hai kỳ, mỗi kỳ người bán có một đơn vị dịch vụ với chi phí $0$. Người mua có giá trị $v\\in\\{1,2\\}$, như nhau ở hai kỳ, $P(v=2)=\\mu\\in(\\tfrac12,1)$. Kỳ hai có trọng số $\\beta>0$ với cả hai bên. Kỳ một, người bán cam kết được một cơ chế cho kỳ một: lời khai $z$ dẫn tới xác suất bán $q(z)\\in[0,1]$ và khoản trả $p(z)$. Kỳ hai, người bán đặt giá sau khi đã biết lời khai. (a) Nếu cam kết được cả hai kỳ, doanh thu lớn nhất là bao nhiêu? (b) Chứng minh nếu cả hai loại chắc chắn khai thật thì $q(2)-q(1)\\ge\\beta$, và doanh thu lớn nhất khi đó là $2\\mu+\\beta$. (c) Dựng một cân bằng mà loại $2$ khai sai với xác suất dương và người bán được nhiều hơn mức ở (b) khi $\\beta(2\\mu-1)>2(1-\\mu)$. (d) Cho $v$ nhận mọi giá trị trên một đoạn. Chứng minh với mọi $\\beta>0$, không cơ chế kỳ một nào làm mọi loại khai thật.",
+    "en": "**The ratchet effect.** In each of two periods a seller has one unit of a service at cost $0$. The buyer has value $v\\in\\{1,2\\}$, the same in both periods, with $P(v=2)=\\mu\\in(\\tfrac12,1)$. The second period has weight $\\beta>0$ for both sides. In period one the seller can commit to a mechanism for that period: a report $z$ leads to a sale with probability $q(z)\\in[0,1]$ and a payment $p(z)$. In period two the seller sets a price after seeing the report. (a) If the seller could commit for both periods, what is the largest revenue? (b) Show that if both types report truthfully with certainty then $q(2)-q(1)\\ge\\beta$, and that the largest revenue is then $2\\mu+\\beta$. (c) Construct an equilibrium in which type $2$ misreports with positive probability and the seller earns more than in (b) when $\\beta(2\\mu-1)>2(1-\\mu)$. (d) Let $v$ take all values in an interval. Show that for every $\\beta>0$ no period-one mechanism makes every type report truthfully."
+   },
+   "hints": [
+    {
+     "vi": "(b) Sau lời khai thật, giá kỳ hai bằng đúng $v$. Loại $2$ khai $1$ sẽ mua ở kỳ hai với giá $1$. Cộng hai ràng buộc IC.",
+     "en": "(b) After a truthful report the second-period price is exactly $v$. Type $2$ who reports $1$ buys in period two at price $1$. Add the two IC constraints."
+    },
+    {
+     "vi": "(c) Bán kỳ một với giá $2$. Chọn xác suất mua của loại $2$ sao cho sau khi thấy khách không mua, người bán bàng quan giữa giá $1$ và giá $2$.",
+     "en": "(c) Sell in period one at price $2$. Choose the probability that type $2$ buys so that after seeing no purchase the seller is indifferent between the prices $1$ and $2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Khi cam kết được, chỉ tổng lượng $Q=q_1+\\beta q_2\\in[0,1+\\beta]$ và tổng khoản trả quan trọng. Tham gia và IC cho $p(1)\\le Q(1)$, $p(2)\\le2Q(2)-Q(1)$, nên doanh thu không quá $2\\mu Q(2)+(1-2\\mu)Q(1)\\le2\\mu(1+\\beta)$. Giá $2$ ở cả hai kỳ đạt mức này.\n\n(b) Sau lời khai thật, người bán đặt giá $v$ và người mua không còn gì ở kỳ hai. Loại $2$ khai $1$ được thêm $\\beta(2-1)$; loại $1$ khai $2$ không mua ở kỳ hai. IC:\n$$2q(2)-p(2)\\ge2q(1)-p(1)+\\beta,\\qquad q(1)-p(1)\\ge q(2)-p(2).$$\nCộng lại: $q(2)-q(1)\\ge\\beta$, nên cần $\\beta\\le1$. Tham gia của loại $1$: $p(1)\\le q(1)$. Từ IC của loại $2$: $p(2)\\le2q(2)-q(1)-\\beta$. Doanh thu, cả hai kỳ, không quá\n$$\\mu\\,[2q(2)-q(1)-\\beta]+(1-\\mu)q(1)+\\beta[2\\mu+(1-\\mu)]=2\\mu q(2)-(2\\mu-1)q(1)+\\beta\\le2\\mu+\\beta.$$\nĐạt được với $q(2)=1$, $q(1)=0$, $p(1)=0$, $p(2)=2-\\beta$. IC của loại $1$ đúng vì $2-\\beta\\ge1$.\n\n(c) Kỳ một bán với giá $2$. Loại $1$ không mua. Loại $2$ mua với xác suất $r=\\frac{2\\mu-1}\\mu$. Sau khi không mua, xác suất của loại $2$ là $\\frac{\\mu(1-r)}{\\mu(1-r)+1-\\mu}=\\tfrac12$, nên người bán bàng quan giữa giá $1$ và giá $2$, và chọn $2$. Sau khi mua, giá cũng là $2$. Loại $2$ luôn được $0$ nên bàng quan. Doanh thu là $2\\mu r+2\\mu\\beta=2(2\\mu-1)+2\\mu\\beta$, hơn $2\\mu+\\beta$ đúng khi $\\beta(2\\mu-1)>2(1-\\mu)$. Với $\\mu=0{,}9$, $\\beta=1$: cam kết được $3{,}6$; cân bằng này $3{,}4$; khai thật $2{,}8$. Loại $2$ khai $1$ với xác suất $1-r=\\tfrac19$. Đây là hình ảnh của (d2). Theo hướng của Doval và Skreta, loại $2$ có thể luôn khai thật với một thiết bị chỉ báo cho người bán hai niềm tin: $1$ hoặc $\\tfrac12$.\n\n(d) Lặp lại (b) với hai loại $v>z$: khai thật ở cả hai loại cho $q(v)-q(z)\\ge\\beta$. Lấy $k+1$ loại $v_0<\\dots<v_k$ với $k\\beta>1$: cộng lại $q(v_k)-q(v_0)\\ge k\\beta>1$, trái với $q\\in[0,1]$.",
+    "en": "(a) With commitment only the total quantity $Q=q_1+\\beta q_2\\in[0,1+\\beta]$ and the total payment matter. Participation and IC give $p(1)\\le Q(1)$ and $p(2)\\le2Q(2)-Q(1)$, so revenue is at most $2\\mu Q(2)+(1-2\\mu)Q(1)\\le2\\mu(1+\\beta)$. The price $2$ in both periods attains this.\n\n(b) After a truthful report the seller charges $v$ and the buyer has nothing left in period two. Type $2$ who reports $1$ gains $\\beta(2-1)$; type $1$ who reports $2$ does not buy in period two. IC:\n$$2q(2)-p(2)\\ge2q(1)-p(1)+\\beta,\\qquad q(1)-p(1)\\ge q(2)-p(2).$$\nAdding, $q(2)-q(1)\\ge\\beta$, so $\\beta\\le1$ is needed. Participation of type $1$: $p(1)\\le q(1)$. IC of type $2$: $p(2)\\le2q(2)-q(1)-\\beta$. Revenue over both periods is at most\n$$\\mu\\,[2q(2)-q(1)-\\beta]+(1-\\mu)q(1)+\\beta[2\\mu+(1-\\mu)]=2\\mu q(2)-(2\\mu-1)q(1)+\\beta\\le2\\mu+\\beta.$$\nIt is attained at $q(2)=1$, $q(1)=0$, $p(1)=0$, $p(2)=2-\\beta$. IC of type $1$ holds because $2-\\beta\\ge1$.\n\n(c) Sell at price $2$ in period one. Type $1$ does not buy. Type $2$ buys with probability $r=\\frac{2\\mu-1}\\mu$. After no purchase the probability of type $2$ is $\\frac{\\mu(1-r)}{\\mu(1-r)+1-\\mu}=\\tfrac12$, so the seller is indifferent between the prices $1$ and $2$ and charges $2$. After a purchase the price is also $2$. Type $2$ always gets $0$, hence is indifferent. Revenue is $2\\mu r+2\\mu\\beta=2(2\\mu-1)+2\\mu\\beta$, which exceeds $2\\mu+\\beta$ exactly when $\\beta(2\\mu-1)>2(1-\\mu)$. For $\\mu=0.9$, $\\beta=1$: commitment earns $3.6$, this equilibrium $3.4$, truthful reports $2.8$. Type $2$ reports $1$ with probability $1-r=\\tfrac19$. This is (d2) at work. In the spirit of Doval and Skreta, type $2$ could always tell the truth to a device that gives the seller one of two beliefs: $1$ or $\\tfrac12$.\n\n(d) Repeat (b) for two types $v>z$: truthful reports by both give $q(v)-q(z)\\ge\\beta$. Take $k+1$ types $v_0<\\dots<v_k$ with $k\\beta>1$: adding up, $q(v_k)-q(v_0)\\ge k\\beta>1$, against $q\\in[0,1]$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Giá trị tương quan (Crémer và McLean).** Hai người mua có giá trị $1$ hoặc $2$, $P(1,1)=P(2,2)=0{,}4$, $P(1,2)=P(2,1)=0{,}1$. (a) Đấu giá giá thứ hai cho doanh thu và lợi ích kỳ vọng của mỗi loại bằng bao nhiêu? (b) Thêm một khoản phí $\\psi(z_j)$ chỉ phụ thuộc lời khai của người kia, sao cho khai thật vẫn là chiến lược trội và người bán lấy hết thặng dư. (c) Tổng quát, cho hai loại có xác suất bằng nhau và, khi biết loại của mình, người kia cùng loại với xác suất $p\\in(\\tfrac12,1)$. Tìm phí. Doanh thu lớn nhất khi $p=\\tfrac12$ (độc lập) là $1{,}5$. Điều gì xảy ra khi $p\\downarrow\\tfrac12$, và giả thiết nào của mô hình gánh kết quả này?",
+    "en": "**Correlated values (Crémer and McLean).** Two buyers have value $1$ or $2$, with $P(1,1)=P(2,2)=0.4$ and $P(1,2)=P(2,1)=0.1$. (a) What are the revenue of the second-price auction and the expected payoff of each type? (b) Add a fee $\\psi(z_j)$ that depends only on the report of the other buyer, so that the truth remains a dominant strategy and the seller extracts the whole surplus. (c) In general, let the two types be equally likely and, given one's own type, let the other buyer have the same type with probability $p\\in(\\tfrac12,1)$. Find the fee. The largest revenue at $p=\\tfrac12$ (independence) is $1.5$. What happens as $p\\downarrow\\tfrac12$, and which assumption of the model carries the result?"
+   },
+   "hints": [
+    {
+     "vi": "(b) Phí phải có kỳ vọng $0$ với loại $1$ và bằng lợi ích của loại $2$ với loại $2$. Hai loại có niềm tin khác nhau, nên đây là hệ hai phương trình khả nghịch.",
+     "en": "(b) The fee must have expectation $0$ for type $1$ and equal to the payoff of type $2$ for type $2$. The two types have different beliefs, so this is an invertible system of two equations."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Loại $1$ được $0$. Loại $2$ chỉ được $1$ khi người kia có giá trị $1$, xác suất $0{,}2$, nên được $0{,}2$. Doanh thu: $0{,}4\\cdot1+0{,}4\\cdot2+0{,}2\\cdot1=1{,}4$. Thặng dư là $0{,}4\\cdot1+0{,}6\\cdot2=1{,}6$, và $1{,}6-1{,}4=0{,}2$ đúng bằng tổng lợi ích của hai người mua, $2\\cdot\\tfrac12\\cdot0{,}2$.\n\n(b) $0{,}8\\psi(1)+0{,}2\\psi(2)=0$ và $0{,}2\\psi(1)+0{,}8\\psi(2)=0{,}2$ cho $\\psi(1)=-\\tfrac1{15}$, $\\psi(2)=\\tfrac4{15}$. Phí không phụ thuộc lời khai của chính mình nên không đổi động cơ. Mọi loại được đúng $0$, nên doanh thu là $1{,}6$.\n\n(c) $p\\psi(1)+(1-p)\\psi(2)=0$ và $(1-p)\\psi(1)+p\\psi(2)=1-p$ cho\n$$\\psi(1)=-\\frac{(1-p)^2}{2p-1},\\qquad\\psi(2)=\\frac{p(1-p)}{2p-1}.$$\nDoanh thu bằng thặng dư, $\\tfrac p2\\cdot1+(1-\\tfrac p2)\\cdot2=2-\\tfrac p2$. Khi $p\\downarrow\\tfrac12$ nó tiến tới $1{,}75$, trong khi tại $p=\\tfrac12$ mức cao nhất chỉ là $1{,}5$. Bước nhảy này được trả bằng các khoản cược lớn vô hạn: với $p=0{,}51$, $\\psi(2)\\approx12{,}5$ và $\\psi(1)\\approx-12$ cho một món hàng trị giá nhiều nhất $2$. Kết quả dựa vào việc người mua trung lập với rủi ro và chịu được mọi khoản lỗ sau khi biết kết quả.",
+    "en": "(a) Type $1$ gets $0$. Type $2$ gets $1$ only when the other buyer has value $1$, which has probability $0.2$, so the payoff is $0.2$. Revenue: $0.4\\cdot1+0.4\\cdot2+0.2\\cdot1=1.4$. The surplus is $0.4\\cdot1+0.6\\cdot2=1.6$, and $1.6-1.4=0.2$ equals the total payoff of the two buyers, $2\\cdot\\tfrac12\\cdot0.2$.\n\n(b) $0.8\\psi(1)+0.2\\psi(2)=0$ and $0.2\\psi(1)+0.8\\psi(2)=0.2$ give $\\psi(1)=-\\tfrac1{15}$, $\\psi(2)=\\tfrac4{15}$. The fee does not depend on one's own report, so incentives do not change. Every type gets exactly $0$, so revenue is $1.6$.\n\n(c) $p\\psi(1)+(1-p)\\psi(2)=0$ and $(1-p)\\psi(1)+p\\psi(2)=1-p$ give\n$$\\psi(1)=-\\frac{(1-p)^2}{2p-1},\\qquad\\psi(2)=\\frac{p(1-p)}{2p-1}.$$\nRevenue equals the surplus, $\\tfrac p2\\cdot1+(1-\\tfrac p2)\\cdot2=2-\\tfrac p2$. As $p\\downarrow\\tfrac12$ it tends to $1.75$, while at $p=\\tfrac12$ the most that can be earned is $1.5$. The jump is paid for with unboundedly large bets: at $p=0.51$, $\\psi(2)\\approx12.5$ and $\\psi(1)\\approx-12$ for an object worth at most $2$. The result relies on buyers who are risk neutral and can bear any loss after the outcome is known."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "maskin-sjostrom-2002",
+   "ch": "",
+   "section": "3.2",
+   "result": "Theorem 1 (monotonicity is necessary)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "maskin-sjostrom-2002",
+   "ch": "",
+   "section": "3.2",
+   "result": "Theorem 2 (sufficiency with no veto power)",
+   "pdf_page": null,
+   "printed_page": 249,
+   "status": "verified"
+  },
+  {
+   "source_id": "maskin-1999",
+   "ch": "",
+   "section": "",
+   "result": "Nash implementation and monotonicity",
+   "pdf_page": null,
+   "printed_page": 23,
+   "status": "to_check"
+  },
+  {
+   "source_id": "levin-optimal-auctions",
+   "ch": "",
+   "section": "",
+   "result": "Revelation principle",
+   "pdf_page": 3,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "bester-strausz-2001",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1077,
+   "status": "verified"
+  },
+  {
+   "source_id": "doval-skreta-2022",
+   "ch": "",
+   "section": "3",
+   "result": "Theorem 1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "green-laffont-1986",
+   "ch": "",
+   "section": "",
+   "result": "Characterization of the message structures for which truthful reports suffice",
+   "pdf_page": null,
+   "printed_page": 447,
+   "status": "to_check"
+  },
+  {
+   "source_id": "laffont-tirole-1988",
+   "ch": "",
+   "section": "4",
+   "result": "Proposition 1 (no separating equilibrium)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "cremer-mclean-1988",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1247,
+   "status": "verified"
+  },
+  {
+   "source_id": "glazer-ma-1989",
+   "ch": "",
+   "section": "",
+   "result": "A mechanism for King Solomon's problem",
+   "pdf_page": null,
+   "printed_page": 222,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$m_i(\\theta_i)$",
+   "meaning": {
+    "vi": "thông điệp (có thể ngẫu nhiên) mà loại $\\theta_i$ gửi",
+    "en": "the message, possibly random, sent by type $\\theta_i$"
+   }
+  },
+  {
+   "symbol": "$R(\\theta)$",
+   "meaning": {
+    "vi": "các thông điệp mà loại $\\theta$ có bằng chứng để gửi, trong (d1)",
+    "en": "the messages that type $\\theta$ has the evidence to send, in (d1)"
+   }
+  },
+  {
+   "symbol": "$t,\\ T(q)$",
+   "meaning": {
+    "vi": "khoản người chơi trả, và biểu giá",
+    "en": "the payment made by the agent, and the tariff"
+   }
+  }
+ ],
+ "viz": "revelation-principle"
+}

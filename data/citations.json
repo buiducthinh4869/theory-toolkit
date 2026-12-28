@@ -210,6 +210,106 @@
 "status": "verified"
 },
 {
+"card": "bayesian-nash",
+"source_id": "yildiz-2024",
+"ch": "",
+"section": "3.2",
+"result": "Fact 3.1, Corollary 3.1 (interim and ex ante equilibria, existence)",
+"pdf_page": null,
+"printed_page": 73,
+"status": "verified"
+},
+{
+"card": "bayesian-nash",
+"source_id": "yildiz-2024",
+"ch": "",
+"section": "9.1",
+"result": "Corollary 9.1 (agreeing to disagree)",
+"pdf_page": null,
+"printed_page": 269,
+"status": "verified"
+},
+{
+"card": "bayesian-nash",
+"source_id": "yildiz-2024",
+"ch": "",
+"section": "9.2",
+"result": "Theorem 9.4 (no trade)",
+"pdf_page": null,
+"printed_page": 280,
+"status": "verified"
+},
+{
+"card": "bayesian-nash",
+"source_id": "levin-bayesian",
+"ch": "",
+"section": "3, 4.1",
+"result": "Definition 3, Proposition 1 (BNE, public good with a privately known cost)",
+"pdf_page": 5,
+"printed_page": 5,
+"status": "verified"
+},
+{
+"card": "bayesian-nash",
+"source_id": "harsanyi-1973",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1,
+"status": "verified"
+},
+{
+"card": "bayesian-nash",
+"source_id": "athey-2001",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 861,
+"status": "verified"
+},
+{
+"card": "bayesian-nash",
+"source_id": "aumann-1976",
+"ch": "",
+"section": "",
+"result": "Proposition",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "bayesian-nash",
+"source_id": "milgrom-stokey-1982",
+"ch": "",
+"section": "",
+"result": "Theorem 1",
+"pdf_page": null,
+"printed_page": 21,
+"status": "verified"
+},
+{
+"card": "bayesian-nash",
+"source_id": "feddersen-pesendorfer-1998",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 23,
+"status": "verified"
+},
+{
+"card": "bayesian-nash",
+"source_id": "rubinstein-1989",
+"ch": "",
+"section": "",
+"result": "The electronic mail game",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "bellman-principle",
 "source_id": "acemoglu-2007",
 "ch": "",
@@ -1430,6 +1530,76 @@
 "status": "verified"
 },
 {
+"card": "global-games",
+"source_id": "morris-shin-2003",
+"ch": "",
+"section": "2.2",
+"result": "Proposition 2.1 (continuum of players, Laplacian threshold)",
+"pdf_page": null,
+"printed_page": 21,
+"status": "verified"
+},
+{
+"card": "global-games",
+"source_id": "morris-shin-2003",
+"ch": "",
+"section": "4.1",
+"result": "Risk dominance and noise independence in larger games",
+"pdf_page": null,
+"printed_page": 54,
+"status": "verified"
+},
+{
+"card": "global-games",
+"source_id": "angeletos-werning-2006",
+"ch": "",
+"section": "I, II",
+"result": "Proposition 1 (exogenous public signal), Proposition 3 (price)",
+"pdf_page": null,
+"printed_page": 1724,
+"status": "verified"
+},
+{
+"card": "global-games",
+"source_id": "carlsson-van-damme-1993",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 989,
+"status": "verified"
+},
+{
+"card": "global-games",
+"source_id": "levin-global-games",
+"ch": "",
+"section": "1",
+"result": "Proposition 1 (two-player investment game)",
+"pdf_page": null,
+"printed_page": 2,
+"status": "verified"
+},
+{
+"card": "global-games",
+"source_id": "morris-shin-1998",
+"ch": "",
+"section": "",
+"result": "Unique threshold for currency attacks",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "global-games",
+"source_id": "goldstein-pauzner-2005",
+"ch": "",
+"section": "",
+"result": "Unique threshold for bank runs",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "gorman-aggregation",
 "source_id": "ocw-14121-l5",
 "ch": "",
@@ -2410,6 +2580,66 @@
 "status": "verified"
 },
 {
+"card": "myerson-satterthwaite",
+"source_id": "myerson-satterthwaite-1983",
+"ch": "",
+"section": "",
+"result": "Corollary 1 (impossibility)",
+"pdf_page": null,
+"printed_page": 273,
+"status": "verified"
+},
+{
+"card": "myerson-satterthwaite",
+"source_id": "myerson-satterthwaite-1983",
+"ch": "",
+"section": "",
+"result": "Smallest lump-sum subsidy; uniform example with 1/4",
+"pdf_page": null,
+"printed_page": 272,
+"status": "verified"
+},
+{
+"card": "myerson-satterthwaite",
+"source_id": "cramton-gibbons-klemperer-1987",
+"ch": "",
+"section": "",
+"result": "Theorem 1, Propositions 1 and 2",
+"pdf_page": null,
+"printed_page": 619,
+"status": "verified"
+},
+{
+"card": "myerson-satterthwaite",
+"source_id": "rustichini-satterthwaite-williams-1994",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1041,
+"status": "verified"
+},
+{
+"card": "myerson-satterthwaite",
+"source_id": "hagerty-rogerson-1987",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "myerson-satterthwaite",
+"source_id": "chatterjee-samuelson-1983",
+"ch": "",
+"section": "",
+"result": "Linear equilibrium of the double auction",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "perron-frobenius",
 "source_id": "qe-eigen-2",
 "ch": "",
@@ -2950,6 +3180,176 @@
 "status": "to_check"
 },
 {
+"card": "revelation-principle",
+"source_id": "maskin-sjostrom-2002",
+"ch": "",
+"section": "3.2",
+"result": "Theorem 1 (monotonicity is necessary)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "revelation-principle",
+"source_id": "maskin-sjostrom-2002",
+"ch": "",
+"section": "3.2",
+"result": "Theorem 2 (sufficiency with no veto power)",
+"pdf_page": null,
+"printed_page": 249,
+"status": "verified"
+},
+{
+"card": "revelation-principle",
+"source_id": "maskin-1999",
+"ch": "",
+"section": "",
+"result": "Nash implementation and monotonicity",
+"pdf_page": null,
+"printed_page": 23,
+"status": "to_check"
+},
+{
+"card": "revelation-principle",
+"source_id": "levin-optimal-auctions",
+"ch": "",
+"section": "",
+"result": "Revelation principle",
+"pdf_page": 3,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "revelation-principle",
+"source_id": "bester-strausz-2001",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1077,
+"status": "verified"
+},
+{
+"card": "revelation-principle",
+"source_id": "doval-skreta-2022",
+"ch": "",
+"section": "3",
+"result": "Theorem 1",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "revelation-principle",
+"source_id": "green-laffont-1986",
+"ch": "",
+"section": "",
+"result": "Characterization of the message structures for which truthful reports suffice",
+"pdf_page": null,
+"printed_page": 447,
+"status": "to_check"
+},
+{
+"card": "revelation-principle",
+"source_id": "laffont-tirole-1988",
+"ch": "",
+"section": "4",
+"result": "Proposition 1 (no separating equilibrium)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "revelation-principle",
+"source_id": "cremer-mclean-1988",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1247,
+"status": "verified"
+},
+{
+"card": "revelation-principle",
+"source_id": "glazer-ma-1989",
+"ch": "",
+"section": "",
+"result": "A mechanism for King Solomon's problem",
+"pdf_page": null,
+"printed_page": 222,
+"status": "to_check"
+},
+{
+"card": "revenue-equivalence",
+"source_id": "levin-auctions",
+"ch": "",
+"section": "1.4",
+"result": "Theorem 1 (revenue equivalence)",
+"pdf_page": 5,
+"printed_page": 5,
+"status": "verified"
+},
+{
+"card": "revenue-equivalence",
+"source_id": "levin-auctions",
+"ch": "",
+"section": "1.2",
+"result": "Proposition 1 (second price: truthful bidding is dominant)",
+"pdf_page": 2,
+"printed_page": 2,
+"status": "verified"
+},
+{
+"card": "revenue-equivalence",
+"source_id": "milgrom-weber-1982",
+"ch": "",
+"section": "5",
+"result": "Theorem 15 (second price at least first price), Theorem 11, p. 1105 (English at least second price)",
+"pdf_page": null,
+"printed_page": 1109,
+"status": "verified"
+},
+{
+"card": "revenue-equivalence",
+"source_id": "milgrom-weber-1982",
+"ch": "",
+"section": "8",
+"result": "Risk aversion with independent private values",
+"pdf_page": null,
+"printed_page": 1114,
+"status": "verified"
+},
+{
+"card": "revenue-equivalence",
+"source_id": "maskin-riley-2000",
+"ch": "",
+"section": "4",
+"result": "Propositions 4.3 to 4.5 (rankings in both directions)",
+"pdf_page": null,
+"printed_page": 427,
+"status": "verified"
+},
+{
+"card": "revenue-equivalence",
+"source_id": "bulow-klemperer-1996",
+"ch": "",
+"section": "4",
+"result": "Theorem (N+1 bidders without a reserve)",
+"pdf_page": null,
+"printed_page": 9,
+"status": "verified"
+},
+{
+"card": "revenue-equivalence",
+"source_id": "guerre-perrigne-vuong-2000",
+"ch": "",
+"section": "",
+"result": "Inversion of the first-order condition",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "risk-aversion",
 "source_id": "levin-uncertainty",
 "ch": "",
@@ -3248,6 +3648,96 @@
 "pdf_page": 4,
 "printed_page": 4,
 "status": "verified"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "osborne-rubinstein-1994",
+"ch": "",
+"section": "12.1, 12.2",
+"result": "Definitions 222.1, 224.1, 224.2, 225.1; Example 225.2 (Selten's horse)",
+"pdf_page": null,
+"printed_page": 222,
+"status": "verified"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "osborne-rubinstein-1994",
+"ch": "",
+"section": "12.2",
+"result": "Exercise 227.1 (one-deviation property), Example 226.2 (two trees)",
+"pdf_page": null,
+"printed_page": 226,
+"status": "verified"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "osborne-rubinstein-1994",
+"ch": "",
+"section": "12.5",
+"result": "Proposition 251.2, Corollary 253.2 (existence)",
+"pdf_page": null,
+"printed_page": 251,
+"status": "verified"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "kreps-wilson-1982",
+"ch": "",
+"section": "",
+"result": "Sequential equilibrium, existence, relation to perfect equilibrium",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "blume-zame-1994",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 783,
+"status": "verified"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "hendon-jacobsen-sloth-1996",
+"ch": "",
+"section": "",
+"result": "Abstract of the working paper version",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "kreps-wilson-reputation-1982",
+"ch": "",
+"section": "",
+"result": "Equilibrium of the chain store game with a small prior on the tough type",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "yildiz-2024",
+"ch": "",
+"section": "4.1, 4.6",
+"result": "Definitions 4.4 to 4.6; forward induction",
+"pdf_page": null,
+"printed_page": 104,
+"status": "verified"
+},
+{
+"card": "sequential-equilibrium",
+"source_id": "selten-1975",
+"ch": "",
+"section": "",
+"result": "Perfect equilibrium, existence",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
 },
 {
 "card": "signaling-spence",
@@ -3885,6 +4375,66 @@
 "ch": "",
 "section": "Chapter 4",
 "result": "",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "vcg",
+"source_id": "holmstrom-1979-groves",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1137,
+"status": "verified"
+},
+{
+"card": "vcg",
+"source_id": "ausubel-milgrom-2006",
+"ch": "",
+"section": "3",
+"result": "Theorem 2 (uniqueness of VCG)",
+"pdf_page": 7,
+"printed_page": 7,
+"status": "verified"
+},
+{
+"card": "vcg",
+"source_id": "ausubel-milgrom-2006",
+"ch": "",
+"section": "4",
+"result": "Low and nonmonotonic revenue, collusion by losers",
+"pdf_page": 11,
+"printed_page": 11,
+"status": "verified"
+},
+{
+"card": "vcg",
+"source_id": "edelman-ostrovsky-schwarz-2007",
+"ch": "",
+"section": "II, III",
+"result": "Remark 3 (truth-telling is not dominant), Theorem 1",
+"pdf_page": null,
+"printed_page": 11,
+"status": "verified"
+},
+{
+"card": "vcg",
+"source_id": "harstad-mechanism-notes",
+"ch": "",
+"section": "",
+"result": "VCG, budget balance, expected externality mechanism",
+"pdf_page": 10,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "vcg",
+"source_id": "daspremont-gerard-varet-1979",
+"ch": "",
+"section": "",
+"result": "Expected externality payments",
 "pdf_page": null,
 "printed_page": null,
 "status": "to_check"

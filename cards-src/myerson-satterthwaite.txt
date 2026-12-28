@@ -1,0 +1,283 @@
+@@ id myerson-satterthwaite | myerson-satterthwaite | 2 | 2.4 | 8 | revenue-equivalence vcg
+@@ title
+Định lý Myerson–Satterthwaite
+===
+The Myerson–Satterthwaite theorem
+@@ hook
+Một người có mảnh đất, một người muốn mua. Chỉ người bán biết mình cần ít nhất bao nhiêu, chỉ người mua biết mình trả được tối đa bao nhiêu. Có thể lệ thương lượng nào luôn đi tới giao dịch mỗi khi giao dịch có lợi cho cả hai không?
+===
+One person owns a plot of land and another wants to buy it. Only the seller knows the least they would accept, only the buyer knows the most they would pay. Is there a bargaining procedure that always leads to trade whenever trade benefits both?
+@@ intuition
+Người mua muốn giả vờ không cần lắm, người bán muốn giả vờ quý món hàng. Muốn họ nói thật, phải để lại cho mỗi bên một phần lợi ích. Nếu giao dịch luôn xảy ra khi có lợi, phần phải để lại cho người mua là toàn bộ lợi ích họ tạo thêm, và phần của người bán cũng vậy.
+
+Nhưng cả hai cùng tạo ra một lợi ích duy nhất. Không thể trả nó hai lần nếu không có tiền từ bên ngoài. Vì vậy phải bỏ bớt: những giao dịch có lợi ích nhỏ không xảy ra, để không ai còn muốn nói dối quá nhiều.
+
+Điều gây khó là toàn bộ tài sản nằm ở một phía. Nếu mỗi người giữ sẵn một nửa, không ai chắc mình sẽ là bên mua hay bên bán, nên nói quá hay nói bớt đều nguy hiểm, và chia lại tài sản một cách hiệu quả lại làm được.
+===
+The buyer wants to pretend to need the good less, the seller wants to pretend to value it more. To make them honest, each side has to be left with a share of the gain. If trade always happens when it is beneficial, the share that must be left to the buyer is the whole gain that the buyer adds, and the same holds for the seller.
+
+But together they create one gain only. It cannot be paid out twice without money from outside. So something has to be given up: trades with a small gain do not take place, so that lying becomes less attractive.
+
+The difficulty comes from having the whole asset on one side. If each person already holds half, nobody is sure of ending up as buyer or as seller, both exaggeration and understatement are risky, and an efficient reallocation becomes possible.
+@@ def bài toán trao đổi song phương | bilateral trade
+Người bán có một món hàng và giá trị giữ lại $c$, phân phối $G$ trên $[\underline c,\bar c]$. Người mua có giá trị $v$, phân phối $F$ trên $[\underline v,\bar v]$. $c$ và $v$ độc lập, là thông tin riêng, có mật độ $g,f$ liên tục và dương trên hai đoạn. Ngoài hai đoạn, $F,G$ bằng $0$ hoặc $1$. Cơ chế trực tiếp cho xác suất giao dịch $x(v,c)\in[0,1]$, người mua trả $p(v,c)$, người bán nhận $s(v,c)$. Hai bên trung lập với rủi ro: lợi ích so với không giao dịch là $vx-p$ và $s-cx$.
+===
+The seller has one object and a reservation value $c$ with distribution $G$ on $[\underline c,\bar c]$. The buyer has value $v$ with distribution $F$ on $[\underline v,\bar v]$. $c$ and $v$ are independent and private, with densities $g,f$ that are continuous and positive on the two intervals. Outside the intervals $F,G$ equal $0$ or $1$. A direct mechanism specifies the probability of trade $x(v,c)\in[0,1]$, the buyer's payment $p(v,c)$ and the seller's receipt $s(v,c)$. Both sides are risk neutral: their gains relative to no trade are $vx-p$ and $s-cx$.
+@@ def các yêu cầu | requirements
+*Hiệu quả:* $x=1$ khi $v>c$, $x=0$ khi $v<c$. *Tham gia tự nguyện (interim):* mỗi loại, khi đã biết giá trị của mình, có lợi ích kỳ vọng $U_b(v)\ge0$, $U_s(c)\ge0$. *Không trợ cấp:* $E[s-p]\le0$. Khoản $E[s-p]$ là trợ cấp kỳ vọng từ bên ngoài.
+===
+*Efficiency:* $x=1$ when $v>c$ and $x=0$ when $v<c$. *Voluntary participation (interim):* every type, knowing its own value, has expected gain $U_b(v)\ge0$, $U_s(c)\ge0$. *No subsidy:* $E[s-p]\le0$. The number $E[s-p]$ is the expected subsidy from outside.
+@@ statement
+(a) **Trợ cấp nhỏ nhất.** Trong mọi cơ chế BIC và hiệu quả,
+$$E[s-p]=U_b(\underline v)+U_s(\bar c)+S,\qquad S=\int_{\max\{\underline v,\underline c\}}^{\min\{\bar v,\bar c\}}G(t)\,(1-F(t))\,dt.$$
+Có cơ chế BIC, hiệu quả, tự nguyện với trợ cấp kỳ vọng đúng bằng $S$, và không cơ chế nào như vậy cần ít hơn.
+
+(b) **Định lý Myerson–Satterthwaite.** Nếu phần trong của $[\underline v,\bar v]$ và $[\underline c,\bar c]$ giao nhau thì $S>0$. Vậy không cơ chế nào vừa BIC, vừa hiệu quả, vừa tự nguyện, vừa không cần trợ cấp. Với hai phân phối đều trên $[0,1]$, $S=\tfrac16$, bằng toàn bộ lợi ích kỳ vọng của giao dịch.
+
+(c) **Tốt thứ hai, phân phối đều trên $[0,1]$.** Trong các cơ chế BIC, tự nguyện, không trợ cấp, lợi ích kỳ vọng lớn nhất là $\tfrac9{64}$, đạt được khi giao dịch đúng khi $v\ge c+\tfrac14$. Cân bằng tuyến tính của đấu giá hai phía với giá bằng trung bình hai lời đề nghị thực hiện quy tắc này (Chatterjee và Samuelson 1983).
+
+(d) **Quyền sở hữu khác.** Hai người có giá trị độc lập, đều trên $[0,1]$, người 1 giữ phần $r$ và người 2 giữ phần $1-r$ của tài sản. Có cơ chế BIC, tự nguyện, luôn cân bằng ngân sách và giao cả tài sản cho người có giá trị cao hơn khi và chỉ khi
+$$\Big|r-\frac12\Big|\le\frac1{2\sqrt3}\approx0{,}289.$$
+Với $n$ người và phân phối chung tổng quát, sở hữu đều luôn giải thể được hiệu quả, còn một chủ duy nhất thì không (Cramton, Gibbons và Klemperer 1987). (Phần tổng quát: trích dẫn.)
+
+(e) **Nhiều người giao dịch.** Trong đấu giá hai phía với $m$ người mua và $m$ người bán, giá trị riêng độc lập, mức nói sai ở các cân bằng mà Rustichini, Satterthwaite và Williams (1994) xét là $O(1/m)$ và phần lợi ích bị mất là $O(1/m^2)$. Phải loại các cân bằng không bao giờ giao dịch, vốn tồn tại với mọi $m$. (Trích dẫn.)
+===
+(a) **The smallest subsidy.** In every BIC and efficient mechanism,
+$$E[s-p]=U_b(\underline v)+U_s(\bar c)+S,\qquad S=\int_{\max\{\underline v,\underline c\}}^{\min\{\bar v,\bar c\}}G(t)\,(1-F(t))\,dt.$$
+Some BIC, efficient and voluntary mechanism has expected subsidy exactly $S$, and no such mechanism needs less.
+
+(b) **Myerson–Satterthwaite theorem.** If the interiors of $[\underline v,\bar v]$ and $[\underline c,\bar c]$ intersect, then $S>0$. So no mechanism is at once BIC, efficient, voluntary and free of subsidies. With both distributions uniform on $[0,1]$, $S=\tfrac16$, the entire expected gain from trade.
+
+(c) **Second best, uniform on $[0,1]$.** Among BIC, voluntary mechanisms without subsidy, the largest expected gain is $\tfrac9{64}$, attained by trading exactly when $v\ge c+\tfrac14$. The linear equilibrium of the double auction whose price is the average of the two offers implements this rule (Chatterjee and Samuelson 1983).
+
+(d) **Other property rights.** Two people have values independent and uniform on $[0,1]$; person 1 owns the share $r$ and person 2 the share $1-r$ of an asset. There is a mechanism that is BIC, voluntary, always budget balanced and gives the whole asset to the higher value if and only if
+$$\Big|r-\frac12\Big|\le\frac1{2\sqrt3}\approx0.289.$$
+With $n$ people and a general common distribution, equal ownership can always be dissolved efficiently and a single owner cannot (Cramton, Gibbons and Klemperer 1987). (General part: cited.)
+
+(e) **Many traders.** In a double auction with $m$ buyers and $m$ sellers and independent private values, misreporting in the equilibria studied by Rustichini, Satterthwaite and Williams (1994) is $O(1/m)$ and the loss of gains is $O(1/m^2)$. Equilibria without any trade, which exist for every $m$, have to be left out. (Cited.)
+@@ cond overlap | Hai khoảng giá trị giao nhau ở phần trong | The two ranges of values overlap in their interiors
+@@ role
+Làm cho $G(t)(1-F(t))>0$ trên một đoạn: có những mức $t$ mà $c<t$ và $v>t$ đều có thể xảy ra nhưng không điều nào chắc chắn.
+===
+It makes $G(t)(1-F(t))>0$ on an interval: at some levels $t$ both $c<t$ and $v>t$ are possible, while neither is certain.
+@@ counter
+$c$ đều trên $[0,1]$, $v$ đều trên $[1{,}25;\,2{,}25]$. Giá niêm yết $1{,}125$: ai cũng đồng ý, giao dịch luôn xảy ra và luôn có lợi. Công thức cho $S=\int_{1{,}25}^1dt=-0{,}25$: có thể thu về $0{,}25$ mà vẫn hiệu quả.
+===
+$c$ is uniform on $[0,1]$ and $v$ on $[1.25,\,2.25]$. At the posted price $1.125$ everyone agrees; trade always happens and is always beneficial. The formula gives $S=\int_{1.25}^1dt=-0.25$: $0.25$ can be collected without losing efficiency.
+@@ cond extreme | Một bên giữ toàn bộ tài sản | One side owns the whole asset
+@@ role
+Người mua luôn muốn nói thấp, người bán luôn muốn nói cao. Loại khó thuyết phục nhất nằm ở đầu mút của mỗi khoảng.
+===
+The buyer always wants to understate and the seller to overstate. The type that is hardest to persuade sits at the end of each range.
+@@ counter
+Hai phân phối đều trên $[0,1]$, mỗi người giữ một nửa. Tổng trợ cấp cần là $(r-\tfrac12)^2-\tfrac1{12}=-\tfrac1{12}$: dư chứ không thiếu. Bài tập 2 cho một thể lệ cụ thể: mỗi người trả giá kín, người trả cao hơn mua nửa kia và nộp cho người thua một nửa giá mình trả.
+===
+Both distributions are uniform on $[0,1]$ and each person owns half. The subsidy needed is $(r-\tfrac12)^2-\tfrac1{12}=-\tfrac1{12}$: a surplus rather than a deficit. Exercise 2 gives concrete rules: sealed bids, and the higher bidder buys the other half and pays the loser half of the winning bid.
+@@ weaker
+Không cần chia đều. Với hai người và phân phối đều, mọi tỷ lệ từ $21{,}1\%$ tới $78{,}9\%$ đều được.
+===
+Shares need not be equal. With two people and uniform values, every share between $21.1\%$ and $78.9\%$ works.
+@@ cond - | Mật độ dương trên cả đoạn | Positive density on the whole intervals
+@@ role
+Để lợi ích của mọi loại được xác định bằng tích phân (thẻ Tương đương doanh thu, điều kiện 4).
+===
+It lets the gain of every type be pinned down by an integral (card on revenue equivalence, condition 4).
+@@ counter
+$c\in\{2,6\}$, $v\in\{1,5\}$, các xác suất dương bất kỳ. Hai khoảng $[2,6]$ và $[1,5]$ giao nhau, nhưng giao dịch chỉ có lợi khi $c=2$, $v=5$. Giá niêm yết $3$ cho đúng kết quả đó, không cần trợ cấp.
+===
+$c\in\{2,6\}$ and $v\in\{1,5\}$ with any positive probabilities. The ranges $[2,6]$ and $[1,5]$ overlap, but trade is beneficial only when $c=2$ and $v=5$. The posted price $3$ delivers exactly this without a subsidy.
+@@ cond - | Được từ chối sau khi đã biết giá trị của mình | The right to refuse after learning one's own value
+@@ role
+Cho $U_b(\underline v)\ge0$ và $U_s(\bar c)\ge0$ trong (a).
+===
+It gives $U_b(\underline v)\ge0$ and $U_s(\bar c)\ge0$ in (a).
+@@ counter
+Hai phân phối đều trên $[0,1]$, hợp đồng ký trước khi hai bên biết $v$ và $c$. Khoản trả ngoại ứng kỳ vọng (thẻ VCG, phần (e)) hiệu quả, BIC, cân bằng ngân sách, và chia được lợi ích ex ante thành $\tfrac1{12}$ cho mỗi bên. Cả hai muốn ký. Nhưng $E[U_b]=U_b(0)+\tfrac16$, nên $U_b(0)=-\tfrac1{12}$: người mua sau đó biết $v=0$ sẽ muốn rút.
+===
+Both distributions are uniform on $[0,1]$ and the contract is signed before the two sides learn $v$ and $c$. Expected externality payments (card on VCG, part (e)) are efficient, BIC and budget balanced, and can split the ex ante gain into $\tfrac1{12}$ each. Both want to sign. But $E[U_b]=U_b(0)+\tfrac16$, so $U_b(0)=-\tfrac1{12}$: a buyer who then learns that $v=0$ wants to leave.
+@@ sketch
+Tương đương lợi ích cho biết phải để lại bao nhiêu cho mỗi bên khi giao dịch hiệu quả. Cộng hai phần rồi trừ lợi ích có thật, phần thiếu là một tích phân dương. Với tốt thứ hai, gộp ràng buộc ngân sách vào mục tiêu bằng một nhân tử rồi tối đa hóa từng điểm. Với sở hữu chung, loại khó nhất nằm giữa khoảng, nên phần phải để lại nhỏ hơn.
+===
+Payoff equivalence says how much must be left to each side when trade is efficient. Add the two shares and subtract the gain that exists: the shortfall is a positive integral. For the second best, put the budget constraint into the objective with a multiplier and maximize pointwise. With shared ownership the hardest type lies inside the range, so less has to be left.
+@@ step 3
+**Bước 1.** Công thức trong (a).
+--
+Khi giao dịch hiệu quả, người mua có giá trị $v$ giao dịch với xác suất $G(v)$, người bán có $c$ với xác suất $1-F(c)$ (hòa có xác suất $0$). Theo thẻ Tương đương doanh thu, phần (a), với lợi ích $vx-p$ và $-cx+s$:
+$$U_b(v)=U_b(\underline v)+\int_{\underline v}^vG(t)\,dt,\qquad U_s(c)=U_s(\bar c)+\int_c^{\bar c}(1-F(t))\,dt.$$
+Lấy kỳ vọng và đổi thứ tự tích phân:
+$$E[U_b]=U_b(\underline v)+\int_{\underline v}^{\bar v}G(1-F)\,dt,\qquad E[U_s]=U_s(\bar c)+\int_{\underline c}^{\bar c}G(1-F)\,dt.$$
+Lợi ích của giao dịch là $E[(v-c)^+]=\int P(c<t<v)\,dt=\int_{\underline c}^{\bar v}G(1-F)\,dt$ khi $\underline c\le\bar v$. Vì $E[U_b]+E[U_s]=E[(v-c)^+]+E[s-p]$, trợ cấp là
+$$U_b(\underline v)+U_s(\bar c)+\int_{\underline v}^{\bar v}+\int_{\underline c}^{\bar c}-\int_{\underline c}^{\bar v}G(1-F)\,dt=U_b(\underline v)+U_s(\bar c)+\int_{\underline v}^{\bar c}G(1-F)\,dt,$$
+theo quy tắc cộng các đoạn tích phân (tích phân có dấu khi $\underline v>\bar c$). $G=0$ dưới $\underline c$ và $1-F=0$ trên $\bar v$, nên cận có thể thay bằng $\max\{\underline v,\underline c\}$ và $\min\{\bar v,\bar c\}$ khi hai đoạn giao nhau hoặc khi $\underline v\ge\bar c$ (khi đó hai cận vẫn là $\underline v$, $\bar c$). Nếu $\underline c>\bar v$ thì không bao giờ có giao dịch và trợ cấp là $U_b(\underline v)+U_s(\bar c)$; quy ước $S=0$, đúng với công thức vì tích hàm bằng $0$.
+===
+**Step 1.** The formula in (a).
+--
+With efficient trade, a buyer with value $v$ trades with probability $G(v)$ and a seller with $c$ with probability $1-F(c)$ (ties have probability $0$). By the card on revenue equivalence, part (a), with gains $vx-p$ and $-cx+s$,
+$$U_b(v)=U_b(\underline v)+\int_{\underline v}^vG(t)\,dt,\qquad U_s(c)=U_s(\bar c)+\int_c^{\bar c}(1-F(t))\,dt.$$
+Take expectations and exchange the order of integration:
+$$E[U_b]=U_b(\underline v)+\int_{\underline v}^{\bar v}G(1-F)\,dt,\qquad E[U_s]=U_s(\bar c)+\int_{\underline c}^{\bar c}G(1-F)\,dt.$$
+The gain from trade is $E[(v-c)^+]=\int P(c<t<v)\,dt=\int_{\underline c}^{\bar v}G(1-F)\,dt$ when $\underline c\le\bar v$. Since $E[U_b]+E[U_s]=E[(v-c)^+]+E[s-p]$, the subsidy is
+$$U_b(\underline v)+U_s(\bar c)+\int_{\underline v}^{\bar v}+\int_{\underline c}^{\bar c}-\int_{\underline c}^{\bar v}G(1-F)\,dt=U_b(\underline v)+U_s(\bar c)+\int_{\underline v}^{\bar c}G(1-F)\,dt,$$
+by adding up intervals of integration (the integral is signed when $\underline v>\bar c$). $G=0$ below $\underline c$ and $1-F=0$ above $\bar v$, so the limits can be replaced by $\max\{\underline v,\underline c\}$ and $\min\{\bar v,\bar c\}$ when the intervals meet, or when $\underline v\ge\bar c$ (the limits are then still $\underline v$ and $\bar c$). If $\underline c>\bar v$ there is never any trade and the subsidy is $U_b(\underline v)+U_s(\bar c)$; the formula gives $S=0$, because the integrand is $0$.
+@@ step 1,3,4
+**Bước 2.** Phần còn lại của (a), và (b).
+--
+Tham gia tự nguyện cho $U_b(\underline v)\ge0$, $U_s(\bar c)\ge0$, nên trợ cấp ít nhất là $S$. Để đạt $S$: xác suất $G(v)$ không giảm theo $v$ và $1-F(c)$ không tăng theo $c$, nên các khoản trả kỳ vọng $vG(v)-\int_{\underline v}^vG$ và $c(1-F(c))+\int_c^{\bar c}(1-F)$ làm cơ chế BIC với $U_b(\underline v)=U_s(\bar c)=0$ (thẻ Virtual value và ironing, phần (a), áp dụng cho người bán với loại $-c$). Khi đó mọi loại có lợi ích không âm.
+
+(b) Nếu hai phần trong giao nhau, hai cận tạo thành một đoạn có độ dài dương. Với $t$ ở trong đoạn đó, $t>\underline c$ nên $G(t)>0$, và $t<\bar v$ nên $F(t)<1$, vì mật độ dương. Vậy $S>0$. Phân phối đều: $\int_0^1t(1-t)\,dt=\tfrac16$, và $E[(v-c)^+]$ là cùng tích phân đó.
+
+*Liên hệ với VCG.* Cơ chế pivot cho mỗi bên toàn bộ $(v-c)^+$ và thâm hụt $(v-c)^+$. $S$ là mức thâm hụt kỳ vọng đó trừ đi phần có thể thu trước mà loại $\underline v$ và $\bar c$ vẫn chịu tham gia.
+===
+**Step 2.** The rest of (a), and (b).
+--
+Voluntary participation gives $U_b(\underline v)\ge0$ and $U_s(\bar c)\ge0$, so the subsidy is at least $S$. To attain $S$: the probability $G(v)$ is nondecreasing in $v$ and $1-F(c)$ is nonincreasing in $c$, so the expected payments $vG(v)-\int_{\underline v}^vG$ and $c(1-F(c))+\int_c^{\bar c}(1-F)$ make the mechanism BIC with $U_b(\underline v)=U_s(\bar c)=0$ (card on virtual values and ironing, part (a), applied to the seller with type $-c$). Every type then has a nonnegative gain.
+
+(b) If the interiors intersect, the two limits form an interval of positive length. For $t$ inside it, $t>\underline c$ gives $G(t)>0$ and $t<\bar v$ gives $F(t)<1$, because the densities are positive. So $S>0$. Uniform case: $\int_0^1t(1-t)\,dt=\tfrac16$, and $E[(v-c)^+]$ is the same integral.
+
+*Link with VCG.* The pivot mechanism gives each side the whole $(v-c)^+$ and has deficit $(v-c)^+$. $S$ is this expected deficit minus what can be charged in advance while types $\underline v$ and $\bar c$ still take part.
+@@ step 1,3,4
+**Bước 3.** (c), chặn trên và quy tắc tối ưu.
+--
+Với quy tắc $x$ bất kỳ, tính như ở thẻ Virtual value và ironing, phần (b), cho cả hai phía:
+$$E[p-s]=E\big[x\,(2v-1-2c)\big]-U_b(0)-U_s(1),$$
+vì $v-\frac{1-F}f=2v-1$ và $c+\frac Gg=2c$. Không trợ cấp và tự nguyện cho $E[x(2v-1-2c)]\ge0$. Do đó
+$$E[x(v-c)]\le E\big[x\big((v-c)+\tfrac12(2v-1-2c)\big)\big]=E\big[x\,(2(v-c)-\tfrac12)\big]\le E\big[x^*(2(v-c)-\tfrac12)\big],$$
+với $x^*=1$ khi $v-c\ge\tfrac14$ và $0$ nếu không. Hiệu $D=v-c$ có mật độ $1-D$ trên $[0,1]$, nên
+$$E[x^*(2D-1)]=\int_{1/4}^1(2D-1)(1-D)\,dD=0,\qquad E[x^*D]=\int_{1/4}^1D(1-D)\,dD=\frac9{64}.$$
+Vậy vế phải của chặn bằng $E[x^*D]=\tfrac9{64}$. Quy tắc $x^*$ đơn điệu theo $v$ và $c$, nên có khoản trả làm nó BIC với $U_b(0)=U_s(1)=0$, và trợ cấp khi đó bằng $0$. Chặn đạt được. (Nhân tử $\tfrac12$ là giá bóng của ràng buộc ngân sách.)
+===
+**Step 3.** (c), upper bound and optimal rule.
+--
+For any rule $x$, computing as in the card on virtual values and ironing, part (b), for both sides,
+$$E[p-s]=E\big[x\,(2v-1-2c)\big]-U_b(0)-U_s(1),$$
+because $v-\frac{1-F}f=2v-1$ and $c+\frac Gg=2c$. No subsidy and voluntary participation give $E[x(2v-1-2c)]\ge0$. Hence
+$$E[x(v-c)]\le E\big[x\big((v-c)+\tfrac12(2v-1-2c)\big)\big]=E\big[x\,(2(v-c)-\tfrac12)\big]\le E\big[x^*(2(v-c)-\tfrac12)\big],$$
+where $x^*=1$ if $v-c\ge\tfrac14$ and $0$ otherwise. The difference $D=v-c$ has density $1-D$ on $[0,1]$, so
+$$E[x^*(2D-1)]=\int_{1/4}^1(2D-1)(1-D)\,dD=0,\qquad E[x^*D]=\int_{1/4}^1D(1-D)\,dD=\frac9{64}.$$
+So the right side of the bound equals $E[x^*D]=\tfrac9{64}$. The rule $x^*$ is monotone in $v$ and $c$, so some payments make it BIC with $U_b(0)=U_s(1)=0$, and the subsidy is then $0$. The bound is attained. (The multiplier $\tfrac12$ is the shadow price of the budget constraint.)
+@@ step 1
+**Bước 4.** (c), đấu giá hai phía.
+--
+Người mua đề nghị $b$, người bán đòi $a$, giao dịch khi $b\ge a$ với giá $\tfrac{a+b}2$. Xét $b(v)=\tfrac23v+\tfrac1{12}$, $a(c)=\tfrac23c+\tfrac14$. Khi đó $a$ phân phối đều trên $[\tfrac14,\tfrac{11}{12}]$ với mật độ $\tfrac32$. Người mua $v$ đề nghị $b$ trong khoảng này được
+$$\int_{1/4}^b\Big(v-\frac{a+b}2\Big)\frac32\,da.$$
+Đạo hàm theo $b$ là $\tfrac32\big[(v-b)-\tfrac12(b-\tfrac14)\big]$, giảm theo $b$ và bằng $0$ tại $b=\tfrac23v+\tfrac1{12}$. Nếu $v<\tfrac14$, đạo hàm âm trên cả khoảng, nên không giao dịch là tốt nhất, và $b(v)<\tfrac14$ cho đúng kết quả đó. Đề nghị trên $\tfrac{11}{12}$ chỉ làm giá tăng. Người bán đối xứng: $b$ đều trên $[\tfrac1{12},\tfrac34]$, đạo hàm theo $a$ là $\tfrac32[(c-a)+\tfrac12(\tfrac34-a)]$, bằng $0$ tại $a=\tfrac23c+\tfrac14$; khi $c>\tfrac34$ không giao dịch là tốt nhất, và đòi dưới $\tfrac1{12}$ chỉ làm giá giảm. Giao dịch xảy ra khi $\tfrac23v+\tfrac1{12}\ge\tfrac23c+\tfrac14$, tức $v\ge c+\tfrac14$.
+===
+**Step 4.** (c), the double auction.
+--
+The buyer offers $b$, the seller asks $a$, and they trade when $b\ge a$ at price $\tfrac{a+b}2$. Consider $b(v)=\tfrac23v+\tfrac1{12}$, $a(c)=\tfrac23c+\tfrac14$. Then $a$ is uniform on $[\tfrac14,\tfrac{11}{12}]$ with density $\tfrac32$. A buyer $v$ who offers $b$ in this range gets
+$$\int_{1/4}^b\Big(v-\frac{a+b}2\Big)\frac32\,da,\qquad\text{derivative}=\frac32\Big[(v-b)-\frac12\Big(b-\frac14\Big)\Big],$$
+which is decreasing in $b$ and $0$ at $b=\tfrac23v+\tfrac1{12}$. If $v<\tfrac14$ the derivative is negative on the whole range, so not trading is best, and $b(v)<\tfrac14$ does exactly that. Offers above $\tfrac{11}{12}$ only raise the price. The seller is symmetric: $b$ is uniform on $[\tfrac1{12},\tfrac34]$, the derivative in $a$ is $\tfrac32[(c-a)+\tfrac12(\tfrac34-a)]$, which is $0$ at $a=\tfrac23c+\tfrac14$; for $c>\tfrac34$ not trading is best, and asks below $\tfrac1{12}$ only lower the price. Trade occurs when $\tfrac23v+\tfrac1{12}\ge\tfrac23c+\tfrac14$, that is $v\ge c+\tfrac14$.
+@@ step 2,4
+**Bước 5.** (d).
+--
+Khi tài sản về người có giá trị cao hơn, người $i$ có giá trị $v$ nhận nó với xác suất $v$. Lợi ích ròng so với giữ phần $r_i$ của mình ($r_1=r$, $r_2=1-r$) có đạo hàm $v-r_i$, nên
+$$U_i(v)=U_i(r_i)+\tfrac12(v-r_i)^2.$$
+Loại khó thuyết phục nhất là $v=r_i$, và tự nguyện nghĩa là $U_i(r_i)\ge0$. Với $v$ đều trên $[0,1]$, $E[\tfrac12(v-r_i)^2]=\tfrac1{24}+\tfrac12(r_i-\tfrac12)^2$. Tổng lợi ích tạo ra là $E[\max]-\tfrac12=\tfrac16$. Cân bằng ngân sách nghĩa là $E[U_1]+E[U_2]=\tfrac16$:
+$$U_1(r_1)+U_2(r_2)=\tfrac16-\tfrac1{12}-(r-\tfrac12)^2=\tfrac1{12}-(r-\tfrac12)^2.$$
+*Cần:* vế trái không âm. *Đủ:* khoản trả ngoại ứng kỳ vọng ở thẻ VCG, phần (e), là BIC, hiệu quả, và luôn cân bằng. Cộng một khoản cố định người 1 trả cho người 2 không đổi các tính chất này, và chia được tổng trên thành hai phần không âm. Với $r=1$, vế phải là $-\tfrac16$: đúng trợ cấp ở (b).
+===
+**Step 5.** (d).
+--
+When the asset goes to the higher value, person $i$ with value $v$ receives it with probability $v$. The net gain relative to keeping the share $r_i$ ($r_1=r$, $r_2=1-r$) has derivative $v-r_i$, so
+$$U_i(v)=U_i(r_i)+\tfrac12(v-r_i)^2.$$
+The type that is hardest to persuade is $v=r_i$, and participation means $U_i(r_i)\ge0$. For $v$ uniform on $[0,1]$, $E[\tfrac12(v-r_i)^2]=\tfrac1{24}+\tfrac12(r_i-\tfrac12)^2$. The total gain created is $E[\max]-\tfrac12=\tfrac16$. Budget balance means $E[U_1]+E[U_2]=\tfrac16$:
+$$U_1(r_1)+U_2(r_2)=\tfrac16-\tfrac1{12}-(r-\tfrac12)^2=\tfrac1{12}-(r-\tfrac12)^2.$$
+*Necessity:* the left side is nonnegative. *Sufficiency:* the expected externality payments in the card on VCG, part (e), are BIC, efficient and always balanced. Adding a fixed transfer from person 1 to person 2 preserves these properties and can split the sum above into two nonnegative parts. For $r=1$ the right side is $-\tfrac16$: exactly the subsidy in (b).
+@@ use Coase với thông tin riêng | Coase with private information
+Lập luận kiểu Coase nói rằng quyền sở hữu rõ ràng và thương lượng tự do dẫn tới kết quả hiệu quả. Theo (b), với thông tin riêng điều đó sai dù thể lệ thương lượng được thiết kế tốt đến đâu. Theo (d), chia quyền ban đầu thế nào ảnh hưởng tới hiệu quả.
+===
+The Coasean argument says that clear property rights and free bargaining lead to an efficient outcome. By (b) this fails with private information, however well the bargaining procedure is designed. By (d) the initial assignment of rights matters for efficiency.
+@@ use Phân bổ lại tần số | Reallocating radio spectrum
+Đài truyền hình đang giữ tần số, hãng viễn thông muốn mua. Không thể chắc rằng thị trường mua đi bán lại sẽ tự sửa một lần cấp phép sai: mỗi giao dịch là một bài toán (b). Đây là một lý do để nhà nước phân bổ tốt ngay từ đầu, hoặc đứng giữa và chịu chi phí.
+===
+Broadcasters hold frequencies that telecom firms want to buy. A resale market cannot be relied on to correct a bad initial assignment: each trade is a problem of type (b). This is one reason for a state to assign licences well at the start, or to stand in the middle and bear the cost.
+@@ use Đàm phán chính sách thương mại | Trade policy negotiations
+Khi mỗi nước biết riêng chi phí chính trị của việc mở cửa, một thỏa thuận có đi có lại giống giao dịch song phương. (b) giải thích vì sao đàm phán có thể đổ vỡ dù cả hai cùng có lợi, mà không cần giả định ai đó thiếu lý trí.
+===
+When each country privately knows the political cost of opening its market, a reciprocal agreement resembles a bilateral trade. (b) explains why talks can break down although both would gain, without assuming that anyone is irrational.
+@@ pit
+**Đọc định lý thành không bao giờ có giao dịch hiệu quả.** Với một cặp $(v,c)$ cụ thể giao dịch thường vẫn xảy ra. Định lý nói không thể lệ nào hiệu quả với mọi cặp. Với phân phối đều, tốt thứ hai vẫn giữ được $\frac{9/64}{1/6}=84\%$ lợi ích.
+===
+**Reading the theorem as saying that trade is never efficient.** For a particular pair $(v,c)$ trade often takes place. The theorem says that no procedure is efficient for every pair. With uniform values the second best still captures $\frac{9/64}{1/6}=84\%$ of the gains.
+@@ pit
+**Quên định lý nói về cân bằng Bayes.** Đòi chiến lược trội và cân bằng ngân sách thì còn chặt hơn: về cơ bản chỉ còn giá niêm yết đặt trước (Hagerty và Rogerson 1987). Với phân phối đều, giá niêm yết tốt nhất là $\tfrac12$ và cho $\tfrac18$, thấp hơn $\tfrac9{64}$.
+===
+**Forgetting that the theorem is about Bayesian equilibrium.** Asking for dominant strategies and budget balance is even more restrictive: essentially only prices posted in advance remain (Hagerty and Rogerson 1987). With uniform values the best posted price is $\tfrac12$ and yields $\tfrac18$, below $\tfrac9{64}$.
+@@ pit
+**Coi đấu giá hai phía là lời giải chung.** Nó có nhiều cân bằng khác, kể cả cân bằng không bao giờ giao dịch: người mua luôn đề nghị $0$, người bán luôn đòi $1$. Kết quả $\tfrac9{64}$ là của cân bằng tuyến tính với phân phối đều.
+===
+**Treating the double auction as a general solution.** It has many other equilibria, including one without any trade: the buyer always offers $0$ and the seller always asks $1$. The result $\tfrac9{64}$ belongs to the linear equilibrium with uniform values.
+@@ ex 1
+$v$, $c$ độc lập, đều trên $[0,1]$. (a) Với $v=0{,}8$, $c=0{,}3$, cơ chế pivot thu và trả bao nhiêu? (b) Tính lợi ích kỳ vọng của giá niêm yết $p$ và chọn $p$ tốt nhất. (c) Xếp hạng: giá niêm yết, tốt thứ hai, hiệu quả hoàn toàn.
+===
+$v$ and $c$ are independent and uniform on $[0,1]$. (a) For $v=0.8$, $c=0.3$, what does the pivot mechanism collect and pay? (b) Compute the expected gain under a posted price $p$ and choose the best $p$. (c) Rank: posted price, second best, full efficiency.
+@@ hint
+(b) Giao dịch khi $c\le p\le v$. Khi đó trung bình của $v$ là $\tfrac{1+p}2$, của $c$ là $\tfrac p2$.
+===
+(b) Trade occurs when $c\le p\le v$. Then the mean of $v$ is $\tfrac{1+p}2$ and that of $c$ is $\tfrac p2$.
+@@ sol
+(a) Người mua trả $0{,}3$, người bán nhận $0{,}8$, thâm hụt $0{,}5$.
+
+(b) $p(1-p)\big(\tfrac{1+p}2-\tfrac p2\big)=\tfrac12p(1-p)$, lớn nhất tại $p=\tfrac12$, bằng $\tfrac18$.
+
+(c) $\tfrac18=0{,}125<\tfrac9{64}=0{,}141<\tfrac16=0{,}167$.
+===
+(a) The buyer pays $0.3$ and the seller receives $0.8$, a deficit of $0.5$.
+
+(b) $p(1-p)\big(\tfrac{1+p}2-\tfrac p2\big)=\tfrac12p(1-p)$, highest at $p=\tfrac12$, where it is $\tfrac18$.
+
+(c) $\tfrac18=0.125<\tfrac9{64}=0.141<\tfrac16=0.167$.
+@@ ex 2
+**Giải thể một công ty hai chủ.** Mỗi người giữ một nửa công ty. Giá trị của cả công ty với người $i$ là $v_i$, độc lập, đều trên $[0,1]$. Hai người trả giá kín; người trả cao hơn, $b$, lấy cả công ty và nộp $\tfrac b2$ cho người kia. (a) Tìm cân bằng đối xứng dạng $b(v)=kv$ và kiểm tra. (b) Chứng minh thể lệ này hiệu quả, cân bằng ngân sách và ai cũng muốn tham gia.
+===
+**Dissolving a firm with two owners.** Each owns half of a firm. The whole firm is worth $v_i$ to person $i$, independent and uniform on $[0,1]$. Both submit sealed bids; the higher bidder, at bid $b$, takes the whole firm and pays $\tfrac b2$ to the other. (a) Find a symmetric equilibrium of the form $b(v)=kv$ and verify it. (b) Show that these rules are efficient, budget balanced and that everyone wants to take part.
+@@ hint
+Trả giá như loại $z$: thắng với xác suất $z$ và nộp $\tfrac{kz}2$; thua thì nhận $\tfrac{ky}2$ với $y>z$.
+===
+Bid like type $z$: win with probability $z$ and pay $\tfrac{kz}2$; when losing, receive $\tfrac{ky}2$ with $y>z$.
+@@ sol
+(a) Lợi ích khi trả giá như loại $z$ là
+$$z\Big(v-\frac{kz}2\Big)+\int_z^1\frac{ky}2\,dy=zv-\frac{kz^2}2+\frac k4(1-z^2),$$
+đạo hàm $v-\tfrac32kz$, bằng $0$ tại $z=v$ khi $k=\tfrac23$. Hàm lõm theo $z$, nên đó là lựa chọn tốt nhất. Trả hơn $\tfrac23$ chỉ tốn thêm. $b(v)=\tfrac23v$.
+
+(b) $b$ tăng ngặt nên người có giá trị cao hơn lấy công ty. Tiền chỉ chuyển giữa hai người. Lợi ích của loại $v$ là $v^2-\tfrac13v^2+\tfrac16(1-v^2)=\tfrac12v^2+\tfrac16$. Trừ phần đang có $\tfrac v2$: $\tfrac12(v-\tfrac12)^2+\tfrac1{24}>0$. Loại khó nhất là $v=\tfrac12$, được $\tfrac1{24}$; hai người cộng lại $\tfrac1{12}$, khớp với bước 5.
+===
+(a) The payoff from bidding like type $z$ is
+$$z\Big(v-\frac{kz}2\Big)+\int_z^1\frac{ky}2\,dy=zv-\frac{kz^2}2+\frac k4(1-z^2),$$
+with derivative $v-\tfrac32kz$, which is $0$ at $z=v$ when $k=\tfrac23$. The function is concave in $z$, so this is the best choice. Bidding more than $\tfrac23$ only costs more. $b(v)=\tfrac23v$.
+
+(b) $b$ is strictly increasing, so the higher value takes the firm. Money only moves between the two. The payoff of type $v$ is $v^2-\tfrac13v^2+\tfrac16(1-v^2)=\tfrac12v^2+\tfrac16$. Subtract the share already held, $\tfrac v2$: $\tfrac12(v-\tfrac12)^2+\tfrac1{24}>0$. The hardest type is $v=\tfrac12$, with $\tfrac1{24}$; the two together have $\tfrac1{12}$, in line with step 5.
+@@ ex 3
+**Chia đôi luôn giải thể được.** Hai người, giá trị độc lập với cùng phân phối $F$ có mật độ liên tục, dương trên $[a,b]$, mỗi người giữ một nửa tài sản. Chứng minh có cơ chế hiệu quả, BIC, tự nguyện, cân bằng ngân sách, với mọi $F$. Tính phần dư khi $F$ đều trên $[0,1]$.
+===
+**Equal shares can always be dissolved.** Two people have independent values with a common distribution $F$ whose density is continuous and positive on $[a,b]$, and each owns half of the asset. Show that an efficient, BIC, voluntary and budget balanced mechanism exists for every $F$. Compute the slack when $F$ is uniform on $[0,1]$.
+@@ hint
+Loại khó thuyết phục nhất là trung vị $m$. Viết $E[U_i]-U_i(m)$ thành tích phân của $F$, và $E[\max]-E[v]=\int_a^bF(1-F)\,dt$.
+===
+The type that is hardest to persuade is the median $m$. Write $E[U_i]-U_i(m)$ as an integral of $F$, and use $E[\max]-E[v]=\int_a^bF(1-F)\,dt$.
+@@ sol
+Như bước 5, lợi ích ròng có đạo hàm $F(v)-\tfrac12$, nhỏ nhất tại trung vị $m$, $F(m)=\tfrac12$. Đổi thứ tự tích phân:
+$$E[U_i]-U_i(m)=\int_m^b(F-\tfrac12)(1-F)\,dt+\int_a^m(\tfrac12-F)F\,dt.$$
+Lợi ích tạo ra là $E[\max]-E[v]$. Vì $E[\max]=b-\int F^2$ và $E[v]=b-\int F$, nó bằng $\int_a^bF(1-F)\,dt$. Cân bằng ngân sách cho
+$$U_1(m)+U_2(m)=\int_a^bF(1-F)-2\int_m^b(F-\tfrac12)(1-F)-2\int_a^m(\tfrac12-F)F=\int_m^b(1-F)^2\,dt+\int_a^mF^2\,dt>0,$$
+vì trên $[m,b]$: $F(1-F)-(2F-1)(1-F)=(1-F)^2$, và trên $[a,m]$: $F(1-F)-(1-2F)F=F^2$. Lấy khoản trả ngoại ứng kỳ vọng rồi cộng một khoản chuyển cố định để $U_1(m)=U_2(m)>0$. Với phân phối đều, phần dư là $\tfrac1{24}+\tfrac1{24}=\tfrac1{12}$, khớp với (d) tại $r=\tfrac12$.
+===
+As in step 5, the net gain has derivative $F(v)-\tfrac12$ and is smallest at the median $m$, $F(m)=\tfrac12$. Exchanging the order of integration,
+$$E[U_i]-U_i(m)=\int_m^b(F-\tfrac12)(1-F)\,dt+\int_a^m(\tfrac12-F)F\,dt.$$
+The gain created is $E[\max]-E[v]$. Since $E[\max]=b-\int F^2$ and $E[v]=b-\int F$, it equals $\int_a^bF(1-F)\,dt$. Budget balance gives
+$$U_1(m)+U_2(m)=\int_a^bF(1-F)-2\int_m^b(F-\tfrac12)(1-F)-2\int_a^m(\tfrac12-F)F=\int_m^b(1-F)^2\,dt+\int_a^mF^2\,dt>0,$$
+because on $[m,b]$ $F(1-F)-(2F-1)(1-F)=(1-F)^2$, and on $[a,m]$ $F(1-F)-(1-2F)F=F^2$. Take the expected externality payments and add a fixed transfer so that $U_1(m)=U_2(m)>0$. In the uniform case the slack is $\tfrac1{24}+\tfrac1{24}=\tfrac1{12}$, in line with (d) at $r=\tfrac12$.
+@@ note $S$
+trợ cấp kỳ vọng nhỏ nhất để giao dịch luôn hiệu quả
+===
+the smallest expected subsidy that makes trade always efficient
+@@ note $U_b(v),\ U_s(c)$
+lợi ích kỳ vọng của người mua và người bán so với không giao dịch, khi biết giá trị của mình
+===
+expected gains of buyer and seller relative to no trade, given their own value
+@@ src myerson-satterthwaite-1983 | Corollary 1 (impossibility) | - | 273 | - | verified
+@@ src myerson-satterthwaite-1983 | Smallest lump-sum subsidy; uniform example with 1/4 | - | 272 | - | verified
+@@ src cramton-gibbons-klemperer-1987 | Theorem 1, Propositions 1 and 2 | - | 619 | - | verified
+@@ src rustichini-satterthwaite-williams-1994 | Abstract | - | 1041 | - | verified
+@@ src hagerty-rogerson-1987 | Abstract | - | - | - | verified
+@@ src chatterjee-samuelson-1983 | Linear equilibrium of the double auction | - | - | - | to_check

@@ -1,0 +1,334 @@
+@@ id revenue-equivalence | revenue-equivalence | 2 | 2.4 | 5 | revelation-principle envelope stochastic-dominance
+@@ title
+Tương đương doanh thu và các đấu giá chuẩn
+===
+Revenue equivalence and the standard auctions
+@@ hook
+Cùng một món hàng, cùng những người mua. Thể lệ một: người thắng trả giá của chính mình. Thể lệ hai: người thắng chỉ trả giá của người đứng thứ hai. Thể lệ nào thu được nhiều tiền hơn?
+===
+The same object, the same buyers. Rule one: the winner pays their own bid. Rule two: the winner pays only the second-highest bid. Which rule raises more money?
+@@ intuition
+Đấu giá giá thứ hai có vẻ bỏ phí tiền, vì người thắng sẵn lòng trả nhiều hơn số phải nộp. Nhưng người mua phản ứng với thể lệ. Khi phải nộp giá của chính mình, họ hạ giá xuống, đúng bằng mức trung bình mà họ sẽ nộp khi thắng ở đấu giá giá thứ hai.
+
+Lý do nằm ở việc bắt chước. Người có giá trị cao hơn một chút luôn có thể làm như người ngay dưới mình và lời thêm phần chênh lệch nhân với xác suất thắng. Vì vậy phần lời tăng theo giá trị với tốc độ đúng bằng xác suất thắng. Hai thể lệ giao hàng cho cùng những người phải để lại cho họ cùng phần lời, nên thu về cùng số tiền.
+
+Phép tính cần người mua trung lập với rủi ro, thông tin độc lập, và các người mua giống nhau. Bỏ từng điều, thứ hạng giữa các thể lệ đổi theo những hướng khác nhau.
+===
+A second-price auction seems to waste money, because the winner would have paid more than is asked. But buyers respond to the rules. When they have to pay their own bid they lower it, to exactly the amount that they would pay on average when they win the second-price auction.
+
+The reason is imitation. A buyer with a slightly higher value can always act like the one just below and gain the difference times the probability of winning. So the gain rises with the value at a rate equal to the probability of winning. Two rules that give the object to the same people must leave them the same gains, and hence raise the same money.
+
+The calculation needs risk-neutral buyers, independent information and buyers who look alike. Dropping each of these changes the ranking of the rules, and not always in the same direction.
+@@ def giá trị riêng độc lập, đối xứng | symmetric independent private values
+Một món hàng, $n\ge2$ người mua, người bán định giá nó bằng $0$. Giá trị $v_i$ chỉ người $i$ biết, độc lập, cùng phân phối $F$ có mật độ $f$ liên tục và dương trên $[a,b]$, $0\le a<b$. Người mua trung lập với rủi ro: lợi ích là giá trị nhân xác suất nhận hàng, trừ khoản trả kỳ vọng. $Y_1$ là giá trị cao nhất trong $n-1$ người còn lại, với hàm phân phối $G=F^{n-1}$; $v_{(2)}$ là giá trị cao thứ hai trong cả $n$ người.
+===
+One object, $n\ge2$ buyers, and a seller who values it at $0$. The value $v_i$ is known only to buyer $i$; values are independent with a common distribution $F$ whose density $f$ is continuous and positive on $[a,b]$, $0\le a<b$. Buyers are risk neutral: utility is the value times the probability of receiving the object, minus the expected payment. $Y_1$ is the highest value among the other $n-1$ buyers, with distribution function $G=F^{n-1}$; $v_{(2)}$ is the second-highest value among all $n$ buyers.
+@@ def ba thể lệ | three auction formats
+Mỗi người nộp kín một mức giá không âm; giá cao nhất nhận hàng, hòa thì rút thăm. *Giá thứ hai:* người thắng trả giá cao thứ hai. *Giá thứ nhất:* người thắng trả giá của mình. *All-pay:* ai cũng trả giá của mình, dù thắng hay thua.
+===
+Each buyer submits a sealed nonnegative bid; the highest bid receives the object and ties are broken at random. *Second price:* the winner pays the second-highest bid. *First price:* the winner pays their own bid. *All-pay:* everyone pays their own bid, win or lose.
+@@ def affiliated | affiliated
+Các giá trị có mật độ đồng thời $h$ là affiliated nếu $h(x\vee y)\,h(x\wedge y)\ge h(x)\,h(y)$ với mọi $x,y\in\mathbb{R}^n$. Khi đó giá trị cao của người này làm giá trị cao của người kia dễ xảy ra hơn. Độc lập là trường hợp dấu bằng.
+===
+Values with joint density $h$ are affiliated if $h(x\vee y)\,h(x\wedge y)\ge h(x)\,h(y)$ for all $x,y\in\mathbb{R}^n$. A high value of one buyer then makes a high value of another more likely. Independence is the case of equality.
+@@ statement
+(a) **Tương đương lợi ích.** Người $i$ có loại $\theta_i\in[\underline\theta_i,\bar\theta_i]$, các loại độc lập, lợi ích $w_i(k,\theta_i)-t_i$ khi quyết định là $k$ và khoản trả là $t_i$. Giả sử $w_i(k,\cdot)$ khả vi và $|\partial w_i/\partial\theta_i|\le M$ với mọi $k,\theta_i$. Trong mọi cơ chế BIC có quy tắc quyết định $k(\theta)$, lợi ích kỳ vọng của loại $\theta_i$ là
+$$U_i(\theta_i)=U_i(\underline\theta_i)+\int_{\underline\theta_i}^{\theta_i}E_{\theta_{-i}}\Big[\frac{\partial w_i}{\partial\theta_i}\big(k(s,\theta_{-i}),s\big)\Big]ds.$$
+Vậy hai cơ chế BIC có cùng quy tắc quyết định cho mỗi loại cùng lợi ích kỳ vọng và cùng khoản trả kỳ vọng, sai khác một hằng số không phụ thuộc $\theta_i$. Với cơ chế DSIC, công thức đúng cho từng $\theta_{-i}$ cố định, bỏ dấu kỳ vọng, và không cần độc lập.
+
+(b) **Tương đương doanh thu.** Với giá trị riêng độc lập, đối xứng, xét một thể lệ bất kỳ và một BNE mà hàng về người có giá trị cao nhất với xác suất $1$ và người có giá trị $a$ được lợi ích kỳ vọng $0$. Khi đó người có giá trị $v$ trả trung bình
+$$P(v)=\int_a^vy\,dG(y)=G(v)\,E[Y_1|Y_1<v],$$
+và doanh thu kỳ vọng là $E[v_{(2)}]$.
+
+(c) **Cân bằng.** Cùng môi trường.
+
+(c1) Giá thứ hai: trả đúng giá trị của mình là chiến lược trội.
+
+(c2) Giá thứ nhất: mọi người cùng trả $B_1(v)=E[Y_1|Y_1<v]=v-\int_a^v\frac{G(s)}{G(v)}ds$, $B_1(a)=a$, là một BNE.
+
+(c3) All-pay: mọi người cùng trả $B_A(v)=\int_a^vy\,dG(y)$ là một BNE.
+
+Cả ba đều thỏa giả thiết của (b).
+
+(d) **Khi một giả thiết thay đổi.**
+
+(d1) *Ngại rủi ro.* Người thắng với giá $p$ được $u(v-p)$, người thua được $u(0)=0$, $u$ liên tục, lõm ngặt trên $[0,\infty)$, khả vi liên tục với $u'>0$ trên $(0,\infty)$, và $u(x)<0$ khi $x<0$. Đấu giá thứ hai không đổi. Mọi cân bằng đối xứng $\gamma$ của đấu giá thứ nhất tăng ngặt, liên tục trên $[a,b]$ với $\gamma(a)=a$ và khả vi trên $(a,b]$ có $\gamma(v)>B_1(v)$ với mọi $v>a$, nên doanh thu cao hơn đấu giá thứ hai. Với $u(x)=x^{1-\sigma}$, $0<\sigma<1$, một cân bằng như vậy là
+$$\gamma(v)=v-\int_a^v\Big(\frac{F(s)}{F(v)}\Big)^{\frac{n-1}{1-\sigma}}ds.$$
+
+(d2) *Phụ thuộc.* Khi giá trị affiliated, người mua đối xứng và trung lập với rủi ro, doanh thu kỳ vọng xếp theo thứ tự: đấu giá lên giá công khai $\ge$ giá thứ hai $\ge$ giá thứ nhất (Milgrom và Weber 1982). (Trích dẫn.)
+
+(d3) *Bất đối xứng.* Nếu $v_i\sim F_i$ khác nhau, đấu giá thứ nhất có thể giao hàng cho người có giá trị thấp hơn, và không có thứ hạng chung giữa hai thể lệ (Maskin và Riley 2000; hai ví dụ ở điều kiện 3).
+===
+(a) **Payoff equivalence.** Agent $i$ has type $\theta_i\in[\underline\theta_i,\bar\theta_i]$, types are independent, and utility is $w_i(k,\theta_i)-t_i$ when the decision is $k$ and the payment is $t_i$. Suppose that $w_i(k,\cdot)$ is differentiable with $|\partial w_i/\partial\theta_i|\le M$ for all $k,\theta_i$. In every BIC mechanism with decision rule $k(\theta)$, the expected utility of type $\theta_i$ is
+$$U_i(\theta_i)=U_i(\underline\theta_i)+\int_{\underline\theta_i}^{\theta_i}E_{\theta_{-i}}\Big[\frac{\partial w_i}{\partial\theta_i}\big(k(s,\theta_{-i}),s\big)\Big]ds.$$
+So two BIC mechanisms with the same decision rule give each type the same expected utility and the same expected payment, up to a constant that does not depend on $\theta_i$. For a DSIC mechanism the formula holds for each fixed $\theta_{-i}$ without the expectation, and independence is not needed.
+
+(b) **Revenue equivalence.** With symmetric independent private values, take any auction rules and a BNE in which the object goes to a buyer with the highest value with probability $1$ and a buyer with value $a$ has expected utility $0$. Then a buyer with value $v$ pays on average
+$$P(v)=\int_a^vy\,dG(y)=G(v)\,E[Y_1|Y_1<v],$$
+and expected revenue is $E[v_{(2)}]$.
+
+(c) **Equilibria.** In the same environment:
+
+(c1) Second price: bidding one's own value is a dominant strategy.
+
+(c2) First price: it is a BNE that everyone bids $B_1(v)=E[Y_1|Y_1<v]=v-\int_a^v\frac{G(s)}{G(v)}ds$, with $B_1(a)=a$.
+
+(c3) All-pay: it is a BNE that everyone bids $B_A(v)=\int_a^vy\,dG(y)$.
+
+All three satisfy the hypotheses of (b).
+
+(d) **When one hypothesis changes.**
+
+(d1) *Risk aversion.* A winner at price $p$ gets $u(v-p)$ and a loser gets $u(0)=0$, where $u$ is continuous and strictly concave on $[0,\infty)$, continuously differentiable with $u'>0$ on $(0,\infty)$, and $u(x)<0$ for $x<0$. The second-price auction is unaffected. Every symmetric equilibrium $\gamma$ of the first-price auction that is strictly increasing, continuous on $[a,b]$ with $\gamma(a)=a$ and differentiable on $(a,b]$ has $\gamma(v)>B_1(v)$ for all $v>a$, so it raises more revenue than the second-price auction. For $u(x)=x^{1-\sigma}$, $0<\sigma<1$, such an equilibrium is
+$$\gamma(v)=v-\int_a^v\Big(\frac{F(s)}{F(v)}\Big)^{\frac{n-1}{1-\sigma}}ds.$$
+
+(d2) *Dependence.* When values are affiliated and buyers are symmetric and risk neutral, expected revenues are ranked: open ascending auction $\ge$ second price $\ge$ first price (Milgrom and Weber 1982). (Cited.)
+
+(d3) *Asymmetry.* If the distributions $v_i\sim F_i$ differ, the first-price auction can give the object to a buyer with a lower value, and there is no general ranking of the two formats (Maskin and Riley 2000; two examples under condition 3).
+@@ cond neutral | Người mua trung lập với rủi ro | Risk-neutral buyers
+@@ role
+Chỉ khoản trả kỳ vọng là quan trọng. Nhờ vậy lợi ích xác định khoản trả.
+===
+Only the expected payment matters. This is why utility pins down the payment.
+@@ counter
+Hai người mua, giá trị đều trên $[0,1]$, $u(x)=\sqrt x$. Theo (d1), $\gamma(v)=\tfrac23v$, doanh thu $\tfrac23E[\max]=\tfrac49$. Đấu giá thứ hai vẫn thu $E[\min]=\tfrac13$. Trả cao hơn một chút giống như mua bảo hiểm: giảm nguy cơ mất trắng, đổi lấy phần lời nhỏ hơn khi thắng.
+===
+Two buyers, values uniform on $[0,1]$, $u(x)=\sqrt x$. By (d1), $\gamma(v)=\tfrac23v$ and revenue is $\tfrac23E[\max]=\tfrac49$. The second-price auction still raises $E[\min]=\tfrac13$. A slightly higher bid works like insurance: it lowers the risk of ending with nothing, against a smaller gain when winning.
+@@ cond independent | Các giá trị độc lập | Independent values
+@@ role
+Hai loại khác nhau của cùng một người có cùng niềm tin về người khác. Nếu không, bắt chước loại bên dưới cho lợi ích khác với phần chênh lệch nhân xác suất thắng.
+===
+Two types of the same buyer have the same beliefs about the others. Otherwise imitating the type below yields something other than the difference times the probability of winning.
+@@ counter
+Hai người mua, $v_i=s_i+t$ với $s_1,s_2,t$ độc lập, đều trên $[0,1]$. Mỗi người chỉ biết $v_i$. Giá thứ hai: trả $v_i$, doanh thu $E[\min]=\tfrac12+\tfrac13=\tfrac56$. Giá thứ nhất: khi mình có giá trị $x$, mật độ chia cho hàm phân phối của giá trị người kia, tính tại $x$, là $\tfrac2x$, nên $B'=(x-B)\tfrac2x$ và $B(x)=\tfrac23x$. Doanh thu $\tfrac23E[\max]=\tfrac23\cdot\tfrac76=\tfrac79<\tfrac56$. Ai có giá trị trên $1$ biết phần chung $t$ cao, nên biết đối thủ có lẽ cũng cao: ở đấu giá thứ hai người đó phải trả nhiều hơn.
+===
+Two buyers, $v_i=s_i+t$ with $s_1,s_2,t$ independent and uniform on $[0,1]$. Each buyer knows only $v_i$. Second price: bid $v_i$, revenue $E[\min]=\tfrac12+\tfrac13=\tfrac56$. First price: for a buyer with value $x$, the density divided by the distribution function of the other's value, at $x$, is $\tfrac2x$, so $B'=(x-B)\tfrac2x$ and $B(x)=\tfrac23x$. Revenue is $\tfrac23E[\max]=\tfrac23\cdot\tfrac76=\tfrac79<\tfrac56$. A buyer with a value above $1$ knows that the common part $t$ is high, hence that the rival is probably high too: in the second-price auction this buyer pays more.
+@@ weaker
+Điều cần là tín hiệu độc lập, không phải giá trị riêng. Với giá trị chung và tín hiệu độc lập, doanh thu vẫn bằng nhau (bài tập 3). Với affiliated, còn lại thứ hạng (d2).
+===
+What is needed is independent signals, not private values. With a common value and independent signals revenues are still equal (exercise 3). With affiliation the ranking (d2) remains.
+@@ cond symmetric | Các người mua đối xứng: cùng $F$ | Symmetric buyers: the same $F$
+@@ role
+Để mọi người dùng chung một hàm trả giá tăng, nên giá cao nhất đi với giá trị cao nhất. (a) không cần điều này.
+===
+It lets everyone use the same increasing bid function, so that the highest bid comes with the highest value. (a) does not need it.
+@@ counter
+*Giá thứ nhất thu nhiều hơn.* $v_1$ đều trên $[0,1]$, $v_2$ đều trên $[0,2]$. Với $k=\tfrac34$, cân bằng là $\frac{1-\sqrt{1-kv^2}}{kv}$ cho người 1 và $\frac{\sqrt{1+kv^2}-1}{kv}$ cho người 2. Người 1 có giá trị $0{,}9$ trả $0{,}553$ và thắng người 2 có giá trị $1$, trả $0{,}431$. Doanh thu $0{,}459$, so với $\tfrac5{12}=0{,}417$ ở giá thứ hai.
+
+*Giá thứ hai thu nhiều hơn* (phân phối rời rạc để tính tay; không ai trả quá giá trị của mình, và khi hòa, hàng về người có giá trị cao hơn, vì nếu rút thăm thì không có cân bằng như vậy). $v_1$ là $0$ hoặc $1$ với xác suất bằng nhau, $v_2=1$ chắc chắn. Giá thứ hai: $\tfrac12$. Giá thứ nhất: người 2 trả $0$ với xác suất $\tfrac12$ và khi đó thắng đúng lúc $v_1=0$, nên người 2 được $\tfrac12$; không mức giá nào vượt $\tfrac12$, nên người 1 với $v_1=1$ cũng được $\tfrac12$. Tổng thặng dư là $1$, nên doanh thu là $1-\tfrac12-\tfrac12\cdot\tfrac12=\tfrac14$.
+===
+*First price raises more.* $v_1$ is uniform on $[0,1]$ and $v_2$ on $[0,2]$. With $k=\tfrac34$ the equilibrium bids are $\frac{1-\sqrt{1-kv^2}}{kv}$ for buyer 1 and $\frac{\sqrt{1+kv^2}-1}{kv}$ for buyer 2. Buyer 1 with value $0.9$ bids $0.553$ and beats buyer 2 with value $1$, who bids $0.431$. Revenue is $0.459$, against $\tfrac5{12}=0.417$ under second price.
+
+*Second price raises more* (discrete values, so that it can be done by hand; nobody bids above their value, and ties go to the higher value, because with random ties no such equilibrium exists). $v_1$ is $0$ or $1$ with equal probability and $v_2=1$ for sure. Second price: $\tfrac12$. First price: buyer 2 bids $0$ with probability $\tfrac12$ and then wins exactly when $v_1=0$, so buyer 2 gets $\tfrac12$; no bid exceeds $\tfrac12$, so buyer 1 with $v_1=1$ also gets $\tfrac12$. The total surplus is $1$, so revenue is $1-\tfrac12-\tfrac12\cdot\tfrac12=\tfrac14$.
+@@ cond - | Các loại lấp đầy một đoạn | Types fill an interval
+@@ role
+Phần lời được cộng dồn từ những bước chênh nhau rất nhỏ. Có khoảng trống giữa các loại thì chỉ còn các bất đẳng thức.
+===
+Gains are added up from very small steps between types. With a gap between types only inequalities remain.
+@@ counter
+Hai người mua, giá trị $0$ hoặc $1$ với xác suất bằng nhau, hàng về người có giá trị cao hơn, hòa thì rút thăm. Người có giá trị $1$ thắng với xác suất $\tfrac34$. Đấu giá thứ hai: người đó trả trung bình $\tfrac14$, doanh thu $\tfrac14$. Thể lệ khác: khai $1$ thì trả $\tfrac12$ dù thắng hay thua, khai $0$ thì không trả. Khai thật vẫn là cân bằng: người có giá trị $1$ được $\tfrac34-\tfrac12=\tfrac14$, bằng mức được khi khai $0$. Cùng phân bổ, người có giá trị $0$ vẫn được $0$, nhưng doanh thu là $\tfrac12$.
+===
+Two buyers with values $0$ or $1$, equally likely; the object goes to the higher value and ties are broken at random. A buyer with value $1$ wins with probability $\tfrac34$. In the second-price auction this buyer pays $\tfrac14$ on average and revenue is $\tfrac14$. Other rules: a report of $1$ costs $\tfrac12$, win or lose, and a report of $0$ costs nothing. The truth is still an equilibrium: value $1$ gets $\tfrac34-\tfrac12=\tfrac14$, the same as from reporting $0$. The allocation is the same and value $0$ still gets $0$, but revenue is $\tfrac12$.
+@@ sketch
+Khai thật là tối ưu trong một họ bài toán có tham số là loại. Định lý bao cho đạo hàm của lợi ích theo loại, và đạo hàm này chỉ phụ thuộc quy tắc quyết định. Tích phân lên được (a). (b) là (a) với xác suất thắng $G(v)$. Để tìm cân bằng, dùng (b) đoán khoản trả kỳ vọng, rồi kiểm tra trực tiếp bằng một tích phân không âm. Người ngại rủi ro: so hai phương trình vi phân có cùng điểm đầu.
+===
+Truth-telling is optimal in a family of problems indexed by the type. The envelope theorem gives the derivative of utility in the type, and it depends only on the decision rule. Integrating gives (a). (b) is (a) with winning probability $G(v)$. To find equilibria, use (b) to guess the expected payment, then verify directly with a nonnegative integral. Risk aversion: compare two differential equations with the same starting point.
+@@ step 1,2,4
+**Bước 1.** (a).
+--
+Gọi $h(z,s)=E_{\theta_{-i}}[w_i(k(z,\theta_{-i}),s)]-T_i(z)$ là lợi ích kỳ vọng của loại thật $s$ khi khai $z$, $T_i(z)$ là khoản trả kỳ vọng. Vì các loại độc lập, kỳ vọng và $T_i(z)$ không phụ thuộc $s$. Đạo hàm của $w_i$ theo $s$ bị chặn bởi $M$, nên $h(z,\cdot)$ khả vi với $h_s(z,s)=E_{\theta_{-i}}[\frac{\partial w_i}{\partial\theta_i}(k(z,\theta_{-i}),s)]$ (thẻ Kỳ vọng và các định lý hội tụ, phần (d)) và $|h_s|\le M$.
+
+BIC: $U_i(s)=h(s,s)\ge h(z,s)$ với mọi $z,s$. Với mọi $s,s'$:
+$$h(s,s')-h(s,s)\le U_i(s')-U_i(s)\le h(s',s')-h(s',s).$$
+Hai đầu có trị tuyệt đối không quá $M|s'-s|$, nên $U_i$ Lipschitz, do đó khả vi hầu khắp nơi và bằng tích phân của đạo hàm. Tại điểm $s$ mà $U_i$ khả vi, chia bất đẳng thức bên trái cho $s'-s$: khi $s'\downarrow s$ được $U_i'(s)\ge h_s(s,s)$, khi $s'\uparrow s$ được $U_i'(s)\le h_s(s,s)$. Vậy $U_i'(s)=h_s(s,s)$ hầu khắp nơi, và tích phân lên được công thức. Đây là một trường hợp của Theorem 2 trong thẻ Định lý bao. Khoản trả kỳ vọng là $E_{\theta_{-i}}[w_i(k(\theta),\theta_i)]-U_i(\theta_i)$, nên cũng được xác định sai khác hằng số.
+
+DSIC: cố định $\theta_{-i}$ và lặp lại với $h(z,s)=w_i(k(z,\theta_{-i}),s)-t_i(z,\theta_{-i})$. Không có kỳ vọng nên không cần độc lập.
+===
+**Step 1.** (a).
+--
+Let $h(z,s)=E_{\theta_{-i}}[w_i(k(z,\theta_{-i}),s)]-T_i(z)$ be the expected utility of true type $s$ who reports $z$, with $T_i(z)$ the expected payment. Since types are independent, the expectation and $T_i(z)$ do not depend on $s$. The derivative of $w_i$ in $s$ is bounded by $M$, so $h(z,\cdot)$ is differentiable with $h_s(z,s)=E_{\theta_{-i}}[\frac{\partial w_i}{\partial\theta_i}(k(z,\theta_{-i}),s)]$ (card on expectation and convergence theorems, part (d)) and $|h_s|\le M$.
+
+BIC: $U_i(s)=h(s,s)\ge h(z,s)$ for all $z,s$. For all $s,s'$,
+$$h(s,s')-h(s,s)\le U_i(s')-U_i(s)\le h(s',s')-h(s',s).$$
+Both ends are at most $M|s'-s|$ in absolute value, so $U_i$ is Lipschitz, hence differentiable almost everywhere and equal to the integral of its derivative. At a point $s$ where $U_i$ is differentiable, divide the left inequality by $s'-s$: letting $s'\downarrow s$ gives $U_i'(s)\ge h_s(s,s)$, and $s'\uparrow s$ gives $U_i'(s)\le h_s(s,s)$. So $U_i'(s)=h_s(s,s)$ almost everywhere, and integration gives the formula. This is a case of Theorem 2 quoted in the envelope card. The expected payment is $E_{\theta_{-i}}[w_i(k(\theta),\theta_i)]-U_i(\theta_i)$, so it is determined up to a constant as well.
+
+DSIC: fix $\theta_{-i}$ and repeat with $h(z,s)=w_i(k(z,\theta_{-i}),s)-t_i(z,\theta_{-i})$. There is no expectation, so independence is not needed.
+@@ step 1,2,3,4
+**Bước 2.** (b).
+--
+Theo revelation principle, xét cơ chế trực tiếp tương ứng, $w_i=v_ix_i$ và $\partial w_i/\partial v_i=x_i\in[0,1]$. Hàng luôn về người có giá trị cao nhất, và hai giá trị bằng nhau có xác suất $0$, nên xác suất thắng kỳ vọng của người có giá trị $v$ là $P(v_j<v,\ j\ne i)=G(v)$ với hầu khắp $v$. Xác suất này không giảm theo $v$ (thẻ Virtual value và ironing, phần (a)) và $G$ liên tục, nên đẳng thức đúng với mọi $v$. Theo (a) và $U_i(a)=0$:
+$$P(v)=vG(v)-\int_a^vG(s)\,ds=\int_a^vy\,dG(y),$$
+bằng tích phân từng phần với $G(a)=0$. Doanh thu $nE[P(v_1)]$ vì thế giống nhau ở mọi thể lệ thỏa giả thiết. Đấu giá thứ hai là một trong số đó (bước 3), với doanh thu $E[v_{(2)}]$.
+===
+**Step 2.** (b).
+--
+By the revelation principle, consider the corresponding direct mechanism, with $w_i=v_ix_i$ and $\partial w_i/\partial v_i=x_i\in[0,1]$. The object always goes to the highest value and two values are equal with probability $0$, so the expected winning probability of value $v$ is $P(v_j<v,\ j\ne i)=G(v)$ for almost every $v$. This probability is nondecreasing in $v$ (card on virtual values and ironing, part (a)) and $G$ is continuous, so equality holds for every $v$. By (a) and $U_i(a)=0$,
+$$P(v)=vG(v)-\int_a^vG(s)\,ds=\int_a^vy\,dG(y),$$
+integrating by parts with $G(a)=0$. Revenue $nE[P(v_1)]$ is therefore the same for all rules that satisfy the hypotheses. The second-price auction is one of them (step 3), with revenue $E[v_{(2)}]$.
+@@ step 1,2,3
+**Bước 3.** (c).
+--
+(c1) Gọi $p$ là giá cao nhất của những người khác. Trả đúng $v$ thì thắng khi $p<v$ với phần lời $v-p>0$, thua khi $p>v$, và được $0$ khi $p=v$. Trả giá khác chỉ đổi kết quả bằng cách thắng khi $p\ge v$ (lời $\le0$) hoặc thua khi $p\le v$ (mất phần lời $\ge0$).
+
+(c2), (c3) $B_1$ và $B_A$ liên tục và tăng ngặt. Với $a<w<v$, $B_1(v)$ là trung bình có trọng số của $B_1(w)$ và của các giá trị trong $[w,v]$, đều lớn hơn $B_1(w)$; liên tục vì $G$ liên tục, và $B_1(v)\to a$ khi $v\to a$. Vậy người trả giá cao nhất có giá trị cao nhất, và mọi mức giá giữa hai đầu là giá của một loại $z$ nào đó. Người có giá trị $v$ trả giá như loại $z$ thắng với xác suất $G(z)$ và trả trung bình $P(z)=\int_a^zy\,dG(y)$ trong cả hai thể lệ. So với trả giá như chính mình:
+$$[vG(v)-P(v)]-[vG(z)-P(z)]=\int_z^v(v-y)\,dG(y)\ge0,$$
+đúng cả khi $z<v$ lẫn khi $z>v$ (khi đó đổi chiều tích phân, $y\ge v$). Trả cao hơn giá của loại $b$ vẫn thắng với xác suất $1$ nhưng tốn hơn. Trả thấp hơn giá của loại $a$ không bao giờ thắng. Vậy đây là cân bằng, và không cần tới đạo hàm. Loại $a$ được $0$ trong cả ba thể lệ.
+===
+**Step 3.** (c).
+--
+(c1) Let $p$ be the highest bid of the others. Bidding $v$ wins when $p<v$ with gain $v-p>0$, loses when $p>v$, and yields $0$ when $p=v$. Another bid changes the outcome only by winning when $p\ge v$ (gain $\le0$) or by losing when $p\le v$ (giving up a gain $\ge0$).
+
+(c2), (c3) $B_1$ and $B_A$ are continuous and strictly increasing. For $a<w<v$, $B_1(v)$ is a weighted average of $B_1(w)$ and of values in $[w,v]$, all larger than $B_1(w)$; it is continuous because $G$ is, and $B_1(v)\to a$ as $v\to a$. So the highest bidder has the highest value, and every bid between the two ends is the bid of some type $z$. A buyer with value $v$ who bids like type $z$ wins with probability $G(z)$ and pays $P(z)=\int_a^zy\,dG(y)$ on average in both formats. Compared with bidding as oneself:
+$$[vG(v)-P(v)]-[vG(z)-P(z)]=\int_z^v(v-y)\,dG(y)\ge0,$$
+both for $z<v$ and for $z>v$ (then reverse the integral, with $y\ge v$). Bidding above type $b$ still wins with probability $1$ but costs more. Bidding below type $a$ never wins. So this is an equilibrium, and no derivative was needed. Type $a$ gets $0$ in all three formats.
+@@ step 2,3
+**Bước 4.** (d1).
+--
+Giá thứ hai: lập luận (c1) chỉ dùng dấu của $v-p$, nên trả đúng giá trị vẫn trội.
+
+*CRRA.* Cho $m=\frac{n-1}{1-\sigma}$. Tối đa hóa $G(z)(v-\gamma(z))^{1-\sigma}$ tương đương với tối đa hóa $F(z)^m(v-\gamma(z))$, vì $x\mapsto x^{1/(1-\sigma)}$ tăng ngặt trên $[0,\infty)$. Đó là bài toán của bước 3 với $G$ thay bằng $F^m$, nên $\gamma(v)=\frac{1}{F^m(v)}\int_a^vy\,dF^m(y)$ là cân bằng.
+
+*Tổng quát.* Cho $v\in(a,b)$. Người đó được lợi ích dương (trả giá như loại $z$ gần $a$ đã có lời), nên $\gamma(v)<v$. Mục tiêu $G(z)u(v-\gamma(z))$ lớn nhất tại $z=v$, nên với $g=G'$:
+$$\gamma'(v)=\frac{g(v)}{G(v)}\cdot\frac{u(v-\gamma(v))}{u'(v-\gamma(v))}>\frac{g(v)}{G(v)}\,(v-\gamma(v)).$$
+Bất đẳng thức vì $u(x)=\int_0^xu'>xu'(x)$ khi $x>0$. $B_1$ thỏa đẳng thức $B_1'=\frac gG(v-B_1)$. Đặt $D=\gamma-B_1$. Trừ hai hệ thức: $D'>-\frac gGD$ trên $(a,b)$, tức
+$$(GD)'=GD'+gD>0.$$
+$GD$ liên tục trên $[a,b]$ và bằng $0$ tại $a$ vì $G(a)=0$. Vậy $GD>0$ trên $(a,b]$, tức $\gamma>B_1$, kể cả tại $v=b$. Người thắng ở cả hai thể lệ là người có giá trị cao nhất, nên doanh thu của đấu giá thứ nhất lớn hơn $E[B_1(v_{(1)})]=E[v_{(2)}]$.
+===
+**Step 4.** (d1).
+--
+Second price: argument (c1) uses only the sign of $v-p$, so bidding one's value remains dominant.
+
+*CRRA.* Let $m=\frac{n-1}{1-\sigma}$. Maximizing $G(z)(v-\gamma(z))^{1-\sigma}$ is equivalent to maximizing $F(z)^m(v-\gamma(z))$, because $x\mapsto x^{1/(1-\sigma)}$ is strictly increasing on $[0,\infty)$. This is the problem of step 3 with $G$ replaced by $F^m$, so $\gamma(v)=\frac{1}{F^m(v)}\int_a^vy\,dF^m(y)$ is an equilibrium.
+
+*General case.* Let $v\in(a,b)$. This buyer has positive utility (bidding like a type $z$ near $a$ already gives a gain), so $\gamma(v)<v$. The objective $G(z)u(v-\gamma(z))$ is highest at $z=v$, so with $g=G'$,
+$$\gamma'(v)=\frac{g(v)}{G(v)}\cdot\frac{u(v-\gamma(v))}{u'(v-\gamma(v))}>\frac{g(v)}{G(v)}\,(v-\gamma(v)).$$
+The inequality holds because $u(x)=\int_0^xu'>xu'(x)$ for $x>0$. $B_1$ satisfies the equality $B_1'=\frac gG(v-B_1)$. Put $D=\gamma-B_1$. Subtracting the two relations gives $D'>-\frac gGD$ on $(a,b)$, that is,
+$$(GD)'=GD'+gD>0.$$
+$GD$ is continuous on $[a,b]$ and equals $0$ at $a$ because $G(a)=0$. So $GD>0$ on $(a,b]$, which means $\gamma>B_1$, at $v=b$ too. In both formats the winner has the highest value, so revenue in the first-price auction exceeds $E[B_1(v_{(1)})]=E[v_{(2)}]$.
+@@ use Guerre, Perrigne và Vuong (2000) | Guerre, Perrigne and Vuong (2000)
+Ước lượng phân phối của giá trị khi chỉ thấy giá trả trong đấu giá thứ nhất. Nếu giá của một đối thủ có hàm phân phối $H$ và mật độ $h$, điều kiện bậc nhất của (c2) viết được thành $v=b+\frac{H(b)}{(n-1)h(b)}$. Vế phải ước lượng được từ dữ liệu, nên mỗi mức giá cho ra giá trị ẩn sau nó.
+===
+Estimating the distribution of values from bids in first-price auctions. If the bid of one rival has distribution function $H$ and density $h$, the first-order condition behind (c2) can be written as $v=b+\frac{H(b)}{(n-1)h(b)}$. The right side can be estimated from data, so each bid reveals the value behind it.
+@@ use Cuộc thi và vận động hành lang | Contests and lobbying
+Nỗ lực của người thua cũng mất, nên cuộc thi là một đấu giá all-pay. Theo (b) và (c3), khi chi phí tuyến tính theo nỗ lực, tổng nỗ lực kỳ vọng bằng $E[v_{(2)}]$, đúng như tiền thu được khi bán giải thưởng bằng đấu giá thứ hai.
+===
+The effort of losers is spent too, so a contest is an all-pay auction. By (b) and (c3), when costs are linear in effort, total expected effort equals $E[v_{(2)}]$, exactly the money that a second-price sale of the prize would raise.
+@@ use Milgrom và Weber (1982) | Milgrom and Weber (1982)
+Khi giá trị affiliated, thể lệ nào làm giá phải trả gắn chặt hơn với thông tin của người khác thì để lại ít lợi ích hơn cho người mua. Đây là lý do lý thuyết để chọn đấu giá lên giá công khai khi giá trị của một giấy phép có phần chung chưa ai biết chắc.
+===
+When values are affiliated, rules that tie the price more closely to the information of others leave less to the buyers. This is the theoretical case for open ascending auctions when the value of a licence has a common part that nobody knows for sure.
+@@ pit
+**Tưởng doanh thu bằng nhau ở từng phiên.** Chỉ kỳ vọng bằng nhau. Giá của đấu giá thứ nhất là kỳ vọng của giá thứ hai khi đã biết giá trị cao nhất, nên giá thứ hai là nó cộng thêm nhiễu có trung bình $0$ (trội bậc hai). Hai người mua, giá trị đều trên $[0,1]$: phương sai $\tfrac1{72}$ và $\tfrac1{18}$. Người bán ngại rủi ro thích đấu giá thứ nhất.
+===
+**Thinking that revenue is equal in every sale.** Only the expectations are equal. The first-price outcome is the expected second-price outcome given the highest value, so the second-price revenue is the first-price revenue plus noise with mean $0$ (second-order dominance). Two buyers with values uniform on $[0,1]$: the variances are $\tfrac1{72}$ and $\tfrac1{18}$. A risk-averse seller prefers the first-price auction.
+@@ pit
+**So một đấu giá có giá sàn với một đấu giá không có.** Giá sàn đổi quy tắc phân bổ, nên (b) không so sánh được hai bên. Với hai người mua, giá trị đều trên $[0,1]$: không có giá sàn, cả hai thể lệ thu $\tfrac13$; cùng giá sàn $\tfrac12$, cả hai thu $\tfrac5{12}$.
+===
+**Comparing an auction with a reserve price to one without.** A reserve price changes the allocation rule, so (b) says nothing about the comparison. With two buyers and values uniform on $[0,1]$, both formats raise $\tfrac13$ without a reserve and both raise $\tfrac5{12}$ with the reserve $\tfrac12$.
+@@ pit
+**Bỏ qua cân bằng khác.** (b) nói về cân bằng mà giá trị cao nhất thắng. Đấu giá thứ hai còn có cân bằng khác: người 1 luôn trả $b$, những người khác luôn trả $0$. Không ai muốn đổi, và doanh thu là $0$.
+===
+**Forgetting other equilibria.** (b) is about equilibria in which the highest value wins. The second-price auction has others: buyer 1 always bids $b$ and the rest always bid $0$. Nobody wants to change, and revenue is $0$.
+@@ ex 1
+$n$ người mua, giá trị độc lập, đều trên $[0,1]$. (a) Tính $B_1$, $B_A$ và doanh thu của ba thể lệ. (b) Với $n=2$, tính phương sai của doanh thu ở giá thứ nhất và giá thứ hai.
+===
+There are $n$ buyers with values independent and uniform on $[0,1]$. (a) Compute $B_1$, $B_A$ and the revenue of the three formats. (b) For $n=2$, compute the variance of revenue under first price and second price.
+@@ hint
+$G(v)=v^{n-1}$, $E[v_{(1)}]=\frac n{n+1}$, $E[v_{(2)}]=\frac{n-1}{n+1}$.
+===
+$G(v)=v^{n-1}$, $E[v_{(1)}]=\frac n{n+1}$, $E[v_{(2)}]=\frac{n-1}{n+1}$.
+@@ sol
+(a) $B_1(v)=v-\int_0^v(s/v)^{n-1}ds=\frac{n-1}nv$ và $B_A(v)=\int_0^vy(n-1)y^{n-2}dy=\frac{n-1}nv^n$. Doanh thu: giá thứ hai $\frac{n-1}{n+1}$; giá thứ nhất $\frac{n-1}n\cdot\frac n{n+1}$; all-pay $n\cdot\frac{n-1}n\cdot\frac1{n+1}$. Cả ba bằng $\frac{n-1}{n+1}$.
+
+(b) $\max$ và $\min$ của hai biến đều cùng có phương sai $\tfrac1{18}$. Giá thứ nhất là $\tfrac12\max$: phương sai $\tfrac1{72}$. Giá thứ hai là $\min$: $\tfrac1{18}$.
+===
+(a) $B_1(v)=v-\int_0^v(s/v)^{n-1}ds=\frac{n-1}nv$ and $B_A(v)=\int_0^vy(n-1)y^{n-2}dy=\frac{n-1}nv^n$. Revenue: second price $\frac{n-1}{n+1}$; first price $\frac{n-1}n\cdot\frac n{n+1}$; all-pay $n\cdot\frac{n-1}n\cdot\frac1{n+1}$. All three equal $\frac{n-1}{n+1}$.
+
+(b) The maximum and the minimum of two uniform variables both have variance $\tfrac1{18}$. The first price is $\tfrac12\max$, with variance $\tfrac1{72}$. The second price is $\min$, with variance $\tfrac1{18}$.
+@@ ex 2
+**Đấu giá giá thứ ba.** $n\ge3$ người mua, giá trị đều trên $[0,1]$. Giá cao nhất thắng và trả giá cao thứ ba. Dùng (b) để tìm một cân bằng đối xứng tăng ngặt, rồi kiểm tra rằng nó đúng là cân bằng.
+===
+**A third-price auction.** $n\ge3$ buyers have values uniform on $[0,1]$. The highest bid wins and pays the third-highest bid. Use (b) to find a strictly increasing symmetric equilibrium, then verify that it is one.
+@@ hint
+Khi người có giá trị $v$ thắng, giá phải trả là $B(y)$, với $y$ là giá trị cao thứ hai trong $n-1$ người kia. Mật độ của $y$ cùng với biến cố thắng là $(n-1)(n-2)y^{n-3}(v-y)$. Thử $B(y)=cy$.
+===
+When value $v$ wins, the price is $B(y)$, where $y$ is the second-highest value among the other $n-1$ buyers. The density of $y$ together with winning is $(n-1)(n-2)y^{n-3}(v-y)$. Try $B(y)=cy$.
+@@ sol
+Trong một cân bằng tăng ngặt, giá trị cao nhất thắng và giá trị $0$ được $0$, nên khoản trả kỳ vọng phải là $P(v)=\frac{n-1}nv^n$. Với $B(y)=cy$:
+$$(n-1)(n-2)\,c\int_0^vy^{n-2}(v-y)\,dy=(n-1)(n-2)\,c\,v^n\Big(\frac1{n-1}-\frac1n\Big)=\frac{(n-2)c}nv^n.$$
+Bằng $P(v)$ khi $c=\frac{n-1}{n-2}$. Kiểm tra: trả giá như loại $z$ thì thắng với xác suất $z^{n-1}$ và trả trung bình đúng $P(z)$, nên phép tính ở bước 3 áp dụng nguyên vẹn. Trả hơn $B(1)$ không đổi gì so với trả $B(1)$. Với $n=3$, mọi người trả gấp đôi giá trị của mình. Điều đó không vô lý, vì số tiền phải nộp là giá thứ ba.
+===
+In a strictly increasing equilibrium the highest value wins and value $0$ gets $0$, so the expected payment must be $P(v)=\frac{n-1}nv^n$. With $B(y)=cy$,
+$$(n-1)(n-2)\,c\int_0^vy^{n-2}(v-y)\,dy=(n-1)(n-2)\,c\,v^n\Big(\frac1{n-1}-\frac1n\Big)=\frac{(n-2)c}nv^n.$$
+This equals $P(v)$ when $c=\frac{n-1}{n-2}$. Verification: bidding like type $z$ wins with probability $z^{n-1}$ and costs exactly $P(z)$ on average, so the computation in step 3 applies unchanged. Bidding more than $B(1)$ gives the same as bidding $B(1)$. With $n=3$ everyone bids twice their value. This is not absurd, because the amount paid is the third bid.
+@@ ex 2
+**Giá trị chung và lời nguyền của người thắng (winner's curse).** Hai người mua một mỏ có giá trị $V=s_1+s_2$ cho cả hai. Người $i$ chỉ biết $s_i$; $s_1,s_2$ độc lập, đều trên $[0,1]$. (a) Chứng minh trả $2s$ là cân bằng của đấu giá thứ hai. (b) Nếu cả hai cùng trả $E[V|s_i]=s_i+\tfrac12$, người thắng có tín hiệu $s$ được bao nhiêu? (c) Chứng minh trả $s$ là cân bằng của đấu giá thứ nhất. (d) So sánh doanh thu và giải thích.
+===
+**Common value and the winner's curse.** Two buyers bid for a mine worth $V=s_1+s_2$ to both. Buyer $i$ knows only $s_i$; $s_1,s_2$ are independent and uniform on $[0,1]$. (a) Show that bidding $2s$ is an equilibrium of the second-price auction. (b) If both bid $E[V|s_i]=s_i+\tfrac12$, what does a winner with signal $s$ get? (c) Show that bidding $s$ is an equilibrium of the first-price auction. (d) Compare revenues and explain.
+@@ hint
+Thắng cho biết tín hiệu của người kia thấp hơn. Tính lợi ích khi trả giá như loại $z$.
+===
+Winning reveals that the other signal is lower. Compute the payoff from bidding like type $z$.
+@@ sol
+(a) Trả $2z$ thắng khi $s'<z$ và trả $2s'$: lợi ích $\int_0^z(s+s'-2s')\,ds'=sz-\tfrac12z^2$, lớn nhất tại $z=s$.
+
+(b) Người thắng có $s'<s$, trả $s'+\tfrac12$ cho món hàng đáng $s+s'$: lời $s-\tfrac12$. Mọi người thắng có tín hiệu dưới $\tfrac12$ đều lỗ chắc chắn. Họ quên rằng thắng là tin xấu: khi biết mình thắng, kỳ vọng của $s'$ chỉ là $\tfrac s2$, không phải $\tfrac12$.
+
+(c) Trả $z$ thắng khi $s'<z$: $\int_0^z(s+s'-z)\,ds'=sz-\tfrac12z^2$, lớn nhất tại $z=s$.
+
+(d) Giá thứ hai: $E[2\min]=\tfrac23$. Giá thứ nhất: $E[\max]=\tfrac23$. Bằng nhau, vì tín hiệu độc lập: loại $z$ thắng với xác suất $z$, nên loại $s$ luôn được $\int_0^sz\,dz=\tfrac12s^2$, cùng lập luận như (a) của phát biểu. Giá trị chung một mình không phá tương đương doanh thu. Phụ thuộc giữa các tín hiệu mới phá.
+===
+(a) Bidding $2z$ wins when $s'<z$ and pays $2s'$: the payoff is $\int_0^z(s+s'-2s')\,ds'=sz-\tfrac12z^2$, highest at $z=s$.
+
+(b) The winner has $s'<s$ and pays $s'+\tfrac12$ for an object worth $s+s'$: a gain of $s-\tfrac12$. Every winner with a signal below $\tfrac12$ loses money for sure. They forget that winning is bad news: given a win, the expectation of $s'$ is only $\tfrac s2$, not $\tfrac12$.
+
+(c) Bidding $z$ wins when $s'<z$: $\int_0^z(s+s'-z)\,ds'=sz-\tfrac12z^2$, highest at $z=s$.
+
+(d) Second price: $E[2\min]=\tfrac23$. First price: $E[\max]=\tfrac23$. They are equal because signals are independent: type $z$ wins with probability $z$, so type $s$ always gets $\int_0^sz\,dz=\tfrac12s^2$, by the argument of (a) in the statement. A common value alone does not break revenue equivalence. Dependence between the signals does.
+@@ ex 3
+**Thêm một người mua hay thêm giá sàn (Bulow và Klemperer).** Giá trị riêng độc lập, đối xứng, $F$ regular (virtual value $\varphi$ không giảm). (a) Chứng minh trong các cơ chế BIC, tự nguyện và luôn giao hàng cho $n+1$ người mua, đấu giá thứ hai không có giá sàn thu nhiều nhất. (b) Suy ra doanh thu đó không thấp hơn cơ chế tối ưu với $n$ người mua. (c) Kiểm tra với phân phối đều trên $[0,1]$, $n=1$ và $n=2$. (d) Cho $v$ có mật độ $0{,}9$ trên $[0,1]$, $0{,}1$ trên $[9,10]$, và rất gần $0$ ở giữa. Kết luận (b) còn đúng với $n=1$ không?
+===
+**One more buyer or a reserve price (Bulow and Klemperer).** Symmetric independent private values with regular $F$ (nondecreasing virtual value $\varphi$). (a) Show that among mechanisms for $n+1$ buyers that are BIC, voluntary and always allocate the object, the second-price auction without a reserve raises the most. (b) Deduce that this revenue is at least that of the optimal mechanism with $n$ buyers. (c) Check it for the uniform distribution on $[0,1]$ with $n=1$ and $n=2$. (d) Let $v$ have density $0.9$ on $[0,1]$, $0.1$ on $[9,10]$ and very close to $0$ in between. Does (b) still hold for $n=1$?
+@@ hint
+(a) Dùng công thức doanh thu bằng virtual surplus ở thẻ Virtual value và ironing, phần (b).
+===
+(a) Use the formula for revenue as virtual surplus in the card on virtual values and ironing, part (b).
+@@ hint
+(b) Hãy chạy cơ chế tối ưu cho $n$ người. Khi hàng còn lại, làm gì với người thứ $n+1$?
+===
+(b) Run the optimal mechanism for $n$ buyers. If the object is left over, what can be done with buyer $n+1$?
+@@ sol
+(a) Doanh thu là $E[\sum_i\varphi(v_i)x_i]-\sum_iU_i(a)$ với $U_i(a)\ge0$. Khi luôn giao hàng, $\sum_ix_i=1$, nên doanh thu không quá $E[\max_i\varphi(v_i)]$. Đấu giá thứ hai giao cho giá trị cao nhất, và vì $\varphi$ không giảm, đó cũng là người có $\varphi$ cao nhất. $U_i(a)=0$. Vậy nó đạt chặn trên.
+
+(b) Xét cơ chế: chạy cơ chế tối ưu cho $n$ người đầu; nếu hàng không bán được, tặng nó cho người $n+1$, không thu tiền. Cơ chế này BIC, tự nguyện, luôn giao hàng, và có đúng doanh thu tối ưu với $n$ người. Theo (a), đấu giá thứ hai với $n+1$ người thu không ít hơn.
+
+(c) Đấu giá thứ hai với $n+1$ người: $\frac n{n+2}$. $n=1$: $\tfrac13$ so với $\tfrac14$ (giá niêm yết $\tfrac12$). $n=2$: $\tfrac12$ so với $\tfrac5{12}$.
+
+(d) Không. Một người mua với giá niêm yết $9$ cho khoảng $9\cdot0{,}1=0{,}9$. Hai người mua ở đấu giá thứ hai cho $E[\min]\approx0{,}81\cdot\tfrac13+0{,}18\cdot\tfrac12+0{,}01\cdot9\tfrac13=0{,}453$. Ở khoảng giữa mật độ gần $0$ nên $\varphi$ rơi rất sâu: $F$ không regular, và ở (a) người có giá trị cao nhất không còn là người có $\varphi$ cao nhất.
+===
+(a) Revenue is $E[\sum_i\varphi(v_i)x_i]-\sum_iU_i(a)$ with $U_i(a)\ge0$. When the object is always allocated $\sum_ix_i=1$, so revenue is at most $E[\max_i\varphi(v_i)]$. The second-price auction gives the object to the highest value, and since $\varphi$ is nondecreasing this is also the highest $\varphi$. $U_i(a)=0$. So it attains the bound.
+
+(b) Consider this mechanism: run the optimal mechanism for the first $n$ buyers; if the object is not sold, give it to buyer $n+1$ for free. It is BIC, voluntary, always allocates the object, and has exactly the optimal revenue with $n$ buyers. By (a), the second-price auction with $n+1$ buyers raises at least as much.
+
+(c) The second-price auction with $n+1$ buyers raises $\frac n{n+2}$. $n=1$: $\tfrac13$ against $\tfrac14$ (posted price $\tfrac12$). $n=2$: $\tfrac12$ against $\tfrac5{12}$.
+
+(d) No. One buyer facing the posted price $9$ yields about $9\cdot0.1=0.9$. Two buyers in the second-price auction yield $E[\min]\approx0.81\cdot\tfrac13+0.18\cdot\tfrac12+0.01\cdot9\tfrac13=0.453$. In the middle the density is close to $0$, so $\varphi$ falls very low: $F$ is not regular, and in (a) the highest value is no longer the highest $\varphi$.
+@@ note $G,\ Y_1$
+$Y_1$ là giá trị cao nhất của $n-1$ người khác, $G=F^{n-1}$ là hàm phân phối của nó
+===
+$Y_1$ is the highest value of the $n-1$ others and $G=F^{n-1}$ its distribution function
+@@ note $v_{(1)},\ v_{(2)}$
+giá trị cao nhất và cao thứ hai trong $n$ người
+===
+the highest and second-highest of the $n$ values
+@@ note $B_1,\ B_A,\ \gamma$
+hàm trả giá ở đấu giá thứ nhất, all-pay, và đấu giá thứ nhất với người mua ngại rủi ro
+===
+bid functions in the first-price auction, the all-pay auction, and the first-price auction with risk-averse buyers
+@@ src levin-auctions | Theorem 1 (revenue equivalence) | 5 | 5 | 1.4 | verified
+@@ src levin-auctions | Proposition 1 (second price: truthful bidding is dominant) | 2 | 2 | 1.2 | verified
+@@ src milgrom-weber-1982 | Theorem 15 (second price at least first price), Theorem 11, p. 1105 (English at least second price) | - | 1109 | 5 | verified
+@@ src milgrom-weber-1982 | Risk aversion with independent private values | - | 1114 | 8 | verified
+@@ src maskin-riley-2000 | Propositions 4.3 to 4.5 (rankings in both directions) | - | 427 | 4 | verified
+@@ src bulow-klemperer-1996 | Theorem (N+1 bidders without a reserve) | - | 9 | 4 | verified
+@@ src guerre-perrigne-vuong-2000 | Inversion of the first-order condition | - | - | - | to_check
