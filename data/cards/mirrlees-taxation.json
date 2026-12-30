@@ -1,0 +1,441 @@
+{
+ "id": "mirrlees-taxation",
+ "layer": 2,
+ "module": "2.8",
+ "order": 6,
+ "title": {
+  "vi": "Thuế thu nhập tối ưu: Mirrlees, Diamond, Saez",
+  "en": "Optimal income taxation: Mirrlees, Diamond, Saez"
+ },
+ "hook": {
+  "vi": "Nhà nước thấy thu nhập nhưng không thấy năng lực. Người thu nhập cao nhất nên chịu thuế suất biên $0\\%$ hay $73\\%$? Cả hai con số đều đến từ cùng một công thức.",
+  "en": "The government sees income but not ability. Should top earners face a marginal rate of $0\\%$ or of $73\\%$? Both numbers come from the same formula."
+ },
+ "intuition": {
+  "vi": "Tăng thuế suất biên ở một mức thu nhập $z$ có hai hệ quả. Mọi người ở trên $z$ nộp thêm một khoản như nhau mà không đổi hành vi, vì thuế suất biên của họ không đổi. Người ở quanh $z$ làm ít đi. Vì vậy thuế suất biên nên cao khi có nhiều người ở trên $z$, ít người ở quanh $z$, và người ở quanh đó ít phản ứng.\n\nNgười giỏi luôn có thể giả làm người kém hơn bằng cách làm ít giờ. Thuế ở mức thu nhập thấp tồn tại một phần để việc giả vờ này kém hấp dẫn. Với người giỏi nhất, không còn ai ở trên để thu thêm, nên thuế suất biên ở đúng điểm đó bằng $0$. Nhưng nếu đuôi thu nhập dày, trên mỗi mức cao vẫn luôn có người giàu hơn nhiều, và lập luận về điểm cuối cùng không bao giờ được dùng tới.",
+  "en": "Raising the marginal rate at an income $z$ has two effects. Everyone above $z$ pays the same additional amount without changing behavior, because their own marginal rate is unchanged. People near $z$ work less. So the marginal rate should be high where many people are above $z$, few are near it, and those near it respond little.\n\nAn able person can always pass for a less able one by working few hours. Taxes at low incomes exist partly to make this pretence unattractive. For the most able person nobody is left above to pay more, so the marginal rate at exactly that point is $0$. But if the tail of incomes is thick, there are always much richer people above every high income, and the argument about the last point never applies."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "mô hình",
+    "en": "the model"
+   },
+   "text": {
+    "vi": "Người có năng lực $\\theta$ làm $\\ell$ giờ, có thu nhập $z=\\theta\\ell$, tiêu dùng $c$, lợi ích $c-v(\\ell)$, với $v$ khả vi liên tục, $v(0)=v'(0)=0$, $v'$ tăng ngặt. Năng lực có mật độ $f$ liên tục, dương trên $[\\underline\\theta,\\bar\\theta]$, $\\underline\\theta>0$. Nhà nước chỉ thấy $z$. Dạng **isoelastic**: $v(\\ell)=\\dfrac{\\ell^{1+1/e}}{1+1/e}$, $e>0$.",
+    "en": "A person of skill $\\theta$ works $\\ell$ hours, earns $z=\\theta\\ell$, consumes $c$ and has utility $c-v(\\ell)$, where $v$ is continuously differentiable, $v(0)=v'(0)=0$ and $v'$ is strictly increasing. Skill has a density $f$ that is continuous and positive on $[\\underline\\theta,\\bar\\theta]$, $\\underline\\theta>0$. The government sees only $z$. The **isoelastic** case is $v(\\ell)=\\dfrac{\\ell^{1+1/e}}{1+1/e}$, $e>0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "incentive compatible",
+    "en": "incentive compatible"
+   },
+   "text": {
+    "vi": "Phân bổ $(c(\\theta),z(\\theta))$ là IC nếu $U(\\theta)=c(\\theta)-v\\big(\\tfrac{z(\\theta)}\\theta\\big)\\ge c(\\theta')-v\\big(\\tfrac{z(\\theta')}\\theta\\big)$ với mọi $\\theta,\\theta'$. Đó đúng là các phân bổ mà một thuế $T(z)$ nào đó tạo ra, với $T(z(\\theta))=z(\\theta)-c(\\theta)$ và thuế rất cao ở các $z$ không dùng tới. Số thu là $\\int(z-c)f\\,d\\theta$.",
+    "en": "An allocation $(c(\\theta),z(\\theta))$ is IC if $U(\\theta)=c(\\theta)-v\\big(\\tfrac{z(\\theta)}\\theta\\big)\\ge c(\\theta')-v\\big(\\tfrac{z(\\theta')}\\theta\\big)$ for all $\\theta,\\theta'$. These are exactly the allocations that some tax $T(z)$ produces, with $T(z(\\theta))=z(\\theta)-c(\\theta)$ and prohibitive taxes at unused $z$. Revenue is $\\int(z-c)f\\,d\\theta$."
+   }
+  },
+  {
+   "term": {
+    "vi": "thuế suất biên",
+    "en": "marginal rate"
+   },
+   "text": {
+    "vi": "$\\tau(\\theta)=1-\\dfrac{v'(\\ell(\\theta))}{\\theta}$. Nếu $T$ khả vi tại $z(\\theta)>0$ thì $\\tau(\\theta)=T'(z(\\theta))$. Trong trường hợp isoelastic, $\\ell=[\\theta(1-\\tau)]^e$, nên $e$ là độ co giãn của thu nhập theo $1-\\tau$.",
+    "en": "$\\tau(\\theta)=1-\\dfrac{v'(\\ell(\\theta))}{\\theta}$. If $T$ is differentiable at $z(\\theta)>0$, then $\\tau(\\theta)=T'(z(\\theta))$. In the isoelastic case $\\ell=[\\theta(1-\\tau)]^e$, so $e$ is the elasticity of income with respect to $1-\\tau$."
+   }
+  },
+  {
+   "term": {
+    "vi": "phúc lợi",
+    "en": "welfare"
+   },
+   "text": {
+    "vi": "$\\int G(U(\\theta))f(\\theta)\\,d\\theta$, với $G$ khả vi liên tục, $G'>0$, $G$ lõm. Đặt $\\lambda=E\\,G'(U)$, trọng số $g(\\theta)=G'(U(\\theta))/\\lambda$ (trung bình bằng $1$), và $\\bar G(\\theta)=E[g(s)\\mid s\\ge\\theta]$.",
+    "en": "$\\int G(U(\\theta))f(\\theta)\\,d\\theta$ with $G$ continuously differentiable, $G'>0$ and $G$ concave. Put $\\lambda=E\\,G'(U)$, weights $g(\\theta)=G'(U(\\theta))/\\lambda$ (with mean $1$), and $\\bar G(\\theta)=E[g(s)\\mid s\\ge\\theta]$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Thực hiện được.** Phân bổ là IC khi và chỉ khi $z$ không giảm và\n$$U(\\theta)=U(\\underline\\theta)+\\int_{\\underline\\theta}^\\theta\\frac{\\ell(s)\\,v'(\\ell(s))}{s}\\,ds.$$\n\n(b) **Công thức ABC (Diamond 1998).** Trường hợp isoelastic, số thu phải đạt $R$. Xét\n$$\\frac{\\tau(\\theta)}{1-\\tau(\\theta)}=\\Big(1+\\frac1e\\Big)\\,\\frac{1-F(\\theta)}{\\theta f(\\theta)}\\,\\big(1-\\bar G(\\theta)\\big).\\qquad(*)$$\n*Đủ:* phân bổ IC có $\\ell>0$, thu đúng $R$ và thỏa $(*)$ thì tối ưu trong mọi phân bổ IC thu ít nhất $R$. *Cần:* phân bổ tối ưu có $\\ell>0$ và $z$ khả vi liên tục với $z'>0$ trên $[\\underline\\theta,\\bar\\theta]$ thì thỏa $(*)$.\n\n(c) **Hai đầu và đuôi.** (i) Với $\\bar\\theta<\\infty$ và mọi người làm việc, $(*)$ cho $\\tau(\\underline\\theta)=\\tau(\\bar\\theta)=0$ và $\\tau\\ge0$ ở giữa (Sadka, Seade). (ii) Trên $[\\underline\\theta,\\infty)$, nếu $(*)$ đúng, $\\dfrac{1-F}{\\theta f}\\to\\dfrac1{a_\\theta}$ và $\\bar G\\to g$, thì\n$$\\tau(\\theta)\\to\\frac{1-g}{1-g+a\\,e},\\qquad a=\\frac{a_\\theta}{1+e}.$$\n\n(d) **Đuôi năng lực và đuôi thu nhập.** Trường hợp isoelastic, $z$ không giảm, $\\tau(\\theta)\\to\\tau_\\infty<1$ và $\\theta^{a_\\theta}(1-F(\\theta))\\to C>0$. Khi đó $x^aP(z>x)$ có giới hạn dương với $a=\\dfrac{a_\\theta}{1+e}$: thu nhập có đuôi Pareto tham số $a$, bất kể $\\tau_\\infty$.\n\n(e) **Kiểm định hiệu quả (theo Werning).** Trường hợp isoelastic, $\\bar\\theta<\\infty$, phân bổ IC có $\\ell>0$ và $z$ khả vi liên tục, $z'>0$. Đặt\n$$A(\\theta)=1-F(\\theta)-\\frac{e}{1+e}\\,\\frac{\\tau(\\theta)}{1-\\tau(\\theta)}\\,\\theta f(\\theta).$$\nKhông có phân bổ IC nào khác nó với một tỷ lệ dương dân số, thu ít nhất bằng nó và cho mọi người ít nhất lợi ích cũ, khi và chỉ khi $A$ không tăng, $A(\\underline\\theta)\\le1$ và $A(\\bar\\theta)\\ge0$. Khi $A$ khả vi, $g=-A'/f$ là trọng số xã hội mà biểu thuế ngầm dùng, cộng hai khối $1-A(\\underline\\theta)$ và $A(\\bar\\theta)$ đặt ở hai đầu.",
+  "en": "(a) **Implementability.** An allocation is IC if and only if $z$ is nondecreasing and\n$$U(\\theta)=U(\\underline\\theta)+\\int_{\\underline\\theta}^\\theta\\frac{\\ell(s)\\,v'(\\ell(s))}{s}\\,ds.$$\n\n(b) **The ABC formula (Diamond 1998).** Isoelastic case, with required revenue $R$. Consider\n$$\\frac{\\tau(\\theta)}{1-\\tau(\\theta)}=\\Big(1+\\frac1e\\Big)\\,\\frac{1-F(\\theta)}{\\theta f(\\theta)}\\,\\big(1-\\bar G(\\theta)\\big).\\qquad(*)$$\n*Sufficiency:* an IC allocation with $\\ell>0$ that raises exactly $R$ and satisfies $(*)$ is optimal among all IC allocations that raise at least $R$. *Necessity:* an optimal allocation with $\\ell>0$ and $z$ continuously differentiable with $z'>0$ on $[\\underline\\theta,\\bar\\theta]$ satisfies $(*)$.\n\n(c) **The two ends and the tail.** (i) If $\\bar\\theta<\\infty$ and everyone works, $(*)$ gives $\\tau(\\underline\\theta)=\\tau(\\bar\\theta)=0$ and $\\tau\\ge0$ in between (Sadka, Seade). (ii) On $[\\underline\\theta,\\infty)$, if $(*)$ holds, $\\dfrac{1-F}{\\theta f}\\to\\dfrac1{a_\\theta}$ and $\\bar G\\to g$, then\n$$\\tau(\\theta)\\to\\frac{1-g}{1-g+a\\,e},\\qquad a=\\frac{a_\\theta}{1+e}.$$\n\n(d) **Skill tail and income tail.** In the isoelastic case let $z$ be nondecreasing, $\\tau(\\theta)\\to\\tau_\\infty<1$ and $\\theta^{a_\\theta}(1-F(\\theta))\\to C>0$. Then $x^aP(z>x)$ has a positive limit for $a=\\dfrac{a_\\theta}{1+e}$: incomes have a Pareto tail with parameter $a$, whatever $\\tau_\\infty$ is.\n\n(e) **A test of efficiency (after Werning).** In the isoelastic case with $\\bar\\theta<\\infty$, take an IC allocation with $\\ell>0$ and $z$ continuously differentiable, $z'>0$. Put\n$$A(\\theta)=1-F(\\theta)-\\frac{e}{1+e}\\,\\frac{\\tau(\\theta)}{1-\\tau(\\theta)}\\,\\theta f(\\theta).$$\nNo IC allocation that differs from it for a positive share of people raises at least as much and gives everyone at least the old utility, if and only if $A$ is nonincreasing, $A(\\underline\\theta)\\le1$ and $A(\\bar\\theta)\\ge0$. When $A$ is differentiable, $g=-A'/f$ are the social weights implicit in the tax schedule, together with masses $1-A(\\underline\\theta)$ and $A(\\bar\\theta)$ at the two ends."
+ },
+ "conditions": [
+  {
+   "viz_key": "bounded",
+   "cond": {
+    "vi": "Năng lực bị chặn trên (cho thuế suất $0$ ở đỉnh)",
+    "en": "Skills are bounded above (for the zero top rate)"
+   },
+   "role": {
+    "vi": "Để có một người cuối cùng, ở trên đó $1-F=0$ trong khi $f>0$.",
+    "en": "It provides a last person, above whom $1-F=0$ while $f>0$."
+   },
+   "counterexample": {
+    "vi": "Đuôi Pareto với $a=1{,}5$ (thu nhập), $e=0{,}25$, $g=0$: thuế suất ở đuôi tiến tới $\\dfrac1{1+0{,}375}=72{,}7\\%$. Tham số của năng lực là $a_\\theta=1{,}5\\cdot1{,}25=1{,}875$.",
+    "en": "A Pareto tail with $a=1.5$ (incomes), $e=0.25$, $g=0$: the rate in the tail tends to $\\dfrac1{1+0.375}=72.7\\%$. The skill parameter is $a_\\theta=1.5\\cdot1.25=1.875$."
+   },
+   "weaker": {
+    "vi": "Không bị chặn chưa đủ để thuế suất ở đuôi dương. Với năng lực lognormal, $\\frac{1-F}{\\theta f}\\to0$, nên $(*)$ cho $\\tau\\to0$. Cần đuôi dày kiểu Pareto.",
+    "en": "Unbounded skills alone do not give a positive rate in the tail. With lognormal skills $\\frac{1-F}{\\theta f}\\to0$, so $(*)$ gives $\\tau\\to0$. A thick tail of the Pareto kind is needed."
+   }
+  },
+  {
+   "viz_key": "monotone",
+   "cond": {
+    "vi": "$(*)$ cho thu nhập không giảm theo năng lực",
+    "en": "$(*)$ gives income that does not fall with skill"
+   },
+   "role": {
+    "vi": "Để nghiệm của bài toán bỏ qua ràng buộc đơn điệu cũng là IC.",
+    "en": "It makes the solution of the problem without the monotonicity constraint IC."
+   },
+   "counterexample": {
+    "vi": "$e=1$. Quanh $\\theta_0$ mật độ rơi nhanh (nhưng liên tục) còn một phần tư, và $\\frac{(1-F)(1-\\bar G)}{\\theta f}$ tăng từ $\\tfrac14$ lên $1$. Theo $(*)$, $\\frac\\tau{1-\\tau}$ tăng từ $\\tfrac12$ lên $2$, $1-\\tau$ giảm từ $\\tfrac23$ xuống $\\tfrac13$, và $z=\\theta^2(1-\\tau)$ giảm khoảng một nửa. Người giỏi hơn sẽ chọn phần của người kém hơn.",
+    "en": "$e=1$. Near $\\theta_0$ the density falls quickly (but continuously) to a quarter, and $\\frac{(1-F)(1-\\bar G)}{\\theta f}$ rises from $\\tfrac14$ to $1$. By $(*)$, $\\frac\\tau{1-\\tau}$ rises from $\\tfrac12$ to $2$, $1-\\tau$ falls from $\\tfrac23$ to $\\tfrac13$, and $z=\\theta^2(1-\\tau)$ falls by about half. The more able would choose what is meant for the less able."
+   },
+   "weaker": {
+    "vi": "Khi điều kiện hỏng, nghiệm đúng dồn một khoảng năng lực vào cùng một thu nhập (bunching), và biểu thuế có một điểm gãy ở đó. Cách làm giống ironing ở thẻ Sàng lọc. $(*)$ chỉ còn đúng theo nghĩa trung bình trên khoảng đó.",
+    "en": "When it fails, the true solution puts an interval of skills at one income (bunching), and the tax schedule has a kink there. The method is the ironing of the screening card. On that interval $(*)$ holds only on average."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Lợi ích tựa tuyến tính và isoelastic (cho (b) đến (e))",
+    "en": "Quasilinear isoelastic utility (for (b) to (e))"
+   },
+   "role": {
+    "vi": "Không có hiệu ứng thu nhập, và bài toán trở thành lõm, nên điều kiện bậc nhất vừa cần vừa đủ.",
+    "en": "There are no income effects, and the problem becomes concave, so first-order conditions are both necessary and sufficient."
+   },
+   "counterexample": {
+    "vi": "Với hiệu ứng thu nhập, thuế suất ở đuôi là $\\dfrac{1-g}{1-g+\\zeta^u+\\zeta^c(a-1)}$ (Saez 2001), với $\\zeta^u,\\zeta^c$ là độ co giãn không bù và có bù. Lấy $\\zeta^c=0{,}25$, $\\zeta^u=0{,}05$, $a=1{,}5$, $g=0$: $85{,}1\\%$ thay cho $72{,}7\\%$.",
+    "en": "With income effects the rate in the tail is $\\dfrac{1-g}{1-g+\\zeta^u+\\zeta^c(a-1)}$ (Saez 2001), where $\\zeta^u,\\zeta^c$ are the uncompensated and compensated elasticities. With $\\zeta^c=0.25$, $\\zeta^u=0.05$, $a=1.5$, $g=0$ it is $85.1\\%$ instead of $72.7\\%$."
+   },
+   "weaker": {
+    "vi": "(a) đúng với mọi $v$ như ở định nghĩa. Thuế suất $0$ ở đỉnh cũng không cần dạng hàm này: bài tập 2 cho một lập luận trực tiếp.",
+    "en": "(a) holds for every $v$ in the definition. The zero rate at the top does not need the functional form either: exercise 2 has a direct argument."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Như ở thẻ Sàng lọc: hai bất đẳng thức IC cho tính đơn điệu và định lý bao. (b) Dùng $k=\\ell v'(\\ell)$ làm biến điều khiển. Khi đó $U'=k/\\theta$ tuyến tính, số thu lõm theo $(k,U)$, và bài toán lõm. Biến đồng trạng thái $\\mu$ là giá trị của việc tăng lợi ích của mọi người từ $\\theta$ trở lên. (e) Đảo ngược (b): đọc trọng số từ thuế. Nếu có trọng số âm, một lần giảm thuế làm mọi người có liên quan tốt hơn và tăng số thu.",
+  "en": "(a) As in the screening card: two IC inequalities give monotonicity and the envelope formula. (b) Use $k=\\ell v'(\\ell)$ as the control. Then $U'=k/\\theta$ is linear, revenue is concave in $(k,U)$, and the problem is concave. The costate $\\mu$ is the value of raising the utility of everyone from $\\theta$ up. (e) Run (b) backwards: read the weights off the tax. If some weight is negative, a tax cut helps everyone affected and raises revenue."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) IC tương đương đơn điệu cộng công thức bao.",
+    "en": "(a) IC is equivalent to monotonicity plus the envelope formula."
+   },
+   "argument": {
+    "vi": "Đặt $\\phi(z,\\theta)=-v(z/\\theta)$. $\\phi_\\theta(z,\\theta)=\\tfrac{z}{\\theta^2}v'(\\tfrac z\\theta)$ tăng ngặt theo $z$. IC giữa $\\theta'<\\theta$ viết theo hai chiều:\n$$\\phi(z(\\theta'),\\theta)-\\phi(z(\\theta'),\\theta')\\le U(\\theta)-U(\\theta')\\le\\phi(z(\\theta),\\theta)-\\phi(z(\\theta),\\theta').$$\nHai đầu là $\\int_{\\theta'}^\\theta\\phi_\\theta(z(\\theta'),s)ds$ và $\\int_{\\theta'}^\\theta\\phi_\\theta(z(\\theta),s)ds$, nên $z(\\theta')\\le z(\\theta)$. $z$ đơn điệu thì bị chặn, nên $U$ Lipschitz và bằng tích phân đạo hàm của nó. Tại điểm liên tục của $z$ (mọi điểm trừ nhiều nhất đếm được), chia cho $\\theta-\\theta'$ được $U'=\\phi_\\theta(z(\\theta),\\theta)=\\ell v'(\\ell)/\\theta$.\n\nNgược lại, với hai điều kiện đó, phần thiệt của loại $\\theta$ khi chọn phần của $\\theta'$ là $\\int_{\\theta'}^\\theta[\\phi_\\theta(z(s),s)-\\phi_\\theta(z(\\theta'),s)]ds\\ge0$, đúng cả khi $\\theta'>\\theta$.",
+    "en": "Put $\\phi(z,\\theta)=-v(z/\\theta)$. $\\phi_\\theta(z,\\theta)=\\tfrac{z}{\\theta^2}v'(\\tfrac z\\theta)$ is strictly increasing in $z$. Write IC between $\\theta'<\\theta$ in both directions:\n$$\\phi(z(\\theta'),\\theta)-\\phi(z(\\theta'),\\theta')\\le U(\\theta)-U(\\theta')\\le\\phi(z(\\theta),\\theta)-\\phi(z(\\theta),\\theta').$$\nThe two ends are $\\int_{\\theta'}^\\theta\\phi_\\theta(z(\\theta'),s)ds$ and $\\int_{\\theta'}^\\theta\\phi_\\theta(z(\\theta),s)ds$, so $z(\\theta')\\le z(\\theta)$. A monotone $z$ is bounded, so $U$ is Lipschitz and is the integral of its derivative. At a point of continuity of $z$ (all but countably many points), dividing by $\\theta-\\theta'$ gives $U'=\\phi_\\theta(z(\\theta),\\theta)=\\ell v'(\\ell)/\\theta$.\n\nConversely, under the two conditions the loss of type $\\theta$ from taking what is meant for $\\theta'$ is $\\int_{\\theta'}^\\theta[\\phi_\\theta(z(s),s)-\\phi_\\theta(z(\\theta'),s)]ds\\ge0$, also when $\\theta'>\\theta$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(b) Bài toán lõm theo $k=\\ell v'(\\ell)=\\ell^{1+1/e}$.",
+    "en": "(b) The problem is concave in $k=\\ell v'(\\ell)=\\ell^{1+1/e}$."
+   },
+   "argument": {
+    "vi": "Khi đó $v(\\ell)=\\frac e{1+e}k$ và $\\ell=k^{e/(1+e)}$. Ràng buộc bao là $U'=k/\\theta$, và số thu là\n$$\\int\\big[r(k,\\theta)-U\\big]f\\,d\\theta,\\qquad r(k,\\theta)=\\theta k^{\\frac e{1+e}}-\\frac e{1+e}k,$$\nvới $r$ lõm ngặt theo $k$. Vì $k^{1/(1+e)}=\\ell^{1/e}=v'(\\ell)$,\n$$r_k=\\frac e{1+e}\\Big(\\frac\\theta{v'(\\ell)}-1\\Big)=\\frac e{1+e}\\,\\frac\\tau{1-\\tau}.$$",
+    "en": "Then $v(\\ell)=\\frac e{1+e}k$ and $\\ell=k^{e/(1+e)}$. The envelope constraint is $U'=k/\\theta$, and revenue is\n$$\\int\\big[r(k,\\theta)-U\\big]f\\,d\\theta,\\qquad r(k,\\theta)=\\theta k^{\\frac e{1+e}}-\\frac e{1+e}k,$$\nwith $r$ strictly concave in $k$. Since $k^{1/(1+e)}=\\ell^{1/e}=v'(\\ell)$,\n$$r_k=\\frac e{1+e}\\Big(\\frac\\theta{v'(\\ell)}-1\\Big)=\\frac e{1+e}\\,\\frac\\tau{1-\\tau}.$$"
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Đủ.",
+    "en": "(b) Sufficiency."
+   },
+   "argument": {
+    "vi": "Hamiltonian là $[G(U)+\\lambda(r-U)]f+\\mu k/\\theta$, với trạng thái $U$ có hai đầu tự do. Đặt $\\mu(\\theta)=\\int_\\theta^{\\bar\\theta}(G'(U)-\\lambda)f\\,ds=-\\lambda(1-F)(1-\\bar G)$. Ta có $\\mu'=-(G'(U)-\\lambda)f$, $\\mu(\\bar\\theta)=0$, và $\\mu(\\underline\\theta)=0$ vì $\\lambda=E\\,G'(U)$. $(*)$ chính là $\\lambda r_kf+\\mu/\\theta=0$.\n\nCho $(\\tilde U,\\tilde k)$ IC, thu ít nhất $R$. $G$ và $r$ lõm, $\\lambda>0$, nên\n$$\\int[G(\\tilde U)-G(U)]f\\le\\int\\big[(G'(U)-\\lambda)(\\tilde U-U)+\\lambda r_k(\\tilde k-k)\\big]f\\,d\\theta.$$\n(Đã cộng $\\lambda$ lần hiệu số thu, vốn $\\ge0$, rồi dùng $r$ lõm.) Tích phân từng phần, với $\\mu=0$ ở hai đầu: $\\int(G'-\\lambda)f(\\tilde U-U)=\\int\\mu(\\tilde U'-U')=\\int\\frac\\mu\\theta(\\tilde k-k)$. Tổng là $\\int[\\lambda r_kf+\\frac\\mu\\theta](\\tilde k-k)d\\theta=0$.",
+    "en": "The Hamiltonian is $[G(U)+\\lambda(r-U)]f+\\mu k/\\theta$, where the state $U$ is free at both ends. Put $\\mu(\\theta)=\\int_\\theta^{\\bar\\theta}(G'(U)-\\lambda)f\\,ds=-\\lambda(1-F)(1-\\bar G)$. Then $\\mu'=-(G'(U)-\\lambda)f$, $\\mu(\\bar\\theta)=0$, and $\\mu(\\underline\\theta)=0$ because $\\lambda=E\\,G'(U)$. Condition $(*)$ is $\\lambda r_kf+\\mu/\\theta=0$.\n\nLet $(\\tilde U,\\tilde k)$ be IC and raise at least $R$. $G$ and $r$ are concave and $\\lambda>0$, so\n$$\\int[G(\\tilde U)-G(U)]f\\le\\int\\big[(G'(U)-\\lambda)(\\tilde U-U)+\\lambda r_k(\\tilde k-k)\\big]f\\,d\\theta.$$\n(This adds $\\lambda$ times the difference in revenue, which is $\\ge0$, and uses concavity of $r$.) Integrate by parts, with $\\mu=0$ at both ends: $\\int(G'-\\lambda)f(\\tilde U-U)=\\int\\mu(\\tilde U'-U')=\\int\\frac\\mu\\theta(\\tilde k-k)$. The total is $\\int[\\lambda r_kf+\\frac\\mu\\theta](\\tilde k-k)d\\theta=0$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Cần.",
+    "en": "(b) Necessity."
+   },
+   "argument": {
+    "vi": "Số thu ở nghiệm tối ưu đúng bằng $R$, vì phần dư chia đều được. Cho $\\eta$ khả vi liên tục bất kỳ, $k_\\varepsilon=k+\\varepsilon\\eta$, $U_\\varepsilon=U+\\varepsilon\\int_{\\underline\\theta}^\\theta\\frac\\eta s\\,ds+\\nu(\\varepsilon)$, với hằng số $\\nu(\\varepsilon)$ chọn để số thu vẫn là $R$. $k>0$ khả vi liên tục và $z'>0$ trên một đoạn compact, nên $z_\\varepsilon$ vẫn tăng khi $|\\varepsilon|$ nhỏ: phân bổ mới IC. $\\nu'(0)=\\int[r_k\\eta-\\int_{\\underline\\theta}^\\theta\\frac\\eta s]f\\,d\\theta$. Phúc lợi có cực đại tại $\\varepsilon=0$, nên\n$$0=\\int G'(U)\\Big[\\int_{\\underline\\theta}^\\theta\\frac\\eta s\\,ds+\\nu'(0)\\Big]f\\,d\\theta=\\int\\Big[\\frac{\\mu}{\\theta}+\\lambda r_kf\\Big]\\eta\\,d\\theta,$$\nsau khi đổi thứ tự tích phân. Ngoặc liên tục và $\\eta$ tùy ý, nên ngoặc bằng $0$.",
+    "en": "Revenue at the optimum is exactly $R$, because any surplus could be handed out equally. For any continuously differentiable $\\eta$ let $k_\\varepsilon=k+\\varepsilon\\eta$ and $U_\\varepsilon=U+\\varepsilon\\int_{\\underline\\theta}^\\theta\\frac\\eta s\\,ds+\\nu(\\varepsilon)$, with the constant $\\nu(\\varepsilon)$ chosen to keep revenue at $R$. $k>0$ is continuously differentiable and $z'>0$ on a compact interval, so $z_\\varepsilon$ is still increasing for small $|\\varepsilon|$: the new allocation is IC. $\\nu'(0)=\\int[r_k\\eta-\\int_{\\underline\\theta}^\\theta\\frac\\eta s]f\\,d\\theta$. Welfare is maximal at $\\varepsilon=0$, so\n$$0=\\int G'(U)\\Big[\\int_{\\underline\\theta}^\\theta\\frac\\eta s\\,ds+\\nu'(0)\\Big]f\\,d\\theta=\\int\\Big[\\frac{\\mu}{\\theta}+\\lambda r_kf\\Big]\\eta\\,d\\theta$$\nafter exchanging the order of integration. The bracket is continuous and $\\eta$ is arbitrary, so the bracket is $0$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Hai đầu, đuôi, và lập luận nhiễu.",
+    "en": "(c) The two ends, the tail, and the perturbation argument."
+   },
+   "argument": {
+    "vi": "(i) $1-F(\\bar\\theta)=0$ và $f(\\bar\\theta)>0$; $\\bar G(\\underline\\theta)=E\\,g=1$. $U$ không giảm và $G$ lõm nên $g$ không tăng, do đó $\\bar G(\\theta)\\le1$ và $\\tau\\ge0$.\n\n(ii) $(*)$ cho $\\frac\\tau{1-\\tau}\\to\\frac{1+e}e\\cdot\\frac{1-g}{a_\\theta}=\\frac{1-g}{ae}$. Giải theo $\\tau$.\n\nCùng kết quả bằng nhiễu (Saez 2001). Tăng thuế suất trên ngưỡng $z^*$ thêm $d\\tau$, ở nơi thuế suất đã là hằng số $\\tau$. Mỗi người ở trên nộp thêm $(z-z^*)d\\tau$, giá trị ròng $(1-g)(z_m-z^*)d\\tau$ với $z_m$ là thu nhập trung bình của họ. Mỗi người giảm thu nhập $ez\\frac{d\\tau}{1-\\tau}$, làm mất $\\frac{\\tau}{1-\\tau}ez_m\\,d\\tau$ tiền thuế. Cho tổng bằng $0$ và dùng $\\frac{z_m}{z_m-z^*}=a$ (đúng với đuôi Pareto có $a>1$).",
+    "en": "(i) $1-F(\\bar\\theta)=0$ and $f(\\bar\\theta)>0$; $\\bar G(\\underline\\theta)=E\\,g=1$. $U$ is nondecreasing and $G$ is concave, so $g$ is nonincreasing, hence $\\bar G(\\theta)\\le1$ and $\\tau\\ge0$.\n\n(ii) $(*)$ gives $\\frac\\tau{1-\\tau}\\to\\frac{1+e}e\\cdot\\frac{1-g}{a_\\theta}=\\frac{1-g}{ae}$. Solve for $\\tau$.\n\nThe same result by perturbation (Saez 2001). Raise the rate above a threshold $z^*$ by $d\\tau$, where the rate is already a constant $\\tau$. Each person above pays $(z-z^*)d\\tau$ more, of net value $(1-g)(z_m-z^*)d\\tau$ with $z_m$ their mean income. Each lowers income by $ez\\frac{d\\tau}{1-\\tau}$, which loses $\\frac{\\tau}{1-\\tau}ez_m\\,d\\tau$ of revenue. Set the sum to $0$ and use $\\frac{z_m}{z_m-z^*}=a$ (true for a Pareto tail with $a>1$)."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Đuôi thu nhập.",
+    "en": "(d) The tail of incomes."
+   },
+   "argument": {
+    "vi": "$z(\\theta)=(1-\\tau(\\theta))^e\\theta^{1+e}$, nên $z(\\theta)/\\theta^{1+e}\\to m=(1-\\tau_\\infty)^e>0$. Cho $\\varepsilon\\in(0,m)$. Khi $\\theta$ lớn, $(m-\\varepsilon)\\theta^{1+e}\\le z(\\theta)\\le(m+\\varepsilon)\\theta^{1+e}$. Vì $z$ không giảm, khi $x$ lớn, $P(z>x)$ nằm giữa $1-F\\big((\\tfrac x{m-\\varepsilon})^{1/(1+e)}\\big)$ và $1-F\\big((\\tfrac x{m+\\varepsilon})^{1/(1+e)}\\big)$. Nhân với $x^{a_\\theta/(1+e)}$, hai chặn tiến tới $C(m\\mp\\varepsilon)^{a}$. Cho $\\varepsilon\\to0$: giới hạn là $Cm^a$.",
+    "en": "$z(\\theta)=(1-\\tau(\\theta))^e\\theta^{1+e}$, so $z(\\theta)/\\theta^{1+e}\\to m=(1-\\tau_\\infty)^e>0$. Let $\\varepsilon\\in(0,m)$. For large $\\theta$, $(m-\\varepsilon)\\theta^{1+e}\\le z(\\theta)\\le(m+\\varepsilon)\\theta^{1+e}$. Since $z$ is nondecreasing, for large $x$ the probability $P(z>x)$ lies between $1-F\\big((\\tfrac x{m-\\varepsilon})^{1/(1+e)}\\big)$ and $1-F\\big((\\tfrac x{m+\\varepsilon})^{1/(1+e)}\\big)$. Multiplied by $x^{a_\\theta/(1+e)}$, the bounds tend to $C(m\\mp\\varepsilon)^{a}$. Let $\\varepsilon\\to0$: the limit is $Cm^a$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Đẳng thức cơ bản và hai chiều.",
+    "en": "(e) A basic identity and the two directions."
+   },
+   "argument": {
+    "vi": "Cho $\\delta$ là một thay đổi của $U$, $\\delta'$ là đạo hàm của nó, $\\tilde k-k=\\theta\\delta'$. Vì $r_k\\theta f=1-F-A$ và $\\int(1-F)\\delta'=-\\delta(\\underline\\theta)+\\int f\\delta$, phần tuyến tính của thay đổi số thu là\n$$\\int(r_k\\theta\\delta'-\\delta)f\\,d\\theta=-\\delta(\\underline\\theta)-\\int A\\,\\delta'\\,d\\theta.\\qquad(**)$$\n\n*Đủ.* Nếu $A$ thỏa ba điều kiện, có độ đo $\\Psi\\ge0$ với $\\Psi([\\theta,\\bar\\theta])=A(\\theta)$ khi $\\theta>\\underline\\theta$ và $\\Psi([\\underline\\theta,\\bar\\theta])=1$. Khi đó $\\int\\delta\\,d\\Psi=\\delta(\\underline\\theta)+\\int A\\delta'$. Với một phân bổ IC khác, $r$ lõm và $(**)$ cho: thay đổi số thu $\\le-\\int\\delta\\,d\\Psi$, dấu bằng chỉ khi $\\delta'=0$ hầu khắp nơi. Nếu $\\delta\\ge0$ và số thu không giảm thì có dấu bằng, $\\delta$ là hằng số, số thu đổi $-\\delta$, nên $\\delta=0$ và $\\tilde k=k$ hầu khắp nơi.\n\n*Cần.* Nếu $A(\\theta_1)<A(\\theta_2)$ với $\\theta_1<\\theta_2$, lấy $\\delta\\ge0$ trơn, tăng từ $0$ lên $1$ gần $\\theta_1$ và giảm về $0$ gần $\\theta_2$. $A$ liên tục, nên $(**)$ gần bằng $A(\\theta_2)-A(\\theta_1)>0$. Với bội nhỏ $\\varepsilon\\delta$, $z$ vẫn tăng, không ai kém đi, và số thu tăng (phần bậc hai là $O(\\varepsilon^2)$). Nếu $A(\\underline\\theta)>1$, lấy $\\delta$ giảm từ $1$ về $0$ gần $\\underline\\theta$: $(**)\\approx A(\\underline\\theta)-1$. Nếu $A(\\bar\\theta)<0$, lấy $\\delta$ tăng từ $0$ lên $1$ gần $\\bar\\theta$: $(**)\\approx-A(\\bar\\theta)$.",
+    "en": "Let $\\delta$ be a change in $U$ with derivative $\\delta'$, so $\\tilde k-k=\\theta\\delta'$. Since $r_k\\theta f=1-F-A$ and $\\int(1-F)\\delta'=-\\delta(\\underline\\theta)+\\int f\\delta$, the linear part of the change in revenue is\n$$\\int(r_k\\theta\\delta'-\\delta)f\\,d\\theta=-\\delta(\\underline\\theta)-\\int A\\,\\delta'\\,d\\theta.\\qquad(**)$$\n\n*Sufficiency.* If $A$ satisfies the three conditions, there is a measure $\\Psi\\ge0$ with $\\Psi([\\theta,\\bar\\theta])=A(\\theta)$ for $\\theta>\\underline\\theta$ and $\\Psi([\\underline\\theta,\\bar\\theta])=1$. Then $\\int\\delta\\,d\\Psi=\\delta(\\underline\\theta)+\\int A\\delta'$. For another IC allocation, concavity of $r$ and $(**)$ give: change in revenue $\\le-\\int\\delta\\,d\\Psi$, with equality only if $\\delta'=0$ almost everywhere. If $\\delta\\ge0$ and revenue does not fall, equality holds, $\\delta$ is constant, revenue changes by $-\\delta$, and so $\\delta=0$ and $\\tilde k=k$ almost everywhere.\n\n*Necessity.* If $A(\\theta_1)<A(\\theta_2)$ with $\\theta_1<\\theta_2$, take a smooth $\\delta\\ge0$ that rises from $0$ to $1$ near $\\theta_1$ and returns to $0$ near $\\theta_2$. $A$ is continuous, so $(**)$ is close to $A(\\theta_2)-A(\\theta_1)>0$. For a small multiple $\\varepsilon\\delta$, $z$ is still increasing, nobody loses, and revenue rises (the second-order part is $O(\\varepsilon^2)$). If $A(\\underline\\theta)>1$, take $\\delta$ falling from $1$ to $0$ near $\\underline\\theta$: $(**)\\approx A(\\underline\\theta)-1$. If $A(\\bar\\theta)<0$, take $\\delta$ rising from $0$ to $1$ near $\\bar\\theta$: $(**)\\approx-A(\\bar\\theta)$."
+   },
+   "uses": [
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Diamond và Saez (2011)",
+    "en": "Diamond and Saez (2011)"
+   },
+   "where": {
+    "vi": "Bài này dùng (c)(ii) với $g=0$, $a=1{,}5$ và $e=0{,}25$ cho nước Mỹ và được $\\tau=\\frac1{1+ae}\\approx73\\%$. Đó là thuế suất gộp mọi loại thuế, và là mức thu được nhiều nhất từ nhóm đỉnh.",
+    "en": "The paper uses (c)(ii) with $g=0$, $a=1.5$ and $e=0.25$ for the United States and obtains $\\tau=\\frac1{1+ae}\\approx73\\%$. This rate combines all taxes and is the one that raises the most revenue from the top group."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Heathcote, Storesletten và Violante (2017)",
+    "en": "Heathcote, Storesletten and Violante (2017)"
+   },
+   "where": {
+    "vi": "Thay vì để $T$ tự do như ở (b), bài này chọn trong họ $T(z)=z-\\kappa z^{1-\\tau_p}$ và cho thêm rủi ro thu nhập cùng đầu tư kỹ năng. Đổi lại sự tự do, mô hình có nghiệm đóng cho độ lũy tiến tối ưu $\\tau_p$.",
+    "en": "Instead of a free $T$ as in (b), the paper chooses within the family $T(z)=z-\\kappa z^{1-\\tau_p}$ and adds earnings risk and investment in skills. In exchange for this restriction the model has closed forms for optimal progressivity $\\tau_p$."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Đọc trọng số từ biểu thuế đang có",
+    "en": "Reading weights off an existing tax schedule"
+   },
+   "where": {
+    "vi": "Với phân phối thu nhập và $e$ ước lượng được, (e) cho trọng số $g$ mà một biểu thuế ngầm dùng. Trọng số âm ở một mức thu nhập nghĩa là có một lần giảm thuế tự trả được chi phí, dù mục tiêu xã hội là gì.",
+    "en": "Given the income distribution and an estimate of $e$, (e) yields the weights $g$ implicit in a tax schedule. A negative weight at some income means that some tax cut pays for itself, whatever the social objective."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc thuế suất $0$ ở đỉnh như lời khuyên.** Nó đúng tại đúng một điểm. Trong mô phỏng, khi năng lực bị chặn, thuế suất ở phân vị năng lực 99 vẫn khoảng $37\\%$.",
+   "en": "**Reading the zero top rate as advice.** It holds at exactly one point. In the simulation with bounded skills, the rate at the 99th percentile of skill is still about $37\\%$."
+  },
+  {
+   "vi": "**Thay phân phối thu nhập đang quan sát vào $(*)$.** $(*)$ dùng phân phối năng lực, vốn không đổi theo thuế. Phân phối thu nhập thì đổi theo $T$. Viết $(*)$ theo $z$ được, nhưng phải dùng mật độ thu nhập ở chính biểu thuế tối ưu, đã chỉnh theo độ cong của $T$.",
+   "en": "**Putting the observed income distribution into $(*)$.** $(*)$ uses the distribution of skill, which does not change with taxes. The distribution of income changes with $T$. $(*)$ can be written in terms of $z$, but with the density of income under the optimal schedule itself, adjusted for the curvature of $T$."
+  },
+  {
+   "vi": "**Nhầm thuế suất biên với thuế suất trung bình.** Trong mô hình này thuế suất biên không âm. Nhưng khi thuế chỉ để phân phối lại ($R=0$), người nghèo vẫn nhận tiền: $T(z)$ âm ở thu nhập thấp. Thuế suất biên cao ở dưới thường là việc rút dần khoản trợ cấp đó.",
+   "en": "**Confusing marginal and average rates.** In this model marginal rates are nonnegative. Yet when the tax only redistributes ($R=0$), the poor receive money: $T(z)$ is negative at low incomes. A high marginal rate low in the distribution is often the gradual withdrawal of that transfer."
+  }
+ ],
+ "prereqs": [
+  "screening",
+  "pontryagin",
+  "commodity-taxation"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Dùng $\\tau=\\frac{1-g}{1-g+ae}$. (a) Tính $\\tau$ khi $(a,e,g)=(1{,}5;0{,}25;0)$, $(1{,}5;0{,}25;0{,}2)$, $(2;0{,}5;0)$. (b) Thuế suất ở đỉnh đang là $42{,}5\\%$, $a=1{,}5$, $e=0{,}25$. Trọng số $g$ nào làm nó tối ưu? (c) $a_\\theta$ bằng bao nhiêu ở câu (b)?",
+    "en": "Use $\\tau=\\frac{1-g}{1-g+ae}$. (a) Compute $\\tau$ for $(a,e,g)=(1.5,0.25,0)$, $(1.5,0.25,0.2)$, $(2,0.5,0)$. (b) The current top rate is $42.5\\%$, with $a=1.5$, $e=0.25$. Which weight $g$ makes it optimal? (c) What is $a_\\theta$ in (b)?"
+   },
+   "hints": [
+    {
+     "vi": "$1-g=ae\\,\\frac{\\tau}{1-\\tau}$.",
+     "en": "$1-g=ae\\,\\frac{\\tau}{1-\\tau}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $ae=0{,}375$: $72{,}7\\%$ và $\\frac{0{,}8}{1{,}175}=68{,}1\\%$. $ae=1$: $50\\%$. (b) $1-g=0{,}375\\cdot\\frac{0{,}425}{0{,}575}=0{,}277$, nên $g\\approx0{,}72$: một đồng cho nhóm đỉnh được coi bằng $0{,}72$ đồng tiền thuế. (c) $1{,}5\\cdot1{,}25=1{,}875$.",
+    "en": "(a) $ae=0.375$: $72.7\\%$ and $\\frac{0.8}{1.175}=68.1\\%$. $ae=1$: $50\\%$. (b) $1-g=0.375\\cdot\\frac{0.425}{0.575}=0.277$, so $g\\approx0.72$: one unit of income for the top group counts as $0.72$ units of revenue. (c) $1.5\\cdot1.25=1.875$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Thuế suất ở đỉnh, lập luận trực tiếp.** Không giả thiết isoelastic. $T$ khả vi liên tục và không giảm, thu nhập cao nhất là $\\bar z=z(\\bar\\theta)>0$, và $T'(\\bar z)>0$. Chứng minh có một biểu thuế khác thu nhiều hơn và không làm ai thiệt.",
+    "en": "**The top rate, a direct argument.** The isoelastic form is not assumed. $T$ is continuously differentiable and nondecreasing, the highest income is $\\bar z=z(\\bar\\theta)>0$, and $T'(\\bar z)>0$. Show that another tax schedule raises more revenue and makes nobody worse off."
+   },
+   "hints": [
+    {
+     "vi": "Giữ $T$ tới $\\bar z$, và cho thuế suất $\\tfrac12T'(\\bar z)$ ở ngay trên $\\bar z$.",
+     "en": "Keep $T$ up to $\\bar z$ and set the rate $\\tfrac12T'(\\bar z)$ just above $\\bar z$."
+    }
+   ],
+   "solution": {
+    "vi": "Đặt $\\hat T=T$ khi $z\\le\\bar z$, $\\hat T(z)=T(\\bar z)+\\tfrac12T'(\\bar z)(z-\\bar z)$ khi $\\bar z<z\\le\\bar z+1$, và thuế rất cao ở trên nữa. Ai cũng còn chọn được phần cũ, nên không ai thiệt.\n\nNgười vẫn ở $z\\le\\bar z$ thấy lựa chọn cũ là tốt nhất trong phần đó và nộp như cũ. Người chuyển lên $z>\\bar z$ nộp $\\hat T(z)>T(\\bar z)$, nhiều hơn trước, vì $T$ không giảm. Còn phải chỉ ra có một tỷ lệ dương chuyển. Với $\\bar\\theta$, điều kiện bậc nhất cũ là $\\tfrac1{\\bar\\theta}v'(\\tfrac{\\bar z}{\\bar\\theta})=1-T'(\\bar z)$. Đi lên trên $\\bar z$, lợi ích thay đổi với tốc độ $1-\\tfrac12T'(\\bar z)-\\tfrac1{\\bar\\theta}v'(\\tfrac{\\bar z}{\\bar\\theta})=\\tfrac12T'(\\bar z)>0$. Vậy người ở đỉnh được lợi hẳn khi chuyển. Lợi ích tốt nhất trên $[0,\\bar z]$ và trên $[\\bar z,\\bar z+1]$ đều liên tục theo $\\theta$, nên mọi người có $\\theta$ đủ gần $\\bar\\theta$ cũng chuyển. Nhóm này có tỷ lệ dương vì $f>0$. Số thu tăng.",
+    "en": "Let $\\hat T=T$ for $z\\le\\bar z$, $\\hat T(z)=T(\\bar z)+\\tfrac12T'(\\bar z)(z-\\bar z)$ for $\\bar z<z\\le\\bar z+1$, and prohibitive taxes beyond. Everyone can still have what they had, so nobody loses.\n\nThose who stay at $z\\le\\bar z$ find the old choice best there and pay as before. Those who move to $z>\\bar z$ pay $\\hat T(z)>T(\\bar z)$, more than before, because $T$ is nondecreasing. It remains to show that a positive share moves. For $\\bar\\theta$ the old first-order condition is $\\tfrac1{\\bar\\theta}v'(\\tfrac{\\bar z}{\\bar\\theta})=1-T'(\\bar z)$. Going above $\\bar z$, utility changes at the rate $1-\\tfrac12T'(\\bar z)-\\tfrac1{\\bar\\theta}v'(\\tfrac{\\bar z}{\\bar\\theta})=\\tfrac12T'(\\bar z)>0$. So the top person strictly gains by moving. The best utilities on $[0,\\bar z]$ and on $[\\bar z,\\bar z+1]$ are both continuous in $\\theta$, so everyone with $\\theta$ close enough to $\\bar\\theta$ moves too. This group has positive mass because $f>0$. Revenue rises."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Khi nào thuế phẳng là tối ưu?** Năng lực Pareto trên $[1,\\infty)$: $1-F=\\theta^{-a_\\theta}$, $a=\\frac{a_\\theta}{1+e}>1$. Mọi người chịu cùng thuế suất $\\tau\\in[0,1)$. (a) Tính $A(\\theta)$ và trọng số ngầm. (b) Với $\\tau$ nào biểu thuế hiệu quả? (c) Mức $\\tau$ lớn nhất trong số đó là nghiệm của mục tiêu nào?",
+    "en": "**When is a flat tax optimal?** Skills are Pareto on $[1,\\infty)$: $1-F=\\theta^{-a_\\theta}$, $a=\\frac{a_\\theta}{1+e}>1$. Everyone faces the same rate $\\tau\\in[0,1)$. (a) Compute $A(\\theta)$ and the implicit weights. (b) For which $\\tau$ is the schedule efficient? (c) Which objective does the largest such $\\tau$ solve?"
+   },
+   "hints": [
+    {
+     "vi": "$\\theta f=a_\\theta(1-F)$. Kiểm tra lại đẳng thức $(**)$ khi $\\bar\\theta=\\infty$.",
+     "en": "$\\theta f=a_\\theta(1-F)$. Check identity $(**)$ again when $\\bar\\theta=\\infty$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $A=(1-F)\\Big(1-ae\\dfrac\\tau{1-\\tau}\\Big)$. Trọng số: $g=1-ae\\frac{\\tau}{1-\\tau}$ như nhau cho mọi người có $\\theta>1$, cộng một khối $1-A(1)=ae\\frac{\\tau}{1-\\tau}$ đặt vào người nghèo nhất, $\\theta=1$.\n\n(b) $A$ không tăng và không âm khi và chỉ khi $ae\\frac{\\tau}{1-\\tau}\\le1$, tức $\\tau\\le\\frac1{1+ae}$; $A(1)\\le1$ vì $\\tau\\ge0$. Với $\\bar\\theta=\\infty$, tích phân từng phần cần $(1-F)\\delta\\to0$. Tối đa theo $k$, $r$ bằng một hằng số nhân $\\theta^{1+e}$, khả tích vì $a>1$. Vì thế lợi ích ở mọi phân bổ IC có số thu hữu hạn là hàm không giảm, khả tích, nên $(1-F(\\theta))\\tilde U(\\theta)\\le\\int_\\theta^\\infty\\tilde Uf\\to0$ khi $\\tilde U\\ge0$, và lập luận đủ giữ nguyên. Nếu $\\tau>\\frac1{1+ae}$, $A$ tăng ngặt, và chiều cần (với $\\delta$ đặt trong một đoạn hữu hạn) cho một cải thiện.\n\n(c) $\\tau=\\frac1{1+ae}$: $g=0$ với mọi $\\theta>1$, toàn bộ trọng số ở người nghèo nhất: mục tiêu Rawls. Cũng là thuế suất thu được nhiều nhất từ đuôi.",
+    "en": "(a) $A=(1-F)\\Big(1-ae\\dfrac\\tau{1-\\tau}\\Big)$. The weights are $g=1-ae\\frac{\\tau}{1-\\tau}$, the same for everyone with $\\theta>1$, plus a mass $1-A(1)=ae\\frac{\\tau}{1-\\tau}$ on the poorest person, $\\theta=1$.\n\n(b) $A$ is nonincreasing and nonnegative if and only if $ae\\frac{\\tau}{1-\\tau}\\le1$, that is $\\tau\\le\\frac1{1+ae}$; $A(1)\\le1$ because $\\tau\\ge0$. With $\\bar\\theta=\\infty$ the integration by parts needs $(1-F)\\delta\\to0$. The largest value of $r$ over $k$ is a constant times $\\theta^{1+e}$, which is integrable because $a>1$. Utility in any IC allocation with finite revenue is therefore nondecreasing and integrable, so $(1-F(\\theta))\\tilde U(\\theta)\\le\\int_\\theta^\\infty\\tilde Uf\\to0$ where $\\tilde U\\ge0$, and the sufficiency argument is unchanged. If $\\tau>\\frac1{1+ae}$, $A$ is strictly increasing, and the necessity argument (with $\\delta$ placed in a bounded interval) gives an improvement.\n\n(c) $\\tau=\\frac1{1+ae}$: $g=0$ for all $\\theta>1$ and all the weight is on the poorest person, the Rawlsian objective. It is also the rate that raises the most from the tail."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Trợ cấp cho người đi làm (Saez 2002).** Có nghề $i=1,\\dots,I$ với lương $w_i$. Mỗi người chỉ làm được một nghề, và chọn giữa nghề đó (tiêu dùng $c_i=w_i-T_i$, trừ một chi phí riêng) và ở nhà ($c_0=-T_0$). Tỷ lệ làm nghề $i$ là $h_i(c_i-c_0)$, khả vi, $h_i'>0$, $\\eta_i=(c_i-c_0)h_i'/h_i$, $c_i>c_0$. (a) Chứng minh ở nghiệm trong $\\dfrac{T_i-T_0}{c_i-c_0}=\\dfrac{1-g_i}{\\eta_i}$, với $g_i$ là trọng số trung bình của người đang làm nghề $i$. (b) $w_1=15$, $g_1=1{,}2$, $\\eta_1=0{,}5$: tìm $c_1-c_0$ và $T_1-T_0$. (c) Vì sao kết quả khác $(*)$, nơi $\\tau\\ge0$?",
+    "en": "**Transfers to people who work (Saez 2002).** There are occupations $i=1,\\dots,I$ with wages $w_i$. Each person can do only one of them and chooses between it (consumption $c_i=w_i-T_i$, minus a private cost) and staying at home ($c_0=-T_0$). The share working in $i$ is $h_i(c_i-c_0)$, differentiable, $h_i'>0$, $\\eta_i=(c_i-c_0)h_i'/h_i$, $c_i>c_0$. (a) Show that at an interior optimum $\\dfrac{T_i-T_0}{c_i-c_0}=\\dfrac{1-g_i}{\\eta_i}$, where $g_i$ is the average weight of those working in $i$. (b) $w_1=15$, $g_1=1.2$, $\\eta_1=0.5$: find $c_1-c_0$ and $T_1-T_0$. (c) Why does this differ from $(*)$, where $\\tau\\ge0$?"
+   },
+   "hints": [
+    {
+     "vi": "Tăng $T_i$ thêm $dT$. Người vừa đủ muốn làm việc bàng quan giữa hai lựa chọn.",
+     "en": "Raise $T_i$ by $dT$. Someone who is just willing to work is indifferent between the two options."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Tăng $T_i$ thêm $dT$ thu thêm $h_idT$ từ người ở lại, với giá trị xã hội mất đi $g_ih_idT$ (tính bằng tiền thuế). Có $h_i'dT=\\eta_ih_i\\frac{dT}{c_i-c_0}$ người bỏ việc. Họ bàng quan nên phúc lợi không đổi ở bậc nhất, nhưng mỗi người làm số thu đổi $-(T_i-T_0)$. Tổng bằng $0$: $(1-g_i)h_i=\\eta_ih_i\\frac{T_i-T_0}{c_i-c_0}$.\n\n(b) $\\frac{T_1-T_0}{c_1-c_0}=\\frac{-0{,}2}{0{,}5}=-0{,}4$. Vì $c_1-c_0=w_1-(T_1-T_0)=15+0{,}4(c_1-c_0)$: $c_1-c_0=25$, $T_1-T_0=-10$. Khoản trợ cấp cho người làm nghề $1$ nhiều hơn cho người ở nhà $10$.\n\n(c) Ở $(*)$ mọi người điều chỉnh số giờ, và trợ cấp cho thu nhập thấp kéo người ở trên xuống. Ở đây không ai đổi nghề, trợ cấp chỉ kéo người từ nhà đi làm. Khi trọng số của người làm lương thấp lớn hơn $1$, trả thêm cho họ vừa có giá trị xã hội vừa tăng việc làm. Thực tế có cả hai phản ứng.",
+    "en": "(a) Raising $T_i$ by $dT$ collects $h_idT$ from those who stay, at a social cost of $g_ih_idT$ (in units of revenue). The number who quit is $h_i'dT=\\eta_ih_i\\frac{dT}{c_i-c_0}$. They are indifferent, so welfare does not change to first order, but each changes revenue by $-(T_i-T_0)$. The sum is $0$: $(1-g_i)h_i=\\eta_ih_i\\frac{T_i-T_0}{c_i-c_0}$.\n\n(b) $\\frac{T_1-T_0}{c_1-c_0}=\\frac{-0.2}{0.5}=-0.4$. As $c_1-c_0=w_1-(T_1-T_0)=15+0.4(c_1-c_0)$: $c_1-c_0=25$ and $T_1-T_0=-10$. The transfer to a worker in occupation $1$ is larger by $10$ than the transfer to a person at home.\n\n(c) In $(*)$ people adjust hours, and a transfer to low incomes pulls those above down. Here nobody changes occupation, and the transfer only draws people from home into work. When the weight on low-wage workers exceeds $1$, paying them more has social value and also raises employment. In reality both responses are present."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "werning-nonlinear-tax",
+   "ch": "",
+   "section": "1.5",
+   "result": "Envelope condition, control problem, efficiency conditions at both ends",
+   "pdf_page": null,
+   "printed_page": 8,
+   "status": "verified"
+  },
+  {
+   "source_id": "saez-2001",
+   "ch": "",
+   "section": "3",
+   "result": "Top rate formula (9), perturbation argument",
+   "pdf_page": null,
+   "printed_page": 212,
+   "status": "verified"
+  },
+  {
+   "source_id": "saez-2001",
+   "ch": "",
+   "section": "",
+   "result": "Pareto parameters of skills and incomes",
+   "pdf_page": null,
+   "printed_page": 222,
+   "status": "verified"
+  },
+  {
+   "source_id": "diamond-saez-2011",
+   "ch": "",
+   "section": "",
+   "result": "Top rate of 73 percent",
+   "pdf_page": null,
+   "printed_page": 171,
+   "status": "verified"
+  },
+  {
+   "source_id": "saez-2002-transfers",
+   "ch": "",
+   "section": "II.2",
+   "result": "Proposition 1 (extensive responses)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "heathcote-storesletten-violante-2017",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1693,
+   "status": "verified"
+  },
+  {
+   "source_id": "diamond-1998",
+   "ch": "",
+   "section": "",
+   "result": "The ABC formula",
+   "pdf_page": null,
+   "printed_page": 83,
+   "status": "to_check"
+  },
+  {
+   "source_id": "mirrlees-1971",
+   "ch": "",
+   "section": "",
+   "result": "The original problem",
+   "pdf_page": null,
+   "printed_page": 175,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\ell,\\ z,\\ T$",
+   "meaning": {
+    "vi": "giờ làm, thu nhập trước thuế, thuế",
+    "en": "hours, pre-tax income, tax"
+   }
+  },
+  {
+   "symbol": "$e,\\ a,\\ a_\\theta$",
+   "meaning": {
+    "vi": "độ co giãn của thu nhập theo $1-\\tau$; tham số Pareto của thu nhập và của năng lực",
+    "en": "elasticity of income with respect to $1-\\tau$; Pareto parameters of incomes and of skills"
+   }
+  },
+  {
+   "symbol": "$g,\\ \\bar G$",
+   "meaning": {
+    "vi": "trọng số xã hội biên và trung bình của nó ở phía trên $\\theta$ ($G$ không mũ là hàm phúc lợi)",
+    "en": "marginal social weight and its average above $\\theta$ ($G$ without a bar is the welfare function)"
+   }
+  }
+ ],
+ "viz": "mirrlees-taxation"
+}

@@ -1,0 +1,418 @@
+{
+ "id": "ricardian-equivalence",
+ "layer": 2,
+ "module": "2.10",
+ "order": 1,
+ "title": {
+  "vi": "Tương đương Ricardo: khi nào nợ công trung lập",
+  "en": "Ricardian equivalence: when public debt is neutral"
+ },
+ "hook": {
+  "vi": "Nhà nước gửi cho mỗi hộ một khoản tiền, vay để trả, và hứa sẽ tăng thuế sau mười năm. Hộ gia đình có giàu lên không?",
+  "en": "The government sends every household a check, borrows to pay for it, and promises higher taxes in ten years. Is the household any richer?"
+ },
+ "intuition": {
+  "vi": "Chi tiêu của nhà nước đã định thì sớm muộn cũng phải thu đủ thuế. Giảm thuế hôm nay bằng cách vay nợ chỉ dời ngày nộp, kèm lãi. Một hộ sẽ phải nộp khoản đó, vay và cho vay được ở cùng lãi suất, thì có thể mua đúng số trái phiếu vừa phát hành và cất đi. Khi thuế tăng, gốc và lãi vừa đủ để nộp. Tiêu dùng không có lý do gì để đổi.\n\nLập luận này chỉ nói về cách tài trợ, không nói về chi tiêu. Nó cũng chỉ ra rất rõ chỗ có thể hỏng: người được giảm thuế không phải người trả sau này, hộ muốn vay mà không vay được, thuế làm đổi lựa chọn làm việc hay tiết kiệm, hoặc không biết ai sẽ phải trả. Mỗi chỗ hỏng cho một cơ chế để nợ công có tác động thật, và mỗi cơ chế đo được.",
+  "en": "Once government spending is given, taxes must sooner or later cover it. A tax cut financed by borrowing only moves the payment date, with interest. A household that will have to pay, and that can borrow and lend at the same rate, can buy exactly the newly issued bonds and put them away. When taxes rise, principal and interest are just enough. Consumption has no reason to change.\n\nThe argument is about financing, not about spending. It also shows clearly where things can go wrong: those who gain are not those who pay later, a household wants to borrow and cannot, taxes change decisions to work or save, or it is unknown who will pay. Each failure is a channel through which debt has real effects, and each can be measured."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hộ gia đình",
+    "en": "the household"
+   },
+   "text": {
+    "vi": "Tài sản đầu kỳ $a_t$, lợi suất gộp $R_t>0$, tiền công $w_t\\ge0$, thuế khoán $T_t$: $a_{t+1}=R_ta_t+w_t-T_t-c_t$, $c_t\\ge0$. Đặt $Q_0=1$, $Q_t=(R_1\\cdots R_t)^{-1}$. **No-Ponzi:** $\\liminf_tQ_ta_{t+1}\\ge0$. Ngoài ra không có giới hạn vay nào. Hộ tối đa hóa một mục tiêu bất kỳ của $(c_t)$, chẳng hạn $\\sum_t\\beta^tu(c_t)$.",
+    "en": "Assets at the start of a period $a_t$, gross return $R_t>0$, wage $w_t\\ge0$, lump-sum tax $T_t$: $a_{t+1}=R_ta_t+w_t-T_t-c_t$, $c_t\\ge0$. Put $Q_0=1$, $Q_t=(R_1\\cdots R_t)^{-1}$. **No-Ponzi:** $\\liminf_tQ_ta_{t+1}\\ge0$. There is no other borrowing limit. The household maximizes any objective in $(c_t)$, for example $\\sum_t\\beta^tu(c_t)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "nhà nước",
+    "en": "the government"
+   },
+   "text": {
+    "vi": "Chi tiêu $G_t$ cho trước, nợ $B_{t+1}=R_tB_t+G_t-T_t$, trả cùng lợi suất $R_t$, và $\\lim_tQ_tB_{t+1}=0$. Điều này tương đương $\\sum_tQ_tT_t=R_0B_0+\\sum_tQ_tG_t$. Các tổng $\\sum Q_tw_t$, $\\sum Q_tT_t$, $\\sum Q_tG_t$ hội tụ tuyệt đối.",
+    "en": "Spending $G_t$ is given, debt follows $B_{t+1}=R_tB_t+G_t-T_t$ and pays the same return $R_t$, and $\\lim_tQ_tB_{t+1}=0$. This is equivalent to $\\sum_tQ_tT_t=R_0B_0+\\sum_tQ_tG_t$. The sums $\\sum Q_tw_t$, $\\sum Q_tT_t$, $\\sum Q_tG_t$ converge absolutely."
+   }
+  },
+  {
+   "term": {
+    "vi": "cân bằng",
+    "en": "equilibrium"
+   },
+   "text": {
+    "vi": "Cho $(G_t,T_t)$. Dãy $(c_t,a_t,K_t,B_t,w_t,R_t)$ là cân bằng nếu hộ tối ưu, nhà nước thỏa ràng buộc trên, $w_t,R_t$ là giá yếu tố của hãng cạnh tranh, $a_t=K_t+B_t$, và $c_t+G_t+K_{t+1}=F(K_t,1)+(1-\\delta)K_t$.",
+    "en": "Given $(G_t,T_t)$, a sequence $(c_t,a_t,K_t,B_t,w_t,R_t)$ is an equilibrium if the household optimizes, the government satisfies its constraints, $w_t,R_t$ are the factor prices of competitive firms, $a_t=K_t+B_t$, and $c_t+G_t+K_{t+1}=F(K_t,1)+(1-\\delta)K_t$."
+   }
+  },
+  {
+   "term": {
+    "vi": "tuổi trẻ vĩnh viễn (Blanchard)",
+    "en": "perpetual youth (Blanchard)"
+   },
+   "text": {
+    "vi": "Thời gian liên tục, dân số $1$. Mỗi người chết với tốc độ $\\pi\\ge0$, và $\\pi$ người mới sinh ra mỗi đơn vị thời gian, không có tài sản và không được ai để lại. Lợi ích $\\ln c$, tỷ lệ chiết khấu $\\rho$. Tài sản sinh lời $r+\\pi$ (bảo hiểm niên kim công bằng). Thuế và tiền công như nhau với mọi tuổi.",
+    "en": "Continuous time, population $1$. Each person dies at rate $\\pi\\ge0$, and $\\pi$ people are born per unit of time, with no assets and no bequests. Utility is $\\ln c$ and the discount rate is $\\rho$. Assets earn $r+\\pi$ (fair annuities). Taxes and wages are the same at every age."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Trung lập.** Cho $(c,a,K,B,w,R)$ là cân bằng với $(G,T)$, và $T'$ là một dãy thuế khoán khác có $\\sum_tQ_tT'_t=\\sum_tQ_tT_t$ (hội tụ tuyệt đối). Gọi $B'$ là nợ sinh ra từ $T'$ với $B'_0=B_0$. Khi đó $(c,a+B'-B,K,B',w,R)$ là cân bằng với $(G,T')$. Tiêu dùng, vốn và lãi suất không đổi. Tài sản tư nhân thay đổi đúng bằng mức thay đổi của nợ công.\n\n(b) **Để lại tài sản (Barro).** Cha mẹ có thu nhập $y_p$, con có $y_k$, cha mẹ chọn khoản để lại $h\\ge0$ để tối đa hóa $u(c_p)+\\beta u(c_k)$, $c_k=y_k+Rh-RD$, $c_p=y_p+D-h$: nhà nước trả cha mẹ $D\\ge0$ và đánh thuế con $RD$. Cho $u$ lõm ngặt, khả vi liên tục, và $n^*$ là mức chuyển ròng tốt nhất khi không có ràng buộc dấu. Khi đó mức chuyển ròng là $h-D=\\max\\{n^*,-D\\}$. Nợ không có tác động khi và chỉ khi $n^*\\ge0$. Nếu $n^*<0$, mỗi đơn vị nợ tới mức $D=-n^*$ làm $c_p$ tăng đúng một đơn vị.\n\n(c) **Người trả không phải người được giảm.** Trong mô hình tuổi trẻ vĩnh viễn với $r(t)$ liên tục, tổng tiêu dùng thỏa\n$$C=(\\rho+\\pi)(A+H),\\qquad\\dot C=(r-\\rho)C-\\pi(\\rho+\\pi)A,\\qquad A=K+B,$$\nvới $H(t)=\\int_t^\\infty e^{-\\int_t^s(r+\\pi)}(w-T)\\,ds$. Với giá không đổi, giảm thuế $D$ hôm nay và thu lại $De^{rN}$ sau $N$ năm làm tiêu dùng hôm nay tăng $(\\rho+\\pi)\\,(1-e^{-\\pi N})\\,D$. Con số này bằng $0$ khi và chỉ khi $\\pi=0$ (với $D,N>0$).\n\n(d) **Nợ trên sản lượng.** $Y$ tăng với tốc độ $g$, $B_{t+1}=(1+r)B_t+xY_t$, $d_t=B_t/Y_t$, với $r,g>-1$ và thâm hụt cơ bản $x$ không đổi:\n$$d_{t+1}=\\frac{(1+r)d_t+x}{1+g}.$$\n(i) Nếu $r>g$, $d_t$ bị chặn khi và chỉ khi $-x=(r-g)d_0$: giữ một khoản nợ dương cần thặng dư. (ii) Nếu $r<g$, $d_t\\to\\dfrac{x}{g-r}$ với mọi $d_0$. (iii) Nếu $r=r_0+r_1d$, $r_0<g$, $r_1>0$, một tỷ lệ nợ không đổi $d\\ge0$ chỉ có được khi $x\\le\\dfrac{(g-r_0)^2}{4r_1}$.",
+  "en": "(a) **Neutrality.** Let $(c,a,K,B,w,R)$ be an equilibrium under $(G,T)$ and let $T'$ be another sequence of lump-sum taxes with $\\sum_tQ_tT'_t=\\sum_tQ_tT_t$ (absolutely convergent). Let $B'$ be the debt generated by $T'$ from $B'_0=B_0$. Then $(c,a+B'-B,K,B',w,R)$ is an equilibrium under $(G,T')$. Consumption, capital and interest rates are unchanged. Private assets change by exactly as much as public debt.\n\n(b) **Bequests (Barro).** A parent has income $y_p$, a child has $y_k$, and the parent chooses a bequest $h\\ge0$ to maximize $u(c_p)+\\beta u(c_k)$ with $c_k=y_k+Rh-RD$ and $c_p=y_p+D-h$: the government pays the parent $D\\ge0$ and taxes the child $RD$. Let $u$ be strictly concave and continuously differentiable, and let $n^*$ be the best net transfer without a sign constraint. Then the net transfer is $h-D=\\max\\{n^*,-D\\}$. Debt has no effect if and only if $n^*\\ge0$. If $n^*<0$, each unit of debt up to $D=-n^*$ raises $c_p$ by exactly one unit.\n\n(c) **Those who pay are not those who gain.** In the perpetual youth model with continuous $r(t)$, aggregate consumption satisfies\n$$C=(\\rho+\\pi)(A+H),\\qquad\\dot C=(r-\\rho)C-\\pi(\\rho+\\pi)A,\\qquad A=K+B,$$\nwith $H(t)=\\int_t^\\infty e^{-\\int_t^s(r+\\pi)}(w-T)\\,ds$. At constant prices, a tax cut $D$ today that is recovered by a tax $De^{rN}$ after $N$ years raises consumption today by $(\\rho+\\pi)\\,(1-e^{-\\pi N})\\,D$. This is $0$ if and only if $\\pi=0$ (for $D,N>0$).\n\n(d) **Debt relative to output.** $Y$ grows at rate $g$, $B_{t+1}=(1+r)B_t+xY_t$, $d_t=B_t/Y_t$, with $r,g>-1$ and a constant primary deficit $x$:\n$$d_{t+1}=\\frac{(1+r)d_t+x}{1+g}.$$\n(i) If $r>g$, $d_t$ is bounded if and only if $-x=(r-g)d_0$: keeping positive debt requires a surplus. (ii) If $r<g$, $d_t\\to\\dfrac{x}{g-r}$ for every $d_0$. (iii) If $r=r_0+r_1d$, $r_0<g$, $r_1>0$, a constant debt ratio $d\\ge0$ exists only if $x\\le\\dfrac{(g-r_0)^2}{4r_1}$."
+ },
+ "conditions": [
+  {
+   "viz_key": "lump",
+   "cond": {
+    "vi": "Thuế khoán",
+    "en": "Lump-sum taxes"
+   },
+   "role": {
+    "vi": "Để thuế chỉ đi vào ngân sách qua giá trị hiện tại, và không đổi giá tương đối nào.",
+    "en": "Taxes then enter the budget only through their present value and change no relative price."
+   },
+   "counterexample": {
+    "vi": "$u=c-\\tfrac12\\ell^2$ mỗi kỳ, tiền công $1$, $\\beta=R=1$, hai kỳ, thuế suất $\\tau$ trên tiền công: $\\ell=1-\\tau$, số thu $\\tau(1-\\tau)$. Cần thu tổng $0{,}375$. Thuế đều $\\tau=0{,}25$: lao động $0{,}75$ mỗi kỳ, tổng lợi ích $0{,}5625$. Giảm thuế trước ($0{,}15$ rồi $0{,}45$): cùng số thu, lao động $0{,}85$ rồi $0{,}55$, tổng lợi ích $0{,}5125$.",
+    "en": "$u=c-\\tfrac12\\ell^2$ per period, wage $1$, $\\beta=R=1$, two periods, tax rate $\\tau$ on wages: $\\ell=1-\\tau$ and revenue is $\\tau(1-\\tau)$. Total revenue must be $0.375$. Constant $\\tau=0.25$: labor $0.75$ in each period, total utility $0.5625$. A tax cut first ($0.15$, then $0.45$): the same revenue, labor $0.85$ and then $0.55$, total utility $0.5125$."
+   },
+   "weaker": {
+    "vi": "Thuế trên một lượng cung hoàn toàn không co giãn cũng là thuế khoán. Khi thuế méo mó, nợ có một công dụng riêng: san bằng thuế suất theo thời gian (bài tập 2).",
+    "en": "A tax on something in completely inelastic supply is also lump-sum. When taxes distort, debt has a use of its own: it smooths tax rates over time (exercise 2)."
+   }
+  },
+  {
+   "viz_key": "borrow",
+   "cond": {
+    "vi": "Không có giới hạn vay chặt, và cùng một lãi suất",
+    "en": "No binding borrowing limit, and one interest rate"
+   },
+   "role": {
+    "vi": "Để hộ gia đình tự làm được hoặc hoàn tác được mọi việc dời thuế của nhà nước.",
+    "en": "It lets the household replicate or undo every shift of taxes by the government."
+   },
+   "counterexample": {
+    "vi": "$\\ln c_1+\\ln c_2$, $R=1$, thu nhập $(1,3)$, không được vay. Không có chính sách: $c=(1,3)$. Giảm thuế $0{,}5$ ở kỳ $1$, tăng thuế $0{,}5$ ở kỳ $2$: $c=(1{,}5;2{,}5)$. Tiêu dùng tăng đúng bằng mức giảm thuế. Nếu vay được, $c=(2,2)$ trong cả hai trường hợp.",
+    "en": "$\\ln c_1+\\ln c_2$, $R=1$, income $(1,3)$, no borrowing. Without policy $c=(1,3)$. With a tax cut of $0.5$ in period $1$ and a tax of $0.5$ in period $2$, $c=(1.5,2.5)$. Consumption rises by the whole tax cut. If borrowing were possible, $c=(2,2)$ in both cases."
+   },
+   "weaker": {
+    "vi": "Giới hạn vay không chặt thì không sao. Nếu giới hạn được viết theo giá trị hiện tại của thu nhập sau thuế (giới hạn tự nhiên), nó tự nới đúng bằng phần thuế dời đi, và (a) vẫn đúng.",
+    "en": "A limit that does not bind is harmless. If the limit is the present value of after-tax income (the natural limit), it relaxes by exactly the taxes postponed, and (a) still holds."
+   }
+  },
+  {
+   "viz_key": "horizon",
+   "cond": {
+    "vi": "Người được giảm thuế, hoặc con cháu họ lo cho, là người trả",
+    "en": "Those who gain, or heirs they provide for, are those who pay"
+   },
+   "role": {
+    "vi": "Để giá trị hiện tại của thuế tính cho chính người đang quyết định không đổi.",
+    "en": "It keeps the present value of taxes unchanged for the people who are deciding now."
+   },
+   "counterexample": {
+    "vi": "Mô hình (c) với $\\rho=0{,}04$, $\\pi=0{,}05$, $N=15$: tiêu dùng hôm nay tăng $0{,}09\\cdot(1-e^{-0{,}75})=4{,}7\\%$ mức giảm thuế. Người đang sống chỉ tính phần thuế tương lai mà họ còn sống để nộp.",
+    "en": "Model (c) with $\\rho=0.04$, $\\pi=0.05$, $N=15$: consumption today rises by $0.09\\cdot(1-e^{-0.75})=4.7\\%$ of the tax cut. People alive today count only the part of future taxes that they will live to pay."
+   },
+   "weaker": {
+    "vi": "Điều làm hỏng (a) là có người mới tới chia thuế, không phải cái chết tự nó. Khi ai cũng sống mãi nhưng luôn có thêm gia đình mới, không ai lo cho họ, nợ cũng không trung lập (Weil 1989). Ngược lại, chuỗi thế hệ luôn để lại tài sản dương thì cư xử như một hộ sống mãi.",
+    "en": "What breaks (a) is the arrival of new taxpayers, not death itself. If everyone lives forever but new families keep arriving for whom nobody provides, debt is not neutral either (Weil 1989). Conversely, a chain of generations that always leaves positive bequests behaves like one infinitely lived household."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Gộp ràng buộc từng kỳ thành một ràng buộc giá trị hiện tại. Thuế chỉ còn xuất hiện qua $\\sum Q_tT_t$, và con số này bị ràng buộc của nhà nước ghim lại. Với các thế hệ, khoản để lại là tài sản cân bằng việc dời thuế, trừ khi nó chạm $0$. Với người mới sinh, chiết khấu tư nhân $r+\\pi$ khác chiết khấu $r$ của nhà nước, và phần chênh là của cải ròng.",
+  "en": "Collapse the period constraints into one present value constraint. Taxes then appear only through $\\sum Q_tT_t$, and this number is pinned down by the government's constraint. With generations, the bequest is the asset that offsets the shift of taxes, unless it hits $0$. With newcomers, private discounting at $r+\\pi$ differs from the government's $r$, and the difference is net wealth."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Tập ngân sách: $(c_t)$ khả thi khi và chỉ khi $c\\ge0$ và $\\sum_tQ_tc_t\\le R_0a_0+\\sum_tQ_t(w_t-T_t)$.",
+    "en": "(a) The budget set: $(c_t)$ is feasible if and only if $c\\ge0$ and $\\sum_tQ_tc_t\\le R_0a_0+\\sum_tQ_t(w_t-T_t)$."
+   },
+   "argument": {
+    "vi": "Nhân $a_{t+1}=R_ta_t+w_t-T_t-c_t$ với $Q_t$, dùng $Q_tR_t=Q_{t-1}$ và cộng:\n$$Q_ta_{t+1}=R_0a_0+\\sum_{s\\le t}Q_s(w_s-T_s)-\\sum_{s\\le t}Q_sc_s.$$\nTổng thứ hai hội tụ. Tổng cuối không giảm vì $c\\ge0$, nên có giới hạn trong $[0,\\infty]$. Vậy $Q_ta_{t+1}$ có giới hạn, và no-Ponzi nói giới hạn đó $\\ge0$. Đó chính là bất đẳng thức cần chứng minh.",
+    "en": "Multiply $a_{t+1}=R_ta_t+w_t-T_t-c_t$ by $Q_t$, use $Q_tR_t=Q_{t-1}$ and add:\n$$Q_ta_{t+1}=R_0a_0+\\sum_{s\\le t}Q_s(w_s-T_s)-\\sum_{s\\le t}Q_sc_s.$$\nThe second sum converges. The last is nondecreasing because $c\\ge0$, so it has a limit in $[0,\\infty]$. So $Q_ta_{t+1}$ has a limit, and no-Ponzi says that this limit is $\\ge0$. That is the inequality."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(a) Cân bằng mới.",
+    "en": "(a) The new equilibrium."
+   },
+   "argument": {
+    "vi": "Với cùng $w,R$, tập ngân sách của hộ chỉ phụ thuộc $T$ qua $\\sum Q_tT_t$, nên không đổi. $c$ vẫn tối ưu. Từ công thức ở bước trước và công thức cùng dạng $Q_tB_{t+1}=R_0B_0+\\sum_{s\\le t}Q_s(G_s-T_s)$,\n$$Q_t(a'_{t+1}-a_{t+1})=\\sum_{s\\le t}Q_s(T_s-T'_s)=Q_t(B'_{t+1}-B_{t+1}).$$\nVậy $a'-B'=a-B=K$: thị trường tài sản cân bằng với cùng $K$. Hãng thấy cùng $K$, nên $w,R$ vẫn là giá yếu tố, và ràng buộc nguồn lực không chứa $T$. Cuối cùng $Q_tB'_{t+1}\\to R_0B_0+\\sum Q_s(G_s-T'_s)=0$.",
+    "en": "At the same $w,R$ the budget set of the household depends on $T$ only through $\\sum Q_tT_t$, so it is unchanged, and $c$ is still optimal. From the formula in the previous step and its analogue $Q_tB_{t+1}=R_0B_0+\\sum_{s\\le t}Q_s(G_s-T_s)$,\n$$Q_t(a'_{t+1}-a_{t+1})=\\sum_{s\\le t}Q_s(T_s-T'_s)=Q_t(B'_{t+1}-B_{t+1}).$$\nSo $a'-B'=a-B=K$: the asset market clears with the same $K$. Firms see the same $K$, so $w,R$ are still the factor prices, and the resource constraint does not contain $T$. Finally $Q_tB'_{t+1}\\to R_0B_0+\\sum Q_s(G_s-T'_s)=0$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Mức để lại chạm biên.",
+    "en": "(b) The bequest at a corner."
+   },
+   "argument": {
+    "vi": "Đặt $n=h-D$. Mục tiêu là $\\Gamma(n)=u(y_p-n)+\\beta u(y_k+Rn)$, lõm ngặt, và $D$ chỉ xuất hiện trong ràng buộc $n\\ge-D$. $\\Gamma$ tăng trước $n^*$ và giảm sau $n^*$. Vậy nghiệm là $n^*$ nếu $n^*\\ge-D$, và $-D$ nếu không. Khi $n^*\\ge0$, ràng buộc không chặt với mọi $D\\ge0$. Khi $n^*<0$ và $D\\le-n^*$, $n=-D$, tức $h=0$ và $c_p=y_p+D$. Ví dụ $u=\\ln$, $\\beta=R=1$, $y_p=2$, $y_k=4$: $n^*=-1$, và nợ $D=1$ đưa $(c_p,c_k)$ từ $(2,4)$ về $(3,3)$. Thêm nợ nữa thì cha mẹ để lại đúng phần thêm.",
+    "en": "Put $n=h-D$. The objective is $\\Gamma(n)=u(y_p-n)+\\beta u(y_k+Rn)$, strictly concave, and $D$ appears only in the constraint $n\\ge-D$. $\\Gamma$ rises before $n^*$ and falls after it. So the solution is $n^*$ if $n^*\\ge-D$ and $-D$ otherwise. When $n^*\\ge0$ the constraint is slack for all $D\\ge0$. When $n^*<0$ and $D\\le-n^*$, $n=-D$, that is $h=0$ and $c_p=y_p+D$. Example: $u=\\ln$, $\\beta=R=1$, $y_p=2$, $y_k=4$ give $n^*=-1$, and debt $D=1$ takes $(c_p,c_k)$ from $(2,4)$ to $(3,3)$. Beyond that, the parent leaves any additional debt as a bequest."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Tổng hợp theo tuổi.",
+    "en": "(c) Aggregation over ages."
+   },
+   "argument": {
+    "vi": "Một người còn sống ở ngày $s$ với xác suất $e^{-\\pi(s-t)}$, nên tối đa hóa $\\int e^{-(\\rho+\\pi)(s-t)}\\ln c\\,ds$ với lợi suất $r+\\pi$. Euler: $\\dot c/c=(r+\\pi)-(\\rho+\\pi)=r-\\rho$. Giá trị hiện tại của tiêu dùng, chiết khấu theo $r+\\pi$, là $c/(\\rho+\\pi)$, nên $c=(\\rho+\\pi)(a+H)$, với $H$ như nhau ở mọi tuổi. Cộng lại: $C=(\\rho+\\pi)(A+H)$.\n\nNgười chết rời đi mang theo $\\pi A$, người mới sinh không có tài sản, và tổng lợi suất trả cho người sống là $(r+\\pi)A$: $\\dot A=rA+w-T-C$. Đạo hàm của $H$ là $\\dot H=(r+\\pi)H-(w-T)$. Vậy\n$$\\dot C=(\\rho+\\pi)\\big[(r+\\pi)(A+H)-\\pi A-C\\big]=(r+\\pi)C-(\\rho+\\pi)C-\\pi(\\rho+\\pi)A.$$",
+    "en": "A person is alive at date $s$ with probability $e^{-\\pi(s-t)}$, so they maximize $\\int e^{-(\\rho+\\pi)(s-t)}\\ln c\\,ds$ with return $r+\\pi$. Euler: $\\dot c/c=(r+\\pi)-(\\rho+\\pi)=r-\\rho$. The present value of consumption, discounted at $r+\\pi$, is $c/(\\rho+\\pi)$, so $c=(\\rho+\\pi)(a+H)$, with $H$ the same at every age. Adding up, $C=(\\rho+\\pi)(A+H)$.\n\nThose who die leave with $\\pi A$, newcomers have no assets, and the total return paid to the living is $(r+\\pi)A$: $\\dot A=rA+w-T-C$. The derivative of $H$ is $\\dot H=(r+\\pi)H-(w-T)$. Hence\n$$\\dot C=(\\rho+\\pi)\\big[(r+\\pi)(A+H)-\\pi A-C\\big]=(r+\\pi)C-(\\rho+\\pi)C-\\pi(\\rho+\\pi)A.$$"
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Dời thuế.",
+    "en": "(c) Shifting taxes."
+   },
+   "argument": {
+    "vi": "Giảm thuế $D$ hôm nay làm $A$ tăng $D$. Thuế $De^{rN}$ ở ngày $N$ (chia đều cho người sống lúc đó) làm $H$ giảm $e^{-(r+\\pi)N}De^{rN}=e^{-\\pi N}D$. Cộng lại và nhân $\\rho+\\pi$. Với nhà nước, giá trị hiện tại của hai khoản triệt tiêu. Với người đang sống, chỉ một phần $e^{-\\pi N}$ của khoản sau là của họ.",
+    "en": "A tax cut $D$ today raises $A$ by $D$. The tax $De^{rN}$ at date $N$ (shared equally by those alive then) lowers $H$ by $e^{-(r+\\pi)N}De^{rN}=e^{-\\pi N}D$. Add up and multiply by $\\rho+\\pi$. For the government the present values of the two cancel. For those alive today only a fraction $e^{-\\pi N}$ of the later payment is theirs."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(d) Tỷ lệ nợ.",
+    "en": "(d) The debt ratio."
+   },
+   "argument": {
+    "vi": "Chia phương trình nợ cho $Y_{t+1}=(1+g)Y_t$. Khi $r\\ne g$, điểm dừng là $d^*=\\frac x{g-r}$ và $d_t-d^*=\\big(\\frac{1+r}{1+g}\\big)^t(d_0-d^*)$. Với $r>g$, vế phải không bị chặn trừ khi $d_0=d^*$. Với $r<g$, nó về $0$. (iii) Tỷ lệ không đổi cần $x=(g-r_0-r_1d)d$, một parabol có đỉnh tại $d=\\frac{g-r_0}{2r_1}$.",
+    "en": "Divide the debt equation by $Y_{t+1}=(1+g)Y_t$. When $r\\ne g$ the steady state is $d^*=\\frac x{g-r}$ and $d_t-d^*=\\big(\\frac{1+r}{1+g}\\big)^t(d_0-d^*)$. With $r>g$ the right side is unbounded unless $d_0=d^*$. With $r<g$ it tends to $0$. (iii) A constant ratio needs $x=(g-r_0-r_1d)d$, a parabola with its top at $d=\\frac{g-r_0}{2r_1}$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Johnson, Parker và Souleles (2006)",
+    "en": "Johnson, Parker and Souleles (2006)"
+   },
+   "where": {
+    "vi": "Năm 2001, các hộ ở Mỹ nhận séc hoàn thuế vào những tuần khác nhau, theo chữ số áp chót của số an sinh xã hội, coi như ngẫu nhiên. Trong ba tháng nhận séc, hộ chi khoảng $20$ đến $40\\%$ vào hàng không lâu bền, và nhóm ít tài sản lỏng chi nhiều hơn. Dưới (a), con số này phải bằng $0$. Khác biệt giữa các nhóm chỉ về phía điều kiện giới hạn vay.",
+    "en": "In 2001, households in the United States received tax rebate checks in different weeks, set by the second to last digit of the Social Security number, which is as good as random. In the three months of receipt they spent about $20$ to $40\\%$ on nondurable goods, and those with few liquid assets spent more. Under (a) this number should be $0$. The difference between groups points to the borrowing condition."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Blanchard (2019)",
+    "en": "Blanchard (2019)"
+   },
+   "where": {
+    "vi": "Bài này xuất phát từ (d)(ii): khi lãi suất an toàn thấp hơn tốc độ tăng trưởng, nợ có thể được gia hạn mà không cần tăng thuế. Nhưng câu hỏi phúc lợi thì khác. Nợ vẫn thế chỗ vốn, và lãi suất an toàn không phải là lợi suất của vốn khi có rủi ro.",
+    "en": "The paper starts from (d)(ii): when the safe rate is below the growth rate, debt can be rolled over without higher taxes. The welfare question is a different one. Debt still displaces capital, and with risk the safe rate is not the return on capital."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Khung so sánh cho tác động tài khóa",
+    "en": "A benchmark for fiscal effects"
+   },
+   "where": {
+    "vi": "Khi một mô hình cho số nhân của giảm thuế khác $0$, câu hỏi đầu tiên là điều kiện nào của (a) bị bỏ. Trong mô hình có hộ tiêu hết thu nhập, đó là giới hạn vay. Trong mô hình thế hệ gối nhau, đó là người trả khác người nhận.",
+    "en": "When a model produces a nonzero multiplier of a tax cut, the first question is which condition of (a) it drops. In models with hand-to-mouth households it is the borrowing limit. In overlapping generations models it is that payers differ from recipients."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Hiểu thành chi tiêu công không có tác động.** (a) giữ $G$ cố định. Nếu giảm thuế báo hiệu chi tiêu sẽ thấp hơn, hộ gia đình thực sự giàu lên và tiêu nhiều hơn, dù mọi điều kiện của (a) đúng (bài tập 1).",
+   "en": "**Taking it to say that government spending has no effect.** (a) holds $G$ fixed. If a tax cut signals lower spending, households really are richer and consume more, even when all conditions of (a) hold (exercise 1)."
+  },
+  {
+   "vi": "**Hiểu thành nợ vô hại.** Khi điều kiện của (a) hỏng, nợ có thể đẩy lãi suất lên, thế chỗ vốn, hoặc buộc phải dùng thuế méo mó. (a) là mốc để đo các tác động đó, không phải lời khẳng định rằng chúng bằng $0$.",
+   "en": "**Taking it to say that debt is harmless.** When the conditions of (a) fail, debt can raise interest rates, displace capital, or force the use of distorting taxes. (a) is the benchmark for measuring these effects, not a claim that they are $0$."
+  },
+  {
+   "vi": "**Dùng $r<g$ trong mô hình của (a).** Nếu tiền công tăng với tốc độ $g\\ge r$ mãi mãi thì $\\sum Q_tw_t=\\infty$, và định lý không áp dụng. $r<g$ cần các thế hệ mới, rủi ro, hoặc giá trị thanh khoản của nợ. Lãi suất thấp hôm nay cũng không đảm bảo lãi suất thấp mãi, và $r$ có thể tăng theo $d$ như ở (d)(iii).",
+   "en": "**Using $r<g$ inside the model of (a).** If wages grow at $g\\ge r$ forever, then $\\sum Q_tw_t=\\infty$ and the theorem does not apply. $r<g$ requires new generations, risk, or a liquidity value of debt. A low rate today is also no guarantee of low rates forever, and $r$ may rise with $d$ as in (d)(iii)."
+  }
+ ],
+ "prereqs": [
+  "ramsey-equilibrium",
+  "olg-diamond"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Hai kỳ, $\\ln c_0+0{,}8\\ln c_1$, $R=1{,}25$, thu nhập $1$ mỗi kỳ, $G=0{,}2$ mỗi kỳ, không có nợ ban đầu. (a) Tìm $c$ khi thuế là $(0{,}2;0{,}2)$. (b) Thuế kỳ $0$ giảm về $0$. Tìm $T_1$, nợ, tiết kiệm và $c$. (c) Thuế giảm $0{,}1$ ở cả hai kỳ vì $G$ giảm $0{,}1$. $c$ thay đổi ra sao?",
+    "en": "Two periods, $\\ln c_0+0.8\\ln c_1$, $R=1.25$, income $1$ per period, $G=0.2$ per period, no initial debt. (a) Find $c$ when taxes are $(0.2,0.2)$. (b) The tax in period $0$ is cut to $0$. Find $T_1$, debt, saving and $c$. (c) Taxes fall by $0.1$ in both periods because $G$ falls by $0.1$. How does $c$ change?"
+   },
+   "hints": [
+    {
+     "vi": "$\\beta R=1$, nên $c_0=c_1$.",
+     "en": "$\\beta R=1$, so $c_0=c_1$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $c_0=c_1=0{,}8$, không tiết kiệm. (b) $T_1=0{,}2+1{,}25\\cdot0{,}2=0{,}45$, nợ phát hành $0{,}2$ (trả $0{,}25$). $c$ vẫn là $0{,}8$: tiết kiệm $0{,}2$, kỳ $1$ có $1+0{,}25-0{,}45=0{,}8$. (c) $c=0{,}9$ mỗi kỳ. Khác biệt đến từ $G$, không phải từ cách tài trợ.",
+    "en": "(a) $c_0=c_1=0.8$, no saving. (b) $T_1=0.2+1.25\\cdot0.2=0.45$, bonds issued $0.2$ (repaid with $0.25$). $c$ is still $0.8$: saving is $0.2$, and period $1$ has $1+0.25-0.45=0.8$. (c) $c=0.9$ in each period. The difference comes from $G$, not from financing."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**San bằng thuế (Barro 1979).** Sản lượng $1$, $\\beta R=1$, $R>1$. Nhà nước chọn thuế suất $\\tau_t$ (số thu $\\tau_t$) để tối thiểu hóa $E\\sum_t\\beta^t\\tfrac12\\tau_t^2$, với $b_{t+1}=R(b_t+G_t-\\tau_t)$, $E_0\\sum\\beta^tG_t$ hữu hạn, $\\beta^tE\\,b_t\\to0$. (a) Chứng minh $\\tau_t=E_t\\tau_{t+1}$. (b) Tìm $\\tau_t$ theo $b_t$ và kỳ vọng của $G$. (c) $\\beta=0{,}96$, $G$ bất ngờ tăng $0{,}1$: so $\\tau$ khi tăng một kỳ và khi tăng mãi mãi.",
+    "en": "**Tax smoothing (Barro 1979).** Output is $1$, $\\beta R=1$, $R>1$. The government chooses tax rates $\\tau_t$ (revenue $\\tau_t$) to minimize $E\\sum_t\\beta^t\\tfrac12\\tau_t^2$ subject to $b_{t+1}=R(b_t+G_t-\\tau_t)$, with $E_0\\sum\\beta^tG_t$ finite and $\\beta^tE\\,b_t\\to0$. (a) Show that $\\tau_t=E_t\\tau_{t+1}$. (b) Find $\\tau_t$ in terms of $b_t$ and expectations of $G$. (c) $\\beta=0.96$ and $G$ rises unexpectedly by $0.1$: compare $\\tau$ when the rise lasts one period and when it lasts forever."
+   },
+   "hints": [
+    {
+     "vi": "Dời một đơn vị số thu từ kỳ $t$ sang $t+1$.",
+     "en": "Move one unit of revenue from period $t$ to $t+1$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Giảm $\\tau_t$ một lượng $\\varepsilon$ và tăng $\\tau_{t+1}$ thêm $R\\varepsilon$ giữ nguyên nợ sau đó. Chi phí biên $-\\tau_t+\\beta R\\,E_t\\tau_{t+1}$ phải bằng $0$. Mục tiêu lồi nên điều kiện này cũng đủ. Vậy $\\tau_{t+1}=\\tau_t+$ sai số không dự báo được: thuế suất là một martingale.\n\n(b) Cộng ràng buộc: $\\sum_{j\\ge0}\\beta^jE_t\\tau_{t+j}=b_t+\\sum_{j\\ge0}\\beta^jE_tG_{t+j}$. Mọi $E_t\\tau_{t+j}=\\tau_t$, nên $\\tau_t=(1-\\beta)\\Big[b_t+\\sum_{j\\ge0}\\beta^jE_tG_{t+j}\\Big]$.\n\n(c) Một kỳ: $\\tau$ tăng $0{,}04\\cdot0{,}1=0{,}004$, mãi mãi. Tăng vĩnh viễn: $\\tau$ tăng $0{,}1$ ngay. Chi tiêu tạm thời (chiến tranh) nên vay, chi tiêu lâu dài nên đánh thuế.",
+    "en": "(a) Lowering $\\tau_t$ by $\\varepsilon$ and raising $\\tau_{t+1}$ by $R\\varepsilon$ leaves later debt unchanged. The marginal cost $-\\tau_t+\\beta R\\,E_t\\tau_{t+1}$ must be $0$. The objective is convex, so this is also sufficient. So $\\tau_{t+1}=\\tau_t+$ an unpredictable error: the tax rate is a martingale.\n\n(b) Add up the constraints: $\\sum_{j\\ge0}\\beta^jE_t\\tau_{t+j}=b_t+\\sum_{j\\ge0}\\beta^jE_tG_{t+j}$. All $E_t\\tau_{t+j}=\\tau_t$, so $\\tau_t=(1-\\beta)\\Big[b_t+\\sum_{j\\ge0}\\beta^jE_tG_{t+j}\\Big]$.\n\n(c) One period: $\\tau$ rises by $0.04\\cdot0.1=0.004$, forever. Permanent rise: $\\tau$ rises by $0.1$ at once. Temporary spending (a war) should be borrowed, lasting spending should be taxed."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Nợ và lãi suất.** Mô hình (c), không có vốn, sản lượng $1$, $G=0{,}2$, $\\rho=0{,}03$, $\\pi=0{,}02$. (a) Tìm $r$ ở trạng thái dừng theo $B$. Tính với $B=0{,}8$. (b) Thuế trả lãi mãi mãi, $T=G+rB$. Phần nào của $B$ là của cải ròng đối với người đang sống?",
+    "en": "**Debt and the interest rate.** Model (c) without capital, output $1$, $G=0.2$, $\\rho=0.03$, $\\pi=0.02$. (a) Find the steady state $r$ as a function of $B$. Evaluate at $B=0.8$. (b) Taxes pay the interest forever, $T=G+rB$. What part of $B$ is net wealth for those alive?"
+   },
+   "hints": [
+    {
+     "vi": "$\\dot C=0$ và $C=1-G$.",
+     "en": "$\\dot C=0$ and $C=1-G$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $C=0{,}8$ và $(r-\\rho)C=\\pi(\\rho+\\pi)B$: $r=0{,}03+0{,}001\\cdot\\frac B{0{,}8}$. Với $B=0{,}8$: $r=3{,}1\\%$. Nợ bằng cả tổng tiêu dùng chỉ nâng lãi suất $0{,}1$ điểm phần trăm: tác động qua kênh này nhỏ khi $\\pi$ nhỏ.\n\n(b) Người đang sống chiết khấu thuế theo $r+\\pi$: $B-\\frac{rB}{r+\\pi}=\\frac{\\pi}{r+\\pi}B=\\frac{0{,}02}{0{,}051}B\\approx0{,}39B$. Kiểm tra: $(\\rho+\\pi)\\big[B+\\frac{1-G-rB}{r+\\pi}\\big]=0{,}05\\cdot16=0{,}8=C$.",
+    "en": "(a) $C=0.8$ and $(r-\\rho)C=\\pi(\\rho+\\pi)B$: $r=0.03+0.001\\cdot\\frac B{0.8}$. At $B=0.8$, $r=3.1\\%$. Debt as large as total consumption raises the interest rate by only $0.1$ percentage points: this channel is weak when $\\pi$ is small.\n\n(b) Those alive discount taxes at $r+\\pi$: $B-\\frac{rB}{r+\\pi}=\\frac{\\pi}{r+\\pi}B=\\frac{0.02}{0.051}B\\approx0.39B$. Check: $(\\rho+\\pi)\\big[B+\\frac{1-G-rB}{r+\\pi}\\big]=0.05\\cdot16=0.8=C$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Không biết ai sẽ trả (theo Barsky, Mankiw và Zeldes 1986).** Hai kỳ, $\\beta=R=1$, $u(c)=-e^{-\\gamma c}$. Thu nhập kỳ $1$ là $y_1$, kỳ $2$ là $y_2\\sim N(m,s^2)$, khác nhau giữa các hộ và không bảo hiểm được. Nhà nước giảm thuế $x$ cho mọi hộ ở kỳ $1$, và đánh thuế tỷ lệ $\\tau=x/m$ trên $y_2$, đủ trả nợ vì có rất nhiều hộ. $y_2$ không phụ thuộc thuế. (a) Tìm $c_1$. (b) Tính tác động của $x$ lên $c_1$, và so với thuế khoán ở kỳ $2$. (c) $\\gamma=2$, $s=1$, $m=4$, $x=1$.",
+    "en": "**Not knowing who will pay (after Barsky, Mankiw and Zeldes 1986).** Two periods, $\\beta=R=1$, $u(c)=-e^{-\\gamma c}$. Income is $y_1$ in period $1$ and $y_2\\sim N(m,s^2)$ in period $2$, different across households and uninsurable. The government cuts taxes by $x$ for every household in period $1$ and levies a proportional tax $\\tau=x/m$ on $y_2$, enough to repay the debt because there are very many households. $y_2$ does not depend on taxes. (a) Find $c_1$. (b) Compute the effect of $x$ on $c_1$ and compare with a lump-sum tax in period $2$. (c) $\\gamma=2$, $s=1$, $m=4$, $x=1$."
+   },
+   "hints": [
+    {
+     "vi": "Với $c_2$ chuẩn, $E\\,e^{-\\gamma c_2}=e^{-\\gamma E c_2+\\gamma^2\\mathrm{Var}(c_2)/2}$.",
+     "en": "For normal $c_2$, $E\\,e^{-\\gamma c_2}=e^{-\\gamma E c_2+\\gamma^2\\mathrm{Var}(c_2)/2}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $c_2=y_1+x-c_1+(1-\\tau)y_2$. Euler $e^{-\\gamma c_1}=E\\,e^{-\\gamma c_2}$ cho $c_1=Ec_2-\\tfrac\\gamma2(1-\\tau)^2s^2$. Vì $x=\\tau m$, $Ec_2=y_1-c_1+m$, nên\n$$c_1=\\frac{y_1+m}2-\\frac\\gamma4(1-\\tau)^2s^2.$$\n\n(b) $\\Delta c_1=\\frac{\\gamma s^2}4\\big[1-(1-\\tau)^2\\big]>0$ khi $0<\\tau\\le1$. Với thuế khoán $x$ ở kỳ $2$, phương sai của $c_2$ không đổi và $\\Delta c_1=0$, đúng như (a) của định lý. Của cải kỳ vọng không đổi trong cả hai trường hợp. Thuế theo thu nhập là một dạng bảo hiểm: ai gặp may thì trả nhiều, nên tiết kiệm phòng ngừa giảm. Kênh này biến mất khi $s=0$ hoặc khi hộ đã tự bảo hiểm được.\n\n(c) $\\tau=0{,}25$, $\\Delta c_1=\\tfrac12(1-0{,}5625)\\approx0{,}219$: hộ tiêu khoảng $22\\%$ khoản giảm thuế, dù không bị giới hạn vay.",
+    "en": "(a) $c_2=y_1+x-c_1+(1-\\tau)y_2$. Euler $e^{-\\gamma c_1}=E\\,e^{-\\gamma c_2}$ gives $c_1=Ec_2-\\tfrac\\gamma2(1-\\tau)^2s^2$. Since $x=\\tau m$, $Ec_2=y_1-c_1+m$, so\n$$c_1=\\frac{y_1+m}2-\\frac\\gamma4(1-\\tau)^2s^2.$$\n\n(b) $\\Delta c_1=\\frac{\\gamma s^2}4\\big[1-(1-\\tau)^2\\big]>0$ for $0<\\tau\\le1$. With a lump-sum tax $x$ in period $2$ the variance of $c_2$ is unchanged and $\\Delta c_1=0$, as in (a) of the theorem. Expected wealth is the same in both cases. A tax on income is a form of insurance: the lucky pay more, so precautionary saving falls. The channel vanishes when $s=0$ or when households are already insured.\n\n(c) $\\tau=0.25$ and $\\Delta c_1=\\tfrac12(1-0.5625)\\approx0.219$: households spend about $22\\%$ of the tax cut although no borrowing limit binds."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "barro-1974",
+   "ch": "",
+   "section": "I.B, IV",
+   "result": "Neutrality with an operative transfer; corner; uncertain taxes",
+   "pdf_page": null,
+   "printed_page": 1103,
+   "status": "verified"
+  },
+  {
+   "source_id": "blanchard-1985",
+   "ch": "",
+   "section": "",
+   "result": "Consumption function (4), aggregate dynamics (8), reallocation of taxes",
+   "pdf_page": null,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "barro-1979",
+   "ch": "",
+   "section": "Collection costs and optimal debt",
+   "result": "Constant planned tax rate",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "johnson-parker-souleles-2006",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "blanchard-2019",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1197,
+   "status": "verified"
+  },
+  {
+   "source_id": "weil-1989",
+   "ch": "",
+   "section": "",
+   "result": "Debt with arriving families",
+   "pdf_page": null,
+   "printed_page": 183,
+   "status": "to_check"
+  },
+  {
+   "source_id": "barsky-mankiw-zeldes-1986",
+   "ch": "",
+   "section": "",
+   "result": "Income taxes as insurance",
+   "pdf_page": null,
+   "printed_page": 676,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\pi$",
+   "meaning": {
+    "vi": "tốc độ chết và sinh trong mô hình tuổi trẻ vĩnh viễn (Blanchard viết $p$), không phải lạm phát",
+    "en": "death and birth rate in the perpetual youth model (Blanchard writes $p$), not inflation"
+   }
+  },
+  {
+   "symbol": "$Q_t$",
+   "meaning": {
+    "vi": "giá ở ngày $0$ của một đơn vị hàng ở ngày $t$",
+    "en": "price at date $0$ of one unit of goods at date $t$"
+   }
+  },
+  {
+   "symbol": "$\\gamma$",
+   "meaning": {
+    "vi": "hệ số ngại rủi ro tuyệt đối ở bài tập 3",
+    "en": "coefficient of absolute risk aversion in exercise 3"
+   }
+  }
+ ],
+ "viz": "ricardian-equivalence"
+}

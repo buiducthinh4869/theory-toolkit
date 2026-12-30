@@ -940,6 +940,96 @@
 "status": "to_check"
 },
 {
+"card": "commodity-taxation",
+"source_id": "werning-linear-tax",
+"ch": "",
+"section": "2",
+"result": "Ramsey rule, many-person rule, uniform taxation",
+"pdf_page": null,
+"printed_page": 4,
+"status": "verified"
+},
+{
+"card": "commodity-taxation",
+"source_id": "diamond-1975",
+"ch": "",
+"section": "2",
+"result": "Covariance rule and optimal poll tax",
+"pdf_page": null,
+"printed_page": 338,
+"status": "verified"
+},
+{
+"card": "commodity-taxation",
+"source_id": "diamond-mirrlees-1971",
+"ch": "",
+"section": "IV",
+"result": "Lemma 1 and Theorem 4 (production efficiency)",
+"pdf_page": null,
+"printed_page": 23,
+"status": "verified"
+},
+{
+"card": "commodity-taxation",
+"source_id": "kaplow-2006",
+"ch": "",
+"section": "3",
+"result": "Lemmas 1, 2 and Proposition 1",
+"pdf_page": null,
+"printed_page": 7,
+"status": "verified"
+},
+{
+"card": "commodity-taxation",
+"source_id": "stiglitz-2014-ramsey",
+"ch": "",
+"section": "4",
+"result": "Ramsey's rule, leisure complements, untaxed rents",
+"pdf_page": null,
+"printed_page": 5,
+"status": "verified"
+},
+{
+"card": "commodity-taxation",
+"source_id": "saez-2002-tastes",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "commodity-taxation",
+"source_id": "best-et-al-2015",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1311,
+"status": "verified"
+},
+{
+"card": "commodity-taxation",
+"source_id": "ramsey-1927",
+"ch": "",
+"section": "",
+"result": "Equal proportional reduction",
+"pdf_page": null,
+"printed_page": 47,
+"status": "to_check"
+},
+{
+"card": "commodity-taxation",
+"source_id": "atkinson-stiglitz-1976",
+"ch": "",
+"section": "",
+"result": "Separability and commodity taxes",
+"pdf_page": null,
+"printed_page": 55,
+"status": "to_check"
+},
+{
 "card": "compactness",
 "source_id": "lebl",
 "ch": "",
@@ -3570,6 +3660,86 @@
 "status": "to_check"
 },
 {
+"card": "mirrlees-taxation",
+"source_id": "werning-nonlinear-tax",
+"ch": "",
+"section": "1.5",
+"result": "Envelope condition, control problem, efficiency conditions at both ends",
+"pdf_page": null,
+"printed_page": 8,
+"status": "verified"
+},
+{
+"card": "mirrlees-taxation",
+"source_id": "saez-2001",
+"ch": "",
+"section": "3",
+"result": "Top rate formula (9), perturbation argument",
+"pdf_page": null,
+"printed_page": 212,
+"status": "verified"
+},
+{
+"card": "mirrlees-taxation",
+"source_id": "saez-2001",
+"ch": "",
+"section": "",
+"result": "Pareto parameters of skills and incomes",
+"pdf_page": null,
+"printed_page": 222,
+"status": "verified"
+},
+{
+"card": "mirrlees-taxation",
+"source_id": "diamond-saez-2011",
+"ch": "",
+"section": "",
+"result": "Top rate of 73 percent",
+"pdf_page": null,
+"printed_page": 171,
+"status": "verified"
+},
+{
+"card": "mirrlees-taxation",
+"source_id": "saez-2002-transfers",
+"ch": "",
+"section": "II.2",
+"result": "Proposition 1 (extensive responses)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "mirrlees-taxation",
+"source_id": "heathcote-storesletten-violante-2017",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1693,
+"status": "verified"
+},
+{
+"card": "mirrlees-taxation",
+"source_id": "diamond-1998",
+"ch": "",
+"section": "",
+"result": "The ABC formula",
+"pdf_page": null,
+"printed_page": 83,
+"status": "to_check"
+},
+{
+"card": "mirrlees-taxation",
+"source_id": "mirrlees-1971",
+"ch": "",
+"section": "",
+"result": "The original problem",
+"pdf_page": null,
+"printed_page": 175,
+"status": "to_check"
+},
+{
 "card": "monotone-convergence",
 "source_id": "lebl",
 "ch": "",
@@ -4117,6 +4287,106 @@
 "result": "Oligopoly: Cournot, Bertrand, capacity, entry",
 "pdf_page": null,
 "printed_page": null,
+"status": "to_check"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "straub-werning-2020",
+"ch": "",
+"section": "I",
+"result": "Theorems 1 and 2 (Judd's result; log case)",
+"pdf_page": null,
+"printed_page": 93,
+"status": "verified"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "straub-werning-2020",
+"ch": "",
+"section": "I",
+"result": "Proposition 3 (elasticity below one)",
+"pdf_page": null,
+"printed_page": 97,
+"status": "verified"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "straub-werning-2020",
+"ch": "",
+"section": "II",
+"result": "Proposition 7 (bound on the capital tax)",
+"pdf_page": null,
+"printed_page": 110,
+"status": "verified"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "koeppl-ramsey-notes",
+"ch": "",
+"section": "2.3.1",
+"result": "Implementability constraint; zero capital tax with isoelastic utility",
+"pdf_page": null,
+"printed_page": 6,
+"status": "verified"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "chari-christiano-kehoe-1994",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "aiyagari-1995",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "golosov-kocherlakota-tsyvinski-2003",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 569,
+"status": "verified"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "farhi-werning-2012",
+"ch": "",
+"section": "2",
+"result": "Inverse Euler equation (4)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "chamley-1986",
+"ch": "",
+"section": "",
+"result": "Zero limit tax",
+"pdf_page": null,
+"printed_page": 607,
+"status": "to_check"
+},
+{
+"card": "optimal-taxation-dynamic",
+"source_id": "lucas-stokey-1983",
+"ch": "",
+"section": "",
+"result": "Economy without capital",
+"pdf_page": null,
+"printed_page": 55,
 "status": "to_check"
 },
 {
@@ -5097,6 +5367,76 @@
 "result": "Inversion of the first-order condition",
 "pdf_page": null,
 "printed_page": null,
+"status": "to_check"
+},
+{
+"card": "ricardian-equivalence",
+"source_id": "barro-1974",
+"ch": "",
+"section": "I.B, IV",
+"result": "Neutrality with an operative transfer; corner; uncertain taxes",
+"pdf_page": null,
+"printed_page": 1103,
+"status": "verified"
+},
+{
+"card": "ricardian-equivalence",
+"source_id": "blanchard-1985",
+"ch": "",
+"section": "",
+"result": "Consumption function (4), aggregate dynamics (8), reallocation of taxes",
+"pdf_page": null,
+"printed_page": 7,
+"status": "verified"
+},
+{
+"card": "ricardian-equivalence",
+"source_id": "barro-1979",
+"ch": "",
+"section": "Collection costs and optimal debt",
+"result": "Constant planned tax rate",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ricardian-equivalence",
+"source_id": "johnson-parker-souleles-2006",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ricardian-equivalence",
+"source_id": "blanchard-2019",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1197,
+"status": "verified"
+},
+{
+"card": "ricardian-equivalence",
+"source_id": "weil-1989",
+"ch": "",
+"section": "",
+"result": "Debt with arriving families",
+"pdf_page": null,
+"printed_page": 183,
+"status": "to_check"
+},
+{
+"card": "ricardian-equivalence",
+"source_id": "barsky-mankiw-zeldes-1986",
+"ch": "",
+"section": "",
+"result": "Income taxes as insurance",
+"pdf_page": null,
+"printed_page": 676,
 "status": "to_check"
 },
 {

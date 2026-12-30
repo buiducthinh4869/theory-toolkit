@@ -1,0 +1,455 @@
+{
+ "id": "commodity-taxation",
+ "layer": 2,
+ "module": "2.8",
+ "order": 5,
+ "title": {
+  "vi": "Thuế hàng hóa tối ưu",
+  "en": "Optimal commodity taxation"
+ },
+ "hook": {
+  "vi": "Ngân sách cần một khoản thu cố định. Nên đánh thuế mọi hàng như nhau, đánh nặng vào hàng khó thay thế, hay tránh hẳn một số hàng như máy móc và nguyên liệu?",
+  "en": "The budget needs a fixed amount of revenue. Should all goods be taxed alike, should goods with few substitutes be taxed more, or should some goods, such as machines and materials, not be taxed at all?"
+ },
+ "intuition": {
+  "vi": "Thuế làm hai việc: lấy tiền, và làm người mua rời khỏi giỏ hàng họ muốn. Việc thứ nhất không tránh được. Việc thứ hai là lãng phí. Thuế tốt là thuế làm lượng hàng méo mó ít, chứ không phải làm giá méo mó đều.\n\nNgười ta không đánh thuế được thời gian nghỉ. Mọi thuế hàng hóa vì thế cũng là thuế gián tiếp lên lao động. Đánh nặng hơn vào hàng đi kèm với nghỉ ngơi là một cách chạm tới phần không đánh thuế được.\n\nMéo mó trong tiêu dùng có thể đáng giá vì nó đem lại tiền thuế. Méo mó trong sản xuất thì chỉ làm mất hàng, nếu nhà nước đã điều khiển được mọi giá mà người tiêu dùng trả và không có lợi nhuận nào lọt ngoài thuế.",
+  "en": "A tax does two things: it takes money, and it moves buyers away from the bundle they want. The first cannot be avoided. The second is waste. A good tax system distorts quantities little; it need not distort prices evenly.\n\nLeisure cannot be taxed. Every commodity tax is therefore also an indirect tax on work. Taxing goods that go with leisure more heavily is a way to reach what cannot be taxed.\n\nA distortion of consumption can be worth its cost because it brings revenue. A distortion of production only loses goods, provided the government already controls every price that consumers pay and no profit escapes taxation."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "giá và thuế",
+    "en": "prices and taxes"
+   },
+   "text": {
+    "vi": "Hàng $0$ là nghỉ ngơi, có giá $1$ và không bị đánh thuế. Hàng $k=1,\\dots,L$ có giá sản xuất $p_k>0$ cố định, giá tiêu dùng $q_k=p_k+t_k$, thuế suất tính theo giá tiêu dùng $t_k/q_k$. Thu nhập $w$ là giá trị quỹ thời gian, không phụ thuộc thuế. Lao động là $w-x_0$.",
+    "en": "Good $0$ is leisure, with price $1$ and no tax. Goods $k=1,\\dots,L$ have fixed producer prices $p_k>0$, consumer prices $q_k=p_k+t_k$, and tax rates $t_k/q_k$ as shares of the consumer price. Income $w$ is the value of the time endowment and does not depend on taxes. Labor is $w-x_0$."
+   }
+  },
+  {
+   "term": {
+    "vi": "bài toán Ramsey",
+    "en": "the Ramsey problem"
+   },
+   "text": {
+    "vi": "$\\max_{q\\gg0}v(q,w)$ với ràng buộc $\\sum_{k\\ge1}t_kx_k(q,w)\\ge R$, $R>0$. Không có thuế khoán (lump-sum).",
+    "en": "$\\max_{q\\gg0}v(q,w)$ subject to $\\sum_{k\\ge1}t_kx_k(q,w)\\ge R$, $R>0$. There is no lump-sum tax."
+   }
+  },
+  {
+   "term": {
+    "vi": "độ co giãn bù",
+    "en": "compensated elasticities"
+   },
+   "text": {
+    "vi": "$S$ là ma trận Slutsky của các hàng $0,\\dots,L$, $\\eta_{k\\ell}=\\dfrac{q_\\ell}{x_k}S_{k\\ell}$. $\\sum_{\\ell\\ge1}t_\\ell S_{k\\ell}$ là thay đổi của cầu bù hàng $k$ khi thuế tăng theo tỷ lệ, tính theo đạo hàm.",
+    "en": "$S$ is the Slutsky matrix of goods $0,\\dots,L$ and $\\eta_{k\\ell}=\\dfrac{q_\\ell}{x_k}S_{k\\ell}$. The sum $\\sum_{\\ell\\ge1}t_\\ell S_{k\\ell}$ is the first-order change in the compensated demand for good $k$ when all taxes rise in proportion."
+   }
+  },
+  {
+   "term": {
+    "vi": "hiệu quả sản xuất",
+    "en": "production efficiency"
+   },
+   "text": {
+    "vi": "$Y\\subseteq\\mathbb{R}^{L+1}$ là tập các véctơ hàng ròng mà nền kinh tế giao được cho người tiêu dùng, sau khi trừ nhu cầu của nhà nước; $Y$ có free disposal. Sản xuất $y\\in Y$ hiệu quả (nghĩa yếu) nếu không có $y'\\in Y$ với $y'\\gg y$, tức $y$ nằm trên biên của $Y$.",
+    "en": "$Y\\subseteq\\mathbb{R}^{L+1}$ is the set of net bundles that the economy can deliver to consumers after public needs are met; $Y$ has free disposal. Production $y\\in Y$ is (weakly) efficient if no $y'\\in Y$ has $y'\\gg y$, that is, if $y$ is on the boundary of $Y$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Quy tắc Ramsey.** Cho $q^*$ là nghiệm của bài toán Ramsey. Giả sử các giả thiết của thẻ Slutsky đúng ở gần $(q^*,w)$, $v$ khả vi liên tục ở đó với $\\partial_wv>0$, và $x_k>0$ với $k\\ge1$. Khi đó có một số $\\kappa\\ge0$ với\n$$\\sum_{\\ell\\ge1}t_\\ell S_{k\\ell}=-\\kappa\\,x_k\\quad(k=1,\\dots,L),\\qquad\\sum_{\\ell\\ge1}t_\\ell S_{0\\ell}=\\kappa\\,(w-x_0).$$\nCầu bù của mọi hàng bị đánh thuế, và cung lao động bù, giảm cùng một tỷ lệ. $\\kappa>0$ nếu $S$ có hạng $L$.\n\n(b) **Hai trường hợp riêng.** (i) Nếu $S_{k\\ell}=0$ với mọi $k\\ne\\ell$, $k,\\ell\\ge1$, và $S_{kk}<0$, thì $\\dfrac{t_k}{q_k}=\\dfrac{\\kappa}{|\\eta_{kk}|}$. (ii) Nếu $L=2$ và $S$ có hạng $2$ thì $\\dfrac{t_1}{q_1}-\\dfrac{t_2}{q_2}$ cùng dấu với $\\eta_{20}-\\eta_{10}$.\nHàng ít thay thế cho nghỉ ngơi hơn chịu thuế suất cao hơn (Corlett và Hague).\n\n(c) **Nhiều người.** Phúc lợi $W(v^1,\\dots,v^I)$ khả vi, $W_i\\ge0$. Gọi $\\lambda>0$ là nhân tử của ràng buộc thu, $b^i=\\dfrac{W_i\\,\\partial_wv^i}{\\lambda}+\\sum_{\\ell\\ge1}t_\\ell\\dfrac{\\partial x^i_\\ell}{\\partial w}$, $\\bar b$ và $\\bar x_k$ là trung bình theo người. Tại nghiệm trong, với cầu khả vi của mỗi người:\n$$\\frac{\\sum_i\\sum_{\\ell\\ge1}t_\\ell S^i_{k\\ell}}{\\sum_ix^i_k}=-\\Big(1-\\bar b-\\frac{\\operatorname{cov}(b^i,x^i_k)}{\\bar x_k}\\Big).$$\nNếu nhà nước còn chọn tối ưu một khoản trợ cấp đều cho mọi người thì $\\bar b=1$.\n\n(d) **Diamond–Mirrlees.** Người $i$ có ngân sách $q\\cdot x^i\\le m^i$ với cầu ròng $x^i$ và $m^i$ cố định (thường là $0$). Giả sử cầu ròng tổng $X(q)$ và phúc lợi $V(q)$ chỉ phụ thuộc giá tiêu dùng $q$, vì hãng có lợi suất không đổi hoặc lợi nhuận bị thu hết; nhà nước chọn được mọi $q\\gg0$; $W$ tăng ngặt theo từng $v^i$; các $u^i$ LNS. Cho $q^*$ tối đa hóa $V(q)$ với ràng buộc $X(q)\\in Y$, $X$ liên tục tại $q^*$, và có một hàng mà không ai là người bán ròng, ít nhất một người là người mua ròng. Khi đó $X(q^*)$ hiệu quả. Nếu $Y=\\sum_jY_j-\\{g\\}$ lồi, có một véctơ giá $p\\ne0$ chung cho mọi nơi sản xuất: không có thuế trên giao dịch giữa các hãng.\n\n(e) **Atkinson–Stiglitz.** Người loại $\\theta$ có $U(f(c),z;\\theta)$, tăng ngặt theo $f(c)$, với $c\\in\\mathbb{R}^L_+$ là hàng tiêu dùng và $z$ là thu nhập lao động. Hàm $f$ liên tục, LNS và giống nhau ở mọi người. Với mọi hệ thuế gồm thuế thu nhập $T(z)$ và thuế hàng hóa $t$, có một hệ chỉ gồm thuế thu nhập $\\hat T(z)$ giữ nguyên $z$ và lợi ích của từng người, và thu không ít hơn. Nó thu nhiều hơn nếu, với một tỷ lệ dương dân số, $c$ không phải cách rẻ nhất theo giá $p$ để đạt $f(c)$. Nếu $f$ thuần nhất bậc $1$ và $T$ tuyến tính thì $\\hat T$ cũng tuyến tính.",
+  "en": "(a) **Ramsey rule.** Let $q^*$ solve the Ramsey problem. Suppose the hypotheses of the Slutsky card hold near $(q^*,w)$, $v$ is continuously differentiable there with $\\partial_wv>0$, and $x_k>0$ for $k\\ge1$. Then there is a number $\\kappa\\ge0$ with\n$$\\sum_{\\ell\\ge1}t_\\ell S_{k\\ell}=-\\kappa\\,x_k\\quad(k=1,\\dots,L),\\qquad\\sum_{\\ell\\ge1}t_\\ell S_{0\\ell}=\\kappa\\,(w-x_0).$$\nThe compensated demand for every taxed good, and compensated labor supply, fall in the same proportion. $\\kappa>0$ if $S$ has rank $L$.\n\n(b) **Two special cases.** (i) If $S_{k\\ell}=0$ for all $k\\ne\\ell$, $k,\\ell\\ge1$, and $S_{kk}<0$, then $\\dfrac{t_k}{q_k}=\\dfrac{\\kappa}{|\\eta_{kk}|}$. (ii) If $L=2$ and $S$ has rank $2$, then $\\dfrac{t_1}{q_1}-\\dfrac{t_2}{q_2}$ has the sign of $\\eta_{20}-\\eta_{10}$.\nThe good that is the weaker substitute for leisure has the higher tax rate (Corlett and Hague).\n\n(c) **Many consumers.** Welfare $W(v^1,\\dots,v^I)$ is differentiable with $W_i\\ge0$. Let $\\lambda>0$ be the multiplier on the revenue constraint, $b^i=\\dfrac{W_i\\,\\partial_wv^i}{\\lambda}+\\sum_{\\ell\\ge1}t_\\ell\\dfrac{\\partial x^i_\\ell}{\\partial w}$, and $\\bar b$, $\\bar x_k$ averages over people. At an interior solution with differentiable individual demands,\n$$\\frac{\\sum_i\\sum_{\\ell\\ge1}t_\\ell S^i_{k\\ell}}{\\sum_ix^i_k}=-\\Big(1-\\bar b-\\frac{\\operatorname{cov}(b^i,x^i_k)}{\\bar x_k}\\Big).$$\nIf the government also chooses an equal grant to everyone optimally, then $\\bar b=1$.\n\n(d) **Diamond–Mirrlees.** Person $i$ has the budget $q\\cdot x^i\\le m^i$ for net demand $x^i$, with $m^i$ fixed (usually $0$). Suppose that aggregate net demand $X(q)$ and welfare $V(q)$ depend only on consumer prices $q$, because firms have constant returns or profits are fully taxed; that the government can choose every $q\\gg0$; that $W$ is strictly increasing in each $v^i$; and that each $u^i$ is LNS. Let $q^*$ maximize $V(q)$ subject to $X(q)\\in Y$, let $X$ be continuous at $q^*$, and let there be a good of which nobody is a net seller and somebody is a net buyer. Then $X(q^*)$ is efficient. If $Y=\\sum_jY_j-\\{g\\}$ is convex, one price vector $p\\ne0$ supports production everywhere: transactions between firms are not taxed.\n\n(e) **Atkinson–Stiglitz.** A person of type $\\theta$ has $U(f(c),z;\\theta)$, strictly increasing in $f(c)$, where $c\\in\\mathbb{R}^L_+$ is consumption of goods and $z$ is labor income. The function $f$ is continuous, LNS and the same for everyone. For every tax system with an income tax $T(z)$ and commodity taxes $t$ there is a system with only an income tax $\\hat T(z)$ that leaves $z$ and utility unchanged for each person and raises no less revenue. It raises more if, for a positive share of people, $c$ is not the cheapest way at prices $p$ to reach $f(c)$. If $f$ is homogeneous of degree $1$ and $T$ is linear, then $\\hat T$ is linear too."
+ },
+ "conditions": [
+  {
+   "viz_key": "cross",
+   "cond": {
+    "vi": "Không có hiệu ứng chéo giữa các hàng bị đánh thuế (cho (b)(i))",
+    "en": "No cross effects between taxed goods (for (b)(i))"
+   },
+   "role": {
+    "vi": "Làm hệ phương trình ở (a) tách thành từng hàng.",
+    "en": "It splits the system in (a) into one equation per good."
+   },
+   "counterexample": {
+    "vi": "$u=x_0+5x_1+4x_2-\\tfrac12(x_1^2+x_2^2+x_1x_2)$, $p=(1,1)$, $R=1{,}56$. Không thuế: $x=(\\tfrac{10}3,\\tfrac43)$. Ramsey: $t=(0{,}4;0{,}3)$, $x=(3;1{,}2)$, hai hàng cùng giảm $10\\%$, mất mát ngoài số thuế là $0{,}0867$. Quy tắc nghịch độ co giãn thu cùng $R$ với $t\\approx(0{,}444;0{,}208)$ và mất $0{,}0986$, nhiều hơn khoảng $14\\%$.",
+    "en": "$u=x_0+5x_1+4x_2-\\tfrac12(x_1^2+x_2^2+x_1x_2)$, $p=(1,1)$, $R=1.56$. Without taxes $x=(\\tfrac{10}3,\\tfrac43)$. Ramsey: $t=(0.4,0.3)$, $x=(3,1.2)$, both goods fall by $10\\%$, and the loss beyond the revenue is $0.0867$. The inverse elasticity rule raises the same $R$ with $t\\approx(0.444,0.208)$ and loses $0.0986$, about $14\\%$ more."
+   },
+   "weaker": {
+    "vi": "(a) đúng với mọi hiệu ứng chéo. Với hai hàng, (b)(ii) đủ để biết hàng nào chịu thuế suất cao hơn. Trong ví dụ, $\\eta_{10}=\\tfrac13<\\eta_{20}=\\tfrac23$, và thuế suất là $28{,}6\\%$ so với $23{,}1\\%$.",
+    "en": "(a) holds with any cross effects. With two goods, (b)(ii) is enough to tell which rate is higher. In the example $\\eta_{10}=\\tfrac13<\\eta_{20}=\\tfrac23$, and the rates are $28.6\\%$ and $23.1\\%$."
+   }
+  },
+  {
+   "viz_key": "profits",
+   "cond": {
+    "vi": "Lợi suất không đổi hoặc lợi nhuận bị thu hết (cho (d))",
+    "en": "Constant returns or fully taxed profits (for (d))"
+   },
+   "role": {
+    "vi": "Để người tiêu dùng chỉ thấy $q$. Khi đó đổi cách sản xuất không đổi phúc lợi của ai, và phần hàng dư ra dùng được để giảm thuế.",
+    "en": "It ensures that consumers see only $q$. Changing how goods are produced then changes nobody's welfare, and any goods saved can be used to cut taxes."
+   },
+   "counterexample": {
+    "vi": "Hàng $x=(4nm)^{1/4}$ làm từ lao động $n$ và năng lượng $m$; một đơn vị lao động cho một đơn vị năng lượng. Người tiêu dùng có $4x-\\tfrac12x^2$ trừ toàn bộ lao động, và nhận lợi nhuận không bị thuế. Nhà nước cần $1$ đơn vị lao động. Chỉ đánh thuế $x$: thuế $1$, $x=1$, phúc lợi $1{,}5$. Trợ giá năng lượng $36\\%$ và thuế $x$ khoảng $1{,}16$: vẫn thu ròng $1$, $x\\approx1{,}092$, phúc lợi $\\approx1{,}549$, dù hãng dùng quá nhiều năng lượng.",
+    "en": "Good $x=(4nm)^{1/4}$ is made from labor $n$ and energy $m$; one unit of labor makes one unit of energy. The consumer has $4x-\\tfrac12x^2$ minus all labor supplied and receives untaxed profits. The government needs $1$ unit of labor. Taxing only $x$: a tax of $1$, $x=1$, welfare $1.5$. With a $36\\%$ energy subsidy and a tax on $x$ of about $1.16$, net revenue is still $1$, $x\\approx1.092$ and welfare is about $1.549$, although firms use too much energy."
+   },
+   "weaker": {
+    "vi": "Lợi nhuận không cần được trả lại cho ai: thu hết là đủ, vì khi đó nó không vào ngân sách của người tiêu dùng. Giả thiết đánh thuế được mọi hàng tiêu dùng cũng cần thiết. Nếu một hàng cuối không thể đánh thuế, đánh thuế đầu vào của nó có thể có ích.",
+    "en": "Taxing profits fully is enough, because they then do not enter the budgets of consumers. The ability to tax every consumer good matters as well. If some final good cannot be taxed, a tax on its inputs can help."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Không có thuế khoán (cho (a))",
+    "en": "No lump-sum taxes (for (a))"
+   },
+   "role": {
+    "vi": "Loại cách thu không gây méo mó. Đánh cùng một thuế suất lên mọi hàng kể cả nghỉ ngơi cũng là thuế khoán lên quỹ thời gian.",
+    "en": "It rules out revenue without distortion. Taxing all goods including leisure at one rate is also a lump-sum tax, on the time endowment."
+   },
+   "counterexample": {
+    "vi": "Trong ví dụ đầu, thu khoán $1{,}56$ và đặt $t=0$ giữ $x=(\\tfrac{10}3,\\tfrac43)$. Người tiêu dùng mất đúng $1{,}56$, không mất thêm $0{,}0867$.",
+    "en": "In the first example, a lump-sum tax of $1.56$ with $t=0$ keeps $x=(\\tfrac{10}3,\\tfrac43)$. The consumer loses exactly $1.56$ and not the additional $0.0867$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Hàng tiêu dùng tách được khỏi lao động, cùng một $f$ (cho (e))",
+    "en": "Goods are separable from labor, with one $f$ (for (e))"
+   },
+   "role": {
+    "vi": "Để cùng một lịch thuế thu nhập mới bù đúng cho mọi người có cùng $z$.",
+    "en": "It lets one new income tax schedule compensate everyone with the same $z$ exactly."
+   },
+   "counterexample": {
+    "vi": "Số người bằng nhau: loại H có $c_1+2\\sqrt{c_2}$ trừ chi phí lao động, loại L có $c_1$ trừ chi phí lao động. Thuế $T$ tối đa hóa lợi ích của L với số thu cho trước, và H đang bàng quan giữa thu nhập của mình và thu nhập của L. Cả hai mức thu nhập đủ để H mua hàng $2$ như dưới đây. Đánh thuế $0{,}25$ lên hàng $2$ (giá sản xuất $1$): H mua $0{,}64$, chịu thiệt $0{,}2$, nộp $0{,}16$. Chia đều $0{,}08$ cho mọi người. H mất $0{,}12$ ở mọi lựa chọn thu nhập, L được thêm $0{,}08$, và không ai đổi $z$. Riêng thuế thu nhập không làm được điều này, vì $T$ đã tốt nhất cho L.",
+    "en": "Equal numbers of two types: H has $c_1+2\\sqrt{c_2}$ minus a cost of labor, L has $c_1$ minus a cost of labor. The tax $T$ maximizes the utility of L for given revenue, and H is indifferent between their own income and that of L. Both incomes are large enough for H to buy good $2$ as below. Tax good $2$ (producer price $1$) at $0.25$: H buys $0.64$, loses $0.2$ and pays $0.16$. Hand out $0.08$ to everyone. H loses $0.12$ at every income choice, L gains $0.08$, and nobody changes $z$. The income tax alone cannot do this, because $T$ was already the best for L."
+   },
+   "weaker": {
+    "vi": "Kaplow (2006) cho thấy $T$ ban đầu không cần tối ưu. Khi sở thích về hàng đi cùng năng lực, một mức thuế hàng hóa nhỏ có thể có ích (Saez 2002).",
+    "en": "Kaplow (2006) shows that the initial $T$ need not be optimal. When tastes for goods go with ability, a small commodity tax can help (Saez 2002)."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Điều kiện bậc nhất theo từng giá, thay Roy vào phần thiệt của người tiêu dùng và Slutsky vào phần thay đổi số thu. Tính đối xứng cho phép đọc kết quả như thay đổi của từng lượng cầu. (d) Nếu sản xuất còn dư chỗ, giảm một giá tiêu dùng vẫn khả thi và làm có người tốt hơn. (e) Thay thuế hàng hóa bằng một lịch thuế thu nhập cho cùng mức $f$ ở mỗi $z$. Mọi người chọn như cũ, và giỏ hàng mới rẻ hơn tính theo giá sản xuất. Phần rẻ hơn là số thuế tăng thêm.",
+  "en": "(a) Take the first-order condition for each price, put Roy into the loss of the consumer and Slutsky into the change in revenue. Symmetry allows the result to be read as a change in each quantity. (d) If production has slack, cutting one consumer price is still feasible and makes someone better off. (e) Replace commodity taxes by an income tax schedule that gives the same level of $f$ at each $z$. Everyone chooses as before, and the new bundles are cheaper at producer prices. The saving is the additional revenue."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Điều kiện bậc nhất.",
+    "en": "(a) First-order conditions."
+   },
+   "argument": {
+    "vi": "Đặt $\\mathcal R(q)=\\sum_{\\ell\\ge1}(q_\\ell-p_\\ell)x_\\ell(q,w)$. Ràng buộc chặt tại $q^*$: nếu $\\mathcal R(q^*)>R$, giảm nhẹ $q_1$ vẫn đủ thu, và $v$ tăng vì $\\partial_{q_1}v=-x_1\\partial_wv<0$ (Roy). Nếu $\\nabla\\mathcal R(q^*)\\ne0$, thẻ Lagrange, phần (a), cho $\\lambda$ với $\\nabla v+\\lambda\\nabla\\mathcal R=0$:\n$$-x_k\\,\\partial_wv+\\lambda\\Big[x_k+\\sum_{\\ell\\ge1}t_\\ell\\frac{\\partial x_\\ell}{\\partial q_k}\\Big]=0,\\qquad k=1,\\dots,L.$$\n$\\lambda\\ne0$ vì $x_k\\partial_wv>0$. Chia cho $\\lambda$. Nếu $\\nabla\\mathcal R(q^*)=0$ (đỉnh đường Laffer), ngoặc vuông bằng $0$ và phương trình đã chia vẫn đúng khi đọc $1/\\lambda$ là $0$.",
+    "en": "Put $\\mathcal R(q)=\\sum_{\\ell\\ge1}(q_\\ell-p_\\ell)x_\\ell(q,w)$. The constraint binds at $q^*$: if $\\mathcal R(q^*)>R$, a slightly lower $q_1$ still raises enough, and $v$ rises because $\\partial_{q_1}v=-x_1\\partial_wv<0$ (Roy). If $\\nabla\\mathcal R(q^*)\\ne0$, the Lagrange card, part (a), gives $\\lambda$ with $\\nabla v+\\lambda\\nabla\\mathcal R=0$:\n$$-x_k\\,\\partial_wv+\\lambda\\Big[x_k+\\sum_{\\ell\\ge1}t_\\ell\\frac{\\partial x_\\ell}{\\partial q_k}\\Big]=0,\\qquad k=1,\\dots,L.$$\n$\\lambda\\ne0$ because $x_k\\partial_wv>0$. Divide by $\\lambda$. If $\\nabla\\mathcal R(q^*)=0$ (the top of the Laffer curve), the bracket is $0$ and the divided equation holds with $1/\\lambda$ read as $0$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(a) Slutsky và đối xứng.",
+    "en": "(a) Slutsky and symmetry."
+   },
+   "argument": {
+    "vi": "Thay $\\partial x_\\ell/\\partial q_k=S_{\\ell k}-x_k\\,\\partial x_\\ell/\\partial w$ và $S_{\\ell k}=S_{k\\ell}$ (thẻ Slutsky, phần (a), (b)):\n$$\\sum_{\\ell\\ge1}t_\\ell S_{k\\ell}=-\\kappa x_k,\\qquad\\kappa=1-\\frac{\\partial_wv}{\\lambda}-\\sum_{\\ell\\ge1}t_\\ell\\frac{\\partial x_\\ell}{\\partial w}.$$\n$\\kappa$ không phụ thuộc $k$. Nhân với $t_k$ và cộng: $\\sum_{k,\\ell\\ge1}t_kt_\\ell S_{k\\ell}=-\\kappa R$. $S$ nửa xác định âm và $R>0$, nên $\\kappa\\ge0$. Nếu $\\kappa=0$ thì $z=(0,t)$ có $z^\\top Sz=0$, nên $Sz=0$. Khi $S$ có hạng $L$, hạt nhân của nó chỉ gồm các bội của $(1,q)$, có tọa độ đầu khác $0$. Vậy $t=0$, trái với $R>0$.\n\nLao động: $\\sum_{k\\ge0}q_kS_{k\\ell}=0$ với $q_0=1$, nên $\\sum_{\\ell\\ge1}t_\\ell S_{0\\ell}=-\\sum_{k\\ge1}q_k\\sum_{\\ell\\ge1}t_\\ell S_{k\\ell}=\\kappa\\sum_{k\\ge1}q_kx_k=\\kappa(w-x_0)$.",
+    "en": "Substitute $\\partial x_\\ell/\\partial q_k=S_{\\ell k}-x_k\\,\\partial x_\\ell/\\partial w$ and $S_{\\ell k}=S_{k\\ell}$ (Slutsky card, parts (a), (b)):\n$$\\sum_{\\ell\\ge1}t_\\ell S_{k\\ell}=-\\kappa x_k,\\qquad\\kappa=1-\\frac{\\partial_wv}{\\lambda}-\\sum_{\\ell\\ge1}t_\\ell\\frac{\\partial x_\\ell}{\\partial w}.$$\n$\\kappa$ does not depend on $k$. Multiply by $t_k$ and add: $\\sum_{k,\\ell\\ge1}t_kt_\\ell S_{k\\ell}=-\\kappa R$. $S$ is negative semidefinite and $R>0$, so $\\kappa\\ge0$. If $\\kappa=0$, then $z=(0,t)$ has $z^\\top Sz=0$, hence $Sz=0$. When $S$ has rank $L$, its kernel consists of the multiples of $(1,q)$, whose first coordinate is not $0$. So $t=0$, against $R>0$.\n\nLabor: $\\sum_{k\\ge0}q_kS_{k\\ell}=0$ with $q_0=1$, so $\\sum_{\\ell\\ge1}t_\\ell S_{0\\ell}=-\\sum_{k\\ge1}q_k\\sum_{\\ell\\ge1}t_\\ell S_{k\\ell}=\\kappa\\sum_{k\\ge1}q_kx_k=\\kappa(w-x_0)$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Hai trường hợp riêng.",
+    "en": "(b) Two special cases."
+   },
+   "argument": {
+    "vi": "(i) Còn lại $t_kS_{kk}=-\\kappa x_k$; chia cho $q_kS_{kk}$. (ii) Giải hệ hai phương trình, với $\\Delta=S_{11}S_{22}-S_{12}^2>0$ (khối này xác định âm vì $S$ có hạng $2$, như ở bước trước):\n$$\\frac{t_1}{q_1}=-A(\\eta_{22}-\\eta_{12}),\\qquad\\frac{t_2}{q_2}=-A(\\eta_{11}-\\eta_{21}),\\qquad A=\\frac{\\kappa x_1x_2}{\\Delta q_1q_2}>0.$$\nThuần nhất cho $\\eta_{k0}+\\eta_{k1}+\\eta_{k2}=0$. Vậy $\\eta_{22}-\\eta_{12}=\\eta_{11}+\\eta_{22}+\\eta_{10}$ và $\\eta_{11}-\\eta_{21}=\\eta_{11}+\\eta_{22}+\\eta_{20}$, nên hiệu hai thuế suất là $A(\\eta_{20}-\\eta_{10})$.",
+    "en": "(i) What is left is $t_kS_{kk}=-\\kappa x_k$; divide by $q_kS_{kk}$. (ii) Solve the two equations, with $\\Delta=S_{11}S_{22}-S_{12}^2>0$ (this block is negative definite because $S$ has rank $2$, as in the previous step):\n$$\\frac{t_1}{q_1}=-A(\\eta_{22}-\\eta_{12}),\\qquad\\frac{t_2}{q_2}=-A(\\eta_{11}-\\eta_{21}),\\qquad A=\\frac{\\kappa x_1x_2}{\\Delta q_1q_2}>0.$$\nHomogeneity gives $\\eta_{k0}+\\eta_{k1}+\\eta_{k2}=0$. So $\\eta_{22}-\\eta_{12}=\\eta_{11}+\\eta_{22}+\\eta_{10}$ and $\\eta_{11}-\\eta_{21}=\\eta_{11}+\\eta_{22}+\\eta_{20}$, and the two rates differ by $A(\\eta_{20}-\\eta_{10})$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c) Nhiều người tiêu dùng.",
+    "en": "(c) Many consumers."
+   },
+   "argument": {
+    "vi": "Điều kiện bậc nhất theo $q_k$ là $-\\sum_iW_i\\,\\partial_wv^i\\,x^i_k+\\lambda\\big[\\sum_ix^i_k+\\sum_i\\sum_{\\ell\\ge1}t_\\ell\\,\\partial x^i_\\ell/\\partial q_k\\big]=0$. Dùng Slutsky và đối xứng cho từng người rồi chia cho $\\lambda$:\n$$\\sum_i\\sum_{\\ell\\ge1}t_\\ell S^i_{k\\ell}=-\\sum_ix^i_k+\\sum_ib^ix^i_k,$$\nvà $\\sum_ib^ix^i_k=I\\,[\\bar b\\,\\bar x_k+\\operatorname{cov}(b^i,x^i_k)]$. Chia cho $\\sum_ix^i_k=I\\bar x_k$. Với khoản trợ cấp đều $a$, điều kiện theo $a$ là $\\sum_iW_i\\,\\partial_wv^i+\\lambda\\big[\\sum_i\\sum_{\\ell\\ge1}t_\\ell\\,\\partial x^i_\\ell/\\partial w-I\\big]=0$, tức $\\bar b=1$.",
+    "en": "The first-order condition for $q_k$ is $-\\sum_iW_i\\,\\partial_wv^i\\,x^i_k+\\lambda\\big[\\sum_ix^i_k+\\sum_i\\sum_{\\ell\\ge1}t_\\ell\\,\\partial x^i_\\ell/\\partial q_k\\big]=0$. Use Slutsky and symmetry for each person and divide by $\\lambda$:\n$$\\sum_i\\sum_{\\ell\\ge1}t_\\ell S^i_{k\\ell}=-\\sum_ix^i_k+\\sum_ib^ix^i_k,$$\nand $\\sum_ib^ix^i_k=I\\,[\\bar b\\,\\bar x_k+\\operatorname{cov}(b^i,x^i_k)]$. Divide by $\\sum_ix^i_k=I\\bar x_k$. With an equal grant $a$, the condition for $a$ is $\\sum_iW_i\\,\\partial_wv^i+\\lambda\\big[\\sum_i\\sum_{\\ell\\ge1}t_\\ell\\,\\partial x^i_\\ell/\\partial w-I\\big]=0$, that is $\\bar b=1$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "(d) Hiệu quả sản xuất.",
+    "en": "(d) Production efficiency."
+   },
+   "argument": {
+    "vi": "Giả sử $X(q^*)$ nằm trong phần trong của $Y$. Gọi $k$ là hàng mà không ai bán ròng. Giảm $q_k$ một lượng $\\varepsilon>0$ nhỏ. $X$ liên tục nên $X(q)$ vẫn thuộc $Y$: khả thi. Mỗi người vẫn mua được giỏ cũ, vì $q\\cdot x^i=q^*\\cdot x^i-\\varepsilon x^i_k\\le q^*\\cdot x^i$. Người mua ròng hàng $k$ còn thừa tiền, nên tốt hơn chặt theo LNS. Không ai kém đi, nên $V$ tăng. Trái với tối ưu. Ở đây dùng việc $X$ và $V$ chỉ phụ thuộc $q$: nếu có lợi nhuận, đổi điểm sản xuất trong $Y$ sẽ đổi thu nhập của người tiêu dùng.\n\nNếu $Y$ lồi, siêu phẳng giá đỡ (thẻ Siêu phẳng tách) tại $X(q^*)$ cho $p\\ne0$ với $p\\cdot X(q^*)\\ge p\\cdot y$ với mọi $y\\in Y$. Tổng đạt cực đại chỉ khi từng phần đạt cực đại, nên $y_j^*$ tối đa hóa $p\\cdot y_j$ trên $Y_j$ với mỗi $j$. Mọi hãng và khu vực công dùng cùng giá $p$.",
+    "en": "Suppose $X(q^*)$ is in the interior of $Y$. Let $k$ be the good that nobody sells on net. Lower $q_k$ by a small $\\varepsilon>0$. $X$ is continuous, so $X(q)$ is still in $Y$: feasible. Each person can still afford the old bundle, because $q\\cdot x^i=q^*\\cdot x^i-\\varepsilon x^i_k\\le q^*\\cdot x^i$. A net buyer of good $k$ has money left and is strictly better off by LNS. Nobody is worse off, so $V$ rises. This contradicts optimality. The argument uses that $X$ and $V$ depend only on $q$: with profits, moving production inside $Y$ would change the incomes of consumers.\n\nIf $Y$ is convex, a supporting hyperplane (card on separating hyperplanes) at $X(q^*)$ gives $p\\ne0$ with $p\\cdot X(q^*)\\ge p\\cdot y$ for all $y\\in Y$. A sum is maximal only if each part is, so $y_j^*$ maximizes $p\\cdot y_j$ on $Y_j$ for each $j$. All firms and the public sector use the same prices $p$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Thay thuế hàng hóa bằng thuế thu nhập.",
+    "en": "(e) Replacing commodity taxes by an income tax."
+   },
+   "argument": {
+    "vi": "Đặt $V(q,y)=\\max\\{f(c):c\\ge0,\\ q\\cdot c\\le y\\}$. $V(q,\\cdot)$ liên tục và tăng ngặt (thẻ Hàm lợi ích gián tiếp, phần (a)). Người loại $\\theta$ chọn $z$ để tối đa hóa $U(V(q,z-T(z)),z;\\theta)$. Với mỗi $z$, có đúng một $\\hat y(z)$ với $V(p,\\hat y(z))=V(q,z-T(z))$: vế phải không nhỏ hơn $f(0)$, và giỏ $c$ của vế phải mua được với thu nhập $p\\cdot c$. Vì thế $\\hat y(z)\\le p\\cdot c$. Đặt $\\hat T(z)=z-\\hat y(z)$ và bỏ thuế hàng hóa.\n\nMỗi $z$ cho cùng mức $f$ như trước, nên mọi người vẫn chọn $z$ cũ và có lợi ích cũ. Số thu từ một người trước đây là $T(z)+t\\cdot c=z-q\\cdot c+t\\cdot c=z-p\\cdot c$ (chi hết tiền theo LNS). Nay là $z-\\hat y(z)\\ge z-p\\cdot c$. Dấu chặt khi $c$ không phải cách rẻ nhất theo $p$.\n\nNếu $f$ thuần nhất bậc $1$ thì $V(q,y)=yV(q,1)$ với $V(q,1)>0$, nên $\\hat y(z)=\\dfrac{V(q,1)}{V(p,1)}(z-T(z))$, tuyến tính theo $z$ khi $T$ tuyến tính.",
+    "en": "Let $V(q,y)=\\max\\{f(c):c\\ge0,\\ q\\cdot c\\le y\\}$. $V(q,\\cdot)$ is continuous and strictly increasing (indirect utility card, part (a)). Type $\\theta$ chooses $z$ to maximize $U(V(q,z-T(z)),z;\\theta)$. For each $z$ there is exactly one $\\hat y(z)$ with $V(p,\\hat y(z))=V(q,z-T(z))$: the right side is at least $f(0)$, and the bundle $c$ behind it is affordable with income $p\\cdot c$. Hence also $\\hat y(z)\\le p\\cdot c$. Put $\\hat T(z)=z-\\hat y(z)$ and remove the commodity taxes.\n\nEach $z$ gives the same level of $f$ as before, so everyone still chooses the old $z$ and has the old utility. Revenue from one person was $T(z)+t\\cdot c=z-q\\cdot c+t\\cdot c=z-p\\cdot c$ (all income is spent, by LNS). It is now $z-\\hat y(z)\\ge z-p\\cdot c$. The inequality is strict when $c$ is not the cheapest way at $p$.\n\nIf $f$ is homogeneous of degree $1$, then $V(q,y)=yV(q,1)$ with $V(q,1)>0$, so $\\hat y(z)=\\dfrac{V(q,1)}{V(p,1)}(z-T(z))$, which is linear in $z$ when $T$ is linear."
+   },
+   "uses": [
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Thuế giá trị gia tăng",
+    "en": "Value added tax"
+   },
+   "where": {
+    "vi": "VAT hoàn thuế đầu vào cho hãng, nên thuế chỉ rơi vào tiêu dùng cuối. Đó là phần (d): giao dịch giữa các hãng không mang thuế. Thuế doanh thu đánh ở mọi khâu thì vi phạm điều này.",
+    "en": "VAT refunds firms for the tax on inputs, so the tax falls only on final consumption. This is part (d): transactions between firms carry no tax. A turnover tax charged at every stage violates it."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Best, Brockmeyer, Kleven, Spinnewijn và Waseem (2015)",
+    "en": "Best, Brockmeyer, Kleven, Spinnewijn and Waseem (2015)"
+   },
+   "where": {
+    "vi": "Ở Pakistan, nhiều công ty chịu mức cao hơn giữa thuế lợi nhuận và thuế doanh thu. Thuế doanh thu làm méo mó sản xuất, nhưng khó trốn hơn. Khi lợi nhuận khai báo được giấu đi, giả thiết của (d) không còn, và theo mô hình hiệu chỉnh của bài báo, chuyển từ thuế lợi nhuận sang thuế doanh thu có thể tăng số thu $74\\%$ mà không giảm tổng lợi nhuận.",
+    "en": "Many firms in Pakistan pay the larger of a profit tax and a turnover tax. The turnover tax distorts production but is harder to evade. When profits can be hidden, the hypotheses of (d) fail, and in the calibrated model of the paper a move from profit to turnover taxation can raise revenue by $74\\%$ without lowering aggregate profits."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Thuế quan của một nước nhỏ",
+    "en": "Tariffs in a small open economy"
+   },
+   "where": {
+    "vi": "Mua bán theo giá thế giới giống như một công nghệ có lợi suất không đổi, nên nằm trong $Y$. Theo (d), một nước nhỏ có đủ thuế tiêu dùng và thuế lợi nhuận không nên dùng thuế quan để thu ngân sách.",
+    "en": "Trade at world prices works like a technology with constant returns, so it belongs in $Y$. By (d), a small country with a full set of consumer taxes and taxed profits should not use tariffs to raise revenue."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc dấu của một mức thuế riêng lẻ.** Hàng nào không bị đánh thuế là quy ước. Trong ví dụ đầu, chia mọi giá tiêu dùng cho $1{,}4$: hàng $1$ không còn thuế, lương bị đánh $28{,}6\\%$, hàng $2$ được trợ giá $7{,}1\\%$. Phân bổ và số thu giữ nguyên. Chỉ tỷ lệ giữa các $q_k/p_k$ có nghĩa.",
+   "en": "**Reading the sign of a single tax.** Which good is untaxed is a convention. In the first example, divide all consumer prices by $1.4$: good $1$ is now untaxed, wages are taxed at $28.6\\%$ and good $2$ is subsidized at $7.1\\%$. The allocation and revenue are the same. Only the ratios between the $q_k/p_k$ have meaning."
+  },
+  {
+   "vi": "**Nghĩ rằng mất mát tỷ lệ với số thuế.** Với thuế nhỏ, mất mát xấp xỉ $-\\tfrac12t^\\top St$, tăng theo bình phương thuế suất. Trong ví dụ đầu, công thức này đúng tuyệt đối: tăng gấp đôi $t$ làm mất mát tăng $4$ lần, từ $0{,}087$ lên $0{,}347$, còn số thu chỉ tăng từ $1{,}56$ lên $2{,}77$.",
+   "en": "**Thinking that the loss is proportional to revenue.** For small taxes the loss is about $-\\tfrac12t^\\top St$, which grows with the square of the rates. In the first example the formula is exact: doubling $t$ multiplies the loss by $4$, from $0.087$ to $0.347$, while revenue rises only from $1.56$ to $2.77$."
+  },
+  {
+   "vi": "**Dùng quy tắc nghịch độ co giãn như một lời khuyên chính sách.** Nó bỏ qua phân phối. Hàng thiết yếu thường có cầu ít co giãn và chiếm tỷ trọng lớn của người nghèo. Khi có thuế thu nhập phi tuyến và sở thích như ở (e), không cần thuế hàng hóa khác nhau nữa.",
+   "en": "**Using the inverse elasticity rule as policy advice.** It ignores distribution. Necessities often have inelastic demand and take a large share of poor budgets. With a nonlinear income tax and preferences as in (e), differentiated commodity taxes are not needed at all."
+  }
+ ],
+ "prereqs": [
+  "slutsky",
+  "lagrange-equality",
+  "indirect-utility-roy"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Lợi ích tựa tuyến tính, $p=(1,1)$, $x_1=5-q_1$, $x_2=2(3-q_2)$. (a) Tìm thuế Ramsey khi $R=4{,}5$. (b) Kiểm tra quy tắc nghịch độ co giãn. (c) So mất mát với khi hai hàng cùng thuế suất.",
+    "en": "Quasilinear utility, $p=(1,1)$, $x_1=5-q_1$, $x_2=2(3-q_2)$. (a) Find the Ramsey taxes for $R=4.5$. (b) Check the inverse elasticity rule. (c) Compare the loss with that under equal rates."
+   },
+   "hints": [
+    {
+     "vi": "$t_k|S_{kk}|=\\kappa x_k$, với $|S_{11}|=1$, $|S_{22}|=2$.",
+     "en": "$t_k|S_{kk}|=\\kappa x_k$, with $|S_{11}|=1$, $|S_{22}|=2$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $t_1=\\kappa(4-t_1)$, $2t_2=\\kappa\\cdot2(2-t_2)$, nên $t=s(4,2)$ với $s=\\frac\\kappa{1+\\kappa}$. Số thu $4s\\cdot4(1-s)+2s\\cdot4(1-s)=24s(1-s)=4{,}5$ cho $s=\\tfrac14$ (nghiệm $\\tfrac34$ thu bằng nhau nhưng mất mát lớn hơn). $t=(1;0{,}5)$, $x=(3,3)$, $\\kappa=\\tfrac13$.\n\n(b) $|\\eta_{11}|=\\frac{2\\cdot1}3=\\frac23$, $|\\eta_{22}|=\\frac{1{,}5\\cdot2}3=1$. $\\frac{t_1}{q_1}=\\frac12=\\frac{1/3}{2/3}$, $\\frac{t_2}{q_2}=\\frac13=\\frac{1/3}1$. Đúng.\n\n(c) Mất mát là $\\tfrac12(t_1^2+2t_2^2)=0{,}75$. Cùng mức thuế $t$: $8t-3t^2=4{,}5$, $t\\approx0{,}806$, mất mát $\\tfrac32t^2\\approx0{,}975$.",
+    "en": "(a) $t_1=\\kappa(4-t_1)$ and $2t_2=\\kappa\\cdot2(2-t_2)$, so $t=s(4,2)$ with $s=\\frac\\kappa{1+\\kappa}$. Revenue $4s\\cdot4(1-s)+2s\\cdot4(1-s)=24s(1-s)=4.5$ gives $s=\\tfrac14$ (the root $\\tfrac34$ raises the same revenue at a larger loss). $t=(1,0.5)$, $x=(3,3)$, $\\kappa=\\tfrac13$.\n\n(b) $|\\eta_{11}|=\\frac{2\\cdot1}3=\\frac23$, $|\\eta_{22}|=\\frac{1.5\\cdot2}3=1$. $\\frac{t_1}{q_1}=\\frac12=\\frac{1/3}{2/3}$ and $\\frac{t_2}{q_2}=\\frac13=\\frac{1/3}1$, as the rule says.\n\n(c) The loss is $\\tfrac12(t_1^2+2t_2^2)=0.75$. With one tax $t$ on both: $8t-3t^2=4.5$, $t\\approx0.806$, and the loss is $\\tfrac32t^2\\approx0.975$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Hàng thiết yếu.** $u=\\sum_{k=1}^Lu_k(x_k)-\\psi(\\ell)$, $u_k'>0>u_k''$, $\\psi'>0$, $\\psi''\\ge0$, lương bằng $1$, giá sản xuất $p_k$. (a) Viết bài toán Ramsey theo lượng (dạng primal) và chứng minh ở nghiệm trong $\\dfrac{t_k}{q_k}=\\dfrac{\\mu(H_k+H_\\ell)}{1+\\mu(1+H_\\ell)}$, với $H_k=-\\dfrac{u_k''x_k}{u_k'}$, $H_\\ell=\\dfrac{\\psi''\\ell}{\\psi'}$, $\\mu$ là nhân tử của ràng buộc thực hiện. (b) So với độ co giãn theo thu nhập. (c) $u_1=\\ln x_1$, $u_2=-1/x_2$, $\\psi=\\ell$, $p=(1,1)$, $R=0{,}63$. Tìm thuế.",
+    "en": "**Necessities.** $u=\\sum_{k=1}^Lu_k(x_k)-\\psi(\\ell)$, $u_k'>0>u_k''$, $\\psi'>0$, $\\psi''\\ge0$, wage $1$, producer prices $p_k$. (a) Write the Ramsey problem in quantities (the primal form) and show that at an interior solution $\\dfrac{t_k}{q_k}=\\dfrac{\\mu(H_k+H_\\ell)}{1+\\mu(1+H_\\ell)}$, with $H_k=-\\dfrac{u_k''x_k}{u_k'}$, $H_\\ell=\\dfrac{\\psi''\\ell}{\\psi'}$ and $\\mu$ the multiplier on the implementability constraint. (b) Relate this to income elasticities. (c) $u_1=\\ln x_1$, $u_2=-1/x_2$, $\\psi=\\ell$, $p=(1,1)$, $R=0.63$. Find the taxes."
+   },
+   "hints": [
+    {
+     "vi": "Người tiêu dùng chọn $u_k'(x_k)=q_k\\psi'(\\ell)$. Thay vào ngân sách $\\sum_kq_kx_k=\\ell$.",
+     "en": "The consumer sets $u_k'(x_k)=q_k\\psi'(\\ell)$. Substitute into the budget $\\sum_kq_kx_k=\\ell$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Ràng buộc: $\\sum_ku_k'x_k=\\psi'\\ell$ và $\\sum_kp_kx_k+R=\\ell$. Với nhân tử $\\mu$ và $\\lambda$: theo $x_k$, $u_k'[1+\\mu(1-H_k)]=\\lambda p_k$; theo $\\ell$, $\\psi'[1+\\mu(1+H_\\ell)]=\\lambda$. Vì $q_k=u_k'/\\psi'$:\n$$\\frac{p_k}{q_k}=\\frac{1+\\mu(1-H_k)}{1+\\mu(1+H_\\ell)},\\qquad\\frac{t_k}{q_k}=1-\\frac{p_k}{q_k}=\\frac{\\mu(H_k+H_\\ell)}{1+\\mu(1+H_\\ell)}.$$\n\n(b) Gọi $m$ là lợi ích biên của thu nhập: $u_k'(x_k)=mq_k$. Khi thu nhập đổi, $d\\ln x_k=-\\frac1{H_k}d\\ln m$, nên độ co giãn theo thu nhập tỷ lệ với $1/H_k$. Với $\\mu>0$, hàng thiết yếu ($H_k$ lớn) chịu thuế suất cao hơn. Hiệu quả và công bằng kéo về hai phía.\n\n(c) $H_1=1$, $H_2=2$, $H_\\ell=0$: thuế suất hàng $2$ gấp đôi hàng $1$. $q_1=1/x_1$, $q_2=1/x_2^2$ cho $1-x_2^2=2(1-x_1)$. Ràng buộc: $1+\\frac1{x_2}=\\ell=x_1+x_2+0{,}63$. Nghiệm $x_2=0{,}8$, $x_1=0{,}82$, $\\ell=2{,}25$. Thuế suất $18\\%$ và $36\\%$; số thu $0{,}18\\cdot1+0{,}36\\cdot1{,}25=0{,}63$.",
+    "en": "(a) The constraints are $\\sum_ku_k'x_k=\\psi'\\ell$ and $\\sum_kp_kx_k+R=\\ell$. With multipliers $\\mu$ and $\\lambda$: for $x_k$, $u_k'[1+\\mu(1-H_k)]=\\lambda p_k$; for $\\ell$, $\\psi'[1+\\mu(1+H_\\ell)]=\\lambda$. Since $q_k=u_k'/\\psi'$,\n$$\\frac{p_k}{q_k}=\\frac{1+\\mu(1-H_k)}{1+\\mu(1+H_\\ell)},\\qquad\\frac{t_k}{q_k}=1-\\frac{p_k}{q_k}=\\frac{\\mu(H_k+H_\\ell)}{1+\\mu(1+H_\\ell)}.$$\n\n(b) Let $m$ be the marginal utility of income: $u_k'(x_k)=mq_k$. When income changes, $d\\ln x_k=-\\frac1{H_k}d\\ln m$, so income elasticities are proportional to $1/H_k$. With $\\mu>0$, necessities (large $H_k$) have higher rates. Efficiency and equity pull in opposite directions.\n\n(c) $H_1=1$, $H_2=2$, $H_\\ell=0$: the rate on good $2$ is twice that on good $1$. $q_1=1/x_1$ and $q_2=1/x_2^2$ give $1-x_2^2=2(1-x_1)$. The constraints give $1+\\frac1{x_2}=\\ell=x_1+x_2+0.63$. Solution: $x_2=0.8$, $x_1=0.82$, $\\ell=2.25$. The rates are $18\\%$ and $36\\%$; revenue is $0.18\\cdot1+0.36\\cdot1.25=0.63$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Hiệu quả gặp phân phối.** Hai người, lợi ích tựa tuyến tính, $p=(1,1)$. Thực phẩm: mỗi người mua $3-q_1$. Hàng xa xỉ: người nghèo mua $2-q_2$, người giàu mua $4-q_2$. (a) Theo tổng cầu, quy tắc nghịch độ co giãn nói gì? (b) Với $b^P=1$, $b^R=0{,}6$, dùng (c) để tìm thuế. (c) Thêm trợ cấp đều tối ưu, $b^P=1{,}2$, $b^R=0{,}8$.",
+    "en": "**Efficiency meets distribution.** Two people, quasilinear utility, $p=(1,1)$. Food: each buys $3-q_1$. Luxury: the poor person buys $2-q_2$ and the rich person $4-q_2$. (a) What does the inverse elasticity rule say, judged by total demand? (b) With $b^P=1$, $b^R=0.6$, use (c) to find the taxes. (c) Add an optimal equal grant, with $b^P=1.2$, $b^R=0.8$."
+   },
+   "hints": [
+    {
+     "vi": "Ở đây $S^i_{kk}=-1$, nên (c) thành $2t_k=\\sum_i(1-b^i)x^i_k$.",
+     "en": "Here $S^i_{kk}=-1$, so (c) becomes $2t_k=\\sum_i(1-b^i)x^i_k$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Tổng cầu của cả hai hàng là $6-2q$: cùng độ co giãn, nên cùng thuế suất.\n\n(b) Thực phẩm: $2t_1=0{,}4(2-t_1)$, $t_1=\\tfrac13$. Xa xỉ: $2t_2=0{,}4(3-t_2)$, $t_2=\\tfrac12$. Hàng mà người có $b$ thấp mua nhiều chịu thuế nặng hơn.\n\n(c) $\\bar b=1$. Thực phẩm: $2t_1=-0{,}2(2-t_1)+0{,}2(2-t_1)=0$. Xa xỉ: $2t_2=-0{,}2(1-t_2)+0{,}2(3-t_2)=0{,}4$, $t_2=0{,}2$. Khi có trợ cấp đều, thuế chỉ còn để phân phối lại, và thực phẩm, vốn được mua như nhau, không cần thuế.",
+    "en": "(a) Total demand for either good is $6-2q$: the elasticities agree, so the rates are equal.\n\n(b) Food: $2t_1=0.4(2-t_1)$, $t_1=\\tfrac13$. Luxury: $2t_2=0.4(3-t_2)$, $t_2=\\tfrac12$. The good that the person with low $b$ buys more of is taxed more.\n\n(c) $\\bar b=1$. Food: $2t_1=-0.2(2-t_1)+0.2(2-t_1)=0$. Luxury: $2t_2=-0.2(1-t_2)+0.2(3-t_2)=0.4$, $t_2=0.2$. With an equal grant, taxes are there only to redistribute, and food, bought equally by both, needs no tax."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Đường Engel tuyến tính (Deaton 1979).** Như ở (e), nhưng thuế thu nhập phải tuyến tính: thu nhập sau thuế là $y=a+(1-\\tau)z$. Giả sử $V(q,y)=\\dfrac{y-A(q)}{B(q)}$ khi $y\\ge A(q)$, $B>0$, và $a\\ge A(q)$, $\\tau\\le1$, nên $y\\ge A(q)$ ở mọi $z\\ge0$. (a) Chứng minh có thể bỏ thuế hàng hóa mà vẫn dùng thuế tuyến tính, giữ lợi ích từng người và thu không ít hơn. (b) $f=\\sqrt{(c_1-2)c_2}$ khi $c_1\\ge2$, $p=(1,1)$, $q=(1{,}5;1)$, $a=4$, $\\tau=0{,}4$. Tìm thuế mới và số thu tăng thêm từ người có $z=10$.",
+    "en": "**Linear Engel curves (Deaton 1979).** As in (e), but the income tax must be linear: after-tax income is $y=a+(1-\\tau)z$. Suppose $V(q,y)=\\dfrac{y-A(q)}{B(q)}$ for $y\\ge A(q)$, $B>0$, and that $a\\ge A(q)$, $\\tau\\le1$, so that $y\\ge A(q)$ at every $z\\ge0$. (a) Show that commodity taxes can be removed while keeping a linear tax, with the same utility for each person and no less revenue. (b) $f=\\sqrt{(c_1-2)c_2}$ for $c_1\\ge2$, $p=(1,1)$, $q=(1.5,1)$, $a=4$, $\\tau=0.4$. Find the new tax and the additional revenue from a person with $z=10$."
+   },
+   "hints": [
+    {
+     "vi": "Giải $V(p,\\hat y)=V(q,y)$ theo $\\hat y$.",
+     "en": "Solve $V(p,\\hat y)=V(q,y)$ for $\\hat y$."
+    },
+    {
+     "vi": "(b) $A(q)=2q_1$, $B(q)=2\\sqrt{q_1q_2}$.",
+     "en": "(b) $A(q)=2q_1$, $B(q)=2\\sqrt{q_1q_2}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\hat y=A(p)+\\dfrac{B(p)}{B(q)}\\big(a+(1-\\tau)z-A(q)\\big)\\ge A(p)$, tuyến tính theo $z$. Lập luận ở (e) giữ nguyên: mỗi $z$ cho cùng mức $f$, nên lựa chọn và lợi ích không đổi, và $\\hat y\\le p\\cdot c$. Vậy khi có trợ cấp đều và thuế thu nhập tuyến tính, đường Engel tuyến tính chung đủ để không cần thuế hàng hóa khác nhau. Điều kiện này yếu hơn thuần nhất: các đường Engel không cần đi qua gốc.\n\n(b) $\\hat y=2+\\dfrac{1}{\\sqrt{1{,}5}}(4+0{,}6z-3)\\approx2{,}816+0{,}490z$: trợ cấp $2{,}816$, thuế suất $51{,}0\\%$. Với $z=10$: $y=10$, $c_1=2+\\frac{10-3}{3}=4{,}333$, $c_2=\\frac{10-3}2=3{,}5$, $p\\cdot c=7{,}833$, $\\hat y\\approx7{,}715$. Số thu tăng $0{,}118$.",
+    "en": "(a) $\\hat y=A(p)+\\dfrac{B(p)}{B(q)}\\big(a+(1-\\tau)z-A(q)\\big)\\ge A(p)$, linear in $z$. The argument of (e) is unchanged: each $z$ gives the same level of $f$, so choices and utilities do not change, and $\\hat y\\le p\\cdot c$. So with an equal grant and a linear income tax, common linear Engel curves are enough to make differentiated commodity taxes unnecessary. This is weaker than homogeneity: the Engel curves need not pass through the origin.\n\n(b) $\\hat y=2+\\dfrac{1}{\\sqrt{1.5}}(4+0.6z-3)\\approx2.816+0.490z$: a grant of $2.816$ and a tax rate of $51.0\\%$. For $z=10$: $y=10$, $c_1=2+\\frac{10-3}{3}=4.333$, $c_2=\\frac{10-3}2=3.5$, $p\\cdot c=7.833$, $\\hat y\\approx7.715$. Revenue rises by $0.118$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "werning-linear-tax",
+   "ch": "",
+   "section": "2",
+   "result": "Ramsey rule, many-person rule, uniform taxation",
+   "pdf_page": null,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "source_id": "diamond-1975",
+   "ch": "",
+   "section": "2",
+   "result": "Covariance rule and optimal poll tax",
+   "pdf_page": null,
+   "printed_page": 338,
+   "status": "verified"
+  },
+  {
+   "source_id": "diamond-mirrlees-1971",
+   "ch": "",
+   "section": "IV",
+   "result": "Lemma 1 and Theorem 4 (production efficiency)",
+   "pdf_page": null,
+   "printed_page": 23,
+   "status": "verified"
+  },
+  {
+   "source_id": "kaplow-2006",
+   "ch": "",
+   "section": "3",
+   "result": "Lemmas 1, 2 and Proposition 1",
+   "pdf_page": null,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "stiglitz-2014-ramsey",
+   "ch": "",
+   "section": "4",
+   "result": "Ramsey's rule, leisure complements, untaxed rents",
+   "pdf_page": null,
+   "printed_page": 5,
+   "status": "verified"
+  },
+  {
+   "source_id": "saez-2002-tastes",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "best-et-al-2015",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1311,
+   "status": "verified"
+  },
+  {
+   "source_id": "ramsey-1927",
+   "ch": "",
+   "section": "",
+   "result": "Equal proportional reduction",
+   "pdf_page": null,
+   "printed_page": 47,
+   "status": "to_check"
+  },
+  {
+   "source_id": "atkinson-stiglitz-1976",
+   "ch": "",
+   "section": "",
+   "result": "Separability and commodity taxes",
+   "pdf_page": null,
+   "printed_page": 55,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$q,\\ p,\\ t$",
+   "meaning": {
+    "vi": "giá tiêu dùng, giá sản xuất, thuế trên mỗi đơn vị ($t$ ở đây không phải khoản chuyển trong cơ chế)",
+    "en": "consumer prices, producer prices, tax per unit (here $t$ is not a transfer in a mechanism)"
+   }
+  },
+  {
+   "symbol": "$\\kappa$",
+   "meaning": {
+    "vi": "tỷ lệ giảm chung của cầu bù",
+    "en": "common proportional fall in compensated demand"
+   }
+  },
+  {
+   "symbol": "$b^i$",
+   "meaning": {
+    "vi": "giá trị xã hội ròng của một đơn vị thu nhập thêm cho người $i$, tính bằng tiền thuế",
+    "en": "net social value of one more unit of income for person $i$, in units of revenue"
+   }
+  }
+ ],
+ "viz": "commodity-taxation"
+}

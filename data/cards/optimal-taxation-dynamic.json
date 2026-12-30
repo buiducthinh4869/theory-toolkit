@@ -1,0 +1,430 @@
+{
+ "id": "optimal-taxation-dynamic",
+ "layer": 2,
+ "module": "2.10",
+ "order": 2,
+ "title": {
+  "vi": "Thuế tối ưu theo thời gian và tranh luận Chamley–Judd",
+  "en": "Optimal taxation over time and the Chamley–Judd debate"
+ },
+ "hook": {
+  "vi": "Trong dài hạn có nên đánh thuế vốn không? Một kết quả nổi tiếng trả lời là không. Kết quả đó thực sự giả thiết những gì?",
+  "en": "Should capital be taxed in the long run? A famous result says no. What exactly does it assume?"
+ },
+ "intuition": {
+  "vi": "Tiêu dùng ở các ngày khác nhau là các hàng khác nhau. Thuế trên lãi vốn làm tiêu dùng ngày mai đắt hơn hôm nay, và một mức thuế cố định cộng dồn thành một khoản thuế ngày càng lớn lên tiêu dùng ở xa. Nếu ở trạng thái dừng không có lý do gì để đánh thuế các ngày khác nhau một cách khác nhau, thì sự cộng dồn ấy là lãng phí. Đó là lập luận cho thuế vốn bằng $0$.\n\nChỗ yếu nằm ở chữ *nếu*. Lập luận giả thiết nền kinh tế tới được một trạng thái dừng, và giá trị xã hội của các ràng buộc cũng dừng lại. Straub và Werning (2020) cho thấy trong chính các mô hình ban đầu điều này có thể sai. Khi người có vốn tiết kiệm nhiều hơn vì biết thuế sau này cao, nhà nước muốn hứa thuế sẽ còn tăng, và nền kinh tế không tới một trạng thái dừng nào mà người lao động còn tiêu dùng dương.",
+  "en": "Consumption at different dates is a set of different goods. A tax on the return to capital makes consumption tomorrow dearer than today, and a constant rate compounds into an ever larger tax on distant consumption. If at a steady state there is no reason to tax different dates differently, this compounding is waste. That is the argument for a zero tax on capital.\n\nThe weak point is the word *if*. The argument assumes that the economy reaches a steady state and that the social values of the constraints settle down too. Straub and Werning (2020) show that in the original models themselves this can fail. When owners of capital save more because they know that later taxes will be high, the government wants to promise taxes that keep rising, and the economy does not reach a steady state in which workers still have positive consumption."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "nền kinh tế đại diện",
+    "en": "representative agent economy"
+   },
+   "text": {
+    "vi": "Lợi ích $\\sum_t\\beta^tu(c_t,n_t)$, $u$ khả vi liên tục hai lần, lõm, $u_c>0>u_n$. Nguồn lực: $c_t+g_t+k_{t+1}=F(k_t,n_t)+(1-\\delta)k_t$, $F$ khả vi, lõm, có lợi suất không đổi và $F_n>0$, $k_0$ cho trước. Đặt $R^*_t=1+F_k(t)-\\delta$ là lợi suất trước thuế.",
+    "en": "Utility $\\sum_t\\beta^tu(c_t,n_t)$ with $u$ twice continuously differentiable, concave and $u_c>0>u_n$. Resources: $c_t+g_t+k_{t+1}=F(k_t,n_t)+(1-\\delta)k_t$, with $F$ differentiable, concave, of constant returns and with $F_n>0$, and $k_0$ given. Let $R^*_t=1+F_k(t)-\\delta$ be the return before tax."
+   }
+  },
+  {
+   "term": {
+    "vi": "chính sách và cân bằng",
+    "en": "policy and equilibrium"
+   },
+   "text": {
+    "vi": "Thuế $\\tau^n_t$ trên tiền công và $\\tau^k_t$ trên lãi ròng của vốn, nợ công $b_t$, không có thuế khoán. Vốn và nợ cùng cho lợi suất sau thuế $R_t=1+(1-\\tau^k_t)(F_k(t)-\\delta)>0$ khi $t\\ge1$. Ở ngày $0$, $\\tau^k_0$ và nghĩa vụ nợ cho trước; tài sản đầu kỳ của hộ là $a_0$, gồm vốn sau thuế và nợ. Nó có thể phụ thuộc $n_0$ qua $F_k(0)$, nhưng không phụ thuộc $c_0$. Hộ chọn $(c,n,a)$ với $a_{t+1}=R_ta_t+(1-\\tau^n_t)F_n(t)n_t-c_t$ khi $t\\ge1$, tài sản $a_0$ thay cho $R_0a_0$ ở ngày $0$, và no-Ponzi; $a_t=k_t+b_t$.",
+    "en": "Taxes $\\tau^n_t$ on wages and $\\tau^k_t$ on the net return to capital, public debt $b_t$, no lump-sum taxes. Capital and debt both earn the after-tax return $R_t=1+(1-\\tau^k_t)(F_k(t)-\\delta)>0$ for $t\\ge1$. At date $0$, $\\tau^k_0$ and debt obligations are given; the initial wealth of the household, capital after tax plus debt, is $a_0$. It can depend on $n_0$ through $F_k(0)$ but not on $c_0$. The household chooses $(c,n,a)$ with $a_{t+1}=R_ta_t+(1-\\tau^n_t)F_n(t)n_t-c_t$ for $t\\ge1$, with $a_0$ in place of $R_0a_0$ at date $0$, and no-Ponzi; $a_t=k_t+b_t$."
+   }
+  },
+  {
+   "term": {
+    "vi": "ràng buộc thực hiện",
+    "en": "implementability constraint"
+   },
+   "text": {
+    "vi": "$$\\sum_{t\\ge0}\\beta^t\\big[u_c(t)c_t+u_n(t)n_t\\big]=u_c(0)\\,a_0.\\qquad(\\mathrm I)$$\nĐó là ngân sách của hộ, với giá và thuế đã thay bằng tỷ lệ thay thế biên.",
+    "en": "$$\\sum_{t\\ge0}\\beta^t\\big[u_c(t)c_t+u_n(t)n_t\\big]=u_c(0)\\,a_0.\\qquad(\\mathrm I)$$\nThis is the household budget with prices and taxes replaced by marginal rates of substitution."
+   }
+  },
+  {
+   "term": {
+    "vi": "nền kinh tế của Judd",
+    "en": "Judd's economy"
+   },
+   "text": {
+    "vi": "Nhà tư bản có vốn, không làm việc, tối đa hóa $\\sum\\beta^tU(C_t)$, $U'(C)=C^{-\\sigma}$, với $C_t+k_{t+1}=R_tk_t$. Người lao động làm một đơn vị và tiêu dùng hết $c_t$. Không có nợ công. Nguồn lực: $c_t+C_t+g+k_{t+1}=f(k_t)+(1-\\delta)k_t$. Nhà nước tối đa hóa $\\sum\\beta^tu(c_t)$ (không tính nhà tư bản). Thuế trên tài sản là $\\mathcal T_t=1-R_t/R^*_t$.",
+    "en": "Capitalists own capital, do not work and maximize $\\sum\\beta^tU(C_t)$, $U'(C)=C^{-\\sigma}$, with $C_t+k_{t+1}=R_tk_t$. Workers supply one unit of labor and consume all of $c_t$. There is no public debt. Resources: $c_t+C_t+g+k_{t+1}=f(k_t)+(1-\\delta)k_t$. The government maximizes $\\sum\\beta^tu(c_t)$ (capitalists have no weight). The wealth tax is $\\mathcal T_t=1-R_t/R^*_t$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Dạng primal.** Cho $(c,n,k)$ có mọi thành phần dương, $\\sum\\beta^tu_c(t)c_t$ và $\\sum\\beta^tu_n(t)n_t$ hội tụ, $F_k(t)\\ne\\delta$. Có chính sách và nợ công làm nó thành phân bổ cân bằng khi và chỉ khi nó thỏa ràng buộc nguồn lực ở mọi $t$ và $(\\mathrm I)$.\n\n(b) **Chamley.** Cho nghiệm Ramsey dương, không có giới hạn nào trên $\\tau^k_t$ khi $t\\ge1$. Giả sử nó thỏa các điều kiện bậc nhất với nhân tử hữu hạn $\\Phi$ của $(\\mathrm I)$ và $\\beta^t\\lambda_t$, $\\lambda_t>0$, của nguồn lực. (i) Nếu $(c_t,n_t,k_t)$ hội tụ về một điểm có mọi tọa độ dương và $\\lambda_t$ hội tụ về một số dương, thì $\\tau^k_t\\to0$. (ii) Nếu $u=\\frac{c^{1-\\sigma}}{1-\\sigma}-\\psi(n)$ (hoặc $\\ln c-\\psi(n)$) thì $\\tau^k_t=0$ với mọi $t\\ge2$, không cần hội tụ.\n\n(c) **Khi hội tụ không xảy ra.** (i) Trong nền kinh tế của Judd với $\\sigma=1$, nếu nghiệm tối ưu hội tụ về một trạng thái dừng dương thì $\\mathcal T_t\\to1-\\beta>0$. (ii) Với $\\sigma>1$, $k_0>0$ và $g$ đủ nhỏ để nuôi được mãi, mọi nghiệm có $c_t\\to0$, $k_t$ tiến tới mức vốn dừng thấp nhất còn nuôi được $g$, và $\\mathcal T_t$ có giới hạn dương (Straub và Werning, mệnh đề 3. Trích dẫn.) (iii) Trong mô hình đại diện, thời gian liên tục, $u(c)-v(n)$ isoelastic, $g$ không đổi và $\\tau^k\\le1$, thuế ở mức chặn tới một ngày $\\bar T$ rồi về $0$. Với $\\sigma<1$, $\\bar T<\\infty$. Với $\\sigma>1$, có một tập mức nợ ban đầu có độ đo dương mà với chúng $\\bar T=\\infty$ là tối ưu (mệnh đề 7. Trích dẫn.)\n\n(d) **Thị trường không đầy đủ.** Khi rủi ro thu nhập cá nhân không bảo hiểm được và có giới hạn vay, thuế vốn tối ưu dương cả trong dài hạn (Aiyagari 1995. Trích dẫn.)\n\n(e) **Lucas–Stokey.** Không có vốn, $c_t+g_t=n_t$, $g_t$ ngẫu nhiên, và nợ công có thể trả khác nhau theo trạng thái. Giả sử phân bổ Ramsey tối đa hóa hàm Lagrange với một nhân tử hữu hạn $\\Phi$ của $(\\mathrm I)$. Nếu với mỗi $g$ bài toán $\\max_c\\{u+\\Phi(u_cc+u_nn):n=c+g\\}$ có nghiệm duy nhất, thì với $t\\ge1$, phân bổ và thuế suất $\\tau^n_t$ chỉ phụ thuộc $g_t$ hiện tại, không phụ thuộc quá khứ.",
+  "en": "(a) **Primal form.** Let $(c,n,k)$ have all components positive, let $\\sum\\beta^tu_c(t)c_t$ and $\\sum\\beta^tu_n(t)n_t$ converge, and let $F_k(t)\\ne\\delta$. Some policy and public debt make it an equilibrium allocation if and only if it satisfies the resource constraint at every $t$ and $(\\mathrm I)$.\n\n(b) **Chamley.** Let the Ramsey allocation be positive, with no limit on $\\tau^k_t$ for $t\\ge1$. Suppose it satisfies the first-order conditions with a finite multiplier $\\Phi$ on $(\\mathrm I)$ and $\\beta^t\\lambda_t$, $\\lambda_t>0$, on resources. (i) If $(c_t,n_t,k_t)$ converges to a point with all coordinates positive and $\\lambda_t$ converges to a positive number, then $\\tau^k_t\\to0$. (ii) If $u=\\frac{c^{1-\\sigma}}{1-\\sigma}-\\psi(n)$ (or $\\ln c-\\psi(n)$), then $\\tau^k_t=0$ for all $t\\ge2$, without any convergence.\n\n(c) **When convergence fails.** (i) In Judd's economy with $\\sigma=1$, if the optimum converges to a positive steady state, then $\\mathcal T_t\\to1-\\beta>0$. (ii) For $\\sigma>1$, $k_0>0$ and $g$ small enough to be sustained forever, every solution has $c_t\\to0$, $k_t$ tends to the lowest steady capital that still supports $g$, and $\\mathcal T_t$ has a positive limit (Straub and Werning, Proposition 3. Cited.) (iii) In the representative agent model in continuous time, with isoelastic $u(c)-v(n)$, constant $g$ and $\\tau^k\\le1$, the tax is at the bound until some date $\\bar T$ and then $0$. For $\\sigma<1$, $\\bar T<\\infty$. For $\\sigma>1$ there is a set of initial debt levels of positive measure for which $\\bar T=\\infty$ is optimal (Proposition 7. Cited.)\n\n(d) **Incomplete markets.** When individual income risk cannot be insured and borrowing is limited, the optimal capital tax is positive even in the long run (Aiyagari 1995. Cited.)\n\n(e) **Lucas–Stokey.** There is no capital, $c_t+g_t=n_t$, $g_t$ is random, and public debt can pay differently in each state. Suppose the Ramsey allocation maximizes the Lagrangian with a finite multiplier $\\Phi$ on $(\\mathrm I)$. If for each $g$ the problem $\\max_c\\{u+\\Phi(u_cc+u_nn):n=c+g\\}$ has a unique solution, then for $t\\ge1$ the allocation and the tax rate $\\tau^n_t$ depend only on the current $g_t$, not on the past."
+ },
+ "conditions": [
+  {
+   "viz_key": "converge",
+   "cond": {
+    "vi": "Phân bổ và nhân tử hội tụ về mức dương (cho (b)(i))",
+    "en": "The allocation and the multipliers converge to positive levels (for (b)(i))"
+   },
+   "role": {
+    "vi": "Để giá bóng của hàng hôm nay và ngày mai bằng nhau trong dài hạn. Khi đó nhà nước và hộ gia đình muốn cùng một lợi suất.",
+    "en": "It makes the shadow values of goods today and tomorrow equal in the long run. The government and the household then want the same return."
+   },
+   "counterexample": {
+    "vi": "Trong nền kinh tế của Judd, thuế về $0$ dưới cùng loại giả thiết: phân bổ và nhân tử hội tụ. Lấy $\\sigma=1$, $\\beta=0{,}95$. Phân bổ hội tụ về mức dương, nhưng nhân tử của ràng buộc tiết kiệm của nhà tư bản thì không. Giới hạn: $R=1{,}053$, $R^*=1/\\beta^2=1{,}108$, thuế trên tài sản $5\\%$, tương đương $51\\%$ lãi ròng.",
+    "en": "In Judd's economy the tax tends to $0$ under hypotheses of the same kind: the allocation and the multipliers converge. Take $\\sigma=1$, $\\beta=0.95$. The allocation converges to positive levels, but the multiplier on the saving behavior of capitalists does not. In the limit $R=1.053$, $R^*=1/\\beta^2=1.108$, and the wealth tax is $5\\%$, equal to $51\\%$ of the net return."
+   },
+   "weaker": {
+    "vi": "Hội tụ là một kết luận phải chứng minh về nghiệm tối ưu, không phải một điều kiện kỹ thuật được chọn. Với lợi ích ở (b)(ii) và không có chặn thuế, có thể bỏ nó.",
+    "en": "Convergence is a property of the optimum that has to be proved, not a technical condition that can be chosen. With the utility of (b)(ii) and no bound on taxes it can be dropped."
+   }
+  },
+  {
+   "viz_key": "eis",
+   "cond": {
+    "vi": "Độ co giãn thay thế liên thời gian $1/\\sigma$ không dưới $1$ (nền kinh tế của Judd)",
+    "en": "Intertemporal elasticity $1/\\sigma$ not below $1$ (Judd's economy)"
+   },
+   "role": {
+    "vi": "Khi $\\sigma<1$, thuế tương lai thấp làm nhà tư bản tiết kiệm nhiều hơn từ hôm nay, nên nhà nước hứa thuế giảm dần. Khi $\\sigma=1$, thuế tương lai không ảnh hưởng tới tiết kiệm hôm nay. Khi $\\sigma>1$, dấu đảo lại.",
+    "en": "When $\\sigma<1$, low future taxes make capitalists save more from today on, so the government promises falling taxes. When $\\sigma=1$, future taxes do not affect saving today. When $\\sigma>1$ the sign is reversed."
+   },
+   "counterexample": {
+    "vi": "$\\sigma=1{,}3$, $\\beta=0{,}95$, $f=k^{0{,}3}$, $\\delta=0{,}1$, $g$ bằng $20\\%$ sản lượng ở trạng thái dừng không thuế (kết quả số). Thuế trên tài sản là $17\\%$ ở năm $100$ và $72\\%$ ở năm $200$. Vốn còn $33\\%$ rồi $1{,}6\\%$ mức ban đầu. Với $\\sigma=0{,}7$, thuế ở hai năm đó là $1{,}1\\%$ và $0{,}2\\%$.",
+    "en": "$\\sigma=1.3$, $\\beta=0.95$, $f=k^{0.3}$, $\\delta=0.1$, $g$ equal to $20\\%$ of output at the untaxed steady state (numerical result). The wealth tax is $17\\%$ in year $100$ and $72\\%$ in year $200$. Capital falls to $33\\%$ and then $1.6\\%$ of its initial level. With $\\sigma=0.7$ the tax in those years is $1.1\\%$ and $0.2\\%$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Không thu được tài sản ban đầu; không có chặn trên $\\tau^k_t$ khi $t\\ge1$ (cho (b))",
+    "en": "Initial wealth cannot be taken; no bound on $\\tau^k_t$ for $t\\ge1$ (for (b))"
+   },
+   "role": {
+    "vi": "Vốn đã tích lũy không chạy đi đâu được, nên thuế ở ngày $0$ là thuế khoán. Phải cố định nó thì bài toán mới có nội dung. Khi $t\\ge1$ không có chặn, với lợi ích ở (b)(ii), mọi việc đánh vào tài sản cũ dồn hết vào $t=1$.",
+    "en": "Capital already accumulated cannot respond, so a tax at date $0$ is lump-sum. It must be fixed for the problem to have content. Without a bound for $t\\ge1$, and with the utility of (b)(ii), all taxation of old wealth is concentrated in $t=1$."
+   },
+   "counterexample": {
+    "vi": "Một kỳ, $u=c-\\tfrac12n^2$, sản lượng $n$, cần $g=0{,}2$. Lấy được $0{,}2$ từ tài sản có sẵn thì $n=1$ và không cần thuế lao động. Nếu không, $n(1-n)=0{,}2$ cho $n\\approx0{,}724$, thuế suất $27{,}6\\%$, và mất mát là $\\tfrac12(1-n)^2\\approx0{,}038$. Có chặn trên thuế vốn thì thuế có thể ở mức chặn rất lâu, như (c)(iii).",
+    "en": "One period, $u=c-\\tfrac12n^2$, output $n$, required $g=0.2$. If $0.2$ can be taken from existing wealth, $n=1$ and no labor tax is needed. If not, $n(1-n)=0.2$ gives $n\\approx0.724$, a tax rate of $27.6\\%$ and a loss of $\\tfrac12(1-n)^2\\approx0.038$. With an upper bound on the capital tax, the tax can stay at the bound for a very long time, as in (c)(iii)."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Dùng điều kiện bậc nhất của hộ để thay mọi giá bằng $u_c,u_n$. Ngân sách trở thành $(\\mathrm I)$. Chiều ngược lại đọc thuế và nợ từ phân bổ. (b) So hai phương trình Euler: của nhà nước với $R^*$, của hộ với $R$. Ở trạng thái dừng chúng buộc $R=R^*$. (c)(i) Với log, nhà tư bản luôn tiết kiệm phần $\\beta$, nên một đơn vị vốn tốn $1/\\beta$ đơn vị hàng của người lao động.",
+  "en": "(a) Use the first-order conditions of the household to replace every price by $u_c,u_n$. The budget becomes $(\\mathrm I)$. For the converse, read taxes and debt off the allocation. (b) Compare two Euler equations: the government's, with $R^*$, and the household's, with $R$. At a steady state they force $R=R^*$. (c)(i) With log utility capitalists always save the share $\\beta$, so one unit of capital costs workers $1/\\beta$ units of goods."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "(a) Cân bằng kéo theo $(\\mathrm I)$.",
+    "en": "(a) Equilibrium implies $(\\mathrm I)$."
+   },
+   "argument": {
+    "vi": "Hộ có bài toán lõm, nghiệm trong: $-u_n(t)=u_c(t)(1-\\tau^n_t)F_n(t)$ và $u_c(t-1)=\\beta R_tu_c(t)$, $t\\ge1$. Vậy giá ở ngày $0$ của hàng ngày $t$ là $Q_t=(R_1\\cdots R_t)^{-1}=\\beta^tu_c(t)/u_c(0)$. Theo thẻ Tương đương Ricardo, bước 1, ngân sách với no-Ponzi là $\\sum Q_tc_t\\le a_0+\\sum Q_t(1-\\tau^n_t)F_n(t)n_t$ (các tổng hội tụ theo giả thiết), và đẳng thức xảy ra vì $u_c>0$. Nhân với $u_c(0)$ và thay điều kiện của lao động: $(\\mathrm I)$. Nguồn lực là một phần của cân bằng.",
+    "en": "The household problem is concave with an interior solution: $-u_n(t)=u_c(t)(1-\\tau^n_t)F_n(t)$ and $u_c(t-1)=\\beta R_tu_c(t)$, $t\\ge1$. So the date $0$ price of goods at $t$ is $Q_t=(R_1\\cdots R_t)^{-1}=\\beta^tu_c(t)/u_c(0)$. By the card on Ricardian equivalence, step 1, the budget with no-Ponzi is $\\sum Q_tc_t\\le a_0+\\sum Q_t(1-\\tau^n_t)F_n(t)n_t$ (the sums converge by assumption), with equality because $u_c>0$. Multiply by $u_c(0)$ and substitute the labor condition: $(\\mathrm I)$. The resource constraint is part of equilibrium."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(a) Ngược lại, dựng chính sách.",
+    "en": "(a) Conversely, construct the policy."
+   },
+   "argument": {
+    "vi": "Đặt $R_t=\\frac{u_c(t-1)}{\\beta u_c(t)}>0$, $\\tau^k_t=1-\\frac{R_t-1}{F_k(t)-\\delta}$ khi $t\\ge1$, và $1-\\tau^n_t=-\\frac{u_n(t)}{u_c(t)F_n(t)}$. Đặt $a_{t+1}$ theo ràng buộc từng kỳ của hộ, $b_t=a_t-k_t$. Khi đó $Q_ta_{t+1}=a_0+\\sum_{s\\le t}Q_s[(1-\\tau^n_s)F_n(s)n_s-c_s]$, và $(\\mathrm I)$ nói vế phải về $0$: ngân sách giá trị hiện tại thỏa với dấu bằng. Hộ thỏa mọi điều kiện bậc nhất và ngân sách của một bài toán lõm, nên $(c,n)$ tối ưu. Hãng trả sản phẩm biên. Lấy ràng buộc của hộ trừ nguồn lực, dùng $F=F_kk+F_nn$: ràng buộc của nhà nước thỏa ở mọi kỳ.",
+    "en": "Put $R_t=\\frac{u_c(t-1)}{\\beta u_c(t)}>0$, $\\tau^k_t=1-\\frac{R_t-1}{F_k(t)-\\delta}$ for $t\\ge1$, and $1-\\tau^n_t=-\\frac{u_n(t)}{u_c(t)F_n(t)}$. Define $a_{t+1}$ by the period constraints of the household and $b_t=a_t-k_t$. Then $Q_ta_{t+1}=a_0+\\sum_{s\\le t}Q_s[(1-\\tau^n_s)F_n(s)n_s-c_s]$, and $(\\mathrm I)$ says that the right side tends to $0$: the present value budget holds with equality. The household satisfies all first-order conditions and the budget of a concave problem, so $(c,n)$ is optimal. Firms pay marginal products. Subtract the resource constraint from the household constraint and use $F=F_kk+F_nn$: the government constraint holds in every period."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(b) Hai phương trình Euler.",
+    "en": "(b) Two Euler equations."
+   },
+   "argument": {
+    "vi": "Đặt $W(c,n)=u+\\Phi(u_cc+u_nn)$. Bài toán Ramsey là $\\max\\sum\\beta^tW(c_t,n_t)-\\Phi u_c(0)a_0$ với ràng buộc nguồn lực. Khi $t\\ge1$: $W_c(t)=\\lambda_t$. Theo $k_{t+1}$: $\\lambda_t=\\beta\\lambda_{t+1}R^*_{t+1}$. Vậy\n$$\\frac{W_c(t)}{W_c(t+1)}=\\beta R^*_{t+1},\\qquad\\frac{u_c(t)}{u_c(t+1)}=\\beta R_{t+1},\\qquad t\\ge1.$$\n(i) Trong giới hạn, $\\lambda_t/\\lambda_{t+1}\\to1$ và $u_c(t)/u_c(t+1)\\to1$ (vì $u_c$ liên tục và dương ở điểm giới hạn). Vậy $R^*_t,R_t\\to1/\\beta$, và $\\tau^k_t=\\frac{R^*_t-R_t}{R^*_t-1}\\to0$, với mẫu số tiến tới $\\frac1\\beta-1>0$.\n\n(ii) $W_c=u_c(1+\\Phi(1-\\sigma))$ (với log: $W_c=u_c$). Hệ số khác $0$ vì $\\lambda_t>0$. Hai tỷ số bằng nhau, nên $R_{t+1}=R^*_{t+1}$ với mọi $t\\ge1$.",
+    "en": "Put $W(c,n)=u+\\Phi(u_cc+u_nn)$. The Ramsey problem is $\\max\\sum\\beta^tW(c_t,n_t)-\\Phi u_c(0)a_0$ subject to resources. For $t\\ge1$, $W_c(t)=\\lambda_t$. For $k_{t+1}$, $\\lambda_t=\\beta\\lambda_{t+1}R^*_{t+1}$. Hence\n$$\\frac{W_c(t)}{W_c(t+1)}=\\beta R^*_{t+1},\\qquad\\frac{u_c(t)}{u_c(t+1)}=\\beta R_{t+1},\\qquad t\\ge1.$$\n(i) In the limit $\\lambda_t/\\lambda_{t+1}\\to1$ and $u_c(t)/u_c(t+1)\\to1$ (as $u_c$ is continuous and positive at the limit point). So $R^*_t,R_t\\to1/\\beta$, and $\\tau^k_t=\\frac{R^*_t-R_t}{R^*_t-1}\\to0$, since the denominator tends to $\\frac1\\beta-1>0$.\n\n(ii) $W_c=u_c(1+\\Phi(1-\\sigma))$ (with log, $W_c=u_c$). The factor is not $0$ because $\\lambda_t>0$. The two ratios agree, so $R_{t+1}=R^*_{t+1}$ for all $t\\ge1$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(c)(i) Trường hợp log.",
+    "en": "(c)(i) The log case."
+   },
+   "argument": {
+    "vi": "Nhà tư bản có Euler $\\frac1{C_t}=\\frac{\\beta R_{t+1}}{C_{t+1}}$. $C_t=(1-\\beta)R_tk_t$, $k_{t+1}=\\beta R_tk_t$ thỏa phương trình này và transversality, nên là nghiệm (bài toán lõm), với mọi dãy $R$. Vậy $C_t+k_{t+1}=k_{t+1}/\\beta$, và nhà nước chọn $k_{t+1}$ tùy ý qua $R_t$:\n$$\\max\\sum\\beta^tu(c_t),\\qquad c_t=f(k_t)+(1-\\delta)k_t-g-\\tfrac1\\beta k_{t+1}.$$\nĐiều kiện bậc nhất: $\\tfrac1\\beta u'(c_t)=\\beta u'(c_{t+1})R^*_{t+1}$. Ở giới hạn dương, $R^*\\to\\beta^{-2}$. Còn $k_{t+1}=\\beta R_tk_t$ cho $R_t\\to\\beta^{-1}$. Vậy $\\mathcal T_t\\to1-\\beta$.\n\nVì sao (b)(i) không áp dụng: ở đây tiêu dùng của nhà tư bản bị ràng buộc bởi chính lựa chọn tiết kiệm của họ, và nhân tử của ràng buộc đó không hội tụ (Straub và Werning 2020, định lý 2).",
+    "en": "Capitalists have the Euler equation $\\frac1{C_t}=\\frac{\\beta R_{t+1}}{C_{t+1}}$. The choices $C_t=(1-\\beta)R_tk_t$, $k_{t+1}=\\beta R_tk_t$ satisfy it and transversality, so they are optimal (the problem is concave) for every sequence $R$. So $C_t+k_{t+1}=k_{t+1}/\\beta$, and the government can choose any $k_{t+1}$ through $R_t$:\n$$\\max\\sum\\beta^tu(c_t),\\qquad c_t=f(k_t)+(1-\\delta)k_t-g-\\tfrac1\\beta k_{t+1}.$$\nThe first-order condition is $\\tfrac1\\beta u'(c_t)=\\beta u'(c_{t+1})R^*_{t+1}$. At a positive limit $R^*\\to\\beta^{-2}$, while $k_{t+1}=\\beta R_tk_t$ gives $R_t\\to\\beta^{-1}$. So $\\mathcal T_t\\to1-\\beta$.\n\nWhy (b)(i) does not apply: here the consumption of capitalists is tied down by their own saving decisions, and the multiplier on that constraint does not converge (Straub and Werning 2020, Theorem 2)."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "(e) Lucas–Stokey.",
+    "en": "(e) Lucas–Stokey."
+   },
+   "argument": {
+    "vi": "Nợ trả theo trạng thái làm hộ chỉ có một ràng buộc giá trị hiện tại ở ngày $0$, nên $(\\mathrm I)$ có dạng kỳ vọng, với một nhân tử $\\Phi$ duy nhất cho mọi ngày và trạng thái. Không có vốn, nguồn lực không nối các ngày với nhau. Khi $t\\ge1$, bài toán tách thành từng ngày và trạng thái: $\\max W(c,c+g_t)$. Nghiệm là một hàm của $g_t$ (và $\\Phi$), và $\\tau^n=1+u_n/u_c$ cũng vậy.",
+    "en": "With state-contingent debt the household has a single present value constraint at date $0$, so $(\\mathrm I)$ holds in expected form, with one multiplier $\\Phi$ for all dates and states. Without capital the resource constraints do not link dates. For $t\\ge1$ the problem separates into one problem per date and state: $\\max W(c,c+g_t)$. The solution is a function of $g_t$ (and $\\Phi$), and so is $\\tau^n=1+u_n/u_c$."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Chari, Christiano và Kehoe (1994)",
+    "en": "Chari, Christiano and Kehoe (1994)"
+   },
+   "where": {
+    "vi": "Bài này giải bài toán primal trong mô hình chu kỳ kinh doanh. Thuế suất lao động gần như không đổi, và thuế vốn kỳ vọng gần $0$, như (b). Phần lớn phúc lợi tăng thêm của chính sách Ramsey đến từ giai đoạn đầu đánh thuế vốn cao, không phải từ thuế suất $0$ về sau.",
+    "en": "The paper solves the primal problem in a business cycle model. Labor tax rates are nearly constant and the expected capital tax is close to $0$, as in (b). Most of the welfare gain from Ramsey policy comes from the high capital taxes of the initial period, not from the zero rate later."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Aiyagari (1995)",
+    "en": "Aiyagari (1995)"
+   },
+   "where": {
+    "vi": "Mỗi hộ tiết kiệm thêm để phòng rủi ro, nên tổng vốn vượt mức mà quy tắc vàng điều chỉnh yêu cầu. Trong mô hình này, thuế vốn dương trong dài hạn đưa lợi suất trước thuế về đúng tỷ lệ chiết khấu của xã hội.",
+    "en": "Each household saves more as a precaution against risk, so total capital exceeds what the modified golden rule requires. In this model a positive long-run capital tax brings the return before tax back to the social discount rate."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Đọc như thuế hàng hóa",
+    "en": "Reading it as commodity taxation"
+   },
+   "where": {
+    "vi": "(b)(ii) là kết quả thuế đều ở thẻ Thuế hàng hóa (bài tập về hàng thiết yếu, khi mọi $H_k$ bằng nhau): với lợi ích tách được và thuần nhất theo $(c_1,c_2,\\dots)$, tiêu dùng ở mọi ngày từ $1$ trở đi nên chịu cùng một thuế suất. Thuế vốn là thuế suất khác nhau theo ngày, nên bằng $0$.",
+    "en": "(b)(ii) is the uniform taxation result of the commodity taxation card (the exercise on necessities, when all $H_k$ are equal): with utility that is separable and homothetic in $(c_1,c_2,\\dots)$, consumption at all dates from $1$ on should bear the same rate. A capital tax means different rates at different dates, so it is $0$."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Nói rằng lý thuyết đã chứng minh thuế vốn phải bằng $0$.** (b)(i) là một mệnh đề có điều kiện: nếu nghiệm hội tụ về trạng thái dừng dương và nhân tử cũng hội tụ. Phần (c) cho các trường hợp mà điều kiện sai trong chính các mô hình đó, và (d) là một mô hình khác với kết luận khác.",
+   "en": "**Saying that theory has proved that capital should not be taxed.** (b)(i) is conditional: if the optimum converges to a positive steady state and the multipliers converge too. Part (c) has cases in which the condition fails in the very same models, and (d) is a different model with a different conclusion."
+  },
+  {
+   "vi": "**Quên những năm đầu.** Ngay cả khi thuế về $0$, chính sách Ramsey đánh thuế vốn cao lúc đầu, vì tài sản cũ không chạy được. Nó cần cam kết: tới năm $20$, nhà nước lại muốn coi tài sản lúc đó là cũ.",
+   "en": "**Forgetting the first years.** Even when the tax goes to $0$, Ramsey policy taxes capital heavily at first, because old wealth cannot respond. It requires commitment: in year $20$ the government would again like to treat the wealth of that date as old."
+  },
+  {
+   "vi": "**So nhầm hai thước đo thuế.** $5\\%$ trên tài sản và $51\\%$ trên lãi ròng là cùng một mức thuế khi lợi suất ròng là $10{,}8\\%$.",
+   "en": "**Mixing up two measures of the tax.** $5\\%$ of wealth and $51\\%$ of the net return are the same tax when the net return is $10.8\\%$."
+  }
+ ],
+ "prereqs": [
+  "ramsey-equilibrium",
+  "commodity-taxation",
+  "ricardian-equivalence"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Lãi trước thuế $4\\%$ mỗi năm, thuế $\\tau^k=30\\%$ trên lãi. (a) Thuế này tương đương thuế suất bao nhiêu trên tiêu dùng sau $1$, $10$, $50$ năm, so với tiêu dùng hôm nay? (b) Với $\\beta=0{,}96$ và trạng thái dừng của nền kinh tế đại diện, tìm $R^*$ khi $\\tau^k=0{,}3$ mãi mãi.",
+    "en": "The return before tax is $4\\%$ a year and the tax on it is $\\tau^k=30\\%$. (a) To what tax rate on consumption after $1$, $10$, $50$ years is this equivalent, relative to consumption today? (b) With $\\beta=0.96$ and the steady state of the representative agent economy, find $R^*$ when $\\tau^k=0.3$ forever."
+   },
+   "hints": [
+    {
+     "vi": "Giá tương đối của tiêu dùng sau $t$ năm là $R^{-t}$ thay cho $(R^*)^{-t}$.",
+     "en": "The relative price of consumption after $t$ years is $R^{-t}$ instead of $(R^*)^{-t}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $R=1{,}028$. Giá tăng $(1{,}04/1{,}028)^t-1$: $1{,}2\\%$, $12{,}3\\%$, $78{,}7\\%$. Thuế cố định trên lãi là thuế tăng dần trên tiêu dùng ở xa. (b) $R=1/\\beta=1{,}0417$, nên $R^*-1=0{,}0417/0{,}7=5{,}95\\%$. Hộ gia đình vẫn nhận $4{,}17\\%$; toàn bộ thuế chuyển thành ít vốn hơn và lương thấp hơn.",
+    "en": "(a) $R=1.028$. The price rises by $(1.04/1.028)^t-1$: $1.2\\%$, $12.3\\%$, $78.7\\%$. A constant tax on returns is a rising tax on distant consumption. (b) $R=1/\\beta=1.0417$, so $R^*-1=0.0417/0.7=5.95\\%$. The household still earns $4.17\\%$; the whole tax turns into less capital and lower wages."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Năm đầu tiên.** Trong (b)(ii) với $\\Phi>0$, $a_0>0$, $R^*_1>1$. (a) Viết điều kiện bậc nhất theo $c_0$. (b) Chứng minh $\\tau^k_1>0$. (c) Giải thích bằng lời.",
+    "en": "**The first year.** In (b)(ii) let $\\Phi>0$, $a_0>0$ and $R^*_1>1$. (a) Write the first-order condition for $c_0$. (b) Show that $\\tau^k_1>0$. (c) Explain in words."
+   },
+   "hints": [
+    {
+     "vi": "Mục tiêu có thêm số hạng $-\\Phi u_c(0)a_0$.",
+     "en": "The objective contains the additional term $-\\Phi u_c(0)a_0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\lambda_0=W_c(0)-\\Phi u_{cc}(0)a_0=u_c(0)\\Big[1+\\Phi(1-\\sigma)+\\Phi\\sigma\\dfrac{a_0}{c_0}\\Big]$, vì $u_{cc}=-\\sigma u_c/c$ (với log, $\\sigma=1$).\n\n(b) $\\lambda_1=u_c(1)[1+\\Phi(1-\\sigma)]>0$ và $\\lambda_0=\\beta\\lambda_1R^*_1$. Vậy $\\beta R^*_1=\\frac{\\lambda_0}{\\lambda_1}>\\frac{u_c(0)}{u_c(1)}=\\beta R_1$, nên $\\tau^k_1=\\frac{R^*_1-R_1}{R^*_1-1}>0$.\n\n(c) Tiêu dùng nhiều hơn ở ngày $0$ làm $u_c(0)$ giảm, tức làm giảm giá trị tính theo lợi ích của tài sản cũ mà nhà nước phải tôn trọng. Thuế ở ngày $1$ kéo tiêu dùng về ngày $0$. Đó là cách gián tiếp thu một phần tài sản ban đầu. Từ ngày $2$ không còn lý do này.",
+    "en": "(a) $\\lambda_0=W_c(0)-\\Phi u_{cc}(0)a_0=u_c(0)\\Big[1+\\Phi(1-\\sigma)+\\Phi\\sigma\\dfrac{a_0}{c_0}\\Big]$, because $u_{cc}=-\\sigma u_c/c$ (with log, $\\sigma=1$).\n\n(b) $\\lambda_1=u_c(1)[1+\\Phi(1-\\sigma)]>0$ and $\\lambda_0=\\beta\\lambda_1R^*_1$. So $\\beta R^*_1=\\frac{\\lambda_0}{\\lambda_1}>\\frac{u_c(0)}{u_c(1)}=\\beta R_1$, hence $\\tau^k_1=\\frac{R^*_1-R_1}{R^*_1-1}>0$.\n\n(c) More consumption at date $0$ lowers $u_c(0)$, and with it the value in utility of the old wealth that the government must respect. A tax at date $1$ pulls consumption towards date $0$. It is an indirect way to take part of initial wealth. From date $2$ on this reason is gone."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Nợ như bảo hiểm.** Trong (e), $u=c-\\tfrac12n^2$, không có nợ ban đầu, $g_t$ độc lập, bằng $0{,}1$ hoặc $0{,}3$ với xác suất bằng nhau ở mọi $t\\ge0$ (ngày $0$ cũng chưa biết khi lập kế hoạch). (a) Tìm $n$ và $\\tau^n$ tối ưu theo $g$. (b) Nợ phải trả bao nhiêu ở mỗi trạng thái? (c) So với quy tắc của Barro (thẻ Tương đương Ricardo), nơi nợ phi rủi ro.",
+    "en": "**Debt as insurance.** In (e) let $u=c-\\tfrac12n^2$, no initial debt, and $g_t$ independent over time, equal to $0.1$ or $0.3$ with equal probability at every $t\\ge0$ (date $0$ included when the plan is made). (a) Find the optimal $n$ and $\\tau^n$ as functions of $g$. (b) What must debt pay in each state? (c) Compare with Barro's rule (card on Ricardian equivalence), where debt is riskless."
+   },
+   "hints": [
+    {
+     "vi": "$W=c-\\tfrac12n^2+\\Phi(c-n^2)$, $c=n-g$.",
+     "en": "$W=c-\\tfrac12n^2+\\Phi(c-n^2)$, $c=n-g$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đạo hàm theo $n$: $1-n+\\Phi(1-2n)=0$, nên $n=\\frac{1+\\Phi}{1+2\\Phi}$ không phụ thuộc $g$. $(\\mathrm I)$: $E(c-n^2)=0$, tức $n(1-n)=E\\,g=0{,}2$. Nghiệm có lợi ích cao hơn là $n=\\frac{1+\\sqrt{0{,}2}}2\\approx0{,}724$, $\\tau^n=1-n\\approx27{,}6\\%$ ở mọi trạng thái.\n\n(b) Số thu luôn là $0{,}2$, và giá trị hiện tại của thặng dư kỳ vọng từ ngày mai là $0$. Vậy khi $g=0{,}1$ nhà nước trả $0{,}1$, khi $g=0{,}3$ nhà nước nhận $0{,}1$. Giá trị kỳ vọng của hai khoản bằng $0$: đó là một hợp đồng bảo hiểm.\n\n(c) Với nợ phi rủi ro, mỗi cú sốc phải trả dần bằng thuế cao hơn mãi mãi, và thuế suất là một martingale. Với nợ theo trạng thái, thuế suất không phản ứng gì. Khác biệt nằm ở thị trường nợ, không ở mục tiêu làm đều thuế.",
+    "en": "(a) The derivative in $n$ is $1-n+\\Phi(1-2n)=0$, so $n=\\frac{1+\\Phi}{1+2\\Phi}$ does not depend on $g$. $(\\mathrm I)$ is $E(c-n^2)=0$, that is $n(1-n)=E\\,g=0.2$. The solution with higher utility is $n=\\frac{1+\\sqrt{0.2}}2\\approx0.724$, $\\tau^n=1-n\\approx27.6\\%$ in every state.\n\n(b) Revenue is always $0.2$, and the present value of expected surpluses from tomorrow on is $0$. So the government pays $0.1$ when $g=0.1$ and receives $0.1$ when $g=0.3$. The two payments have expected value $0$: this is an insurance contract.\n\n(c) With riskless debt every shock is paid for by higher taxes forever, and the tax rate is a martingale. With contingent debt the tax rate does not respond at all. The difference lies in the debt market, not in the wish to smooth taxes."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Phương trình Euler nghịch đảo (Rogerson 1985; Golosov, Kocherlakota và Tsyvinski 2003).** Kỳ $0$ mọi người giống nhau và tiêu dùng $c_0$. Kỳ $1$ mỗi người biết riêng năng lực $\\theta$ (hữu hạn loại), làm ra $z(\\theta)$, tiêu dùng $c_1(\\theta)$. Lợi ích $u(c_0)+\\beta E[u(c_1)-v(z/\\theta)]$, $u'>0>u''$. Nhà nước thấy $c$ và $z$, chuyển hàng qua thời gian với lợi suất $R$, và chọn phân bổ IC rẻ nhất đạt mức lợi ích $V$ cho trước. (a) Chứng minh ở nghiệm trong $\\dfrac1{u'(c_0)}=\\dfrac1{\\beta R}E\\Big[\\dfrac1{u'(c_1)}\\Big]$. (b) Suy ra khoản tiết kiệm bị đánh thuế ngầm: $u'(c_0)<\\beta R\\,E\\,u'(c_1)$ khi $c_1$ thực sự ngẫu nhiên. (c) $u=\\ln$, $\\beta R=1$, $c_1\\in\\{1,3\\}$ với xác suất bằng nhau: tính $c_0$ và mức chênh.",
+    "en": "**The inverse Euler equation (Rogerson 1985; Golosov, Kocherlakota and Tsyvinski 2003).** In period $0$ everyone is identical and consumes $c_0$. In period $1$ each person privately learns a skill $\\theta$ (finitely many types), produces $z(\\theta)$ and consumes $c_1(\\theta)$. Utility is $u(c_0)+\\beta E[u(c_1)-v(z/\\theta)]$, $u'>0>u''$. The government sees $c$ and $z$, moves goods over time at the return $R$, and chooses the cheapest IC allocation that delivers a given utility $V$. (a) Show that at an interior solution $\\dfrac1{u'(c_0)}=\\dfrac1{\\beta R}E\\Big[\\dfrac1{u'(c_1)}\\Big]$. (b) Deduce that saving is implicitly taxed: $u'(c_0)<\\beta R\\,E\\,u'(c_1)$ when $c_1$ is truly random. (c) $u=\\ln$, $\\beta R=1$, $c_1\\in\\{1,3\\}$ with equal probability: compute $c_0$ and the wedge."
+   },
+   "hints": [
+    {
+     "vi": "Tăng $u(c_1(\\theta))$ cùng một lượng $\\Delta$ với mọi $\\theta$.",
+     "en": "Raise $u(c_1(\\theta))$ by the same amount $\\Delta$ for every $\\theta$."
+    },
+    {
+     "vi": "Jensen cho hàm $x\\mapsto1/x$.",
+     "en": "Jensen for the function $x\\mapsto1/x$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đổi $u(c_1(\\theta))$ thành $u(c_1(\\theta))+\\Delta$ với mọi $\\theta$, và $u(c_0)$ thành $u(c_0)-\\beta\\Delta$. Vì $u(c_1)$ tách khỏi $v$, mọi so sánh giữa các lời khai giữ nguyên: phân bổ vẫn IC. Lợi ích ban đầu không đổi. Chi phí $c_0+\\frac1RE\\,c_1$ có đạo hàm theo $\\Delta$ tại $0$ bằng $-\\frac{\\beta}{u'(c_0)}+\\frac1RE\\big[\\frac1{u'(c_1)}\\big]$. Ở nghiệm rẻ nhất, với $\\Delta$ hai dấu đều khả thi, nó bằng $0$.\n\n(b) Theo Jensen, $E\\big[\\frac1{u'(c_1)}\\big]\\ge\\frac1{E\\,u'(c_1)}$, chặt khi $u'(c_1)$ không là hằng số. Vậy $\\frac{\\beta R}{u'(c_0)}>\\frac1{E\\,u'(c_1)}$. Người đó muốn tiết kiệm thêm ở lợi suất $R$. Ngăn điều đó là có ích, vì người có nhiều tài sản ít sợ khai năng lực thấp và làm ít đi.\n\n(c) $\\frac1{u'(c)}=c$, nên $c_0=E\\,c_1=2$. $E\\,u'(c_1)=\\tfrac12(1+\\tfrac13)=\\tfrac23$. Mức chênh trên lợi suất gộp: $1-\\frac{u'(c_0)}{\\beta R\\,E\\,u'(c_1)}=1-\\frac{1/2}{2/3}=25\\%$. Mức chênh này nói về phân bổ. Biểu thuế thực hiện nó có thể có dạng khác.",
+    "en": "(a) Change $u(c_1(\\theta))$ to $u(c_1(\\theta))+\\Delta$ for every $\\theta$ and $u(c_0)$ to $u(c_0)-\\beta\\Delta$. As $u(c_1)$ is separate from $v$, all comparisons between reports are unchanged: the allocation is still IC. Initial utility is unchanged. The derivative of the cost $c_0+\\frac1RE\\,c_1$ in $\\Delta$ at $0$ is $-\\frac{\\beta}{u'(c_0)}+\\frac1RE\\big[\\frac1{u'(c_1)}\\big]$. At the cheapest allocation, where both signs of $\\Delta$ are feasible, it is $0$.\n\n(b) By Jensen, $E\\big[\\frac1{u'(c_1)}\\big]\\ge\\frac1{E\\,u'(c_1)}$, strictly when $u'(c_1)$ is not constant. So $\\frac{\\beta R}{u'(c_0)}>\\frac1{E\\,u'(c_1)}$. The person would like to save more at the return $R$. Preventing this helps, because someone with more wealth is less afraid of reporting a low skill and working less.\n\n(c) $\\frac1{u'(c)}=c$, so $c_0=E\\,c_1=2$. $E\\,u'(c_1)=\\tfrac12(1+\\tfrac13)=\\tfrac23$. The wedge on the gross return is $1-\\frac{u'(c_0)}{\\beta R\\,E\\,u'(c_1)}=1-\\frac{1/2}{2/3}=25\\%$. The wedge describes the allocation. The tax schedule that implements it can look different."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "straub-werning-2020",
+   "ch": "",
+   "section": "I",
+   "result": "Theorems 1 and 2 (Judd's result; log case)",
+   "pdf_page": null,
+   "printed_page": 93,
+   "status": "verified"
+  },
+  {
+   "source_id": "straub-werning-2020",
+   "ch": "",
+   "section": "I",
+   "result": "Proposition 3 (elasticity below one)",
+   "pdf_page": null,
+   "printed_page": 97,
+   "status": "verified"
+  },
+  {
+   "source_id": "straub-werning-2020",
+   "ch": "",
+   "section": "II",
+   "result": "Proposition 7 (bound on the capital tax)",
+   "pdf_page": null,
+   "printed_page": 110,
+   "status": "verified"
+  },
+  {
+   "source_id": "koeppl-ramsey-notes",
+   "ch": "",
+   "section": "2.3.1",
+   "result": "Implementability constraint; zero capital tax with isoelastic utility",
+   "pdf_page": null,
+   "printed_page": 6,
+   "status": "verified"
+  },
+  {
+   "source_id": "chari-christiano-kehoe-1994",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "aiyagari-1995",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "golosov-kocherlakota-tsyvinski-2003",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 569,
+   "status": "verified"
+  },
+  {
+   "source_id": "farhi-werning-2012",
+   "ch": "",
+   "section": "2",
+   "result": "Inverse Euler equation (4)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "chamley-1986",
+   "ch": "",
+   "section": "",
+   "result": "Zero limit tax",
+   "pdf_page": null,
+   "printed_page": 607,
+   "status": "to_check"
+  },
+  {
+   "source_id": "lucas-stokey-1983",
+   "ch": "",
+   "section": "",
+   "result": "Economy without capital",
+   "pdf_page": null,
+   "printed_page": 55,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$R_t,\\ R^*_t$",
+   "meaning": {
+    "vi": "lợi suất gộp sau thuế và trước thuế",
+    "en": "gross return after tax and before tax"
+   }
+  },
+  {
+   "symbol": "$\\tau^k_t,\\ \\mathcal T_t$",
+   "meaning": {
+    "vi": "thuế trên lãi ròng của vốn; thuế trên toàn bộ tài sản, $1-R_t/R^*_t$",
+    "en": "tax on the net return to capital; tax on all wealth, $1-R_t/R^*_t$"
+   }
+  },
+  {
+   "symbol": "$\\Phi$",
+   "meaning": {
+    "vi": "nhân tử của ràng buộc thực hiện: giá trị xã hội của việc thay thuế méo mó bằng thuế khoán",
+    "en": "multiplier on the implementability constraint: the social value of replacing distorting taxes by lump-sum taxes"
+   }
+  }
+ ],
+ "viz": "optimal-taxation-dynamic"
+}

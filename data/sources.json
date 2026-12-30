@@ -4783,5 +4783,353 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "werning-linear-tax",
+  "title": "14.471 Public Economics I: Linear Taxation",
+  "author": "Iván Werning",
+  "year": 2012,
+  "url": "https://mitocw.ups.edu.ec/courses/economics/14-471-public-economics-i-fall-2012/lecture-notes/MIT14_471F12_linear_tax.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ramsey-1927",
+  "title": "A Contribution to the Theory of Taxation, Economic Journal 37(145)",
+  "author": "Frank P. Ramsey",
+  "year": 1927,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "diamond-1975",
+  "title": "A Many-Person Ramsey Tax Rule, Journal of Public Economics 4(4)",
+  "author": "Peter A. Diamond",
+  "year": 1975,
+  "url": "https://eml.berkeley.edu/~saez/course/Diamond_JPubE(1975).pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "diamond-mirrlees-1971",
+  "title": "Optimal Taxation and Public Production I: Production Efficiency, American Economic Review 61(1)",
+  "author": "Peter A. Diamond, James A. Mirrlees",
+  "year": 1971,
+  "url": "https://assets.aeaweb.org/assets/production/journals/aer/top20/61.1.8-27.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kaplow-2006",
+  "title": "On the Undesirability of Commodity Taxation Even When Income Taxation Is Not Optimal, Journal of Public Economics 90(6-7) (NBER Working Paper 10407)",
+  "author": "Louis Kaplow",
+  "year": 2006,
+  "url": "https://www.nber.org/papers/w10407.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "stiglitz-2014-ramsey",
+  "title": "In Praise of Frank Ramsey's Contribution to the Theory of Taxation (NBER Working Paper 20530)",
+  "author": "Joseph E. Stiglitz",
+  "year": 2014,
+  "url": "https://nber.org/system/files/working_papers/w20530/w20530.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "saez-2002-tastes",
+  "title": "The Desirability of Commodity Taxation under Non-Linear Income Taxation and Heterogeneous Tastes, Journal of Public Economics 83(2)",
+  "author": "Emmanuel Saez",
+  "year": 2002,
+  "url": "https://www.nber.org/papers/w8029",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "best-et-al-2015",
+  "title": "Production versus Revenue Efficiency with Limited Tax Capacity: Theory and Evidence from Pakistan, Journal of Political Economy 123(6)",
+  "author": "Michael Best, Anne Brockmeyer, Henrik Kleven, Johannes Spinnewijn, Mazhar Waseem",
+  "year": 2015,
+  "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:doi:10.1086/683849",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "atkinson-stiglitz-1976",
+  "title": "The Design of Tax Structure: Direct versus Indirect Taxation, Journal of Public Economics 6(1-2)",
+  "author": "Anthony B. Atkinson, Joseph E. Stiglitz",
+  "year": 1976,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "werning-nonlinear-tax",
+  "title": "14.471 Public Economics I: Nonlinear Income Taxation",
+  "author": "Iván Werning",
+  "year": 2012,
+  "url": "https://mitocw.ups.edu.ec/courses/economics/14-471-public-economics-i-fall-2012/lecture-notes/MIT14_471F12_nonlinear.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "saez-2001",
+  "title": "Using Elasticities to Derive Optimal Income Tax Rates, Review of Economic Studies 68(1)",
+  "author": "Emmanuel Saez",
+  "year": 2001,
+  "url": "https://www.uib.cat/depart/deaweb/webpersonal/amedeospadaro/workingpapers/bibliosecpub/SaezRES.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "diamond-saez-2011",
+  "title": "The Case for a Progressive Tax: From Basic Research to Policy Recommendations, Journal of Economic Perspectives 25(4)",
+  "author": "Peter Diamond, Emmanuel Saez",
+  "year": 2011,
+  "url": "https://eml.berkeley.edu/~saez/diamond-saezJEP11full.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "saez-2002-transfers",
+  "title": "Optimal Income Transfer Programs: Intensive versus Extensive Labor Supply Responses, Quarterly Journal of Economics 117(3)",
+  "author": "Emmanuel Saez",
+  "year": 2002,
+  "url": "https://www.uib.cat/depart/deaweb/webpersonal/amedeospadaro/workingpapers/bibliosecpub/SaezQJE.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "heathcote-storesletten-violante-2017",
+  "title": "Optimal Tax Progressivity: An Analytical Framework, Quarterly Journal of Economics 132(4)",
+  "author": "Jonathan Heathcote, Kjetil Storesletten, Giovanni L. Violante",
+  "year": 2017,
+  "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:132:y:2017:i:4:p:1693-1754.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mirrlees-1971",
+  "title": "An Exploration in the Theory of Optimum Income Taxation, Review of Economic Studies 38(2)",
+  "author": "James A. Mirrlees",
+  "year": 1971,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "diamond-1998",
+  "title": "Optimal Income Taxation: An Example with a U-Shaped Pattern of Optimal Marginal Tax Rates, American Economic Review 88(1)",
+  "author": "Peter A. Diamond",
+  "year": 1998,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "barro-1974",
+  "title": "Are Government Bonds Net Wealth?, Journal of Political Economy 82(6)",
+  "author": "Robert J. Barro",
+  "year": 1974,
+  "url": "https://eml.berkeley.edu/~saez/course131/Barro74JPE.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "blanchard-1985",
+  "title": "Debt, Deficits, and Finite Horizons, Journal of Political Economy 93(2) (NBER Working Paper 1389)",
+  "author": "Olivier J. Blanchard",
+  "year": 1985,
+  "url": "https://www.nber.org/papers/w1389.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "barro-1979",
+  "title": "On the Determination of the Public Debt, Journal of Political Economy 87(5)",
+  "author": "Robert J. Barro",
+  "year": 1979,
+  "url": "https://dash.harvard.edu/bitstream/1/3451400/4/Barro_OnDetermination.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "johnson-parker-souleles-2006",
+  "title": "Household Expenditure and the Income Tax Rebates of 2001, American Economic Review 96(5) (NBER Working Paper 10784)",
+  "author": "David S. Johnson, Jonathan A. Parker, Nicholas S. Souleles",
+  "year": 2006,
+  "url": "https://www.nber.org/papers/w10784",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "barsky-mankiw-zeldes-1986",
+  "title": "Ricardian Consumers with Keynesian Propensities, American Economic Review 76(4)",
+  "author": "Robert B. Barsky, N. Gregory Mankiw, Stephen P. Zeldes",
+  "year": 1986,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "straub-werning-2020",
+  "title": "Positive Long-Run Capital Taxation: Chamley-Judd Revisited, American Economic Review 110(1)",
+  "author": "Ludwig Straub, Iván Werning",
+  "year": 2020,
+  "url": "https://scholar.harvard.edu/sites/scholar.harvard.edu/files/straub/files/straub_werning_2020_aer.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "koeppl-ramsey-notes",
+  "title": "Notes on Optimal Taxation: The Ramsey Approach",
+  "author": "Thorsten V. Koeppl",
+  "year": 2014,
+  "url": "https://econ.queensu.ca/faculty/koeppl/915/notes_tax_ram_2014.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chari-christiano-kehoe-1994",
+  "title": "Optimal Fiscal Policy in a Business Cycle Model, Journal of Political Economy 102(4) (NBER Working Paper 4490)",
+  "author": "V. V. Chari, Lawrence J. Christiano, Patrick J. Kehoe",
+  "year": 1994,
+  "url": "https://www.nber.org/papers/w4490",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "aiyagari-1995",
+  "title": "Optimal Capital Income Taxation with Incomplete Markets, Borrowing Constraints, and Constant Discounting, Journal of Political Economy 103(6) (Minneapolis Fed Working Paper 508)",
+  "author": "S. Rao Aiyagari",
+  "year": 1995,
+  "url": "https://minneapolisfed.org/research/working-papers/optimal-capital-income-taxation-with-incomplete-markets-borrowing-constraints-and-constant-discounting",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "golosov-kocherlakota-tsyvinski-2003",
+  "title": "Optimal Indirect and Capital Taxation, Review of Economic Studies 70(3)",
+  "author": "Mikhail Golosov, Narayana Kocherlakota, Aleh Tsyvinski",
+  "year": 2003,
+  "url": "https://econpapers.repec.org/RePEc:oup:restud:v:70:y:2003:i:3:p:569-587",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "farhi-werning-2012",
+  "title": "Capital Taxation: Quantitative Explorations of the Inverse Euler Equation, Journal of Political Economy 120(3)",
+  "author": "Emmanuel Farhi, Iván Werning",
+  "year": 2012,
+  "url": "https://scholar.harvard.edu/sites/scholar.harvard.edu/files/farhi/files/capital_taxation_inverse_euler_may_2012.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chamley-1986",
+  "title": "Optimal Taxation of Capital Income in General Equilibrium with Infinite Lives, Econometrica 54(3)",
+  "author": "Christophe Chamley",
+  "year": 1986,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "lucas-stokey-1983",
+  "title": "Optimal Fiscal and Monetary Policy in an Economy without Capital, Journal of Monetary Economics 12(1)",
+  "author": "Robert E. Lucas Jr., Nancy L. Stokey",
+  "year": 1983,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]
