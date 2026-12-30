@@ -1,0 +1,482 @@
+{
+ "id": "no-arbitrage-ftap",
+ "layer": 2,
+ "module": "2.9",
+ "order": 1,
+ "title": {
+  "vi": "Không có arbitrage và định lý cơ bản của định giá tài sản",
+  "en": "No arbitrage and the fundamental theorem of asset pricing"
+ },
+ "hook": {
+  "vi": "Không biết ai ngại rủi ro tới đâu, cũng không biết cổ phiếu có mấy phần khả năng tăng, vẫn tính được giá của một quyền chọn. Điều gì làm được việc đó?",
+  "en": "An option can be priced without knowing how risk averse anyone is, or how likely the stock is to rise. What makes this possible?"
+ },
+ "intuition": {
+  "vi": "Một danh mục không tốn tiền, không bao giờ lỗ và có lúc lãi thì ai cũng muốn mua thêm mãi, nên giá như vậy không đứng yên được. Chỉ cần cấm loại danh mục này, mọi giá đã phải theo một khuôn: mỗi trạng thái có một giá dương, và giá của một tài sản là tổng số tiền nó trả nhân với giá của từng trạng thái.\n\nChia các giá trạng thái cho tổng của chúng thì được một bộ số trông như xác suất. Dưới bộ đó, mọi tài sản có cùng lợi suất kỳ vọng. Đây là một cách viết giá, không phải dự báo: trạng thái xấu có trọng số cao vì tiền ở đó quý hơn. Nếu các tài sản trải hết các trạng thái, bộ giá là duy nhất. Nếu không, giá của một khoản thu mới chỉ bị kẹp giữa chi phí của hai danh mục phòng hộ.",
+  "en": "Everyone would want ever more of a portfolio that costs nothing, never loses and sometimes gains, so such prices cannot stand. Ruling out these portfolios is enough to force all prices into one pattern: each state has a positive price, and the price of an asset is the sum of what it pays times the price of each state.\n\nDivide the state prices by their sum and they look like probabilities. Under them every asset has the same expected return. This is a way of writing prices, not a forecast: bad states get a high weight because money is worth more there. If the assets span the states, the state prices are unique. If not, the price of a new payoff is only confined between the costs of two hedging portfolios."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "thị trường một kỳ",
+    "en": "one-period market"
+   },
+   "text": {
+    "vi": "Trạng thái $s=1,\\dots,S$ có xác suất $P_s>0$. Có $J$ tài sản, giá hôm nay $q\\in\\mathbb{R}^J$. Tài sản $j$ trả $D_{sj}$ ở trạng thái $s$ ngày mai; $D$ là ma trận $S\\times J$, cột $j$ là $D_j$. Danh mục $\\theta\\in\\mathbb{R}^J$ (bán khống được) tốn $q\\cdot\\theta$ và trả $D\\theta\\in\\mathbb{R}^S$. Có **tài sản phi rủi ro** nếu một danh mục trả $\\mathbf 1=(1,\\dots,1)$. Thị trường **đầy đủ** nếu $\\operatorname{rank}D=S$.",
+    "en": "States $s=1,\\dots,S$ have probabilities $P_s>0$. There are $J$ assets with prices $q\\in\\mathbb{R}^J$ today. Asset $j$ pays $D_{sj}$ in state $s$ tomorrow; $D$ is an $S\\times J$ matrix with columns $D_j$. A portfolio $\\theta\\in\\mathbb{R}^J$ (short sales allowed) costs $q\\cdot\\theta$ and pays $D\\theta\\in\\mathbb{R}^S$. There is a **riskless asset** if some portfolio pays $\\mathbf 1=(1,\\dots,1)$. The market is **complete** if $\\operatorname{rank}D=S$."
+   }
+  },
+  {
+   "term": {
+    "vi": "arbitrage",
+    "en": "arbitrage"
+   },
+   "text": {
+    "vi": "Danh mục $\\theta$ với $q\\cdot\\theta\\le0$, $D\\theta\\ge0$, và ít nhất một trong $S+1$ bất đẳng thức này là chặt.",
+    "en": "A portfolio $\\theta$ with $q\\cdot\\theta\\le0$ and $D\\theta\\ge0$, where at least one of these $S+1$ inequalities is strict."
+   }
+  },
+  {
+   "term": {
+    "vi": "giá trạng thái, nhân tử chiết khấu, xác suất trung hòa rủi ro",
+    "en": "state prices, discount factor, risk-neutral probability"
+   },
+   "text": {
+    "vi": "Giá trạng thái là $\\pi\\in\\mathbb{R}^S$ với $q=D^\\top\\pi$. Nhân tử chiết khấu ngẫu nhiên (SDF) là biến ngẫu nhiên $m$ với $q_j=E_P[mD_j]$ với mọi $j$. $Q$ là xác suất trung hòa rủi ro nếu $Q_s>0$ với mọi $s$ và có số $R_f>0$ với $q_j=E_Q[D_j]/R_f$ với mọi $j$.",
+    "en": "State prices are a $\\pi\\in\\mathbb{R}^S$ with $q=D^\\top\\pi$. A stochastic discount factor (SDF) is a random variable $m$ with $q_j=E_P[mD_j]$ for all $j$. $Q$ is a risk-neutral probability if $Q_s>0$ for all $s$ and there is a number $R_f>0$ with $q_j=E_Q[D_j]/R_f$ for all $j$."
+   }
+  },
+  {
+   "term": {
+    "vi": "cây sự kiện",
+    "en": "event tree"
+   },
+   "text": {
+    "vi": "$\\Omega$ hữu hạn, $P(\\omega)>0$, thông tin $\\mathcal F_0\\subseteq\\dots\\subseteq\\mathcal F_T$ với $\\mathcal F_0$ tầm thường. $J$ tài sản có cổ tức $d_t\\in\\mathbb{R}^J$ và giá sau cổ tức $q_t\\in\\mathbb{R}^J$, đo được theo $\\mathcal F_t$, $q_T=0$. Danh mục $\\theta_t$ chọn ở ngày $t$ theo $\\mathcal F_t$ và nắm tới $t+1$, $\\theta_{-1}=\\theta_T=0$, tạo dòng tiền $c_t=\\theta_{t-1}\\cdot(q_t+d_t)-\\theta_t\\cdot q_t$. Arbitrage là chiến lược có $c_t\\ge0$ với mọi $t$ và $c\\ne0$. $E_t$ là kỳ vọng theo $P$ khi biết $\\mathcal F_t$.",
+    "en": "$\\Omega$ is finite, $P(\\omega)>0$, information is $\\mathcal F_0\\subseteq\\dots\\subseteq\\mathcal F_T$ with $\\mathcal F_0$ trivial. $J$ assets have dividends $d_t\\in\\mathbb{R}^J$ and ex-dividend prices $q_t\\in\\mathbb{R}^J$, measurable with respect to $\\mathcal F_t$, $q_T=0$. A portfolio $\\theta_t$ is chosen at date $t$ given $\\mathcal F_t$ and held until $t+1$, $\\theta_{-1}=\\theta_T=0$, and gives the cash flow $c_t=\\theta_{t-1}\\cdot(q_t+d_t)-\\theta_t\\cdot q_t$. An arbitrage is a strategy with $c_t\\ge0$ for all $t$ and $c\\ne0$. $E_t$ is the expectation under $P$ given $\\mathcal F_t$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Định lý cơ bản, một kỳ.** Các mệnh đề sau tương đương:\n\n(i) không có arbitrage;\n\n(ii) có giá trạng thái $\\pi\\gg0$;\n\n(iii) có SDF $m$ với $m_s>0$ với mọi $s$;\n\n(iv) có hàm $U:\\mathbb{R}^{1+S}\\to\\mathbb{R}$ lõm, tăng chặt theo từng biến, mà $\\max_\\theta U(-q\\cdot\\theta,D\\theta)$ có nghiệm.\n\nNếu có tài sản phi rủi ro, chúng tương đương với: (v) có xác suất trung hòa rủi ro $Q$. Khi đó mỗi $\\pi$ ở (ii) ứng với một $Q$: $R_f=1/\\sum_s\\pi_s$ (chung cho mọi $\\pi$), $Q_s=R_f\\pi_s$ và $dQ/dP=R_fm$.\n\n(b) **Duy nhất.** Khi không có arbitrage, thị trường đầy đủ khi và chỉ khi chỉ có một $\\pi\\gg0$ với $q=D^\\top\\pi$.\n\n(c) **Khoản thu chưa có giá.** Cho không có arbitrage và có danh mục trả dương ở mọi trạng thái. Với $x\\in\\mathbb{R}^S$ đặt\n$$\\bar q(x)=\\min\\{q\\cdot\\theta:D\\theta\\ge x\\},\\qquad\\underline q(x)=\\max\\{q\\cdot\\theta:D\\theta\\le x\\}.$$\nHai giá trị này đạt được, và $\\bar q(x)=\\max\\{\\pi\\cdot x:\\pi\\ge0,\\,D^\\top\\pi=q\\}$, $\\underline q(x)=\\min\\{\\pi\\cdot x:\\pi\\ge0,\\,D^\\top\\pi=q\\}$. Thêm tài sản trả $x$ với giá $p$ vào thị trường. Nếu $x\\in\\operatorname{im}D$, không có arbitrage khi và chỉ khi $p=\\underline q(x)=\\bar q(x)$. Nếu $x\\notin\\operatorname{im}D$, không có arbitrage khi và chỉ khi $\\underline q(x)<p<\\bar q(x)$.\n\n(d) **Nhiều kỳ.** Trên cây sự kiện, không có arbitrage khi và chỉ khi có quá trình $M_t>0$ đo được theo $\\mathcal F_t$, $M_0=1$, với\n$$q_t=E_t\\Big[\\frac{M_{t+1}}{M_t}(q_{t+1}+d_{t+1})\\Big],\\quad t<T.\\qquad\\text{(1)}$$\nKhi đó $q_t=E_t\\sum_{\\tau=t+1}^T\\frac{M_\\tau}{M_t}d_\\tau$. Giả sử thêm rằng ở mỗi ngày $t<T$ còn mua bán được trái phiếu một kỳ, giá $1/R_{f,t}>0$, trả $1$ ở ngày $t+1$. Đặt $B_0=1$, $B_{t+1}=B_tR_{f,t}$. Không có arbitrage khi và chỉ khi có $Q$ tương đương với $P$ sao cho $\\frac{q_t}{B_t}+\\sum_{\\tau\\le t}\\frac{d_\\tau}{B_\\tau}$ là martingale theo $Q$. Với không gian xác suất bất kỳ và hữu hạn kỳ, điều này vẫn đúng (Dalang, Morton và Willinger 1990). (Câu cuối: trích dẫn.)\n\n(e) **Nhị thức và Black–Scholes.** Cổ phiếu có giá đầu $S_0>0$ và không trả cổ tức trước ngày cuối; mỗi bước giá nhân với $u$ hoặc $l$, $0<l<u$, cả hai có xác suất dương; lãi suất gộp mỗi bước là $R>0$. Không có arbitrage khi và chỉ khi $l<R<u$. Khi đó mọi khoản trả ở ngày cuối dựng lại được, và theo $Q$ các bước độc lập với xác suất tăng $\\kappa=\\frac{R-l}{u-l}$. Cho $u=e^{\\nu\\sqrt h}$, $l=1/u$, $R=e^{rh}$, $h=T/n$, $\\nu>0$. Khi $n\\to\\infty$, giá quyền chọn mua kiểu Âu với giá thực hiện $K>0$, đáo hạn $T$ tiến tới\n$$C=S_0\\Phi(z_1)-Ke^{-rT}\\Phi(z_2),\\qquad z_1=\\frac{\\ln(S_0/K)+(r+\\frac{\\nu^2}2)T}{\\nu\\sqrt T},\\quad z_2=z_1-\\nu\\sqrt T.$$",
+  "en": "(a) **Fundamental theorem, one period.** The following are equivalent:\n\n(i) there is no arbitrage;\n\n(ii) there are state prices $\\pi\\gg0$;\n\n(iii) there is an SDF $m$ with $m_s>0$ for all $s$;\n\n(iv) there is a concave $U:\\mathbb{R}^{1+S}\\to\\mathbb{R}$, strictly increasing in each variable, such that $\\max_\\theta U(-q\\cdot\\theta,D\\theta)$ has a solution.\n\nIf there is a riskless asset they are equivalent to: (v) there is a risk-neutral probability $Q$. Then each $\\pi$ in (ii) corresponds to one $Q$: $R_f=1/\\sum_s\\pi_s$ (the same for all $\\pi$), $Q_s=R_f\\pi_s$ and $dQ/dP=R_fm$.\n\n(b) **Uniqueness.** When there is no arbitrage, the market is complete if and only if there is only one $\\pi\\gg0$ with $q=D^\\top\\pi$.\n\n(c) **Payoffs without a price.** Let there be no arbitrage and let some portfolio pay a positive amount in every state. For $x\\in\\mathbb{R}^S$ put\n$$\\bar q(x)=\\min\\{q\\cdot\\theta:D\\theta\\ge x\\},\\qquad\\underline q(x)=\\max\\{q\\cdot\\theta:D\\theta\\le x\\}.$$\nBoth are attained, and $\\bar q(x)=\\max\\{\\pi\\cdot x:\\pi\\ge0,\\,D^\\top\\pi=q\\}$, $\\underline q(x)=\\min\\{\\pi\\cdot x:\\pi\\ge0,\\,D^\\top\\pi=q\\}$. Add to the market an asset that pays $x$ at price $p$. If $x\\in\\operatorname{im}D$, there is no arbitrage if and only if $p=\\underline q(x)=\\bar q(x)$. If $x\\notin\\operatorname{im}D$, there is no arbitrage if and only if $\\underline q(x)<p<\\bar q(x)$.\n\n(d) **Many periods.** On an event tree there is no arbitrage if and only if there is a process $M_t>0$, measurable with respect to $\\mathcal F_t$, $M_0=1$, with\n$$q_t=E_t\\Big[\\frac{M_{t+1}}{M_t}(q_{t+1}+d_{t+1})\\Big],\\quad t<T.\\qquad\\text{(1)}$$\nThen $q_t=E_t\\sum_{\\tau=t+1}^T\\frac{M_\\tau}{M_t}d_\\tau$. Suppose in addition that at each date $t<T$ a one-period bond is traded that costs $1/R_{f,t}>0$ and pays $1$ at date $t+1$. Put $B_0=1$, $B_{t+1}=B_tR_{f,t}$. There is no arbitrage if and only if there is a $Q$ equivalent to $P$ such that $\\frac{q_t}{B_t}+\\sum_{\\tau\\le t}\\frac{d_\\tau}{B_\\tau}$ is a martingale under $Q$. This remains true on every probability space when there are finitely many dates (Dalang, Morton and Willinger 1990). (Last sentence: cited.)\n\n(e) **Binomial trees and Black–Scholes.** A stock starts at a price $S_0>0$ and pays no dividend before the last date; at each step its price is multiplied by $u$ or $l$, $0<l<u$, both with positive probability; the gross interest rate per step is $R>0$. There is no arbitrage if and only if $l<R<u$. Then every payoff at the last date can be replicated, and under $Q$ the steps are independent with probability $\\kappa=\\frac{R-l}{u-l}$ of a rise. Let $u=e^{\\nu\\sqrt h}$, $l=1/u$, $R=e^{rh}$, $h=T/n$, $\\nu>0$. As $n\\to\\infty$ the price of a European call with strike $K>0$ and maturity $T$ tends to\n$$C=S_0\\Phi(z_1)-Ke^{-rT}\\Phi(z_2),\\qquad z_1=\\frac{\\ln(S_0/K)+(r+\\frac{\\nu^2}2)T}{\\nu\\sqrt T},\\quad z_2=z_1-\\nu\\sqrt T.$$"
+ },
+ "conditions": [
+  {
+   "viz_key": "arbitrage",
+   "cond": {
+    "vi": "Không có arbitrage",
+    "en": "No arbitrage"
+   },
+   "role": {
+    "vi": "Buộc giá trạng thái dương **chặt**. Nếu chỉ cấm danh mục có chi phí âm và không bao giờ phải trả tiền, bổ đề Farkas chỉ cho $\\pi\\ge0$.",
+    "en": "It forces the state prices to be **strictly** positive. If only portfolios with a negative cost and no negative payoff are ruled out, the Farkas lemma gives just $\\pi\\ge0$."
+   },
+   "counterexample": {
+    "vi": "Hai trạng thái. Trái phiếu giá $0{,}8$ trả $(1,1)$. Cổ phiếu giá $6{,}4$ trả $(8,2)$. Nghiệm duy nhất của $q=D^\\top\\pi$ là $\\pi=(0{,}8;\\,0)$: không âm, nhưng không dương chặt. Bán khống một cổ phiếu và mua $8$ trái phiếu: tốn $-6{,}4+6{,}4=0$, trả $(0,6)$. Đó là arbitrage.",
+    "en": "Two states. A bond costs $0.8$ and pays $(1,1)$. A stock costs $6.4$ and pays $(8,2)$. The only solution of $q=D^\\top\\pi$ is $\\pi=(0.8,\\,0)$: nonnegative, but not strictly positive. Short one stock and buy $8$ bonds: the cost is $-6.4+6.4=0$ and the payoff is $(0,6)$. This is an arbitrage."
+   },
+   "weaker": {
+    "vi": "Luật một giá (hai danh mục trả như nhau có cùng giá) yếu hơn hẳn. Nó tương đương với có một $\\pi$ nào đó, dấu bất kỳ, với $q=D^\\top\\pi$ (thẻ Hạng và hạt nhân, phần (b)). Với giá cổ phiếu $7$, luật một giá vẫn đúng, $\\pi=(0{,}9;\\,-0{,}1)$, nhưng có arbitrage.",
+    "en": "The law of one price (two portfolios with the same payoff have the same price) is strictly weaker. It is equivalent to the existence of some $\\pi$, of any sign, with $q=D^\\top\\pi$ (card on rank and kernel, part (b)). With a stock price of $7$ the law of one price still holds, $\\pi=(0.9,\\,-0.1)$, but there is an arbitrage."
+   }
+  },
+  {
+   "viz_key": "complete",
+   "cond": {
+    "vi": "Thị trường đầy đủ (cho tính duy nhất)",
+    "en": "Complete markets (for uniqueness)"
+   },
+   "role": {
+    "vi": "Không còn hướng nào để đổi giá trạng thái mà giữ nguyên giá của các tài sản đang có.",
+    "en": "No direction is left in which the state prices can move without changing the prices of the traded assets."
+   },
+   "counterexample": {
+    "vi": "Thêm trạng thái giữa: cổ phiếu giá $4$ trả $(8,4,2)$, trái phiếu giá $0{,}8$. Mọi $\\pi=(0{,}2+\\tfrac t2,\\ 0{,}6-\\tfrac{3t}2,\\ t)$ với $0<t<0{,}4$ đều khớp hai giá này. Quyền chọn mua với giá thực hiện $5$ trả $(3,0,0)$, nên giá $3\\pi_1$ có thể là số bất kỳ giữa $0{,}6$ và $1{,}2$.",
+    "en": "Add a middle state: the stock costs $4$ and pays $(8,4,2)$, the bond costs $0.8$. Every $\\pi=(0.2+\\tfrac t2,\\ 0.6-\\tfrac{3t}2,\\ t)$ with $0<t<0.4$ fits these two prices. A call with strike $5$ pays $(3,0,0)$, so its price $3\\pi_1$ can be any number between $0.6$ and $1.2$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Giao dịch không ma sát: bán khống được, không phí",
+    "en": "Frictionless trading: short sales allowed, no costs"
+   },
+   "role": {
+    "vi": "Tập các danh mục là một không gian véctơ, nên giá là hàm tuyến tính của khoản thu.",
+    "en": "The portfolios form a vector space, so the price is a linear function of the payoff."
+   },
+   "counterexample": {
+    "vi": "Trái phiếu giá $0{,}8$ trả $(1,1)$, cổ phiếu giá $7$ trả $(8,2)$, cấm bán khống cổ phiếu. Muốn không lỗ ở trạng thái thứ hai, người mua $\\theta\\ge0$ cổ phiếu vay nhiều nhất $2\\theta$ trái phiếu, nên tốn ít nhất $7\\theta-1{,}6\\theta\\ge0$. Không có arbitrage, nhưng $\\pi=(0{,}9;\\,-0{,}1)$ là nghiệm duy nhất.",
+    "en": "The bond costs $0.8$ and pays $(1,1)$, the stock costs $7$ and pays $(8,2)$, and the stock cannot be sold short. To avoid a loss in the second state, a buyer of $\\theta\\ge0$ stocks can owe at most $2\\theta$ bonds, so the cost is at least $7\\theta-1.6\\theta\\ge0$. There is no arbitrage, but $\\pi=(0.9,\\,-0.1)$ is the only solution."
+   },
+   "weaker": {
+    "vi": "Khi cấm bán khống các tài sản $j\\in J_1$, không có arbitrage khi và chỉ khi có $\\pi\\gg0$ với $q_j=\\pi\\cdot D_j$ với $j\\notin J_1$ và $q_j\\ge\\pi\\cdot D_j$ với $j\\in J_1$. Chứng minh như bước 1, thêm các bất đẳng thức $\\theta_j\\ge0$ vào hệ. Giá có thể cao hơn giá trị chiết khấu, không thể thấp hơn.",
+    "en": "When the assets $j\\in J_1$ cannot be sold short, there is no arbitrage if and only if there is $\\pi\\gg0$ with $q_j=\\pi\\cdot D_j$ for $j\\notin J_1$ and $q_j\\ge\\pi\\cdot D_j$ for $j\\in J_1$. The proof is that of step 1 with the inequalities $\\theta_j\\ge0$ added to the system. The price can exceed the discounted value but cannot fall below it."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Hữu hạn trạng thái, hữu hạn kỳ",
+    "en": "Finitely many states and dates"
+   },
+   "role": {
+    "vi": "Để dùng được bổ đề Farkas ở bước 1, và để mọi tổng ở bước 5 hữu hạn.",
+    "en": "It allows the Farkas lemma in step 1 and makes every sum in step 5 finite."
+   },
+   "counterexample": {
+    "vi": "Tung đồng xu công bằng vô hạn lần, lãi suất $0$, cược $1,2,4,\\dots$ tới lần thắng đầu tiên rồi dừng. Tiền lãi ròng là $1$ với xác suất $1$, dù mỗi ván là công bằng, tức $Q=P$ là độ đo martingale. Chiều từ martingale tới không có arbitrage hỏng.",
+    "en": "Toss a fair coin infinitely often at interest rate $0$, stake $1,2,4,\\dots$ until the first win and then stop. The net gain is $1$ with probability $1$ although every round is fair, so that $Q=P$ is a martingale measure. The direction from martingales to no arbitrage fails."
+   },
+   "weaker": {
+    "vi": "Vô hạn trạng thái và hữu hạn kỳ: xem câu cuối của (d). Thời gian liên tục cần một điều kiện mạnh hơn không có arbitrage, gọi là no free lunch with vanishing risk (Delbaen và Schachermayer). (Trích dẫn.)",
+    "en": "Infinitely many states with finitely many dates: see the last sentence of (d). Continuous time needs a condition stronger than no arbitrage, called no free lunch with vanishing risk (Delbaen and Schachermayer). (Cited.)"
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Arbitrage là nghiệm của một hệ bất đẳng thức tuyến tính. Với mỗi bất đẳng thức chặt, Farkas cho một bộ hệ số không âm; cộng $S+1$ bộ lại thì được giá trạng thái dương chặt. (b) là đại số tuyến tính, (c) là đối ngẫu tuyến tính. (d) ghép các giá trạng thái một kỳ dọc theo cây. (e) giải hai phương trình ở mỗi nút, rồi cho số bước tiến tới vô hạn bằng định lý giới hạn trung tâm cho tổng của các bước.",
+  "en": "An arbitrage solves a system of linear inequalities. For each strict inequality the Farkas lemma gives a set of nonnegative coefficients; adding the $S+1$ sets gives strictly positive state prices. (b) is linear algebra and (c) is linear programming duality. (d) glues one-period state prices along the tree. (e) solves two equations at each node and lets the number of steps grow, with a central limit argument for the sum of the steps."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (i) $\\Rightarrow$ (ii).",
+    "en": "**Step 1.** (i) $\\Rightarrow$ (ii)."
+   },
+   "argument": {
+    "vi": "Gọi $A$ là ma trận $(S+1)\\times J$ có hàng $a_0=-q^\\top$ và $S$ hàng của $D$. Không có arbitrage nghĩa là với mỗi $k=0,\\dots,S$, hệ $A\\theta\\ge0$, $a_k\\theta>0$ vô nghiệm. Dùng thẻ Bổ đề Farkas, phần (c), với ma trận $-A$ và véctơ $-a_k^\\top$: có $y^k\\ge0$ với $A^\\top y^k+a_k^\\top=0$, tức $A^\\top(y^k+e_k)=0$. Cộng theo $k$: $z=\\sum_k(y^k+e_k)\\gg0$ và $A^\\top z=0$. Viết ra: $z_0q=D^\\top(z_1,\\dots,z_S)^\\top$. Đặt $\\pi_s=z_s/z_0>0$.",
+    "en": "Let $A$ be the $(S+1)\\times J$ matrix whose rows are $a_0=-q^\\top$ and the $S$ rows of $D$. No arbitrage means that for each $k=0,\\dots,S$ the system $A\\theta\\ge0$, $a_k\\theta>0$ has no solution. Use the card on the Farkas lemma, part (c), with the matrix $-A$ and the vector $-a_k^\\top$: there is $y^k\\ge0$ with $A^\\top y^k+a_k^\\top=0$, that is $A^\\top(y^k+e_k)=0$. Add over $k$: $z=\\sum_k(y^k+e_k)\\gg0$ and $A^\\top z=0$. Written out, $z_0q=D^\\top(z_1,\\dots,z_S)^\\top$. Put $\\pi_s=z_s/z_0>0$."
+   },
+   "uses": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** Phần còn lại của (a).",
+    "en": "**Step 2.** The rest of (a)."
+   },
+   "argument": {
+    "vi": "(ii) $\\Rightarrow$ (iv): đặt $U(c_0,c)=-e^{-c_0}-\\sum_s\\pi_se^{-c_s}$, lõm và tăng chặt. Hàm $\\theta\\mapsto U(-q\\cdot\\theta,D\\theta)$ lõm, có gradient tại $\\theta=0$ là $-q+D^\\top\\pi=0$. Vậy $\\theta=0$ là nghiệm. (iv) $\\Rightarrow$ (i): cộng một arbitrage vào nghiệm làm $U$ tăng chặt, vô lý.\n\n(ii) $\\iff$ (iii): $m_s=\\pi_s/P_s$, vì $P_s>0$.\n\n(ii) $\\Rightarrow$ (v): cho $D\\theta^0=\\mathbf 1$. Giá của danh mục này là $q\\cdot\\theta^0=\\pi\\cdot\\mathbf 1>0$. Đặt $R_f=1/\\sum_s\\pi_s$ và $Q_s=R_f\\pi_s$: các số dương có tổng $1$, và $D^\\top Q=R_fq$. (v) $\\Rightarrow$ (ii): $\\pi=Q/R_f$. Tỷ số $Q_s/P_s=R_fm_s$ là đạo hàm Radon–Nikodym $dQ/dP$.",
+    "en": "(ii) $\\Rightarrow$ (iv): let $U(c_0,c)=-e^{-c_0}-\\sum_s\\pi_se^{-c_s}$, concave and strictly increasing. The function $\\theta\\mapsto U(-q\\cdot\\theta,D\\theta)$ is concave with gradient $-q+D^\\top\\pi=0$ at $\\theta=0$. So $\\theta=0$ is a solution. (iv) $\\Rightarrow$ (i): adding an arbitrage to the solution strictly raises $U$, which is impossible.\n\n(ii) $\\iff$ (iii): $m_s=\\pi_s/P_s$, since $P_s>0$.\n\n(ii) $\\Rightarrow$ (v): let $D\\theta^0=\\mathbf 1$. This portfolio costs $q\\cdot\\theta^0=\\pi\\cdot\\mathbf 1>0$. Put $R_f=1/\\sum_s\\pi_s$ and $Q_s=R_f\\pi_s$: positive numbers with sum $1$, and $D^\\top Q=R_fq$. (v) $\\Rightarrow$ (ii): $\\pi=Q/R_f$. The ratio $Q_s/P_s=R_fm_s$ is the Radon–Nikodym derivative $dQ/dP$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b).",
+    "en": "**Step 3.** (b)."
+   },
+   "argument": {
+    "vi": "Đặt $\\Pi=\\{\\pi\\gg0:D^\\top\\pi=q\\}$, khác rỗng theo (a). Nếu $\\operatorname{rank}D=S$ thì $\\ker D^\\top=\\{0\\}$, nên $\\Pi$ có một phần tử. Nếu $\\operatorname{rank}D<S$, có $k\\ne0$ với $D^\\top k=0$, và $\\pi+\\varepsilon k\\in\\Pi$ với mọi $\\pi\\in\\Pi$ và $|\\varepsilon|$ đủ nhỏ.",
+    "en": "Let $\\Pi=\\{\\pi\\gg0:D^\\top\\pi=q\\}$, nonempty by (a). If $\\operatorname{rank}D=S$ then $\\ker D^\\top=\\{0\\}$, so $\\Pi$ has one element. If $\\operatorname{rank}D<S$ there is $k\\ne0$ with $D^\\top k=0$, and $\\pi+\\varepsilon k\\in\\Pi$ for every $\\pi\\in\\Pi$ and small $|\\varepsilon|$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (c).",
+    "en": "**Step 4.** (c)."
+   },
+   "argument": {
+    "vi": "*Đối ngẫu.* Bài toán $\\max\\pi\\cdot x$ với $\\pi\\ge0$, $D^\\top\\pi=q$ có dạng (P) của thẻ Đối ngẫu tuyến tính khi thay đẳng thức bằng hai bất đẳng thức. Đối ngẫu của nó là $\\min q\\cdot\\theta$ với $D\\theta\\ge x$, trong đó $\\theta$ là hiệu của hai véctơ nhân tử không âm. Bài toán gốc có điểm khả thi vì $\\Pi\\ne\\emptyset$. Nếu $D\\theta^0\\gg0$, một bội đủ lớn của $\\theta^0$ thỏa $D\\theta\\ge x$, nên theo đối ngẫu yếu mục tiêu gốc bị chặn trên. Đối ngẫu mạnh cho cả hai có nghiệm và hai giá trị bằng nhau. Đổi $x$ thành $-x$ được phần về $\\underline q$.\n\n*Giá dương chặt.* Nếu $\\pi\\ge0$, $D^\\top\\pi=q$ và $\\pi'\\in\\Pi$ thì $(1-\\varepsilon)\\pi+\\varepsilon\\pi'\\in\\Pi$ với $\\varepsilon\\in(0,1]$. Cho $\\varepsilon\\to0$: $\\bar q(x)=\\sup_{\\pi\\in\\Pi}\\pi\\cdot x$, và $\\underline q(x)=\\inf_{\\pi\\in\\Pi}\\pi\\cdot x$.\n\n*Khoảng giá.* Theo (a) áp dụng cho thị trường có thêm $x$, giá $p$ không tạo arbitrage khi và chỉ khi $p=\\pi\\cdot x$ với một $\\pi\\in\\Pi$. Nếu $x=D\\theta$ thì $\\pi\\cdot x=q\\cdot\\theta$ với mọi $\\pi\\in\\Pi$. Nếu $x\\notin\\operatorname{im}D$, theo thẻ Hạng và hạt nhân, phần (b), có $k\\in\\ker D^\\top$ với $k\\cdot x\\ne0$. Từ mỗi $\\pi\\in\\Pi$, đi một bước nhỏ theo $k$ hoặc $-k$ vẫn ở trong $\\Pi$ và làm $\\pi\\cdot x$ tăng hoặc giảm. $\\Pi$ lồi nên $\\{\\pi\\cdot x:\\pi\\in\\Pi\\}$ là một khoảng, và nó không chứa cận nào của mình. Đó là $(\\underline q(x),\\bar q(x))$.",
+    "en": "*Duality.* The problem $\\max\\pi\\cdot x$ subject to $\\pi\\ge0$, $D^\\top\\pi=q$ has the form (P) of the card on linear programming duality once the equality is replaced by two inequalities. Its dual is $\\min q\\cdot\\theta$ subject to $D\\theta\\ge x$, where $\\theta$ is the difference of two nonnegative multiplier vectors. The primal has a feasible point because $\\Pi\\ne\\emptyset$. If $D\\theta^0\\gg0$, a large multiple of $\\theta^0$ satisfies $D\\theta\\ge x$, so by weak duality the primal objective is bounded above. Strong duality gives solutions of both and equal values. Replace $x$ by $-x$ for the part on $\\underline q$.\n\n*Strictly positive prices.* If $\\pi\\ge0$, $D^\\top\\pi=q$ and $\\pi'\\in\\Pi$, then $(1-\\varepsilon)\\pi+\\varepsilon\\pi'\\in\\Pi$ for $\\varepsilon\\in(0,1]$. Let $\\varepsilon\\to0$: $\\bar q(x)=\\sup_{\\pi\\in\\Pi}\\pi\\cdot x$ and $\\underline q(x)=\\inf_{\\pi\\in\\Pi}\\pi\\cdot x$.\n\n*The interval.* By (a) applied to the market with $x$ added, a price $p$ creates no arbitrage if and only if $p=\\pi\\cdot x$ for some $\\pi\\in\\Pi$. If $x=D\\theta$, then $\\pi\\cdot x=q\\cdot\\theta$ for all $\\pi\\in\\Pi$. If $x\\notin\\operatorname{im}D$, by the card on rank and kernel, part (b), there is $k\\in\\ker D^\\top$ with $k\\cdot x\\ne0$. From any $\\pi\\in\\Pi$ a small step along $k$ or $-k$ stays in $\\Pi$ and raises or lowers $\\pi\\cdot x$. $\\Pi$ is convex, so $\\{\\pi\\cdot x:\\pi\\in\\Pi\\}$ is an interval, and it contains neither of its bounds. It is $(\\underline q(x),\\bar q(x))$."
+   },
+   "uses": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d): phương trình (1).",
+    "en": "**Step 5.** (d): equation (1)."
+   },
+   "argument": {
+    "vi": "*Đủ.* Cho $M$ thỏa (1). $\\theta_t$ đo được theo $\\mathcal F_t$, nên $E[M_t\\theta_t\\cdot q_t]=E[M_{t+1}\\theta_t\\cdot(q_{t+1}+d_{t+1})]$. Cộng theo $t$, các số hạng triệt tiêu: $\\sum_tE[M_tc_t]=0$ với mọi chiến lược. Nếu $c\\ge0$ và $c\\ne0$ thì tổng này dương. Vậy không có arbitrage.\n\n*Cần.* Xét một nút $\\eta$ ở ngày $t<T$, tức một biến cố nhỏ nhất, khác rỗng của $\\mathcal F_t$, và các nút kế tiếp $\\eta'$ ở ngày $t+1$. Tại $\\eta$ có một thị trường một kỳ: giá $q_t(\\eta)$, khoản trả $(q_{t+1}+d_{t+1})(\\eta')$. Một arbitrage ở đó, nắm từ $t$ tới $t+1$ và không làm gì ở nơi khác, là arbitrage của cả cây. Vậy theo (a) có $\\pi(\\eta')>0$ với $q_t(\\eta)=\\sum_{\\eta'}\\pi(\\eta')(q_{t+1}+d_{t+1})(\\eta')$. Đặt $M_0=1$ và $M_{t+1}(\\eta')=M_t(\\eta)\\,\\pi(\\eta')/P(\\eta'|\\eta)$. Đó là (1).\n\nLặp (1), dùng kỳ vọng lặp và $q_T=0$, được $q_t=E_t\\sum_{\\tau>t}\\frac{M_\\tau}{M_t}d_\\tau$.",
+    "en": "*Sufficiency.* Let $M$ satisfy (1). $\\theta_t$ is measurable with respect to $\\mathcal F_t$, so $E[M_t\\theta_t\\cdot q_t]=E[M_{t+1}\\theta_t\\cdot(q_{t+1}+d_{t+1})]$. Summed over $t$ the terms cancel: $\\sum_tE[M_tc_t]=0$ for every strategy. If $c\\ge0$ and $c\\ne0$ this sum is positive. So there is no arbitrage.\n\n*Necessity.* Take a node $\\eta$ at date $t<T$, that is a smallest nonempty event of $\\mathcal F_t$, and its successors $\\eta'$ at date $t+1$. At $\\eta$ there is a one-period market with prices $q_t(\\eta)$ and payoffs $(q_{t+1}+d_{t+1})(\\eta')$. An arbitrage there, held from $t$ to $t+1$ with no trade elsewhere, is an arbitrage on the whole tree. So by (a) there are $\\pi(\\eta')>0$ with $q_t(\\eta)=\\sum_{\\eta'}\\pi(\\eta')(q_{t+1}+d_{t+1})(\\eta')$. Put $M_0=1$ and $M_{t+1}(\\eta')=M_t(\\eta)\\,\\pi(\\eta')/P(\\eta'|\\eta)$. This is (1).\n\nIterating (1), with iterated expectations and $q_T=0$, gives $q_t=E_t\\sum_{\\tau>t}\\frac{M_\\tau}{M_t}d_\\tau$."
+   },
+   "uses": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (d): độ đo martingale.",
+    "en": "**Step 6.** (d): the martingale measure."
+   },
+   "argument": {
+    "vi": "Áp dụng (1) cho trái phiếu một kỳ: $M_t/R_{f,t}=E_t[M_{t+1}]$. Vì $R_{f,t}$ đã biết ở ngày $t$, $Z_t=M_tB_t$ thỏa $E_t[Z_{t+1}]=Z_t$: một martingale dương với $Z_0=1$. Đặt $dQ=Z_TdP$. Với $X$ đo được theo $\\mathcal F_{t+1}$ và $G\\in\\mathcal F_t$,\n$$E_Q[X1_G]=E[Z_{t+1}X1_G]=E\\big[E_t[Z_{t+1}X]1_G\\big]=E_Q\\Big[\\frac{E_t[Z_{t+1}X]}{Z_t}1_G\\Big],$$\nnên $E_Q[X|\\mathcal F_t]=E_t[Z_{t+1}X]/Z_t$. Lấy $X=(q_{t+1}+d_{t+1})/B_{t+1}$ và dùng (1): $E_Q\\big[\\frac{q_{t+1}+d_{t+1}}{B_{t+1}}\\big|\\mathcal F_t\\big]=\\frac{q_t}{B_t}$. Cộng $\\sum_{\\tau\\le t}\\frac{d_\\tau}{B_\\tau}$ vào hai vế được tính martingale. Ngược lại, cho $Q$, đặt $Z_t=E_t[dQ/dP]>0$ và $M_t=Z_t/B_t$; đọc ngược các đẳng thức trên được (1).",
+    "en": "Apply (1) to the one-period bond: $M_t/R_{f,t}=E_t[M_{t+1}]$. Since $R_{f,t}$ is known at date $t$, $Z_t=M_tB_t$ satisfies $E_t[Z_{t+1}]=Z_t$: a positive martingale with $Z_0=1$. Put $dQ=Z_TdP$. For $X$ measurable with respect to $\\mathcal F_{t+1}$ and $G\\in\\mathcal F_t$,\n$$E_Q[X1_G]=E[Z_{t+1}X1_G]=E\\big[E_t[Z_{t+1}X]1_G\\big]=E_Q\\Big[\\frac{E_t[Z_{t+1}X]}{Z_t}1_G\\Big],$$\nso $E_Q[X|\\mathcal F_t]=E_t[Z_{t+1}X]/Z_t$. Take $X=(q_{t+1}+d_{t+1})/B_{t+1}$ and use (1): $E_Q\\big[\\frac{q_{t+1}+d_{t+1}}{B_{t+1}}\\big|\\mathcal F_t\\big]=\\frac{q_t}{B_t}$. Adding $\\sum_{\\tau\\le t}\\frac{d_\\tau}{B_\\tau}$ to both sides gives the martingale property. Conversely, given $Q$, put $Z_t=E_t[dQ/dP]>0$ and $M_t=Z_t/B_t$; reading the equalities backwards gives (1)."
+   },
+   "uses": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 7.** (e): cây nhị thức.",
+    "en": "**Step 7.** (e): the binomial tree."
+   },
+   "argument": {
+    "vi": "Tại một nút có giá $S$, trái phiếu giá $1/R$ trả $1$ và cổ phiếu trả $uS$ hoặc $lS$ (ở bước cuối, khoản trả là cổ tức thanh lý). Hai phương trình $\\pi_u+\\pi_l=\\frac1R$ và $u\\pi_u+l\\pi_l=1$ cho $R\\pi_u=\\frac{R-l}{u-l}$, $R\\pi_l=\\frac{u-R}{u-l}$. Cả hai dương khi và chỉ khi $l<R<u$. Theo bước 5, điều này ở mọi nút tương đương với không có arbitrage trên cây. Ma trận trả ở mỗi nút khả nghịch vì $u\\ne l$, nên mọi khoản trả ở ngày cuối dựng lại được, từng bước ngược từ cuối về đầu. Xác suất tăng có điều kiện theo $Q$ là $\\kappa$ ở mọi nút, nên các bước độc lập.",
+    "en": "At a node with price $S$ a bond that costs $1/R$ pays $1$ and the stock pays $uS$ or $lS$ (at the last step the payoff is a liquidating dividend). The equations $\\pi_u+\\pi_l=\\frac1R$ and $u\\pi_u+l\\pi_l=1$ give $R\\pi_u=\\frac{R-l}{u-l}$, $R\\pi_l=\\frac{u-R}{u-l}$. Both are positive if and only if $l<R<u$. By step 5, this at every node is equivalent to no arbitrage on the tree. The payoff matrix at each node is invertible because $u\\ne l$, so every payoff at the last date can be replicated, working backwards step by step. The conditional probability of a rise under $Q$ is $\\kappa$ at every node, so the steps are independent."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 8.** (e): giới hạn.",
+    "en": "**Step 8.** (e): the limit."
+   },
+   "argument": {
+    "vi": "Với $n$ lớn, $\\nu\\sqrt h>|r|h$ nên $l<R<u$. Theo $Q$, $X_n=\\ln(S_n/S_0)=\\nu\\sqrt h\\sum_{i\\le n}\\xi_i$, với $\\xi_i=\\pm1$ độc lập, và\n$$2\\kappa_n-1=\\frac{e^{rh}-\\cosh(\\nu\\sqrt h)}{\\sinh(\\nu\\sqrt h)}=\\Big(r-\\frac{\\nu^2}2\\Big)\\frac{\\sqrt h}\\nu+O(h^{3/2}).$$\nHàm đặc trưng của một bước là $\\cos(y\\nu\\sqrt h)+i(2\\kappa_n-1)\\sin(y\\nu\\sqrt h)=1+h\\big[iy(r-\\frac{\\nu^2}2)-\\frac{y^2\\nu^2}2\\big]+O(h^2)$. Lũy thừa $n=T/h$ tiến tới hàm đặc trưng của $N\\big((r-\\frac{\\nu^2}2)T,\\nu^2T\\big)$. Theo định lý liên tục Lévy (trích dẫn), $X_n$ hội tụ theo phân phối tới biến chuẩn đó. Khoản trả của quyền chọn bán là $(K-S_n)^+=\\int_0^K1\\{S_n\\le s\\}\\,ds$, nên theo hội tụ bị chặn kỳ vọng của nó hội tụ tới giá trị ở giới hạn $S_T$. Với $Z\\sim N(0,1)$, $S_T\\le K\\iff Z\\le-z_2$, và $E[S_T1\\{S_T\\le K\\}]=S_0e^{rT}\\Phi(-z_1)$ (đưa về bình phương đủ). Vậy giá quyền chọn bán tiến tới $Ke^{-rT}\\Phi(-z_2)-S_0\\Phi(-z_1)$. Vì $(S-K)^+-(K-S)^+=S-K$, ở mọi $n$ giá mua trừ giá bán bằng $S_0-Ke^{-rT}$. Cộng lại được công thức.\n\nKiểm tra bằng số với $S_0=K=100$, $r=0{,}05$, $\\nu=0{,}2$, $T=1$: $n=1$ cho $12{,}16$; $n=10$ cho $10{,}25$; $n=100$ cho $10{,}43$; giới hạn là $10{,}45$.",
+    "en": "For large $n$, $\\nu\\sqrt h>|r|h$, so $l<R<u$. Under $Q$, $X_n=\\ln(S_n/S_0)=\\nu\\sqrt h\\sum_{i\\le n}\\xi_i$ with independent $\\xi_i=\\pm1$, and\n$$2\\kappa_n-1=\\frac{e^{rh}-\\cosh(\\nu\\sqrt h)}{\\sinh(\\nu\\sqrt h)}=\\Big(r-\\frac{\\nu^2}2\\Big)\\frac{\\sqrt h}\\nu+O(h^{3/2}).$$\nThe characteristic function of one step is $\\cos(y\\nu\\sqrt h)+i(2\\kappa_n-1)\\sin(y\\nu\\sqrt h)=1+h\\big[iy(r-\\frac{\\nu^2}2)-\\frac{y^2\\nu^2}2\\big]+O(h^2)$. Its power $n=T/h$ tends to the characteristic function of $N\\big((r-\\frac{\\nu^2}2)T,\\nu^2T\\big)$. By Lévy's continuity theorem (cited), $X_n$ converges in distribution to that normal variable. The payoff of a put is $(K-S_n)^+=\\int_0^K1\\{S_n\\le s\\}\\,ds$, so by bounded convergence its expectation converges to the value at the limit $S_T$. With $Z\\sim N(0,1)$, $S_T\\le K\\iff Z\\le-z_2$, and $E[S_T1\\{S_T\\le K\\}]=S_0e^{rT}\\Phi(-z_1)$ (complete the square). So the put price tends to $Ke^{-rT}\\Phi(-z_2)-S_0\\Phi(-z_1)$. As $(S-K)^+-(K-S)^+=S-K$, for every $n$ the call price minus the put price is $S_0-Ke^{-rT}$. Adding up gives the formula.\n\nA numerical check with $S_0=K=100$, $r=0.05$, $\\nu=0.2$, $T=1$: $n=1$ gives $12.16$; $n=10$ gives $10.25$; $n=100$ gives $10.43$; the limit is $10.45$."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Cox, Ross và Rubinstein (1979)",
+    "en": "Cox, Ross and Rubinstein (1979)"
+   },
+   "where": {
+    "vi": "Dùng (e): ở mỗi nút, dựng lại quyền chọn bằng cổ phiếu và tiền vay. Xác suất tăng thật không có mặt trong công thức. Hai nhà đầu tư nghĩ khác nhau về xác suất đó vẫn đồng ý về giá quyền chọn khi đã biết giá cổ phiếu, $u$, $l$ và $R$.",
+    "en": "This is (e): at each node the option is replicated with stock and borrowing. The actual probability of a rise does not appear in the formula. Two investors who disagree about it still agree on the option price, given the stock price, $u$, $l$ and $R$."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Du, Tepper và Verdelhan (2018)",
+    "en": "Du, Tepper and Verdelhan (2018)"
+   },
+   "where": {
+    "vi": "Gửi đô la trực tiếp, hoặc đổi sang ngoại tệ, gửi rồi khóa tỷ giá kỳ hạn, trả như nhau. Luật một giá đòi hai lãi suất bằng nhau (covered interest parity, CIP). Bài này tìm thấy chênh lệch lớn và kéo dài, không giải thích được bằng rủi ro tín dụng hay phí giao dịch, và mạnh hơn với hợp đồng nằm trên bảng cân đối ngân hàng ở cuối quý. (a) không sai: điều kiện không ma sát hỏng khi mở rộng bảng cân đối tốn chi phí.",
+    "en": "Lending dollars directly, or converting them, lending abroad and locking in the forward rate, pays the same. The law of one price requires equal interest rates (covered interest parity, CIP). The paper finds large and persistent gaps that credit risk and transaction costs do not explain, and that are stronger for contracts on bank balance sheets at the end of a quarter. (a) is not wrong: the condition of frictionless trading fails when a larger balance sheet is costly."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Cochrane và Saá-Requejo (2000)",
+    "en": "Cochrane and Saá-Requejo (2000)"
+   },
+   "where": {
+    "vi": "Khoảng giá ở (c) thường quá rộng để dùng. Bài này loại thêm các cơ hội có tỷ số Sharpe quá cao, tức đặt một cận trên cho độ biến động của $m$ (thẻ Không gian Hilbert, bài tập 3), và được khoảng hẹp hơn nằm trong $(\\underline q,\\bar q)$.",
+    "en": "The interval in (c) is often too wide to be useful. The paper also rules out opportunities with very high Sharpe ratios, which puts an upper bound on the volatility of $m$ (card on Hilbert spaces, exercise 3), and obtains a narrower interval inside $(\\underline q,\\bar q)$."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Coi $Q$ là niềm tin của thị trường.** $Q_s=R_fm_sP_s$ gộp xác suất với giá trị của tiền ở trạng thái $s$. $Q$ cao ở trạng thái xấu có thể vì xác suất cao, có thể vì tiền ở đó quý. Chỉ nhìn giá thì không tách được hai thứ.",
+   "en": "**Reading $Q$ as the beliefs of the market.** $Q_s=R_fm_sP_s$ mixes the probability with the value of money in state $s$. A high $Q$ in a bad state may come from a high probability or from money being scarce there. Prices alone do not separate the two."
+  },
+  {
+   "vi": "**Tưởng cần một tài sản cho mỗi kết cục cuối cùng.** Cây nhị thức $n$ bước có $2^n$ đường đi, nhưng hai tài sản là đủ, vì được giao dịch lại ở từng nút. Số cần so với số tài sản là số nhánh ở mỗi nút.",
+   "en": "**Thinking that one asset per final outcome is needed.** A binomial tree with $n$ steps has $2^n$ paths, yet two assets are enough because they are traded again at every node. The number of assets has to be compared with the number of branches at a node."
+  },
+  {
+   "vi": "**Thực hiện sớm quyền chọn mua kiểu Mỹ khi đang có lãi.** Trong mô hình ở (e) với $R\\ge1$, cổ phiếu không trả cổ tức trước ngày cuối. Khi còn $j$ bước, $(S_n-K)^+\\ge S_n-K$ nên quyền chọn mua kiểu Âu đáng giá ít nhất $S-KR^{-j}\\ge S-K$, số tiền nhận được nếu thực hiện ngay. Vậy giữ không bao giờ kém hơn, và quyền kiểu Mỹ có cùng giá với kiểu Âu. Lập luận hỏng khi có cổ tức ở giữa, và hỏng với quyền chọn bán: khi $R>1$ và $S$ gần $0$, nhận $K-S$ ngay tốt hơn chờ.",
+   "en": "**Exercising an American call early because it is in the money.** In the model of (e) with $R\\ge1$ the stock pays no dividend before the last date. With $j$ steps left, $(S_n-K)^+\\ge S_n-K$, so a European call is worth at least $S-KR^{-j}\\ge S-K$, which is what immediate exercise pays. Waiting is never worse, and the American call has the price of the European one. The argument fails with dividends on the way, and it fails for a put: when $R>1$ and $S$ is near $0$, taking $K-S$ now beats waiting."
+  }
+ ],
+ "prereqs": [
+  "farkas-lemma",
+  "lp-duality",
+  "fubini-radon-nikodym",
+  "martingales",
+  "arrow-debreu-securities"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Cổ phiếu giá $4$ ngày mai trả $8$ hoặc $2$. Trái phiếu giá $0{,}8$ trả $1$. (a) Tìm $\\pi$, $R_f$ và $Q$. (b) Định giá quyền chọn bán với giá thực hiện $5$ và tìm danh mục dựng lại nó. (c) Xác suất thật của giá $8$ là $0{,}7$. Tìm $m$. Lợi suất kỳ vọng của cổ phiếu và của quyền chọn bán là bao nhiêu?",
+    "en": "A stock that costs $4$ pays $8$ or $2$ tomorrow. A bond that costs $0.8$ pays $1$. (a) Find $\\pi$, $R_f$ and $Q$. (b) Price a put with strike $5$ and find the portfolio that replicates it. (c) The actual probability of $8$ is $0.7$. Find $m$. What are the expected returns of the stock and of the put?"
+   },
+   "hints": [
+    {
+     "vi": "$\\pi_1+\\pi_2=0{,}8$ và $8\\pi_1+2\\pi_2=4$.",
+     "en": "$\\pi_1+\\pi_2=0.8$ and $8\\pi_1+2\\pi_2=4$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\pi=(0{,}4;\\,0{,}4)$, $R_f=1/0{,}8=1{,}25$, $Q=(\\tfrac12,\\tfrac12)$.\n\n(b) Quyền chọn bán trả $(0,3)$, giá $3\\cdot0{,}4=1{,}2$. Danh mục: $\\frac{0-3}{8-2}=-\\tfrac12$ cổ phiếu và $4$ trái phiếu, trả $(4-4,\\ 4-1)=(0,3)$, tốn $-2+3{,}2=1{,}2$.\n\n(c) $m=(0{,}4/0{,}7;\\ 0{,}4/0{,}3)=(\\tfrac47,\\tfrac43)$, $E_P[m]=0{,}8$. Cổ phiếu: $(0{,}7\\cdot8+0{,}3\\cdot2)/4=1{,}55$, cao hơn $1{,}25$. Quyền chọn bán: $0{,}3\\cdot3/1{,}2=0{,}75$, thấp hơn $1{,}25$: nó trả tiền khi $m$ cao, giống bảo hiểm. Chiết khấu kỳ vọng thật của cổ phiếu cho $6{,}2/1{,}25=4{,}96$, không phải giá.",
+    "en": "(a) $\\pi=(0.4,\\,0.4)$, $R_f=1/0.8=1.25$, $Q=(\\tfrac12,\\tfrac12)$.\n\n(b) The put pays $(0,3)$ and costs $3\\cdot0.4=1.2$. The portfolio: $\\frac{0-3}{8-2}=-\\tfrac12$ stock and $4$ bonds, which pays $(4-4,\\ 4-1)=(0,3)$ and costs $-2+3.2=1.2$.\n\n(c) $m=(0.4/0.7,\\ 0.4/0.3)=(\\tfrac47,\\tfrac43)$, $E_P[m]=0.8$. Stock: $(0.7\\cdot8+0.3\\cdot2)/4=1.55$, above $1.25$. Put: $0.3\\cdot3/1.2=0.75$, below $1.25$: it pays when $m$ is high, like insurance. Discounting the actual expected payoff of the stock gives $6.2/1.25=4.96$, which is not the price."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Thị trường không đầy đủ.** Cổ phiếu giá $4$ trả $(8,4,2)$, trái phiếu giá $0{,}8$ trả $(1,1,1)$. (a) Tìm mọi giá trạng thái dương chặt. (b) Tìm khoảng giá không tạo arbitrage của quyền chọn mua với giá thực hiện $5$, và hai danh mục ứng với hai đầu khoảng. (c) Chỉ ra arbitrage khi quyền chọn có giá đúng bằng $1{,}2$. (d) Quyền chọn bắt đầu được giao dịch ở giá $1$. Tìm giá của quyền chọn bán với giá thực hiện $3$.",
+    "en": "**An incomplete market.** A stock costs $4$ and pays $(8,4,2)$, a bond costs $0.8$ and pays $(1,1,1)$. (a) Find all strictly positive state prices. (b) Find the interval of prices without arbitrage for a call with strike $5$, and the two portfolios behind the two ends. (c) Exhibit an arbitrage when the call costs exactly $1.2$. (d) The call starts trading at price $1$. Find the price of a put with strike $3$."
+   },
+   "hints": [
+    {
+     "vi": "(b) Đường thẳng $a+bS$ là khoản trả của $a$ trái phiếu và $b$ cổ phiếu. Vẽ ba điểm $(8,3)$, $(4,0)$, $(2,0)$.",
+     "en": "(b) A line $a+bS$ is the payoff of $a$ bonds and $b$ stocks. Draw the three points $(8,3)$, $(4,0)$, $(2,0)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đặt $\\pi_3=t$. Hai phương trình cho $\\pi_1=0{,}2+\\tfrac t2$, $\\pi_2=0{,}6-\\tfrac{3t}2$. Cả ba dương khi và chỉ khi $0<t<0{,}4$.\n\n(b) Giá $3\\pi_1=0{,}6+\\tfrac{3t}2$ chạy trên $(0{,}6;\\,1{,}2)$. Đầu trên: đường qua $(2,0)$ và $(8,3)$, tức $\\tfrac12$ cổ phiếu và $-1$ trái phiếu, trả $(3,1,0)\\ge(3,0,0)$, tốn $2-0{,}8=1{,}2$. Đầu dưới: đường qua $(4,0)$ và $(8,3)$, tức $\\tfrac34$ cổ phiếu và $-3$ trái phiếu, trả $(3,0,-1{,}5)\\le(3,0,0)$, tốn $3-2{,}4=0{,}6$.\n\n(c) Bán quyền chọn được $1{,}2$, mua danh mục đầu trên: tốn $0$, trả $(0,1,0)$.\n\n(d) $3\\pi_1=1$ cho $t=\\tfrac4{15}$. Quyền chọn bán trả $(0,0,1)$, giá $\\tfrac4{15}\\approx0{,}267$. Một quyền chọn đã làm thị trường đầy đủ.",
+    "en": "(a) Put $\\pi_3=t$. The two equations give $\\pi_1=0.2+\\tfrac t2$, $\\pi_2=0.6-\\tfrac{3t}2$. All three are positive if and only if $0<t<0.4$.\n\n(b) The price $3\\pi_1=0.6+\\tfrac{3t}2$ ranges over $(0.6,\\,1.2)$. Upper end: the line through $(2,0)$ and $(8,3)$, that is $\\tfrac12$ stock and $-1$ bond, pays $(3,1,0)\\ge(3,0,0)$ and costs $2-0.8=1.2$. Lower end: the line through $(4,0)$ and $(8,3)$, that is $\\tfrac34$ stock and $-3$ bonds, pays $(3,0,-1.5)\\le(3,0,0)$ and costs $3-2.4=0.6$.\n\n(c) Sell the call for $1.2$ and buy the upper portfolio: the cost is $0$ and the payoff is $(0,1,0)$.\n\n(d) $3\\pi_1=1$ gives $t=\\tfrac4{15}$. The put pays $(0,0,1)$ and costs $\\tfrac4{15}\\approx0.267$. One option has completed the market."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Đổi đơn vị đo giá.** Trên cây ở (d), $N_t>0$ là giá của một tài sản không trả cổ tức trước $T$ (ở $T$, $N_T$ và $X_T$ là khoản thanh lý). (a) Dựng $Q^N$ tương đương với $P$ sao cho $X_t/N_t$ là martingale theo $Q^N$ với mọi tài sản $X$ không trả cổ tức trước $T$. (b) Trong mô hình nhị thức $n$ bước, lấy $N=S$. Tìm xác suất tăng mỗi bước theo $Q^S$ và chứng minh $C=S_0Q^S(S_n>K)-KR^{-n}Q(S_n>K)$. (c) Qua giới hạn ở (e), $\\Phi(z_1)$ và $\\Phi(z_2)$ là xác suất gì?",
+    "en": "**Changing the unit of account.** On the tree of (d), $N_t>0$ is the price of an asset that pays no dividend before $T$ (at $T$, $N_T$ and $X_T$ are the liquidating payments). (a) Construct $Q^N$ equivalent to $P$ such that $X_t/N_t$ is a martingale under $Q^N$ for every asset $X$ without dividends before $T$. (b) In the binomial model with $n$ steps take $N=S$. Find the probability of a rise at each step under $Q^S$ and show that $C=S_0Q^S(S_n>K)-KR^{-n}Q(S_n>K)$. (c) In the limit of (e), which probabilities are $\\Phi(z_1)$ and $\\Phi(z_2)$?"
+   },
+   "hints": [
+    {
+     "vi": "(a) $N_t/(N_0B_t)$ là martingale dương theo $Q$, bắt đầu từ $1$. Dùng công thức kỳ vọng có điều kiện ở bước 6.",
+     "en": "(a) $N_t/(N_0B_t)$ is a positive martingale under $Q$ that starts at $1$. Use the formula for conditional expectations in step 6."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Đặt $L_t=\\frac{N_t}{N_0B_t}$ và $dQ^N=L_TdQ$. Như ở bước 6,\n$$E_{Q^N}\\Big[\\frac{X_T}{N_T}\\Big|\\mathcal F_t\\Big]=\\frac{1}{L_t}E_Q\\Big[L_T\\frac{X_T}{N_T}\\Big|\\mathcal F_t\\Big]=\\frac{N_0B_t}{N_t}\\cdot\\frac1{N_0}E_Q\\Big[\\frac{X_T}{B_T}\\Big|\\mathcal F_t\\Big]=\\frac{X_t}{N_t}.$$\nTiền gửi chỉ là một lựa chọn đơn vị đo.\n\n(b) Mỗi bước $L$ nhân với $u/R$ hoặc $l/R$, nên xác suất tăng là $\\kappa'=\\kappa u/R$ và xác suất giảm là $(1-\\kappa)l/R$, có tổng $1$ vì $\\kappa u+(1-\\kappa)l=R$. $C=R^{-n}E_Q[S_n1\\{S_n>K\\}]-KR^{-n}Q(S_n>K)$, và $R^{-n}E_Q[S_n1\\{S_n>K\\}]=S_0E_Q[L_n1\\{S_n>K\\}]=S_0Q^S(S_n>K)$.\n\n(c) $\\kappa'_n=\\kappa_n\\frac uR=\\tfrac12+\\frac{(r+\\nu^2/2)\\sqrt h}{2\\nu}+O(h)$. Lập luận ở bước 8 cho $\\ln(S_T/S_0)\\sim N((r+\\frac{\\nu^2}2)T,\\nu^2T)$ theo $Q^S$. Vậy $\\Phi(z_1)=Q^S(S_T>K)$ và $\\Phi(z_2)=Q(S_T>K)$: cùng một biến cố, đo bằng hai đơn vị khác nhau.",
+    "en": "(a) Put $L_t=\\frac{N_t}{N_0B_t}$ and $dQ^N=L_TdQ$. As in step 6,\n$$E_{Q^N}\\Big[\\frac{X_T}{N_T}\\Big|\\mathcal F_t\\Big]=\\frac{1}{L_t}E_Q\\Big[L_T\\frac{X_T}{N_T}\\Big|\\mathcal F_t\\Big]=\\frac{N_0B_t}{N_t}\\cdot\\frac1{N_0}E_Q\\Big[\\frac{X_T}{B_T}\\Big|\\mathcal F_t\\Big]=\\frac{X_t}{N_t}.$$\nThe bank account is only one choice of unit.\n\n(b) At each step $L$ is multiplied by $u/R$ or $l/R$, so the probability of a rise is $\\kappa'=\\kappa u/R$ and that of a fall is $(1-\\kappa)l/R$, with sum $1$ because $\\kappa u+(1-\\kappa)l=R$. $C=R^{-n}E_Q[S_n1\\{S_n>K\\}]-KR^{-n}Q(S_n>K)$, and $R^{-n}E_Q[S_n1\\{S_n>K\\}]=S_0E_Q[L_n1\\{S_n>K\\}]=S_0Q^S(S_n>K)$.\n\n(c) $\\kappa'_n=\\kappa_n\\frac uR=\\tfrac12+\\frac{(r+\\nu^2/2)\\sqrt h}{2\\nu}+O(h)$. The argument of step 8 gives $\\ln(S_T/S_0)\\sim N((r+\\frac{\\nu^2}2)T,\\nu^2T)$ under $Q^S$. So $\\Phi(z_1)=Q^S(S_T>K)$ and $\\Phi(z_2)=Q(S_T>K)$: the same event, measured in two units."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "haugh-martingale",
+   "ch": "",
+   "section": "1",
+   "result": "Theorem 5 (first fundamental theorem, one period) and Theorem 7 (uniqueness, p. 8)",
+   "pdf_page": 7,
+   "printed_page": 7,
+   "status": "verified"
+  },
+  {
+   "source_id": "haugh-martingale",
+   "ch": "",
+   "section": "2",
+   "result": "Theorem 10 (first fundamental theorem, many periods)",
+   "pdf_page": 12,
+   "printed_page": 12,
+   "status": "verified"
+  },
+  {
+   "source_id": "schachermayer-fm1",
+   "ch": "",
+   "section": "2.4",
+   "result": "Theorem 2.4.2 and Corollary 2.4.4 (interval of arbitrage-free prices, super-replication)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "schachermayer-fm1",
+   "ch": "",
+   "section": "3.3",
+   "result": "Theorem 3.3.4 and Corollary 3.3.5 (limit of the binomial model)",
+   "pdf_page": null,
+   "printed_page": 42,
+   "status": "verified"
+  },
+  {
+   "source_id": "schachermayer-ftap",
+   "ch": "",
+   "section": "",
+   "result": "Dalang, Morton and Willinger's theorem",
+   "pdf_page": 9,
+   "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "source_id": "cox-ross-rubinstein-1979",
+   "ch": "",
+   "section": "5",
+   "result": "Limiting cases",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "du-tepper-verdelhan-2018",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "cochrane-saa-requejo-2000",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "harrison-kreps-1979",
+   "ch": "",
+   "section": "",
+   "result": "Equivalent martingale measures",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$D,\\ q,\\ \\theta$",
+   "meaning": {
+    "vi": "ma trận trả, giá tài sản, danh mục. Thẻ Chứng khoán Arrow viết $R$ cho $D$",
+    "en": "payoff matrix, asset prices, portfolio. The card on Arrow securities writes $R$ for $D$"
+   }
+  },
+  {
+   "symbol": "$\\pi,\\ m,\\ Q$",
+   "meaning": {
+    "vi": "giá trạng thái, nhân tử chiết khấu, xác suất trung hòa rủi ro",
+    "en": "state prices, discount factor, risk-neutral probability"
+   }
+  },
+  {
+   "symbol": "$R_f,\\ R_{f,t},\\ B_t$",
+   "meaning": {
+    "vi": "lãi suất gộp phi rủi ro, và giá trị của $1$ đơn vị tiền gửi được đảo từng kỳ",
+    "en": "the gross riskless rate, and the value of $1$ unit rolled over in one-period bonds"
+   }
+  },
+  {
+   "symbol": "$\\nu,\\ l,\\ z_1,\\ z_2$",
+   "meaning": {
+    "vi": "độ biến động, hệ số giảm, hai số trong công thức Black–Scholes. Tài liệu viết $\\sigma$, $d$, $d_1$, $d_2$",
+    "en": "volatility, down factor, the two numbers in the Black–Scholes formula. The literature writes $\\sigma$, $d$, $d_1$, $d_2$"
+   }
+  }
+ ],
+ "viz": "no-arbitrage-ftap"
+}

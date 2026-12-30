@@ -3070,6 +3070,76 @@
 "status": "verified"
 },
 {
+"card": "lucas-tree-ccapm",
+"source_id": "lucas-1978",
+"ch": "",
+"section": "3, 4",
+"result": "Equation (6) and Proposition 3 (unique price function, p. 1435)",
+"pdf_page": null,
+"printed_page": 1434,
+"status": "verified"
+},
+{
+"card": "lucas-tree-ccapm",
+"source_id": "lucas-1978",
+"ch": "",
+"section": "7.2",
+"result": "One asset, independent shocks",
+"pdf_page": null,
+"printed_page": 1439,
+"status": "verified"
+},
+{
+"card": "lucas-tree-ccapm",
+"source_id": "mehra-prescott-1985",
+"ch": "",
+"section": "",
+"result": "Table 1 (p. 147); largest premium of the model (p. 156)",
+"pdf_page": null,
+"printed_page": 147,
+"status": "verified"
+},
+{
+"card": "lucas-tree-ccapm",
+"source_id": "weil-1989",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "lucas-tree-ccapm",
+"source_id": "barro-2006",
+"ch": "",
+"section": "",
+"result": "Table V and the premium with disasters",
+"pdf_page": null,
+"printed_page": 838,
+"status": "verified"
+},
+{
+"card": "lucas-tree-ccapm",
+"source_id": "campbell-cochrane-1999",
+"ch": "",
+"section": "",
+"result": "Equations (3), (5), (7), (10)",
+"pdf_page": null,
+"printed_page": 209,
+"status": "verified"
+},
+{
+"card": "lucas-tree-ccapm",
+"source_id": "bansal-yaron-2004",
+"ch": "",
+"section": "",
+"result": "Equations (4), (6), (7)",
+"pdf_page": null,
+"printed_page": 1485,
+"status": "verified"
+},
+{
 "card": "markov-chains",
 "source_id": "qe-markov-1",
 "ch": "",
@@ -3245,6 +3315,66 @@
 "ch": "",
 "section": "",
 "result": "The core of the assignment game",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "mean-variance-capm",
+"source_id": "kwok-math4512-3",
+"ch": "",
+"section": "",
+"result": "The frontier equation (slide 31); the CAPM for any efficient portfolio (slide 23); zero beta (slides 27, 28); factor pricing (slides 79 to 86)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "mean-variance-capm",
+"source_id": "fama-french-2004",
+"ch": "",
+"section": "",
+"result": "Minimum variance condition for the market portfolio; Black's version; market proxy problem",
+"pdf_page": null,
+"printed_page": 28,
+"status": "verified"
+},
+{
+"card": "mean-variance-capm",
+"source_id": "gibbons-ross-shanken-1989",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "mean-variance-capm",
+"source_id": "demiguel-garlappi-uppal-2009",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "mean-variance-capm",
+"source_id": "merton-1972",
+"ch": "",
+"section": "",
+"result": "Analytic form of the frontier",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "mean-variance-capm",
+"source_id": "chamberlain-1983",
+"ch": "",
+"section": "",
+"result": "Elliptical distributions and mean–variance utility",
 "pdf_page": null,
 "printed_page": null,
 "status": "to_check"
@@ -3767,6 +3897,96 @@
 "result": "Applications to price competition, location and insurance",
 "pdf_page": null,
 "printed_page": 27,
+"status": "to_check"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "haugh-martingale",
+"ch": "",
+"section": "1",
+"result": "Theorem 5 (first fundamental theorem, one period) and Theorem 7 (uniqueness, p. 8)",
+"pdf_page": 7,
+"printed_page": 7,
+"status": "verified"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "haugh-martingale",
+"ch": "",
+"section": "2",
+"result": "Theorem 10 (first fundamental theorem, many periods)",
+"pdf_page": 12,
+"printed_page": 12,
+"status": "verified"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "schachermayer-fm1",
+"ch": "",
+"section": "2.4",
+"result": "Theorem 2.4.2 and Corollary 2.4.4 (interval of arbitrage-free prices, super-replication)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "schachermayer-fm1",
+"ch": "",
+"section": "3.3",
+"result": "Theorem 3.3.4 and Corollary 3.3.5 (limit of the binomial model)",
+"pdf_page": null,
+"printed_page": 42,
+"status": "verified"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "schachermayer-ftap",
+"ch": "",
+"section": "",
+"result": "Dalang, Morton and Willinger's theorem",
+"pdf_page": 9,
+"printed_page": 9,
+"status": "verified"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "cox-ross-rubinstein-1979",
+"ch": "",
+"section": "5",
+"result": "Limiting cases",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "du-tepper-verdelhan-2018",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "cochrane-saa-requejo-2000",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "no-arbitrage-ftap",
+"source_id": "harrison-kreps-1979",
+"ch": "",
+"section": "",
+"result": "Equivalent martingale measures",
+"pdf_page": null,
+"printed_page": null,
 "status": "to_check"
 },
 {
@@ -4528,6 +4748,86 @@
 "pdf_page": null,
 "printed_page": 62,
 "status": "verified"
+},
+{
+"card": "rational-bubbles",
+"source_id": "tirole-1985",
+"ch": "",
+"section": "",
+"result": "Proposition 1 (existence of bubbles)",
+"pdf_page": null,
+"printed_page": 1504,
+"status": "verified"
+},
+{
+"card": "rational-bubbles",
+"source_id": "tirole-1985",
+"ch": "",
+"section": "",
+"result": "Proposition 2 (which equilibria are efficient)",
+"pdf_page": null,
+"printed_page": 1507,
+"status": "verified"
+},
+{
+"card": "rational-bubbles",
+"source_id": "santos-woodford-1997",
+"ch": "",
+"section": "3",
+"result": "Theorem 3.1 (p. 19) and Theorem 3.3 (p. 20)",
+"pdf_page": null,
+"printed_page": 19,
+"status": "verified"
+},
+{
+"card": "rational-bubbles",
+"source_id": "weil-1987",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rational-bubbles",
+"source_id": "farhi-tirole-2012",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 678,
+"status": "verified"
+},
+{
+"card": "rational-bubbles",
+"source_id": "giglio-maggiori-stroebel-2016",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rational-bubbles",
+"source_id": "martin-ventura-2012",
+"ch": "",
+"section": "",
+"result": "Bubbles and capital accumulation with financial frictions",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "rational-bubbles",
+"source_id": "blanchard-watson-1982",
+"ch": "",
+"section": "",
+"result": "Bubbles that burst with constant probability",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
 },
 {
 "card": "rbc",

@@ -1,0 +1,293 @@
+@@ id mean-variance-capm | mean-variance-capm | 2 | 2.9 | 3 | no-arbitrage-ftap portfolio-insurance projection-ols lagrange-equality
+@@ title
+Biên trung bình–phương sai và CAPM
+===
+The mean–variance frontier and the CAPM
+@@ hook
+Một cổ phiếu dao động rất mạnh có đáng được trả lợi suất kỳ vọng cao hơn không? CAPM trả lời: chưa chắc, còn tùy nó dao động cùng với cái gì.
+===
+Should a stock that swings wildly earn a higher expected return? The CAPM answers: not necessarily, it depends on what it swings with.
+@@ intuition
+Người đã nắm nhiều tài sản không quan tâm một tài sản tự nó dao động bao nhiêu, mà quan tâm nó làm cả danh mục dao động thêm bao nhiêu. Ở danh mục tốt nhất, mỗi đơn vị rủi ro thêm vào phải được trả công như nhau. Vì vậy lợi suất kỳ vọng tỷ lệ với hiệp phương sai của tài sản với chính danh mục đó, tức với hệ số beta.
+
+Mối quan hệ đường thẳng này là đại số: nó đúng với mọi danh mục hiệu quả. Phần kinh tế của CAPM nằm ở một khẳng định khác: danh mục thị trường là hiệu quả, vì ai cũng nắm cùng một rổ tài sản rủi ro.
+===
+A person who already holds many assets does not care how much one asset moves by itself, but how much it adds to the movement of the whole portfolio. In the best portfolio every additional unit of risk must be rewarded equally. So expected returns are proportional to the covariance of the asset with that portfolio, that is, to its beta.
+
+This linear relation is algebra: it holds for every efficient portfolio. The economics of the CAPM is in a different claim: the market portfolio is efficient, because everyone holds the same basket of risky assets.
+@@ def tài sản và danh mục | assets and portfolios
+$N\ge2$ tài sản rủi ro có lợi suất gộp $R=(R_1,\dots,R_N)$, trung bình $\mu$, ma trận hiệp phương sai $\Sigma$ xác định dương. $\mathbf 1=(1,\dots,1)$. Khi không có tài sản phi rủi ro, danh mục là $w\in\mathbb{R}^N$ với $w\cdot\mathbf 1=1$, lợi suất $w\cdot R$. Khi có tài sản phi rủi ro với lợi suất $R_f$, $w\in\mathbb{R}^N$ tùy ý, phần $1-w\cdot\mathbf 1$ để vào đó, và $e=\mu-R_f\mathbf 1$ là véctơ lợi suất vượt trội kỳ vọng.
+===
+$N\ge2$ risky assets have gross returns $R=(R_1,\dots,R_N)$ with mean $\mu$ and positive definite covariance matrix $\Sigma$. $\mathbf 1=(1,\dots,1)$. Without a riskless asset a portfolio is $w\in\mathbb{R}^N$ with $w\cdot\mathbf 1=1$ and return $w\cdot R$. With a riskless asset of return $R_f$, $w\in\mathbb{R}^N$ is arbitrary, the rest $1-w\cdot\mathbf 1$ is held in it, and $e=\mu-R_f\mathbf 1$ is the vector of expected excess returns.
+@@ def biên và hiệu quả | frontier and efficiency
+Danh mục nằm trên **biên** nếu có phương sai nhỏ nhất trong các danh mục cùng trung bình. Nó **hiệu quả** nếu thêm vào đó không danh mục nào có phương sai không lớn hơn mà trung bình cao hơn. Tỷ số Sharpe là $\frac{E[R_p]-R_f}{\operatorname{sd}(R_p)}$. Beta theo danh mục $p$: $\beta_{ip}=\operatorname{Cov}(R_i,R_p)/\operatorname{Var}(R_p)$.
+===
+A portfolio is on the **frontier** if it has the smallest variance among portfolios with the same mean. It is **efficient** if in addition no portfolio has a variance that is no larger and a higher mean. The Sharpe ratio is $\frac{E[R_p]-R_f}{\operatorname{sd}(R_p)}$. The beta on portfolio $p$ is $\beta_{ip}=\operatorname{Cov}(R_i,R_p)/\operatorname{Var}(R_p)$.
+@@ statement
+(a) **Biên khi chỉ có tài sản rủi ro.** Cho $\mu$ không cùng phương với $\mathbf 1$. Đặt $A=\mathbf 1^\top\Sigma^{-1}\mathbf 1$, $B=\mathbf 1^\top\Sigma^{-1}\mu$, $C=\mu^\top\Sigma^{-1}\mu$. Khi đó $\Delta=AC-B^2>0$, và với mỗi $m\in\mathbb{R}$ danh mục biên có trung bình $m$ là duy nhất:
+$$w(m)=\frac1\Delta\Sigma^{-1}\big[(C-Bm)\mathbf 1+(Am-B)\mu\big],\qquad s^2(m)=\frac{Am^2-2Bm+C}\Delta.$$
+Trên mặt phẳng (độ lệch chuẩn, trung bình), biên là một nhánh hypebol. Mọi danh mục biên là tổ hợp, hệ số có tổng $1$, của hai danh mục biên bất kỳ có trung bình khác nhau (**hai quỹ**).
+
+(b) **Có tài sản phi rủi ro.** Cho $e\ne0$ và $H=e^\top\Sigma^{-1}e$. Danh mục biên có trung bình $m$ là $w=\frac{m-R_f}H\Sigma^{-1}e$, với $\operatorname{sd}=|m-R_f|/\sqrt H$. Tỷ số Sharpe lớn nhất là $\sqrt H$. Nếu $B\ne AR_f$, đúng một danh mục biên không giữ tài sản phi rủi ro: danh mục tiếp xúc $w^T=\Sigma^{-1}e/(B-AR_f)$. Nó hiệu quả khi và chỉ khi $R_f<B/A$.
+
+(c) **Beta và hiệu quả.** Cho $e\ne0$ và danh mục $p$ có $\operatorname{Var}(R_p)>0$. $p$ nằm trên biên ở (b) khi và chỉ khi với mọi $i$
+$$E[R_i]-R_f=\beta_{ip}\,(E[R_p]-R_f).$$
+**CAPM.** Nếu mọi nhà đầu tư có của cải dương, có cùng $\mu,\Sigma$, vay và cho vay ở $R_f$, và nắm danh mục hiệu quả có rủi ro, thì danh mục thị trường $M$ (tỷ trọng theo giá trị, mọi giá trị dương) hiệu quả, và phương trình đúng với $p=M$.
+
+(d) **Ai chọn danh mục hiệu quả.** Cho $R$ chuẩn nhiều chiều và $u:\mathbb{R}\to\mathbb{R}$ tăng chặt, lõm chặt, với $E|u(w\cdot R+(1-w\cdot\mathbf 1)R_f)|<\infty$ với mọi $w$. Mọi danh mục tối đa hóa lợi ích kỳ vọng đều hiệu quả. Thêm nữa, cho khoản trả $X\sim N(\bar X,V)$, $V$ xác định dương, cung $\bar x$, $u_i(W)=-e^{-a_iW}$ với $a_i>0$, và lãi suất $R_f$ cố định. Giá cân bằng là duy nhất:
+$$p=\frac1{R_f}\big(\bar X-\bar a\,V\bar x\big),\qquad\frac1{\bar a}=\sum_i\frac1{a_i}.$$
+
+(e) **Beta 0 (Black).** Không có tài sản phi rủi ro, $p$ trên biên ở (a), $E[R_p]\ne B/A$. Khi đó $E[R_i]=m_z+\beta_{ip}(E[R_p]-m_z)$ với mọi $i$, với $m_z=\frac{B\,E[R_p]-C}{A\,E[R_p]-B}$. Mọi danh mục không tương quan với $p$ có trung bình $m_z$.
+
+(f) **Nhân tố.** Phần này không cần $\Sigma$ khả nghịch. Cho $f\in\mathbb{R}^K$ có $\Sigma_f=\operatorname{Var}f$ khả nghịch, $\beta_i=\Sigma_f^{-1}\operatorname{Cov}(f,R_i)$, và có tài sản phi rủi ro. Có $m=c_0-c\cdot f$ với $E[m]=1/R_f$, $E[mR_i]=1$ với mọi $i$, khi và chỉ khi có $\lambda\in\mathbb{R}^K$ với $E[R_i]=R_f+\beta_i\cdot\lambda$ với mọi $i$. **APT chính xác:** nếu $R_i=\mu_i+\beta_i\cdot(f-E[f])$ không có phần dư và không có arbitrage, thì có $\lambda$ như vậy.
+===
+(a) **The frontier with risky assets only.** Let $\mu$ not be proportional to $\mathbf 1$. Put $A=\mathbf 1^\top\Sigma^{-1}\mathbf 1$, $B=\mathbf 1^\top\Sigma^{-1}\mu$, $C=\mu^\top\Sigma^{-1}\mu$. Then $\Delta=AC-B^2>0$, and for each $m\in\mathbb{R}$ the frontier portfolio with mean $m$ is unique:
+$$w(m)=\frac1\Delta\Sigma^{-1}\big[(C-Bm)\mathbf 1+(Am-B)\mu\big],\qquad s^2(m)=\frac{Am^2-2Bm+C}\Delta.$$
+In the plane (standard deviation, mean) the frontier is a branch of a hyperbola. Every frontier portfolio is a combination, with coefficients that sum to $1$, of any two frontier portfolios with different means (**two funds**).
+
+(b) **With a riskless asset.** Let $e\ne0$ and $H=e^\top\Sigma^{-1}e$. The frontier portfolio with mean $m$ is $w=\frac{m-R_f}H\Sigma^{-1}e$, with $\operatorname{sd}=|m-R_f|/\sqrt H$. The largest Sharpe ratio is $\sqrt H$. If $B\ne AR_f$, exactly one frontier portfolio holds none of the riskless asset: the tangency portfolio $w^T=\Sigma^{-1}e/(B-AR_f)$. It is efficient if and only if $R_f<B/A$.
+
+(c) **Beta and efficiency.** Let $e\ne0$ and let portfolio $p$ have $\operatorname{Var}(R_p)>0$. $p$ is on the frontier of (b) if and only if
+$$E[R_i]-R_f=\beta_{ip}\,(E[R_p]-R_f)\quad\text{for all }i.$$
+**CAPM.** If all investors have positive wealth and the same $\mu,\Sigma$, borrow and lend at $R_f$, and hold risky efficient portfolios, then the market portfolio $M$ (weights by value, all values positive) is efficient, and the equation holds with $p=M$.
+
+(d) **Who chooses efficient portfolios.** Let $R$ be multivariate normal and $u:\mathbb{R}\to\mathbb{R}$ strictly increasing and strictly concave, with $E|u(w\cdot R+(1-w\cdot\mathbf 1)R_f)|<\infty$ for all $w$. Every portfolio that maximizes expected utility is efficient. In addition, let payoffs be $X\sim N(\bar X,V)$ with $V$ positive definite, supply $\bar x$, $u_i(W)=-e^{-a_iW}$ with $a_i>0$, and a fixed $R_f$. The equilibrium price is unique:
+$$p=\frac1{R_f}\big(\bar X-\bar a\,V\bar x\big),\qquad\frac1{\bar a}=\sum_i\frac1{a_i}.$$
+
+(e) **Zero beta (Black).** Without a riskless asset, let $p$ be on the frontier of (a) with $E[R_p]\ne B/A$. Then $E[R_i]=m_z+\beta_{ip}(E[R_p]-m_z)$ for all $i$, with $m_z=\frac{B\,E[R_p]-C}{A\,E[R_p]-B}$. Every portfolio uncorrelated with $p$ has mean $m_z$.
+
+(f) **Factors.** This part does not need $\Sigma$ to be invertible. Let $f\in\mathbb{R}^K$ have an invertible $\Sigma_f=\operatorname{Var}f$, $\beta_i=\Sigma_f^{-1}\operatorname{Cov}(f,R_i)$, and let there be a riskless asset. There is $m=c_0-c\cdot f$ with $E[m]=1/R_f$ and $E[mR_i]=1$ for all $i$ if and only if there is $\lambda\in\mathbb{R}^K$ with $E[R_i]=R_f+\beta_i\cdot\lambda$ for all $i$. **Exact APT:** if $R_i=\mu_i+\beta_i\cdot(f-E[f])$ without residuals and there is no arbitrage, then such a $\lambda$ exists.
+@@ cond normal | Lợi suất chuẩn (cho (d)) | Normal returns (for (d))
+@@ role
+Làm cho hai số, trung bình và phương sai, đủ để mô tả lợi suất của mọi danh mục.
+===
+It makes two numbers, the mean and the variance, enough to describe the return of every portfolio.
+@@ counter
+$X$ trả chắc chắn $1$. $Y$ trả $1$ với xác suất $0{,}9$ và $11$ với xác suất $0{,}1$, không bao giờ ít hơn $X$. $E[Y]=2$, $\operatorname{Var}Y=9$. Quy tắc $E-\frac12\operatorname{Var}$ cho $X$ điểm $1$, cho $Y$ điểm $-2{,}5$ và chọn $X$. Không ai thích nhiều tiền hơn lại chọn như vậy.
+===
+$X$ pays $1$ for sure. $Y$ pays $1$ with probability $0.9$ and $11$ with probability $0.1$, never less than $X$. $E[Y]=2$, $\operatorname{Var}Y=9$. The rule $E-\frac12\operatorname{Var}$ gives $X$ the score $1$ and $Y$ the score $-2.5$, and picks $X$. Nobody who likes more money would choose this.
+@@ weaker
+Lợi suất elliptical là đủ (bài tập 4). Lợi ích bậc hai cũng cho sở thích theo hai mômen, với mọi phân phối, nhưng bão hòa ở một mức của cải và có mức ngại rủi ro tuyệt đối tăng.
+===
+Elliptical returns are enough (exercise 4). Quadratic utility also gives preferences over two moments, for any distribution, but it is satiated at some level of wealth and has increasing absolute risk aversion.
+@@ cond market | Danh mục dùng làm chuẩn nằm trên biên (cho (c)) | The benchmark portfolio is on the frontier (for (c))
+@@ role
+Đây là toàn bộ nội dung của phương trình beta: hai điều tương đương.
+===
+It is the entire content of the beta equation: the two are equivalent.
+@@ counter
+$R_f=1{,}02$. Hai tài sản không tương quan, trung bình $1{,}05$ và $1{,}10$, độ lệch chuẩn $0{,}1$ và $0{,}2$. Danh mục tiếp xúc là $(0{,}6;\,0{,}4)$. Lấy $(\frac12,\frac12)$ làm chuẩn: beta là $0{,}4$ và $1{,}6$, lợi suất vượt trội $0{,}055$. Đường thẳng dự đoán $0{,}022$ và $0{,}088$; thực tế là $0{,}03$ và $0{,}08$. Sai lệch (alpha) $+0{,}008$ và $-0{,}008$.
+===
+$R_f=1.02$. Two uncorrelated assets have means $1.05$ and $1.10$ and standard deviations $0.1$ and $0.2$. The tangency portfolio is $(0.6,\,0.4)$. With $(\frac12,\frac12)$ as the benchmark the betas are $0.4$ and $1.6$ and its excess return is $0.055$. The line predicts $0.022$ and $0.088$; the actual values are $0.03$ and $0.08$. The errors (alphas) are $+0.008$ and $-0.008$.
+@@ cond - | Cùng niềm tin, vay được ở $R_f$ (cho CAPM) | Common beliefs and borrowing at $R_f$ (for the CAPM)
+@@ role
+Để mọi người nắm các tài sản rủi ro theo cùng tỷ lệ, và tổng lại vẫn là tỷ lệ đó.
+===
+Everyone then holds the risky assets in the same proportions, and so does the sum.
+@@ counter
+Với hai tài sản trên, một nhóm nhà đầu tư có niềm tin đúng $e=(0{,}03;\,0{,}08)$ và nắm lượng tỷ lệ với $\Sigma^{-1}e=(3,2)$. Nhóm kia, đông bằng và ngại rủi ro như nhóm đầu, tin $e=(0{,}05;\,0)$ và nắm lượng tỷ lệ với $(5,0)$. Thị trường là $(8,2)$, tức $(0{,}8;\,0{,}2)$. Cả hai tài sản có beta bằng $1$ mà lợi suất vượt trội thật là $0{,}03$ và $0{,}08$.
+===
+With the two assets above, one group of investors has the correct belief $e=(0.03,\,0.08)$ and holds amounts proportional to $\Sigma^{-1}e=(3,2)$. Another group, equally large and equally risk averse, believes $e=(0.05,\,0)$ and holds amounts proportional to $(5,0)$. The market is $(8,2)$, that is $(0.8,\,0.2)$. Both assets have a beta of $1$, while the true excess returns are $0.03$ and $0.08$.
+@@ weaker
+Không có tài sản phi rủi ro nhưng bán khống tự do: tổng của các danh mục hiệu quả, với trọng số dương, vẫn hiệu quả theo (a), nên thị trường hiệu quả. Trừ khi ai cũng nắm danh mục có phương sai nhỏ nhất, (e) thay cho (c).
+===
+Without a riskless asset but with free short sales, a positively weighted average of efficient portfolios is still efficient by (a), so the market is efficient. Unless everyone holds the minimum variance portfolio, (e) replaces (c).
+@@ cond - | $\Sigma$ khả nghịch | $\Sigma$ is invertible
+@@ role
+Không tài sản nào dựng lại được từ các tài sản khác, nên danh mục biên là duy nhất.
+===
+No asset can be replicated by the others, so frontier portfolios are unique.
+@@ counter
+Tương quan $1$, trung bình $1{,}05$ và $1{,}10$, độ lệch chuẩn $0{,}1$ và $0{,}2$: danh mục $(2,-1)$ trả chắc chắn $1{,}00$. Nếu $R_f=1{,}02$ thì có arbitrage, và tỷ số Sharpe không bị chặn.
+===
+With correlation $1$, means $1.05$ and $1.10$ and standard deviations $0.1$ and $0.2$, the portfolio $(2,-1)$ pays $1.00$ for sure. If $R_f=1.02$ there is an arbitrage, and Sharpe ratios are unbounded.
+@@ sketch
+Đoán danh mục biên từ điều kiện Lagrange, rồi kiểm tra bằng Pythagoras: mọi lệch khỏi nó trực giao với nó theo tích trong $\Sigma$. (c) và (e) chỉ là đọc véctơ $\Sigma w_p=\operatorname{Cov}(R,R_p)$. (d): trong họ chuẩn, tăng độ lệch chuẩn là thêm nhiễu, và người ngại rủi ro không thích nhiễu.
+===
+Guess the frontier portfolio from the Lagrange conditions, then verify it by Pythagoras: every deviation is orthogonal to it in the inner product $\Sigma$. (c) and (e) only read the vector $\Sigma w_p=\operatorname{Cov}(R,R_p)$. (d): in the normal family a larger standard deviation means added noise, and a risk-averse person dislikes noise.
+@@ step 4
+**Bước 1.** (a).
+--
+$\Sigma^{-1}$ xác định dương, nên Cauchy–Schwarz theo tích trong $x^\top\Sigma^{-1}y$ cho $B^2<AC$, chặt vì $\mu$ và $\mathbf 1$ không cùng phương. Điều kiện Lagrange (thẻ Nhân tử Lagrange) đòi $\Sigma w$ thuộc không gian sinh bởi $\mathbf 1,\mu$; giải hai ràng buộc cho $w(m)$. Kiểm tra: $\mathbf 1\cdot w(m)=\frac{(C-Bm)A+(Am-B)B}\Delta=1$ và $\mu\cdot w(m)=\frac{(C-Bm)B+(Am-B)C}\Delta=m$. Danh mục khác cùng trung bình là $w(m)+\eta$ với $\eta\cdot\mathbf 1=\eta\cdot\mu=0$, nên $\eta^\top\Sigma w(m)=0$ và phương sai là $s^2(m)+\eta^\top\Sigma\eta$, lớn hơn trừ khi $\eta=0$. $s^2(m)=w(m)^\top\Sigma w(m)=\frac{(C-Bm)+(Am-B)m}\Delta$. Viết lại: $As^2-\frac{A^2}\Delta(m-\frac BA)^2=1$, một hypebol. $w(m)$ affine theo $m$, nên là tổ hợp của hai giá trị bất kỳ của nó.
+===
+**Step 1.** (a).
+--
+$\Sigma^{-1}$ is positive definite, so Cauchy–Schwarz in the inner product $x^\top\Sigma^{-1}y$ gives $B^2<AC$, strictly because $\mu$ and $\mathbf 1$ are not proportional. The Lagrange conditions (card on Lagrange multipliers) require $\Sigma w$ in the span of $\mathbf 1,\mu$; solving the two constraints gives $w(m)$. Check: $\mathbf 1\cdot w(m)=\frac{(C-Bm)A+(Am-B)B}\Delta=1$ and $\mu\cdot w(m)=\frac{(C-Bm)B+(Am-B)C}\Delta=m$. Any other portfolio with the same mean is $w(m)+\eta$ with $\eta\cdot\mathbf 1=\eta\cdot\mu=0$, so $\eta^\top\Sigma w(m)=0$ and its variance is $s^2(m)+\eta^\top\Sigma\eta$, which is larger unless $\eta=0$. $s^2(m)=w(m)^\top\Sigma w(m)=\frac{(C-Bm)+(Am-B)m}\Delta$. Rewritten, $As^2-\frac{A^2}\Delta(m-\frac BA)^2=1$, a hyperbola. $w(m)$ is affine in $m$, hence a combination of any two of its values.
+@@ step 4
+**Bước 2.** (b).
+--
+Trung bình là $R_f+w\cdot e$. Theo Cauchy–Schwarz, $(w\cdot e)^2=\big((\Sigma w)^\top\Sigma^{-1}e\big)^2\le(w^\top\Sigma w)\,H$, dấu bằng khi và chỉ khi $w$ cùng phương với $\Sigma^{-1}e$. Vậy tỷ số Sharpe có trị tuyệt đối không quá $\sqrt H$, và danh mục biên có trung bình $m$ là $w=\frac{m-R_f}H\Sigma^{-1}e$. $\mathbf 1\cdot\Sigma^{-1}e=B-AR_f$, nên khi số này khác $0$, chuẩn hóa tổng về $1$ được $w^T$. Lợi suất vượt trội của $w^T$ là $H/(B-AR_f)$, dương khi và chỉ khi $R_f<B/A$. Danh mục biên hiệu quả khi và chỉ khi $m\ge R_f$.
+===
+**Step 2.** (b).
+--
+The mean is $R_f+w\cdot e$. By Cauchy–Schwarz $(w\cdot e)^2=\big((\Sigma w)^\top\Sigma^{-1}e\big)^2\le(w^\top\Sigma w)\,H$, with equality if and only if $w$ is proportional to $\Sigma^{-1}e$. So Sharpe ratios are at most $\sqrt H$ in absolute value, and the frontier portfolio with mean $m$ is $w=\frac{m-R_f}H\Sigma^{-1}e$. As $\mathbf 1\cdot\Sigma^{-1}e=B-AR_f$, when this is not $0$ scaling the sum to $1$ gives $w^T$. The excess return of $w^T$ is $H/(B-AR_f)$, positive if and only if $R_f<B/A$. A frontier portfolio is efficient if and only if $m\ge R_f$.
+@@ step 2,3,4
+**Bước 3.** (c).
+--
+$\operatorname{Cov}(R,R_p)=\Sigma w_p$, nên phương trình nói $e=\frac{E[R_p]-R_f}{\operatorname{Var}(R_p)}\Sigma w_p$. Nếu $p$ trên biên và $\operatorname{Var}(R_p)>0$, $w_p=k\Sigma^{-1}e$ với $k\ne0$, nên $\Sigma w_p=ke$, $\operatorname{Var}(R_p)=w_p^\top\Sigma w_p=k\,w_p\cdot e$, và phương trình đúng. Ngược lại, nếu phương trình đúng thì $E[R_p]\ne R_f$ vì $e\ne0$, nên $w_p$ cùng phương với $\Sigma^{-1}e$: $p$ trên biên.
+
+CAPM: nhà đầu tư $i$ có của cải $W_i>0$ và nắm $W_ik_i\Sigma^{-1}e$ với $k_i>0$. Cộng lại, véctơ giá trị thị trường là $k\Sigma^{-1}e$ với $k>0$. Tổng các phần tử của nó dương, nên $M$ là một bội dương của $\Sigma^{-1}e$: nằm trên biên với $E[R_M]>R_f$.
+===
+**Step 3.** (c).
+--
+$\operatorname{Cov}(R,R_p)=\Sigma w_p$, so the equation says $e=\frac{E[R_p]-R_f}{\operatorname{Var}(R_p)}\Sigma w_p$. If $p$ is on the frontier with $\operatorname{Var}(R_p)>0$, then $w_p=k\Sigma^{-1}e$ with $k\ne0$, so $\Sigma w_p=ke$, $\operatorname{Var}(R_p)=w_p^\top\Sigma w_p=k\,w_p\cdot e$, and the equation holds. Conversely, if the equation holds then $E[R_p]\ne R_f$ because $e\ne0$, so $w_p$ is proportional to $\Sigma^{-1}e$: $p$ is on the frontier.
+
+CAPM: investor $i$ has wealth $W_i>0$ and holds $W_ik_i\Sigma^{-1}e$ with $k_i>0$. Adding up, the vector of market values is $k\Sigma^{-1}e$ with $k>0$. Its entries have a positive sum, so $M$ is a positive multiple of $\Sigma^{-1}e$: on the frontier with $E[R_M]>R_f$.
+@@ step 1
+**Bước 4.** (d), lựa chọn danh mục.
+--
+Danh mục có trung bình $m$, độ lệch chuẩn $s$ cho $v(m,s)=E\,u(m+sZ)$, $Z\sim N(0,1)$. $v$ tăng chặt theo $m$. Nếu $s'>s\ge0$, $s'Z$ có cùng phân phối với $sZ+\sqrt{s'^2-s^2}\,Z'$, $Z'$ chuẩn hóa và độc lập với $Z$; Jensen có điều kiện theo $Z$ cho $v(m,s')<v(m,s)$. Nếu $w$ không hiệu quả, có danh mục khác với trung bình không thấp hơn và độ lệch chuẩn không cao hơn, một trong hai chặt, nên $v$ cao hơn. Vậy $w$ không tối ưu.
+===
+**Step 4.** (d), portfolio choice.
+--
+A portfolio with mean $m$ and standard deviation $s$ gives $v(m,s)=E\,u(m+sZ)$, $Z\sim N(0,1)$. $v$ is strictly increasing in $m$. If $s'>s\ge0$, $s'Z$ has the same distribution as $sZ+\sqrt{s'^2-s^2}\,Z'$ with $Z'$ standard normal and independent of $Z$; Jensen's inequality conditional on $Z$ gives $v(m,s')<v(m,s)$. If $w$ is not efficient, another portfolio has a mean no lower and a standard deviation no higher, one of them strictly, so its $v$ is higher. So $w$ is not optimal.
+@@ step 1,3,4
+**Bước 5.** (d), giá cân bằng.
+--
+Người $i$ mua $x$ đơn vị có của cải cuối kỳ $W=R_f(W_i-p\cdot x)+X\cdot x$, chuẩn. $E[-e^{-a_iW}]=-e^{-a_i(E[W]-\frac{a_i}2\operatorname{Var}W)}$, nên người đó tối đa hóa $x\cdot(\bar X-R_fp)-\frac{a_i}2x^\top Vx$, lõm chặt: $x_i=\frac1{a_i}V^{-1}(\bar X-R_fp)$. Tổng bằng $\bar x$ khi và chỉ khi $\bar X-R_fp=\bar aV\bar x$.
+
+Nếu $W_M=p\cdot\bar x>0$, lợi suất thị trường là $R_M=X\cdot\bar x/W_M$ và $E[R_M]-R_f=\frac{\bar a\,\bar x^\top V\bar x}{W_M}=\bar aW_M\operatorname{Var}(R_M)$: giá của rủi ro là mức ngại rủi ro chung nhân với quy mô của rủi ro.
+===
+**Step 5.** (d), the equilibrium price.
+--
+Person $i$ who buys $x$ units has final wealth $W=R_f(W_i-p\cdot x)+X\cdot x$, which is normal. $E[-e^{-a_iW}]=-e^{-a_i(E[W]-\frac{a_i}2\operatorname{Var}W)}$, so the person maximizes $x\cdot(\bar X-R_fp)-\frac{a_i}2x^\top Vx$, which is strictly concave: $x_i=\frac1{a_i}V^{-1}(\bar X-R_fp)$. The sum equals $\bar x$ if and only if $\bar X-R_fp=\bar aV\bar x$.
+
+If $W_M=p\cdot\bar x>0$, the market return is $R_M=X\cdot\bar x/W_M$ and $E[R_M]-R_f=\frac{\bar a\,\bar x^\top V\bar x}{W_M}=\bar aW_M\operatorname{Var}(R_M)$: the price of risk is aggregate risk aversion times the size of the risk.
+@@ step 2,4
+**Bước 6.** (e).
+--
+Đặt $m_p=E[R_p]$. Từ bước 1, $\operatorname{Cov}(R,R_p)=\Sigma w(m_p)=\frac1\Delta[(C-Bm_p)\mathbf 1+(Am_p-B)\mu]$. Vì $Am_p\ne B$, $\mu=m_z\mathbf 1+\frac\Delta{Am_p-B}\operatorname{Cov}(R,R_p)$. Nhân với trọng số của $p$: $m_p-m_z=\frac\Delta{Am_p-B}\operatorname{Var}(R_p)$. Thay lại được phương trình beta. Nhân với trọng số của một danh mục có hiệp phương sai $0$ với $p$ được trung bình $m_z$.
+===
+**Step 6.** (e).
+--
+Put $m_p=E[R_p]$. From step 1, $\operatorname{Cov}(R,R_p)=\Sigma w(m_p)=\frac1\Delta[(C-Bm_p)\mathbf 1+(Am_p-B)\mu]$. As $Am_p\ne B$, $\mu=m_z\mathbf 1+\frac\Delta{Am_p-B}\operatorname{Cov}(R,R_p)$. Multiply by the weights of $p$: $m_p-m_z=\frac\Delta{Am_p-B}\operatorname{Var}(R_p)$. Substituting back gives the beta equation. Multiplying by the weights of a portfolio that has covariance $0$ with $p$ gives the mean $m_z$.
+@@ step
+**Bước 7.** (f).
+--
+Nếu $m=c_0-c\cdot f$, $E[m]=1/R_f$ và $E[mR_i]=1$, thì $1=\frac{E[R_i]}{R_f}+\operatorname{Cov}(m,R_i)=\frac{E[R_i]}{R_f}-c^\top\Sigma_f\beta_i$, nên $\lambda=R_f\Sigma_fc$. Ngược lại, cho $\lambda$, đặt $c=\Sigma_f^{-1}\lambda/R_f$ và $c_0=\frac1{R_f}+c\cdot E[f]$; đọc ngược các đẳng thức.
+
+APT: lấy $w\in\mathbb{R}^N$ với $\sum_iw_i\beta_i=0$. Mua $w$ và vay $w\cdot\mathbf 1$ ở $R_f$: tốn $0$, trả chắc chắn $w\cdot e$. Không có arbitrage buộc $w\cdot e=0$. Vậy $e$ vuông góc với mọi véctơ vuông góc với các cột của ma trận $(\beta_i^\top)_i$, tức $e$ là tổ hợp của các cột đó (thẻ Hạng và hạt nhân, phần (b)): $e_i=\beta_i\cdot\lambda$.
+===
+**Step 7.** (f).
+--
+If $m=c_0-c\cdot f$, $E[m]=1/R_f$ and $E[mR_i]=1$, then $1=\frac{E[R_i]}{R_f}+\operatorname{Cov}(m,R_i)=\frac{E[R_i]}{R_f}-c^\top\Sigma_f\beta_i$, so $\lambda=R_f\Sigma_fc$. Conversely, given $\lambda$, put $c=\Sigma_f^{-1}\lambda/R_f$ and $c_0=\frac1{R_f}+c\cdot E[f]$ and read the equalities backwards.
+
+APT: take $w\in\mathbb{R}^N$ with $\sum_iw_i\beta_i=0$. Buy $w$ and borrow $w\cdot\mathbf 1$ at $R_f$: the cost is $0$ and the payoff is $w\cdot e$ for sure. No arbitrage forces $w\cdot e=0$. So $e$ is orthogonal to every vector orthogonal to the columns of the matrix $(\beta_i^\top)_i$, that is, $e$ is a combination of these columns (card on rank and kernel, part (b)): $e_i=\beta_i\cdot\lambda$.
+@@ use Fama và French (1993, 2004) | Fama and French (1993, 2004)
+Khi lấy chỉ số cổ phiếu làm $M$, đường lợi suất theo beta trong số liệu thoải hơn (c) dự đoán. Mô hình ba nhân tố (thị trường, quy mô, giá sổ sách trên giá thị trường) dùng dạng ở (f): $m$ tuyến tính theo ba danh mục. Số nhân tố đến từ số liệu, không từ định lý.
+===
+With a stock index as $M$, average returns in the data rise with beta less than (c) predicts. The three-factor model (market, size, book-to-market) uses the form in (f): $m$ is linear in three portfolios. The number of factors comes from data, not from the theorem.
+@@ use Gibbons, Ross và Shanken (1989) | Gibbons, Ross and Shanken (1989)
+Kiểm định một danh mục cho trước có hiệu quả không. Theo (c), đó là kiểm định mọi alpha cùng bằng $0$; bài tập 3 cho ý nghĩa của thống kê này: chênh lệch giữa hai bình phương tỷ số Sharpe.
+===
+Tests whether a given portfolio is efficient. By (c) this is a test that all alphas are zero; exercise 3 gives the meaning of the statistic: the gap between two squared Sharpe ratios.
+@@ use DeMiguel, Garlappi và Uppal (2009) | DeMiguel, Garlappi and Uppal (2009)
+Khi $\mu$ và $\Sigma$ phải ước lượng, công thức $\Sigma^{-1}e$ khuếch đại sai số. Với tham số hiệu chỉnh theo thị trường cổ phiếu Mỹ, danh mục mẫu cần khoảng $3000$ tháng dữ liệu mới hơn được cách chia đều cho $25$ tài sản.
+===
+When $\mu$ and $\Sigma$ have to be estimated, the formula $\Sigma^{-1}e$ magnifies errors. With parameters calibrated to the American stock market, the sample-based portfolio needs about $3000$ months of data to beat equal weights on $25$ assets.
+@@ pit
+**Coi phương trình beta là kiểm chứng của CAPM.** Theo (c), nếu ma trận hiệp phương sai mẫu khả nghịch, luôn có danh mục làm mọi alpha mẫu bằng $0$: danh mục biên của chính mẫu đó. Điều kiểm tra được chỉ là một danh mục cụ thể có hiệu quả không. Danh mục thị trường thật, gồm cả nhà ở và vốn con người, không quan sát được (Roll 1977).
+===
+**Taking the beta equation as evidence for the CAPM.** By (c), if the sample covariance matrix is invertible, some portfolio always makes all sample alphas zero: a frontier portfolio of that same sample. What can be tested is only whether one particular portfolio is efficient. The true market portfolio, which includes housing and human capital, is not observed (Roll 1977).
+@@ pit
+**Rủi ro riêng lớn thì lợi suất phải cao.** Trong mô hình, chỉ $\beta_{iM}$ có mặt. Tài sản dao động mạnh nhưng không tương quan với thị trường có lợi suất kỳ vọng $R_f$; tương quan âm thì còn thấp hơn $R_f$.
+===
+**Thinking that large idiosyncratic risk means a high return.** In the model only $\beta_{iM}$ appears. A volatile asset uncorrelated with the market has expected return $R_f$; one with a negative correlation has less than $R_f$.
+@@ ex 1
+$R_f=1{,}02$, hai tài sản không tương quan, trung bình $1{,}05$ và $1{,}10$, độ lệch chuẩn $0{,}1$ và $0{,}2$. (a) Tìm danh mục có phương sai nhỏ nhất và danh mục tiếp xúc. (b) Tính tỷ số Sharpe lớn nhất, so với từng tài sản. (c) Kiểm tra phương trình beta với danh mục tiếp xúc. (d) Người có $u(W)=-e^{-10W}$, của cải $1$, lợi suất chuẩn: nắm bao nhiêu?
+===
+$R_f=1.02$; two uncorrelated assets have means $1.05$ and $1.10$ and standard deviations $0.1$ and $0.2$. (a) Find the minimum variance portfolio and the tangency portfolio. (b) Compute the largest Sharpe ratio and compare with each asset. (c) Check the beta equation for the tangency portfolio. (d) A person with $u(W)=-e^{-10W}$, wealth $1$ and normal returns: how much is held?
+@@ hint
+$\Sigma^{-1}=\operatorname{diag}(100,25)$.
+===
+$\Sigma^{-1}=\operatorname{diag}(100,25)$.
+@@ sol
+(a) $\Sigma^{-1}\mathbf 1=(100,25)$: phương sai nhỏ nhất ở $(0{,}8;\,0{,}2)$. $\Sigma^{-1}e=(3,2)$: tiếp xúc $(0{,}6;\,0{,}4)$.
+
+(b) $H=0{,}03\cdot3+0{,}08\cdot2=0{,}25$, tỷ số $0{,}5$, cao hơn $0{,}3$ và $0{,}4$ của từng tài sản.
+
+(c) $E=1{,}07$, phương sai $0{,}36\cdot0{,}01+0{,}16\cdot0{,}04=0{,}01$. $\beta=(0{,}006;\,0{,}016)/0{,}01=(0{,}6;\,1{,}6)$. $0{,}6\cdot0{,}05=0{,}03$ và $1{,}6\cdot0{,}05=0{,}08$, đúng.
+
+(d) $w=\Sigma^{-1}e/10=(0{,}3;\,0{,}2)$ và $0{,}5$ ở tài sản phi rủi ro. Tỷ lệ $3:2$ không phụ thuộc mức ngại rủi ro.
+===
+(a) $\Sigma^{-1}\mathbf 1=(100,25)$: the minimum variance is at $(0.8,\,0.2)$. $\Sigma^{-1}e=(3,2)$: the tangency portfolio is $(0.6,\,0.4)$.
+
+(b) $H=0.03\cdot3+0.08\cdot2=0.25$, a ratio of $0.5$, above the $0.3$ and $0.4$ of the single assets.
+
+(c) The mean is $1.07$ and the variance $0.36\cdot0.01+0.16\cdot0.04=0.01$. $\beta=(0.006,\,0.016)/0.01=(0.6,\,1.6)$. $0.6\cdot0.05=0.03$ and $1.6\cdot0.05=0.08$, as required.
+
+(d) $w=\Sigma^{-1}e/10=(0.3,\,0.2)$, with $0.5$ in the riskless asset. The ratio $3:2$ does not depend on risk aversion.
+@@ ex 2
+**CAPM như một nhân tử chiết khấu.** Cho $E[R_M]>R_f$. (a) Chứng minh $R_M$ trên biên khi và chỉ khi $m=\frac1{R_f}\big[1-b(R_M-E[R_M])\big]$, $b=\frac{E[R_M]-R_f}{\operatorname{Var}(R_M)}$, định giá đúng mọi tài sản. (b) Dự án trả $X$ với $E[X]=10$, $\operatorname{Cov}(X,R_M)=0{,}02$; $R_f=1{,}02$, $E[R_M]=1{,}07$, $\operatorname{sd}(R_M)=0{,}1$. Tìm giá. (c) $m$ âm khi nào? Quyền chọn trả $1$ khi $R_M>1{,}27$ được định giá ra sao, và điều đó nói gì?
+===
+**The CAPM as a discount factor.** Let $E[R_M]>R_f$. (a) Show that $R_M$ is on the frontier if and only if $m=\frac1{R_f}\big[1-b(R_M-E[R_M])\big]$, $b=\frac{E[R_M]-R_f}{\operatorname{Var}(R_M)}$, prices all assets. (b) A project pays $X$ with $E[X]=10$, $\operatorname{Cov}(X,R_M)=0.02$; $R_f=1.02$, $E[R_M]=1.07$, $\operatorname{sd}(R_M)=0.1$. Find its price. (c) When is $m$ negative? How is an option that pays $1$ when $R_M>1.27$ priced, and what does this tell?
+@@ hint
+$E[mR_i]=E[m]E[R_i]+\operatorname{Cov}(m,R_i)$.
+===
+$E[mR_i]=E[m]E[R_i]+\operatorname{Cov}(m,R_i)$.
+@@ sol
+(a) $E[m]=1/R_f$, và $E[mR_i]=\frac1{R_f}\big[E[R_i]-b\operatorname{Cov}(R_M,R_i)\big]=\frac1{R_f}\big[E[R_i]-\beta_{iM}(E[R_M]-R_f)\big]$. Nó bằng $1$ với mọi $i$ khi và chỉ khi phương trình beta đúng, tức $R_M$ trên biên theo (c).
+
+(b) $b=0{,}05/0{,}01=5$. Giá $\frac{10-5\cdot0{,}02}{1{,}02}=9{,}71$.
+
+(c) $m<0$ khi $R_M>E[R_M]+\frac1b=1{,}27$. Quyền chọn đó trả tiền đúng lúc $m<0$, nên có giá âm nếu biến cố đó có xác suất dương: một arbitrage. $m$ này định giá đúng các tài sản đang giao dịch, nhưng không dương, nên không dùng được cho quyền chọn. Theo thẻ Không có arbitrage, nếu thật sự không có arbitrage thì còn một $m$ khác, dương, định giá cùng các tài sản đó.
+===
+(a) $E[m]=1/R_f$ and $E[mR_i]=\frac1{R_f}\big[E[R_i]-b\operatorname{Cov}(R_M,R_i)\big]=\frac1{R_f}\big[E[R_i]-\beta_{iM}(E[R_M]-R_f)\big]$. This equals $1$ for all $i$ if and only if the beta equation holds, that is, $R_M$ is on the frontier by (c).
+
+(b) $b=0.05/0.01=5$. The price is $\frac{10-5\cdot0.02}{1.02}=9.71$.
+
+(c) $m<0$ when $R_M>E[R_M]+\frac1b=1.27$. The option pays exactly when $m<0$, so its price is negative if that event has positive probability: an arbitrage. This $m$ prices the traded assets correctly but is not positive, so it cannot be used for options. By the card on no arbitrage, if there really is no arbitrage, another $m$, which is positive, prices the same assets.
+@@ ex 3
+**Alpha đáng giá bao nhiêu.** Lợi suất vượt trội của thị trường $R_M^e$ có tỷ số Sharpe $S_M>0$. $N$ tài sản có $R_i^e=\alpha_i+\beta_iR_M^e+\varepsilon_i$, $E[\varepsilon]=0$, $\varepsilon$ không tương quan với $R_M^e$, $\Omega=\operatorname{Var}\varepsilon$ khả nghịch. (a) Chứng minh bình phương tỷ số Sharpe lớn nhất từ thị trường và $N$ tài sản là $S_M^2+\alpha^\top\Omega^{-1}\alpha$, và tìm tỷ trọng tối ưu của $N$ tài sản. (b) Suy ra thị trường hiệu quả khi và chỉ khi $\alpha=0$. (c) $S_M=0{,}5$, một tài sản có $\alpha=0{,}02$, $\operatorname{sd}(\varepsilon)=0{,}2$. Tỷ số Sharpe tăng bao nhiêu?
+===
+**What an alpha is worth.** The market excess return $R_M^e$ has Sharpe ratio $S_M>0$. $N$ assets have $R_i^e=\alpha_i+\beta_iR_M^e+\varepsilon_i$ with $E[\varepsilon]=0$, $\varepsilon$ uncorrelated with $R_M^e$ and $\Omega=\operatorname{Var}\varepsilon$ invertible. (a) Show that the largest squared Sharpe ratio from the market and the $N$ assets is $S_M^2+\alpha^\top\Omega^{-1}\alpha$, and find the optimal weights of the $N$ assets. (b) Conclude that the market is efficient if and only if $\alpha=0$. (c) $S_M=0.5$ and one asset has $\alpha=0.02$, $\operatorname{sd}(\varepsilon)=0.2$. By how much does the Sharpe ratio rise?
+@@ hint
+Đổi biến: nắm $w_i$ tài sản $i$ và bán $\sum_i\beta_iw_i$ thị trường.
+===
+Change variables: hold $w_i$ of asset $i$ and short $\sum_i\beta_iw_i$ of the market.
+@@ sol
+(a) Danh mục nắm $w$ và tổng mức chịu rủi ro thị trường $k$ (kể cả qua beta) có lợi suất vượt trội $kR_M^e+w\cdot(\alpha+\varepsilon)$. Mọi $(k,w)$ đều đạt được. Đây là bài toán ở (b) của định lý với hai khối không tương quan, nên $H=\frac{E[R_M^e]^2}{\operatorname{Var}(R_M^e)}+\alpha^\top\Omega^{-1}\alpha$. Lời giải tỷ lệ với $\big(\frac{E[R_M^e]}{\operatorname{Var}(R_M^e)},\Omega^{-1}\alpha\big)$: khi $\Omega$ chéo, tài sản $i$ nhận tỷ trọng tỷ lệ với $\alpha_i/\operatorname{Var}\varepsilon_i$ (Treynor và Black).
+
+(b) $\Omega^{-1}$ xác định dương, nên $\alpha^\top\Omega^{-1}\alpha=0$ khi và chỉ khi $\alpha=0$, và $S_M>0$ đạt mức lớn nhất khi và chỉ khi số hạng này bằng $0$.
+
+(c) $\sqrt{0{,}25+0{,}0004/0{,}04}=\sqrt{0{,}26}=0{,}510$. Alpha $2$ điểm phần trăm gần như không đáng gì vì rủi ro riêng lớn.
+===
+(a) A portfolio that holds $w$ and has total market exposure $k$ (including through the betas) has excess return $kR_M^e+w\cdot(\alpha+\varepsilon)$. Every $(k,w)$ is feasible. This is the problem in (b) of the statement with two uncorrelated blocks, so $H=\frac{E[R_M^e]^2}{\operatorname{Var}(R_M^e)}+\alpha^\top\Omega^{-1}\alpha$. The solution is proportional to $\big(\frac{E[R_M^e]}{\operatorname{Var}(R_M^e)},\Omega^{-1}\alpha\big)$: when $\Omega$ is diagonal, asset $i$ gets a weight proportional to $\alpha_i/\operatorname{Var}\varepsilon_i$ (Treynor and Black).
+
+(b) $\Omega^{-1}$ is positive definite, so $\alpha^\top\Omega^{-1}\alpha=0$ if and only if $\alpha=0$, and $S_M>0$ attains the maximum if and only if this term is $0$.
+
+(c) $\sqrt{0.25+0.0004/0.04}=\sqrt{0.26}=0.510$. An alpha of $2$ percentage points is worth almost nothing because the idiosyncratic risk is large.
+@@ ex 3
+**Phân phối elliptical.** $Y\in\mathbb{R}^N$ có phân phối cầu: $OY$ có cùng phân phối với $Y$ với mọi ma trận trực giao $O$; $E|Y|^2<\infty$, $Y\ne0$ với xác suất dương. $R=\mu+LY$ với $L$ khả nghịch. (a) Chứng minh $w\cdot R$ có cùng phân phối với $w\cdot\mu+|L^\top w|\,Y_1$. (b) Suy ra kết luận đầu của (d) vẫn đúng. (c) $Y=\sqrt\tau\,Z$ với $Z\sim N(0,I)$, $\tau>0$ là một biến ngẫu nhiên chung, $E[\tau]<\infty$, độc lập với $Z$. Có là phân phối cầu không? Vì sao trường hợp mô phỏng, chỉ một tài sản có rủi ro sụp giá, lại không elliptical?
+===
+**Elliptical distributions.** $Y\in\mathbb{R}^N$ is spherically distributed: $OY$ has the same distribution as $Y$ for every orthogonal matrix $O$; $E|Y|^2<\infty$, $Y\ne0$ with positive probability. $R=\mu+LY$ with $L$ invertible. (a) Show that $w\cdot R$ has the same distribution as $w\cdot\mu+|L^\top w|\,Y_1$. (b) Conclude that the first claim in (d) still holds. (c) $Y=\sqrt\tau\,Z$ with $Z\sim N(0,I)$ and a common random variable $\tau>0$, $E[\tau]<\infty$, independent of $Z$. Is it spherical? Why is the case in the simulation, where only one asset can crash, not elliptical?
+@@ hint
+Chọn $O$ trực giao có hàng đầu là $L^\top w/|L^\top w|$.
+===
+Choose an orthogonal $O$ whose first row is $L^\top w/|L^\top w|$.
+@@ sol
+(a) $w\cdot LY=(L^\top w)\cdot Y=|L^\top w|\,(OY)_1$, và $(OY)_1$ có cùng phân phối với $Y_1$.
+
+(b) $Y$ và $-Y$ cùng phân phối, nên $E[Y_1]=0$, và $Y_1$ không hằng. $\operatorname{sd}(w\cdot R)=|L^\top w|\operatorname{sd}(Y_1)$. Hàm $s\mapsto E\,u(m+sY_1)$ lõm chặt và, theo Jensen, đạt cực đại tại $s=0$, nên giảm chặt trên $s\ge0$. Phần còn lại như bước 4.
+
+(c) Có: $OY=\sqrt\tau\,OZ$ và $OZ\sim N(0,I)$ độc lập với $\tau$. Khủng hoảng làm mọi thứ dao động mạnh cùng lúc thì vẫn elliptical. Khi chỉ một tài sản có thể sụp giá, có những cặp danh mục cùng trung bình và phương sai mà đuôi khác nhau, trái với (a).
+===
+(a) $w\cdot LY=(L^\top w)\cdot Y=|L^\top w|\,(OY)_1$, and $(OY)_1$ has the same distribution as $Y_1$.
+
+(b) $Y$ and $-Y$ have the same distribution, so $E[Y_1]=0$, and $Y_1$ is not constant. $\operatorname{sd}(w\cdot R)=|L^\top w|\operatorname{sd}(Y_1)$. The function $s\mapsto E\,u(m+sY_1)$ is strictly concave and by Jensen is maximal at $s=0$, so it is strictly decreasing on $s\ge0$. The rest is as in step 4.
+
+(c) Yes: $OY=\sqrt\tau\,OZ$, and $OZ\sim N(0,I)$ is independent of $\tau$. A crisis that makes everything more volatile at once is still elliptical. When only one asset can crash, some pairs of portfolios with the same mean and variance have different tails, against (a).
+@@ note $\beta_{ip},\ \beta_i$
+hệ số hồi quy của lợi suất lên danh mục $p$ hoặc lên nhân tố; không phải hệ số chiết khấu $\beta$
+===
+regression coefficients of returns on portfolio $p$ or on factors; not the discount factor $\beta$
+@@ note $A,\ B,\ C,\ \Delta,\ H$
+các hằng số của biên; $\sqrt H$ là tỷ số Sharpe lớn nhất
+===
+constants of the frontier; $\sqrt H$ is the largest Sharpe ratio
+@@ src kwok-math4512-3 | The frontier equation (slide 31); the CAPM for any efficient portfolio (slide 23); zero beta (slides 27, 28); factor pricing (slides 79 to 86) | - | - | - | verified
+@@ src fama-french-2004 | Minimum variance condition for the market portfolio; Black's version; market proxy problem | - | 28 | - | verified
+@@ src gibbons-ross-shanken-1989 | Abstract | - | - | - | verified
+@@ src demiguel-garlappi-uppal-2009 | Abstract | - | - | - | verified
+@@ src merton-1972 | Analytic form of the frontier | - | - | - | to_check
+@@ src chamberlain-1983 | Elliptical distributions and mean–variance utility | - | - | - | to_check

@@ -1,0 +1,375 @@
+{
+ "id": "rational-bubbles",
+ "layer": 2,
+ "module": "2.9",
+ "order": 4,
+ "title": {
+  "vi": "Bong bóng hợp lý",
+  "en": "Rational bubbles"
+ },
+ "hook": {
+  "vi": "Một tờ giấy không bao giờ trả đồng nào có thể có giá dương, trong khi ai cũng tính đúng không? Nếu có, vì sao điều đó không xảy ra với mọi tài sản?",
+  "en": "Can a piece of paper that never pays anything have a positive price while everyone calculates correctly? If so, why does this not happen to every asset?"
+ },
+ "intuition": {
+  "vi": "Người mua hôm nay chỉ cần tin rằng ngày mai có người mua lại với giá cao hơn vừa đủ. Niềm tin đó tự đúng nếu chuỗi người mua không bao giờ dừng, và nếu sức mua của họ theo kịp giá. Bong bóng phải lớn với tốc độ bằng lãi suất. Nền kinh tế phải lớn ít nhất nhanh như vậy.\n\nVì thế câu hỏi bong bóng có tồn tại không là câu hỏi so lãi suất với tăng trưởng. Khi lãi suất thấp hơn tăng trưởng, nền kinh tế đang tích quá nhiều vốn. Bong bóng cho người trẻ một chỗ cất tiền khác, hút bớt vốn thừa, và làm mọi người khá hơn. Khi lãi suất cao hơn tăng trưởng, mọi bong bóng cuối cùng lớn hơn toàn bộ tiết kiệm, và vì ai cũng thấy trước điều đó nên nó không bắt đầu được.",
+  "en": "Today's buyer only needs to believe that tomorrow someone will buy at a price that is higher by just enough. The belief is self-fulfilling if the chain of buyers never ends and if their purchasing power keeps up with the price. The bubble has to grow at the rate of interest. The economy has to grow at least as fast.\n\nSo whether bubbles exist is a question about interest and growth. When the interest rate is below the growth rate, the economy accumulates too much capital. A bubble gives the young another place to store savings, absorbs the excess capital and makes everyone better off. When the interest rate is above the growth rate, every bubble eventually exceeds all savings, and because everyone foresees this it cannot start."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "giá trị cơ bản và bong bóng",
+    "en": "fundamental value and bubble"
+   },
+   "text": {
+    "vi": "Tài sản có cổ tức $d_t\\ge0$ và giá sau cổ tức $p_t\\in[0,\\infty)$, đo được theo $\\mathcal F_t$; $\\mathcal F_0$ tầm thường. Nhân tử chiết khấu $m_{t+1}>0$, và $m_{t,T}=m_{t+1}m_{t+2}\\cdots m_T$. Không có arbitrage giữa hai kỳ liền nhau: $p_t=E_t[m_{t+1}(p_{t+1}+d_{t+1})]$. Giá trị cơ bản và bong bóng là\n$$f_t=E_t\\sum_{T>t}m_{t,T}\\,d_T,\\qquad b_t=p_t-f_t.$$",
+    "en": "An asset has dividends $d_t\\ge0$ and ex-dividend price $p_t\\in[0,\\infty)$, measurable with respect to $\\mathcal F_t$; $\\mathcal F_0$ is trivial. The discount factor is $m_{t+1}>0$, and $m_{t,T}=m_{t+1}m_{t+2}\\cdots m_T$. There is no arbitrage between adjacent dates: $p_t=E_t[m_{t+1}(p_{t+1}+d_{t+1})]$. The fundamental value and the bubble are\n$$f_t=E_t\\sum_{T>t}m_{t,T}\\,d_T,\\qquad b_t=p_t-f_t.$$"
+   }
+  },
+  {
+   "term": {
+    "vi": "nền kinh tế có bong bóng",
+    "en": "the economy with a bubble"
+   },
+   "text": {
+    "vi": "Mô hình ở thẻ Diamond với $u=\\ln c$, $f(k)=k^\\alpha$, $0<\\alpha<1$, khấu hao toàn phần, ngày $t=0,1,\\dots$: $w_t=(1-\\alpha)k_t^\\alpha$, $R_t=\\alpha k_t^{\\alpha-1}$, người trẻ tiết kiệm $\\frac\\beta{1+\\beta}w_t=\\gamma k_t^\\alpha$ với $\\gamma=\\frac{\\beta(1-\\alpha)}{1+\\beta}$. Thêm một tài sản không trả gì, lượng cố định, ban đầu do người già giữ. $b_t\\ge0$ là giá trị của nó tính trên mỗi người trẻ. Dự báo hoàn hảo. Cân bằng: $k_t>0$ và\n$$(1+n)k_{t+1}+b_t=\\gamma k_t^\\alpha,\\qquad(1+n)b_{t+1}=R_{t+1}b_t.\\qquad\\text{(1)}$$\n$k_D$, $R_D$ là vốn và lãi suất gộp dừng khi $b=0$.",
+    "en": "The model of the card on Diamond with $u=\\ln c$, $f(k)=k^\\alpha$, $0<\\alpha<1$, full depreciation and dates $t=0,1,\\dots$: $w_t=(1-\\alpha)k_t^\\alpha$, $R_t=\\alpha k_t^{\\alpha-1}$, and the young save $\\frac\\beta{1+\\beta}w_t=\\gamma k_t^\\alpha$ with $\\gamma=\\frac{\\beta(1-\\alpha)}{1+\\beta}$. Add an asset that pays nothing, in fixed supply, initially held by the old. $b_t\\ge0$ is its value per young person. There is perfect foresight. In equilibrium $k_t>0$ and\n$$(1+n)k_{t+1}+b_t=\\gamma k_t^\\alpha,\\qquad(1+n)b_{t+1}=R_{t+1}b_t.\\qquad\\text{(1)}$$\n$k_D$ and $R_D$ are steady-state capital and the gross interest rate when $b=0$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Tách giá.** $f_t\\le p_t$, và\n$$b_t=E_t[m_{t+1}b_{t+1}]=\\lim_{T\\to\\infty}E_t[m_{t,T}\\,p_T]\\ge0.$$\nNếu $b_t=0$ thì $b_T=0$ với mọi $T>t$: bong bóng không thể bắt đầu muộn. Nếu $m_{t+1}=\\frac1{1+r}$ là hằng số, $b_t/(1+r)^t$ là martingale, nên $E_t[b_T]=(1+r)^{T-t}b_t$.\n\n(b) **Khi nào không có bong bóng.** (i) Nếu có ngày cuối $T$ biết trước, tức $p_T=0$ và không còn cổ tức sau $T$, thì $b_t=0$ với mọi $t\\le T$. (ii) Cho hữu hạn hoặc đếm được người $i$, thị trường đầy đủ, một tài sản lượng $1$ có sẵn ở ngày $0$. Người $i$ có hàng tồn đầu $e_t^i\\ge0$, tài sản ban đầu $a^i\\ge0$, $\\sum_ia^i=p_0+d_0$, và dùng hết ngân sách: $E\\sum_tm_{0,t}c_t^i=a^i+E\\sum_tm_{0,t}e_t^i$. Thị trường khớp: $\\sum_ic_t^i=\\sum_ie_t^i+d_t$. Nếu **giá trị hiện tại của tổng hàng tồn đầu hữu hạn**, $E\\sum_t\\sum_im_{0,t}e_t^i<\\infty$, thì $b_0=0$.\n\n(c) **Bong bóng trong OLG (Tirole).** Trong nền kinh tế có bong bóng, từ $k_0>0$ bất kỳ:\n\n(i) có cân bằng với $b_0>0$ khi và chỉ khi $\\alpha<\\gamma$, tức khi và chỉ khi $R_D<1+n$: cân bằng không bong bóng kém hiệu quả động;\n\n(ii) khi đó, đặt $x_t=b_t/k_t^\\alpha$ và $x^*=\\gamma-\\alpha$. Mỗi $x_0\\in[0,x^*]$ cho đúng một cân bằng, $x_0>x^*$ không cho cân bằng nào. Nếu $x_0<x^*$ thì $x_t\\to0$, $k_t\\to k_D$. Nếu $x_0=x^*$ thì $x_t=x^*$ với mọi $t$ và $k_t\\to k_G$, mức quy tắc vàng $f'(k_G)=1+n$;\n\n(iii) với mọi $x_0\\in(0,x^*]$, vốn thấp hơn khi không có bong bóng ở mọi ngày $t\\ge1$. Dù vậy, mọi thế hệ, kể cả người già ban đầu, đều khá hơn. Trong các đường này chỉ $x_0=x^*$ là hiệu quả Pareto; với $x_0<x^*$ nền kinh tế quay về thừa vốn. (Câu cuối: trích dẫn, Tirole 1985.)\n\n(d) **Bong bóng có thể vỡ (Blanchard và Watson, Weil).** Nếu $m=\\frac1{1+r}$, và mỗi kỳ bong bóng còn với xác suất $q\\in(0,1)$, vỡ hẳn về $0$ với xác suất $1-q$, không phụ thuộc quá khứ, thì lúc còn nó lớn trung bình với tốc độ gộp $\\frac{1+r}q$. Trong nền kinh tế ở (c), có cân bằng với $x_t=x>0$ không đổi cho tới khi vỡ khi và chỉ khi $q>\\frac\\alpha\\gamma=\\frac{R_D}{1+n}$, và khi đó $x=q\\gamma-\\alpha$.",
+  "en": "(a) **Splitting the price.** $f_t\\le p_t$, and\n$$b_t=E_t[m_{t+1}b_{t+1}]=\\lim_{T\\to\\infty}E_t[m_{t,T}\\,p_T]\\ge0.$$\nIf $b_t=0$ then $b_T=0$ for all $T>t$: a bubble cannot start late. If $m_{t+1}=\\frac1{1+r}$ is constant, $b_t/(1+r)^t$ is a martingale, so $E_t[b_T]=(1+r)^{T-t}b_t$.\n\n(b) **When there is no bubble.** (i) If there is a last date $T$ known in advance, that is $p_T=0$ and no dividends after $T$, then $b_t=0$ for all $t\\le T$. (ii) Let there be finitely or countably many people $i$, complete markets, and one asset in supply $1$ from date $0$. Person $i$ has endowments $e_t^i\\ge0$ and initial assets $a^i\\ge0$, $\\sum_ia^i=p_0+d_0$, and spends the whole budget: $E\\sum_tm_{0,t}c_t^i=a^i+E\\sum_tm_{0,t}e_t^i$. Markets clear: $\\sum_ic_t^i=\\sum_ie_t^i+d_t$. If **the present value of aggregate endowments is finite**, $E\\sum_t\\sum_im_{0,t}e_t^i<\\infty$, then $b_0=0$.\n\n(c) **Bubbles with overlapping generations (Tirole).** In the economy with a bubble, from any $k_0>0$:\n\n(i) there is an equilibrium with $b_0>0$ if and only if $\\alpha<\\gamma$, that is, if and only if $R_D<1+n$: the equilibrium without a bubble is dynamically inefficient;\n\n(ii) in that case put $x_t=b_t/k_t^\\alpha$ and $x^*=\\gamma-\\alpha$. Each $x_0\\in[0,x^*]$ gives exactly one equilibrium, and $x_0>x^*$ gives none. If $x_0<x^*$ then $x_t\\to0$ and $k_t\\to k_D$. If $x_0=x^*$ then $x_t=x^*$ for all $t$ and $k_t\\to k_G$, the golden rule level $f'(k_G)=1+n$;\n\n(iii) for every $x_0\\in(0,x^*]$ capital is lower than without a bubble at every date $t\\ge1$. Even so, every generation, including the initial old, is better off. Among these paths only $x_0=x^*$ is Pareto efficient; with $x_0<x^*$ the economy returns to excess capital. (Last sentence: cited, Tirole 1985.)\n\n(d) **Bubbles that may burst (Blanchard and Watson, Weil).** If $m=\\frac1{1+r}$ and each period the bubble survives with probability $q\\in(0,1)$ and bursts to $0$ for good with probability $1-q$, independently of the past, then while it survives it grows on average by the gross factor $\\frac{1+r}q$. In the economy of (c) there is an equilibrium with a constant $x_t=x>0$ until the burst if and only if $q>\\frac\\alpha\\gamma=\\frac{R_D}{1+n}$, and then $x=q\\gamma-\\alpha$."
+ },
+ "conditions": [
+  {
+   "viz_key": "horizon",
+   "cond": {
+    "vi": "Không có ngày cuối (để có bong bóng)",
+    "en": "No last date (for a bubble to exist)"
+   },
+   "role": {
+    "vi": "Người mua nào cũng cần một người mua sau mình.",
+    "en": "Every buyer needs a later buyer."
+   },
+   "counterexample": {
+    "vi": "Tài sản không trả gì, thế giới dừng ở ngày $T=3$. Ở ngày $3$ không ai mua, giá $0$. Ở ngày $2$, người mua biết giá mai là $0$, nên trả $0$. Lùi tiếp, giá là $0$ từ đầu. Kết luận giữ nguyên với $T=3000$.",
+    "en": "An asset pays nothing and the world ends at date $T=3$. At date $3$ nobody buys and the price is $0$. At date $2$ a buyer knows that tomorrow's price is $0$ and pays $0$. Going back, the price is $0$ from the start. The conclusion is the same with $T=3000$."
+   },
+   "weaker": {
+    "vi": "Có thể có ngày cuối, nếu ngày đó ngẫu nhiên và không có cận trên. Ở (d), bong bóng chắc chắn sẽ vỡ ở một ngày hữu hạn, nhưng ở ngày nào xác suất còn thêm một kỳ cũng là $q$. Nếu ai cũng biết ngày cuối không muộn hơn một ngày $T$ nào đó, lập luận lùi lại đúng và giá là $0$.",
+    "en": "There can be a last date if it is random and has no upper bound. In (d) the bubble bursts at some finite date with certainty, but at every date the probability of surviving one more period is $q$. If everyone knows that the end comes no later than some date $T$, the backward argument applies again and the price is $0$."
+   }
+  },
+  {
+   "viz_key": "inefficient",
+   "cond": {
+    "vi": "$R_D<1+n$: lãi suất không bong bóng thấp hơn tăng trưởng (cho (c))",
+    "en": "$R_D<1+n$: the interest rate without a bubble is below growth (for (c))"
+   },
+   "role": {
+    "vi": "Để giá trị bong bóng, lớn theo lãi suất, không vượt tiết kiệm của người trẻ.",
+    "en": "It keeps the value of the bubble, which grows with the interest rate, below the savings of the young."
+   },
+   "counterexample": {
+    "vi": "$\\alpha=0{,}4$, $\\beta=0{,}8$: $\\gamma=0{,}267<\\alpha$, $R_D/(1+n)=1{,}5$. Bắt đầu với $x_0=0{,}02$, tức $7{,}5\\%$ tiết kiệm: $x_1=0{,}032$, $x_2=0{,}055$, $x_3=0{,}105$, $x_4=0{,}26$, và $x_5$ vượt $\\gamma$. Ở ngày $5$ người trẻ không đủ tiền mua, nên $x_0=0{,}02$ không phải cân bằng.",
+    "en": "$\\alpha=0.4$, $\\beta=0.8$: $\\gamma=0.267<\\alpha$ and $R_D/(1+n)=1.5$. Start with $x_0=0.02$, which is $7.5\\%$ of savings: $x_1=0.032$, $x_2=0.055$, $x_3=0.105$, $x_4=0.26$, and $x_5$ exceeds $\\gamma$. At date $5$ the young cannot afford it, so $x_0=0.02$ is not an equilibrium."
+   },
+   "weaker": {
+    "vi": "Với tiến bộ kỹ thuật tăng cường lao động ở tốc độ $g$, thay $1+n$ bằng $(1+n)(1+g)$. Khi các hãng hay hộ bị giới hạn vay, lãi suất có thể thấp hơn tăng trưởng dù vốn không thừa. Khi đó bong bóng tồn tại được và có thể làm đầu tư tăng, trái với (c)(iii): Martin và Ventura (2012), Farhi và Tirole (2012). (Trích dẫn.)",
+    "en": "With labor-augmenting progress at rate $g$, replace $1+n$ by $(1+n)(1+g)$. When firms or households face borrowing limits, the interest rate can be below growth although capital is not excessive. Bubbles can then exist and may raise investment, unlike in (c)(iii): Martin and Ventura (2012), Farhi and Tirole (2012). (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Bỏ đi được mà không mất gì: $p_t\\ge0$ (cho $b_t\\ge0$)",
+    "en": "Free disposal: $p_t\\ge0$ (for $b_t\\ge0$)"
+   },
+   "role": {
+    "vi": "Chặn dưới giá, nên giới hạn ở (a) không âm.",
+    "en": "It bounds the price from below, so the limit in (a) is nonnegative."
+   },
+   "counterexample": {
+    "vi": "$r=5\\%$, $d_t=5$, $f_t=100$. Nếu $b_0=-1$, bong bóng âm phải lớn theo lãi suất: $b_t=-1{,}05^t$. Ở ngày $95$ giá là $100-1{,}05^{95}\\approx-3$. Người giữ vứt tài sản đi thay vì chịu giá âm, nên đường giá này không xảy ra.",
+    "en": "$r=5\\%$, $d_t=5$, $f_t=100$. If $b_0=-1$, the negative bubble must grow at the rate of interest: $b_t=-1.05^t$. At date $95$ the price is $100-1.05^{95}\\approx-3$. The holder throws the asset away rather than bear a negative price, so this price path does not occur."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Tổng giá trị hàng tồn đầu hữu hạn (cho (b)(ii))",
+    "en": "Finite present value of endowments (for (b)(ii))"
+   },
+   "role": {
+    "vi": "Như ở định lý phúc lợi thứ nhất, phần (d): hai tổng chỉ trừ cho nhau được khi hữu hạn.",
+    "en": "As in the first welfare theorem, part (d): two totals can be subtracted only if they are finite."
+   },
+   "counterexample": {
+    "vi": "Đường $x_0=x^*$ ở (c): lãi suất tiến tới tốc độ tăng dân số, nên giá trị hiện tại của lương mỗi thế hệ không giảm về $0$, và tổng là vô hạn. Mọi ngân sách đều khớp mà bong bóng dương.",
+    "en": "The path $x_0=x^*$ in (c): the interest rate tends to population growth, so the present value of each generation's wages does not go to $0$, and the total is infinite. Every budget balances and the bubble is positive."
+   },
+   "weaker": {
+    "vi": "Thị trường không cần đầy đủ. Santos và Woodford (1997): nếu giá trị của tổng hàng tồn đầu hữu hạn, tức có một danh mục trả nhiều hơn nó, thì tài sản có lượng cung dương không có bong bóng, với ít nhất một hệ giá trạng thái. (Trích dẫn.)",
+    "en": "Markets need not be complete. Santos and Woodford (1997): if the value of the aggregate endowment is finite, in the sense that some portfolio plan pays more than it, then assets in positive net supply have no bubble, for at least one system of state prices. (Cited.)"
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Lặp phương trình giá: phần cổ tức tăng và bị chặn bởi $p_t$, phần còn lại là bong bóng. (b)(ii) Cộng mọi ngân sách: xã hội chi đúng bằng giá trị hàng có, nên giá tài sản chỉ có thể là giá trị cổ tức. (c) Với loga và Cobb–Douglas, tỷ số $x_t$ tuân theo một phương trình sai phân một chiều; đọc nó từ đồ thị. (d) thêm rủi ro vỡ vào bài toán danh mục của người trẻ.",
+  "en": "(a) Iterate the price equation: the dividend part increases and is bounded by $p_t$; the rest is the bubble. (b)(ii) Add up all budgets: society spends exactly the value of the goods it has, so the price of the asset can only be the value of its dividends. (c) With logarithms and Cobb–Douglas the ratio $x_t$ follows a one-dimensional difference equation that can be read off a graph. (d) adds the risk of a burst to the portfolio problem of the young."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a) và (b)(i).",
+    "en": "**Step 1.** (a) and (b)(i)."
+   },
+   "argument": {
+    "vi": "Lặp phương trình giá và dùng kỳ vọng lặp: $p_t=E_t\\sum_{j=t+1}^Tm_{t,j}d_j+E_t[m_{t,T}p_T]$. Số hạng đầu không giảm theo $T$ và không vượt $p_t$, vì $p_T\\ge0$. Theo hội tụ đơn điệu nó tiến tới $f_t\\le p_t<\\infty$. Số hạng sau vì thế có giới hạn, bằng $b_t\\ge0$. Tách kỳ đầu, $f_t=E_t[m_{t+1}(d_{t+1}+f_{t+1})]$; trừ vào phương trình giá được $b_t=E_t[m_{t+1}b_{t+1}]$. Trên biến cố $b_t=0$, biến không âm $m_{t+1}b_{t+1}$ có kỳ vọng có điều kiện $0$, nên $b_{t+1}=0$; lặp lại. Với $m=\\frac1{1+r}$, đó là định nghĩa của martingale. Nếu $p_T=0$ và không còn cổ tức sau $T$ thì $b_T=0$, và $b_t=E_t[m_{t,T}b_T]=0$.",
+    "en": "Iterate the price equation and use iterated expectations: $p_t=E_t\\sum_{j=t+1}^Tm_{t,j}d_j+E_t[m_{t,T}p_T]$. The first term is nondecreasing in $T$ and does not exceed $p_t$, because $p_T\\ge0$. By monotone convergence it tends to $f_t\\le p_t<\\infty$. So the second term has a limit, which is $b_t\\ge0$. Splitting off the first period, $f_t=E_t[m_{t+1}(d_{t+1}+f_{t+1})]$; subtracting from the price equation gives $b_t=E_t[m_{t+1}b_{t+1}]$. On the event $b_t=0$ the nonnegative variable $m_{t+1}b_{t+1}$ has conditional expectation $0$, so $b_{t+1}=0$; repeat. With $m=\\frac1{1+r}$ this is the definition of a martingale. If $p_T=0$ and no dividends follow $T$, then $b_T=0$ and $b_t=E_t[m_{t,T}b_T]=0$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b)(ii).",
+    "en": "**Step 2.** (b)(ii)."
+   },
+   "argument": {
+    "vi": "Gọi $W=E\\sum_t\\sum_im_{0,t}e_t^i<\\infty$, với $m_{0,0}=1$. Mọi số hạng không âm, nên đổi được thứ tự lấy tổng (thẻ Fubini, Tonelli). Cộng ngân sách theo $i$: $E\\sum_tm_{0,t}\\sum_ic_t^i=p_0+d_0+W$. Thay thị trường khớp vào vế trái: $W+d_0+f_0$. Vì $W$ hữu hạn, trừ được: $p_0=f_0$.",
+    "en": "Let $W=E\\sum_t\\sum_im_{0,t}e_t^i<\\infty$, with $m_{0,0}=1$. All terms are nonnegative, so sums can be interchanged (card on Fubini, Tonelli). Add the budgets over $i$: $E\\sum_tm_{0,t}\\sum_ic_t^i=p_0+d_0+W$. Substitute market clearing on the left: $W+d_0+f_0$. As $W$ is finite it can be subtracted: $p_0=f_0$."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (c)(i), (ii): phương trình của $x_t$.",
+    "en": "**Step 3.** (c)(i), (ii): the equation for $x_t$."
+   },
+   "argument": {
+    "vi": "Vì $k_{t+1}>0$, (1) cho $x_t<\\gamma$ và $(1+n)k_{t+1}=(\\gamma-x_t)k_t^\\alpha$. Khi đó\n$$x_{t+1}=\\frac{R_{t+1}b_t}{(1+n)k_{t+1}^\\alpha}=\\frac{\\alpha\\,b_t}{(1+n)k_{t+1}}=\\varphi(x_t),\\qquad\\varphi(x)=\\frac{\\alpha x}{\\gamma-x}.$$\nNgược lại, một dãy $x_t\\in[0,\\gamma)$ thỏa phương trình này cùng $k_0$ dựng lại đúng một cân bằng. $\\varphi$ tăng chặt, và $\\varphi(x)/x=\\frac\\alpha{\\gamma-x}$ tăng chặt theo $x$, bằng $1$ tại $x^*=\\gamma-\\alpha$.\n\n*$\\gamma\\le\\alpha$.* Với $x_0>0$, $x_{t+1}/x_t=\\frac\\alpha{\\gamma-x_t}\\ge\\frac\\alpha{\\gamma-x_0}>1$ khi $x_t$ còn dưới $\\gamma$, nên $x_t$ chạm hoặc vượt $\\gamma$ sau hữu hạn kỳ. Không có cân bằng.\n\n*$\\gamma>\\alpha$.* Với $x_0>x^*$, tỷ số trên vẫn lớn hơn $1$: không có cân bằng. Với $0<x_0<x^*$, $x_t$ giảm, tỷ số không quá $\\frac\\alpha{\\gamma-x_0}<1$, nên $x_t\\to0$. $x_0=x^*$ là điểm bất động.\n\nKhi $b=0$: $R=\\alpha k^{\\alpha-1}$ và $(1+n)k=\\gamma k^\\alpha$ cho $R_D=(1+n)\\frac\\alpha\\gamma$, nên $R_D<1+n\\iff\\alpha<\\gamma$. Đặt $\\kappa_t=\\ln k_t$: $\\kappa_{t+1}=\\alpha\\kappa_t+\\ln\\frac{\\gamma-x_t}{1+n}$. Vì $\\alpha<1$ và số hạng tự do hội tụ, $\\kappa_t$ hội tụ: tới $\\ln k_D$ khi $x_t\\to0$, và khi $x_t=x^*$ tới nghiệm của $(1+n)k=\\alpha k^\\alpha$, tức $f'(k)=1+n$.",
+    "en": "As $k_{t+1}>0$, (1) gives $x_t<\\gamma$ and $(1+n)k_{t+1}=(\\gamma-x_t)k_t^\\alpha$. Then\n$$x_{t+1}=\\frac{R_{t+1}b_t}{(1+n)k_{t+1}^\\alpha}=\\frac{\\alpha\\,b_t}{(1+n)k_{t+1}}=\\varphi(x_t),\\qquad\\varphi(x)=\\frac{\\alpha x}{\\gamma-x}.$$\nConversely, a sequence $x_t\\in[0,\\gamma)$ that satisfies this equation, together with $k_0$, reconstructs exactly one equilibrium. $\\varphi$ is strictly increasing, and $\\varphi(x)/x=\\frac\\alpha{\\gamma-x}$ is strictly increasing in $x$ and equals $1$ at $x^*=\\gamma-\\alpha$.\n\n*$\\gamma\\le\\alpha$.* For $x_0>0$, $x_{t+1}/x_t=\\frac\\alpha{\\gamma-x_t}\\ge\\frac\\alpha{\\gamma-x_0}>1$ as long as $x_t$ is below $\\gamma$, so $x_t$ reaches or exceeds $\\gamma$ after finitely many periods. There is no equilibrium.\n\n*$\\gamma>\\alpha$.* For $x_0>x^*$ this ratio is again larger than $1$: no equilibrium. For $0<x_0<x^*$, $x_t$ falls and the ratio is at most $\\frac\\alpha{\\gamma-x_0}<1$, so $x_t\\to0$. $x_0=x^*$ is a fixed point.\n\nWith $b=0$, $R=\\alpha k^{\\alpha-1}$ and $(1+n)k=\\gamma k^\\alpha$ give $R_D=(1+n)\\frac\\alpha\\gamma$, so $R_D<1+n\\iff\\alpha<\\gamma$. Put $\\kappa_t=\\ln k_t$: $\\kappa_{t+1}=\\alpha\\kappa_t+\\ln\\frac{\\gamma-x_t}{1+n}$. As $\\alpha<1$ and the free term converges, $\\kappa_t$ converges: to $\\ln k_D$ when $x_t\\to0$, and when $x_t=x^*$ to the solution of $(1+n)k=\\alpha k^\\alpha$, that is $f'(k)=1+n$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (c)(iii).",
+    "en": "**Step 4.** (c)(iii)."
+   },
+   "argument": {
+    "vi": "So với đường không bong bóng cùng $k_0$, đặt $\\delta_t=\\ln k_t-\\ln\\tilde k_t$. Khi đó $\\delta_0=0$, $\\delta_{t+1}=\\alpha\\delta_t+\\ln(1-x_t/\\gamma)$, nên $\\delta_t<0$ với $t\\ge1$. Đó là phần vốn bị lấn át.\n\n*Phúc lợi.* Người thế hệ $t$ tiêu dùng tỷ lệ với $w_t$ khi trẻ và $R_{t+1}w_t$ khi già. Vì $\\beta(1-\\alpha)=\\gamma(1+\\beta)$, chênh lệch lợi ích là\n$$(1+\\beta)\\alpha\\delta_t-\\beta(1-\\alpha)\\delta_{t+1}=(1+\\beta)D_t,\\qquad D_t=\\alpha\\delta_t-\\gamma\\delta_{t+1}.$$\nĐặt $h_t=-\\ln(1-x_t/\\gamma)>0$, nên $\\delta_{t+1}=\\alpha\\delta_t-h_t$. Khi đó $D_0=\\gamma h_0>0$ và $D_{t+1}=\\alpha D_t+\\gamma h_{t+1}-\\alpha h_t$. Dùng $y\\le-\\ln(1-y)\\le\\frac y{1-y}$ với $y\\in[0,1)$:\n$$\\gamma h_{t+1}\\ge x_{t+1}=\\alpha\\,\\frac{x_t/\\gamma}{1-x_t/\\gamma}\\ge\\alpha h_t.$$\nVậy $D_t\\ge\\alpha^tD_0>0$ với mọi $t$. Người già ban đầu nhận thu nhập từ vốn như cũ, cộng thêm giá trị của tài sản.",
+    "en": "Compare with the path without a bubble from the same $k_0$ and put $\\delta_t=\\ln k_t-\\ln\\tilde k_t$. Then $\\delta_0=0$ and $\\delta_{t+1}=\\alpha\\delta_t+\\ln(1-x_t/\\gamma)$, so $\\delta_t<0$ for $t\\ge1$. This is the capital that is crowded out.\n\n*Welfare.* Members of generation $t$ consume in proportion to $w_t$ when young and to $R_{t+1}w_t$ when old. As $\\beta(1-\\alpha)=\\gamma(1+\\beta)$, the difference in utility is\n$$(1+\\beta)\\alpha\\delta_t-\\beta(1-\\alpha)\\delta_{t+1}=(1+\\beta)D_t,\\qquad D_t=\\alpha\\delta_t-\\gamma\\delta_{t+1}.$$\nPut $h_t=-\\ln(1-x_t/\\gamma)>0$, so that $\\delta_{t+1}=\\alpha\\delta_t-h_t$. Then $D_0=\\gamma h_0>0$ and $D_{t+1}=\\alpha D_t+\\gamma h_{t+1}-\\alpha h_t$. Use $y\\le-\\ln(1-y)\\le\\frac y{1-y}$ for $y\\in[0,1)$:\n$$\\gamma h_{t+1}\\ge x_{t+1}=\\alpha\\,\\frac{x_t/\\gamma}{1-x_t/\\gamma}\\ge\\alpha h_t.$$\nSo $D_t\\ge\\alpha^tD_0>0$ for all $t$. The initial old receive the same capital income as before, plus the value of the asset."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d).",
+    "en": "**Step 5.** (d)."
+   },
+   "argument": {
+    "vi": "$b_t=\\frac1{1+r}\\big(q\\,E_t[b_{t+1}\\,|\\,\\text{survival}]+0\\big)$ cho tốc độ $\\frac{1+r}q$.\n\nTrong nền kinh tế ở (c), với lợi ích loga, tiết kiệm vẫn là $\\gamma k_t^\\alpha$ dù lợi suất ngẫu nhiên. Người trẻ đặt tỷ trọng $\\omega$ vào bong bóng, lợi suất $R'$ khi còn và $0$ khi vỡ, phần còn lại vào vốn với lợi suất $R=R_{t+1}$, đã biết vì $k_{t+1}$ quyết định ở ngày $t$. Cực đại của $q\\ln(R(1-\\omega)+R'\\omega)+(1-q)\\ln(R(1-\\omega))$, hàm lõm chặt khi $R'>0$, có điều kiện bậc nhất\n$$\\frac{q(R'-R)}{R(1-\\omega)+R'\\omega}=\\frac{1-q}{1-\\omega}\\iff\\omega=\\frac{qR'-R}{R'-R}.$$\nCần $qR'>R$ để $\\omega>0$. Trong cân bằng $\\omega=x_t/\\gamma$, và như bước 3, $x_{t+1}=\\frac{\\alpha x_t}{\\gamma-x_t}\\cdot\\frac{R'}R$ khi bong bóng còn. Với $x_t=x_{t+1}=x>0$: $\\frac{R'}R=\\frac{\\gamma-x}\\alpha$. Thay vào: $\\frac x\\gamma=\\frac{q(\\gamma-x)-\\alpha}{\\gamma-x-\\alpha}$, tức $(\\gamma-x)(q\\gamma-\\alpha-x)=0$. Vì $x<\\gamma$, $x=q\\gamma-\\alpha$, dương khi và chỉ khi $q>\\alpha/\\gamma$. Khi đó $\\frac{R'}R=1+\\frac{\\gamma(1-q)}\\alpha>1$ và $qR'>R$, đúng yêu cầu. Sau khi vỡ, nền kinh tế đi theo đường không bong bóng.",
+    "en": "$b_t=\\frac1{1+r}\\big(q\\,E_t[b_{t+1}\\,|\\,\\text{survival}]+0\\big)$ gives the factor $\\frac{1+r}q$.\n\nIn the economy of (c), with logarithmic utility, savings are still $\\gamma k_t^\\alpha$ although returns are random. A young person puts a share $\\omega$ in the bubble, with return $R'$ if it survives and $0$ if it bursts, and the rest in capital with return $R=R_{t+1}$, which is known because $k_{t+1}$ is decided at date $t$. The maximum of $q\\ln(R(1-\\omega)+R'\\omega)+(1-q)\\ln(R(1-\\omega))$, a strictly concave function, satisfies\n$$\\frac{q(R'-R)}{R(1-\\omega)+R'\\omega}=\\frac{1-q}{1-\\omega}\\iff\\omega=\\frac{qR'-R}{R'-R}.$$\n$\\omega>0$ needs $qR'>R$. In equilibrium $\\omega=x_t/\\gamma$, and as in step 3, $x_{t+1}=\\frac{\\alpha x_t}{\\gamma-x_t}\\cdot\\frac{R'}R$ while the bubble survives. With $x_t=x_{t+1}=x>0$, $\\frac{R'}R=\\frac{\\gamma-x}\\alpha$. Substitute: $\\frac x\\gamma=\\frac{q(\\gamma-x)-\\alpha}{\\gamma-x-\\alpha}$, that is $(\\gamma-x)(q\\gamma-\\alpha-x)=0$. As $x<\\gamma$, $x=q\\gamma-\\alpha$, which is positive if and only if $q>\\alpha/\\gamma$. Then $\\frac{R'}R=1+\\frac{\\gamma(1-q)}\\alpha>1$ and $qR'>R$, as required. After the burst the economy follows the path without a bubble."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Tiền trong mô hình thế hệ gối nhau",
+    "en": "Money in overlapping generations models"
+   },
+   "where": {
+    "vi": "Tiền giấy không trả gì, nên giá trị thực của nó là bong bóng thuần. (c) nói tiền có giá trị khi $R_D<1+n$. Nếu lượng tiền không đổi, ở trạng thái dừng với $x^*$ và $k_G$, tổng giá trị thực của tiền tăng cùng dân số, tức mỗi kỳ giá hàng chia cho $1+n$.",
+    "en": "Fiat money pays nothing, so its real value is a pure bubble. (c) says that money has value when $R_D<1+n$. If the stock of money is constant, in the steady state with $x^*$ and $k_G$ its total real value grows with population, that is, goods prices are divided by $1+n$ each period."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Giglio, Maggiori và Stroebel (2016)",
+    "en": "Giglio, Maggiori and Stroebel (2016)"
+   },
+   "where": {
+    "vi": "Kiểm tra trực tiếp giới hạn ở (a). Ở Anh và Singapore, nhà có quyền sử dụng hơn $700$ năm và nhà sở hữu vĩnh viễn chỉ khác nhau ở phần rất xa. Nếu có bong bóng loại này, nhà vĩnh viễn phải đắt hơn rõ rệt. Họ không thấy chênh lệch, kể cả khi thị trường bị cho là nóng.",
+    "en": "A direct test of the limit in (a). In the United Kingdom and Singapore, homes with leases of more than $700$ years and homes owned forever differ only in the very distant part. With a bubble of this kind permanent ownership would have to cost clearly more. They find no gap, even in periods when the market was thought to be overheated."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Gọi mọi giá quá cao là bong bóng hợp lý.** Giá có thể sai vì niềm tin sai, vì không bán khống được, hay vì vay dễ. Bong bóng ở đây là một đối tượng hẹp: phần giá không về $0$ khi chiết khấu tới vô cùng, trong khi ai cũng dự đoán đúng. Bác bỏ nó không bác bỏ các loại định giá sai khác.",
+   "en": "**Calling every price that is too high a rational bubble.** Prices can be wrong because beliefs are wrong, short sales are impossible or credit is loose. The bubble here is a narrow object: the part of the price that does not vanish when discounted to infinity, while everyone forecasts correctly. Rejecting it does not reject other kinds of mispricing."
+  },
+  {
+   "vi": "**Thấy lãi suất an toàn thấp hơn tăng trưởng là kết luận có chỗ cho bong bóng.** Trong (c) chỉ có một lãi suất, bằng lợi suất của vốn. Khi có rủi ro, lãi suất an toàn có thể thấp hơn tăng trưởng trong khi thu nhập của vốn vẫn vượt đầu tư và nền kinh tế hiệu quả động (thẻ Diamond, phần (d)).",
+   "en": "**Seeing a safe rate below growth and concluding that there is room for a bubble.** In (c) there is a single interest rate, equal to the return on capital. With risk the safe rate can be below growth while capital income still exceeds investment and the economy is dynamically efficient (card on Diamond, part (d))."
+  }
+ ],
+ "prereqs": [
+  "olg-diamond",
+  "martingales",
+  "lucas-tree-ccapm"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Tài sản trả $d=5$ mỗi kỳ, $r=5\\%$, người mua trung lập với rủi ro. (a) Tìm giá trị cơ bản. (b) Hôm nay giá là $110$. Mỗi kỳ bong bóng còn với xác suất $0{,}9$. Bong bóng ngày mai là bao nhiêu nếu còn? Sau $10$ kỳ, nếu vẫn còn? (c) Xác suất còn tới kỳ $10$ và kỳ vọng của $b_{10}$?",
+    "en": "An asset pays $d=5$ each period, $r=5\\%$, and buyers are risk neutral. (a) Find the fundamental value. (b) Today's price is $110$. Each period the bubble survives with probability $0.9$. How large is the bubble tomorrow if it survives? After $10$ periods, if it still survives? (c) What are the probability of survival to period $10$ and the expectation of $b_{10}$?"
+   },
+   "hints": [
+    {
+     "vi": "Khi còn, bong bóng nhân với $1{,}05/0{,}9$.",
+     "en": "While it survives the bubble is multiplied by $1.05/0.9$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $f=5/0{,}05=100$.\n\n(b) $b_0=10$, $b_1=10\\cdot1{,}1667=11{,}67$, $b_{10}=10\\cdot1{,}1667^{10}=46{,}7$. Bong bóng tăng gần $17\\%$ mỗi kỳ, nhanh hơn lãi suất, để bù cho rủi ro mất hết.\n\n(c) $0{,}9^{10}=0{,}349$ và $0{,}349\\cdot46{,}7=16{,}3=10\\cdot1{,}05^{10}$, đúng như martingale. Bong bóng chắc chắn sẽ vỡ, nhưng kỳ vọng của nó vẫn lớn theo lãi suất.",
+    "en": "(a) $f=5/0.05=100$.\n\n(b) $b_0=10$, $b_1=10\\cdot1.1667=11.67$, $b_{10}=10\\cdot1.1667^{10}=46.7$. The bubble grows by almost $17\\%$ per period, faster than the interest rate, to make up for the risk of losing everything.\n\n(c) $0.9^{10}=0.349$ and $0.349\\cdot46.7=16.3=10\\cdot1.05^{10}$, as the martingale property requires. The bubble bursts for sure, but its expectation still grows at the rate of interest."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "Trong nền kinh tế ở (c), $\\alpha=\\tfrac14$, $\\beta=0{,}8$, $n=\\tfrac13$ mỗi thế hệ. (a) Tính $\\gamma$, $R_D$, $x^*$. Bong bóng dừng chiếm mấy phần tiết kiệm? (b) So $k_G$ với $k_D$. (c) Bắt đầu với $x_0=0{,}1$. Ngày nào người trẻ không đủ tiền mua? (d) Xác suất còn $q$ nhỏ nhất để bong bóng dễ vỡ tồn tại? Với $q=0{,}9$, $x$ là bao nhiêu?",
+    "en": "In the economy of (c), $\\alpha=\\tfrac14$, $\\beta=0.8$, $n=\\tfrac13$ per generation. (a) Compute $\\gamma$, $R_D$, $x^*$. What share of savings goes into the stationary bubble? (b) Compare $k_G$ with $k_D$. (c) Start with $x_0=0.1$. At which date can the young no longer afford it? (d) What survival probability $q$ is needed for a bubble that may burst? How large is $x$ for $q=0.9$?"
+   },
+   "hints": [
+    {
+     "vi": "$x_{t+1}=\\frac{x_t/4}{1/3-x_t}$.",
+     "en": "$x_{t+1}=\\frac{x_t/4}{1/3-x_t}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\gamma=\\frac{0{,}8\\cdot0{,}75}{1{,}8}=\\tfrac13$, $R_D=\\tfrac43\\cdot\\tfrac34=1$, $x^*=\\tfrac1{12}$, chiếm $\\frac{1/12}{1/3}=25\\%$ tiết kiệm.\n\n(b) $\\frac{k_G}{k_D}=\\big(\\frac\\alpha\\gamma\\big)^{\\frac1{1-\\alpha}}=0{,}75^{4/3}=0{,}68$: vốn dừng giảm $32\\%$, vậy mà mọi thế hệ khá hơn.\n\n(c) $x_1=0{,}107$, $x_2=0{,}118$, $x_3=0{,}138$, $x_4=0{,}176$, $x_5=0{,}280$, $x_6=1{,}31>\\tfrac13$. Ở ngày $6$ không mua nổi, nên không ai mua ở ngày $5$, và đường này không bao giờ bắt đầu.\n\n(d) $q>\\alpha/\\gamma=0{,}75$. Với $q=0{,}9$: $x=0{,}3-0{,}25=0{,}05$, nhỏ hơn $x^*$.",
+    "en": "(a) $\\gamma=\\frac{0.8\\cdot0.75}{1.8}=\\tfrac13$, $R_D=\\tfrac43\\cdot\\tfrac34=1$, $x^*=\\tfrac1{12}$, which is $\\frac{1/12}{1/3}=25\\%$ of savings.\n\n(b) $\\frac{k_G}{k_D}=\\big(\\frac\\alpha\\gamma\\big)^{\\frac1{1-\\alpha}}=0.75^{4/3}=0.68$: steady-state capital falls by $32\\%$, and yet every generation is better off.\n\n(c) $x_1=0.107$, $x_2=0.118$, $x_3=0.138$, $x_4=0.176$, $x_5=0.280$, $x_6=1.31>\\tfrac13$. At date $6$ it cannot be afforded, so nobody buys at date $5$, and the path never starts.\n\n(d) $q>\\alpha/\\gamma=0.75$. For $q=0.9$, $x=0.3-0.25=0.05$, smaller than $x^*$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Một mảnh đất nhỏ.** Thay tài sản không trả gì bằng đất, lượng cố định, trả địa tô bằng phần $\\zeta>0$ của sản lượng mỗi kỳ; lao động nhận phần $1-\\alpha-\\zeta>0$, nên tiết kiệm là $\\gamma y$ với $\\gamma=\\frac{\\beta(1-\\alpha-\\zeta)}{1+\\beta}$, $y=k^\\alpha$. $z_t$ là giá đất (sau khi trả địa tô) chia cho sản lượng. (a) Tìm phương trình của $z_t$ và chứng minh có đúng một trạng thái dừng $z\\in(0,\\gamma)$. (b) Chứng minh ở đó $R>1+n$ với mọi $\\zeta>0$, và giá đất đúng bằng giá trị cơ bản. (c) $z$ tiến tới đâu khi $\\zeta\\to0$? Kết quả này nói gì về (c) của định lý?",
+    "en": "**A small piece of land.** Replace the asset that pays nothing by land in fixed supply that earns a share $\\zeta>0$ of output as rent each period; labor receives $1-\\alpha-\\zeta>0$, so savings are $\\gamma y$ with $\\gamma=\\frac{\\beta(1-\\alpha-\\zeta)}{1+\\beta}$, $y=k^\\alpha$. Let $z_t$ be the price of land (after rent) divided by output. (a) Find the equation for $z_t$ and show that there is exactly one steady state $z\\in(0,\\gamma)$. (b) Show that $R>1+n$ there for every $\\zeta>0$, and that the price of land equals its fundamental value. (c) Where does $z$ go as $\\zeta\\to0$? What does this say about (c) of the statement?"
+   },
+   "hints": [
+    {
+     "vi": "Không có arbitrage: $R_{t+1}z_ty_t=(1+n)(z_{t+1}+\\zeta)y_{t+1}$.",
+     "en": "No arbitrage: $R_{t+1}z_ty_t=(1+n)(z_{t+1}+\\zeta)y_{t+1}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $(1+n)k_{t+1}=(\\gamma-z_t)y_t$ và $R_{t+1}=\\alpha y_{t+1}/k_{t+1}$ cho $z_{t+1}+\\zeta=\\frac{\\alpha z_t}{\\gamma-z_t}$. Trạng thái dừng là nghiệm của $g(z)=(z+\\zeta)(\\gamma-z)-\\alpha z=0$. $g$ là đa thức bậc hai lõm, $g(0)=\\zeta\\gamma>0$, $g(\\gamma)=-\\alpha\\gamma<0$, nên có đúng một nghiệm trong $(0,\\gamma)$.\n\n(b) Khi dừng, $\\frac R{1+n}=\\frac{\\alpha y/k}{1+n}=\\frac\\alpha{\\gamma-z}=\\frac{z+\\zeta}z>1$. Địa tô trên cả nền kinh tế lớn với tốc độ $n$, nên giá trị hiện tại tính trên một người trẻ là $\\zeta y\\sum_{j\\ge1}\\big(\\frac{1+n}R\\big)^j=\\frac{\\zeta y}{R/(1+n)-1}=zy$: không có bong bóng.\n\n(c) Đặt $\\gamma_0=\\frac{\\beta(1-\\alpha)}{1+\\beta}$. Khi $\\zeta\\to0$, $g(z)\\to z(\\gamma_0-\\alpha-z)$ và $z\\to\\max\\{0,\\gamma_0-\\alpha\\}$. Nếu $\\alpha<\\gamma_0$, giá đất tiến tới đúng $x^*$, và $R\\to1+n$ từ phía trên. Chỉ cần một tài sản có địa tô luôn chiếm một phần dương của sản lượng, dù nhỏ tới đâu, trạng thái dừng đã hiệu quả động và không có bong bóng. Vì vậy (c) dựa trên giả thiết không có tài sản như thế. Giá đất cao gần như bong bóng, nhưng được địa tô ở rất xa giữ lại.",
+    "en": "(a) $(1+n)k_{t+1}=(\\gamma-z_t)y_t$ and $R_{t+1}=\\alpha y_{t+1}/k_{t+1}$ give $z_{t+1}+\\zeta=\\frac{\\alpha z_t}{\\gamma-z_t}$. A steady state solves $g(z)=(z+\\zeta)(\\gamma-z)-\\alpha z=0$. $g$ is a concave quadratic with $g(0)=\\zeta\\gamma>0$ and $g(\\gamma)=-\\alpha\\gamma<0$, so it has exactly one root in $(0,\\gamma)$.\n\n(b) In the steady state $\\frac R{1+n}=\\frac{\\alpha y/k}{1+n}=\\frac\\alpha{\\gamma-z}=\\frac{z+\\zeta}z>1$. Total rent grows at rate $n$, so its present value per young person is $\\zeta y\\sum_{j\\ge1}\\big(\\frac{1+n}R\\big)^j=\\frac{\\zeta y}{R/(1+n)-1}=zy$: there is no bubble.\n\n(c) Put $\\gamma_0=\\frac{\\beta(1-\\alpha)}{1+\\beta}$. As $\\zeta\\to0$, $g(z)\\to z(\\gamma_0-\\alpha-z)$ and $z\\to\\max\\{0,\\gamma_0-\\alpha\\}$. If $\\alpha<\\gamma_0$, the price of land tends exactly to $x^*$, and $R\\to1+n$ from above. A single asset whose rent is always a positive share of output, however small, makes the steady state dynamically efficient and leaves no bubble. So (c) relies on the assumption that no such asset exists. Land is then priced almost like a bubble, but is anchored by very distant rents."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "tirole-1985",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 1 (existence of bubbles)",
+   "pdf_page": null,
+   "printed_page": 1504,
+   "status": "verified"
+  },
+  {
+   "source_id": "tirole-1985",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 2 (which equilibria are efficient)",
+   "pdf_page": null,
+   "printed_page": 1507,
+   "status": "verified"
+  },
+  {
+   "source_id": "santos-woodford-1997",
+   "ch": "",
+   "section": "3",
+   "result": "Theorem 3.1 (p. 19) and Theorem 3.3 (p. 20)",
+   "pdf_page": null,
+   "printed_page": 19,
+   "status": "verified"
+  },
+  {
+   "source_id": "weil-1987",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "farhi-tirole-2012",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 678,
+   "status": "verified"
+  },
+  {
+   "source_id": "giglio-maggiori-stroebel-2016",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "martin-ventura-2012",
+   "ch": "",
+   "section": "",
+   "result": "Bubbles and capital accumulation with financial frictions",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "blanchard-watson-1982",
+   "ch": "",
+   "section": "",
+   "result": "Bubbles that burst with constant probability",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$m_{t,T}$",
+   "meaning": {
+    "vi": "nhân tử chiết khấu từ ngày $T$ về ngày $t$",
+    "en": "the discount factor from date $T$ to date $t$"
+   }
+  },
+  {
+   "symbol": "$\\gamma,\\ x_t$",
+   "meaning": {
+    "vi": "tiết kiệm và giá trị bong bóng, đều chia cho sản lượng; $\\gamma$ ở đây không phải mức ngại rủi ro",
+    "en": "savings and the value of the bubble, both divided by output; $\\gamma$ here is not risk aversion"
+   }
+  }
+ ],
+ "viz": "rational-bubbles"
+}

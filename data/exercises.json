@@ -413,5 +413,18 @@
 {"card":"externalities-public-goods","n":1,"level":1,"lead":{"vi":"Ba người có lợi ích $x_i+a_iG-\\frac12G^2$ với $a=(10,8,6)$, $G\\in[0,6]$, thu nhập đủ lớn.","en":"Three people have utility $x_i+a_iG-\\frac12G^2$ with $a=(10,8,6)$, $G\\in[0,6]$ and enough income."}},
 {"card":"externalities-public-goods","n":2,"level":2,"lead":{"vi":"Tài nguyên dùng chung và đóng góp","en":"Commons and contributions"}},
 {"card":"externalities-public-goods","n":3,"level":2,"lead":{"vi":"Thuế hay giấy phép","en":"Tax or permits"}},
-{"card":"externalities-public-goods","n":4,"level":3,"lead":{"vi":"Niềm vui từ việc cho (Andreoni 1990)","en":"Warm glow (Andreoni 1990)"}}
+{"card":"externalities-public-goods","n":4,"level":3,"lead":{"vi":"Niềm vui từ việc cho (Andreoni 1990)","en":"Warm glow (Andreoni 1990)"}},
+{"card":"no-arbitrage-ftap","n":1,"level":1,"lead":{"vi":"Cổ phiếu giá $4$ ngày mai trả $8$ hoặc $2$. Trái phiếu giá $0{,}8$ trả $1$.","en":"A stock that costs $4$ pays $8$ or $2$ tomorrow."}},
+{"card":"no-arbitrage-ftap","n":2,"level":2,"lead":{"vi":"Thị trường không đầy đủ","en":"An incomplete market"}},
+{"card":"no-arbitrage-ftap","n":3,"level":3,"lead":{"vi":"Đổi đơn vị đo giá","en":"Changing the unit of account"}},
+{"card":"lucas-tree-ccapm","n":1,"level":1,"lead":{"vi":"$\\beta=0{,}96$, $u'(c)=c^{-2}$, $d_t$ độc lập, bằng $1$ hoặc $2$ với xác suất $\\frac12$.","en":"$\\beta=0.96$, $u'(c)=c^{-2}$, $d_t$ independent, equal to $1$ or $2$ with probability $\\frac12$."}},
+{"card":"lucas-tree-ccapm","n":2,"level":2,"lead":{"vi":"Hai câu đố","en":"Two puzzles"}},
+{"card":"lucas-tree-ccapm","n":3,"level":3,"lead":{"vi":"Tách ngại rủi ro khỏi thay thế liên thời gian","en":"Separating risk aversion from intertemporal substitution"}},
+{"card":"mean-variance-capm","n":1,"level":1,"lead":{"vi":"$R_f=1{,}02$, hai tài sản không tương quan, trung bình $1{,}05$ và $1{,}10$, độ lệch chuẩn $0{,}1$ và $0{,}2$.","en":"$R_f=1.02$; two uncorrelated assets have means $1.05$ and $1.10$ and standard deviations $0.1$ and $0.2$."}},
+{"card":"mean-variance-capm","n":2,"level":2,"lead":{"vi":"CAPM như một nhân tử chiết khấu","en":"The CAPM as a discount factor"}},
+{"card":"mean-variance-capm","n":3,"level":3,"lead":{"vi":"Alpha đáng giá bao nhiêu","en":"What an alpha is worth"}},
+{"card":"mean-variance-capm","n":4,"level":3,"lead":{"vi":"Phân phối elliptical","en":"Elliptical distributions"}},
+{"card":"rational-bubbles","n":1,"level":1,"lead":{"vi":"Tài sản trả $d=5$ mỗi kỳ, $r=5\\%$, người mua trung lập với rủi ro.","en":"An asset pays $d=5$ each period, $r=5\\%$, and buyers are risk neutral."}},
+{"card":"rational-bubbles","n":2,"level":2,"lead":{"vi":"Trong nền kinh tế ở (c), $\\alpha=\\tfrac14$, $\\beta=0{,}8$, $n=\\tfrac13$ mỗi thế hệ.","en":"In the economy of (c), $\\alpha=\\tfrac14$, $\\beta=0.8$, $n=\\tfrac13$ per generation."}},
+{"card":"rational-bubbles","n":3,"level":3,"lead":{"vi":"Một mảnh đất nhỏ","en":"A small piece of land"}}
 ]

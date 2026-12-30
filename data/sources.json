@@ -4483,5 +4483,305 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "haugh-martingale",
+  "title": "Martingale Pricing Theory in Discrete-Time and Discrete-Space Models",
+  "author": "Martin Haugh",
+  "year": null,
+  "url": "https://martin-haugh.github.io/files/ContinuousFE/MartingalePricingDiscreteModels.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "schachermayer-fm1",
+  "title": "Financial Mathematics 1, lecture notes",
+  "author": "Walter Schachermayer",
+  "year": 2016,
+  "url": "https://www.mat.univie.ac.at/~schachermayer/160610_FM1_scriptum.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "schachermayer-ftap",
+  "title": "The Fundamental Theorem of Asset Pricing",
+  "author": "Walter Schachermayer",
+  "year": null,
+  "url": "https://www.mat.univie.ac.at/~schachermayer/preprnts/prpr0141a.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "cox-ross-rubinstein-1979",
+  "title": "Option Pricing: A Simplified Approach, Journal of Financial Economics 7(3)",
+  "author": "John C. Cox, Stephen A. Ross, Mark Rubinstein",
+  "year": 1979,
+  "url": "https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/7/36891/files/2017/07/CRR79-1yy8av8.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "du-tepper-verdelhan-2018",
+  "title": "Deviations from Covered Interest Rate Parity, Journal of Finance 73(3)",
+  "author": "Wenxin Du, Alexander Tepper, Adrien Verdelhan",
+  "year": 2018,
+  "url": "https://dspace.mit.edu/handle/1721.1/128481",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "cochrane-saa-requejo-2000",
+  "title": "Beyond Arbitrage: Good-Deal Asset Price Bounds in Incomplete Markets, Journal of Political Economy 108(1)",
+  "author": "John H. Cochrane, Jesús Saá-Requejo",
+  "year": 2000,
+  "url": "https://www.nber.org/papers/w5489",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "harrison-kreps-1979",
+  "title": "Martingales and Arbitrage in Multiperiod Securities Markets, Journal of Economic Theory 20(3)",
+  "author": "J. Michael Harrison, David M. Kreps",
+  "year": 1979,
+  "url": "https://econpapers.repec.org/RePEc:eee:jetheo:v:20:y:1979:i:3:p:381-408",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "lucas-1978",
+  "title": "Asset Prices in an Exchange Economy, Econometrica 46(6)",
+  "author": "Robert E. Lucas Jr.",
+  "year": 1978,
+  "url": "https://www.economics.utoronto.ca/adamopou/lucas_ap.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mehra-prescott-1985",
+  "title": "The Equity Premium: A Puzzle, Journal of Monetary Economics 15(2)",
+  "author": "Rajnish Mehra, Edward C. Prescott",
+  "year": 1985,
+  "url": "https://psc.ky.gov/pscecf/2012-00221/rateintervention@ag.ky.gov/10252012f/Mehra_-_The_Equity_Premium_-_A_Puzzle.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "weil-1989",
+  "title": "The Equity Premium Puzzle and the Risk-Free Rate Puzzle, Journal of Monetary Economics 24(3)",
+  "author": "Philippe Weil",
+  "year": 1989,
+  "url": "https://www.nber.org/papers/w2829",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "barro-2006",
+  "title": "Rare Disasters and Asset Markets in the Twentieth Century, Quarterly Journal of Economics 121(3)",
+  "author": "Robert J. Barro",
+  "year": 2006,
+  "url": "https://dash.harvard.edu/bitstream/handle/1/3208215/Barro_RareDisasters.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "campbell-cochrane-1999",
+  "title": "By Force of Habit: A Consumption-Based Explanation of Aggregate Stock Market Behavior, Journal of Political Economy 107(2)",
+  "author": "John Y. Campbell, John H. Cochrane",
+  "year": 1999,
+  "url": "https://www.bauer.uh.edu/rsusmel/phd/campbell-cochrane_1999JPE.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bansal-yaron-2004",
+  "title": "Risks for the Long Run: A Potential Resolution of Asset Pricing Puzzles, Journal of Finance 59(4)",
+  "author": "Ravi Bansal, Amir Yaron",
+  "year": 2004,
+  "url": "https://msuweb.montclair.edu/~lebelp/BansalRisksForTheLongRunJF200408.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kwok-math4512-3",
+  "title": "MATH4512 Fundamentals of Mathematical Finance, Topic 3",
+  "author": "Yue Kuen Kwok",
+  "year": null,
+  "url": "https://www.math.hkust.edu.hk/~maykwok/courses/MATH4512/lecture%20notes/MATH4512_Topic_3.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "fama-french-2004",
+  "title": "The Capital Asset Pricing Model: Theory and Evidence, Journal of Economic Perspectives 18(3)",
+  "author": "Eugene F. Fama, Kenneth R. French",
+  "year": 2004,
+  "url": "https://www.fsb.miamioh.edu/lij14/420n_paper_capm.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gibbons-ross-shanken-1989",
+  "title": "A Test of the Efficiency of a Given Portfolio, Econometrica 57(5)",
+  "author": "Michael R. Gibbons, Stephen A. Ross, Jay Shanken",
+  "year": 1989,
+  "url": "https://econometricsociety.org/publications/econometrica/1989/09/01/test-efficiency-given-portfolio",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "demiguel-garlappi-uppal-2009",
+  "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?, Review of Financial Studies 22(5)",
+  "author": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+  "year": 2009,
+  "url": "https://ideas.repec.org/a/oup/rfinst/v22y2009i5p1915-1953.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "merton-1972",
+  "title": "An Analytic Derivation of the Efficient Portfolio Frontier, Journal of Financial and Quantitative Analysis 7(4)",
+  "author": "Robert C. Merton",
+  "year": 1972,
+  "url": "https://dspace.mit.edu/handle/1721.1/46832",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chamberlain-1983",
+  "title": "A Characterization of the Distributions That Imply Mean-Variance Utility Functions, Journal of Economic Theory 29(1)",
+  "author": "Gary Chamberlain",
+  "year": 1983,
+  "url": "https://econpapers.repec.org/RePEc:eee:jetheo:v:29:y:1983:i:1:p:185-201",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "santos-woodford-1997",
+  "title": "Rational Asset Pricing Bubbles, Econometrica 65(1) (working paper version)",
+  "author": "Manuel S. Santos, Michael Woodford",
+  "year": 1997,
+  "url": "https://e-archivo.uc3m.es/bitstream/handle/10016/3913/we952616.pdf?sequence=1",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "weil-1987",
+  "title": "Confidence and the Real Value of Money in an Overlapping Generations Economy, Quarterly Journal of Economics 102(1)",
+  "author": "Philippe Weil",
+  "year": 1987,
+  "url": "https://ideas.repec.org/a/oup/qjecon/v102y1987i1p1-22..html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "farhi-tirole-2012",
+  "title": "Bubbly Liquidity, Review of Economic Studies 79(2)",
+  "author": "Emmanuel Farhi, Jean Tirole",
+  "year": 2012,
+  "url": "https://people.math.harvard.edu/~knill/teaching/math21a2014/exhibits/tirole/bubbly_liquidity.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "giglio-maggiori-stroebel-2016",
+  "title": "No-Bubble Condition: Model-Free Tests in Housing Markets, Econometrica 84(3)",
+  "author": "Stefano Giglio, Matteo Maggiori, Johannes Stroebel",
+  "year": 2016,
+  "url": "https://www.nber.org/papers/w20154",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "martin-ventura-2012",
+  "title": "Economic Growth with Bubbles, American Economic Review 102(6)",
+  "author": "Alberto Martin, Jaume Ventura",
+  "year": 2012,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "blanchard-watson-1982",
+  "title": "Bubbles, Rational Expectations and Financial Markets",
+  "author": "Olivier J. Blanchard, Mark W. Watson",
+  "year": 1982,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

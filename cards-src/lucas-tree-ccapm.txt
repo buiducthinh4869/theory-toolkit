@@ -1,0 +1,310 @@
+@@ id lucas-tree-ccapm | lucas-tree-ccapm | 2 | 2.9 | 2 | no-arbitrage-ftap stochastic-bellman hilbert-projection stationary-ergodic
+@@ title
+Cây Lucas, CCAPM và câu đố phần bù cổ phiếu
+===
+The Lucas tree, the CCAPM and the equity premium puzzle
+@@ hook
+Trong chín mươi năm 1889–1978 ở Mỹ, cổ phiếu cho lợi suất thực cao hơn tín phiếu khoảng $6$ điểm phần trăm mỗi năm. Phần thưởng này trả công cho rủi ro nào, và nó có quá lớn không?
+===
+Over the ninety years 1889–1978 American stocks returned about $6$ percentage points a year more than bills in real terms. Which risk does this reward pay for, and is it too large?
+@@ intuition
+Một tài sản đáng giá không phải vì nó trả nhiều, mà vì nó trả đúng lúc cần tiền. Lúc tiêu dùng thấp, một đồng thêm quý hơn. Tài sản trả nhiều khi tiêu dùng cao và ít khi tiêu dùng thấp thì phải rẻ, tức phải có lợi suất kỳ vọng cao hơn. Rủi ro không liên quan tới tiêu dùng không được trả công, dù lớn tới đâu.
+
+Lucas đóng mô hình bằng cách đơn giản nhất: tiêu dùng chính là quả của một cái cây. Khi đó giá suy ra từ sở thích và từ quá trình của quả. Đem số liệu vào thì hỏng: tiêu dùng cả nước dao động quá ít để giải thích phần bù, trừ khi người ta sợ rủi ro tới mức khó tin.
+===
+An asset is valuable not because it pays a lot but because it pays when money is needed. When consumption is low an extra unit is worth more. An asset that pays much when consumption is high and little when it is low has to be cheap, that is, it must have a higher expected return. Risk unrelated to consumption earns nothing, however large it is.
+
+Lucas closed the model in the simplest way: consumption is the fruit of a tree. Prices then follow from preferences and from the process of the fruit. The data do not cooperate: aggregate consumption moves too little to explain the premium, unless people fear risk to an implausible degree.
+@@ def nền kinh tế một cây | one-tree economy
+Cây cho $d_t>0$ quả ở ngày $t$, đo được theo $\mathcal F_t$, không cất được. Hộ gia đình đại diện sống mãi, bắt đầu với $s_0=1$ cổ phần, chọn $c_t\ge0$ và $s_{t+1}\in[0,\bar s]$, $\bar s>1$, theo $\mathcal F_t$, với
+$$c_t+p_ts_{t+1}\le(p_t+d_t)s_t.$$
+$u$ khả vi liên tục trên $(0,\infty)$, $u'>0$, lõm chặt, $u(0)=\lim_{c\downarrow0}u(c)$ có thể là $-\infty$, $\beta\in(0,1)$. Giá $p_t\ge0$ đo được theo $\mathcal F_t$ là **giá cân bằng** nếu $c_t=d_t$, $s_{t+1}=1$ với mọi $t$ là tối ưu: mọi kế hoạch khả thi có $\limsup_NE\sum_{t\le N}\beta^t[u(c_t)-u(d_t)]\le0$.
+===
+A tree yields $d_t>0$ units of fruit at date $t$, measurable with respect to $\mathcal F_t$ and not storable. A representative household lives forever, starts with $s_0=1$ share, and chooses $c_t\ge0$ and $s_{t+1}\in[0,\bar s]$, $\bar s>1$, given $\mathcal F_t$, subject to
+$$c_t+p_ts_{t+1}\le(p_t+d_t)s_t.$$
+$u$ is continuously differentiable on $(0,\infty)$ with $u'>0$, strictly concave, $u(0)=\lim_{c\downarrow0}u(c)$ may be $-\infty$, and $\beta\in(0,1)$. Prices $p_t\ge0$, measurable with respect to $\mathcal F_t$, are **equilibrium prices** if $c_t=d_t$, $s_{t+1}=1$ for all $t$ is optimal: every feasible plan has $\limsup_NE\sum_{t\le N}\beta^t[u(c_t)-u(d_t)]\le0$.
+@@ def giá trị cơ bản | fundamental value
+$$p_t^*=E_t\sum_{j=1}^\infty\beta^j\frac{u'(d_{t+j})}{u'(d_t)}\,d_{t+j}.$$
+===
+$$p_t^*=E_t\sum_{j=1}^\infty\beta^j\frac{u'(d_{t+j})}{u'(d_t)}\,d_{t+j}.$$
+@@ def tăng trưởng và lợi suất | growth and returns
+$G_{t+1}=c_{t+1}/c_t$ và $x_{t+1}=\ln G_{t+1}$. Với $u'(c)=c^{-\sigma}$ (CRRA, $\sigma>0$), nhân tử chiết khấu là $m_{t+1}=\beta G_{t+1}^{-\sigma}$. $R$ là lợi suất gộp, $R_f$ là lợi suất gộp phi rủi ro giữa $t$ và $t+1$.
+===
+$G_{t+1}=c_{t+1}/c_t$ and $x_{t+1}=\ln G_{t+1}$. With $u'(c)=c^{-\sigma}$ (CRRA, $\sigma>0$) the discount factor is $m_{t+1}=\beta G_{t+1}^{-\sigma}$. $R$ is a gross return and $R_f$ the gross riskless return between $t$ and $t+1$.
+@@ statement
+(a) **Giá là giá trị cơ bản.** Giả sử (H): $E\sum_{t\ge0}\beta^td_t\,u'(d_t/2)<\infty$. Khi đó $p$ là giá cân bằng khi và chỉ khi $p_t=p_t^*$ hầu chắc chắn với mọi $t$. Nói riêng, $p$ thỏa
+$$p_t=E_t\Big[\beta\frac{u'(d_{t+1})}{u'(d_t)}(p_{t+1}+d_{t+1})\Big],\qquad\text{(1)}$$
+và giá không có bong bóng.
+
+(b) **Hàm giá.** Cho $d_t=d(z_t)$ với $z_t$ là chuỗi Markov đối với $\mathcal F_t$ trên $Z$ hữu hạn, ma trận chuyển $Q$. Khi đó $p_t=f(z_t)/u'(d(z_t))$, với $f$ là hàm bị chặn duy nhất trên $Z$ thỏa $f=Tf$,
+$$(Tf)(z)=\beta\sum_{z'}Q(z,z')\big[u'(d(z'))d(z')+f(z')\big],$$
+và $T$ là ánh xạ co với môđun $\beta$.
+
+(c) **Loga chuẩn.** Cho $d_0$ là hằng số, CRRA và $x_{t+1}\sim N(\mu,\nu^2)$ độc lập với $\mathcal F_t$. Khi đó
+$$\ln R_f=-\ln\beta+\sigma\mu-\tfrac12\sigma^2\nu^2.$$
+Nếu $(\ln R,x)$ chuẩn đồng thời khi biết $\mathcal F_t$ và $E_t[mR]=1$ thì
+$$\ln E_t[R]-\ln R_f=\sigma\operatorname{Cov}_t(\ln R,x).$$
+Đặt $k=\beta E[G^{1-\sigma}]$. (H) đúng khi và chỉ khi $k<1$; khi đó $p_t/d_t=\frac k{1-k}$ và phần bù của cây là $\sigma\nu^2$.
+
+(d) **Cận Hansen–Jagannathan.** Nếu $R^e$ là chênh lệch hai lợi suất, $E[mR^e]=0$ và $\operatorname{sd}(R^e)>0$, thì $\frac{|E[R^e]|}{\operatorname{sd}(R^e)}\le\frac{\operatorname{sd}(m)}{E[m]}$. Với giả thiết của (c), vế phải là $\sqrt{e^{\sigma^2\nu^2}-1}$.
+
+(e) **Thảm họa hiếm.** Cho CRRA và $G=e^x(1-B\,\mathbf 1_A)$, với $x\sim N(\mu,\nu^2)$, $P(A)=p$, $B\in[0,\bar b]$, $\bar b<1$, độc lập với nhau và với $\mathcal F_t$. Đặt $g(a)=1-p+pE[(1-B)^a]$. Với một quyền nhận tiêu dùng ở ngày mai, và với cây nếu $k<1$,
+$$\ln E[R]-\ln R_f=\sigma\nu^2+\ln\frac{g(1)g(-\sigma)}{g(1-\sigma)}=\sigma\nu^2+pE\big[B\big((1-B)^{-\sigma}-1\big)\big]+O(p^2).$$
+
+(f) **Hai cách sửa khác.** (Trích dẫn.) *Thói quen* (Campbell và Cochrane 1999): $m=\beta\big(\frac{S'}{S}\frac{c'}{c}\big)^{-\gamma}$, với $S=(c-X)/c$ là phần tiêu dùng vượt thói quen $X$. Cú sốc tiêu dùng $x'-\mu$ làm $\ln S'$ đổi $\lambda(S)(x'-\mu)$, nên tỷ số Sharpe lớn nhất xấp xỉ $\gamma\nu(1+\lambda(S))$, cao khi $S$ thấp. *Rủi ro dài hạn* (Bansal và Yaron 2004): lợi ích Epstein–Zin với mức ngại rủi ro $\gamma$ và độ co giãn thay thế liên thời gian $\psi\ne1$; tăng trưởng kỳ vọng $y'=ay+\varphi\nu e'$. Trong nghiệm loga tuyến tính, cú sốc $e'$ có giá $(\gamma-\frac1\psi)\frac{\kappa\varphi}{1-\kappa a}\nu$, với $\kappa<1$ là hằng số tuyến tính hóa.
+===
+(a) **The price is the fundamental value.** Assume (H): $E\sum_{t\ge0}\beta^td_t\,u'(d_t/2)<\infty$. Then $p$ is an equilibrium price if and only if $p_t=p_t^*$ almost surely for all $t$. In particular $p$ satisfies
+$$p_t=E_t\Big[\beta\frac{u'(d_{t+1})}{u'(d_t)}(p_{t+1}+d_{t+1})\Big],\qquad\text{(1)}$$
+and the price contains no bubble.
+
+(b) **The price function.** Let $d_t=d(z_t)$, where $z_t$ is a Markov chain with respect to $\mathcal F_t$ on a finite $Z$ with transition matrix $Q$. Then $p_t=f(z_t)/u'(d(z_t))$, where $f$ is the only bounded function on $Z$ with $f=Tf$,
+$$(Tf)(z)=\beta\sum_{z'}Q(z,z')\big[u'(d(z'))d(z')+f(z')\big],$$
+and $T$ is a contraction with modulus $\beta$.
+
+(c) **Lognormal case.** Let $d_0$ be constant, assume CRRA and $x_{t+1}\sim N(\mu,\nu^2)$ independent of $\mathcal F_t$. Then
+$$\ln R_f=-\ln\beta+\sigma\mu-\tfrac12\sigma^2\nu^2.$$
+If $(\ln R,x)$ is jointly normal given $\mathcal F_t$ and $E_t[mR]=1$, then
+$$\ln E_t[R]-\ln R_f=\sigma\operatorname{Cov}_t(\ln R,x).$$
+Put $k=\beta E[G^{1-\sigma}]$. (H) holds if and only if $k<1$; then $p_t/d_t=\frac k{1-k}$ and the premium of the tree is $\sigma\nu^2$.
+
+(d) **Hansen–Jagannathan bound.** If $R^e$ is a difference of two returns, $E[mR^e]=0$ and $\operatorname{sd}(R^e)>0$, then $\frac{|E[R^e]|}{\operatorname{sd}(R^e)}\le\frac{\operatorname{sd}(m)}{E[m]}$. Under the assumptions of (c) the right side is $\sqrt{e^{\sigma^2\nu^2}-1}$.
+
+(e) **Rare disasters.** Assume CRRA and $G=e^x(1-B\,\mathbf 1_A)$ with $x\sim N(\mu,\nu^2)$, $P(A)=p$, $B\in[0,\bar b]$, $\bar b<1$, independent of each other and of $\mathcal F_t$. Put $g(a)=1-p+pE[(1-B)^a]$. For a claim to consumption tomorrow, and for the tree if $k<1$,
+$$\ln E[R]-\ln R_f=\sigma\nu^2+\ln\frac{g(1)g(-\sigma)}{g(1-\sigma)}=\sigma\nu^2+pE\big[B\big((1-B)^{-\sigma}-1\big)\big]+O(p^2).$$
+
+(f) **Two other repairs.** (Cited.) *Habit* (Campbell and Cochrane 1999): $m=\beta\big(\frac{S'}{S}\frac{c'}{c}\big)^{-\gamma}$, where $S=(c-X)/c$ is the share of consumption in excess of habit $X$. A consumption shock $x'-\mu$ moves $\ln S'$ by $\lambda(S)(x'-\mu)$, so the largest Sharpe ratio is approximately $\gamma\nu(1+\lambda(S))$, which is high when $S$ is low. *Long-run risk* (Bansal and Yaron 2004): Epstein–Zin utility with risk aversion $\gamma$ and elasticity of intertemporal substitution $\psi\ne1$; expected growth follows $y'=ay+\varphi\nu e'$. In the log-linear solution the shock $e'$ has price $(\gamma-\frac1\psi)\frac{\kappa\varphi}{1-\kappa a}\nu$, where $\kappa<1$ is a linearization constant.
+@@ cond covariance | Lợi suất đi cùng tiêu dùng (để có phần bù dương) | The return moves with consumption (for a positive premium)
+@@ role
+Phần bù là $-R_f\operatorname{Cov}(m,R)$. Phương sai riêng của lợi suất không có mặt trong công thức.
+===
+The premium is $-R_f\operatorname{Cov}(m,R)$. The variance of the return itself does not appear.
+@@ counter
+Một vé số trả $0$ hoặc $200$ với xác suất bằng nhau, độc lập với tiêu dùng. Giá của nó là $E[m]\cdot100=100/R_f$. Lợi suất kỳ vọng đúng bằng $R_f$: không có phần bù, dù độ lệch chuẩn của lợi suất cũng bằng $R_f$.
+===
+A lottery ticket pays $0$ or $200$ with equal probability, independently of consumption. Its price is $E[m]\cdot100=100/R_f$. The expected return is exactly $R_f$: there is no premium, although the standard deviation of the return is $R_f$ as well.
+@@ cond lognormal | Tăng trưởng loga chuẩn (cho công thức ở (c)) | Lognormal growth (for the formulas in (c))
+@@ role
+Mômen mũ của biến chuẩn chỉ cần trung bình và phương sai, nên hiệp phương sai là đủ.
+===
+The exponential moments of a normal variable need only the mean and the variance, so the covariance is enough.
+@@ counter
+$G=1$ với xác suất $0{,}98$ và $G=0{,}6$ với xác suất $0{,}02$, $\sigma=4$. $E[G]=0{,}992$, $E[G^{-4}]=1{,}134$, $E[G^{-3}]=1{,}073$, nên phần bù là $\ln\frac{0{,}992\cdot1{,}134}{1{,}073}\approx4{,}8\%$. Công thức $\sigma\operatorname{Var}(\ln G)$ cho $4\cdot0{,}0051\approx2{,}0\%$.
+===
+$G=1$ with probability $0.98$ and $G=0.6$ with probability $0.02$, $\sigma=4$. $E[G]=0.992$, $E[G^{-4}]=1.134$, $E[G^{-3}]=1.073$, so the premium is $\ln\frac{0.992\cdot1.134}{1.073}\approx4.8\%$. The formula $\sigma\operatorname{Var}(\ln G)$ gives $4\cdot0.0051\approx2.0\%$.
+@@ weaker
+Với phân phối bất kỳ, $E_t[R]-R_f=-R_f\operatorname{Cov}_t(m,R)$ luôn đúng khi các mômen hữu hạn. Chỉ bước đổi $m$ thành $x$ cần loga chuẩn.
+===
+For any distribution, $E_t[R]-R_f=-R_f\operatorname{Cov}_t(m,R)$ holds as long as the moments are finite. Only the step from $m$ to $x$ needs lognormality.
+@@ cond - | (H): giá trị của cây hữu hạn | (H): the value of the tree is finite
+@@ role
+Cho phép lấy giới hạn trong kỳ vọng, và làm cho số hạng cuối $\beta^NE[u'(d_N)p_N^*]$ tiến về $0$.
+===
+It allows limits inside expectations and makes the last term $\beta^NE[u'(d_N)p_N^*]$ go to $0$.
+@@ counter
+$\beta=0{,}99$, $\sigma=\tfrac12$, quả tăng chắc chắn $3\%$ mỗi kỳ. $k=0{,}99\cdot1{,}03^{1/2}\approx1{,}005>1$, tổng $\sum_jk^j$ vô hạn, không có giá cân bằng hữu hạn.
+===
+$\beta=0.99$, $\sigma=\tfrac12$, and the fruit grows by $3\%$ each period for sure. $k=0.99\cdot1.03^{1/2}\approx1.005>1$, the sum $\sum_jk^j$ is infinite, and no finite equilibrium price exists.
+@@ weaker
+Trong (b), $Z$ hữu hạn nên (H) tự đúng. Lucas (1978) lấy không gian trạng thái liên tục và $u$ bị chặn với $u(0)=0$: khi đó $cu'(c)\le u(c)$ bị chặn, và cùng ánh xạ co chạy trên các hàm liên tục bị chặn.
+===
+In (b) $Z$ is finite, so (H) holds automatically. Lucas (1978) uses a continuous state space and a bounded $u$ with $u(0)=0$: then $cu'(c)\le u(c)$ is bounded, and the same contraction works on bounded continuous functions.
+@@ cond - | Hộ sống mãi và sở hữu cây | The household lives forever and owns the tree
+@@ role
+Nếu giá cao hơn giá trị cơ bản, hộ bán một phần cây và không bao giờ mua lại. Đó là điều loại bong bóng.
+===
+If the price exceeded the fundamental value, the household would sell part of the tree and never buy it back. This is what rules out bubbles.
+@@ counter
+Khi mỗi thế hệ chỉ sống hai kỳ, người bán không so giá với toàn bộ dòng quả về sau. Một tài sản không bao giờ trả gì vẫn có thể có giá dương (thẻ Bong bóng hợp lý).
+===
+When each generation lives for two periods, a seller does not compare the price with the whole later stream of fruit. An asset that never pays anything can then have a positive price (card on rational bubbles).
+@@ sketch
+(a) Đủ: tính lõm và phương trình (1) làm mọi số hạng triệt tiêu, trừ số hạng cuối, tiến về $0$ theo (H). Cần: hai cách lệch nhỏ kẹp giá từ hai phía. Bán vĩnh viễn một phần cây cho $p\le p^*$; mua thêm một kỳ rồi bán cho $p\ge p^*$. (b) dùng điều kiện Blackwell. (c), (e) chỉ là mômen mũ. (d) là Cauchy–Schwarz.
+===
+(a) Sufficiency: concavity and equation (1) make all terms cancel except the last, which goes to $0$ by (H). Necessity: two small deviations squeeze the price from both sides. Selling part of the tree forever gives $p\le p^*$; buying a little more for one period gives $p\ge p^*$. (b) uses Blackwell's conditions. (c) and (e) are exponential moments. (d) is Cauchy–Schwarz.
+@@ step 3,4
+**Bước 1.** (a), đủ: $p=p^*$ là giá cân bằng.
+--
+$u'(d/2)\ge u'(d)$, nên (H) cho $E\sum_t\beta^tu'(d_t)d_t<\infty$, $p^*_t$ hữu hạn, và tách số hạng $j=1$ cho (1). Với kế hoạch khả thi bất kỳ, tính lõm và ngân sách cho
+$$u(c_t)-u(d_t)\le u'(d_t)(c_t-d_t)\le u'(d_t)\big[(p_t+d_t)(s_t-1)-p_t(s_{t+1}-1)\big].$$
+$s_t$ bị chặn nên mọi kỳ vọng hữu hạn. $s_{t+1}$ đo được theo $\mathcal F_t$, nên theo (1), $E[\beta^tu'(d_t)p_t(s_{t+1}-1)]=E[\beta^{t+1}u'(d_{t+1})(p_{t+1}+d_{t+1})(s_{t+1}-1)]$. Cộng tới $N$ với $s_0=1$, chỉ còn số hạng cuối:
+$$E\sum_{t\le N}\beta^t[u(c_t)-u(d_t)]\le-\beta^NE[u'(d_N)p_N(s_{N+1}-1)]\le\beta^NE[u'(d_N)p_N^*]=E\sum_{t>N}\beta^tu'(d_t)d_t\to0,$$
+vì $s_{N+1}\ge0$ và phần đuôi của một chuỗi hội tụ tiến về $0$.
+===
+**Step 1.** (a), sufficiency: $p=p^*$ is an equilibrium price.
+--
+$u'(d/2)\ge u'(d)$, so (H) gives $E\sum_t\beta^tu'(d_t)d_t<\infty$, $p^*_t$ is finite, and splitting off the term $j=1$ gives (1). For any feasible plan, concavity and the budget give
+$$u(c_t)-u(d_t)\le u'(d_t)(c_t-d_t)\le u'(d_t)\big[(p_t+d_t)(s_t-1)-p_t(s_{t+1}-1)\big].$$
+$s_t$ is bounded, so all expectations are finite. $s_{t+1}$ is measurable with respect to $\mathcal F_t$, so by (1) $E[\beta^tu'(d_t)p_t(s_{t+1}-1)]=E[\beta^{t+1}u'(d_{t+1})(p_{t+1}+d_{t+1})(s_{t+1}-1)]$. Summing up to $N$ with $s_0=1$ leaves only the last term:
+$$E\sum_{t\le N}\beta^t[u(c_t)-u(d_t)]\le-\beta^NE[u'(d_N)p_N(s_{N+1}-1)]\le\beta^NE[u'(d_N)p_N^*]=E\sum_{t>N}\beta^tu'(d_t)d_t\to0,$$
+because $s_{N+1}\ge0$ and the tail of a convergent series goes to $0$.
+@@ step 3,4
+**Bước 2.** (a), cần: $p_t\le p_t^*$.
+--
+Cho $G\in\mathcal F_t$. Trên $G$, ở ngày $t$ bán $\delta\in(0,\frac12]$ cổ phần và không bao giờ mua lại: $c_t=d_t+\delta p_t$, $c_{t+j}=(1-\delta)d_{t+j}$. Tối ưu của $(d,1)$ cho
+$$E\Big[\mathbf 1_G\frac{u(d_t+\delta p_t)-u(d_t)}\delta\Big]\le E\Big[\mathbf 1_G\sum_{j\ge1}\beta^j\frac{u(d_{t+j})-u((1-\delta)d_{t+j})}\delta\Big].$$
+Cho $\delta\downarrow0$. Vì $u$ lõm, thương bên trái tăng tới $u'(d_t)p_t$: hội tụ đơn điệu. Thương bên phải giảm tới $u'(d_{t+j})d_{t+j}$ và không vượt $d_{t+j}u'(d_{t+j}/2)$: hội tụ bị trội theo (H). Vậy $E[\mathbf 1_Gu'(d_t)p_t]\le E[\mathbf 1_Gu'(d_t)p_t^*]$ với mọi $G\in\mathcal F_t$, tức $p_t\le p_t^*$.
+===
+**Step 2.** (a), necessity: $p_t\le p_t^*$.
+--
+Let $G\in\mathcal F_t$. On $G$ sell $\delta\in(0,\frac12]$ shares at date $t$ and never buy them back: $c_t=d_t+\delta p_t$, $c_{t+j}=(1-\delta)d_{t+j}$. Optimality of $(d,1)$ gives
+$$E\Big[\mathbf 1_G\frac{u(d_t+\delta p_t)-u(d_t)}\delta\Big]\le E\Big[\mathbf 1_G\sum_{j\ge1}\beta^j\frac{u(d_{t+j})-u((1-\delta)d_{t+j})}\delta\Big].$$
+Let $\delta\downarrow0$. As $u$ is concave, the quotient on the left increases to $u'(d_t)p_t$: monotone convergence. The quotients on the right decrease to $u'(d_{t+j})d_{t+j}$ and do not exceed $d_{t+j}u'(d_{t+j}/2)$: dominated convergence by (H). So $E[\mathbf 1_Gu'(d_t)p_t]\le E[\mathbf 1_Gu'(d_t)p_t^*]$ for all $G\in\mathcal F_t$, that is $p_t\le p_t^*$.
+@@ step 3,4
+**Bước 3.** (a), cần: $p_t\ge p_t^*$.
+--
+Lấy $n\ge1$ và $G\in\mathcal F_t$ nằm trong $\{p_t\le n,\ d_t\ge1/n\}$. Trên $G$, mua thêm $\varepsilon$ cổ phần ở $t$ và bán lại ở $t+1$, với $\varepsilon\le\bar s-1$ và $\varepsilon n\le\frac1{2n}$, nên $c_t=d_t-\varepsilon p_t\ge d_t/2$ và $c_{t+1}=d_{t+1}+\varepsilon(p_{t+1}+d_{t+1})$. Tối ưu, chia cho $\varepsilon$ và cho $\varepsilon\downarrow0$: vế chi phí bị trội bởi $n\,u'(d_t/2)\le n^2d_tu'(d_t/2)$, vế lợi tăng đơn điệu. Vì $G$ và $n$ tùy ý,
+$$u'(d_t)p_t\ge\beta E_t[u'(d_{t+1})(p_{t+1}+d_{t+1})].$$
+Lặp $N$ lần và bỏ số hạng cuối $\beta^NE_t[u'(d_{t+N})p_{t+N}]\ge0$: $u'(d_t)p_t\ge E_t\sum_{j\le N}\beta^ju'(d_{t+j})d_{t+j}$. Cho $N\to\infty$. Cùng với bước 2, $p=p^*$.
+===
+**Step 3.** (a), necessity: $p_t\ge p_t^*$.
+--
+Take $n\ge1$ and $G\in\mathcal F_t$ inside $\{p_t\le n,\ d_t\ge1/n\}$. On $G$ buy $\varepsilon$ more shares at $t$ and sell them at $t+1$, with $\varepsilon\le\bar s-1$ and $\varepsilon n\le\frac1{2n}$, so that $c_t=d_t-\varepsilon p_t\ge d_t/2$ and $c_{t+1}=d_{t+1}+\varepsilon(p_{t+1}+d_{t+1})$. Use optimality, divide by $\varepsilon$ and let $\varepsilon\downarrow0$: the cost side is dominated by $n\,u'(d_t/2)\le n^2d_tu'(d_t/2)$ and the gain side increases monotonically. As $G$ and $n$ are arbitrary,
+$$u'(d_t)p_t\ge\beta E_t[u'(d_{t+1})(p_{t+1}+d_{t+1})].$$
+Iterate $N$ times and drop the last term $\beta^NE_t[u'(d_{t+N})p_{t+N}]\ge0$: $u'(d_t)p_t\ge E_t\sum_{j\le N}\beta^ju'(d_{t+j})d_{t+j}$. Let $N\to\infty$. With step 2, $p=p^*$.
+@@ step 3
+**Bước 4.** (b).
+--
+$Z$ hữu hạn nên $u'(d(z))d(z)$ và $d(z)u'(d(z)/2)$ bị chặn, và (H) đúng. $T$ đưa hàm bị chặn thành hàm bị chặn, đơn điệu, và $T(f+a)=Tf+\beta a$. Theo điều kiện Blackwell (thẻ Ánh xạ co), $T$ là ánh xạ co và có đúng một điểm bất động $f$. Lặp $T$ từ hàm $0$ cho $f(z)=E\big[\sum_{j\ge1}\beta^ju'(d_j)d_j\,|\,z_0=z\big]=u'(d(z))p^*$. Dùng (a).
+===
+**Step 4.** (b).
+--
+$Z$ is finite, so $u'(d(z))d(z)$ and $d(z)u'(d(z)/2)$ are bounded and (H) holds. $T$ maps bounded functions to bounded functions, is monotone, and $T(f+a)=Tf+\beta a$. By Blackwell's conditions (card on contraction mappings) $T$ is a contraction with exactly one fixed point $f$. Iterating $T$ from the zero function gives $f(z)=E\big[\sum_{j\ge1}\beta^ju'(d_j)d_j\,|\,z_0=z\big]=u'(d(z))p^*$. Use (a).
+@@ step 1,2,3
+**Bước 5.** (c) và (d).
+--
+Với $Y\sim N(\mu_Y,\nu_Y^2)$, $E[e^Y]=e^{\mu_Y+\nu_Y^2/2}$. $1/R_f=E[m]=\beta E[e^{-\sigma x}]$ cho công thức đầu. Từ $1=E_t[mR]=\beta E_t[e^{\ln R-\sigma x}]$:
+$$0=\ln\beta+E_t\ln R-\sigma\mu+\tfrac12\operatorname{Var}_t(\ln R)+\tfrac12\sigma^2\nu^2-\sigma\operatorname{Cov}_t(\ln R,x),$$
+và $\ln E_t[R]=E_t\ln R+\frac12\operatorname{Var}_t(\ln R)$. Thay $\ln R_f$ vào. Với cây, $d_{t+j}^{1-\sigma}$ có kỳ vọng $d_t^{1-\sigma}(k/\beta)^j$, và $d\,u'(d/2)=2^\sigma d^{1-\sigma}$, nên (H) tương đương với $\sum_tk^t<\infty$ và $p_t^*=d_t\sum_{j\ge1}k^j$. Lợi suất là $R=\frac{p_{t+1}+d_{t+1}}{p_t}=G/k$, nên $\operatorname{Cov}_t(\ln R,x)=\nu^2$.
+
+(d) là thẻ Không gian Hilbert, bài tập 3. Với $m$ loga chuẩn, $E[m^2]/E[m]^2=e^{\sigma^2\nu^2}$.
+===
+**Step 5.** (c) and (d).
+--
+For $Y\sim N(\mu_Y,\nu_Y^2)$, $E[e^Y]=e^{\mu_Y+\nu_Y^2/2}$. $1/R_f=E[m]=\beta E[e^{-\sigma x}]$ gives the first formula. From $1=E_t[mR]=\beta E_t[e^{\ln R-\sigma x}]$,
+$$0=\ln\beta+E_t\ln R-\sigma\mu+\tfrac12\operatorname{Var}_t(\ln R)+\tfrac12\sigma^2\nu^2-\sigma\operatorname{Cov}_t(\ln R,x),$$
+and $\ln E_t[R]=E_t\ln R+\frac12\operatorname{Var}_t(\ln R)$. Substitute $\ln R_f$. For the tree, $d_{t+j}^{1-\sigma}$ has expectation $d_t^{1-\sigma}(k/\beta)^j$ and $d\,u'(d/2)=2^\sigma d^{1-\sigma}$, so (H) is equivalent to $\sum_tk^t<\infty$ and $p_t^*=d_t\sum_{j\ge1}k^j$. The return is $R=\frac{p_{t+1}+d_{t+1}}{p_t}=G/k$, so $\operatorname{Cov}_t(\ln R,x)=\nu^2$.
+
+(d) is the card on Hilbert spaces, exercise 3. For lognormal $m$, $E[m^2]/E[m]^2=e^{\sigma^2\nu^2}$.
+@@ step 1,3
+**Bước 6.** (e).
+--
+Theo độc lập, $E[G^a]=e^{a\mu+a^2\nu^2/2}g(a)$. Quyền nhận $c_{t+1}$ có giá $c_t\beta E[G^{1-\sigma}]=c_tk$, nên lợi suất là $G/k$, giống cây ở bước 5. Vậy
+$$\frac{E[R]}{R_f}=\frac{E[G]\,E[G^{-\sigma}]}{E[G^{1-\sigma}]}=e^{\sigma\nu^2}\frac{g(1)g(-\sigma)}{g(1-\sigma)}.$$
+$\ln g(a)=pE[(1-B)^a-1]+O(p^2)$, với hằng số hữu hạn vì $B\le\bar b<1$. Phần bậc nhất: $-E[B]+E[(1-B)^{-\sigma}-(1-B)^{1-\sigma}]=E[B((1-B)^{-\sigma}-1)]$.
+
+Ví dụ $\beta=0{,}97$, $\mu=0{,}0175$, $\nu=0{,}035$, $\sigma=4$. Không có thảm họa: phần bù $0{,}5\%$, $\ln R_f=9{,}1\%$. Với $p=0{,}017$ và $B=0{,}35$: phần bù $3{,}0\%$, $\ln R_f=1{,}5\%$.
+===
+**Step 6.** (e).
+--
+By independence $E[G^a]=e^{a\mu+a^2\nu^2/2}g(a)$. A claim to $c_{t+1}$ costs $c_t\beta E[G^{1-\sigma}]=c_tk$, so its return is $G/k$, like the tree in step 5. Hence
+$$\frac{E[R]}{R_f}=\frac{E[G]\,E[G^{-\sigma}]}{E[G^{1-\sigma}]}=e^{\sigma\nu^2}\frac{g(1)g(-\sigma)}{g(1-\sigma)}.$$
+$\ln g(a)=pE[(1-B)^a-1]+O(p^2)$, with a finite constant because $B\le\bar b<1$. The first-order part is $-E[B]+E[(1-B)^{-\sigma}-(1-B)^{1-\sigma}]=E[B((1-B)^{-\sigma}-1)]$.
+
+Example with $\beta=0.97$, $\mu=0.0175$, $\nu=0.035$, $\sigma=4$. Without disasters the premium is $0.5\%$ and $\ln R_f=9.1\%$. With $p=0.017$ and $B=0.35$ the premium is $3.0\%$ and $\ln R_f=1.5\%$.
+@@ use Mehra và Prescott (1985) | Mehra and Prescott (1985)
+Trong (b), mức quả $d_t$ là chuỗi Markov. Ở đây tốc độ tăng mới là chuỗi Markov, hai trạng thái $G_1,G_2$. Với CRRA và (H), (a) cho $p_t=w_id_t$ ở trạng thái $i$, trong đó $w_i=\beta\sum_jQ_{ij}G_j^{1-\sigma}(1+w_j)$. Khớp số liệu 1889–1978: tăng trưởng tiêu dùng bình quân $1{,}83\%$, độ lệch chuẩn $3{,}57\%$, tín phiếu $0{,}80\%$, cổ phiếu $6{,}98\%$. Khi đòi $\sigma\le10$ và lãi suất phi rủi ro bình quân không quá $4\%$, phần bù lớn nhất của mô hình là $0{,}35$ điểm phần trăm, so với $6{,}18$. Điều kiện về lãi suất là cần: thiếu nó, $\sigma=10$ đã cho hơn $1$ điểm (bài tập 2).
+===
+In (b) the level of fruit $d_t$ is a Markov chain. Here the growth rate is one, with two states $G_1,G_2$. With CRRA and (H), (a) gives $p_t=w_id_t$ in state $i$, where $w_i=\beta\sum_jQ_{ij}G_j^{1-\sigma}(1+w_j)$. The fit is to 1889–1978: mean consumption growth $1.83\%$, standard deviation $3.57\%$, bills $0.80\%$, stocks $6.98\%$. With $\sigma\le10$ and an average riskless rate of at most $4\%$, the largest premium that the model delivers is $0.35$ percentage points, against $6.18$. The limit on the riskless rate matters: without it $\sigma=10$ already gives more than $1$ point (exercise 2).
+@@ use Weil (1989) | Weil (1989)
+Tách mức ngại rủi ro khỏi độ co giãn thay thế liên thời gian không giải được câu đố thứ nhất, và làm lộ câu đố thứ hai: lãi suất phi rủi ro trong mô hình quá cao (bài tập 3).
+===
+Separating risk aversion from the elasticity of intertemporal substitution does not solve the first puzzle and reveals a second: the riskless rate in the model is too high (exercise 3).
+@@ use Barro (2006) | Barro (2006)
+Dùng (e) với $p=1{,}7\%$ mỗi năm, $\sigma=4$ và phân phối của $B$ đo từ các đợt sụt giảm lớn ở 35 nước trong thế kỷ 20. Bài này còn cho tín phiếu vỡ nợ một phần trong thảm họa, làm phần bù nhỏ lại.
+===
+Uses (e) with $p=1.7\%$ per year, $\sigma=4$ and a distribution of $B$ measured from large contractions in 35 countries in the twentieth century. The paper also lets bills default partially in disasters, which lowers the premium.
+@@ pit
+**Coi tiêu dùng bằng cổ tức là đúng ngoài đời.** Đó là điều kiện cân bằng của nền kinh tế chỉ có cây. Trong số liệu, cổ tức biến động mạnh hơn tiêu dùng nhiều. Công thức $\sigma\operatorname{Cov}$ dùng cho tài sản bất kỳ; công thức $\sigma\nu^2$ chỉ cho quyền sở hữu toàn bộ tiêu dùng.
+===
+**Taking consumption equal to dividends as a fact.** It is the equilibrium condition of an economy with only a tree. In the data dividends are much more volatile than consumption. The formula $\sigma\operatorname{Cov}$ applies to any asset; $\sigma\nu^2$ applies only to the claim to all consumption.
+@@ pit
+**Tăng $\sigma$ để khớp phần bù mà quên lãi suất.** Với CRRA, $\sigma$ vừa là mức ngại rủi ro vừa là nghịch đảo của độ co giãn thay thế liên thời gian. Khi $\sigma$ còn vừa phải, $\sigma\mu$ đẩy $R_f$ lên nhanh.
+===
+**Raising $\sigma$ to match the premium and forgetting the interest rate.** With CRRA, $\sigma$ is both risk aversion and the inverse of the elasticity of intertemporal substitution. As long as $\sigma$ is moderate, the term $\sigma\mu$ pushes $R_f$ up quickly.
+@@ pit
+**Lẫn mômen có điều kiện và không điều kiện.** (1) kéo theo $E[mR]=1$, nên $E[R]-\frac1{E[m]}=-\frac{\operatorname{Cov}(m,R)}{E[m]}$ với mômen không điều kiện. Nhưng $1/E[m]$ nói chung không phải trung bình của $R_{f}$ khi lãi suất thay đổi theo thời gian.
+===
+**Mixing conditional and unconditional moments.** (1) implies $E[mR]=1$, so $E[R]-\frac1{E[m]}=-\frac{\operatorname{Cov}(m,R)}{E[m]}$ with unconditional moments. But $1/E[m]$ is in general not the mean of $R_{f}$ when the interest rate varies over time.
+@@ ex 1
+$\beta=0{,}96$, $u'(c)=c^{-2}$, $d_t$ độc lập, bằng $1$ hoặc $2$ với xác suất $\frac12$. (a) Tìm $p(1)$, $p(2)$. (b) Tìm $R_f$ ở mỗi trạng thái. (c) Với $u=\ln$, chứng minh $p_t=\frac\beta{1-\beta}d_t$ với mọi quá trình $d_t$. Vì sao tin tốt về tương lai không làm giá tăng?
+===
+$\beta=0.96$, $u'(c)=c^{-2}$, $d_t$ independent, equal to $1$ or $2$ with probability $\frac12$. (a) Find $p(1)$, $p(2)$. (b) Find $R_f$ in each state. (c) For $u=\ln$ show that $p_t=\frac\beta{1-\beta}d_t$ for every process $d_t$. Why does good news about the future not raise the price?
+@@ hint
+Khi $d_t$ độc lập, $u'(d)p(d)$ là hằng số.
+===
+When $d_t$ is independent over time, $u'(d)p(d)$ is constant.
+@@ sol
+(a) $u'(d)p(d)=\frac\beta{1-\beta}E[u'(d)d]=24\cdot\frac12(1+\frac12)=18$. $p(1)=18$, $p(2)=18\cdot4=72$. Giá tăng gấp bốn khi $d$ gấp đôi, dù tương lai không đổi: lúc dư quả ai cũng muốn tiết kiệm, nên giá phải tăng cho tới khi không ai mua thêm.
+
+(b) $1/R_f=\beta E[d'^{-2}]d^2=0{,}96\cdot0{,}625\,d^2=0{,}6d^2$: $R_f=1{,}67$ khi $d=1$ và $0{,}42$ khi $d=2$.
+
+(c) $u'(d)d=1$, nên $p_t^*=d_t\sum_{j\ge1}\beta^j$. Tin tốt làm $d_{t+j}$ tăng và $u'(d_{t+j})$ giảm đúng cùng tỷ lệ: hiệu ứng thu nhập và thay thế triệt tiêu nhau.
+===
+(a) $u'(d)p(d)=\frac\beta{1-\beta}E[u'(d)d]=24\cdot\frac12(1+\frac12)=18$. $p(1)=18$, $p(2)=18\cdot4=72$. The price quadruples when $d$ doubles although the future is the same: when fruit is plentiful everyone wants to save, so the price has to rise until nobody buys more.
+
+(b) $1/R_f=\beta E[d'^{-2}]d^2=0.96\cdot0.625\,d^2=0.6d^2$: $R_f=1.67$ when $d=1$ and $0.42$ when $d=2$.
+
+(c) $u'(d)d=1$, so $p_t^*=d_t\sum_{j\ge1}\beta^j$. Good news raises $d_{t+j}$ and lowers $u'(d_{t+j})$ in exactly the same proportion: income and substitution effects cancel.
+@@ ex 2
+**Hai câu đố.** Lấy $\beta=0{,}97$, $\mu=0{,}0175$, $\nu=0{,}035$, $R_f=1{,}0080$, lợi suất cổ phiếu trung bình $1{,}0698$, độ lệch chuẩn của phần bù $16{,}67\%$. (a) Tính phần bù của cây và $R_f$ khi $\sigma=2$ và $\sigma=10$. (b) $\sigma$ nào cho phần bù như số liệu? Khi đó cây có giá hữu hạn không? (c) Cận ở (d) đòi $\sigma$ ít nhất bao nhiêu? Vì sao nhỏ hơn (b)?
+===
+**Two puzzles.** Take $\beta=0.97$, $\mu=0.0175$, $\nu=0.035$, $R_f=1.0080$, a mean stock return of $1.0698$ and a standard deviation of the premium of $16.67\%$. (a) Compute the premium of the tree and $R_f$ for $\sigma=2$ and $\sigma=10$. (b) Which $\sigma$ gives the premium in the data? Is the price of the tree then finite? (c) What is the smallest $\sigma$ allowed by the bound in (d)? Why is it smaller than in (b)?
+@@ hint
+(c) Tỷ số Sharpe là $6{,}18/16{,}67$.
+===
+(c) The Sharpe ratio is $6.18/16.67$.
+@@ sol
+(a) $\nu^2=0{,}001225$. $\sigma=2$: phần bù $0{,}245\%$, $\ln R_f=0{,}0305+0{,}035-0{,}0025=0{,}063$. $\sigma=10$: phần bù $1{,}2\%$, $\ln R_f=0{,}0305+0{,}175-0{,}0613=0{,}144$, tức $R_f\approx1{,}155$. Phần bù quá nhỏ, lãi suất quá cao.
+
+(b) $\ln\frac{1{,}0698}{1{,}0080}=0{,}0595$, nên $\sigma=0{,}0595/0{,}001225\approx48{,}6$. Khi đó $\ln k=\ln\beta-47{,}6\mu+\frac{47{,}6^2}2\nu^2\approx0{,}52>0$: $k>1$, cây không có giá hữu hạn.
+
+(c) $S=0{,}371$ và $\sqrt{e^{\sigma^2\nu^2}-1}\ge S$ cho $\sigma\ge\sqrt{\ln(1+S^2)}/\nu\approx10{,}3$. Cận này chỉ dùng tỷ số Sharpe, và cho phép lợi suất tương quan hoàn toàn với $m$. Trong (b), lợi suất của cây có độ lệch chuẩn chỉ khoảng $3{,}5\%$ thay vì $16{,}67\%$, nên mỗi đơn vị rủi ro phải trả công cao hơn nhiều.
+===
+(a) $\nu^2=0.001225$. $\sigma=2$: the premium is $0.245\%$ and $\ln R_f=0.0305+0.035-0.0025=0.063$. $\sigma=10$: the premium is $1.2\%$ and $\ln R_f=0.0305+0.175-0.0613=0.144$, so $R_f\approx1.155$. The premium is too small and the interest rate too high.
+
+(b) $\ln\frac{1.0698}{1.0080}=0.0595$, so $\sigma=0.0595/0.001225\approx48.6$. Then $\ln k=\ln\beta-47.6\mu+\frac{47.6^2}2\nu^2\approx0.52>0$: $k>1$ and the tree has no finite price.
+
+(c) $S=0.371$ and $\sqrt{e^{\sigma^2\nu^2}-1}\ge S$ give $\sigma\ge\sqrt{\ln(1+S^2)}/\nu\approx10.3$. The bound uses only the Sharpe ratio and allows a return perfectly correlated with $m$. In (b) the return of the tree has a standard deviation of only about $3.5\%$ instead of $16.67\%$, so each unit of risk must be rewarded far more.
+@@ ex 3
+**Tách ngại rủi ro khỏi thay thế liên thời gian.** Lợi ích đệ quy $V_t=\big[(1-\beta)c_t^{1-1/\psi}+\beta\,\mathcal E_t^{1-1/\psi}\big]^{\frac1{1-1/\psi}}$, $\mathcal E_t=\big(E_t[V_{t+1}^{1-\gamma}]\big)^{\frac1{1-\gamma}}$, với $\gamma,\psi>0$ khác $1$. Nhân tử chiết khấu là $m_{t+1}=\beta G_{t+1}^{-1/\psi}(V_{t+1}/\mathcal E_t)^{1/\psi-\gamma}$. Cho $x_{t+1}\sim N(\mu,\nu^2)$ độc lập theo thời gian. (a) Tìm $m$ theo $G$. (b) Tính $\ln R_f$ và phần bù của quyền nhận tiêu dùng ngày mai. (c) Với số liệu ở bài 2, so $(\gamma,\psi)=(10;\,1{,}5)$ với $(10;\,0{,}1)$. Câu đố nào được giải?
+===
+**Separating risk aversion from intertemporal substitution.** Recursive utility is $V_t=\big[(1-\beta)c_t^{1-1/\psi}+\beta\,\mathcal E_t^{1-1/\psi}\big]^{\frac1{1-1/\psi}}$, $\mathcal E_t=\big(E_t[V_{t+1}^{1-\gamma}]\big)^{\frac1{1-\gamma}}$, with $\gamma,\psi>0$ different from $1$. The discount factor is $m_{t+1}=\beta G_{t+1}^{-1/\psi}(V_{t+1}/\mathcal E_t)^{1/\psi-\gamma}$. Let $x_{t+1}\sim N(\mu,\nu^2)$ be independent over time. (a) Find $m$ in terms of $G$. (b) Compute $\ln R_f$ and the premium on a claim to consumption tomorrow. (c) With the data of exercise 2 compare $(\gamma,\psi)=(10,\,1.5)$ with $(10,\,0.1)$. Which puzzle is solved?
+@@ hint
+Khi tăng trưởng độc lập theo thời gian, thử $V_t=\varphi c_t$.
+===
+When growth is independent over time, try $V_t=\varphi c_t$.
+@@ sol
+(a) $V_t=\varphi c_t$ cho $V_{t+1}/\mathcal E_t=G_{t+1}/H$ với $H=(E[G^{1-\gamma}])^{\frac1{1-\gamma}}=e^{\mu+(1-\gamma)\nu^2/2}$, và $\varphi^{1-1/\psi}=\frac{1-\beta}{1-\beta H^{1-1/\psi}}$ (cần $\beta H^{1-1/\psi}<1$). Vậy $m=\beta H^{\gamma-1/\psi}G^{-\gamma}$.
+
+(b) $m$ tỷ lệ với $G^{-\gamma}$, nên phần bù là $\gamma\nu^2$, như (c) với $\sigma=\gamma$: $\psi$ không giúp gì. Còn
+$$\ln R_f=-\ln\beta-(\gamma-\tfrac1\psi)\big(\mu+\tfrac{1-\gamma}2\nu^2\big)+\gamma\mu-\tfrac12\gamma^2\nu^2=-\ln\beta+\frac\mu\psi-\frac{\nu^2}2\Big[\gamma\Big(1+\frac1\psi\Big)-\frac1\psi\Big].$$
+Khi $\psi=1/\gamma$ được lại công thức ở (c) của định lý.
+
+(c) Phần bù $1{,}2\%$ ở cả hai. $\ln R_f=3{,}2\%$ khi $\psi=1{,}5$ và $14{,}4\%$ khi $\psi=0{,}1$. Lợi ích đệ quy hạ được lãi suất nếu $\psi$ đủ lớn, nhưng khi tăng trưởng độc lập theo thời gian thì không nâng được phần bù. Bansal và Yaron thêm một thành phần tăng trưởng kéo dài: khi đó $V'$ dao động nhiều hơn $c'$, và số mũ $\gamma-\frac1\psi$ mới có tác dụng.
+===
+(a) $V_t=\varphi c_t$ gives $V_{t+1}/\mathcal E_t=G_{t+1}/H$ with $H=(E[G^{1-\gamma}])^{\frac1{1-\gamma}}=e^{\mu+(1-\gamma)\nu^2/2}$ and $\varphi^{1-1/\psi}=\frac{1-\beta}{1-\beta H^{1-1/\psi}}$ (this needs $\beta H^{1-1/\psi}<1$). So $m=\beta H^{\gamma-1/\psi}G^{-\gamma}$.
+
+(b) $m$ is proportional to $G^{-\gamma}$, so the premium is $\gamma\nu^2$, as in (c) of the statement with $\sigma=\gamma$: $\psi$ does not help. And
+$$\ln R_f=-\ln\beta-(\gamma-\tfrac1\psi)\big(\mu+\tfrac{1-\gamma}2\nu^2\big)+\gamma\mu-\tfrac12\gamma^2\nu^2=-\ln\beta+\frac\mu\psi-\frac{\nu^2}2\Big[\gamma\Big(1+\frac1\psi\Big)-\frac1\psi\Big].$$
+For $\psi=1/\gamma$ this is the formula in (c) of the statement.
+
+(c) The premium is $1.2\%$ in both cases. $\ln R_f=3.2\%$ for $\psi=1.5$ and $14.4\%$ for $\psi=0.1$. Recursive utility lowers the interest rate if $\psi$ is large enough, but with growth independent over time it does not raise the premium. Bansal and Yaron add a persistent component of growth: then $V'$ moves more than $c'$, and the exponent $\gamma-\frac1\psi$ starts to matter.
+@@ note $\nu$
+độ lệch chuẩn của $\ln G$. Tài liệu viết $\sigma_c$; ở đây $\sigma$ là hệ số CRRA
+===
+standard deviation of $\ln G$. The literature writes $\sigma_c$; here $\sigma$ is the CRRA coefficient
+@@ note $\gamma,\ \psi$
+mức ngại rủi ro và độ co giãn thay thế liên thời gian khi hai thứ được tách ra
+===
+risk aversion and the elasticity of intertemporal substitution when the two are separated
+@@ note $k$
+$\beta E[G^{1-\sigma}]$, giá hôm nay của tiêu dùng ngày mai chia cho tiêu dùng hôm nay
+===
+$\beta E[G^{1-\sigma}]$, the price today of consumption tomorrow divided by consumption today
+@@ src lucas-1978 | Equation (6) and Proposition 3 (unique price function, p. 1435) | - | 1434 | 3, 4 | verified
+@@ src lucas-1978 | One asset, independent shocks | - | 1439 | 7.2 | verified
+@@ src mehra-prescott-1985 | Table 1 (p. 147); largest premium of the model (p. 156) | - | 147 | - | verified
+@@ src weil-1989 | Abstract | - | - | - | verified
+@@ src barro-2006 | Table V and the premium with disasters | - | 838 | - | verified
+@@ src campbell-cochrane-1999 | Equations (3), (5), (7), (10) | - | 209 | - | verified
+@@ src bansal-yaron-2004 | Equations (4), (6), (7) | - | 1485 | - | verified
