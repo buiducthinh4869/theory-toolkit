@@ -5791,5 +5791,593 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "acemoglu-2002",
+  "title": "Directed Technical Change, Review of Economic Studies 69(4), read as NBER Working Paper 8287",
+  "author": "Daron Acemoglu",
+  "year": 2002,
+  "url": "https://www.nber.org/papers/w8287.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "acemoglu-1998",
+  "title": "Why Do New Technologies Complement Skills? Directed Technical Change and Wage Inequality, Quarterly Journal of Economics 113(4)",
+  "author": "Daron Acemoglu",
+  "year": 1998,
+  "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:113:y:1998:i:4:p:1055-1089.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "acemoglu-bias-2007",
+  "title": "Equilibrium Bias of Technology, Econometrica 75(5), read as NBER Working Paper 11845",
+  "author": "Daron Acemoglu",
+  "year": 2007,
+  "url": "https://nber.org/system/files/working_papers/w11845/w11845.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "katz-murphy-1992",
+  "title": "Changes in Relative Wages, 1963-1987: Supply and Demand Factors, Quarterly Journal of Economics 107(1)",
+  "author": "Lawrence F. Katz, Kevin M. Murphy",
+  "year": 1992,
+  "url": "https://scholar.harvard.edu/sites/scholar.harvard.edu/files/lkatz/files/changes_in_relative_wages_1963-1987_supply_and_demand_factors.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "acemoglu-aghion-bursztyn-hemous-2012",
+  "title": "The Environment and Directed Technical Change, American Economic Review 102(1)",
+  "author": "Daron Acemoglu, Philippe Aghion, Leonardo Bursztyn, David Hémous",
+  "year": 2012,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692283",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "acemoglu-linn-2004",
+  "title": "Market Size in Innovation: Theory and Evidence from the Pharmaceutical Industry, Quarterly Journal of Economics 119(3)",
+  "author": "Daron Acemoglu, Joshua Linn",
+  "year": 2004,
+  "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:119:y:2004:i:3:p:1049-1090.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "restuccia-rogerson-2008",
+  "title": "Policy Distortions and Aggregate Productivity with Heterogeneous Establishments, Review of Economic Dynamics 11(4), read as NBER Working Paper 13018",
+  "author": "Diego Restuccia, Richard Rogerson",
+  "year": 2008,
+  "url": "https://www.nber.org/papers/w13018",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bils-klenow-ruane-2021",
+  "title": "Misallocation or Mismeasurement?, Journal of Monetary Economics 124, read as NBER Working Paper 26711",
+  "author": "Mark Bils, Peter J. Klenow, Cian Ruane",
+  "year": 2021,
+  "url": "https://nber.org/papers/w26711",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "haltiwanger-kulick-syverson-2018",
+  "title": "Misallocation Measures: The Distortion That Ate the Residual, NBER Working Paper 24199",
+  "author": "John Haltiwanger, Robert Kulick, Chad Syverson",
+  "year": 2018,
+  "url": "https://www.nber.org/papers/w24199",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "asker-collard-wexler-de-loecker-2014",
+  "title": "Dynamic Inputs and Resource (Mis)Allocation, Journal of Political Economy 122(5)",
+  "author": "John Asker, Allan Collard-Wexler, Jan De Loecker",
+  "year": 2014,
+  "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:doi:10.1086/677072",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "baqaee-farhi-2020",
+  "title": "Productivity and Misallocation in General Equilibrium, Quarterly Journal of Economics 135(1), read as NBER Working Paper 24007",
+  "author": "David Rezza Baqaee, Emmanuel Farhi",
+  "year": 2020,
+  "url": "https://nber.org/system/files/working_papers/w24007/w24007.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hulten-1978",
+  "title": "Growth Accounting with Intermediate Inputs, Review of Economic Studies 45(3)",
+  "author": "Charles R. Hulten",
+  "year": 1978,
+  "url": "https://gwern.net/doc/economics/1978-hulten.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "acemoglu-et-al-2012",
+  "title": "The Network Origins of Aggregate Fluctuations, Econometrica 80(5)",
+  "author": "Daron Acemoglu, Vasco M. Carvalho, Asuman Ozdaglar, Alireza Tahbaz-Salehi",
+  "year": 2012,
+  "url": "https://dspace.mit.edu/bitstream/1721.1/72578/1/Acemoglu_The%20Network.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gabaix-2011",
+  "title": "The Granular Origins of Aggregate Fluctuations, Econometrica 79(3)",
+  "author": "Xavier Gabaix",
+  "year": 2011,
+  "url": "https://scholar.harvard.edu/sites/scholar.harvard.edu/files/xgabaix/files/granular_origins.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "baqaee-farhi-2019",
+  "title": "The Macroeconomic Impact of Microeconomic Shocks: Beyond Hulten's Theorem, Econometrica 87(4), read as NBER Working Paper 23145",
+  "author": "David Rezza Baqaee, Emmanuel Farhi",
+  "year": 2019,
+  "url": "https://www.nber.org/papers/w23145.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "carvalho-nirei-saito-tahbaz-salehi-2021",
+  "title": "Supply Chain Disruptions: Evidence from the Great East Japan Earthquake, Quarterly Journal of Economics 136(2)",
+  "author": "Vasco M. Carvalho, Makoto Nirei, Yukiko U. Saito, Alireza Tahbaz-Salehi",
+  "year": 2021,
+  "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:136:y:2021:i:2:p:1255-1321.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "barrot-sauvagnat-2016",
+  "title": "Input Specificity and the Propagation of Idiosyncratic Shocks in Production Networks, Quarterly Journal of Economics 131(3)",
+  "author": "Jean-Noël Barrot, Julien Sauvagnat",
+  "year": 2016,
+  "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:131:y:2016:i:3:p:1543-1592.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "long-plosser-1983",
+  "title": "Real Business Cycles, Journal of Political Economy 91(1)",
+  "author": "John B. Long, Charles I. Plosser",
+  "year": 1983,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hsieh-klenow-2008",
+  "title": "Misallocation and Manufacturing TFP in China and India, working paper, version of December 2008",
+  "author": "Chang-Tai Hsieh, Peter J. Klenow",
+  "year": 2008,
+  "url": "https://uh.edu/~bsorense/HsiehKlenowChinaIndia.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "tversky-kahneman-1992",
+  "title": "Advances in Prospect Theory: Cumulative Representation of Uncertainty, Journal of Risk and Uncertainty 5(4)",
+  "author": "Amos Tversky, Daniel Kahneman",
+  "year": 1992,
+  "url": "https://psych.fullerton.edu/mbirnbaum/psych466/articles/Tversky_Kahneman_JRU_92.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "koszegi-rabin-2006",
+  "title": "A Model of Reference-Dependent Preferences, Quarterly Journal of Economics 121(4)",
+  "author": "Botond Kőszegi, Matthew Rabin",
+  "year": 2006,
+  "url": "https://www.wiwi.uni-bonn.de/koszegi/refdep.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "koszegi-rabin-2007",
+  "title": "Reference-Dependent Risk Attitudes, American Economic Review 97(4)",
+  "author": "Botond Kőszegi, Matthew Rabin",
+  "year": 2007,
+  "url": "https://www.wiwi.uni-bonn.de/koszegi/refdep_risk.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "kahneman-knetsch-thaler-1990",
+  "title": "Experimental Tests of the Endowment Effect and the Coase Theorem, Journal of Political Economy 98(6)",
+  "author": "Daniel Kahneman, Jack L. Knetsch, Richard H. Thaler",
+  "year": 1990,
+  "url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "benartzi-thaler-1995",
+  "title": "Myopic Loss Aversion and the Equity Premium Puzzle, Quarterly Journal of Economics 110(1) (NBER Working Paper 4369)",
+  "author": "Shlomo Benartzi, Richard H. Thaler",
+  "year": 1995,
+  "url": "https://www.nber.org/papers/w4369",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "farber-2015",
+  "title": "Why You Can't Find a Taxi in the Rain and Other Labor Supply Lessons from Cab Drivers, Quarterly Journal of Economics 130(4) (NBER Working Paper 20604)",
+  "author": "Henry S. Farber",
+  "year": 2015,
+  "url": "https://www.nber.org/papers/w20604",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "brown-imai-vieider-camerer-2024",
+  "title": "Meta-analysis of Empirical Estimates of Loss Aversion, Journal of Economic Literature 62(2)",
+  "author": "Alexander L. Brown, Taisuke Imai, Ferdinand M. Vieider, Colin F. Camerer",
+  "year": 2024,
+  "url": "https://epub.ub.uni-muenchen.de/75121/1/275.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "quiggin-1982",
+  "title": "A Theory of Anticipated Utility, Journal of Economic Behavior and Organization 3(4)",
+  "author": "John Quiggin",
+  "year": 1982,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "harris-laibson-2001",
+  "title": "Dynamic Choices of Hyperbolic Consumers, Econometrica 69(4)",
+  "author": "Christopher Harris, David Laibson",
+  "year": 2001,
+  "url": "https://econometricsociety.org/publications/econometrica/2001/07/01/dynamic-choices-hyperbolic-consumers",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "odonoghue-rabin-1999",
+  "title": "Doing It Now or Later, American Economic Review 89(1)",
+  "author": "Ted O'Donoghue, Matthew Rabin",
+  "year": 1999,
+  "url": "https://ideas.repec.org/p/cdl/econwp/qt7t44m5b0.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dellavigna-malmendier-2006",
+  "title": "Paying Not to Go to the Gym, American Economic Review 96(3)",
+  "author": "Stefano DellaVigna, Ulrike Malmendier",
+  "year": 2006,
+  "url": "https://eml.berkeley.edu/%7Eulrike/Papers/gym.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gruber-koszegi-2001",
+  "title": "Is Addiction Rational? Theory and Evidence, Quarterly Journal of Economics 116(4)",
+  "author": "Jonathan Gruber, Botond Kőszegi",
+  "year": 2001,
+  "url": "https://www.nber.org/papers/w7507",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "madrian-shea-2001",
+  "title": "The Power of Suggestion: Inertia in 401(k) Participation and Savings Behavior, Quarterly Journal of Economics 116(4)",
+  "author": "Brigitte C. Madrian, Dennis F. Shea",
+  "year": 2001,
+  "url": "https://www.nber.org/papers/w7682",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "laibson-1997",
+  "title": "Golden Eggs and Hyperbolic Discounting, Quarterly Journal of Economics 112(2)",
+  "author": "David Laibson",
+  "year": 1997,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "strotz-1955",
+  "title": "Myopia and Inconsistency in Dynamic Utility Maximization, Review of Economic Studies 23(3)",
+  "author": "Robert H. Strotz",
+  "year": 1955,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "dellavigna-malmendier-2004",
+  "title": "Contract Design and Self-Control: Theory and Evidence, Quarterly Journal of Economics 119(2)",
+  "author": "Stefano DellaVigna, Ulrike Malmendier",
+  "year": 2004,
+  "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:119:y:2004:i:2:p:353-402.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "matejka-mckay-2015",
+  "title": "Rational Inattention to Discrete Choices: A New Foundation for the Multinomial Logit Model, American Economic Review 105(1)",
+  "author": "Filip Matějka, Alisdair McKay",
+  "year": 2015,
+  "url": "https://home.cerge-ei.cz/matejka/logit_FM_AM.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "caplin-dean-leahy-2017",
+  "title": "Rationally Inattentive Behavior: Characterizing and Generalizing Shannon Entropy, NBER Working Paper 23652",
+  "author": "Andrew Caplin, Mark Dean, John Leahy",
+  "year": 2017,
+  "url": "https://www.nber.org/papers/w23652.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hebert-woodford-2021",
+  "title": "Neighborhood-Based Information Costs, American Economic Review 111(10)",
+  "author": "Benjamin Hébert, Michael Woodford",
+  "year": 2021,
+  "url": "https://www.nber.org/papers/w26743",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mackowiak-wiederholt-2009",
+  "title": "Optimal Sticky Prices under Rational Inattention, American Economic Review 99(3)",
+  "author": "Bartosz Maćkowiak, Mirko Wiederholt",
+  "year": 2009,
+  "url": "https://ideas.repec.org/a/aea/aecrev/v99y2009i3p769-803.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "chetty-looney-kroft-2009",
+  "title": "Salience and Taxation: Theory and Evidence, American Economic Review 99(4)",
+  "author": "Raj Chetty, Adam Looney, Kory Kroft",
+  "year": 2009,
+  "url": "https://www.nber.org/papers/w13330",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sims-2003",
+  "title": "Implications of Rational Inattention, Journal of Monetary Economics 50(3)",
+  "author": "Christopher A. Sims",
+  "year": 2003,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "caplin-dean-2015",
+  "title": "Revealed Preference, Rational Inattention, and Costly Information Acquisition, American Economic Review 105(7)",
+  "author": "Andrew Caplin, Mark Dean",
+  "year": 2015,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bikhchandani-hirshleifer-welch-1992",
+  "title": "A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades, Journal of Political Economy 100(5)",
+  "author": "Sushil Bikhchandani, David Hirshleifer, Ivo Welch",
+  "year": 1992,
+  "url": "https://snap.stanford.edu/class/cs224w-readings/bikhchandani92fads.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "smith-sorensen-1997",
+  "title": "Informational Herding and Optimal Experimentation, Nuffield College working paper",
+  "author": "Lones Smith, Peter Norman Sørensen",
+  "year": 1997,
+  "url": "https://www.nuff.ox.ac.uk/economics/papers/1997/w14/experi.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "smith-sorensen-2000",
+  "title": "Pathological Outcomes of Observational Learning, Econometrica 68(2)",
+  "author": "Lones Smith, Peter Norman Sørensen",
+  "year": 2000,
+  "url": "https://www.econometricsociety.org/publications/econometrica/2000/03/01/pathological-outcomes-observational-learning",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "golub-jackson-2010",
+  "title": "Naïve Learning in Social Networks and the Wisdom of Crowds, American Economic Journal: Microeconomics 2(1)",
+  "author": "Benjamin Golub, Matthew O. Jackson",
+  "year": 2010,
+  "url": "https://www.iasi.cnr.it/~vbonifaci/semcn/Golub2009.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "avery-zemsky-1998",
+  "title": "Multidimensional Uncertainty and Herd Behavior in Financial Markets, American Economic Review 88(4)",
+  "author": "Christopher Avery, Peter Zemsky",
+  "year": 1998,
+  "url": "https://ideas.repec.org/a/aea/aecrev/v88y1998i4p724-48.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "banerjee-et-al-2013",
+  "title": "The Diffusion of Microfinance, Science 341 (NBER Working Paper 17743)",
+  "author": "Abhijit Banerjee, Arun G. Chandrasekhar, Esther Duflo, Matthew O. Jackson",
+  "year": 2013,
+  "url": "https://www.nber.org/papers/w17743",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "banerjee-1992",
+  "title": "A Simple Model of Herd Behavior, Quarterly Journal of Economics 107(3)",
+  "author": "Abhijit V. Banerjee",
+  "year": 1992,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

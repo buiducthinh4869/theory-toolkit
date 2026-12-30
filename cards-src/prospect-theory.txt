@@ -1,0 +1,342 @@
+@@ id prospect-theory | prospect-theory | 2 | 2.12 | 1 | expected-utility risk-aversion
+@@ title
+Lý thuyết triển vọng và điểm tham chiếu
+===
+Prospect theory and reference points
+@@ hook
+Một người từ chối canh bạc năm mươi năm mươi mất 100 hoặc được 110. Có gì lạ đâu? Nhưng nếu người đó ngại rủi ro, tối đa hóa lợi ích kỳ vọng của của cải, và giàu nghèo thế nào cũng từ chối như vậy, họ cũng phải từ chối canh bạc mất 1000 hoặc được một tỷ. Vậy cái gì đang giải thích lựa chọn nhỏ?
+===
+A person turns down an even chance of losing 100 or winning 110. Nothing strange so far. But a risk averse person who maximizes expected utility of wealth and behaves this way at every wealth level must also turn down an even chance of losing 1000 or winning a billion. So what explains the small choice?
+@@ intuition
+Lợi ích kỳ vọng chỉ có một công cụ để tạo ra sự ngại rủi ro: độ cong của hàm lợi ích theo của cải. Trên vài trăm đơn vị tiền, một hàm lõm gần như thẳng. Muốn nó cong đủ để từ chối canh bạc nhỏ thì trên quãng dài nó phải cong tới mức vô lý.
+
+Lý thuyết triển vọng dùng ba công cụ khác. Kết quả được tính là được hay mất so với một điểm tham chiếu. Mất đau hơn được, và chỗ gãy đó có tác dụng cả với số tiền nhỏ. Xác suất được thay bằng trọng số, trong đó xác suất nhỏ được tính nặng hơn.
+
+Hai chi tiết quyết định mô hình có dùng được không. Trọng số phải gắn với thứ hạng của kết quả, nếu không người ta sẽ thích một phương án kém hơn ở mọi mặt. Và phải nói rõ điểm tham chiếu là gì: khi nó là kỳ vọng của chính người đó, cùng một mức giá có thể đi với hai lựa chọn.
+===
+Expected utility has a single tool for risk aversion: curvature of utility over wealth. Over a few hundred units of money a concave function is almost straight. If it bends enough to reject the small gamble, it must bend absurdly over long distances.
+
+Prospect theory uses three other tools. Outcomes are gains or losses relative to a reference point. Losses hurt more than gains help, and this kink matters for small stakes too. Probabilities are replaced by weights that overweight small probabilities.
+
+Two details decide whether the model is usable. The weights must be attached to the rank of an outcome, otherwise people would like options that are worse in every respect. And the reference point has to be specified: when it is the person's own expectation, one price can go with two choices.
+@@ def giá trị theo hạng (lý thuyết triển vọng tích lũy) | rank-dependent value (cumulative prospect theory)
+Kết quả $x$ là số được ($x\ge0$) hoặc mất ($x<0$) so với điểm tham chiếu. $v:\mathbb{R}\to\mathbb{R}$ liên tục, tăng ngặt, $v(0)=0$. $w^+,w^-:[0,1]\to[0,1]$ tăng ngặt, bằng $0$ tại $0$ và $1$ tại $1$. Với $X$ có hữu hạn giá trị:
+$$V(X)=\sum_{x\ge0}\big[w^+(P(X\ge x))-w^+(P(X>x))\big]v(x)+\sum_{x<0}\big[w^-(P(X\le x))-w^-(P(X<x))\big]v(x).$$
+Khi $w^-(q)=1-w^+(1-q)$, cả hai tổng có cùng một dạng và $V$ là lợi ích phụ thuộc hạng của Quiggin (1982).
+===
+An outcome $x$ is a gain ($x\ge0$) or a loss ($x<0$) relative to the reference point. $v:\mathbb{R}\to\mathbb{R}$ is continuous and strictly increasing with $v(0)=0$. $w^+,w^-:[0,1]\to[0,1]$ are strictly increasing, equal to $0$ at $0$ and $1$ at $1$. For $X$ with finitely many values,
+$$V(X)=\sum_{x\ge0}\big[w^+(P(X\ge x))-w^+(P(X>x))\big]v(x)+\sum_{x<0}\big[w^-(P(X\le x))-w^-(P(X<x))\big]v(x).$$
+When $w^-(q)=1-w^+(1-q)$ the two sums have the same form and $V$ is the rank-dependent utility of Quiggin (1982).
+@@ def quy tắc trọng số riêng lẻ | separate weighting
+$S(X)=\sum_xw(P(X=x))\,v(x)$, với một hàm $w$ tăng ngặt, $w(0)=0$, $w(1)=1$: mỗi xác suất được đổi thành trọng số một cách độc lập.
+===
+$S(X)=\sum_xw(P(X=x))\,v(x)$, with a strictly increasing $w$, $w(0)=0$, $w(1)=1$: each probability is turned into a weight on its own.
+@@ def dạng lũy thừa | power form
+$v(x)=x^a$ với $x\ge0$ và $v(x)=-\lambda(-x)^a$ với $x<0$, $0<a\le1$. $\lambda\ge1$ là hệ số ngại mất mát. Tversky và Kahneman (1992) dùng $w(p)=\dfrac{p^\gamma}{(p^\gamma+(1-p)^\gamma)^{1/\gamma}}$ và ước lượng (trung vị) $a=0{,}88$, $\lambda=2{,}25$, $\gamma=0{,}61$ cho phần được, $0{,}69$ cho phần mất.
+===
+$v(x)=x^a$ for $x\ge0$ and $v(x)=-\lambda(-x)^a$ for $x<0$, $0<a\le1$. $\lambda\ge1$ is the coefficient of loss aversion. Tversky and Kahneman (1992) use $w(p)=\dfrac{p^\gamma}{(p^\gamma+(1-p)^\gamma)^{1/\gamma}}$ with median estimates $a=0.88$, $\lambda=2.25$, $\gamma=0.61$ for gains and $0.69$ for losses.
+@@ def lợi ích phụ thuộc tham chiếu | reference-dependent utility
+Kőszegi và Rabin: $c=(c_1,c_2)$ là hàng và tiền, đã đo bằng lợi ích tiêu dùng. $u(c|r)=\sum_k\big[c_k+\mu(c_k-r_k)\big]$, $\mu(z)=\eta z$ khi $z\ge0$ và $\eta\lambda z$ khi $z<0$, $\eta>0$, $\lambda>1$. Với hai phân phối $F$, $G$: $U(F|G)=\iint u(c|r)\,dG(r)\,dF(c)$.
+===
+Kőszegi and Rabin: $c=(c_1,c_2)$ is the good and money, measured in consumption utility. $u(c|r)=\sum_k\big[c_k+\mu(c_k-r_k)\big]$, $\mu(z)=\eta z$ for $z\ge0$ and $\eta\lambda z$ for $z<0$, $\eta>0$, $\lambda>1$. For distributions $F$, $G$: $U(F|G)=\iint u(c|r)\,dG(r)\,dF(c)$.
+@@ def cân bằng cá nhân | personal equilibrium
+$D$ là tập hữu hạn các phương án. $F\in D$ là **cân bằng cá nhân** (PE) nếu $U(F|F)\ge U(F'|F)$ với mọi $F'\in D$: đã kỳ vọng $F$ thì chọn $F$. **PE ưa thích nhất** (PPE) có $U(F|F)$ lớn nhất trong các PE. **CPE** (choice-acclimating) tối đa hóa $U(F|F)$ trên cả $D$: lựa chọn được cam kết từ sớm và kỳ vọng đổi theo nó.
+===
+$D$ is a finite set of options. $F\in D$ is a **personal equilibrium** (PE) if $U(F|F)\ge U(F'|F)$ for all $F'\in D$: having expected $F$, the person chooses $F$. A **preferred PE** (PPE) has the largest $U(F|F)$ among the PE. A **choice-acclimating PE** (CPE) maximizes $U(F|F)$ over all of $D$: the choice is committed early and expectations follow it.
+@@ statement
+(a) **Hiệu chỉnh của Rabin.** Cho $u:\mathbb{R}\to\mathbb{R}$ lõm, tăng ngặt, $0<\ell<g\le2\ell$. Giả sử ở **mọi** mức của cải $w$: $\tfrac12u(w-\ell)+\tfrac12u(w+g)\le u(w)$. Nếu số nguyên $k$ thỏa $(g/\ell)^k\ge1+\frac g{2\ell}$, thì ở mọi $w$ và với mọi $G>0$:
+$$\tfrac12u(w-2k\ell)+\tfrac12u(w+G)<u(w).$$
+Với $\ell=100$, $g=110$: $k=5$, nên người này từ chối mất $1000$ hoặc được $G$, dù $G$ lớn bao nhiêu.
+
+(b) **Trọng số theo hạng tôn trọng trội bậc nhất.** Nếu $X$ trội bậc nhất $Y$ thì $V(X)\ge V(Y)$, và dấu chặt nếu hai phân phối khác nhau. Với $S$: nếu $w(p)+w(q)\ne w(p+q)$ với một cặp $p,q>0$, $p+q\le1$, thì có $X$ trội $Y$, khác phân phối, mà $S(X)<S(Y)$. Vì vậy $S$ tôn trọng trội bậc nhất chỉ khi $w(p)=p$.
+
+(c) **Bốn kiểu thái độ.** Cho dạng lũy thừa. $X$ bằng $x$ với xác suất $p\in(0,1)$ và $0$ nếu không; $c$ là số tiền chắc chắn có $v(c)=V(X)$. Nếu $x>0$: $c>px\iff w^+(p)>p^a$. Nếu $x<0$: $c<px\iff w^-(p)>p^a$. $\lambda$ không có vai trò gì.
+
+(d) **Hiệu ứng sở hữu.** Món hàng có lợi ích tiêu dùng $\theta>0$ tính bằng tiền, $r$ là thứ đang có. Đặt $\kappa=\dfrac{1+\eta\lambda}{1+\eta}>1$. Giá cao nhất người chưa có hàng chịu trả, số tiền ngang với món hàng khi được chọn một trong hai, và giá thấp nhất người đang có hàng chịu bán là
+$$WTP=\theta/\kappa,\qquad CE=\theta,\qquad WTA=\theta\kappa.$$
+
+(e) **Kỳ vọng làm điểm tham chiếu.** Cùng món hàng, giá $P$ biết trước, $D=\{$mua, không$\}$. Mua là PE khi và chỉ khi $P\le\theta\kappa$; không mua là PE khi và chỉ khi $P\ge\theta/\kappa$. Ở giữa cả hai là PE. PPE là mua nếu $P<\theta$, không mua nếu $P>\theta$.
+
+(f) **CPE với tiền.** Với $F$ là phân phối của số tiền $X$ và $X'$ là bản sao độc lập: $U(F|F)=E X-\tfrac12\eta(\lambda-1)E|X-X'|$. Nếu $\eta(\lambda-1)(1-p)>1$, người theo CPE chọn chắc chắn $0$ thay vì một vé số cho $x>0$ với xác suất $p$, dù vé số trội hơn.
+===
+(a) **Rabin's calibration.** Let $u:\mathbb{R}\to\mathbb{R}$ be concave and strictly increasing, $0<\ell<g\le2\ell$. Suppose that at **every** wealth level $w$, $\tfrac12u(w-\ell)+\tfrac12u(w+g)\le u(w)$. If an integer $k$ satisfies $(g/\ell)^k\ge1+\frac g{2\ell}$, then at every $w$ and for every $G>0$
+$$\tfrac12u(w-2k\ell)+\tfrac12u(w+G)<u(w).$$
+For $\ell=100$, $g=110$ this gives $k=5$: the person turns down losing $1000$ or winning $G$, however large $G$ is.
+
+(b) **Rank-dependent weights respect dominance.** If $X$ first-order dominates $Y$, then $V(X)\ge V(Y)$, strictly if the two distributions differ. For $S$: if $w(p)+w(q)\ne w(p+q)$ for some $p,q>0$, $p+q\le1$, there are $X$ and $Y$ with different distributions, $X$ dominating $Y$, and $S(X)<S(Y)$. So $S$ respects dominance only if $w(p)=p$.
+
+(c) **Fourfold pattern.** Take the power form. $X$ equals $x$ with probability $p\in(0,1)$ and $0$ otherwise; $c$ is the sure amount with $v(c)=V(X)$. If $x>0$: $c>px\iff w^+(p)>p^a$. If $x<0$: $c<px\iff w^-(p)>p^a$. $\lambda$ plays no role.
+
+(d) **Endowment effect.** A good has consumption utility $\theta>0$ in units of money, and $r$ is what the person holds. Let $\kappa=\dfrac{1+\eta\lambda}{1+\eta}>1$. The highest price a non-owner pays, the sum of money that is as good as the good when one of the two may be picked, and the lowest price an owner accepts are
+$$WTP=\theta/\kappa,\qquad CE=\theta,\qquad WTA=\theta\kappa.$$
+
+(e) **Expectations as reference point.** The same good, a price $P$ known in advance, $D=\{$buy, not$\}$. Buying is a PE if and only if $P\le\theta\kappa$; not buying is a PE if and only if $P\ge\theta/\kappa$. In between both are PE. The PPE is to buy if $P<\theta$ and not to buy if $P>\theta$.
+
+(f) **CPE with money.** If $F$ is the distribution of an amount $X$ and $X'$ is an independent copy, $U(F|F)=E X-\tfrac12\eta(\lambda-1)E|X-X'|$. If $\eta(\lambda-1)(1-p)>1$, a person who follows CPE takes $0$ for sure rather than a ticket that pays $x>0$ with probability $p$, although the ticket dominates.
+@@ cond rank | Trọng số gắn với xác suất tích lũy (cho (b)) | Weights are attached to cumulative probabilities (for (b))
+@@ role
+Khi một giải được chia thành nhiều giải gần bằng nhau, các trọng số cộng lại vẫn đúng bằng $w$ của tổng xác suất.
+===
+When one prize is split into several nearly equal prizes, the weights still add up to $w$ of the total probability.
+@@ counter
+$X$: $100$ với xác suất $\tfrac12$. $Y$: $100$ với xác suất $\tfrac14$ và $95$ với xác suất $\tfrac14$. (Còn lại là $0$.) $X$ trội $Y$. Với $\gamma=0{,}61$: $w(\tfrac14)=0{,}291$, $w(\tfrac12)=0{,}421$, nên hai nửa cộng lại nặng $0{,}581$. $S(X)=24{,}2<S(Y)=32{,}7$. Trọng số theo hạng cho $V(X)=24{,}2>V(Y)=23{,}9$.
+===
+$X$: $100$ with probability $\tfrac12$. $Y$: $100$ with probability $\tfrac14$ and $95$ with probability $\tfrac14$. (Otherwise $0$.) $X$ dominates $Y$. With $\gamma=0.61$, $w(\tfrac14)=0.291$ and $w(\tfrac12)=0.421$, so the two halves together weigh $0.581$. $S(X)=24.2<S(Y)=32.7$. Rank-dependent weights give $V(X)=24.2>V(Y)=23.9$.
+@@ weaker
+Khi có nhiều nhất một kết quả dương và một kết quả âm, và $w^+=w^-=w$, thì $V=S$. Hai quy tắc chỉ khác nhau khi có ít nhất hai kết quả khác $0$ cùng phía.
+===
+With at most one positive and one negative outcome and $w^+=w^-=w$, $V=S$. The two rules differ only when at least two nonzero outcomes lie on the same side.
+@@ cond reference | Điểm tham chiếu là thứ đang có, cho trước (cho (d)) | The reference point is what the person holds, and is given (for (d))
+@@ role
+Làm cho mỗi mức giá có một câu trả lời, trừ điểm bàng quan. Nếu điểm tham chiếu do chính kế hoạch của người đó sinh ra, lựa chọn trở thành một điểm bất động.
+===
+It gives one answer at every price, apart from the point of indifference. If the reference point comes from the person's own plan, the choice becomes a fixed point.
+@@ counter
+$\theta=10$, $\eta=1$, $\lambda=3$, $\kappa=2$, $P=8$. Người đã định mua: mua cho $10-8=2$, không mua cho $-30+8=-22$, nên mua. Người không định mua: mua cho $2+10-24=-12$, không mua cho $0$, nên không mua. Cùng một người, cùng một giá, hai lựa chọn.
+===
+$\theta=10$, $\eta=1$, $\lambda=3$, $\kappa=2$, $P=8$. Someone who planned to buy gets $10-8=2$ from buying and $-30+8=-22$ from not buying, so buys. Someone who did not plan to buy gets $2+10-24=-12$ from buying and $0$ from not buying, so does not. The same person, the same price, two choices.
+@@ weaker
+PPE khôi phục một lựa chọn cho mỗi giá $P\ne\theta$. Trong ví dụ này nó trùng với lựa chọn của người không ngại mất mát.
+===
+The PPE restores one choice for each price $P\ne\theta$. In this example it coincides with the choice of a person without loss aversion.
+@@ cond - | Từ chối canh bạc nhỏ ở **mọi** mức của cải (cho (a)) | The small gamble is rejected at **every** wealth level (for (a))
+@@ role
+Mỗi lần từ chối ép lợi ích biên giảm một tỷ lệ cố định trên một quãng ngắn. Nối vô hạn quãng như vậy mới có kết luận về số tiền lớn.
+===
+Each rejection forces marginal utility to fall by a fixed proportion over a short stretch. Only chaining such stretches gives a conclusion about large amounts.
+@@ counter
+$u(x)=x-w_0$ nếu $x\ge w_0$, $u(x)=1{,}2(x-w_0)$ nếu $x<w_0$. Tại $w_0$: $-120+110<0$, từ chối canh bạc nhỏ. Nhưng canh bạc mất $1000$ hoặc được $1300$ được nhận, vì $-1200+1300>0$. Tại $w_0+200$ người này nhận canh bạc nhỏ.
+===
+$u(x)=x-w_0$ for $x\ge w_0$, $u(x)=1.2(x-w_0)$ for $x<w_0$. At $w_0$: $-120+110<0$, the small gamble is rejected. But losing $1000$ or winning $1300$ is accepted, because $-1200+1300>0$. At $w_0+200$ this person accepts the small gamble.
+@@ weaker
+Điều kiện $g\le2\ell$ không mất tính tổng quát: từ chối được $g>2\ell$ thì cũng từ chối được $2\ell$. Nếu việc từ chối chỉ đúng tới mức của cải $w+10\,000$, cùng lập luận vẫn cho: từ chối mất $1000$ hoặc được $G$ với mọi $G$ đến khoảng $718$ nghìn. Đó là một ô trong bảng II của Rabin.
+===
+The condition $g\le2\ell$ is without loss: someone who rejects winning $g>2\ell$ also rejects winning $2\ell$. If the rejection holds only up to wealth $w+10{,}000$, the same argument still gives: losing $1000$ or winning $G$ is rejected for all $G$ up to about $718$ thousand. This is an entry of Rabin's Table II.
+@@ cond - | $w^+$, $w^-$ và $v$ tăng ngặt (cho (b)) | $w^+$, $w^-$ and $v$ strictly increasing (for (b))
+@@ role
+Để xác suất cao hơn của một kết quả tốt không bao giờ có hại.
+===
+So that a higher probability of a good outcome never hurts.
+@@ counter
+Dạng Tversky và Kahneman với $\gamma=0{,}2$: $w(0{,}01)=0{,}075>w(0{,}2)=0{,}054$. Cơ hội $1\%$ được $100$ khi đó được đánh giá cao hơn cơ hội $20\%$.
+===
+The Tversky and Kahneman form with $\gamma=0.2$: $w(0.01)=0.075>w(0.2)=0.054$. A $1\%$ chance of $100$ is then valued above a $20\%$ chance.
+@@ weaker
+Nếu $w^\pm$ và $v$ chỉ không giảm thì (b) còn đúng với dấu $\ge$. Tính bằng số, dạng trên tăng ngặt khi $\gamma$ từ khoảng $0{,}28$ tới $1$.
+===
+If $w^\pm$ and $v$ are only nondecreasing, (b) holds with $\ge$. Numerically, the form above is strictly increasing for $\gamma$ from about $0.28$ to $1$.
+@@ sketch
+(a) Từ chối canh bạc nhỏ làm phần lợi ích của $\ell$ đồng cuối cùng giảm theo cấp số nhân khi giàu lên và tăng theo cấp số nhân khi nghèo đi. Tổng được bị chặn, tổng mất thì không. (b) Viết $V$ thành tích phân của $w^\pm$ của xác suất đuôi. (c) đến (f) là tính trực tiếp từ định nghĩa.
+===
+(a) Rejecting the small gamble makes the utility of the last $\ell$ units fall geometrically as wealth rises and grow geometrically as wealth falls. Total gains are bounded, total losses are not. (b) Write $V$ as an integral of $w^\pm$ of tail probabilities. Parts (c) to (f) are direct computations from the definitions.
+@@ step 3
+**(a).**
+--
+Đặt $r(w)=u(w)-u(w-\ell)>0$, không tăng theo $w$ vì $u$ lõm. Giả thiết là $u(w+g)-u(w)\le r(w)$.
+
+*Đi lên.* Vì $\ell<g$ và $u$ lõm, $r(w+g)\le\frac\ell g[u(w+g)-u(w)]\le\frac\ell gr(w)$. Vậy phần được trên đoạn thứ $i$ có độ dài $g$ không quá $r(w+ig)\le(\ell/g)^ir(w)$. Với mọi $G$, tổng hữu hạn các đoạn cho
+$$u(w+G)-u(w)<r(w)\sum_{i\ge0}(\ell/g)^i=\frac g{g-\ell}\,r(w).$$
+
+*Đi xuống.* Áp dụng giả thiết tại $w-2\ell$. Vì $\ell<g\le2\ell$, đoạn $[w-2\ell,w-2\ell+g]$ gồm $[w-2\ell,w-\ell]$ và một đoạn dài $g-\ell$ nằm trong $[w-\ell,w]$. Theo tính lõm, phần tăng của $u$ trên đoạn đầu là $r(w-\ell)\ge r(w)$, trên đoạn sau ít nhất $\frac{g-\ell}\ell r(w)$. Vậy $r(w-2\ell)\ge\frac g\ell r(w)$. Trên $[w-2(i+1)\ell,w-2i\ell]$, $u$ thay đổi $r(w-2i\ell)+r(w-2i\ell-\ell)\ge2(g/\ell)^ir(w)$. Cộng $k$ đoạn:
+$$u(w)-u(w-2k\ell)\ge2r(w)\sum_{i=0}^{k-1}(g/\ell)^i=\frac{2\ell\,[(g/\ell)^k-1]}{g-\ell}\,r(w).$$
+Vế phải không nhỏ hơn $\frac g{g-\ell}r(w)$ đúng khi $(g/\ell)^k\ge1+\frac g{2\ell}$. Khi đó phần mất lớn hơn hẳn phần được. Với $g/\ell=1{,}1$: $1{,}1^5=1{,}61\ge1{,}55$.
+===
+**(a).**
+--
+Let $r(w)=u(w)-u(w-\ell)>0$, nonincreasing in $w$ because $u$ is concave. The hypothesis is $u(w+g)-u(w)\le r(w)$.
+
+*Going up.* Since $\ell<g$ and $u$ is concave, $r(w+g)\le\frac\ell g[u(w+g)-u(w)]\le\frac\ell gr(w)$. So the gain over the $i$-th stretch of length $g$ is at most $r(w+ig)\le(\ell/g)^ir(w)$. For any $G$, a finite sum of stretches gives
+$$u(w+G)-u(w)<r(w)\sum_{i\ge0}(\ell/g)^i=\frac g{g-\ell}\,r(w).$$
+
+*Going down.* Apply the hypothesis at $w-2\ell$. Since $\ell<g\le2\ell$, the interval $[w-2\ell,w-2\ell+g]$ consists of $[w-2\ell,w-\ell]$ and a piece of length $g-\ell$ inside $[w-\ell,w]$. By concavity $u$ rises by $r(w-\ell)\ge r(w)$ on the first and by at least $\frac{g-\ell}\ell r(w)$ on the second. Hence $r(w-2\ell)\ge\frac g\ell r(w)$. On $[w-2(i+1)\ell,w-2i\ell]$ the change of $u$ is $r(w-2i\ell)+r(w-2i\ell-\ell)\ge2(g/\ell)^ir(w)$. Adding $k$ stretches,
+$$u(w)-u(w-2k\ell)\ge2r(w)\sum_{i=0}^{k-1}(g/\ell)^i=\frac{2\ell\,[(g/\ell)^k-1]}{g-\ell}\,r(w).$$
+The right side is at least $\frac g{g-\ell}r(w)$ exactly when $(g/\ell)^k\ge1+\frac g{2\ell}$. The loss then strictly exceeds the gain. For $g/\ell=1.1$: $1.1^5=1.61\ge1.55$.
+@@ step 1,4
+**(b): $V$.**
+--
+Gọi $0<x_1<\dots<x_n$ là các kết quả dương, $x_0=0$, $T_i=P(X\ge x_i)$, $T_{n+1}=0$. Cộng từng phần:
+$$\sum_{i=1}^n[w^+(T_i)-w^+(T_{i+1})]v(x_i)=\sum_{i=1}^nw^+(T_i)[v(x_i)-v(x_{i-1})]=\int_0^\infty w^+\big(P(v(X)>s)\big)ds,$$
+vì $P(v(X)>s)=T_i$ khi $v(x_{i-1})\le s<v(x_i)$. Kết quả $0$ góp $v(0)=0$. Phần mất tương tự, nên
+$$V(X)=\int_0^\infty w^+\big(P(v(X)>s)\big)ds-\int_0^\infty w^-\big(P(v(X)<-s)\big)ds.$$
+$v$ tăng ngặt và liên tục, nên $\{v(X)>s\}$ là một sự kiện dạng $X>t$ (hoặc rỗng). Nếu $X$ trội $Y$, xác suất đó không nhỏ hơn với $X$, và $P(v(X)<-s)$ không lớn hơn. $w^\pm$ tăng cho $V(X)\ge V(Y)$. Nếu phân phối khác nhau, có $t$ với $P(X>t)>P(Y>t)$. Hai hàm này là bậc thang liên tục phải, nên dấu chặt giữ trên một khoảng $[t,t')$, ứng với một khoảng $s$ có độ dài dương. $w^\pm$ tăng ngặt cho $V(X)>V(Y)$.
+===
+**(b): $V$.**
+--
+Let $0<x_1<\dots<x_n$ be the positive outcomes, $x_0=0$, $T_i=P(X\ge x_i)$, $T_{n+1}=0$. Summation by parts gives
+$$\sum_{i=1}^n[w^+(T_i)-w^+(T_{i+1})]v(x_i)=\sum_{i=1}^nw^+(T_i)[v(x_i)-v(x_{i-1})]=\int_0^\infty w^+\big(P(v(X)>s)\big)ds,$$
+because $P(v(X)>s)=T_i$ for $v(x_{i-1})\le s<v(x_i)$. The outcome $0$ contributes $v(0)=0$. Losses are analogous, so
+$$V(X)=\int_0^\infty w^+\big(P(v(X)>s)\big)ds-\int_0^\infty w^-\big(P(v(X)<-s)\big)ds.$$
+$v$ is strictly increasing and continuous, so $\{v(X)>s\}$ is an event of the form $X>t$ (or empty). If $X$ dominates $Y$, this probability is no smaller for $X$, and $P(v(X)<-s)$ is no larger. As $w^\pm$ are increasing, $V(X)\ge V(Y)$. If the distributions differ, some $t$ has $P(X>t)>P(Y>t)$. Both are right-continuous step functions, so the strict inequality holds on an interval $[t,t')$, which corresponds to an interval of $s$ of positive length. Strict monotonicity of $w^\pm$ gives $V(X)>V(Y)$.
+@@ step 1
+**(b): $S$.**
+--
+Lấy $x>0$ và $\varepsilon>0$ nhỏ. Nếu $w(p)+w(q)>w(p+q)$: $X$ cho $x$ với xác suất $p+q$; $Y$ cho $x$ với xác suất $p$, $x-\varepsilon$ với xác suất $q$. $X$ trội $Y$, nhưng khi $\varepsilon\to0$, $S(Y)\to[w(p)+w(q)]v(x)>w(p+q)v(x)=S(X)$. Nếu $w(p)+w(q)<w(p+q)$: $Y$ cho $x$ với xác suất $p+q$; $X$ cho $x$ với xác suất $p$ và $x+\varepsilon$ với xác suất $q$. $X$ trội $Y$, nhưng $S(X)\to[w(p)+w(q)]v(x)<S(Y)$. Kết quả $0$ không góp gì vì $v(0)=0$.
+
+Vậy nếu $S$ tôn trọng trội bậc nhất thì $w$ cộng tính. Khi đó $w(m/n)=m\,w(1/n)=m/n$, và $w$ tăng nên $w(p)=p$ với mọi $p$.
+===
+**(b): $S$.**
+--
+Take $x>0$ and a small $\varepsilon>0$. If $w(p)+w(q)>w(p+q)$: $X$ pays $x$ with probability $p+q$; $Y$ pays $x$ with probability $p$ and $x-\varepsilon$ with probability $q$. $X$ dominates $Y$, but as $\varepsilon\to0$, $S(Y)\to[w(p)+w(q)]v(x)>w(p+q)v(x)=S(X)$. If $w(p)+w(q)<w(p+q)$: $Y$ pays $x$ with probability $p+q$; $X$ pays $x$ with probability $p$ and $x+\varepsilon$ with probability $q$. $X$ dominates $Y$, but $S(X)\to[w(p)+w(q)]v(x)<S(Y)$. The outcome $0$ adds nothing because $v(0)=0$.
+
+So if $S$ respects dominance, $w$ is additive. Then $w(m/n)=m\,w(1/n)=m/n$, and as $w$ is increasing, $w(p)=p$ for all $p$.
+@@ step
+**(c).**
+--
+$x>0$: $c^a=w^+(p)x^a$, nên $c=x\,w^+(p)^{1/a}$, lớn hơn $px$ khi và chỉ khi $w^+(p)>p^a$. $x<0$: $-\lambda|c|^a=-\lambda w^-(p)|x|^a$, $\lambda$ triệt tiêu, $|c|=|x|\,w^-(p)^{1/a}$, và $c<px$ nghĩa là $|c|>p|x|$.
+===
+**(c).**
+--
+$x>0$: $c^a=w^+(p)x^a$, so $c=x\,w^+(p)^{1/a}$, which exceeds $px$ if and only if $w^+(p)>p^a$. $x<0$: $-\lambda|c|^a=-\lambda w^-(p)|x|^a$, $\lambda$ cancels, $|c|=|x|\,w^-(p)^{1/a}$, and $c<px$ means $|c|>p|x|$.
+@@ step 2
+**(d) và (e).**
+--
+*Người chưa có hàng*, $r=(0,0)$. Mua: $\theta-P+\eta\theta-\eta\lambda P$. Không mua: $0$. Mua khi $(1+\eta)\theta\ge(1+\eta\lambda)P$, tức $P\le\theta/\kappa$. Nếu được chọn giữa hàng và số tiền $m$ thì cả hai đều là phần được: $(1+\eta)\theta$ so với $(1+\eta)m$, nên $CE=\theta$. *Người đang có hàng*, $r=(\theta,0)$. Bán: $P+\eta P-\eta\lambda\theta$. Giữ: $\theta$. Bán khi $(1+\eta)P\ge(1+\eta\lambda)\theta$, tức $P\ge\theta\kappa$.
+
+(e) Kỳ vọng không mua là $r=(0,0)$, đúng phép so sánh thứ nhất: không mua là PE khi và chỉ khi $P\ge\theta/\kappa$. Kỳ vọng mua là $r=(\theta,-P)$. Mua cho $\theta-P$. Không mua cho $-\eta\lambda\theta+\eta P$. Mua là PE khi và chỉ khi $(1+\eta\lambda)\theta\ge(1+\eta)P$, tức $P\le\theta\kappa$. Khi cả hai là PE, so $U(F|F)$: $\theta-P$ với $0$. Vì $\theta/\kappa<\theta<\theta\kappa$, ngoài đoạn đó PE duy nhất cũng khớp với quy tắc so $P$ với $\theta$.
+===
+**(d) and (e).**
+--
+*Non-owner*, $r=(0,0)$. Buying gives $\theta-P+\eta\theta-\eta\lambda P$ and not buying gives $0$. Buying is chosen when $(1+\eta)\theta\ge(1+\eta\lambda)P$, that is $P\le\theta/\kappa$. In a choice between the good and a sum $m$ both are gains: $(1+\eta)\theta$ against $(1+\eta)m$, so $CE=\theta$. *Owner*, $r=(\theta,0)$. Selling gives $P+\eta P-\eta\lambda\theta$ and keeping gives $\theta$. The owner sells when $(1+\eta)P\ge(1+\eta\lambda)\theta$, that is $P\ge\theta\kappa$.
+
+(e) Expecting not to buy is $r=(0,0)$, the first comparison: not buying is a PE if and only if $P\ge\theta/\kappa$. Expecting to buy is $r=(\theta,-P)$. Buying gives $\theta-P$ and not buying gives $-\eta\lambda\theta+\eta P$. Buying is a PE if and only if $(1+\eta\lambda)\theta\ge(1+\eta)P$, that is $P\le\theta\kappa$. When both are PE, compare $U(F|F)$: $\theta-P$ against $0$. Since $\theta/\kappa<\theta<\theta\kappa$, outside that interval the only PE also agrees with the rule that compares $P$ with $\theta$.
+@@ step
+**(f).**
+--
+$U(F|F)=E X+\eta E(X-X')^+-\eta\lambda E(X'-X)^+$. $X$ và $X'$ đổi vai được cho nhau, nên hai kỳ vọng sau bằng nhau và bằng $\tfrac12E|X-X'|$. Với vé số: $E|X-X'|=2p(1-p)x$, nên $U(F|F)=px\,[1-\eta(\lambda-1)(1-p)]$, âm khi $\eta(\lambda-1)(1-p)>1$, trong khi $0$ chắc chắn cho $0$. Ví dụ $\eta=1$, $\lambda=3$, $p=0{,}2$, $x=100$: $20\cdot(1-1{,}6)=-12$.
+===
+**(f).**
+--
+$U(F|F)=E X+\eta E(X-X')^+-\eta\lambda E(X'-X)^+$. $X$ and $X'$ are exchangeable, so the last two expectations are equal, each $\tfrac12E|X-X'|$. For the ticket $E|X-X'|=2p(1-p)x$, so $U(F|F)=px\,[1-\eta(\lambda-1)(1-p)]$, negative when $\eta(\lambda-1)(1-p)>1$, while $0$ for sure gives $0$. For example $\eta=1$, $\lambda=3$, $p=0.2$, $x=100$: $20\cdot(1-1.6)=-12$.
+@@ use Kahneman, Knetsch và Thaler (1990) | Kahneman, Knetsch and Thaler (1990)
+Cốc được phát ngẫu nhiên cho một nửa lớp. Trung vị giá bán là $5{,}25$ đô la, giá mua khoảng $2{,}25$. Theo (d), tỷ số $2{,}33$ là $\kappa^2$. Trong một thí nghiệm khác, trung vị của người bán, người chọn và người mua là $7{,}12$, $3{,}12$, $2{,}87$. (d) đòi hỏi hai tỷ số liền nhau bằng nhau, nhưng chúng là $2{,}28$ và $1{,}09$: mất cốc được cảm nhận là mất, còn tiền trả gần như không. Trong khuôn khổ này, dữ liệu cần $\lambda$ khác nhau cho hàng và cho tiền.
+===
+Mugs were given at random to half of a class. The median selling price was $5.25$ dollars and the median buying price about $2.25$. By (d) the ratio $2.33$ is $\kappa^2$. In another experiment the medians for sellers, choosers and buyers were $7.12$, $3.12$ and $2.87$. Part (d) requires the two successive ratios to be equal, but they are $2.28$ and $1.09$: giving up the mug is felt as a loss, paying money hardly is. Within this framework the data need a different $\lambda$ for the good and for money.
+@@ use Benartzi và Thaler (1995) | Benartzi and Thaler (1995)
+Một nhà đầu tư ngại mất mát xem danh mục càng thường xuyên thì càng hay thấy lỗ. Bài này hỏi: xem bao lâu một lần thì cổ phiếu và trái phiếu ngang nhau? Trả lời: khoảng một năm. Bài tập 4 dựng lại con số này bằng công thức đóng.
+===
+The more often a loss averse investor looks at a portfolio, the more often a loss shows up. The paper asks how often one must look for stocks and bonds to be equally attractive. The answer is about once a year. Exercise 4 reconstructs the number in closed form.
+@@ use Camerer và cộng sự (1997), Farber (2015) | Camerer et al. (1997), Farber (2015)
+Nếu tài xế taxi có mục tiêu thu nhập mỗi ngày, họ về sớm vào ngày đông khách (bài tập 2). Camerer và cộng sự tìm thấy độ co giãn âm của giờ làm theo thu nhập giờ. Farber dùng mọi chuyến taxi ở New York từ 2009 đến 2013 và tìm thấy độ co giãn phần lớn dương. Theo (e), mục tiêu là kỳ vọng nên chỉ thay đổi bất ngờ mới tạo ra hiệu ứng này, và chỉ khoảng một phần tám biến động là bất ngờ.
+===
+If taxi drivers have a daily income target, they go home early on busy days (exercise 2). Camerer et al. find a negative elasticity of hours with respect to hourly earnings. Farber uses every New York taxi trip from 2009 to 2013 and finds elasticities that are mostly positive. In the spirit of (e) the target is an expectation, so only surprises can create the effect, and only about one eighth of the variation is a surprise.
+@@ pit
+**Lẫn ngại mất mát với độ nhạy giảm dần.** Ngại mất mát là chỗ gãy tại $0$ ($\lambda$) và chỉ có tác dụng khi canh bạc có cả được lẫn mất. Độ nhạy giảm dần là độ cong ($a<1$) và tự nó (khi $w(p)=p$) làm người ta **thích** rủi ro khi mọi kết quả đều là mất. (c) cho thấy $\lambda$ triệt tiêu ở đó.
+===
+**Mixing up loss aversion and diminishing sensitivity.** Loss aversion is the kink at $0$ ($\lambda$) and matters only when a gamble contains both gains and losses. Diminishing sensitivity is curvature ($a<1$) and on its own (when $w(p)=p$) makes people **like** risk when all outcomes are losses. Part (c) shows that $\lambda$ cancels there.
+@@ pit
+**Đọc trọng số như niềm tin.** $w(0{,}01)=0{,}055$ không nói người đó tưởng xác suất là $5{,}5\%$. Trong các thí nghiệm, xác suất được cho sẵn. Báo lại xác suất đúng sẽ sửa được một niềm tin sai, nhưng không đổi $w$. Dữ liệu chỉ có lựa chọn, không hỏi hay cho biết niềm tin, thường không tách được hai cách giải thích.
+===
+**Reading weights as beliefs.** $w(0.01)=0.055$ does not say that the person thinks the probability is $5.5\%$. In the experiments the probabilities are stated. Repeating the true probability corrects a wrong belief but does not change $w$. Data on choices alone, without stated or measured beliefs, usually cannot separate the two.
+@@ pit
+**Coi $\lambda=2{,}25$ là hằng số tự nhiên.** Brown, Imai, Vieider và Camerer (2024) gộp $607$ ước lượng từ $150$ bài và được trung bình khoảng $1{,}96$, với độ phân tán lớn mà đặc điểm nghiên cứu giải thích được rất ít. Ngoài ra, nếu số mũ của phần được là $a$ và của phần mất là $b\ne a$, thì $-v(-x)/v(x)=\lambda x^{b-a}$: giá trị của $\lambda$ đổi theo đơn vị tiền.
+===
+**Treating $\lambda=2.25$ as a constant of nature.** Brown, Imai, Vieider and Camerer (2024) combine $607$ estimates from $150$ articles and find a mean of about $1.96$, with wide dispersion that study characteristics explain poorly. Moreover, if the exponent is $a$ for gains and $b\ne a$ for losses, then $-v(-x)/v(x)=\lambda x^{b-a}$: the value of $\lambda$ changes with the unit of money.
+@@ pit
+**Quên giả thiết đánh giá riêng từng canh bạc (narrow framing).** Cho $v(x)=x$ khi được, $\lambda x$ khi mất, $\lambda>1{,}1$. Người này từ chối riêng canh bạc $-100/+110$. Nếu họ cộng nó với thu nhập bất định $\pm5000$ độc lập, thì giá trị tăng thêm $\tfrac14\cdot10+\tfrac14\lambda\cdot10>0$: họ nhận, dù $\lambda$ lớn bao nhiêu. Ngại mất mát giải thích được canh bạc nhỏ chỉ khi nó được xét một mình.
+===
+**Forgetting that gambles are evaluated one at a time (narrow framing).** Let $v(x)=x$ for gains and $\lambda x$ for losses, $\lambda>1.1$. This person rejects the gamble $-100/+110$ on its own. If it is added to an independent uncertain income of $\pm5000$, the value rises by $\tfrac14\cdot10+\tfrac14\lambda\cdot10>0$: it is accepted however large $\lambda$ is. Loss aversion explains the small gamble only if it is looked at in isolation.
+@@ ex 1
+Dùng các tham số của Tversky và Kahneman: $w^+(0{,}05)=0{,}132$, $w^+(0{,}95)=0{,}793$, $w^-(0{,}05)=0{,}111$, $w^-(0{,}95)=0{,}850$, $w^+(\tfrac12)=0{,}421$, $w^-(\tfrac12)=0{,}454$. (a) Tính $c$ của $X=\pm100$ với xác suất $0{,}05$ và $0{,}95$, rồi đối chiếu với (c). (b) Người này có nhận canh bạc năm mươi năm mươi được $200$ hoặc mất $100$ không? Cần được bao nhiêu mới nhận?
+===
+Use the parameters of Tversky and Kahneman: $w^+(0.05)=0.132$, $w^+(0.95)=0.793$, $w^-(0.05)=0.111$, $w^-(0.95)=0.850$, $w^+(\tfrac12)=0.421$, $w^-(\tfrac12)=0.454$. (a) Compute $c$ for $X=\pm100$ with probabilities $0.05$ and $0.95$ and compare with (c). (b) Does this person accept an even chance of winning $200$ or losing $100$? How large must the win be?
+@@ hint
+$c=\pm100\,w(p)^{1/0{,}88}$.
+===
+$c=\pm100\,w(p)^{1/0.88}$.
+@@ sol
+(a) Được $100$: $c=10{,}0>5$ (thích rủi ro, như mua vé số) và $76{,}9<95$ (ngại rủi ro). Mất $100$: $c=-8{,}3<-5$ (ngại rủi ro, như mua bảo hiểm) và $-83{,}1>-95$ (thích rủi ro). Bốn dấu khớp với $w(p)$ so với $p^{0{,}88}$: $0{,}072$ tại $0{,}05$ và $0{,}956$ tại $0{,}95$.
+
+(b) $V=0{,}421\cdot200^{0{,}88}-0{,}454\cdot2{,}25\cdot100^{0{,}88}=44{,}6-58{,}8<0$: từ chối. Cần $g$ với $0{,}421\,g^{0{,}88}=58{,}8$, tức $g\approx274$.
+===
+(a) Winning $100$: $c=10.0>5$ (risk seeking, as with lottery tickets) and $76.9<95$ (risk averse). Losing $100$: $c=-8.3<-5$ (risk averse, as with insurance) and $-83.1>-95$ (risk seeking). The four signs match $w(p)$ against $p^{0.88}$: $0.072$ at $0.05$ and $0.956$ at $0.95$.
+
+(b) $V=0.421\cdot200^{0.88}-0.454\cdot2.25\cdot100^{0.88}=44.6-58.8<0$: rejected. The win $g$ must satisfy $0.421\,g^{0.88}=58.8$, that is $g\approx274$.
+@@ ex 2
+**Mục tiêu thu nhập.** Tài xế chọn số giờ $h\ge0$ khi thu nhập mỗi giờ là $W>0$. Lợi ích là $Wh-\tfrac12h^2+\mu(Wh-T)$, với mục tiêu $T>0$. (a) Tìm $h(W)$. (b) Độ co giãn theo $W$ ở từng vùng? (c) Tính với $T=24$, $\eta=1$, $\lambda=2$ tại $W=2$; $3$; $4$. (d) Nếu $T$ là thu nhập kỳ vọng hợp lý khi biết trước $W$, dấu của phản ứng với một thay đổi đã biết trước là gì?
+===
+**An income target.** A driver chooses hours $h\ge0$ when hourly earnings are $W>0$. Utility is $Wh-\tfrac12h^2+\mu(Wh-T)$ with target $T>0$. (a) Find $h(W)$. (b) What is the elasticity in $W$ in each region? (c) Evaluate at $T=24$, $\eta=1$, $\lambda=2$ for $W=2$, $3$, $4$. (d) If $T$ is the rational expectation of income when $W$ is known in advance, what is the sign of the response to an anticipated change?
+@@ hint
+Lợi ích lõm chặt theo $h$. Một giờ thêm đáng $(1+\eta\lambda)W$ khi chưa đạt mục tiêu và $(1+\eta)W$ khi đã đạt.
+===
+Utility is strictly concave in $h$. One more hour is worth $(1+\eta\lambda)W$ below the target and $(1+\eta)W$ above it.
+@@ sol
+(a) Dưới mục tiêu, điều kiện bậc nhất là $h=(1+\eta\lambda)W$, hợp lệ khi $(1+\eta\lambda)W^2\le T$. Trên mục tiêu, $h=(1+\eta)W$, hợp lệ khi $(1+\eta)W^2\ge T$. Ở giữa, đạo hàm trái dương và đạo hàm phải âm tại $h=T/W$, nên đó là nghiệm.
+
+(b) $1$, rồi $-1$, rồi lại $1$.
+
+(c) Hai ngưỡng là $\sqrt8=2{,}83$ và $\sqrt{12}=3{,}46$. $h=6$; $8$; $8$. Đi từ $W=3$ tới $W=3{,}4$ thì giờ làm giảm từ $8$ xuống $7{,}06$.
+
+(d) Theo tinh thần của (e), $h$ là PE nếu nó tối ưu khi $T=Wh$, tức $(1+\eta)W\le h\le(1+\eta\lambda)W$. PPE tối đa hóa $Wh-\tfrac12h^2$ trong khoảng đó, nên $h=(1+\eta)W$. Độ co giãn là $1$: thay đổi biết trước làm giờ làm tăng. Chỉ khi $W$ đổi mà $T$ chưa kịp đổi mới có vùng âm.
+===
+(a) Below the target the first-order condition is $h=(1+\eta\lambda)W$, valid when $(1+\eta\lambda)W^2\le T$. Above it $h=(1+\eta)W$, valid when $(1+\eta)W^2\ge T$. In between, the left derivative is positive and the right derivative negative at $h=T/W$, which is therefore the solution.
+
+(b) $1$, then $-1$, then $1$ again.
+
+(c) The cutoffs are $\sqrt8=2.83$ and $\sqrt{12}=3.46$. $h=6$, $8$, $8$. Going from $W=3$ to $W=3.4$ lowers hours from $8$ to $7.06$.
+
+(d) In the spirit of (e), $h$ is a PE if it is optimal when $T=Wh$, that is $(1+\eta)W\le h\le(1+\eta\lambda)W$. The PPE maximizes $Wh-\tfrac12h^2$ on this interval, so $h=(1+\eta)W$. The elasticity is $1$: an anticipated change raises hours. The negative region appears only when $W$ moves and $T$ has not yet adjusted.
+@@ ex 2
+**Ba cách nhìn một canh bạc.** Canh bạc $F$: được $g$ hoặc mất $100$ với xác suất bằng nhau; phương án kia là $0$ chắc chắn. $\eta=1$, $\lambda=2$. Tìm các $g$ mà $F$ được nhận khi (a) điểm tham chiếu là $0$; (b) theo PE và PPE; (c) theo CPE. (d) Tại $g=200$, so sánh PPE với CPE và giải thích.
+===
+**Three views of one gamble.** Gamble $F$ wins $g$ or loses $100$ with equal probability; the alternative is $0$ for sure. $\eta=1$, $\lambda=2$. Find the $g$ for which $F$ is accepted (a) when the reference point is $0$; (b) under PE and PPE; (c) under CPE. (d) At $g=200$, compare PPE with CPE and explain.
+@@ hint
+Khi kỳ vọng là $F$, chọn $0$ là mất $g$ hoặc tránh được $100$: lợi ích $\tfrac12(-2g)+\tfrac12(100)$.
+===
+When $F$ is expected, choosing $0$ means losing $g$ or avoiding $100$: utility $\tfrac12(-2g)+\tfrac12(100)$.
+@@ sol
+(a) $\tfrac12(2g)-\tfrac12(3\cdot100)\ge0\iff g\ge150$.
+
+(b) Từ chối là PE khi và chỉ khi $g\le150$, theo (a). Theo (f), $U(F|F)=\frac{g-100}2-\tfrac12\cdot\frac{g+100}2=\frac{g-300}4$. Nhận là PE khi $\frac{g-300}4\ge50-g$, tức $g\ge100$: đã kỳ vọng rủi ro thì người này trung lập với rủi ro. Với $100\le g\le150$, cả hai là PE và từ chối cho giá trị cao hơn. Với $g>150$, chỉ còn nhận. Vậy PPE nhận khi $g>150$.
+
+(c) $\frac{g-300}4\ge0\iff g\ge300$.
+
+(d) Tại $g=200$, PPE nhận với giá trị $-25$, CPE từ chối với giá trị $0$. Người này muốn đã cam kết từ chối, nhưng kỳ vọng từ chối thì không tự xác nhận: đến lúc chọn, họ sẽ nhận. Khi lựa chọn được chốt đủ sớm để thành kỳ vọng, họ ngại rủi ro hơn.
+===
+(a) $\tfrac12(2g)-\tfrac12(3\cdot100)\ge0\iff g\ge150$.
+
+(b) Rejecting is a PE if and only if $g\le150$, by (a). By (f), $U(F|F)=\frac{g-100}2-\tfrac12\cdot\frac{g+100}2=\frac{g-300}4$. Accepting is a PE when $\frac{g-300}4\ge50-g$, that is $g\ge100$: having expected the risk, the person is risk neutral. For $100\le g\le150$ both are PE and rejecting has the higher value. For $g>150$ only accepting is left. So the PPE accepts when $g>150$.
+
+(c) $\frac{g-300}4\ge0\iff g\ge300$.
+
+(d) At $g=200$ the PPE accepts with value $-25$ and the CPE rejects with value $0$. The person would like to have committed to rejecting, but the expectation of rejecting does not confirm itself: at the moment of choice they accept. When the choice is settled early enough to become the expectation, they are more risk averse.
+@@ ex 3
+**Ngại mất mát thiển cận.** Lợi suất vượt trội của cổ phiếu sau $n$ năm là $N(mn,s^2n)$, $m,s>0$. Nhà đầu tư xem danh mục mỗi $n$ năm một lần, tham chiếu là lợi suất của trái phiếu, $v(x)=x$ khi $x\ge0$ và $\lambda x$ khi $x<0$, không có trọng số xác suất. $\varphi$, $\Phi$ là mật độ và hàm phân phối chuẩn tắc. (a) Chứng minh cổ phiếu được chọn khi và chỉ khi $z=m\sqrt n/s\ge z^*$, với $z^*$ là nghiệm duy nhất của $z=(\lambda-1)[\varphi(z)-z\Phi(-z)]$. (b) Với $\lambda=2{,}25$ thì $z^*=0{,}323$. Tìm $n$ để hai tài sản ngang nhau khi $m=6{,}5\%$, $s=20\%$. (c) Phần bù cổ phiếu mà nhà đầu tư này đòi hỏi khi $n=1;2;5;10;20$?
+===
+**Myopic loss aversion.** The excess return of stocks over $n$ years is $N(mn,s^2n)$, $m,s>0$. An investor looks at the portfolio every $n$ years, with the bond return as reference, $v(x)=x$ for $x\ge0$ and $\lambda x$ for $x<0$, and no probability weighting. $\varphi$, $\Phi$ are the standard normal density and distribution function. (a) Show that stocks are chosen if and only if $z=m\sqrt n/s\ge z^*$, where $z^*$ is the unique solution of $z=(\lambda-1)[\varphi(z)-z\Phi(-z)]$. (b) For $\lambda=2.25$, $z^*=0.323$. Find the $n$ at which the two assets are equally good when $m=6.5\%$, $s=20\%$. (c) Which equity premium does this investor require for $n=1,2,5,10,20$?
+@@ hint
+$E v(X)=E X-(\lambda-1)E X^-$, với $X=s\sqrt n(z+\xi)$, $\xi\sim N(0,1)$.
+===
+$E v(X)=E X-(\lambda-1)E X^-$, with $X=s\sqrt n(z+\xi)$, $\xi\sim N(0,1)$.
+@@ sol
+(a) $E(z+\xi)^-=\int_{-\infty}^{-z}(-z-t)\varphi(t)dt=\varphi(z)-z\Phi(-z)$. Vậy $E v(X)=s\sqrt n\,H(z)$ với $H(z)=z-(\lambda-1)[\varphi(z)-z\Phi(-z)]$. $H'(z)=1+(\lambda-1)\Phi(-z)>0$, $H(0)=-(\lambda-1)\varphi(0)<0$ khi $\lambda>1$, $H(z)\to\infty$. Có đúng một nghiệm $z^*>0$, và $E v(X)\ge0\iff z\ge z^*$.
+
+(b) $n=(z^*s/m)^2=(0{,}323\cdot0{,}2/0{,}065)^2=0{,}99$ năm, khoảng $12$ tháng.
+
+(c) $m=z^*s/\sqrt n$: $6{,}5\%$; $4{,}6\%$; $2{,}9\%$; $2{,}0\%$; $1{,}4\%$. Benartzi và Thaler, dùng lợi suất lịch sử và mô hình đầy đủ, được $6{,}5$; $4{,}65$; $3{,}0$; $2{,}0$; $1{,}4$. Phần bù lớn đến từ việc xem quá thường xuyên. Người có lợi ích CRRA với lợi suất độc lập và được cân lại danh mục thì chọn cùng một tỷ trọng ở mọi kỳ hạn.
+===
+(a) $E(z+\xi)^-=\int_{-\infty}^{-z}(-z-t)\varphi(t)dt=\varphi(z)-z\Phi(-z)$. So $E v(X)=s\sqrt n\,H(z)$ with $H(z)=z-(\lambda-1)[\varphi(z)-z\Phi(-z)]$. $H'(z)=1+(\lambda-1)\Phi(-z)>0$, $H(0)=-(\lambda-1)\varphi(0)<0$ for $\lambda>1$, and $H(z)\to\infty$. There is exactly one root $z^*>0$, and $E v(X)\ge0\iff z\ge z^*$.
+
+(b) $n=(z^*s/m)^2=(0.323\cdot0.2/0.065)^2=0.99$ years, about $12$ months.
+
+(c) $m=z^*s/\sqrt n$: $6.5\%$, $4.6\%$, $2.9\%$, $2.0\%$, $1.4\%$. Benartzi and Thaler, with historical returns and the full model, obtain $6.5$, $4.65$, $3.0$, $2.0$, $1.4$. The large premium comes from looking too often. A CRRA investor with independent returns who can rebalance chooses the same share at every horizon.
+@@ note $\lambda$
+hệ số ngại mất mát trong thẻ này; ở nhiều thẻ khác là nhân tử
+===
+coefficient of loss aversion in this card; a multiplier in many others
+@@ note $\eta,\ \mu,\ \kappa$
+trọng số của phần được mất, hàm được mất, và tỷ số $(1+\eta\lambda)/(1+\eta)$
+===
+weight on gains and losses, gain-loss function, and the ratio $(1+\eta\lambda)/(1+\eta)$
+@@ note $w,\ w^\pm$
+hàm trọng số xác suất; ở phần (a), $w$ là mức của cải
+===
+probability weighting functions; in part (a) $w$ is a wealth level
+@@ src rabin-2000 | Theorem and Table I (working paper version, p. 11 and p. 4) | - | - | Appendix | verified
+@@ src tversky-kahneman-1992 | Cumulative weights, dominance, fourfold pattern, median estimates | - | 300 | - | verified
+@@ src koszegi-rabin-2006 | Personal equilibrium and the purchase of shoes at a known price | - | 1146 | - | verified
+@@ src koszegi-rabin-2007 | Definition 3 (CPE), Proposition 7 (dominated choices) | - | 1058 | - | verified
+@@ src kahneman-knetsch-thaler-1990 | Table 2; experiments 6 and 7 | - | 1332 | - | verified
+@@ src benartzi-thaler-1995 | Evaluation period and implied equity premium (working paper version) | - | 14 | - | verified
+@@ src farber-2015 | Income target model; share of unanticipated variation (working paper version) | - | 13 | - | verified
+@@ src brown-imai-vieider-camerer-2024 | Abstract | - | - | - | verified
+@@ src quiggin-1982 | Rank-dependent utility | - | - | - | to_check

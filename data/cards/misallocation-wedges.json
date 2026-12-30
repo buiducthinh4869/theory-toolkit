@@ -1,0 +1,396 @@
+{
+ "id": "misallocation-wedges",
+ "layer": 2,
+ "module": "2.5",
+ "order": 9,
+ "title": {
+  "vi": "Phân bổ sai nguồn lực giữa các hãng",
+  "en": "Misallocation across firms"
+ },
+ "hook": {
+  "vi": "Hai nước có cùng máy móc, cùng số lao động và cùng những nhà máy giỏi như nhau. Nước này vẫn có thể sản xuất ít hơn hẳn nước kia. Làm sao đo phần thiệt hại đó chỉ từ sổ sách của các hãng?",
+  "en": "Two countries have the same machines, the same number of workers and equally good plants. One can still produce much less than the other. How can this loss be measured from the books of the firms alone?"
+ },
+ "intuition": {
+  "vi": "Trong một ngành, hãng giỏi nên lớn. Nhưng thuế, tín dụng ưu đãi hay quy định đất đai làm mỗi hãng đối diện một mức giá khác nhau. Hãng bị đánh thuế dừng lại quá sớm: một đơn vị lao động thêm ở đó tạo ra nhiều giá trị hơn ở hãng được trợ cấp. Chuyển lao động từ hãng này sang hãng kia làm sản lượng tăng mà không cần thêm đầu vào nào.\n\nĐiểm tiện lợi là không cần quan sát méo mó. Nếu mọi hãng có cùng độ co giãn cầu và cùng công nghệ, giá tỷ lệ nghịch với năng suất, nên doanh thu trên một đơn vị đầu vào phải bằng nhau ở mọi hãng. Chỗ nào nó khác nhau, chỗ đó có méo mó, hoặc có sai số trong số liệu. Phân biệt hai khả năng này là phần khó nhất.",
+  "en": "Within an industry good firms should be large. But taxes, favored credit or land rules make each firm face different prices. A taxed firm stops too early: one more worker there creates more value than in a subsidized firm. Moving workers from one to the other raises output without any additional input.\n\nThe convenient point is that the distortion need not be observed. If all firms have the same demand elasticity and the same technology, price is inversely proportional to productivity, so revenue per unit of input must be equal in all firms. Where it differs there is a distortion, or an error in the data. Telling the two apart is the hardest part."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "ngành",
+    "en": "the industry"
+   },
+   "text": {
+    "vi": "$M$ hãng, $q_i=A_ik_i^\\alpha l_i^{1-\\alpha}$, $A_i>0$, $\\alpha\\in(0,1)$. Sản lượng ngành $Q=\\big(\\sum_iq_i^{\\frac{\\varepsilon-1}\\varepsilon}\\big)^{\\frac\\varepsilon{\\varepsilon-1}}$, $\\varepsilon>1$. Hãng $i$ đối diện cầu $q_i=(p_i/P)^{-\\varepsilon}Q$, coi $P$, $Q$ và giá đầu vào $w,R$ là cho trước. $K=\\sum_ik_i$ và $L=\\sum_il_i$ là đầu vào của ngành, và\n$$\\text{TFP}=\\frac{Q}{K^\\alpha L^{1-\\alpha}}.$$",
+    "en": "There are $M$ firms, $q_i=A_ik_i^\\alpha l_i^{1-\\alpha}$, $A_i>0$, $\\alpha\\in(0,1)$. Industry output is $Q=\\big(\\sum_iq_i^{\\frac{\\varepsilon-1}\\varepsilon}\\big)^{\\frac\\varepsilon{\\varepsilon-1}}$, $\\varepsilon>1$. Firm $i$ faces demand $q_i=(p_i/P)^{-\\varepsilon}Q$ and takes $P$, $Q$ and input prices $w,R$ as given. $K=\\sum_ik_i$ and $L=\\sum_il_i$ are the inputs of the industry, and\n$$\\text{TFP}=\\frac{Q}{K^\\alpha L^{1-\\alpha}}.$$"
+   }
+  },
+  {
+   "term": {
+    "vi": "wedge",
+    "en": "wedge"
+   },
+   "text": {
+    "vi": "Hãng $i$ tối đa hóa $(1-\\tau_i)p_iq_i-wl_i-(1+\\tau_i^K)Rk_i$, với $\\tau_i<1$ và $\\tau_i^K>-1$. Wedge là một cách ghi lại mọi thứ làm điều kiện bậc nhất lệch đi: thuế, trợ cấp, hạn mức vay, hối lộ, quy định về quy mô.",
+    "en": "Firm $i$ maximizes $(1-\\tau_i)p_iq_i-wl_i-(1+\\tau_i^K)Rk_i$ with $\\tau_i<1$ and $\\tau_i^K>-1$. A wedge records anything that shifts a first-order condition: taxes, subsidies, credit limits, bribes, size regulation."
+   }
+  },
+  {
+   "term": {
+    "vi": "TFPQ và TFPR",
+    "en": "TFPQ and TFPR"
+   },
+   "text": {
+    "vi": "TFPQ là năng suất vật chất $A_i$. TFPR là doanh thu trên một đơn vị đầu vào gộp, $\\text{TFPR}_i=\\dfrac{p_iq_i}{k_i^\\alpha l_i^{1-\\alpha}}=p_iA_i$. Doanh thu biên của đầu vào: $\\text{MRPL}_i=\\frac{\\varepsilon-1}\\varepsilon(1-\\alpha)\\frac{p_iq_i}{l_i}$, $\\text{MRPK}_i=\\frac{\\varepsilon-1}\\varepsilon\\alpha\\frac{p_iq_i}{k_i}$.",
+    "en": "TFPQ is physical productivity $A_i$. TFPR is revenue per unit of composite input, $\\text{TFPR}_i=\\dfrac{p_iq_i}{k_i^\\alpha l_i^{1-\\alpha}}=p_iA_i$. The marginal revenue products are $\\text{MRPL}_i=\\frac{\\varepsilon-1}\\varepsilon(1-\\alpha)\\frac{p_iq_i}{l_i}$ and $\\text{MRPK}_i=\\frac{\\varepsilon-1}\\varepsilon\\alpha\\frac{p_iq_i}{k_i}$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **TFPR chỉ phụ thuộc wedge.** $\\text{MRPL}_i=\\dfrac w{1-\\tau_i}$, $\\text{MRPK}_i=\\dfrac{R(1+\\tau_i^K)}{1-\\tau_i}$, và\n$$\\text{TFPR}_i=\\frac\\varepsilon{\\varepsilon-1}\\Big(\\frac R\\alpha\\Big)^\\alpha\\Big(\\frac w{1-\\alpha}\\Big)^{1-\\alpha}\\frac{(1+\\tau_i^K)^\\alpha}{1-\\tau_i}.$$\nKhông có wedge thì TFPR bằng nhau ở mọi hãng, dù $A_i$ khác nhau tới đâu.\n\n(b) **Mức hiệu quả và gộp.** Với mọi cách chia $K,L>0$ cho các hãng, $\\text{TFP}\\le\\bar A=\\big(\\sum_iA_i^{\\varepsilon-1}\\big)^{\\frac1{\\varepsilon-1}}$. Trong cân bằng, dấu bằng xảy ra khi và chỉ khi cả $\\tau_i$ lẫn $\\tau_i^K$ đều không phụ thuộc $i$, và luôn có\n$$\\text{TFP}=\\Big[\\sum_i\\Big(A_i\\frac{\\overline{\\text{TFPR}}}{\\text{TFPR}_i}\\Big)^{\\varepsilon-1}\\Big]^{\\frac1{\\varepsilon-1}},\\qquad\\overline{\\text{TFPR}}=\\frac{PQ}{K^\\alpha L^{1-\\alpha}}.$$\n\n(c) **Phân phối chuẩn theo logarit.** Cho $\\big(\\ln A_i,\\ \\ln(1-\\tau_i),\\ \\ln(1+\\tau_i^K)\\big)$ độc lập giữa các hãng, cùng một phân phối chuẩn nhiều chiều. Khi $M\\to\\infty$, hầu chắc chắn\n$$\\ln\\bar A-\\ln\\text{TFP}\\ \\to\\ \\frac\\varepsilon2\\operatorname{Var}(\\ln\\text{TFPR})+\\frac{\\alpha(1-\\alpha)}2\\operatorname{Var}\\big(\\ln(1+\\tau^K)\\big).$$\nTương quan giữa wedge và năng suất không xuất hiện. Chỉ có wedge sản lượng thì còn số hạng đầu.\n\n(d) **Đo từ số liệu.** Từ doanh thu, quỹ lương và vốn của từng hãng:\n$$\\frac1{1-\\tau_i}=\\frac{\\varepsilon-1}\\varepsilon\\cdot\\frac{(1-\\alpha)p_iq_i}{wl_i},\\qquad1+\\tau_i^K=\\frac\\alpha{1-\\alpha}\\cdot\\frac{wl_i}{Rk_i},$$\n$$A_i=\\kappa\\,\\frac{(p_iq_i)^{\\frac\\varepsilon{\\varepsilon-1}}}{k_i^\\alpha l_i^{1-\\alpha}},$$\nvới $\\kappa=P^{-\\frac\\varepsilon{\\varepsilon-1}}Q^{-\\frac1{\\varepsilon-1}}$ chung cho cả ngành, nên $\\bar A/\\text{TFP}$ tính được. Nhưng giả sử không có wedge nào, vốn và quỹ lương ghi đúng, còn doanh thu ghi được là $p_iq_ie^{u_i}$. Nếu các cặp $(A_i,u_i)$ độc lập, cùng phân phối giữa các hãng, $u_i$ chuẩn, độc lập với $A_i$, và $EA_i^{\\varepsilon-1}<\\infty$, thì cách tính này báo mức lợi $e^{\\frac\\varepsilon2\\operatorname{Var}(u)}-1$ (khi $M\\to\\infty$), trong khi mức thật là $0$.",
+  "en": "(a) **TFPR depends only on wedges.** $\\text{MRPL}_i=\\dfrac w{1-\\tau_i}$, $\\text{MRPK}_i=\\dfrac{R(1+\\tau_i^K)}{1-\\tau_i}$, and\n$$\\text{TFPR}_i=\\frac\\varepsilon{\\varepsilon-1}\\Big(\\frac R\\alpha\\Big)^\\alpha\\Big(\\frac w{1-\\alpha}\\Big)^{1-\\alpha}\\frac{(1+\\tau_i^K)^\\alpha}{1-\\tau_i}.$$\nWithout wedges TFPR is the same in every firm, however different the $A_i$ are.\n\n(b) **Efficient level and aggregation.** For every division of $K,L>0$ among firms, $\\text{TFP}\\le\\bar A=\\big(\\sum_iA_i^{\\varepsilon-1}\\big)^{\\frac1{\\varepsilon-1}}$. In equilibrium equality holds if and only if neither $\\tau_i$ nor $\\tau_i^K$ depends on $i$, and always\n$$\\text{TFP}=\\Big[\\sum_i\\Big(A_i\\frac{\\overline{\\text{TFPR}}}{\\text{TFPR}_i}\\Big)^{\\varepsilon-1}\\Big]^{\\frac1{\\varepsilon-1}},\\qquad\\overline{\\text{TFPR}}=\\frac{PQ}{K^\\alpha L^{1-\\alpha}}.$$\n\n(c) **Joint lognormality.** Let $\\big(\\ln A_i,\\ \\ln(1-\\tau_i),\\ \\ln(1+\\tau_i^K)\\big)$ be independent across firms with a common multivariate normal distribution. As $M\\to\\infty$, almost surely\n$$\\ln\\bar A-\\ln\\text{TFP}\\ \\to\\ \\frac\\varepsilon2\\operatorname{Var}(\\ln\\text{TFPR})+\\frac{\\alpha(1-\\alpha)}2\\operatorname{Var}\\big(\\ln(1+\\tau^K)\\big).$$\nThe correlation between wedges and productivity does not appear. With output wedges only, the first term is all there is.\n\n(d) **Measurement.** From the revenue, wage bill and capital of each firm:\n$$\\frac1{1-\\tau_i}=\\frac{\\varepsilon-1}\\varepsilon\\cdot\\frac{(1-\\alpha)p_iq_i}{wl_i},\\qquad1+\\tau_i^K=\\frac\\alpha{1-\\alpha}\\cdot\\frac{wl_i}{Rk_i},$$\n$$A_i=\\kappa\\,\\frac{(p_iq_i)^{\\frac\\varepsilon{\\varepsilon-1}}}{k_i^\\alpha l_i^{1-\\alpha}},$$\nwhere $\\kappa=P^{-\\frac\\varepsilon{\\varepsilon-1}}Q^{-\\frac1{\\varepsilon-1}}$ is common to the industry, so that $\\bar A/\\text{TFP}$ can be computed. But suppose that there are no wedges, that capital and the wage bill are recorded correctly, and that recorded revenue is $p_iq_ie^{u_i}$. If the pairs $(A_i,u_i)$ are i.i.d. across firms, $u_i$ is normal and independent of $A_i$, and $EA_i^{\\varepsilon-1}<\\infty$, this computation reports a gain of $e^{\\frac\\varepsilon2\\operatorname{Var}(u)}-1$ (as $M\\to\\infty$), while the true gain is $0$."
+ },
+ "conditions": [
+  {
+   "viz_key": "wedge",
+   "cond": {
+    "vi": "Mọi hãng trong ngành chịu cùng một wedge",
+    "en": "All firms in the industry face the same wedge"
+   },
+   "role": {
+    "vi": "Để giá trị biên của mỗi đầu vào bằng nhau giữa các hãng, đúng điều kiện bậc nhất của bài toán phân bổ hiệu quả.",
+    "en": "It equalizes the marginal value of each input across firms, which is the first-order condition of the efficient allocation."
+   },
+   "counterexample": {
+    "vi": "Chỉ dùng lao động, $\\varepsilon=2$, $A=(1,1)$, $\\tau=(0,\\tfrac12)$: TFPR của hãng 2 gấp đôi hãng 1. Lao động tỷ lệ với $A_i^{\\varepsilon-1}\\text{TFPR}_i^{-\\varepsilon}$, tức $4:1$. $\\text{TFP}=(\\sqrt{0{,}8}+\\sqrt{0{,}2})^2=1{,}8$, so với $\\bar A=2$: mất $10\\%$.",
+    "en": "Labor only, $\\varepsilon=2$, $A=(1,1)$, $\\tau=(0,\\tfrac12)$: the TFPR of firm 2 is twice that of firm 1. Labor is proportional to $A_i^{\\varepsilon-1}\\text{TFPR}_i^{-\\varepsilon}$, that is $4:1$. $\\text{TFP}=(\\sqrt{0.8}+\\sqrt{0.2})^2=1.8$ against $\\bar A=2$: a loss of $10\\%$."
+   },
+   "weaker": {
+    "vi": "Wedge không cần bằng $0$, chỉ cần bằng nhau. Một mức thuế chung hay markup chung không làm giảm TFP của ngành khi $K$ và $L$ cho trước. Nó có thể làm sai lượng $K$, $L$ đi vào ngành.",
+    "en": "Wedges need not be zero, only equal. A common tax or a common markup does not lower industry TFP for given $K$ and $L$. It may distort the amounts of $K$ and $L$ that enter the industry."
+   }
+  },
+  {
+   "viz_key": "measure",
+   "cond": {
+    "vi": "Số liệu đúng, đầu vào điều chỉnh được ngay (cho cách đọc ở (d))",
+    "en": "Correct data and inputs that adjust at once (for the reading in (d))"
+   },
+   "role": {
+    "vi": "Để phân tán của TFPR đo được là phân tán của wedge.",
+    "en": "It makes the dispersion of measured TFPR equal to the dispersion of wedges."
+   },
+   "counterexample": {
+    "vi": "Hai hãng giống hệt nhau, $\\varepsilon=2$, mỗi hãng dùng $1$ đơn vị đầu vào và thu $1$. Sổ của hãng 2 ghi nhầm thành $2$. Theo (d), $A=\\kappa(1,4)$, nên $\\bar A=5\\kappa$ và $\\text{TFP}=\\kappa(\\sqrt1+\\sqrt4)^2/2=4{,}5\\kappa$. Cách tính báo lợi $11\\%$. Mức thật là $0$.",
+    "en": "Two identical firms, $\\varepsilon=2$, each use $1$ unit of input and earn $1$. The books of firm 2 say $2$ by mistake. By (d), $A=\\kappa(1,4)$, so $\\bar A=5\\kappa$ and $\\text{TFP}=\\kappa(\\sqrt1+\\sqrt4)^2/2=4.5\\kappa$. The computation reports a gain of $11\\%$. The true gain is $0$."
+   },
+   "weaker": {
+    "vi": "Với dữ liệu mảng, Bils, Klenow và Ruane (2021) dùng việc doanh thu phản ứng yếu hơn theo đầu vào ở những hãng có TFPR bị ghi quá cao để tách sai số. Mức lợi tiềm năng giảm $20\\%$ ở Ấn Độ và $60\\%$ ở Mỹ. (Trích dẫn.) Chi phí điều chỉnh vốn cũng tạo phân tán, xem bài tập 2.",
+    "en": "With panel data, Bils, Klenow and Ruane (2021) use the weaker response of revenue to inputs in firms whose TFPR is overstated to separate the error. Potential gains fall by $20\\%$ in India and by $60\\%$ in the United States. (Cited.) Capital adjustment also creates dispersion, see exercise 2."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Độ co giãn cầu và chi phí biên không đổi, giống nhau trong ngành",
+    "en": "Constant demand elasticity and marginal cost, common to the industry"
+   },
+   "role": {
+    "vi": "Để giá đúng bằng một bội số chung của chi phí biên, nên $p_iA_i$ không còn phụ thuộc $A_i$.",
+    "en": "It makes price a common multiple of marginal cost, so that $p_iA_i$ no longer depends on $A_i$."
+   },
+   "counterexample": {
+    "vi": "Chỉ dùng lao động, $\\varepsilon=2$, $w=1$, $A=(1,3)$, không có wedge, nhưng mỗi hãng cần thêm $1$ lao động quản lý. Lao động sản xuất tỷ lệ với $A_i$: lấy $1$ và $3$. Doanh thu bằng $2$ lần lao động sản xuất: $2$ và $6$. Doanh thu trên lao động là $\\tfrac22=1$ và $\\tfrac64=1{,}5$. TFPR đo được khác nhau dù phân bổ giữa hai hãng này là hiệu quả.",
+    "en": "Labor only, $\\varepsilon=2$, $w=1$, $A=(1,3)$, no wedges, but each firm also needs $1$ manager. Production labor is proportional to $A_i$: take $1$ and $3$. Revenue is $2$ times production labor: $2$ and $6$. Revenue per worker is $\\tfrac22=1$ and $\\tfrac64=1.5$. Measured TFPR differs although the allocation between these two firms is efficient."
+   },
+   "weaker": {
+    "vi": "Haltiwanger, Kulick và Syverson (2018) kiểm tra giả thiết này bằng số liệu có cả giá lẫn lượng, và thấy nó không được thỏa. Phân tán của TFPR khi đó chứa cả dịch chuyển cầu. (Trích dẫn.)",
+    "en": "Haltiwanger, Kulick and Syverson (2018) test this assumption with data on both prices and quantities and find that it does not hold. The dispersion of TFPR then also contains demand shifts. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Phân phối chuẩn đồng thời theo logarit (cho (c))",
+    "en": "Joint lognormality (for (c))"
+   },
+   "role": {
+    "vi": "Để thiệt hại chỉ phụ thuộc phương sai.",
+    "en": "It makes the loss depend on variances only."
+   },
+   "counterexample": {
+    "vi": "$\\varepsilon=3$, hai hãng $A=(1,2)$, wedge sản lượng làm TFPR tỷ lệ với $(1,2)$ hoặc $(2,1)$. Phương sai của $\\ln\\text{TFPR}$ là $0{,}12$ ở cả hai, công thức cho $0{,}18$. Thiệt hại thật là $0{,}17$ khi hãng giỏi bị đánh thuế, và $0{,}05$ khi hãng kém bị đánh thuế.",
+    "en": "$\\varepsilon=3$, two firms with $A=(1,2)$, output wedges that make TFPR proportional to $(1,2)$ or to $(2,1)$. The variance of $\\ln\\text{TFPR}$ is $0.12$ in both cases and the formula gives $0.18$. The true loss is $0.17$ when the good firm is taxed and $0.05$ when the bad firm is taxed."
+   },
+   "weaker": {
+    "vi": "Với wedge nhỏ và phân phối bất kỳ, công thức đúng tới bậc hai nếu lấy phương sai có trọng số là tỷ trọng doanh thu (bài tập 3).",
+    "en": "For small wedges and any distribution the formula holds to second order if the variance is weighted by revenue shares (exercise 3)."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) là quy tắc markup không đổi. (b) là bất đẳng thức Hölder, cho mức trần toàn cục mà không cần điều kiện bậc hai. (c) là tính kỳ vọng của biến chuẩn theo logarit: hãng bị thuế vừa quá nhỏ, vừa làm giá ngành tăng, và các số hạng tương quan triệt tiêu nhau. (d) đọc ngược (a), rồi nhận ra rằng doanh thu ghi sai trông giống hệt một nền kinh tế có wedge.",
+  "en": "(a) is constant markup pricing. (b) is Hölder's inequality, which gives a global ceiling without second-order conditions. (c) computes expectations of lognormal variables: a taxed firm is too small and also raises the industry price, and the covariance terms cancel. (d) reads (a) backwards and then observes that misrecorded revenue looks exactly like an economy with wedges."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "Doanh thu là $p_iq_i=PQ^{1/\\varepsilon}q_i^{\\frac{\\varepsilon-1}\\varepsilon}$, với $q_i$ là Cobb–Douglas, nên đạo hàm theo $l_i$ là $\\frac{\\varepsilon-1}\\varepsilon(1-\\alpha)p_iq_i/l_i=\\text{MRPL}_i$, tương tự với $k_i$. Lợi nhuận là hàm lõm của $(k_i,l_i)$ có tổng số mũ $\\frac{\\varepsilon-1}\\varepsilon<1$, đạo hàm vô hạn ở biên, nên nghiệm duy nhất, dương, và thỏa điều kiện bậc nhất: $(1-\\tau_i)\\text{MRPL}_i=w$, $(1-\\tau_i)\\text{MRPK}_i=(1+\\tau_i^K)R$. Từ định nghĩa,\n$$\\text{TFPR}_i=\\Big(\\frac{p_iq_i}{k_i}\\Big)^\\alpha\\Big(\\frac{p_iq_i}{l_i}\\Big)^{1-\\alpha}=\\frac1{c_0}\\text{MRPK}_i^\\alpha\\,\\text{MRPL}_i^{1-\\alpha},$$\n$$c_0=\\frac{\\varepsilon-1}\\varepsilon\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}.$$\nThay vào được công thức.",
+    "en": "Revenue is $p_iq_i=PQ^{1/\\varepsilon}q_i^{\\frac{\\varepsilon-1}\\varepsilon}$ with $q_i$ Cobb–Douglas, so its derivative in $l_i$ is $\\frac{\\varepsilon-1}\\varepsilon(1-\\alpha)p_iq_i/l_i=\\text{MRPL}_i$, and similarly for $k_i$. Profit is concave in $(k_i,l_i)$ with exponents that sum to $\\frac{\\varepsilon-1}\\varepsilon<1$ and infinite derivatives at the boundary, so the solution is unique, positive and satisfies the first-order conditions: $(1-\\tau_i)\\text{MRPL}_i=w$, $(1-\\tau_i)\\text{MRPK}_i=(1+\\tau_i^K)R$. By definition,\n$$\\text{TFPR}_i=\\Big(\\frac{p_iq_i}{k_i}\\Big)^\\alpha\\Big(\\frac{p_iq_i}{l_i}\\Big)^{1-\\alpha}=\\frac1{c_0}\\text{MRPK}_i^\\alpha\\,\\text{MRPL}_i^{1-\\alpha},$$\n$$c_0=\\frac{\\varepsilon-1}\\varepsilon\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}.$$\nSubstitution gives the formula."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b), mức trần.",
+    "en": "**Step 2.** (b), the ceiling."
+   },
+   "argument": {
+    "vi": "Đặt $m_i=k_i^\\alpha l_i^{1-\\alpha}$. Hölder với số mũ $\\varepsilon$ và $\\frac\\varepsilon{\\varepsilon-1}$:\n$$Q^{\\frac{\\varepsilon-1}\\varepsilon}=\\sum_iA_i^{\\frac{\\varepsilon-1}\\varepsilon}m_i^{\\frac{\\varepsilon-1}\\varepsilon}\\le\\Big(\\sum_iA_i^{\\varepsilon-1}\\Big)^{\\frac1\\varepsilon}\\Big(\\sum_im_i\\Big)^{\\frac{\\varepsilon-1}\\varepsilon},$$\nnên $Q\\le\\bar A\\sum_im_i$. Hölder lần nữa: $\\sum_ik_i^\\alpha l_i^{1-\\alpha}\\le K^\\alpha L^{1-\\alpha}$. Vậy $\\text{TFP}\\le\\bar A$. Hai dấu bằng cùng xảy ra khi và chỉ khi $m_i$ tỷ lệ với $A_i^{\\varepsilon-1}$ và $k_i/l_i=K/L$, tức là $k_i/K=l_i/L=A_i^{\\varepsilon-1}/\\bar A^{\\varepsilon-1}$.\n\nĐây cũng là nghiệm mà thẻ Nhân tử Lagrange cho: ở đó $\\partial Q/\\partial l_i$ và $\\partial Q/\\partial k_i$ bằng nhau giữa các hãng, bằng giá bóng của $L$ và $K$.",
+    "en": "Put $m_i=k_i^\\alpha l_i^{1-\\alpha}$. Hölder with exponents $\\varepsilon$ and $\\frac\\varepsilon{\\varepsilon-1}$ gives\n$$Q^{\\frac{\\varepsilon-1}\\varepsilon}=\\sum_iA_i^{\\frac{\\varepsilon-1}\\varepsilon}m_i^{\\frac{\\varepsilon-1}\\varepsilon}\\le\\Big(\\sum_iA_i^{\\varepsilon-1}\\Big)^{\\frac1\\varepsilon}\\Big(\\sum_im_i\\Big)^{\\frac{\\varepsilon-1}\\varepsilon},$$\nso $Q\\le\\bar A\\sum_im_i$. Hölder again: $\\sum_ik_i^\\alpha l_i^{1-\\alpha}\\le K^\\alpha L^{1-\\alpha}$. Hence $\\text{TFP}\\le\\bar A$. Both equalities hold if and only if $m_i$ is proportional to $A_i^{\\varepsilon-1}$ and $k_i/l_i=K/L$, that is $k_i/K=l_i/L=A_i^{\\varepsilon-1}/\\bar A^{\\varepsilon-1}$.\n\nThis is also the solution given by the Lagrange multiplier card: there $\\partial Q/\\partial l_i$ and $\\partial Q/\\partial k_i$ are equal across firms, to the shadow prices of $L$ and $K$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b), khi nào đạt trần, và công thức gộp.",
+    "en": "**Step 3.** (b), when the ceiling is reached, and the aggregation formula."
+   },
+   "argument": {
+    "vi": "Vì $q_i=(p_i/P)^{-\\varepsilon}Q$ và $p_i=\\text{TFPR}_i/A_i$, doanh thu $p_iq_i$ tỷ lệ với $(A_i/\\text{TFPR}_i)^{\\varepsilon-1}$. Nếu $\\tau_i$, $\\tau_i^K$ không phụ thuộc $i$ thì TFPR, MRPL, MRPK bằng nhau, nên $l_i$ và $k_i$ tỷ lệ với doanh thu, tức với $A_i^{\\varepsilon-1}$: đạt trần. Ngược lại, nếu đạt trần thì $q_i=A_im_i$ tỷ lệ với $A_i^\\varepsilon$, doanh thu tỷ lệ với $q_i^{(\\varepsilon-1)/\\varepsilon}$, tức $A_i^{\\varepsilon-1}$, cùng tỷ lệ với $l_i$ và $k_i$. Vậy MRPL và MRPK bằng nhau, và (a) cho $\\tau_i$, rồi $\\tau_i^K$, bằng nhau.\n\nCông thức gộp: $PQ=\\sum_ip_iq_i$ và cầu cho $P=\\big(\\sum_ip_i^{1-\\varepsilon}\\big)^{\\frac1{1-\\varepsilon}}$. Do đó $\\text{TFP}=\\overline{\\text{TFPR}}/P=\\big[\\sum_i(\\overline{\\text{TFPR}}\\,A_i/\\text{TFPR}_i)^{\\varepsilon-1}\\big]^{\\frac1{\\varepsilon-1}}$.",
+    "en": "Since $q_i=(p_i/P)^{-\\varepsilon}Q$ and $p_i=\\text{TFPR}_i/A_i$, revenue $p_iq_i$ is proportional to $(A_i/\\text{TFPR}_i)^{\\varepsilon-1}$. If $\\tau_i$ and $\\tau_i^K$ do not depend on $i$, then TFPR, MRPL and MRPK are equal, so $l_i$ and $k_i$ are proportional to revenue, that is to $A_i^{\\varepsilon-1}$: the ceiling is reached. Conversely, at the ceiling $q_i=A_im_i$ is proportional to $A_i^\\varepsilon$ and revenue to $q_i^{(\\varepsilon-1)/\\varepsilon}$, that is $A_i^{\\varepsilon-1}$, just as $l_i$ and $k_i$ are. So MRPL and MRPK are equal, and (a) makes $\\tau_i$ and then $\\tau_i^K$ equal.\n\nAggregation: $PQ=\\sum_ip_iq_i$ and demand give $P=\\big(\\sum_ip_i^{1-\\varepsilon}\\big)^{\\frac1{1-\\varepsilon}}$. Hence $\\text{TFP}=\\overline{\\text{TFPR}}/P=\\big[\\sum_i(\\overline{\\text{TFPR}}\\,A_i/\\text{TFPR}_i)^{\\varepsilon-1}\\big]^{\\frac1{\\varepsilon-1}}$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (c).",
+    "en": "**Step 4.** (c)."
+   },
+   "argument": {
+    "vi": "Viết $a=\\ln A$, $x=\\ln\\text{MRPK}$, $y=\\ln\\text{MRPL}$, $t=\\ln\\text{TFPR}=\\alpha x+(1-\\alpha)y-\\ln c_0$. Theo (a) chúng cùng chuẩn. Gọi $\\omega_i$ là tỷ trọng doanh thu. Vì $k_i=\\frac{\\varepsilon-1}\\varepsilon\\alpha\\,p_iq_ie^{-x_i}$ và tương tự cho $l_i$,\n$$\\text{TFP}=\\frac{\\big[\\sum_ie^{(\\varepsilon-1)(a_i-t_i)}\\big]^{\\frac1{\\varepsilon-1}}}{c_0\\big(\\sum_i\\omega_ie^{-x_i}\\big)^\\alpha\\big(\\sum_i\\omega_ie^{-y_i}\\big)^{1-\\alpha}}.$$\nChia tổng cho $M$ và dùng luật mạnh số lớn (mọi mômen hữu hạn). Với biến chuẩn $z$, $\\ln E e^z=\\mu_z+\\frac12V_z$. Do đó $\\sum_i\\omega_ie^{-x_i}\\to\\dfrac{Ee^{(\\varepsilon-1)(a-t)-x}}{Ee^{(\\varepsilon-1)(a-t)}}$, có logarit $-\\mu_x+\\frac12V_x-(\\varepsilon-1)\\operatorname{Cov}(a-t,x)$, và tương tự với $y$. Cộng lại, các trung bình $\\mu_t,\\mu_x,\\mu_y$ và $c_0$ triệt tiêu:\n$$\\begin{aligned}\\ln\\text{TFP}-\\tfrac{\\ln M}{\\varepsilon-1}\\to{}&\\mu_a+\\tfrac{\\varepsilon-1}2V_{a-t}+(\\varepsilon-1)\\operatorname{Cov}(a-t,t)\\\\&-\\tfrac12\\big(\\alpha V_x+(1-\\alpha)V_y\\big).\\end{aligned}$$\n$V_{a-t}+2\\operatorname{Cov}(a-t,t)=V_a-V_t$: hiệp phương sai với $a$ biến mất. Còn $\\alpha V_x+(1-\\alpha)V_y=V_t+\\alpha(1-\\alpha)V_{x-y}$, và $x-y=\\ln(1+\\tau^K)+$ hằng số. Mặt khác $\\ln\\bar A-\\frac{\\ln M}{\\varepsilon-1}\\to\\mu_a+\\frac{\\varepsilon-1}2V_a$. Trừ hai giới hạn được (c).",
+    "en": "Write $a=\\ln A$, $x=\\ln\\text{MRPK}$, $y=\\ln\\text{MRPL}$, $t=\\ln\\text{TFPR}=\\alpha x+(1-\\alpha)y-\\ln c_0$. By (a) they are jointly normal. Let $\\omega_i$ be revenue shares. Since $k_i=\\frac{\\varepsilon-1}\\varepsilon\\alpha\\,p_iq_ie^{-x_i}$, and similarly for $l_i$,\n$$\\text{TFP}=\\frac{\\big[\\sum_ie^{(\\varepsilon-1)(a_i-t_i)}\\big]^{\\frac1{\\varepsilon-1}}}{c_0\\big(\\sum_i\\omega_ie^{-x_i}\\big)^\\alpha\\big(\\sum_i\\omega_ie^{-y_i}\\big)^{1-\\alpha}}.$$\nDivide sums by $M$ and use the strong law of large numbers (all moments are finite). For a normal $z$, $\\ln Ee^z=\\mu_z+\\frac12V_z$. So $\\sum_i\\omega_ie^{-x_i}\\to\\dfrac{Ee^{(\\varepsilon-1)(a-t)-x}}{Ee^{(\\varepsilon-1)(a-t)}}$, whose logarithm is $-\\mu_x+\\frac12V_x-(\\varepsilon-1)\\operatorname{Cov}(a-t,x)$, and similarly for $y$. Adding up, the means $\\mu_t,\\mu_x,\\mu_y$ and $c_0$ cancel:\n$$\\begin{aligned}\\ln\\text{TFP}-\\tfrac{\\ln M}{\\varepsilon-1}\\to{}&\\mu_a+\\tfrac{\\varepsilon-1}2V_{a-t}+(\\varepsilon-1)\\operatorname{Cov}(a-t,t)\\\\&-\\tfrac12\\big(\\alpha V_x+(1-\\alpha)V_y\\big).\\end{aligned}$$\n$V_{a-t}+2\\operatorname{Cov}(a-t,t)=V_a-V_t$: the covariance with $a$ disappears. Also $\\alpha V_x+(1-\\alpha)V_y=V_t+\\alpha(1-\\alpha)V_{x-y}$, and $x-y=\\ln(1+\\tau^K)+$ constant. On the other side $\\ln\\bar A-\\frac{\\ln M}{\\varepsilon-1}\\to\\mu_a+\\frac{\\varepsilon-1}2V_a$. Subtracting the two limits gives (c)."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d).",
+    "en": "**Step 5.** (d)."
+   },
+   "argument": {
+    "vi": "Hai công thức đầu là điều kiện bậc nhất ở bước 1. Từ cầu, $p_iq_i=PQ^{1/\\varepsilon}q_i^{\\frac{\\varepsilon-1}\\varepsilon}$, nên $q_i=\\kappa(p_iq_i)^{\\frac\\varepsilon{\\varepsilon-1}}$, rồi chia cho $k_i^\\alpha l_i^{1-\\alpha}$. Khi tính $\\bar A/\\text{TFP}$, $\\kappa$ và các hằng số chung của wedge triệt tiêu.\n\nVới doanh thu ghi sai và không có wedge, số liệu cho $\\hat\\tau_i^K=0$, $\\frac1{1-\\hat\\tau_i}$ tỷ lệ với $e^{u_i}$ và $\\hat A_i$ tỷ lệ với $A_ie^{\\frac\\varepsilon{\\varepsilon-1}u_i}$. Đầu vào quan sát được, tỷ lệ với $A_i^{\\varepsilon-1}=\\hat A_i^{\\varepsilon-1}e^{-\\varepsilon u_i}$, đúng là đầu vào mà một nền kinh tế có năng suất $\\hat A_i$ và wedge $\\hat\\tau_i$ sẽ chọn. Áp dụng (c) (khi $\\ln A_i$ chuẩn) cho nền kinh tế tưởng tượng đó: thiệt hại logarit $\\frac\\varepsilon2\\operatorname{Var}(u)$. Nếu $\\ln A$ không chuẩn nhưng $E A^{\\varepsilon-1}<\\infty$, tính trực tiếp với đầu vào tỷ lệ với $A_i^{\\varepsilon-1}$: thiệt hại logarit là $\\frac1{\\varepsilon-1}\\ln Ee^{\\varepsilon u}-\\frac\\varepsilon{\\varepsilon-1}\\ln Ee^{u}=\\frac\\varepsilon2\\operatorname{Var}(u)$, vì thừa số chứa $A$ triệt tiêu nhờ độc lập.",
+    "en": "The first two formulas are the first-order conditions of step 1. From demand, $p_iq_i=PQ^{1/\\varepsilon}q_i^{\\frac{\\varepsilon-1}\\varepsilon}$, so $q_i=\\kappa(p_iq_i)^{\\frac\\varepsilon{\\varepsilon-1}}$; then divide by $k_i^\\alpha l_i^{1-\\alpha}$. In $\\bar A/\\text{TFP}$ both $\\kappa$ and constants common to all wedges cancel.\n\nWith misrecorded revenue and no wedges the data give $\\hat\\tau_i^K=0$, $\\frac1{1-\\hat\\tau_i}$ proportional to $e^{u_i}$, and $\\hat A_i$ proportional to $A_ie^{\\frac\\varepsilon{\\varepsilon-1}u_i}$. Observed inputs, proportional to $A_i^{\\varepsilon-1}=\\hat A_i^{\\varepsilon-1}e^{-\\varepsilon u_i}$, are exactly those that an economy with productivities $\\hat A_i$ and wedges $\\hat\\tau_i$ would choose. Apply (c) (when $\\ln A_i$ is normal) to that imaginary economy: the log loss is $\\frac\\varepsilon2\\operatorname{Var}(u)$. If $\\ln A$ is not normal but $EA^{\\varepsilon-1}<\\infty$, compute directly with inputs proportional to $A_i^{\\varepsilon-1}$: the log loss is $\\frac1{\\varepsilon-1}\\ln Ee^{\\varepsilon u}-\\frac\\varepsilon{\\varepsilon-1}\\ln Ee^{u}=\\frac\\varepsilon2\\operatorname{Var}(u)$, because the factor with $A$ cancels by independence."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Hsieh và Klenow (2009)",
+    "en": "Hsieh and Klenow (2009)"
+   },
+   "where": {
+    "vi": "(a), (b), (d) là phương pháp của bài, với $\\varepsilon=3$. Trong bản tháng 12 năm 2008, độ lệch chuẩn của $\\ln\\text{TFPR}$ là $0{,}63$ ở Trung Quốc (2005), $0{,}67$ ở Ấn Độ (1994), $0{,}49$ ở Mỹ (1997). San bằng TFPR trong từng ngành làm TFP tăng $87\\%$, $128\\%$ và $43\\%$. Vì Mỹ cũng có phân tán, bài so với Mỹ: tới mức của Mỹ, theo bản đăng năm 2009, Trung Quốc lợi $30$ đến $50\\%$, Ấn Độ $40$ đến $60\\%$.",
+    "en": "Parts (a), (b) and (d) are the method of this paper, with $\\varepsilon=3$. In the version of December 2008 the standard deviation of $\\ln\\text{TFPR}$ is $0.63$ in China (2005), $0.67$ in India (1994) and $0.49$ in the United States (1997). Equalizing TFPR within industries raises TFP by $87\\%$, $128\\%$ and $43\\%$. Since American plants show dispersion too, the paper uses them as the benchmark: moving to the American level gains $30$ to $50\\%$ in China and $40$ to $60\\%$ in India, according to the published version of 2009."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Restuccia và Rogerson (2008)",
+    "en": "Restuccia and Rogerson (2008)"
+   },
+   "where": {
+    "vi": "Các hãng bán cùng một hàng nhưng có lợi suất giảm theo quy mô. Lợi suất giảm thay cho hàng khác biệt: $\\sum_iB_iz_i^{\\nu}$ là $Q^{\\nu}$ của thẻ này với $\\nu=\\frac{\\varepsilon-1}\\varepsilon$. Trong mô hình hiệu chỉnh của họ, những chính sách làm giá khác nhau giữa các hãng có thể giảm sản lượng và TFP khoảng $30$ đến $50\\%$.",
+    "en": "Plants sell the same good but have decreasing returns to scale. Decreasing returns take the place of differentiated goods: $\\sum_iB_iz_i^{\\nu}$ is the $Q^{\\nu}$ of this card with $\\nu=\\frac{\\varepsilon-1}\\varepsilon$. In their calibrated model, policies that make prices differ across producers can lower output and TFP by roughly $30$ to $50\\%$."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Điều tra doanh nghiệp, ví dụ của Việt Nam",
+    "en": "Enterprise surveys, for example the Vietnamese one"
+   },
+   "where": {
+    "vi": "Cần cho từng doanh nghiệp: giá trị gia tăng, tổng thù lao lao động, vốn, và ngành đủ hẹp. $\\alpha$ thường lấy từ một nước ít méo mó, vì tỷ trọng lao động trong chính số liệu đã chứa wedge trung bình. Đất và tín dụng ưu đãi hiện ra ở $\\tau^K$, thuế và ưu tiên đầu ra ở $\\tau$. Kết quả nên đi kèm mức lợi sau khi cắt đuôi phân phối và sau khi hiệu chỉnh sai số.",
+    "en": "Each firm needs value added, total labor compensation, capital and a narrow industry code. $\\alpha$ is usually taken from a less distorted country, because the labor share in the data itself contains the average wedge. Favored land and credit show up in $\\tau^K$, taxes and output privileges in $\\tau$. Results should come with the gain after trimming the tails and after correcting for measurement error."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đọc TFPR cao là hãng giỏi.** Trong mô hình này TFPR cao nghĩa là hãng bị cản trở và nên lớn hơn. Hãng giỏi có TFPQ cao, giá thấp, và TFPR bằng các hãng khác nếu không có wedge.",
+   "en": "**Reading high TFPR as a good firm.** In this model high TFPR means that the firm is held back and should be larger. A good firm has high TFPQ, a low price, and the same TFPR as others when there are no wedges."
+  },
+  {
+   "vi": "**Cho rằng đánh thuế hãng giỏi luôn tệ hơn.** Dưới giả thiết của (c), với cùng phương sai của $\\ln\\text{TFPR}$, tương quan không quan trọng. Thuế tăng theo năng suất gây hại vì nó tạo ra phương sai. Ngoài phân phối chuẩn theo logarit, tương quan mới có vai trò riêng (điều kiện 4).",
+   "en": "**Assuming that taxing good firms is always worse.** Under the assumptions of (c), for a given variance of $\\ln\\text{TFPR}$ the correlation does not matter. A tax that rises with productivity does harm because it creates variance. Outside joint lognormality the correlation has a role of its own (condition 4)."
+  },
+  {
+   "vi": "**Coi mọi phân tán là lỗi chính sách.** Vốn được chọn trước khi biết cầu, sai số, chi phí cố định và markup khác nhau đều tạo phân tán. Asker, Collard-Wexler và De Loecker (2014) thấy một mô hình đầu tư có chi phí điều chỉnh giải thích $80$ đến $90\\%$ khác biệt về phân tán của MRPK giữa các ngành và các nước.",
+   "en": "**Treating all dispersion as policy failure.** Capital chosen before demand is known, errors, fixed costs and unequal markups all create dispersion. Asker, Collard-Wexler and De Loecker (2014) find that an investment model with adjustment costs explains $80$ to $90\\%$ of the variation in the dispersion of MRPK across industries and countries."
+  }
+ ],
+ "prereqs": [
+  "romer-varieties",
+  "lagrange-equality"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Hai hãng chỉ dùng lao động, $L=1$, $\\varepsilon=3$, $A=(1,2)$. (a) Tìm phân bổ hiệu quả và $\\bar A$. (b) Hãng 2 chịu $\\tau_2=\\tfrac12$, hãng 1 không. Tìm phân bổ lao động và TFP. (c) Sản lượng tăng bao nhiêu phần trăm nếu bỏ thuế?",
+    "en": "Two firms use only labor, $L=1$, $\\varepsilon=3$, $A=(1,2)$. (a) Find the efficient allocation and $\\bar A$. (b) Firm 2 faces $\\tau_2=\\tfrac12$ and firm 1 does not. Find the allocation of labor and TFP. (c) By what percentage does output rise if the tax is removed?"
+   },
+   "hints": [
+    {
+     "vi": "$l_i$ tỷ lệ với $A_i^{\\varepsilon-1}(1-\\tau_i)^\\varepsilon$.",
+     "en": "$l_i$ is proportional to $A_i^{\\varepsilon-1}(1-\\tau_i)^\\varepsilon$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $l_i$ tỷ lệ với $A_i^2$: $l=(\\tfrac15,\\tfrac45)$, $\\bar A=\\sqrt5=2{,}236$.\n\n(b) $l_i$ tỷ lệ với $(1,\\ 4\\cdot\\tfrac18)=(1,\\tfrac12)$: $l=(\\tfrac23,\\tfrac13)$. $\\text{TFP}=\\big[(\\tfrac23)^{2/3}+(2\\cdot\\tfrac13)^{2/3}\\big]^{3/2}=2^{3/2}\\cdot\\tfrac23=1{,}886$. Hãng kém dùng gấp đôi lao động của hãng giỏi.\n\n(c) $2{,}236/1{,}886-1=18{,}6\\%$.",
+    "en": "(a) $l_i$ is proportional to $A_i^2$: $l=(\\tfrac15,\\tfrac45)$, $\\bar A=\\sqrt5=2.236$.\n\n(b) $l_i$ is proportional to $(1,\\ 4\\cdot\\tfrac18)=(1,\\tfrac12)$: $l=(\\tfrac23,\\tfrac13)$. $\\text{TFP}=\\big[(\\tfrac23)^{2/3}+(2\\cdot\\tfrac13)^{2/3}\\big]^{3/2}=2^{3/2}\\cdot\\tfrac23=1.886$. The bad firm employs twice as many workers as the good one.\n\n(c) $2.236/1.886-1=18.6\\%$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Vốn chọn trước.** Có rất nhiều hãng, không có wedge. Hãng $i$ biết $m_i$ và chọn $k_i$, sau đó $\\ln A_i=m_i+u_i$ lộ ra, $u_i\\sim N(0,s^2)$ độc lập với $m_i$, rồi chọn $l_i$. $m_i$ có phân phối chuẩn. (a) Chứng minh $\\operatorname{Var}(\\ln\\text{MRPK})=\\Big(\\dfrac{\\varepsilon-1}{1+\\alpha(\\varepsilon-1)}\\Big)^2s^2$. (b) Khoảng cách $\\ln\\bar A-\\ln\\text{TFP}$ là bao nhiêu? Tính với $\\varepsilon=3$, $\\alpha=\\tfrac13$. (c) Một nhà hoạch định biết đúng những gì hãng biết làm tốt hơn được bao nhiêu?",
+    "en": "**Capital chosen in advance.** There are many firms and no wedges. Firm $i$ knows $m_i$ and chooses $k_i$; then $\\ln A_i=m_i+u_i$ is revealed, $u_i\\sim N(0,s^2)$ independent of $m_i$, and the firm chooses $l_i$. $m_i$ is normally distributed. (a) Show that $\\operatorname{Var}(\\ln\\text{MRPK})=\\Big(\\dfrac{\\varepsilon-1}{1+\\alpha(\\varepsilon-1)}\\Big)^2s^2$. (b) What is the gap $\\ln\\bar A-\\ln\\text{TFP}$? Compute it for $\\varepsilon=3$, $\\alpha=\\tfrac13$. (c) By how much can a planner who knows only what firms know do better?"
+   },
+   "hints": [
+    {
+     "vi": "Thay $l_i$ tối ưu vào doanh thu, được doanh thu tỷ lệ với một lũy thừa của $A_ik_i^\\alpha$.",
+     "en": "Substitute the optimal $l_i$ in revenue, which becomes proportional to a power of $A_ik_i^\\alpha$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $l_i$ tỷ lệ với $p_iq_i$, và $p_iq_i$ tỷ lệ với $(A_ik_i^\\alpha l_i^{1-\\alpha})^{\\frac{\\varepsilon-1}\\varepsilon}$. Giải ra, $p_iq_i$ tỷ lệ với $(A_ik_i^\\alpha)^\\theta$, $\\theta=\\dfrac{\\varepsilon-1}{1+\\alpha(\\varepsilon-1)}$. Vậy $\\text{MRPK}_i$ tỷ lệ với $A_i^\\theta k_i^{\\alpha\\theta-1}$. Hãng chọn $k_i$ để $E[\\text{MRPK}_i|m_i]=R$ (doanh thu lõm theo $k_i$ vì $\\alpha\\theta<1$, và $l_i$ tối ưu nên định lý bao cho đạo hàm này). Do đó $\\ln\\text{MRPK}_i=\\theta u_i+$ hằng số.\n\n(b) MRPL bằng nhau, nên số liệu giống hệt một nền kinh tế có $\\ln(1+\\tau_i^K)=\\theta u_i+$ hằng số và $\\tau_i=0$. (c) của thẻ áp dụng, với $\\operatorname{Var}(\\ln\\text{TFPR})=\\alpha^2\\theta^2s^2$: khoảng cách là $\\tfrac12\\theta^2s^2[\\varepsilon\\alpha^2+\\alpha(1-\\alpha)]=\\dfrac{\\alpha(\\varepsilon-1)^2}{2(1+\\alpha(\\varepsilon-1))}s^2$. Với số đã cho: $\\theta=1{,}2$, phương sai của $\\ln\\text{MRPK}$ là $1{,}44s^2$, khoảng cách $0{,}4s^2$.\n\n(c) Không hơn chút nào. Bài toán của nhà hoạch định là tối đa hóa một hàm lõm. Điều kiện bậc nhất của nó đòi giá trị biên kỳ vọng của vốn theo $m_i$, và giá trị biên của lao động theo $(m_i,u_i)$, bằng nhau giữa các hãng. Hãng thỏa đúng các điều kiện đó, vì markup chung chỉ nhân mọi vế với một hằng số. $\\bar A$ là mức trần khi biết trước $u_i$. Phân tán ở đây không phải là phân bổ sai.",
+    "en": "(a) $l_i$ is proportional to $p_iq_i$, and $p_iq_i$ to $(A_ik_i^\\alpha l_i^{1-\\alpha})^{\\frac{\\varepsilon-1}\\varepsilon}$. Solving, $p_iq_i$ is proportional to $(A_ik_i^\\alpha)^\\theta$ with $\\theta=\\dfrac{\\varepsilon-1}{1+\\alpha(\\varepsilon-1)}$. So $\\text{MRPK}_i$ is proportional to $A_i^\\theta k_i^{\\alpha\\theta-1}$. The firm sets $E[\\text{MRPK}_i|m_i]=R$ (revenue is concave in $k_i$ because $\\alpha\\theta<1$, and the envelope theorem gives this derivative because $l_i$ is optimal). Hence $\\ln\\text{MRPK}_i=\\theta u_i+$ constant.\n\n(b) MRPL is equalized, so the data look exactly like an economy with $\\ln(1+\\tau_i^K)=\\theta u_i+$ constant and $\\tau_i=0$. Part (c) of the card applies with $\\operatorname{Var}(\\ln\\text{TFPR})=\\alpha^2\\theta^2s^2$: the gap is $\\tfrac12\\theta^2s^2[\\varepsilon\\alpha^2+\\alpha(1-\\alpha)]=\\dfrac{\\alpha(\\varepsilon-1)^2}{2(1+\\alpha(\\varepsilon-1))}s^2$. With the given numbers $\\theta=1.2$, the variance of $\\ln\\text{MRPK}$ is $1.44s^2$ and the gap is $0.4s^2$.\n\n(c) Not at all. The planner maximizes a concave function. The first-order conditions require the expected marginal value of capital given $m_i$, and the marginal value of labor given $(m_i,u_i)$, to be equal across firms. Firms satisfy exactly these conditions, because a common markup only multiplies both sides by a constant. $\\bar A$ is the ceiling when $u_i$ is known in advance. The dispersion here is not misallocation."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Wedge nhỏ, phân phối bất kỳ** (theo Baqaee và Farhi 2020). Chỉ có wedge sản lượng, $t_i=-\\ln(1-\\tau_i)$, và $\\lambda_i=A_i^{\\varepsilon-1}/\\bar A^{\\varepsilon-1}$ là tỷ trọng doanh thu hiệu quả. (a) Chứng minh $\\ln\\dfrac{\\text{TFP}}{\\bar A}=\\dfrac\\varepsilon{\\varepsilon-1}\\ln\\sum_i\\lambda_ie^{-(\\varepsilon-1)t_i}-\\ln\\sum_i\\lambda_ie^{-\\varepsilon t_i}$. (b) Suy ra $\\ln\\bar A-\\ln\\text{TFP}=\\frac\\varepsilon2\\operatorname{Var}_\\lambda(t)+O(\\|t\\|^3)$, với phương sai theo trọng số $\\lambda$. (c) Vì sao (c) của thẻ dùng phương sai không trọng số mà vẫn đúng? (d) $A=(1,1)$, $\\varepsilon=3$, $e^{t}=(1;\\,1{,}2)$ rồi $(1;\\,2)$: so công thức xấp xỉ với giá trị đúng.",
+    "en": "**Small wedges, any distribution** (after Baqaee and Farhi 2020). There are only output wedges, $t_i=-\\ln(1-\\tau_i)$, and $\\lambda_i=A_i^{\\varepsilon-1}/\\bar A^{\\varepsilon-1}$ are the efficient revenue shares. (a) Show that $\\ln\\dfrac{\\text{TFP}}{\\bar A}=\\dfrac\\varepsilon{\\varepsilon-1}\\ln\\sum_i\\lambda_ie^{-(\\varepsilon-1)t_i}-\\ln\\sum_i\\lambda_ie^{-\\varepsilon t_i}$. (b) Deduce $\\ln\\bar A-\\ln\\text{TFP}=\\frac\\varepsilon2\\operatorname{Var}_\\lambda(t)+O(\\|t\\|^3)$, with the variance weighted by $\\lambda$. (c) Why is (c) of the card correct with an unweighted variance? (d) $A=(1,1)$, $\\varepsilon=3$, $e^{t}=(1,\\,1.2)$ and then $(1,\\,2)$: compare the approximation with the exact value."
+   },
+   "hints": [
+    {
+     "vi": "$\\ln\\sum_i\\lambda_ie^{ct_i}=cE_\\lambda t+\\frac{c^2}2\\operatorname{Var}_\\lambda(t)+O(\\|t\\|^3)$.",
+     "en": "$\\ln\\sum_i\\lambda_ie^{ct_i}=cE_\\lambda t+\\frac{c^2}2\\operatorname{Var}_\\lambda(t)+O(\\|t\\|^3)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Chỉ có wedge sản lượng thì $k_i/l_i$ chung, và phần đầu vào của hãng $i$ là $z_i=\\dfrac{A_i^{\\varepsilon-1}e^{-\\varepsilon t_i}}{\\sum_jA_j^{\\varepsilon-1}e^{-\\varepsilon t_j}}$. $\\text{TFP}=\\big[\\sum_i(A_iz_i)^{\\frac{\\varepsilon-1}\\varepsilon}\\big]^{\\frac\\varepsilon{\\varepsilon-1}}$, với $(A_i\\cdot A_i^{\\varepsilon-1}e^{-\\varepsilon t_i})^{\\frac{\\varepsilon-1}\\varepsilon}=A_i^{\\varepsilon-1}e^{-(\\varepsilon-1)t_i}$. Rút $\\bar A^{\\varepsilon-1}$ ra khỏi hai tổng: $\\bar A$ có số mũ $\\varepsilon-(\\varepsilon-1)=1$.\n\n(b) Số hạng bậc nhất: $-\\varepsilon E_\\lambda t+\\varepsilon E_\\lambda t=0$, như định lý bao đòi hỏi ở điểm tối ưu. Bậc hai: $\\frac{\\varepsilon(\\varepsilon-1)}2V-\\frac{\\varepsilon^2}2V=-\\frac\\varepsilon2V$.\n\n(c) Trọng số $\\lambda$ tỷ lệ với $e^{(\\varepsilon-1)a}$. Nhân mật độ chuẩn đồng thời của $(a,t)$ với một hàm mũ của $a$ chỉ dời trung bình, không đổi phương sai. Vậy $\\operatorname{Var}_\\lambda(t)=\\operatorname{Var}(t)$, và các số hạng bậc ba trở lên bằng $0$ vì $t$ vẫn chuẩn.\n\n(d) $\\lambda=(\\tfrac12,\\tfrac12)$. Với $1{,}2$: $\\operatorname{Var}=(\\tfrac{\\ln1{,}2}2)^2=0{,}00831$, xấp xỉ $0{,}0125$, đúng $0{,}0121$. Với $2$: xấp xỉ $0{,}180$, đúng $0{,}130$. Xấp xỉ bậc hai đã lệch nhiều khi một hãng chịu wedge gấp đôi.",
+    "en": "(a) With output wedges only, $k_i/l_i$ is common and the input share of firm $i$ is $z_i=\\dfrac{A_i^{\\varepsilon-1}e^{-\\varepsilon t_i}}{\\sum_jA_j^{\\varepsilon-1}e^{-\\varepsilon t_j}}$. $\\text{TFP}=\\big[\\sum_i(A_iz_i)^{\\frac{\\varepsilon-1}\\varepsilon}\\big]^{\\frac\\varepsilon{\\varepsilon-1}}$, with $(A_i\\cdot A_i^{\\varepsilon-1}e^{-\\varepsilon t_i})^{\\frac{\\varepsilon-1}\\varepsilon}=A_i^{\\varepsilon-1}e^{-(\\varepsilon-1)t_i}$. Take $\\bar A^{\\varepsilon-1}$ out of both sums: $\\bar A$ gets the exponent $\\varepsilon-(\\varepsilon-1)=1$.\n\n(b) First order: $-\\varepsilon E_\\lambda t+\\varepsilon E_\\lambda t=0$, as the envelope theorem requires at an optimum. Second order: $\\frac{\\varepsilon(\\varepsilon-1)}2V-\\frac{\\varepsilon^2}2V=-\\frac\\varepsilon2V$.\n\n(c) The weights $\\lambda$ are proportional to $e^{(\\varepsilon-1)a}$. Multiplying the joint normal density of $(a,t)$ by an exponential in $a$ shifts the mean and leaves variances unchanged. So $\\operatorname{Var}_\\lambda(t)=\\operatorname{Var}(t)$, and terms of third and higher order vanish because $t$ is still normal.\n\n(d) $\\lambda=(\\tfrac12,\\tfrac12)$. With $1.2$: $\\operatorname{Var}=(\\tfrac{\\ln1.2}2)^2=0.00831$, approximation $0.0125$, exact $0.0121$. With $2$: approximation $0.180$, exact $0.130$. The second-order formula is already far off when one firm's wedge doubles its TFPR."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "hsieh-klenow-2008",
+   "ch": "",
+   "section": "2, 4",
+   "result": "Equations (2.15), (2.16), (4.1) to (4.3); Tables 2 and 4",
+   "pdf_page": null,
+   "printed_page": 9,
+   "status": "verified"
+  },
+  {
+   "source_id": "hsieh-klenow-2009",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Potential gains from reallocation",
+   "pdf_page": null,
+   "printed_page": 1403,
+   "status": "verified"
+  },
+  {
+   "source_id": "restuccia-rogerson-2008",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "bils-klenow-ruane-2021",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "haltiwanger-kulick-syverson-2018",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "asker-collard-wexler-de-loecker-2014",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1013,
+   "status": "verified"
+  },
+  {
+   "source_id": "baqaee-farhi-2020",
+   "ch": "",
+   "section": "",
+   "result": "Proposition 5, equations (18) to (20)",
+   "pdf_page": null,
+   "printed_page": 33,
+   "status": "verified"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\varepsilon$",
+   "meaning": {
+    "vi": "độ co giãn thay thế giữa các hãng. Hsieh và Klenow viết $\\sigma$",
+    "en": "elasticity of substitution between firms. Hsieh and Klenow write $\\sigma$"
+   }
+  },
+  {
+   "symbol": "$\\tau_i,\\ \\tau_i^K$",
+   "meaning": {
+    "vi": "wedge sản lượng và wedge vốn. Trong bài báo là $\\tau_Y$ và $\\tau_K$",
+    "en": "output wedge and capital wedge, $\\tau_Y$ and $\\tau_K$ in the paper"
+   }
+  },
+  {
+   "symbol": "$\\lambda_i$",
+   "meaning": {
+    "vi": "trong bài tập 3, tỷ trọng doanh thu hiệu quả, không phải nhân tử",
+    "en": "in exercise 3, efficient revenue shares, not multipliers"
+   }
+  }
+ ],
+ "viz": "misallocation-wedges"
+}

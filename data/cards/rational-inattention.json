@@ -1,0 +1,400 @@
+{
+ "id": "rational-inattention",
+ "layer": 2,
+ "module": "2.12",
+ "order": 3,
+ "title": {
+  "vi": "Chú ý hợp lý: chọn thông tin với chi phí entropy",
+  "en": "Rational inattention: choosing information at an entropy cost"
+ },
+ "hook": {
+  "vi": "Giá ở siêu thị thay đổi mỗi tuần, nhưng phần lớn người mua chỉ nhìn vài mặt hàng rồi lấy đúng thứ quen. Khi nhìn cũng tốn công, một người hợp lý sẽ nhìn cái gì, bỏ qua cái gì, và chọn sai theo kiểu nào?",
+  "en": "Supermarket prices change every week, yet most shoppers look at a few items and take the usual one. When looking takes effort, what will a rational person look at, what will they ignore, and what kind of mistakes will they make?"
+ },
+ "intuition": {
+  "vi": "Người ra quyết định được chọn mình học gì, trước khi hành động. Học nhiều thì quyết định tốt hơn nhưng tốn hơn. Tín hiệu nào không đổi hành động thì vô ích, nên không ai trả tiền cho nó. Vì vậy có thể bỏ hẳn tín hiệu ra khỏi mô hình và chỉ hỏi: ở mỗi trạng thái, mỗi hành động được chọn với xác suất bao nhiêu?\n\nKhi chi phí tỷ lệ với lượng entropy được xóa đi, câu trả lời là một công thức logit, nhưng có trọng số. Trọng số là xác suất chọn mỗi phương án trước khi học, và chúng cũng được chọn tối ưu. Phương án không hứa hẹn có trọng số bằng $0$: người đó không hề xem xét nó. Đây là chỗ khác hẳn logit thông thường, nơi mọi phương án luôn được chọn với xác suất dương.",
+  "en": "The decision maker chooses what to learn before acting. Learning more improves the decision and costs more. A signal that does not change the action is useless, so nobody pays for it. Signals can therefore be dropped from the model, and only one question remains: in each state, how likely is each action?\n\nWhen the cost is proportional to the entropy removed, the answer is a logit formula with weights. The weights are the probabilities of each option before learning, and they are chosen optimally too. An unpromising option has weight $0$: it is not considered at all. This is the main difference from ordinary logit, where every option always has positive probability."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "quy tắc chọn ngẫu nhiên",
+    "en": "stochastic choice rule"
+   },
+   "text": {
+    "vi": "$\\Theta$ hữu hạn, niềm tin ban đầu $\\mu(\\theta)>0$; $A=\\{1,\\dots,n\\}$; lợi ích $u(a,\\theta)$. Quy tắc $P(a|\\theta)\\ge0$, $\\sum_aP(a|\\theta)=1$. Xác suất vô điều kiện: $p_a=\\sum_\\theta\\mu(\\theta)P(a|\\theta)$.",
+    "en": "$\\Theta$ is finite with prior $\\mu(\\theta)>0$; $A=\\{1,\\dots,n\\}$; payoffs are $u(a,\\theta)$. A rule has $P(a|\\theta)\\ge0$, $\\sum_aP(a|\\theta)=1$. The unconditional probabilities are $p_a=\\sum_\\theta\\mu(\\theta)P(a|\\theta)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "thông tin tương hỗ",
+    "en": "mutual information"
+   },
+   "text": {
+    "vi": "$I(P)=\\sum_{\\theta,a}\\mu(\\theta)P(a|\\theta)\\ln\\dfrac{P(a|\\theta)}{p_a}$, quy ước $0\\ln0=0$, đơn vị nat. Đây là mức giảm kỳ vọng của entropy $H(\\nu)=-\\sum_\\theta\\nu(\\theta)\\ln\\nu(\\theta)$ từ niềm tin ban đầu tới hậu nghiệm. Với một thí nghiệm $Q(s|\\theta)$ bất kỳ, định nghĩa $I(Q)$ tương tự.",
+    "en": "$I(P)=\\sum_{\\theta,a}\\mu(\\theta)P(a|\\theta)\\ln\\dfrac{P(a|\\theta)}{p_a}$ with $0\\ln0=0$, in nats. It is the expected fall in the entropy $H(\\nu)=-\\sum_\\theta\\nu(\\theta)\\ln\\nu(\\theta)$ from the prior to the posterior. For any experiment $Q(s|\\theta)$ define $I(Q)$ in the same way."
+   }
+  },
+  {
+   "term": {
+    "vi": "bài toán chú ý hợp lý",
+    "en": "the rational inattention problem"
+   },
+   "text": {
+    "vi": "Chọn một thí nghiệm có hữu hạn tín hiệu $Q(s|\\theta)$ và một quy tắc $\\alpha(a|s)$ để tối đa hóa lợi ích kỳ vọng trừ $\\lambda I(Q)$, $\\lambda>0$ là giá của một nat.",
+    "en": "Choose an experiment with finitely many signals $Q(s|\\theta)$ and a rule $\\alpha(a|s)$ to maximize expected payoff minus $\\lambda I(Q)$, where $\\lambda>0$ is the price of one nat."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Bỏ được tín hiệu.** Bài toán có cùng giá trị với\n$$\\max_P\\ \\sum_{\\theta,a}\\mu(\\theta)P(a|\\theta)u(a,\\theta)-\\lambda I(P),$$\nvà mọi nghiệm $P$ đạt được bằng thí nghiệm có tín hiệu là chính lời khuyên nên chọn $a$.\n\n(b) **Logit có trọng số** (Matějka và McKay 2015; Caplin, Dean và Leahy). Nghiệm tồn tại. $P$ là nghiệm khi và chỉ khi với $p$ là xác suất vô điều kiện của nó:\n$$P(a|\\theta)=\\frac{p_ae^{u(a,\\theta)/\\lambda}}{\\sum_jp_je^{u(j,\\theta)/\\lambda}},\\qquad G_a(p)=\\sum_\\theta\\mu(\\theta)\\frac{e^{u(a,\\theta)/\\lambda}}{\\sum_jp_je^{u(j,\\theta)/\\lambda}}\\le1\\ \\text{ for all }a,$$\nvới $G_a(p)=1$ khi $p_a>0$. Các $p$ đó đúng là các cực đại trên $\\Delta(A)$ của hàm lõm $J(p)=\\lambda\\sum_\\theta\\mu(\\theta)\\ln\\sum_ap_ae^{u(a,\\theta)/\\lambda}$, và $\\max J$ là giá trị của bài toán.\n\n(c) **Bản sao và hậu nghiệm.** Nếu thêm một phương án có lợi ích giống hệt phương án $k$ ở mọi trạng thái, giá trị không đổi, và các nghiệm mới là các nghiệm cũ với xác suất của $k$ được chia cho hai bản theo một tỷ lệ tùy ý, như nhau ở mọi trạng thái. Hậu nghiệm $\\nu_a$ khi chọn $a$ thỏa $\\dfrac{\\nu_a(\\theta)}{\\nu_{a'}(\\theta)}=e^{(u(a,\\theta)-u(a',\\theta))/\\lambda}$ với mọi $a,a'$ được chọn: tỷ số này không phụ thuộc $\\mu$.\n\n(d) **Theo dõi biến chuẩn.** $x_i\\sim N(m_i,s_i^2)$, $i=1,\\dots,N$, độc lập. Chọn một tín hiệu $S$ bất kỳ và các $a_i$ theo $S$ để tối thiểu hóa $\\sum_iw_iE(x_i-a_i)^2+\\lambda I(x;S)$, $w_i>0$. Phương sai còn lại tối ưu là\n$$v_i=\\min\\Big\\{s_i^2,\\ \\frac\\lambda{2w_i}\\Big\\}.$$\nBiến có $w_is_i^2\\le\\lambda/2$ bị bỏ qua hoàn toàn. Tín hiệu $x_i$ cộng nhiễu chuẩn độc lập là đủ.",
+  "en": "(a) **Signals can be dropped.** The problem has the same value as\n$$\\max_P\\ \\sum_{\\theta,a}\\mu(\\theta)P(a|\\theta)u(a,\\theta)-\\lambda I(P),$$\nand every solution $P$ is attained by an experiment whose signal is the recommendation to take $a$.\n\n(b) **Weighted logit** (Matějka and McKay 2015; Caplin, Dean and Leahy). A solution exists. $P$ is a solution if and only if, with $p$ its unconditional probabilities,\n$$P(a|\\theta)=\\frac{p_ae^{u(a,\\theta)/\\lambda}}{\\sum_jp_je^{u(j,\\theta)/\\lambda}},\\qquad G_a(p)=\\sum_\\theta\\mu(\\theta)\\frac{e^{u(a,\\theta)/\\lambda}}{\\sum_jp_je^{u(j,\\theta)/\\lambda}}\\le1\\ \\text{ for all }a,$$\nwith $G_a(p)=1$ when $p_a>0$. These $p$ are exactly the maximizers over $\\Delta(A)$ of the concave function $J(p)=\\lambda\\sum_\\theta\\mu(\\theta)\\ln\\sum_ap_ae^{u(a,\\theta)/\\lambda}$, and $\\max J$ is the value of the problem.\n\n(c) **Duplicates and posteriors.** If an option is added whose payoffs equal those of option $k$ in every state, the value does not change, and the new solutions are the old ones with the probability of $k$ split between the two copies in any proportion that is the same in every state. The posterior $\\nu_a$ when $a$ is chosen satisfies $\\dfrac{\\nu_a(\\theta)}{\\nu_{a'}(\\theta)}=e^{(u(a,\\theta)-u(a',\\theta))/\\lambda}$ for all chosen $a,a'$: this ratio does not depend on $\\mu$.\n\n(d) **Tracking normal variables.** $x_i\\sim N(m_i,s_i^2)$, $i=1,\\dots,N$, are independent. Choose any signal $S$ and actions $a_i$ based on $S$ to minimize $\\sum_iw_iE(x_i-a_i)^2+\\lambda I(x;S)$, $w_i>0$. The optimal remaining variances are\n$$v_i=\\min\\Big\\{s_i^2,\\ \\frac\\lambda{2w_i}\\Big\\}.$$\nA variable with $w_is_i^2\\le\\lambda/2$ is ignored completely. Signals equal to $x_i$ plus independent normal noise are enough."
+ },
+ "conditions": [
+  {
+   "viz_key": "cost",
+   "cond": {
+    "vi": "Thông tin có giá: $\\lambda>0$",
+    "en": "Information is costly: $\\lambda>0$"
+   },
+   "role": {
+    "vi": "Tạo ra sai lầm có hệ thống và những niềm tin mà tại đó người ta không tìm hiểu gì.",
+    "en": "It creates systematic mistakes and beliefs at which nothing is learned."
+   },
+   "counterexample": {
+    "vi": "Đoán một trong hai trạng thái, đúng được $1$. Khi $\\lambda=0$, người đó biết hết và luôn đoán đúng, với mọi $\\mu$ trong $(0,1)$. Khi $\\lambda=1/\\ln3=0{,}91$ và $\\mu(\\theta_1)=0{,}8$, họ không học gì và luôn đoán $\\theta_1$ (bài tập 1).",
+    "en": "Guess one of two states, with payoff $1$ if right. With $\\lambda=0$ the person learns everything and always guesses right, for every $\\mu$ in $(0,1)$. With $\\lambda=1/\\ln3=0.91$ and $\\mu(\\theta_1)=0.8$ they learn nothing and always guess $\\theta_1$ (exercise 1)."
+   },
+   "weaker": {
+    "vi": "Có thể thay giá bằng một hạn mức $I\\le\\bar I$: khi đó $\\lambda$ là nhân tử của ràng buộc. Hai cách khác nhau khi so sánh tĩnh: với hạn mức, giá $\\lambda$ đổi theo môi trường.",
+    "en": "The price can be replaced by a capacity $I\\le\\bar I$; $\\lambda$ is then the multiplier of the constraint. The two versions differ in comparative statics: under a capacity $\\lambda$ changes with the environment."
+   }
+  },
+  {
+   "viz_key": "prior",
+   "cond": {
+    "vi": "Trọng số $p$ được chọn tối ưu, không cố định",
+    "en": "The weights $p$ are optimal, not fixed"
+   },
+   "role": {
+    "vi": "Làm cho lựa chọn phụ thuộc niềm tin ban đầu, cho phép $p_a=0$, và làm bản sao không có tác dụng.",
+    "en": "It makes choice depend on the prior, allows $p_a=0$, and makes duplicates irrelevant."
+   },
+   "counterexample": {
+    "vi": "Logit thông thường là công thức ở (b) với trọng số bằng nhau. Đoán trạng thái, $\\lambda=1/\\ln3$, $\\mu(\\theta_1)=0{,}6$: phương án $A$ (đoán $\\theta_1$) được chọn với xác suất $0{,}6\\cdot\\tfrac34+0{,}4\\cdot\\tfrac14=0{,}55$. Thêm một bản sao của $B$: $0{,}6\\cdot\\tfrac35+0{,}4\\cdot\\tfrac17=0{,}417$. Với chú ý hợp lý, xác suất đó là $0{,}7$ trong cả hai trường hợp.",
+    "en": "Ordinary logit is the formula in (b) with equal weights. In guessing the state with $\\lambda=1/\\ln3$ and $\\mu(\\theta_1)=0.6$, option $A$ (guess $\\theta_1$) is chosen with probability $0.6\\cdot\\tfrac34+0.4\\cdot\\tfrac14=0.55$. Add a copy of $B$: $0.6\\cdot\\tfrac35+0.4\\cdot\\tfrac17=0.417$. Under rational inattention the probability is $0.7$ in both cases."
+   },
+   "weaker": {
+    "vi": "Khi các phương án đổi chỗ được cho nhau dưới $\\mu$, $p_a=\\tfrac1n$ là một nghiệm, vì $J$ lõm và đối xứng. Khi đó chú ý hợp lý cho đúng logit thông thường.",
+    "en": "When the options are exchangeable under $\\mu$, $p_a=\\tfrac1n$ is a solution because $J$ is concave and symmetric. Rational inattention then gives exactly ordinary logit."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Chi phí là thông tin tương hỗ",
+    "en": "The cost is mutual information"
+   },
+   "role": {
+    "vi": "Cho dạng mũ. Chi phí này chỉ quan tâm tới xác suất, không quan tâm hai trạng thái giống nhau tới đâu.",
+    "en": "It gives the exponential form. This cost looks only at probabilities, not at how similar two states are."
+   },
+   "counterexample": {
+    "vi": "$\\theta\\in\\{1,\\dots,10\\}$ đều nhau, nhiệm vụ: nói $\\theta\\ge6$ hay không, đúng được $1$, $\\lambda=1/\\ln3$. Theo (b), xác suất trả lời đúng là $0{,}75$ ở mọi $\\theta$, kể cả $5$ và $6$. Trong các thí nghiệm tri giác, người ta sai nhiều hơn ở gần ranh giới.",
+    "en": "$\\theta\\in\\{1,\\dots,10\\}$ equally likely, the task is to say whether $\\theta\\ge6$, payoff $1$ if right, $\\lambda=1/\\ln3$. By (b) the probability of a correct answer is $0.75$ at every $\\theta$, including $5$ and $6$. In perception experiments people err more near the boundary."
+   },
+   "weaker": {
+    "vi": "Hébert và Woodford (2021) đề xuất chi phí trong đó hai trạng thái gần nhau khó phân biệt hơn. Chi phí của họ vẫn có dạng kỳ vọng của một hàm lồi theo hậu nghiệm, nên phương pháp bao lõm vẫn dùng được, nhưng công thức logit thì không. (Trích dẫn.)",
+    "en": "Hébert and Woodford (2021) propose costs under which nearby states are harder to tell apart. Their cost is still the expectation of a convex function of the posterior, so concavification still applies, but the logit formula does not. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Các $x_i$ độc lập (cho (d))",
+    "en": "The $x_i$ are independent (for (d))"
+   },
+   "role": {
+    "vi": "Cho phép cộng thông tin về từng biến.",
+    "en": "It allows information about each variable to be added up."
+   },
+   "counterexample": {
+    "vi": "$x_1=x_2\\sim N(0,1)$, $w_i=1$, $\\lambda=1$. Công thức cho $v_i=\\tfrac12$, chi phí $2\\cdot\\tfrac12\\ln2=0{,}69$. Nhưng một tín hiệu về $x_1$ đã nói hết về $x_2$: cùng phương sai chỉ tốn $0{,}35$. Vì mỗi nat giờ có ích gấp đôi, nên giảm tới $v=\\tfrac14$.",
+    "en": "$x_1=x_2\\sim N(0,1)$, $w_i=1$, $\\lambda=1$. The formula gives $v_i=\\tfrac12$ at cost $2\\cdot\\tfrac12\\ln2=0.69$. But a signal about $x_1$ tells everything about $x_2$: the same variances cost only $0.35$. As each nat is now twice as useful, it is best to go down to $v=\\tfrac14$."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Gộp các tín hiệu dẫn tới cùng hành động không làm tăng thông tin. (b) Viết $I(P)$ thành một cực tiểu theo trọng số $q$, để bài toán thành cực đại kép; cực đại theo $P$ là liên hợp của entropy, còn lại một bài toán lõm theo $q$. (c) $J$ chỉ phụ thuộc tổng trọng số của các bản sao. (d) Trong mọi phân phối có cùng trung bình và phương sai, phân phối chuẩn cần ít thông tin nhất.",
+  "en": "(a) Merging signals that lead to the same action does not raise information. (b) Write $I(P)$ as a minimum over weights $q$, which turns the problem into a double maximum; the maximum over $P$ is the conjugate of entropy and what is left is concave in $q$. (c) $J$ depends only on the total weight of the copies. (d) Among distributions with the same mean and variance the normal one needs the least information."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**(a).**",
+    "en": "**(a).**"
+   },
+   "argument": {
+    "vi": "Cho $(Q,\\alpha)$, đặt $P(a|\\theta)=\\sum_s\\alpha(a|s)Q(s|\\theta)$ và $q_s=\\sum_\\theta\\mu(\\theta)Q(s|\\theta)$, nên $p_a=\\sum_s\\alpha(a|s)q_s$. Lợi ích kỳ vọng như nhau. Hàm $t\\ln t$ lồi, nên với mỗi $\\theta,a$ (bất đẳng thức tổng log):\n$$\\sum_s\\alpha(a|s)Q(s|\\theta)\\ln\\frac{\\alpha(a|s)Q(s|\\theta)}{\\alpha(a|s)q_s}\\ge P(a|\\theta)\\ln\\frac{P(a|\\theta)}{p_a}.$$\nNhân $\\mu(\\theta)$, cộng theo $\\theta,a$: $I(Q)\\ge I(P)$. Ngược lại, với $P$ bất kỳ, thí nghiệm $Q=P$ và quy tắc làm theo tín hiệu cho đúng lợi ích và chi phí của $P$.",
+    "en": "Given $(Q,\\alpha)$, let $P(a|\\theta)=\\sum_s\\alpha(a|s)Q(s|\\theta)$ and $q_s=\\sum_\\theta\\mu(\\theta)Q(s|\\theta)$, so that $p_a=\\sum_s\\alpha(a|s)q_s$. Expected payoffs coincide. As $t\\ln t$ is convex, for each $\\theta,a$ (the log-sum inequality)\n$$\\sum_s\\alpha(a|s)Q(s|\\theta)\\ln\\frac{\\alpha(a|s)Q(s|\\theta)}{\\alpha(a|s)q_s}\\ge P(a|\\theta)\\ln\\frac{P(a|\\theta)}{p_a}.$$\nMultiply by $\\mu(\\theta)$ and sum over $\\theta,a$: $I(Q)\\ge I(P)$. Conversely, for any $P$ the experiment $Q=P$ with the rule of following the signal gives exactly the payoff and the cost of $P$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**(b): một cực đại kép.**",
+    "en": "**(b): a double maximum.**"
+   },
+   "argument": {
+    "vi": "Với $q\\in\\Delta(A)$ bất kỳ,\n$$\\sum_{\\theta,a}\\mu(\\theta)P(a|\\theta)\\ln\\frac{P(a|\\theta)}{q_a}=I(P)+\\sum_ap_a\\ln\\frac{p_a}{q_a}\\ge I(P),$$\ndấu bằng khi và chỉ khi $q=p$. Vậy bài toán ở (a) bằng cực đại theo **cả** $P$ và $q$ của\n$$\\Phi(P,q)=\\sum_\\theta\\mu(\\theta)\\sum_aP(a|\\theta)\\Big[u(a,\\theta)-\\lambda\\ln\\frac{P(a|\\theta)}{q_a}\\Big].$$\nCố định $q$. Với mỗi $\\theta$, đây là bài toán liên hợp của entropy ở thẻ Hàm liên hợp, bài tập 3, áp dụng cho $u(a,\\theta)/\\lambda+\\ln q_a$ trên các $a$ có $q_a>0$ (ngoài ra $P(a|\\theta)=0$, nếu không $\\Phi=-\\infty$). Cực đại là $\\lambda\\ln\\sum_aq_ae^{u(a,\\theta)/\\lambda}$, chỉ đạt tại công thức logit với trọng số $q$. Cộng theo $\\theta$ được $J(q)$.",
+    "en": "For any $q\\in\\Delta(A)$,\n$$\\sum_{\\theta,a}\\mu(\\theta)P(a|\\theta)\\ln\\frac{P(a|\\theta)}{q_a}=I(P)+\\sum_ap_a\\ln\\frac{p_a}{q_a}\\ge I(P),$$\nwith equality if and only if $q=p$. So the problem in (a) is the maximum over **both** $P$ and $q$ of\n$$\\Phi(P,q)=\\sum_\\theta\\mu(\\theta)\\sum_aP(a|\\theta)\\Big[u(a,\\theta)-\\lambda\\ln\\frac{P(a|\\theta)}{q_a}\\Big].$$\nFix $q$. For each $\\theta$ this is the conjugate of entropy from the card on conjugates, exercise 3, applied to $u(a,\\theta)/\\lambda+\\ln q_a$ over the $a$ with $q_a>0$ (elsewhere $P(a|\\theta)=0$, otherwise $\\Phi=-\\infty$). The maximum is $\\lambda\\ln\\sum_aq_ae^{u(a,\\theta)/\\lambda}$, attained only at the logit formula with weights $q$. Summing over $\\theta$ gives $J(q)$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(b): trọng số.**",
+    "en": "**(b): the weights.**"
+   },
+   "argument": {
+    "vi": "$J$ liên tục trên $\\Delta(A)$ compact, nên có cực đại; $J$ lõm vì $\\ln$ lõm và biểu thức trong $\\ln$ tuyến tính. $\\partial J/\\partial q_a=\\lambda G_a(q)$. Với ràng buộc $q\\ge0$, $\\sum_aq_a=1$, điều kiện KKT, cần vì ràng buộc tuyến tính và đủ vì $J$ lõm, là: có $\\kappa$ với $G_a\\le\\kappa$, dấu bằng khi $q_a>0$. Nhưng $\\sum_aq_aG_a(q)=\\sum_\\theta\\mu(\\theta)=1$, nên $\\kappa=1$.\n\n*Nếu $P$ là nghiệm*, $(P,p)$ tối đa hóa $\\Phi$. Vậy $p$ là cực đại của $J$ và $P$ có dạng logit với trọng số $p$. *Ngược lại*, nếu $P$ có dạng logit với trọng số $p$ và $G_a(p)\\le1$ (dấu bằng khi $p_a>0$), thì $p$ tối đa hóa $J$ và $\\Phi(P,p)=J(p)=\\max\\Phi$. Với mọi cực đại $q$ của $J$, công thức logit có xác suất vô điều kiện $q_aG_a(q)=q_a$, nên trọng số và xác suất vô điều kiện đúng là một.",
+    "en": "$J$ is continuous on the compact set $\\Delta(A)$, so a maximum exists; $J$ is concave because $\\ln$ is concave and its argument is linear. $\\partial J/\\partial q_a=\\lambda G_a(q)$. Under $q\\ge0$, $\\sum_aq_a=1$, the KKT conditions, necessary because the constraints are linear and sufficient because $J$ is concave, say that some $\\kappa$ has $G_a\\le\\kappa$ with equality when $q_a>0$. But $\\sum_aq_aG_a(q)=\\sum_\\theta\\mu(\\theta)=1$, so $\\kappa=1$.\n\n*If $P$ is a solution*, $(P,p)$ maximizes $\\Phi$. So $p$ maximizes $J$ and $P$ is logit with weights $p$. *Conversely*, if $P$ is logit with weights $p$ and $G_a(p)\\le1$ (equality when $p_a>0$), then $p$ maximizes $J$ and $\\Phi(P,p)=J(p)=\\max\\Phi$. For every maximizer $q$ of $J$ the logit formula has unconditional probabilities $q_aG_a(q)=q_a$, so weights and unconditional probabilities are indeed the same."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(c).**",
+    "en": "**(c).**"
+   },
+   "argument": {
+    "vi": "Với bản sao $k'$ của $k$, $J$ chỉ phụ thuộc $p_k+p_{k'}$ và các $p_a$ khác. Vậy cực đại mới là cực đại cũ với $p_k$ được chia tùy ý, giá trị như nhau, và công thức logit chia $P(k|\\theta)$ theo cùng tỷ lệ.\n\nHậu nghiệm: $\\nu_a(\\theta)=\\mu(\\theta)P(a|\\theta)/p_a=\\mu(\\theta)e^{u(a,\\theta)/\\lambda}/\\sum_jp_je^{u(j,\\theta)/\\lambda}$. Lấy tỷ số theo $a,a'$ thì $\\mu(\\theta)$ và mẫu số triệt tiêu.",
+    "en": "With a copy $k'$ of $k$, $J$ depends only on $p_k+p_{k'}$ and on the other $p_a$. So the new maximizers are the old ones with $p_k$ split in any way, the value is the same, and the logit formula splits $P(k|\\theta)$ in the same proportion.\n\nPosteriors: $\\nu_a(\\theta)=\\mu(\\theta)P(a|\\theta)/p_a=\\mu(\\theta)e^{u(a,\\theta)/\\lambda}/\\sum_jp_je^{u(j,\\theta)/\\lambda}$. In the ratio for $a,a'$ both $\\mu(\\theta)$ and the denominator cancel."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(d).**",
+    "en": "**(d).**"
+   },
+   "argument": {
+    "vi": "Cho $S$ có $I(x;S)<\\infty$ (nếu vô hạn thì không tối ưu). $I(x;S)$ là kỳ vọng của entropy tương đối giữa phân phối của $x$ khi biết $S$ và phân phối ban đầu. Vì phân phối ban đầu là tích, entropy tương đối đó không nhỏ hơn tổng các entropy tương đối của từng tọa độ. Vậy $I(x;S)\\ge\\sum_iI(x_i;S)$.\n\nXét một tọa độ, bỏ chỉ số. Khi biết $S$, $x$ có trung bình $m'$ và phương sai $v'$. Log của tỷ số mật độ giữa $N(m',v')$ và $N(m,s^2)$ là đa thức bậc hai, nên trong mọi phân phối có $m',v'$, phân phối chuẩn có entropy tương đối nhỏ nhất so với $N(m,s^2)$, bằng $\\tfrac12\\big[\\tfrac{v'}{s^2}-1-\\ln\\tfrac{v'}{s^2}+\\tfrac{(m'-m)^2}{s^2}\\big]$. Lấy kỳ vọng và dùng $E(m'-m)^2=s^2-Ev'$, rồi Jensen:\n$$I(x;S)\\ge-\\tfrac12E\\ln\\frac{v'}{s^2}\\ge\\tfrac12\\ln\\frac{s^2}{v},\\qquad v=Ev'.$$\n$a=m'$ là tốt nhất, và sai số là $v\\le s^2$. Vậy mục tiêu không nhỏ hơn $\\sum_i\\big[w_iv_i+\\tfrac\\lambda2\\ln\\tfrac{s_i^2}{v_i}\\big]$. Đạo hàm theo $v_i$ là $w_i-\\tfrac\\lambda{2v_i}$, âm rồi dương, đổi dấu tại $\\tfrac\\lambda{2w_i}$; trên $(0,s_i^2]$ cực tiểu là $v_i$ đã nêu.\n\nĐạt được: tín hiệu $x_i+$ nhiễu chuẩn có độ chính xác $\\tfrac1{v_i}-\\tfrac1{s_i^2}\\ge0$, độc lập giữa các $i$, cho hậu nghiệm chuẩn với phương sai $v_i$ không đổi (thẻ Cập nhật Gauss, phần (d)), và mọi bất đẳng thức trên thành đẳng thức.",
+    "en": "Let $S$ have $I(x;S)<\\infty$ (an infinite value is not optimal). $I(x;S)$ is the expected relative entropy of the law of $x$ given $S$ with respect to the prior law. As the prior is a product, this relative entropy is at least the sum of the relative entropies of the coordinates. Hence $I(x;S)\\ge\\sum_iI(x_i;S)$.\n\nConsider one coordinate and drop the index. Given $S$, $x$ has mean $m'$ and variance $v'$. The log ratio of the densities of $N(m',v')$ and $N(m,s^2)$ is a quadratic polynomial, so among all laws with $m',v'$ the normal one has the smallest relative entropy with respect to $N(m,s^2)$, namely $\\tfrac12\\big[\\tfrac{v'}{s^2}-1-\\ln\\tfrac{v'}{s^2}+\\tfrac{(m'-m)^2}{s^2}\\big]$. Take expectations, use $E(m'-m)^2=s^2-Ev'$, and then Jensen:\n$$I(x;S)\\ge-\\tfrac12E\\ln\\frac{v'}{s^2}\\ge\\tfrac12\\ln\\frac{s^2}{v},\\qquad v=Ev'.$$\n$a=m'$ is best and the error is $v\\le s^2$. So the objective is at least $\\sum_i\\big[w_iv_i+\\tfrac\\lambda2\\ln\\tfrac{s_i^2}{v_i}\\big]$. Its derivative in $v_i$ is $w_i-\\tfrac\\lambda{2v_i}$, first negative and then positive, changing sign at $\\tfrac\\lambda{2w_i}$; on $(0,s_i^2]$ the minimum is the stated $v_i$.\n\nAttainment: signals $x_i$ plus normal noise with precision $\\tfrac1{v_i}-\\tfrac1{s_i^2}\\ge0$, independent across $i$, give normal posteriors with constant variance $v_i$ (card on Gaussian updating, part (d)), and all the inequalities above become equalities."
+   },
+   "uses": [
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Maćkowiak và Wiederholt (2009)",
+    "en": "Maćkowiak and Wiederholt (2009)"
+   },
+   "where": {
+    "vi": "Doanh nghiệp chia sự chú ý giữa điều kiện riêng và điều kiện chung của nền kinh tế. Theo (d), biến dao động mạnh được theo dõi trước. Vì điều kiện riêng dao động mạnh hơn nhiều, giá phản ứng nhanh với cú sốc riêng và chậm với cú sốc tiền tệ. Bài tập 3 dựng bản tĩnh.",
+    "en": "Firms divide attention between their own conditions and the state of the economy. By (d) the more volatile variable is tracked first. As firm-specific conditions are much more volatile, prices respond fast to them and slowly to monetary shocks. Exercise 3 builds a static version."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Sims (2003)",
+    "en": "Sims (2003)"
+   },
+   "where": {
+    "vi": "Sims đề xuất giới hạn thông tin tương hỗ như một nguồn quán tính chung cho tiêu dùng và giá. Trong bài toán bậc hai kiểu (d), hành động chỉ phản ứng với tỷ lệ $1-v/s^2$ của một thay đổi, giống như người đó quan sát có nhiễu; nhiễu này là lựa chọn, nên nó giảm khi biến dao động mạnh hơn.",
+    "en": "Sims proposed a limit on mutual information as a common source of inertia in consumption and prices. In a quadratic problem such as (d) the action responds to only the share $1-v/s^2$ of a change, as if it were observed with noise; the noise is a choice, so it shrinks when the variable becomes more volatile."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Chetty, Looney và Kroft (2009)",
+    "en": "Chetty, Looney and Kroft (2009)"
+   },
+   "where": {
+    "vi": "Ghi giá đã gồm thuế lên nhãn trong ba tuần làm cầu giảm khoảng $8\\%$. Người mua phản ứng thiếu với thuế không ghi trên nhãn. Hiện tượng gần với chú ý có hạn, nhưng bài báo đo một mức phản ứng cho trước, không giải bài toán chọn thông tin. Muốn đọc nó theo thẻ này phải giả thiết thêm: chi phí để biết thuế là bao nhiêu và niềm tin ban đầu về thuế là gì.",
+    "en": "Posting tax-inclusive prices for three weeks lowered demand by about $8\\%$. Shoppers underreact to a tax that is not on the tag. This resembles limited attention, but the paper measures a given degree of response and does not solve an information choice problem. Reading it through this card needs extra assumptions: what it costs to learn the tax and what the prior about it is."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Coi công thức ở (b) là logit thông thường.** $p_a$ là biến nội sinh. Khi giá, tập phương án hay niềm tin ban đầu thay đổi, $p$ thay đổi theo. Ước lượng logit với hằng số cố định rồi dự báo phản thực sẽ giữ nguyên thứ đáng lẽ phải đổi.",
+   "en": "**Taking the formula in (b) for ordinary logit.** $p_a$ is endogenous. When prices, the menu or the prior change, $p$ changes too. Estimating a logit with fixed constants and then predicting a counterfactual holds fixed what should move."
+  },
+  {
+   "vi": "**Kiểm tra $G_a=1$ cho các phương án được chọn rồi dừng.** Mọi tập con của $A$ đều cho một nghiệm như vậy khi chỉ xét tập con đó. Phải kiểm tra $G_a\\le1$ cho phương án **không** được chọn.",
+   "en": "**Checking $G_a=1$ for chosen options and stopping.** Every subset of $A$ yields such a solution when only that subset is considered. The condition $G_a\\le1$ must be checked for options that are **not** chosen."
+  },
+  {
+   "vi": "**Nghĩ rằng xác suất bằng $0$ nghĩa là phương án tệ ở mọi trạng thái.** Một phương án có thể là tốt nhất ở trạng thái hiếm mà vẫn không bao giờ được chọn, vì phát hiện trạng thái đó tốn hơn lợi ích thu được (bài tập 2).",
+   "en": "**Thinking that probability $0$ means bad in every state.** An option can be the best one in a rare state and still never be chosen, because detecting that state costs more than it brings (exercise 2)."
+  }
+ ],
+ "prereqs": [
+  "blackwell-information",
+  "gaussian-bayes",
+  "convex-conjugate"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "**Đoán trạng thái.** Hai trạng thái, $\\mu=\\mu(\\theta_1)$. $A$ được $1$ ở $\\theta_1$, $B$ được $1$ ở $\\theta_2$, ngoài ra $0$. Đặt $\\bar\\nu=\\frac{e^{1/\\lambda}}{1+e^{1/\\lambda}}$. (a) Chứng minh khi cả hai được chọn, hậu nghiệm của $\\theta_1$ là $\\bar\\nu$ sau $A$ và $1-\\bar\\nu$ sau $B$. (b) Tìm $p_A$ và các $\\mu$ mà người đó không học gì. (c) $\\lambda=1/\\ln3$, $\\mu=0{,}6$: tính $p_A$, $P(A|\\theta)$, $I$ và giá trị.",
+    "en": "**Guessing the state.** Two states, $\\mu=\\mu(\\theta_1)$. $A$ pays $1$ in $\\theta_1$, $B$ pays $1$ in $\\theta_2$, and $0$ otherwise. Let $\\bar\\nu=\\frac{e^{1/\\lambda}}{1+e^{1/\\lambda}}$. (a) Show that when both are chosen, the posterior of $\\theta_1$ is $\\bar\\nu$ after $A$ and $1-\\bar\\nu$ after $B$. (b) Find $p_A$ and the $\\mu$ at which nothing is learned. (c) $\\lambda=1/\\ln3$, $\\mu=0.6$: compute $p_A$, $P(A|\\theta)$, $I$ and the value."
+   },
+   "hints": [
+    {
+     "vi": "Dùng tỷ số ở (c) cho hai trạng thái, rồi trung bình của hậu nghiệm bằng $\\mu$.",
+     "en": "Use the ratio in (c) for both states, then the mean of the posteriors equals $\\mu$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Gọi $x,y$ là hậu nghiệm của $\\theta_1$ sau $A$, $B$. (c) cho $x=e^{1/\\lambda}y$ và $1-y=e^{1/\\lambda}(1-x)$. Giải ra $x=\\bar\\nu$, $y=1-\\bar\\nu$.\n\n(b) $p_A\\bar\\nu+(1-p_A)(1-\\bar\\nu)=\\mu$ cho $p_A=\\dfrac{\\mu-(1-\\bar\\nu)}{2\\bar\\nu-1}$, trong $(0,1)$ khi và chỉ khi $1-\\bar\\nu<\\mu<\\bar\\nu$. Ngoài khoảng đó không học gì: với $p_A=1$, $G_B=\\mu e^{-1/\\lambda}+(1-\\mu)e^{1/\\lambda}\\le1\\iff\\mu\\ge\\bar\\nu$.\n\n(c) $\\bar\\nu=0{,}75$. $p_A=\\frac{0{,}35}{0{,}5}=0{,}7$. $P(A|\\theta_1)=\\frac{0{,}7\\cdot0{,}75}{0{,}6}=0{,}875$, $P(A|\\theta_2)=\\frac{0{,}7\\cdot0{,}25}{0{,}4}=0{,}4375$. $I=H(0{,}6)-H(0{,}75)=0{,}673-0{,}562=0{,}111$. Giá trị $0{,}75-0{,}91\\cdot0{,}111=0{,}649$, so với $0{,}6$ khi không học.",
+    "en": "(a) Let $x,y$ be the posteriors of $\\theta_1$ after $A$ and $B$. (c) gives $x=e^{1/\\lambda}y$ and $1-y=e^{1/\\lambda}(1-x)$. Solving, $x=\\bar\\nu$ and $y=1-\\bar\\nu$.\n\n(b) $p_A\\bar\\nu+(1-p_A)(1-\\bar\\nu)=\\mu$ gives $p_A=\\dfrac{\\mu-(1-\\bar\\nu)}{2\\bar\\nu-1}$, which lies in $(0,1)$ if and only if $1-\\bar\\nu<\\mu<\\bar\\nu$. Outside nothing is learned: with $p_A=1$, $G_B=\\mu e^{-1/\\lambda}+(1-\\mu)e^{1/\\lambda}\\le1\\iff\\mu\\ge\\bar\\nu$.\n\n(c) $\\bar\\nu=0.75$. $p_A=\\frac{0.35}{0.5}=0.7$. $P(A|\\theta_1)=\\frac{0.7\\cdot0.75}{0.6}=0.875$, $P(A|\\theta_2)=\\frac{0.7\\cdot0.25}{0.4}=0.4375$. $I=H(0.6)-H(0.75)=0.673-0.562=0.111$. The value is $0.75-0.91\\cdot0.111=0.649$, against $0.6$ without learning."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Thêm một phương án làm phương án cũ được chọn nhiều hơn.** $\\lambda=\\tfrac12$, $\\mu(\\theta_1)=0{,}75$. $B$ được $1$ ở $\\theta_2$, $0$ ở $\\theta_1$. $C$ chắc chắn được $\\tfrac12$. (a) Tập $\\{B,C\\}$: chứng minh $C$ luôn được chọn. (b) Thêm $A$, được $1$ ở $\\theta_1$, $0$ ở $\\theta_2$. Tìm nghiệm. (c) Vì sao điều này không thể xảy ra trong mô hình lợi ích ngẫu nhiên?",
+    "en": "**Adding an option raises the choice of an old one.** $\\lambda=\\tfrac12$, $\\mu(\\theta_1)=0.75$. $B$ pays $1$ in $\\theta_2$ and $0$ in $\\theta_1$. $C$ pays $\\tfrac12$ for sure. (a) Menu $\\{B,C\\}$: show that $C$ is always chosen. (b) Add $A$, which pays $1$ in $\\theta_1$ and $0$ in $\\theta_2$. Find the solution. (c) Why can this not happen in a random utility model?"
+   },
+   "hints": [
+    {
+     "vi": "Thử $p_C=1$ ở (a) và $p_C=0$ ở (b), rồi kiểm tra $G$.",
+     "en": "Try $p_C=1$ in (a) and $p_C=0$ in (b), then check $G$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Với $p_C=1$: $G_B=0{,}75e^{-1}+0{,}25e=0{,}2759+0{,}6796=0{,}9555\\le1$. Vậy đó là nghiệm. Nó duy nhất: $J$ lõm và đạo hàm của nó khi chuyển trọng số từ $C$ sang $B$ tại điểm này âm chặt.\n\n(b) Thử $p_C=0$. Bài tập 1 với $\\bar\\nu=\\frac{e^2}{1+e^2}=0{,}881$: $p_A=\\frac{0{,}75-0{,}119}{0{,}762}=0{,}828$, $p_B=0{,}172$. Kiểm tra $C$: mẫu số ở $\\theta_1$ là $0{,}828e^2+0{,}172=6{,}29$, ở $\\theta_2$ là $0{,}828+0{,}172e^2=2{,}10$, nên $G_C=\\frac{0{,}75e}{6{,}29}+\\frac{0{,}25e}{2{,}10}=0{,}65\\le1$. Đúng là nghiệm. $B$ đi từ $0$ lên $0{,}172$.\n\n(c) Trong mô hình lợi ích ngẫu nhiên (không có hòa), $B$ được chọn khi lợi ích của nó lớn nhất. Thêm $A$ chỉ làm sự kiện đó hẹp lại. Ở đây $A$ làm việc tìm hiểu trạng thái trở nên đáng giá, và đã tìm hiểu thì đôi khi thấy nên chọn $B$.",
+    "en": "(a) With $p_C=1$: $G_B=0.75e^{-1}+0.25e=0.2759+0.6796=0.9555\\le1$. So this is a solution. It is unique: $J$ is concave and its derivative when weight moves from $C$ to $B$ at this point is strictly negative.\n\n(b) Try $p_C=0$. Exercise 1 with $\\bar\\nu=\\frac{e^2}{1+e^2}=0.881$ gives $p_A=\\frac{0.75-0.119}{0.762}=0.828$, $p_B=0.172$. Check $C$: the denominator is $0.828e^2+0.172=6.29$ in $\\theta_1$ and $0.828+0.172e^2=2.10$ in $\\theta_2$, so $G_C=\\frac{0.75e}{6.29}+\\frac{0.25e}{2.10}=0.65\\le1$. This is a solution. $B$ goes from $0$ to $0.172$.\n\n(c) In a random utility model (without ties) $B$ is chosen when its utility is the largest. Adding $A$ can only shrink that event. Here $A$ makes it worthwhile to learn about the state, and learning sometimes reveals that $B$ is right."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Chia sự chú ý.** Một doanh nghiệp theo dõi cú sốc chung $x_1\\sim N(0,1)$ và cú sốc riêng $x_2\\sim N(0,100)$, độc lập, bằng hai hoạt động tách biệt: tín hiệu về $x_1$ và $x_2$ độc lập với nhau. Nó tối thiểu hóa $v_1+v_2$ với hạn mức $\\tfrac12\\ln\\frac1{v_1}+\\tfrac12\\ln\\frac{100}{v_2}\\le K$ nat. (a) Tìm nghiệm theo $K$. Từ $K$ nào thì nó chú ý tới cú sốc chung? (b) Giá đặt là $a_1+a_2$ với $a_i=E[x_i|S]$. Tính hệ số phản ứng với từng cú sốc khi $K=3$. (c) Cũng $K=3$, phương sai của $x_2$ tăng lên $400$. Phản ứng với cú sốc chung thay đổi thế nào?",
+    "en": "**Allocating attention.** A firm tracks an aggregate shock $x_1\\sim N(0,1)$ and its own shock $x_2\\sim N(0,100)$, independent, through two separate activities: the signals about $x_1$ and $x_2$ are independent. It minimizes $v_1+v_2$ subject to a capacity $\\tfrac12\\ln\\frac1{v_1}+\\tfrac12\\ln\\frac{100}{v_2}\\le K$ nats. (a) Find the solution as a function of $K$. From which $K$ on does it attend to the aggregate shock? (b) The price is $a_1+a_2$ with $a_i=E[x_i|S]$. Compute the response to each shock at $K=3$. (c) Still $K=3$, the variance of $x_2$ rises to $400$. How does the response to the aggregate shock change?"
+   },
+   "hints": [
+    {
+     "vi": "Nhân tử của hạn mức là $\\lambda$, và (d) cho $v_i=\\min\\{s_i^2,\\lambda/2\\}$: cùng một mực nước.",
+     "en": "The multiplier of the capacity is $\\lambda$, and (d) gives $v_i=\\min\\{s_i^2,\\lambda/2\\}$: a common water level."
+    },
+    {
+     "vi": "$\\operatorname{Cov}(a_i,x_i)=s_i^2-v_i$.",
+     "en": "$\\operatorname{Cov}(a_i,x_i)=s_i^2-v_i$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Bài toán lồi theo $\\ln v_i$, nên điều kiện bậc nhất là đủ. Khi mực nước $\\lambda/2\\ge1$: $v_1=1$, $v_2=100e^{-2K}$. Điều này đúng khi $100e^{-2K}\\ge1$, tức $K\\le\\ln10=2{,}30$. Khi $K>\\ln10$: $v_1=v_2=v$ với $\\ln\\frac{100}{v^2}=2K$, $v=10e^{-K}$.\n\n(b) $v=10e^{-3}=0{,}498$. Hệ số phản ứng $1-v_i/s_i^2$: $0{,}50$ với cú sốc chung, $0{,}995$ với cú sốc riêng.\n\n(c) $v=20e^{-3}=0{,}996$. Hệ số với cú sốc chung là $0{,}004$. Môi trường riêng biến động hơn kéo sự chú ý đi, và giá gần như không phản ứng với cú sốc chung. Với giá $\\lambda$ cố định thay cho hạn mức thì $v_1$ không đổi: chỗ này hai cách mô hình hóa cho kết luận khác nhau.",
+    "en": "(a) The problem is convex in $\\ln v_i$, so first-order conditions suffice. When the water level $\\lambda/2\\ge1$: $v_1=1$, $v_2=100e^{-2K}$. This holds when $100e^{-2K}\\ge1$, that is $K\\le\\ln10=2.30$. For $K>\\ln10$: $v_1=v_2=v$ with $\\ln\\frac{100}{v^2}=2K$, $v=10e^{-K}$.\n\n(b) $v=10e^{-3}=0.498$. The responses $1-v_i/s_i^2$ are $0.50$ to the aggregate shock and $0.995$ to the firm's own shock.\n\n(c) $v=20e^{-3}=0.996$. The response to the aggregate shock is $0.004$. A more volatile firm-specific environment draws attention away, and the price hardly responds to the aggregate shock. With a fixed price $\\lambda$ instead of a capacity $v_1$ would not change: here the two ways of modelling give different conclusions."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "matejka-mckay-2015",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1; Corollary 2; Proposition 4 (duplicates); Proposition 6 (author version)",
+   "pdf_page": 9,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "caplin-dean-leahy-2017",
+   "ch": "",
+   "section": "5.3",
+   "result": "Necessary and sufficient conditions, equation (10)",
+   "pdf_page": null,
+   "printed_page": 19,
+   "status": "verified"
+  },
+  {
+   "source_id": "hebert-woodford-2021",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "mackowiak-wiederholt-2009",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "chetty-looney-kroft-2009",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "sims-2003",
+   "ch": "",
+   "section": "",
+   "result": "Mutual information as a constraint",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "caplin-dean-2015",
+   "ch": "",
+   "section": "",
+   "result": "Revealed preference tests",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\lambda$",
+   "meaning": {
+    "vi": "giá của một nat thông tin, hoặc nhân tử của hạn mức thông tin",
+    "en": "price of one nat of information, or multiplier of the information capacity"
+   }
+  },
+  {
+   "symbol": "$p_a,\\ G_a$",
+   "meaning": {
+    "vi": "xác suất vô điều kiện của $a$, và đạo hàm của $J/\\lambda$ theo $p_a$",
+    "en": "unconditional probability of $a$, and the derivative of $J/\\lambda$ in $p_a$"
+   }
+  },
+  {
+   "symbol": "$\\nu_a$",
+   "meaning": {
+    "vi": "hậu nghiệm khi $a$ được chọn",
+    "en": "posterior when $a$ is chosen"
+   }
+  }
+ ],
+ "viz": "rational-inattention"
+}

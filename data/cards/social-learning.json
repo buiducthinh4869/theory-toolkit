@@ -1,0 +1,406 @@
+{
+ "id": "social-learning",
+ "layer": 2,
+ "module": "2.12",
+ "order": 4,
+ "title": {
+  "vi": "Học từ người khác: thác thông tin và bầy đàn",
+  "en": "Learning from others: information cascades and herds"
+ },
+ "hook": {
+  "vi": "Hai quán ăn cạnh nhau, một quán đông, một quán vắng. Khách mới vào quán đông, dù bạn của họ khuyên quán kia. Từng người đều hợp lý. Cả phố có thể cùng sai không?",
+  "en": "Two restaurants stand side by side, one full and one empty. A newcomer joins the full one although a friend recommended the other. Each person is being rational. Can the whole street be wrong together?"
+ },
+ "intuition": {
+  "vi": "Hành động của người đi trước là tin tức về những gì họ biết. Khi vài người đầu làm giống nhau, tin tức đó nặng hơn thông tin riêng của người kế tiếp, nên người này làm theo. Nhưng khi đó hành động của họ không còn nói gì về thông tin riêng. Từ đây, dù thêm một nghìn người, không ai học thêm được gì.\n\nVấn đề là một ngoại ứng: ai cũng dùng thông tin của người trước, không ai được trả công vì để lại thông tin cho người sau. Có hai lối thoát. Nếu đôi khi có người nắm bằng chứng rất mạnh, họ sẽ đi ngược đám đông và mọi người học tiếp. Nếu mọi người chia sẻ điều họ biết chứ không chỉ điều họ làm, thông tin cộng dồn bình thường.",
+  "en": "The actions of predecessors are news about what they know. When the first few people do the same thing, that news outweighs the next person's own information, so that person follows. But then their action no longer says anything about their information. From here on a thousand more people add nothing.\n\nThe problem is an externality: everyone uses the information of those before, and nobody is rewarded for leaving information to those after. There are two ways out. If someone occasionally holds very strong evidence, they go against the crowd and learning continues. If people share what they know and not only what they do, information adds up as usual."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "mô hình tuần tự",
+    "en": "sequential model"
+   },
+   "text": {
+    "vi": "Trạng thái $\\theta\\in\\{H,L\\}$, chọn một lần. Người $t=1,2,\\dots$ thấy tín hiệu riêng $s_t$ (độc lập, cùng phân phối khi biết $\\theta$) và mọi hành động trước đó, rồi chọn $a_t\\in\\{0,1\\}$. $a=1$ được $1$ ở $H$, $-1$ ở $L$; $a=0$ được $0$. **Niềm tin công khai** $\\pi_t=P(H|a_1,\\dots,a_{t-1})$, $\\pi_1\\in(0,1)$.",
+    "en": "The state $\\theta\\in\\{H,L\\}$ is drawn once. Person $t=1,2,\\dots$ sees a private signal $s_t$ (independent and identically distributed given $\\theta$) and all earlier actions, and chooses $a_t\\in\\{0,1\\}$. $a=1$ pays $1$ in $H$ and $-1$ in $L$; $a=0$ pays $0$. The **public belief** is $\\pi_t=P(H|a_1,\\dots,a_{t-1})$, $\\pi_1\\in(0,1)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "niềm tin riêng",
+    "en": "private belief"
+   },
+   "text": {
+    "vi": "$p_t=P(H|s_t)$ tính với xác suất ban đầu $\\tfrac12$. $F_H,F_L$ là phân phối của $p_t$ khi biết $\\theta$, nên $dF_H(p)=\\frac p{1-p}dF_L(p)$. Giả sử $p_t\\in(0,1)$ và không hằng. $[\\underline p,\\bar p]$ là đoạn nhỏ nhất chứa giá của phân phối; $\\underline p<\\tfrac12<\\bar p$. Niềm tin riêng **không bị chặn** nếu $\\underline p=0$, $\\bar p=1$; **bị chặn** nếu $0<\\underline p$, $\\bar p<1$.",
+    "en": "$p_t=P(H|s_t)$ computed with prior $\\tfrac12$. $F_H,F_L$ are its distributions given $\\theta$, so $dF_H(p)=\\frac p{1-p}dF_L(p)$. Assume $p_t\\in(0,1)$ and not constant. $[\\underline p,\\bar p]$ is the smallest interval containing the support; $\\underline p<\\tfrac12<\\bar p$. Private beliefs are **unbounded** if $\\underline p=0$, $\\bar p=1$, and **bounded** if $0<\\underline p$, $\\bar p<1$."
+   }
+  },
+  {
+   "term": {
+    "vi": "thác và bầy đàn",
+    "en": "cascade and herd"
+   },
+   "text": {
+    "vi": "**Thác thông tin** tại $t$: người $t$ chọn cùng một hành động với mọi tín hiệu có thể có. **Bầy đàn**: từ một lúc nào đó mọi người chọn giống nhau.",
+    "en": "An **information cascade** at $t$: person $t$ chooses the same action for every possible signal. A **herd**: from some date on everyone chooses the same."
+   }
+  },
+  {
+   "term": {
+    "vi": "học kiểu DeGroot",
+    "en": "DeGroot learning"
+   },
+   "text": {
+    "vi": "$n$ người có ý kiến ban đầu $x(0)\\in\\mathbb{R}^n$ và mỗi kỳ lấy trung bình của những người mình nghe: $x(t+1)=Tx(t)$, $T\\ge0$, mỗi hàng có tổng $1$.",
+    "en": "$n$ people have initial opinions $x(0)\\in\\mathbb{R}^n$ and each period average those they listen to: $x(t+1)=Tx(t)$, $T\\ge0$, rows summing to $1$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Tín hiệu nhị phân.** $\\pi_1=\\tfrac12$, tín hiệu đúng với xác suất $q\\in(\\tfrac12,1)$, ai bàng quan thì theo tín hiệu của mình. Thác bắt đầu với xác suất $1$; xác suất chưa có thác sau $2n$ người là $(2q(1-q))^n$; số người trung bình trước khi thác bắt đầu là $\\frac2{q^2+(1-q)^2}$. Xác suất thác sai là\n$$\\frac{(1-q)^2}{q^2+(1-q)^2}.$$\n\n(b) **Smith và Sørensen.** Trong mô hình chung, ai bàng quan thì chọn $1$, và $\\pi_1\\in(1-\\bar p,1-\\underline p)$, tức người đầu tiên không ở trong thác. $\\pi_t$ là martingale và hội tụ hầu chắc chắn về một $\\pi_\\infty$.\n\n(i) Niềm tin riêng không bị chặn: $\\pi_\\infty=1$ hầu chắc chắn khi $\\theta=H$, và $\\pi_\\infty=0$ khi $\\theta=L$. Học được trọn vẹn.\n\n(ii) Niềm tin riêng bị chặn: có $\\underline\\pi>0$, $\\bar\\pi<1$ với $\\underline\\pi\\le\\pi_t\\le\\bar\\pi$ với mọi $t$, và khi $\\theta=H$ thì $P(\\pi_\\infty\\le1-\\bar p)>0$. Không bao giờ học được trọn vẹn, và với xác suất dương niềm tin dừng ở phía sai.\n\n(c) **Lật ngược và mong manh.** Sau $a_t=1$ thì $\\pi_{t+1}\\ge\\tfrac12$; sau $a_t=0$ thì $\\pi_{t+1}\\le\\tfrac12$. Vì vậy ở (i) có bầy đàn đúng với xác suất $1$. Trong mô hình (a), dù thác đã dài bao nhiêu, một tín hiệu công khai ngược chiều có cùng độ chính xác $q$ là đủ để người kế tiếp lại theo tín hiệu riêng.\n\n(d) **DeGroot.** Nếu $T$ bất khả quy và phi chu kỳ thì mọi $x_i(t)\\to\\sum_j\\omega_jx_j(0)$, với $\\omega\\gg0$ duy nhất thỏa $\\omega T=\\omega$, $\\sum_j\\omega_j=1$. Xét một dãy mạng như vậy, cỡ $n\\to\\infty$, với $x_j(0)=\\theta+\\varepsilon_j$, $\\varepsilon_j$ độc lập, trung bình $0$, $|\\varepsilon_j|\\le M$, phương sai $\\ge\\underline\\sigma^2>0$. Đồng thuận hội tụ theo xác suất về $\\theta$ khi và chỉ khi $\\max_j\\omega_j^{(n)}\\to0$ (Golub và Jackson 2010).",
+  "en": "(a) **Binary signals.** $\\pi_1=\\tfrac12$, the signal is right with probability $q\\in(\\tfrac12,1)$, and an indifferent person follows their own signal. A cascade starts with probability $1$; the probability of no cascade after $2n$ people is $(2q(1-q))^n$; the average number of people before it starts is $\\frac2{q^2+(1-q)^2}$. The probability of a wrong cascade is\n$$\\frac{(1-q)^2}{q^2+(1-q)^2}.$$\n\n(b) **Smith and Sørensen.** In the general model let an indifferent person choose $1$ and let $\\pi_1\\in(1-\\bar p,1-\\underline p)$, so that the first person is not in a cascade. $\\pi_t$ is a martingale and converges almost surely to some $\\pi_\\infty$.\n\n(i) Unbounded private beliefs: $\\pi_\\infty=1$ almost surely when $\\theta=H$ and $\\pi_\\infty=0$ when $\\theta=L$. Learning is complete.\n\n(ii) Bounded private beliefs: there are $\\underline\\pi>0$, $\\bar\\pi<1$ with $\\underline\\pi\\le\\pi_t\\le\\bar\\pi$ for all $t$, and when $\\theta=H$, $P(\\pi_\\infty\\le1-\\bar p)>0$. Learning is never complete, and with positive probability beliefs stop on the wrong side.\n\n(c) **Overturning and fragility.** After $a_t=1$, $\\pi_{t+1}\\ge\\tfrac12$; after $a_t=0$, $\\pi_{t+1}\\le\\tfrac12$. Hence in case (i) there is a correct herd with probability $1$. In the model of (a), however long a cascade has lasted, one public signal of the same precision $q$ in the opposite direction is enough to make the next person follow their own signal again.\n\n(d) **DeGroot.** If $T$ is irreducible and aperiodic, every $x_i(t)\\to\\sum_j\\omega_jx_j(0)$, where $\\omega\\gg0$ is the unique vector with $\\omega T=\\omega$, $\\sum_j\\omega_j=1$. Take a sequence of such networks of size $n\\to\\infty$ with $x_j(0)=\\theta+\\varepsilon_j$, $\\varepsilon_j$ independent, mean $0$, $|\\varepsilon_j|\\le M$, variance $\\ge\\underline\\sigma^2>0$. The consensus converges in probability to $\\theta$ if and only if $\\max_j\\omega_j^{(n)}\\to0$ (Golub and Jackson 2010)."
+ },
+ "conditions": [
+  {
+   "viz_key": "bounded",
+   "cond": {
+    "vi": "Tín hiệu riêng có sức mạnh bị chặn (cho thác)",
+    "en": "Private signals have bounded strength (for cascades)"
+   },
+   "role": {
+    "vi": "Khi niềm tin công khai đủ mạnh, không tín hiệu riêng nào lật được nó. Khi đó hành động ngừng mang thông tin.",
+    "en": "When the public belief is strong enough, no private signal can overturn it. Actions then stop carrying information."
+   },
+   "counterexample": {
+    "vi": "$p_t$ có mật độ $2p$ khi $H$ và $2(1-p)$ khi $L$ trên $(0,1)$. Người ở $\\pi$ chọn $1$ khi $p\\ge1-\\pi$, với xác suất $1-(1-\\pi)^2$ khi $H$ và $\\pi^2$ khi $L$. Bayes cho $\\pi'=\\frac{2-\\pi}{3-2\\pi}$ sau hành động $1$ và $\\pi'=\\frac\\pi{1+2\\pi}$ sau hành động $0$. Từ $\\tfrac12$: $0{,}75$ hoặc $0{,}25$. Hành động luôn mang thông tin, không bao giờ có thác, và niềm tin về đúng sự thật.",
+    "en": "$p_t$ has density $2p$ in $H$ and $2(1-p)$ in $L$ on $(0,1)$. A person at $\\pi$ chooses $1$ when $p\\ge1-\\pi$, with probability $1-(1-\\pi)^2$ in $H$ and $\\pi^2$ in $L$. Bayes' rule gives $\\pi'=\\frac{2-\\pi}{3-2\\pi}$ after action $1$ and $\\pi'=\\frac\\pi{1+2\\pi}$ after action $0$. From $\\tfrac12$: $0.75$ or $0.25$. Actions always carry information, there is never a cascade, and beliefs converge to the truth."
+   },
+   "weaker": {
+    "vi": "Bị chặn không buộc phải có thác sau hữu hạn người khi phân phối tín hiệu liên tục: niềm tin có thể chỉ tiến dần tới vùng thác, và chỉ có bầy đàn. Kết luận (ii) vẫn đúng. Nếu chỉ một phía không bị chặn, ví dụ $\\bar p=1$ nhưng $\\underline p>0$: khi $\\theta=H$, cuối cùng ai cũng chọn đúng nhưng $\\pi_\\infty<1$; khi $\\theta=L$, bầy đàn sai vẫn có xác suất dương.",
+    "en": "Boundedness does not force a cascade after finitely many people when signals have a continuous distribution: beliefs may only approach the cascade region, and there is only a herd. Conclusion (ii) still holds. If only one side is unbounded, for example $\\bar p=1$ but $\\underline p>0$: when $\\theta=H$ everyone eventually chooses correctly but $\\pi_\\infty<1$, and when $\\theta=L$ a wrong herd still has positive probability."
+   }
+  },
+  {
+   "viz_key": "actions",
+   "cond": {
+    "vi": "Người sau chỉ thấy hành động, không thấy tín hiệu",
+    "en": "Followers see actions, not signals"
+   },
+   "role": {
+    "vi": "Hành động là một bản tóm tắt thô của niềm tin. Phần bị mất chính là thứ làm học dừng lại.",
+    "en": "An action is a coarse summary of a belief. What is lost is exactly what stops learning."
+   },
+   "counterexample": {
+    "vi": "$q=0{,}6$. Khi chỉ thấy hành động, xác suất sai về lâu dài là $\\frac{0{,}16}{0{,}52}=0{,}308$. Nếu thấy mọi tín hiệu trước đó, người thứ $101$ sai với xác suất $0{,}021$, và xác suất này về $0$ theo luật số lớn.",
+    "en": "$q=0.6$. When only actions are seen, the long-run probability of error is $\\frac{0.16}{0.52}=0.308$. If all earlier signals are seen, person $101$ errs with probability $0.021$, and this tends to $0$ by the law of large numbers."
+   },
+   "weaker": {
+    "vi": "Nếu tập hành động đủ mịn để hành động tối ưu cho biết đúng hậu nghiệm, ví dụ chọn $a\\in\\mathbb{R}$ tối thiểu hóa $E(1_H-a)^2$, thì thấy hành động cũng như thấy tín hiệu.",
+    "en": "If the action set is fine enough for the optimal action to reveal the posterior, for example $a\\in\\mathbb{R}$ minimizing $E(1_H-a)^2$, seeing actions is as good as seeing signals."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mọi người có cùng lợi ích, và lợi ích không phụ thuộc số người đã chọn",
+    "en": "Everyone has the same payoffs, which do not depend on how many chose before"
+   },
+   "role": {
+    "vi": "Giữ cho mọi tương tác chỉ đi qua thông tin.",
+    "en": "It keeps information as the only channel of interaction."
+   },
+   "counterexample": {
+    "vi": "Tài sản đáng $1$ ở $H$, $0$ ở $L$, bán với giá $\\pi_t$. Người có tín hiệu tốt luôn thấy giá thấp hơn niềm tin của mình và mua; người có tín hiệu xấu luôn bán. Giá đi theo đám đông nên không bao giờ có thác (bài tập 3).",
+    "en": "An asset is worth $1$ in $H$ and $0$ in $L$ and trades at price $\\pi_t$. A person with a good signal always finds the price below their belief and buys; a person with a bad signal always sells. The price follows the crowd, so there is never a cascade (exercise 3)."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$\\max_j\\omega_j\\to0$ (cho (d))",
+    "en": "$\\max_j\\omega_j\\to0$ (for (d))"
+   },
+   "role": {
+    "vi": "Không ai giữ một phần cố định của ý kiến chung khi xã hội lớn lên.",
+    "en": "Nobody keeps a fixed share of the common opinion as society grows."
+   },
+   "counterexample": {
+    "vi": "Mạng hình sao: một người ở tâm nối với $n-1$ người kia, ai cũng nghe cả chính mình với trọng số bằng nhau. $\\omega$ của tâm là $\\frac n{3n-2}\\to\\tfrac13$. Sai số của tâm giữ nguyên một phần ba trong đồng thuận, dù $n$ lớn bao nhiêu.",
+    "en": "A star: one person at the centre is linked to $n-1$ others, and everyone also listens to themselves with equal weight. The $\\omega$ of the centre is $\\frac n{3n-2}\\to\\tfrac13$. One third of the centre's error stays in the consensus however large $n$ is."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Trước khi có thác, hành động cho biết tín hiệu, nên hiệu số tín hiệu là một bước ngẫu nhiên dừng khi chạm $\\pm2$. (b) Martingale hội tụ; nơi nó dừng phải là nơi hành động không còn thông tin, vì nếu còn thì niềm tin cứ nhảy. Với niềm tin riêng không bị chặn, nơi đó chỉ là $0$ và $1$. (d) là định lý hội tụ của chuỗi Markov, đọc theo cột.",
+  "en": "(a) Before a cascade actions reveal signals, so the difference in signals is a random walk stopped at $\\pm2$. (b) The martingale converges; where it stops, actions must carry no information, for otherwise beliefs keep jumping. With unbounded private beliefs these places are only $0$ and $1$. (d) is the convergence theorem for Markov chains read by columns."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**(a).**",
+    "en": "**(a).**"
+   },
+   "argument": {
+    "vi": "Gọi $d$ là số tín hiệu tốt trừ số tín hiệu xấu suy ra từ các hành động. Tỷ số cược của hậu nghiệm là $(\\frac q{1-q})^{d\\pm1}$, dấu theo tín hiệu riêng. Khi $d=0$ hoặc $\\pm1$, người đó theo tín hiệu của mình (tại $d=1$ với tín hiệu xấu là bàng quan), nên hành động cho biết tín hiệu. Khi $d=2$, tín hiệu xấu vẫn để lại tỷ số cược $\\frac q{1-q}>1$: ai cũng chọn $1$, hành động không cho biết gì và $d$ đứng yên. Tương tự với $d=-2$.\n\nXuất phát từ $d=0$, xét từng cặp người. Khi $\\theta=H$, sau một cặp, $d=2$ với xác suất $q^2$, $d=-2$ với xác suất $(1-q)^2$, và về $0$ với xác suất $r=2q(1-q)<1$. Các cặp độc lập. Vậy chưa có thác sau $n$ cặp với xác suất $r^n\\to0$. Số cặp cần có phân phối hình học với trung bình $\\frac1{1-r}$, $1-r=q^2+(1-q)^2$. Thác sai có xác suất $\\sum_{n\\ge0}r^n(1-q)^2=\\frac{(1-q)^2}{1-r}$. Trường hợp $L$ đối xứng.",
+    "en": "Let $d$ be the number of good minus bad signals inferred from actions. The posterior odds are $(\\frac q{1-q})^{d\\pm1}$, the sign given by the private signal. For $d=0$ or $\\pm1$ the person follows their own signal (at $d=1$ with a bad signal they are indifferent), so the action reveals it. For $d=2$ a bad signal still leaves odds $\\frac q{1-q}>1$: everyone chooses $1$, the action reveals nothing and $d$ stays put. The case $d=-2$ is analogous.\n\nStart from $d=0$ and take people in pairs. When $\\theta=H$, after one pair $d=2$ with probability $q^2$, $d=-2$ with probability $(1-q)^2$, and $d$ is back at $0$ with probability $r=2q(1-q)<1$. Pairs are independent. So there is no cascade after $n$ pairs with probability $r^n\\to0$. The number of pairs needed is geometric with mean $\\frac1{1-r}$, $1-r=q^2+(1-q)^2$. A wrong cascade has probability $\\sum_{n\\ge0}r^n(1-q)^2=\\frac{(1-q)^2}{1-r}$. The case $L$ is symmetric."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(b): hội tụ và bước nhảy.**",
+    "en": "**(b): convergence and jumps.**"
+   },
+   "argument": {
+    "vi": "$\\pi_t=E[1_H|a_1,\\dots,a_{t-1}]$ là martingale bị chặn, nên hội tụ (thẻ Martingale, phần (c)). Khi $\\theta=H$, $\\ell_t=\\frac{1-\\pi_t}{\\pi_t}$ cũng là martingale: $\\ell_{t+1}=\\ell_t\\frac{P_L(a_t)}{P_H(a_t)}$, và $\\sum_aP_H(a)\\frac{P_L(a)}{P_H(a)}=1$ (hai xác suất này cùng dương hoặc cùng bằng $0$). $\\ell_t\\ge0$ nên $\\ell_t$ hội tụ về một số hữu hạn: khi $\\theta=H$, $\\pi_\\infty\\ne0$ hầu chắc chắn.\n\nNgười ở $\\pi$ chọn $1$ khi $\\frac p{1-p}\\cdot\\frac\\pi{1-\\pi}\\ge1$, tức $p\\ge c=1-\\pi$. Đặt $A(c)=P_H(p\\ge c)$, $B(c)=P_L(p\\ge c)$. Vì $dF_H-dF_L=\\frac{2p-1}{1-p}dF_L$, hiệu $A-B=\\int_{p\\ge c}\\frac{2p-1}{1-p}dF_L=\\int_{p<c}\\frac{1-2p}{1-p}dF_L$ không giảm theo $c$ tới $\\tfrac12$ rồi không tăng. Với $c\\in(\\underline p,\\bar p)$ nó dương: dùng tích phân thứ hai nếu $c\\le\\tfrac12$, thứ nhất nếu $c>\\tfrac12$. Vậy trên mỗi đoạn compact $K\\subset(\\underline p,\\bar p)$ có $\\delta>0$ với $A-B\\ge\\delta$. Ở đó, khi $\\theta=H$, hành động $1$ có xác suất ít nhất $\\delta$ và nhân tỷ số cược với $\\frac AB\\ge\\frac1{1-\\delta}$ (vì $A\\le1$, $B\\le A-\\delta$).\n\nGiả sử với xác suất dương $1-\\pi_\\infty$ nằm trong phần trong của $K$. Khi đó từ một lúc nào đó $1-\\pi_t\\in K$ và mọi bước nhảy của log tỷ số cược nhỏ hơn $-\\ln(1-\\delta)$, nên không còn hành động $1$ nào. Nhưng xác suất ở trong $K$ thêm $n$ kỳ mà không có hành động $1$ không quá $(1-\\delta)^n\\to0$. Mâu thuẫn. Đếm được các đoạn $K$ là đủ để phủ $(\\underline p,\\bar p)$. Vậy khi $\\theta=H$, $\\pi_\\infty\\notin(1-\\bar p,1-\\underline p)$ hầu chắc chắn. Trường hợp $L$ đối xứng, dùng hành động $0$.",
+    "en": "$\\pi_t=E[1_H|a_1,\\dots,a_{t-1}]$ is a bounded martingale, hence converges (card on martingales, part (c)). When $\\theta=H$, $\\ell_t=\\frac{1-\\pi_t}{\\pi_t}$ is a martingale as well: $\\ell_{t+1}=\\ell_t\\frac{P_L(a_t)}{P_H(a_t)}$ and $\\sum_aP_H(a)\\frac{P_L(a)}{P_H(a)}=1$ (the two probabilities are both positive or both zero). As $\\ell_t\\ge0$, it converges to a finite number: when $\\theta=H$, $\\pi_\\infty\\ne0$ almost surely.\n\nA person at $\\pi$ chooses $1$ when $\\frac p{1-p}\\cdot\\frac\\pi{1-\\pi}\\ge1$, that is $p\\ge c=1-\\pi$. Let $A(c)=P_H(p\\ge c)$, $B(c)=P_L(p\\ge c)$. Since $dF_H-dF_L=\\frac{2p-1}{1-p}dF_L$, the difference $A-B=\\int_{p\\ge c}\\frac{2p-1}{1-p}dF_L=\\int_{p<c}\\frac{1-2p}{1-p}dF_L$ is nondecreasing in $c$ up to $\\tfrac12$ and nonincreasing afterwards. For $c\\in(\\underline p,\\bar p)$ it is positive: use the second integral if $c\\le\\tfrac12$ and the first if $c>\\tfrac12$. So on every compact interval $K\\subset(\\underline p,\\bar p)$ there is $\\delta>0$ with $A-B\\ge\\delta$. There, when $\\theta=H$, action $1$ has probability at least $\\delta$ and multiplies the odds by $\\frac AB\\ge\\frac1{1-\\delta}$ (because $A\\le1$, $B\\le A-\\delta$).\n\nSuppose that with positive probability $1-\\pi_\\infty$ lies in the interior of $K$. Then from some date on $1-\\pi_t\\in K$ and all jumps of the log odds are smaller than $-\\ln(1-\\delta)$, so action $1$ no longer occurs. But the probability of staying in $K$ for $n$ more periods without action $1$ is at most $(1-\\delta)^n\\to0$. Contradiction. Countably many intervals $K$ cover $(\\underline p,\\bar p)$. So when $\\theta=H$, $\\pi_\\infty\\notin(1-\\bar p,1-\\underline p)$ almost surely. The case $L$ is symmetric, using action $0$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(b): (i) và (ii).**",
+    "en": "**(b): (i) and (ii).**"
+   },
+   "argument": {
+    "vi": "(i) $(1-\\bar p,1-\\underline p)=(0,1)$, nên $\\pi_\\infty\\in\\{0,1\\}$. Khi $\\theta=H$, $\\pi_\\infty\\ne0$. Khi $\\theta=L$, lập luận tương tự với $1/\\ell_t$ loại $1$.\n\n(ii) Nếu $1-\\pi_t\\le\\underline p$ hoặc $1-\\pi_t>\\bar p$, mọi người chọn như nhau và $\\pi_t$ đứng yên. Nếu không, từ $dF_H=\\frac p{1-p}dF_L$, tỷ số cược nhân với một số trong $\\big[\\frac{\\underline p}{1-\\underline p},\\frac{\\bar p}{1-\\bar p}\\big]$. Trước khi nhân nó nằm trong một đoạn bị chặn của $(0,\\infty)$, nên sau khi nhân cũng vậy. Do đó $\\pi_t$ luôn nằm trong một đoạn $[\\underline\\pi,\\bar\\pi]\\subset(0,1)$.\n\nKhi $\\theta=H$, $\\ell_t$ bị chặn, nên $E\\ell_\\infty=\\ell_1$. Nếu $\\pi_\\infty\\ge1-\\underline p$ hầu chắc chắn thì $\\ell_\\infty\\le\\frac{\\underline p}{1-\\underline p}<\\ell_1$, vì $\\pi_1<1-\\underline p$. Mâu thuẫn. Theo bước trước, phần xác suất còn lại nằm ở $\\pi_\\infty\\le1-\\bar p$.",
+    "en": "(i) $(1-\\bar p,1-\\underline p)=(0,1)$, so $\\pi_\\infty\\in\\{0,1\\}$. When $\\theta=H$, $\\pi_\\infty\\ne0$. When $\\theta=L$ the same argument with $1/\\ell_t$ rules out $1$.\n\n(ii) If $1-\\pi_t\\le\\underline p$ or $1-\\pi_t>\\bar p$, everyone chooses the same and $\\pi_t$ stays put. Otherwise, by $dF_H=\\frac p{1-p}dF_L$, the odds are multiplied by a number in $\\big[\\frac{\\underline p}{1-\\underline p},\\frac{\\bar p}{1-\\bar p}\\big]$. Before the multiplication they lie in a bounded interval inside $(0,\\infty)$, hence also after it. So $\\pi_t$ always lies in some $[\\underline\\pi,\\bar\\pi]\\subset(0,1)$.\n\nWhen $\\theta=H$, $\\ell_t$ is bounded, so $E\\ell_\\infty=\\ell_1$. If $\\pi_\\infty\\ge1-\\underline p$ almost surely, then $\\ell_\\infty\\le\\frac{\\underline p}{1-\\underline p}<\\ell_1$, because $\\pi_1<1-\\underline p$. Contradiction. By the previous step the remaining probability sits at $\\pi_\\infty\\le1-\\bar p$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(c).**",
+    "en": "**(c).**"
+   },
+   "argument": {
+    "vi": "Người chọn $1$ có hậu nghiệm $P(H|a_1,\\dots,a_{t-1},s_t)\\ge\\tfrac12$. $\\pi_{t+1}$ là trung bình của các hậu nghiệm đó khi biết $a_t=1$, nên cũng $\\ge\\tfrac12$. Hành động $0$ tương tự. Ở (i) với $\\theta=H$, $\\pi_t\\to1$, nên từ một lúc nào đó $\\pi_t>\\tfrac12$ và không thể có hành động $0$ nữa.\n\nTrong mô hình (a), thác lên giữ $d=2$ mãi: niềm tin công khai luôn là $\\frac{q^2}{q^2+(1-q)^2}$, dù đã có hàng nghìn người theo. Một tín hiệu xấu công khai có độ chính xác $q$ đưa $d$ về $1$, và tại đó người kế tiếp theo tín hiệu của mình.",
+    "en": "A person who chooses $1$ has posterior $P(H|a_1,\\dots,a_{t-1},s_t)\\ge\\tfrac12$. $\\pi_{t+1}$ is the average of these posteriors given $a_t=1$, so it is $\\ge\\tfrac12$ too. Action $0$ is analogous. In (i) with $\\theta=H$, $\\pi_t\\to1$, so from some date on $\\pi_t>\\tfrac12$ and action $0$ can no longer occur.\n\nIn the model of (a) an up cascade keeps $d=2$ forever: the public belief is always $\\frac{q^2}{q^2+(1-q)^2}$, even after thousands of followers. A bad public signal of precision $q$ brings $d$ to $1$, where the next person follows their own signal."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**(d).**",
+    "en": "**(d).**"
+   },
+   "argument": {
+    "vi": "$T$ là một ma trận chuyển. Theo thẻ Chuỗi Markov, phần (b) và (c), $T^t$ hội tụ về ma trận có mọi hàng bằng $\\omega$, phân phối dừng duy nhất, nên $x(t)=T^tx(0)\\to(\\omega\\cdot x(0))\\mathbf1$. $\\omega\\gg0$ vì $\\omega=\\omega T^m$ với $T^m\\gg0$.\n\nSai số của đồng thuận là $E_n=\\sum_j\\omega_j\\varepsilon_j$, trung bình $0$, $\\operatorname{Var}E_n=\\sum_j\\omega_j^2\\operatorname{Var}\\varepsilon_j$. Nếu $\\max\\omega_j\\to0$: $\\operatorname{Var}E_n\\le M^2\\max_j\\omega_j\\sum_j\\omega_j\\to0$, và Chebyshev cho hội tụ. Ngược lại, nếu $\\max\\omega_j\\ge\\eta>0$ dọc một dãy con thì $\\operatorname{Var}E_n\\ge\\eta^2\\underline\\sigma^2$ trên dãy đó. Vì $|E_n|\\le M$, hội tụ theo xác suất về $0$ sẽ kéo theo $E[E_n^2]\\to0$, mâu thuẫn.",
+    "en": "$T$ is a transition matrix. By the card on Markov chains, parts (b) and (c), $T^t$ converges to the matrix whose rows all equal $\\omega$, the unique stationary distribution, so $x(t)=T^tx(0)\\to(\\omega\\cdot x(0))\\mathbf1$. $\\omega\\gg0$ because $\\omega=\\omega T^m$ with $T^m\\gg0$.\n\nThe error of the consensus is $E_n=\\sum_j\\omega_j\\varepsilon_j$, with mean $0$ and $\\operatorname{Var}E_n=\\sum_j\\omega_j^2\\operatorname{Var}\\varepsilon_j$. If $\\max\\omega_j\\to0$, $\\operatorname{Var}E_n\\le M^2\\max_j\\omega_j\\sum_j\\omega_j\\to0$, and Chebyshev gives convergence. Conversely, if $\\max\\omega_j\\ge\\eta>0$ along a subsequence, $\\operatorname{Var}E_n\\ge\\eta^2\\underline\\sigma^2$ there. As $|E_n|\\le M$, convergence in probability to $0$ would imply $E[E_n^2]\\to0$, a contradiction."
+   },
+   "uses": [
+    4
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Banerjee (1992), Bikhchandani, Hirshleifer và Welch (1992)",
+    "en": "Banerjee (1992), Bikhchandani, Hirshleifer and Welch (1992)"
+   },
+   "where": {
+    "vi": "Hai bài này giải thích sự giống nhau tại chỗ và những thay đổi đột ngột của mốt và thói quen. Thác hình thành trên rất ít thông tin, nên dễ vỡ khi có tin mới. Bikhchandani và cộng sự cho người bàng quan tung đồng xu; khi đó thác bắt đầu sớm hơn về trung bình và một tin công khai yếu hơn tín hiệu riêng cũng có thể làm nó vỡ.",
+    "en": "These papers explain local conformity and sudden changes in fashions and customs. Cascades form on very little information, so they break easily when news arrives. Bikhchandani et al. let an indifferent person toss a coin; cascades then start earlier on average, and public news weaker than a private signal can shatter them."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Avery và Zemsky (1998)",
+    "en": "Avery and Zemsky (1998)"
+   },
+   "where": {
+    "vi": "Trên thị trường tài sản, giá điều chỉnh theo thông tin công khai. Khi chỉ có một chiều bất định về giá trị, lập luận ở bài tập 3 loại bỏ bầy đàn. Muốn có bầy đàn và giá lệch cần thêm chiều bất định khác, như chất lượng thông tin của người giao dịch.",
+    "en": "In asset markets the price adjusts to public information. With one dimension of uncertainty about value, the argument in exercise 3 rules out herding. Herds and mispricing need further dimensions of uncertainty, such as the quality of traders' information."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Banerjee, Chandrasekhar, Duflo và Jackson (2013)",
+    "en": "Banerjee, Chandrasekhar, Duflo and Jackson (2013)"
+   },
+   "where": {
+    "vi": "Ở $43$ làng Nam Ấn Độ, tin về tín dụng vi mô lan qua mạng quen biết. Người không tham gia vẫn truyền tin và chiếm khoảng một phần ba mức hiểu biết và tham gia. Mô hình của họ tách việc truyền tin khỏi việc bắt chước, điều mà số liệu về hành động một mình không làm được.",
+    "en": "In $43$ villages in South India news about microfinance spread through social networks. Non-participants also pass information and account for about one third of awareness and participation. The model separates passing information from imitation, which data on actions alone cannot do."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Lẫn thác với bầy đàn.** Thác nói về mọi tín hiệu có thể có: hành động không phụ thuộc $s_t$. Bầy đàn chỉ nói về hành động đã xảy ra. Với niềm tin riêng không bị chặn, có bầy đàn với xác suất $1$ nhưng không bao giờ có thác: người thứ một triệu vẫn sẽ đi ngược lại nếu tín hiệu của họ đủ mạnh.",
+   "en": "**Mixing up cascades and herds.** A cascade is about all possible signals: the action does not depend on $s_t$. A herd is only about the actions that occurred. With unbounded private beliefs there is a herd with probability $1$ but never a cascade: person one million would still go the other way if their signal were strong enough."
+  },
+  {
+   "vi": "**Coi thác là phi lý.** Mỗi người đang dùng đúng quy tắc Bayes và làm điều tốt nhất cho mình. Kết quả tệ đến từ ngoại ứng thông tin. Ngay cả một nhà hoạch định coi trọng tương lai với hệ số chiết khấu nhỏ hơn $1$ cũng dừng thử nghiệm ở một lúc nào đó khi niềm tin riêng bị chặn; xác suất sai chỉ về $0$ khi hệ số này tiến tới $1$ (Smith và Sørensen, trích dẫn).",
+   "en": "**Treating a cascade as irrational.** Every person applies Bayes' rule correctly and does what is best for them. The bad outcome comes from an information externality. Even a planner who values the future with a discount factor below $1$ stops experimenting at some point when private beliefs are bounded; the probability of error vanishes only as that factor tends to $1$ (Smith and Sørensen, cited)."
+  },
+  {
+   "vi": "**Đếm người theo như đếm bằng chứng.** Trong thác, một nghìn người theo chỉ chứa thông tin của hai tín hiệu. Ở mô hình DeGroot cũng vậy: ý kiến nghe lại nhiều lần từ cùng một nguồn được tính nhiều lần.",
+   "en": "**Counting followers as evidence.** In a cascade a thousand followers contain the information of two signals. The DeGroot model has a similar flaw: an opinion heard repeatedly from one source is counted repeatedly."
+  }
+ ],
+ "prereqs": [
+  "bayesian-nash",
+  "martingales",
+  "gaussian-bayes",
+  "markov-chains"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$q=0{,}6$ trong mô hình (a). (a) Tính xác suất thác sai, số người trung bình trước khi thác bắt đầu, và so với xác suất sai của một người chỉ dùng tín hiệu riêng. (b) Làm lại với $q=0{,}7$. (c) Nếu $11$ người đầu bị buộc theo tín hiệu riêng, người thứ $12$ thấy các hành động đó. Nếu người này theo đa số của $11$ người thì sai với xác suất bao nhiêu? Ai trả giá cho cải thiện này?",
+    "en": "$q=0.6$ in the model of (a). (a) Compute the probability of a wrong cascade and the average number of people before it starts, and compare with the error of a person who uses only their own signal. (b) Repeat for $q=0.7$. (c) Suppose the first $11$ people are forced to follow their own signals and person $12$ sees their actions. If this person follows the majority of the $11$, what is the probability of error? Who pays for the improvement?"
+   },
+   "hints": [
+    {
+     "vi": "(c) $P(\\mathrm{Bin}(11;\\,0{,}6)\\le5)$.",
+     "en": "(c) $P(\\mathrm{Bin}(11,\\,0.6)\\le5)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\frac{0{,}16}{0{,}52}=0{,}308$; $\\frac2{0{,}52}=3{,}8$ người. Tín hiệu riêng một mình sai $0{,}4$. Bắt chước có ích, nhưng ít.\n\n(b) $\\frac{0{,}09}{0{,}58}=0{,}155$; $3{,}4$ người; so với $0{,}3$.\n\n(c) $0{,}247$, thấp hơn $0{,}308$. Người trả giá là những người đầu: nếu được tự do, người thứ ba trở đi đôi khi đã theo hai người trước và sai ít hơn $0{,}4$. Người thứ $12$ và mọi người sau hưởng lợi. Đây là hình dạng của ngoại ứng.",
+    "en": "(a) $\\frac{0.16}{0.52}=0.308$; $\\frac2{0.52}=3.8$ people. The own signal alone errs with $0.4$. Imitation helps, but not much.\n\n(b) $\\frac{0.09}{0.58}=0.155$; $3.4$ people; against $0.3$.\n\n(c) $0.247$, below $0.308$. Those who pay are the early people: left free, some from the third on would have followed two predecessors and erred less than $0.4$. Person $12$ and everyone after gain. This is the shape of the externality."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Ảnh hưởng trong mạng.** (a) Đồ thị vô hướng liên thông, mỗi người $i$ có $m_i$ liên kết (kể cả liên kết với chính mình) và chia đều trọng số: $T_{ij}=1/m_i$ nếu có liên kết. Tìm $\\omega$. (b) Tính $\\omega$ của tâm trong mạng sao có $n$ người, và phương sai của đồng thuận khi các $\\varepsilon_j$ có phương sai $1$. (c) Chứng minh: nếu mọi người đều đặt trọng số ít nhất $\\epsilon>0$ lên cùng một người, đám đông không khôn ngoan, dù mạng lớn bao nhiêu.",
+    "en": "**Influence in networks.** (a) In a connected undirected graph person $i$ has $m_i$ links (including the link to themselves) and splits weight equally: $T_{ij}=1/m_i$ if there is a link. Find $\\omega$. (b) Compute $\\omega$ of the centre in a star with $n$ people, and the variance of the consensus when each $\\varepsilon_j$ has variance $1$. (c) Show that if everyone puts weight at least $\\epsilon>0$ on the same person, the crowd is not wise, however large the network."
+   },
+   "hints": [
+    {
+     "vi": "(a) Thử $\\omega_i$ tỷ lệ với $m_i$. (c) Viết $\\omega_1=\\sum_i\\omega_iT_{i1}$.",
+     "en": "(a) Try $\\omega_i$ proportional to $m_i$. (c) Write $\\omega_1=\\sum_i\\omega_iT_{i1}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\sum_im_iT_{ij}=\\#\\{i:i\\text{ linked to }j\\}=m_j$. Vậy $\\omega_i=m_i/\\sum_km_k$, duy nhất theo (d) (liên kết với chính mình cho phi chu kỳ).\n\n(b) $m=n$ ở tâm, $2$ ở mỗi người kia: $\\omega=\\frac n{n+2(n-1)}=\\frac n{3n-2}$, và $\\frac2{3n-2}$ cho mỗi người kia. Phương sai $\\frac{n^2+4(n-1)}{(3n-2)^2}\\to\\tfrac19$. Trung bình cộng đơn giản có phương sai $\\tfrac1n\\to0$.\n\n(c) $\\omega_1=\\sum_i\\omega_iT_{i1}\\ge\\epsilon\\sum_i\\omega_i=\\epsilon$. $\\max\\omega_j\\not\\to0$, nên (d) kết luận. Người có ảnh hưởng không cần biết nhiều hơn ai.",
+    "en": "(a) $\\sum_im_iT_{ij}=\\#\\{i:i\\text{ linked to }j\\}=m_j$. So $\\omega_i=m_i/\\sum_km_k$, unique by (d) (self-links give aperiodicity).\n\n(b) $m=n$ at the centre and $2$ for each other person: $\\omega=\\frac n{n+2(n-1)}=\\frac n{3n-2}$, and $\\frac2{3n-2}$ for each other person. The variance is $\\frac{n^2+4(n-1)}{(3n-2)^2}\\to\\tfrac19$. A simple average has variance $\\tfrac1n\\to0$.\n\n(c) $\\omega_1=\\sum_i\\omega_iT_{i1}\\ge\\epsilon\\sum_i\\omega_i=\\epsilon$. $\\max\\omega_j\\not\\to0$, and (d) concludes. The influential person need not know more than anyone else."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Giá phá thác** (theo Avery và Zemsky 1998). Tài sản đáng $1$ ở $H$, $0$ ở $L$. Tín hiệu nhị phân, độ chính xác $q$, $\\pi_1=\\tfrac12$. Người $t$ mua hoặc bán một đơn vị với giá $P_t=\\pi_t$, giá trị kỳ vọng theo thông tin công khai. (a) Chứng minh ai cũng luôn theo tín hiệu của mình. (b) Chứng minh giá hội tụ về giá trị thật. (c) Vì sao người lập thị trường ở đây bị lỗ, và chênh lệch giá mua bán thay đổi điều gì?",
+    "en": "**Prices prevent cascades** (after Avery and Zemsky 1998). An asset is worth $1$ in $H$ and $0$ in $L$. Signals are binary with precision $q$, $\\pi_1=\\tfrac12$. Person $t$ buys or sells one unit at the price $P_t=\\pi_t$, the expected value given public information. (a) Show that everyone always follows their own signal. (b) Show that the price converges to the true value. (c) Why does the market maker lose money here, and what does a bid-ask spread change?"
+   },
+   "hints": [
+    {
+     "vi": "Hậu nghiệm sau tín hiệu tốt là $\\frac{q\\pi}{q\\pi+(1-q)(1-\\pi)}$.",
+     "en": "The posterior after a good signal is $\\frac{q\\pi}{q\\pi+(1-q)(1-\\pi)}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Với $\\pi\\in(0,1)$: $\\frac{q\\pi}{q\\pi+(1-q)(1-\\pi)}>\\pi\\iff q>q\\pi+(1-q)(1-\\pi)\\iff(1-\\pi)(2q-1)>0$, luôn đúng. Vậy tín hiệu tốt thì mua. Tương tự, tín hiệu xấu cho hậu nghiệm nhỏ hơn $\\pi$ và bán. Mọi giao dịch cho biết tín hiệu.\n\n(b) $\\pi_t$ khi đó là hậu nghiệm sau $t-1$ tín hiệu quan sát được. Log tỷ số cược là $\\ln\\frac q{1-q}$ nhân hiệu số tín hiệu, với trung bình mỗi bước khi $H$ là $(2q-1)\\ln\\frac q{1-q}>0$. Luật số lớn cho $\\pi_t\\to1$ khi $H$, $\\to0$ khi $L$.\n\n(c) Người lập thị trường luôn giao dịch với người biết nhiều hơn mình ở giá chưa tính tới giao dịch đó. Nếu đặt giá bán $E[V|\\text{buy}]$ và giá mua $E[V|\\text{sell}]$ thì họ hòa vốn. Khi mọi người giao dịch đều có thông tin và chất lượng như nhau, họ chỉ bàng quan ở các giá đó, nên mô hình cần thêm những người giao dịch vì lý do khác. Kết luận giữ nguyên: giá đứng giữa hai hậu nghiệm, nên hành động vẫn phụ thuộc tín hiệu.",
+    "en": "(a) For $\\pi\\in(0,1)$: $\\frac{q\\pi}{q\\pi+(1-q)(1-\\pi)}>\\pi\\iff q>q\\pi+(1-q)(1-\\pi)\\iff(1-\\pi)(2q-1)>0$, always true. So a good signal leads to buying. Likewise a bad signal gives a posterior below $\\pi$ and leads to selling. Every trade reveals the signal.\n\n(b) $\\pi_t$ is then the posterior after $t-1$ observed signals. The log odds are $\\ln\\frac q{1-q}$ times the difference in signals, with mean step $(2q-1)\\ln\\frac q{1-q}>0$ in $H$. The law of large numbers gives $\\pi_t\\to1$ in $H$ and $\\to0$ in $L$.\n\n(c) The market maker always trades with someone better informed at a price that ignores the trade itself. Quoting an ask $E[V|\\text{buy}]$ and a bid $E[V|\\text{sell}]$ breaks even. If all traders are informed with the same quality they are only indifferent at those prices, so the model needs others who trade for different reasons. The conclusion survives: prices lie between the two posteriors, so actions still depend on signals."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "bikhchandani-hirshleifer-welch-1992",
+   "ch": "",
+   "section": "",
+   "result": "Equations (1) to (3); Result 3 (fragility)",
+   "pdf_page": null,
+   "printed_page": 997,
+   "status": "verified"
+  },
+  {
+   "source_id": "smith-sorensen-1997",
+   "ch": "",
+   "section": "3",
+   "result": "Lemma 3 (martingale), p. 8; Proposition 2 (bounded and unbounded beliefs, planner), p. 9",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "golub-jackson-2010",
+   "ch": "",
+   "section": "II.B, III",
+   "result": "Proposition 1 (influence vector); Lemma 1 (wisdom), p. 13",
+   "pdf_page": 10,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "avery-zemsky-1998",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "banerjee-et-al-2013",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "smith-sorensen-2000",
+   "ch": "",
+   "section": "",
+   "result": "Bounded and unbounded private beliefs",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "banerjee-1992",
+   "ch": "",
+   "section": "",
+   "result": "A simple model of herd behavior",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\pi_t,\\ \\ell_t$",
+   "meaning": {
+    "vi": "niềm tin công khai trước người $t$, và tỷ số $(1-\\pi_t)/\\pi_t$",
+    "en": "public belief before person $t$, and the ratio $(1-\\pi_t)/\\pi_t$"
+   }
+  },
+  {
+   "symbol": "$p_t,\\ \\underline p,\\ \\bar p$",
+   "meaning": {
+    "vi": "niềm tin riêng và hai đầu của giá phân phối",
+    "en": "private belief and the ends of its support"
+   }
+  },
+  {
+   "symbol": "$\\omega$",
+   "meaning": {
+    "vi": "trọng số ảnh hưởng, véctơ riêng trái của $T$",
+    "en": "influence weights, the left eigenvector of $T$"
+   }
+  }
+ ],
+ "viz": "social-learning"
+}

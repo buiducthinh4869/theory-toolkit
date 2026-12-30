@@ -1,0 +1,287 @@
+@@ id present-bias | present-bias | 2 | 2.12 | 2 | euler-tvc subgame-perfection
+@@ title
+Thiên lệch hiện tại và chiết khấu gần hyperbolic
+===
+Present bias and quasi-hyperbolic discounting
+@@ hook
+Một người đóng phí tập gym theo tháng, rồi mỗi tháng tới chừng bốn lần và trả cho mỗi buổi nhiều hơn giá vé lẻ. Họ tính sai, hay họ đang cố trói tay chính mình?
+===
+A person pays a monthly gym fee, goes about four times a month, and ends up paying more per visit than the single-visit price. Did they miscalculate, or were they trying to tie their own hands?
+@@ intuition
+Người thiên về hiện tại coi hôm nay là đặc biệt. Chờ từ hôm nay sang mai thì khó, chờ từ ngày thứ 100 sang ngày thứ 101 thì dễ. Nhưng rồi ngày thứ 100 cũng thành hôm nay, nên kế hoạch cũ bị bỏ. Vì vậy phải coi một con người là một dãy người chơi: mỗi kỳ có một người ra quyết định với mục tiêu riêng.
+
+Cần tách hai câu hỏi. Người đó có thiên về hiện tại không? Và họ có biết điều đó không? Người ngây thơ tin rằng mai mình sẽ kiên nhẫn. Người hiểu mình chơi một trò chơi với các phiên bản sau của mình và sẵn sàng trả tiền để bị trói tay. Hiểu mình không có nghĩa là lúc nào cũng tiết kiệm nhiều hơn: biết phần để dành sẽ bị tiêu sớm vừa làm việc để dành kém hấp dẫn, vừa làm nó cần thiết hơn.
+===
+For a present-biased person today is special. Waiting from today to tomorrow is hard, waiting from day 100 to day 101 is easy. But day 100 eventually becomes today, and the old plan is dropped. One person therefore has to be treated as a sequence of players: each date has its own decision maker with its own objective.
+
+Two questions must be kept apart. Is the person present biased? And do they know it? A naif believes that tomorrow they will be patient. A sophisticate plays a game against their own later selves and is willing to pay to have their hands tied. Sophistication does not always mean saving more: knowing that savings will be spent too early makes saving less attractive and more necessary at the same time.
+@@ def sở thích gần hyperbolic | quasi-hyperbolic preferences
+Người ở kỳ $t$ tối đa hóa $U_t=u(c_t)+b\sum_{j\ge1}\beta^ju(c_{t+j})$, $\beta\in(0,1]$, $b\in(0,1]$ (chân trời vô hạn: $\beta<1$). $b$ đo thiên lệch hiện tại; $b=1$ là chiết khấu mũ. Từ kỳ $1$ trở đi, hai kỳ liền nhau luôn cách nhau hệ số $\beta$; chỉ hôm nay với ngày mai cách nhau $b\beta$.
+===
+The person at date $t$ maximizes $U_t=u(c_t)+b\sum_{j\ge1}\beta^ju(c_{t+j})$, $\beta\in(0,1]$, $b\in(0,1]$ (with an infinite horizon $\beta<1$). $b$ measures present bias; $b=1$ is exponential discounting. From date $1$ on, adjacent dates differ by the factor $\beta$; only today and tomorrow differ by $b\beta$.
+@@ def cam kết, ngây thơ, hiểu mình | commitment, naif, sophisticate
+**Cam kết (C):** người ở kỳ $0$ chọn cả dãy. **Ngây thơ (N):** mỗi kỳ chọn như thể các kỳ sau sẽ có $b=1$, rồi chọn lại ở kỳ sau. **Hiểu mình (S):** mỗi kỳ biết đúng quy tắc của các kỳ sau; hành vi là cân bằng hoàn hảo của trò chơi con giữa các phiên bản của một người. Ngây thơ một phần: tin rằng các kỳ sau có $\hat b\in(b,1)$.
+===
+**Commitment (C):** the person at date $0$ chooses the whole path. **Naif (N):** at each date, chooses as if later selves had $b=1$, and chooses again at the next date. **Sophisticate (S):** at each date knows the rules of later selves; behaviour is a subgame perfect equilibrium of the game among a person's selves. Partial naivete: the belief that later selves have $\hat b\in(b,1)$.
+@@ def cân bằng Markov hoàn hảo | Markov perfect equilibrium
+Tài sản $a_{t+1}=R(a_t-c_t)$, $R>0$. Một quy tắc $c=C(a)\in(0,a)$ là cân bằng Markov nếu $V(a)=\sum_{j\ge0}\beta^ju(c_j)$, giá trị khi mọi kỳ từ $a$ trở đi theo $C$, là hữu hạn, và với mọi $a>0$, $C(a)$ tối đa hóa $u(c)+b\beta V(R(a-c))$.
+===
+Assets follow $a_{t+1}=R(a_t-c_t)$, $R>0$. A rule $c=C(a)\in(0,a)$ is a Markov equilibrium if $V(a)=\sum_{j\ge0}\beta^ju(c_j)$, the value when all dates from $a$ on follow $C$, is finite and for every $a>0$, $C(a)$ maximizes $u(c)+b\beta V(R(a-c))$.
+@@ statement
+$u(c)=\frac{c^{1-\sigma}}{1-\sigma}$, $\sigma>0$ ($\ln c$ khi $\sigma=1$) trong (b), (c).
+
+(a) **Strotz.** Người ở mỗi kỳ $s$ xếp hạng các dãy bằng $\sum_{t\ge s}D(t-s)u(c_t)$, với $D>0$, $D(0)=1$, và $u$ liên tục, tăng ngặt; hai dãy chỉ khác nhau ở hữu hạn kỳ được so bằng hiệu của hai tổng, luôn hữu hạn. Gọi sở thích là nhất quán nếu với mọi $s$ và mọi cặp dãy bằng nhau ở kỳ $s$ và chỉ khác nhau ở hữu hạn kỳ, người ở $s$ và người ở $s+1$ xếp hạng giống nhau. Sở thích nhất quán khi và chỉ khi $D(j)=D(1)^j$ với mọi $j$.
+
+(b) **Ba kỳ.** Của cải $W$, $c_0+c_1+c_2=W$, $b<1$. Đặt
+$$m=\frac1{1+(b\beta)^{1/\sigma}},\qquad Q=\beta m^{1-\sigma}+\beta^2(1-m)^{1-\sigma},\qquad Q^*=(\beta^{1/\sigma}+\beta^{2/\sigma})^\sigma.$$
+Khi đó $c_0^C=c_0^N=\dfrac W{1+(bQ^*)^{1/\sigma}}$, $c_0^S=\dfrac W{1+(bQ)^{1/\sigma}}$, và cả N lẫn S đều có $c_1=m(W-c_0)$, lớn hơn phần mà C dành cho kỳ $1$. So sánh: $c_0^S>c_0^N$ nếu $\sigma<1$, bằng nhau nếu $\sigma=1$, $c_0^S<c_0^N$ nếu $\sigma>1$. Theo $U_0$: C tốt hơn hẳn S, và S không kém N.
+
+(c) **Vô hạn kỳ.** Cho $A=\beta R^{1-\sigma}<1$. Có đúng một cân bằng Markov tuyến tính $C(a)=\psi a$, với $\psi\in(0,1)$ là nghiệm duy nhất của
+$$(1-\psi)^\sigma=A\,[1-(1-b)\psi].$$
+$\psi$ tăng khi $b$ giảm. Dọc đường đi, **phương trình Euler tổng quát** là
+$$u'(c_t)=\beta R\,[\,b\psi+1-\psi\,]\,u'(c_{t+1}).$$
+
+(d) **Hiểu mình thì không làm muộn hơn.** Một việc phải làm đúng một lần ở một trong các kỳ $1,\dots,T$; làm ở $t$ được lợi $v_t$, tốn $k_t$; $\beta=1$. Hoặc chi phí đến ngay còn lợi ích đến sau, hoặc ngược lại. Khi bàng quan thì làm ngay. Người hiểu mình không bao giờ làm muộn hơn người ngây thơ.
+===
+$u(c)=\frac{c^{1-\sigma}}{1-\sigma}$, $\sigma>0$ ($\ln c$ for $\sigma=1$) in (b) and (c).
+
+(a) **Strotz.** The person at each date $s$ ranks paths by $\sum_{t\ge s}D(t-s)u(c_t)$, with $D>0$, $D(0)=1$ and $u$ continuous and strictly increasing; two paths that differ at finitely many dates are compared by the difference of the sums, which is finite. Call preferences consistent if for every $s$ and every pair of paths that agree at $s$ and differ at finitely many dates, the persons at $s$ and $s+1$ rank them the same way. Preferences are consistent if and only if $D(j)=D(1)^j$ for all $j$.
+
+(b) **Three periods.** Wealth $W$, $c_0+c_1+c_2=W$, $b<1$. Let
+$$m=\frac1{1+(b\beta)^{1/\sigma}},\qquad Q=\beta m^{1-\sigma}+\beta^2(1-m)^{1-\sigma},\qquad Q^*=(\beta^{1/\sigma}+\beta^{2/\sigma})^\sigma.$$
+Then $c_0^C=c_0^N=\dfrac W{1+(bQ^*)^{1/\sigma}}$, $c_0^S=\dfrac W{1+(bQ)^{1/\sigma}}$, and both N and S have $c_1=m(W-c_0)$, a larger share than C assigns to date $1$. Comparison: $c_0^S>c_0^N$ if $\sigma<1$, equal if $\sigma=1$, $c_0^S<c_0^N$ if $\sigma>1$. By $U_0$, C is strictly better than S, and S is no worse than N.
+
+(c) **Infinite horizon.** Let $A=\beta R^{1-\sigma}<1$. There is exactly one linear Markov equilibrium $C(a)=\psi a$, where $\psi\in(0,1)$ is the unique solution of
+$$(1-\psi)^\sigma=A\,[1-(1-b)\psi].$$
+$\psi$ rises as $b$ falls. Along the path the **generalized Euler equation** is
+$$u'(c_t)=\beta R\,[\,b\psi+1-\psi\,]\,u'(c_{t+1}).$$
+
+(d) **Sophisticates act no later.** A task must be done exactly once at one of the dates $1,\dots,T$; doing it at $t$ brings $v_t$ and costs $k_t$; $\beta=1$. Either the cost is immediate and the benefit comes later, or the reverse. When indifferent the person acts. A sophisticate never acts later than a naif.
+@@ cond exponential | Chiết khấu mũ: $b=1$ (cho tính nhất quán) | Exponential discounting: $b=1$ (for consistency)
+@@ role
+Khi đó người ở mọi kỳ có cùng thứ tự về tương lai, C, N và S trùng nhau, và cam kết không có giá trị.
+===
+Then the persons at all dates rank the future in the same way, C, N and S coincide, and commitment is worthless.
+@@ counter
+$\sigma=1$, $\beta=1$, $b=\tfrac12$, $W=1$. Kế hoạch của kỳ $0$: $(\tfrac12,\tfrac14,\tfrac14)$. Tới kỳ $1$, người đó chia $\tfrac12$ còn lại thành $(\tfrac13,\tfrac16)$. Thẻ Nguyên lý tối ưu dùng ví dụ này: người hiểu mình chịu bỏ $2{,}9\%$ của cải để trói tay kỳ $1$.
+===
+$\sigma=1$, $\beta=1$, $b=\tfrac12$, $W=1$. The plan of date $0$ is $(\tfrac12,\tfrac14,\tfrac14)$. At date $1$ the remaining $\tfrac12$ is split as $(\tfrac13,\tfrac16)$. The card on the principle of optimality uses this example: a sophisticate gives up $2.9\%$ of wealth to bind date $1$.
+@@ weaker
+Nếu trọng số được phép phụ thuộc ngày trên lịch, $D(s,t)=f(t)/f(s)$ nhất quán với mọi $f>0$, dù $f$ không phải hàm mũ. Chiết khấu mũ là hệ quả của tính nhất quán cộng với việc $D$ chỉ phụ thuộc khoảng cách $t-s$.
+===
+If weights may depend on the calendar date, $D(s,t)=f(t)/f(s)$ is consistent for every $f>0$, exponential or not. Exponential discounting follows from consistency together with the assumption that $D$ depends only on the distance $t-s$.
+@@ cond sophisticated | Người đó đoán đúng hành vi sau này của mình (cho S) | The person predicts their own later behaviour (for S)
+@@ role
+Biến bài toán thành một trò chơi có cân bằng. Chỉ người biết mình có vấn đề mới tự tìm cách cam kết. Khi $b=1$ thì đoán kiểu nào cũng đúng.
+===
+It turns the problem into a game with an equilibrium. Only a person who knows about the problem looks for commitment. When $b=1$ either way of predicting is right.
+@@ counter
+$\beta=1$, $b=\tfrac12$, $W=1$, $\sigma=\tfrac12$. Người ngây thơ chọn $c_0=0{,}667$ và tin $c_1=0{,}167$, nhưng rồi tiêu $0{,}267$. Người hiểu mình chọn $c_0=0{,}690$: tiêu **nhiều hơn** ở kỳ $0$. Với $\sigma=2$ thì ngược lại: $0{,}414$ so với $0{,}411$.
+===
+$\beta=1$, $b=\tfrac12$, $W=1$, $\sigma=\tfrac12$. The naif chooses $c_0=0.667$ and believes $c_1=0.167$, but then spends $0.267$. The sophisticate chooses $c_0=0.690$: **more** at date $0$. With $\sigma=2$ the order is reversed: $0.414$ against $0.411$.
+@@ weaker
+Với ngây thơ một phần, mức $c_0$ có cùng công thức như S, với $m$ tính từ $\hat b$ thay cho $b$, còn $c_1$ vẫn theo $b$ thật.
+===
+With partial naivete $c_0$ has the same formula as for S with $m$ computed from $\hat b$ instead of $b$, while $c_1$ still follows the true $b$.
+@@ cond - | Quy tắc Markov tuyến tính (cho tính duy nhất ở (c)) | Linear Markov rules (for uniqueness in (c))
+@@ role
+Biến trò chơi vô hạn kỳ thành một phương trình một ẩn.
+===
+It reduces the infinite game to one equation in one unknown.
+@@ counter
+Không có nó, trò chơi có thể có cân bằng khác. Với $\sigma=1$, $\beta=0{,}96$, $b=0{,}7$, quy tắc tuyến tính cho $\psi=0{,}0562$. Một cân bằng không Markov có thể dùng việc quay về $\psi$ này làm hình phạt để giữ tỷ lệ tiêu dùng $0{,}04$, tỷ lệ của người có $b=1$: theo $U_t$, với $a_t=1$ và $R=1/\beta$, giữ $0{,}04$ mãi đáng $-57{,}3$, còn lệch một lần rồi về $\psi$ đáng nhiều nhất $-58{,}4$.
+===
+Without it the game can have other equilibria. With $\sigma=1$, $\beta=0.96$, $b=0.7$ the linear rule has $\psi=0.0562$. An equilibrium that is not Markov can use reversion to this $\psi$ as a punishment to sustain the consumption rate $0.04$ of a person with $b=1$: by $U_t$, with $a_t=1$ and $R=1/\beta$, keeping $0.04$ forever is worth $-57.3$ and a deviation followed by $\psi$ is worth at most $-58.4$.
+@@ cond - | $A=\beta R^{1-\sigma}<1$ (cho (c)) | $A=\beta R^{1-\sigma}<1$ (for (c))
+@@ role
+Để tổng lợi ích hội tụ và phương trình của $\psi$ có nghiệm trong $(0,1)$.
+===
+So that the utility sum converges and the equation for $\psi$ has a solution in $(0,1)$.
+@@ counter
+$\sigma=\tfrac12$, $\beta=0{,}96$, $R=1{,}2$: $A=1{,}05$. Khi $b=1$ phương trình thành $(1-\psi)^{1/2}=1{,}05$, không có nghiệm $\psi>0$: để dành thêm luôn có lợi hơn, và không có kế hoạch tối ưu.
+===
+$\sigma=\tfrac12$, $\beta=0.96$, $R=1.2$: $A=1.05$. For $b=1$ the equation reads $(1-\psi)^{1/2}=1.05$, with no solution $\psi>0$: saving more is always better and there is no optimal plan.
+@@ sketch
+(a) So tỷ số trọng số của hai kỳ liền nhau, nhìn từ $s$ và từ $s+1$. (b) Quy nạp lùi; vì CRRA, giá trị của phần để lại là $u$ nhân một hằng số, và mọi so sánh nằm ở hằng số đó. (c) Đoán $V=Ku$, rồi ghép điều kiện bậc nhất với định nghĩa của $K$. (d) So hai người ở ngày mà người ngây thơ hành động.
+===
+(a) Compare the ratio of weights on two adjacent dates as seen from $s$ and from $s+1$. (b) Backward induction; with CRRA the value of what is left is $u$ times a constant, and every comparison sits in that constant. (c) Guess $V=Ku$ and combine the first-order condition with the definition of $K$. (d) Compare the two types at the date when the naif acts.
+@@ step 1
+**(a).**
+--
+Nếu $D(j)=D(1)^j$, hiệu giá trị của hai dãy bằng nhau ở kỳ $s$, nhìn từ $s$, bằng $D(1)>0$ lần hiệu nhìn từ $s+1$. Thứ hạng giống nhau.
+
+Ngược lại, lấy một dãy có $u(c_t)=\bar v$ không đổi, $\bar v$ ở phần trong của miền giá trị của $u$. Với $j\ge1$ và $\varepsilon>0$ nhỏ, thay lợi ích ở kỳ $s+j$ bằng $\bar v+D(j+1)\varepsilon$ và ở kỳ $s+j+1$ bằng $\bar v-D(j)\varepsilon$. Làm được vì $u$ liên tục. Người ở $s$ bàng quan, vì $D(j)D(j+1)\varepsilon-D(j+1)D(j)\varepsilon=0$. Do nhất quán, người ở $s+1$ cũng bàng quan: $D(j-1)D(j+1)=D(j)^2$. Vậy $\frac{D(j+1)}{D(j)}=\frac{D(j)}{D(j-1)}$ với mọi $j\ge1$, tỷ số luôn bằng $D(1)/D(0)=D(1)$.
+===
+**(a).**
+--
+If $D(j)=D(1)^j$, the difference in value of two paths that agree at $s$, seen from $s$, is $D(1)>0$ times the difference seen from $s+1$. The rankings coincide.
+
+Conversely, take a path with constant $u(c_t)=\bar v$, $\bar v$ in the interior of the range of $u$. For $j\ge1$ and small $\varepsilon>0$ replace utility at date $s+j$ by $\bar v+D(j+1)\varepsilon$ and at date $s+j+1$ by $\bar v-D(j)\varepsilon$. This is possible because $u$ is continuous. The person at $s$ is indifferent, since $D(j)D(j+1)\varepsilon-D(j+1)D(j)\varepsilon=0$. By consistency so is the person at $s+1$: $D(j-1)D(j+1)=D(j)^2$. Hence $\frac{D(j+1)}{D(j)}=\frac{D(j)}{D(j-1)}$ for all $j\ge1$, and the ratio always equals $D(1)/D(0)=D(1)$.
+@@ step 1,2
+**(b): nghiệm.**
+--
+*Kỳ $1$* với $W_1$ còn lại: $\max u(c_1)+b\beta u(W_1-c_1)$. Điều kiện bậc nhất $c_1^{-\sigma}=b\beta(W_1-c_1)^{-\sigma}$ cho $c_1=mW_1$. Bài toán lõm chặt với độ dốc vô hạn ở biên, nên đó là nghiệm duy nhất.
+
+*S ở kỳ $0$.* Khi $\sigma\ne1$, phần để lại $W_1$ đáng $\beta u(mW_1)+\beta^2u((1-m)W_1)=Q\,u(W_1)$. Tối đa hóa $u(c_0)+bQ\,u(W-c_0)$ cho $c_0^S$. Khi $\sigma=1$, phần đó đáng $(\beta+\beta^2)\ln W_1$ cộng hằng số, và $Q=\beta+\beta^2$, cùng công thức.
+
+*C và N ở kỳ $0$* tin rằng $W_1$ được chia tốt nhất theo $\beta u(c_1)+\beta^2u(c_2)$, tức phần của kỳ $1$ là $m^*=\frac1{1+\beta^{1/\sigma}}$. Thay vào $Q$ được $\beta(1+\beta^{1/\sigma})^\sigma=Q^*$. Vậy $c_0^C=c_0^N$. Ở kỳ $1$, N chọn lại theo $m$, và $m>m^*$ vì $b<1$.
+===
+**(b): solutions.**
+--
+*Date $1$* with $W_1$ left: $\max u(c_1)+b\beta u(W_1-c_1)$. The first-order condition $c_1^{-\sigma}=b\beta(W_1-c_1)^{-\sigma}$ gives $c_1=mW_1$. The problem is strictly concave with infinite slope at the ends, so this is the only solution.
+
+*S at date $0$.* For $\sigma\ne1$ the remainder $W_1$ is worth $\beta u(mW_1)+\beta^2u((1-m)W_1)=Q\,u(W_1)$. Maximizing $u(c_0)+bQ\,u(W-c_0)$ gives $c_0^S$. For $\sigma=1$ it is worth $(\beta+\beta^2)\ln W_1$ plus a constant, and $Q=\beta+\beta^2$, the same formula.
+
+*C and N at date $0$* believe that $W_1$ is split optimally for $\beta u(c_1)+\beta^2u(c_2)$, so that date $1$ gets the share $m^*=\frac1{1+\beta^{1/\sigma}}$. Inserting this in $Q$ gives $\beta(1+\beta^{1/\sigma})^\sigma=Q^*$. Hence $c_0^C=c_0^N$. At date $1$ N chooses again with $m$, and $m>m^*$ because $b<1$.
+@@ step 1,2
+**(b): so sánh.**
+--
+Hàm $x\mapsto\beta u(x)+\beta^2u(1-x)$ lõm chặt và đạt cực đại chỉ tại $m^*$. Với $\sigma\ne1$ giá trị của nó tại $m$ và $m^*$ là $\frac Q{1-\sigma}$ và $\frac{Q^*}{1-\sigma}$, nên $\frac Q{1-\sigma}<\frac{Q^*}{1-\sigma}$. Do đó $Q<Q^*$ khi $\sigma<1$ và $Q>Q^*$ khi $\sigma>1$. $c_0$ giảm theo $Q$.
+
+C là cực đại duy nhất của $U_0$ trên mọi dãy, và dãy của S khác của C vì $m\ne m^*$, nên C tốt hơn hẳn. Khi kỳ $1$ theo quy tắc $m$, S chọn $c_0$ tốt nhất còn N chọn một $c_0$ nào đó, nên S không kém N.
+===
+**(b): comparisons.**
+--
+The function $x\mapsto\beta u(x)+\beta^2u(1-x)$ is strictly concave with its maximum only at $m^*$. For $\sigma\ne1$ its values at $m$ and $m^*$ are $\frac Q{1-\sigma}$ and $\frac{Q^*}{1-\sigma}$, so $\frac Q{1-\sigma}<\frac{Q^*}{1-\sigma}$. Hence $Q<Q^*$ if $\sigma<1$ and $Q>Q^*$ if $\sigma>1$. $c_0$ is decreasing in $Q$.
+
+C is the unique maximizer of $U_0$ over all paths, and the path of S differs from it because $m\ne m^*$, so C is strictly better. Given the rule $m$ at date $1$, S picks the best $c_0$ and N picks some $c_0$, so S is no worse than N.
+@@ step 2,3,4
+**(c): tồn tại và duy nhất.**
+--
+Lấy $\sigma\ne1$. Với quy tắc $\psi$, $a_{t+1}=R(1-\psi)a_t$, nên $V(a)=Ku(a)$ với $K=\dfrac{\psi^{1-\sigma}}{1-A(1-\psi)^{1-\sigma}}$, nếu $A(1-\psi)^{1-\sigma}<1$; nếu không, $V$ vô hạn và định nghĩa loại quy tắc đó. (Khi $\sigma>1$ và $V=-\infty$ thì mọi $c$ đều cho $-\infty$, nên thiếu yêu cầu này sẽ có những cân bằng vô nghĩa với $\psi$ gần $1$.) Người hiện tại tối đa hóa $u(c)+b\beta Ku(R(a-c))$, lõm chặt theo $c$. Điều kiện bậc nhất tại $c=\psi a$: $\psi^{-\sigma}=bAK(1-\psi)^{-\sigma}$. Thay $K$ và nhân $\psi^\sigma(1-\psi)^\sigma[1-A(1-\psi)^{1-\sigma}]$:
+$$(1-\psi)^\sigma-A(1-\psi)=bA\psi,$$
+tức phương trình đã nêu. Khi $\sigma=1$, $V=\frac{\ln a}{1-\beta}$ cộng hằng số, và cùng phép tính cho $\psi=\frac{1-\beta}{1-\beta+b\beta}$, nghiệm của phương trình với $A=\beta$.
+
+Đặt $x=1-\psi$ và $\phi(x)=\dfrac{x^\sigma}{b+(1-b)x}$. Phương trình là $\phi(x)=A$. $\phi(0)=0$, $\phi(1)=1>A$, nên có nghiệm trong $(0,1)$. Dấu của $\phi'$ là dấu của $\sigma b+(\sigma-1)(1-b)x$. Nếu $\sigma\ge1$ thì $\phi$ tăng. Nếu $\sigma<1$ thì $\phi$ tăng rồi có thể giảm; trên đoạn giảm nó lớn hơn hoặc bằng $\phi(1)=1>A$. Cả hai trường hợp nghiệm là duy nhất. Tại nghiệm, $A x^{1-\sigma}=\frac x{b+(1-b)x}<1$ vì $x<1$, nên $V$ hữu hạn đúng như đã giả thiết.
+
+Với $x<1$ cố định, $\phi(x)$ tăng khi $b$ giảm, và $\phi$ cắt $A$ từ dưới lên. Vậy khi $b$ giảm, $x$ giảm và $\psi$ tăng.
+===
+**(c): existence and uniqueness.**
+--
+Take $\sigma\ne1$. Under the rule $\psi$, $a_{t+1}=R(1-\psi)a_t$, so $V(a)=Ku(a)$ with $K=\dfrac{\psi^{1-\sigma}}{1-A(1-\psi)^{1-\sigma}}$, provided $A(1-\psi)^{1-\sigma}<1$; otherwise $V$ is infinite and the definition excludes the rule. (For $\sigma>1$ and $V=-\infty$ every $c$ yields $-\infty$, so without this requirement there would be meaningless equilibria with $\psi$ near $1$.) The current self maximizes $u(c)+b\beta Ku(R(a-c))$, strictly concave in $c$. The first-order condition at $c=\psi a$ is $\psi^{-\sigma}=bAK(1-\psi)^{-\sigma}$. Insert $K$ and multiply by $\psi^\sigma(1-\psi)^\sigma[1-A(1-\psi)^{1-\sigma}]$:
+$$(1-\psi)^\sigma-A(1-\psi)=bA\psi,$$
+which is the stated equation. For $\sigma=1$, $V=\frac{\ln a}{1-\beta}$ plus a constant, and the same computation gives $\psi=\frac{1-\beta}{1-\beta+b\beta}$, the solution of the equation with $A=\beta$.
+
+Let $x=1-\psi$ and $\phi(x)=\dfrac{x^\sigma}{b+(1-b)x}$. The equation is $\phi(x)=A$. $\phi(0)=0$ and $\phi(1)=1>A$, so there is a solution in $(0,1)$. The sign of $\phi'$ is that of $\sigma b+(\sigma-1)(1-b)x$. If $\sigma\ge1$, $\phi$ is increasing. If $\sigma<1$, $\phi$ increases and may then decrease; where it decreases it is at least $\phi(1)=1>A$. In both cases the solution is unique. At the solution $A x^{1-\sigma}=\frac x{b+(1-b)x}<1$ because $x<1$, so $V$ is finite as assumed.
+
+For fixed $x<1$, $\phi(x)$ rises when $b$ falls, and $\phi$ crosses $A$ from below. So when $b$ falls, $x$ falls and $\psi$ rises.
+@@ step 2,3
+**(c): phương trình Euler tổng quát.**
+--
+Cho quy tắc khả vi $C$ bất kỳ với $V$ khả vi. $V(a)=u(C(a))+\beta V(R(a-C(a)))$ cho $V'=u'(c)C'+\beta R\,V'(a')(1-C')$. Điều kiện bậc nhất là $u'(c)=b\beta R\,V'(a')$. Vậy $V'(a)=u'(c)\big[C'+\frac{1-C'}b\big]$. Viết lại cho kỳ sau và thay vào điều kiện bậc nhất:
+$$u'(c_t)=\beta R\,[\,bC'(a_{t+1})+1-C'(a_{t+1})\,]\,u'(c_{t+1}).$$
+Với $C'=\psi$ được kết quả. Hệ số chiết khấu hiệu dụng là trung bình của $b\beta$ và $\beta$, với trọng số là phần mà kỳ sau tiêu ngay từ mỗi đồng để lại.
+===
+**(c): the generalized Euler equation.**
+--
+Take any differentiable rule $C$ with differentiable $V$. $V(a)=u(C(a))+\beta V(R(a-C(a)))$ gives $V'=u'(c)C'+\beta R\,V'(a')(1-C')$. The first-order condition is $u'(c)=b\beta R\,V'(a')$. So $V'(a)=u'(c)\big[C'+\frac{1-C'}b\big]$. Shift by one date and insert in the first-order condition:
+$$u'(c_t)=\beta R\,[\,bC'(a_{t+1})+1-C'(a_{t+1})\,]\,u'(c_{t+1}).$$
+With $C'=\psi$ this is the claim. The effective discount factor is an average of $b\beta$ and $\beta$, weighted by the share of each extra unit that the next self spends at once.
+@@ step 2
+**(d).**
+--
+Với người ở kỳ $t$, làm ở kỳ $r>t$ đáng $b(v_r-k_r)$ trong cả hai trường hợp, vì cả lợi lẫn phí đều ở tương lai. Làm ngay đáng $w_t=bv_t-k_t$ (phí ngay) hoặc $w_t=v_t-bk_t$ (lợi ngay). Người ngây thơ tin rằng sau này mình sẽ chọn kỳ có $v_r-k_r$ lớn nhất, nên làm ở $t<T$ khi và chỉ khi $w_t\ge b\max_{r>t}(v_r-k_r)$. Người hiểu mình biết nếu chờ thì sẽ làm ở một kỳ $r(t)>t$ xác định, nên làm khi và chỉ khi $w_t\ge b(v_{r(t)}-k_{r(t)})$, một yêu cầu không cao hơn. Vậy nếu người ngây thơ làm ở $t$, người hiểu mình cũng muốn làm ở $t$, nếu chưa làm trước đó. Tại $T$ cả hai đều phải làm.
+===
+**(d).**
+--
+For the person at $t$, acting at $r>t$ is worth $b(v_r-k_r)$ in both cases, because benefit and cost both lie in the future. Acting now is worth $w_t=bv_t-k_t$ (immediate cost) or $w_t=v_t-bk_t$ (immediate benefit). The naif believes that later they will pick the date with the largest $v_r-k_r$, so acts at $t<T$ if and only if $w_t\ge b\max_{r>t}(v_r-k_r)$. The sophisticate knows that waiting leads to action at a definite date $r(t)>t$, so acts if and only if $w_t\ge b(v_{r(t)}-k_{r(t)})$, a requirement that is no stricter. So if the naif acts at $t$, the sophisticate also wants to act at $t$, unless they acted before. At $T$ both must act.
+@@ use Laibson (1997) | Laibson (1997)
+Tài sản khó bán là một dạng cam kết: quyết định bán phải báo trước một kỳ. Người có $b<1$ và hiểu mình giữ tài sản này dù lợi suất không cao hơn. Theo (b), giá trị của nó là chênh lệch giữa C và S. Khi thị trường tín dụng cho vay ngay dựa trên tài sản đó, cam kết mất tác dụng.
+===
+An illiquid asset is a form of commitment: a sale has to be started one period ahead. A sophisticate with $b<1$ holds it even if it pays no more. By (b) its value is the difference between C and S. When credit markets lend instantly against the asset, the commitment is lost.
+@@ use Madrian và Shea (2001) | Madrian and Shea (2001)
+Khi một công ty chuyển từ tự đăng ký sang tự động ghi danh quỹ hưu trí, tỷ lệ tham gia tăng mạnh và nhiều người giữ nguyên mức đóng mặc định. Trì hoãn kiểu (d) là một cách giải thích: đăng ký tốn công ngay, lợi ích ở xa, và người ngây thơ ngày nào cũng định làm vào mai. Tác giả cũng nêu một cách khác: nhân viên coi mặc định là lời khuyên.
+===
+When a company moved from opt-in to automatic enrolment in its pension plan, participation rose sharply and many people kept the default contribution. Procrastination as in (d) is one explanation: enrolling costs effort now, the benefit is far away, and a naif plans to do it tomorrow every day. The authors also mention another: employees read the default as advice.
+@@ use DellaVigna và Malmendier (2006) | DellaVigna and Malmendier (2006)
+Hội viên trả phí tháng đi trung bình khoảng $4{,}3$ lần mỗi tháng và trả hơn $17$ đô la mỗi buổi, trong khi vé mười buổi có giá $10$ đô la mỗi buổi. Người hiểu mình có thể chấp nhận điều này để có giá mỗi buổi bằng $0$. Người ngây thơ thì đoán sai số buổi. Bài tập 3 cho hợp đồng tối ưu của phòng tập.
+===
+Members on a monthly fee go about $4.3$ times a month and pay more than $17$ dollars per visit, while a ten-visit pass costs $10$ dollars per visit. A sophisticate may accept this in order to face a zero price per visit. A naif mispredicts the number of visits. Exercise 3 derives the gym's optimal contract.
+@@ pit
+**Cho rằng hiểu mình thì luôn tiết kiệm hơn.** (b) cho thấy dấu phụ thuộc $\sigma$ so với $1$. Biết rằng phần để dành sẽ bị chia sai làm lợi suất hiệu dụng của tiết kiệm giảm; hiệu ứng thay thế thắng khi $\sigma<1$, hiệu ứng thu nhập thắng khi $\sigma>1$.
+===
+**Thinking that sophisticates always save more.** Part (b) shows that the sign depends on $\sigma$ against $1$. Knowing that savings will be split badly lowers the effective return to saving; the substitution effect wins for $\sigma<1$ and the income effect for $\sigma>1$.
+@@ pit
+**Nói phúc lợi mà không nói của ai.** Tiêu chí dài hạn đặt $b=1$. Với $\sigma=\tfrac12$ ở ví dụ trên, theo $U_0$ người hiểu mình tốt hơn người ngây thơ một chút ($2{,}4083$ so với $2{,}4076$), nhưng theo tiêu chí dài hạn thì kém hơn ($3{,}156$ so với $3{,}182$). Hiểu mình không đảm bảo sống tốt hơn.
+===
+**Speaking of welfare without saying whose.** The long-run criterion sets $b=1$. In the example above with $\sigma=\tfrac12$, by $U_0$ the sophisticate is slightly better off than the naif ($2.4083$ against $2.4076$), but by the long-run criterion worse off ($3.156$ against $3.182$). Sophistication does not guarantee a better life.
+@@ pit
+**Tìm $b$ chỉ từ một đường tiêu dùng.** Với $\sigma=1$, $\psi=\frac{1-\beta}{1-\beta+b\beta}$ trùng với tỷ lệ của người có chiết khấu mũ $\beta'=\frac{b\beta}{1-\beta+b\beta}$. Với $\beta=0{,}96$, $b=0{,}7$: $\beta'=0{,}944$. Muốn nhận dạng $b$ cần thêm dữ liệu, như nhu cầu cam kết, hạn chót, hay việc giữ tài sản khó bán cùng với nợ thẻ.
+===
+**Reading $b$ off a single consumption path.** For $\sigma=1$, $\psi=\frac{1-\beta}{1-\beta+b\beta}$ is the rate of an exponential person with $\beta'=\frac{b\beta}{1-\beta+b\beta}$. With $\beta=0.96$ and $b=0.7$, $\beta'=0.944$. Identifying $b$ needs more data, such as demand for commitment, deadlines, or illiquid assets held together with card debt.
+@@ ex 1
+**Ví dụ của O'Donoghue và Rabin (1999).** $b=\tfrac12$, $\beta=1$, bốn kỳ. (a) Một báo cáo phải viết một lần, chi phí ngay là $3,5,8,13$, lợi ích đến sau và như nhau. Ba kiểu người ($b=1$, ngây thơ, hiểu mình) làm ở kỳ nào? (b) Một vé xem phim dùng một lần, lợi ích ngay là $3,5,8,13$. Cũng câu hỏi đó. (c) Theo tiêu chí dài hạn, hiểu mình có lợi ở trường hợp nào?
+===
+**An example of O'Donoghue and Rabin (1999).** $b=\tfrac12$, $\beta=1$, four periods. (a) A report must be written once, at an immediate cost of $3,5,8,13$; the benefit comes later and is always the same. When do the three types ($b=1$, naif, sophisticate) act? (b) A film ticket can be used once, with immediate benefit $3,5,8,13$. The same question. (c) By the long-run criterion, in which case does sophistication help?
+@@ hint
+Với người hiểu mình, đi lùi từ kỳ $4$.
+===
+For the sophisticate work backwards from date $4$.
+@@ sol
+(a) $b=1$: kỳ $1$. Ngây thơ: $3>\tfrac12\cdot5$, $5>\tfrac12\cdot8$, $8>\tfrac12\cdot13$, nên hoãn tới kỳ $4$. Hiểu mình: ở kỳ $3$ hoãn ($8>6{,}5$); ở kỳ $2$, chờ nghĩa là kỳ $4$, $5<6{,}5$, nên làm; ở kỳ $1$, chờ nghĩa là kỳ $2$, $3>2{,}5$, nên hoãn. Làm ở kỳ $2$.
+
+(b) $b=1$: kỳ $4$. Ngây thơ: $3<6{,}5$, $5<6{,}5$, $8>6{,}5$: kỳ $3$. Hiểu mình: kỳ $3$ sẽ dùng, nên ở kỳ $2$ so $5$ với $\tfrac12\cdot8=4$ và dùng; ở kỳ $1$ so $3$ với $2{,}5$ và dùng ngay. Kỳ $1$.
+
+(c) Chi phí ngay: ngây thơ chịu $13$, hiểu mình chịu $5$, có lợi. Lợi ích ngay: ngây thơ được $8$, hiểu mình được $3$, có hại. Cả hai khớp (d): hiểu mình không bao giờ làm muộn hơn, và ở đây sớm hơn hẳn.
+===
+(a) $b=1$: date $1$. Naif: $3>\tfrac12\cdot5$, $5>\tfrac12\cdot8$, $8>\tfrac12\cdot13$, so the task is put off until date $4$. Sophisticate: at date $3$ waits ($8>6.5$); at date $2$ waiting means date $4$ and $5<6.5$, so acts; at date $1$ waiting means date $2$ and $3>2.5$, so waits. Date $2$.
+
+(b) $b=1$: date $4$. Naif: $3<6.5$, $5<6.5$, $8>6.5$: date $3$. Sophisticate: would use it at date $3$, so at date $2$ compares $5$ with $\tfrac12\cdot8=4$ and uses it; at date $1$ compares $3$ with $2.5$ and uses it at once. Date $1$.
+
+(c) Immediate costs: the naif bears $13$ and the sophisticate $5$, so it helps. Immediate benefits: the naif gets $8$ and the sophisticate $3$, so it hurts. Both agree with (d): the sophisticate never acts later, and here acts strictly earlier.
+@@ ex 2
+**Thuế với hàng gây hại.** Lợi ích ngay của $x$ đơn vị thuốc lá là $g(x)$, $g'>0$, $g''<0$; mỗi đơn vị gây thiệt $H>0$ ở kỳ sau. Tiền $y$ vào lợi ích một cách tuyến tính ở kỳ hiện tại. Giá là $P$, không có ngoại ứng. (a) Người có $b<1$ chọn $x$ thế nào? (b) Tìm thuế $\tau$ mỗi đơn vị, doanh thu trả lại trọn gói, để đạt mức tốt nhất theo tiêu chí dài hạn. (c) Người ngây thơ và người hiểu mình có cần thuế khác nhau không? (d) $H=10$, $\beta=0{,}96$, $b=0{,}7$: tính $\tau$.
+===
+**Taxing harmful goods.** The immediate utility of $x$ units of tobacco is $g(x)$, $g'>0$, $g''<0$; each unit does harm $H>0$ in the next period. Money $y$ enters current utility linearly. The price is $P$ and there are no externalities. (a) How does a person with $b<1$ choose $x$? (b) Find the unit tax $\tau$, with revenue returned as a lump sum, that achieves the best outcome by the long-run criterion. (c) Do naifs and sophisticates need different taxes? (d) $H=10$, $\beta=0.96$, $b=0.7$: compute $\tau$.
+@@ hint
+So $g'(x)=P+b\beta H$ với $g'(x)=P+\beta H$.
+===
+Compare $g'(x)=P+b\beta H$ with $g'(x)=P+\beta H$.
+@@ sol
+(a) Tối đa hóa $g(x)-Px-b\beta Hx$: $g'(x)=P+b\beta H$ nếu nghiệm ở trong. (b) Tốt nhất theo $b=1$: $g'(x)=P+\beta H$. Với giá $P+\tau$, cần $\tau=(1-b)\beta H$: phần thiệt hại mà người đó bỏ qua. Doanh thu trả trọn gói không đổi $x$ vì tiền vào tuyến tính. (c) Không: lựa chọn hôm nay không phụ thuộc dự đoán về kỳ sau. Với hàng gây nghiện, tiêu dùng hôm nay đổi lợi ích biên ngày mai và hai kiểu người có thể khác nhau. (d) $0{,}3\cdot0{,}96\cdot10=2{,}88$.
+===
+(a) Maximize $g(x)-Px-b\beta Hx$: $g'(x)=P+b\beta H$ at an interior solution. (b) The best outcome for $b=1$ has $g'(x)=P+\beta H$. At price $P+\tau$ this requires $\tau=(1-b)\beta H$: the part of the harm that the person ignores. The lump sum does not change $x$ because money enters linearly. (c) No: today's choice does not depend on beliefs about the next period. With addictive goods consumption today changes marginal utility tomorrow, and the two types can differ. (d) $0.3\cdot0.96\cdot10=2.88$.
+@@ ex 3
+**Hợp đồng của phòng tập** (theo DellaVigna và Malmendier 2004). Kỳ $0$: phòng tập độc quyền đưa hợp đồng gồm phí $L$ và giá mỗi buổi $p$. Kỳ $1$: khách trả $L$, biết công sức $k\sim U[0,1]$, rồi quyết định đi hay không; đi thì trả $p+k$ ngay. Kỳ $2$: nhận $B$. $\beta=1$. Khách có $b<1$ và tin rằng ở kỳ $1$ mình có $\hat b\in[b,1]$. Chi phí mỗi buổi của phòng tập là $a$. Không ký thì được $0$. Giả sử mọi ngưỡng nằm trong $(0,1)$. (a) Khách đi khi nào, và nghĩ mình sẽ đi khi nào? (b) Tìm $L$ và $p$ tối ưu. (c) Với $B=0{,}7$, $a=0{,}3$, $b=0{,}7$, so sánh $\hat b=0{,}7$ và $\hat b=0{,}9$.
+===
+**The gym's contract** (after DellaVigna and Malmendier 2004). Date $0$: a monopoly gym offers a contract with a fee $L$ and a price $p$ per visit. Date $1$: the customer pays $L$, learns the effort $k\sim U[0,1]$ and decides whether to go; going costs $p+k$ at once. Date $2$: a visit pays $B$. $\beta=1$. The customer has $b<1$ and believes that at date $1$ they will have $\hat b\in[b,1]$. A visit costs the gym $a$. Not signing gives $0$. Assume that all thresholds lie in $(0,1)$. (a) When does the customer go, and when do they expect to go? (b) Find the optimal $L$ and $p$. (c) For $B=0.7$, $a=0.3$, $b=0.7$, compare $\hat b=0.7$ and $\hat b=0.9$.
+@@ hint
+Ở kỳ $0$ mọi khoản đều ở tương lai, nên $b$ triệt tiêu khi ký: $L=\int_0^{\hat bB-p}(B-p-k)\,dk$.
+===
+At date $0$ every item lies in the future, so $b$ cancels in the decision to sign: $L=\int_0^{\hat bB-p}(B-p-k)\,dk$.
+@@ sol
+(a) Đi khi $k\le bB-p$. Nghĩ rằng sẽ đi khi $k\le\hat bB-p$.
+
+(b) Phòng tập lấy hết giá trị mà khách tưởng là có, nên lợi nhuận là $\int_0^{\hat bB-p}(B-p-k)\,dk+(p-a)(bB-p)$. Đạo hàm theo $p$:
+$$-(\hat bB-p)-(1-\hat b)B+(bB-p)-(p-a)=a-p-(1-b)B.$$
+Đạo hàm này giảm theo $p$, nên $p=a-(1-b)B<a$: giá mỗi buổi **dưới** chi phí biên. Với phân phối đều, $p$ không phụ thuộc $\hat b$; $\hat b$ chỉ đổi $L$.
+
+(c) $p=0{,}09$. Xác suất đi là $0{,}49-0{,}09=0{,}4=B-a$, đúng mức hiệu quả: giá thấp là thiết bị cam kết. $\hat b=0{,}7$: $L=0{,}61\cdot0{,}4-0{,}08=0{,}164$, lợi nhuận $0{,}164-0{,}21\cdot0{,}4=0{,}08$, bằng thặng dư tối ưu $\tfrac12\cdot0{,}4^2$. $\hat b=0{,}9$: khách nghĩ mình đi với xác suất $0{,}54$, $L=0{,}61\cdot0{,}54-0{,}1458=0{,}1836$, lợi nhuận $0{,}0996$. Khách mất $0{,}0196$ theo tiêu chí dài hạn. Mỗi buổi thực tế tốn $\frac{0{,}1836+0{,}036}{0{,}4}=0{,}55$, cao hơn hẳn chi phí $0{,}3$.
+===
+(a) They go when $k\le bB-p$. They expect to go when $k\le\hat bB-p$.
+
+(b) The gym extracts all the value the customer believes to have, so profit is $\int_0^{\hat bB-p}(B-p-k)\,dk+(p-a)(bB-p)$. The derivative in $p$ is
+$$-(\hat bB-p)-(1-\hat b)B+(bB-p)-(p-a)=a-p-(1-b)B.$$
+It is decreasing in $p$, so $p=a-(1-b)B<a$: the price per visit is **below** marginal cost. With a uniform distribution $p$ does not depend on $\hat b$; $\hat b$ only changes $L$.
+
+(c) $p=0.09$. The probability of going is $0.49-0.09=0.4=B-a$, the efficient level: the low price is a commitment device. $\hat b=0.7$: $L=0.61\cdot0.4-0.08=0.164$ and profit is $0.164-0.21\cdot0.4=0.08$, the maximal surplus $\tfrac12\cdot0.4^2$. $\hat b=0.9$: the customer expects to go with probability $0.54$, $L=0.61\cdot0.54-0.1458=0.1836$, profit $0.0996$. The customer loses $0.0196$ by the long-run criterion. An actual visit costs $\frac{0.1836+0.036}{0.4}=0.55$, well above the cost of $0.3$.
+@@ note $b,\ \beta$
+thiên lệch hiện tại và hệ số chiết khấu; phần lớn tài liệu viết $\beta$ cho $b$ và $\delta$ cho $\beta$
+===
+present bias and the discount factor; most of the literature writes $\beta$ for $b$ and $\delta$ for $\beta$
+@@ note $\hat b$
+niềm tin về $b$ của các kỳ sau
+===
+belief about the $b$ of later selves
+@@ note $\psi$
+tỷ lệ của cải tiêu dùng mỗi kỳ
+===
+share of wealth consumed each period
+@@ src harris-laibson-2001 | Abstract (hyperbolic Euler relation) | - | 935 | - | verified
+@@ src odonoghue-rabin-1999 | Abstract | - | - | - | verified
+@@ src dellavigna-malmendier-2006 | Table 3; price per visit | - | 701 | - | verified
+@@ src gruber-koszegi-2001 | Abstract | - | - | - | verified
+@@ src madrian-shea-2001 | Abstract | - | - | - | verified
+@@ src laibson-1997 | Illiquid assets as commitment | - | - | - | to_check
+@@ src strotz-1955 | Consistent planning and discounting | - | - | - | to_check
+@@ src dellavigna-malmendier-2004 | Abstract | - | - | - | verified

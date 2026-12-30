@@ -1,0 +1,408 @@
+{
+ "id": "production-networks",
+ "layer": 2,
+ "module": "2.5",
+ "order": 11,
+ "title": {
+  "vi": "Mạng lưới sản xuất và định lý Hulten",
+  "en": "Production networks and Hulten's theorem"
+ },
+ "hook": {
+  "vi": "Một ngành chỉ chiếm vài phần trăm GDP gặp sự cố. GDP mất bao nhiêu? Và khi nào sự cố của một ngành làm rung cả nền kinh tế thay vì bị các ngành khác bù lại?",
+  "en": "A sector that accounts for a few percent of GDP breaks down. How much GDP is lost? And when does trouble in one sector shake the whole economy instead of being averaged out by the others?"
+ },
+ "intuition": {
+  "vi": "Trong một nền kinh tế hiệu quả, nguồn lực đã ở chỗ tốt nhất, nên việc sắp xếp lại chúng sau một cú sốc nhỏ không thêm được gì ở bậc nhất. Chỉ còn tác động trực tiếp: ngành đó làm ra ít hơn, và giá trị phần mất đi tỷ lệ với doanh thu của nó. Vì vậy một con số trong sổ sách, doanh thu chia cho GDP, tóm hết vai trò của ngành, dù mạng lưới phức tạp tới đâu.\n\nMạng lưới quyết định con số ấy lớn hay nhỏ. Một ngành bán cho mọi ngành khác có doanh thu lớn dù ít bán cho người tiêu dùng, và cú sốc của nó không bị trung bình hóa. Quy tắc này có hai giới hạn: cú sốc lớn khi đầu vào khó thay thế, và giá không bằng chi phí biên.",
+  "en": "In an efficient economy resources are already in their best places, so rearranging them after a small shock adds nothing to first order. Only the direct effect is left: the sector makes less, and the value of the lost output is proportional to its sales. So one accounting number, sales divided by GDP, sums up the role of the sector, however complex the network is.\n\nThe network decides whether that number is large or small. A sector that sells to all others has large sales even if it sells little to consumers, and its shocks do not average out. The rule has two limits: large shocks when inputs are hard to replace, and prices that differ from marginal cost."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "kinh tế Cobb–Douglas",
+    "en": "the Cobb–Douglas economy"
+   },
+   "text": {
+    "vi": "$n$ ngành và một loại lao động có tổng $L$:\n$$y_i=A_i\\,\\kappa_i\\,l_i^{a_i}\\prod_jx_{ij}^{\\omega_{ij}},\\qquad a_i+\\sum_j\\omega_{ij}=1,\\quad a_i>0,\\ \\omega_{ij}\\ge0,$$\n$$Y=\\kappa_0\\prod_ic_i^{\\theta_i},\\quad\\theta_i\\ge0,\\ \\sum_i\\theta_i=1.$$\n$x_{ij}$ là lượng hàng $j$ mà ngành $i$ dùng, $y_j=c_j+\\sum_ix_{ij}$, $z_i=\\ln A_i$. Các hằng số $\\kappa$ được chọn để chi phí đơn vị của ngành $i$ là $w^{a_i}\\prod_jp_j^{\\omega_{ij}}/A_i$ và chỉ số giá tiêu dùng là $\\prod_ip_i^{\\theta_i}$. $Y$ là GDP thực. $\\Omega=(\\omega_{ij})$: hàng $i$ là người mua.",
+    "en": "There are $n$ sectors and one kind of labor with total $L$:\n$$y_i=A_i\\,\\kappa_i\\,l_i^{a_i}\\prod_jx_{ij}^{\\omega_{ij}},\\qquad a_i+\\sum_j\\omega_{ij}=1,\\quad a_i>0,\\ \\omega_{ij}\\ge0,$$\n$$Y=\\kappa_0\\prod_ic_i^{\\theta_i},\\quad\\theta_i\\ge0,\\ \\sum_i\\theta_i=1.$$\n$x_{ij}$ is the amount of good $j$ used by sector $i$, $y_j=c_j+\\sum_ix_{ij}$, $z_i=\\ln A_i$. The constants $\\kappa$ are chosen so that the unit cost of sector $i$ is $w^{a_i}\\prod_jp_j^{\\omega_{ij}}/A_i$ and the consumer price index is $\\prod_ip_i^{\\theta_i}$. $Y$ is real GDP. In $\\Omega=(\\omega_{ij})$ row $i$ is the buyer."
+   }
+  },
+  {
+   "term": {
+    "vi": "tỷ trọng Domar",
+    "en": "Domar weight"
+   },
+   "text": {
+    "vi": "$v_i=\\dfrac{p_iy_i}{\\text{GDP}}$, với GDP $=\\sum_ip_ic_i$. Tử số là tổng doanh thu, gồm cả phần bán cho ngành khác, nên $\\sum_iv_i\\ge1$.",
+    "en": "$v_i=\\dfrac{p_iy_i}{\\text{GDP}}$ with GDP $=\\sum_ip_ic_i$. The numerator is total sales, including sales to other sectors, so $\\sum_iv_i\\ge1$."
+   }
+  },
+  {
+   "term": {
+    "vi": "kinh tế tổng quát",
+    "en": "the general economy"
+   },
+   "text": {
+    "vi": "Ngành $i$: $y_i=A_iF_i(l_i,x_i)$ với $A_i>0$, $F_i$ lõm, thuần nhất bậc $1$, $l_i$ là véctơ các yếu tố có tổng cung $\\bar l\\ge0$. Một người tiêu dùng đại diện có $Y=U(c)$, $U$ lõm, không giảm, thuần nhất bậc $1$. Cân bằng cạnh tranh $(p,w)\\ge0$: mỗi ngành tối đa lợi nhuận, người tiêu dùng tối đa $U$ với thu nhập $w\\cdot\\bar l$, mọi thị trường khớp. Giá chuẩn hóa để một đơn vị $U$ tốn đúng $1$: $\\min\\{p\\cdot c:U(c)\\ge1\\}=1$.",
+    "en": "Sector $i$ has $y_i=A_iF_i(l_i,x_i)$ with $A_i>0$ and $F_i$ concave and homogeneous of degree $1$; $l_i$ is a vector of factors in total supply $\\bar l\\ge0$. A representative consumer has $Y=U(c)$, with $U$ concave, nondecreasing and homogeneous of degree $1$. In a competitive equilibrium $(p,w)\\ge0$ each sector maximizes profit, the consumer maximizes $U$ with income $w\\cdot\\bar l$, and markets clear. Prices are normalized so that one unit of $U$ costs $1$: $\\min\\{p\\cdot c:U(c)\\ge1\\}=1$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Cobb–Douglas.** $I-\\Omega$ khả nghịch và $(I-\\Omega)^{-1}=\\sum_{k\\ge0}\\Omega^k$. Trong cân bằng, $v^\\top=\\theta^\\top(I-\\Omega)^{-1}$, không phụ thuộc $z$, và\n$$\\ln Y=\\ln L+\\sum_iv_iz_i.$$\nVới $v_i>0$: $\\ln y_i=\\ln v_i+\\ln L+\\sum_j\\big[(I-\\Omega)^{-1}\\big]_{ij}z_j$. Sản lượng của $i$ chỉ phụ thuộc năng suất của chính nó và của các ngành bán cho nó, trực tiếp hay gián tiếp.\n\n(b) **Hulten.** Trong kinh tế tổng quát, cho cân bằng ở hai mức năng suất $A$ và $A'$ (dấu phẩy chỉ cân bằng ở $A'$). Khi đó\n$$\\sum_ip_i'(A_i'-A_i)\\frac{y_i}{A_i}\\ \\le\\ Y(A')-Y(A)\\ \\le\\ \\sum_ip_i(A_i'-A_i)\\frac{y_i'}{A_i'}.$$\nNếu giá và sản lượng cân bằng liên tục theo $A$ tại điểm đang xét, thì $Y$ khả vi ở đó và $\\dfrac{\\partial\\ln Y}{\\partial\\ln A_i}=v_i$ (với $Y>0$).\n\n(c) **Biến động.** Cho các $z_i$ độc lập, cùng độ lệch chuẩn $s$, trong kinh tế Cobb–Douglas. Khi đó $\\operatorname{sd}(\\ln Y)=s\\|v\\|\\ge\\dfrac{s}{\\sqrt n}\\sum_iv_i$, có dấu bằng khi và chỉ khi mọi $v_i$ bằng nhau. Nếu các $v_i$ xếp giảm dần tỷ lệ với $k^{-1/\\zeta}$, $k=1,\\dots,n$, và $\\sum_iv_i=m$ không đổi, thì khi $n\\to\\infty$\n$$\\|v\\|\\sim\\begin{cases}\\dfrac{m\\,\\pi/\\sqrt6}{\\ln n}&\\zeta=1,\\\\[2mm] m\\big(1-\\tfrac1\\zeta\\big)\\Big(\\sum_{k\\ge1}k^{-2/\\zeta}\\Big)^{1/2}n^{-(1-1/\\zeta)}&1<\\zeta<2,\\\\[2mm] m\\,\\dfrac{1-1/\\zeta}{\\sqrt{1-2/\\zeta}}\\,n^{-1/2}&\\zeta>2.\\end{cases}$$\n\n(d) **Bậc hai.** Nếu công thức Hulten đúng trên một tập mở và $v$ khả vi, thì $\\dfrac{\\partial^2\\ln Y}{\\partial\\ln A_i\\,\\partial\\ln A_j}=\\dfrac{\\partial v_i}{\\partial\\ln A_j}$. Với kinh tế CES một tầng $Y=\\big(\\sum_i\\theta_i^{\\frac1\\varepsilon}c_i^{\\frac{\\varepsilon-1}\\varepsilon}\\big)^{\\frac\\varepsilon{\\varepsilon-1}}$, $c_i=A_il_i$, $\\theta_i>0$, $\\varepsilon\\ne1$: đạo hàm bậc hai theo $\\ln A_i$ là $(\\varepsilon-1)v_i(1-v_i)$ khi lao động đi lại tự do, và $\\big(1-\\tfrac1\\varepsilon\\big)v_i(1-v_i)$ khi lao động cố định ở $l_i=\\theta_iL$.",
+  "en": "(a) **Cobb–Douglas.** $I-\\Omega$ is invertible and $(I-\\Omega)^{-1}=\\sum_{k\\ge0}\\Omega^k$. In equilibrium $v^\\top=\\theta^\\top(I-\\Omega)^{-1}$, independent of $z$, and\n$$\\ln Y=\\ln L+\\sum_iv_iz_i.$$\nFor $v_i>0$: $\\ln y_i=\\ln v_i+\\ln L+\\sum_j\\big[(I-\\Omega)^{-1}\\big]_{ij}z_j$. The output of $i$ depends only on its own productivity and on that of sectors that sell to it, directly or indirectly.\n\n(b) **Hulten.** In the general economy take equilibria at two productivity levels $A$ and $A'$ (a prime marks the equilibrium at $A'$). Then\n$$\\sum_ip_i'(A_i'-A_i)\\frac{y_i}{A_i}\\ \\le\\ Y(A')-Y(A)\\ \\le\\ \\sum_ip_i(A_i'-A_i)\\frac{y_i'}{A_i'}.$$\nIf equilibrium prices and outputs are continuous in $A$ at the point considered, then $Y$ is differentiable there and $\\dfrac{\\partial\\ln Y}{\\partial\\ln A_i}=v_i$ (when $Y>0$).\n\n(c) **Volatility.** Let the $z_i$ be independent with common standard deviation $s$ in the Cobb–Douglas economy. Then $\\operatorname{sd}(\\ln Y)=s\\|v\\|\\ge\\dfrac{s}{\\sqrt n}\\sum_iv_i$, with equality if and only if all $v_i$ are equal. If the $v_i$ in decreasing order are proportional to $k^{-1/\\zeta}$, $k=1,\\dots,n$, and $\\sum_iv_i=m$ is fixed, then as $n\\to\\infty$\n$$\\|v\\|\\sim\\begin{cases}\\dfrac{m\\,\\pi/\\sqrt6}{\\ln n}&\\zeta=1,\\\\[2mm] m\\big(1-\\tfrac1\\zeta\\big)\\Big(\\sum_{k\\ge1}k^{-2/\\zeta}\\Big)^{1/2}n^{-(1-1/\\zeta)}&1<\\zeta<2,\\\\[2mm] m\\,\\dfrac{1-1/\\zeta}{\\sqrt{1-2/\\zeta}}\\,n^{-1/2}&\\zeta>2.\\end{cases}$$\n\n(d) **Second order.** If Hulten's formula holds on an open set and $v$ is differentiable, then $\\dfrac{\\partial^2\\ln Y}{\\partial\\ln A_i\\,\\partial\\ln A_j}=\\dfrac{\\partial v_i}{\\partial\\ln A_j}$. In the one-layer CES economy $Y=\\big(\\sum_i\\theta_i^{\\frac1\\varepsilon}c_i^{\\frac{\\varepsilon-1}\\varepsilon}\\big)^{\\frac\\varepsilon{\\varepsilon-1}}$, $c_i=A_il_i$, $\\theta_i>0$, $\\varepsilon\\ne1$, the second derivative in $\\ln A_i$ is $(\\varepsilon-1)v_i(1-v_i)$ when labor moves freely, and $\\big(1-\\tfrac1\\varepsilon\\big)v_i(1-v_i)$ when labor is fixed at $l_i=\\theta_iL$."
+ },
+ "conditions": [
+  {
+   "viz_key": "cobb",
+   "cond": {
+    "vi": "Cobb–Douglas (để quy tắc tuyến tính đúng với cú sốc lớn)",
+    "en": "Cobb–Douglas (for the linear rule to hold for large shocks)"
+   },
+   "role": {
+    "vi": "Làm tỷ trọng doanh thu không đổi, nên đạo hàm bậc nhất cũng là toàn bộ câu chuyện.",
+    "en": "It keeps sales shares constant, so the first derivative is the whole story."
+   },
+   "counterexample": {
+    "vi": "Kinh tế một tầng, hai ngành, $\\theta=(\\tfrac12,\\tfrac12)$, $\\varepsilon=\\tfrac12$, $L=1$. $A_1$ giảm $90\\%$. Quy tắc tuyến tính báo $Y=0{,}1^{1/2}=0{,}32$. Thật ra $Y=\\big(\\tfrac12\\cdot0{,}1^{-1/2}+\\tfrac12\\big)^{-2}=0{,}23$, và nếu lao động không đi lại được thì $Y=\\big(\\tfrac12\\cdot10+\\tfrac12\\big)^{-1}=0{,}18$. Ngược lại, $A_1$ tăng gấp $10$ chỉ cho $Y=2{,}31$ thay vì $3{,}16$.",
+    "en": "One layer, two sectors, $\\theta=(\\tfrac12,\\tfrac12)$, $\\varepsilon=\\tfrac12$, $L=1$. $A_1$ falls by $90\\%$. The linear rule says $Y=0.1^{1/2}=0.32$. In fact $Y=\\big(\\tfrac12\\cdot0.1^{-1/2}+\\tfrac12\\big)^{-2}=0.23$, and if labor cannot move, $Y=\\big(\\tfrac12\\cdot10+\\tfrac12\\big)^{-1}=0.18$. In the other direction, a tenfold rise of $A_1$ gives only $Y=2.31$ instead of $3.16$."
+   },
+   "weaker": {
+    "vi": "Công thức bậc nhất trong (b) không cần Cobb–Douglas. Với cú sốc vừa phải, lấy trung bình tỷ trọng trước và sau: $\\Delta\\ln Y\\approx\\tfrac12(v_i+v_i')\\Delta\\ln A_i$.",
+    "en": "The first-order formula in (b) does not need Cobb–Douglas. For moderate shocks, average the shares before and after: $\\Delta\\ln Y\\approx\\tfrac12(v_i+v_i')\\Delta\\ln A_i$."
+   }
+  },
+  {
+   "viz_key": "efficient",
+   "cond": {
+    "vi": "Giá bằng chi phí biên, không có wedge",
+    "en": "Price equals marginal cost, no wedges"
+   },
+   "role": {
+    "vi": "Để nguồn lực ở chỗ tốt nhất, nên sắp xếp lại không có tác động bậc nhất, và để giá đo đúng giá trị biên.",
+    "en": "It places resources where they are worth most, so that rearranging them has no first-order effect, and it makes prices measure marginal values."
+   },
+   "counterexample": {
+    "vi": "Ngành 1 dùng lao động, $y_1=A_1L$. Ngành 2 chỉ dùng hàng 1, $c=A_2y_1$, và bán với giá bằng $1{,}25$ lần chi phí biên. $Y=A_1A_2L$, nên tác động của $A_1$ lên $\\ln Y$ là $1$. Doanh thu của ngành 1 chỉ bằng $1/1{,}25=0{,}8$ GDP.",
+    "en": "Sector 1 uses labor, $y_1=A_1L$. Sector 2 uses only good 1, $c=A_2y_1$, and sells at $1.25$ times marginal cost. $Y=A_1A_2L$, so the effect of $A_1$ on $\\ln Y$ is $1$. The sales of sector 1 are only $1/1.25=0.8$ of GDP."
+   },
+   "weaker": {
+    "vi": "Với Cobb–Douglas và markup cố định, thay tỷ trọng doanh thu bằng tỷ trọng tính theo chi phí (bài tập 2). Tổng quát hơn, Baqaee và Farhi (2020) thêm một số hạng đo việc phân bổ lại nguồn lực. (Trích dẫn.)",
+    "en": "With Cobb–Douglas and fixed markups, replace sales shares by shares computed from costs (exercise 2). More generally, Baqaee and Farhi (2020) add a term that measures the reallocation of resources. (Cited.)"
+   }
+  },
+  {
+   "viz_key": "balanced",
+   "cond": {
+    "vi": "Không ngành nào giữ vai trò trung tâm khi $n$ tăng (để biến động giảm theo $1/\\sqrt n$)",
+    "en": "No sector stays central as $n$ grows (for volatility to fall as $1/\\sqrt n$)"
+   },
+   "role": {
+    "vi": "Để mọi $v_i$ cùng cỡ $1/n$, nên các cú sốc riêng triệt tiêu theo luật số lớn.",
+    "en": "It keeps every $v_i$ of order $1/n$, so that sectoral shocks cancel by the law of large numbers."
+   },
+   "counterexample": {
+    "vi": "$a_i=\\tfrac12$, $\\theta_i=\\tfrac1n$. Mạng hình sao: mọi ngành chỉ mua của ngành 1. $v_1=1+\\tfrac1n$, các ngành khác có $\\tfrac1n$, nên $\\operatorname{sd}(\\ln Y)\\to s$. Với $n=100$ nó là $1{,}01s$. Mạng vòng tròn có mọi $v_i=\\tfrac2n$ và $\\operatorname{sd}(\\ln Y)=2s/\\sqrt n=0{,}2s$.",
+    "en": "$a_i=\\tfrac12$, $\\theta_i=\\tfrac1n$. In a star every sector buys only from sector 1. $v_1=1+\\tfrac1n$ and the others have $\\tfrac1n$, so $\\operatorname{sd}(\\ln Y)\\to s$. With $n=100$ it is $1.01s$. In a ring every $v_i=\\tfrac2n$ and $\\operatorname{sd}(\\ln Y)=2s/\\sqrt n=0.2s$."
+   },
+   "weaker": {
+    "vi": "Nếu $a_i=a$, $\\theta_i=\\tfrac1n$ và $d_i=\\sum_j\\omega_{ji}/(1-a)$ là bậc ra của ngành $i$, thì $v_i\\ge\\frac{1+(1-a)d_i}n$, nên $\\operatorname{sd}(\\ln Y)\\ge\\frac{s(1-a)}n\\big(\\sum_id_i^2\\big)^{1/2}$. Chỉ cần ngành lớn nhất có $d\\ge bn^{1/\\zeta}$ với $\\zeta\\in(1,2)$ là biến động không thể giảm nhanh hơn $n^{-(1-1/\\zeta)}$. Đây là lập luận của Acemoglu và cộng sự (2012, định lý 2 và hệ quả 1).",
+    "en": "If $a_i=a$, $\\theta_i=\\tfrac1n$ and $d_i=\\sum_j\\omega_{ji}/(1-a)$ is the outdegree of sector $i$, then $v_i\\ge\\frac{1+(1-a)d_i}n$, so $\\operatorname{sd}(\\ln Y)\\ge\\frac{s(1-a)}n\\big(\\sum_id_i^2\\big)^{1/2}$. It is enough that the largest sector has $d\\ge bn^{1/\\zeta}$ with $\\zeta\\in(1,2)$ for volatility not to fall faster than $n^{-(1-1/\\zeta)}$. This is the argument of Acemoglu et al. (2012, Theorem 2 and Corollary 1)."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Mọi ngành dùng lao động, $a_i>0$ (cho (a))",
+    "en": "Every sector uses labor, $a_i>0$ (for (a))"
+   },
+   "role": {
+    "vi": "Để tổng mỗi hàng của $\\Omega$ nhỏ hơn $1$, nên các vòng mua bán tắt dần.",
+    "en": "It makes every row sum of $\\Omega$ less than $1$, so that rounds of purchases die out."
+   },
+   "counterexample": {
+    "vi": "$\\Omega=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$, $A=(1{,}1;\\,1{,}1)$: $1$ đơn vị hàng 1 thành $1{,}1$ hàng 2, rồi thành $1{,}21$ hàng 1. Sản lượng không cần lao động và không bị chặn, nên không có cân bằng. $I-\\Omega$ suy biến.",
+    "en": "$\\Omega=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$, $A=(1.1,\\,1.1)$: $1$ unit of good 1 becomes $1.1$ of good 2 and then $1.21$ of good 1. Output needs no labor and is unbounded, so there is no equilibrium. $I-\\Omega$ is singular."
+   },
+   "weaker": {
+    "vi": "Chỉ cần mỗi ngành dùng lao động trực tiếp hoặc gián tiếp: khi đó một lũy thừa của $\\Omega$ có mọi tổng hàng nhỏ hơn $1$. Với $\\Omega$ nguyên thủy, thẻ Perron–Frobenius (bài tập 2) cho điều kiện cần và đủ: bán kính phổ nhỏ hơn $1$.",
+    "en": "It is enough that each sector uses labor directly or indirectly: then some power of $\\Omega$ has all row sums below $1$. For a primitive $\\Omega$ the Perron–Frobenius card (exercise 2) gives the necessary and sufficient condition: spectral radius below $1$."
+   }
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) Lấy logarit, giá là nghiệm của một hệ tuyến tính, và doanh thu cũng vậy, với cùng ma trận nghịch đảo. (b) Dùng giá của một cân bằng để định giá phân bổ của cân bằng kia. Tối đa hóa lợi nhuận và lợi ích cho một bất đẳng thức, đổi vai cho bất đẳng thức ngược lại, và hai cận gặp nhau khi cú sốc nhỏ. (c) là Cauchy–Schwarz và so sánh tổng với tích phân. (d) là lấy đạo hàm của (b).",
+  "en": "(a) In logs, prices solve a linear system and so do sales, with the same inverse matrix. (b) Use the prices of one equilibrium to value the allocation of the other. Profit and utility maximization give one inequality, exchanging roles gives the other, and the two bounds meet for small shocks. (c) is Cauchy–Schwarz and a comparison of sums with integrals. (d) differentiates (b)."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "Đặt $\\bar a=\\min_ia_i>0$. Tổng mỗi hàng của $\\Omega$ không quá $1-\\bar a$, nên tổng mỗi hàng của $\\Omega^k$ không quá $(1-\\bar a)^k$. Chuỗi $\\sum\\Omega^k$ hội tụ, và nhân nó với $I-\\Omega$ được $I$.\n\nTheo thẻ Chi phí, phần (b), lợi suất không đổi làm chi phí đơn vị không phụ thuộc sản lượng. Giá bằng chi phí đơn vị: với $w=1$, $\\ln p=\\Omega\\ln p-z$, nên $\\ln p=-(I-\\Omega)^{-1}z$, duy nhất. Ngành $j$ được mua với tỷ trọng cố định: $p_jy_j=\\theta_j\\,\\text{GDP}+\\sum_i\\omega_{ij}p_iy_i$. Chia cho GDP: $v=\\theta+\\Omega^\\top v$, tức $v^\\top=\\theta^\\top(I-\\Omega)^{-1}$. Lợi nhuận bằng $0$ nên GDP $=L$, và $\\ln Y=\\ln L-\\theta^\\top\\ln p=\\ln L+v^\\top z$. Cuối cùng $y_i=v_iL/p_i$. $[\\Omega^k]_{ij}>0$ khi và chỉ khi có chuỗi $k$ lần mua từ $i$ tới $j$. (Nếu $v_j=0$ thì ngành $j$ không hoạt động và các công thức vẫn đúng.)",
+    "en": "Put $\\bar a=\\min_ia_i>0$. Every row sum of $\\Omega$ is at most $1-\\bar a$, so every row sum of $\\Omega^k$ is at most $(1-\\bar a)^k$. The series $\\sum\\Omega^k$ converges, and multiplying it by $I-\\Omega$ gives $I$.\n\nBy the cost card, part (b), constant returns make unit cost independent of output. Price equals unit cost: with $w=1$, $\\ln p=\\Omega\\ln p-z$, so $\\ln p=-(I-\\Omega)^{-1}z$, which is unique. Good $j$ is bought in fixed expenditure shares: $p_jy_j=\\theta_j\\,\\text{GDP}+\\sum_i\\omega_{ij}p_iy_i$. Divide by GDP: $v=\\theta+\\Omega^\\top v$, that is $v^\\top=\\theta^\\top(I-\\Omega)^{-1}$. Profits are $0$, so GDP $=L$ and $\\ln Y=\\ln L-\\theta^\\top\\ln p=\\ln L+v^\\top z$. Finally $y_i=v_iL/p_i$. $[\\Omega^k]_{ij}>0$ if and only if there is a chain of $k$ purchases from $i$ to $j$. (If $v_j=0$, sector $j$ is idle and the formulas still hold.)"
+   },
+   "uses": [
+    1,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** Bất đẳng thức trong (b).",
+    "en": "**Step 2.** The inequality in (b)."
+   },
+   "argument": {
+    "vi": "Do chuẩn hóa giá và $U$ thuần nhất bậc $1$, $U(c')\\le p\\cdot c'$ với mọi $c'\\ge0$, và người tiêu dùng với thu nhập $w\\cdot\\bar l$ đạt $Y(A)=w\\cdot\\bar l$. Lấy phân bổ cân bằng ở $A'$, viết $F_i'=F_i(l_i',x_i')=y_i'/A_i'$. Khả thi cho $c_i'\\le A_i'F_i'-\\sum_jx_{ji}'$. Vì $p\\ge0$,\n$$\\begin{aligned}Y(A')\\le\\sum_ip_ic_i'\\le{}&\\sum_i\\big[p_iA_iF_i'-p\\cdot x_i'-w\\cdot l_i'\\big]\\\\&+w\\cdot\\sum_il_i'+\\sum_ip_i(A_i'-A_i)F_i'.\\end{aligned}$$\nMỗi ngoặc vuông không dương, vì lợi nhuận tối đa ở giá $(p,w)$ với năng suất $A_i$ là $0$ (lợi suất không đổi). $w\\cdot\\sum_il_i'\\le w\\cdot\\bar l=Y(A)$. Đó là cận trên. Đổi vai $A$ và $A'$ được cận dưới.\n\nVới $A'=A$, cùng lập luận cho mọi phân bổ khả thi: không phân bổ nào cho $U$ cao hơn $Y(A)$. Đây là định lý phúc lợi thứ nhất cho nền kinh tế này.",
+    "en": "By the normalization of prices and homogeneity of $U$, $U(c')\\le p\\cdot c'$ for all $c'\\ge0$, and the consumer with income $w\\cdot\\bar l$ attains $Y(A)=w\\cdot\\bar l$. Take the equilibrium allocation at $A'$ and write $F_i'=F_i(l_i',x_i')=y_i'/A_i'$. Feasibility gives $c_i'\\le A_i'F_i'-\\sum_jx_{ji}'$. Since $p\\ge0$,\n$$\\begin{aligned}Y(A')\\le\\sum_ip_ic_i'\\le{}&\\sum_i\\big[p_iA_iF_i'-p\\cdot x_i'-w\\cdot l_i'\\big]\\\\&+w\\cdot\\sum_il_i'+\\sum_ip_i(A_i'-A_i)F_i'.\\end{aligned}$$\nEach square bracket is nonpositive, because the largest profit at prices $(p,w)$ and productivity $A_i$ is $0$ (constant returns). Also $w\\cdot\\sum_il_i'\\le w\\cdot\\bar l=Y(A)$. This is the upper bound. Exchanging $A$ and $A'$ gives the lower bound.\n\nWith $A'=A$ the same argument applies to every feasible allocation: none gives $U$ above $Y(A)$. This is the first welfare theorem for this economy."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Đạo hàm trong (b).",
+    "en": "**Step 3.** The derivative in (b)."
+   },
+   "argument": {
+    "vi": "Khi $A'\\to A$, tính liên tục cho $p'\\to p$ và $y_i'/A_i'\\to y_i/A_i$. Cả hai cận bằng $\\sum_ip_i\\frac{y_i}{A_i}(A_i'-A_i)+o(\\|A'-A\\|)$. Vậy $Y$ khả vi và $\\partial Y/\\partial A_i=p_iy_i/A_i$. Nhân với $A_i/Y$ và dùng $Y=w\\cdot\\bar l=p\\cdot c$. Không cần $F_i$ hay $U$ khả vi, và hàng $i$ có thể chỉ là đầu vào trung gian.",
+    "en": "As $A'\\to A$, continuity gives $p'\\to p$ and $y_i'/A_i'\\to y_i/A_i$. Both bounds equal $\\sum_ip_i\\frac{y_i}{A_i}(A_i'-A_i)+o(\\|A'-A\\|)$. So $Y$ is differentiable with $\\partial Y/\\partial A_i=p_iy_i/A_i$. Multiply by $A_i/Y$ and use $Y=w\\cdot\\bar l=p\\cdot c$. Neither $F_i$ nor $U$ has to be differentiable, and good $i$ may be a pure intermediate."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (c).",
+    "en": "**Step 4.** (c)."
+   },
+   "argument": {
+    "vi": "Từ (a) và tính độc lập, $\\operatorname{Var}(\\ln Y)=s^2\\sum_iv_i^2$. Cauchy–Schwarz: $\\sum_iv_i\\le\\sqrt n\\,\\|v\\|$, dấu bằng khi $v$ tỷ lệ với $(1,\\dots,1)$.\n\nVới dãy đã cho, $\\|v\\|=m\\big(\\sum_{k\\le n}k^{-2/\\zeta}\\big)^{1/2}\\big/\\sum_{k\\le n}k^{-1/\\zeta}$. So với tích phân: $\\sum_{k\\le n}k^{-r}\\sim\\frac{n^{1-r}}{1-r}$ khi $0<r<1$, $\\sim\\ln n$ khi $r=1$, và hội tụ khi $r>1$. Mẫu số dùng $r=\\tfrac1\\zeta$, tử số dùng $r=\\tfrac2\\zeta$. Với $\\zeta=1$, $\\sum k^{-2}=\\pi^2/6$. Với $\\zeta=2$ tử số là $\\sqrt{\\ln n}$ và $\\|v\\|\\sim\\frac m2\\sqrt{\\ln n/n}$.",
+    "en": "By (a) and independence, $\\operatorname{Var}(\\ln Y)=s^2\\sum_iv_i^2$. Cauchy–Schwarz gives $\\sum_iv_i\\le\\sqrt n\\,\\|v\\|$, with equality when $v$ is proportional to $(1,\\dots,1)$.\n\nFor the given sequence $\\|v\\|=m\\big(\\sum_{k\\le n}k^{-2/\\zeta}\\big)^{1/2}\\big/\\sum_{k\\le n}k^{-1/\\zeta}$. Comparing with integrals, $\\sum_{k\\le n}k^{-r}\\sim\\frac{n^{1-r}}{1-r}$ for $0<r<1$, $\\sim\\ln n$ for $r=1$, and it converges for $r>1$. The denominator uses $r=\\tfrac1\\zeta$ and the numerator $r=\\tfrac2\\zeta$. For $\\zeta=1$, $\\sum k^{-2}=\\pi^2/6$. For $\\zeta=2$ the numerator is $\\sqrt{\\ln n}$ and $\\|v\\|\\sim\\frac m2\\sqrt{\\ln n/n}$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (d).",
+    "en": "**Step 5.** (d)."
+   },
+   "argument": {
+    "vi": "Câu đầu: lấy đạo hàm $\\partial\\ln Y/\\partial\\ln A_i=v_i$ theo $\\ln A_j$. Kinh tế CES, lao động đi lại: giá là $w/A_i$, nên $Y=L/P$ với $P=\\big(\\sum_i\\theta_iA_i^{\\varepsilon-1}\\big)^{-\\frac1{\\varepsilon-1}}$. Vậy $\\ln Y=\\ln L+\\frac1{\\varepsilon-1}\\ln\\sum_i\\theta_iA_i^{\\varepsilon-1}$, $v_i=\\theta_iA_i^{\\varepsilon-1}/\\sum_j\\theta_jA_j^{\\varepsilon-1}$, và $\\partial v_i/\\partial\\ln A_i=(\\varepsilon-1)v_i(1-v_i)$. Lao động cố định là trường hợp mỗi ngành có một yếu tố riêng. Thay $c_i=\\theta_iA_iL$: $\\ln Y=\\ln L+\\frac\\varepsilon{\\varepsilon-1}\\ln\\sum_i\\theta_iA_i^{\\frac{\\varepsilon-1}\\varepsilon}$, cùng dạng với $\\frac{\\varepsilon-1}\\varepsilon$ thay cho $\\varepsilon-1$.",
+    "en": "The first claim differentiates $\\partial\\ln Y/\\partial\\ln A_i=v_i$ in $\\ln A_j$. In the CES economy with mobile labor prices are $w/A_i$, so $Y=L/P$ with $P=\\big(\\sum_i\\theta_iA_i^{\\varepsilon-1}\\big)^{-\\frac1{\\varepsilon-1}}$. Hence $\\ln Y=\\ln L+\\frac1{\\varepsilon-1}\\ln\\sum_i\\theta_iA_i^{\\varepsilon-1}$, $v_i=\\theta_iA_i^{\\varepsilon-1}/\\sum_j\\theta_jA_j^{\\varepsilon-1}$, and $\\partial v_i/\\partial\\ln A_i=(\\varepsilon-1)v_i(1-v_i)$. Fixed labor is the case in which each sector has its own factor. Substituting $c_i=\\theta_iA_iL$, $\\ln Y=\\ln L+\\frac\\varepsilon{\\varepsilon-1}\\ln\\sum_i\\theta_iA_i^{\\frac{\\varepsilon-1}\\varepsilon}$, the same form with $\\frac{\\varepsilon-1}\\varepsilon$ in place of $\\varepsilon-1$."
+   },
+   "uses": [
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Động đất Nhật Bản 2011",
+    "en": "The 2011 Japan earthquake"
+   },
+   "where": {
+    "vi": "Carvalho, Nirei, Saito và Tahbaz-Salehi (2021) thấy thiệt hại lan cả tới khách hàng lẫn nhà cung cấp của hãng ở vùng thiên tai. Theo (a), với Cobb–Douglas cú sốc năng suất chỉ đi xuôi, từ người bán tới người mua. Phần lan ngược vì vậy là dấu hiệu của công nghệ khác Cobb–Douglas. Họ ước tính tăng trưởng GDP thực của Nhật giảm $0{,}47$ điểm phần trăm trong năm sau đó. Barrot và Sauvagnat (2016) thấy thiệt hại lan mạnh nhất khi đầu vào chuyên biệt, tức khó thay thế.",
+    "en": "Carvalho, Nirei, Saito and Tahbaz-Salehi (2021) find that the damage spread to both customers and suppliers of firms in the disaster area. By (a), with Cobb–Douglas a productivity shock travels only downstream, from sellers to buyers. The upstream part is therefore a sign of technology other than Cobb–Douglas. They estimate that Japan's real GDP growth fell by $0.47$ percentage points in the following year. Barrot and Sauvagnat (2016) find the strongest propagation when inputs are specific, that is, hard to replace."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Cú sốc dầu, Baqaee và Farhi (2019)",
+    "en": "Oil shocks, Baqaee and Farhi (2019)"
+   },
+   "where": {
+    "vi": "Áp dụng (d) cho các cú sốc dầu thập niên 1970. Chi tiêu cho dầu tăng từ $1{,}8\\%$ GDP thế giới năm 1972 lên $7{,}6\\%$ năm 1979 trong khi sản lượng dầu giảm so với xu thế, dấu hiệu của bổ sung. Tính tới số hạng bậc hai (trung bình của hai tỷ trọng), mức giảm sản lượng thế giới là khoảng $0{,}61\\%$ thay vì $0{,}23\\%$, gấp $2{,}6$ lần.",
+    "en": "Part (d) applied to the oil shocks of the 1970s. Spending on oil rose from $1.8\\%$ of world GDP in 1972 to $7.6\\%$ in 1979 while oil output fell below trend, a sign of complements. With the second-order term (the average of the two shares) the loss of world output is about $0.61\\%$ instead of $0.23\\%$, which is $2.6$ times as large."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Gabaix (2011) và Acemoglu và cộng sự (2012)",
+    "en": "Gabaix (2011) and Acemoglu et al. (2012)"
+   },
+   "where": {
+    "vi": "Bản ngẫu nhiên của (c): khi quy mô hãng có đuôi lũy thừa với số mũ $\\zeta$, biến động giảm theo $1/\\ln n$ khi $\\zeta=1$ và theo $n^{-(1-1/\\zeta)}$ khi $1<\\zeta<2$. (Trích dẫn.) Gabaix ước tính cú sốc riêng của $100$ hãng lớn nhất nước Mỹ giải thích khoảng một phần ba biến động tăng trưởng sản lượng. Acemoglu và cộng sự ước lượng số mũ của bậc ra trong bảng đầu vào đầu ra của Mỹ khoảng $1{,}4$.",
+    "en": "The random version of (c): when firm sizes have a power-law tail with exponent $\\zeta$, volatility falls as $1/\\ln n$ for $\\zeta=1$ and as $n^{-(1-1/\\zeta)}$ for $1<\\zeta<2$. (Cited.) Gabaix estimates that shocks to the $100$ largest American firms explain about one third of the variation in output growth. Acemoglu et al. estimate an exponent of about $1.4$ for outdegrees in the American input–output table."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Dùng tỷ trọng giá trị gia tăng thay cho doanh thu.** Hệ số đúng là doanh thu trên GDP. Tổng các hệ số vượt quá $1$: năng suất của mọi ngành cùng tăng $1\\%$ làm GDP tăng $\\sum_iv_i\\%$, vì mỗi ngành còn được mua đầu vào rẻ hơn.",
+   "en": "**Using value-added shares instead of sales shares.** The right coefficient is sales over GDP. The coefficients sum to more than $1$: if productivity rises by $1\\%$ in every sector, GDP rises by $\\sum_iv_i\\%$, because each sector also buys cheaper inputs."
+  },
+  {
+   "vi": "**Đọc Hulten là mạng lưới không quan trọng.** Mạng lưới nằm trong $v$. Điều định lý nói là khi đã biết $v$ thì không cần biết gì thêm, và chỉ ở bậc nhất, chỉ khi nền kinh tế hiệu quả.",
+   "en": "**Reading Hulten as saying that networks do not matter.** The network is inside $v$. The theorem says that once $v$ is known nothing else is needed, and this only to first order and only in an efficient economy."
+  },
+  {
+   "vi": "**Quên giả thiết độc lập.** (c) nói về cú sốc riêng của từng ngành. Nếu các $z_i$ có một thành phần chung $f$ với phương sai $s_f^2$, thì $\\operatorname{Var}(\\ln Y)$ có thêm $(\\sum_iv_i)^2s_f^2$, không giảm theo $n$ trong bất cứ mạng nào.",
+   "en": "**Forgetting independence.** Part (c) is about sector-specific shocks. If the $z_i$ share a common component $f$ with variance $s_f^2$, $\\operatorname{Var}(\\ln Y)$ also contains $(\\sum_iv_i)^2s_f^2$, which does not fall with $n$ in any network."
+  }
+ ],
+ "prereqs": [
+  "perron-frobenius",
+  "cost-returns",
+  "first-welfare-theorem"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "Ba ngành Cobb–Douglas. Ngành 1 chỉ dùng lao động. Ngành 2 có $\\omega_{21}=0{,}5$. Ngành 3 có $\\omega_{31}=0{,}2$, $\\omega_{32}=0{,}4$. $\\theta=(0;\\,0{,}2;\\,0{,}8)$. (a) Tìm $v$. (b) $A_1$ giảm $10\\%$: GDP thực, $y_2$ và $y_3$ đổi bao nhiêu? (c) $A_3$ giảm $10\\%$: $y_1$ và $y_2$ đổi bao nhiêu?",
+    "en": "Three Cobb–Douglas sectors. Sector 1 uses only labor. Sector 2 has $\\omega_{21}=0.5$. Sector 3 has $\\omega_{31}=0.2$, $\\omega_{32}=0.4$. $\\theta=(0,\\,0.2,\\,0.8)$. (a) Find $v$. (b) $A_1$ falls by $10\\%$: by how much do real GDP, $y_2$ and $y_3$ change? (c) $A_3$ falls by $10\\%$: by how much do $y_1$ and $y_2$ change?"
+   },
+   "hints": [
+    {
+     "vi": "Giải $v=\\theta+\\Omega^\\top v$ từ ngành 3 ngược lên.",
+     "en": "Solve $v=\\theta+\\Omega^\\top v$ from sector 3 upward."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $v_3=0{,}8$. $v_2=0{,}2+0{,}4\\cdot0{,}8=0{,}52$. $v_1=0{,}5\\cdot0{,}52+0{,}2\\cdot0{,}8=0{,}42$. Tổng $1{,}74$. Ngành 1 không bán cho người tiêu dùng nào mà có doanh thu bằng $42\\%$ GDP.\n\n(b) $z_1=\\ln0{,}9=-0{,}105$. $\\ln Y$ giảm $0{,}42\\cdot0{,}105=0{,}044$: GDP giảm $4{,}3\\%$. Cột 1 của $(I-\\Omega)^{-1}$ là $(1;\\,0{,}5;\\,0{,}2+0{,}4\\cdot0{,}5=0{,}4)$, nên $y_2$ giảm $5{,}1\\%$ và $y_3$ giảm $4{,}1\\%$.\n\n(c) Không đổi. Ngành 3 không bán cho ai, và doanh thu của nó không đổi, nên nó mua của ngành 1 và 2 đúng như trước.",
+    "en": "(a) $v_3=0.8$. $v_2=0.2+0.4\\cdot0.8=0.52$. $v_1=0.5\\cdot0.52+0.2\\cdot0.8=0.42$. The sum is $1.74$. Sector 1 sells nothing to consumers, yet its sales are $42\\%$ of GDP.\n\n(b) $z_1=\\ln0.9=-0.105$. $\\ln Y$ falls by $0.42\\cdot0.105=0.044$: GDP falls by $4.3\\%$. Column 1 of $(I-\\Omega)^{-1}$ is $(1,\\,0.5,\\,0.2+0.4\\cdot0.5=0.4)$, so $y_2$ falls by $5.1\\%$ and $y_3$ by $4.1\\%$.\n\n(c) They do not change. Sector 3 sells to no other sector, and its sales do not change, so it buys from sectors 1 and 2 exactly what it bought before."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Markup trong mạng lưới.** Kinh tế Cobb–Douglas của (a), nhưng ngành $i$ đặt giá bằng $\\mu_i\\ge1$ lần chi phí đơn vị, $\\mu_i$ cố định, và lợi nhuận trả cho hộ gia đình. (a) Tìm $\\partial\\ln Y/\\partial z_i$ và tỷ trọng doanh thu $v_i$. Cái nào lớn hơn? (b) Viết $\\ln Y$ theo $\\mu$ và phần lao động $\\Lambda=wL/\\text{GDP}$. Chứng minh ở $\\mu=(1,\\dots,1)$ một thay đổi nhỏ của $\\mu$ không có tác động bậc nhất. (c) Mọi ngành có $a_i=\\tfrac12$ và $\\mu_i=\\mu$. Tính $Y$ so với mức hiệu quả khi $\\mu=1{,}25$.",
+    "en": "**Markups in a network.** Take the Cobb–Douglas economy of (a), but let sector $i$ set a price equal to $\\mu_i\\ge1$ times unit cost, with $\\mu_i$ fixed and profits paid to households. (a) Find $\\partial\\ln Y/\\partial z_i$ and the sales share $v_i$. Which is larger? (b) Write $\\ln Y$ in terms of $\\mu$ and the labor share $\\Lambda=wL/\\text{GDP}$. Show that at $\\mu=(1,\\dots,1)$ a small change in $\\mu$ has no first-order effect. (c) Every sector has $a_i=\\tfrac12$ and $\\mu_i=\\mu$. Compute $Y$ relative to its efficient level when $\\mu=1.25$."
+   },
+   "hints": [
+    {
+     "vi": "Ngành $i$ chi $\\omega_{ij}p_iy_i/\\mu_i$ để mua hàng $j$.",
+     "en": "Sector $i$ spends $\\omega_{ij}p_iy_i/\\mu_i$ on good $j$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Với $w=1$, $\\ln p=\\ln\\mu+\\Omega\\ln p-z$, nên $\\ln p=(I-\\Omega)^{-1}(\\ln\\mu-z)$. Đặt $\\tilde v^\\top=\\theta^\\top(I-\\Omega)^{-1}$, tỷ trọng tính theo chi phí. GDP danh nghĩa là $L/\\Lambda$, nên\n$$\\ln Y=\\ln L-\\ln\\Lambda+\\sum_i\\tilde v_i(z_i-\\ln\\mu_i).$$\nDoanh thu: $v_j=\\theta_j+\\sum_i\\omega_{ij}v_i/\\mu_i$, tức $v^\\top=\\theta^\\top(I-D\\Omega)^{-1}$ với $D$ chéo, phần tử $1/\\mu_i$. $\\Lambda=\\sum_iv_ia_i/\\mu_i$. Cả hai không phụ thuộc $z$. Vậy $\\partial\\ln Y/\\partial z_i=\\tilde v_i$. Vì $0\\le D\\Omega\\le\\Omega$, so từng số hạng của hai chuỗi cho $v_i\\le\\tilde v_i$.\n\n(b) Thu nhập gồm lương và lợi nhuận: $\\Lambda=1-\\sum_iv_i\\big(1-\\tfrac1{\\mu_i}\\big)$. Tại $\\mu=1$: $\\Lambda=1$, $d\\Lambda=-\\sum_iv_i\\,d\\mu_i$, và $v=\\tilde v$. Do đó $d\\ln Y=\\sum_iv_i\\,d\\mu_i-\\sum_i\\tilde v_i\\,d\\mu_i=0$. Đây là định lý bao: ở phân bổ hiệu quả, dịch nguồn lực một chút không mất gì ở bậc nhất.\n\n(c) $\\sum_i\\tilde v_i=2$. $\\sum_iv_i=S$ thỏa $S=1+\\tfrac S{2\\mu}$, nên $S=\\tfrac{2\\mu}{2\\mu-1}$ và $\\Lambda=\\tfrac S{2\\mu}=\\tfrac1{2\\mu-1}$. Vậy $Y/Y^*=\\dfrac{2\\mu-1}{\\mu^2}=1-\\dfrac{(\\mu-1)^2}{\\mu^2}$. Với $\\mu=1{,}25$: $0{,}96$, mất $4\\%$, dù mọi ngành có cùng markup. Lao động rẻ hơn tương đối so với hàng đã qua nhiều lớp markup, nên mạng dùng quá ít đầu vào trung gian.",
+    "en": "(a) With $w=1$, $\\ln p=\\ln\\mu+\\Omega\\ln p-z$, so $\\ln p=(I-\\Omega)^{-1}(\\ln\\mu-z)$. Put $\\tilde v^\\top=\\theta^\\top(I-\\Omega)^{-1}$, the shares computed from costs. Nominal GDP is $L/\\Lambda$, so\n$$\\ln Y=\\ln L-\\ln\\Lambda+\\sum_i\\tilde v_i(z_i-\\ln\\mu_i).$$\nSales: $v_j=\\theta_j+\\sum_i\\omega_{ij}v_i/\\mu_i$, that is $v^\\top=\\theta^\\top(I-D\\Omega)^{-1}$ with $D$ diagonal and entries $1/\\mu_i$. $\\Lambda=\\sum_iv_ia_i/\\mu_i$. Neither depends on $z$. So $\\partial\\ln Y/\\partial z_i=\\tilde v_i$. Since $0\\le D\\Omega\\le\\Omega$, comparing the two series term by term gives $v_i\\le\\tilde v_i$.\n\n(b) Income consists of wages and profits: $\\Lambda=1-\\sum_iv_i\\big(1-\\tfrac1{\\mu_i}\\big)$. At $\\mu=1$: $\\Lambda=1$, $d\\Lambda=-\\sum_iv_i\\,d\\mu_i$ and $v=\\tilde v$. Hence $d\\ln Y=\\sum_iv_i\\,d\\mu_i-\\sum_i\\tilde v_i\\,d\\mu_i=0$. This is the envelope theorem: at an efficient allocation, moving resources a little costs nothing to first order.\n\n(c) $\\sum_i\\tilde v_i=2$. $\\sum_iv_i=S$ satisfies $S=1+\\tfrac S{2\\mu}$, so $S=\\tfrac{2\\mu}{2\\mu-1}$ and $\\Lambda=\\tfrac S{2\\mu}=\\tfrac1{2\\mu-1}$. So $Y/Y^*=\\dfrac{2\\mu-1}{\\mu^2}=1-\\dfrac{(\\mu-1)^2}{\\mu^2}$. With $\\mu=1.25$ it is $0.96$: a loss of $4\\%$ although all sectors have the same markup. Labor is cheap relative to goods that have passed through several layers of markups, so the network uses too few intermediate inputs."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Cú sốc ngành làm giảm GDP trung bình** (theo Baqaee và Farhi 2019). Kinh tế CES một tầng với $\\theta_i=\\tfrac1n$, lao động cố định $l_i=\\tfrac Ln$, các $z_i$ độc lập, trung bình $0$, phương sai $s^2$. (a) Tính tới bậc hai, tìm $E\\ln Y-\\ln L$ và $\\operatorname{Var}(\\ln Y)$. (b) Khi $n\\to\\infty$, cái nào mất đi? (c) $\\varepsilon=\\tfrac12$, $s=0{,}1$, $n=50$: so mức mất trung bình với chi phí phúc lợi của biến động theo Lucas, $\\tfrac12\\operatorname{Var}(\\ln Y)$ khi lợi ích là logarit. (d) Kiểm tra (a) với $n=2$, $\\varepsilon=\\tfrac12$, $z_i=\\pm0{,}5$ xác suất bằng nhau.",
+    "en": "**Sectoral shocks lower average GDP** (after Baqaee and Farhi 2019). Take the one-layer CES economy with $\\theta_i=\\tfrac1n$, fixed labor $l_i=\\tfrac Ln$, and independent $z_i$ with mean $0$ and variance $s^2$. (a) To second order find $E\\ln Y-\\ln L$ and $\\operatorname{Var}(\\ln Y)$. (b) As $n\\to\\infty$, which of them vanishes? (c) For $\\varepsilon=\\tfrac12$, $s=0.1$, $n=50$ compare the average loss with Lucas's welfare cost of fluctuations, $\\tfrac12\\operatorname{Var}(\\ln Y)$ with log utility. (d) Check (a) for $n=2$, $\\varepsilon=\\tfrac12$, $z_i=\\pm0.5$ with equal probability."
+   },
+   "hints": [
+    {
+     "vi": "Khai triển Taylor quanh $z=0$. Các số hạng chéo có kỳ vọng $0$.",
+     "en": "Expand around $z=0$. Cross terms have mean $0$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Theo (d), $\\ln Y\\approx\\ln L+\\frac1n\\sum_iz_i+\\frac12\\sum_{i,j}\\frac{\\partial v_i}{\\partial z_j}z_iz_j$. Lấy kỳ vọng: $E\\ln Y-\\ln L\\approx\\frac{s^2}2\\sum_i\\big(1-\\tfrac1\\varepsilon\\big)\\tfrac1n\\big(1-\\tfrac1n\\big)=\\frac{s^2}2\\big(1-\\tfrac1\\varepsilon\\big)\\big(1-\\tfrac1n\\big)$. $\\operatorname{Var}(\\ln Y)\\approx\\frac{s^2}n$.\n\n(b) Phương sai về $0$. Mức mất trung bình khi $\\varepsilon<1$ thì không: nó tiến về $\\frac{s^2}2\\big(\\tfrac1\\varepsilon-1\\big)$. Nhìn chuỗi GDP phẳng không có nghĩa là cú sốc ngành vô hại.\n\n(c) Mức mất: $\\frac{0{,}01}2\\cdot1\\cdot0{,}98=0{,}0049$, tức $0{,}49\\%$ GDP. Lucas: $\\frac12\\cdot\\frac{0{,}01}{50}=0{,}0001$, tức $0{,}01\\%$. Gấp $49$ lần.\n\n(d) $\\ln Y-\\ln L=-\\ln\\big(\\tfrac12e^{-z_1}+\\tfrac12e^{-z_2}\\big)$: bằng $0{,}5$, $-0{,}5$ khi hai cú sốc cùng dấu, và $-\\ln\\cosh0{,}5=-0{,}1201$ khi trái dấu. Kỳ vọng $-0{,}0601$. Công thức: $\\frac{0{,}25}2\\cdot(-1)\\cdot\\tfrac12=-0{,}0625$.",
+    "en": "(a) By (d), $\\ln Y\\approx\\ln L+\\frac1n\\sum_iz_i+\\frac12\\sum_{i,j}\\frac{\\partial v_i}{\\partial z_j}z_iz_j$. Taking expectations, $E\\ln Y-\\ln L\\approx\\frac{s^2}2\\sum_i\\big(1-\\tfrac1\\varepsilon\\big)\\tfrac1n\\big(1-\\tfrac1n\\big)=\\frac{s^2}2\\big(1-\\tfrac1\\varepsilon\\big)\\big(1-\\tfrac1n\\big)$. $\\operatorname{Var}(\\ln Y)\\approx\\frac{s^2}n$.\n\n(b) The variance goes to $0$. The average loss for $\\varepsilon<1$ does not: it tends to $\\frac{s^2}2\\big(\\tfrac1\\varepsilon-1\\big)$. A flat GDP series does not mean that sectoral shocks are harmless.\n\n(c) The loss is $\\frac{0.01}2\\cdot1\\cdot0.98=0.0049$, or $0.49\\%$ of GDP. Lucas: $\\frac12\\cdot\\frac{0.01}{50}=0.0001$, or $0.01\\%$. The ratio is $49$.\n\n(d) $\\ln Y-\\ln L=-\\ln\\big(\\tfrac12e^{-z_1}+\\tfrac12e^{-z_2}\\big)$: it is $0.5$ or $-0.5$ when the shocks have the same sign and $-\\ln\\cosh0.5=-0.1201$ when the signs differ. The mean is $-0.0601$. The formula gives $\\frac{0.25}2\\cdot(-1)\\cdot\\tfrac12=-0.0625$."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "hulten-1978",
+   "ch": "",
+   "section": "3",
+   "result": "Equation (14)",
+   "pdf_page": null,
+   "printed_page": 514,
+   "status": "verified"
+  },
+  {
+   "source_id": "acemoglu-et-al-2012",
+   "ch": "",
+   "section": "2, 3, 4",
+   "result": "Equations (3), (4), Theorem 2, Corollary 1, Table 1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "gabaix-2011",
+   "ch": "",
+   "section": "",
+   "result": "Propositions 1 and 2",
+   "pdf_page": null,
+   "printed_page": 740,
+   "status": "verified"
+  },
+  {
+   "source_id": "baqaee-farhi-2019",
+   "ch": "",
+   "section": "",
+   "result": "Theorems 1 and 2, Proposition 5",
+   "pdf_page": null,
+   "printed_page": 8,
+   "status": "verified"
+  },
+  {
+   "source_id": "baqaee-farhi-2020",
+   "ch": "",
+   "section": "",
+   "result": "Theorem 1 (inefficient economies)",
+   "pdf_page": null,
+   "printed_page": 14,
+   "status": "verified"
+  },
+  {
+   "source_id": "carvalho-nirei-saito-tahbaz-salehi-2021",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "barrot-sauvagnat-2016",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "long-plosser-1983",
+   "ch": "",
+   "section": "",
+   "result": "Real business cycles with Cobb–Douglas input–output links",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$v_i$",
+   "meaning": {
+    "vi": "tỷ trọng Domar, doanh thu trên GDP. Nhiều bài viết $\\lambda_i$, ở đây $\\lambda$ dành cho nhân tử",
+    "en": "Domar weight, sales over GDP. Many papers write $\\lambda_i$, which this site keeps for multipliers"
+   }
+  },
+  {
+   "symbol": "$\\Omega,\\ a_i,\\ \\theta_i$",
+   "meaning": {
+    "vi": "tỷ trọng chi phí mua hàng (hàng: người mua), tỷ trọng lao động, tỷ trọng tiêu dùng",
+    "en": "cost shares of purchases (rows: buyers), labor shares, consumption shares"
+   }
+  },
+  {
+   "symbol": "$s$",
+   "meaning": {
+    "vi": "độ lệch chuẩn của cú sốc ngành, viết $\\sigma$ trong tài liệu",
+    "en": "standard deviation of sectoral shocks, written $\\sigma$ in the literature"
+   }
+  }
+ ],
+ "viz": "production-networks"
+}

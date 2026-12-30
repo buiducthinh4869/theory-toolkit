@@ -1560,6 +1560,66 @@
 "status": "to_check"
 },
 {
+"card": "directed-technical-change",
+"source_id": "acemoglu-2002",
+"ch": "",
+"section": "3.2, 4.1, 4.2",
+"result": "Equations (20), (24), (25), (32), (33)",
+"pdf_page": null,
+"printed_page": 16,
+"status": "verified"
+},
+{
+"card": "directed-technical-change",
+"source_id": "acemoglu-1998",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "directed-technical-change",
+"source_id": "acemoglu-bias-2007",
+"ch": "",
+"section": "",
+"result": "Theorem 1 (relative bias)",
+"pdf_page": null,
+"printed_page": 21,
+"status": "verified"
+},
+{
+"card": "directed-technical-change",
+"source_id": "katz-murphy-1992",
+"ch": "",
+"section": "",
+"result": "Equation (19), Tables I and II",
+"pdf_page": null,
+"printed_page": 69,
+"status": "verified"
+},
+{
+"card": "directed-technical-change",
+"source_id": "acemoglu-aghion-bursztyn-hemous-2012",
+"ch": "",
+"section": "",
+"result": "Propositions 1 and 3, equations (18), (19)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "directed-technical-change",
+"source_id": "acemoglu-linn-2004",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
 "card": "dmp",
 "source_id": "rogerson-shimer-wright-2005",
 "ch": "",
@@ -4050,6 +4110,76 @@
 "status": "to_check"
 },
 {
+"card": "misallocation-wedges",
+"source_id": "hsieh-klenow-2008",
+"ch": "",
+"section": "2, 4",
+"result": "Equations (2.15), (2.16), (4.1) to (4.3); Tables 2 and 4",
+"pdf_page": null,
+"printed_page": 9,
+"status": "verified"
+},
+{
+"card": "misallocation-wedges",
+"source_id": "hsieh-klenow-2009",
+"ch": "",
+"section": "Abstract",
+"result": "Potential gains from reallocation",
+"pdf_page": null,
+"printed_page": 1403,
+"status": "verified"
+},
+{
+"card": "misallocation-wedges",
+"source_id": "restuccia-rogerson-2008",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "misallocation-wedges",
+"source_id": "bils-klenow-ruane-2021",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "misallocation-wedges",
+"source_id": "haltiwanger-kulick-syverson-2018",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "misallocation-wedges",
+"source_id": "asker-collard-wexler-de-loecker-2014",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1013,
+"status": "verified"
+},
+{
+"card": "misallocation-wedges",
+"source_id": "baqaee-farhi-2020",
+"ch": "",
+"section": "",
+"result": "Proposition 5, equations (18) to (20)",
+"pdf_page": null,
+"printed_page": 33,
+"status": "verified"
+},
+{
 "card": "monotone-convergence",
 "source_id": "lebl",
 "ch": "",
@@ -5160,6 +5290,86 @@
 "status": "to_check"
 },
 {
+"card": "present-bias",
+"source_id": "harris-laibson-2001",
+"ch": "",
+"section": "",
+"result": "Abstract (hyperbolic Euler relation)",
+"pdf_page": null,
+"printed_page": 935,
+"status": "verified"
+},
+{
+"card": "present-bias",
+"source_id": "odonoghue-rabin-1999",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "present-bias",
+"source_id": "dellavigna-malmendier-2006",
+"ch": "",
+"section": "",
+"result": "Table 3; price per visit",
+"pdf_page": null,
+"printed_page": 701,
+"status": "verified"
+},
+{
+"card": "present-bias",
+"source_id": "gruber-koszegi-2001",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "present-bias",
+"source_id": "madrian-shea-2001",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "present-bias",
+"source_id": "laibson-1997",
+"ch": "",
+"section": "",
+"result": "Illiquid assets as commitment",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "present-bias",
+"source_id": "strotz-1955",
+"ch": "",
+"section": "",
+"result": "Consistent planning and discounting",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "present-bias",
+"source_id": "dellavigna-malmendier-2004",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
 "card": "probability-measure",
 "source_id": "durrett",
 "ch": "",
@@ -5178,6 +5388,86 @@
 "pdf_page": null,
 "printed_page": null,
 "status": "verified"
+},
+{
+"card": "production-networks",
+"source_id": "hulten-1978",
+"ch": "",
+"section": "3",
+"result": "Equation (14)",
+"pdf_page": null,
+"printed_page": 514,
+"status": "verified"
+},
+{
+"card": "production-networks",
+"source_id": "acemoglu-et-al-2012",
+"ch": "",
+"section": "2, 3, 4",
+"result": "Equations (3), (4), Theorem 2, Corollary 1, Table 1",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "production-networks",
+"source_id": "gabaix-2011",
+"ch": "",
+"section": "",
+"result": "Propositions 1 and 2",
+"pdf_page": null,
+"printed_page": 740,
+"status": "verified"
+},
+{
+"card": "production-networks",
+"source_id": "baqaee-farhi-2019",
+"ch": "",
+"section": "",
+"result": "Theorems 1 and 2, Proposition 5",
+"pdf_page": null,
+"printed_page": 8,
+"status": "verified"
+},
+{
+"card": "production-networks",
+"source_id": "baqaee-farhi-2020",
+"ch": "",
+"section": "",
+"result": "Theorem 1 (inefficient economies)",
+"pdf_page": null,
+"printed_page": 14,
+"status": "verified"
+},
+{
+"card": "production-networks",
+"source_id": "carvalho-nirei-saito-tahbaz-salehi-2021",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "production-networks",
+"source_id": "barrot-sauvagnat-2016",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "production-networks",
+"source_id": "long-plosser-1983",
+"ch": "",
+"section": "",
+"result": "Real business cycles with Cobb–Douglas input–output links",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
 },
 {
 "card": "production-profit",
@@ -5248,6 +5538,96 @@
 "pdf_page": null,
 "printed_page": 211,
 "status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "rabin-2000",
+"ch": "",
+"section": "Appendix",
+"result": "Theorem and Table I (working paper version, p. 11 and p. 4)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "tversky-kahneman-1992",
+"ch": "",
+"section": "",
+"result": "Cumulative weights, dominance, fourfold pattern, median estimates",
+"pdf_page": null,
+"printed_page": 300,
+"status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "koszegi-rabin-2006",
+"ch": "",
+"section": "",
+"result": "Personal equilibrium and the purchase of shoes at a known price",
+"pdf_page": null,
+"printed_page": 1146,
+"status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "koszegi-rabin-2007",
+"ch": "",
+"section": "",
+"result": "Definition 3 (CPE), Proposition 7 (dominated choices)",
+"pdf_page": null,
+"printed_page": 1058,
+"status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "kahneman-knetsch-thaler-1990",
+"ch": "",
+"section": "",
+"result": "Table 2; experiments 6 and 7",
+"pdf_page": null,
+"printed_page": 1332,
+"status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "benartzi-thaler-1995",
+"ch": "",
+"section": "",
+"result": "Evaluation period and implied equity premium (working paper version)",
+"pdf_page": null,
+"printed_page": 14,
+"status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "farber-2015",
+"ch": "",
+"section": "",
+"result": "Income target model; share of unanticipated variation (working paper version)",
+"pdf_page": null,
+"printed_page": 13,
+"status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "brown-imai-vieider-camerer-2024",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "prospect-theory",
+"source_id": "quiggin-1982",
+"ch": "",
+"section": "",
+"result": "Rank-dependent utility",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
 },
 {
 "card": "prudence-saving",
@@ -5565,6 +5945,76 @@
 "ch": "",
 "section": "",
 "result": "Bubbles that burst with constant probability",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "rational-inattention",
+"source_id": "matejka-mckay-2015",
+"ch": "",
+"section": "",
+"result": "Theorem 1; Corollary 2; Proposition 4 (duplicates); Proposition 6 (author version)",
+"pdf_page": 9,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rational-inattention",
+"source_id": "caplin-dean-leahy-2017",
+"ch": "",
+"section": "5.3",
+"result": "Necessary and sufficient conditions, equation (10)",
+"pdf_page": null,
+"printed_page": 19,
+"status": "verified"
+},
+{
+"card": "rational-inattention",
+"source_id": "hebert-woodford-2021",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rational-inattention",
+"source_id": "mackowiak-wiederholt-2009",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rational-inattention",
+"source_id": "chetty-looney-kroft-2009",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "rational-inattention",
+"source_id": "sims-2003",
+"ch": "",
+"section": "",
+"result": "Mutual information as a constraint",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "rational-inattention",
+"source_id": "caplin-dean-2015",
+"ch": "",
+"section": "",
+"result": "Revealed preference tests",
 "pdf_page": null,
 "printed_page": null,
 "status": "to_check"
@@ -6565,6 +7015,76 @@
 "ch": "",
 "section": "3.G",
 "result": "Propositions 3.G.2, 3.G.3",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "social-learning",
+"source_id": "bikhchandani-hirshleifer-welch-1992",
+"ch": "",
+"section": "",
+"result": "Equations (1) to (3); Result 3 (fragility)",
+"pdf_page": null,
+"printed_page": 997,
+"status": "verified"
+},
+{
+"card": "social-learning",
+"source_id": "smith-sorensen-1997",
+"ch": "",
+"section": "3",
+"result": "Lemma 3 (martingale), p. 8; Proposition 2 (bounded and unbounded beliefs, planner), p. 9",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "social-learning",
+"source_id": "golub-jackson-2010",
+"ch": "",
+"section": "II.B, III",
+"result": "Proposition 1 (influence vector); Lemma 1 (wisdom), p. 13",
+"pdf_page": 10,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "social-learning",
+"source_id": "avery-zemsky-1998",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "social-learning",
+"source_id": "banerjee-et-al-2013",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "social-learning",
+"source_id": "smith-sorensen-2000",
+"ch": "",
+"section": "",
+"result": "Bounded and unbounded private beliefs",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "social-learning",
+"source_id": "banerjee-1992",
+"ch": "",
+"section": "",
+"result": "A simple model of herd behavior",
 "pdf_page": null,
 "printed_page": null,
 "status": "to_check"

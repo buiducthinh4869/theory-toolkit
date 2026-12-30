@@ -1,0 +1,337 @@
+@@ id directed-technical-change | directed-technical-change | 2 | 2.5 | 8 | romer-varieties cost-returns
+@@ title
+Tiến bộ kỹ thuật có định hướng
+===
+Directed technical change
+@@ hook
+Số người tốt nghiệp đại học tăng rất nhanh trong những năm 1970, vậy mà lương tương đối của họ lại tăng mạnh vào những năm 1980. Có thể nào chính nguồn cung ấy đã làm cầu tăng theo?
+===
+The number of college graduates grew very fast in the 1970s, yet their relative wage rose sharply in the 1980s. Could the supply itself have raised the demand?
+@@ intuition
+Người làm nghiên cứu chọn loại máy để phát minh theo lợi nhuận. Hai lực kéo về hai phía. Hàng làm bởi yếu tố khan hiếm thì đắt, nên máy cho yếu tố đó bán được giá: đây là hiệu ứng giá. Máy cho yếu tố dồi dào thì có nhiều người dùng: đây là hiệu ứng quy mô thị trường. Độ co giãn thay thế quyết định lực nào thắng.
+
+Khi hai yếu tố dễ thay thế nhau, quy mô thị trường thắng và máy cho yếu tố dồi dào được phát minh nhiều hơn. Khi chúng khó thay thế, giá thắng, nhưng khi đó thêm máy cho yếu tố khan hiếm lại làm tăng cầu về yếu tố dồi dào. Cả hai trường hợp, công nghệ đều nghiêng về yếu tố dồi dào. Nếu phản ứng này đủ mạnh, đường cầu dài hạn dốc lên: nhiều người có kỹ năng hơn, và lương tương đối của họ cao hơn.
+===
+Researchers choose which machines to invent by looking at profit. Two forces pull in opposite directions. Goods made by the scarce factor are expensive, so machines for that factor sell at a high price: this is the price effect. Machines for the abundant factor have many users: this is the market size effect. The elasticity of substitution decides which force wins.
+
+When the two factors are easy to substitute, market size wins and more machines are invented for the abundant factor. When they are hard to substitute, the price effect wins, but then additional machines for the scarce factor raise the demand for the abundant one. In both cases technology is biased toward the abundant factor. If the response is strong enough, the long-run demand curve slopes up: there are more skilled workers and their relative wage is higher.
+@@ def nền kinh tế | the economy
+Lao động kỹ năng $H$ và phổ thông $L$ cố định. Hàng cuối (đơn vị tính giá):
+$$Y=\Big[(1-\gamma)Y_L^{\frac{\varepsilon-1}{\varepsilon}}+\gamma Y_H^{\frac{\varepsilon-1}{\varepsilon}}\Big]^{\frac{\varepsilon}{\varepsilon-1}},$$
+$$Y_L=\frac1\alpha\Big(\int_0^{N_L}x_L(j)^\alpha dj\Big)L^{1-\alpha},\quad Y_H=\frac1\alpha\Big(\int_0^{N_H}x_H(j)^\alpha dj\Big)H^{1-\alpha},$$
+với $\varepsilon>0$, $\varepsilon\ne1$, $\alpha,\gamma\in(0,1)$. Thị trường hàng và lao động cạnh tranh. Mỗi loại máy do một người giữ bằng sáng chế vĩnh viễn bán, chi phí biên là $\alpha$ đơn vị hàng cuối (chọn đơn vị của máy), máy hỏng sau khi dùng.
+
+Viết $h=H/L$, $n=N_H/N_L$, $\Gamma=\gamma/(1-\gamma)$, $\omega=w_H/w_L$.
+===
+Skilled labor $H$ and unskilled labor $L$ are fixed. The final good is the numeraire:
+$$Y=\Big[(1-\gamma)Y_L^{\frac{\varepsilon-1}{\varepsilon}}+\gamma Y_H^{\frac{\varepsilon-1}{\varepsilon}}\Big]^{\frac{\varepsilon}{\varepsilon-1}},$$
+$$Y_L=\frac1\alpha\Big(\int_0^{N_L}x_L(j)^\alpha dj\Big)L^{1-\alpha},\quad Y_H=\frac1\alpha\Big(\int_0^{N_H}x_H(j)^\alpha dj\Big)H^{1-\alpha},$$
+with $\varepsilon>0$, $\varepsilon\ne1$, $\alpha,\gamma\in(0,1)$. Goods and labor markets are competitive. Each machine type is sold by the holder of a perpetual patent at marginal cost $\alpha$ units of the final good (a choice of units for machines), and machines are used up in production.
+
+Write $h=H/L$, $n=N_H/N_L$, $\Gamma=\gamma/(1-\gamma)$, $\omega=w_H/w_L$.
+@@ def độ co giãn suy ra | derived elasticity
+$$\varepsilon_f=\alpha+(1-\alpha)\varepsilon=1+(1-\alpha)(\varepsilon-1).$$
+Đây là độ co giãn thay thế giữa $H$ và $L$ khi $n$ cố định. Nó nằm giữa $1$ và $\varepsilon$, nên $\varepsilon_f>1$ khi và chỉ khi $\varepsilon>1$.
+===
+$$\varepsilon_f=\alpha+(1-\alpha)\varepsilon=1+(1-\alpha)(\varepsilon-1).$$
+This is the elasticity of substitution between $H$ and $L$ for given $n$. It lies between $1$ and $\varepsilon$, so $\varepsilon_f>1$ if and only if $\varepsilon>1$.
+@@ def công nghệ nghiêng về H | technology biased toward H
+Một thay đổi công nghệ nghiêng về $H$ nếu nó làm $\omega$ tăng khi giữ $h$ cố định. **Nghiêng yếu:** $h$ tăng làm công nghệ đổi theo hướng nghiêng về $H$. **Nghiêng mạnh:** $h$ tăng làm chính $\omega$ tăng, sau khi công nghệ đã điều chỉnh.
+===
+A change in technology is biased toward $H$ if it raises $\omega$ at given $h$. **Weak bias:** a rise in $h$ changes technology in a direction biased toward $H$. **Strong bias:** a rise in $h$ raises $\omega$ itself once technology has adjusted.
+@@ def nghiên cứu và cân bằng | research and equilibrium
+Nghiên cứu dùng hàng cuối: $\dot N_L=\eta_LR_L$, $\dot N_H=\eta_HR_H$, $R_L,R_H\ge0$; $\eta=\eta_H/\eta_L$. Hộ gia đình có lợi ích CRRA hệ số $\sigma$ và tỷ lệ chiết khấu $\rho$.
+
+Cân bằng: ở mỗi thời điểm, hàng, máy và lao động như trên; $C+R_L+R_H=Y-X$ với $X$ là chi phí máy; $\dot C/C=(r-\rho)/\sigma$; giá trị bằng sáng chế $V_i(t)=\int_t^\infty e^{-\int_t^sr}\pi_i(s)ds$; tự do gia nhập $\eta_iV_i\le1$, có dấu bằng khi $R_i>0$; và $e^{-\int_0^tr}(N_LV_L+N_HV_H)\to0$.
+===
+Research uses the final good: $\dot N_L=\eta_LR_L$, $\dot N_H=\eta_HR_H$, $R_L,R_H\ge0$; $\eta=\eta_H/\eta_L$. Households have CRRA utility with coefficient $\sigma$ and discount rate $\rho$.
+
+Equilibrium: at each date goods, machines and labor are as above; $C+R_L+R_H=Y-X$, where $X$ is the cost of machines; $\dot C/C=(r-\rho)/\sigma$; the value of a patent is $V_i(t)=\int_t^\infty e^{-\int_t^sr}\pi_i(s)ds$; free entry requires $\eta_iV_i\le1$, with equality when $R_i>0$; and $e^{-\int_0^tr}(N_LV_L+N_HV_H)\to0$.
+@@ statement
+(a) **Hai hiệu ứng.** Với $N_L,N_H>0$ cho trước, mọi máy có giá $1$ và
+$$\frac{\pi_H}{\pi_L}=\underbrace{\Big(\frac{p_H}{p_L}\Big)^{\frac1{1-\alpha}}}_{\text{(1)}}\ \underbrace{\frac HL}_{\text{(2)}}=\Gamma^{\frac{\varepsilon}{\varepsilon_f}}\,n^{-\frac1{\varepsilon_f}}\,h^{\frac{\varepsilon_f-1}{\varepsilon_f}},\qquad \omega=\Gamma^{\frac{\varepsilon}{\varepsilon_f}}\,n^{\frac{\varepsilon_f-1}{\varepsilon_f}}\,h^{-\frac1{\varepsilon_f}}.$$
+(1) là hiệu ứng giá, giảm theo $h$. (2) là hiệu ứng quy mô thị trường.
+
+(b) **Nghiêng yếu.** Đặt
+$$r^*=(1-\alpha)\big[(1-\gamma)^\varepsilon(\eta_LL)^{\varepsilon_f-1}+\gamma^\varepsilon(\eta_HH)^{\varepsilon_f-1}\big]^{\frac1{\varepsilon_f-1}},\qquad g^*=\frac{r^*-\rho}\sigma,$$
+và giả sử $r^*>\rho>(1-\sigma)g^*$. Đường tăng trưởng cân bằng tồn tại và duy nhất, sai khác quy mô của $(N_L,N_H)$: lãi suất $r^*$, tốc độ $g^*$, và $n^*=\eta^{\varepsilon_f}\Gamma^\varepsilon h^{\varepsilon_f-1}$. Phần thay đổi của $\omega$ do công nghệ là
+$$\frac{\partial\ln\omega}{\partial\ln n}\cdot\frac{d\ln n^*}{d\ln h}=\frac{(\varepsilon_f-1)^2}{\varepsilon_f}>0.$$
+
+(c) **Nghiêng mạnh.** Trên đường tăng trưởng cân bằng $\omega^*=\eta^{\varepsilon_f-1}\Gamma^\varepsilon h^{\varepsilon_f-2}$, tăng theo $h$ khi và chỉ khi $\varepsilon_f>2$. Nếu nghiên cứu dùng $S$ nhà khoa học và dựa trên tri thức đã có,
+$$\dot N_H=\eta_HN_H^{\frac{1+\chi}2}N_L^{\frac{1-\chi}2}S_H,\quad\dot N_L=\eta_LN_L^{\frac{1+\chi}2}N_H^{\frac{1-\chi}2}S_L,$$
+$$S_H+S_L=S,\quad\chi\in[0,1],$$
+và $\chi\varepsilon_f<1$, thì trên đường tăng trưởng cân bằng có cả hai loại nghiên cứu, $\dfrac{d\ln\omega^*}{d\ln h}=\dfrac{\varepsilon_f-2+\chi}{1-\chi\varepsilon_f}$: ngưỡng là $2-\chi$.
+
+(d) **Động học.** Dưới giả thiết của (b), từ mọi $N_L(0),N_H(0)>0$ có đúng một cân bằng. Nếu $n(0)<n^*$, chỉ có nghiên cứu cho $H$ cho tới khi $n=n^*$ ở một thời điểm $T<\infty$, rồi nền kinh tế ở trên đường tăng trưởng cân bằng. Nếu $n(0)>n^*$ thì ngược lại.
+===
+(a) **Two effects.** For given $N_L,N_H>0$ every machine has price $1$ and
+$$\frac{\pi_H}{\pi_L}=\underbrace{\Big(\frac{p_H}{p_L}\Big)^{\frac1{1-\alpha}}}_{\text{(1)}}\ \underbrace{\frac HL}_{\text{(2)}}=\Gamma^{\frac{\varepsilon}{\varepsilon_f}}\,n^{-\frac1{\varepsilon_f}}\,h^{\frac{\varepsilon_f-1}{\varepsilon_f}},\qquad \omega=\Gamma^{\frac{\varepsilon}{\varepsilon_f}}\,n^{\frac{\varepsilon_f-1}{\varepsilon_f}}\,h^{-\frac1{\varepsilon_f}}.$$
+(1) is the price effect, decreasing in $h$. (2) is the market size effect.
+
+(b) **Weak bias.** Put
+$$r^*=(1-\alpha)\big[(1-\gamma)^\varepsilon(\eta_LL)^{\varepsilon_f-1}+\gamma^\varepsilon(\eta_HH)^{\varepsilon_f-1}\big]^{\frac1{\varepsilon_f-1}},\qquad g^*=\frac{r^*-\rho}\sigma,$$
+and assume $r^*>\rho>(1-\sigma)g^*$. A balanced growth path exists and is unique up to the scale of $(N_L,N_H)$: the interest rate is $r^*$, the growth rate $g^*$, and $n^*=\eta^{\varepsilon_f}\Gamma^\varepsilon h^{\varepsilon_f-1}$. The part of the change in $\omega$ that comes from technology is
+$$\frac{\partial\ln\omega}{\partial\ln n}\cdot\frac{d\ln n^*}{d\ln h}=\frac{(\varepsilon_f-1)^2}{\varepsilon_f}>0.$$
+
+(c) **Strong bias.** On the balanced growth path $\omega^*=\eta^{\varepsilon_f-1}\Gamma^\varepsilon h^{\varepsilon_f-2}$, which rises in $h$ if and only if $\varepsilon_f>2$. If research employs $S$ scientists and builds on existing knowledge,
+$$\dot N_H=\eta_HN_H^{\frac{1+\chi}2}N_L^{\frac{1-\chi}2}S_H,\quad\dot N_L=\eta_LN_L^{\frac{1+\chi}2}N_H^{\frac{1-\chi}2}S_L,$$
+$$S_H+S_L=S,\quad\chi\in[0,1],$$
+and $\chi\varepsilon_f<1$, then on the balanced growth path with both kinds of research $\dfrac{d\ln\omega^*}{d\ln h}=\dfrac{\varepsilon_f-2+\chi}{1-\chi\varepsilon_f}$: the threshold is $2-\chi$.
+
+(d) **Dynamics.** Under the assumptions of (b) there is exactly one equilibrium from every $N_L(0),N_H(0)>0$. If $n(0)<n^*$, only research for $H$ takes place until $n=n^*$ at some date $T<\infty$, and from then on the economy is on the balanced growth path. If $n(0)>n^*$ the roles are reversed.
+@@ cond elastic | $\varepsilon_f>2$ (cho dấu tăng trong (c)) | $\varepsilon_f>2$ (for the upward slope in (c))
+@@ role
+Để phản ứng của công nghệ, $(\varepsilon_f-1)^2/\varepsilon_f$, lớn hơn hiệu ứng thay thế, $1/\varepsilon_f$.
+===
+It makes the response of technology, $(\varepsilon_f-1)^2/\varepsilon_f$, larger than the substitution effect, $1/\varepsilon_f$.
+@@ counter
+$\alpha=\tfrac12$, $\varepsilon=2$ cho $\varepsilon_f=1{,}5$. Lấy $\eta=\Gamma=1$, $h$ tăng từ $1$ lên $2$. Ngay lập tức $\omega=2^{-2/3}=0{,}63$. Về lâu dài $n^*=2^{1/2}=1{,}41$ và $\omega^*=2^{-1/2}=0{,}71$: hồi lại một phần, vẫn dưới $1$.
+===
+$\alpha=\tfrac12$ and $\varepsilon=2$ give $\varepsilon_f=1.5$. Take $\eta=\Gamma=1$ and let $h$ go from $1$ to $2$. At once $\omega=2^{-2/3}=0.63$. In the long run $n^*=2^{1/2}=1.41$ and $\omega^*=2^{-1/2}=0.71$: a partial recovery, still below $1$.
+@@ weaker
+Khi nghiên cứu dựa trên tri thức cùng loại ($\chi>0$), ngưỡng hạ xuống $2-\chi$. Tổng quát hơn, Acemoglu (2007, bản NBER, định lý 1) cho một hàm chi phí công nghệ tổng quát (trơn, lồi ngặt, đồng dạng), trong đó độ co giãn của tỷ số chi phí biên thay cho $-\chi$. (Trích dẫn.)
+===
+When research builds on knowledge of the same type ($\chi>0$), the threshold falls to $2-\chi$. More generally, Acemoglu (2007, NBER version, Theorem 1) allows a general cost function of technology (smooth, strictly convex, homothetic), where the elasticity of the relative marginal cost takes the place of $-\chi$. (Cited.)
+@@ cond substitute | Hai hàng thay thế nhau, $\varepsilon>1$ (để $n^*$ tăng theo $h$) | The goods are substitutes, $\varepsilon>1$ (for $n^*$ to rise in $h$)
+@@ role
+Để quy mô thị trường thắng hiệu ứng giá. (b) không cần điều kiện này: công nghệ nghiêng về yếu tố dồi dào với mọi $\varepsilon\ne1$.
+===
+It makes market size win over the price effect. Part (b) does not need it: technology is biased toward the abundant factor for every $\varepsilon\ne1$.
+@@ counter
+$\alpha=\varepsilon=\tfrac12$ cho $\varepsilon_f=\tfrac34$. Với $\eta=\Gamma=1$ và $h=2$: $n^*=2^{-1/4}=0{,}84$, tức là máy cho $L$ được phát minh nhiều hơn. Nhưng $\omega$ đi từ $2^{-4/3}=0{,}40$ ngay sau cú sốc lên $2^{-5/4}=0{,}42$: công nghệ vẫn nghiêng về $H$.
+===
+$\alpha=\varepsilon=\tfrac12$ gives $\varepsilon_f=\tfrac34$. With $\eta=\Gamma=1$ and $h=2$, $n^*=2^{-1/4}=0.84$, so more machines are invented for $L$. But $\omega$ goes from $2^{-4/3}=0.40$ right after the shock to $2^{-5/4}=0.42$: technology is still biased toward $H$.
+@@ cond - | Tri thức riêng của từng loại không quá mạnh, $\chi\varepsilon_f<1$ (trong (c)) | Own-type knowledge is not too strong, $\chi\varepsilon_f<1$ (in (c))
+@@ role
+Để phần thưởng tương đối của nghiên cứu cho $H$ giảm khi $n$ tăng, nên đường tăng trưởng cân bằng có tính tự điều chỉnh.
+===
+It makes the relative reward to research for $H$ fall as $n$ rises, so that the balanced path corrects itself.
+@@ counter
+$\chi=1$, $\varepsilon_f=2$, $\eta=\Gamma=h=1$. Tỷ số lợi nhuận hiện thời của hai loại nghiên cứu là $n\cdot n^{-1/2}=n^{1/2}$. $n=1$ là đường tăng trưởng cân bằng, nhưng ở $n=1{,}1$ tỷ số là $1{,}05>1$. Nếu bằng sáng chế ngắn tới mức chỉ lợi nhuận hiện thời có ý nghĩa, mọi nhà khoa học làm cho $H$ và $n$ tăng mãi. Lịch sử quyết định hướng đi, như ở bài tập 4.
+===
+$\chi=1$, $\varepsilon_f=2$, $\eta=\Gamma=h=1$. The ratio of current profits of the two kinds of research is $n\cdot n^{-1/2}=n^{1/2}$. $n=1$ is a balanced growth path, but at $n=1.1$ the ratio is $1.05>1$. If patents are so short that only current profits matter, all scientists work for $H$ and $n$ rises forever. History decides the direction, as in exercise 4.
+@@ cond - | Nghiên cứu có lãi và lợi ích hữu hạn, $r^*>\rho>(1-\sigma)g^*$ | Research pays and utility is finite, $r^*>\rho>(1-\sigma)g^*$
+@@ role
+Phần đầu để có nghiên cứu, nên công nghệ mới điều chỉnh. Phần sau tương đương với $r^*>g^*$ và cho điều kiện transversality.
+===
+The first part makes research take place, so that technology can adjust. The second is equivalent to $r^*>g^*$ and gives the transversality condition.
+@@ counter
+$\alpha=\gamma=\tfrac12$, $\varepsilon=3$ (nên $\varepsilon_f=2$), $\eta_L=\eta_H=0{,}32$, $L=H=1$: $r^*=0{,}32\cdot2/16=0{,}04$. Nếu $\rho=0{,}05$ và $n=1$ thì $\eta_iV_i=0{,}04/0{,}05<1$: không ai nghiên cứu. Khi $H$ tăng lên $1{,}2$, $\eta_H\pi_H=0{,}046$ và $\eta_L\pi_L=0{,}042$ vẫn dưới $\rho$, nên $n$ đứng yên và $\omega$ giảm vĩnh viễn xuống $1{,}2^{-1/2}=0{,}91$.
+===
+$\alpha=\gamma=\tfrac12$, $\varepsilon=3$ (so $\varepsilon_f=2$), $\eta_L=\eta_H=0.32$, $L=H=1$: $r^*=0.32\cdot2/16=0.04$. If $\rho=0.05$ and $n=1$, then $\eta_iV_i=0.04/0.05<1$ and nobody does research. When $H$ rises to $1.2$, $\eta_H\pi_H=0.046$ and $\eta_L\pi_L=0.042$ are still below $\rho$, so $n$ does not move and $\omega$ falls for good to $1.2^{-1/2}=0.91$.
+@@ sketch
+Phần tĩnh: cầu máy có độ co giãn không đổi, nên mọi thứ là lũy thừa của giá hai hàng. Đường tăng trưởng cân bằng đòi hai loại nghiên cứu có lợi suất bằng nhau, và điều đó xác định $n^*$. Phần động: khi $n<n^*$, máy cho $H$ sinh lợi hơn. Nếu nghiên cứu cho $H$ dừng ở đó, giá trị bằng sáng chế sẽ phải âm trong thời gian hữu hạn. Vậy chỉ có nghiên cứu cho $H$, và tiêu dùng tăng theo cấp số nhân buộc $n$ chạm $n^*$.
+===
+The static part: demand for machines has constant elasticity, so everything is a power of the two goods prices. Balanced growth requires equal returns to both kinds of research, which determines $n^*$. The dynamic part: when $n<n^*$, machines for $H$ earn more. If research for $H$ stopped there, the value of a patent would have to become negative in finite time. So only research for $H$ takes place, and exponentially growing consumption forces $n$ to reach $n^*$.
+@@ step
+**Bước 1.** (a).
+--
+Người làm hàng $H$ mua máy tới khi $p_Hx^{\alpha-1}H^{1-\alpha}$ bằng giá máy $q$: $x=(p_H/q)^{1/(1-\alpha)}H$. Độ co giãn cầu là $\tfrac1{1-\alpha}$, nên giá độc quyền là chi phí biên chia cho $\alpha$, tức $1$. Vậy $x_H=p_H^{1/(1-\alpha)}H$, $\pi_H=(1-\alpha)p_H^{1/(1-\alpha)}H$, $Y_H=\tfrac1\alpha p_H^{\alpha/(1-\alpha)}N_HH$, và $w_H=(1-\alpha)p_HY_H/H=\tfrac{1-\alpha}\alpha p_H^{1/(1-\alpha)}N_H$. Tương tự với $L$. Chia hai vế được dạng đầu của $\pi_H/\pi_L$, và $\omega=(p_H/p_L)^{1/(1-\alpha)}n$.
+
+Cầu hàng: $\dfrac{p_H}{p_L}=\Gamma\Big(\dfrac{Y_H}{Y_L}\Big)^{-1/\varepsilon}$, với $\dfrac{Y_H}{Y_L}=\Big(\dfrac{p_H}{p_L}\Big)^{\alpha/(1-\alpha)}nh$. Lũy thừa của $p_H/p_L$ gom lại là $1+\dfrac{\alpha}{(1-\alpha)\varepsilon}=\dfrac{\varepsilon_f}{(1-\alpha)\varepsilon}$. Do đó $(p_H/p_L)^{1/(1-\alpha)}=\Gamma^{\varepsilon/\varepsilon_f}(nh)^{-1/\varepsilon_f}$. Thay vào hai tỷ số.
+===
+**Step 1.** (a).
+--
+Producers of good $H$ buy machines until $p_Hx^{\alpha-1}H^{1-\alpha}$ equals the machine price $q$: $x=(p_H/q)^{1/(1-\alpha)}H$. The demand elasticity is $\tfrac1{1-\alpha}$, so the monopoly price is marginal cost divided by $\alpha$, that is $1$. Hence $x_H=p_H^{1/(1-\alpha)}H$, $\pi_H=(1-\alpha)p_H^{1/(1-\alpha)}H$, $Y_H=\tfrac1\alpha p_H^{\alpha/(1-\alpha)}N_HH$, and $w_H=(1-\alpha)p_HY_H/H=\tfrac{1-\alpha}\alpha p_H^{1/(1-\alpha)}N_H$. The same holds for $L$. Dividing gives the first form of $\pi_H/\pi_L$, and $\omega=(p_H/p_L)^{1/(1-\alpha)}n$.
+
+Demand for goods: $\dfrac{p_H}{p_L}=\Gamma\Big(\dfrac{Y_H}{Y_L}\Big)^{-1/\varepsilon}$, with $\dfrac{Y_H}{Y_L}=\Big(\dfrac{p_H}{p_L}\Big)^{\alpha/(1-\alpha)}nh$. The powers of $p_H/p_L$ collect to $1+\dfrac{\alpha}{(1-\alpha)\varepsilon}=\dfrac{\varepsilon_f}{(1-\alpha)\varepsilon}$. Hence $(p_H/p_L)^{1/(1-\alpha)}=\Gamma^{\varepsilon/\varepsilon_f}(nh)^{-1/\varepsilon_f}$. Substitute in the two ratios.
+@@ step
+**Bước 2.** Lợi suất $\eta_H\pi_H$ giảm ngặt theo $n$, $\eta_L\pi_L$ tăng ngặt theo $n$, và hai bên cùng bằng $r^*$ đúng tại $n^*$.
+--
+Hàng cuối có giá $1$: $(1-\gamma)^\varepsilon p_L^{1-\varepsilon}+\gamma^\varepsilon p_H^{1-\varepsilon}=1$. Với $p=p_H/p_L$, $p_H=[(1-\gamma)^\varepsilon p^{\varepsilon-1}+\gamma^\varepsilon]^{1/(\varepsilon-1)}$ tăng theo $p$ và $p_L=[(1-\gamma)^\varepsilon+\gamma^\varepsilon p^{1-\varepsilon}]^{1/(\varepsilon-1)}$ giảm theo $p$, cả khi $\varepsilon>1$ lẫn khi $\varepsilon<1$. Theo bước 1, $p$ giảm ngặt theo $n$.
+
+$\eta_H\pi_H=\eta_L\pi_L$ khi $\eta\,\Gamma^{\varepsilon/\varepsilon_f}n^{-1/\varepsilon_f}h^{(\varepsilon_f-1)/\varepsilon_f}=1$, tức $n=n^*$. Gọi giá trị chung là $(1-\alpha)k$. Khi đó $p_H^{1-\varepsilon}=\big(k/(\eta_HH)\big)^{1-\varepsilon_f}$, vì $(1-\alpha)(\varepsilon-1)=\varepsilon_f-1$, và tương tự cho $L$. Thay vào phương trình giá: $k^{\varepsilon_f-1}=(1-\gamma)^\varepsilon(\eta_LL)^{\varepsilon_f-1}+\gamma^\varepsilon(\eta_HH)^{\varepsilon_f-1}$, nên $(1-\alpha)k=r^*$.
+===
+**Step 2.** The return $\eta_H\pi_H$ is strictly decreasing in $n$, $\eta_L\pi_L$ is strictly increasing in $n$, and both equal $r^*$ exactly at $n^*$.
+--
+The final good has price $1$: $(1-\gamma)^\varepsilon p_L^{1-\varepsilon}+\gamma^\varepsilon p_H^{1-\varepsilon}=1$. With $p=p_H/p_L$, $p_H=[(1-\gamma)^\varepsilon p^{\varepsilon-1}+\gamma^\varepsilon]^{1/(\varepsilon-1)}$ is increasing in $p$ and $p_L=[(1-\gamma)^\varepsilon+\gamma^\varepsilon p^{1-\varepsilon}]^{1/(\varepsilon-1)}$ is decreasing in $p$, both for $\varepsilon>1$ and for $\varepsilon<1$. By step 1, $p$ is strictly decreasing in $n$.
+
+$\eta_H\pi_H=\eta_L\pi_L$ when $\eta\,\Gamma^{\varepsilon/\varepsilon_f}n^{-1/\varepsilon_f}h^{(\varepsilon_f-1)/\varepsilon_f}=1$, that is $n=n^*$. Call the common value $(1-\alpha)k$. Then $p_H^{1-\varepsilon}=\big(k/(\eta_HH)\big)^{1-\varepsilon_f}$, because $(1-\alpha)(\varepsilon-1)=\varepsilon_f-1$, and similarly for $L$. Substitute in the price equation: $k^{\varepsilon_f-1}=(1-\gamma)^\varepsilon(\eta_LL)^{\varepsilon_f-1}+\gamma^\varepsilon(\eta_HH)^{\varepsilon_f-1}$, so $(1-\alpha)k=r^*$.
+@@ step 1,2,3
+**Bước 3.** Các số mũ trong (b) và (c).
+--
+Theo (a), $\partial\ln\omega/\partial\ln n=(\varepsilon_f-1)/\varepsilon_f$, và $d\ln n^*/d\ln h=\varepsilon_f-1$. Tích là $(\varepsilon_f-1)^2/\varepsilon_f$. Cộng với $-1/\varepsilon_f$ được $\varepsilon_f-2$. Hằng số của $\omega^*$ có được khi thay $n^*$ vào $\omega$.
+
+Bản dùng nhà khoa học: khi $n$ không đổi, giá và $\pi_i$ không đổi, $V_i=\pi_i/r$. Cả hai loại cùng thuê nhà khoa học khi giá trị tạo ra bằng nhau, $\eta\,n^\chi\,\pi_H/\pi_L=1$. Thay (a): $n^{(1-\chi\varepsilon_f)/\varepsilon_f}=\eta\,\Gamma^{\varepsilon/\varepsilon_f}h^{(\varepsilon_f-1)/\varepsilon_f}$, nên $d\ln n^*/d\ln h=(\varepsilon_f-1)/(1-\chi\varepsilon_f)$. Vậy
+$$\frac{d\ln\omega^*}{d\ln h}=\frac1{\varepsilon_f}\Big[\frac{(\varepsilon_f-1)^2}{1-\chi\varepsilon_f}-1\Big]=\frac{\varepsilon_f-2+\chi}{1-\chi\varepsilon_f}.$$
+===
+**Step 3.** The exponents in (b) and (c).
+--
+By (a), $\partial\ln\omega/\partial\ln n=(\varepsilon_f-1)/\varepsilon_f$, and $d\ln n^*/d\ln h=\varepsilon_f-1$. The product is $(\varepsilon_f-1)^2/\varepsilon_f$. Adding $-1/\varepsilon_f$ gives $\varepsilon_f-2$. The constant of $\omega^*$ follows by putting $n^*$ into $\omega$.
+
+The version with scientists: when $n$ is constant, prices and $\pi_i$ are constant and $V_i=\pi_i/r$. Both kinds of research hire scientists when they create equal value, $\eta\,n^\chi\,\pi_H/\pi_L=1$. Using (a), $n^{(1-\chi\varepsilon_f)/\varepsilon_f}=\eta\,\Gamma^{\varepsilon/\varepsilon_f}h^{(\varepsilon_f-1)/\varepsilon_f}$, so $d\ln n^*/d\ln h=(\varepsilon_f-1)/(1-\chi\varepsilon_f)$. Therefore
+$$\frac{d\ln\omega^*}{d\ln h}=\frac1{\varepsilon_f}\Big[\frac{(\varepsilon_f-1)^2}{1-\chi\varepsilon_f}-1\Big]=\frac{\varepsilon_f-2+\chi}{1-\chi\varepsilon_f}.$$
+@@ step 4
+**Bước 4.** Trong mọi cân bằng, khi $n<n^*$ thì $\eta_HV_H=1$, $r=\eta_H\pi_H>r^*$ và $R_L=0$ (hầu khắp nơi).
+--
+Đặt $D=1-\eta_HV_H\ge0$. Từ $\dot V_H=rV_H-\pi_H$: $\dot D=rD+(\eta_H\pi_H-r)$. Giả sử $D(t_0)>0$ và $n(t_0)<n^*$. Chừng nào $D>0$ thì $R_H=0$, nên $n$ không tăng. Xét hai trường hợp. Trên tập $\{\eta_LV_L=1\}$, $\dot V_L=0$ hầu khắp nơi, nên $r=\eta_L\pi_L<r^*$. Trên tập mở $\{\eta_LV_L<1\}$ không có nghiên cứu nào, sản lượng và tiêu dùng không đổi, nên $r=\rho<r^*$. Theo bước 2, $\eta_H\pi_H-r\ge\eta_H\pi_H(n(t_0))-r^*>0$. Vậy $D$ tăng ít nhất với tốc độ không đổi này, không quay về $0$, và vượt quá $1$ sau một thời gian hữu hạn. Vô lý, vì $V_H\ge0$.
+
+Vậy $\eta_HV_H=1$ suốt lúc $n<n^*$, nên $r=\eta_H\pi_H>r^*$. Nếu $\{\eta_LV_L=1\}$ có độ đo dương ở đó thì $r=\eta_L\pi_L<r^*$ trên nó, mâu thuẫn. Vậy $R_L=0$. Trường hợp $n>n^*$ đối xứng.
+===
+**Step 4.** In every equilibrium, while $n<n^*$: $\eta_HV_H=1$, $r=\eta_H\pi_H>r^*$ and $R_L=0$ (almost everywhere).
+--
+Put $D=1-\eta_HV_H\ge0$. From $\dot V_H=rV_H-\pi_H$, $\dot D=rD+(\eta_H\pi_H-r)$. Suppose $D(t_0)>0$ and $n(t_0)<n^*$. As long as $D>0$, $R_H=0$ and $n$ does not rise. There are two cases. On the set $\{\eta_LV_L=1\}$, $\dot V_L=0$ almost everywhere, so $r=\eta_L\pi_L<r^*$. On the open set $\{\eta_LV_L<1\}$ there is no research at all, output and consumption are constant, and $r=\rho<r^*$. By step 2, $\eta_H\pi_H-r\ge\eta_H\pi_H(n(t_0))-r^*>0$. So $D$ rises at least at this constant speed, never returns to $0$, and exceeds $1$ in finite time. This is impossible because $V_H\ge0$.
+
+So $\eta_HV_H=1$ as long as $n<n^*$, and $r=\eta_H\pi_H>r^*$. If $\{\eta_LV_L=1\}$ had positive measure there, then $r=\eta_L\pi_L<r^*$ on it, a contradiction. So $R_L=0$. The case $n>n^*$ is symmetric.
+@@ step 4
+**Bước 5.** $n$ chạm $n^*$ sau thời gian hữu hạn và ở lại đó, trên đường tăng trưởng cân bằng.
+--
+Khi $n<n^*$, $N_L$ đứng yên và $r>r^*$, nên $C$ tăng với tốc độ ít nhất $g^*>0$. Nếu $n<n^*$ mãi mãi, $N_H$ và sản lượng ròng bị chặn mà $C$ thì không. Vô lý. Sau khi chạm, $n$ không vượt lên trên: ở đó $R_H=0$ nên $n$ không tăng. Tương tự, nó không xuống dưới.
+
+Khi $n=n^*$, $\eta_i\pi_i=r^*$ nên $v=\eta_HV_H=\eta_LV_L$ thỏa $\dot v=rv-r^*$. Nếu $v<1$ ở một thời điểm, không có nghiên cứu, $r=\rho$, $\dot v=\rho v-r^*<\rho-r^*<0$ mãi về sau, và $v$ thành âm. Vậy $v=1$ và $r=r^*$.
+
+Từ (a), $Y-X=\big(\tfrac1\alpha-\alpha\big)\big(p_L^{1/(1-\alpha)}N_LL+p_H^{1/(1-\alpha)}N_HH\big)=\tfrac{1+\alpha}\alpha(\pi_LN_L+\pi_HN_H)$. Đặt $Q=N_L/\eta_L+N_H/\eta_H$: $Y-X=\tfrac{1+\alpha}\alpha r^*Q$, và $\dot Q=\tfrac{1+\alpha}\alpha r^*Q-C$ với $C$ tăng ở tốc độ $g^*$. Nghiệm là $Q=ae^{g^*t}+be^{\frac{1+\alpha}\alpha r^*t}$. Điều kiện transversality loại $b>0$, tính không âm loại $b<0$. Vậy mọi thứ tăng ở tốc độ $g^*<r^*$, và $C=\big(\tfrac{1+\alpha}\alpha r^*-g^*\big)Q>0$.
+===
+**Step 5.** $n$ reaches $n^*$ in finite time and stays there, on the balanced growth path.
+--
+While $n<n^*$, $N_L$ is constant and $r>r^*$, so $C$ grows at least at the rate $g^*>0$. If $n<n^*$ forever, $N_H$ and net output are bounded but $C$ is not, a contradiction. After that $n$ does not go above $n^*$: there $R_H=0$ and $n$ does not rise. Similarly it does not go below.
+
+When $n=n^*$, $\eta_i\pi_i=r^*$, so $v=\eta_HV_H=\eta_LV_L$ satisfies $\dot v=rv-r^*$. If $v<1$ at some date, there is no research, $r=\rho$ and $\dot v=\rho v-r^*<\rho-r^*<0$ from then on, and $v$ becomes negative. So $v=1$ and $r=r^*$.
+
+From (a), $Y-X=\big(\tfrac1\alpha-\alpha\big)\big(p_L^{1/(1-\alpha)}N_LL+p_H^{1/(1-\alpha)}N_HH\big)=\tfrac{1+\alpha}\alpha(\pi_LN_L+\pi_HN_H)$. Put $Q=N_L/\eta_L+N_H/\eta_H$: $Y-X=\tfrac{1+\alpha}\alpha r^*Q$ and $\dot Q=\tfrac{1+\alpha}\alpha r^*Q-C$, where $C$ grows at the rate $g^*$. The solution is $Q=ae^{g^*t}+be^{\frac{1+\alpha}\alpha r^*t}$. Transversality rules out $b>0$ and nonnegativity rules out $b<0$. So everything grows at the rate $g^*<r^*$, and $C=\big(\tfrac{1+\alpha}\alpha r^*-g^*\big)Q>0$.
+@@ step 4
+**Bước 6.** Tồn tại và duy nhất.
+--
+Cho $n(0)<n^*$ (nếu $n(0)=n^*$ thì $T=0$). Viết $G(N_H)=Y-X$ khi $N_L=N_L(0)$. Theo bước 4 và 5, trên $[0,T]$ mọi cân bằng thỏa
+$$\dot N_H=\eta_H\big(G(N_H)-C\big),\qquad\dot C=\tfrac C\sigma\big(\eta_H\pi_H-\rho\big),$$
+và tới tại $N_H(T)=n^*N_L$ với $C(T)$ của bước 5 ($C$ liên tục vì phương trình Euler). Đi ngược thời gian từ điểm đó. Tại $T$, $G-C=g^*Q>0$. Nếu đi ngược mà $G-C$ chạm $0$ lần đầu, thì tại đó $\tfrac d{dt}(G-C)=-\dot C<0$, nên $G-C<0$ ngay sau đó, mâu thuẫn. Vậy $N_H$ tăng ngặt dọc cả quỹ đạo. Đi ngược, $C$ giảm ít nhất ở tốc độ $g^*$ nên tiến về $0$. Nếu $N_H$ không xuống tới $N_H(0)$, nó hội tụ về một giới hạn dương và $\dot N_H$ hội tụ về $\eta_HG>0$, vô lý. Quỹ đạo qua $N_H(0)$ đúng một lần, và điều đó xác định $T$ và cân bằng.
+
+Quỹ đạo này là cân bằng. $r=\eta_H\pi_H$ cho $V_H=1/\eta_H$. Vì $\eta_L\pi_L<r$ trước $T$ và bằng $r$ sau đó, $\eta_LV_L(t)<\int_t^\infty re^{-\int_t^sr}ds=1$ khi $t<T$, nên không ai nghiên cứu cho $L$. Phương trình Euler và transversality là đủ vì bài toán của hộ là lõm.
+===
+**Step 6.** Existence and uniqueness.
+--
+Let $n(0)<n^*$ (if $n(0)=n^*$, then $T=0$). Write $G(N_H)=Y-X$ when $N_L=N_L(0)$. By steps 4 and 5 every equilibrium satisfies on $[0,T]$
+$$\dot N_H=\eta_H\big(G(N_H)-C\big),\qquad\dot C=\tfrac C\sigma\big(\eta_H\pi_H-\rho\big),$$
+and arrives at $N_H(T)=n^*N_L$ with the $C(T)$ of step 5 ($C$ is continuous by the Euler equation). Go backward in time from that point. At $T$, $G-C=g^*Q>0$. If, going backward, $G-C$ reached $0$ for the first time, then $\tfrac d{dt}(G-C)=-\dot C<0$ there, so $G-C<0$ just after, a contradiction. So $N_H$ is strictly increasing along the whole path. Going backward, $C$ falls at least at the rate $g^*$ and tends to $0$. If $N_H$ did not get down to $N_H(0)$, it would converge to a positive limit while $\dot N_H$ converged to $\eta_HG>0$, which is impossible. The path passes $N_H(0)$ exactly once, and this determines $T$ and the equilibrium.
+
+The path is an equilibrium. $r=\eta_H\pi_H$ gives $V_H=1/\eta_H$. Since $\eta_L\pi_L<r$ before $T$ and $=r$ afterwards, $\eta_LV_L(t)<\int_t^\infty re^{-\int_t^sr}ds=1$ for $t<T$, so nobody does research for $L$. The Euler equation and transversality are sufficient because the household problem is concave.
+@@ use Katz và Murphy (1992), Acemoglu (1998) | Katz and Murphy (1992), Acemoglu (1998)
+Katz và Murphy ước lượng cho Mỹ, 1963–1987, $\ln\omega=-0{,}709\ln h+0{,}033t+$ hằng số, tức độ co giãn khoảng $1{,}41$. Cung tương đối của người học đại học tăng nhanh nhất giai đoạn 1971–1979, khi lương tương đối giảm. Lương này tăng lại giai đoạn 1979–1987. Acemoglu đọc hai giai đoạn là điểm B rồi đường đi về C trong mô phỏng. Với $\varepsilon_f=1{,}41$, bản lab equipment không cho nghiêng mạnh, và (c) chỉ ra cần thêm gì (bài tập 2).
+===
+For the United States, 1963–1987, Katz and Murphy estimate $\ln\omega=-0.709\ln h+0.033t+$ constant, an elasticity of about $1.41$. The relative supply of college workers grew fastest in 1971–1979, when their relative wage fell. It rose again in 1979–1987. Acemoglu reads the two periods as point B and the path toward C in the simulation. With $\varepsilon_f=1.41$ the lab equipment version gives no strong bias, and (c) shows what else is needed (exercise 2).
+@@ use Acemoglu, Aghion, Bursztyn và Hémous (2012) | Acemoglu, Aghion, Bursztyn and Hémous (2012)
+Hai hàng là năng lượng sạch và bẩn, nghiên cứu dựa trên tri thức của chính ngành đó. Thị trường tiếp tục đi theo ngành đang dẫn trước. Trợ cấp nghiên cứu sạch tạm thời có thể đổi hướng vĩnh viễn, nhưng chỉ đủ để chặn tăng trưởng của hàng bẩn khi độ co giãn đủ lớn. Bài tập 4 suy ra điều kiện này.
+===
+The two goods are clean and dirty inputs, and research builds on knowledge in its own sector. The market keeps following the sector that is ahead. A temporary subsidy to clean research can change the direction for good, but it stops the growth of the dirty input only if the elasticity is large enough. Exercise 4 derives the condition.
+@@ use Acemoglu và Linn (2004) | Acemoglu and Linn (2004)
+Kiểm tra trực tiếp hiệu ứng quy mô thị trường trong (a). Thay đổi nhân khẩu học ở Mỹ làm thị trường của từng nhóm thuốc lớn lên hoặc nhỏ đi. Số thuốc mới của nhóm phản ứng mạnh theo quy mô thị trường tiềm năng.
+===
+A direct test of the market size effect in (a). Demographic change in the United States makes the market for each class of drugs larger or smaller. The number of new drugs in a class responds strongly to potential market size.
+@@ pit
+**Lẫn tăng cường với nghiêng về.** $N_H$ tăng luôn là tiến bộ tăng cường $H$ (H-augmenting). Nó chỉ nghiêng về $H$ khi $\varepsilon_f>1$. Khi $\varepsilon_f<1$, $N_H$ tăng làm $\omega$ giảm.
+===
+**Confusing augmenting with biased.** A rise in $N_H$ is always $H$-augmenting. It is biased toward $H$ only when $\varepsilon_f>1$. When $\varepsilon_f<1$, a rise in $N_H$ lowers $\omega$.
+@@ pit
+**So độ co giãn giữa hai hàng với ngưỡng 2.** Ngưỡng áp dụng cho $\varepsilon_f$. Với $\alpha=\tfrac13$, $\varepsilon_f>2$ đòi $\varepsilon>2{,}5$.
+===
+**Comparing the elasticity between goods with 2.** The threshold applies to $\varepsilon_f$. With $\alpha=\tfrac13$, $\varepsilon_f>2$ requires $\varepsilon>2.5$.
+@@ pit
+**Coi xu thế thời gian là tiến bộ ngoại sinh.** Nếu $h$ tăng đều và công nghệ đi theo, $\ln n$ cũng có xu thế. Hệ số xu thế trong hồi quy của lương theo cung khi đó có thể chứa phản ứng của công nghệ với chính tăng trưởng của cung, không chỉ một lực độc lập.
+===
+**Reading a time trend as exogenous progress.** If $h$ grows steadily and technology follows, $\ln n$ has a trend too. The trend coefficient in a regression of wages on supply may then contain the response of technology to the growth of supply itself, not only an independent force.
+@@ ex 1
+$\alpha=\tfrac13$ và $H/L$ tăng gấp đôi. Tính số lần thay đổi của $\omega$ ngay lập tức, của $n^*$, và của $\omega^*$, khi $\varepsilon=4$ và khi $\varepsilon=2$.
+===
+$\alpha=\tfrac13$ and $H/L$ doubles. Compute the factor by which $\omega$ changes at once, and the factors for $n^*$ and $\omega^*$, when $\varepsilon=4$ and when $\varepsilon=2$.
+@@ hint
+Tính $\varepsilon_f$ trước.
+===
+Compute $\varepsilon_f$ first.
+@@ sol
+$\varepsilon=4$: $\varepsilon_f=\tfrac13+\tfrac83=3$. Ngay lập tức $2^{-1/3}=0{,}79$. $n^*$ nhân với $2^2=4$. $\omega^*$ nhân với $2^{1}=2$.
+
+$\varepsilon=2$: $\varepsilon_f=\tfrac53$. Ngay lập tức $2^{-3/5}=0{,}66$. $n^*$ nhân với $2^{2/3}=1{,}59$. $\omega^*$ nhân với $2^{-1/3}=0{,}79$.
+===
+$\varepsilon=4$: $\varepsilon_f=\tfrac13+\tfrac83=3$. At once $2^{-1/3}=0.79$. $n^*$ is multiplied by $2^2=4$ and $\omega^*$ by $2^{1}=2$.
+
+$\varepsilon=2$: $\varepsilon_f=\tfrac53$. At once $2^{-3/5}=0.66$. $n^*$ is multiplied by $2^{2/3}=1.59$ and $\omega^*$ by $2^{-1/3}=0.79$.
+@@ ex 2
+Dùng bản có nhà khoa học trong (c). (a) Với $\varepsilon_f$ cho trước, tìm mọi $\chi\in[0,1]$ thỏa cả $\chi\varepsilon_f<1$ lẫn nghiêng mạnh. (b) Khoảng này là gì khi $\varepsilon_f=1{,}41$? (c) Lấy $\varepsilon_f=1{,}41$, $\chi=0{,}65$. $h$ tăng $10\%$ thì $\omega$ đổi bao nhiêu ngay lập tức, và về lâu dài? Con số dài hạn đáng tin tới đâu?
+===
+Use the version with scientists in (c). (a) For given $\varepsilon_f$ find all $\chi\in[0,1]$ that satisfy both $\chi\varepsilon_f<1$ and strong bias. (b) What is this interval when $\varepsilon_f=1.41$? (c) Take $\varepsilon_f=1.41$ and $\chi=0.65$. If $h$ rises by $10\%$, by how much does $\omega$ change at once, and in the long run? How reliable is the long-run number?
+@@ hint
+$2-\varepsilon_f<\chi<1/\varepsilon_f$.
+===
+$2-\varepsilon_f<\chi<1/\varepsilon_f$.
+@@ sol
+(a) Cần $\max\{0,\,2-\varepsilon_f\}\le\chi<1/\varepsilon_f$, với dấu chặt ở vế trái nếu $\varepsilon_f\le2$, và $\chi\le1$. Vì $2-\varepsilon_f<1/\varepsilon_f\iff(\varepsilon_f-1)^2>0$, khoảng này khác rỗng với mọi $\varepsilon_f>1$. Với $\varepsilon_f<1$, $2-\varepsilon_f>1$ nên không có $\chi$ nào.
+
+(b) $0{,}59<\chi<0{,}709$.
+
+(c) Ngay lập tức: $-\ln1{,}1/1{,}41=-0{,}068$, giảm $6{,}5\%$. Số mũ dài hạn là $\dfrac{1{,}41-2+0{,}65}{1-0{,}65\cdot1{,}41}=\dfrac{0{,}06}{0{,}0835}=0{,}72$, nên $\omega^*$ tăng $7{,}1\%$. Mẫu số gần $0$, nên con số rất nhạy: với $\chi=0{,}60$ số mũ chỉ là $0{,}06$, với $\chi=0{,}70$ nó là $8{,}5$.
+===
+(a) The requirement is $\max\{0,\,2-\varepsilon_f\}\le\chi<1/\varepsilon_f$, with a strict inequality on the left if $\varepsilon_f\le2$, and $\chi\le1$. Since $2-\varepsilon_f<1/\varepsilon_f\iff(\varepsilon_f-1)^2>0$, the interval is nonempty for every $\varepsilon_f>1$. For $\varepsilon_f<1$, $2-\varepsilon_f>1$ and no $\chi$ works.
+
+(b) $0.59<\chi<0.709$.
+
+(c) At once: $-\ln1.1/1.41=-0.068$, a fall of $6.5\%$. The long-run exponent is $\dfrac{1.41-2+0.65}{1-0.65\cdot1.41}=\dfrac{0.06}{0.0835}=0.72$, so $\omega^*$ rises by $7.1\%$. The denominator is close to $0$, so the number is very sensitive: with $\chi=0.60$ the exponent is only $0.06$, and with $\chi=0.70$ it is $8.5$.
+@@ ex 2
+**Hướng đi có hiệu quả không?** Trong nền kinh tế lab equipment của thẻ, một nhà hoạch định chọn máy, nghiên cứu và tiêu dùng. (a) Chứng minh giá trị xã hội biên của một loại máy cho $H$ là $\alpha^{-1/(1-\alpha)}\pi_H$, với $\pi_H$ là lợi nhuận cân bằng ở cùng $n$. (b) So sánh $n^*$ và tốc độ tăng trưởng dài hạn của nhà hoạch định với cân bằng. (c) Một khoản trợ cấp mua máy, tài trợ bằng thuế khoán, có đủ để đạt tối ưu không?
+===
+**Is the direction efficient?** In the lab equipment economy of this card a planner chooses machines, research and consumption. (a) Show that the marginal social value of a machine type for $H$ is $\alpha^{-1/(1-\alpha)}\pi_H$, where $\pi_H$ is the equilibrium profit at the same $n$. (b) Compare the planner's $n^*$ and long-run growth rate with those of the equilibrium. (c) Is a subsidy to machine purchases, financed by a lump-sum tax, enough to reach the optimum?
+@@ hint
+Nhà hoạch định dùng máy tới khi giá trị sản phẩm biên bằng $\alpha$. Kiểm tra rằng $p_H/p_L$ vẫn là cùng một hàm của $n$.
+===
+The planner uses machines until their marginal product is worth $\alpha$. Check that $p_H/p_L$ is still the same function of $n$.
+@@ sol
+(a) Gọi $p_i=\partial Y/\partial Y_i$. $p_Hx^{\alpha-1}H^{1-\alpha}=\alpha$ cho $x=(p_H/\alpha)^{1/(1-\alpha)}H$. $Y_H$ và $Y_L$ cùng nhân với $\alpha^{-\alpha/(1-\alpha)}$ khi giá cho trước, nên $Y_H/Y_L$, và do đó $p_H$, $p_L$, là cùng hàm của $n$ như ở bước 1. Thêm một loại máy cho thêm $\tfrac1\alpha p_Hx^\alpha H^{1-\alpha}-\alpha x=x-\alpha x=(1-\alpha)x=\alpha^{-1/(1-\alpha)}\pi_H$.
+
+(b) Hai lợi suất cùng nhân với một hằng số lớn hơn $1$, nên chúng bằng nhau ở cùng $n^*$: hướng nghiên cứu là hiệu quả. Lợi suất chung là $r^P=\alpha^{-1/(1-\alpha)}r^*>r^*$, nên tăng trưởng của nhà hoạch định, $(r^P-\rho)/\sigma$, cao hơn (giả sử lợi ích vẫn hữu hạn, $(1-\sigma)(r^P-\rho)/\sigma<\rho$). Với $\alpha=\tfrac13$, $r^P=5{,}2\,r^*$.
+
+(c) Có. Trợ cấp tỷ lệ $1-\alpha$ làm người mua trả $\alpha$ trong khi người bán vẫn nhận $1$, vì cầu có độ co giãn không đổi. Khi đó $x$ là mức tối ưu, và lợi nhuận $(1-\alpha)x$ đúng bằng giá trị xã hội ở (a). Kết quả giống thẻ Romer, phần (d). Kết luận này cần bản lab equipment: khi nghiên cứu dựa trên tri thức đã có, còn một ngoại ứng nữa giữa các nhà nghiên cứu.
+===
+(a) Let $p_i=\partial Y/\partial Y_i$. $p_Hx^{\alpha-1}H^{1-\alpha}=\alpha$ gives $x=(p_H/\alpha)^{1/(1-\alpha)}H$. At given prices $Y_H$ and $Y_L$ are both multiplied by $\alpha^{-\alpha/(1-\alpha)}$, so $Y_H/Y_L$, and hence $p_H$ and $p_L$, are the same functions of $n$ as in step 1. One more machine type adds $\tfrac1\alpha p_Hx^\alpha H^{1-\alpha}-\alpha x=x-\alpha x=(1-\alpha)x=\alpha^{-1/(1-\alpha)}\pi_H$.
+
+(b) Both returns are multiplied by the same constant above $1$, so they are equal at the same $n^*$: the direction of research is efficient. The common return is $r^P=\alpha^{-1/(1-\alpha)}r^*>r^*$, so the planner's growth rate, $(r^P-\rho)/\sigma$, is higher (assuming that utility stays finite, $(1-\sigma)(r^P-\rho)/\sigma<\rho$). With $\alpha=\tfrac13$, $r^P=5.2\,r^*$.
+
+(c) Yes, as in part (d) of the Romer card. A subsidy at rate $1-\alpha$ makes buyers pay $\alpha$ while sellers still receive $1$, because demand has constant elasticity. Then $x$ is optimal and profit $(1-\alpha)x$ is exactly the social value in (a). This needs the lab equipment version: when research builds on existing knowledge there is a further externality between researchers.
+@@ ex 3
+**Trợ cấp tạm thời cho công nghệ sạch** (theo Acemoglu, Aghion, Bursztyn và Hémous 2012). $Y=\big(Y_c^{\frac{\varepsilon-1}\varepsilon}+Y_d^{\frac{\varepsilon-1}\varepsilon}\big)^{\frac\varepsilon{\varepsilon-1}}$, $\varepsilon>1$. $Y_j=L_j^{1-\alpha}\int_0^1A_{ji}^{1-\alpha}x_{ji}^\alpha di$, lao động đi lại tự do, $L_c+L_d=1$. Máy có chi phí biên $\alpha^2$ và được bán độc quyền một kỳ. $A_j=\int A_{ji}di$. Một đơn vị nhà khoa học, phần $s_j$ làm ở ngành $j$: $A_{jt}=(1+\kappa s_{jt})A_{j,t-1}$. Lợi nhuận kỳ vọng của một nhà khoa học tỷ lệ với $p_j^{1/(1-\alpha)}L_jA_{j,t-1}$. Đặt $m=(1-\alpha)(\varepsilon-1)$ và $a_t=A_{ct}/A_{dt}$.
+
+(a) Tìm $L_c/L_d$ và chứng minh $Y_d=A_d(1+a^m)^{\frac{\alpha-m}m}$. (b) Chứng minh nếu $a_0^m<(1+\kappa)^{-|m-1|}$ thì khi không có chính sách, mọi nghiên cứu là bẩn mãi mãi và $Y_d$ tăng không giới hạn. (c) Chứng minh một trợ cấp nghiên cứu sạch tạm thời đủ dài làm mọi nghiên cứu về sau là sạch, và khi đó $Y_d$ bị chặn khi và chỉ khi $\varepsilon\ge\tfrac1{1-\alpha}$. (d) $\alpha=\tfrac13$, $\kappa=0{,}1$, $a_0=\tfrac12$: trợ cấp cần bao nhiêu kỳ để ngay sau đó mọi nghiên cứu đều sạch, khi $\varepsilon=3$ và khi $\varepsilon=1{,}25$?
+===
+**A temporary subsidy to clean technology** (after Acemoglu, Aghion, Bursztyn and Hémous 2012). $Y=\big(Y_c^{\frac{\varepsilon-1}\varepsilon}+Y_d^{\frac{\varepsilon-1}\varepsilon}\big)^{\frac\varepsilon{\varepsilon-1}}$, $\varepsilon>1$. $Y_j=L_j^{1-\alpha}\int_0^1A_{ji}^{1-\alpha}x_{ji}^\alpha di$, labor is mobile, $L_c+L_d=1$. Machines have marginal cost $\alpha^2$ and are sold by one-period monopolists. $A_j=\int A_{ji}di$. There is one unit of scientists, and a share $s_j$ works in sector $j$: $A_{jt}=(1+\kappa s_{jt})A_{j,t-1}$. The expected profit of a scientist is proportional to $p_j^{1/(1-\alpha)}L_jA_{j,t-1}$. Put $m=(1-\alpha)(\varepsilon-1)$ and $a_t=A_{ct}/A_{dt}$.
+
+(a) Find $L_c/L_d$ and show that $Y_d=A_d(1+a^m)^{\frac{\alpha-m}m}$. (b) Show that if $a_0^m<(1+\kappa)^{-|m-1|}$, then without policy all research is dirty forever and $Y_d$ grows without bound. (c) Show that a temporary subsidy to clean research that lasts long enough makes all later research clean, and that $Y_d$ is then bounded if and only if $\varepsilon\ge\tfrac1{1-\alpha}$. (d) $\alpha=\tfrac13$, $\kappa=0.1$, $a_0=\tfrac12$: how many periods of subsidy are needed for all research to be clean immediately afterwards, when $\varepsilon=3$ and when $\varepsilon=1.25$?
+@@ hint
+Lao động có cùng lương ở hai ngành cho $p_c^{1/(1-\alpha)}A_c=p_d^{1/(1-\alpha)}A_d$.
+===
+Equal wages in the two sectors give $p_c^{1/(1-\alpha)}A_c=p_d^{1/(1-\alpha)}A_d$.
+@@ hint
+Tỷ số lợi nhuận kỳ vọng sạch trên bẩn là $f(s_c)=\Big(\dfrac{1+\kappa s_c}{1+\kappa(1-s_c)}\Big)^{m-1}a_{t-1}^m$.
+===
+The ratio of expected profits, clean over dirty, is $f(s_c)=\Big(\dfrac{1+\kappa s_c}{1+\kappa(1-s_c)}\Big)^{m-1}a_{t-1}^m$.
+@@ sol
+(a) Giá máy là $\alpha^2/\alpha=\alpha$, nên $x_{ji}=p_j^{1/(1-\alpha)}L_jA_{ji}$ và $Y_j=p_j^{\alpha/(1-\alpha)}L_jA_j$. Lương $(1-\alpha)p_jY_j/L_j$ bằng nhau cho $p_c/p_d=a^{-(1-\alpha)}$. Cầu cho $Y_c/Y_d=(p_c/p_d)^{-\varepsilon}=a^{\varepsilon(1-\alpha)}$. So với $Y_c/Y_d=a^{-\alpha}\,\tfrac{L_c}{L_d}\,a$ được $L_c/L_d=a^{m}$. Vậy $L_d=\tfrac1{1+a^m}$. Từ $p_c^{1-\varepsilon}+p_d^{1-\varepsilon}=1$: $p_d^{\varepsilon-1}=1+a^m$. Do đó $Y_d=(1+a^m)^{\frac\alpha{(1-\alpha)(\varepsilon-1)}-1}A_d$, đúng công thức.
+
+(b) Tỷ số lợi nhuận là $a_t^{-1}\cdot a_t^m\cdot a_{t-1}$, với $a_t=\tfrac{1+\kappa s_c}{1+\kappa s_d}a_{t-1}$: đó là $f(s_c)$ trong gợi ý. $f$ đơn điệu theo $s_c$, giá trị lớn nhất trên $[0,1]$ là $(1+\kappa)^{|m-1|}a_{t-1}^m$. Dưới giả thiết nó nhỏ hơn $1$, nên $s_c=0$ là lựa chọn duy nhất. Khi đó $a$ giảm và điều kiện càng đúng ở kỳ sau. $a\to0$, $A_d$ tăng theo cấp số nhân, nên $Y_d\sim A_d\to\infty$.
+
+(c) Trợ cấp đủ lớn làm $s_c=1$, và $a$ nhân với $1+\kappa$ mỗi kỳ. Giá trị nhỏ nhất của $f$ là $(1+\kappa)^{-|m-1|}a_{t-1}^m$. Khi $a_{t-1}^m>(1+\kappa)^{|m-1|}$, nghiên cứu sạch có lợi hơn dù người khác làm gì, nên bỏ trợ cấp thì $s_c$ vẫn bằng $1$ mãi. Từ đó $A_d$ cố định, $a\to\infty$, $Y_d\sim A_da^{\alpha-m}$. Nó tiến về $0$ nếu $m>\alpha$, bằng $A_d$ nếu $m=\alpha$, và ra vô cực nếu $m<\alpha$. $m\ge\alpha\iff\varepsilon\ge\tfrac1{1-\alpha}$. Với hàng thay thế yếu, dòng sạch làm thu nhập tăng và kéo theo cầu hàng bẩn, nên cần thuế lâu dài. Bài báo còn đòi chất lượng môi trường ban đầu đủ tốt để vượt qua giai đoạn chuyển tiếp.
+
+(d) Cần số kỳ $D$ nhỏ nhất với $a_0(1+\kappa)^D>(1+\kappa)^{|m-1|/m}$, tức $D>\dfrac{|m-1|}m+\dfrac{\ln2}{\ln1{,}1}=\dfrac{|m-1|}m+7{,}27$. $\varepsilon=3$: $m=\tfrac43$, $D>7{,}52$, cần $8$ kỳ, và $Y_d$ giảm về $0$. $\varepsilon=1{,}25$: $m=\tfrac16$, $D>12{,}27$, cần $13$ kỳ, và sau đó $Y_d$ vẫn tăng với tốc độ tiến về $1{,}1^{1/6}-1=1{,}6\%$ mỗi kỳ. (Khi $m<1$ mà dừng sau $8$ đến $12$ kỳ thì $a>1$ và hai ngành cùng có nghiên cứu, phần sạch quá một nửa, nên $a$ vẫn tăng và sau cùng mọi nghiên cứu cũng sạch.)
+===
+(a) The machine price is $\alpha^2/\alpha=\alpha$, so $x_{ji}=p_j^{1/(1-\alpha)}L_jA_{ji}$ and $Y_j=p_j^{\alpha/(1-\alpha)}L_jA_j$. Equal wages $(1-\alpha)p_jY_j/L_j$ give $p_c/p_d=a^{-(1-\alpha)}$. Demand gives $Y_c/Y_d=(p_c/p_d)^{-\varepsilon}=a^{\varepsilon(1-\alpha)}$. Comparing with $Y_c/Y_d=a^{-\alpha}\,\tfrac{L_c}{L_d}\,a$ gives $L_c/L_d=a^{m}$. So $L_d=\tfrac1{1+a^m}$. From $p_c^{1-\varepsilon}+p_d^{1-\varepsilon}=1$, $p_d^{\varepsilon-1}=1+a^m$. Hence $Y_d=(1+a^m)^{\frac\alpha{(1-\alpha)(\varepsilon-1)}-1}A_d$, which is the formula.
+
+(b) The profit ratio is $a_t^{-1}\cdot a_t^m\cdot a_{t-1}$ with $a_t=\tfrac{1+\kappa s_c}{1+\kappa s_d}a_{t-1}$, which is $f(s_c)$ of the hint. $f$ is monotone in $s_c$ and its largest value on $[0,1]$ is $(1+\kappa)^{|m-1|}a_{t-1}^m$. Under the assumption this is below $1$, so $s_c=0$ is the only choice. Then $a$ falls and the condition holds with more slack next period. $a\to0$ and $A_d$ grows exponentially, so $Y_d\sim A_d\to\infty$.
+
+(c) A large enough subsidy makes $s_c=1$, and $a$ is multiplied by $1+\kappa$ each period. The smallest value of $f$ is $(1+\kappa)^{-|m-1|}a_{t-1}^m$. Once $a_{t-1}^m>(1+\kappa)^{|m-1|}$, clean research pays more whatever the others do, so $s_c$ stays at $1$ forever after the subsidy ends. From then on $A_d$ is fixed, $a\to\infty$ and $Y_d\sim A_da^{\alpha-m}$. It tends to $0$ if $m>\alpha$, equals $A_d$ if $m=\alpha$, and goes to infinity if $m<\alpha$. $m\ge\alpha\iff\varepsilon\ge\tfrac1{1-\alpha}$. With weak substitutes, clean progress raises income and with it the demand for the dirty input, so a permanent tax is needed. The paper also requires an initial quality of the environment that is high enough to survive the transition.
+
+(d) The smallest number of periods $D$ has $a_0(1+\kappa)^D>(1+\kappa)^{|m-1|/m}$, that is $D>\dfrac{|m-1|}m+\dfrac{\ln2}{\ln1.1}=\dfrac{|m-1|}m+7.27$. $\varepsilon=3$: $m=\tfrac43$, $D>7.52$, so $8$ periods, and $Y_d$ falls to $0$. $\varepsilon=1.25$: $m=\tfrac16$, $D>12.27$, so $13$ periods, and afterwards $Y_d$ still grows at a rate that tends to $1.1^{1/6}-1=1.6\%$ per period. (When $m<1$ and the subsidy stops after $8$ to $12$ periods, $a>1$ and both sectors do research, with more than half of it clean, so $a$ keeps rising and in the end all research is clean as well.)
+@@ note $\varepsilon,\ \varepsilon_f$
+độ co giãn giữa hai hàng, và giữa $H$ và $L$. Acemoglu (2002) viết $\sigma$ cho $\varepsilon_f$, và $1-\beta$ cho $\alpha$. Độ co giãn giữa các loại máy ở đây là $\tfrac1{1-\alpha}$
+===
+elasticity between the two goods, and between $H$ and $L$. Acemoglu (2002) writes $\sigma$ for $\varepsilon_f$ and $1-\beta$ for $\alpha$. The elasticity between machine types is $\tfrac1{1-\alpha}$ here
+@@ note $\chi$
+mức độ nghiên cứu dựa vào tri thức của chính loại đó. Acemoglu (2002) viết $\delta$
+===
+degree to which research builds on knowledge of its own type. Acemoglu (2002) writes $\delta$
+@@ note $h,\ n,\ \omega,\ \Gamma,\ \eta$
+$H/L$, $N_H/N_L$, $w_H/w_L$, $\gamma/(1-\gamma)$, $\eta_H/\eta_L$
+===
+$H/L$, $N_H/N_L$, $w_H/w_L$, $\gamma/(1-\gamma)$, $\eta_H/\eta_L$
+@@ src acemoglu-2002 | Equations (20), (24), (25), (32), (33) | - | 16 | 3.2, 4.1, 4.2 | verified
+@@ src acemoglu-1998 | Abstract | - | - | - | verified
+@@ src acemoglu-bias-2007 | Theorem 1 (relative bias) | - | 21 | - | verified
+@@ src katz-murphy-1992 | Equation (19), Tables I and II | - | 69 | - | verified
+@@ src acemoglu-aghion-bursztyn-hemous-2012 | Propositions 1 and 3, equations (18), (19) | - | - | - | verified
+@@ src acemoglu-linn-2004 | Abstract | - | - | - | verified

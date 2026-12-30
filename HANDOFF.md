@@ -1,4 +1,14 @@
-# Handoff (2026-12-23)
+# Handoff (2026-12-30)
+
+## Where things stand
+- 154 cards (71 in layer 1, 83 in layer 2), 494 exercises, 3 exams (`math-1`, `micro-1`, `micro-2`). Work is paused at the owner's request.
+- Layer 2 complete as planned: 2.1, 2.2, 2.3, 2.4, 2.5, 2.7, 2.8, 2.12. Each batch had one independent critical pass before publishing.
+- Open in layer 2: 2.6 `aiyagari`, `krusell-smith`, `hank`; 2.9 `pledgeable-income`, `bank-runs`; 2.10 `time-inconsistency`, `sovereign-default`; 2.11 all five cards (`ricardo-dfs`, `heckscher-ohlin`, `krugman-melitz`, `eaton-kortum-gravity`, `spatial-equilibrium`).
+- Written but not yet read independently, so not published: `income-fluctuation` (2.6), `modigliani-miller` and `debt-csv` (2.9).
+- Next after that: layer 3 (specifications for 38 cards exist), exams for macro and econometrics, an independent pass over the layer 1 cards of 2026-12-22 and modules 1.4 to 1.8.
+- Many `verified` entries of the new cards were confirmed at the abstract or through extracted text, and page numbers should be spot-checked.
+- The sections below describe earlier work.
+
 
 ## Done
 - Layer 1: all 40 cards of the content map are written and published on `main` (39 cards in modules 1.1 to 1.8 plus `myerson-ironing` in 2.4). Each has a proof, counterexamples, exercises at three levels and a simulation, in VI and EN.
@@ -21,7 +31,6 @@ Order of work: 2.1, 2.7, 2.2, 2.3, 2.4, 2.8, 2.5, 2.6, 2.9, 2.10, 2.11. Module i
 - Sources in 2.2: the lecture notes and Debreu and Scarf 1963 were opened at the stated PDF page. Arrow 1964, Debreu 1975, Negishi 1960, Bhagwati 1958, Arrow and Debreu 1954 and Aumann 1964 were read as extracted text, so only the printed page is given. Entries marked Abstract were checked at the abstract only. `to_check`: the MWG references and Shell 1971.
 - Differences from the plan in 2.2: `walrasian-equilibrium` also proves existence with two goods, which is where endowments on the boundary matter; the inequality behind uniqueness and stability is proved for any number of goods without differentiability; `core-equivalence` proves Debreu and Scarf with strictly monotone preferences instead of interior endowments.
 - **Review of 2.2 (2026-12-23):** two independent critical passes before publishing. No main theorem was wrong and no proof failed. Three wrong sentences, one missing hypothesis in `arrow-debreu-securities` (e), and about thirty gaps and small points were fixed. The changed text has not had a second independent reading. Still open: a reading by a human theorist.
-- **Next: 2.3** game theory.
 - **Review of 2.1 (2026-12-22):** three independent critical passes covered all 12 cards line by line (statements, proofs, counterexamples, exercises, simulations). No main theorem or proof was wrong. Twelve wrong sentences or counterexamples and about thirty gaps and small points were found and fixed. Still open: a reading by a human theorist. Read first: `integrability` (a2 to c2), `gorman-aggregation` (c, d), `preference-utility` (c1 to c3).
 - Cited without proof in 2.1: Hurwicz and Uzawa 1971 for merely differentiable demand; smooth dependence of ODE solutions on parameters; Cantor's isomorphism theorem; Debreu's gap lemma and the order-density criterion; Richter's congruence theorem; Willig 1976 bounds; Eisenberg's aggregation theorem.
 - Sources in 2.1: every `verified` lecture-note or textbook entry was opened at the stated PDF page. `verified` articles were checked at the abstract only. `to_check`: the 12 MWG references, Acemoglu ch. 5, Willig 1976, Hanemann 1991, Hausman 1981, Deaton and Muellbauer 1980.
