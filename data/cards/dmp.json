@@ -1,0 +1,382 @@
+{
+ "id": "dmp",
+ "layer": 2,
+ "module": "2.6",
+ "order": 7,
+ "title": {
+  "vi": "Khớp việc và thất nghiệp: mô hình DMP",
+  "en": "Matching and unemployment: the DMP model"
+ },
+ "hook": {
+  "vi": "Người tìm việc và việc trống cùng tồn tại. Thị trường này có tạo ra đúng số việc trống cần thiết không? Và vì sao việc trống dao động mạnh hơn năng suất nhiều lần?",
+  "en": "Job seekers and vacancies exist side by side. Does this market create the right number of vacancies? And why are vacancies so many times more volatile than productivity?"
+ },
+ "intuition": {
+  "vi": "Mở một việc trống tốn tiền, và việc đó đợi lâu hay nhanh có người tùy vào số việc trống so với số người tìm: độ căng $\\theta$. Hãng mở việc cho tới khi chi phí chờ vừa bằng phần lãi hy vọng thu được. Lãi đó phụ thuộc vào lương, mà lương lại được mặc cả giữa hai người đã gặp nhau.\n\nMỗi việc trống thêm làm người tìm việc dễ có việc hơn, và làm các hãng khác khó tuyển hơn. Không ai trả tiền cho hai tác động này. Chúng triệt tiêu nhau đúng khi hãng được chia phần thặng dư bằng phần đóng góp của việc trống vào khớp việc. Mặc cả không có lý do gì để tự ra con số đó.\n\nLãi của hãng là phần còn lại nhỏ sau khi trả lương. Nếu lương lên xuống theo năng suất, lãi thay đổi ít và việc trống thay đổi ít. Đó là câu đố Shimer. Các lời giải nêu trong thẻ này làm cho phần lãi đó mỏng hơn hoặc nhạy hơn.",
+  "en": "Opening a vacancy is costly, and how long it waits for a worker depends on the number of vacancies relative to job seekers: market tightness $\\theta$. Firms open vacancies until the cost of waiting equals the profit they hope for. That profit depends on the wage, which is bargained between two people who have already met.\n\nOne more vacancy makes it easier for workers to find a job and harder for other firms to hire. Nobody pays for either effect. They cancel exactly when firms receive the share of the surplus that equals the contribution of vacancies to matching. Bargaining has no reason to produce that number.\n\nThe profit of a firm is the small remainder after wages. If wages move with productivity, profit changes little and so do vacancies. This is the Shimer puzzle. The solutions discussed in this card make that remainder thinner or more sensitive."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "khớp việc",
+    "en": "matching"
+   },
+   "text": {
+    "vi": "Một khối lượng $1$ người lao động, $u$ thất nghiệp, $v$ việc trống. Số lần khớp mỗi đơn vị thời gian là $m(u,v)$, có lợi suất không đổi. $\\theta=v/u$. Người thất nghiệp có việc với cường độ $f(\\theta)=m(1,\\theta)$, việc trống được lấp với cường độ $q(\\theta)=f(\\theta)/\\theta$. Giả thiết: $f$ khả vi hai lần, $f'>0$, $f''<0$, $q'<0$ trên $(0,\\infty)$; $q(0^+)=\\infty$, $q(\\infty)=0$, $f(0)=0$, $f(\\infty)=\\infty$. $\\eta(\\theta)=-\\theta q'(\\theta)/q(\\theta)\\in(0,1)$ là độ co giãn của $m$ theo $u$. Ví dụ $m=\\mu u^\\eta v^{1-\\eta}$.",
+    "en": "There is a mass $1$ of workers, $u$ unemployed and $v$ vacancies. Matches per unit of time are $m(u,v)$, with constant returns. $\\theta=v/u$. Unemployed workers find jobs at rate $f(\\theta)=m(1,\\theta)$ and vacancies are filled at rate $q(\\theta)=f(\\theta)/\\theta$. Assumptions: $f$ is twice differentiable with $f'>0$, $f''<0$ and $q'<0$ on $(0,\\infty)$; $q(0^+)=\\infty$, $q(\\infty)=0$, $f(0)=0$, $f(\\infty)=\\infty$. $\\eta(\\theta)=-\\theta q'(\\theta)/q(\\theta)\\in(0,1)$ is the elasticity of $m$ in $u$. An example is $m=\\mu u^\\eta v^{1-\\eta}$."
+   }
+  },
+  {
+   "term": {
+    "vi": "giá trị và cân bằng",
+    "en": "values and equilibrium"
+   },
+   "text": {
+    "vi": "Chiết khấu $\\rho>0$, mất việc với cường độ $s>0$, một việc làm ra $y$, việc trống tốn $c>0$ mỗi đơn vị thời gian, thu nhập khi thất nghiệp $b<y$. Khi các đại lượng không đổi:\n$$\\rho U=b+f(W-U),\\quad\\rho W=w+s(U-W),\\quad\\rho J=y-w+s(V-J),\\quad\\rho V=-c+q(J-V).$$\n**Cân bằng dừng**: gia nhập tự do $V=0$; lương Nash tối đa hóa $(W-U)^\\gamma(J-V)^{1-\\gamma}$ với $U,V$ cho trước, $\\gamma\\in(0,1)$; và $\\dot u=s(1-u)-f(\\theta)u=0$.",
+    "en": "The discount rate is $\\rho>0$, jobs end at rate $s>0$, a job produces $y$, a vacancy costs $c>0$ per unit of time, and income when unemployed is $b<y$. When nothing changes over time,\n$$\\rho U=b+f(W-U),\\quad\\rho W=w+s(U-W),\\quad\\rho J=y-w+s(V-J),\\quad\\rho V=-c+q(J-V).$$\n**Steady-state equilibrium**: free entry $V=0$; the Nash wage maximizes $(W-U)^\\gamma(J-V)^{1-\\gamma}$ taking $U,V$ as given, $\\gamma\\in(0,1)$; and $\\dot u=s(1-u)-f(\\theta)u=0$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Cân bằng.** Có đúng một cân bằng dừng với $\\theta>0$. $\\theta$ là nghiệm duy nhất của\n$$\\frac{(1-\\gamma)(y-b)}c=\\frac{\\rho+s}{q(\\theta)}+\\gamma\\theta,$$\ntương đương với giao điểm của đường tạo việc $w=y-\\frac{(\\rho+s)c}{q(\\theta)}$ và đường lương $w=(1-\\gamma)b+\\gamma(y+c\\theta)$. $u=\\frac s{s+f(\\theta)}$. Trong mặt phẳng $(u,v)$, đường Beveridge $m(u,v)=s(1-u)$ dốc xuống và lồi. (Nếu $y\\le b$ thì không có cân bằng nào với $\\theta>0$.)\n\n(b) **So sánh tĩnh và động.** $\\theta$ tăng theo $y$, giảm theo $b,c,s,\\rho,\\gamma$. $u$ giảm theo $y$, tăng theo $b,c,s,\\rho,\\gamma$. Sau một thay đổi vĩnh viễn, không báo trước của tham số, trong mọi cân bằng có giá trị bị chặn, $\\theta$ nhảy ngay tới mức dừng mới và đứng yên; $u$ không nhảy, $u(t)=u^*+(u_0-u^*)e^{-(s+f(\\theta^*))t}$; $v=\\theta^*u$.\n\n(c) **Hosios.** Người làm kế hoạch chọn $\\theta(\\cdot)$ để tối đa hóa $\\int_0^\\infty e^{-\\rho t}\\big[y(1-u)+bu-c\\theta u\\big]dt$ với $\\dot u=s(1-u)-f(\\theta)u$. Từ mọi $u_0$, tối ưu là giữ $\\theta=\\theta^P$ không đổi, nghiệm duy nhất của\n$$\\frac{(1-\\eta(\\theta))(y-b)}c=\\frac{\\rho+s}{q(\\theta)}+\\eta(\\theta)\\theta.$$\nCân bằng là tối ưu khi và chỉ khi $\\gamma=\\eta(\\theta)$ tại cân bằng. Nếu $\\eta$ là hằng số: $\\gamma>\\eta$ thì quá ít việc trống và quá nhiều thất nghiệp; $\\gamma<\\eta$ thì ngược lại.\n\n(d) **Độ co giãn theo năng suất.** Giữa các trạng thái dừng,\n$$\\frac{d\\ln\\theta}{d\\ln y}=\\frac y{y-b}\\cdot\\frac{\\rho+s+\\gamma f(\\theta)}{\\eta(\\rho+s)+\\gamma f(\\theta)}\\in\\Big(\\frac y{y-b},\\ \\frac1\\eta\\cdot\\frac y{y-b}\\Big).$$\nNếu lương cố định ở $w\\in(b,y)$: $\\frac{d\\ln\\theta}{d\\ln y}=\\frac1\\eta\\cdot\\frac y{y-w}$, luôn lớn hơn tại cùng $\\theta$.",
+  "en": "(a) **Equilibrium.** There is exactly one steady-state equilibrium with $\\theta>0$. $\\theta$ is the unique solution of\n$$\\frac{(1-\\gamma)(y-b)}c=\\frac{\\rho+s}{q(\\theta)}+\\gamma\\theta,$$\nequivalently the intersection of the job creation curve $w=y-\\frac{(\\rho+s)c}{q(\\theta)}$ and the wage curve $w=(1-\\gamma)b+\\gamma(y+c\\theta)$. $u=\\frac s{s+f(\\theta)}$. In the $(u,v)$ plane the Beveridge curve $m(u,v)=s(1-u)$ slopes down and is convex. (If $y\\le b$ there is no equilibrium with $\\theta>0$.)\n\n(b) **Comparative statics and dynamics.** $\\theta$ increases in $y$ and decreases in $b,c,s,\\rho,\\gamma$. $u$ decreases in $y$ and increases in $b,c,s,\\rho,\\gamma$. After a permanent, unannounced change of a parameter, in every equilibrium with bounded values $\\theta$ jumps at once to its new steady state and stays there; $u$ does not jump, $u(t)=u^*+(u_0-u^*)e^{-(s+f(\\theta^*))t}$; $v=\\theta^*u$.\n\n(c) **Hosios.** A planner chooses $\\theta(\\cdot)$ to maximize $\\int_0^\\infty e^{-\\rho t}\\big[y(1-u)+bu-c\\theta u\\big]dt$ subject to $\\dot u=s(1-u)-f(\\theta)u$. From every $u_0$ the optimum is to keep $\\theta=\\theta^P$ constant, the unique solution of\n$$\\frac{(1-\\eta(\\theta))(y-b)}c=\\frac{\\rho+s}{q(\\theta)}+\\eta(\\theta)\\theta.$$\nThe equilibrium is optimal if and only if $\\gamma=\\eta(\\theta)$ at the equilibrium. If $\\eta$ is constant: $\\gamma>\\eta$ gives too few vacancies and too much unemployment; $\\gamma<\\eta$ the reverse.\n\n(d) **Elasticity in productivity.** Across steady states,\n$$\\frac{d\\ln\\theta}{d\\ln y}=\\frac y{y-b}\\cdot\\frac{\\rho+s+\\gamma f(\\theta)}{\\eta(\\rho+s)+\\gamma f(\\theta)}\\in\\Big(\\frac y{y-b},\\ \\frac1\\eta\\cdot\\frac y{y-b}\\Big).$$\nIf the wage is fixed at $w\\in(b,y)$: $\\frac{d\\ln\\theta}{d\\ln y}=\\frac1\\eta\\cdot\\frac y{y-w}$, which is always larger at the same $\\theta$."
+ },
+ "conditions": [
+  {
+   "viz_key": "hosios",
+   "cond": {
+    "vi": "$\\gamma=\\eta(\\theta)$ (cho hiệu quả ở (c))",
+    "en": "$\\gamma=\\eta(\\theta)$ (for efficiency in (c))"
+   },
+   "role": {
+    "vi": "Làm hai ngoại ứng của một việc trống (giúp người tìm việc, cản hãng khác) triệt tiêu nhau.",
+    "en": "It makes the two externalities of a vacancy (helping job seekers, congesting other firms) cancel."
+   },
+   "counterexample": {
+    "vi": "$m=0{,}5\\sqrt{uv}$, $\\rho=0{,}005$, $s=0{,}045$, $y=1$, $b=0{,}4$, $c=0{,}5$, nên $\\eta=\\frac12$ và $\\theta^P=1$, $u=8{,}3\\%$. Với $\\gamma=0{,}3$: $\\theta=2{,}30$, $u=5{,}6\\%$, quá nhiều việc trống. Với $\\gamma=0{,}7$: $\\theta=0{,}42$, $u=12{,}2\\%$.",
+    "en": "$m=0.5\\sqrt{uv}$, $\\rho=0.005$, $s=0.045$, $y=1$, $b=0.4$, $c=0.5$, so $\\eta=\\frac12$ and $\\theta^P=1$, $u=8.3\\%$. With $\\gamma=0.3$: $\\theta=2.30$, $u=5.6\\%$, too many vacancies. With $\\gamma=0.7$: $\\theta=0.42$, $u=12.2\\%$."
+   },
+   "weaker": {
+    "vi": "Moen (1997): nếu hãng công bố lương trước và người lao động chọn nơi nộp đơn, $\\gamma=\\eta$ tự xuất hiện (bài tập 3).",
+    "en": "Moen (1997): if firms post wages in advance and workers choose where to apply, $\\gamma=\\eta$ emerges by itself (exercise 3)."
+   }
+  },
+  {
+   "viz_key": "flexible",
+   "cond": {
+    "vi": "Lương được mặc cả lại khi năng suất đổi (cho (d))",
+    "en": "Wages are renegotiated when productivity changes (for (d))"
+   },
+   "role": {
+    "vi": "Để lương hấp thụ phần lớn thay đổi của năng suất, nên lãi của hãng và $\\theta$ thay đổi ít.",
+    "en": "The wage then absorbs most of a change in productivity, so profits and $\\theta$ move little."
+   },
+   "counterexample": {
+    "vi": "Theo tháng: $\\rho=0{,}004$, $s=0{,}034$, $\\gamma=\\eta=0{,}72$, $\\mu=0{,}45$, $c=0{,}213$, $b=0{,}4$, $y=1$. Cân bằng: $\\theta=0{,}98$, $w=0{,}982$, độ co giãn $1{,}7$. Giữ $w=0{,}982$ thì độ co giãn là $\\frac1{0{,}72\\cdot0{,}0177}\\approx78$: năng suất tăng $0{,}5\\%$ đưa $\\theta$ từ $0{,}98$ lên $1{,}38$.",
+    "en": "Monthly numbers: $\\rho=0.004$, $s=0.034$, $\\gamma=\\eta=0.72$, $\\mu=0.45$, $c=0.213$, $b=0.4$, $y=1$. Equilibrium: $\\theta=0.98$, $w=0.982$, elasticity $1.7$. With $w=0.982$ held fixed the elasticity is $\\frac1{0.72\\cdot0.0177}\\approx78$: a rise in productivity of $0.5\\%$ takes $\\theta$ from $0.98$ to $1.38$."
+   },
+   "weaker": {
+    "vi": "Chỉ lương của người *mới* tuyển là quan trọng cho việc trống. Lương người cũ cứng nhắc không đổi gì, miễn là hai bên vẫn muốn giữ việc (Pissarides 2009).",
+    "en": "Only the wages of *new* hires matter for vacancies. Rigid wages of incumbents change nothing, as long as both sides want to keep the match (Pissarides 2009)."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Gia nhập tự do: $V=0$",
+    "en": "Free entry: $V=0$"
+   },
+   "role": {
+    "vi": "Buộc phần lãi kỳ vọng về đúng chi phí mở việc, nên $\\theta$ do lãi của một việc quyết định và không phụ thuộc $u$.",
+    "en": "It brings expected profit down to the cost of a vacancy, so $\\theta$ is set by the profit from one job and does not depend on $u$."
+   },
+   "counterexample": {
+    "vi": "Nếu số việc trống cố định ở $\\bar v$, thì $f(\\bar v/u)u=s(1-u)$ một mình xác định $u$. Năng suất và $\\gamma$ chỉ chia lại thu nhập, không đổi thất nghiệp: (b), (c), (d) không còn nội dung.",
+    "en": "If the number of vacancies is fixed at $\\bar v$, then $f(\\bar v/u)u=s(1-u)$ alone determines $u$. Productivity and $\\gamma$ only divide income differently and leave unemployment unchanged: (b), (c) and (d) lose their content."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a): viết mọi thứ theo thặng dư $S$ của một việc, rồi gia nhập tự do cho một phương trình đơn điệu theo $\\theta$. (b): ngoài trạng thái dừng, $S$ thỏa một phương trình vi phân không chứa $u$ và không ổn định. (c): hàm giá trị của người làm kế hoạch tuyến tính theo $u$, nên bài toán còn một ẩn. (d): lấy vi phân phương trình ở (a).",
+  "en": "(a): write everything in terms of the surplus $S$ of a job; free entry then gives one monotone equation in $\\theta$. (b): out of steady state $S$ satisfies a differential equation that does not contain $u$ and is unstable. (c): the value function of the planner is linear in $u$, which leaves one unknown. (d): differentiate the equation in (a)."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a): thặng dư, lương, $\\theta$.",
+    "en": "**Step 1.** (a): surplus, wage, $\\theta$."
+   },
+   "argument": {
+    "vi": "Với $U$ cho trước và $V=0$: $W-U=\\frac{w-\\rho U}{\\rho+s}$, $J=\\frac{y-w}{\\rho+s}$. Tích Nash có log lõm theo $w$; điều kiện bậc nhất cho $W-U=\\gamma S$, $J=(1-\\gamma)S$, $S=W-U+J=\\frac{y-\\rho U}{\\rho+s}$, tức $w=\\gamma y+(1-\\gamma)\\rho U$. Vì $\\rho U=b+f\\gamma S$:\n$$S=\\frac{y-b}{\\rho+s+\\gamma f(\\theta)}.$$\nGia nhập tự do là $c=q(\\theta)J=q(\\theta)(1-\\gamma)S$. Nhân lên và dùng $f=\\theta q$ được phương trình ở (a). Vế phải tăng ngặt theo $\\theta$, từ $0$ (vì $q(0^+)=\\infty$) tới $\\infty$; vế trái là số dương. Vậy có đúng một nghiệm. Nếu $y\\le b$, vế trái không dương nên không có nghiệm $\\theta>0$. Đường tạo việc là $J=c/q$. Đường lương: $f\\gamma S=\\frac{\\gamma}{1-\\gamma}\\theta qJ=\\frac\\gamma{1-\\gamma}c\\theta$, nên $w=\\gamma y+(1-\\gamma)b+\\gamma c\\theta$.",
+    "en": "With $U$ given and $V=0$: $W-U=\\frac{w-\\rho U}{\\rho+s}$ and $J=\\frac{y-w}{\\rho+s}$. The logarithm of the Nash product is concave in $w$; the first-order condition gives $W-U=\\gamma S$, $J=(1-\\gamma)S$, $S=W-U+J=\\frac{y-\\rho U}{\\rho+s}$, that is $w=\\gamma y+(1-\\gamma)\\rho U$. Since $\\rho U=b+f\\gamma S$,\n$$S=\\frac{y-b}{\\rho+s+\\gamma f(\\theta)}.$$\nFree entry is $c=q(\\theta)J=q(\\theta)(1-\\gamma)S$. Multiply out and use $f=\\theta q$ to get the equation in (a). Its right side is strictly increasing in $\\theta$, from $0$ (as $q(0^+)=\\infty$) to $\\infty$; the left side is a positive number. So there is exactly one solution. If $y\\le b$ the left side is not positive and no $\\theta>0$ solves it. The job creation curve is $J=c/q$. For the wage curve, $f\\gamma S=\\frac{\\gamma}{1-\\gamma}\\theta qJ=\\frac\\gamma{1-\\gamma}c\\theta$, so $w=\\gamma y+(1-\\gamma)b+\\gamma c\\theta$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** Đường Beveridge và so sánh tĩnh.",
+    "en": "**Step 2.** The Beveridge curve and comparative statics."
+   },
+   "argument": {
+    "vi": "$m(u,v)=uf(v/u)$ lõm vì $f$ lõm, và tăng ngặt theo cả hai biến ($m_u=f-\\theta f'=\\eta f>0$). Tập $\\{m(u,v)+su\\ge s\\}$ lồi, nên biên của nó, viết $v$ theo $u$, là hàm lồi, với độ dốc $-\\frac{s+m_u}{m_v}<0$.\n\nTrong phương trình ở (a): $y$ tăng đẩy vế trái lên; $b$, $c$ tăng đẩy vế trái xuống; $\\rho,s$ tăng đẩy vế phải lên; $\\gamma$ tăng làm cả hai. $u=\\frac s{s+f(\\theta)}$ giảm theo $\\theta$; $s$ tăng làm $u$ tăng cả trực tiếp lẫn qua $\\theta$.",
+    "en": "$m(u,v)=uf(v/u)$ is concave because $f$ is, and strictly increasing in both arguments ($m_u=f-\\theta f'=\\eta f>0$). The set $\\{m(u,v)+su\\ge s\\}$ is convex, so its boundary, with $v$ as a function of $u$, is a convex function with slope $-\\frac{s+m_u}{m_v}<0$.\n\nIn the equation in (a), a higher $y$ raises the left side; higher $b$ or $c$ lowers it; higher $\\rho$ or $s$ raises the right side; a higher $\\gamma$ does both. $u=\\frac s{s+f(\\theta)}$ falls with $\\theta$; a higher $s$ raises $u$ directly and through $\\theta$."
+   },
+   "uses": [
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Động học ở (b).",
+    "en": "**Step 3.** Dynamics in (b)."
+   },
+   "argument": {
+    "vi": "Khi giá trị thay đổi theo thời gian, mỗi phương trình có thêm đạo hàm theo thời gian ở vế phải, và chia Nash vẫn đúng ở mọi thời điểm, nên\n$$\\dot S=(\\rho+s)S+\\gamma f(\\theta)S-(y-b),\\qquad c=(1-\\gamma)q(\\theta)S.$$\nPhương trình sau cho $\\theta$ là hàm liên tục, tăng ngặt của $S$, tiến tới $0$ khi $S\\to0$. Vậy $\\dot S=\\Psi(S)$ với $\\Psi(S)-\\Psi(S')\\ge(\\rho+s)(S-S')$ khi $S>S'$, và $\\Psi(S^*)=0$ đúng tại trạng thái dừng. Nếu $S(0)>S^*$, $S-S^*$ tăng ít nhất theo $e^{(\\rho+s)t}$: không bị chặn. Nếu $S(0)<S^*$, $\\dot S\\le-(\\rho+s)(S^*-S(0))<0$ mãi, nên $S$ chạm $0$ tại một thời điểm hữu hạn $T$. Điều này không thể: $S$ liên tục nên ngay sau $T$, $\\gamma f(\\theta)S$ gần $0$; giữ việc thêm một chút rồi chia tay đáng khoảng $y-b>0$ mỗi đơn vị thời gian, nên $S(T)>0$. Vậy $S\\equiv S^*$, $\\theta\\equiv\\theta^*$. $u$ là số người, chỉ đổi theo dòng: phương trình tuyến tính $\\dot u=s-(s+f(\\theta^*))u$ cho công thức. Đó là phương trình Kolmogorov tiến cho hai trạng thái (thẻ Kolmogorov tiến, phần (b)). Trong mặt phẳng $(u,\\theta)$, đường ổn định là đường ngang $\\theta=\\theta^*$.",
+    "en": "When values change over time each equation gains a time derivative on the right side, and the Nash split still holds at every date, so\n$$\\dot S=(\\rho+s)S+\\gamma f(\\theta)S-(y-b),\\qquad c=(1-\\gamma)q(\\theta)S.$$\nThe second equation makes $\\theta$ a continuous, strictly increasing function of $S$ that tends to $0$ as $S\\to0$. So $\\dot S=\\Psi(S)$ with $\\Psi(S)-\\Psi(S')\\ge(\\rho+s)(S-S')$ for $S>S'$, and $\\Psi(S^*)=0$ exactly at the steady state. If $S(0)>S^*$, then $S-S^*$ grows at least like $e^{(\\rho+s)t}$: unbounded. If $S(0)<S^*$, then $\\dot S\\le-(\\rho+s)(S^*-S(0))<0$ forever, so $S$ reaches $0$ at a finite date $T$. This is impossible: $S$ is continuous, so just after $T$ the term $\\gamma f(\\theta)S$ is close to $0$; keeping the job a little longer and then separating is worth about $y-b>0$ per unit of time, so $S(T)>0$. Hence $S\\equiv S^*$ and $\\theta\\equiv\\theta^*$. $u$ is a number of people and changes only through flows: the linear equation $\\dot u=s-(s+f(\\theta^*))u$ gives the formula. It is the Kolmogorov forward equation for two states (card on the Kolmogorov forward equation, part (b)). In the $(u,\\theta)$ plane the stable path is the horizontal line $\\theta=\\theta^*$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** Bài toán của người làm kế hoạch.",
+    "en": "**Step 4.** The problem of the planner."
+   },
+   "argument": {
+    "vi": "Thử hàm giá trị $Z(u)=K_0-Ku$. Phương trình Hamilton–Jacobi–Bellman $\\rho Z=\\max_{\\theta\\ge0}\\{y(1-u)+bu-c\\theta u+Z'(u)[s(1-u)-f(\\theta)u]\\}$ đúng với mọi $u$ khi và chỉ khi $\\rho K_0=y-sK$ và\n$$(\\rho+s)K=y-b-M(K),\\qquad M(K)=\\max_{\\theta\\ge0}\\{Kf(\\theta)-c\\theta\\}.$$\nVới $K>0$, vì $f'(0^+)=q(0^+)=\\infty$, $f''<0$ và $f(\\theta)/\\theta\\to0$, cực đại đạt tại điểm duy nhất với $Kf'(\\theta)=c$. $M$ không giảm, liên tục, $M(0)=0$, nên phương trình có đúng một nghiệm $K\\in(0,\\frac{y-b}{\\rho+s})$. **Kiểm chứng**: với mọi đường khả thi, $\\frac d{dt}\\big[e^{-\\rho t}Z(u)\\big]\\le-e^{-\\rho t}\\big[y(1-u)+bu-c\\theta u\\big]$, dấu bằng khi $\\theta=\\theta^P$. Lấy tích phân; $u\\in[0,1]$ nên $e^{-\\rho t}Z(u)\\to0$: $Z(u_0)$ là cận trên, đạt được bởi $\\theta\\equiv\\theta^P$ với mọi $u_0$.\n\nThay $K=c/f'(\\theta)$ và $f'=q+\\theta q'=q(1-\\eta)$ vào $(\\rho+s+f)K=y-b+c\\theta$:\n$$\\frac{c(\\rho+s+\\theta q)}{q(1-\\eta)}=y-b+c\\theta\\iff\\frac{(1-\\eta)(y-b)}c=\\frac{\\rho+s}q+\\eta\\theta.$$\nNghiệm là duy nhất, vì $\\frac{c(\\rho+s+f)}{f'}-c\\theta$ có đạo hàm $-\\frac{c(\\rho+s+f)f''}{f'^2}>0$.",
+    "en": "Try the value function $Z(u)=K_0-Ku$. The Hamilton–Jacobi–Bellman equation $\\rho Z=\\max_{\\theta\\ge0}\\{y(1-u)+bu-c\\theta u+Z'(u)[s(1-u)-f(\\theta)u]\\}$ holds for all $u$ if and only if $\\rho K_0=y-sK$ and\n$$(\\rho+s)K=y-b-M(K),\\qquad M(K)=\\max_{\\theta\\ge0}\\{Kf(\\theta)-c\\theta\\}.$$\nFor $K>0$, since $f'(0^+)=q(0^+)=\\infty$, $f''<0$ and $f(\\theta)/\\theta\\to0$, the maximum is attained at the unique point with $Kf'(\\theta)=c$. $M$ is nondecreasing and continuous with $M(0)=0$, so the equation has exactly one root $K\\in(0,\\frac{y-b}{\\rho+s})$. **Verification**: along every feasible path $\\frac d{dt}\\big[e^{-\\rho t}Z(u)\\big]\\le-e^{-\\rho t}\\big[y(1-u)+bu-c\\theta u\\big]$, with equality at $\\theta=\\theta^P$. Integrate; $u\\in[0,1]$, so $e^{-\\rho t}Z(u)\\to0$: $Z(u_0)$ is an upper bound, attained by $\\theta\\equiv\\theta^P$ for every $u_0$.\n\nSubstitute $K=c/f'(\\theta)$ and $f'=q+\\theta q'=q(1-\\eta)$ in $(\\rho+s+f)K=y-b+c\\theta$:\n$$\\frac{c(\\rho+s+\\theta q)}{q(1-\\eta)}=y-b+c\\theta\\iff\\frac{(1-\\eta)(y-b)}c=\\frac{\\rho+s}q+\\eta\\theta.$$\nThe solution is unique, because $\\frac{c(\\rho+s+f)}{f'}-c\\theta$ has derivative $-\\frac{c(\\rho+s+f)f''}{f'^2}>0$."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** So cân bằng với kế hoạch.",
+    "en": "**Step 5.** Comparing equilibrium and plan."
+   },
+   "argument": {
+    "vi": "Gọi $\\theta^e$ là cân bằng. Nếu $\\theta^e=\\theta^P$, trừ hai phương trình: $(\\eta-\\gamma)\\big[\\frac{y-b}c+\\theta\\big]=0$, nên $\\gamma=\\eta(\\theta^e)$. Ngược lại, nếu $\\gamma=\\eta(\\theta^e)$ thì $\\theta^e$ thỏa phương trình của kế hoạch, vốn có nghiệm duy nhất. Khi $\\eta$ là hằng số, kế hoạch là cân bằng của nền kinh tế có $\\gamma=\\eta$, và $\\theta$ giảm theo $\\gamma$ (bước 2), nên $\\gamma>\\eta$ cho $\\theta^e<\\theta^P$.",
+    "en": "Let $\\theta^e$ be the equilibrium. If $\\theta^e=\\theta^P$, subtract the two equations: $(\\eta-\\gamma)\\big[\\frac{y-b}c+\\theta\\big]=0$, so $\\gamma=\\eta(\\theta^e)$. Conversely, if $\\gamma=\\eta(\\theta^e)$, then $\\theta^e$ satisfies the equation of the plan, whose solution is unique. When $\\eta$ is constant the plan is the equilibrium of the economy with $\\gamma=\\eta$, and $\\theta$ decreases in $\\gamma$ (step 2), so $\\gamma>\\eta$ gives $\\theta^e<\\theta^P$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (d).",
+    "en": "**Step 6.** (d)."
+   },
+   "argument": {
+    "vi": "Lấy vi phân phương trình ở (a), với $d\\big(\\frac1q\\big)=\\frac{\\eta}{q}d\\ln\\theta$: $\\frac{1-\\gamma}cdy=\\big[\\frac{\\eta(\\rho+s)}q+\\gamma\\theta\\big]d\\ln\\theta$. Thay $\\frac{1-\\gamma}c=\\frac1{y-b}\\big[\\frac{\\rho+s}q+\\gamma\\theta\\big]$, nhân tử và mẫu với $q$. Vì $0<\\eta<1$, phân số thứ hai nằm giữa $1$ và $\\frac1\\eta$. Với $w$ cố định: $y-w=\\frac{(\\rho+s)c}{q(\\theta)}$ cho $\\frac{dy}{y-w}=\\eta\\,d\\ln\\theta$, và $w>b$ cho $\\frac1{y-w}>\\frac1{y-b}$.",
+    "en": "Differentiate the equation in (a), with $d\\big(\\frac1q\\big)=\\frac{\\eta}{q}d\\ln\\theta$: $\\frac{1-\\gamma}cdy=\\big[\\frac{\\eta(\\rho+s)}q+\\gamma\\theta\\big]d\\ln\\theta$. Substitute $\\frac{1-\\gamma}c=\\frac1{y-b}\\big[\\frac{\\rho+s}q+\\gamma\\theta\\big]$ and multiply numerator and denominator by $q$. As $0<\\eta<1$, the second fraction lies between $1$ and $\\frac1\\eta$. With $w$ fixed, $y-w=\\frac{(\\rho+s)c}{q(\\theta)}$ gives $\\frac{dy}{y-w}=\\eta\\,d\\ln\\theta$, and $w>b$ gives $\\frac1{y-w}>\\frac1{y-b}$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Shimer (2005)",
+    "en": "Shimer (2005)"
+   },
+   "where": {
+    "vi": "Trong dữ liệu Hoa Kỳ, $\\theta$ dao động mạnh gấp khoảng $19$ lần năng suất. Với các tham số của Shimer, công thức ở (d) cho độ co giãn khoảng $1{,}7$. Pissarides (2009) cho rằng nên so với hệ số hồi quy của $\\theta$ theo năng suất, $7{,}56$; khoảng cách vẫn lớn. Mô hình có cơ chế truyền dẫn đúng chiều nhưng quá yếu.",
+    "en": "In data for the United States $\\theta$ is about $19$ times as volatile as productivity. With the parameters of Shimer the formula in (d) gives an elasticity of about $1.7$. Pissarides (2009) argues that the right benchmark is the regression coefficient of $\\theta$ on productivity, $7.56$; the gap is still large. The mechanism has the right sign but is far too weak."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Hagedorn và Manovskii (2008)",
+    "en": "Hagedorn and Manovskii (2008)"
+   },
+   "where": {
+    "vi": "Chọn $b$ và $\\gamma$ theo chi phí tuyển dụng và độ nhạy của lương, thay vì đặt trước. Họ được $b=0{,}955$, $\\gamma=0{,}052$. Khi đó $\\frac y{y-b}=22$; đặt hai số này vào các tham số khác của phản ví dụ thứ hai, độ co giãn là $26{,}6$. Cái giá: người lao động gần như bàng quan giữa đi làm và thất nghiệp, nên mô hình cũng dự đoán trợ cấp có tác động rất lớn.",
+    "en": "They choose $b$ and $\\gamma$ to match hiring costs and the cyclicality of wages instead of fixing them in advance, and obtain $b=0.955$, $\\gamma=0.052$. Then $\\frac y{y-b}=22$; with these two values and the other parameters of the second counterexample the elasticity is $26.6$. The price is that workers are almost indifferent between work and unemployment, so the model also predicts very large effects of benefits."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Hall (2005); Pissarides (2009)",
+    "en": "Hall (2005); Pissarides (2009)"
+   },
+   "where": {
+    "vi": "Hall chỉ ra rằng mọi mức lương nằm giữa mức thấp nhất của người lao động và mức cao nhất của hãng đều là cân bằng của một trò chơi mặc cả, nên lương đứng yên không vi phạm lợi ích của ai, và làm việc trống rất nhạy. Pissarides đáp lại rằng lương của người mới tuyển trong dữ liệu đi sát năng suất. Ông đề nghị thêm một chi phí cố định khi khớp việc: lãi ròng mỏng đi mà lương vẫn linh hoạt.",
+    "en": "Hall points out that every wage between the lowest that the worker accepts and the highest that the firm accepts is an equilibrium of a bargaining game, so a constant wage goes against nobody's interest, and it makes vacancies very sensitive. Pissarides replies that in the data the wages of new hires follow productivity closely. He proposes a fixed cost at the time of matching: net profit becomes thin while wages remain flexible."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Dùng Hosios ngoài phạm vi của nó.** Kết quả cần tìm việc ngẫu nhiên, lợi suất không đổi của hàm khớp, người lao động giống nhau và gia nhập tự do. Khi hãng đầu tư trước lúc gặp người, thường không có một $\\gamma$ nào làm mọi biên cùng hiệu quả.",
+   "en": "**Using Hosios outside its scope.** The result needs random search, constant returns in matching, identical workers and free entry. When firms invest before they meet workers, there is typically no single $\\gamma$ that makes every margin efficient."
+  },
+  {
+   "vi": "**Nghĩ rằng thất nghiệp thấp hơn là tốt hơn.** Với $\\eta$ không đổi và $\\gamma<\\eta$, thất nghiệp dưới mức tối ưu. Người làm kế hoạch muốn ít việc trống hơn, vì một việc trống thêm lấy bớt người của hãng khác, và số lần khớp nó thật sự tạo thêm không đáng với chi phí.",
+   "en": "**Thinking that lower unemployment is better.** With a constant $\\eta$ and $\\gamma<\\eta$, unemployment is below the optimum. The planner wants fewer vacancies, because an additional one takes workers from other firms, and the matches that it truly adds are worth less than its cost."
+  },
+  {
+   "vi": "**Đặt $U$ làm điểm đe dọa mà không hỏi vì sao.** Theo phần (d) của thẻ Mặc cả, lựa chọn bên ngoài chỉ có tác dụng khi nó lớn hơn phần chia sẵn có. $U$ là điểm đe dọa khi đàm phán có thể đổ vỡ ngẫu nhiên. Nếu lúc tranh chấp hai bên chỉ trì hoãn, điểm đe dọa là thu nhập trong lúc trì hoãn, và lương ít phụ thuộc vào $\\theta$ hơn.",
+   "en": "**Using $U$ as the threat point without asking why.** By part (d) of the card on bargaining, an outside option matters only when it exceeds the share the person would get anyway. $U$ is the threat point when negotiations may break down at random. If a dispute only causes delay, the threat point is income during the delay, and wages depend less on $\\theta$."
+  }
+ ],
+ "prereqs": [
+  "mccall-search",
+  "kolmogorov-forward",
+  "rubinstein-bargaining"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$m=0{,}5\\sqrt{uv}$, $\\rho=0{,}005$, $s=0{,}045$ (theo tháng), $y=1$, $b=0{,}4$, $c=0{,}5$, $\\gamma=0{,}5$. (a) Tìm $\\theta,w,u,v$. (b) Cân bằng có hiệu quả không? (c) Năng suất tăng $1\\%$: $\\theta$ tăng khoảng bao nhiêu nếu lương linh hoạt, và nếu lương đứng yên? (d) Sau cú sốc, mất bao lâu để $u$ đi được nửa đường?",
+    "en": "$m=0.5\\sqrt{uv}$, $\\rho=0.005$, $s=0.045$ (monthly), $y=1$, $b=0.4$, $c=0.5$, $\\gamma=0.5$. (a) Find $\\theta,w,u,v$. (b) Is the equilibrium efficient? (c) Productivity rises by $1\\%$: by about how much does $\\theta$ rise if wages are flexible, and if the wage stays fixed? (d) After a shock, how long does $u$ take to cover half the distance?"
+   },
+   "hints": [
+    {
+     "vi": "$q=0{,}5\\theta^{-1/2}$, $f=0{,}5\\theta^{1/2}$, $\\eta=\\frac12$.",
+     "en": "$q=0.5\\theta^{-1/2}$, $f=0.5\\theta^{1/2}$, $\\eta=\\frac12$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\frac{0{,}5\\cdot0{,}6}{0{,}5}=0{,}6=0{,}1\\sqrt\\theta+0{,}5\\theta$, nên $\\theta=1$. $w=0{,}2+0{,}5(1+0{,}5)=0{,}95$; kiểm tra: $1-\\frac{0{,}05\\cdot0{,}5}{0{,}5}=0{,}95$. $u=v=\\frac{0{,}045}{0{,}545}=8{,}3\\%$.\n\n(b) Có: $\\gamma=\\eta=\\frac12$.\n\n(c) $\\frac1{0{,}6}\\cdot\\frac{0{,}05+0{,}25}{0{,}025+0{,}25}=1{,}82$: khoảng $1{,}8\\%$. Lương đứng yên: $\\frac1{0{,}5}\\cdot\\frac1{0{,}05}=40$, khoảng $40\\%$ theo xấp xỉ bậc nhất; tính đúng, $y-w$ tăng từ $0{,}05$ lên $0{,}06$ nên $\\theta=1{,}2^2=1{,}44$.\n\n(d) $\\frac{\\ln2}{s+f}\\approx\\frac{0{,}693}{0{,}545}=1{,}3$ tháng.",
+    "en": "(a) $\\frac{0.5\\cdot0.6}{0.5}=0.6=0.1\\sqrt\\theta+0.5\\theta$, so $\\theta=1$. $w=0.2+0.5(1+0.5)=0.95$; check: $1-\\frac{0.05\\cdot0.5}{0.5}=0.95$. $u=v=\\frac{0.045}{0.545}=8.3\\%$.\n\n(b) Yes: $\\gamma=\\eta=\\frac12$.\n\n(c) $\\frac1{0.6}\\cdot\\frac{0.05+0.25}{0.025+0.25}=1.82$: about $1.8\\%$. Fixed wage: $\\frac1{0.5}\\cdot\\frac1{0.05}=40$, about $40\\%$ to first order; exactly, $y-w$ rises from $0.05$ to $0.06$, so $\\theta=1.2^2=1.44$.\n\n(d) $\\frac{\\ln2}{s+f}\\approx\\frac{0.693}{0.545}=1.3$ months."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Sửa một cân bằng không hiệu quả.** $\\eta$ là hằng số, $\\gamma\\ne\\eta$. Nhà nước đánh thuế việc trống: hãng trả $c(1+\\tau)$ mỗi đơn vị thời gian, tiền thu được chia đều cho mọi người, không phụ thuộc việc họ có việc hay không. (a) Tìm $\\tau$ đưa cân bằng về $\\theta^P$. Chứng minh $\\tau>0$ khi và chỉ khi $\\gamma<\\eta$. (b) Tính với số của bài 1 và $\\gamma=0{,}3$, rồi $\\gamma=0{,}7$. (c) Nếu công cụ là trợ cấp thất nghiệp thêm $z$, trả bằng thuế đều, thì khi nào nên đặt $z>0$?",
+    "en": "**Repairing an inefficient equilibrium.** $\\eta$ is constant and $\\gamma\\ne\\eta$. The government taxes vacancies: firms pay $c(1+\\tau)$ per unit of time, and the revenue is shared equally by everyone, employed or not. (a) Find the $\\tau$ that brings the equilibrium to $\\theta^P$. Show that $\\tau>0$ if and only if $\\gamma<\\eta$. (b) Compute it for the numbers of exercise 1 with $\\gamma=0.3$ and then $\\gamma=0.7$. (c) If the instrument is an additional unemployment benefit $z$ financed by a uniform tax, when should $z>0$?"
+   },
+   "hints": [
+    {
+     "vi": "Khoản chia đều không đổi $W-U$. Chỉ thay $c$ trong phương trình ở (a).",
+     "en": "The uniform transfer does not change $W-U$. Only $c$ changes in the equation in (a)."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $1+\\tau=\\dfrac{(1-\\gamma)(y-b)/c}{\\frac{\\rho+s}{q(\\theta^P)}+\\gamma\\theta^P}$. Biểu thức này giảm ngặt theo $\\gamma$ và bằng $1$ khi $\\gamma=\\eta$, theo định nghĩa của $\\theta^P$. Vậy $\\tau>0$ khi và chỉ khi $\\gamma<\\eta$.\n\n(b) $\\theta^P=1$, $\\frac{\\rho+s}q=0{,}1$. $\\gamma=0{,}3$: $1+\\tau=\\frac{0{,}84}{0{,}4}=2{,}1$, thuế $110\\%$. $\\gamma=0{,}7$: $\\frac{0{,}36}{0{,}8}=0{,}45$, trợ giá $55\\%$.\n\n(c) $z$ thay $b$ bằng $b+z$ trong cân bằng, còn trong kế hoạch vẫn là $b$, vì $z$ chỉ là chuyển nhượng. $\\theta$ giảm theo $z$ (bước 2), nên $z>0$ chỉ đúng khi $\\theta^e>\\theta^P$, tức $\\gamma<\\eta$. Ở đây mọi người trung lập với rủi ro; động cơ bảo hiểm là một lý do khác, không có trong mô hình.",
+    "en": "(a) $1+\\tau=\\dfrac{(1-\\gamma)(y-b)/c}{\\frac{\\rho+s}{q(\\theta^P)}+\\gamma\\theta^P}$. This is strictly decreasing in $\\gamma$ and equals $1$ at $\\gamma=\\eta$, by the definition of $\\theta^P$. So $\\tau>0$ if and only if $\\gamma<\\eta$.\n\n(b) $\\theta^P=1$, $\\frac{\\rho+s}q=0.1$. $\\gamma=0.3$: $1+\\tau=\\frac{0.84}{0.4}=2.1$, a tax of $110\\%$. $\\gamma=0.7$: $\\frac{0.36}{0.8}=0.45$, a subsidy of $55\\%$.\n\n(c) $z$ replaces $b$ by $b+z$ in equilibrium, while the plan still has $b$, since $z$ is only a transfer. $\\theta$ falls with $z$ (step 2), so $z>0$ is right only if $\\theta^e>\\theta^P$, that is $\\gamma<\\eta$. Everyone is risk neutral here; insurance is a different motive that the model leaves out."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Tìm việc có định hướng (Moen 1997).** Hãng công bố và giữ lời một mức lương $w$. Người thất nghiệp thấy mọi mức lương và chọn nơi nộp đơn; những ai chọn cùng $w$ tạo thành một thị trường con có độ căng riêng $\\theta$ và cùng hàm $f,q$. Người tìm việc phải bàng quan giữa các thị trường con đang hoạt động, với giá trị $U$ mà mỗi hãng coi là cho trước. (a) Viết bài toán của hãng. (b) Chứng minh phần của người lao động trong thặng dư là $\\eta(\\theta)$. (c) Kết luận rằng cân bằng là hiệu quả mà không cần điều kiện Hosios.",
+    "en": "**Directed search (Moen 1997).** Firms post a wage $w$ and keep their word. Unemployed workers see all wages and choose where to apply; those who choose the same $w$ form a submarket with its own tightness $\\theta$ and the same functions $f,q$. Searchers must be indifferent among active submarkets, with a value $U$ that each firm takes as given. (a) Write the problem of a firm. (b) Show that the share of the worker in the surplus is $\\eta(\\theta)$. (c) Conclude that the equilibrium is efficient without any Hosios condition."
+   },
+   "hints": [
+    {
+     "vi": "Thặng dư $S=\\frac{y-\\rho U}{\\rho+s}$ không phụ thuộc $w$. Dùng $X=W-U$ thay cho $w$; ràng buộc là $f(\\theta)X=\\rho U-b$.",
+     "en": "The surplus $S=\\frac{y-\\rho U}{\\rho+s}$ does not depend on $w$. Use $X=W-U$ in place of $w$; the constraint is $f(\\theta)X=\\rho U-b$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\max_{\\theta,X}\\ q(\\theta)(S-X)$ với $f(\\theta)X=\\rho U-b=:\\Omega$. $\\Omega>0$, vì nếu người tìm việc chẳng được gì thì hãng nào cũng lãi vô hạn khi chọn $\\theta\\to0$. Lương cao hơn kéo nhiều người tới, $\\theta$ thấp hơn, việc được lấp nhanh hơn.\n\n(b) Thay $X=\\Omega/f$ và $q=f/\\theta$: hàm mục tiêu là $q(\\theta)S-\\frac\\Omega\\theta$. Điều kiện bậc nhất: $q'(\\theta)S+\\frac\\Omega{\\theta^2}=0$. Vì $\\Omega=\\theta qX$: $X=-\\frac{\\theta q'}qS=\\eta(\\theta)S$. Đó là cực đại duy nhất: đặt $n=1/\\theta$, mục tiêu là $n f(1/n)S-\\Omega n=m(n,1)S-\\Omega n$, lõm chặt theo $n$ vì $\\frac{d^2}{dn^2}nf(1/n)=\\frac{f''(1/n)}{n^3}<0$. Vậy mọi hãng chọn cùng $\\theta$.\n\n(c) Gia nhập tự do: $c=q(\\theta)(1-\\eta(\\theta))S$, và $\\rho U=b+f\\eta S$ cho $S=\\frac{y-b}{\\rho+s+\\eta f}$. Đó là hai phương trình của bước 1 với $\\gamma=\\eta(\\theta)$, tức phương trình của $\\theta^P$ ở (c). Người lao động chọn nơi tìm việc, nên hãng trả giá cho việc làm hàng chờ dài ra. Ngoại ứng đã có giá.",
+    "en": "(a) $\\max_{\\theta,X}\\ q(\\theta)(S-X)$ subject to $f(\\theta)X=\\rho U-b=:\\Omega$, where $\\Omega>0$, since if searchers gained nothing every firm could make unlimited profit by choosing $\\theta\\to0$. A higher wage attracts more applicants, $\\theta$ is lower and the job is filled faster.\n\n(b) Substitute $X=\\Omega/f$ and $q=f/\\theta$: the objective is $q(\\theta)S-\\frac\\Omega\\theta$. The first-order condition is $q'(\\theta)S+\\frac\\Omega{\\theta^2}=0$. As $\\Omega=\\theta qX$, $X=-\\frac{\\theta q'}qS=\\eta(\\theta)S$. This is the unique maximum: with $n=1/\\theta$ the objective is $n f(1/n)S-\\Omega n=m(n,1)S-\\Omega n$, strictly concave in $n$ because $\\frac{d^2}{dn^2}nf(1/n)=\\frac{f''(1/n)}{n^3}<0$. So all firms choose the same $\\theta$.\n\n(c) Free entry gives $c=q(\\theta)(1-\\eta(\\theta))S$, and $\\rho U=b+f\\eta S$ gives $S=\\frac{y-b}{\\rho+s+\\eta f}$. These are the two equations of step 1 with $\\gamma=\\eta(\\theta)$, that is the equation for $\\theta^P$ in (c). Workers choose where to search, so firms pay for making the queue longer or shorter. The externality has a price."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "rogerson-shimer-wright-2005",
+   "ch": "",
+   "section": "4.3, 8.1, 8.2",
+   "result": "Free entry and bargaining, eq. (34) to (39); Hosios condition and competitive search",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "hosios-1990",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 279,
+   "status": "verified"
+  },
+  {
+   "source_id": "pissarides-2009",
+   "ch": "",
+   "section": "",
+   "result": "Elasticity formula, eq. (31); fixed matching cost, eq. (34); Shimer's 1.71 and the ratio 19.1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "hall-2005",
+   "ch": "",
+   "section": "",
+   "result": "Any wage in the bargaining set is an equilibrium",
+   "pdf_page": null,
+   "printed_page": 53,
+   "status": "verified"
+  },
+  {
+   "source_id": "hagedorn-manovskii-2008",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": 1692,
+   "status": "verified"
+  },
+  {
+   "source_id": "shimer-2005",
+   "ch": "",
+   "section": "",
+   "result": "Volatility of tightness and calibration",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "pissarides",
+   "ch": "",
+   "section": "1",
+   "result": "Chapter 1",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\gamma$",
+   "meaning": {
+    "vi": "sức mặc cả của người lao động; tài liệu thường viết $\\beta$",
+    "en": "bargaining share of the worker; the literature usually writes $\\beta$"
+   }
+  },
+  {
+   "symbol": "$s,\\ \\theta$",
+   "meaning": {
+    "vi": "cường độ mất việc; độ căng của thị trường lao động $v/u$ (không phải kiểu hay xác suất Calvo)",
+    "en": "separation rate; labor market tightness $v/u$ (neither a type nor the Calvo probability)"
+   }
+  },
+  {
+   "symbol": "$\\eta$",
+   "meaning": {
+    "vi": "độ co giãn của hàm khớp theo $u$",
+    "en": "elasticity of the matching function in $u$"
+   }
+  }
+ ],
+ "viz": "dmp"
+}

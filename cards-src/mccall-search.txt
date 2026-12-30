@@ -1,0 +1,257 @@
+@@ id mccall-search | mccall-search | 2 | 2.6 | 6 | stochastic-bellman multivariable-derivative stochastic-dominance
+@@ title
+Tìm việc tuần tự: mô hình McCall
+===
+Sequential job search: the McCall model
+@@ hook
+Một người thất nghiệp vừa được trả $7$ triệu một tháng. Nhận, hay chờ tháng sau có đề nghị tốt hơn? Trợ cấp thất nghiệp làm câu trả lời thay đổi bao nhiêu?
+===
+An unemployed worker has just been offered $7$ million dong a month. Take it, or wait for a better offer next month? By how much do unemployment benefits change the answer?
+@@ intuition
+Chờ có một giá trị, và giá trị đó không phụ thuộc vào đề nghị đang cầm trên tay, vì đề nghị của tháng sau không liên quan tới đề nghị hôm nay. Nhận việc thì càng tốt khi lương càng cao. Vì vậy có đúng một mức lương mà ở đó hai bên ngang nhau: từ mức đó trở lên thì nhận.
+
+Người tìm việc giống người giữ một quyền chọn. Đề nghị thấp thì bỏ qua được, đề nghị cao thì giữ được. Cho nên lương phân tán hơn, dù trung bình không đổi, làm người đó kén hơn và khá hơn.
+
+Thất nghiệp ở đây là một lựa chọn: người lao động từ chối những việc mà làm thì vẫn hơn trợ cấp, vì nhận hôm nay là mất cơ hội của ngày mai.
+===
+Waiting has a value, and that value does not depend on the offer in hand, because the offer of next month has nothing to do with the one of today. Accepting is better the higher the wage. So there is exactly one wage at which the two are equal, and offers from there on up are accepted.
+
+A searcher is like the holder of an option. Low offers can be passed over, high offers can be kept. More dispersed wages, even with an unchanged mean, therefore make the searcher choosier and better off.
+
+Unemployment here is a choice: workers turn down jobs that pay more than their benefit, because accepting today gives up the opportunity of tomorrow.
+@@ def bài toán tìm việc | the search problem
+Thời gian rời rạc, người trung lập với rủi ro, chiết khấu $\beta\in(0,1)$. Khi thất nghiệp: mỗi kỳ nhận một đề nghị $w$, độc lập, cùng phân phối $F$ đã biết trên $[0,B]$. Nhận thì được $w$ mỗi kỳ mãi mãi, kể từ kỳ này. Từ chối thì được $b\in\mathbb{R}$ trong kỳ này và nhận đề nghị mới ở kỳ sau. $v(w)$ là giá trị tốt nhất khi đang cầm đề nghị $w$:
+$$v(w)=\max\Big\{\frac w{1-\beta},\ b+\beta\int_0^Bv\,dF\Big\}.$$
+===
+Time is discrete, the worker is risk neutral and discounts by $\beta\in(0,1)$. When unemployed, each period brings one offer $w$, drawn independently from a known distribution $F$ on $[0,B]$. Accepting pays $w$ every period forever, starting now. Rejecting pays $b\in\mathbb{R}$ this period and brings a new offer next period. $v(w)$ is the best value with offer $w$ in hand:
+$$v(w)=\max\Big\{\frac w{1-\beta},\ b+\beta\int_0^Bv\,dF\Big\}.$$
+@@ def lợi ích của một đề nghị nữa | gain from one more offer
+$h_F(R)=\int_0^B(w-R)^+dF(w)=\int_R^B(1-F(w))\,dw$ (đẳng thức sau cho $R\in[0,B]$). $h_F$ lồi, không tăng, liên tục, và bằng $0$ khi $R\ge B$.
+===
+$h_F(R)=\int_0^B(w-R)^+dF(w)=\int_R^B(1-F(w))\,dw$ (the last equality for $R\in[0,B]$). $h_F$ is convex, nonincreasing, continuous, and $0$ for $R\ge B$.
+@@ def tìm việc trong thời gian liên tục | search in continuous time
+Chiết khấu $\rho>0$. Đề nghị tới theo quá trình Poisson, cường độ $\lambda_u$ khi thất nghiệp và $\lambda_e\ge0$ khi đang làm. Việc mất với cường độ $\delta_s>0$. $U$ là giá trị của thất nghiệp, $W(w)$ là giá trị của việc trả $w$.
+===
+The discount rate is $\rho>0$. Offers arrive as a Poisson process, at rate $\lambda_u$ when unemployed and $\lambda_e\ge0$ when employed. Jobs are lost at rate $\delta_s>0$. $U$ is the value of unemployment and $W(w)$ the value of a job that pays $w$.
+@@ statement
+(a) **Lương bảo lưu.** Phương trình Bellman có đúng một nghiệm bị chặn. Có đúng một $R\in\mathbb{R}$ thỏa
+$$R-b=\frac\beta{1-\beta}\int_0^B(w-R)^+dF(w),$$
+và quy tắc nhận khi và chỉ khi $w\ge R$ là tối ưu. Giá trị kỳ vọng khi từ chối là $\frac R{1-\beta}$.
+
+(b) **So sánh tĩnh.** $R$ không giảm theo $b$ và $\beta$. Nếu $F$ liên tục tại $R$: $\dfrac{\partial R}{\partial b}=\dfrac{1-\beta}{1-\beta F(R)}\in(0,1]$. $R$ tăng ngặt theo $\beta$ khi $h_F(R)>0$. Nếu $G$ trội bậc nhất $F$, hoặc $G$ là $F$ trải rộng ra với cùng trung bình ($F$ trội bậc hai $G$), thì $R_G\ge R_F$. Nếu $\Pr(w\ge R)>0$, số đề nghị cho tới khi nhận có trung bình $\dfrac1{\Pr(w\ge R)}$.
+
+(c) **Thời gian liên tục, tìm việc khi đang làm.** Cho $\lambda_u\ge\lambda_e$. Người đang làm nhận mọi đề nghị cao hơn lương hiện tại, người thất nghiệp nhận khi $w\ge R$, với $R$ là nghiệm duy nhất của
+$$R-b=(\lambda_u-\lambda_e)\int_R^B\frac{1-F(w)}{\rho+\delta_s+\lambda_e(1-F(w))}\,dw$$
+($1-F=1$ dưới $0$; tích phân bằng $0$ khi $R\ge B$). Khi $\lambda_e=0$: $R-b=\frac{\lambda_u}{\rho+\delta_s}h_F(R)$. Nếu $F$ liên tục tại $R$, tỷ lệ thất nghiệp dừng là $\dfrac{\delta_s}{\delta_s+\lambda_u(1-F(R))}$.
+
+(d) **Khi phải học về $F$.** Nếu người tìm việc không biết $F$ và cập nhật niềm tin sau mỗi đề nghị, quy tắc tối ưu có thể không phải là một mức lương bảo lưu: có ví dụ nhận $1$, từ chối $2$, nhận $10$ (Rothschild 1974 nghiên cứu bài toán này).
+===
+(a) **Reservation wage.** The Bellman equation has exactly one bounded solution. There is exactly one $R\in\mathbb{R}$ with
+$$R-b=\frac\beta{1-\beta}\int_0^B(w-R)^+dF(w),$$
+and accepting if and only if $w\ge R$ is optimal. The expected value of rejecting is $\frac R{1-\beta}$.
+
+(b) **Comparative statics.** $R$ is nondecreasing in $b$ and $\beta$. If $F$ is continuous at $R$, $\dfrac{\partial R}{\partial b}=\dfrac{1-\beta}{1-\beta F(R)}\in(0,1]$. $R$ is strictly increasing in $\beta$ where $h_F(R)>0$. If $G$ first-order dominates $F$, or $G$ is a mean-preserving spread of $F$ ($F$ second-order dominates $G$ with equal means), then $R_G\ge R_F$. If $\Pr(w\ge R)>0$, the number of offers up to acceptance has mean $\dfrac1{\Pr(w\ge R)}$.
+
+(c) **Continuous time and search on the job.** Let $\lambda_u\ge\lambda_e$. Employed workers accept every offer above their current wage, unemployed workers accept when $w\ge R$, where $R$ is the unique solution of
+$$R-b=(\lambda_u-\lambda_e)\int_R^B\frac{1-F(w)}{\rho+\delta_s+\lambda_e(1-F(w))}\,dw$$
+($1-F=1$ below $0$; the integral is $0$ for $R\ge B$). With $\lambda_e=0$: $R-b=\frac{\lambda_u}{\rho+\delta_s}h_F(R)$. If $F$ is continuous at $R$, the steady-state unemployment rate is $\dfrac{\delta_s}{\delta_s+\lambda_u(1-F(R))}$.
+
+(d) **When $F$ has to be learned.** If the searcher does not know $F$ and updates beliefs after each offer, the best rule need not be a reservation wage: there is an example that accepts $1$, rejects $2$ and accepts $10$ (Rothschild 1974 studies this problem).
+@@ cond learn | Đề nghị độc lập, cùng phân phối $F$ đã biết | Offers are independent draws from a known $F$
+@@ role
+Làm cho giá trị của việc chờ là một hằng số, không phụ thuộc đề nghị đang có.
+===
+It makes the value of waiting a constant that does not depend on the current offer.
+@@ counter
+$b=0$, $\beta=0{,}9$. Thị trường I luôn trả $1$; thị trường II trả $2$ hoặc $10$ với xác suất bằng nhau. Người tìm việc không biết mình ở đâu, nhưng một đề nghị là đủ để biết. Thấy $1$: ở thị trường I, chờ chỉ đáng $\beta\cdot1=0{,}9$ mỗi kỳ, nên nhận. Thấy $2$: ở thị trường II, $0{,}1R=0{,}45(10-R)$ cho $R=8{,}18>2$, nên từ chối. Thấy $10$: nhận.
+===
+$b=0$, $\beta=0.9$. Market I always pays $1$; market II pays $2$ or $10$ with equal probability. The searcher does not know which market this is, but one offer is enough to tell. After $1$: in market I waiting is worth only $\beta\cdot1=0.9$ per period, so accept. After $2$: in market II, $0.1R=0.45(10-R)$ gives $R=8.18>2$, so reject. After $10$: accept.
+@@ weaker
+Lương bảo lưu trở lại, phụ thuộc niềm tin, khi niềm tin ban đầu về một phân phối đa thức có dạng Dirichlet (Rothschild 1974). (Trích dẫn.)
+===
+A reservation wage that depends on beliefs reappears when the prior over a multinomial distribution is Dirichlet (Rothschild 1974). (Cited.)
+@@ cond discount | Chờ có giá: $\beta<1$ | Waiting is costly: $\beta<1$
+@@ role
+Làm toán tử Bellman là ánh xạ co, và bảo đảm cực đại đạt được.
+===
+It makes the Bellman operator a contraction and ensures that the maximum is attained.
+@@ counter
+$F$ đều trên $[0,1]$, $b=0$, phần thưởng $w$ nhận một lần, $\beta=1$. Quy tắc nhận khi $w\ge R$, $R<1$, cho $\frac{1+R}2$. Cận trên đúng là $1$ nhưng không quy tắc nào đạt được: $R=1$ nghĩa là không bao giờ nhận. Trong mô hình gốc với cùng $F$: $R=0{,}627;\,0{,}868;\,0{,}956$ khi $\beta=0{,}9;\,0{,}99;\,0{,}999$, và số đề nghị trung bình đi ra vô hạn.
+===
+$F$ uniform on $[0,1]$, $b=0$, a prize $w$ paid once, $\beta=1$. The rule that accepts when $w\ge R$, $R<1$, yields $\frac{1+R}2$. The supremum is $1$, but no rule attains it: $R=1$ means never accepting. In the original model with the same $F$, $R=0.627,\,0.868,\,0.956$ for $\beta=0.9,\,0.99,\,0.999$, and the mean number of offers goes to infinity.
+@@ weaker
+Có thể thay chiết khấu bằng chi phí $c>0$ cho mỗi lần tìm. Khi đó mức bảo lưu thỏa $c=h_F(R)$.
+===
+Discounting can be replaced by a cost $c>0$ of each search. The reservation level then solves $c=h_F(R)$.
+@@ cond - | Nhận việc là thôi tìm: $\lambda_e=0$ (cho (a), (b)) | Accepting ends the search: $\lambda_e=0$ (for (a), (b))
+@@ role
+Làm cho nhận việc đồng nghĩa với mất quyền chọn. Đây là lý do $R>b$ khi có đề nghị cao hơn $b$.
+===
+It makes accepting the same as giving up the option. This is why $R>b$ when some offers exceed $b$.
+@@ counter
+Nếu người đang làm nhận được đề nghị nhanh như người thất nghiệp, $\lambda_e=\lambda_u$, thì (c) cho $R=b$: nhận mọi việc trả hơn trợ cấp rồi tìm tiếp. Trong khi đó với $\lambda_e=0$, $b=0$ và $F$ đều trên $[0,1]$, chọn $\frac{\lambda_u}{\rho+\delta_s}=9$ thì $R=0{,}627$.
+===
+If employed workers get offers as fast as unemployed ones, $\lambda_e=\lambda_u$, then (c) gives $R=b$: take any job that pays more than the benefit and keep searching. With $\lambda_e=0$, $b=0$, $F$ uniform on $[0,1]$ and $\frac{\lambda_u}{\rho+\delta_s}=9$, instead, $R=0.627$.
+@@ sketch
+(a): ánh xạ co cho $v$ duy nhất. Nhánh thứ hai là hằng số, nhánh thứ nhất tăng ngặt, nên có một điểm cắt. (b): viết phương trình thành $\Phi(R)=0$ với $\Phi$ tăng ngặt, rồi xem tham số dời $\Phi$ thế nào; dùng $(w-R)^+$ là hàm không giảm và lồi. (c): đoán $W$ từ độ dốc của nó rồi kiểm chứng. (d): ví dụ.
+===
+(a): a contraction gives a unique $v$. The second branch is constant and the first strictly increasing, so they cross once. (b): write the equation as $\Phi(R)=0$ with $\Phi$ strictly increasing and see how parameters shift $\Phi$, using that $(w-R)^+$ is nondecreasing and convex in $w$. (c): guess $W$ from its slope and verify. (d): the example.
+@@ step 1,2,3
+**Bước 1.** $v$ tồn tại, duy nhất, và quy tắc tối ưu có dạng ngưỡng.
+--
+Đặt $(Tv)(w)=\max\{\frac w{1-\beta},b+\beta\int v\,dF\}$ trên các hàm đo được, bị chặn trên $[0,B]$. $T$ đơn điệu và $T(v+a)\le Tv+\beta a$ với $a\ge0$, nên là ánh xạ co (thẻ Ánh xạ co và value function iteration), có đúng một điểm bất động $v$. Tính tối ưu trong mọi kế hoạch phụ thuộc lịch sử theo lập luận của thẻ Bellman ngẫu nhiên, phần (b): $v$ không kém giá trị của kế hoạch nào, vì sau $n$ kỳ phần còn lại nhiều nhất cỡ $\beta^n$, và quy tắc đạt cực đại đạt đúng $v$. Đặt $R=(1-\beta)\big(b+\beta\int v\,dF\big)$, một hằng số. Nhận tốt không kém từ chối khi và chỉ khi $w\ge R$.
+===
+**Step 1.** $v$ exists, is unique, and the best rule is a threshold.
+--
+Let $(Tv)(w)=\max\{\frac w{1-\beta},b+\beta\int v\,dF\}$ on bounded measurable functions on $[0,B]$. $T$ is monotone and $T(v+a)\le Tv+\beta a$ for $a\ge0$, so it is a contraction (card on contraction mapping and value function iteration) with exactly one fixed point $v$. Optimality among all history-dependent plans follows as in the card on the stochastic Bellman equation, part (b): no plan is worth more than $v$, because what is left after $n$ periods is at most of order $\beta^n$, and the rule that attains the maximum is worth exactly $v$. Let $R=(1-\beta)\big(b+\beta\int v\,dF\big)$, a constant. Accepting is at least as good as rejecting if and only if $w\ge R$.
+@@ step 1,2
+**Bước 2.** Phương trình của $R$.
+--
+$v(w)=\frac{\max\{w,R\}}{1-\beta}=\frac{R+(w-R)^+}{1-\beta}$. Thay vào định nghĩa của $R$: $R=(1-\beta)b+\beta R+\beta h_F(R)$, tức $\Phi(R):=R-b-\frac\beta{1-\beta}h_F(R)=0$. $h_F$ không tăng và liên tục, nên $\Phi$ liên tục, tăng ngặt với độ dốc ít nhất $1$, và chạy từ $-\infty$ tới $\infty$. Vậy nghiệm duy nhất. Nếu $b\ge B$ thì $R=b$ và không đề nghị nào thấp hơn $b$ được nhận.
+===
+**Step 2.** The equation for $R$.
+--
+$v(w)=\frac{\max\{w,R\}}{1-\beta}=\frac{R+(w-R)^+}{1-\beta}$. Substitute in the definition of $R$: $R=(1-\beta)b+\beta R+\beta h_F(R)$, that is $\Phi(R):=R-b-\frac\beta{1-\beta}h_F(R)=0$. $h_F$ is nonincreasing and continuous, so $\Phi$ is continuous, strictly increasing with slope at least $1$, and runs from $-\infty$ to $\infty$. The solution is therefore unique. If $b\ge B$, then $R=b$ and no offer below $b$ is accepted.
+@@ step 1,2
+**Bước 3.** (b).
+--
+Tăng $b$ hoặc tăng $\beta$ làm $\Phi$ thấp hơn (hoặc giữ nguyên) tại mọi điểm, nên nghiệm không giảm; với $\beta$, $\Phi$ giảm ngặt tại $R$ khi $h_F(R)>0$. Nếu $F$ liên tục tại $R$ thì $h_F'(R)=-(1-F(R))$. Phương trình cho $b$ là hàm liên tục, tăng ngặt của $R$, có đạo hàm $1+\frac\beta{1-\beta}(1-F(R))\ge1$ tại điểm đó, nên hàm ngược có đạo hàm $\frac{\partial R}{\partial b}=\big[1+\frac\beta{1-\beta}(1-F(R))\big]^{-1}$, đúng công thức. Hàm $w\mapsto(w-R)^+$ không giảm và bị chặn trên $[0,B]$, nên $h_G\ge h_F$ khi $G$ trội bậc nhất $F$ (thẻ Trội ngẫu nhiên, phần (a)). Hàm $-(w-R)^+$ liên tục và lõm, nên khi hai trung bình bằng nhau và $F$ trội bậc hai $G$, phần (b) của thẻ đó cũng cho $h_G\ge h_F$. Trong cả hai trường hợp $\Phi_G\le\Phi_F$, nên $R_G\ge R_F$. Số đề nghị là lần thành công đầu tiên của phép thử độc lập có xác suất $\Pr(w\ge R)$, nên trung bình là nghịch đảo của nó.
+===
+**Step 3.** (b).
+--
+A higher $b$ or $\beta$ lowers $\Phi$ (or leaves it unchanged) at every point, so the root does not fall; for $\beta$, $\Phi$ falls strictly at $R$ when $h_F(R)>0$. If $F$ is continuous at $R$, then $h_F'(R)=-(1-F(R))$. The equation makes $b$ a continuous, strictly increasing function of $R$ with derivative $1+\frac\beta{1-\beta}(1-F(R))\ge1$ at that point, so the inverse function has derivative $\frac{\partial R}{\partial b}=\big[1+\frac\beta{1-\beta}(1-F(R))\big]^{-1}$, which is the formula. The function $w\mapsto(w-R)^+$ is nondecreasing and bounded on $[0,B]$, so $h_G\ge h_F$ when $G$ first-order dominates $F$ (card on stochastic dominance, part (a)). The function $-(w-R)^+$ is continuous and concave, so when the means are equal and $F$ second-order dominates $G$, part (b) of that card also gives $h_G\ge h_F$. In both cases $\Phi_G\le\Phi_F$, hence $R_G\ge R_F$. The number of offers is the first success in independent trials with probability $\Pr(w\ge R)$, so its mean is the inverse of that probability.
+@@ step 1
+**Bước 4.** (c).
+--
+Trong khoảng thời gian ngắn, các giá trị thỏa
+$$\rho W(w)=w+\lambda_e\int(W(w')-W(w))^+dF(w')+\delta_s(U-W(w)),\qquad\rho U=b+\lambda_u\int(W(w')-U)^+dF(w').$$
+Đặt $\bar F=1-F$. Với $R$ là nghiệm của phương trình ở (c), thử $U$ sao cho $\rho U=b+\lambda_uI$ và $W(w)=U+\int_R^w\frac{dz}{\rho+\delta_s+\lambda_e\bar F(z)}$, trong đó $I=\int_R^BW'\bar F\,dz$. $W$ tăng ngặt và Lipschitz, nên tích phân từng phần cho $\int(W(w')-W(w))^+dF=\int_w^BW'\bar F\,dz$. Phương trình của $U$ đúng theo cách chọn. Phương trình của $W$ viết thành $(\rho+\delta_s)(W-U)=w-\rho U+\lambda_e\int_w^BW'\bar F\,dz$. Hai vế liên tục tuyệt đối, đạo hàm hầu khắp nơi là $(\rho+\delta_s)W'$ và $1-\lambda_eW'\bar F$, bằng nhau theo định nghĩa của $W'$. Tại $w=R$ vế trái bằng $0$, vế phải là $R-\rho U+\lambda_eI=R-b-(\lambda_u-\lambda_e)I=0$. Vậy cặp này thỏa cả hai phương trình; nhận khi $W(w)\ge U$ là $w\ge R$, và đổi việc khi lương cao hơn. Vế trái của phương trình cho $R$ tăng ngặt, vế phải không tăng vì $\lambda_u\ge\lambda_e$, nên $R$ duy nhất. Các phương trình là điểm bất động của một ánh xạ co với hệ số $\frac{\Lambda}{\Lambda+\rho}$, $\Lambda=\lambda_u+\lambda_e+\delta_s$ (cho mọi trạng thái cùng một đồng hồ Poisson có cường độ $\Lambda$, thêm các lần kêu vô hiệu), nên nghiệm bị chặn là duy nhất.
+
+Dòng vào và dòng ra khỏi thất nghiệp bằng nhau: $\delta_s(1-u)=\lambda_u\bar F(R)u$.
+===
+**Step 4.** (c).
+--
+Over a short interval of time the values satisfy
+$$\rho W(w)=w+\lambda_e\int(W(w')-W(w))^+dF(w')+\delta_s(U-W(w)),\qquad\rho U=b+\lambda_u\int(W(w')-U)^+dF(w').$$
+Let $\bar F=1-F$. With $R$ the root of the equation in (c), try $U$ with $\rho U=b+\lambda_uI$ and $W(w)=U+\int_R^w\frac{dz}{\rho+\delta_s+\lambda_e\bar F(z)}$, where $I=\int_R^BW'\bar F\,dz$. $W$ is strictly increasing and Lipschitz, so integration by parts gives $\int(W(w')-W(w))^+dF=\int_w^BW'\bar F\,dz$. The equation for $U$ holds by construction. The equation for $W$ reads $(\rho+\delta_s)(W-U)=w-\rho U+\lambda_e\int_w^BW'\bar F\,dz$. Both sides are absolutely continuous, with derivatives $(\rho+\delta_s)W'$ and $1-\lambda_eW'\bar F$ almost everywhere, which are equal by the definition of $W'$. At $w=R$ the left side is $0$ and the right side is $R-\rho U+\lambda_eI=R-b-(\lambda_u-\lambda_e)I=0$. So the pair satisfies both equations; accepting when $W(w)\ge U$ means $w\ge R$, and workers change jobs when the wage is higher. In the equation for $R$ the left side is strictly increasing and the right side nonincreasing because $\lambda_u\ge\lambda_e$, so $R$ is unique. The equations are the fixed point of a contraction with modulus $\frac{\Lambda}{\Lambda+\rho}$, $\Lambda=\lambda_u+\lambda_e+\delta_s$ (give all states one Poisson clock of rate $\Lambda$, adding rings without effect), so the bounded solution is unique.
+
+Flows into and out of unemployment are equal: $\delta_s(1-u)=\lambda_u\bar F(R)u$.
+@@ step
+**Bước 5.** (d).
+--
+Đó là phản ví dụ của điều kiện thứ nhất. Sau đề nghị đầu tiên niềm tin là chắc chắn, nên (a) áp dụng riêng cho từng thị trường. Thị trường I: $R=\beta(1-R)/(1-\beta)$ cho $R=\beta=0{,}9<1$. Thị trường II: $R=9\cdot\frac12(10-R)$ khi $R\ge2$ cho $R=\frac{45}{5{,}5}=8{,}18$. Tập được nhận là $\{1,10\}$, không có dạng $\{w\ge R\}$ trong $\{1,2,10\}$.
+===
+**Step 5.** (d).
+--
+This is the counterexample to the first condition. After the first offer the belief is certain, so (a) applies to each market separately. Market I: $R=\beta(1-R)/(1-\beta)$ gives $R=\beta=0.9<1$. Market II: $R=9\cdot\frac12(10-R)$ for $R\ge2$ gives $R=\frac{45}{5.5}=8.18$. The acceptance set is $\{1,10\}$, which is not of the form $\{w\ge R\}$ within $\{1,2,10\}$.
+@@ use Hornstein, Krusell và Violante (2011) | Hornstein, Krusell and Violante (2011)
+Dùng phương trình lương bảo lưu trong thời gian liên tục để tính tỷ số giữa lương trung bình và lương thấp nhất mà không cần biết $F$ (bài tập 2). Với tần suất tìm được việc đo ở Hoa Kỳ, mô hình chỉ tạo ra chênh lệch khoảng $5\%$, nhỏ hơn rất nhiều so với dữ liệu.
+===
+They use the reservation wage equation in continuous time to compute the ratio of the mean to the lowest wage without knowing $F$ (exercise 2). With job finding rates measured in the United States the model generates a gap of only about $5\%$, far below the data.
+@@ use Shimer và Werning (2007) | Shimer and Werning (2007)
+Theo (a), giá trị của việc tiếp tục thất nghiệp đúng bằng $R/(1-\beta)$: lương bảo lưu tự nó đo phúc lợi. Bài báo mở rộng điều này cho người ngại rủi ro (lợi ích CARA): lương bảo lưu sau thuế chứa toàn bộ thông tin về phúc lợi. Trợ cấp nên tăng khi việc tăng đó, kể cả thuế để trả cho nó, làm lương bảo lưu sau thuế tăng.
+===
+By (a) the value of staying unemployed is exactly $R/(1-\beta)$: the reservation wage itself measures welfare. The paper extends this to risk-averse workers (CARA utility): the after-tax reservation wage contains all the information about welfare. Benefits should rise when the increase, together with the tax that pays for it, raises the after-tax reservation wage.
+@@ use Stigler (1961) và mẫu cố định | Stigler (1961) and fixed samples
+Stigler cho người tìm chọn trước số lần hỏi giá $n$ rồi lấy kết quả tốt nhất. Tìm tuần tự thì tốt hơn, nếu các lần hỏi nối nhau ngay. Ví dụ: phần thưởng đều trên $[0,1]$, mỗi lần hỏi tốn $0{,}02$, không chiết khấu. Tuần tự: $0{,}02=\frac{(1-R)^2}2$, $R=0{,}8$, giá trị $0{,}8$. Mẫu cố định: $\max_n\frac n{n+1}-0{,}02n=0{,}737$, tại $n=6$.
+===
+Stigler lets the searcher fix the number $n$ of draws in advance and take the best one. Sequential search is better when draws can follow one another at once. Example: a prize uniform on $[0,1]$, each draw costs $0.02$, no discounting. Sequential: $0.02=\frac{(1-R)^2}2$, $R=0.8$, value $0.8$. Fixed sample: $\max_n\frac n{n+1}-0.02n=0.737$, at $n=6$.
+@@ pit
+**Nghĩ rằng được quay lại đề nghị cũ thì khác.** Trong (a), $R$ không đổi theo thời gian, nên một đề nghị đã bị từ chối sẽ luôn bị từ chối: quyền quay lại không có giá trị. Quyền này có giá trị khi số kỳ hữu hạn hoặc khi đang học về $F$, vì lúc đó ngưỡng thay đổi.
+===
+**Thinking that recall of old offers matters.** In (a) $R$ is constant over time, so an offer once rejected is always rejected: the right to go back is worthless. It has value with a finite horizon or when $F$ is being learned, because then the threshold moves.
+@@ pit
+**Đọc xác suất tìm được việc giảm dần như bằng chứng rằng thất nghiệp lâu làm mất khả năng.** Trong (a), mỗi người có xác suất không đổi. Trộn hai nhóm bằng nhau có xác suất $0{,}5$ và $0{,}1$ mỗi tháng: tỷ lệ ra khỏi thất nghiệp của cả nhóm còn lại là $0{,}30$ ở tháng $1$, $0{,}24$ ở tháng $2$, $0{,}12$ ở tháng $6$, chỉ vì người dễ tìm việc đã đi trước.
+===
+**Reading a falling job finding rate as proof that long unemployment destroys skills.** In (a) each worker has a constant probability. Mix two equal groups with monthly probabilities $0.5$ and $0.1$: the exit rate of those still unemployed is $0.30$ in month $1$, $0.24$ in month $2$ and $0.12$ in month $6$, only because the easily employed leave first.
+@@ pit
+**Suy ra lương phân tán hơn thì thất nghiệp lâu hơn.** $R$ tăng, nhưng đuôi trên cũng dày hơn. Nếu mọi việc trả $1$ và $b=0{,}4$, việc đầu tiên được nhận; trải lương ra đủ rộng thì có đề nghị bị từ chối. Nếu mọi việc trả $1$ và $b=1{,}1$, không việc nào được nhận; trải lương ra đủ rộng thì có việc trên $1{,}1$ và người đó đi làm.
+===
+**Concluding that more dispersed wages mean longer unemployment.** $R$ rises, but the upper tail also gets thicker. If all jobs pay $1$ and $b=0.4$, the first job is taken; with wages dispersed widely enough some offers are refused. If all jobs pay $1$ and $b=1.1$, no job is ever taken; with wages dispersed widely enough some jobs pay more than $1.1$ and the person goes to work.
+@@ ex 1
+$F$ đều trên $[0,1]$, $\beta=0{,}9$. (a) Tìm $R$ khi $b=0$ và số đề nghị trung bình. (b) Làm lại với $b=0{,}2$. (c) So $\Delta R/\Delta b$ với công thức ở (b).
+===
+$F$ is uniform on $[0,1]$ and $\beta=0.9$. (a) Find $R$ for $b=0$ and the mean number of offers. (b) Repeat with $b=0.2$. (c) Compare $\Delta R/\Delta b$ with the formula in (b).
+@@ hint
+$h_F(R)=\frac{(1-R)^2}2$ với $R\in[0,1]$.
+===
+$h_F(R)=\frac{(1-R)^2}2$ for $R\in[0,1]$.
+@@ sol
+(a) $R=4{,}5(1-R)^2$, tức $4{,}5R^2-10R+4{,}5=0$, $R=0{,}627$. Xác suất nhận $0{,}373$, trung bình $2{,}68$ đề nghị.
+
+(b) $R-0{,}2=4{,}5(1-R)^2$: $R=0{,}675$, trung bình $3{,}08$ đề nghị.
+
+(c) $\frac{0{,}048}{0{,}2}=0{,}24$. Công thức cho $\frac{0{,}1}{1-0{,}9\cdot0{,}627}=0{,}23$ tại $b=0$ và $\frac{0{,}1}{1-0{,}9\cdot0{,}675}=0{,}25$ tại $b=0{,}2$. Trợ cấp chỉ chuyển một phần vào lương bảo lưu, vì nó chỉ được hưởng cho tới khi có việc.
+===
+(a) $R=4.5(1-R)^2$, that is $4.5R^2-10R+4.5=0$, $R=0.627$. The acceptance probability is $0.373$ and the mean number of offers $2.68$.
+
+(b) $R-0.2=4.5(1-R)^2$: $R=0.675$, with $3.08$ offers on average.
+
+(c) $\frac{0.048}{0.2}=0.24$. The formula gives $\frac{0.1}{1-0.9\cdot0.627}=0.23$ at $b=0$ and $\frac{0.1}{1-0.9\cdot0.675}=0.25$ at $b=0.2$. Only part of the benefit passes into the reservation wage, because it is received only until a job is found.
+@@ ex 2
+**Tỷ số trung bình trên thấp nhất.** Thời gian liên tục, $\lambda_e=0$, $F$ liên tục. $\bar w=E[w|w\ge R]$, tần suất tìm được việc $f=\lambda_u(1-F(R))>0$, $b=\eta\bar w$, và $R>0$. (a) Chứng minh $\dfrac{\bar w}R=\dfrac{\frac f{\rho+\delta_s}+1}{\frac f{\rho+\delta_s}+\eta}$. (b) Tính với số theo tháng $\rho=0{,}0041$, $\delta_s=0{,}03$, $f=0{,}43$, $\eta=0{,}4$. (c) Cần $\eta$ bằng bao nhiêu để tỷ số là $1{,}7$? Giải thích.
+===
+**The mean-min ratio.** Continuous time, $\lambda_e=0$, $F$ continuous. Let $\bar w=E[w|w\ge R]$, let the job finding rate be $f=\lambda_u(1-F(R))>0$, $b=\eta\bar w$, and $R>0$. (a) Show that $\dfrac{\bar w}R=\dfrac{\frac f{\rho+\delta_s}+1}{\frac f{\rho+\delta_s}+\eta}$. (b) Compute it with the monthly numbers $\rho=0.0041$, $\delta_s=0.03$, $f=0.43$, $\eta=0.4$. (c) Which $\eta$ gives a ratio of $1.7$? Explain.
+@@ hint
+$\lambda_uh_F(R)=f(\bar w-R)$.
+===
+$\lambda_uh_F(R)=f(\bar w-R)$.
+@@ sol
+(a) $h_F(R)=(1-F(R))(\bar w-R)$. Đặt $a=\frac f{\rho+\delta_s}$: $R-\eta\bar w=a(\bar w-R)$, nên $R(1+a)=(a+\eta)\bar w$.
+
+(b) $a=\frac{0{,}43}{0{,}0341}=12{,}6$, tỷ số $\frac{13{,}61}{13{,}01}=1{,}046$, đúng con số của bài báo.
+
+(c) $\eta=\frac{1+a}{1{,}7}-a=-4{,}6$: thất nghiệp phải tệ như mất $4{,}6$ lần lương trung bình mỗi tháng. Người lao động tìm được việc nhanh. Nếu lương thật sự phân tán nhiều, chờ thêm chút nữa rất đáng, nên họ sẽ không nhận việc lương thấp. Việc họ nhận nhanh cho thấy, trong mô hình này, phân tán phải nhỏ.
+===
+(a) $h_F(R)=(1-F(R))(\bar w-R)$. With $a=\frac f{\rho+\delta_s}$: $R-\eta\bar w=a(\bar w-R)$, so $R(1+a)=(a+\eta)\bar w$.
+
+(b) $a=\frac{0.43}{0.0341}=12.6$ and the ratio is $\frac{13.61}{13.01}=1.046$, the number in the paper.
+
+(c) $\eta=\frac{1+a}{1.7}-a=-4.6$: unemployment would have to be as bad as losing $4.6$ times the mean wage every month. Workers find jobs quickly. If wages were very dispersed, waiting a little longer would pay a lot and they would not take low-wage jobs. That they accept quickly shows that, in this model, dispersion must be small.
+@@ ex 3
+**Burdett–Mortensen (1998).** Một khối lượng $1$ người lao động giống nhau và $1$ hãng giống nhau, mỗi người làm ra $p>b$. Mỗi hãng công bố một mức lương; người lao động bốc ngẫu nhiên một hãng với cường độ $\lambda_o$, dù đang làm hay không; việc mất với cường độ $\delta_s$. $k=\lambda_o/\delta_s$. Hãng tối đa hóa lợi nhuận dừng $(p-w)\ell(w)$, $\ell(w)$ là số nhân viên. Ở cân bằng mọi mức lương được công bố cho cùng lợi nhuận cao nhất. (a) Khi $F$ không có điểm khối, tìm tỷ lệ thất nghiệp, phân phối $G$ của lương người đang làm, và $\ell(w)$. (b) Chứng minh $F$ không có điểm khối, và mức thấp nhất là $b$. (c) Tìm $F$. (d) Lương trung bình của người đang làm? Tính với $p=1$, $b=0{,}4$, $k=4$. Điều gì xảy ra khi $k\to0$ và $k\to\infty$?
+===
+**Burdett and Mortensen (1998).** There is a mass $1$ of identical workers and a mass $1$ of identical firms; each worker produces $p>b$. Each firm posts one wage; workers draw a firm at random at rate $\lambda_o$ whether employed or not; jobs are lost at rate $\delta_s$. Let $k=\lambda_o/\delta_s$. Firms maximize steady-state profit $(p-w)\ell(w)$, where $\ell(w)$ is employment. In equilibrium all posted wages give the same highest profit. (a) When $F$ has no atoms, find the unemployment rate, the distribution $G$ of wages among the employed, and $\ell(w)$. (b) Show that $F$ has no atoms and that the lowest wage is $b$. (c) Find $F$. (d) What is the mean wage of the employed? Compute it for $p=1$, $b=0.4$, $k=4$. What happens as $k\to0$ and $k\to\infty$?
+@@ hint
+Theo (c) của phát biểu, $R=b$. Cân bằng dòng người vào và ra khỏi nhóm đang làm với lương không quá $w$.
+===
+By (c) of the statement, $R=b$. Balance the flows into and out of the group employed at wages up to $w$.
+@@ hint
+Lợi nhuận trên mỗi hãng là như nhau. Tổng lương bằng tổng sản lượng trừ tổng lợi nhuận.
+===
+Profit is the same for every firm. The wage bill is total output minus total profit.
+@@ sol
+(a) $R=b$ vì $\lambda_u=\lambda_e$. $u=\frac{\delta_s}{\delta_s+\lambda_o}=\frac1{1+k}$. Nhóm lương không quá $w$: vào $\lambda_ouF(w)$, ra $(1-u)G(w)\big[\delta_s+\lambda_o(1-F(w))\big]$, nên $G(w)=\frac{F(w)}{1+k(1-F(w))}$. Hãng trả $w$ tuyển được người thất nghiệp và người đang có lương thấp hơn: $\lambda_o[u+(1-u)G(w)]=\frac{\lambda_o}{1+k(1-F(w))}$. Mỗi nhân viên rời đi với cường độ $\delta_s+\lambda_o(1-F(w))$. Vậy $\ell(w)=\frac k{(1+k(1-F(w)))^2}$.
+
+(b) Trả $b$ cho lợi nhuận ít nhất $(p-b)\frac k{(1+k)^2}>0$, vì tuyển được mọi người thất nghiệp và chỉ mất người khi có đề nghị khác. Nên mọi lương công bố nhỏ hơn $p$. Nếu một khối lượng dương các hãng trả cùng $w<p$, một hãng trả cao hơn rất ít sẽ tuyển thêm được người từ các hãng đó và không mất người cho họ: $\ell$ nhảy lên một lượng dương trong khi $p-w$ gần như không đổi. Mâu thuẫn. Lương dưới $b$ không tuyển được ai. Nếu mức thấp nhất $\underline w>b$, hãng ở đó hạ xuống $b$ vẫn giữ nguyên $\ell$ (vì $F=0$ ở cả hai nơi) và lãi hơn. Cũng vậy, tập các mức lương không có khoảng trống: hãng ở mép trên của khoảng trống hạ lương xuống mép dưới thì $F$, và do đó $\ell$, không đổi. Vậy tập đó là một đoạn $[b,\bar w]$.
+
+(c) Lợi nhuận bằng nhau: $\frac{p-w}{(1+k(1-F(w)))^2}=\frac{p-b}{(1+k)^2}$, nên
+$$F(w)=\frac{1+k}k\Big[1-\sqrt{\frac{p-w}{p-b}}\Big],\qquad b\le w\le\bar w=p-\frac{p-b}{(1+k)^2}.$$
+Đây là cân bằng: trên $\bar w$, $\ell$ không tăng nữa nên lợi nhuận giảm; dưới $b$ lợi nhuận bằng $0$.
+
+(d) Tổng lợi nhuận $(p-b)\frac k{(1+k)^2}$, sản lượng $\frac{pk}{1+k}$, số người làm $\frac k{1+k}$. Lương trung bình là $p-\frac{p-b}{1+k}$. Với số đã cho: $0{,}88$, cao nhất $0{,}976$, thất nghiệp $20\%$. Khi $k\to0$, mọi lương về $b$: hãng có toàn bộ sức mạnh thị trường, nghịch lý Diamond. Khi $k\to\infty$, lương trung bình về $p$: cạnh tranh. Người giống nhau được trả lương khác nhau vì hãng phải đánh đổi giữa lãi trên mỗi người và quy mô.
+===
+(a) $R=b$ because $\lambda_u=\lambda_e$. $u=\frac{\delta_s}{\delta_s+\lambda_o}=\frac1{1+k}$. The group with wages up to $w$ gains $\lambda_ouF(w)$ and loses $(1-u)G(w)\big[\delta_s+\lambda_o(1-F(w))\big]$, so $G(w)=\frac{F(w)}{1+k(1-F(w))}$. A firm that pays $w$ hires the unemployed and those who earn less: $\lambda_o[u+(1-u)G(w)]=\frac{\lambda_o}{1+k(1-F(w))}$. Each employee leaves at rate $\delta_s+\lambda_o(1-F(w))$. So $\ell(w)=\frac k{(1+k(1-F(w)))^2}$.
+
+(b) Paying $b$ yields a profit of at least $(p-b)\frac k{(1+k)^2}>0$, because the firm hires every unemployed worker it meets and loses workers only when they get another offer. So all posted wages are below $p$. If a positive mass of firms paid the same $w<p$, a firm paying slightly more would also hire from them and lose nobody to them: $\ell$ jumps up while $p-w$ hardly changes. Contradiction. Wages below $b$ attract nobody. If the lowest wage were $\underline w>b$, a firm there could cut to $b$ with the same $\ell$ ($F=0$ at both) and earn more. For the same reason the set of posted wages has no gap: a firm at the upper edge of a gap could cut its wage to the lower edge without changing $F$, and hence $\ell$. So the set is an interval $[b,\bar w]$.
+
+(c) Equal profits: $\frac{p-w}{(1+k(1-F(w)))^2}=\frac{p-b}{(1+k)^2}$, so
+$$F(w)=\frac{1+k}k\Big[1-\sqrt{\frac{p-w}{p-b}}\Big],\qquad b\le w\le\bar w=p-\frac{p-b}{(1+k)^2}.$$
+This is an equilibrium: above $\bar w$, $\ell$ no longer rises and profit falls; below $b$ profit is $0$.
+
+(d) Total profit is $(p-b)\frac k{(1+k)^2}$, output $\frac{pk}{1+k}$, employment $\frac k{1+k}$. The mean wage is $p-\frac{p-b}{1+k}$. With the given numbers it is $0.88$, the highest wage is $0.976$ and unemployment is $20\%$. As $k\to0$ all wages go to $b$: firms have all the market power, the Diamond paradox. As $k\to\infty$ the mean wage goes to $p$: competition. Identical workers earn different wages because firms trade off profit per worker against size.
+@@ note $R$
+lương bảo lưu
+===
+reservation wage
+@@ note $\lambda_u,\ \lambda_e,\ \lambda_o,\ \delta_s$
+cường độ nhận đề nghị khi thất nghiệp, khi đang làm, và khi hai cái bằng nhau; cường độ mất việc. $\lambda$ ở đây không phải nhân tử
+===
+offer arrival rates when unemployed, when employed, and when the two are equal; job loss rate. Here $\lambda$ is not a multiplier
+@@ src rogerson-shimer-wright-2005 | Reservation wage, eq. (2) to (4); search on the job, eq. (19); wage posting, eq. (84) to (86) | - | - | 2, 3.2.1, 7.3 | verified
+@@ src quantecon-mccall | Bellman equation and reservation wage | - | - | The Optimal Policy | verified
+@@ src hornstein-krusell-violante-2011 | Mean-min ratio, eq. (2); baseline 1.046, eq. (3) | - | 2877 | - | verified
+@@ src shimer-werning-2007 | Proposition 1 (after-tax reservation wage) | - | 7 | - | verified
+@@ src rothschild-1974-summary | The reservation price property may fail; Dirichlet priors | - | 294 | - | verified
+@@ src mccall-1970 | Reservation wage | - | - | - | to_check
+@@ src burdett-mortensen-1998 | Equilibrium wage distribution | - | - | - | to_check

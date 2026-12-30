@@ -1,0 +1,389 @@
+{
+ "id": "schumpeterian",
+ "layer": 2,
+ "module": "2.5",
+ "order": 7,
+ "title": {
+  "vi": "Hủy diệt sáng tạo: tăng trưởng kiểu Schumpeter",
+  "en": "Creative destruction: Schumpeterian growth"
+ },
+ "hook": {
+  "vi": "Mỗi phát minh mới làm người đang dẫn đầu mất việc kinh doanh. Vậy thị trường nghiên cứu quá ít hay quá nhiều?",
+  "en": "Every new invention takes the business of the current leader. So does the market do too little research, or too much?"
+ },
+ "intuition": {
+  "vi": "Người phát minh giỏi hơn đối thủ một bậc và lấy trọn thị trường, cho đến khi có người khác giỏi hơn. Vì vậy phát minh trong tương lai hoạt động như một khoản chiết khấu thêm: càng nhiều người nghiên cứu, mỗi vị trí dẫn đầu càng ngắn ngủi.\n\nLợi ích tư nhân lệch khỏi lợi ích xã hội theo hai chiều. Người phát minh không được trả cho việc người sau sẽ đứng trên vai mình, và mất lợi nhuận khi bị thay thế dù xã hội vẫn giữ nguyên phần chất lượng tăng thêm. Hai điều này làm nghiên cứu quá ít. Nhưng người phát minh lấy toàn bộ lợi nhuận của người cũ, trong khi với xã hội đó chỉ là chuyển từ túi này sang túi khác. Điều này làm nghiên cứu quá nhiều. Không có câu trả lời chung; có một đường ranh tính được.",
+  "en": "An inventor is one step better than the rivals and takes the whole market, until someone else is better still. So future inventions act like extra discounting: the more people do research, the shorter each spell of leadership.\n\nThe private gain departs from the social gain in two directions. Inventors are not paid for letting later ones stand on their shoulders, and they lose their profit when they are replaced even though society keeps the added quality. Both make research too low. But an inventor also takes the whole profit of the previous leader, which for society only moves money from one pocket to another. This makes research too high. There is no general answer; there is a boundary that can be computed."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "thang chất lượng",
+    "en": "quality ladder"
+   },
+   "text": {
+    "vi": "Mỗi hàng $j\\in[0,1]$ có các bậc chất lượng $\\lambda^k$, $k=0,1,2,\\dots$, $\\lambda>1$. Một lao động làm một đơn vị ở bất kỳ bậc nào đã được phát minh. $\\ln C=\\int_0^1\\ln\\big(\\sum_k\\lambda^ky_k(j)\\big)dj$, lợi ích $\\int_0^\\infty e^{-\\rho t}\\ln C\\,dt$, dân số $L$ không đổi. Chuẩn hóa chi tiêu bằng $1$ ở mọi thời điểm, nên lãi suất là $r=\\rho$.",
+    "en": "Each good $j\\in[0,1]$ comes in quality steps $\\lambda^k$, $k=0,1,2,\\dots$, $\\lambda>1$. One worker makes one unit of any step already invented. $\\ln C=\\int_0^1\\ln\\big(\\sum_k\\lambda^ky_k(j)\\big)dj$, utility is $\\int_0^\\infty e^{-\\rho t}\\ln C\\,dt$, and population $L$ is constant. Spending is normalized to $1$ at all dates, so the interest rate is $r=\\rho$."
+   }
+  },
+  {
+   "term": {
+    "vi": "nghiên cứu",
+    "en": "research"
+   },
+   "text": {
+    "vi": "$L_R$ lao động nghiên cứu, chia đều cho các hàng, tạo ra bậc tiếp theo ở mỗi hàng với cường độ $\\iota=\\eta L_R$. Ai cũng được làm nghiên cứu. Người phát minh giữ độc quyền bậc của mình mãi mãi. Các hãng cạnh tranh bằng giá. Ở ngày $0$, mỗi hàng đã có một hãng dẫn đầu, hơn đối thủ gần nhất đúng một bậc. Ký hiệu $\\ell=\\eta L$.",
+    "en": "$L_R$ research workers, spread evenly over goods, create the next step of each good at rate $\\iota=\\eta L_R$. Anyone may do research. The inventor keeps the monopoly of that step for ever. Firms compete in prices. At date $0$ every good already has a leader, exactly one step ahead of its closest rival. Write $\\ell=\\eta L$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Cân bằng.** Nếu $(\\lambda-1)\\ell>\\rho$, cân bằng (với giá trị $V$ của vị trí dẫn đầu như nhau ở mọi hàng) là duy nhất và không có giai đoạn chuyển tiếp:\n$$V=\\frac{1-1/\\lambda}{\\rho+\\iota},\\qquad\\iota=\\frac{(\\lambda-1)\\ell-\\rho}\\lambda,\\qquad\\frac{\\dot C}C=\\iota\\ln\\lambda .$$\nNếu $(\\lambda-1)\\ell\\le\\rho$ thì $\\iota=0$. Cường độ hủy diệt sáng tạo $\\iota$ cộng thẳng vào lãi suất chiết khấu.\n\n(b) **Tối ưu.** Nhà kế hoạch chọn $\\iota^o=\\max\\{\\ell-\\frac\\rho{\\ln\\lambda},0\\}$ ở mọi thời điểm. Khi $\\iota>0$:\n$$\\iota>\\iota^o\\iff\\ell<\\rho\\Big(\\frac\\lambda{\\ln\\lambda}-1\\Big).$$\nVới mỗi $\\lambda$, khoảng $\\big(\\frac\\rho{\\lambda-1},\\ \\rho(\\frac\\lambda{\\ln\\lambda}-1)\\big)$ khác rỗng, nên cả hai trường hợp đều xảy ra. Khi $\\iota^o>0$, trợ cấp lương nghiên cứu với tỷ lệ $z$, $1-z=\\frac{(\\lambda-1)\\rho}{(\\rho+\\iota^o)\\ln\\lambda}$, trả bằng thuế trọn gói, đưa cân bằng về tối ưu; $z<0$ là thuế.\n\n(c) **Quy mô hãng (Klette và Kortum).** Mỗi hãng có $m$ hàng tìm được hàng mới với cường độ $zm$ và mất mỗi hàng với cường độ $\\iota$. Hãng mới vào với dòng $e>0$, mỗi hãng một hàng, $z>0$ và $\\iota=z+e$. Gọi $M_m$ là số hãng có $m$ hàng. Có đúng một phân phối dừng với $\\sum_mmM_m=1$:\n$$M_m=\\frac ez\\,\\frac{\\theta^m}m,\\quad\\theta=\\frac z\\iota<1,\\qquad\\sum_mM_m=\\frac ez\\ln\\frac\\iota e .$$\nQuy mô có phân phối logarit. Tốc độ tăng kỳ vọng của một hãng là $-e$, không phụ thuộc $m$ (luật Gibrat); phương sai của nó là $\\frac{z+\\iota}m$.\n\n(d) **Cạnh tranh và đổi mới.** Trong mỗi ngành có hai hãng, cách nhau nhiều nhất một bậc. Hãng dẫn trước có lợi nhuận $1$, hãng đi sau $0$, hai hãng ngang nhau mỗi hãng $1-\\Delta$, $\\Delta\\in(0,1]$ đo mức cạnh tranh. Cường độ đổi mới $n$ tốn $n^2/2$; hãng dẫn trước không đổi mới. Hãng đi sau còn đuổi kịp với cường độ $h\\ge0$ không tốn gì, nhờ sao chép. Với mỗi lãi suất $r>0$ có đúng một cân bằng Markov dừng đối xứng. Khi $r\\to0$, dòng tiến bộ trung bình (đổi mới và sao chép) trong trạng thái dừng tiến về\n$$I(\\Delta)=\\frac{4n_0(R-n_0)^2}{h^2+2},\\qquad n_0=\\sqrt{h^2+2\\Delta}-h,\\quad R=\\sqrt{n_0^2+h^2+2}.$$\n$I$ tăng khi $\\Delta<\\Delta^*$ và giảm khi $\\Delta>\\Delta^*$, với $\\Delta^*=\\frac{h^2+2}6+h\\sqrt{\\frac{h^2+2}3}$. Khi $h=0$, $I=4\\sqrt2\\,\\sqrt\\Delta\\,\\big(\\sqrt{1+\\Delta}-\\sqrt\\Delta\\big)^2$ và $\\Delta^*=\\frac13$. Aghion, Bloom, Blundell, Griffith và Howitt (2005) xét $\\Delta\\in[\\frac12,1]$: trên khoảng này có chữ U ngược khi và chỉ khi $\\frac12<\\Delta^*<1$, tức $h$ nằm giữa khoảng $0{,}195$ và $0{,}660$.",
+  "en": "(a) **Equilibrium.** If $(\\lambda-1)\\ell>\\rho$, the equilibrium (with the same value $V$ of leadership in every good) is unique and has no transition:\n$$V=\\frac{1-1/\\lambda}{\\rho+\\iota},\\qquad\\iota=\\frac{(\\lambda-1)\\ell-\\rho}\\lambda,\\qquad\\frac{\\dot C}C=\\iota\\ln\\lambda .$$\nIf $(\\lambda-1)\\ell\\le\\rho$, then $\\iota=0$. The rate of creative destruction $\\iota$ is simply added to the discount rate.\n\n(b) **Optimum.** The planner chooses $\\iota^o=\\max\\{\\ell-\\frac\\rho{\\ln\\lambda},0\\}$ at all dates. When $\\iota>0$,\n$$\\iota>\\iota^o\\iff\\ell<\\rho\\Big(\\frac\\lambda{\\ln\\lambda}-1\\Big).$$\nFor every $\\lambda$ the interval $\\big(\\frac\\rho{\\lambda-1},\\ \\rho(\\frac\\lambda{\\ln\\lambda}-1)\\big)$ is nonempty, so both cases occur. When $\\iota^o>0$, a subsidy to research wages at rate $z$ with $1-z=\\frac{(\\lambda-1)\\rho}{(\\rho+\\iota^o)\\ln\\lambda}$, financed by lump-sum taxes, makes the equilibrium optimal; $z<0$ is a tax.\n\n(c) **Firm size (Klette and Kortum).** A firm with $m$ goods finds new ones at rate $zm$ and loses each good at rate $\\iota$. New firms enter at flow $e>0$ with one good each, $z>0$, and $\\iota=z+e$. Let $M_m$ be the number of firms with $m$ goods. There is exactly one stationary distribution with $\\sum_mmM_m=1$:\n$$M_m=\\frac ez\\,\\frac{\\theta^m}m,\\quad\\theta=\\frac z\\iota<1,\\qquad\\sum_mM_m=\\frac ez\\ln\\frac\\iota e .$$\nSize has the logarithmic distribution. The expected growth rate of a firm is $-e$, independent of $m$ (Gibrat's law); its variance is $\\frac{z+\\iota}m$.\n\n(d) **Competition and innovation.** Each industry has two firms, at most one step apart. A leader earns $1$, a laggard $0$, and two level firms $1-\\Delta$ each, where $\\Delta\\in(0,1]$ measures competition. Innovating at rate $n$ costs $n^2/2$; a leader does not innovate. A laggard also catches up at rate $h\\ge0$ at no cost, by copying. For every interest rate $r>0$ there is exactly one symmetric stationary Markov equilibrium. As $r\\to0$, the average flow of advances (innovation and copying) in the stationary state tends to\n$$I(\\Delta)=\\frac{4n_0(R-n_0)^2}{h^2+2},\\qquad n_0=\\sqrt{h^2+2\\Delta}-h,\\quad R=\\sqrt{n_0^2+h^2+2}.$$\n$I$ increases for $\\Delta<\\Delta^*$ and decreases for $\\Delta>\\Delta^*$, where $\\Delta^*=\\frac{h^2+2}6+h\\sqrt{\\frac{h^2+2}3}$. When $h=0$, $I=4\\sqrt2\\,\\sqrt\\Delta\\,\\big(\\sqrt{1+\\Delta}-\\sqrt\\Delta\\big)^2$ and $\\Delta^*=\\frac13$. Aghion, Bloom, Blundell, Griffith and Howitt (2005) consider $\\Delta\\in[\\frac12,1]$: there is an inverted U on this range if and only if $\\frac12<\\Delta^*<1$, that is for $h$ between about $0.195$ and $0.660$."
+ },
+ "conditions": [
+  {
+   "viz_key": "steal",
+   "cond": {
+    "vi": "$\\ell\\ge\\rho\\big(\\frac\\lambda{\\ln\\lambda}-1\\big)$ (để nghiên cứu không quá nhiều)",
+    "en": "$\\ell\\ge\\rho\\big(\\frac\\lambda{\\ln\\lambda}-1\\big)$ (for research not to be excessive)"
+   },
+   "role": {
+    "vi": "Khi nghiên cứu đủ hiệu quả so với sự thiếu kiên nhẫn, phần lợi để lại cho người sau lớn hơn phần cướp của người trước.",
+    "en": "When research is productive enough relative to impatience, the benefit left to later inventors exceeds what is taken from the previous one."
+   },
+   "counterexample": {
+    "vi": "$\\lambda=3$, $\\rho=0{,}05$, $\\ell=0{,}065$. Ngưỡng là $0{,}05\\cdot1{,}731=0{,}0865$. $\\iota=\\frac{0{,}13-0{,}05}3=0{,}0267$, $\\iota^o=0{,}065-\\frac{0{,}05}{1{,}0986}=0{,}0195$. Cân bằng tăng $2{,}9\\%$ một năm, tối ưu chỉ $2{,}1\\%$. Tăng trưởng nhanh hơn không phải là tốt hơn: mỗi thời điểm có quá ít người làm hàng tiêu dùng.",
+    "en": "$\\lambda=3$, $\\rho=0.05$, $\\ell=0.065$. The threshold is $0.05\\cdot1.731=0.0865$. $\\iota=\\frac{0.13-0.05}3=0.0267$, $\\iota^o=0.065-\\frac{0.05}{1.0986}=0.0195$. The equilibrium grows at $2.9\\%$ a year, the optimum only at $2.1\\%$. Faster growth is not better: too few people make consumption goods at each date."
+   },
+   "weaker": {
+    "vi": "Đây là điều kiện cần và đủ khi $\\iota>0$. Hàm $\\frac\\lambda{\\ln\\lambda}-1$ nhỏ nhất tại $\\lambda=e$, bằng $1{,}718$, và tiến ra vô cùng ở cả hai đầu. Vậy với $\\ell/\\rho$ cố định lớn hơn $e-1$, nghiên cứu (nếu có) quá nhiều khi bước rất nhỏ hoặc rất lớn, và quá ít khi bước vừa. Với $\\ell/\\rho<e-1$, nghiên cứu quá nhiều ở mọi $\\lambda$ mà $\\iota>0$.",
+    "en": "It is necessary and sufficient when $\\iota>0$. The function $\\frac\\lambda{\\ln\\lambda}-1$ is smallest at $\\lambda=e$, where it is $1.718$, and tends to infinity at both ends. So for a given $\\ell/\\rho$ above $e-1$ research, if there is any, is excessive when steps are very small or very large, and too low for intermediate steps. For $\\ell/\\rho<e-1$ it is excessive at every $\\lambda$ with $\\iota>0$."
+   }
+  },
+  {
+   "viz_key": "monopoly",
+   "cond": {
+    "vi": "Người phát minh độc quyền bậc của mình",
+    "en": "Inventors have a monopoly of their step"
+   },
+   "role": {
+    "vi": "Cho $V>0$, tức lý do để nghiên cứu.",
+    "en": "It gives $V>0$, the reason to do research."
+   },
+   "counterexample": {
+    "vi": "Ai cũng sao chép được ngay: cạnh tranh giá kéo giá về $w$, lợi nhuận bằng $0$, $V=0$ và $\\iota=0$. Với $\\lambda=1{,}5$, $\\ell=0{,}25$, $\\rho=0{,}05$, nghiên cứu mất đi, trong khi tối ưu là $\\iota^o=0{,}127$, tức $5{,}1\\%$ một năm.",
+    "en": "Anyone can copy at once: price competition drives the price to $w$, profit is $0$, $V=0$ and $\\iota=0$. With $\\lambda=1.5$, $\\ell=0.25$, $\\rho=0.05$ research disappears, while the optimum is $\\iota^o=0.127$, or $5.1\\%$ a year."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "$(\\lambda-1)\\ell>\\rho$ (cho $\\iota>0$ ở (a))",
+    "en": "$(\\lambda-1)\\ell>\\rho$ (for $\\iota>0$ in (a))"
+   },
+   "role": {
+    "vi": "Lợi nhuận phải bù được lương nghiên cứu ngay cả khi không ai khác nghiên cứu.",
+    "en": "Profit has to cover research wages even when nobody else does research."
+   },
+   "counterexample": {
+    "vi": "$\\lambda=1{,}5$, $\\rho=0{,}05$, $\\ell=0{,}08$: $(\\lambda-1)\\ell=0{,}04<0{,}05$, nên $\\iota=0$. Ở đây $\\frac\\rho{\\ln\\lambda}=0{,}123>\\ell$, nên tối ưu cũng là không nghiên cứu.",
+    "en": "$\\lambda=1.5$, $\\rho=0.05$, $\\ell=0.08$: $(\\lambda-1)\\ell=0.04<0.05$, so $\\iota=0$. Here $\\frac\\rho{\\ln\\lambda}=0.123>\\ell$, so doing no research is also optimal."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Có hãng mới, $e>0$ (trong (c))",
+    "en": "There is entry, $e>0$ (in (c))"
+   },
+   "role": {
+    "vi": "Bù cho các hãng mất hết hàng và rời thị trường, và giữ $\\theta<1$.",
+    "en": "It replaces firms that lose all their goods and exit, and keeps $\\theta<1$."
+   },
+   "counterexample": {
+    "vi": "$e=0$, $z=\\iota$: số hãng giảm với tốc độ $\\iota M_1>0$ khi còn hãng một hàng. Không có phân phối dừng: hãng còn lại ngày càng ít và ngày càng lớn.",
+    "en": "$e=0$, $z=\\iota$: the number of firms falls at rate $\\iota M_1>0$ as long as there are one-good firms. There is no stationary distribution: the survivors are ever fewer and ever larger."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Gia nhập tự do và thị trường lao động gộp thành một phương trình vi phân tuyến tính, không ổn định, cho $V$. Nghiệm bị chặn duy nhất là hằng số. Với nhà kế hoạch, tích phân từng phần tách bài toán thành từng thời điểm. Phần (c) là phép đếm dòng vào và dòng ra. Phần (d) giải ba phương trình Bellman rồi lấy trung bình theo phân phối dừng của các ngành.",
+  "en": "Free entry and the labor market combine into one linear, unstable differential equation for $V$. Its only bounded solution is constant. For the planner, integration by parts splits the problem into separate dates. Part (c) counts inflows and outflows. Part (d) solves three Bellman equations and averages over the stationary distribution of industries."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** Giá và lợi nhuận trong mỗi hàng.",
+    "en": "**Step 1.** Price and profit in each good."
+   },
+   "argument": {
+    "vi": "Hãng dẫn đầu hơn hãng thứ hai đúng một bậc: hãng dẫn đầu sẵn có không nghiên cứu, vì tiến thêm một bậc chỉ thêm lợi nhuận $(1-\\lambda^{-2})-(1-\\lambda^{-1})=\\lambda^{-1}(1-\\lambda^{-1})$, ít hơn phần một người ngoài nhận được với cùng chi phí, và mỗi bậc tiếp theo còn thêm ít hơn nữa. Người mua chọn hàng rẻ nhất tính theo chất lượng. Hãng thứ hai có thể hạ giá tới $w$, nên hãng dẫn đầu đặt $p=\\lambda w$ và bán cho mọi người mua (đây là cạnh tranh Bertrand với chi phí hiệu dụng khác nhau). Chi tiêu cho mỗi hàng là $1$, nên lượng bán là $\\frac1{\\lambda w}$ và lợi nhuận là $1-\\frac1\\lambda$. Lao động sản xuất là $\\frac1{\\lambda w}$.",
+    "en": "The leader is exactly one step ahead of the second firm: an incumbent leader does no research, because one more step adds profit $(1-\\lambda^{-2})-(1-\\lambda^{-1})=\\lambda^{-1}(1-\\lambda^{-1})$, less than an outsider gains at the same cost, and each further step adds even less. Buyers choose the good that is cheapest per unit of quality. The second firm can cut its price to $w$, so the leader charges $p=\\lambda w$ and serves every buyer (Bertrand competition with different effective costs). Spending on each good is $1$, so sales are $\\frac1{\\lambda w}$ and profit is $1-\\frac1\\lambda$. Production employs $\\frac1{\\lambda w}$ workers."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (a).",
+    "en": "**Step 2.** (a)."
+   },
+   "argument": {
+    "vi": "Vị trí dẫn đầu mất với cường độ $\\iota$, nên $\\rho V=1-\\frac1\\lambda-\\iota V+\\dot V$. Gia nhập tự do: $V\\le\\frac w\\eta$, bằng nhau khi $\\iota>0$. Khi $\\iota>0$, $w=\\eta V$ và thị trường lao động $L=\\frac\\iota\\eta+\\frac1{\\lambda w}$ cho $\\iota=\\ell-\\frac1{\\lambda V}$. Thay vào:\n$$\\dot V=(\\rho+\\ell)V-1 .$$\nGiả sử $(\\lambda-1)\\ell>\\rho$. Điểm dừng $V^*=\\frac1{\\rho+\\ell}$ cho đúng $\\iota$ đã nêu. Nếu $V(0)>V^*$ thì $V\\to\\infty$, trái với $V\\le\\frac{1-1/\\lambda}\\rho$, giá trị hiện tại lớn nhất của lợi nhuận. Nếu $V(0)<V^*$, $V$ giảm tới $\\frac1{\\lambda\\ell}$, nơi $\\iota=0$. Từ đó (và cũng vậy nếu ban đầu $\\iota=0$, tức $V\\le\\frac w\\eta=\\frac1{\\lambda\\ell}$) $\\dot V=\\rho V-(1-\\frac1\\lambda)$ với $V\\le\\frac1{\\lambda\\ell}<\\frac{\\lambda-1}{\\lambda\\rho}$, nên $V$ giảm mãi xuống dưới $0$: vô lý. Vậy $V=V^*$ ở mọi thời điểm.\n\nNếu $(\\lambda-1)\\ell\\le\\rho$: $\\iota=0$, $w=\\frac1{\\lambda L}$, $V=\\frac{\\lambda-1}{\\lambda\\rho}\\le\\frac1{\\lambda\\ell}=\\frac w\\eta$ là một cân bằng. Không có cân bằng nào khác: ở nơi $\\iota>0$ phải có $V>\\frac1{\\lambda\\ell}\\ge\\frac{\\lambda-1}{\\lambda\\rho}$, trái với cận trên của $V$.\n\nTới thời điểm $t$, số bậc trung bình của các hàng tăng thêm $\\int_0^t\\iota$, nên $\\ln C$ bằng $\\ln\\frac1{\\lambda w}$ cộng $\\ln\\lambda\\int_0^t\\iota$ và một hằng số. $w$ không đổi, nên tốc độ tăng là $\\iota\\ln\\lambda$.",
+    "en": "Leadership is lost at rate $\\iota$, so $\\rho V=1-\\frac1\\lambda-\\iota V+\\dot V$. Free entry is $V\\le\\frac w\\eta$, with equality when $\\iota>0$. When $\\iota>0$, $w=\\eta V$ and the labor market $L=\\frac\\iota\\eta+\\frac1{\\lambda w}$ give $\\iota=\\ell-\\frac1{\\lambda V}$. Substitute:\n$$\\dot V=(\\rho+\\ell)V-1 .$$\nSuppose $(\\lambda-1)\\ell>\\rho$. The rest point $V^*=\\frac1{\\rho+\\ell}$ gives exactly the stated $\\iota$. If $V(0)>V^*$, then $V\\to\\infty$, against $V\\le\\frac{1-1/\\lambda}\\rho$, the largest possible present value of profit. If $V(0)<V^*$, $V$ falls to $\\frac1{\\lambda\\ell}$, where $\\iota=0$. From then on (and likewise if $\\iota=0$ initially, that is $V\\le\\frac w\\eta=\\frac1{\\lambda\\ell}$) $\\dot V=\\rho V-(1-\\frac1\\lambda)$ with $V\\le\\frac1{\\lambda\\ell}<\\frac{\\lambda-1}{\\lambda\\rho}$, so $V$ keeps falling below $0$, which is absurd. So $V=V^*$ at all dates.\n\nIf $(\\lambda-1)\\ell\\le\\rho$: $\\iota=0$, $w=\\frac1{\\lambda L}$, $V=\\frac{\\lambda-1}{\\lambda\\rho}\\le\\frac1{\\lambda\\ell}=\\frac w\\eta$ is an equilibrium. There is no other: where $\\iota>0$, one needs $V>\\frac1{\\lambda\\ell}\\ge\\frac{\\lambda-1}{\\lambda\\rho}$, against the upper bound on $V$.\n\nBy date $t$ the average number of steps has risen by $\\int_0^t\\iota$, so $\\ln C$ equals $\\ln\\frac1{\\lambda w}$ plus $\\ln\\lambda\\int_0^t\\iota$ and a constant. $w$ is constant, so growth is $\\iota\\ln\\lambda$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (b).",
+    "en": "**Step 3.** (b)."
+   },
+   "argument": {
+    "vi": "Với $\\iota(t)\\in[0,\\ell]$, chia đều lao động sản xuất $L-\\frac\\iota\\eta$ cho các hàng ở bậc cao nhất là tốt nhất, vì $\\ln$ lõm. Bỏ hằng số, mục tiêu là\n$$\\int_0^\\infty e^{-\\rho t}\\Big[\\ln(\\ell-\\iota)+\\ln\\lambda\\int_0^t\\iota\\Big]dt=\\int_0^\\infty e^{-\\rho t}\\Big[\\ln(\\ell-\\iota)+\\frac{\\ln\\lambda}\\rho\\iota\\Big]dt,$$\ndo đổi thứ tự tích phân của một hàm không âm. Biểu thức trong ngoặc lõm theo $\\iota$, nên chọn riêng ở từng thời điểm: $\\frac1{\\ell-\\iota}=\\frac{\\ln\\lambda}\\rho$, hoặc $\\iota=0$ khi $\\frac1\\ell\\ge\\frac{\\ln\\lambda}\\rho$.\n\nKhi $\\iota>0$ ở cân bằng, bước 2 viết lại thành $\\frac1{\\ell-\\iota}=\\frac{\\lambda-1}{\\rho+\\iota}$. Trừ hai công thức:\n$$\\iota-\\Big(\\ell-\\frac\\rho{\\ln\\lambda}\\Big)=\\frac1\\lambda\\Big[\\rho\\Big(\\frac\\lambda{\\ln\\lambda}-1\\Big)-\\ell\\Big].$$\nNếu $\\iota^o=0$ và $\\iota>0$ thì $\\iota>\\iota^o$, và ngoặc vuông cũng dương vì vế trái $\\ge\\iota$. Vậy tương đương đúng trong mọi trường hợp. Khoảng khác rỗng vì $\\ln\\lambda<\\lambda-1$ cho $\\frac\\lambda{\\ln\\lambda}-1>\\frac\\lambda{\\lambda-1}-1=\\frac1{\\lambda-1}$.\n\nVới trợ cấp, gia nhập tự do là $V=(1-z)\\frac w\\eta$, nên $\\frac1{\\ell-\\iota}=\\frac{\\lambda-1}{(1-z)(\\rho+\\iota)}$. Đặt $\\iota=\\iota^o$ và vế trái bằng $\\frac{\\ln\\lambda}\\rho$ được $z$.",
+    "en": "Given $\\iota(t)\\in[0,\\ell]$, it is best to spread production labor $L-\\frac\\iota\\eta$ evenly over goods at the highest step, because $\\ln$ is concave. Up to a constant the objective is\n$$\\int_0^\\infty e^{-\\rho t}\\Big[\\ln(\\ell-\\iota)+\\ln\\lambda\\int_0^t\\iota\\Big]dt=\\int_0^\\infty e^{-\\rho t}\\Big[\\ln(\\ell-\\iota)+\\frac{\\ln\\lambda}\\rho\\iota\\Big]dt,$$\nby changing the order of integration of a nonnegative function. The bracket is concave in $\\iota$, so each date can be treated separately: $\\frac1{\\ell-\\iota}=\\frac{\\ln\\lambda}\\rho$, or $\\iota=0$ when $\\frac1\\ell\\ge\\frac{\\ln\\lambda}\\rho$.\n\nWhen $\\iota>0$ in equilibrium, step 2 can be rewritten as $\\frac1{\\ell-\\iota}=\\frac{\\lambda-1}{\\rho+\\iota}$. Subtract the two formulas:\n$$\\iota-\\Big(\\ell-\\frac\\rho{\\ln\\lambda}\\Big)=\\frac1\\lambda\\Big[\\rho\\Big(\\frac\\lambda{\\ln\\lambda}-1\\Big)-\\ell\\Big].$$\nIf $\\iota^o=0$ and $\\iota>0$, then $\\iota>\\iota^o$, and the bracket is positive too because the left side is at least $\\iota$. So the equivalence holds in all cases. The interval is nonempty because $\\ln\\lambda<\\lambda-1$ gives $\\frac\\lambda{\\ln\\lambda}-1>\\frac\\lambda{\\lambda-1}-1=\\frac1{\\lambda-1}$.\n\nWith the subsidy, free entry is $V=(1-z)\\frac w\\eta$, so $\\frac1{\\ell-\\iota}=\\frac{\\lambda-1}{(1-z)(\\rho+\\iota)}$. Put $\\iota=\\iota^o$ and set the left side equal to $\\frac{\\ln\\lambda}\\rho$ to get $z$."
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** Đọc chênh lệch ở (b).",
+    "en": "**Step 4.** Reading the gap in (b)."
+   },
+   "argument": {
+    "vi": "Lợi ích của một phát minh, so với cùng một chi phí biên $\\frac1{\\ell-\\iota}$, là $\\frac{\\lambda-1}{\\rho+\\iota}$ với tư nhân và $\\frac{\\ln\\lambda}\\rho$ với xã hội. *Mẫu số:* tư nhân chiết khấu thêm $\\iota$ vì sẽ bị thay thế, còn chất lượng thì ở lại mãi. Đây là lan tỏa liên thời gian, làm nghiên cứu quá ít. *Tử số:* $\\lambda-1>\\ln\\lambda$. Người phát minh nhận toàn bộ lợi nhuận của một hãng dẫn đầu, kể cả phần vốn thuộc hãng cũ, trong khi xã hội chỉ được một bậc $\\ln\\lambda$. Phần này gộp hiệu ứng cướp thị phần với việc không thu được trọn thặng dư của người mua, và luôn nghiêng về phía quá nhiều.",
+    "en": "The benefit of an invention, against the same marginal cost $\\frac1{\\ell-\\iota}$, is $\\frac{\\lambda-1}{\\rho+\\iota}$ privately and $\\frac{\\ln\\lambda}\\rho$ socially. *Denominator:* the private side discounts by an extra $\\iota$ because it will be replaced, while the quality stays for ever. This is the intertemporal spillover, and it makes research too low. *Numerator:* $\\lambda-1>\\ln\\lambda$. The inventor receives the whole profit of a leader, including what used to belong to the old one, while society gains only one step $\\ln\\lambda$. This part combines business stealing with the failure to capture all of the buyers' surplus, and it always leans towards too much."
+   },
+   "uses": [
+    1
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (c).",
+    "en": "**Step 5.** (c)."
+   },
+   "argument": {
+    "vi": "Trong thời gian ngắn $h$, hãng có $m$ hàng thêm một hàng với xác suất $zmh+o(h)$ và mất một hàng với xác suất $\\iota mh+o(h)$. Đếm dòng như thẻ Kolmogorov tiến:\n$$\\dot M_1=e+2\\iota M_2-(z+\\iota)M_1,\\qquad\\dot M_m=(m-1)zM_{m-1}+(m+1)\\iota M_{m+1}-m(z+\\iota)M_m\\ \\ (m\\ge2).$$\nĐặt $J_m=mzM_m-(m+1)\\iota M_{m+1}$. Khi dừng, $J_m=J_{m-1}$ với $m\\ge2$ và $J_1=e-\\iota M_1$. $\\sum mM_m<\\infty$ nên $mM_m\\to0$ và $J_m\\to0$. Dãy hằng tiến về $0$ thì bằng $0$. Vậy $M_1=\\frac e\\iota$ và $M_{m+1}=\\frac{m}{m+1}\\theta M_m$, cho $M_m=\\frac e\\iota\\frac{\\theta^{m-1}}m$. Kiểm tra: $\\sum mM_m=\\frac ez\\frac\\theta{1-\\theta}=\\frac e{\\iota-z}=1$, và $\\sum\\frac{\\theta^m}m=-\\ln(1-\\theta)=\\ln\\frac\\iota e$.\n\nSố hàng thay đổi trung bình $(z-\\iota)m\\,h$ với phương sai $(z+\\iota)m\\,h$. Chia cho $m$ và $m^2$.",
+    "en": "Over a short time $h$ a firm with $m$ goods gains one with probability $zmh+o(h)$ and loses one with probability $\\iota mh+o(h)$. Count flows as in the Kolmogorov forward card:\n$$\\dot M_1=e+2\\iota M_2-(z+\\iota)M_1,\\qquad\\dot M_m=(m-1)zM_{m-1}+(m+1)\\iota M_{m+1}-m(z+\\iota)M_m\\ \\ (m\\ge2).$$\nLet $J_m=mzM_m-(m+1)\\iota M_{m+1}$. In a stationary state $J_m=J_{m-1}$ for $m\\ge2$ and $J_1=e-\\iota M_1$. $\\sum mM_m<\\infty$ implies $mM_m\\to0$ and $J_m\\to0$. A constant sequence that tends to $0$ is $0$. So $M_1=\\frac e\\iota$ and $M_{m+1}=\\frac{m}{m+1}\\theta M_m$, which gives $M_m=\\frac e\\iota\\frac{\\theta^{m-1}}m$. Check: $\\sum mM_m=\\frac ez\\frac\\theta{1-\\theta}=\\frac e{\\iota-z}=1$, and $\\sum\\frac{\\theta^m}m=-\\ln(1-\\theta)=\\ln\\frac\\iota e$.\n\nThe number of goods changes by $(z-\\iota)m\\,h$ on average, with variance $(z+\\iota)m\\,h$. Divide by $m$ and $m^2$."
+   },
+   "uses": [
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (d).",
+    "en": "**Step 6.** (d)."
+   },
+   "argument": {
+    "vi": "Gọi $V_1,V_0,V_{-1}$ là giá trị của hãng dẫn trước, ngang bằng, đi sau; $D_1=V_1-V_0$, $D_0=V_0-V_{-1}$. Lựa chọn tối ưu là $n_0=\\max\\{D_1,0\\}$, $n_{-1}=\\max\\{D_0,0\\}$, và\n$$rV_1=1-(n_{-1}+h)D_1,\\quad rV_0=1-\\Delta+\\tfrac12n_0^2-n_0D_0,\\quad rV_{-1}=\\tfrac12n_{-1}^2+hD_0 .$$\nTrừ từng cặp:\n$$(r+h+n_{-1})D_1=\\Delta-\\tfrac12n_0^2+n_0D_0,\\qquad(r+h+n_0)D_0=1-\\Delta+\\tfrac12n_0^2-\\tfrac12n_{-1}^2 .$$\nNếu $D_1\\le0$ thì $n_0=0$, vế trái đầu $\\le0$ mà vế phải là $\\Delta>0$: vô lý. Vậy $n_0=D_1>0$. Nếu $D_0\\le0$ thì $n_{-1}=0$, và phương trình sau có vế trái $\\le0$, vế phải dương: vô lý. Vậy $n_{-1}=D_0>0$. Đặt $k=r+h$. Phương trình đầu thành $\\frac12n_0^2+kn_0=\\Delta$. Dùng nó, phương trình sau thành $\\frac12n_{-1}^2+(k+n_0)n_{-1}=1-kn_0$. Mỗi phương trình có đúng một nghiệm dương:\n$$n_0=\\sqrt{k^2+2\\Delta}-k,\\qquad n_{-1}=\\sqrt{n_0^2+k^2+2}-n_0-k .$$\nCác công thức này đúng với mọi $r>0$ và liên tục theo $r$, nên giới hạn khi $r\\to0$ có được bằng cách đặt $k=h$: hãng đi sau đuổi kịp với cường độ $n_{-1}+h=R-n_0$.\n\nGọi $\\mu_0$ là tỷ lệ ngành ngang bằng. Khi dừng, $2n_0\\mu_0=(n_{-1}+h)(1-\\mu_0)$. Hai dòng bằng nhau, nên tổng của chúng là\n$$I=4n_0\\mu_0=\\frac{4n_0(n_{-1}+h)}{2n_0+n_{-1}+h}\\ \\longrightarrow\\ 4n_0\\frac{R-n_0}{R+n_0}=\\frac{4n_0(R-n_0)^2}{h^2+2},$$\nvì $R^2-n_0^2=h^2+2$. Đặt $H=\\sqrt{h^2+2}$, $n_0=H\\sinh v$, $R=H\\cosh v$: $I=4H\\sinh v\\,e^{-2v}$, có đạo hàm cùng dấu với $1-2\\tanh v$. Đỉnh tại $\\tanh v=\\frac{n_0}R=\\frac12$, tức $n_0^2=\\frac{h^2+2}3$. $n_0$ tăng chặt theo $\\Delta$ và $\\Delta=\\frac12n_0^2+hn_0$, cho $\\Delta^*$. $\\Delta^*$ tăng theo $h$, bằng $\\frac12$ tại $h\\approx0{,}195$ và bằng $1$ tại $h\\approx0{,}660$.\n\n*Cơ chế.* Cạnh tranh mạnh hơn làm ngang bằng kém hấp dẫn, nên hãng ngang bằng đổi mới nhiều hơn để thoát ($n_0$ tăng). Hãng đi sau đổi mới ít hơn, vì đuổi kịp chỉ được ngang bằng ($n_{-1}$ giảm). Khi $\\Delta$ lớn, phần lớn ngành ở trạng thái có hãng đi sau, nên hiệu ứng thứ hai thắng.",
+    "en": "Let $V_1,V_0,V_{-1}$ be the values of a leader, a level firm and a laggard, $D_1=V_1-V_0$ and $D_0=V_0-V_{-1}$. The optimal choices are $n_0=\\max\\{D_1,0\\}$ and $n_{-1}=\\max\\{D_0,0\\}$, and\n$$rV_1=1-(n_{-1}+h)D_1,\\quad rV_0=1-\\Delta+\\tfrac12n_0^2-n_0D_0,\\quad rV_{-1}=\\tfrac12n_{-1}^2+hD_0 .$$\nSubtract in pairs:\n$$(r+h+n_{-1})D_1=\\Delta-\\tfrac12n_0^2+n_0D_0,\\qquad(r+h+n_0)D_0=1-\\Delta+\\tfrac12n_0^2-\\tfrac12n_{-1}^2 .$$\nIf $D_1\\le0$, then $n_0=0$ and the first left side is $\\le0$ while the right side is $\\Delta>0$, which is impossible. So $n_0=D_1>0$. If $D_0\\le0$, then $n_{-1}=0$ and the second equation has a left side $\\le0$ and a positive right side, which is impossible. So $n_{-1}=D_0>0$. Let $k=r+h$. The first equation becomes $\\frac12n_0^2+kn_0=\\Delta$. With it the second becomes $\\frac12n_{-1}^2+(k+n_0)n_{-1}=1-kn_0$. Each has exactly one positive solution:\n$$n_0=\\sqrt{k^2+2\\Delta}-k,\\qquad n_{-1}=\\sqrt{n_0^2+k^2+2}-n_0-k .$$\nThese formulas hold for every $r>0$ and are continuous in $r$, so the limit as $r\\to0$ is obtained by putting $k=h$: a laggard catches up at rate $n_{-1}+h=R-n_0$.\n\nLet $\\mu_0$ be the fraction of level industries. In a stationary state $2n_0\\mu_0=(n_{-1}+h)(1-\\mu_0)$. The two flows are equal, so their sum is\n$$I=4n_0\\mu_0=\\frac{4n_0(n_{-1}+h)}{2n_0+n_{-1}+h}\\ \\longrightarrow\\ 4n_0\\frac{R-n_0}{R+n_0}=\\frac{4n_0(R-n_0)^2}{h^2+2},$$\nbecause $R^2-n_0^2=h^2+2$. Put $H=\\sqrt{h^2+2}$, $n_0=H\\sinh v$, $R=H\\cosh v$: $I=4H\\sinh v\\,e^{-2v}$, whose derivative has the sign of $1-2\\tanh v$. The peak is at $\\tanh v=\\frac{n_0}R=\\frac12$, that is $n_0^2=\\frac{h^2+2}3$. Since $n_0$ is strictly increasing in $\\Delta$ and $\\Delta=\\frac12n_0^2+hn_0$, this gives $\\Delta^*$. $\\Delta^*$ increases in $h$; it is $\\frac12$ at $h\\approx0.195$ and $1$ at $h\\approx0.660$.\n\n*Mechanism.* More competition makes being level less attractive, so level firms innovate more in order to escape ($n_0$ rises). Laggards innovate less, because catching up only makes them level ($n_{-1}$ falls). When $\\Delta$ is large most industries have a laggard, so the second effect wins."
+   },
+   "uses": []
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Aghion và Howitt (1992)",
+    "en": "Aghion and Howitt (1992)"
+   },
+   "where": {
+    "vi": "Bài báo mở ra hướng này với một ngành và phát minh nối tiếp. Kỳ vọng về nghiên cứu nhiều trong tương lai làm giảm nghiên cứu hôm nay, đúng là số hạng $\\iota$ ở mẫu số của (a). Hiệu ứng cướp thị phần có thể làm nền kinh tế tự do nghiên cứu quá nhiều, như ở (b).",
+    "en": "The paper opened this line with one sector and successive inventions. The prospect of much research in the future lowers research today, which is the term $\\iota$ in the denominator of (a). Business stealing can make a laissez-faire economy do too much research, as in (b)."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Garcia-Macia, Hsieh và Klenow (2019)",
+    "en": "Garcia-Macia, Hsieh and Klenow (2019)"
+   },
+   "where": {
+    "vi": "Dùng dữ liệu việc làm của các hãng Mỹ, ba tác giả hỏi bao nhiêu tăng trưởng đến từ hủy diệt sáng tạo. Họ kết luận phần lớn đến từ các hãng đang có, và từ việc tự cải tiến sản phẩm của mình nhiều hơn là chiếm sản phẩm của hãng khác. Mô hình ở (c), nơi hãng chỉ lớn lên bằng cách chiếm hàng của hãng khác, là điểm so sánh.",
+    "en": "Using employment data of American firms, the authors ask how much growth comes from creative destruction. They conclude that most of it comes from existing firms, and more from improving their own products than from taking over those of others. The model in (c), in which firms grow only by taking goods from others, is the benchmark."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Akcigit và Kerr (2018)",
+    "en": "Akcigit and Kerr (2018)"
+   },
+   "where": {
+    "vi": "Hai tác giả cho hãng trong (c) thêm một loại nghiên cứu cải tiến hàng của chính mình. Nghiên cứu để chiếm hàng mới tăng theo quy mô chậm hơn nghiên cứu cải tiến, nên hãng nhỏ lớn nhanh hơn. Đó là chỗ mô hình rời khỏi luật Gibrat.",
+    "en": "The authors give the firms of (c) a second kind of research that improves their own goods. Research aimed at new goods scales less with firm size than research on own goods, so small firms grow faster. This is where the model departs from Gibrat's law."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Dùng $\\frac{\\dot C}C$ làm thước đo phúc lợi.** Tăng trưởng nhanh hơn cần thêm người nghiên cứu, tức ít hàng hơn hôm nay. Ở phản ví dụ của điều kiện 1, cân bằng tăng nhanh hơn tối ưu mà phúc lợi thấp hơn.",
+   "en": "**Using $\\frac{\\dot C}C$ as a measure of welfare.** Faster growth takes more researchers, that is fewer goods today. In the counterexample to condition 1 the equilibrium grows faster than the optimum and has lower welfare."
+  },
+  {
+   "vi": "**Kiểm tra luật Gibrat chỉ trên các hãng sống sót.** Tốc độ $-e$ ở (c) tính cả hãng biến mất. Hãng một hàng rời thị trường với cường độ $\\iota$, hãng lớn hơn thì chưa. Nếu bỏ các hãng đã rời đi, hãng nhỏ trông như lớn nhanh hơn, dù mô hình không có gì ưu ái chúng.",
+   "en": "**Testing Gibrat's law on surviving firms only.** The rate $-e$ in (c) includes firms that disappear. One-good firms exit at rate $\\iota$, larger firms not yet. If exits are dropped, small firms appear to grow faster although nothing in the model favors them."
+  },
+  {
+   "vi": "**Đọc chữ U ngược như một quy luật về mọi ngành.** (d) cần cả hai loại ngành cùng tồn tại và nội sinh. Trong một ngành luôn ngang bằng, cạnh tranh chỉ làm tăng đổi mới; với hãng đi sau, nó chỉ làm giảm. Vị trí của đỉnh thay đổi theo $h$: trên khoảng $[\\tfrac12,1]$, không có sao chép thì chỉ thấy nhánh giảm, sao chép rất nhanh thì chỉ thấy nhánh tăng.",
+   "en": "**Reading the inverted U as a law for every industry.** (d) needs both kinds of industry to coexist in endogenous proportions. In an industry that is always level, competition only raises innovation; for a laggard it only lowers it. The position of the peak moves with $h$: on the range $[\\tfrac12,1]$ only the falling branch is seen without copying, and only the rising branch when copying is very fast."
+  }
+ ],
+ "prereqs": [
+  "romer-varieties",
+  "kolmogorov-forward",
+  "oligopoly"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$\\lambda=1{,}5$, $\\ell=0{,}25$, $\\rho=0{,}05$. (a) Tính $\\iota$, tốc độ tăng trưởng và thời gian dẫn đầu trung bình. (b) Tính $\\iota^o$ và tăng trưởng tối ưu. (c) Trợ cấp nghiên cứu nào đạt tối ưu?",
+    "en": "$\\lambda=1.5$, $\\ell=0.25$, $\\rho=0.05$. (a) Compute $\\iota$, growth and the average length of leadership. (b) Compute $\\iota^o$ and optimal growth. (c) Which research subsidy attains the optimum?"
+   },
+   "hints": [
+    {
+     "vi": "$\\ln1{,}5=0{,}4055$. Thời gian chờ có phân phối mũ.",
+     "en": "$\\ln1.5=0.4055$. Waiting times are exponential."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\iota=\\frac{0{,}125-0{,}05}{1{,}5}=0{,}05$. Tăng trưởng $0{,}05\\cdot0{,}4055=2{,}03\\%$. Dẫn đầu trung bình $1/\\iota=20$ năm.\n\n(b) $\\iota^o=0{,}25-\\frac{0{,}05}{0{,}4055}=0{,}1267$, tăng trưởng $5{,}14\\%$. Phù hợp với (b): ngưỡng là $0{,}05\\cdot2{,}70=0{,}135<0{,}25$, nên nghiên cứu quá ít.\n\n(c) $1-z=\\frac{0{,}5\\cdot0{,}05}{0{,}1767\\cdot0{,}4055}=0{,}349$, $z=65{,}1\\%$.",
+    "en": "(a) $\\iota=\\frac{0.125-0.05}{1.5}=0.05$. Growth is $0.05\\cdot0.4055=2.03\\%$. Leadership lasts $1/\\iota=20$ years on average.\n\n(b) $\\iota^o=0.25-\\frac{0.05}{0.4055}=0.1267$ and growth is $5.14\\%$. This agrees with (b): the threshold is $0.05\\cdot2.70=0.135<0.25$, so there is too little research.\n\n(c) $1-z=\\frac{0.5\\cdot0.05}{0.1767\\cdot0.4055}=0.349$, $z=65.1\\%$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Hãng đang có cũng nghiên cứu.** Trong (c), hãng có $m$ hàng muốn đạt cường độ $zm$ phải thuê $m\\frac{\\zeta z^2}2$ lao động. Người mới vào cần $\\frac1\\eta$ lao động cho mỗi đơn vị cường độ, và chiếm một hàng ngẫu nhiên. Giá, chi tiêu và sở thích như ở (a). (a) Chứng minh giá trị của hãng là $mv$, và tìm $z$ khi có người mới vào. (b) Chứng minh $\\iota=\\iota_0+\\frac z2$, với $\\iota_0$ là công thức ở (a) của thẻ, và $e>0$ khi $z<2\\iota_0$. (c) Với số ở bài 1 và $z=0{,}04$: tính $\\iota$, $e$, số hãng, quy mô trung bình và tỷ lệ hãng một hàng.",
+    "en": "**Incumbents do research too.** In (c), a firm with $m$ goods that wants the rate $zm$ has to hire $m\\frac{\\zeta z^2}2$ workers. An entrant needs $\\frac1\\eta$ workers per unit of arrival rate and takes over a random good. Prices, spending and preferences are as in (a). (a) Show that the value of a firm is $mv$, and find $z$ when there is entry. (b) Show that $\\iota=\\iota_0+\\frac z2$, where $\\iota_0$ is the formula in part (a) of the card, and $e>0$ when $z<2\\iota_0$. (c) With the numbers of exercise 1 and $z=0.04$, compute $\\iota$, $e$, the number of firms, average size and the share of one-good firms."
+   },
+   "hints": [
+    {
+     "vi": "Thử $V(m)=mv$ trong $\\rho V(m)=m\\pi+\\max_z\\{zm[V(m+1)-V(m)]-wm\\zeta z^2/2\\}-\\iota m[V(m)-V(m-1)]$.",
+     "en": "Try $V(m)=mv$ in $\\rho V(m)=m\\pi+\\max_z\\{zm[V(m+1)-V(m)]-wm\\zeta z^2/2\\}-\\iota m[V(m)-V(m-1)]$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Thay $V=mv$, mọi số hạng tỷ lệ với $m$, còn $\\rho v=\\pi+\\max_z\\{zv-w\\zeta z^2/2\\}-\\iota v$, $\\pi=1-\\frac1\\lambda$. Vậy $w\\zeta z=v$. Gia nhập tự do $v=\\frac w\\eta$ cho $z=\\frac1{\\eta\\zeta}$, không phụ thuộc $m$: đây là giả thiết của (c).\n\n(b) Tại $z$ tối ưu, $zv-w\\zeta z^2/2=\\frac{zv}2$, nên $v=\\frac\\pi{\\rho+\\iota-z/2}$. Lao động: $L=\\frac e\\eta+\\frac{\\zeta z^2}2+\\frac1{\\lambda w}$. Nhân với $\\eta$, dùng $\\eta\\zeta z=1$, $e=\\iota-z$, $w=\\eta v$:\n$$\\ell=\\iota-z+\\frac z2+\\frac{\\rho+\\iota-z/2}{\\lambda-1}\\quad\\Longrightarrow\\quad\\lambda\\iota=(\\lambda-1)\\ell-\\rho+\\frac{\\lambda z}2 .$$\n$e=\\iota_0-\\frac z2$.\n\n(c) $\\iota=0{,}07$, $e=0{,}03$, $\\theta=\\frac47$. Số hãng $\\frac34\\ln\\frac73=0{,}635$, trên một đơn vị khối lượng hàng. Quy mô trung bình $1/0{,}635=1{,}57$ hàng. Hãng một hàng: $\\frac{e/\\iota}{0{,}635}=67\\%$.",
+    "en": "(a) With $V=mv$ every term is proportional to $m$, and $\\rho v=\\pi+\\max_z\\{zv-w\\zeta z^2/2\\}-\\iota v$, $\\pi=1-\\frac1\\lambda$. So $w\\zeta z=v$. Free entry $v=\\frac w\\eta$ gives $z=\\frac1{\\eta\\zeta}$, independent of $m$: this is the assumption made in (c).\n\n(b) At the optimal $z$, $zv-w\\zeta z^2/2=\\frac{zv}2$, so $v=\\frac\\pi{\\rho+\\iota-z/2}$. Labor: $L=\\frac e\\eta+\\frac{\\zeta z^2}2+\\frac1{\\lambda w}$. Multiply by $\\eta$ and use $\\eta\\zeta z=1$, $e=\\iota-z$, $w=\\eta v$:\n$$\\ell=\\iota-z+\\frac z2+\\frac{\\rho+\\iota-z/2}{\\lambda-1}\\quad\\Longrightarrow\\quad\\lambda\\iota=(\\lambda-1)\\ell-\\rho+\\frac{\\lambda z}2 .$$\n$e=\\iota_0-\\frac z2$.\n\n(c) $\\iota=0.07$, $e=0.03$, $\\theta=\\frac47$. The number of firms is $\\frac34\\ln\\frac73=0.635$ per unit mass of goods. Average size is $1/0.635=1.57$ goods. One-good firms: $\\frac{e/\\iota}{0.635}=67\\%$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Tuổi và quy mô.** Trong (c), theo dõi một hãng mới vào với một hàng. Gọi $m_a$ là số hàng ở tuổi $a$, $p(a)=P(m_a=0)$. (a) Lập luận theo sự kiện đầu tiên để có $p'=(\\iota-zp)(1-p)$, và giải. (b) Chứng minh trong các hãng còn sống ở tuổi $a$, quy mô có phân phối hình học: $P(m_a=m\\,|\\,m_a\\ge1)=(1-q)q^{m-1}$, $q=\\frac z\\iota p(a)$. (c) Cộng theo mọi tuổi để tìm lại phân phối ở (c) của thẻ.",
+    "en": "**Age and size.** In (c), follow a firm that enters with one good. Let $m_a$ be its number of goods at age $a$ and $p(a)=P(m_a=0)$. (a) Condition on the first event to get $p'=(\\iota-zp)(1-p)$, and solve. (b) Show that among firms alive at age $a$ size is geometric: $P(m_a=m\\,|\\,m_a\\ge1)=(1-q)q^{m-1}$, $q=\\frac z\\iota p(a)$. (c) Add over all ages to recover the distribution in part (c) of the card."
+   },
+   "hints": [
+    {
+     "vi": "Các hàng của một hãng sinh và mất độc lập. Dùng hàm sinh $G(s,a)=E[s^{m_a}]$, thỏa cùng phương trình như $p$ với $G(s,0)=s$.",
+     "en": "The goods of a firm multiply and disappear independently. Use the generating function $G(s,a)=E[s^{m_a}]$, which satisfies the same equation as $p$ with $G(s,0)=s$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Trong khoảng $h$ đầu tiên: mất hàng với xác suất $\\iota h$; thành hai hàng độc lập với xác suất $zh$, khi đó $E[s^{m}]$ là $G^2$. Vậy $\\partial_aG=\\iota+zG^2-(z+\\iota)G=(\\iota-zG)(1-G)$. Với $s=0$, $G=p$, $p(0)=0$. Vì $\\iota-z=e$, tách biến được\n$$p(a)=\\frac{\\iota(1-e^{-ea})}{\\iota-ze^{-ea}} .$$\n\n(b) Đại lượng $\\frac{\\iota-zG}{1-G}$ có tốc độ tăng $-z(1-G)+(\\iota-zG)=e$. Vậy $\\frac{\\iota-zG}{1-G}=\\frac{\\iota-zs}{1-s}e^{ea}$ và $\\frac{\\iota-zp}{1-p}=\\iota e^{ea}$. Giải theo $G$ được\n$$G(s,a)=p+(1-p)\\frac{(1-q)s}{1-qs},$$\nđúng là hàm sinh của phân phối đã nêu. (Kiểm tra: tại $a=0$, $p=q=0$, $G=s$.)\n\n(c) Có $e$ hãng vào mỗi đơn vị thời gian, nên $M_m=\\int_0^\\infty e(1-p)(1-q)q^{m-1}da$. Từ (a), $p'=\\iota(1-q)(1-p)$, nên $(1-p)(1-q)da=\\frac{dp}\\iota=\\frac{dq}z$. $q$ đi từ $0$ tới $\\theta$. Vậy $M_m=\\frac ez\\int_0^\\theta q^{m-1}dq=\\frac ez\\frac{\\theta^m}m$. Phân phối logarit là hỗn hợp của các phân phối hình học theo tuổi: hãng già thì lớn hơn về trung bình và khó chết hơn.",
+    "en": "(a) In the first interval $h$ the good is lost with probability $\\iota h$; it becomes two independent goods with probability $zh$, and then $E[s^m]$ is $G^2$. So $\\partial_aG=\\iota+zG^2-(z+\\iota)G=(\\iota-zG)(1-G)$. For $s=0$, $G=p$ and $p(0)=0$. Since $\\iota-z=e$, separating variables gives\n$$p(a)=\\frac{\\iota(1-e^{-ea})}{\\iota-ze^{-ea}} .$$\n\n(b) The quantity $\\frac{\\iota-zG}{1-G}$ grows at rate $-z(1-G)+(\\iota-zG)=e$. So $\\frac{\\iota-zG}{1-G}=\\frac{\\iota-zs}{1-s}e^{ea}$ and $\\frac{\\iota-zp}{1-p}=\\iota e^{ea}$. Solving for $G$ gives\n$$G(s,a)=p+(1-p)\\frac{(1-q)s}{1-qs},$$\nthe generating function of the stated distribution. (Check: at $a=0$, $p=q=0$ and $G=s$.)\n\n(c) $e$ firms enter per unit of time, so $M_m=\\int_0^\\infty e(1-p)(1-q)q^{m-1}da$. By (a), $p'=\\iota(1-q)(1-p)$, so $(1-p)(1-q)da=\\frac{dp}\\iota=\\frac{dq}z$. $q$ runs from $0$ to $\\theta$. So $M_m=\\frac ez\\int_0^\\theta q^{m-1}dq=\\frac ez\\frac{\\theta^m}m$. The logarithmic distribution is a mixture over ages of geometric ones: older firms are larger on average and less likely to die."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "grossman-helpman-1991",
+   "ch": "",
+   "section": "III",
+   "result": "Equilibrium and optimal rates of innovation; research too high for small or large steps",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "aghion-howitt-1992",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "aghion-et-al-2005",
+   "ch": "",
+   "section": "",
+   "result": "Propositions 1 and 2: innovation intensities and the inverted U with copying rate h",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "garcia-macia-hsieh-klenow-2019",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "akcigit-kerr-2018",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "klette-kortum-2004",
+   "ch": "",
+   "section": "",
+   "result": "Size distribution of firms",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\lambda$",
+   "meaning": {
+    "vi": "bước chất lượng, theo tài liệu gốc; ở các thẻ khác $\\lambda$ là nhân tử hoặc cường độ Poisson",
+    "en": "the quality step, as in the literature; in other cards $\\lambda$ is a multiplier or a Poisson intensity"
+   }
+  },
+  {
+   "symbol": "$\\iota,\\ \\iota^o$",
+   "meaning": {
+    "vi": "cường độ hủy diệt sáng tạo trong mỗi hàng, ở cân bằng và ở tối ưu",
+    "en": "rate of creative destruction in each good, in equilibrium and at the optimum"
+   }
+  },
+  {
+   "symbol": "$z$",
+   "meaning": {
+    "vi": "trong (b): tỷ lệ trợ cấp nghiên cứu; trong (c): cường độ nghiên cứu trên mỗi hàng của hãng đang có",
+    "en": "in (b): the research subsidy; in (c): research intensity per good of existing firms"
+   }
+  },
+  {
+   "symbol": "$n_0,\\ n_{-1},\\ h$",
+   "meaning": {
+    "vi": "trong (d): cường độ đổi mới của hãng ngang bằng và hãng đi sau, và tốc độ sao chép; ở bước 5, $h$ là một khoảng thời gian ngắn",
+    "en": "in (d): innovation rates of a level firm and of a laggard, and the rate of copying; in step 5, $h$ is a short interval of time"
+   }
+  }
+ ],
+ "viz": "schumpeterian"
+}

@@ -1,0 +1,303 @@
+@@ id climate-growth | climate-growth | 2 | 2.5 | 10 | ramsey-equilibrium externalities-public-goods stochastic-bellman
+@@ title
+Khí hậu và tăng trưởng: thuế carbon tối ưu
+===
+Climate and growth: the optimal carbon tax
+@@ hook
+Muốn tính thuế carbon hôm nay, có cần dự báo công nghệ, dân số và giá dầu của ba thế kỷ tới không?
+===
+To set the carbon tax today, does one have to forecast technology, population and oil prices for the next three centuries?
+@@ intuition
+Một tấn carbon thải ra hôm nay làm giảm sản lượng ở mọi năm về sau. Thuế đúng là giá trị hiện tại của toàn bộ thiệt hại đó. Nhìn qua thì phải biết cả tương lai: nền kinh tế càng lớn, thiệt hại càng lớn.
+
+Nhưng người của tương lai giàu hơn cũng coi một đô la mất đi là nhỏ hơn. Với lợi ích loga và thiệt hại tính theo phần trăm sản lượng, hai lực này triệt nhau đúng bằng nhau. Thuế, tính theo phần của GDP hôm nay, chỉ còn phụ thuộc ba thứ: mức kiên nhẫn, thiệt hại phần trăm của mỗi đơn vị carbon, và carbon ở lại trong khí quyển bao lâu. Đây là kết quả của Golosov, Hassler, Krusell và Tsyvinski.
+===
+A ton of carbon emitted today lowers output in every later year. The right tax is the present value of all that damage. At first sight this needs knowledge of the whole future: the larger the economy, the larger the damage.
+
+But richer people in the future also value a lost dollar less. With log utility and damage that is a percentage of output, the two forces cancel exactly. The tax, as a share of today's GDP, then depends on only three things: patience, the percentage damage per unit of carbon, and how long carbon stays in the atmosphere. This is the result of Golosov, Hassler, Krusell and Tsyvinski.
+@@ def nền kinh tế | economy
+Thời gian rời rạc. $\max E_0\sum_t\beta^tu(C_t)$, $C_t+K_{t+1}=Y_t+(1-\delta)K_t$, $Y_t=F_t(K_t,N_t,E_t,S_t)$. $E_t$ là nhiên liệu hóa thạch, đo bằng lượng carbon. Nó là than, làm từ lao động: $E_t=A_{E,t}(1-N_t)$, tổng lao động là $1$. $S_t$ là carbon trong khí quyển và $\bar S$ là mức thời tiền công nghiệp.
+===
+Time is discrete. $\max E_0\sum_t\beta^tu(C_t)$, $C_t+K_{t+1}=Y_t+(1-\delta)K_t$, $Y_t=F_t(K_t,N_t,E_t,S_t)$. $E_t$ is fossil fuel, measured by its carbon content. It is coal, made from labor: $E_t=A_{E,t}(1-N_t)$, with total labor $1$. $S_t$ is carbon in the atmosphere and $\bar S$ its preindustrial level.
+@@ def chu trình carbon tuyến tính | linear carbon cycle
+$S_t-\bar S=\sum_{j\ge0}(1-d_j)E_{t-j}$, $d_j\in[0,1]$: sau $j$ thời kỳ còn lại phần $1-d_j$ của carbon đã thải. Dạng hai phần: $1-d_j=\varphi_L+(1-\varphi_L)\varphi_0(1-\varphi)^j$, với $\varphi_L$ ở lại mãi.
+===
+$S_t-\bar S=\sum_{j\ge0}(1-d_j)E_{t-j}$, $d_j\in[0,1]$: after $j$ periods the share $1-d_j$ of emitted carbon remains. The two-part form is $1-d_j=\varphi_L+(1-\varphi_L)\varphi_0(1-\varphi)^j$, where $\varphi_L$ stays for ever.
+@@ def thiệt hại ngoại ứng biên | marginal externality damage
+$$\Lambda_t=E_t\sum_{j\ge0}\beta^j\frac{u'(C_{t+j})}{u'(C_t)}\Big(-\frac{\partial F_{t+j}}{\partial S_{t+j}}\Big)(1-d_j).$$
+===
+$$\Lambda_t=E_t\sum_{j\ge0}\beta^j\frac{u'(C_{t+j})}{u'(C_t)}\Big(-\frac{\partial F_{t+j}}{\partial S_{t+j}}\Big)(1-d_j).$$
+@@ statement
+Chu trình carbon tuyến tính, $\beta\in(0,1)$, $u',\,-F_S\ge0$, các hàm khả vi.
+
+(a) **Quy tắc tối ưu.** Tại một phân bổ tối ưu ở phần trong mà tổng trong $\Lambda_t$ lấy đạo hàm từng số hạng được,
+$$\frac{\partial F_t}{\partial E_t}=\frac1{A_{E,t}}\frac{\partial F_t}{\partial N_t}+\Lambda_t :$$
+sản phẩm biên của than bằng chi phí khai thác cộng thiệt hại ngoại ứng biên.
+
+(b) **Công thức đóng.** Giả sử $u=\ln$, $F_t=e^{-\gamma_t(S_t-\bar S)}\tilde F_t(K_t,N_t,E_t)$ và $C_t/Y_t$ là một hằng số. Khi đó
+$$\frac{\Lambda_t}{Y_t}=\hat\Lambda_t:=E_t\sum_{j\ge0}\beta^j\gamma_{t+j}(1-d_j).$$
+Nếu thêm $E_t\gamma_{t+j}=\bar\gamma$ với mọi $j$ và chu trình có dạng hai phần:
+$$\hat\Lambda=\bar\gamma\Big[\frac{\varphi_L}{1-\beta}+\frac{(1-\varphi_L)\varphi_0}{1-(1-\varphi)\beta}\Big].$$
+Sản lượng, vốn, công nghệ và tiêu dùng tương lai không xuất hiện.
+
+(c) **Khi nào tỷ lệ tiết kiệm không đổi.** Trong (b), thêm $\delta=1$ và $\tilde F_t=A_tK_t^\alpha N_t^{1-\alpha-\nu}E_t^\nu$ với $\alpha,\nu>0$, $\alpha+\nu<1$. Các dãy $A_t,A_{E,t}>0$ và $\gamma_t>0$ ngoại sinh, có thể ngẫu nhiên, với $E_0\sum_t\beta^t\big(|\ln A_t|+|\ln A_{E,t}|+(1+t)\gamma_t\big)<\infty$, và tổng phát thải trước ngày $0$ hữu hạn. Khi đó kế hoạch tối ưu duy nhất có $K_{t+1}=\alpha\beta Y_t$, và $E_t$ là nghiệm duy nhất trong $(0,A_{E,t})$ của
+$$\frac\nu{E_t}-\frac{1-\alpha-\nu}{A_{E,t}-E_t}=\hat\Lambda_t.\qquad(*)$$
+Vậy $E_t<\nu/\hat\Lambda_t$ dù than rẻ tới đâu (khi $\hat\Lambda_t>0$).
+
+(d) **Thực thi.** Trong kinh tế của (c), hãng cạnh tranh và coi $S_t$ là cho trước, chính phủ đánh thuế $\theta_tY_t$ trên mỗi đơn vị carbon và hoàn lại trọn gói, $\theta_t\ge0$. Có một cân bằng với $K_{t+1}=\alpha\beta Y_t$ và $E_t$ là nghiệm của $(*)$ khi thay $\hat\Lambda_t$ bằng $\theta_t$. Với $\theta_t=\hat\Lambda_t$ cân bằng này là tối ưu. Với $\theta_t<\hat\Lambda_t$ ở mọi thời điểm nó phát thải nhiều hơn và phúc lợi thấp hơn. Không có thuế, $E_t=\frac\nu{1-\alpha}A_{E,t}$.
+
+(e) **Ngoài loga.** Giả sử $u$ có dạng CRRA với hệ số $\sigma$, $C_t/Y_t$ và $\gamma_t=\gamma$ không đổi, $Y_{t+1}=GY_t$, và $\tilde\beta=\beta G^{1-\sigma}<1$. Khi đó $\Lambda_t/Y_t$ là công thức ở (b) với $\tilde\beta$ thay cho $\beta$. Nó giảm theo $G$ khi $\sigma>1$, tăng khi $\sigma<1$.
+===
+The carbon cycle is linear, $\beta\in(0,1)$, $u',\,-F_S\ge0$, and all functions are differentiable.
+
+(a) **The optimal rule.** At an interior optimum at which the sum in $\Lambda_t$ can be differentiated term by term,
+$$\frac{\partial F_t}{\partial E_t}=\frac1{A_{E,t}}\frac{\partial F_t}{\partial N_t}+\Lambda_t :$$
+the marginal product of coal equals the cost of extraction plus the marginal externality damage.
+
+(b) **Closed form.** Suppose $u=\ln$, $F_t=e^{-\gamma_t(S_t-\bar S)}\tilde F_t(K_t,N_t,E_t)$ and $C_t/Y_t$ is constant. Then
+$$\frac{\Lambda_t}{Y_t}=\hat\Lambda_t:=E_t\sum_{j\ge0}\beta^j\gamma_{t+j}(1-d_j).$$
+If in addition $E_t\gamma_{t+j}=\bar\gamma$ for all $j$ and the cycle has the two-part form,
+$$\hat\Lambda=\bar\gamma\Big[\frac{\varphi_L}{1-\beta}+\frac{(1-\varphi_L)\varphi_0}{1-(1-\varphi)\beta}\Big].$$
+Future output, capital, technology and consumption do not appear.
+
+(c) **When the saving rate is constant.** In (b) let also $\delta=1$ and $\tilde F_t=A_tK_t^\alpha N_t^{1-\alpha-\nu}E_t^\nu$ with $\alpha,\nu>0$, $\alpha+\nu<1$. The sequences $A_t,A_{E,t}>0$ and $\gamma_t>0$ are exogenous, possibly random, with $E_0\sum_t\beta^t\big(|\ln A_t|+|\ln A_{E,t}|+(1+t)\gamma_t\big)<\infty$, and total emissions before date $0$ are finite. Then the unique optimal plan has $K_{t+1}=\alpha\beta Y_t$, and $E_t$ is the unique solution in $(0,A_{E,t})$ of
+$$\frac\nu{E_t}-\frac{1-\alpha-\nu}{A_{E,t}-E_t}=\hat\Lambda_t.\qquad(*)$$
+So $E_t<\nu/\hat\Lambda_t$ however cheap coal is (when $\hat\Lambda_t>0$).
+
+(d) **Implementation.** In the economy of (c), firms are competitive and take $S_t$ as given, and the government taxes each unit of carbon at $\theta_tY_t$ and rebates the revenue as a lump sum, $\theta_t\ge0$. There is an equilibrium with $K_{t+1}=\alpha\beta Y_t$ in which $E_t$ solves $(*)$ with $\theta_t$ in place of $\hat\Lambda_t$. With $\theta_t=\hat\Lambda_t$ this equilibrium is optimal. With $\theta_t<\hat\Lambda_t$ at all dates it has more emissions and lower welfare. Without a tax, $E_t=\frac\nu{1-\alpha}A_{E,t}$.
+
+(e) **Outside log utility.** Suppose $u$ is CRRA with coefficient $\sigma$, $C_t/Y_t$ and $\gamma_t=\gamma$ are constant, $Y_{t+1}=GY_t$, and $\tilde\beta=\beta G^{1-\sigma}<1$. Then $\Lambda_t/Y_t$ is the formula in (b) with $\tilde\beta$ in place of $\beta$. It falls in $G$ when $\sigma>1$ and rises when $\sigma<1$.
+@@ cond log | Lợi ích loga (cho (b), (c)) | Log utility (for (b), (c))
+@@ role
+Làm lợi ích biên giảm đúng tỷ lệ với tiêu dùng, nên triệt mức tăng của thiệt hại.
+===
+It makes marginal utility fall in exact proportion to consumption, which cancels the growth of the damage.
+@@ counter
+Theo (e) với $\beta=0{,}985^{10}$ mỗi thập kỷ, sản lượng tăng $1{,}5\%$ một năm và chu trình carbon ở phần Ứng dụng: $\sigma=2$ cho tỷ lệ thuế bằng $56\%$ mức loga, $\sigma=\tfrac12$ cho $177\%$. Nếu sản lượng không tăng, cả ba bằng nhau.
+===
+By (e) with $\beta=0.985^{10}$ per decade, output growth of $1.5\%$ a year and the carbon cycle of the Uses section: $\sigma=2$ gives a tax ratio equal to $56\%$ of the log value, $\sigma=\tfrac12$ gives $177\%$. If output does not grow, all three are equal.
+@@ weaker
+Công thức với $\tilde\beta$ ở (e) chính xác khi tăng trưởng và tỷ lệ tiết kiệm không đổi. Trong phần phân tích độ nhạy của bài báo gốc, nó xấp xỉ khá tốt thuế tối ưu cả khi hai điều này chỉ gần đúng.
+===
+The formula with $\tilde\beta$ in (e) is exact when growth and the saving rate are constant. In the sensitivity analysis of the original paper it approximates the optimal tax quite well even when these hold only roughly.
+@@ cond price | Carbon có giá bằng thiệt hại biên | Carbon has a price equal to its marginal damage
+@@ role
+Đưa thiệt hại vào quyết định của người đốt than.
+===
+It brings the damage into the decision of those who burn coal.
+@@ counter
+$\alpha=0{,}3$, $\nu=0{,}04$, $A_E=1750$, $\hat\Lambda=8{,}07\cdot10^{-5}$ trên mỗi tỷ tấn. Không có thuế: $E=100$ tỷ tấn carbon một thập kỷ. Tối ưu: $83{,}9$. Nếu $A_E$ tăng gấp mười: $1000$ so với $336$. Khi than rẻ dần, khoảng cách rộng ra.
+===
+$\alpha=0.3$, $\nu=0.04$, $A_E=1750$, $\hat\Lambda=8.07\cdot10^{-5}$ per billion tons. Without a tax $E=100$ billion tons of carbon a decade. The optimum is $83.9$. If $A_E$ is ten times larger: $1000$ against $336$. As coal gets cheaper the gap widens.
+@@ weaker
+Giấy phép phát thải được đấu giá, với tổng lượng bằng $E_t$ tối ưu, cho cùng phân bổ khi không có bất định trong thời kỳ. Khi có bất định về chi phí, thuế và hạn ngạch khác nhau (thẻ Ngoại ứng và hàng công, phần (e)).
+===
+Auctioned emission permits with a total equal to the optimal $E_t$ give the same allocation when there is no uncertainty within the period. With uncertain costs, taxes and quotas differ (card on externalities and public goods, part (e)).
+@@ cond - | $C_t/Y_t$ không đổi (cho (b)) | $C_t/Y_t$ is constant (for (b))
+@@ role
+Để $Y_{t+j}/C_{t+j}=Y_t/C_t$. Điều kiện (c) là một bộ giả thiết đủ.
+===
+It gives $Y_{t+j}/C_{t+j}=Y_t/C_t$. The assumptions in (c) are sufficient for it.
+@@ counter
+Khấu hao $65\%$ mỗi thập kỷ thay vì $100\%$, $\alpha=0{,}3$, vốn ban đầu bằng một phần tư mức dừng (bỏ qua ảnh hưởng của khí hậu lên vốn). $C/Y$ đi từ $0{,}723$ lên $0{,}760$, và $\Lambda_0/Y_0$ thấp hơn công thức $3{,}6\%$.
+===
+Depreciation of $65\%$ a decade instead of $100\%$, $\alpha=0.3$, initial capital a quarter of its steady state (ignoring the effect of climate on capital). $C/Y$ goes from $0.723$ to $0.760$, and $\Lambda_0/Y_0$ is $3.6\%$ below the formula.
+@@ weaker
+Sai số chỉ đến từ thay đổi của $C/Y$ theo thời gian. Trong ví dụ trên nó là vài phần trăm, và mất dần khi vốn tiến về trạng thái dừng.
+===
+The error comes only from changes of $C/Y$ over time. In the example above it is a few percent, and it fades as capital approaches its steady state.
+@@ cond - | Thiệt hại nhân với sản lượng, dạng mũ, và chu trình carbon tuyến tính | Damage multiplies output, is exponential, and the carbon cycle is linear
+@@ role
+Làm $-F_S=\gamma_tY_t$ và $\partial S_{t+j}/\partial E_t=1-d_j$, không phụ thuộc $S$.
+===
+It makes $-F_S=\gamma_tY_t$ and $\partial S_{t+j}/\partial E_t=1-d_j$, independent of $S$.
+@@ counter
+Thiệt hại dạng $e^{-\kappa(S-\bar S)^2}$: $-F_S/Y=2\kappa(S-\bar S)$. Khi $S-\bar S$ gấp đôi, thiệt hại biên trên sản lượng cũng gấp đôi, và thuế hôm nay phụ thuộc vào phát thải tương lai.
+===
+Damage of the form $e^{-\kappa(S-\bar S)^2}$: $-F_S/Y=2\kappa(S-\bar S)$. When $S-\bar S$ doubles, marginal damage relative to output doubles too, and today's tax depends on future emissions.
+@@ sketch
+(a) là một phép thử: thêm một chút than hôm nay, giữ nguyên vốn và than về sau. (b) thay lợi ích loga và thiệt hại mũ vào. (c) viết sản lượng theo loga: hàm mục tiêu tách thành một phần chỉ có tỷ lệ tiết kiệm và một phần chỉ có than. (d) so điều kiện của hãng với $(*)$.
+===
+(a) is a perturbation: a little more coal today, with capital and coal unchanged later. (b) substitutes log utility and exponential damage. (c) writes output in logs: the objective splits into a part with only the saving rate and a part with only coal. (d) compares the firms' conditions with $(*)$.
+@@ step 4
+**Bước 1.** (a).
+--
+Tại ngày $t$, chuyển $\epsilon/A_{E,t}$ lao động sang than, giữ nguyên mọi $K$ và mọi $E$ khác. $C_t$ đổi theo $F_E-F_N/A_E$ từ hai đầu vào. $S_{t+j}$ tăng $(1-d_j)\epsilon$ với mọi $j\ge0$, nên $C_{t+j}$ đổi thêm $\frac{\partial F_{t+j}}{\partial S_{t+j}}(1-d_j)$ trên mỗi đơn vị $\epsilon$. Phân bổ ở phần trong nên $\epsilon$ được phép mang hai dấu, và đạo hàm của lợi ích tại $\epsilon=0$ bằng $0$:
+$$u'(C_t)\Big(F_E-\frac{F_N}{A_E}\Big)+E_t\sum_{j\ge0}\beta^ju'(C_{t+j})\frac{\partial F_{t+j}}{\partial S_{t+j}}(1-d_j)=0 .$$
+Chia cho $u'(C_t)$.
+===
+**Step 1.** (a).
+--
+At date $t$ move $\epsilon/A_{E,t}$ units of labor into coal, keeping all $K$ and all other $E$ unchanged. $C_t$ changes by $F_E-F_N/A_E$ through the two inputs. $S_{t+j}$ rises by $(1-d_j)\epsilon$ for all $j\ge0$, so $C_{t+j}$ changes further by $\frac{\partial F_{t+j}}{\partial S_{t+j}}(1-d_j)$ per unit of $\epsilon$. The allocation is interior, so $\epsilon$ can have either sign, and the derivative of utility at $\epsilon=0$ is $0$:
+$$u'(C_t)\Big(F_E-\frac{F_N}{A_E}\Big)+E_t\sum_{j\ge0}\beta^ju'(C_{t+j})\frac{\partial F_{t+j}}{\partial S_{t+j}}(1-d_j)=0 .$$
+Divide by $u'(C_t)$.
+@@ step 1,3,4
+**Bước 2.** (b) và (e).
+--
+$-\frac{\partial F_{t+j}}{\partial S_{t+j}}=\gamma_{t+j}Y_{t+j}$. Với $u=\ln$, số hạng thứ $j$ là
+$$\beta^j\frac{C_t}{C_{t+j}}\gamma_{t+j}Y_{t+j}(1-d_j)=\beta^j\gamma_{t+j}(1-d_j)Y_t,$$
+vì $\frac{Y_{t+j}}{C_{t+j}}=\frac{Y_t}{C_t}$. Với dạng hai phần, cộng hai chuỗi hình học có công bội $\beta$ và $(1-\varphi)\beta$.
+
+Với CRRA, số hạng thứ $j$ là $\beta^jG^{-\sigma j}\gamma G^jY_t(1-d_j)=\tilde\beta^j\gamma(1-d_j)Y_t$. $\tilde\beta$ giảm theo $G$ khi và chỉ khi $\sigma>1$, và tổng tăng theo $\tilde\beta$.
+===
+**Step 2.** (b) and (e).
+--
+$-\frac{\partial F_{t+j}}{\partial S_{t+j}}=\gamma_{t+j}Y_{t+j}$. With $u=\ln$ the $j$-th term is
+$$\beta^j\frac{C_t}{C_{t+j}}\gamma_{t+j}Y_{t+j}(1-d_j)=\beta^j\gamma_{t+j}(1-d_j)Y_t,$$
+because $\frac{Y_{t+j}}{C_{t+j}}=\frac{Y_t}{C_t}$. With the two-part form, sum two geometric series with ratios $\beta$ and $(1-\varphi)\beta$.
+
+With CRRA utility the $j$-th term is $\beta^jG^{-\sigma j}\gamma G^jY_t(1-d_j)=\tilde\beta^j\gamma(1-d_j)Y_t$. $\tilde\beta$ falls in $G$ if and only if $\sigma>1$, and the sum increases in $\tilde\beta$.
+@@ step 1,3,4
+**Bước 3.** (c): tách bài toán.
+--
+Đặt $s_t=K_{t+1}/Y_t\in(0,1)$, $y_t=\ln Y_t$, và
+$$a_t=\ln A_t+(1-\alpha-\nu)\ln\Big(1-\frac{E_t}{A_{E,t}}\Big)+\nu\ln E_t-\gamma_t(S_t-\bar S).$$
+Khi đó $y_0=\alpha\ln K_0+a_0$ và $y_{t+1}=\alpha y_t+\alpha\ln s_t+a_{t+1}$. Nhân với $\beta^{t+1}$ và cộng lại:
+$$(1-\alpha\beta)\sum_t\beta^ty_t=\alpha\ln K_0+\sum_t\beta^ta_t+\alpha\beta\sum_t\beta^t\ln s_t .$$
+Với một kế hoạch bất kỳ, $\ln s_t\le0$ và $a_t\le|\ln A_t|+\nu|\ln A_{E,t}|$, nên phần dương của mọi số hạng có tổng kỳ vọng hữu hạn. Vì vậy được đổi thứ tự lấy tổng và kỳ vọng, với giá trị trong $[-\infty,\infty)$. Vì $\ln C_t=\ln(1-s_t)+y_t$, mục tiêu bằng một hằng số cộng
+$$E_0\sum_t\beta^t\Big[\ln(1-s_t)+\frac{\alpha\beta}{1-\alpha\beta}\ln s_t\Big]+\frac1{1-\alpha\beta}E_0\sum_t\beta^ta_t .$$
+Hai phần không chung biến chọn. Phần đầu lớn nhất, ở từng thời điểm, tại $s_t=\alpha\beta$, và chỉ tại đó.
+===
+**Step 3.** (c): splitting the problem.
+--
+Let $s_t=K_{t+1}/Y_t\in(0,1)$, $y_t=\ln Y_t$, and
+$$a_t=\ln A_t+(1-\alpha-\nu)\ln\Big(1-\frac{E_t}{A_{E,t}}\Big)+\nu\ln E_t-\gamma_t(S_t-\bar S).$$
+Then $y_0=\alpha\ln K_0+a_0$ and $y_{t+1}=\alpha y_t+\alpha\ln s_t+a_{t+1}$. Multiply by $\beta^{t+1}$ and add up:
+$$(1-\alpha\beta)\sum_t\beta^ty_t=\alpha\ln K_0+\sum_t\beta^ta_t+\alpha\beta\sum_t\beta^t\ln s_t .$$
+For any plan $\ln s_t\le0$ and $a_t\le|\ln A_t|+\nu|\ln A_{E,t}|$, so the positive parts of all terms have a finite expected sum. Sums and expectations can therefore be rearranged, with values in $[-\infty,\infty)$. Since $\ln C_t=\ln(1-s_t)+y_t$, the objective is a constant plus
+$$E_0\sum_t\beta^t\Big[\ln(1-s_t)+\frac{\alpha\beta}{1-\alpha\beta}\ln s_t\Big]+\frac1{1-\alpha\beta}E_0\sum_t\beta^ta_t .$$
+The two parts share no choice variable. The first is largest, date by date, at $s_t=\alpha\beta$ and only there.
+@@ step 1,3,4
+**Bước 4.** (c): than.
+--
+Mọi số hạng $\gamma_{t+j}(1-d_j)E_t$ không âm, nên đổi được thứ tự lấy tổng và kỳ vọng:
+$$E_0\sum_t\beta^t\gamma_t(S_t-\bar S)=E_0\sum_t\beta^tE_t\hat\Lambda_t+\text{const},$$
+trong đó hằng số đến từ phát thải trước ngày $0$. Vậy phần thứ hai của mục tiêu tách theo từng ngày: chọn $E_t$ để tối đa hóa
+$$\nu\ln E_t+(1-\alpha-\nu)\ln\Big(1-\frac{E_t}{A_{E,t}}\Big)-\hat\Lambda_tE_t .$$
+Hàm này lõm chặt và tiến về $-\infty$ ở hai đầu của $(0,A_{E,t})$, nên có đúng một điểm lớn nhất, cho bởi $(*)$. Giá trị lớn nhất không vượt $\nu|\ln A_{E,t}|$. Nó cũng không nhỏ hơn $-\nu|\ln A_{E,t}|-\nu\hat\Lambda_t-2$: thử $E_t=\frac12\min\{A_{E,t},1/\hat\Lambda_t\}$. Vì $E_0\sum_t\beta^t\hat\Lambda_t\le E_0\sum_t(1+t)\beta^t\gamma_t<\infty$, tổng tối ưu hữu hạn, nên kế hoạch khác (với xác suất dương) kém hơn hẳn. Vế trái của $(*)$ nhỏ hơn $\nu/E_t$, nên $E_t<\nu/\hat\Lambda_t$. Lập luận này không dùng (a) và cho tối ưu toàn cục, dù $e^{-\gamma S}$ không lõm theo $S$.
+===
+**Step 4.** (c): coal.
+--
+All terms $\gamma_{t+j}(1-d_j)E_t$ are nonnegative, so sums and expectations can be interchanged:
+$$E_0\sum_t\beta^t\gamma_t(S_t-\bar S)=E_0\sum_t\beta^tE_t\hat\Lambda_t+\text{const},$$
+where the constant comes from emissions before date $0$. So the second part of the objective splits by date: choose $E_t$ to maximize
+$$\nu\ln E_t+(1-\alpha-\nu)\ln\Big(1-\frac{E_t}{A_{E,t}}\Big)-\hat\Lambda_tE_t .$$
+This function is strictly concave and tends to $-\infty$ at both ends of $(0,A_{E,t})$, so it has exactly one maximizer, given by $(*)$. The maximum is at most $\nu|\ln A_{E,t}|$. It is also at least $-\nu|\ln A_{E,t}|-\nu\hat\Lambda_t-2$: try $E_t=\frac12\min\{A_{E,t},1/\hat\Lambda_t\}$. Since $E_0\sum_t\beta^t\hat\Lambda_t\le E_0\sum_t(1+t)\beta^t\gamma_t<\infty$, the optimal total is finite, so a plan that differs (with positive probability) is strictly worse. The left side of $(*)$ is below $\nu/E_t$, so $E_t<\nu/\hat\Lambda_t$. The argument does not use (a) and gives a global optimum, although $e^{-\gamma S}$ is not concave in $S$.
+@@ step 1,2,3
+**Bước 5.** (d).
+--
+Với $S_t$ cho trước, hãng hàng cuối cùng có lợi suất không đổi theo quy mô và hàm sản xuất lõm, nên điều kiện bậc nhất là đủ: tiền thuê vốn $\alpha\frac{Y_t}{K_t}$, lương $w_t=(1-\alpha-\nu)\frac{Y_t}{N_t}$, giá than $p_t=\nu\frac{Y_t}{E_t}$. Hãng than hòa vốn khi $p_t-\theta_tY_t=w_t/A_{E,t}$. Vì $A_{E,t}N_t=A_{E,t}-E_t$, chia cho $Y_t$ được $(*)$ với $\theta_t$. Vế trái của $(*)$ giảm chặt từ $+\infty$ xuống $-\infty$, nên có đúng một nghiệm.
+
+Thu nhập của hộ, gồm cả khoản hoàn thuế, bằng $Y_t$. Quy tắc $C_t=(1-\alpha\beta)Y_t$ thỏa phương trình Euler: $\beta E_t\big[\frac{C_t}{C_{t+1}}\alpha\frac{Y_{t+1}}{K_{t+1}}\big]=\frac{\alpha\beta Y_t}{K_{t+1}}=1$, và transversality vì $\beta^tK_{t+1}/C_t\to0$. Bài toán của hộ lõm, nên quy tắc này tối ưu.
+
+Với $\theta_t=\hat\Lambda_t$, cân bằng trùng kế hoạch ở (c). Với $\theta_t<\hat\Lambda_t$, $E_t$ lớn hơn. Tỷ lệ tiết kiệm như nhau, và hàm lõm chặt ở bước 4 nhỏ hơn giá trị lớn nhất của nó, nên phúc lợi thấp hơn. Đặt $\theta_t=0$ và giải được $E_t=\frac\nu{1-\alpha}A_{E,t}$.
+===
+**Step 5.** (d).
+--
+For given $S_t$ the final good firm has constant returns and a concave production function, so first-order conditions are sufficient: the rental of capital is $\alpha\frac{Y_t}{K_t}$, the wage $w_t=(1-\alpha-\nu)\frac{Y_t}{N_t}$, the price of coal $p_t=\nu\frac{Y_t}{E_t}$. Coal firms break even when $p_t-\theta_tY_t=w_t/A_{E,t}$. Since $A_{E,t}N_t=A_{E,t}-E_t$, dividing by $Y_t$ gives $(*)$ with $\theta_t$. The left side of $(*)$ falls strictly from $+\infty$ to $-\infty$, so there is exactly one solution.
+
+Household income, including the rebate, equals $Y_t$. The rule $C_t=(1-\alpha\beta)Y_t$ satisfies the Euler equation, $\beta E_t\big[\frac{C_t}{C_{t+1}}\alpha\frac{Y_{t+1}}{K_{t+1}}\big]=\frac{\alpha\beta Y_t}{K_{t+1}}=1$, and transversality because $\beta^tK_{t+1}/C_t\to0$. The household's problem is concave, so the rule is optimal.
+
+With $\theta_t=\hat\Lambda_t$ the equilibrium coincides with the plan in (c). With $\theta_t<\hat\Lambda_t$, $E_t$ is larger. The saving rate is the same, and the strictly concave function of step 4 is below its maximum, so welfare is lower. Setting $\theta_t=0$ and solving gives $E_t=\frac\nu{1-\alpha}A_{E,t}$.
+@@ use Golosov, Hassler, Krusell và Tsyvinski (2014) | Golosov, Hassler, Krusell and Tsyvinski (2014)
+Một thời kỳ là $10$ năm, $\varphi_L=0{,}2$, $\varphi_0=0{,}393$, $\varphi=0{,}0228$, $\bar\gamma=2{,}379\cdot10^{-5}$ trên mỗi tỷ tấn carbon, sản lượng thế giới $70$ nghìn tỷ đô la một năm. Công thức (b) cho khoảng $57$ đô la một tấn carbon khi chiết khấu $1{,}5\%$ một năm, và khoảng $496$ đô la khi chiết khấu $0{,}1\%$. Trong mô hình của họ có cả dầu và năng lượng sạch. Tỷ lệ thuế không đổi, vì các nguồn đó chỉ tác động qua $Y_t$. Lợi ích của chính sách đến gần như hoàn toàn từ than, không phải từ dầu.
+===
+A period is $10$ years, $\varphi_L=0.2$, $\varphi_0=0.393$, $\varphi=0.0228$, $\bar\gamma=2.379\cdot10^{-5}$ per billion tons of carbon, and world output is $70$ trillion dollars a year. Formula (b) gives about $57$ dollars per ton of carbon at a discount rate of $1.5\%$ a year, and about $496$ dollars at $0.1\%$. Their model also has oil and clean energy. The tax ratio is the same, because those sources matter only through $Y_t$. The gains from policy come almost entirely from coal, not from oil.
+@@ use Mô hình DICE, Nordhaus (2017) | The DICE model, Nordhaus (2017)
+DICE giải bằng số một mô hình cùng loại, với thiệt hại theo nhiệt độ, độ trễ của nhiệt độ và khấu hao vốn không hết. Phiên bản DICE-2016R cho chi phí xã hội của carbon khoảng $31$ đô la một tấn CO$_2$ cho năm 2015. Công thức (b) với chiết khấu $1{,}5\%$ cho $57/3{,}67\approx15{,}5$ đô la một tấn CO$_2$. Hai số khác nhau ở thiệt hại, mức GDP, chiết khấu và chu trình carbon, nên chỉ nên so từng giả thiết, không so một con số.
+===
+DICE solves numerically a model of the same kind, with damage as a function of temperature, lags in temperature and incomplete depreciation. The DICE-2016R version gives a social cost of carbon of about $31$ dollars per ton of CO$_2$ for 2015. Formula (b) with $1.5\%$ discounting gives $57/3.67\approx15.5$ dollars per ton of CO$_2$. The two differ in damage, GDP, discounting and the carbon cycle, so what should be compared is each assumption, not a single number.
+@@ pit
+**Nhầm tấn carbon với tấn CO$_2$.** Một tấn carbon ứng với $44/12=3{,}67$ tấn CO$_2$. Thuế $57$ đô la một tấn carbon là $15{,}5$ đô la một tấn CO$_2$. Nhầm đơn vị làm sai gần bốn lần.
+===
+**Mixing up tons of carbon and tons of CO$_2$.** One ton of carbon corresponds to $44/12=3.67$ tons of CO$_2$. A tax of $57$ dollars per ton of carbon is $15.5$ dollars per ton of CO$_2$. Getting the unit wrong is an error of almost four times.
+@@ pit
+**Cộng tiền thuê khan hiếm vào thuế.** Với dầu có trữ lượng hữu hạn, giá đã gồm giá trị khan hiếm (Hotelling). Chủ mỏ tự tính phần đó. Thuế chỉ sửa ngoại ứng $\Lambda_t$, không sửa sự khan hiếm.
+===
+**Adding the scarcity rent to the tax.** For oil in finite supply the price already contains the value of scarcity (Hotelling). The owner takes it into account. The tax corrects the externality $\Lambda_t$ only, not scarcity.
+@@ pit
+**Dùng công thức như một câu trả lời về thảm họa.** (b) cần thiệt hại biên không phụ thuộc $S$: không có điểm tới hạn. Weitzman (2009) lập luận rằng khi phân phối của thiệt hại cực lớn có đuôi dày, phần đuôi có thể chi phối cả hiệu ứng chiết khấu. Ở đây $\gamma_t$ có kỳ vọng hữu hạn, nên câu hỏi đó nằm ngoài mô hình, chứ không được mô hình trả lời.
+===
+**Using the formula as an answer about catastrophes.** (b) needs marginal damage that does not depend on $S$: there are no tipping points. Weitzman (2009) argues that when the distribution of extreme damage has a fat tail, the tail can dominate the effect of discounting. Here $\gamma_t$ has a finite expectation, so that question lies outside the model; the model does not answer it.
+@@ ex 1
+Dùng số ở phần Ứng dụng. (a) Tính $\hat\Lambda$ và thuế tính bằng đô la một tấn carbon và một tấn CO$_2$ khi $\beta=0{,}985^{10}$. (b) Bao nhiêu phần của thuế đến từ phần carbon ở lại mãi? (c) Lặp lại (a), (b) với $\beta=0{,}999^{10}$.
+===
+Use the numbers of the Uses section. (a) Compute $\hat\Lambda$ and the tax in dollars per ton of carbon and per ton of CO$_2$ when $\beta=0.985^{10}$. (b) What share of the tax comes from the part of carbon that stays for ever? (c) Repeat (a) and (b) with $\beta=0.999^{10}$.
+@@ hint
+Sản lượng một thời kỳ là $700$ nghìn tỷ đô la, và $\hat\Lambda$ tính trên mỗi tỷ tấn.
+===
+Output in one period is $700$ trillion dollars, and $\hat\Lambda$ is per billion tons.
+@@ sol
+(a) $\beta=0{,}8597$. Hai số hạng: $\frac{0{,}2}{0{,}1403}=1{,}425$ và $\frac{0{,}3144}{1-0{,}9772\cdot0{,}8597}=1{,}967$. Tổng $3{,}392$, $\hat\Lambda=8{,}07\cdot10^{-5}$. Thuế $8{,}07\cdot10^{-5}\cdot700\cdot10^{12}/10^9=56{,}5$ đô la một tấn carbon, $15{,}4$ đô la một tấn CO$_2$.
+
+(b) $1{,}425/3{,}392=42\%$.
+
+(c) $\beta=0{,}9900$: $20{,}1+9{,}7=29{,}8$, thuế $496$ đô la một tấn carbon, $135$ đô la một tấn CO$_2$. Phần ở lại mãi chiếm $68\%$: càng kiên nhẫn, carbon không bao giờ mất càng quan trọng.
+===
+(a) $\beta=0.8597$. The two terms are $\frac{0.2}{0.1403}=1.425$ and $\frac{0.3144}{1-0.9772\cdot0.8597}=1.967$. The sum is $3.392$, so $\hat\Lambda=8.07\cdot10^{-5}$. The tax is $8.07\cdot10^{-5}\cdot700\cdot10^{12}/10^9=56.5$ dollars per ton of carbon, $15.4$ dollars per ton of CO$_2$.
+
+(b) $1.425/3.392=42\%$.
+
+(c) $\beta=0.9900$: $20.1+9.7=29.8$, a tax of $496$ dollars per ton of carbon, $135$ dollars per ton of CO$_2$. The permanent part accounts for $68\%$: the more patient society is, the more the carbon that never leaves matters.
+@@ ex 2
+**Bất định và học hỏi.** Trong (c), $\gamma$ bằng $\gamma_H=2{,}046\cdot10^{-4}$ với xác suất $0{,}068$ và $\gamma_L=1{,}060\cdot10^{-5}$ với xác suất $0{,}932$, cố định mãi nhưng chỉ được biết từ ngày $T>0$. $\beta=0{,}985^{10}$. (a) Tìm thuế trước và sau ngày $T$. (b) Bất định về $\gamma$, giữ nguyên trung bình, có làm thuế trước ngày $T$ cao hơn không? Việc sắp biết sự thật có là lý do để chờ không? (c) Giả thiết nào tạo ra câu trả lời ở (b)?
+===
+**Uncertainty and learning.** In (c), $\gamma$ equals $\gamma_H=2.046\cdot10^{-4}$ with probability $0.068$ and $\gamma_L=1.060\cdot10^{-5}$ with probability $0.932$, fixed for ever but learned only at date $T>0$. $\beta=0.985^{10}$. (a) Find the tax before and after $T$. (b) Does uncertainty about $\gamma$, with the mean unchanged, make the tax before $T$ higher? Is the prospect of learning a reason to wait? (c) Which assumptions produce the answer in (b)?
+@@ hint
+Trước ngày $T$, $E_t\gamma_{t+j}$ là trung bình với mọi $j$.
+===
+Before $T$, $E_t\gamma_{t+j}$ is the mean for every $j$.
+@@ sol
+(a) Trung bình là $0{,}068\cdot2{,}046\cdot10^{-4}+0{,}932\cdot1{,}060\cdot10^{-5}=2{,}379\cdot10^{-5}$, nên thuế trước $T$ là $56{,}5$ đô la một tấn carbon ở GDP hiện nay. Từ $T$, thuế tỷ lệ với $\gamma$: khoảng $25$ đô la nếu thấp, khoảng $486$ đô la nếu cao, cũng ở GDP hiện nay.
+
+(b) Không, cả hai. $\hat\Lambda_t$ chỉ chứa trung bình. Kỳ vọng lặp cho $E_t\hat\Lambda_T=\hat\Lambda_t$ khi $t<T$, nên chính sách trước $T$ như thể $\gamma$ bằng trung bình chắc chắn.
+
+(c) Sau khi lấy loga, thiệt hại $\gamma_tS_t$ tuyến tính theo cả $\gamma$ và $S$, và than các ngày khác nhau không tương tác trong mục tiêu (bước 4). Với $\sigma\ne1$ hoặc thiệt hại biên tăng theo $S$, than hôm nay làm đổi thiệt hại biên của than ngày mai, và cả phương sai lẫn thời điểm biết sự thật đều có thể ảnh hưởng tới thuế.
+===
+(a) The mean is $0.068\cdot2.046\cdot10^{-4}+0.932\cdot1.060\cdot10^{-5}=2.379\cdot10^{-5}$, so the tax before $T$ is $56.5$ dollars per ton of carbon at current GDP. From $T$ on it is proportional to $\gamma$: about $25$ dollars if low, about $486$ dollars if high, again at current GDP.
+
+(b) No to both. $\hat\Lambda_t$ contains only the mean. Iterated expectations give $E_t\hat\Lambda_T=\hat\Lambda_t$ for $t<T$, so policy before $T$ is as if $\gamma$ were equal to its mean for sure.
+
+(c) In logs the damage $\gamma_tS_t$ is linear in both $\gamma$ and $S$, and coal at different dates does not interact in the objective (step 4). With $\sigma\ne1$ or marginal damage increasing in $S$, coal today changes the marginal damage of coal tomorrow, and both the variance and the date of learning can affect the tax.
+@@ ex 3
+**Hotelling và nghịch lý xanh.** Thay than bằng dầu: khai thác không tốn chi phí, trữ lượng $R_0$, $\sum_tE_t\le R_0$, và $N_t=1$. Các giả thiết khác như (c), không có bất định, $\hat\Lambda$ là hằng số. (a) Tìm đường khai thác tối ưu, và chứng minh dầu được dùng hết. (b) Với thuế $\theta_tY_t$, viết điều kiện của chủ mỏ và tìm đường khai thác cân bằng. (c) Giả sử thuế đủ thấp để dầu vẫn được dùng hết ($\mu>0$). Chứng minh: thuế với $\theta_t=\theta_0\beta^{-t}$, $\theta_0$ đủ nhỏ, không đổi gì; $\beta^t\theta_t$ giảm chặt thì hoãn khai thác; $\beta^t\theta_t$ tăng chặt thì $E_0$ cao hơn khi không có thuế. (d) Với $\nu=0{,}04$, $\beta=0{,}985^{10}$, $R_0=300$ tỷ tấn, so sánh $E_0$ khi không có thuế và khi có thuế tối ưu.
+===
+**Hotelling and the green paradox.** Replace coal by oil: extraction is free, reserves are $R_0$, $\sum_tE_t\le R_0$, and $N_t=1$. Other assumptions are as in (c), there is no uncertainty, and $\hat\Lambda$ is constant. (a) Find the optimal extraction path and show that all oil is used. (b) With a tax $\theta_tY_t$, write the condition of the owner of the oil and find equilibrium extraction. (c) Suppose that taxes are low enough for all oil to be used ($\mu>0$). Show: a tax with $\theta_t=\theta_0\beta^{-t}$, $\theta_0$ small enough, changes nothing; if $\beta^t\theta_t$ is strictly decreasing, extraction is postponed; if $\beta^t\theta_t$ is strictly increasing, $E_0$ is higher than without a tax. (d) With $\nu=0.04$, $\beta=0.985^{10}$, $R_0=300$ billion tons, compare $E_0$ without a tax and with the optimal tax.
+@@ hint
+Với lợi ích loga và $C_t/Y_t$ không đổi, một đơn vị hàng ở ngày $t$ có giá $\beta^tY_0/Y_t$ ở ngày $0$.
+===
+With log utility and constant $C_t/Y_t$, one unit of goods at date $t$ has the date $0$ price $\beta^tY_0/Y_t$.
+@@ sol
+(a) Theo bước 4, tối đa hóa $\sum_t\beta^t(\nu\ln E_t-\hat\Lambda E_t)$ với $\sum E_t\le R_0$: $\beta^t\big(\frac\nu{E_t}-\hat\Lambda\big)=\mu$, nên $E_t=\frac\nu{\hat\Lambda+\mu\beta^{-t}}$. Nếu $\mu=0$ thì $E_t=\nu/\hat\Lambda$ mãi và tổng vô hạn. Vậy $\mu>0$ và dầu được dùng hết: thuế không giữ dầu lại dưới đất, chỉ dời thời điểm.
+
+(b) Chủ mỏ bàng quan về ngày bán khi giá sau thuế, quy về ngày $0$, không đổi: $\beta^t\frac{Y_0}{Y_t}\big(\nu\frac{Y_t}{E_t}-\theta_tY_t\big)$ là hằng số. Vậy $\beta^t\big(\frac\nu{E_t}-\theta_t\big)=\mu$ và $E_t=\frac{\nu\beta^t}{\mu+x_t}$, $x_t=\beta^t\theta_t$, với $\sum E_t=R_0$ khi $\mu>0$. (Nếu $\sum_t\nu/\theta_t<R_0$ thì $\mu=0$, $E_t=\nu/\theta_t$: thuế rất cao để lại một phần dầu dưới đất.) Đặt $\theta_t=\hat\Lambda$ được (a). Không có thuế: $E_t=(1-\beta)\beta^tR_0$.
+
+(c) $\frac{E_t}{\beta^t}=\frac\nu{\mu+x_t}$ có trung bình theo trọng số $(1-\beta)\beta^t$ bằng $(1-\beta)R_0$ trong mọi trường hợp có $\mu>0$. Nếu $x_t=\theta_0$ là hằng số thì tỷ số không đổi, nên bằng $(1-\beta)R_0$: đường khai thác như cũ, và thuế chỉ lấy tiền thuê của chủ mỏ, miễn là $\mu=\frac\nu{(1-\beta)R_0}-\theta_0>0$. Nếu $x_t$ giảm chặt, tỷ số tăng chặt, nên tại $t=0$ nó dưới trung bình: $E_0$ thấp hơn. Nếu $x_t$ tăng chặt thì ngược lại: chủ mỏ chạy trước mức thuế sẽ nặng dần (Sinn 2008).
+
+(d) Không có thuế: $E_0=0{,}1403\cdot300=42{,}1$ tỷ tấn. Thuế tối ưu có $x_t=\hat\Lambda\beta^t$ giảm: $E_0=40{,}5$. Khác biệt nhỏ, vì tiền thuê khan hiếm lớn hơn thiệt hại nhiều. Với $\theta_t=5\cdot10^{-5}\cdot1{,}5^t$, tăng nhanh hơn $\beta^{-t}$: $E_0=55{,}4$.
+===
+(a) As in step 4, maximize $\sum_t\beta^t(\nu\ln E_t-\hat\Lambda E_t)$ subject to $\sum E_t\le R_0$: $\beta^t\big(\frac\nu{E_t}-\hat\Lambda\big)=\mu$, so $E_t=\frac\nu{\hat\Lambda+\mu\beta^{-t}}$. If $\mu=0$, then $E_t=\nu/\hat\Lambda$ for ever and the total is infinite. So $\mu>0$ and all oil is used: the tax does not keep oil in the ground, it only moves its use over time.
+
+(b) The owner is indifferent about the date of sale when the price after tax, valued at date $0$, is constant: $\beta^t\frac{Y_0}{Y_t}\big(\nu\frac{Y_t}{E_t}-\theta_tY_t\big)$ does not depend on $t$. So $\beta^t\big(\frac\nu{E_t}-\theta_t\big)=\mu$ and $E_t=\frac{\nu\beta^t}{\mu+x_t}$, $x_t=\beta^t\theta_t$, with $\sum E_t=R_0$ when $\mu>0$. (If $\sum_t\nu/\theta_t<R_0$, then $\mu=0$ and $E_t=\nu/\theta_t$: a very high tax leaves some oil in the ground.) Setting $\theta_t=\hat\Lambda$ gives (a). Without a tax, $E_t=(1-\beta)\beta^tR_0$.
+
+(c) $\frac{E_t}{\beta^t}=\frac\nu{\mu+x_t}$ has the same average $(1-\beta)R_0$ in all cases with $\mu>0$, with weights $(1-\beta)\beta^t$. If $x_t=\theta_0$ is constant, the ratio is constant and equals $(1-\beta)R_0$: extraction is unchanged, and the tax only takes the owner's rent, as long as $\mu=\frac\nu{(1-\beta)R_0}-\theta_0>0$. If $x_t$ is strictly decreasing, the ratio is strictly increasing, so at $t=0$ it is below average: $E_0$ is lower. If $x_t$ is strictly increasing, the reverse holds: owners run ahead of a tax that will get heavier (Sinn 2008).
+
+(d) Without a tax $E_0=0.1403\cdot300=42.1$ billion tons. The optimal tax has $x_t=\hat\Lambda\beta^t$, which decreases: $E_0=40.5$. The difference is small because the scarcity rent is much larger than the damage. With $\theta_t=5\cdot10^{-5}\cdot1.5^t$, which rises faster than $\beta^{-t}$, $E_0=55.4$.
+@@ note $\Lambda_t,\ \hat\Lambda_t$
+thiệt hại ngoại ứng biên của một đơn vị carbon, tính bằng hàng hóa, và tính theo phần của sản lượng
+===
+marginal externality damage of a unit of carbon, in goods and as a share of output
+@@ note $E_t$
+lượng nhiên liệu; khi đứng trước một biểu thức ngẫu nhiên, $E_t$ là kỳ vọng có điều kiện tại $t$
+===
+amount of fuel; in front of a random expression $E_t$ is the expectation conditional on date $t$
+@@ note $\nu,\ \gamma_t$
+số mũ của năng lượng trong sản xuất; phần sản lượng mất đi trên mỗi đơn vị carbon trong khí quyển
+===
+exponent of energy in production; share of output lost per unit of atmospheric carbon
+@@ src golosov-et-al-2014 | Proposition 1 and equations (11), (12) | - | 53 | 2.2 | verified
+@@ src golosov-et-al-2014 | Constant saving rate; tax levels and laissez-faire paths | - | 59 | 3, 5 | verified
+@@ src golosov-et-al-2014-supp | Accuracy of the formula with incomplete depreciation and CRRA utility | - | 15 | - | verified
+@@ src nordhaus-2017 | Social cost of carbon in DICE-2016R | - | - | Table 1 | verified
+@@ src weitzman-2009 | Abstract | - | - | - | verified
+@@ src sinn-2008 | Abstract | - | - | - | verified

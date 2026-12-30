@@ -1,0 +1,448 @@
+{
+ "id": "new-keynesian-phillips",
+ "layer": 2,
+ "module": "2.6",
+ "order": 4,
+ "title": {
+  "vi": "Đường Phillips New Keynesian",
+  "en": "The New Keynesian Phillips curve"
+ },
+ "hook": {
+  "vi": "Ngân hàng trung ương báo trước sẽ hạ lạm phát từ 1% một quý về 0 trong một năm, và mọi người tin. Nếu mỗi quý chỉ một phần tư số hãng đổi được giá, sản lượng sẽ giảm hay tăng?",
+  "en": "A central bank announces that inflation will fall from 1% a quarter to zero within a year, and everybody believes it. If only a quarter of firms can change their price in any quarter, does output fall or rise?"
+ },
+ "intuition": {
+  "vi": "Một hãng đổi được giá hôm nay không biết khi nào mới được đổi lại. Vì vậy hãng đặt giá theo trung bình của chi phí hiện tại và tương lai, không chỉ theo chi phí hôm nay. Lạm phát là dấu vết của những lần đặt giá ấy, nên nó phụ thuộc vào kỳ vọng.\n\nKhi lạm phát sắp giảm, các hãng đang đặt giá bớt tăng giá ngay từ bây giờ. Để lạm phát hôm nay vẫn đúng bằng mức đã công bố, cầu phải cao hơn bình thường. Trong mô hình này, giảm lạm phát được tin hoàn toàn đi kèm với sản lượng cao. Dữ liệu thường cho điều ngược lại, nên kết luận này là một bài kiểm tra khắt khe với giả thiết kỳ vọng hợp lý và tin tưởng hoàn toàn.\n\nGiá dính còn gây một thiệt hại nữa. Khi có lạm phát, các hãng giống hệt nhau bán với giá khác nhau, nên lao động bị phân bổ lệch. Thiệt hại này tỷ lệ với bình phương lạm phát.",
+  "en": "A firm that can change its price today does not know when it can do so again. It therefore sets a price that reflects an average of current and future costs, not only the cost of today. Inflation is the trace of these decisions, so it depends on expectations.\n\nWhen inflation is about to fall, the firms that are setting prices raise them by less already now. For inflation today still to equal the announced number, demand has to be higher than normal. In this model a fully believed disinflation comes with high output. The data usually show the opposite, which makes this a severe test of rational expectations and full credibility.\n\nSticky prices do further harm. With inflation, identical firms sell at different prices and labor is misallocated. The loss is proportional to the square of inflation."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hàng tổng hợp",
+    "en": "consumption bundle"
+   },
+   "text": {
+    "vi": "$C_t=\\Big(\\int_0^1C_t(i)^{\\frac{\\varepsilon-1}\\varepsilon}di\\Big)^{\\frac\\varepsilon{\\varepsilon-1}}$, $\\varepsilon>1$, và mức giá $P_t=\\Big(\\int_0^1P_t(i)^{1-\\varepsilon}di\\Big)^{\\frac1{1-\\varepsilon}}$. Hộ gia đình có lợi ích $E_0\\sum_t\\beta^t\\Big[\\frac{C_t^{1-\\sigma}}{1-\\sigma}-\\frac{N_t^{1+\\varphi}}{1+\\varphi}\\Big]$ ($\\ln C$ khi $\\sigma=1$), $\\sigma>0$, $\\varphi\\ge0$. Cung lao động: $W_t/P_t=C_t^\\sigma N_t^\\varphi$.",
+    "en": "$C_t=\\Big(\\int_0^1C_t(i)^{\\frac{\\varepsilon-1}\\varepsilon}di\\Big)^{\\frac\\varepsilon{\\varepsilon-1}}$ with $\\varepsilon>1$, and the price level is $P_t=\\Big(\\int_0^1P_t(i)^{1-\\varepsilon}di\\Big)^{\\frac1{1-\\varepsilon}}$. Households have utility $E_0\\sum_t\\beta^t\\Big[\\frac{C_t^{1-\\sigma}}{1-\\sigma}-\\frac{N_t^{1+\\varphi}}{1+\\varphi}\\Big]$ ($\\ln C$ if $\\sigma=1$), $\\sigma>0$, $\\varphi\\ge0$. Labor supply is $W_t/P_t=C_t^\\sigma N_t^\\varphi$."
+   }
+  },
+  {
+   "term": {
+    "vi": "giá Calvo",
+    "en": "Calvo pricing"
+   },
+   "text": {
+    "vi": "Hãng $i$ sản xuất $Y_t(i)=A_tN_t(i)$ và bán đúng lượng được cầu. Mỗi quý, mỗi hãng được đặt lại giá với xác suất $1-\\theta_p$, độc lập với mọi thứ khác. Hãng không được đặt lại giữ giá cũ. Vì được chọn ngẫu nhiên, phân phối giá trong nhóm giữ giá cũ trùng với phân phối giá của quý trước. $P_t^*$ là giá mà các hãng đặt lại trong quý $t$ chọn.",
+    "en": "Firm $i$ produces $Y_t(i)=A_tN_t(i)$ and sells whatever is demanded. Each quarter each firm can reset its price with probability $1-\\theta_p$, independently of everything else. A firm that cannot reset keeps its old price. Because the draw is random, the distribution of prices among firms that keep theirs is the distribution of the previous quarter. $P_t^*$ is the price chosen by firms that reset in quarter $t$."
+   }
+  },
+  {
+   "term": {
+    "vi": "chi phí biên và chênh lệch sản lượng",
+    "en": "marginal cost and the output gap"
+   },
+   "text": {
+    "vi": "Chi phí biên thực $mc_t=(1-\\tau)\\frac{W_t}{P_tA_t}$, với $\\tau$ là trợ cấp lao động. $Y_t^n$ là sản lượng khi mọi giá linh hoạt, $x_t=\\ln Y_t-\\ln Y_t^n$ là chênh lệch sản lượng. $\\pi_t=\\ln P_t-\\ln P_{t-1}$. Dấu mũ là độ lệch log khỏi trạng thái dừng có lạm phát $0$. $\\mathcal M=\\frac\\varepsilon{\\varepsilon-1}$.",
+    "en": "Real marginal cost is $mc_t=(1-\\tau)\\frac{W_t}{P_tA_t}$, where $\\tau$ is an employment subsidy. $Y_t^n$ is output when all prices are flexible, and $x_t=\\ln Y_t-\\ln Y_t^n$ is the output gap. $\\pi_t=\\ln P_t-\\ln P_{t-1}$. Hats are log deviations from the steady state with zero inflation. $\\mathcal M=\\frac\\varepsilon{\\varepsilon-1}$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "Cho $\\varepsilon>1$, $\\beta,\\theta_p\\in(0,1)$, thị trường hàng cân bằng $C_t(i)=Y_t(i)$. Ở (c), (d), (e), các cú sốc nhỏ và mọi biến ở gần trạng thái dừng có lạm phát $0$; dấu $\\simeq$ nghĩa là sai số thuộc bậc hai theo cỡ cú sốc.\n\n(a) **Cầu và giá linh hoạt.** Chi phí nhỏ nhất để có $C_t$ là $P_tC_t$, đạt khi $C_t(i)=\\big(P_t(i)/P_t\\big)^{-\\varepsilon}C_t$. Khi giá linh hoạt, mọi hãng đặt giá bằng $\\mathcal M$ lần chi phí biên danh nghĩa, nên $mc_t=1/\\mathcal M$ và $(Y_t^n)^{\\sigma+\\varphi}=\\dfrac{A_t^{1+\\varphi}}{\\mathcal M(1-\\tau)}$.\n\n(b) **Giá đặt lại.** Đặt $F_t=E_t\\sum_{k\\ge0}(\\beta\\theta_p)^kY_{t+k}^{1-\\sigma}P_{t+k}^{\\varepsilon-1}$ và $K_t=E_t\\sum_{k\\ge0}(\\beta\\theta_p)^kY_{t+k}^{1-\\sigma}P_{t+k}^{\\varepsilon}\\,mc_{t+k}$, giả sử hữu hạn và dương. Giá tối ưu là duy nhất: $P_t^*=\\mathcal M\\,K_t/F_t$.\n\n(c) **Đường Phillips.**\n$$\\pi_t\\simeq\\beta E_t\\pi_{t+1}+\\lambda\\,\\widehat{mc}_t,\\quad\\lambda=\\frac{(1-\\theta_p)(1-\\beta\\theta_p)}{\\theta_p};\\qquad\\widehat{mc}_t\\simeq(\\sigma+\\varphi)x_t,\\quad\\kappa=\\lambda(\\sigma+\\varphi).$$\nPhương trình tuyến tính có đúng một nghiệm bị chặn, $\\pi_t=\\kappa\\sum_{k\\ge0}\\beta^kE_tx_{t+k}$. Nếu $Y_t(i)=A_tN_t(i)^{1-\\alpha}$, $0\\le\\alpha<1$: $\\lambda$ nhân thêm $\\Theta=\\frac{1-\\alpha}{1-\\alpha+\\alpha\\varepsilon}$ và $\\kappa=\\lambda\\Theta\\big(\\sigma+\\frac{\\varphi+\\alpha}{1-\\alpha}\\big)$.\n\n(d) **Phân tán giá và phúc lợi.** $N_t=\\Delta_tY_t/A_t$ với $\\Delta_t=\\int_0^1\\big(P_t(i)/P_t\\big)^{-\\varepsilon}di\\ge1$, và $\\ln\\Delta_t=\\theta_p\\ln\\Delta_{t-1}+\\frac{\\varepsilon\\theta_p}{2(1-\\theta_p)}\\pi_t^2$ với sai số bậc ba, khi $\\ln\\Delta_{-1}$ thuộc bậc hai. Nếu $\\tau=\\frac1\\varepsilon$, tổng lợi ích thấp hơn mức hiệu quả một lượng bằng một hằng số dương nhân với\n$$\\tfrac12E_0\\sum_{t\\ge0}\\beta^t\\Big[\\pi_t^2+\\frac\\kappa\\varepsilon x_t^2\\Big],$$\ncộng một số hạng không phụ thuộc chính sách và sai số bậc ba.\n\n(e) **Rotemberg.** Nếu mọi hãng đổi được giá mỗi quý nhưng chịu chi phí $\\frac\\psi2\\big(\\frac{P_t(i)}{P_{t-1}(i)}-1\\big)^2Y_t$, thì ở cân bằng đối xứng $\\pi_t\\simeq\\beta E_t\\pi_{t+1}+\\frac{\\varepsilon-1}\\psi\\widehat{mc}_t$. Hai mô hình có cùng đường Phillips bậc nhất khi $\\psi=(\\varepsilon-1)/\\lambda$.",
+  "en": "Let $\\varepsilon>1$, $\\beta,\\theta_p\\in(0,1)$, and let goods markets clear, $C_t(i)=Y_t(i)$. In (c), (d) and (e) shocks are small and all variables stay near the steady state with zero inflation; $\\simeq$ means that the error is of second order in the size of the shocks.\n\n(a) **Demand and flexible prices.** The least cost of obtaining $C_t$ is $P_tC_t$, attained at $C_t(i)=\\big(P_t(i)/P_t\\big)^{-\\varepsilon}C_t$. With flexible prices every firm charges $\\mathcal M$ times nominal marginal cost, so $mc_t=1/\\mathcal M$ and $(Y_t^n)^{\\sigma+\\varphi}=\\dfrac{A_t^{1+\\varphi}}{\\mathcal M(1-\\tau)}$.\n\n(b) **Reset price.** Let $F_t=E_t\\sum_{k\\ge0}(\\beta\\theta_p)^kY_{t+k}^{1-\\sigma}P_{t+k}^{\\varepsilon-1}$ and $K_t=E_t\\sum_{k\\ge0}(\\beta\\theta_p)^kY_{t+k}^{1-\\sigma}P_{t+k}^{\\varepsilon}\\,mc_{t+k}$, assumed finite and positive. The optimal price is unique: $P_t^*=\\mathcal M\\,K_t/F_t$.\n\n(c) **Phillips curve.**\n$$\\pi_t\\simeq\\beta E_t\\pi_{t+1}+\\lambda\\,\\widehat{mc}_t,\\quad\\lambda=\\frac{(1-\\theta_p)(1-\\beta\\theta_p)}{\\theta_p};\\qquad\\widehat{mc}_t\\simeq(\\sigma+\\varphi)x_t,\\quad\\kappa=\\lambda(\\sigma+\\varphi).$$\nThe linear equation has exactly one bounded solution, $\\pi_t=\\kappa\\sum_{k\\ge0}\\beta^kE_tx_{t+k}$. If $Y_t(i)=A_tN_t(i)^{1-\\alpha}$, $0\\le\\alpha<1$, then $\\lambda$ is multiplied by $\\Theta=\\frac{1-\\alpha}{1-\\alpha+\\alpha\\varepsilon}$ and $\\kappa=\\lambda\\Theta\\big(\\sigma+\\frac{\\varphi+\\alpha}{1-\\alpha}\\big)$.\n\n(d) **Price dispersion and welfare.** $N_t=\\Delta_tY_t/A_t$ with $\\Delta_t=\\int_0^1\\big(P_t(i)/P_t\\big)^{-\\varepsilon}di\\ge1$, and $\\ln\\Delta_t=\\theta_p\\ln\\Delta_{t-1}+\\frac{\\varepsilon\\theta_p}{2(1-\\theta_p)}\\pi_t^2$ up to a third-order error when $\\ln\\Delta_{-1}$ is of second order. If $\\tau=\\frac1\\varepsilon$, total utility falls short of its efficient level by a positive constant times\n$$\\tfrac12E_0\\sum_{t\\ge0}\\beta^t\\Big[\\pi_t^2+\\frac\\kappa\\varepsilon x_t^2\\Big],$$\nplus a term independent of policy and a third-order error.\n\n(e) **Rotemberg.** If every firm can change its price each quarter at the cost $\\frac\\psi2\\big(\\frac{P_t(i)}{P_{t-1}(i)}-1\\big)^2Y_t$, then in a symmetric equilibrium $\\pi_t\\simeq\\beta E_t\\pi_{t+1}+\\frac{\\varepsilon-1}\\psi\\widehat{mc}_t$. The two models have the same first-order Phillips curve when $\\psi=(\\varepsilon-1)/\\lambda$."
+ },
+ "conditions": [
+  {
+   "viz_key": "sticky",
+   "cond": {
+    "vi": "Giá dính: $0<\\theta_p<1$",
+    "en": "Sticky prices: $0<\\theta_p<1$"
+   },
+   "role": {
+    "vi": "Làm cho mức giá không nhảy ngay tới chỗ mới, nên cầu tác động được tới sản lượng.",
+    "en": "It keeps the price level from jumping to its new position, so demand can move output."
+   },
+   "counterexample": {
+    "vi": "$\\beta=0{,}99$, $\\sigma=\\varphi=1$. Với $\\theta_p=0{,}75$: $\\lambda=0{,}0858$, $\\kappa=0{,}172$. Với $\\theta_p=0{,}1$: $\\lambda=8{,}11$, $\\kappa=16{,}2$. Khi $\\theta_p\\to0$, $\\kappa\\to\\infty$: mọi hãng đặt giá theo (a), $x_t=0$ dù lạm phát ra sao. Đường Phillips thẳng đứng.",
+    "en": "$\\beta=0.99$, $\\sigma=\\varphi=1$. With $\\theta_p=0.75$: $\\lambda=0.0858$, $\\kappa=0.172$. With $\\theta_p=0.1$: $\\lambda=8.11$, $\\kappa=16.2$. As $\\theta_p\\to0$, $\\kappa\\to\\infty$: every firm prices as in (a) and $x_t=0$ whatever inflation is. The Phillips curve is vertical."
+   },
+   "weaker": {
+    "vi": "Trong mô hình chi phí thực đơn, hãng tự chọn lúc đổi giá, và những hãng đổi là những hãng có giá lệch xa nhất. Với cùng tần suất đổi giá, tổng tác động của một cú sốc tiền tệ nhỏ lên sản lượng tỷ lệ với độ nhọn (kurtosis) của phân phối mức đổi giá: $6$ ở Calvo, $1$ ở Golosov–Lucas (Alvarez, Le Bihan và Lippi 2016). (Trích dẫn.)",
+    "en": "In menu cost models firms choose when to change prices, and those that do are the ones whose prices are furthest off. For a given frequency of price changes, the cumulated output effect of a small monetary shock is proportional to the kurtosis of the distribution of price changes: $6$ under Calvo, $1$ in Golosov–Lucas (Alvarez, Le Bihan and Lippi 2016). (Cited.)"
+   }
+  },
+  {
+   "viz_key": "forward",
+   "cond": {
+    "vi": "Hãng tối đa hóa giá trị hiện tại với kỳ vọng hợp lý",
+    "en": "Firms maximize present value with rational expectations"
+   },
+   "role": {
+    "vi": "Đưa $E_t\\pi_{t+1}$ vào đường Phillips. Đây là chỗ làm cho lời công bố có tác dụng.",
+    "en": "It puts $E_t\\pi_{t+1}$ into the Phillips curve. This is where announcements get their effect."
+   },
+   "counterexample": {
+    "vi": "Hãng ngoại suy: tin rằng lạm phát mãi bằng $\\pi_{t-1}$ và chi phí biên thực mãi như hôm nay. Khi đó $\\pi_t=\\frac{1-\\theta_p}{1-\\beta\\theta_p}\\pi_{t-1}+(1-\\theta_p)(\\sigma+\\varphi)x_t$. Với $\\theta_p=0{,}75$, $\\sigma=\\varphi=1$, hệ số là $0{,}971$ và $0{,}5$. Kế hoạch giảm lạm phát $1;\\,0{,}75;\\,0{,}5;\\,0{,}25;\\,0$ (% một quý) cần $x_t$ khoảng $-0{,}44\\%$ tới $-0{,}49\\%$ trong bốn quý $1$ đến $4$ (tới bậc nhất; nghiệm phi tuyến trong mô phỏng còn thấp hơn, vì phân tán giá). Với kỳ vọng hợp lý, cùng kế hoạch cho $x_t$ khoảng $+1{,}5\\%$ trong các quý $0$ đến $3$ (bài tập 2).",
+    "en": "Extrapolating firms believe that inflation will stay at $\\pi_{t-1}$ and real marginal cost at its value of today forever. Then $\\pi_t=\\frac{1-\\theta_p}{1-\\beta\\theta_p}\\pi_{t-1}+(1-\\theta_p)(\\sigma+\\varphi)x_t$. With $\\theta_p=0.75$ and $\\sigma=\\varphi=1$ the coefficients are $0.971$ and $0.5$. The disinflation plan $1,\\,0.75,\\,0.5,\\,0.25,\\,0$ (% per quarter) takes $x_t$ of about $-0.44\\%$ to $-0.49\\%$ in the four quarters $1$ to $4$ (to first order; the nonlinear solution in the simulation is lower still, because of price dispersion). Under rational expectations the same plan gives $x_t$ of about $+1.5\\%$ in quarters $0$ to $3$ (exercise 2)."
+   },
+   "weaker": {
+    "vi": "Galí và Gertler (1999) cho một phần hãng đặt giá theo quy tắc nhìn về quá khứ, phần còn lại nhìn về phía trước. Đường Phillips lai có cả $\\pi_{t-1}$ và $E_t\\pi_{t+1}$. (Trích dẫn.)",
+    "en": "Galí and Gertler (1999) let some firms use a backward-looking rule while the rest look forward. The hybrid Phillips curve has both $\\pi_{t-1}$ and $E_t\\pi_{t+1}$. (Cited.)"
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Lạm phát gần $0$ (cho (c), (d), (e))",
+    "en": "Inflation near $0$ (for (c), (d), (e))"
+   },
+   "role": {
+    "vi": "Chỉ quanh lạm phát $0$ thì đạo hàm bậc nhất của phân tán giá mới bằng $0$, và trọng số tương lai trong (b) mới đơn giản thành $(\\beta\\theta_p)^k$.",
+    "en": "Only around zero inflation is the first derivative of price dispersion zero, and only there do the weights on the future in (b) reduce to $(\\beta\\theta_p)^k$."
+   },
+   "counterexample": {
+    "vi": "$\\theta_p=0{,}75$, $\\varepsilon=6$, lạm phát không đổi $10\\%$ một năm. Phân tán giá dừng chính xác làm mất $4{,}6\\%$ lao động, còn công thức bậc hai cho $2{,}0\\%$. Khi giá tăng quá $4{,}9\\%$ một quý ($\\pi>\\frac16\\ln\\frac43=0{,}048$), $\\theta_pe^{\\varepsilon\\pi}>1$ và phân tán giá không có mức dừng hữu hạn.",
+    "en": "$\\theta_p=0.75$, $\\varepsilon=6$, constant inflation of $10\\%$ a year. Exact steady-state dispersion wastes $4.6\\%$ of labor, while the second-order formula gives $2.0\\%$. Once prices rise by more than $4.9\\%$ a quarter ($\\pi>\\frac16\\ln\\frac43=0.048$), $\\theta_pe^{\\varepsilon\\pi}>1$ and dispersion has no finite steady state."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Trợ cấp $\\tau=1/\\varepsilon$ (cho phần phúc lợi ở (d))",
+    "en": "Subsidy $\\tau=1/\\varepsilon$ (for the welfare part of (d))"
+   },
+   "role": {
+    "vi": "Khử chênh lệch độc quyền, nên sản lượng tự nhiên trùng với sản lượng hiệu quả và số hạng bậc nhất của $x_t$ biến mất.",
+    "en": "It removes the monopoly distortion, so natural output equals efficient output and the first-order term in $x_t$ vanishes."
+   },
+   "counterexample": {
+    "vi": "Không trợ cấp, $\\varepsilon=6$, $\\sigma=\\varphi=1$: ở trạng thái dừng, chi phí xã hội của một đơn vị sản lượng chỉ bằng $1-\\frac1\\varepsilon=\\frac56$ lợi ích biên của nó. Tăng $x_t$ thêm $1\\%$ có lợi khoảng $\\frac16\\cdot0{,}01=0{,}0017$ (theo tiêu dùng), lớn hơn nhiều số hạng bình phương $\\frac12\\cdot2\\cdot0{,}01^2=0{,}0001$. Hàm mất mát ở (d) không còn đúng.",
+    "en": "Without the subsidy, $\\varepsilon=6$ and $\\sigma=\\varphi=1$: in steady state the social cost of a unit of output is only $1-\\frac1\\varepsilon=\\frac56$ of its marginal utility. Raising $x_t$ by $1\\%$ gains about $\\frac16\\cdot0.01=0.0017$ (in units of consumption), far more than the square term $\\frac12\\cdot2\\cdot0.01^2=0.0001$. The loss function in (d) is no longer correct."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "(a) là bất đẳng thức Hölder. (b): lợi nhuận kỳ vọng chỉ phụ thuộc hai con số $F_t,K_t$ và có đúng một đỉnh. (c): khai triển bậc nhất điều kiện đặt giá và định nghĩa mức giá, rồi khử giá đặt lại. (d): viết lợi ích theo $x_t$ và $\\Delta_t$ mà không xấp xỉ, rồi khai triển tới bậc hai và cộng theo thời gian. (e): điều kiện bậc nhất của hãng, lấy ở cân bằng đối xứng.",
+  "en": "(a) is Hölder's inequality. (b): expected profit depends on only two numbers, $F_t$ and $K_t$, and has a single peak. (c): expand the pricing condition and the price index to first order and eliminate the reset price. (d): write utility exactly in terms of $x_t$ and $\\Delta_t$, expand to second order and sum over time. (e): the first-order condition of the firm at a symmetric equilibrium."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "Với mọi giỏ $C(\\cdot)$, bất đẳng thức Hölder với số mũ $\\frac\\varepsilon{\\varepsilon-1}$ và $\\varepsilon$ cho\n$$\\int C(i)^{\\frac{\\varepsilon-1}\\varepsilon}di=\\int\\big(P(i)C(i)\\big)^{\\frac{\\varepsilon-1}\\varepsilon}P(i)^{-\\frac{\\varepsilon-1}\\varepsilon}di\\le\\Big(\\int P(i)C(i)di\\Big)^{\\frac{\\varepsilon-1}\\varepsilon}\\Big(\\int P(i)^{1-\\varepsilon}di\\Big)^{\\frac1\\varepsilon}.$$\nNâng lên lũy thừa $\\frac\\varepsilon{\\varepsilon-1}$: $C\\le\\frac1P\\int P(i)C(i)di$. Dấu bằng khi và chỉ khi $P(i)C(i)$ tỷ lệ với $P(i)^{1-\\varepsilon}$, tức $C(i)=(P(i)/P)^{-\\varepsilon}C$. Hãng có giá linh hoạt đối diện cầu này, lợi nhuận tỷ lệ với $P(i)^{1-\\varepsilon}-\\Psi P(i)^{-\\varepsilon}$, $\\Psi$ là chi phí biên danh nghĩa. Đạo hàm là $P(i)^{-\\varepsilon-1}[\\varepsilon\\Psi-(\\varepsilon-1)P(i)]$, đổi dấu đúng một lần từ dương sang âm, tại $P(i)=\\mathcal M\\Psi$. Đây là công thức Lerner của thẻ Độc quyền nhóm với độ co giãn $\\varepsilon$ không đổi. Mọi hãng chọn cùng giá, nên $P=\\mathcal M\\Psi$, $mc=1/\\mathcal M$, $N=Y/A$. Thay $W/P=Y^\\sigma(Y/A)^\\varphi$ vào $mc=(1-\\tau)W/(PA)$ để có $Y^n$.",
+    "en": "For any bundle $C(\\cdot)$, Hölder's inequality with exponents $\\frac\\varepsilon{\\varepsilon-1}$ and $\\varepsilon$ gives\n$$\\int C(i)^{\\frac{\\varepsilon-1}\\varepsilon}di=\\int\\big(P(i)C(i)\\big)^{\\frac{\\varepsilon-1}\\varepsilon}P(i)^{-\\frac{\\varepsilon-1}\\varepsilon}di\\le\\Big(\\int P(i)C(i)di\\Big)^{\\frac{\\varepsilon-1}\\varepsilon}\\Big(\\int P(i)^{1-\\varepsilon}di\\Big)^{\\frac1\\varepsilon}.$$\nRaise to the power $\\frac\\varepsilon{\\varepsilon-1}$: $C\\le\\frac1P\\int P(i)C(i)di$. Equality holds if and only if $P(i)C(i)$ is proportional to $P(i)^{1-\\varepsilon}$, that is $C(i)=(P(i)/P)^{-\\varepsilon}C$. A firm with a flexible price faces this demand and has profit proportional to $P(i)^{1-\\varepsilon}-\\Psi P(i)^{-\\varepsilon}$, where $\\Psi$ is nominal marginal cost. The derivative is $P(i)^{-\\varepsilon-1}[\\varepsilon\\Psi-(\\varepsilon-1)P(i)]$, which changes sign exactly once, from positive to negative, at $P(i)=\\mathcal M\\Psi$. This is the Lerner formula of the card on oligopoly with a constant elasticity $\\varepsilon$. All firms choose the same price, so $P=\\mathcal M\\Psi$, $mc=1/\\mathcal M$ and $N=Y/A$. Substitute $W/P=Y^\\sigma(Y/A)^\\varphi$ in $mc=(1-\\tau)W/(PA)$ to obtain $Y^n$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b).",
+    "en": "**Step 2.** (b)."
+   },
+   "argument": {
+    "vi": "Giá đặt hôm nay chỉ có tác dụng ở quý $t+k$ nếu hãng chưa được đặt lại, xác suất $\\theta_p^k$. Một đồng ở quý $t+k$ có giá trị $\\beta^k\\big(\\frac{C_{t+k}}{C_t}\\big)^{-\\sigma}\\frac{P_t}{P_{t+k}}$ đồng hôm nay. Với $C=Y$ và cầu ở (a), phần giá trị hãng phụ thuộc vào $P$ là\n$$P_tY_t^\\sigma\\big[P^{1-\\varepsilon}F_t-P^{-\\varepsilon}K_t\\big].$$\nĐạo hàm của ngoặc vuông là $P^{-\\varepsilon-1}[\\varepsilon K_t-(\\varepsilon-1)PF_t]$: dương khi $P<\\mathcal MK_t/F_t$, âm khi $P$ lớn hơn. Vậy điểm đó là cực đại toàn cục duy nhất, không cần hàm lõm.",
+    "en": "The price set today matters in quarter $t+k$ only if the firm has not reset, which has probability $\\theta_p^k$. One unit of money in quarter $t+k$ is worth $\\beta^k\\big(\\frac{C_{t+k}}{C_t}\\big)^{-\\sigma}\\frac{P_t}{P_{t+k}}$ today. With $C=Y$ and the demand in (a), the part of the value of the firm that depends on $P$ is\n$$P_tY_t^\\sigma\\big[P^{1-\\varepsilon}F_t-P^{-\\varepsilon}K_t\\big].$$\nThe derivative of the bracket is $P^{-\\varepsilon-1}[\\varepsilon K_t-(\\varepsilon-1)PF_t]$: positive for $P<\\mathcal MK_t/F_t$ and negative for larger $P$. So that point is the unique global maximum, although the function need not be concave."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** Đường Phillips theo chi phí biên.",
+    "en": "**Step 3.** The Phillips curve in terms of marginal cost."
+   },
+   "argument": {
+    "vi": "Viết lại (b): $E_t\\sum_k(\\beta\\theta_p)^k\\omega_{t+k}\\Big[\\frac{P_t^*}{P_{t-1}}-\\mathcal M\\,mc_{t+k}\\frac{P_{t+k}}{P_{t-1}}\\Big]=0$ với $\\omega_{t+k}=Y_{t+k}^{1-\\sigma}(P_{t+k}/P_{t-1})^{\\varepsilon-1}$. Ở trạng thái dừng, ngoặc vuông bằng $0$, nên tới bậc nhất thay được $\\omega$ bằng hằng số. Đặt $z_t=\\ln P_t^*-\\ln P_{t-1}$, $p=\\ln P$:\n$$z_t\\simeq(1-\\beta\\theta_p)E_t\\sum_k(\\beta\\theta_p)^k\\big[\\widehat{mc}_{t+k}+p_{t+k}-p_{t-1}\\big]\\ \\Longrightarrow\\ z_t\\simeq(1-\\beta\\theta_p)\\widehat{mc}_t+\\pi_t+\\beta\\theta_pE_tz_{t+1}.$$\nĐịnh nghĩa mức giá và việc chọn hãng ngẫu nhiên cho $P_t^{1-\\varepsilon}=\\theta_pP_{t-1}^{1-\\varepsilon}+(1-\\theta_p)(P_t^*)^{1-\\varepsilon}$, nên $\\pi_t\\simeq(1-\\theta_p)z_t$. Thay $z_t=\\pi_t/(1-\\theta_p)$: $\\frac{\\theta_p}{1-\\theta_p}\\pi_t\\simeq(1-\\beta\\theta_p)\\widehat{mc}_t+\\frac{\\beta\\theta_p}{1-\\theta_p}E_t\\pi_{t+1}$. Nhân với $\\frac{1-\\theta_p}{\\theta_p}$.",
+    "en": "Rewrite (b) as $E_t\\sum_k(\\beta\\theta_p)^k\\omega_{t+k}\\Big[\\frac{P_t^*}{P_{t-1}}-\\mathcal M\\,mc_{t+k}\\frac{P_{t+k}}{P_{t-1}}\\Big]=0$ with $\\omega_{t+k}=Y_{t+k}^{1-\\sigma}(P_{t+k}/P_{t-1})^{\\varepsilon-1}$. In steady state the bracket is $0$, so to first order $\\omega$ can be replaced by a constant. Let $z_t=\\ln P_t^*-\\ln P_{t-1}$ and $p=\\ln P$:\n$$z_t\\simeq(1-\\beta\\theta_p)E_t\\sum_k(\\beta\\theta_p)^k\\big[\\widehat{mc}_{t+k}+p_{t+k}-p_{t-1}\\big]\\ \\Longrightarrow\\ z_t\\simeq(1-\\beta\\theta_p)\\widehat{mc}_t+\\pi_t+\\beta\\theta_pE_tz_{t+1}.$$\nThe definition of the price level and the random choice of firms give $P_t^{1-\\varepsilon}=\\theta_pP_{t-1}^{1-\\varepsilon}+(1-\\theta_p)(P_t^*)^{1-\\varepsilon}$, hence $\\pi_t\\simeq(1-\\theta_p)z_t$. Substitute $z_t=\\pi_t/(1-\\theta_p)$: $\\frac{\\theta_p}{1-\\theta_p}\\pi_t\\simeq(1-\\beta\\theta_p)\\widehat{mc}_t+\\frac{\\beta\\theta_p}{1-\\theta_p}E_t\\pi_{t+1}$. Multiply by $\\frac{1-\\theta_p}{\\theta_p}$."
+   },
+   "uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** Từ chi phí biên sang chênh lệch sản lượng, nghiệm nhìn về phía trước, và lợi suất giảm.",
+    "en": "**Step 4.** From marginal cost to the output gap, the forward solution, and decreasing returns."
+   },
+   "argument": {
+    "vi": "Cộng $N_t(i)=Y_t(i)/A_t$ theo $i$ và dùng cầu ở (a): $N_t=\\Delta_tY_t/A_t$. Vậy $mc_t=(1-\\tau)Y_t^{\\sigma+\\varphi}\\Delta_t^\\varphi A_t^{-1-\\varphi}$, và (a) cho đẳng thức chính xác $\\mathcal M\\,mc_t=e^{(\\sigma+\\varphi)x_t}\\Delta_t^\\varphi$. Theo (d), $\\ln\\Delta_t$ thuộc bậc hai, nên $\\widehat{mc}_t\\simeq(\\sigma+\\varphi)x_t$. Vì $0<\\beta<1$, phần (a) của thẻ Kỳ vọng hợp lý tuyến tính cho nghiệm bị chặn duy nhất.\n\nVới $Y=AN^{1-\\alpha}$, chi phí biên của hãng còn giữ giá $P_t^*$ ở quý $t+k$ bằng chi phí biên trung bình nhân $\\big(P_t^*/P_{t+k}\\big)^{-\\frac{\\alpha\\varepsilon}{1-\\alpha}}$. Trong ngoặc vuông của bước 3, vế giá nhân thêm $1+\\frac{\\alpha\\varepsilon}{1-\\alpha}=\\frac1\\Theta$ (cho cả $z_t$ và $p_{t+k}-p_{t-1}$), nên $\\widehat{mc}$ được nhân $\\Theta$. Đỉnh lợi nhuận vẫn duy nhất: đạo hàm tỷ lệ với $-(\\varepsilon-1)F+\\text{const}\\cdot P^{-1-\\frac{\\alpha\\varepsilon}{1-\\alpha}}$, giảm ngặt và đổi dấu một lần. Với $\\hat n\\simeq\\frac{\\hat y-\\hat a}{1-\\alpha}$, log chi phí biên là $\\sigma\\hat y+\\varphi\\hat n+\\frac{\\alpha\\hat y-\\hat a}{1-\\alpha}$, có hệ số theo $\\hat y$ là $\\sigma+\\frac{\\varphi+\\alpha}{1-\\alpha}$.",
+    "en": "Add $N_t(i)=Y_t(i)/A_t$ over $i$ and use the demand in (a): $N_t=\\Delta_tY_t/A_t$. So $mc_t=(1-\\tau)Y_t^{\\sigma+\\varphi}\\Delta_t^\\varphi A_t^{-1-\\varphi}$, and (a) gives the exact identity $\\mathcal M\\,mc_t=e^{(\\sigma+\\varphi)x_t}\\Delta_t^\\varphi$. By (d), $\\ln\\Delta_t$ is of second order, so $\\widehat{mc}_t\\simeq(\\sigma+\\varphi)x_t$. Since $0<\\beta<1$, part (a) of the card on linear rational expectations gives the unique bounded solution.\n\nWith $Y=AN^{1-\\alpha}$, the marginal cost of a firm that still charges $P_t^*$ in quarter $t+k$ is average marginal cost times $\\big(P_t^*/P_{t+k}\\big)^{-\\frac{\\alpha\\varepsilon}{1-\\alpha}}$. In the bracket of step 3 the price terms (both $z_t$ and $p_{t+k}-p_{t-1}$) are multiplied by $1+\\frac{\\alpha\\varepsilon}{1-\\alpha}=\\frac1\\Theta$, so $\\widehat{mc}$ is multiplied by $\\Theta$. Profit still has a single peak: its derivative is proportional to $-(\\varepsilon-1)F+\\text{const}\\cdot P^{-1-\\frac{\\alpha\\varepsilon}{1-\\alpha}}$, strictly decreasing with one sign change. With $\\hat n\\simeq\\frac{\\hat y-\\hat a}{1-\\alpha}$, log marginal cost is $\\sigma\\hat y+\\varphi\\hat n+\\frac{\\alpha\\hat y-\\hat a}{1-\\alpha}$, whose coefficient on $\\hat y$ is $\\sigma+\\frac{\\varphi+\\alpha}{1-\\alpha}$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** Phân tán giá.",
+    "en": "**Step 5.** Price dispersion."
+   },
+   "argument": {
+    "vi": "Đặt $s_i=(P(i)/P)^{1-\\varepsilon}$, $\\int s_idi=1$. Hàm $s\\mapsto s^{\\frac\\varepsilon{\\varepsilon-1}}$ lồi, nên theo Jensen $\\Delta=\\int s_i^{\\frac\\varepsilon{\\varepsilon-1}}di\\ge1$. Chia hai nhóm hãng, với $\\Pi=e^{\\pi_t}$ và $\\frac{P_t^*}{P_t}=\\Big(\\frac{1-\\theta_p\\Pi^{\\varepsilon-1}}{1-\\theta_p}\\Big)^{\\frac1{1-\\varepsilon}}$:\n$$\\Delta_t=\\theta_p\\Pi^\\varepsilon\\Delta_{t-1}+(1-\\theta_p)\\Big(\\frac{1-\\theta_p\\Pi^{\\varepsilon-1}}{1-\\theta_p}\\Big)^{\\frac\\varepsilon{\\varepsilon-1}}.$$\nTại $\\pi=0$, $\\Delta_{t-1}=1$, đạo hàm theo $\\pi$ là $\\varepsilon\\theta_p-\\varepsilon\\theta_p=0$, và đạo hàm bậc hai là $\\frac{\\varepsilon\\theta_p}{1-\\theta_p}$. Vì $\\ln\\Delta_{t-1}$ thuộc bậc hai, tích của nó với $\\pi_t$ thuộc bậc ba. Được công thức ở (d). Nhân $\\beta^t$ và cộng:\n$$\\sum_{t\\ge0}\\beta^t\\ln\\Delta_t=\\frac{\\theta_p\\ln\\Delta_{-1}}{1-\\beta\\theta_p}+\\frac{\\varepsilon}{2\\lambda}\\sum_{t\\ge0}\\beta^t\\pi_t^2.$$",
+    "en": "Let $s_i=(P(i)/P)^{1-\\varepsilon}$, so $\\int s_idi=1$. The function $s\\mapsto s^{\\frac\\varepsilon{\\varepsilon-1}}$ is convex, so by Jensen $\\Delta=\\int s_i^{\\frac\\varepsilon{\\varepsilon-1}}di\\ge1$. Split firms into two groups, with $\\Pi=e^{\\pi_t}$ and $\\frac{P_t^*}{P_t}=\\Big(\\frac{1-\\theta_p\\Pi^{\\varepsilon-1}}{1-\\theta_p}\\Big)^{\\frac1{1-\\varepsilon}}$:\n$$\\Delta_t=\\theta_p\\Pi^\\varepsilon\\Delta_{t-1}+(1-\\theta_p)\\Big(\\frac{1-\\theta_p\\Pi^{\\varepsilon-1}}{1-\\theta_p}\\Big)^{\\frac\\varepsilon{\\varepsilon-1}}.$$\nAt $\\pi=0$ and $\\Delta_{t-1}=1$ the derivative in $\\pi$ is $\\varepsilon\\theta_p-\\varepsilon\\theta_p=0$ and the second derivative is $\\frac{\\varepsilon\\theta_p}{1-\\theta_p}$. Since $\\ln\\Delta_{t-1}$ is of second order, its product with $\\pi_t$ is of third order. This is the formula in (d). Multiply by $\\beta^t$ and sum:\n$$\\sum_{t\\ge0}\\beta^t\\ln\\Delta_t=\\frac{\\theta_p\\ln\\Delta_{-1}}{1-\\beta\\theta_p}+\\frac{\\varepsilon}{2\\lambda}\\sum_{t\\ge0}\\beta^t\\pi_t^2.$$"
+   },
+   "uses": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** Hàm mất mát ở (d).",
+    "en": "**Step 6.** The loss function in (d)."
+   },
+   "argument": {
+    "vi": "Với $\\tau=\\frac1\\varepsilon$, $\\mathcal M(1-\\tau)=1$, nên $(Y_t^n)^{1-\\sigma}=(Y_t^n/A_t)^{1+\\varphi}=:q_t$, tức $Y_t^n$ tối đa hóa lợi ích trong quý. Lợi ích của quý trừ mức tối đa đó bằng đúng\n$$q_t\\Big[\\frac{e^{(1-\\sigma)x_t}-1}{1-\\sigma}-\\frac{e^{(1+\\varphi)x_t}\\Delta_t^{1+\\varphi}-1}{1+\\varphi}\\Big]=-q_t\\Big[\\frac{\\sigma+\\varphi}2x_t^2+\\ln\\Delta_t\\Big]+\\text{O}(3),$$\ntrong đó số hạng bậc nhất $x_t$ khử nhau ($\\sigma=1$: thay phân số đầu bằng $x_t$). Tới bậc hai, thay $q_t$ bằng giá trị dừng $q$. Cộng theo thời gian và dùng bước 5, tổng thiệt hại là $\\frac{q\\varepsilon}{2\\lambda}E_0\\sum_t\\beta^t\\big[\\pi_t^2+\\frac{\\lambda(\\sigma+\\varphi)}\\varepsilon x_t^2\\big]$ cộng số hạng chứa $\\ln\\Delta_{-1}$, vốn đã có trước ngày $0$.",
+    "en": "With $\\tau=\\frac1\\varepsilon$, $\\mathcal M(1-\\tau)=1$, so $(Y_t^n)^{1-\\sigma}=(Y_t^n/A_t)^{1+\\varphi}=:q_t$, which says that $Y_t^n$ maximizes utility within the quarter. The utility of the quarter minus that maximum is exactly\n$$q_t\\Big[\\frac{e^{(1-\\sigma)x_t}-1}{1-\\sigma}-\\frac{e^{(1+\\varphi)x_t}\\Delta_t^{1+\\varphi}-1}{1+\\varphi}\\Big]=-q_t\\Big[\\frac{\\sigma+\\varphi}2x_t^2+\\ln\\Delta_t\\Big]+\\text{O}(3),$$\nwhere the first-order terms $x_t$ cancel (for $\\sigma=1$ the first fraction is $x_t$). To second order $q_t$ can be replaced by its steady-state value $q$. Sum over time and use step 5: the total loss is $\\frac{q\\varepsilon}{2\\lambda}E_0\\sum_t\\beta^t\\big[\\pi_t^2+\\frac{\\lambda(\\sigma+\\varphi)}\\varepsilon x_t^2\\big]$ plus the term in $\\ln\\Delta_{-1}$, which is inherited at date $0$."
+   },
+   "uses": [
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 7.** (e).",
+    "en": "**Step 7.** (e)."
+   },
+   "argument": {
+    "vi": "Lấy đạo hàm giá trị hãng theo $P_t(i)$, rồi đặt $P_t(i)=P_t$ với mọi $i$ và chia cho $Y_t$, với $\\Pi_t=P_t/P_{t-1}$:\n$$(1-\\varepsilon)+\\varepsilon\\,mc_t-\\psi(\\Pi_t-1)\\Pi_t+\\psi\\beta E_t\\Big[\\Big(\\frac{C_{t+1}}{C_t}\\Big)^{-\\sigma}\\frac{Y_{t+1}}{Y_t}(\\Pi_{t+1}-1)\\Pi_{t+1}\\Big]=0.$$\nỞ trạng thái dừng $\\Pi=1$ và $\\varepsilon\\,mc=\\varepsilon-1$. Tới bậc nhất: $(\\varepsilon-1)\\widehat{mc}_t-\\psi\\pi_t+\\psi\\beta E_t\\pi_{t+1}\\simeq0$.",
+    "en": "Differentiate the value of the firm in $P_t(i)$, then set $P_t(i)=P_t$ for all $i$ and divide by $Y_t$, with $\\Pi_t=P_t/P_{t-1}$:\n$$(1-\\varepsilon)+\\varepsilon\\,mc_t-\\psi(\\Pi_t-1)\\Pi_t+\\psi\\beta E_t\\Big[\\Big(\\frac{C_{t+1}}{C_t}\\Big)^{-\\sigma}\\frac{Y_{t+1}}{Y_t}(\\Pi_{t+1}-1)\\Pi_{t+1}\\Big]=0.$$\nIn steady state $\\Pi=1$ and $\\varepsilon\\,mc=\\varepsilon-1$. To first order, $(\\varepsilon-1)\\widehat{mc}_t-\\psi\\pi_t+\\psi\\beta E_t\\pi_{t+1}\\simeq0$."
+   },
+   "uses": [
+    2,
+    3
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Hazell, Herreño, Nakamura và Steinsson (2022)",
+    "en": "Hazell, Herreño, Nakamura and Steinsson (2022)"
+   },
+   "where": {
+    "vi": "Dùng nghiệm nhìn về phía trước ở (c) để tách hai nguồn của lạm phát: chênh lệch sản lượng hiện tại và tương lai, và kỳ vọng dài hạn. Với dữ liệu các bang của Hoa Kỳ, độ dốc ước lượng (theo thất nghiệp) nhỏ, và đã nhỏ từ đầu thập niên 1980. Phần lớn cú giảm lạm phát khi đó được gán cho thay đổi kỳ vọng dài hạn, không phải cho một đường Phillips dốc.",
+    "en": "They use the forward solution in (c) to separate two sources of inflation: current and future slack, and long-run expectations. With data for states of the United States, the estimated slope (in terms of unemployment) is small and was already small in the early 1980s. Most of the fall in inflation at that time is attributed to a change in long-run expectations, not to a steep Phillips curve."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Golosov và Lucas (2007)",
+    "en": "Golosov and Lucas (2007)"
+   },
+   "where": {
+    "vi": "Thay giả thiết ngẫu nhiên của Calvo bằng chi phí đổi giá và cú sốc riêng của từng hãng. Trong mô hình hiệu chỉnh của họ, cú sốc tiền tệ không tạo ra tác động thực lớn hay kéo dài. Đây là lý do không nên đọc $\\theta_p$ như một hằng số có thể lấy thẳng từ tần suất đổi giá.",
+    "en": "They replace the random draw of Calvo by a cost of changing prices and shocks specific to each firm. In their calibrated model monetary shocks produce neither large nor lasting real effects. This is why $\\theta_p$ should not be read as a constant that can be taken straight from the frequency of price changes."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Ball (1994)",
+    "en": "Ball (1994)"
+   },
+   "where": {
+    "vi": "Cho thấy giảm lạm phát đủ nhanh nhưng được báo trước và được tin hoàn toàn có thể làm kinh tế bùng lên khi giá được đặt so le. Kết luận: giá dính một mình không giải thích được vì sao giảm lạm phát thường gây suy thoái.",
+    "en": "Shows that a fairly quick disinflation that is announced and fully believed can produce a boom when price setting is staggered. The conclusion is that sticky prices alone do not explain why disinflations are usually costly."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Đo chênh lệch sản lượng bằng độ lệch khỏi xu hướng.** $x_t$ so với sản lượng khi giá linh hoạt, mà mức này thay đổi mỗi khi năng suất đổi: $\\hat y^n_t=\\frac{1+\\varphi}{\\sigma+\\varphi}\\hat a_t$. Sau một cú tăng năng suất, sản lượng có thể ở trên xu hướng trong khi $x_t<0$.",
+   "en": "**Measuring the output gap as a deviation from trend.** $x_t$ is relative to output under flexible prices, which moves whenever productivity does: $\\hat y^n_t=\\frac{1+\\varphi}{\\sigma+\\varphi}\\hat a_t$. After a rise in productivity, output can be above trend while $x_t<0$."
+  },
+  {
+   "vi": "**Quên đơn vị của trọng số phúc lợi.** Với $\\theta_p=0{,}75$, $\\varepsilon=6$, $\\sigma=\\varphi=1$, trọng số $\\kappa/\\varepsilon=0{,}029$ đi với lạm phát *một quý*. Nếu đo lạm phát theo năm, $\\pi^{a}=4\\pi$, trọng số của $x_t^2$ là $16\\kappa/\\varepsilon=0{,}46$.",
+   "en": "**Forgetting the units of the welfare weight.** With $\\theta_p=0.75$, $\\varepsilon=6$ and $\\sigma=\\varphi=1$, the weight $\\kappa/\\varepsilon=0.029$ goes with *quarterly* inflation. If inflation is measured per year, $\\pi^{a}=4\\pi$, the weight on $x_t^2$ is $16\\kappa/\\varepsilon=0.46$."
+  },
+  {
+   "vi": "**Coi Rotemberg và Calvo là một.** Chúng trùng ở bậc nhất quanh lạm phát $0$, không trùng ở bậc hai. Với trợ cấp $\\tau=\\frac1\\varepsilon$ và $\\psi=(\\varepsilon-1)/\\lambda$, chi phí đổi giá $\\frac\\psi2\\pi_t^2$ cho lạm phát trọng số $(\\varepsilon-1)/\\lambda$, trong khi Calvo cho $\\varepsilon/\\lambda$.",
+   "en": "**Treating Rotemberg and Calvo as the same model.** They coincide to first order around zero inflation, not to second order. With the subsidy $\\tau=\\frac1\\varepsilon$ and $\\psi=(\\varepsilon-1)/\\lambda$, the adjustment cost $\\frac\\psi2\\pi_t^2$ gives inflation the weight $(\\varepsilon-1)/\\lambda$, while Calvo gives $\\varepsilon/\\lambda$."
+  }
+ ],
+ "prereqs": [
+  "linear-rational-expectations",
+  "oligopoly",
+  "homogeneous-functions"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$\\beta=0{,}99$, $\\theta_p=0{,}75$, $\\sigma=\\varphi=1$, $\\varepsilon=6$. (a) Trung bình một giá tồn tại bao nhiêu quý? (b) Tính $\\lambda$, $\\kappa$. (c) $\\widehat{mc}_t$ là AR(1) với hệ số $0{,}9$ và tăng $1\\%$. Lạm phát tăng bao nhiêu? So với hệ số $0{,}5$. (d) Với $\\alpha=\\frac13$, tính lại $\\kappa$.",
+    "en": "$\\beta=0.99$, $\\theta_p=0.75$, $\\sigma=\\varphi=1$, $\\varepsilon=6$. (a) How many quarters does a price last on average? (b) Compute $\\lambda$ and $\\kappa$. (c) $\\widehat{mc}_t$ is an AR(1) with coefficient $0.9$ and rises by $1\\%$. By how much does inflation rise? Compare with a coefficient of $0.5$. (d) Recompute $\\kappa$ for $\\alpha=\\frac13$."
+   },
+   "hints": [
+    {
+     "vi": "(c) $\\pi_t=\\lambda\\sum_k\\beta^kE_t\\widehat{mc}_{t+k}$.",
+     "en": "(c) $\\pi_t=\\lambda\\sum_k\\beta^kE_t\\widehat{mc}_{t+k}$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Phân phối hình học: $\\frac1{1-\\theta_p}=4$ quý.\n\n(b) $\\lambda=\\frac{0{,}25\\cdot0{,}2575}{0{,}75}=0{,}0858$, $\\kappa=2\\lambda=0{,}172$.\n\n(c) $\\pi_t=\\frac{\\lambda}{1-0{,}99\\rho}\\widehat{mc}_t$. Hệ số $0{,}9$: $0{,}79\\%$ một quý. Hệ số $0{,}5$: $0{,}17\\%$. Cùng chi phí hôm nay nhưng tương lai khác nhau.\n\n(d) $\\Theta=\\frac{2/3}{2/3+2}=0{,}25$, $\\sigma+\\frac{\\varphi+\\alpha}{1-\\alpha}=3$, nên $\\kappa=0{,}0858\\cdot0{,}25\\cdot3=0{,}064$. Hãng ngại tăng giá, vì bán ít đi thì chi phí biên của chính hãng cũng giảm.",
+    "en": "(a) A geometric distribution: $\\frac1{1-\\theta_p}=4$ quarters.\n\n(b) $\\lambda=\\frac{0.25\\cdot0.2575}{0.75}=0.0858$, $\\kappa=2\\lambda=0.172$.\n\n(c) $\\pi_t=\\frac{\\lambda}{1-0.99\\rho}\\widehat{mc}_t$. Coefficient $0.9$: $0.79\\%$ a quarter. Coefficient $0.5$: $0.17\\%$. The cost today is the same, the future is not.\n\n(d) $\\Theta=\\frac{2/3}{2/3+2}=0.25$ and $\\sigma+\\frac{\\varphi+\\alpha}{1-\\alpha}=3$, so $\\kappa=0.0858\\cdot0.25\\cdot3=0.064$. A firm hesitates to raise its price, because selling less also lowers its own marginal cost."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Giảm lạm phát.** Tới ngày $0$, lạm phát là $\\bar\\pi$ và được tin là không đổi. Ngày $0$ công bố, và mọi người tin, $\\pi_t=\\bar\\pi(1-t/T)$ với $0\\le t\\le T$, rồi bằng $0$. Dùng đường Phillips bậc nhất. (a) Tìm $x_t$. Chứng minh $x_t$ cao hơn mức $\\bar x$ ứng với lạm phát không đổi $\\bar\\pi$ khi $0\\le t<T$, nếu $T\\le\\frac\\beta{1-\\beta}$. (b) Tính tổng $x_t$ khi $\\beta\\to1$. (c) Tính số với $\\bar\\pi=1\\%$, $T=4$, tham số của bài 1. (d) Nếu công bố và thực hiện $\\pi_t=0$ ngay từ ngày $0$, sản lượng ra sao? Điều gì trong mô hình làm cho chuyện đó có thể xảy ra?",
+    "en": "**Disinflation.** Up to date $0$ inflation is $\\bar\\pi$ and expected to stay there. At date $0$ the path $\\pi_t=\\bar\\pi(1-t/T)$ for $0\\le t\\le T$, and $0$ afterwards, is announced and believed. Use the first-order Phillips curve. (a) Find $x_t$. Show that $x_t$ exceeds the level $\\bar x$ that goes with constant inflation $\\bar\\pi$ for $0\\le t<T$, if $T\\le\\frac\\beta{1-\\beta}$. (b) Find the sum of $x_t$ as $\\beta\\to1$. (c) Compute numbers for $\\bar\\pi=1\\%$, $T=4$ and the parameters of exercise 1. (d) If $\\pi_t=0$ is announced and carried out from date $0$ on, what happens to output? What in the model makes this possible?"
+   },
+   "hints": [
+    {
+     "vi": "$x_t=(\\pi_t-\\beta\\pi_{t+1})/\\kappa$ khi không có bất định.",
+     "en": "$x_t=(\\pi_t-\\beta\\pi_{t+1})/\\kappa$ when there is no uncertainty."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\pi_t-\\pi_{t+1}=\\bar\\pi/T$, nên $\\kappa x_t=(1-\\beta)\\pi_t+\\beta\\frac{\\bar\\pi}T$ với $t<T$, và $x_t=0$ từ $T$. Lạm phát không đổi cho $\\kappa\\bar x=(1-\\beta)\\bar\\pi$. Hiệu: $\\kappa(x_t-\\bar x)=\\frac{\\bar\\pi}T\\big[\\beta-(1-\\beta)t\\big]$. Biểu thức này dương khi $t<\\frac\\beta{1-\\beta}$, tức với $\\beta=0{,}99$ khi $t<99$. Với $T\\le99$, khẳng định đúng cho mọi $t<T$; với $T$ lớn hơn, các quý cuối có $x_t<\\bar x$, dù vẫn dương.\n\n(b) $\\kappa\\sum_{t<T}x_t\\to\\bar\\pi$: tổng là $\\bar\\pi/\\kappa$, không phụ thuộc $T$.\n\n(c) $x_0,\\dots,x_3=1{,}50;\\,1{,}49;\\,1{,}47;\\,1{,}46$ (%), tổng $5{,}9\\%$ của sản lượng một quý. Nghiệm phi tuyến trong mô phỏng cho $1{,}67\\%$ ở quý $0$.\n\n(d) $x_t=0$ mãi, so với $\\bar x=0{,}06\\%$ trước đó: gần như không mất gì, và bằng đúng $0$ khi $\\beta\\to1$. Mức giá bị dính nhưng *lạm phát* thì không: $\\pi_t$ là tổng của các $x$ tương lai, không mang quán tính của quá khứ, nên nhảy được ngay.",
+    "en": "(a) $\\pi_t-\\pi_{t+1}=\\bar\\pi/T$, so $\\kappa x_t=(1-\\beta)\\pi_t+\\beta\\frac{\\bar\\pi}T$ for $t<T$, and $x_t=0$ from $T$ on. Constant inflation gives $\\kappa\\bar x=(1-\\beta)\\bar\\pi$. The difference is $\\kappa(x_t-\\bar x)=\\frac{\\bar\\pi}T\\big[\\beta-(1-\\beta)t\\big]$. This is positive for $t<\\frac\\beta{1-\\beta}$, that is for $t<99$ when $\\beta=0.99$. For $T\\le99$ the claim holds for all $t<T$; for longer plans the last quarters have $x_t<\\bar x$, although still positive.\n\n(b) $\\kappa\\sum_{t<T}x_t\\to\\bar\\pi$: the sum is $\\bar\\pi/\\kappa$ and does not depend on $T$.\n\n(c) $x_0,\\dots,x_3=1.50,\\,1.49,\\,1.47,\\,1.46$ (%), a total of $5.9\\%$ of quarterly output. The nonlinear solution in the simulation gives $1.67\\%$ in quarter $0$.\n\n(d) $x_t=0$ forever, against $\\bar x=0.06\\%$ before: almost nothing is lost, and exactly nothing as $\\beta\\to1$. The price level is sticky but *inflation* is not: $\\pi_t$ is a sum of future gaps, carries no inertia from the past, and can jump at once."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Cú sốc chi phí đẩy từ đâu ra?** Cho độ co giãn $\\varepsilon_t$ biến động quanh $\\varepsilon$, $\\mu_t=\\ln\\frac{\\varepsilon_t}{\\varepsilon_t-1}$, $\\hat\\mu_t=\\mu_t-\\mu$, $\\tau=\\frac1\\varepsilon$ cố định. $y_t^e$ là sản lượng hiệu quả, $x_t^e=y_t-y_t^e$. (a) Chứng minh $\\pi_t\\simeq\\beta E_t\\pi_{t+1}+\\lambda(\\widehat{mc}_t+\\hat\\mu_t)$. (b) Viết theo $x_t^e$ và nhận dạng cú sốc $u_t$. (c) $\\varepsilon$ tạm giảm từ $6$ xuống $5$: tính $u_t$ và mức giảm của $y^n$, với tham số bài 1. (d) Vì sao không thể giữ cả $\\pi_t=0$ và $x^e_t=0$, dù giữ được cả $\\pi_t=0$ và $x_t=0$?",
+    "en": "**Where do cost-push shocks come from?** Let the elasticity $\\varepsilon_t$ fluctuate around $\\varepsilon$, $\\mu_t=\\ln\\frac{\\varepsilon_t}{\\varepsilon_t-1}$, $\\hat\\mu_t=\\mu_t-\\mu$, with $\\tau=\\frac1\\varepsilon$ fixed. $y_t^e$ is efficient output and $x_t^e=y_t-y_t^e$. (a) Show that $\\pi_t\\simeq\\beta E_t\\pi_{t+1}+\\lambda(\\widehat{mc}_t+\\hat\\mu_t)$. (b) Write it in terms of $x_t^e$ and identify the shock $u_t$. (c) $\\varepsilon$ falls temporarily from $6$ to $5$: compute $u_t$ and the fall in $y^n$ with the parameters of exercise 1. (d) Why is it impossible to keep both $\\pi_t=0$ and $x_t^e=0$, although $\\pi_t=0$ and $x_t=0$ are compatible?"
+   },
+   "hints": [
+    {
+     "vi": "Điều kiện bậc nhất ở bước 2 bây giờ có $\\varepsilon_{t+k}$ trong từng số hạng. Chia mỗi số hạng cho $\\varepsilon_{t+k}-1$ rồi đưa phần đó vào trọng số.",
+     "en": "The first-order condition of step 2 now has $\\varepsilon_{t+k}$ in each term. Divide each term by $\\varepsilon_{t+k}-1$ and move that factor into the weight."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Điều kiện bậc nhất: $E_t\\sum_k(\\beta\\theta_p)^k\\tilde\\omega_{t+k}\\big[P_t^*-e^{\\mu_{t+k}}mc_{t+k}P_{t+k}\\big]=0$, với $\\tilde\\omega$ gồm cả $\\varepsilon_{t+k}-1$. Ngoặc vuông bằng $0$ ở trạng thái dừng, nên tới bậc nhất $\\widehat{mc}_{t+k}$ ở bước 3 được thay bằng $\\widehat{mc}_{t+k}+\\hat\\mu_{t+k}$. Quy luật của mức giá: đạo hàm theo $\\varepsilon_t$ tại điểm mọi giá bằng nhau là $0$, nên $\\pi_t\\simeq(1-\\theta_p)z_t$ giữ nguyên. Phần còn lại như cũ.\n\n(b) Sản lượng hiệu quả thỏa $(Y^e)^{\\sigma+\\varphi}=A^{1+\\varphi}$, nên $\\widehat{mc}_t\\simeq(\\sigma+\\varphi)x_t^e$. Vậy $\\pi_t\\simeq\\beta E_t\\pi_{t+1}+\\kappa x_t^e+u_t$ với $u_t=\\lambda\\hat\\mu_t$.\n\n(c) $\\hat\\mu=\\ln\\frac{5/4}{6/5}=0{,}0408$, $u=0{,}0858\\cdot0{,}0408=0{,}0035$: $0{,}35\\%$ một quý. Khi giá linh hoạt $\\widehat{mc}=-\\hat\\mu$, nên $\\hat y^n=\\hat y^e-\\frac{\\hat\\mu}{\\sigma+\\varphi}$, thấp hơn $2{,}0\\%$.\n\n(d) $x_t=x_t^e+\\frac{\\hat\\mu_t}{\\sigma+\\varphi}$, nên $\\kappa x_t=\\kappa x_t^e+u_t$. Giữ $\\pi=0$ mọi lúc buộc $x_t=0$, tức $x_t^e=-\\frac{\\hat\\mu_t}{\\sigma+\\varphi}\\ne0$. Khi cú sốc là năng suất, $y^n$ và $y^e$ đi cùng nhau nên không có đánh đổi. Khi cú sốc làm hai mức đó tách nhau, giữ giá ổn định là giữ sản lượng ở một mức không hiệu quả. Phúc lợi phụ thuộc vào $x^e$ (thẻ Chính sách tiền tệ trong mô hình New Keynesian).",
+    "en": "(a) The first-order condition is $E_t\\sum_k(\\beta\\theta_p)^k\\tilde\\omega_{t+k}\\big[P_t^*-e^{\\mu_{t+k}}mc_{t+k}P_{t+k}\\big]=0$, where $\\tilde\\omega$ includes $\\varepsilon_{t+k}-1$. The bracket is $0$ in steady state, so to first order $\\widehat{mc}_{t+k}$ in step 3 is replaced by $\\widehat{mc}_{t+k}+\\hat\\mu_{t+k}$. The law of motion of the price level has a zero derivative in $\\varepsilon_t$ where all prices are equal, so $\\pi_t\\simeq(1-\\theta_p)z_t$ is unchanged. The rest is as before.\n\n(b) Efficient output satisfies $(Y^e)^{\\sigma+\\varphi}=A^{1+\\varphi}$, so $\\widehat{mc}_t\\simeq(\\sigma+\\varphi)x_t^e$. Hence $\\pi_t\\simeq\\beta E_t\\pi_{t+1}+\\kappa x_t^e+u_t$ with $u_t=\\lambda\\hat\\mu_t$.\n\n(c) $\\hat\\mu=\\ln\\frac{5/4}{6/5}=0.0408$ and $u=0.0858\\cdot0.0408=0.0035$, or $0.35\\%$ a quarter. With flexible prices $\\widehat{mc}=-\\hat\\mu$, so $\\hat y^n=\\hat y^e-\\frac{\\hat\\mu}{\\sigma+\\varphi}$, lower by $2.0\\%$.\n\n(d) $x_t=x_t^e+\\frac{\\hat\\mu_t}{\\sigma+\\varphi}$, so $\\kappa x_t=\\kappa x_t^e+u_t$. Keeping $\\pi=0$ at all times forces $x_t=0$, that is $x_t^e=-\\frac{\\hat\\mu_t}{\\sigma+\\varphi}\\ne0$. When the shock is to productivity, $y^n$ and $y^e$ move together and there is no trade-off. When a shock drives them apart, stable prices keep output at an inefficient level. Welfare depends on $x^e$ (card on monetary policy in the New Keynesian model)."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Lạm phát có quán tính không?** (a) $x_t$ là AR(1) với hệ số $\\rho_x\\in(0,1)$. Tương quan của $\\pi_t$ và $\\pi_{t-1}$ là bao nhiêu? (b) Bây giờ hãng không được đặt lại tự nâng giá theo $\\iota\\pi_{t-1}$, $\\iota\\in[0,1]$. Đặt $q_t=p_t-\\iota p_{t-1}$. Chứng minh $\\pi_t-\\iota\\pi_{t-1}\\simeq\\beta E_t(\\pi_{t+1}-\\iota\\pi_t)+\\kappa x_t$. (c) Với $x_t$ như (a) và $\\iota<1$, tìm tương quan bậc một của $\\pi_t$. Tính khi $\\rho_x=\\iota=0{,}5$.",
+    "en": "**Does inflation have inertia?** (a) $x_t$ is an AR(1) with coefficient $\\rho_x\\in(0,1)$. What is the correlation between $\\pi_t$ and $\\pi_{t-1}$? (b) Now firms that cannot reset raise their price by $\\iota\\pi_{t-1}$, $\\iota\\in[0,1]$. Let $q_t=p_t-\\iota p_{t-1}$. Show that $\\pi_t-\\iota\\pi_{t-1}\\simeq\\beta E_t(\\pi_{t+1}-\\iota\\pi_t)+\\kappa x_t$. (c) With $x_t$ as in (a) and $\\iota<1$, find the first-order autocorrelation of $\\pi_t$. Compute it for $\\rho_x=\\iota=0.5$."
+   },
+   "hints": [
+    {
+     "vi": "(b) Giá đặt ở $t$ trở thành $p_t^*+\\iota(p_{t+k-1}-p_{t-1})$ ở $t+k$. Viết mọi thứ theo $q$.",
+     "en": "(b) A price set at $t$ becomes $p_t^*+\\iota(p_{t+k-1}-p_{t-1})$ at $t+k$. Write everything in terms of $q$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $\\pi_t=\\frac{\\kappa}{1-\\beta\\rho_x}x_t$, nên tương quan là $\\rho_x$. Lạm phát chỉ thừa hưởng độ dai của $x$, không thêm chút nào.\n\n(b) Như bước 3, $p_t^*-\\iota p_{t-1}\\simeq(1-\\beta\\theta_p)E_t\\sum_k(\\beta\\theta_p)^k[\\widehat{mc}_{t+k}+q_{t+k}]$. Mức giá: $p_t\\simeq\\theta_p(p_{t-1}+\\iota\\pi_{t-1})+(1-\\theta_p)p_t^*$. Trừ $\\iota p_{t-1}$: $q_t\\simeq\\theta_pq_{t-1}+(1-\\theta_p)(p_t^*-\\iota p_{t-1})$. Đây đúng là hai phương trình của bước 3 với $q$ thay cho $p$ và $p_t^*-\\iota p_{t-1}$ thay cho giá đặt lại. Vậy $q_t-q_{t-1}=\\pi_t-\\iota\\pi_{t-1}$ thỏa đường Phillips cũ.\n\n(c) $\\pi_t-\\iota\\pi_{t-1}=\\frac{\\kappa}{1-\\beta\\rho_x}x_t$, nên $\\pi_t$ là AR(2) với hai nghiệm $\\iota,\\rho_x$ và nhiễu $e_t$: $\\pi_t=(\\iota+\\rho_x)\\pi_{t-1}-\\iota\\rho_x\\pi_{t-2}+e_t$. Nhân với $\\pi_{t-1}$ và lấy kỳ vọng: $r=(\\iota+\\rho_x)-\\iota\\rho_xr$, nên $r=\\frac{\\iota+\\rho_x}{1+\\iota\\rho_x}$. Với $0{,}5$ và $0{,}5$: $0{,}8$. Quán tính ở đây do quy tắc tự nâng giá đặt vào, và quy tắc đó làm mọi giá đổi mỗi quý, trái với dữ liệu vi mô về giá.",
+    "en": "(a) $\\pi_t=\\frac{\\kappa}{1-\\beta\\rho_x}x_t$, so the correlation is $\\rho_x$. Inflation inherits the persistence of $x$ and adds none.\n\n(b) As in step 3, $p_t^*-\\iota p_{t-1}\\simeq(1-\\beta\\theta_p)E_t\\sum_k(\\beta\\theta_p)^k[\\widehat{mc}_{t+k}+q_{t+k}]$. The price level is $p_t\\simeq\\theta_p(p_{t-1}+\\iota\\pi_{t-1})+(1-\\theta_p)p_t^*$. Subtract $\\iota p_{t-1}$: $q_t\\simeq\\theta_pq_{t-1}+(1-\\theta_p)(p_t^*-\\iota p_{t-1})$. These are the two equations of step 3 with $q$ in place of $p$ and $p_t^*-\\iota p_{t-1}$ in place of the reset price. So $q_t-q_{t-1}=\\pi_t-\\iota\\pi_{t-1}$ satisfies the old Phillips curve.\n\n(c) $\\pi_t-\\iota\\pi_{t-1}=\\frac{\\kappa}{1-\\beta\\rho_x}x_t$, so $\\pi_t$ is an AR(2) with roots $\\iota$ and $\\rho_x$ and noise $e_t$: $\\pi_t=(\\iota+\\rho_x)\\pi_{t-1}-\\iota\\rho_x\\pi_{t-2}+e_t$. Multiply by $\\pi_{t-1}$ and take expectations: $r=(\\iota+\\rho_x)-\\iota\\rho_xr$, hence $r=\\frac{\\iota+\\rho_x}{1+\\iota\\rho_x}$. With $0.5$ and $0.5$ this is $0.8$. The inertia is put in by the automatic price increases, a rule that makes every price change every quarter, against the evidence on individual prices."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "sims-nk-notes",
+   "ch": "",
+   "section": "3.1, 3.5, 7",
+   "result": "Demand and price index; reset price; linearized Phillips curve",
+   "pdf_page": 4,
+   "printed_page": 4,
+   "status": "verified"
+  },
+  {
+   "source_id": "oh-2025",
+   "ch": "",
+   "section": "2",
+   "result": "Calvo and Rotemberg: equal Phillips curves, eq. (4); welfare weights, eq. (5) to (7)",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "alvarez-lebihan-lippi-2016",
+   "ch": "",
+   "section": "4.1",
+   "result": "Proposition 7 (kurtosis over frequency)",
+   "pdf_page": null,
+   "printed_page": 32,
+   "status": "verified"
+  },
+  {
+   "source_id": "hazell-et-al-2022",
+   "ch": "",
+   "section": "",
+   "result": "Abstract; Table I",
+   "pdf_page": null,
+   "printed_page": 1299,
+   "status": "verified"
+  },
+  {
+   "source_id": "ball-1994",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "golosov-lucas-2007",
+   "ch": "",
+   "section": "Abstract",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "calvo-1983",
+   "ch": "",
+   "section": "",
+   "result": "Staggered price setting",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  },
+  {
+   "source_id": "gali-gertler-1999",
+   "ch": "",
+   "section": "",
+   "result": "Hybrid Phillips curve",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\theta_p$",
+   "meaning": {
+    "vi": "xác suất một hãng không được đặt lại giá trong một quý; tài liệu thường viết $\\theta$",
+    "en": "probability that a firm cannot reset its price in a quarter; the literature often writes $\\theta$"
+   }
+  },
+  {
+   "symbol": "$\\lambda,\\ \\kappa$",
+   "meaning": {
+    "vi": "độ dốc của đường Phillips theo chi phí biên và theo chênh lệch sản lượng; ở thẻ này $\\lambda$ không phải nhân tử",
+    "en": "slopes of the Phillips curve in marginal cost and in the output gap; in this card $\\lambda$ is not a multiplier"
+   }
+  },
+  {
+   "symbol": "$\\varphi$",
+   "meaning": {
+    "vi": "nghịch đảo độ co giãn Frisch của cung lao động",
+    "en": "inverse Frisch elasticity of labor supply"
+   }
+  }
+ ],
+ "viz": "new-keynesian-phillips"
+}

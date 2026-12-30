@@ -80,6 +80,116 @@
 "status": "to_check"
 },
 {
+"card": "ak-human-capital",
+"source_id": "acemoglu-growth-l7",
+"ch": "",
+"section": "slides 8, 13, 32, 37",
+"result": "AK model and taxes; Romer 1986: equilibrium and Pareto optimal growth",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "lucas-1988",
+"ch": "",
+"section": "4",
+"result": "Equations (21), (24), (26); calibration and table of efficient growth rates",
+"pdf_page": null,
+"printed_page": 22,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "rebelo-1991",
+"ch": "",
+"section": "III.3",
+"result": "A core of capital goods produced without nonreproducible factors",
+"pdf_page": null,
+"printed_page": 26,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "king-rebelo-1990",
+"ch": "",
+"section": "II",
+"result": "Growth effects of a rise of the income tax from 20 to 30 percent",
+"pdf_page": null,
+"printed_page": 8,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "jones-1995-qje",
+"ch": "",
+"section": "",
+"result": "Rejection of AK models with investment and growth series",
+"pdf_page": null,
+"printed_page": 509,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "barro-1990",
+"ch": "",
+"section": "I",
+"result": "Growth-maximizing and welfare-maximizing size of government",
+"pdf_page": null,
+"printed_page": 109,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "jones-manuelli-1990",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "ramey-ramey-1995",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "aghion-howitt-ch2",
+"ch": "",
+"section": "2.1, 2.2",
+"result": "Frankel's model: knowledge spillovers and the condition that gives AK",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "ak-human-capital",
+"source_id": "romer-1986",
+"ch": "",
+"section": "",
+"result": "Increasing returns with externalities",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "ak-human-capital",
+"source_id": "barlevy-2004",
+"ch": "",
+"section": "",
+"result": "Diminishing returns to investment",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "arrow-debreu-securities",
 "source_id": "echenique-ge",
 "ch": "",
@@ -940,6 +1050,66 @@
 "status": "to_check"
 },
 {
+"card": "climate-growth",
+"source_id": "golosov-et-al-2014",
+"ch": "",
+"section": "2.2",
+"result": "Proposition 1 and equations (11), (12)",
+"pdf_page": null,
+"printed_page": 53,
+"status": "verified"
+},
+{
+"card": "climate-growth",
+"source_id": "golosov-et-al-2014",
+"ch": "",
+"section": "3, 5",
+"result": "Constant saving rate; tax levels and laissez-faire paths",
+"pdf_page": null,
+"printed_page": 59,
+"status": "verified"
+},
+{
+"card": "climate-growth",
+"source_id": "golosov-et-al-2014-supp",
+"ch": "",
+"section": "",
+"result": "Accuracy of the formula with incomplete depreciation and CRRA utility",
+"pdf_page": null,
+"printed_page": 15,
+"status": "verified"
+},
+{
+"card": "climate-growth",
+"source_id": "nordhaus-2017",
+"ch": "",
+"section": "Table 1",
+"result": "Social cost of carbon in DICE-2016R",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "climate-growth",
+"source_id": "weitzman-2009",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "climate-growth",
+"source_id": "sinn-2008",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
 "card": "commodity-taxation",
 "source_id": "werning-linear-tax",
 "ch": "",
@@ -1385,6 +1555,76 @@
 "ch": "",
 "section": "5.C, 5.E",
 "result": "Propositions 5.C.2, 5.E.1",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "dmp",
+"source_id": "rogerson-shimer-wright-2005",
+"ch": "",
+"section": "4.3, 8.1, 8.2",
+"result": "Free entry and bargaining, eq. (34) to (39); Hosios condition and competitive search",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "dmp",
+"source_id": "hosios-1990",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 279,
+"status": "verified"
+},
+{
+"card": "dmp",
+"source_id": "pissarides-2009",
+"ch": "",
+"section": "",
+"result": "Elasticity formula, eq. (31); fixed matching cost, eq. (34); Shimer's 1.71 and the ratio 19.1",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "dmp",
+"source_id": "hall-2005",
+"ch": "",
+"section": "",
+"result": "Any wage in the bargaining set is an equilibrium",
+"pdf_page": null,
+"printed_page": 53,
+"status": "verified"
+},
+{
+"card": "dmp",
+"source_id": "hagedorn-manovskii-2008",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": 1692,
+"status": "verified"
+},
+{
+"card": "dmp",
+"source_id": "shimer-2005",
+"ch": "",
+"section": "",
+"result": "Volatility of tightness and calibration",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "dmp",
+"source_id": "pissarides",
+"ch": "",
+"section": "1",
+"result": "Chapter 1",
 "pdf_page": null,
 "printed_page": null,
 "status": "to_check"
@@ -3410,6 +3650,76 @@
 "status": "to_check"
 },
 {
+"card": "mccall-search",
+"source_id": "rogerson-shimer-wright-2005",
+"ch": "",
+"section": "2, 3.2.1, 7.3",
+"result": "Reservation wage, eq. (2) to (4); search on the job, eq. (19); wage posting, eq. (84) to (86)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "mccall-search",
+"source_id": "quantecon-mccall",
+"ch": "",
+"section": "The Optimal Policy",
+"result": "Bellman equation and reservation wage",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "mccall-search",
+"source_id": "hornstein-krusell-violante-2011",
+"ch": "",
+"section": "",
+"result": "Mean-min ratio, eq. (2); baseline 1.046, eq. (3)",
+"pdf_page": null,
+"printed_page": 2877,
+"status": "verified"
+},
+{
+"card": "mccall-search",
+"source_id": "shimer-werning-2007",
+"ch": "",
+"section": "",
+"result": "Proposition 1 (after-tax reservation wage)",
+"pdf_page": null,
+"printed_page": 7,
+"status": "verified"
+},
+{
+"card": "mccall-search",
+"source_id": "rothschild-1974-summary",
+"ch": "",
+"section": "",
+"result": "The reservation price property may fail; Dirichlet priors",
+"pdf_page": null,
+"printed_page": 294,
+"status": "verified"
+},
+{
+"card": "mccall-search",
+"source_id": "mccall-1970",
+"ch": "",
+"section": "",
+"result": "Reservation wage",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "mccall-search",
+"source_id": "burdett-mortensen-1998",
+"ch": "",
+"section": "",
+"result": "Equilibrium wage distribution",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "mean-variance-capm",
 "source_id": "kwok-math4512-3",
 "ch": "",
@@ -4068,6 +4378,166 @@
 "pdf_page": null,
 "printed_page": 27,
 "status": "to_check"
+},
+{
+"card": "new-keynesian-phillips",
+"source_id": "sims-nk-notes",
+"ch": "",
+"section": "3.1, 3.5, 7",
+"result": "Demand and price index; reset price; linearized Phillips curve",
+"pdf_page": 4,
+"printed_page": 4,
+"status": "verified"
+},
+{
+"card": "new-keynesian-phillips",
+"source_id": "oh-2025",
+"ch": "",
+"section": "2",
+"result": "Calvo and Rotemberg: equal Phillips curves, eq. (4); welfare weights, eq. (5) to (7)",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "new-keynesian-phillips",
+"source_id": "alvarez-lebihan-lippi-2016",
+"ch": "",
+"section": "4.1",
+"result": "Proposition 7 (kurtosis over frequency)",
+"pdf_page": null,
+"printed_page": 32,
+"status": "verified"
+},
+{
+"card": "new-keynesian-phillips",
+"source_id": "hazell-et-al-2022",
+"ch": "",
+"section": "",
+"result": "Abstract; Table I",
+"pdf_page": null,
+"printed_page": 1299,
+"status": "verified"
+},
+{
+"card": "new-keynesian-phillips",
+"source_id": "ball-1994",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "new-keynesian-phillips",
+"source_id": "golosov-lucas-2007",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "new-keynesian-phillips",
+"source_id": "calvo-1983",
+"ch": "",
+"section": "",
+"result": "Staggered price setting",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "new-keynesian-phillips",
+"source_id": "gali-gertler-1999",
+"ch": "",
+"section": "",
+"result": "Hybrid Phillips curve",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
+"card": "nk-policy",
+"source_id": "clarida-gali-gertler-1999",
+"ch": "",
+"section": "3, 4",
+"result": "Discretion, eq. (3.3) to (3.5); commitment, eq. (4.18)",
+"pdf_page": null,
+"printed_page": 1672,
+"status": "verified"
+},
+{
+"card": "nk-policy",
+"source_id": "eggertsson-woodford-2003",
+"ch": "",
+"section": "",
+"result": "Two-state natural rate, Figure 2; optimal commitment",
+"pdf_page": null,
+"printed_page": 170,
+"status": "verified"
+},
+{
+"card": "nk-policy",
+"source_id": "bullard-schaling-2006",
+"ch": "",
+"section": "3.1.2",
+"result": "Determinacy condition, eq. (9), after Bullard and Mitra (2002)",
+"pdf_page": null,
+"printed_page": 9,
+"status": "verified"
+},
+{
+"card": "nk-policy",
+"source_id": "sims-policy-notes",
+"ch": "",
+"section": "4",
+"result": "Loss function, discretion, commitment",
+"pdf_page": null,
+"printed_page": 3,
+"status": "verified"
+},
+{
+"card": "nk-policy",
+"source_id": "blanchard-gali-2007",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "nk-policy",
+"source_id": "cochrane-2011",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "nk-policy",
+"source_id": "delnegro-giannoni-patterson-2012",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "nk-policy",
+"source_id": "mckay-nakamura-steinsson-2016",
+"ch": "",
+"section": "Abstract",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
 },
 {
 "card": "no-arbitrage-ftap",
@@ -5510,6 +5980,66 @@
 "status": "to_check"
 },
 {
+"card": "romer-varieties",
+"source_id": "acemoglu-growth-l89",
+"ch": "",
+"section": "slides 21, 31, 46",
+"result": "Lab equipment model: equilibrium and planner; growth without scale effects",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "romer-varieties",
+"source_id": "romer-1990",
+"ch": "",
+"section": "V, VI",
+"result": "Research technology, balanced growth, social optimum",
+"pdf_page": null,
+"printed_page": 92,
+"status": "verified"
+},
+{
+"card": "romer-varieties",
+"source_id": "jones-1995-jpe",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "romer-varieties",
+"source_id": "rivera-batiz-romer-1991",
+"ch": "",
+"section": "IV",
+"result": "Trade in goods and flows of ideas in the two models",
+"pdf_page": null,
+"printed_page": 18,
+"status": "verified"
+},
+{
+"card": "romer-varieties",
+"source_id": "bloom-et-al-2020",
+"ch": "",
+"section": "",
+"result": "Abstract; aggregate research productivity",
+"pdf_page": null,
+"printed_page": 1,
+"status": "verified"
+},
+{
+"card": "romer-varieties",
+"source_id": "nordhaus-1969",
+"ch": "",
+"section": "",
+"result": "Optimal life of a patent",
+"pdf_page": null,
+"printed_page": null,
+"status": "to_check"
+},
+{
 "card": "rubinstein-bargaining",
 "source_id": "rubinstein-1982",
 "ch": "",
@@ -5587,6 +6117,66 @@
 "result": "Ownership and incentives with outside options",
 "pdf_page": null,
 "printed_page": 361,
+"status": "to_check"
+},
+{
+"card": "schumpeterian",
+"source_id": "grossman-helpman-1991",
+"ch": "",
+"section": "III",
+"result": "Equilibrium and optimal rates of innovation; research too high for small or large steps",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "schumpeterian",
+"source_id": "aghion-howitt-1992",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "schumpeterian",
+"source_id": "aghion-et-al-2005",
+"ch": "",
+"section": "",
+"result": "Propositions 1 and 2: innovation intensities and the inverted U with copying rate h",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "schumpeterian",
+"source_id": "garcia-macia-hsieh-klenow-2019",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "schumpeterian",
+"source_id": "akcigit-kerr-2018",
+"ch": "",
+"section": "",
+"result": "Abstract",
+"pdf_page": null,
+"printed_page": null,
+"status": "verified"
+},
+{
+"card": "schumpeterian",
+"source_id": "klette-kortum-2004",
+"ch": "",
+"section": "",
+"result": "Size distribution of firms",
+"pdf_page": null,
+"printed_page": null,
 "status": "to_check"
 },
 {

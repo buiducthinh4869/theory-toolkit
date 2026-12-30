@@ -1,0 +1,313 @@
+@@ id nk-policy | nk-policy | 2 | 2.6 | 5 | linear-rational-expectations new-keynesian-phillips
+@@ title
+Chính sách tiền tệ trong mô hình New Keynesian
+===
+Monetary policy in the New Keynesian model
+@@ hook
+Lạm phát tăng $1$ điểm. Lãi suất phải tăng bao nhiêu để niềm tin của người dân không tự làm lạm phát tăng? Và nếu ngân hàng trung ương hứa được cho tương lai, lời hứa nào đáng giá nhất?
+===
+Inflation rises by $1$ point. By how much must the interest rate rise so that beliefs alone cannot push inflation up? And if the central bank can make promises about the future, which promise is worth the most?
+@@ intuition
+Chi tiêu phụ thuộc vào lãi suất thực. Nếu lãi suất danh nghĩa tăng ít hơn lạm phát, lãi suất thực giảm đúng lúc lạm phát tăng, cầu tăng theo, và nỗi lo lạm phát tự nuôi chính nó. Tăng lãi suất nhiều hơn một đổi một cắt vòng lặp này. Đó là nguyên lý Taylor.
+
+Khi chỉ có cú sốc cầu hay năng suất, giữ giá ổn định cũng là giữ sản lượng ở mức tốt nhất. Khi chi phí tăng mà sản lượng hiệu quả không đổi, phải chọn. Một ngân hàng trung ương được tin có thể hứa giữ sản lượng thấp thêm một thời gian: lạm phát kỳ vọng giảm ngay hôm nay, nên hôm nay đỡ phải hy sinh. Lời hứa này có lợi khi đưa ra và tốn kém khi đến hạn, nên không có cam kết thì không ai tin.
+
+Lãi suất không âm được nhiều. Khi nền kinh tế cần lãi suất âm, giảm phát kỳ vọng làm lãi suất thực cao thêm. Khi đó công cụ còn lại là kỳ vọng về chính sách sau này.
+===
+Spending depends on the real interest rate. If the nominal rate rises by less than inflation, the real rate falls just when inflation rises, demand follows, and the fear of inflation feeds itself. Raising the rate by more than one for one cuts this loop. That is the Taylor principle.
+
+With shocks to demand or productivity only, stable prices also keep output at its best level. When costs rise but efficient output does not change, a choice is needed. A credible central bank can promise to keep output low for a while longer: expected inflation falls today, so less has to be given up today. The promise is attractive when made and costly when due, so without commitment nobody believes it.
+
+The interest rate cannot go far below zero. When the economy needs a negative rate, expected deflation raises the real rate instead. What remains is to shape expectations about later policy.
+@@ def ba phương trình | three equations
+$$x_t=E_tx_{t+1}-\tfrac1\sigma\big(i_t-E_t\pi_{t+1}-r^n_t\big),\qquad\pi_t=\beta E_t\pi_{t+1}+\kappa x_t+u_t,\qquad i_t=\rho+\phi_\pi\pi_t+\phi_xx_t+v_t.$$
+Phương trình đầu (IS) là phương trình Euler đã tuyến tính hóa với $C_t=Y_t$. $x_t$ là chênh lệch so với sản lượng hiệu quả. $r^n_t$ là lãi suất thực giữ $x_t=0$ mãi: $r^n_t=\rho+\sigma E_t\Delta y^e_{t+1}+d_t$, $\rho=-\ln\beta$, $d_t$ là cú sốc cầu. $u_t$ là cú sốc chi phí đẩy (bài tập 3 của thẻ Đường Phillips New Keynesian). $v_t$ là cú sốc chính sách.
+===
+$$x_t=E_tx_{t+1}-\tfrac1\sigma\big(i_t-E_t\pi_{t+1}-r^n_t\big),\qquad\pi_t=\beta E_t\pi_{t+1}+\kappa x_t+u_t,\qquad i_t=\rho+\phi_\pi\pi_t+\phi_xx_t+v_t.$$
+The first equation (IS) is the linearized Euler equation with $C_t=Y_t$. $x_t$ is the gap from efficient output. $r^n_t$ is the real rate that keeps $x_t=0$ forever: $r^n_t=\rho+\sigma E_t\Delta y^e_{t+1}+d_t$, where $\rho=-\ln\beta$ and $d_t$ is a demand shock. $u_t$ is a cost-push shock (exercise 3 of the card on the New Keynesian Phillips curve). $v_t$ is a policy shock.
+@@ def mất mát, tùy nghi, cam kết | loss, discretion, commitment
+Mất mát $\mathcal L=\frac12E_0\sum_t\beta^t(\pi_t^2+\omega x_t^2)$, $\omega>0$; phúc lợi cho $\omega=\kappa/\varepsilon$ (phần (d) của thẻ trước). **Tùy nghi**: mỗi quý chọn lại, coi kỳ vọng là cho trước. **Cam kết**: ngày $0$ chọn cả kế hoạch $(\pi_t,x_t)$ phụ thuộc lịch sử cú sốc, ràng buộc duy nhất là đường Phillips.
+===
+The loss is $\mathcal L=\frac12E_0\sum_t\beta^t(\pi_t^2+\omega x_t^2)$ with $\omega>0$; welfare gives $\omega=\kappa/\varepsilon$ (part (d) of the previous card). **Discretion**: choose anew each quarter, taking expectations as given. **Commitment**: at date $0$ choose a whole plan $(\pi_t,x_t)$ contingent on the history of shocks, subject only to the Phillips curve.
+@@ statement
+Cho $\sigma,\kappa,\omega>0$, $\beta\in(0,1)$. Mọi cú sốc bị chặn. Nghiệm nghĩa là một quá trình bị chặn thỏa các phương trình với mọi $t\ge0$.
+
+(a) **Nguyên lý Taylor.** Cho $\phi_\pi,\phi_x\ge0$. Có đúng một nghiệm khi
+$$\kappa(\phi_\pi-1)+(1-\beta)\phi_x>0.$$
+Khi bất đẳng thức này sai (kể cả dấu bằng), hễ có một nghiệm thì có vô số nghiệm.
+
+(b) **Phản ứng.** Giả sử điều kiện ở (a). Đặt $e_t=r^n_t-\rho-v_t$, cho $e_t$ và $u_t$ là AR(1) với hệ số $\rho_e,\rho_u\in[0,1)$, và $\Lambda(r)=\dfrac1{(1-\beta r)(\sigma(1-r)+\phi_x)+\kappa(\phi_\pi-r)}>0$. Khi đó
+$$x_t=(1-\beta\rho_e)\Lambda(\rho_e)e_t-(\phi_\pi-\rho_u)\Lambda(\rho_u)u_t,\qquad\pi_t=\kappa\Lambda(\rho_e)e_t+(\sigma(1-\rho_u)+\phi_x)\Lambda(\rho_u)u_t.$$
+**Trùng hợp may mắn** (divine coincidence): nếu $u_t\equiv0$ thì $\pi\equiv0$ khi và chỉ khi $x\equiv0$. Quy tắc $i_t=r^n_t+\phi_\pi\pi_t$, $\phi_\pi>1$, cho đúng kết cục đó.
+
+(c) **Chính sách tối ưu**, với $u_t$ là AR(1) hệ số $\rho_u\in[0,1)$, chưa kể sàn lãi suất.
+
+(i) Tùy nghi: $x_t=-\frac\kappa\omega\pi_t$, $\pi_t=\omega qu_t$, $x_t=-\kappa qu_t$ với $q=\frac1{\kappa^2+\omega(1-\beta\rho_u)}$.
+
+(ii) Cam kết: $x_t=-\frac\kappa\omega(p_t-p_{-1})$ với mọi $t\ge0$, $p=\ln P$. Với $\hat p_t=p_t-p_{-1}$: $\hat p_t=\delta_c\hat p_{t-1}+\frac{\delta_c}{1-\delta_c\beta\rho_u}u_t$, $\delta_c\in(0,1)$ là nghiệm của $\delta_c=\frac{\omega}{\omega+\kappa^2+\beta\omega(1-\delta_c)}$. Mức giá kỳ vọng trở về chỗ cũ: $E_0\hat p_t\to0$. Kế hoạch này là tối ưu duy nhất và tốt hơn chặt so với tùy nghi khi $u_0\ne0$.
+
+(d) **Sàn lãi suất $i_t\ge0$.** $u\equiv0$. Ở ngày $0$, $r^n=r_L<0$. Mỗi quý trạng thái này kéo dài thêm với xác suất $\mathsf p\in[0,1)$; khi hết, $r^n=\rho$ mãi và $x=\pi=0$. Nếu $i=0$ trong bẫy và $D=\sigma(1-\mathsf p)(1-\beta\mathsf p)-\kappa\mathsf p>0$ thì nghiệm duy nhất trong bẫy là
+$$x_L=\frac{(1-\beta\mathsf p)r_L}D<0,\qquad\pi_L=\frac{\kappa r_L}D<0,$$
+và $i=0$ là lựa chọn của chính sách tùy nghi. Mua hàng công $g$ (theo tỷ lệ sản lượng, quanh mức $0$, đủ nhỏ để $i=0$ vẫn là lựa chọn) chỉ trong thời gian bẫy có số nhân $\dfrac{dy_L}{dg}=1+\dfrac{\varphi}{\sigma+\varphi}\cdot\dfrac{\kappa\mathsf p}D\ge1$.
+
+(e) **Hứa về lãi suất tương lai.** Không có cú sốc, $x=\pi=0$ sau quý $h$. Báo trước từ ngày $0$ rằng riêng ở quý $h$ lãi suất thấp hơn $1$ điểm, các quý trước đó giữ nguyên. Khi đó
+$$\begin{pmatrix}x_0\\\pi_0\end{pmatrix}=\frac1\sigma A^h\begin{pmatrix}1\\\kappa\end{pmatrix},\qquad A=\begin{pmatrix}1&1/\sigma\\\kappa&\beta+\kappa/\sigma\end{pmatrix},$$
+và cả hai tăng ra vô hạn theo $h$.
+===
+Let $\sigma,\kappa,\omega>0$ and $\beta\in(0,1)$. All shocks are bounded. A solution is a bounded process that satisfies the equations for all $t\ge0$.
+
+(a) **Taylor principle.** Let $\phi_\pi,\phi_x\ge0$. There is exactly one solution if
+$$\kappa(\phi_\pi-1)+(1-\beta)\phi_x>0.$$
+If this inequality fails (equality included), then as soon as there is one solution there are infinitely many.
+
+(b) **Responses.** Assume the condition in (a). Let $e_t=r^n_t-\rho-v_t$, let $e_t$ and $u_t$ be AR(1) with coefficients $\rho_e,\rho_u\in[0,1)$, and $\Lambda(r)=\dfrac1{(1-\beta r)(\sigma(1-r)+\phi_x)+\kappa(\phi_\pi-r)}>0$. Then
+$$x_t=(1-\beta\rho_e)\Lambda(\rho_e)e_t-(\phi_\pi-\rho_u)\Lambda(\rho_u)u_t,\qquad\pi_t=\kappa\Lambda(\rho_e)e_t+(\sigma(1-\rho_u)+\phi_x)\Lambda(\rho_u)u_t.$$
+**Divine coincidence**: if $u_t\equiv0$, then $\pi\equiv0$ if and only if $x\equiv0$. The rule $i_t=r^n_t+\phi_\pi\pi_t$ with $\phi_\pi>1$ delivers exactly this outcome.
+
+(c) **Optimal policy**, with $u_t$ an AR(1) with coefficient $\rho_u\in[0,1)$, ignoring the lower bound.
+
+(i) Discretion: $x_t=-\frac\kappa\omega\pi_t$, $\pi_t=\omega qu_t$, $x_t=-\kappa qu_t$ with $q=\frac1{\kappa^2+\omega(1-\beta\rho_u)}$.
+
+(ii) Commitment: $x_t=-\frac\kappa\omega(p_t-p_{-1})$ for all $t\ge0$, $p=\ln P$. With $\hat p_t=p_t-p_{-1}$: $\hat p_t=\delta_c\hat p_{t-1}+\frac{\delta_c}{1-\delta_c\beta\rho_u}u_t$, where $\delta_c\in(0,1)$ solves $\delta_c=\frac{\omega}{\omega+\kappa^2+\beta\omega(1-\delta_c)}$. The price level is expected to return to its start: $E_0\hat p_t\to0$. This plan is the unique optimum and strictly better than discretion when $u_0\ne0$.
+
+(d) **Lower bound $i_t\ge0$.** $u\equiv0$. At date $0$, $r^n=r_L<0$. Each quarter this state lasts on with probability $\mathsf p\in[0,1)$; once it ends, $r^n=\rho$ forever and $x=\pi=0$. If $i=0$ in the trap and $D=\sigma(1-\mathsf p)(1-\beta\mathsf p)-\kappa\mathsf p>0$, the unique solution in the trap is
+$$x_L=\frac{(1-\beta\mathsf p)r_L}D<0,\qquad\pi_L=\frac{\kappa r_L}D<0,$$
+and $i=0$ is what discretionary policy chooses. Government purchases $g$ (as a share of output, around $0$, small enough that $i=0$ is still chosen) made only during the trap have the multiplier $\dfrac{dy_L}{dg}=1+\dfrac{\varphi}{\sigma+\varphi}\cdot\dfrac{\kappa\mathsf p}D\ge1$.
+
+(e) **Promises about future rates.** There are no shocks and $x=\pi=0$ after quarter $h$. At date $0$ it is announced that in quarter $h$ alone the rate will be $1$ point lower, with rates before that unchanged. Then
+$$\begin{pmatrix}x_0\\\pi_0\end{pmatrix}=\frac1\sigma A^h\begin{pmatrix}1\\\kappa\end{pmatrix},\qquad A=\begin{pmatrix}1&1/\sigma\\\kappa&\beta+\kappa/\sigma\end{pmatrix},$$
+and both grow without bound in $h$.
+@@ cond taylor | $\kappa(\phi_\pi-1)+(1-\beta)\phi_x>0$ | $\kappa(\phi_\pi-1)+(1-\beta)\phi_x>0$
+@@ role
+Làm cho mọi đường khác với nghiệm đã chọn phải bùng nổ, nên chỉ còn một đường bị chặn.
+===
+It makes every path other than the chosen solution explode, so that only one bounded path is left.
+@@ counter
+$\beta=0{,}99$, $\kappa=0{,}172$, $\sigma=1$, $\phi_\pi=0{,}8$, $\phi_x=0$. Không có cú sốc nào, $\pi_t=c\cdot0{,}884^t$, $x_t=0{,}725\,\pi_t$ vẫn là nghiệm với mọi $c$. Kiểm tra: $\beta\pi_{t+1}+\kappa x_t=(0{,}875+0{,}125)\pi_t=\pi_t$.
+===
+$\beta=0.99$, $\kappa=0.172$, $\sigma=1$, $\phi_\pi=0.8$, $\phi_x=0$. With no shocks at all, $\pi_t=c\cdot0.884^t$, $x_t=0.725\,\pi_t$ is a solution for every $c$. Check: $\beta\pi_{t+1}+\kappa x_t=(0.875+0.125)\pi_t=\pi_t$.
+@@ weaker
+Không cần $\phi_\pi>1$: phản ứng với sản lượng bù được. Lạm phát cao hơn $1$ điểm mãi mãi đi với $x$ cao hơn $\frac{1-\beta}\kappa$, nên lãi suất tăng $\phi_\pi+\phi_x\frac{1-\beta}\kappa$. Điều kiện nói tổng này phải lớn hơn $1$. Với $\phi_\pi=0{,}9$ cần $\phi_x>1{,}72$.
+===
+$\phi_\pi>1$ is not necessary: a response to output can make up for it. Inflation higher by $1$ point forever goes with $x$ higher by $\frac{1-\beta}\kappa$, so the rate rises by $\phi_\pi+\phi_x\frac{1-\beta}\kappa$. The condition says that this sum must exceed $1$. With $\phi_\pi=0.9$ one needs $\phi_x>1.72$.
+@@ cond commit | Ngân hàng trung ương cam kết được (cho (c)(ii)) | The central bank can commit (for (c)(ii))
+@@ role
+Cho phép dùng kỳ vọng làm công cụ: $\pi_t$ phụ thuộc vào $E_t\pi_{t+1}$, nên một lời hứa đáng tin có tác dụng hôm nay.
+===
+It turns expectations into an instrument: $\pi_t$ depends on $E_t\pi_{t+1}$, so a credible promise works today.
+@@ counter
+$\kappa=0{,}172$, $\omega=0{,}0286$, $\rho_u=0$, $u_0=1\%$. Tùy nghi: $\pi_0=0{,}49$, $x_0=-2{,}96$, rồi bằng $0$; mức giá cao hơn $0{,}49\%$ mãi mãi. Cam kết: $\pi_0=0{,}38$, $x_0=-2{,}27$, sau đó $\pi_1=-0{,}235$, $x_1=-0{,}86$; mức giá trở về. Mất mát: $0{,}246$ so với $0{,}189$ (%$^2$). Ở quý $1$ cú sốc đã hết, nên nếu được chọn lại, ngân hàng trung ương sẽ chọn $x_1=\pi_1=0$: kế hoạch không nhất quán theo thời gian.
+===
+$\kappa=0.172$, $\omega=0.0286$, $\rho_u=0$, $u_0=1\%$. Discretion: $\pi_0=0.49$, $x_0=-2.96$, then $0$; the price level is higher by $0.49\%$ forever. Commitment: $\pi_0=0.38$, $x_0=-2.27$, then $\pi_1=-0.235$, $x_1=-0.86$; the price level comes back. The loss is $0.246$ against $0.189$ (%$^2$). In quarter $1$ the shock is gone, so if it could choose again the central bank would pick $x_1=\pi_1=0$: the plan is time inconsistent.
+@@ cond bound | Lãi suất đi được tới nơi cần thiết | The interest rate can go where it is needed
+@@ role
+Để $i_t=r^n_t$ thực hiện được. Thiếu nó, một cú sốc cầu không khử được nữa và trùng hợp may mắn vô dụng.
+===
+It makes $i_t=r^n_t$ feasible. Without it a demand shock can no longer be offset and divine coincidence is of no help.
+@@ counter
+Tham số của Eggertsson và Woodford (2003): $\frac1\sigma=0{,}5$, $\kappa=0{,}02$, $\beta=0{,}99$, $\mathsf p=0{,}9$, $r_L=-0{,}5\%$ một quý. $D=2\cdot0{,}1\cdot0{,}109-0{,}018=0{,}0038$, nên $x_L=-14{,}3\%$ và $\pi_L=-2{,}6\%$ một quý, khoảng $-10{,}5\%$ một năm. Bài báo ghi khoảng $14\%$ và $10\%$. Khi $\mathsf p$ tăng làm $D\to0$, suy thoái sâu vô hạn: con số rất nhạy với thời gian bẫy kỳ vọng.
+===
+The parameters of Eggertsson and Woodford (2003): $\frac1\sigma=0.5$, $\kappa=0.02$, $\beta=0.99$, $\mathsf p=0.9$, $r_L=-0.5\%$ a quarter. $D=2\cdot0.1\cdot0.109-0.018=0.0038$, so $x_L=-14.3\%$ and $\pi_L=-2.6\%$ a quarter, about $-10.5\%$ a year. The paper reports about $14\%$ and $10\%$. As $\mathsf p$ rises and $D\to0$, the slump deepens without limit: the numbers are very sensitive to the expected length of the trap.
+@@ cond - | Chỉ tính nghiệm bị chặn | Only bounded solutions count
+@@ role
+Đây là một tiêu chí chọn cân bằng, không phải hệ quả của tối ưu. Nguyên lý Taylor chỉ có nghĩa khi đi cùng nó.
+===
+This is a criterion for selecting an equilibrium, not a consequence of optimization. The Taylor principle has meaning only together with it.
+@@ counter
+Giá linh hoạt, $x\equiv0$, $i_t=\rho+E_t\pi_{t+1}$ và $i_t=\rho+1{,}5\pi_t$. Mọi đường $\pi_t=1{,}5^t\pi_0$ thỏa cả hai phương trình. Với $\pi_0=0{,}1\%$, sau $12$ quý là $13\%$ một quý. Các đại lượng thực không đổi, nên không điều kiện tối ưu nào của hộ gia đình bị vi phạm. Cochrane (2011) phê bình đúng chỗ này.
+===
+Flexible prices, $x\equiv0$, $i_t=\rho+E_t\pi_{t+1}$ and $i_t=\rho+1.5\pi_t$. Every path $\pi_t=1.5^t\pi_0$ satisfies both equations. With $\pi_0=0.1\%$, inflation is $13\%$ a quarter after $12$ quarters. Real quantities do not change, so no optimality condition of households is violated. This is the point of the critique by Cochrane (2011).
+@@ sketch
+(a): viết hệ dưới dạng $z_t=A_TE_tz_{t+1}+\dots$; cả hai biến đều nhảy được, nên đếm trị riêng của ma trận $2\times2$ qua vết và định thức. (b): thử nghiệm tỷ lệ với cú sốc. (c): tùy nghi là bài toán một quý; cam kết là bài toán lồi có ràng buộc tuyến tính, kiểm chứng trực tiếp bằng nhân tử. (d): trong bẫy, tương lai là trung bình của trạng thái hiện tại và $0$. (e): đi ngược từ quý $h$.
+===
+(a): write the system as $z_t=A_TE_tz_{t+1}+\dots$; both variables can jump, so count eigenvalues of a $2\times2$ matrix through its trace and determinant. (b): try a solution proportional to the shocks. (c): discretion is a one-quarter problem; commitment is a convex problem with linear constraints, verified directly with multipliers. (d): in the trap the future is an average of the current state and $0$. (e): work backwards from quarter $h$.
+@@ step 1,4
+**Bước 1.** (a).
+--
+Thay quy tắc vào IS và giải theo $z_t=(x_t,\pi_t)^\top$. Với $\Omega=\frac1{\sigma+\phi_x+\kappa\phi_\pi}$:
+$$z_t=A_TE_tz_{t+1}+\Omega\begin{pmatrix}e_t-\phi_\pi u_t\\\kappa e_t+(\sigma+\phi_x)u_t\end{pmatrix},\qquad A_T=\Omega\begin{pmatrix}\sigma&1-\beta\phi_\pi\\\sigma\kappa&\kappa+\beta(\sigma+\phi_x)\end{pmatrix}.$$
+$\det A_T=\sigma\beta\Omega\in(0,1)$ và $\operatorname{tr}A_T=\Omega(\sigma+\kappa+\beta\sigma+\beta\phi_x)>0$. Đa thức đặc trưng $f(\mu)=\mu^2-\mu\operatorname{tr}A_T+\det A_T$ thỏa
+$$f(1)=\Omega\big[\kappa(\phi_\pi-1)+(1-\beta)\phi_x\big].$$
+Nếu $f(1)>0$: hai nghiệm thực thì cùng dương, có tích nhỏ hơn $1$, và $f(1)>0$ cho $(1-\mu_1)(1-\mu_2)>0$, nên cả hai nhỏ hơn $1$; hai nghiệm phức thì có mô đun $\sqrt{\det A_T}<1$. Lặp phương trình về phía trước: $z_t=A_T^nE_tz_{t+n}+\dots$, số hạng đầu tiến tới $0$ với mọi nghiệm bị chặn, nên nghiệm là tổng hội tụ duy nhất của các cú sốc kỳ vọng. Đây là trường hợp $n_u=n_c=2$ của phần (b) thẻ Kỳ vọng hợp lý tuyến tính.
+
+Nếu $f(1)\le0$: vì $f(\mu)\to\infty$, có trị riêng thực $\mu\ge1$ với véctơ riêng thực $w$. Khi đó $w\,c\,\mu^{-t}$ bị chặn và thỏa phương trình không có cú sốc với mọi $c$. Cộng nó vào một nghiệm bất kỳ được vô số nghiệm.
+===
+**Step 1.** (a).
+--
+Substitute the rule in the IS equation and solve for $z_t=(x_t,\pi_t)^\top$. With $\Omega=\frac1{\sigma+\phi_x+\kappa\phi_\pi}$,
+$$z_t=A_TE_tz_{t+1}+\Omega\begin{pmatrix}e_t-\phi_\pi u_t\\\kappa e_t+(\sigma+\phi_x)u_t\end{pmatrix},\qquad A_T=\Omega\begin{pmatrix}\sigma&1-\beta\phi_\pi\\\sigma\kappa&\kappa+\beta(\sigma+\phi_x)\end{pmatrix}.$$
+$\det A_T=\sigma\beta\Omega\in(0,1)$ and $\operatorname{tr}A_T=\Omega(\sigma+\kappa+\beta\sigma+\beta\phi_x)>0$. The characteristic polynomial $f(\mu)=\mu^2-\mu\operatorname{tr}A_T+\det A_T$ satisfies
+$$f(1)=\Omega\big[\kappa(\phi_\pi-1)+(1-\beta)\phi_x\big].$$
+If $f(1)>0$: two real roots are both positive with product below $1$, and $f(1)>0$ means $(1-\mu_1)(1-\mu_2)>0$, so both are below $1$; complex roots have modulus $\sqrt{\det A_T}<1$. Iterate forward: $z_t=A_T^nE_tz_{t+n}+\dots$, where the first term tends to $0$ for every bounded solution, so the solution is the unique convergent sum of expected shocks. This is the case $n_u=n_c=2$ of part (b) of the card on linear rational expectations.
+
+If $f(1)\le0$: since $f(\mu)\to\infty$, there is a real eigenvalue $\mu\ge1$ with a real eigenvector $w$. Then $w\,c\,\mu^{-t}$ is bounded and satisfies the equation without shocks for every $c$. Adding it to any solution gives infinitely many.
+@@ step 1
+**Bước 2.** (b).
+--
+Với riêng $e_t$, thử $x_t=ae_t$, $\pi_t=be_t$. Đường Phillips: $b(1-\beta\rho_e)=\kappa a$. Thay quy tắc vào IS và gom hệ số của $e_t$: $\big[\sigma(1-\rho_e)+\phi_x\big]a+(\phi_\pi-\rho_e)b=1$. Giải ra công thức. Với riêng $u_t$: $b(1-\beta\rho_u)=\kappa a+1$ và $\big[\sigma(1-\rho_u)+\phi_x\big]a+(\phi_\pi-\rho_u)b=0$. Hệ tuyến tính nên cộng được, và theo (a) đó là nghiệm duy nhất. Mẫu số của $\Lambda(r)$ bằng
+$$\big[\kappa(\phi_\pi-1)+(1-\beta)\phi_x\big]+(1-r)\big[\sigma(1-\beta r)+\kappa+\beta\phi_x\big]>0.$$
+Trùng hợp may mắn: $x\equiv0$ và $u\equiv0$ thì đường Phillips còn $\pi_t=\beta E_t\pi_{t+1}$, có nghiệm bị chặn duy nhất $0$; ngược lại $\pi\equiv0$ cho $\kappa x_t=0$. Với $i_t=r^n_t+\phi_\pi\pi_t$, hệ có $e\equiv0$, $\phi_x=0$, nên (a) cho nghiệm duy nhất $x=\pi=0$.
+===
+**Step 2.** (b).
+--
+For $e_t$ alone try $x_t=ae_t$, $\pi_t=be_t$. The Phillips curve gives $b(1-\beta\rho_e)=\kappa a$. Substituting the rule in the IS equation and collecting the coefficients of $e_t$ gives $\big[\sigma(1-\rho_e)+\phi_x\big]a+(\phi_\pi-\rho_e)b=1$. Solve for the formula. For $u_t$ alone: $b(1-\beta\rho_u)=\kappa a+1$ and $\big[\sigma(1-\rho_u)+\phi_x\big]a+(\phi_\pi-\rho_u)b=0$. The system is linear, so the two can be added, and by (a) this is the unique solution. The denominator of $\Lambda(r)$ equals
+$$\big[\kappa(\phi_\pi-1)+(1-\beta)\phi_x\big]+(1-r)\big[\sigma(1-\beta r)+\kappa+\beta\phi_x\big]>0.$$
+Divine coincidence: with $x\equiv0$ and $u\equiv0$ the Phillips curve is $\pi_t=\beta E_t\pi_{t+1}$, whose only bounded solution is $0$; conversely $\pi\equiv0$ gives $\kappa x_t=0$. With $i_t=r^n_t+\phi_\pi\pi_t$ the system has $e\equiv0$ and $\phi_x=0$, so (a) gives the unique solution $x=\pi=0$.
+@@ step 4
+**Bước 3.** Tùy nghi.
+--
+Với kỳ vọng cho trước, tối thiểu hóa $\frac12(\pi_t^2+\omega x_t^2)$ dưới $\pi_t=\kappa x_t+\text{const}$: $\kappa\pi_t+\omega x_t=0$, đủ vì bài toán lồi. Quý sau không thừa hưởng gì từ $x_t,\pi_t$, nên đúng là bài toán một quý. Thay vào đường Phillips: $\pi_t=\frac\omega{\omega+\kappa^2}(\beta E_t\pi_{t+1}+u_t)$, hệ số trước kỳ vọng nhỏ hơn $1$, nên nghiệm bị chặn duy nhất; thử $\pi_t=bu_t$ được $b=\omega q$.
+===
+**Step 3.** Discretion.
+--
+With expectations given, minimize $\frac12(\pi_t^2+\omega x_t^2)$ subject to $\pi_t=\kappa x_t+\text{const}$: $\kappa\pi_t+\omega x_t=0$, which is sufficient because the problem is convex. The next quarter inherits nothing from $x_t$ and $\pi_t$, so this is indeed a one-quarter problem. Substitute in the Phillips curve: $\pi_t=\frac\omega{\omega+\kappa^2}(\beta E_t\pi_{t+1}+u_t)$. The coefficient on the expectation is below $1$, so the bounded solution is unique; trying $\pi_t=bu_t$ gives $b=\omega q$.
+@@ step 2,4
+**Bước 4.** Cam kết: điều kiện đủ và nghiệm.
+--
+Gọi $\gamma_t$ là nhân tử của $\pi_t-\kappa x_t-\beta E_t\pi_{t+1}-u_t=0$. Điều kiện bậc nhất: $\pi_t+\gamma_t-\gamma_{t-1}=0$, $\omega x_t=\kappa\gamma_t$, $\gamma_{-1}=0$. Số hạng $\gamma_{t-1}$ là lời hứa đã đưa ra ở quý trước. Cộng dồn: $\gamma_t=-\hat p_t$, nên $x_t=-\frac\kappa\omega\hat p_t$. Thay $\pi_t=\hat p_t-\hat p_{t-1}$ vào đường Phillips:
+$$\Big(1+\beta+\frac{\kappa^2}\omega\Big)\hat p_t=\hat p_{t-1}+\beta E_t\hat p_{t+1}+u_t.$$
+Phương trình đặc trưng $g(\delta)=\beta\delta^2-\big(1+\beta+\frac{\kappa^2}\omega\big)\delta+1$ có $g(0)>0>g(1)$, nên đúng một nghiệm $\delta_c\in(0,1)$, nghiệm kia lớn hơn $1$. $g(\delta_c)=0$ chính là đẳng thức ở (ii). Thử $\hat p_t=\delta_c\hat p_{t-1}+bu_t$: hệ số của $u_t$ cho $b\big(1+\beta+\frac{\kappa^2}\omega-\beta\delta_c-\beta\rho_u\big)=1$, và ngoặc bằng $\frac1{\delta_c}-\beta\rho_u$. Vậy $\hat p_t$ bị chặn và $E_0\hat p_t\to0$.
+
+**Tối ưu.** Cho $(\pi',x')$ là kế hoạch bị chặn khác thỏa đường Phillips, $\Delta$ là hiệu so với kế hoạch trên: $\Delta\pi_t=\kappa\Delta x_t+\beta E_t\Delta\pi_{t+1}$. Vì bình phương lồi chặt, mất mát tăng ít nhất, và chặt nếu $\Delta\ne0$,
+$$E_0\sum_t\beta^t(\pi_t\Delta\pi_t+\omega x_t\Delta x_t)=E_0\sum_t\beta^t\big[(\gamma_{t-1}-\gamma_t)\Delta\pi_t+\gamma_t(\Delta\pi_t-\beta\Delta\pi_{t+1})\big]=\gamma_{-1}\Delta\pi_0=0,$$
+vì tổng triệt tiêu dần và $\beta^T\gamma_{T-1}\Delta\pi_T\to0$. Kế hoạch tùy nghi cũng thỏa đường Phillips, và khác kế hoạch này khi $u_0\ne0$, vì trong đó $x_0=-\frac\kappa\omega\pi_0$ nhưng $x_1\ne-\frac\kappa\omega(\pi_0+\pi_1)$. Vậy nó kém hơn chặt.
+===
+**Step 4.** Commitment: sufficient conditions and solution.
+--
+Let $\gamma_t$ be the multiplier of $\pi_t-\kappa x_t-\beta E_t\pi_{t+1}-u_t=0$. The first-order conditions are $\pi_t+\gamma_t-\gamma_{t-1}=0$, $\omega x_t=\kappa\gamma_t$, $\gamma_{-1}=0$. The term $\gamma_{t-1}$ is the promise made in the previous quarter. Summing, $\gamma_t=-\hat p_t$, so $x_t=-\frac\kappa\omega\hat p_t$. Put $\pi_t=\hat p_t-\hat p_{t-1}$ in the Phillips curve:
+$$\Big(1+\beta+\frac{\kappa^2}\omega\Big)\hat p_t=\hat p_{t-1}+\beta E_t\hat p_{t+1}+u_t.$$
+The characteristic equation $g(\delta)=\beta\delta^2-\big(1+\beta+\frac{\kappa^2}\omega\big)\delta+1$ has $g(0)>0>g(1)$, so exactly one root $\delta_c$ is in $(0,1)$ and the other exceeds $1$. $g(\delta_c)=0$ is the equation in (ii). Try $\hat p_t=\delta_c\hat p_{t-1}+bu_t$: the coefficients of $u_t$ give $b\big(1+\beta+\frac{\kappa^2}\omega-\beta\delta_c-\beta\rho_u\big)=1$, and the bracket equals $\frac1{\delta_c}-\beta\rho_u$. So $\hat p_t$ is bounded and $E_0\hat p_t\to0$.
+
+**Optimality.** Let $(\pi',x')$ be another bounded plan that satisfies the Phillips curve and let $\Delta$ denote its difference from the plan above: $\Delta\pi_t=\kappa\Delta x_t+\beta E_t\Delta\pi_{t+1}$. Squares are strictly convex, so the loss rises by at least the following, and strictly if $\Delta\ne0$:
+$$E_0\sum_t\beta^t(\pi_t\Delta\pi_t+\omega x_t\Delta x_t)=E_0\sum_t\beta^t\big[(\gamma_{t-1}-\gamma_t)\Delta\pi_t+\gamma_t(\Delta\pi_t-\beta\Delta\pi_{t+1})\big]=\gamma_{-1}\Delta\pi_0=0,$$
+because the sum telescopes and $\beta^T\gamma_{T-1}\Delta\pi_T\to0$. The discretionary plan also satisfies the Phillips curve and differs from this one when $u_0\ne0$, because it has $x_0=-\frac\kappa\omega\pi_0$ but $x_1\ne-\frac\kappa\omega(\pi_0+\pi_1)$. So it is strictly worse.
+@@ step 3,4
+**Bước 5.** (d).
+--
+Trong bẫy, với xác suất $1-\mathsf p$ quý sau là $(0,0)$, nên $z_t=\mathsf pA\,\tilde E_tz_{t+1}+\frac{r_L}\sigma(1,\kappa)^\top$, với $\tilde E_t$ là kỳ vọng có điều kiện còn ở trong bẫy, $A$ như ở (e). $\det A=\beta$, $\operatorname{tr}A=1+\beta+\frac\kappa\sigma$, và đa thức đặc trưng của $A$ tại $1$ là $-\frac\kappa\sigma<0$: hai trị riêng thực, $0<\mu_-<1<\mu_+$. Đa thức đó tại $\frac1{\mathsf p}$ bằng $\frac{D}{\sigma\mathsf p^2}$. Vì $\frac1{\mathsf p}>1>\mu_-$, $D>0$ khi và chỉ khi $\mathsf p\mu_+<1$. Khi đó lặp về phía trước cho nghiệm bị chặn duy nhất, là hằng số: $\pi_L=\frac{\kappa x_L}{1-\beta\mathsf p}$, $\sigma(1-\mathsf p)x_L=\mathsf p\pi_L+r_L$. Giải ra công thức. (Khi $\mathsf p=0$ thì hiển nhiên.) Vì $x_L,\pi_L<0$, giảm $i$ thêm sẽ làm cả hai gần $0$ hơn khi kỳ vọng cho trước, nên ngân hàng trung ương không cam kết giữ $i$ ở sàn.
+
+**Số nhân.** $\hat y_t=\hat c_t+g_t$ và $\widehat{mc}=\sigma\hat c+\varphi\hat y$, nên sản lượng khi giá linh hoạt là $\Gamma g$, $\Gamma=\frac\sigma{\sigma+\varphi}$, và $x=\hat y-\Gamma g$, $\hat c=x-(1-\Gamma)g$. Đặt vào phương trình Euler của $\hat c$: $r_L$ được thay bằng $r_L+\sigma(1-\mathsf p)(1-\Gamma)g$. Vậy
+$$\frac{dy_L}{dg}=\Gamma+(1-\Gamma)\frac{\sigma(1-\mathsf p)(1-\beta\mathsf p)}D=1+(1-\Gamma)\frac{\kappa\mathsf p}D.$$
+===
+**Step 5.** (d).
+--
+In the trap, with probability $1-\mathsf p$ the next quarter is $(0,0)$, so $z_t=\mathsf pA\,\tilde E_tz_{t+1}+\frac{r_L}\sigma(1,\kappa)^\top$ where $\tilde E_t$ is the expectation conditional on staying in the trap and $A$ is as in (e). $\det A=\beta$, $\operatorname{tr}A=1+\beta+\frac\kappa\sigma$, and the characteristic polynomial of $A$ at $1$ is $-\frac\kappa\sigma<0$: two real eigenvalues, $0<\mu_-<1<\mu_+$. That polynomial at $\frac1{\mathsf p}$ equals $\frac{D}{\sigma\mathsf p^2}$. As $\frac1{\mathsf p}>1>\mu_-$, $D>0$ if and only if $\mathsf p\mu_+<1$. Then iterating forward gives a unique bounded solution, which is constant: $\pi_L=\frac{\kappa x_L}{1-\beta\mathsf p}$, $\sigma(1-\mathsf p)x_L=\mathsf p\pi_L+r_L$. Solve for the formulas. (The case $\mathsf p=0$ is immediate.) Since $x_L,\pi_L<0$, a lower $i$ would bring both closer to $0$ for given expectations, so a central bank without commitment keeps $i$ at the bound.
+
+**Multiplier.** $\hat y_t=\hat c_t+g_t$ and $\widehat{mc}=\sigma\hat c+\varphi\hat y$, so output under flexible prices is $\Gamma g$ with $\Gamma=\frac\sigma{\sigma+\varphi}$, and $x=\hat y-\Gamma g$, $\hat c=x-(1-\Gamma)g$. In the Euler equation for $\hat c$, $r_L$ is replaced by $r_L+\sigma(1-\mathsf p)(1-\Gamma)g$. Hence
+$$\frac{dy_L}{dg}=\Gamma+(1-\Gamma)\frac{\sigma(1-\mathsf p)(1-\beta\mathsf p)}D=1+(1-\Gamma)\frac{\kappa\mathsf p}D.$$
+@@ step
+**Bước 6.** (e).
+--
+Ở quý $h$, tương lai bằng $0$: $x_h=\frac1\sigma$, $\pi_h=\frac\kappa\sigma$. Trước đó $i=\rho=r^n$, nên $x_t=x_{t+1}+\frac1\sigma\pi_{t+1}$, $\pi_t=\beta\pi_{t+1}+\kappa x_t$, tức $z_t=Az_{t+1}$. Mọi phần tử của $A$ dương, nên $x_t\ge x_{t+1}\ge\frac1\sigma$ và $\pi_t\ge\kappa x_t\ge\frac\kappa\sigma$. Cộng phương trình đầu: $x_0=\frac1\sigma+\frac1\sigma\sum_{t=1}^h\pi_t\ge\frac1\sigma+\frac{\kappa h}{\sigma^2}\to\infty$, và $\pi_0\ge\kappa x_0\to\infty$. Thực ra tăng theo hàm mũ: với véctơ riêng trái dương $\ell A=\mu_+\ell$, $\ell z_0=\mu_+^h\,\ell z_h$ và $\mu_+>1$ (bước 5).
+===
+**Step 6.** (e).
+--
+In quarter $h$ the future is $0$: $x_h=\frac1\sigma$, $\pi_h=\frac\kappa\sigma$. Before that $i=\rho=r^n$, so $x_t=x_{t+1}+\frac1\sigma\pi_{t+1}$ and $\pi_t=\beta\pi_{t+1}+\kappa x_t$, that is $z_t=Az_{t+1}$. All entries of $A$ are positive, so $x_t\ge x_{t+1}\ge\frac1\sigma$ and $\pi_t\ge\kappa x_t\ge\frac\kappa\sigma$. Summing the first equation, $x_0=\frac1\sigma+\frac1\sigma\sum_{t=1}^h\pi_t\ge\frac1\sigma+\frac{\kappa h}{\sigma^2}\to\infty$, and $\pi_0\ge\kappa x_0\to\infty$. The growth is in fact exponential: with a positive left eigenvector $\ell A=\mu_+\ell$ one has $\ell z_0=\mu_+^h\,\ell z_h$ and $\mu_+>1$ (step 5).
+@@ use Clarida, Galí và Gertler (1999) | Clarida, Galí and Gertler (1999)
+Khung chuẩn để so tùy nghi với cam kết: điều kiện $x_t=-\frac\kappa\omega\pi_t$ (ngược gió) và phiên bản cam kết theo *thay đổi* của $x_t$. Kết luận: cam kết có lợi ngay cả khi ngân hàng trung ương không muốn đẩy sản lượng lên trên mức tự nhiên.
+===
+The standard framework for comparing discretion with commitment: the condition $x_t=-\frac\kappa\omega\pi_t$ (lean against the wind) and its commitment version in terms of *changes* in $x_t$. Their conclusion is that commitment helps even if the central bank does not try to push output above its natural level.
+@@ use Eggertsson và Woodford (2003) | Eggertsson and Woodford (2003)
+Dùng đúng cấu trúc hai trạng thái ở (d). Chính sách tối ưu có cam kết là hứa giữ lãi suất thấp cả sau khi lãi suất tự nhiên đã dương trở lại, thực hiện qua một mục tiêu mức giá phụ thuộc lịch sử.
+===
+They use the two-state structure in (d). Optimal policy with commitment promises to keep rates low even after the natural rate is positive again, carried out through a history-dependent target for the price level.
+@@ use Del Negro, Giannoni và Patterson (2012); McKay, Nakamura và Steinsson (2016) | Del Negro, Giannoni and Patterson (2012); McKay, Nakamura and Steinsson (2016)
+Kết luận (e) quá mạnh so với dữ liệu: đó là câu đố forward guidance. McKay và đồng tác giả cho thấy rủi ro thu nhập không bảo hiểm được và giới hạn vay làm hộ gia đình phản ứng yếu hơn nhiều với lãi suất ở xa.
+===
+Conclusion (e) is far too strong for the data: this is the forward guidance puzzle. McKay and coauthors show that uninsurable income risk and borrowing limits make households respond much less to interest rates in the distant future.
+@@ pit
+**Nghĩ rằng nguyên lý Taylor ổn định nền kinh tế theo nghĩa thông thường.** Với $\phi_\pi>1$, hệ động lực không ổn định. Tính duy nhất đến từ chỗ mọi đường khác bùng nổ và bị loại *theo giả thiết*. Trên đường cân bằng, $\phi_\pi$ của quy tắc $i_t=i_t^*+\phi_\pi(\pi_t-\pi_t^*)$ không để lại dấu vết nào, nên hồi quy không ước lượng được nó.
+===
+**Thinking that the Taylor principle stabilizes the economy in the usual sense.** With $\phi_\pi>1$ the dynamic system is unstable. Uniqueness comes from the fact that all other paths explode and are excluded *by assumption*. On the equilibrium path the $\phi_\pi$ of the rule $i_t=i_t^*+\phi_\pi(\pi_t-\pi_t^*)$ leaves no trace, so a regression cannot estimate it.
+@@ pit
+**Đồng nhất quy tắc Taylor với chính sách tối ưu.** Quy tắc không theo dõi $r^n_t$ thì để cú sốc cầu lọt qua: theo (b), $x_t=(1-\beta\rho_e)\Lambda e_t\ne0$, trong khi $i_t=r^n_t+\phi_\pi\pi_t$ cho $x=\pi=0$. Chính sách tối ưu là một kế hoạch; quy tắc là một cách buộc kế hoạch đó thành cân bằng duy nhất.
+===
+**Equating the Taylor rule with optimal policy.** A rule that does not track $r^n_t$ lets demand shocks through: by (b), $x_t=(1-\beta\rho_e)\Lambda e_t\ne0$, whereas $i_t=r^n_t+\phi_\pi\pi_t$ gives $x=\pi=0$. Optimal policy is a plan; a rule is a way to make that plan the unique equilibrium.
+@@ pit
+**Áp dụng trùng hợp may mắn khi sản lượng tự nhiên không hiệu quả.** Blanchard và Galí (2007): khi tiền lương thực tế cứng nhắc, khoảng cách giữa sản lượng tự nhiên và sản lượng hiệu quả thay đổi theo cú sốc, và ổn định giá không còn là ổn định chênh lệch sản lượng liên quan tới phúc lợi.
+===
+**Using divine coincidence when natural output is not efficient.** Blanchard and Galí (2007): with rigid real wages the distance between natural and efficient output moves with the shocks, and stabilizing prices no longer stabilizes the output gap that matters for welfare.
+@@ ex 1
+$\beta=0{,}99$, $\kappa=0{,}172$, $\sigma=1$. (a) Quy tắc nào cho cân bằng duy nhất: $(\phi_\pi,\phi_x)=(1{,}5;0)$, $(0{,}9;0{,}5)$, $(0{,}9;2)$, $(1;0)$? (b) Với $(1{,}5;0)$, cú sốc cầu $e_0=1\%$, $\rho_e=0{,}8$: tính $x_0,\pi_0$. (c) Đổi $\phi_\pi=3$.
+===
+$\beta=0.99$, $\kappa=0.172$, $\sigma=1$. (a) Which rules give a unique equilibrium: $(\phi_\pi,\phi_x)=(1.5,0)$, $(0.9,0.5)$, $(0.9,2)$, $(1,0)$? (b) With $(1.5,0)$ and a demand shock $e_0=1\%$, $\rho_e=0.8$, compute $x_0$ and $\pi_0$. (c) Change to $\phi_\pi=3$.
+@@ hint
+Tính $\Lambda(0{,}8)$ trước.
+===
+Compute $\Lambda(0.8)$ first.
+@@ sol
+(a) Dấu của $\kappa(\phi_\pi-1)+0{,}01\phi_x$: $0{,}086>0$; $-0{,}0172+0{,}005<0$; $-0{,}0172+0{,}02>0$; $0$. Duy nhất ở quy tắc thứ nhất và thứ ba.
+
+(b) $\Lambda=\frac1{0{,}208\cdot0{,}2+0{,}172\cdot0{,}7}=6{,}17$, $x_0=0{,}208\cdot6{,}17=1{,}28\%$, $\pi_0=0{,}172\cdot6{,}17=1{,}06\%$ một quý.
+
+(c) $\Lambda=2{,}38$: $x_0=0{,}50\%$, $\pi_0=0{,}41\%$. Phản ứng mạnh hơn làm lãi suất theo sát $r^n$ hơn.
+===
+(a) The sign of $\kappa(\phi_\pi-1)+0.01\phi_x$: $0.086>0$; $-0.0172+0.005<0$; $-0.0172+0.02>0$; $0$. Unique under the first and the third rule.
+
+(b) $\Lambda=\frac1{0.208\cdot0.2+0.172\cdot0.7}=6.17$, $x_0=0.208\cdot6.17=1.28\%$, $\pi_0=0.172\cdot6.17=1.06\%$ a quarter.
+
+(c) $\Lambda=2.38$: $x_0=0.50\%$, $\pi_0=0.41\%$. A stronger response makes the interest rate follow $r^n$ more closely.
+@@ ex 2
+**Cú sốc năng suất và việc làm.** $y_t=a_t+n_t$, $a_t$ là AR(1) hệ số $\rho_a\in[0,1)$, $y^e_t=\psi a_t$ với $\psi=\frac{1+\varphi}{\sigma+\varphi}$, $u=v=d=0$. (a) Viết $r^n_t$ theo $a_t$ và tìm $x_t,\pi_t$ dưới quy tắc Taylor thỏa (a). (b) Dấu của phản ứng việc làm khi $\sigma=1$? (c) Tính số với $\sigma=\varphi=1$, $\kappa=0{,}172$, $\rho_a=0{,}9$, $\phi_\pi=1{,}5$, $\phi_x=0$. (d) Chính sách tối ưu cho việc làm phản ứng thế nào?
+===
+**Productivity shocks and employment.** $y_t=a_t+n_t$, $a_t$ is an AR(1) with coefficient $\rho_a\in[0,1)$, $y^e_t=\psi a_t$ with $\psi=\frac{1+\varphi}{\sigma+\varphi}$, and $u=v=d=0$. (a) Write $r^n_t$ in terms of $a_t$ and find $x_t,\pi_t$ under a Taylor rule that satisfies (a) of the statement. (b) What is the sign of the response of employment when $\sigma=1$? (c) Compute numbers for $\sigma=\varphi=1$, $\kappa=0.172$, $\rho_a=0.9$, $\phi_\pi=1.5$, $\phi_x=0$. (d) How does employment respond under optimal policy?
+@@ hint
+$n_t=(\psi-1)a_t+x_t$.
+===
+$n_t=(\psi-1)a_t+x_t$.
+@@ sol
+(a) $r^n_t=\rho-\sigma\psi(1-\rho_a)a_t$, nên $e_t=-\sigma\psi(1-\rho_a)a_t$ và theo (b) của phát biểu
+$$x_t=-(1-\beta\rho_a)\Lambda(\rho_a)\sigma\psi(1-\rho_a)a_t,\qquad\pi_t=-\kappa\Lambda(\rho_a)\sigma\psi(1-\rho_a)a_t.$$
+Năng suất sẽ giảm dần về mức cũ, nên người ta muốn tiết kiệm, lãi suất tự nhiên giảm. Quy tắc chỉ hạ lãi suất khi lạm phát đã giảm, nên cầu tăng không đủ.
+
+(b) $\sigma=1$: $\psi=1$, $n_t=x_t<0$. Việc làm giảm dù năng suất tăng.
+
+(c) $\Lambda=\frac{1}{0{,}109\cdot0{,}1+0{,}172\cdot0{,}6}=8{,}76$; $x=n=-0{,}096$, $\pi=-0{,}151$, $y=0{,}904$ cho mỗi $1\%$ của $a$.
+
+(d) $x=\pi=0$, $n_t=(\psi-1)a_t$: bằng $0$ khi $\sigma=1$, dương khi $\sigma<1$. Vậy việc làm giảm sau cú sốc năng suất, khi $\sigma=1$, là dấu hiệu chính sách chưa theo kịp, không phải hệ quả của riêng giá dính.
+===
+(a) $r^n_t=\rho-\sigma\psi(1-\rho_a)a_t$, so $e_t=-\sigma\psi(1-\rho_a)a_t$ and by (b) of the statement
+$$x_t=-(1-\beta\rho_a)\Lambda(\rho_a)\sigma\psi(1-\rho_a)a_t,\qquad\pi_t=-\kappa\Lambda(\rho_a)\sigma\psi(1-\rho_a)a_t.$$
+Productivity will fall back to its old level, so people want to save and the natural rate falls. The rule cuts the interest rate only once inflation has fallen, so demand does not rise enough.
+
+(b) With $\sigma=1$, $\psi=1$ and $n_t=x_t<0$. Employment falls although productivity rises.
+
+(c) $\Lambda=\frac{1}{0.109\cdot0.1+0.172\cdot0.6}=8.76$; $x=n=-0.096$, $\pi=-0.151$, $y=0.904$ for each $1\%$ of $a$.
+
+(d) $x=\pi=0$ and $n_t=(\psi-1)a_t$: zero for $\sigma=1$, positive for $\sigma<1$. So with $\sigma=1$ a fall in employment after a productivity shock is a sign that policy lags behind, not a consequence of sticky prices alone.
+@@ ex 3
+**Câu đố forward guidance.** (a) Báo trước lãi suất *thực* thấp hơn $1$ điểm riêng ở quý $h$, các quý khác bằng $r^n$, và $x=\pi=0$ sau $h$. Tìm $x_0$, $\pi_0$. (b) Với $\sigma=1$, $\kappa=0{,}172$, $\beta=0{,}99$, tính $x_0$ khi lãi suất *danh nghĩa* bị giữ như ở (e), $h=0,4,8$. (c) Thay IS bằng $x_t=\eta E_tx_{t+1}-\frac1\sigma(i_t-E_t\pi_{t+1}-r^n_t)$, $\eta\in(0,1]$. Tìm điều kiện để tác động của lời hứa ở (e) tắt dần khi $h\to\infty$.
+===
+**The forward guidance puzzle.** (a) It is announced that the *real* rate will be $1$ point lower in quarter $h$ alone, equal to $r^n$ in other quarters, with $x=\pi=0$ after $h$. Find $x_0$ and $\pi_0$. (b) With $\sigma=1$, $\kappa=0.172$, $\beta=0.99$, compute $x_0$ when the *nominal* rate is held as in (e), for $h=0,4,8$. (c) Replace the IS equation by $x_t=\eta E_tx_{t+1}-\frac1\sigma(i_t-E_t\pi_{t+1}-r^n_t)$, $\eta\in(0,1]$. Find the condition under which the effect of the promise in (e) dies out as $h\to\infty$.
+@@ hint
+(c) Hai trị riêng của ma trận mới phải nhỏ hơn $1$. Xét đa thức đặc trưng tại $1$.
+===
+(c) Both eigenvalues of the new matrix must be below $1$. Look at the characteristic polynomial at $1$.
+@@ sol
+(a) IS cộng dồn: $x_t=\frac1\sigma$ với mọi $t\le h$, dù $h$ xa đến đâu. $\pi_0=\kappa\sum_{j=0}^h\beta^jx_j=\frac\kappa\sigma\cdot\frac{1-\beta^{h+1}}{1-\beta}$, tăng theo $h$. Lời hứa cho $20$ quý sau làm sản lượng hôm nay tăng bằng một cú cắt lãi suất ngay hôm nay.
+
+(b) $x_0=1$; $3{,}18$; $15{,}9$ (%). Lạm phát kỳ vọng làm lãi suất thực giảm ở mọi quý trước $h$, rồi khuếch đại nhau. $\mu_+=1{,}50$.
+
+(c) $z_t=\tilde Az_{t+1}$ với $\tilde A=\begin{pmatrix}\eta&1/\sigma\\\kappa\eta&\beta+\kappa/\sigma\end{pmatrix}$, $\det=\eta\beta<1$, vết $\eta+\beta+\frac\kappa\sigma>0$. Biệt thức là $\big(\eta-\beta-\frac\kappa\sigma\big)^2+\frac{4\kappa\eta}\sigma>0$, nên hai trị riêng thực, dương, tích nhỏ hơn $1$. Cả hai nhỏ hơn $1$ khi và chỉ khi đa thức đặc trưng tại $1$ dương: $(1-\eta)(1-\beta)>\frac\kappa\sigma$. Với $\beta$ gần $1$, điều này đòi hỏi $\kappa$ rất nhỏ: chiết khấu trong IS làm yếu lời hứa về lãi suất thực ($\eta^h/\sigma$), nhưng riêng nó chưa đủ khi lãi suất danh nghĩa bị giữ cố định.
+===
+(a) Summing the IS equation, $x_t=\frac1\sigma$ for all $t\le h$, however distant $h$ is. $\pi_0=\kappa\sum_{j=0}^h\beta^jx_j=\frac\kappa\sigma\cdot\frac{1-\beta^{h+1}}{1-\beta}$, increasing in $h$. A promise about $20$ quarters from now raises output today by as much as a cut today.
+
+(b) $x_0=1$, $3.18$, $15.9$ (%). Expected inflation lowers the real rate in every quarter before $h$, and the effects reinforce each other. $\mu_+=1.50$.
+
+(c) $z_t=\tilde Az_{t+1}$ with $\tilde A=\begin{pmatrix}\eta&1/\sigma\\\kappa\eta&\beta+\kappa/\sigma\end{pmatrix}$, determinant $\eta\beta<1$ and trace $\eta+\beta+\frac\kappa\sigma>0$. The discriminant is $\big(\eta-\beta-\frac\kappa\sigma\big)^2+\frac{4\kappa\eta}\sigma>0$, so both eigenvalues are real and positive with product below $1$. Both are below $1$ if and only if the characteristic polynomial at $1$ is positive: $(1-\eta)(1-\beta)>\frac\kappa\sigma$. With $\beta$ near $1$ this requires a very small $\kappa$: discounting in the IS equation weakens promises about real rates ($\eta^h/\sigma$), but it is not enough on its own when the nominal rate is held fixed.
+@@ note $\omega$
+trọng số của chênh lệch sản lượng trong hàm mất mát; tài liệu viết $\vartheta$ hoặc $\lambda$
+===
+weight on the output gap in the loss function; the literature writes $\vartheta$ or $\lambda$
+@@ note $\phi_\pi,\ \phi_x$
+hệ số của quy tắc lãi suất; $\varphi$ là nghịch đảo độ co giãn Frisch
+===
+coefficients of the interest rate rule; $\varphi$ is the inverse Frisch elasticity
+@@ src clarida-gali-gertler-1999 | Discretion, eq. (3.3) to (3.5); commitment, eq. (4.18) | - | 1672 | 3, 4 | verified
+@@ src eggertsson-woodford-2003 | Two-state natural rate, Figure 2; optimal commitment | - | 170 | - | verified
+@@ src bullard-schaling-2006 | Determinacy condition, eq. (9), after Bullard and Mitra (2002) | - | 9 | 3.1.2 | verified
+@@ src sims-policy-notes | Loss function, discretion, commitment | - | 3 | 4 | verified
+@@ src blanchard-gali-2007 | Abstract | - | - | Abstract | verified
+@@ src cochrane-2011 | Abstract | - | - | Abstract | verified
+@@ src delnegro-giannoni-patterson-2012 | Abstract | - | - | Abstract | verified
+@@ src mckay-nakamura-steinsson-2016 | Abstract | - | - | Abstract | verified

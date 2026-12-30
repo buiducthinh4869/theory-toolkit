@@ -5131,5 +5131,665 @@
    "en": "article"
   },
   "chapters": []
+ },
+ {
+  "id": "acemoglu-growth-l7",
+  "title": "14.452 Economic Growth, Lecture 7: Endogenous growth, AK and externalities",
+  "author": "Daron Acemoglu",
+  "year": 2026,
+  "url": "https://economics.mit.edu/sites/default/files/inline-files/Economic%20Growth%20Lecture%207%202026.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "lucas-1988",
+  "title": "On the Mechanics of Economic Development, Journal of Monetary Economics 22(1)",
+  "author": "Robert E. Lucas Jr.",
+  "year": 1988,
+  "url": "https://users.ssc.wisc.edu/~cengel/Econ702/LucasDevelopment.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rebelo-1991",
+  "title": "Long-Run Policy Analysis and Long-Run Growth, Journal of Political Economy 99(3) (NBER Working Paper 3325)",
+  "author": "Sergio Rebelo",
+  "year": 1991,
+  "url": "https://www.nber.org/papers/w3325",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "king-rebelo-1990",
+  "title": "Public Policy and Economic Growth: Developing Neoclassical Implications, Journal of Political Economy 98(5) (NBER Working Paper 3338)",
+  "author": "Robert G. King, Sergio Rebelo",
+  "year": 1990,
+  "url": "https://www.nber.org/papers/w3338.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "jones-1995-qje",
+  "title": "Time Series Tests of Endogenous Growth Models, Quarterly Journal of Economics 110(2)",
+  "author": "Charles I. Jones",
+  "year": 1995,
+  "url": "https://ideas.repec.org/a/oup/qjecon/v110y1995i2p495-525..html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "barro-1990",
+  "title": "Government Spending in a Simple Model of Endogenous Growth, Journal of Political Economy 98(5)",
+  "author": "Robert J. Barro",
+  "year": 1990,
+  "url": "https://dash.harvard.edu/bitstream/1/3451296/4/Barro_GovernmentSpending.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "jones-manuelli-1990",
+  "title": "A Convex Model of Equilibrium Growth: Theory and Policy Implications, Journal of Political Economy 98(5)",
+  "author": "Larry E. Jones, Rodolfo Manuelli",
+  "year": 1990,
+  "url": "https://nber.org/papers/w3241",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ramey-ramey-1995",
+  "title": "Cross-Country Evidence on the Link between Volatility and Growth, American Economic Review 85(5)",
+  "author": "Garey Ramey, Valerie A. Ramey",
+  "year": 1995,
+  "url": "https://ideas.repec.org/a/aea/aecrev/v85y1995i5p1138-51.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "romer-1986",
+  "title": "Increasing Returns and Long-Run Growth, Journal of Political Economy 94(5)",
+  "author": "Paul M. Romer",
+  "year": 1986,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "barlevy-2004",
+  "title": "The Cost of Business Cycles under Endogenous Growth, American Economic Review 94(4)",
+  "author": "Gadi Barlevy",
+  "year": 2004,
+  "url": "https://www.nber.org/papers/w9970",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "aghion-howitt-ch2",
+  "title": "The Economics of Growth, chapter 2: Neoclassical and AK Growth Theories",
+  "author": "Philippe Aghion, Peter Howitt",
+  "year": 2009,
+  "url": "https://www.brown.edu/Departments/Economics/Faculty/Peter_Howitt/2070-2015/Aghion_Howitt_Ch2-AK.pdf",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "acemoglu-growth-l89",
+  "title": "14.452 Economic Growth, Lectures 8 and 9: Expanding variety models",
+  "author": "Daron Acemoglu",
+  "year": 2026,
+  "url": "https://economics.mit.edu/sites/default/files/inline-files/Economic%20Growth%20Lectures%208%20and%209%202026.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "romer-1990",
+  "title": "Endogenous Technological Change, Journal of Political Economy 98(5)",
+  "author": "Paul M. Romer",
+  "year": 1990,
+  "url": "https://web.stanford.edu/~klenow/Romer_1990.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "jones-1995-jpe",
+  "title": "R&D-Based Models of Economic Growth, Journal of Political Economy 103(4)",
+  "author": "Charles I. Jones",
+  "year": 1995,
+  "url": "https://www.journals.uchicago.edu/doi/abs/10.1086/262002",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rivera-batiz-romer-1991",
+  "title": "Economic Integration and Endogenous Growth, Quarterly Journal of Economics 106(2) (NBER Working Paper 3528)",
+  "author": "Luis A. Rivera-Batiz, Paul M. Romer",
+  "year": 1991,
+  "url": "https://www.nber.org/papers/w3528.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bloom-et-al-2020",
+  "title": "Are Ideas Getting Harder to Find?, American Economic Review 110(4) (NBER Working Paper 23782)",
+  "author": "Nicholas Bloom, Charles I. Jones, John Van Reenen, Michael Webb",
+  "year": 2020,
+  "url": "https://www.nber.org/papers/w23782.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "nordhaus-1969",
+  "title": "Invention, Growth, and Welfare: A Theoretical Treatment of Technological Change",
+  "author": "William D. Nordhaus",
+  "year": 1969,
+  "url": "",
+  "type": {
+   "vi": "sách",
+   "en": "book"
+  },
+  "chapters": []
+ },
+ {
+  "id": "grossman-helpman-1991",
+  "title": "Quality Ladders in the Theory of Growth, Review of Economic Studies 58(1) (NBER Working Paper 3099)",
+  "author": "Gene M. Grossman, Elhanan Helpman",
+  "year": 1991,
+  "url": "https://www.nber.org/system/files/working_papers/w3099/w3099.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "aghion-howitt-1992",
+  "title": "A Model of Growth through Creative Destruction, Econometrica 60(2) (NBER Working Paper 3223)",
+  "author": "Philippe Aghion, Peter Howitt",
+  "year": 1992,
+  "url": "https://www.nber.org/papers/w3223",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "aghion-et-al-2005",
+  "title": "Competition and Innovation: An Inverted-U Relationship, Quarterly Journal of Economics 120(2) (working paper version)",
+  "author": "Philippe Aghion, Nicholas Bloom, Richard Blundell, Rachel Griffith, Peter Howitt",
+  "year": 2005,
+  "url": "https://discovery-pp.ucl.ac.uk/17786/1/17786.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "garcia-macia-hsieh-klenow-2019",
+  "title": "How Destructive Is Innovation?, Econometrica 87(5) (NBER Working Paper 22953)",
+  "author": "Daniel Garcia-Macia, Chang-Tai Hsieh, Peter J. Klenow",
+  "year": 2019,
+  "url": "https://www.nber.org/papers/w22953",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "akcigit-kerr-2018",
+  "title": "Growth through Heterogeneous Innovations, Journal of Political Economy 126(4) (NBER Working Paper 16443)",
+  "author": "Ufuk Akcigit, William R. Kerr",
+  "year": 2018,
+  "url": "https://www.nber.org/papers/w16443",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "klette-kortum-2004",
+  "title": "Innovating Firms and Aggregate Innovation, Journal of Political Economy 112(5)",
+  "author": "Tor Jakob Klette, Samuel Kortum",
+  "year": 2004,
+  "url": "https://www.nber.org/papers/w8819",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "golosov-et-al-2014",
+  "title": "Optimal Taxes on Fossil Fuel in General Equilibrium, Econometrica 82(1)",
+  "author": "Mikhail Golosov, John Hassler, Per Krusell, Aleh Tsyvinski",
+  "year": 2014,
+  "url": "https://cowles.yale.edu/sites/default/files/2022-10/ecta10217.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "golosov-et-al-2014-supp",
+  "title": "Supplement to Optimal Taxes on Fossil Fuel in General Equilibrium, Econometrica 82(1)",
+  "author": "Mikhail Golosov, John Hassler, Per Krusell, Aleh Tsyvinski, with a sensitivity analysis by Lint Barrage",
+  "year": 2014,
+  "url": "https://cowles.yale.edu/sites/default/files/2022-10/ecta10217supp.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "nordhaus-2017",
+  "title": "Revisiting the Social Cost of Carbon, Proceedings of the National Academy of Sciences 114(7)",
+  "author": "William D. Nordhaus",
+  "year": 2017,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5321009",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "weitzman-2009",
+  "title": "On Modeling and Interpreting the Economics of Catastrophic Climate Change, Review of Economics and Statistics 91(1)",
+  "author": "Martin L. Weitzman",
+  "year": 2009,
+  "url": "https://econpapers.repec.org/RePEc:tpr:restat:v:91:y:2009:i:1:p:1-19",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sinn-2008",
+  "title": "Public Policies against Global Warming: A Supply Side Approach, International Tax and Public Finance 15(4)",
+  "author": "Hans-Werner Sinn",
+  "year": 2008,
+  "url": "https://ideas.repec.org/a/kap/itaxpf/v15y2008i4p360-394.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sims-nk-notes",
+  "title": "Graduate Macro Theory II: The Basic New Keynesian Model",
+  "author": "Eric Sims",
+  "year": 2024,
+  "url": "https://sites.nd.edu/esims/files/2024/03/notes_new_keynesian_2024-1.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "oh-2025",
+  "title": "Welfare Loss and Policy Trade-Offs: Calvo vs. Rotemberg",
+  "author": "Joonseok Oh",
+  "year": 2025,
+  "url": "https://eprints.soton.ac.uk/499502/1/Welfare_Loss_Oh_2025.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "alvarez-lebihan-lippi-2016",
+  "title": "The Real Effects of Monetary Shocks in Sticky Price Models: A Sufficient Statistic Approach, American Economic Review 106(10) (page numbers: NBER Working Paper 20155)",
+  "author": "Fernando Alvarez, Hervé Le Bihan, Francesco Lippi",
+  "year": 2016,
+  "url": "https://nber.org/system/files/working_papers/w20155/w20155.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hazell-et-al-2022",
+  "title": "The Slope of the Phillips Curve: Evidence from U.S. States, Quarterly Journal of Economics 137(3)",
+  "author": "Jonathon Hazell, Juan Herreño, Emi Nakamura, Jón Steinsson",
+  "year": 2022,
+  "url": "https://eml.berkeley.edu/~enakamura/papers/StateLevelCPIs.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "ball-1994",
+  "title": "Credible Disinflation with Staggered Price-Setting, American Economic Review 84(1)",
+  "author": "Laurence Ball",
+  "year": 1994,
+  "url": "https://www.nber.org/papers/w3555",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "golosov-lucas-2007",
+  "title": "Menu Costs and Phillips Curves, Journal of Political Economy 115(2)",
+  "author": "Mikhail Golosov, Robert E. Lucas Jr.",
+  "year": 2007,
+  "url": "https://www.nber.org/papers/w10187",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "calvo-1983",
+  "title": "Staggered Prices in a Utility-Maximizing Framework, Journal of Monetary Economics 12(3)",
+  "author": "Guillermo A. Calvo",
+  "year": 1983,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "gali-gertler-1999",
+  "title": "Inflation Dynamics: A Structural Econometric Analysis, Journal of Monetary Economics 44(2)",
+  "author": "Jordi Galí, Mark Gertler",
+  "year": 1999,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "clarida-gali-gertler-1999",
+  "title": "The Science of Monetary Policy: A New Keynesian Perspective, Journal of Economic Literature 37(4)",
+  "author": "Richard Clarida, Jordi Galí, Mark Gertler",
+  "year": 1999,
+  "url": "https://www-users.york.ac.uk/~psm509/ULB2012/ClaridaGaliGertlerJEL1999.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "eggertsson-woodford-2003",
+  "title": "The Zero Bound on Interest Rates and Optimal Monetary Policy, Brookings Papers on Economic Activity 2003(1)",
+  "author": "Gauti B. Eggertsson, Michael Woodford",
+  "year": 2003,
+  "url": "https://www.brookings.edu/wp-content/uploads/2003/01/2003a_bpea_eggertsson.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "bullard-schaling-2006",
+  "title": "Monetary Policy, Determinacy, and Learnability in a Two-Block World Economy, Federal Reserve Bank of St. Louis Working Paper 2006-038A",
+  "author": "James Bullard, Eric Schaling",
+  "year": 2006,
+  "url": "https://fraser.stlouisfed.org//docs/publications/frbsl_wp/2006-038.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "sims-policy-notes",
+  "title": "Graduate Macro Theory II: notes on optimal monetary policy in the New Keynesian model",
+  "author": "Eric Sims",
+  "year": 2017,
+  "url": "https://sites.nd.edu/esims/files/2023/05/monetary_policy_2017.pdf",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "blanchard-gali-2007",
+  "title": "Real Wage Rigidities and the New Keynesian Model, Journal of Money, Credit and Banking 39(s1)",
+  "author": "Olivier Blanchard, Jordi Galí",
+  "year": 2007,
+  "url": "https://www.nber.org/papers/w11806",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "delnegro-giannoni-patterson-2012",
+  "title": "The Forward Guidance Puzzle, Federal Reserve Bank of New York Staff Report 574",
+  "author": "Marco Del Negro, Marc Giannoni, Christina Patterson",
+  "year": 2012,
+  "url": "https://www.newyorkfed.org/research/staff_reports/sr574.html",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mckay-nakamura-steinsson-2016",
+  "title": "The Power of Forward Guidance Revisited, American Economic Review 106(10)",
+  "author": "Alisdair McKay, Emi Nakamura, Jón Steinsson",
+  "year": 2016,
+  "url": "https://www.nber.org/papers/w20882",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rogerson-shimer-wright-2005",
+  "title": "Search-Theoretic Models of the Labor Market: A Survey, Journal of Economic Literature 43(4) (equation numbers: NBER Working Paper 10655)",
+  "author": "Richard Rogerson, Robert Shimer, Randall Wright",
+  "year": 2005,
+  "url": "https://www.nber.org/papers/w10655.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "quantecon-mccall",
+  "title": "Job Search I: The McCall Search Model",
+  "author": "Thomas J. Sargent, John Stachurski",
+  "year": null,
+  "url": "https://python.quantecon.org/mccall_model",
+  "type": {
+   "vi": "ghi chú bài giảng",
+   "en": "lecture notes"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hornstein-krusell-violante-2011",
+  "title": "Frictional Wage Dispersion in Search Models: A Quantitative Assessment, American Economic Review 101(7)",
+  "author": "Andreas Hornstein, Per Krusell, Giovanni L. Violante",
+  "year": 2011,
+  "url": "https://violante.economics.princeton.edu/sites/g/files/toruqf5621/files/documents/hornstein-et-al-2011-frictional-wage-dispersion-in-search-models-a-quantitative-assessment.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "shimer-werning-2007",
+  "title": "Reservation Wages and Unemployment Insurance, Quarterly Journal of Economics 122(3) (page numbers: NBER Working Paper 12618)",
+  "author": "Robert Shimer, Iván Werning",
+  "year": 2007,
+  "url": "https://nber.org/system/files/working_papers/w12618/w12618.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "rothschild-1974-summary",
+  "title": "Searching for the Lowest Price When the Distribution of Prices Is Unknown: A Summary, Annals of Economic and Social Measurement 3(1)",
+  "author": "Michael Rothschild",
+  "year": 1974,
+  "url": "https://www.nber.org/chapters/c10013.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "mccall-1970",
+  "title": "Economics of Information and Job Search, Quarterly Journal of Economics 84(1)",
+  "author": "John J. McCall",
+  "year": 1970,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "burdett-mortensen-1998",
+  "title": "Wage Differentials, Employer Size, and Unemployment, International Economic Review 39(2)",
+  "author": "Kenneth Burdett, Dale T. Mortensen",
+  "year": 1998,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hosios-1990",
+  "title": "On the Efficiency of Matching and Related Models of Search and Unemployment, Review of Economic Studies 57(2)",
+  "author": "Arthur J. Hosios",
+  "year": 1990,
+  "url": "https://econpapers.repec.org/RePEc:oup:restud:v:57:y:1990:i:2:p:279-298.",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "pissarides-2009",
+  "title": "The Unemployment Volatility Puzzle: Is Wage Stickiness the Answer?, Econometrica 77(5)",
+  "author": "Christopher A. Pissarides",
+  "year": 2009,
+  "url": "https://researchonline.lse.ac.uk/id/eprint/3785/1/The_unemployment_volatility_puzzle_%28LSERO%29.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hall-2005",
+  "title": "Employment Fluctuations with Equilibrium Wage Stickiness, American Economic Review 95(1)",
+  "author": "Robert E. Hall",
+  "year": 2005,
+  "url": "https://web.stanford.edu/~rehall/EmpFlucAERMarch2005.pdf",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "hagedorn-manovskii-2008",
+  "title": "The Cyclical Behavior of Equilibrium Unemployment and Vacancies Revisited, American Economic Review 98(4)",
+  "author": "Marcus Hagedorn, Iourii Manovskii",
+  "year": 2008,
+  "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:98:y:2008:i:4:p:1692-1706",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
+ },
+ {
+  "id": "shimer-2005",
+  "title": "The Cyclical Behavior of Equilibrium Unemployment and Vacancies, American Economic Review 95(1)",
+  "author": "Robert Shimer",
+  "year": 2005,
+  "url": "",
+  "type": {
+   "vi": "bài báo",
+   "en": "article"
+  },
+  "chapters": []
  }
 ]

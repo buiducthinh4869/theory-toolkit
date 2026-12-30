@@ -1,0 +1,334 @@
+@@ id ak-human-capital | ak-human-capital | 2 | 2.5 | 5 | ramsey-equilibrium pontryagin
+@@ title
+Mô hình AK, vốn con người và ngoại ứng tri thức
+===
+The AK model, human capital and knowledge externalities
+@@ hook
+Thuế đánh vào thu nhập từ vốn làm một nước nghèo đi một lần, hay làm nước đó tăng chậm hơn mãi mãi?
+===
+Does a tax on capital income make a country poorer once, or does it make the country grow more slowly for ever?
+@@ intuition
+Trong mô hình Ramsey, mỗi đơn vị vốn thêm vào sinh lợi ít hơn đơn vị trước. Lợi suất tụt xuống tới mức chỉ vừa đủ bù cho sự thiếu kiên nhẫn, và tích lũy dừng lại. Nếu lợi suất không tụt, lý do để tiết kiệm không bao giờ mất, và tăng trưởng tự duy trì. Khi đó mọi thứ làm thay đổi lợi suất, như thuế, đều làm thay đổi tốc độ tăng trưởng.
+
+Vì sao lợi suất lại không tụt? Có hai câu trả lời. Thứ nhất, vốn gồm cả vốn con người, và mọi đầu vào đều tích lũy được. Thứ hai, đầu tư của một hãng làm các hãng khác giỏi lên. Câu trả lời thứ hai có cái giá: người đầu tư không được trả cho phần lợi mà người khác nhận, nên thị trường đầu tư quá ít.
+===
+In the Ramsey model each extra unit of capital earns less than the one before. The return falls until it only just makes up for impatience, and accumulation stops. If the return does not fall, the reason to save never goes away and growth sustains itself. Then anything that changes the return, such as a tax, changes the rate of growth.
+
+Why would the return not fall? There are two answers. First, capital includes human capital, and every input can be accumulated. Second, investment by one firm makes other firms better. The second answer has a cost: investors are not paid for what others gain, so the market invests too little.
+@@ def hộ gia đình | household
+Dân số $L=e^{nt}$. Hộ tối đa hóa $\int_0^\infty e^{-(\rho-n)t}u(c)\,dt$, $u(c)=\frac{c^{1-\sigma}-1}{1-\sigma}$ ($\ln c$ khi $\sigma=1$), $\sigma>0$, $\rho>n\ge0$; $c$ là tiêu dùng đầu người. Chữ thường là lượng theo đầu người. Nếu hộ chiết khấu lợi ích đầu người bằng $\rho$ thay vì $\rho-n$, thay $\rho$ bằng $\rho+n$ trong mọi công thức.
+===
+Population is $L=e^{nt}$. The household maximizes $\int_0^\infty e^{-(\rho-n)t}u(c)\,dt$, $u(c)=\frac{c^{1-\sigma}-1}{1-\sigma}$ ($\ln c$ when $\sigma=1$), $\sigma>0$, $\rho>n\ge0$; $c$ is consumption per person. Lower-case letters are amounts per person. If the household discounts utility per person at $\rho$ instead of $\rho-n$, replace $\rho$ by $\rho+n$ in every formula.
+@@ def tăng trưởng cân bằng (BGP) | balanced growth path (BGP)
+Đường đi mà $c,k,y$ (và $h$ nếu có) tăng với các tốc độ không đổi, và thời gian được chia theo tỷ lệ không đổi.
+===
+A path on which $c,k,y$ (and $h$ if present) grow at constant rates and the division of time is constant.
+@@ statement
+(a) **AK.** Cho $\dot k=Ak-(\delta+n)k-c$, $k(0)=k_0>0$, $k,c\ge0$. Đặt $g=\frac{A-\delta-\rho}\sigma$ và giả sử $\rho-n>(1-\sigma)g$. Khi đó $\varphi=A-\delta-n-g>0$, và đường tối ưu duy nhất là
+$$c=\varphi k,\qquad k=k_0e^{gt}.$$
+Không có giai đoạn chuyển tiếp, tỷ lệ tiết kiệm gộp là $\frac{g+n+\delta}A$, và $g>0$ khi và chỉ khi $A-\delta>\rho$.
+
+(b) **Thuế.** Hãng cạnh tranh, công nghệ như (a) với $A>\delta$, thuế suất $\tau\in[0,1)$ trên thu nhập ròng từ vốn $(A-\delta)k$, hoàn lại trọn gói. Nếu $\rho-n>(1-\sigma)g(\tau)$, cân bằng là duy nhất, và từ ngày $0$ mọi đại lượng đầu người tăng với tốc độ
+$$g(\tau)=\frac{(1-\tau)(A-\delta)-\rho}\sigma .$$
+Trong mô hình Ramsey với tiến bộ kỹ thuật ngoại sinh tốc độ $\gamma$, cùng loại thuế chỉ đổi mức vốn dừng, $(1-\tau)(f'(k^*)-\delta)=\rho+\sigma\gamma$. Tốc độ dài hạn vẫn là $\gamma$.
+
+(c) **Vốn con người (Lucas).** Cho $y=Ak^\alpha(uh)^{1-\alpha}h_a^\psi$, $\alpha\in(0,1)$, $\psi\ge0$, $\dot k=y-(\delta+n)k-c$, $\dot h=B(1-u)h$. $u\in[0,1]$ là phần thời gian làm việc, $h_a$ là vốn con người trung bình mà mỗi hộ coi là cho trước. Đặt $m=\frac{1-\alpha+\psi}{1-\alpha}\ge1$ và giả sử $(1-\sigma)mB<\rho-n<B$. Khi đó
+
+(i) có đúng một BGP cân bằng với $0<u<1$ (sai khác quy mô), với $g_h=\frac{B-(\rho-n)}{1+(\sigma-1)m}$ và $g=mg_h$ cho $c,k,y$;
+
+(ii) có đúng một BGP tối ưu (sai khác quy mô), với $g^o=\frac{mB-(\rho-n)}\sigma$ và $g_h^o=g^o/m$;
+
+(iii) trên một BGP, lợi suất xã hội của việc học lớn hơn lợi suất tư nhân đúng $(m-1)Bu$. $g^o=g$ khi $\psi=0$ và $g^o>g$ khi $\psi>0$.
+
+(d) **Học qua đầu tư (Frankel 1962, Romer 1986).** $n=0$, $L$ cố định. Mỗi hãng có $Y_i=AK_i^\alpha(KL_i)^{1-\alpha}$, $\alpha\in(0,1)$, và coi tổng vốn $K$ là cho trước. Đặt $g=\frac{\alpha AL^{1-\alpha}-\delta-\rho}\sigma$, $g^o=\frac{AL^{1-\alpha}-\delta-\rho}\sigma$ và giả sử $\rho>(1-\sigma)g$, $\rho>(1-\sigma)g^o$. Cân bằng tăng với tốc độ $g$, tối ưu với tốc độ $g^o>g$. Trợ cấp tỷ lệ $1-\alpha$ cho tiền thuê vốn, trả bằng thuế trọn gói, đưa cân bằng về tối ưu. Cả hai tốc độ tăng theo $L$.
+===
+(a) **AK.** Let $\dot k=Ak-(\delta+n)k-c$, $k(0)=k_0>0$, $k,c\ge0$. Put $g=\frac{A-\delta-\rho}\sigma$ and suppose $\rho-n>(1-\sigma)g$. Then $\varphi=A-\delta-n-g>0$, and the unique optimal path is
+$$c=\varphi k,\qquad k=k_0e^{gt}.$$
+There is no transition, the gross saving rate is $\frac{g+n+\delta}A$, and $g>0$ if and only if $A-\delta>\rho$.
+
+(b) **Taxes.** Firms are competitive with the technology of (a) and $A>\delta$, and net capital income $(A-\delta)k$ is taxed at rate $\tau\in[0,1)$ and rebated as a lump sum. If $\rho-n>(1-\sigma)g(\tau)$, the equilibrium is unique, and from date $0$ all amounts per person grow at
+$$g(\tau)=\frac{(1-\tau)(A-\delta)-\rho}\sigma .$$
+In the Ramsey model with exogenous technical progress at rate $\gamma$ the same tax changes only the steady-state capital stock, $(1-\tau)(f'(k^*)-\delta)=\rho+\sigma\gamma$. The long-run rate remains $\gamma$.
+
+(c) **Human capital (Lucas).** Let $y=Ak^\alpha(uh)^{1-\alpha}h_a^\psi$, $\alpha\in(0,1)$, $\psi\ge0$, $\dot k=y-(\delta+n)k-c$, $\dot h=B(1-u)h$. Here $u\in[0,1]$ is the share of time at work and $h_a$ is average human capital, which each household takes as given. Put $m=\frac{1-\alpha+\psi}{1-\alpha}\ge1$ and suppose $(1-\sigma)mB<\rho-n<B$. Then
+
+(i) there is exactly one equilibrium BGP with $0<u<1$ (up to scale), with $g_h=\frac{B-(\rho-n)}{1+(\sigma-1)m}$ and $g=mg_h$ for $c,k,y$;
+
+(ii) there is exactly one optimal BGP (up to scale), with $g^o=\frac{mB-(\rho-n)}\sigma$ and $g_h^o=g^o/m$;
+
+(iii) on a BGP the social return to schooling exceeds the private return by exactly $(m-1)Bu$. $g^o=g$ when $\psi=0$ and $g^o>g$ when $\psi>0$.
+
+(d) **Learning by investing (Frankel 1962, Romer 1986).** $n=0$ and $L$ is fixed. Each firm has $Y_i=AK_i^\alpha(KL_i)^{1-\alpha}$, $\alpha\in(0,1)$, and takes total capital $K$ as given. Put $g=\frac{\alpha AL^{1-\alpha}-\delta-\rho}\sigma$, $g^o=\frac{AL^{1-\alpha}-\delta-\rho}\sigma$ and suppose $\rho>(1-\sigma)g$, $\rho>(1-\sigma)g^o$. The equilibrium grows at $g$, the optimum at $g^o>g$. A subsidy at rate $1-\alpha$ on the rental of capital, financed by lump-sum taxes, makes the equilibrium optimal. Both rates increase in $L$.
+@@ cond linear | Lợi suất không đổi theo các đầu vào tích lũy được | Constant returns to the inputs that can be accumulated
+@@ role
+Giữ lợi suất đầu tư không tụt khi nền kinh tế giàu lên. Trong (c) là $\dot h$ tuyến tính theo $h$, trong (d) là hai số mũ $\alpha$ và $1-\alpha$ của vốn cộng lại đúng bằng $1$.
+===
+It keeps the return to investment from falling as the economy gets richer. In (c) it is that $\dot h$ is linear in $h$; in (d) that the two exponents $\alpha$ and $1-\alpha$ on capital add up to exactly $1$.
+@@ counter
+$y=0{,}12k^{0{,}8}$, $\delta=0{,}05$, $\rho=0{,}02$, $n=0$. Lợi suất ròng $0{,}096k^{-0{,}2}-0{,}05$ giảm và gặp $\rho$ tại $k^*=(0{,}096/0{,}07)^5=4{,}85$. Tăng trưởng dừng ở đó. Thuế $25\%$ hạ $k^*$ xuống $3{,}08$ mà không đổi tốc độ dài hạn, bằng $0$.
+===
+$y=0.12k^{0.8}$, $\delta=0.05$, $\rho=0.02$, $n=0$. The net return $0.096k^{-0.2}-0.05$ falls and meets $\rho$ at $k^*=(0.096/0.07)^5=4.85$. Growth stops there. A tax of $25\%$ lowers $k^*$ to $3.08$ and leaves the long-run rate at $0$.
+@@ weaker
+Chỉ cần lợi suất không tụt quá thấp. Nếu $y=Ak+bk^\alpha$ với $b>0$, $\alpha\in(0,1)$ và $A-\delta>\rho$, sản phẩm biên luôn trên $A$, và nền kinh tế tăng mãi, với tốc độ tiến về $g$ ở (a) (Jones và Manuelli 1990). Rebelo (1991) cho thấy chỉ khu vực tạo ra vốn cần tuyến tính: hàng tiêu dùng có thể dùng đất hay lao động cố định.
+===
+It is enough that the return does not fall too far. If $y=Ak+bk^\alpha$ with $b>0$, $\alpha\in(0,1)$ and $A-\delta>\rho$, the marginal product stays above $A$, and the economy grows for ever at a rate that tends to the $g$ of (a) (Jones and Manuelli 1990). Rebelo (1991) shows that only the sector producing capital has to be linear: consumption goods may use land or labor in fixed supply.
+@@ cond external | Người đầu tư nhận trọn lợi suất xã hội (cho $g=g^o$) | Investors receive the whole social return (for $g=g^o$)
+@@ role
+Làm cho cân bằng trùng với tối ưu. Trong (a), (b) không có ngoại ứng, nên khi $\tau=0$ cân bằng là hiệu quả.
+===
+It makes the equilibrium coincide with the optimum. In (a) and (b) there is no externality, so with $\tau=0$ the equilibrium is efficient.
+@@ counter
+Trong (d) lấy $A=0{,}12$, $L=1$, $\alpha=0{,}8$, $\delta=0{,}05$, $\rho=0{,}02$, $\sigma=2$. Lợi suất xã hội là $7\%$, hãng chỉ thấy $4{,}6\%$. Cân bằng tăng $1{,}3\%$ một năm, tối ưu $2{,}5\%$.
+===
+In (d) take $A=0.12$, $L=1$, $\alpha=0.8$, $\delta=0.05$, $\rho=0.02$, $\sigma=2$. The social return is $7\%$, and a firm sees only $4.6\%$. The equilibrium grows at $1.3\%$ a year, the optimum at $2.5\%$.
+@@ cond - | Lợi ích hữu hạn: $\rho-n>(1-\sigma)g$ | Finite utility: $\rho-n>(1-\sigma)g$
+@@ role
+Tương đương với $\varphi>0$ và với transversality. Vì $\rho>n$, điều kiện tự đúng khi $\sigma\ge1$ và $g\ge0$.
+===
+It is equivalent to $\varphi>0$ and to transversality. Since $\rho>n$, it holds automatically when $\sigma\ge1$ and $g\ge0$.
+@@ counter
+$A-\delta=0{,}07$, $\rho=0{,}03$, $n=0$, $\sigma=\tfrac12$: $g=0{,}08$ lớn hơn cả lợi suất. Quy tắc $c=\eta k$ cho $\sqrt{c}$ tăng với tốc độ $0{,}035-\eta/2$. Khi $\eta\le0{,}01$, số này không nhỏ hơn $\rho$, nên lợi ích vô hạn. Với mỗi kế hoạch có lợi ích hữu hạn đều có kế hoạch tốt hơn: hoãn tiêu dùng.
+===
+$A-\delta=0.07$, $\rho=0.03$, $n=0$, $\sigma=\tfrac12$: $g=0.08$ exceeds even the return. The rule $c=\eta k$ makes $\sqrt c$ grow at $0.035-\eta/2$. For $\eta\le0.01$ this is at least $\rho$, so utility is infinite. Every plan with finite utility is beaten by one that postpones consumption.
+@@ cond - | $\rho-n<B$ (trong (c)) | $\rho-n<B$ (in (c))
+@@ role
+Đảm bảo có người muốn học, $g_h>0$.
+===
+It ensures that someone wants to study, $g_h>0$.
+@@ counter
+$B=0{,}01$, $\rho-n=0{,}02$. Khi $h$ và lương không đổi, một giờ học tăng thu nhập tương lai với lợi suất $1\%$, thấp hơn lãi suất đã trừ $n$ là $2\%$. Mọi người làm việc cả ngày, $u=1$, và $h$ đứng yên.
+===
+$B=0.01$, $\rho-n=0.02$. When $h$ and the wage are constant, an hour of study raises future income at a return of $1\%$, below the interest rate net of $n$, which is $2\%$. Everyone works all day, $u=1$, and $h$ stands still.
+@@ sketch
+Bài toán có giá hiện tại $P=e^{-(\rho-n)t}c^{-\sigma}$ cho hàng hóa. Khi lợi suất không đổi, $P$ giảm với tốc độ không đổi, nên $c$ tăng với tốc độ không đổi. Tính lõm biến các điều kiện bậc nhất cộng với transversality thành điều kiện đủ. Trong (c), phép đổi biến $x=h^m$ biến bài toán của nhà kế hoạch thành bài toán không có ngoại ứng với năng suất học $mB$.
+===
+Goods have a present-value price $P=e^{-(\rho-n)t}c^{-\sigma}$. When the return is constant, $P$ falls at a constant rate, so $c$ grows at a constant rate. Concavity turns the first-order conditions plus transversality into sufficient conditions. In (c) the change of variable $x=h^m$ turns the planner's problem into one without externality and with schooling productivity $mB$.
+@@ step 1,3
+**Bước 1.** (a).
+--
+Từ định nghĩa, $\varphi=(\rho-n)-(1-\sigma)g$, vì $A-\delta=\rho+\sigma g$. Vậy $\varphi>0$ chính là giả thiết. Đường $\hat c=\varphi\hat k$, $\hat k=k_0e^{gt}$ khả thi. Đặt $P=e^{-(\rho-n)t}\hat c^{-\sigma}$. Khi đó $\dot P/P=-(\rho-n)-\sigma g=-(A-\delta-n)$. Với $(k,c)$ khả thi bất kỳ, $u$ lõm cho
+$$\int_0^Te^{-(\rho-n)t}[u(\hat c)-u(c)]dt\ge\int_0^TP(\hat c-c)dt=-\int_0^T\frac d{dt}\big[P(\hat k-k)\big]dt=P(T)\big(k(T)-\hat k(T)\big)\ge-P(T)\hat k(T).$$
+$P\hat k$ thay đổi với tốc độ $-(A-\delta-n)+g=-\varphi<0$, nên vế phải tiến về $0$: $\hat c$ tối ưu. $u$ lõm chặt, nên hai đường tiêu dùng tối ưu khác nhau là không thể: trung bình của chúng khả thi và tốt hơn. Tiết kiệm gộp là $1-\frac cy=1-\frac\varphi A$.
+===
+**Step 1.** (a).
+--
+By definition $\varphi=(\rho-n)-(1-\sigma)g$, because $A-\delta=\rho+\sigma g$. So $\varphi>0$ is exactly the assumption. The path $\hat c=\varphi\hat k$, $\hat k=k_0e^{gt}$ is feasible. Let $P=e^{-(\rho-n)t}\hat c^{-\sigma}$. Then $\dot P/P=-(\rho-n)-\sigma g=-(A-\delta-n)$. For any feasible $(k,c)$, concavity of $u$ gives
+$$\int_0^Te^{-(\rho-n)t}[u(\hat c)-u(c)]dt\ge\int_0^TP(\hat c-c)dt=-\int_0^T\frac d{dt}\big[P(\hat k-k)\big]dt=P(T)\big(k(T)-\hat k(T)\big)\ge-P(T)\hat k(T).$$
+$P\hat k$ changes at rate $-(A-\delta-n)+g=-\varphi<0$, so the right side tends to $0$ and $\hat c$ is optimal. Since $u$ is strictly concave, two different optimal consumption paths are impossible: their average is feasible and better. Gross saving is $1-\frac cy=1-\frac\varphi A$.
+@@ step 1,3
+**Bước 2.** (b), mô hình AK.
+--
+Hãng tối đa hóa lợi nhuận nên giá thuê vốn là $A$ và lợi suất sau thuế là $\tilde r=(1-\tau)(A-\delta)$. Hộ có $\dot a=(\tilde r-n)a+T-c$ và cấm Ponzi. Phương trình Euler $\dot c/c=(\tilde r-\rho)/\sigma=g(\tau)$ là cần. Ở cân bằng $a=k$, $T=\tau(A-\delta)k$, nên $\dot k=(A-\delta-n)k-c(0)e^{g(\tau)t}$. Đặt $\varphi_\tau=A-\delta-n-g(\tau)$. Từ $\tilde r=\rho+\sigma g(\tau)$ có $\tilde r-n-g(\tau)=\rho-n-(1-\sigma)g(\tau)>0$, nên $\varphi_\tau>0$. Nghiệm là
+$$k=\frac{c(0)}{\varphi_\tau}e^{g(\tau)t}+\kappa e^{(A-\delta-n)t}.$$
+$\kappa<0$ làm $k$ âm. $\kappa>0$ làm $e^{-(\tilde r-n)t}k\ge\kappa e^{\tau(A-\delta)t}$ không tiến về $0$: hộ còn tài sản không bao giờ dùng, và tiêu thêm sẽ tốt hơn. Vậy $\kappa=0$. Với $\kappa=0$, $e^{-(\tilde r-n)t}k\to0$, và lập luận ở bước 1 với $\tilde r$ thay cho $A-\delta$ chứng tỏ kế hoạch này tối ưu cho hộ.
+===
+**Step 2.** (b), the AK model.
+--
+Firms maximize profit, so the rental price of capital is $A$ and the return after tax is $\tilde r=(1-\tau)(A-\delta)$. The household has $\dot a=(\tilde r-n)a+T-c$ and a no-Ponzi condition. The Euler equation $\dot c/c=(\tilde r-\rho)/\sigma=g(\tau)$ is necessary. In equilibrium $a=k$ and $T=\tau(A-\delta)k$, so $\dot k=(A-\delta-n)k-c(0)e^{g(\tau)t}$. Let $\varphi_\tau=A-\delta-n-g(\tau)$. From $\tilde r=\rho+\sigma g(\tau)$ one gets $\tilde r-n-g(\tau)=\rho-n-(1-\sigma)g(\tau)>0$, so $\varphi_\tau>0$. The solution is
+$$k=\frac{c(0)}{\varphi_\tau}e^{g(\tau)t}+\kappa e^{(A-\delta-n)t}.$$
+$\kappa<0$ makes $k$ negative. With $\kappa>0$, $e^{-(\tilde r-n)t}k\ge\kappa e^{\tau(A-\delta)t}$ does not tend to $0$: the household holds wealth that it never uses, and consuming more would be better. So $\kappa=0$. With $\kappa=0$, $e^{-(\tilde r-n)t}k\to0$, and the argument of step 1 with $\tilde r$ in place of $A-\delta$ shows that the plan is optimal for the household.
+@@ step
+**Bước 3.** (b), mô hình Ramsey.
+--
+Viết $c=\tilde c\,e^{\gamma t}$, vốn trên lao động hiệu quả là $k$. Phương trình Euler thành $\dot{\tilde c}/\tilde c=\frac{(1-\tau)(f'(k)-\delta)-\rho}\sigma-\gamma$ (thẻ Cân bằng Ramsey, thay lợi suất trước thuế bằng lợi suất sau thuế). Cho vế phải bằng $0$ được $k^*$. $f'$ giảm chặt, nên $k^*$ giảm theo $\tau$ khi $\rho+\sigma\gamma>0$. Tại trạng thái dừng $\tilde c,k$ không đổi, nên đại lượng đầu người tăng với tốc độ $\gamma$.
+===
+**Step 3.** (b), the Ramsey model.
+--
+Write $c=\tilde c\,e^{\gamma t}$ and let $k$ be capital per unit of effective labor. The Euler equation becomes $\dot{\tilde c}/\tilde c=\frac{(1-\tau)(f'(k)-\delta)-\rho}\sigma-\gamma$ (card on the Ramsey equilibrium, with the return after tax in place of the return before tax). Setting the right side to $0$ gives $k^*$. $f'$ is strictly decreasing, so $k^*$ falls in $\tau$ when $\rho+\sigma\gamma>0$. At the steady state $\tilde c$ and $k$ are constant, so amounts per person grow at $\gamma$.
+@@ step 1,3,4
+**Bước 4.** (c)(i).
+--
+Đặt $e=uh$, nên $\dot h=Bh-Be$. Với $h_a(t)$ cho trước, $y$ lõm theo $(k,e)$. Giả sử có $P_1=e^{-(\rho-n)t}c^{-\sigma}$ và $P_2>0$ với
+$$\frac{\dot P_1}{P_1}=-\Big(\alpha\frac yk-\delta-n\Big),\qquad P_1(1-\alpha)\frac ye=P_2B,\qquad\frac{\dot P_2}{P_2}=-B .$$
+Lặp lại bước 1 với hai loại vốn: lợi ích hơn kém ít nhất $-\big[P_1(\hat k-k)+P_2(\hat h-h)\big]_0^T\ge-P_1(T)\hat k(T)-P_2(T)\hat h(T)$. Vậy ba điều kiện này cùng với $P_1k+P_2h\to0$ là đủ. Với $0<u<1$ chúng cũng là điều kiện bậc nhất cần.
+
+Trên một BGP với $h_a=h$, $c$ tăng với tốc độ không đổi nên $y/k$ không đổi (điều kiện đầu), rồi phương trình vốn cho $c/k$ không đổi: $c,k,y$ tăng cùng tốc độ $g$, và công thức của $y$ cho $(1-\alpha)g=(1-\alpha+\psi)g_h$, tức $g=mg_h$. Lấy tốc độ tăng của điều kiện ở giữa: $-(\rho-n)-\sigma g+g-g_h=-B$. Thay $g=mg_h$ được $g_h[1+(\sigma-1)m]=B-(\rho-n)$. Mẫu số dương: khi $\sigma<1$, $(1-\sigma)m<\frac{\rho-n}B<1$. Vậy $g_h>0$. $g_h<B$ tương đương với $(1-\sigma)mB<\rho-n$, nên $u=1-g_h/B\in(0,1)$. $P_1k$ và $P_2h$ cùng thay đổi với tốc độ $-(\rho-n)+(1-\sigma)g<0$, vì $g<mB$. Cuối cùng $\alpha\frac yk=\delta+\rho+\sigma g$ xác định $k/h^m$, và $\frac ck=\frac yk-\delta-n-g>0$ vì $\rho+\sigma g>n+g$.
+===
+**Step 4.** (c)(i).
+--
+Let $e=uh$, so $\dot h=Bh-Be$. For given $h_a(t)$, $y$ is concave in $(k,e)$. Suppose $P_1=e^{-(\rho-n)t}c^{-\sigma}$ and some $P_2>0$ satisfy
+$$\frac{\dot P_1}{P_1}=-\Big(\alpha\frac yk-\delta-n\Big),\qquad P_1(1-\alpha)\frac ye=P_2B,\qquad\frac{\dot P_2}{P_2}=-B .$$
+Repeat step 1 with two kinds of capital: the difference in utility is at least $-\big[P_1(\hat k-k)+P_2(\hat h-h)\big]_0^T\ge-P_1(T)\hat k(T)-P_2(T)\hat h(T)$. So the three conditions together with $P_1k+P_2h\to0$ are sufficient. With $0<u<1$ they are also necessary first-order conditions.
+
+On a BGP with $h_a=h$, constant growth of $c$ makes $y/k$ constant (first condition), and the capital equation then makes $c/k$ constant: $c,k,y$ grow at the same rate $g$, and the formula for $y$ gives $(1-\alpha)g=(1-\alpha+\psi)g_h$, that is $g=mg_h$. Take growth rates in the middle condition: $-(\rho-n)-\sigma g+g-g_h=-B$. With $g=mg_h$ this is $g_h[1+(\sigma-1)m]=B-(\rho-n)$. The bracket is positive: if $\sigma<1$, then $(1-\sigma)m<\frac{\rho-n}B<1$. So $g_h>0$. $g_h<B$ is equivalent to $(1-\sigma)mB<\rho-n$, so $u=1-g_h/B\in(0,1)$. $P_1k$ and $P_2h$ both change at rate $-(\rho-n)+(1-\sigma)g<0$, because $g<mB$. Finally $\alpha\frac yk=\delta+\rho+\sigma g$ determines $k/h^m$, and $\frac ck=\frac yk-\delta-n-g>0$ because $\rho+\sigma g>n+g$.
+@@ step 1,3,4
+**Bước 5.** (c)(ii).
+--
+Nhà kế hoạch đặt $h_a=h$, và $y=Ak^\alpha u^{1-\alpha}h^{1-\alpha+\psi}$ không lõm theo $(k,uh,h)$. Đặt $x=h^m$. Khi đó
+$$y=Ak^\alpha(ux)^{1-\alpha},\qquad\dot x=mh^{m-1}\dot h=mB(1-u)x .$$
+Đây là bài toán ở bước 4 với $\psi=0$ và $mB$ thay cho $B$, nên các điều kiện của bước 4 là đủ. Tốc độ tăng của $x$ và của $c,k,y$ là $g^o=\frac{mB-(\rho-n)}\sigma$, còn $g_h^o=g^o/m$. Giả thiết cho $0<g^o<mB$.
+===
+**Step 5.** (c)(ii).
+--
+The planner sets $h_a=h$, and $y=Ak^\alpha u^{1-\alpha}h^{1-\alpha+\psi}$ is not concave in $(k,uh,h)$. Put $x=h^m$. Then
+$$y=Ak^\alpha(ux)^{1-\alpha},\qquad\dot x=mh^{m-1}\dot h=mB(1-u)x .$$
+This is the problem of step 4 with $\psi=0$ and $mB$ in place of $B$, so the conditions of step 4 are sufficient. $x$ and $c,k,y$ grow at $g^o=\frac{mB-(\rho-n)}\sigma$, and $g_h^o=g^o/m$. The assumption gives $0<g^o<mB$.
+@@ step 2
+**Bước 6.** (c)(iii).
+--
+Đo lợi suất bằng hàng hóa, trừ $n$: đó là $-\dot P_1/P_1=\rho-n+\sigma g$. Theo bước 4, với hộ nó bằng $B+g-g_h=B+(m-1)g_h$: một giờ học sinh thêm $B$, cộng mức tăng của lương trên mỗi đơn vị $h$. Với nhà kế hoạch nó bằng $mB=B+(m-1)g_h+(m-1)Bu$, vì $B=g_h+Bu$. Hiệu là $(m-1)Bu$. Trừ hai công thức:
+$$g_h^o-g_h=\frac{(m-1)\big[(\sigma-1)B+\frac{\rho-n}m\big]}{\sigma[1+(\sigma-1)m]} .$$
+Ngoặc vuông ở tử dương theo giả thiết. Vậy $g_h^o>g_h$ khi và chỉ khi $m>1$, tức $\psi>0$.
+===
+**Step 6.** (c)(iii).
+--
+Measure the return in goods, net of $n$: it is $-\dot P_1/P_1=\rho-n+\sigma g$. By step 4 it equals $B+g-g_h=B+(m-1)g_h$ for the household: an hour of study yields $B$, plus the growth of the wage per unit of $h$. For the planner it equals $mB=B+(m-1)g_h+(m-1)Bu$, because $B=g_h+Bu$. The difference is $(m-1)Bu$. Subtract the two formulas:
+$$g_h^o-g_h=\frac{(m-1)\big[(\sigma-1)B+\frac{\rho-n}m\big]}{\sigma[1+(\sigma-1)m]} .$$
+The bracket in the numerator is positive by assumption. So $g_h^o>g_h$ if and only if $m>1$, that is $\psi>0$.
+@@ step 1,2,3
+**Bước 7.** (d).
+--
+Mọi hãng chọn cùng tỷ lệ vốn trên lao động, $K_i/L_i=K/L$. Sản phẩm biên tư nhân là $\alpha AK_i^{\alpha-1}(KL_i)^{1-\alpha}=\alpha AL^{1-\alpha}$, không phụ thuộc $K$. Cộng lại $Y=AL^{1-\alpha}K$. Lợi suất của hộ là $\alpha AL^{1-\alpha}-\delta$, nên $c$ tăng với tốc độ $g$; lập luận ở bước 2 (với lương $(1-\alpha)Y$ thay cho $T$) loại mọi đường khác. Nhà kế hoạch giải (a) với $AL^{1-\alpha}$ thay cho $A$. Khi hãng chỉ trả phần $\alpha$ của giá thuê $R$, điều kiện $\alpha AL^{1-\alpha}=\alpha R$ cho $R=AL^{1-\alpha}$: hộ thấy đúng lợi suất xã hội.
+===
+**Step 7.** (d).
+--
+All firms choose the same ratio of capital to labor, $K_i/L_i=K/L$. The private marginal product is $\alpha AK_i^{\alpha-1}(KL_i)^{1-\alpha}=\alpha AL^{1-\alpha}$, independent of $K$. Adding up, $Y=AL^{1-\alpha}K$. The household's return is $\alpha AL^{1-\alpha}-\delta$, so $c$ grows at $g$; the argument of step 2 (with wages $(1-\alpha)Y$ in place of $T$) excludes every other path. The planner solves (a) with $AL^{1-\alpha}$ in place of $A$. If a firm pays only the share $\alpha$ of the rental $R$, the condition $\alpha AL^{1-\alpha}=\alpha R$ gives $R=AL^{1-\alpha}$: households see the social return.
+@@ use King và Rebelo (1990) | King and Rebelo (1990)
+Hai tác giả so sánh cùng một mức tăng thuế trong hai loại mô hình ở (b). Tăng thuế thu nhập từ $20\%$ lên $30\%$ không đổi tăng trưởng dài hạn trong mô hình tân cổ điển, nhưng kéo tốc độ từ $2\%$ xuống $0{,}37\%$ một năm trong mô hình tuyến tính đơn giản với tham số của họ. Kết luận về phúc lợi vì vậy phụ thuộc rất mạnh vào giả thiết tuyến tính.
+===
+The authors compare the same tax increase in the two kinds of model in (b). Raising the income tax from $20\%$ to $30\%$ leaves long-run growth unchanged in the neoclassical model, but lowers it from $2\%$ to $0.37\%$ a year in the simple linear model at their parameters. The welfare conclusion therefore depends heavily on the assumption of linearity.
+@@ use Lucas (1988) | Lucas (1988)
+Với số liệu Mỹ, Lucas chọn $\alpha=0{,}25$, $\psi=0{,}417$, $B=0{,}05$, $g_h=0{,}9\%$, nên $m=1{,}556$ và $g=1{,}4\%$. Công thức (ii) với $\sigma=2$ cho $g_h^o=1{,}6\%$ và $g^o=2{,}5\%$. Giá trị $\psi$ được suy ra để khớp $g$ với $g_h$, không phải từ một ước lượng trực tiếp về ngoại ứng.
+===
+With American data Lucas sets $\alpha=0.25$, $\psi=0.417$, $B=0.05$, $g_h=0.9\%$, so $m=1.556$ and $g=1.4\%$. Formula (ii) with $\sigma=2$ gives $g_h^o=1.6\%$ and $g^o=2.5\%$. The value of $\psi$ is chosen to reconcile $g$ with $g_h$; it does not come from a direct estimate of the externality.
+@@ use Jones (1995), kiểm định bằng chuỗi thời gian | Jones (1995), time series tests
+Theo (a) và (b), một thay đổi lâu dài của tỷ lệ đầu tư phải làm tốc độ tăng trưởng thay đổi lâu dài. Ở nhiều nước OECD sau 1950, tỷ lệ đầu tư, nhất là vào thiết bị, tăng rõ mà tốc độ tăng trưởng không tăng theo. Jones ước lượng rằng tác động của đầu tư lên tốc độ tăng trưởng tắt sau khoảng sáu tới bảy năm, và bác bỏ mô hình AK.
+===
+By (a) and (b) a lasting change in the investment rate has to change the growth rate for good. In many OECD countries after 1950 investment rates, above all in equipment, rose clearly while growth did not. Jones estimates that the effect of investment on growth dies out after about six to seven years, and rejects the AK model.
+@@ pit
+**Coi $\alpha=1$ là một xấp xỉ của $\alpha=0{,}9$.** Tuyến tính là một trường hợp mép dao. Với $y=Ak^{1+\eta}$: khi $\eta<0$ tăng trưởng dừng; khi $\eta>0$ và tỷ lệ tiết kiệm $s$ không đổi, $\delta=n=0$, vốn thành vô hạn tại thời điểm hữu hạn $1/(\eta sAk_0^\eta)$. Trong vài chục năm $\alpha=0{,}9$ và $\alpha=1$ có thể trông giống nhau, nhưng câu trả lời về dài hạn trái ngược.
+===
+**Treating $\alpha=1$ as an approximation of $\alpha=0.9$.** Linearity is a knife edge. With $y=Ak^{1+\eta}$: for $\eta<0$ growth stops; for $\eta>0$ and a constant saving rate $s$ with $\delta=n=0$, capital becomes infinite at the finite date $1/(\eta sAk_0^\eta)$. Over a few decades $\alpha=0.9$ and $\alpha=1$ can look alike, but the answers about the long run are opposite.
+@@ pit
+**Chờ nước nghèo đuổi kịp.** Trong AK, hai nước giống nhau trừ $k_0$ giữ nguyên tỷ lệ thu nhập mãi mãi. Nếu dữ liệu cho thấy hội tụ có điều kiện, đó là bằng chứng chống lại công nghệ này, chứ không phải một tính chất có thể thêm vào.
+===
+**Expecting poor countries to catch up.** In AK, two countries that differ only in $k_0$ keep the same income ratio for ever. If the data show conditional convergence, that is evidence against this technology, not a feature that can be added to it.
+@@ pit
+**Nhầm giữa tăng trưởng nội sinh và can thiệp.** Trong (a), tăng trưởng là nội sinh mà cân bằng vẫn hiệu quả. Lý do để trợ cấp là ngoại ứng ở (c) và (d), không phải việc tốc độ tăng trưởng phụ thuộc chính sách.
+===
+**Confusing endogenous growth with a case for intervention.** In (a) growth is endogenous and the equilibrium is still efficient. The reason for a subsidy is the externality in (c) and (d), not the fact that growth depends on policy.
+@@ ex 1
+$A=0{,}12$, $\delta=0{,}05$, $\rho=0{,}02$, $\sigma=2$, $n=0{,}01$. (a) Tính $g$, $c/k$ và tỷ lệ tiết kiệm gộp. (b) Thuế $25\%$ trên thu nhập ròng từ vốn, hoàn lại trọn gói. Tính $g$ và $c/k$ mới. (c) Sau $50$ năm, sản lượng đầu người thấp hơn bao nhiêu so với không có thuế? Tiêu dùng ban đầu cao hơn bao nhiêu, và sau bao lâu thì bị vượt?
+===
+$A=0.12$, $\delta=0.05$, $\rho=0.02$, $\sigma=2$, $n=0.01$. (a) Compute $g$, $c/k$ and the gross saving rate. (b) Net capital income is taxed at $25\%$ and the revenue is rebated as a lump sum. Compute the new $g$ and $c/k$. (c) After $50$ years, how much lower is output per person than without the tax? How much higher is consumption at the start, and when is it overtaken?
+@@ hint
+Dùng $c/k=A-\delta-n-g$ trong cả hai trường hợp.
+===
+Use $c/k=A-\delta-n-g$ in both cases.
+@@ sol
+(a) $g=\frac{0{,}05}2=2{,}5\%$, $c/k=0{,}07-0{,}01-0{,}025=0{,}035$, tiết kiệm gộp $\frac{0{,}085}{0{,}12}=70{,}8\%$. Con số lớn vì vốn ở đây gồm cả vốn con người.
+
+(b) $g=\frac{0{,}0525-0{,}02}2=1{,}625\%$, $c/k=0{,}06-0{,}01625=0{,}04375$.
+
+(c) Tỷ số sản lượng $e^{-0{,}00875\cdot50}=0{,}646$, thấp hơn $35{,}4\%$. Tiêu dùng ban đầu cao hơn $0{,}04375/0{,}035-1=25\%$, và bị vượt khi $e^{0{,}00875t}=1{,}25$, tức $t=25{,}5$ năm.
+===
+(a) $g=\frac{0.05}2=2.5\%$, $c/k=0.07-0.01-0.025=0.035$, gross saving $\frac{0.085}{0.12}=70.8\%$. The number is large because capital here includes human capital.
+
+(b) $g=\frac{0.0525-0.02}2=1.625\%$, $c/k=0.06-0.01625=0.04375$.
+
+(c) The ratio of outputs is $e^{-0.00875\cdot50}=0.646$, a loss of $35.4\%$. Initial consumption is higher by $0.04375/0.035-1=25\%$ and is overtaken when $e^{0.00875t}=1.25$, that is after $t=25.5$ years.
+@@ ex 2
+**Chi tiêu công có ích (Barro 1990).** $n=0$, $y=Ak^{1-a}G^a$, $a\in(0,1)$, $G$ là chi tiêu công, trả bằng thuế $\tau$ trên thu nhập: $G=\tau y$. Hãng và hộ coi $G$ là cho trước, và khấu hao không được trừ thuế. (a) Tìm tốc độ tăng trưởng cân bằng $g(\tau)$ và thuế làm nó lớn nhất. (b) Chỉ xét các $\tau$ có $\rho>(1-\sigma)g(\tau)$ và $\delta+g(\tau)\ge0$, và giả sử $\tau$ ở (a) thuộc nhóm này. Chứng minh thuế đó cũng làm phúc lợi lớn nhất. (c) Với thuế đó, cân bằng có tối ưu không? Tính với $A=0{,}5$, $a=0{,}25$, $\delta=0{,}05$, $\rho=0{,}02$, $\sigma=2$.
+===
+**Productive public spending (Barro 1990).** $n=0$, $y=Ak^{1-a}G^a$, $a\in(0,1)$, where $G$ is public spending financed by a tax $\tau$ on income: $G=\tau y$. Firms and households take $G$ as given, and depreciation is not deductible. (a) Find equilibrium growth $g(\tau)$ and the tax that maximizes it. (b) Consider only taxes with $\rho>(1-\sigma)g(\tau)$ and $\delta+g(\tau)\ge0$, and suppose that the tax in (a) is one of them. Show that it also maximizes welfare. (c) Is the equilibrium with this tax optimal? Compute with $A=0.5$, $a=0.25$, $\delta=0.05$, $\rho=0.02$, $\sigma=2$.
+@@ hint
+(a) $G=\tau y$ cho $y/k=A^{1/(1-a)}\tau^{a/(1-a)}$.
+===
+(a) $G=\tau y$ gives $y/k=A^{1/(1-a)}\tau^{a/(1-a)}$.
+@@ hint
+(b) Viết $c/k$ theo $g$, rồi viết phúc lợi thành một hàm của riêng $g$.
+===
+(b) Write $c/k$ in terms of $g$, then welfare as a function of $g$ alone.
+@@ sol
+(a) Lợi suất sau thuế là $(1-\tau)(1-a)\frac yk-\delta$, không phụ thuộc $k$ vì $G$ tăng cùng $k$. Vậy
+$$g(\tau)=\frac{(1-\tau)(1-a)A^{1/(1-a)}\tau^{a/(1-a)}-\delta-\rho}\sigma .$$
+$\ln(1-\tau)+\frac a{1-a}\ln\tau$ lớn nhất tại $\tau=a$.
+
+(b) $\frac ck=(1-\tau)\frac yk-\delta-g$ và $(1-a)(1-\tau)\frac yk=\delta+\rho+\sigma g$ cho $\frac ck=\chi(g)=\frac{\rho+a\delta+(\sigma-1+a)g}{1-a}$. Đặt $\phi=\rho-(1-\sigma)g>0$. Bỏ hằng số, phúc lợi là $W=\frac{(k_0\chi)^{1-\sigma}}{(1-\sigma)\phi}$, nên
+$$\frac{dW}{dg}=\frac{k_0^{1-\sigma}\chi^{-\sigma}}\phi\Big(\chi'+\frac\chi\phi\Big),\qquad\chi'+\frac\chi\phi=\frac1{1-a}\Big(\sigma+a+\frac{a(\delta+g)}\phi\Big)>0 .$$
+(Với $\sigma=1$, $W=\frac{\ln(k_0\chi)}\rho+\frac g{\rho^2}$ cho cùng dấu.) Phúc lợi tăng theo $g$, nên cũng lớn nhất tại $\tau=a$.
+
+(c) Không. Hộ thấy $(1-\tau)$ lần sản phẩm biên. Nhà kế hoạch chọn $G=ay$ và có lợi suất $(1-a)\frac yk-\delta$. Ở $\tau=a=0{,}25$: $\frac yk=0{,}25$, $g=\frac{0{,}140625-0{,}07}2=3{,}5\%$, còn tối ưu $\frac{0{,}1875-0{,}07}2=5{,}9\%$. Trả cho $G=ay$ bằng thuế trọn gói thì đạt tối ưu.
+===
+(a) The return after tax is $(1-\tau)(1-a)\frac yk-\delta$, independent of $k$ because $G$ grows with $k$. So
+$$g(\tau)=\frac{(1-\tau)(1-a)A^{1/(1-a)}\tau^{a/(1-a)}-\delta-\rho}\sigma .$$
+$\ln(1-\tau)+\frac a{1-a}\ln\tau$ is largest at $\tau=a$.
+
+(b) $\frac ck=(1-\tau)\frac yk-\delta-g$ and $(1-a)(1-\tau)\frac yk=\delta+\rho+\sigma g$ give $\frac ck=\chi(g)=\frac{\rho+a\delta+(\sigma-1+a)g}{1-a}$. Let $\phi=\rho-(1-\sigma)g>0$. Up to a constant, welfare is $W=\frac{(k_0\chi)^{1-\sigma}}{(1-\sigma)\phi}$, so
+$$\frac{dW}{dg}=\frac{k_0^{1-\sigma}\chi^{-\sigma}}\phi\Big(\chi'+\frac\chi\phi\Big),\qquad\chi'+\frac\chi\phi=\frac1{1-a}\Big(\sigma+a+\frac{a(\delta+g)}\phi\Big)>0 .$$
+(For $\sigma=1$, $W=\frac{\ln(k_0\chi)}\rho+\frac g{\rho^2}$ has the same sign.) Welfare increases in $g$, so it is also largest at $\tau=a$.
+
+(c) No. Households see $(1-\tau)$ times the marginal product. The planner chooses $G=ay$ and earns the return $(1-a)\frac yk-\delta$. At $\tau=a=0.25$: $\frac yk=0.25$ and $g=\frac{0.140625-0.07}2=3.5\%$, against $\frac{0.1875-0.07}2=5.9\%$ at the optimum. Paying for $G=ay$ with a lump-sum tax attains the optimum.
+@@ ex 3
+**Chuyển tiếp trong mô hình Uzawa–Lucas.** Lấy (c) với $\psi=0$. Đặt $z=\frac yk$, $\chi=\frac ck$. Trên một đường có $0<u<1$: (a) Chứng minh $\dot z=(1-\alpha)z(z^*-z)$ với $z^*=\frac{B+n+\delta}\alpha$, và giải. (b) Viết phương trình của $\chi$ và $u$. Giải thích vì sao với mỗi $k_0/h_0$ chỉ có một đường hội tụ về BGP khi hệ được tuyến tính hóa. (c) Lợi suất vốn hội tụ nhanh thế nào khi $\alpha=\tfrac13$, $B=0{,}07$, $n=0{,}01$, $\delta=0{,}05$? Tốc độ này có phụ thuộc $\rho,\sigma$ không?
+===
+**Transition in the Uzawa–Lucas model.** Take (c) with $\psi=0$. Let $z=\frac yk$, $\chi=\frac ck$. On a path with $0<u<1$: (a) Show that $\dot z=(1-\alpha)z(z^*-z)$ with $z^*=\frac{B+n+\delta}\alpha$, and solve. (b) Write the equations of $\chi$ and $u$. Explain why, for each $k_0/h_0$, the linearized system has only one path that converges to the BGP. (c) How fast does the return to capital converge when $\alpha=\tfrac13$, $B=0.07$, $n=0.01$, $\delta=0.05$? Does the speed depend on $\rho,\sigma$?
+@@ hint
+Lấy tốc độ tăng của $P_1(1-\alpha)\frac ye=P_2B$ và viết $\frac ye$ theo $z$.
+===
+Take growth rates in $P_1(1-\alpha)\frac ye=P_2B$ and write $\frac ye$ in terms of $z$.
+@@ sol
+(a) $z=A(k/e)^{\alpha-1}$, nên $\frac ye=A(k/e)^\alpha$ có tốc độ tăng $-\frac\alpha{1-\alpha}\frac{\dot z}z$. Điều kiện bậc nhất cho $-(\alpha z-\delta-n)-\frac\alpha{1-\alpha}\frac{\dot z}z=-B$, tức $\frac{\dot z}z=(1-\alpha)(z^*-z)$. Đây là phương trình logistic:
+$$z(t)=\frac{z^*}{1+\big(\frac{z^*}{z(0)}-1\big)e^{-(1-\alpha)z^*t}} .$$
+
+(b) Euler và phương trình vốn cho $\frac{\dot\chi}\chi=\frac{\alpha z-\delta-\rho}\sigma-(z-\chi-\delta-n)$. Từ $e=uh$ và $\frac{\dot e}e=\frac{\dot k}k+\frac1{1-\alpha}\frac{\dot z}z$:
+$$\frac{\dot u}u=(z-\chi-\delta-n)+(z^*-z)-B(1-u)=Bu-\chi+z^*-\delta-n-B .$$
+Hệ có dạng tam giác. Tại BGP ba trị riêng là $-(1-\alpha)z^*<0$, $\chi^*>0$ và $Bu^*>0$. Chỉ một trị riêng ổn định, và chỉ một biến cho trước, $k/h$. Hai biến nhảy $\chi,u$ được chọn để triệt hai hướng nổ. Đặt $\mu=(1-\alpha)z^*$. Dọc hướng ổn định, khi $z$ đổi một đơn vị, tuyến tính hóa cho $\chi$ đổi $\hat\chi=\frac{\chi^*(1-\alpha/\sigma)}{\chi^*+\mu}<1$ và $\ln u$ đổi $\frac{\hat\chi}{Bu^*+\mu}$. Vì $\ln\frac kh=\ln u-\frac1{1-\alpha}\ln\frac zA$, nó đổi $\frac{\hat\chi}{Bu^*+\mu}-\frac1\mu<0$. Vậy $\frac kh$ đơn điệu chặt dọc nhánh ổn định, và mỗi $k_0/h_0$ gần BGP ứng với đúng một điểm.
+
+(c) $z^*=0{,}39$, tốc độ $(1-\alpha)z^*=0{,}26$, thời gian bán rã $\ln2/0{,}26=2{,}7$ năm. Không phụ thuộc $\rho$, $\sigma$: lợi suất vốn do điều kiện không chênh lệch giá giữa hai loại vốn quyết định. Hội tụ nhanh như vậy khó khớp với dữ liệu nếu $\alpha$ chỉ là phần của vốn vật chất.
+===
+(a) $z=A(k/e)^{\alpha-1}$, so $\frac ye=A(k/e)^\alpha$ grows at $-\frac\alpha{1-\alpha}\frac{\dot z}z$. The first-order condition gives $-(\alpha z-\delta-n)-\frac\alpha{1-\alpha}\frac{\dot z}z=-B$, that is $\frac{\dot z}z=(1-\alpha)(z^*-z)$. This is the logistic equation:
+$$z(t)=\frac{z^*}{1+\big(\frac{z^*}{z(0)}-1\big)e^{-(1-\alpha)z^*t}} .$$
+
+(b) The Euler and capital equations give $\frac{\dot\chi}\chi=\frac{\alpha z-\delta-\rho}\sigma-(z-\chi-\delta-n)$. From $e=uh$ and $\frac{\dot e}e=\frac{\dot k}k+\frac1{1-\alpha}\frac{\dot z}z$,
+$$\frac{\dot u}u=(z-\chi-\delta-n)+(z^*-z)-B(1-u)=Bu-\chi+z^*-\delta-n-B .$$
+The system is triangular. At the BGP the three eigenvalues are $-(1-\alpha)z^*<0$, $\chi^*>0$ and $Bu^*>0$. There is one stable eigenvalue and one predetermined variable, $k/h$. The two jump variables $\chi,u$ are chosen to remove the two explosive directions. Let $\mu=(1-\alpha)z^*$. Along the stable direction, for a unit change of $z$, linearization gives a change of $\chi$ equal to $\hat\chi=\frac{\chi^*(1-\alpha/\sigma)}{\chi^*+\mu}<1$ and a change of $\ln u$ equal to $\frac{\hat\chi}{Bu^*+\mu}$. Since $\ln\frac kh=\ln u-\frac1{1-\alpha}\ln\frac zA$, it changes by $\frac{\hat\chi}{Bu^*+\mu}-\frac1\mu<0$. So $\frac kh$ is strictly monotone along the stable branch, and each $k_0/h_0$ near the BGP corresponds to exactly one point.
+
+(c) $z^*=0.39$, the speed is $(1-\alpha)z^*=0.26$ and the half-life $\ln2/0.26=2.7$ years. It does not depend on $\rho$ or $\sigma$: the return to capital is governed by the no-arbitrage condition between the two kinds of capital. Such fast convergence is hard to square with data if $\alpha$ is only the share of physical capital.
+@@ ex 3
+**Biến động và tăng trưởng.** $n=0$, vốn chịu cú sốc: $dk=[(A-\delta)k-c]dt+\nu k\,dW$, $W$ là chuyển động Brown (thẻ HJB). Đặt $r=A-\delta$. (a) Tìm nghiệm của HJB dạng $V=\frac{Dk^{1-\sigma}}{1-\sigma}$, $\sigma\ne1$, và quy tắc $c=\varphi k$. (b) Tính tốc độ tăng trung bình $E[dk]/(k\,dt)$. Biến động làm nó tăng hay giảm? (c) Phúc lợi thay đổi thế nào theo $\nu$? So sánh với Ramey và Ramey (1995).
+===
+**Volatility and growth.** $n=0$ and capital is hit by shocks: $dk=[(A-\delta)k-c]dt+\nu k\,dW$ with $W$ a Brownian motion (HJB card). Let $r=A-\delta$. (a) Find a solution of the HJB equation of the form $V=\frac{Dk^{1-\sigma}}{1-\sigma}$, $\sigma\ne1$, and the rule $c=\varphi k$. (b) Compute mean growth $E[dk]/(k\,dt)$. Does volatility raise or lower it? (c) How does welfare change with $\nu$? Compare with Ramey and Ramey (1995).
+@@ hint
+$\rho V=\max_c\{\frac{c^{1-\sigma}}{1-\sigma}+V'(rk-c)+\tfrac12\nu^2k^2V''\}$.
+===
+$\rho V=\max_c\{\frac{c^{1-\sigma}}{1-\sigma}+V'(rk-c)+\tfrac12\nu^2k^2V''\}$.
+@@ sol
+(a) $c^{-\sigma}=Dk^{-\sigma}$ cho $D=\varphi^{-\sigma}$. Thay vào và chia cho $Dk^{1-\sigma}$: $\frac\rho{1-\sigma}=\frac\varphi{1-\sigma}+r-\varphi-\frac{\sigma\nu^2}2$, nên
+$$\varphi=\frac{\rho-(1-\sigma)\big(r-\frac{\sigma\nu^2}2\big)}\sigma ,$$
+với điều kiện $\varphi>0$.
+
+(b) $r-\varphi=\frac{r-\rho}\sigma+\frac{(\sigma-1)\nu^2}2$. Biến động làm tăng trưởng trung bình tăng khi $\sigma>1$ (tiết kiệm phòng ngừa thắng) và giảm khi $\sigma<1$. Tốc độ tăng trung bình của $\ln k$ là số này trừ $\frac{\nu^2}2$, nên chỉ tăng theo $\nu$ khi $\sigma>2$.
+
+(c) $V=\frac{\varphi^{-\sigma}k^{1-\sigma}}{1-\sigma}$. $\varphi$ giảm theo $\nu$ khi $\sigma>1$ và tăng khi $\sigma<1$; trong cả hai trường hợp $V$ giảm. Tăng trưởng cao hơn không có nghĩa là phúc lợi cao hơn. Ramey và Ramey thấy các nước biến động nhiều hơn tăng chậm hơn, trái dấu với trường hợp $\sigma>1$, nên mô hình này thiếu một kênh, ví dụ lợi suất giảm dần của đầu tư trong từng thời kỳ (Barlevy 2004).
+===
+(a) $c^{-\sigma}=Dk^{-\sigma}$ gives $D=\varphi^{-\sigma}$. Substitute and divide by $Dk^{1-\sigma}$: $\frac\rho{1-\sigma}=\frac\varphi{1-\sigma}+r-\varphi-\frac{\sigma\nu^2}2$, so
+$$\varphi=\frac{\rho-(1-\sigma)\big(r-\frac{\sigma\nu^2}2\big)}\sigma ,$$
+provided that $\varphi>0$.
+
+(b) $r-\varphi=\frac{r-\rho}\sigma+\frac{(\sigma-1)\nu^2}2$. Volatility raises mean growth when $\sigma>1$ (precautionary saving wins) and lowers it when $\sigma<1$. The mean growth of $\ln k$ is this number minus $\frac{\nu^2}2$, so it rises in $\nu$ only when $\sigma>2$.
+
+(c) $V=\frac{\varphi^{-\sigma}k^{1-\sigma}}{1-\sigma}$. $\varphi$ falls in $\nu$ when $\sigma>1$ and rises when $\sigma<1$; in both cases $V$ falls. Higher growth does not mean higher welfare. Ramey and Ramey find that more volatile countries grow more slowly, the opposite sign to the case $\sigma>1$, so the model lacks a channel, for example diminishing returns to investment within a period (Barlevy 2004).
+@@ note $g,\ g^o$
+tốc độ tăng đầu người ở cân bằng và ở tối ưu
+===
+growth per person in equilibrium and at the optimum
+@@ note $\psi,\ m$
+số mũ của ngoại ứng vốn con người, và $m=\frac{1-\alpha+\psi}{1-\alpha}$. Lucas viết $\gamma$ cho $\psi$, $\beta$ cho $\alpha$ và $\delta$ cho $B$
+===
+exponent of the human capital externality, and $m=\frac{1-\alpha+\psi}{1-\alpha}$. Lucas writes $\gamma$ for $\psi$, $\beta$ for $\alpha$ and $\delta$ for $B$
+@@ note $\varphi$
+tỷ lệ tiêu dùng trên vốn ở tối ưu
+===
+ratio of consumption to capital at the optimum
+@@ src acemoglu-growth-l7 | AK model and taxes; Romer 1986: equilibrium and Pareto optimal growth | - | - | slides 8, 13, 32, 37 | verified
+@@ src lucas-1988 | Equations (21), (24), (26); calibration and table of efficient growth rates | - | 22 | 4 | verified
+@@ src rebelo-1991 | A core of capital goods produced without nonreproducible factors | - | 26 | III.3 | verified
+@@ src king-rebelo-1990 | Growth effects of a rise of the income tax from 20 to 30 percent | - | 8 | II | verified
+@@ src jones-1995-qje | Rejection of AK models with investment and growth series | - | 509 | - | verified
+@@ src barro-1990 | Growth-maximizing and welfare-maximizing size of government | - | 109 | I | verified
+@@ src jones-manuelli-1990 | Abstract | - | - | - | verified
+@@ src ramey-ramey-1995 | Abstract | - | - | - | verified
+@@ src aghion-howitt-ch2 | Frankel's model: knowledge spillovers and the condition that gives AK | - | - | 2.1, 2.2 | verified
+@@ src romer-1986 | Increasing returns with externalities | - | - | - | to_check
+@@ src barlevy-2004 | Diminishing returns to investment | - | - | - | to_check

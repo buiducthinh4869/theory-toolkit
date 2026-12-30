@@ -1,0 +1,421 @@
+{
+ "id": "romer-varieties",
+ "layer": 2,
+ "module": "2.5",
+ "order": 6,
+ "title": {
+  "vi": "Đổi mới bằng thêm giống sản phẩm: Romer và Jones",
+  "en": "Innovation through new varieties: Romer and Jones"
+ },
+ "hook": {
+  "vi": "Trợ cấp nghiên cứu làm một nước tăng trưởng nhanh hơn mãi mãi, hay chỉ giàu hơn một mức? Vì sao câu trả lời nằm ở một số mũ?",
+  "en": "Does a research subsidy make a country grow faster for ever, or only richer by a fixed proportion? Why does the answer hang on one exponent?"
+ },
+ "intuition": {
+  "vi": "Một bản thiết kế dùng được bao nhiêu lần cũng không mòn. Chi phí tìm ra nó là cố định, còn chi phí dùng thêm là không. Nếu máy được bán đúng bằng chi phí biên thì không ai bù được chi phí nghiên cứu. Vì vậy phải có lợi nhuận độc quyền, và cũng vì vậy cân bằng không hiệu quả: giá cao làm máy được dùng quá ít, và người phát minh chỉ thu về một phần lợi ích mình tạo ra.\n\nTăng trưởng có kéo dài hay không phụ thuộc vào việc tri thức cũ giúp tìm tri thức mới tới đâu. Nếu mỗi nhà nghiên cứu luôn làm $N$ tăng cùng một tỷ lệ phần trăm, thêm người nghiên cứu là thêm tốc độ. Nếu ý tưởng khó tìm dần, cần số người nghiên cứu tăng mãi chỉ để giữ nguyên tốc độ, và trong dài hạn điều đó chỉ có được nhờ dân số tăng.",
+  "en": "A design can be used any number of times without wearing out. Finding it has a fixed cost; using it once more costs nothing. If machines sold at marginal cost, nobody could recover the cost of research. So there has to be monopoly profit, and for the same reason the equilibrium is inefficient: the high price makes machines too little used, and inventors collect only part of the benefit they create.\n\nWhether growth lasts depends on how much old knowledge helps to find new knowledge. If each researcher always raises $N$ by the same percentage, more researchers mean a higher rate. If ideas get harder to find, an ever larger number of researchers is needed just to keep the rate constant, and in the long run only population growth can supply them."
+ },
+ "definitions": [
+  {
+   "term": {
+    "vi": "hàng cuối cùng và giống máy",
+    "en": "final good and machine varieties"
+   },
+   "text": {
+    "vi": "$Y=L_E^{1-\\alpha}\\int_0^Nx(j)^\\alpha\\,dj$, $\\alpha=1-\\frac1\\varepsilon$, $\\varepsilon>1$ là độ co giãn thay thế giữa các giống máy. Người làm hàng cuối cùng cạnh tranh, giá hàng là $1$. Một máy tốn $1$ đơn vị hàng cuối cùng và dùng trong một thời điểm. Mỗi giống $j$ thuộc một chủ bằng sáng chế vĩnh viễn, người chọn giá $p(j)$.",
+    "en": "$Y=L_E^{1-\\alpha}\\int_0^Nx(j)^\\alpha\\,dj$, $\\alpha=1-\\frac1\\varepsilon$, where $\\varepsilon>1$ is the elasticity of substitution between varieties of machines. Producers of the final good are competitive and its price is $1$. A machine costs $1$ unit of the final good and lasts for one instant. Each variety $j$ belongs to the holder of a perpetual patent, who sets the price $p(j)$."
+   }
+  },
+  {
+   "term": {
+    "vi": "giá trị bằng sáng chế và gia nhập tự do",
+    "en": "patent value and free entry"
+   },
+   "text": {
+    "vi": "$V(t)=\\int_t^\\infty e^{-\\int_t^sr}\\pi(s)\\,ds$, tức $rV=\\pi+\\dot V$. Gia nhập tự do: chi phí của một giống mới không nhỏ hơn $V$, và bằng $V$ khi có nghiên cứu. Hộ có lợi ích CRRA như thẻ AK, nắm mọi bằng sáng chế, nên $\\frac{\\dot c}c=\\frac{r-\\rho}\\sigma$ và giá trị hiện tại của tài sản tiến về $0$.",
+    "en": "$V(t)=\\int_t^\\infty e^{-\\int_t^sr}\\pi(s)\\,ds$, that is $rV=\\pi+\\dot V$. Free entry: the cost of a new variety is at least $V$, and equals $V$ when there is research. Households have CRRA utility as in the AK card and own all patents, so $\\frac{\\dot c}c=\\frac{r-\\rho}\\sigma$ and the present value of wealth tends to $0$."
+   }
+  }
+ ],
+ "statement": {
+  "vi": "(a) **Trong từng thời điểm.** Cho $N$, $L_E$. Ở cân bằng\n$$p=\\frac\\varepsilon{\\varepsilon-1}=\\frac1\\alpha,\\quad x=\\alpha^{2\\varepsilon}L_E,\\quad\\pi=\\bar\\pi L_E,\\ \\ \\bar\\pi=\\frac{\\alpha^{2\\varepsilon}}{\\varepsilon-1},\\quad Y=\\alpha^{2(\\varepsilon-1)}NL_E,\\quad w=\\tfrac1\\varepsilon\\alpha^{2(\\varepsilon-1)}N .$$\nPhân bổ làm $Y-\\int x\\,dj$ lớn nhất có $x^o=\\alpha^\\varepsilon L_E$ và $Y-Nx^o=\\bar\\pi^oNL_E$, với $\\bar\\pi^o=\\frac{\\alpha^\\varepsilon}{\\varepsilon-1}$. Tỷ số $\\frac{\\bar\\pi^o}{\\bar\\pi}=\\big(\\frac\\varepsilon{\\varepsilon-1}\\big)^\\varepsilon$ luôn lớn hơn $e$.\n\n(b) **Nghiên cứu dùng hàng hóa (lab equipment).** $\\dot N=\\eta Z$, $Z\\ge0$ là hàng cuối cùng, $L_E=L$ không đổi, và $\\eta\\bar\\pi L>\\rho>(1-\\sigma)\\eta\\bar\\pi^oL$. Cân bằng là duy nhất. Từ ngày $0$, $r=\\eta\\bar\\pi L$ và $N,Y,C$ tăng với tốc độ $g$; ở tối ưu, với tốc độ $g^o$:\n$$g=\\frac{\\eta\\bar\\pi L-\\rho}\\sigma,\\qquad g^o=\\frac{\\eta\\bar\\pi^oL-\\rho}\\sigma>g .$$\n\n(c) **Nghiên cứu dùng lao động (knowledge-driven).** $\\dot N=\\eta N^\\varphi L_R$, $L_E+L_R=L=L(0)e^{nt}$.\n\n(i) $\\varphi=1$, $n=0$, $\\alpha\\eta L>\\rho>(1-\\sigma)\\eta L$: cân bằng là duy nhất, và từ ngày $0$\n$$g=\\frac{\\alpha\\eta L-\\rho}{\\sigma+\\alpha},\\qquad g^o=\\frac{\\eta L-\\rho}\\sigma>g .$$\nCả hai tăng theo $L$ (hiệu ứng quy mô).\n\n(ii) $\\varphi<1$, $n>0$: trên mọi đường mà tỷ lệ người làm nghiên cứu $s=L_R/L$ là một hằng số dương, tốc độ tăng của $N$ tiến về $g_N=\\frac n{1-\\varphi}$. Nếu thêm $\\rho>n$, $\\sigma\\ge1$, thì trên đường tăng trưởng cân bằng tiêu dùng đầu người cũng tăng với tốc độ $g_N$, và tỷ lệ $s$ ở cân bằng và ở tối ưu là\n$$s=\\frac{\\alpha g_N}{\\alpha g_N+\\rho-n+\\sigma g_N},\\qquad s^o=\\frac{g_N}{\\rho+\\sigma g_N}.$$\nChính sách đổi $s$, nên đổi mức của $N$, không đổi tốc độ dài hạn.\n\n(d) **Trợ cấp.** Mọi trợ cấp trả bằng thuế trọn gói. Trong (b), chỉ cần trợ cấp $\\frac1\\varepsilon$ giá mua máy là đạt tối ưu. Trong (c) cần thêm trợ cấp lương nghiên cứu với tỷ lệ $z$: $z=\\frac{g^o}{\\eta L}$ khi $\\varphi=1$; $z=\\frac{\\varphi g_N}{\\rho-n+\\sigma g_N}$ (trên đường tăng trưởng cân bằng) khi $\\varphi<1$.",
+  "en": "(a) **At each date.** Take $N$ and $L_E$ as given. In equilibrium\n$$p=\\frac\\varepsilon{\\varepsilon-1}=\\frac1\\alpha,\\quad x=\\alpha^{2\\varepsilon}L_E,\\quad\\pi=\\bar\\pi L_E,\\ \\ \\bar\\pi=\\frac{\\alpha^{2\\varepsilon}}{\\varepsilon-1},\\quad Y=\\alpha^{2(\\varepsilon-1)}NL_E,\\quad w=\\tfrac1\\varepsilon\\alpha^{2(\\varepsilon-1)}N .$$\nThe allocation that maximizes $Y-\\int x\\,dj$ has $x^o=\\alpha^\\varepsilon L_E$ and $Y-Nx^o=\\bar\\pi^oNL_E$ with $\\bar\\pi^o=\\frac{\\alpha^\\varepsilon}{\\varepsilon-1}$. The ratio $\\frac{\\bar\\pi^o}{\\bar\\pi}=\\big(\\frac\\varepsilon{\\varepsilon-1}\\big)^\\varepsilon$ always exceeds $e$.\n\n(b) **Research uses goods (lab equipment).** $\\dot N=\\eta Z$, where $Z\\ge0$ is final good, $L_E=L$ is constant, and $\\eta\\bar\\pi L>\\rho>(1-\\sigma)\\eta\\bar\\pi^oL$. The equilibrium is unique. From date $0$, $r=\\eta\\bar\\pi L$ and $N,Y,C$ grow at $g$; at the optimum they grow at $g^o$:\n$$g=\\frac{\\eta\\bar\\pi L-\\rho}\\sigma,\\qquad g^o=\\frac{\\eta\\bar\\pi^oL-\\rho}\\sigma>g .$$\n\n(c) **Research uses labor (knowledge-driven).** $\\dot N=\\eta N^\\varphi L_R$, $L_E+L_R=L=L(0)e^{nt}$.\n\n(i) $\\varphi=1$, $n=0$, $\\alpha\\eta L>\\rho>(1-\\sigma)\\eta L$: the equilibrium is unique, and from date $0$\n$$g=\\frac{\\alpha\\eta L-\\rho}{\\sigma+\\alpha},\\qquad g^o=\\frac{\\eta L-\\rho}\\sigma>g .$$\nBoth increase in $L$ (the scale effect).\n\n(ii) $\\varphi<1$, $n>0$: on every path on which the share of researchers $s=L_R/L$ is a positive constant, the growth rate of $N$ tends to $g_N=\\frac n{1-\\varphi}$. If also $\\rho>n$ and $\\sigma\\ge1$, then on the balanced growth path consumption per person also grows at $g_N$, and the share $s$ in equilibrium and at the optimum is\n$$s=\\frac{\\alpha g_N}{\\alpha g_N+\\rho-n+\\sigma g_N},\\qquad s^o=\\frac{g_N}{\\rho+\\sigma g_N}.$$\nPolicy changes $s$, hence the level of $N$, but not the long-run rate.\n\n(d) **Subsidies.** All subsidies are financed by lump-sum taxes. In (b), a subsidy of $\\frac1\\varepsilon$ of the price of machines is enough to attain the optimum. In (c) a subsidy at rate $z$ to the wages of researchers is needed as well: $z=\\frac{g^o}{\\eta L}$ when $\\varphi=1$; $z=\\frac{\\varphi g_N}{\\rho-n+\\sigma g_N}$ (on the balanced growth path) when $\\varphi<1$."
+ },
+ "conditions": [
+  {
+   "viz_key": "phi",
+   "cond": {
+    "vi": "$\\varphi=1$ (để chính sách và quy mô đổi tốc độ dài hạn)",
+    "en": "$\\varphi=1$ (for policy and scale to change the long-run rate)"
+   },
+   "role": {
+    "vi": "Làm $\\dot N$ tuyến tính theo $N$: mỗi nhà nghiên cứu luôn nâng $N$ theo cùng một tỷ lệ $\\eta$, dù $N$ lớn tới đâu.",
+    "en": "It makes $\\dot N$ linear in $N$: each researcher always raises $N$ by the same proportion $\\eta$, however large $N$ is."
+   },
+   "counterexample": {
+    "vi": "$\\varphi=0{,}5$, $n=1\\%$: $g_N=2\\%$ với mọi $\\eta$, $L$ và mọi trợ cấp. Với $\\varepsilon=3$, $\\sigma=2$, $\\rho=0{,}02$, trợ cấp $30\\%$ lương nghiên cứu đưa $s$ từ $21{,}1\\%$ lên $27{,}6\\%$; tốc độ tăng của $N$ nhảy lên $2{,}8\\%$ rồi trở về $2\\%$. Nếu $n=0$, nghiên cứu cứ khó dần và tốc độ tiến về $0$.",
+    "en": "$\\varphi=0.5$, $n=1\\%$: $g_N=2\\%$ for every $\\eta$, every $L$ and every subsidy. With $\\varepsilon=3$, $\\sigma=2$, $\\rho=0.02$, a subsidy of $30\\%$ to research wages moves $s$ from $21.1\\%$ to $27.6\\%$; the growth rate of $N$ jumps to $2.8\\%$ and then returns to $2\\%$. If $n=0$, research keeps getting harder and the rate tends to $0$."
+   },
+   "weaker": {
+    "vi": "Không nới được. Với $\\varphi>1$ và $L_R$ là hằng số dương, $N$ thành vô hạn trong thời gian hữu hạn. Với $\\varphi=1$ và $n>0$, tốc độ tăng của $N$ tăng mãi nếu tỷ lệ $s$ không đổi.",
+    "en": "It cannot be relaxed. With $\\varphi>1$ and $L_R$ a positive constant, $N$ becomes infinite in finite time. With $\\varphi=1$ and $n>0$, the growth rate of $N$ rises without bound if the share $s$ is constant."
+   }
+  },
+  {
+   "viz_key": "monopoly",
+   "cond": {
+    "vi": "Người phát minh độc quyền bán giống máy của mình",
+    "en": "Inventors are the only sellers of their variety"
+   },
+   "role": {
+    "vi": "Tạo ra $\\pi>0$ để trả chi phí nghiên cứu.",
+    "en": "It creates the profit $\\pi>0$ that pays for research."
+   },
+   "counterexample": {
+    "vi": "Bằng sáng chế bị bỏ, mọi người sao chép được: $p=1$, $\\pi=0$, $V=0$, và $L_R=0$. Với $\\varepsilon=3$, $\\varphi=1$, $\\eta L=0{,}11$, $\\sigma=2$, $\\rho=0{,}02$, tiêu dùng nhảy ngay lên $e^{0{,}50}=1{,}65$ lần, nhưng tốc độ tăng rơi từ $2\\%$ xuống $0$. Sau khoảng $25$ năm, tiêu dùng thấp hơn so với giữ bằng sáng chế.",
+    "en": "Patents are abolished and anyone can copy: $p=1$, $\\pi=0$, $V=0$ and $L_R=0$. With $\\varepsilon=3$, $\\varphi=1$, $\\eta L=0.11$, $\\sigma=2$, $\\rho=0.02$, consumption jumps at once by a factor $e^{0.50}=1.65$, but growth falls from $2\\%$ to $0$. After about $25$ years consumption is lower than with patents."
+   },
+   "weaker": {
+    "vi": "Độc quyền không cần vĩnh viễn hay trọn vẹn. Bài tập 2 cho độc quyền mất đi ngẫu nhiên: nghiên cứu còn tồn tại chừng nào tốc độ mất độc quyền dưới $\\eta\\bar\\pi L-\\rho$. Phần thưởng của nhà nước cũng có thể thay cho bằng sáng chế.",
+    "en": "The monopoly need not be permanent or complete. In exercise 2 it is lost at random: research survives as long as the rate of loss is below $\\eta\\bar\\pi L-\\rho$. Public prizes can also replace patents."
+   }
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Lợi nhuận đủ lớn: $\\eta\\bar\\pi L>\\rho$ trong (b), $\\alpha\\eta L>\\rho$ trong (c)(i)",
+    "en": "Profits are large enough: $\\eta\\bar\\pi L>\\rho$ in (b), $\\alpha\\eta L>\\rho$ in (c)(i)"
+   },
+   "role": {
+    "vi": "Để có người làm nghiên cứu ở cân bằng.",
+    "en": "It ensures that someone does research in equilibrium."
+   },
+   "counterexample": {
+    "vi": "$\\varepsilon=3$, $\\rho=0{,}02$, $\\eta L=0{,}025$ trong (c)(i): $\\alpha\\eta L=0{,}0167<\\rho$, nên cân bằng có $L_R=0$. Nhà kế hoạch vẫn làm nghiên cứu, vì $\\eta L>\\rho$: $g^o=0{,}25\\%$ với $\\sigma=2$.",
+    "en": "$\\varepsilon=3$, $\\rho=0.02$, $\\eta L=0.025$ in (c)(i): $\\alpha\\eta L=0.0167<\\rho$, so the equilibrium has $L_R=0$. The planner still does research because $\\eta L>\\rho$: $g^o=0.25\\%$ with $\\sigma=2$."
+   },
+   "weaker": null
+  },
+  {
+   "viz_key": null,
+   "cond": {
+    "vi": "Lợi ích hữu hạn: $\\rho>(1-\\sigma)\\eta\\bar\\pi^oL$, hoặc $\\rho>(1-\\sigma)\\eta L$",
+    "en": "Finite utility: $\\rho>(1-\\sigma)\\eta\\bar\\pi^oL$, or $\\rho>(1-\\sigma)\\eta L$"
+   },
+   "role": {
+    "vi": "Là điều kiện (a) của thẻ AK cho bài toán của nhà kế hoạch, viết lại. Nó kéo theo transversality ở cân bằng, vì $g<g^o$. Tự đúng khi $\\sigma\\ge1$.",
+    "en": "It is condition (a) of the AK card for the planner's problem, rewritten. It implies transversality in equilibrium because $g<g^o$. It holds automatically when $\\sigma\\ge1$."
+   },
+   "counterexample": {
+    "vi": "$\\sigma=\\tfrac12$, $\\eta L=0{,}11$, $\\rho=0{,}02$ trong (c)(i): $g^o=18\\%$ lớn hơn lợi suất $11\\%$. Hoãn tiêu dùng luôn có lợi, và nhà kế hoạch không có nghiệm.",
+    "en": "$\\sigma=\\tfrac12$, $\\eta L=0.11$, $\\rho=0.02$ in (c)(i): $g^o=18\\%$ exceeds the return of $11\\%$. Postponing consumption always pays, and the planner has no solution."
+   },
+   "weaker": null
+  }
+ ],
+ "proof_sketch": {
+  "vi": "Cầu có độ co giãn không đổi cho mark-up không đổi, và mọi đại lượng tỷ lệ với $N$. Gia nhập tự do cố định giá trị $V$ của bằng sáng chế, nên lãi suất là lợi nhuận chia cho chi phí. Phương trình Euler biến lãi suất thành tốc độ tăng trưởng. Với nhà kế hoạch, đổi biến đưa mỗi trường hợp $\\varphi=1$ về đúng mô hình AK. Khi $\\varphi<1$, tốc độ tăng của $N$ thỏa một phương trình logistic mà điểm dừng chỉ chứa $n$ và $\\varphi$.",
+  "en": "Demand with constant elasticity gives a constant markup, and everything is proportional to $N$. Free entry pins down the value $V$ of a patent, so the interest rate is profit divided by cost. The Euler equation turns the interest rate into growth. For the planner, a change of variables turns each case with $\\varphi=1$ into the AK model. When $\\varphi<1$, the growth rate of $N$ follows a logistic equation whose rest point contains only $n$ and $\\varphi$."
+ },
+ "proof": [
+  {
+   "claim": {
+    "vi": "**Bước 1.** (a).",
+    "en": "**Step 1.** (a)."
+   },
+   "argument": {
+    "vi": "Hãng hàng cuối cùng có hàm sản xuất thuần nhất bậc $1$ theo $(L_E,x)$ (thẻ Hàm thuần nhất). Điều kiện bậc nhất $\\alpha L_E^{1-\\alpha}x^{\\alpha-1}=p$ cho $x=L_E(\\alpha/p)^\\varepsilon$, vì $\\frac1{1-\\alpha}=\\varepsilon$. Chủ bằng sáng chế chọn $p$ để tối đa hóa $(p-1)p^{-\\varepsilon}$, có đạo hàm $p^{-\\varepsilon-1}[\\varepsilon-(\\varepsilon-1)p]$: tăng rồi giảm, đỉnh tại $p=\\frac\\varepsilon{\\varepsilon-1}$. Thay vào: $x=L_E\\alpha^{2\\varepsilon}$, $\\pi=(\\frac1\\alpha-1)x=\\frac x{\\varepsilon-1}$, $Y=NL_E\\alpha^{2\\varepsilon\\alpha}$ với $\\varepsilon\\alpha=\\varepsilon-1$, và $w=(1-\\alpha)\\frac Y{L_E}$.\n\nNhà kế hoạch làm $L_E^{1-\\alpha}x^\\alpha-x$ lớn nhất, một hàm lõm: $x^o=L_E\\alpha^\\varepsilon$, và giá trị là $\\big(\\frac1\\alpha-1\\big)x^o$. Tỷ số bằng $\\alpha^{-\\varepsilon}$. Vì $\\ln\\frac\\varepsilon{\\varepsilon-1}=-\\ln(1-\\frac1\\varepsilon)>\\frac1\\varepsilon$, tỷ số lớn hơn $e$.",
+    "en": "The production function of the final good is homogeneous of degree $1$ in $(L_E,x)$ (card on homogeneous functions). The first-order condition $\\alpha L_E^{1-\\alpha}x^{\\alpha-1}=p$ gives $x=L_E(\\alpha/p)^\\varepsilon$, because $\\frac1{1-\\alpha}=\\varepsilon$. The patent holder chooses $p$ to maximize $(p-1)p^{-\\varepsilon}$, whose derivative is $p^{-\\varepsilon-1}[\\varepsilon-(\\varepsilon-1)p]$: increasing, then decreasing, with its peak at $p=\\frac\\varepsilon{\\varepsilon-1}$. Substitute: $x=L_E\\alpha^{2\\varepsilon}$, $\\pi=(\\frac1\\alpha-1)x=\\frac x{\\varepsilon-1}$, $Y=NL_E\\alpha^{2\\varepsilon\\alpha}$ with $\\varepsilon\\alpha=\\varepsilon-1$, and $w=(1-\\alpha)\\frac Y{L_E}$.\n\nThe planner maximizes the concave function $L_E^{1-\\alpha}x^\\alpha-x$: $x^o=L_E\\alpha^\\varepsilon$, with value $\\big(\\frac1\\alpha-1\\big)x^o$. The ratio is $\\alpha^{-\\varepsilon}$. Since $\\ln\\frac\\varepsilon{\\varepsilon-1}=-\\ln(1-\\frac1\\varepsilon)>\\frac1\\varepsilon$, it exceeds $e$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 2.** (b), cân bằng.",
+    "en": "**Step 2.** (b), equilibrium."
+   },
+   "argument": {
+    "vi": "Chi phí một giống là $\\frac1\\eta$. Giả sử $Z=0$ trên một khoảng. Khi đó $N$, $C$ không đổi, $r=\\rho$, và $\\dot V=\\rho V-\\bar\\pi L$ với $V\\le\\frac1\\eta<\\frac{\\bar\\pi L}\\rho$. $V$ giảm, nên không bao giờ quay lại $\\frac1\\eta$, nghiên cứu không bao giờ bắt đầu, và $V\\to-\\infty$. Điều này trái với $V\\ge0$. Vậy $V=\\frac1\\eta$ ở mọi thời điểm, $r=\\eta\\bar\\pi L$, và $C$ tăng với tốc độ $g$.\n\nTừ (a), $Y-Nx=\\bar\\nu NL$ với $\\bar\\nu=\\alpha^{2\\varepsilon-2}-\\alpha^{2\\varepsilon}=\\frac{2\\varepsilon-1}{\\varepsilon-1}\\bar\\pi>\\bar\\pi$. Ràng buộc nguồn lực là $\\dot N=\\eta(\\bar\\nu LN-C)$. Có $\\eta\\bar\\nu L>r>g$, trong đó $r>g$ là $\\rho>(1-\\sigma)r$, suy từ điều kiện 4. Nghiệm là $N=\\frac{\\eta C(0)}{\\eta\\bar\\nu L-g}e^{gt}+\\kappa e^{\\eta\\bar\\nu Lt}$. $\\kappa<0$ làm $N$ âm. $\\kappa>0$ làm giá trị hiện tại $e^{-rt}NV$ không tiến về $0$. Vậy $\\kappa=0$ và $N$ tăng với tốc độ $g$ từ ngày $0$. Đường này thỏa mọi điều kiện cân bằng.",
+    "en": "A variety costs $\\frac1\\eta$. Suppose $Z=0$ on an interval. Then $N$ and $C$ are constant, $r=\\rho$, and $\\dot V=\\rho V-\\bar\\pi L$ with $V\\le\\frac1\\eta<\\frac{\\bar\\pi L}\\rho$. $V$ falls, so it never returns to $\\frac1\\eta$, research never starts, and $V\\to-\\infty$. This contradicts $V\\ge0$. So $V=\\frac1\\eta$ at all dates, $r=\\eta\\bar\\pi L$, and $C$ grows at $g$.\n\nBy (a), $Y-Nx=\\bar\\nu NL$ with $\\bar\\nu=\\alpha^{2\\varepsilon-2}-\\alpha^{2\\varepsilon}=\\frac{2\\varepsilon-1}{\\varepsilon-1}\\bar\\pi>\\bar\\pi$. The resource constraint is $\\dot N=\\eta(\\bar\\nu LN-C)$. Here $\\eta\\bar\\nu L>r>g$, where $r>g$ is $\\rho>(1-\\sigma)r$, which follows from condition 4. The solution is $N=\\frac{\\eta C(0)}{\\eta\\bar\\nu L-g}e^{gt}+\\kappa e^{\\eta\\bar\\nu Lt}$. $\\kappa<0$ makes $N$ negative. $\\kappa>0$ keeps the present value $e^{-rt}NV$ from tending to $0$. So $\\kappa=0$ and $N$ grows at $g$ from date $0$. This path satisfies all equilibrium conditions."
+   },
+   "uses": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 3.** (c)(i), cân bằng.",
+    "en": "**Step 3.** (c)(i), equilibrium."
+   },
+   "argument": {
+    "vi": "Gia nhập tự do là $\\eta NV\\le w$, tức $V\\le\\bar v=\\frac{\\alpha^{2(\\varepsilon-1)}}{\\varepsilon\\eta}$, một hằng số. Khi $L_R>0$: $r=\\frac{\\bar\\pi L_E}{\\bar v}=\\eta L_E\\frac{\\varepsilon\\alpha^2}{\\varepsilon-1}=\\alpha\\eta L_E$. $C=\\bar\\nu NL_E$, nên\n$$\\frac{\\dot L_E}{L_E}=\\frac{\\alpha\\eta L_E-\\rho}\\sigma-\\eta(L-L_E)=\\eta\\frac{\\sigma+\\alpha}\\sigma\\big(L_E-L_E^*\\big),\\qquad L_E^*=\\frac{\\sigma\\eta L+\\rho}{\\eta(\\sigma+\\alpha)} .$$\n$L_E^*<L$ vì $\\alpha\\eta L>\\rho$. Nếu $L_E(0)<L_E^*$ thì $L_E\\to0$ với tốc độ mũ: $\\int_0^\\infty r\\,dt<\\infty$ trong khi $N\\to\\infty$, nên giá trị hiện tại của tài sản không tiến về $0$. Nếu $L_E(0)>L_E^*$ thì $L_E$ chạm $L$. Từ đó $L_R=0$, $r=\\rho$, và $V\\le\\bar v<\\frac{\\bar\\pi L}\\rho$, nên $V$ giảm mãi như ở bước 2: mâu thuẫn. Vậy $L_E=L_E^*$ ở mọi thời điểm, và $g=\\eta(L-L_E^*)$ là công thức đã nêu. $r>g$ do điều kiện 4.",
+    "en": "Free entry is $\\eta NV\\le w$, that is $V\\le\\bar v=\\frac{\\alpha^{2(\\varepsilon-1)}}{\\varepsilon\\eta}$, a constant. When $L_R>0$: $r=\\frac{\\bar\\pi L_E}{\\bar v}=\\eta L_E\\frac{\\varepsilon\\alpha^2}{\\varepsilon-1}=\\alpha\\eta L_E$. $C=\\bar\\nu NL_E$, so\n$$\\frac{\\dot L_E}{L_E}=\\frac{\\alpha\\eta L_E-\\rho}\\sigma-\\eta(L-L_E)=\\eta\\frac{\\sigma+\\alpha}\\sigma\\big(L_E-L_E^*\\big),\\qquad L_E^*=\\frac{\\sigma\\eta L+\\rho}{\\eta(\\sigma+\\alpha)} .$$\n$L_E^*<L$ because $\\alpha\\eta L>\\rho$. If $L_E(0)<L_E^*$, then $L_E\\to0$ exponentially: $\\int_0^\\infty r\\,dt<\\infty$ while $N\\to\\infty$, so the present value of wealth does not tend to $0$. If $L_E(0)>L_E^*$, then $L_E$ reaches $L$. From then on $L_R=0$, $r=\\rho$ and $V\\le\\bar v<\\frac{\\bar\\pi L}\\rho$, so $V$ falls for ever as in step 2: a contradiction. So $L_E=L_E^*$ at all dates, and $g=\\eta(L-L_E^*)$ is the stated formula. $r>g$ by condition 4."
+   },
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 4.** (b) và (c)(i), nhà kế hoạch.",
+    "en": "**Step 4.** (b) and (c)(i), the planner."
+   },
+   "argument": {
+    "vi": "Với mọi $N,L_E$, nhà kế hoạch chọn $x^o$. Trong (b): $\\dot N=\\eta\\bar\\pi^oLN-\\eta C$. Trong (c)(i): $C=\\bar\\pi^oNL_E$, nên $\\dot N=\\eta LN-\\frac\\eta{\\bar\\pi^o}C$. Cả hai là bài toán AK của thẻ Mô hình AK, phần (a), với vốn là $N$ (đổi đơn vị của $C$), $\\delta=n=0$, lợi suất $\\eta\\bar\\pi^oL$ hoặc $\\eta L$. Ràng buộc $Z\\ge0$, $L_R\\ge0$ tự thỏa vì $g^o>0$. $g^o>g$: trong (b) vì $\\bar\\pi^o>\\bar\\pi$; trong (c)(i) vì tử số lớn hơn và mẫu số nhỏ hơn.",
+    "en": "For any $N,L_E$ the planner chooses $x^o$. In (b), $\\dot N=\\eta\\bar\\pi^oLN-\\eta C$. In (c)(i), $C=\\bar\\pi^oNL_E$, so $\\dot N=\\eta LN-\\frac\\eta{\\bar\\pi^o}C$. Both are the AK problem of the AK card, part (a), with $N$ as capital (after a change of units of $C$), $\\delta=n=0$, and return $\\eta\\bar\\pi^oL$ or $\\eta L$. The constraints $Z\\ge0$ and $L_R\\ge0$ hold because $g^o>0$. $g^o>g$: in (b) because $\\bar\\pi^o>\\bar\\pi$; in (c)(i) because the numerator is larger and the denominator smaller."
+   },
+   "uses": [
+    1,
+    4
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 5.** (c)(ii), tốc độ dài hạn.",
+    "en": "**Step 5.** (c)(ii), the long-run rate."
+   },
+   "argument": {
+    "vi": "Đặt $\\gamma=\\dot N/N=\\eta N^{\\varphi-1}sL$. Với $s$ không đổi, $\\dot\\gamma/\\gamma=n-(1-\\varphi)\\gamma$. Đây là phương trình logistic, nên $\\gamma\\to\\frac n{1-\\varphi}$ từ mọi $\\gamma(0)>0$, bất kể $\\eta,s,L(0)$. Trên đường đó $N^{1-\\varphi}=\\frac{\\eta sL}{\\gamma}$, nên $N$ tỷ lệ với $s^{1/(1-\\varphi)}$.",
+    "en": "Let $\\gamma=\\dot N/N=\\eta N^{\\varphi-1}sL$. With $s$ constant, $\\dot\\gamma/\\gamma=n-(1-\\varphi)\\gamma$. This is a logistic equation, so $\\gamma\\to\\frac n{1-\\varphi}$ from every $\\gamma(0)>0$, whatever $\\eta,s,L(0)$. On that path $N^{1-\\varphi}=\\frac{\\eta sL}\\gamma$, so $N$ is proportional to $s^{1/(1-\\varphi)}$."
+   },
+   "uses": []
+  },
+  {
+   "claim": {
+    "vi": "**Bước 6.** (c)(ii), tỷ lệ $s$ ở cân bằng và ở tối ưu.",
+    "en": "**Step 6.** (c)(ii), the share $s$ in equilibrium and at the optimum."
+   },
+   "argument": {
+    "vi": "*Cân bằng.* $V=\\frac w{\\eta N^\\varphi}$ tăng với tốc độ $(1-\\varphi)g_N=n$. Vậy $r-n=\\frac\\pi V=\\alpha\\eta N^{\\varphi-1}L_E=\\alpha g_N\\frac{1-s}s$. $c=\\bar\\nu N(1-s)$ tăng với tốc độ $g_N$, nên $r=\\rho+\\sigma g_N$. Giải ra $s$. Tài sản $NV$ tăng với tốc độ $g_N+n<r$.\n\n*Tối ưu.* Đặt $M=N^{1-\\varphi}$: $\\dot M=(1-\\varphi)\\eta(L-L_E)$ và $c=\\bar\\pi^oM^{1/(1-\\varphi)}L_E/L$. $\\ln c$ lõm theo $(M,L_E)$, và khi $\\sigma\\ge1$ thì $u(c)$ là hàm tăng, lõm của $\\ln c$, nên lõm theo $(M,L_E)$. Vậy điều kiện bậc nhất với giá $P$ của $M$ cùng $PM\\to0$ là đủ (lập luận ở bước 1 của thẻ AK):\n$$e^{-(\\rho-n)t}\\frac{c^{1-\\sigma}}{L_E}=P(1-\\varphi)\\eta,\\qquad-\\dot P=e^{-(\\rho-n)t}\\frac{c^{1-\\sigma}}{(1-\\varphi)M} .$$\nChia: $-\\frac{\\dot P}P=\\frac{\\eta L_E}M=g_N\\frac{1-s}s$. Tốc độ tăng của điều kiện đầu: $-(\\rho-n)+(1-\\sigma)g_N-n=\\frac{\\dot P}P$. Vậy $g_N\\frac{1-s}s=\\rho-(1-\\sigma)g_N$, cho $s^o$. $PM$ thay đổi với tốc độ $-(\\rho-n)+(1-\\sigma)g_N<0$.",
+    "en": "*Equilibrium.* $V=\\frac w{\\eta N^\\varphi}$ grows at $(1-\\varphi)g_N=n$. So $r-n=\\frac\\pi V=\\alpha\\eta N^{\\varphi-1}L_E=\\alpha g_N\\frac{1-s}s$. $c=\\bar\\nu N(1-s)$ grows at $g_N$, so $r=\\rho+\\sigma g_N$. Solve for $s$. Wealth $NV$ grows at $g_N+n<r$.\n\n*Optimum.* Put $M=N^{1-\\varphi}$: $\\dot M=(1-\\varphi)\\eta(L-L_E)$ and $c=\\bar\\pi^oM^{1/(1-\\varphi)}L_E/L$. $\\ln c$ is concave in $(M,L_E)$, and for $\\sigma\\ge1$ $u(c)$ is an increasing concave function of $\\ln c$, hence concave in $(M,L_E)$. So the first-order conditions with a price $P$ of $M$, together with $PM\\to0$, are sufficient (the argument of step 1 of the AK card):\n$$e^{-(\\rho-n)t}\\frac{c^{1-\\sigma}}{L_E}=P(1-\\varphi)\\eta,\\qquad-\\dot P=e^{-(\\rho-n)t}\\frac{c^{1-\\sigma}}{(1-\\varphi)M} .$$\nDivide: $-\\frac{\\dot P}P=\\frac{\\eta L_E}M=g_N\\frac{1-s}s$. The growth rate of the first condition is $-(\\rho-n)+(1-\\sigma)g_N-n=\\frac{\\dot P}P$. So $g_N\\frac{1-s}s=\\rho-(1-\\sigma)g_N$, which gives $s^o$. $PM$ changes at rate $-(\\rho-n)+(1-\\sigma)g_N<0$."
+   },
+   "uses": [
+    2
+   ]
+  },
+  {
+   "claim": {
+    "vi": "**Bước 7.** (d).",
+    "en": "**Step 7.** (d)."
+   },
+   "argument": {
+    "vi": "Trợ cấp $\\frac1\\varepsilon=1-\\alpha$ không đổi độ co giãn, nên chủ bằng vẫn đặt $\\frac1\\alpha$, người mua trả $\\alpha\\cdot\\frac1\\alpha=1$, và $x=x^o$. Lợi nhuận thành $(\\frac1\\alpha-1)x^o=\\bar\\pi^oL_E$. Trong (b), $r=\\eta\\bar\\pi^oL$ đúng bằng lợi suất của nhà kế hoạch.\n\nTrong (c), lương thành $\\frac1\\varepsilon\\alpha^{\\varepsilon-1}N$, và chi phí của một giống là $(1-z)w/(\\eta N^\\varphi)$, nên $\\frac\\pi V=\\frac{\\eta N^{\\varphi-1}L_E}{1-z}$: hệ số $\\alpha$ biến mất. Với $\\varphi=1$ cần $\\frac{\\eta L_E}{1-z}=\\eta L$, tức $z=\\frac{L_R}L=\\frac{g^o}{\\eta L}$. Với $\\varphi<1$ cần $r-n=\\frac{g_N}{1-z}\\cdot\\frac{1-s^o}{s^o}=\\frac{r-g_N}{1-z}$, tức $z=\\frac{g_N-n}{r-n}$, và $g_N-n=\\varphi g_N$.",
+    "en": "The subsidy $\\frac1\\varepsilon=1-\\alpha$ does not change the elasticity, so patent holders still charge $\\frac1\\alpha$, buyers pay $\\alpha\\cdot\\frac1\\alpha=1$, and $x=x^o$. Profit becomes $(\\frac1\\alpha-1)x^o=\\bar\\pi^oL_E$. In (b), $r=\\eta\\bar\\pi^oL$ is exactly the planner's return.\n\nIn (c) the wage becomes $\\frac1\\varepsilon\\alpha^{\\varepsilon-1}N$ and a variety costs $(1-z)w/(\\eta N^\\varphi)$, so $\\frac\\pi V=\\frac{\\eta N^{\\varphi-1}L_E}{1-z}$: the factor $\\alpha$ disappears. With $\\varphi=1$ one needs $\\frac{\\eta L_E}{1-z}=\\eta L$, that is $z=\\frac{L_R}L=\\frac{g^o}{\\eta L}$. With $\\varphi<1$ one needs $r-n=\\frac{g_N}{1-z}\\cdot\\frac{1-s^o}{s^o}=\\frac{r-g_N}{1-z}$, that is $z=\\frac{g_N-n}{r-n}$, and $g_N-n=\\varphi g_N$."
+   },
+   "uses": [
+    1,
+    2
+   ]
+  }
+ ],
+ "econ_use": [
+  {
+   "ref": {
+    "vi": "Romer (1990)",
+    "en": "Romer (1990)"
+   },
+   "where": {
+    "vi": "Phần (c) với $\\varphi=1$ là mô hình của Romer, ở dạng máy dùng một lần thay cho máy bền. Romer nhấn mạnh rằng thiết kế không cạnh tranh trong sử dụng (nonrival) nhưng loại trừ được một phần, nên cần quyền lực thị trường, và cân bằng dành quá ít nguồn lực cho nghiên cứu.",
+    "en": "Part (c) with $\\varphi=1$ is Romer's model, with machines that last one instant instead of durable ones. Romer stresses that designs are nonrival but partly excludable, so market power is needed, and the equilibrium devotes too few resources to research."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Jones (1995), mô hình dựa trên R&D",
+    "en": "Jones (1995), R&D-based models"
+   },
+   "where": {
+    "vi": "Phần (c)(ii). Số người làm nghiên cứu ở các nước giàu tăng nhiều lần sau 1950 mà tốc độ tăng trưởng không tăng, trái với hiệu ứng quy mô ở (c)(i). Jones giữ cơ chế của Romer và thay $\\varphi=1$ bằng $\\varphi<1$. Tốc độ dài hạn khi đó phụ thuộc vào tăng dân số.",
+    "en": "Part (c)(ii). The number of researchers in rich countries rose many times over after 1950 while growth did not rise, contrary to the scale effect in (c)(i). Jones keeps Romer's mechanism and replaces $\\varphi=1$ by $\\varphi<1$. The long-run rate then depends on population growth."
+   }
+  },
+  {
+   "ref": {
+    "vi": "Bloom, Jones, Van Reenen và Webb (2020)",
+    "en": "Bloom, Jones, Van Reenen and Webb (2020)"
+   },
+   "where": {
+    "vi": "Các tác giả đo năng suất nghiên cứu $\\gamma/L_R$. Để mật độ chip tiếp tục tăng gấp đôi theo nhịp cũ, cần hơn $18$ lần số người nghiên cứu so với đầu những năm 1970. Với toàn nền kinh tế Mỹ, năng suất nghiên cứu giảm một nửa sau khoảng $13$ năm. Trong ký hiệu ở đây, đó là bằng chứng rằng $\\varphi$ thấp hơn $1$ rất xa.",
+    "en": "The authors measure research productivity $\\gamma/L_R$. To keep chip density doubling at the old pace takes more than $18$ times as many researchers as in the early 1970s. For the American economy as a whole, research productivity halves about every $13$ years. In the notation used here this is evidence that $\\varphi$ is far below $1$."
+   }
+  }
+ ],
+ "pitfalls": [
+  {
+   "vi": "**Cho rằng mark-up một mình gây ra nghiên cứu quá ít.** Trong (c), sau khi trợ cấp máy sửa mark-up, vẫn cần trợ cấp nghiên cứu nếu $\\varphi>0$, vì người phát minh không được trả cho việc giúp người đi sau. Nếu $\\varphi<0$, người đi trước làm người đi sau khó hơn, và công thức cho $z<0$: nghiên cứu phải bị đánh thuế.",
+   "en": "**Thinking that the markup alone causes too little research.** In (c), once the machine subsidy has corrected the markup, research still needs a subsidy if $\\varphi>0$, because inventors are not paid for helping later ones. If $\\varphi<0$, earlier inventors make the work of later ones harder, and the formula gives $z<0$: research should be taxed."
+  },
+  {
+   "vi": "**Tưởng $Y$ tuyến tính theo $N$ là hệ quả của $\\varepsilon>1$.** Nó đến từ việc buộc $\\alpha=1-\\frac1\\varepsilon$. Với $Y=X^aL^{1-a}$, $X=\\big(\\int_0^Nx^{(\\varepsilon-1)/\\varepsilon}dj\\big)^{\\varepsilon/(\\varepsilon-1)}$ và $x$ được chọn tối ưu, $Y$ tỷ lệ với $N^b$, $b=\\frac a{(1-a)(\\varepsilon-1)}$. Tăng trưởng nội sinh trong (b) cần đúng $b=1$.",
+   "en": "**Thinking that $Y$ is linear in $N$ because $\\varepsilon>1$.** It comes from tying $\\alpha=1-\\frac1\\varepsilon$. With $Y=X^aL^{1-a}$, $X=\\big(\\int_0^Nx^{(\\varepsilon-1)/\\varepsilon}dj\\big)^{\\varepsilon/(\\varepsilon-1)}$ and $x$ chosen optimally, $Y$ is proportional to $N^b$ with $b=\\frac a{(1-a)(\\varepsilon-1)}$. Endogenous growth in (b) needs $b=1$ exactly."
+  },
+  {
+   "vi": "**Đọc $g_N=\\frac n{1-\\varphi}$ như dự báo cho vài thập kỷ tới.** Tốc độ $\\gamma$ quay về $g_N$ rất chậm: gần điểm dừng, khoảng cách giảm với tốc độ $n$, nên với $n=1\\%$ thời gian bán rã là $69$ năm. Chính sách không đổi tốc độ dài hạn vẫn có thể nâng tăng trưởng suốt nhiều thế hệ.",
+   "en": "**Reading $g_N=\\frac n{1-\\varphi}$ as a forecast for the next decades.** The rate $\\gamma$ returns to $g_N$ very slowly: near the rest point the gap closes at rate $n$, so with $n=1\\%$ the half-life is $69$ years. A policy that leaves the long-run rate unchanged can still raise growth for generations."
+  }
+ ],
+ "prereqs": [
+  "ramsey-equilibrium",
+  "oligopoly",
+  "homogeneous-functions",
+  "ak-human-capital"
+ ],
+ "exercises": [
+  {
+   "level": 1,
+   "prompt": {
+    "vi": "$\\varepsilon=3$, $\\sigma=2$, $\\rho=0{,}02$. (a) Tính mark-up, $\\bar\\pi$, $\\bar\\pi^o$ và tỷ số. (b) Trong (c)(i) với $\\eta L=0{,}11$, tính $g$, $g^o$ và tỷ lệ người làm nghiên cứu trong hai trường hợp. (c) Tính hai trợ cấp đưa cân bằng về tối ưu.",
+    "en": "$\\varepsilon=3$, $\\sigma=2$, $\\rho=0.02$. (a) Compute the markup, $\\bar\\pi$, $\\bar\\pi^o$ and their ratio. (b) In (c)(i) with $\\eta L=0.11$, compute $g$, $g^o$ and the share of researchers in both cases. (c) Compute the two subsidies that make the equilibrium optimal."
+   },
+   "hints": [
+    {
+     "vi": "$\\alpha=\\tfrac23$ và $L_R/L=g/(\\eta L)$.",
+     "en": "$\\alpha=\\tfrac23$ and $L_R/L=g/(\\eta L)$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) Mark-up $1{,}5$. $\\bar\\pi=(\\tfrac23)^6/2=0{,}0439$, $\\bar\\pi^o=(\\tfrac23)^3/2=0{,}1481$, tỷ số $1{,}5^3=3{,}375>e$.\n\n(b) $g=\\frac{0{,}0733-0{,}02}{2{,}667}=2\\%$, $g^o=\\frac{0{,}09}2=4{,}5\\%$. Tỷ lệ người làm nghiên cứu: $18{,}2\\%$ và $40{,}9\\%$.\n\n(c) Trợ cấp $\\tfrac13$ giá máy và $z=\\frac{0{,}045}{0{,}11}=40{,}9\\%$ lương nghiên cứu. Kiểm tra: $L_E/L=0{,}591$, $r=\\frac{\\eta L_E}{1-z}=0{,}11$, và $\\frac{0{,}11-0{,}02}2=4{,}5\\%$.",
+    "en": "(a) The markup is $1.5$. $\\bar\\pi=(\\tfrac23)^6/2=0.0439$, $\\bar\\pi^o=(\\tfrac23)^3/2=0.1481$, ratio $1.5^3=3.375>e$.\n\n(b) $g=\\frac{0.0733-0.02}{2.667}=2\\%$, $g^o=\\frac{0.09}2=4.5\\%$. Shares of researchers: $18.2\\%$ and $40.9\\%$.\n\n(c) A subsidy of $\\tfrac13$ of the price of machines and $z=\\frac{0.045}{0.11}=40.9\\%$ of research wages. Check: $L_E/L=0.591$, $r=\\frac{\\eta L_E}{1-z}=0.11$, and $\\frac{0.11-0.02}2=4.5\\%$."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Độc quyền tạm thời.** Trong (b), mỗi giống mất độc quyền với cường độ $\\iota\\ge0$, độc lập giữa các giống. Sau đó nó được bán với giá $1$. (a) Tìm $r$ và tốc độ tăng của $C$. Với $\\iota$ nào còn nghiên cứu? (b) Trên đường tăng trưởng cân bằng, bao nhiêu phần các giống còn độc quyền? (c) Vì sao $\\iota$ làm phúc lợi tối ưu có thể nằm giữa $0$ và ngưỡng ở (a)?",
+    "en": "**Temporary monopoly.** In (b), each variety loses its monopoly at rate $\\iota\\ge0$, independently across varieties. Afterwards it sells at price $1$. (a) Find $r$ and the growth rate of $C$. For which $\\iota$ is there still research? (b) On the balanced growth path, what fraction of varieties is still monopolized? (c) Why can the $\\iota$ that maximizes welfare lie between $0$ and the threshold in (a)?"
+   },
+   "hints": [
+    {
+     "vi": "Mất độc quyền với cường độ $\\iota$ cộng thêm $\\iota$ vào lãi suất chiết khấu: $(r+\\iota)V=\\pi+\\dot V$.",
+     "en": "Losing the monopoly at rate $\\iota$ adds $\\iota$ to the discount rate: $(r+\\iota)V=\\pi+\\dot V$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $V=\\frac1\\eta$ cho $r=\\eta\\bar\\pi L-\\iota$ và $g(\\iota)=\\frac{\\eta\\bar\\pi L-\\iota-\\rho}\\sigma$. Còn nghiên cứu khi $\\iota<\\eta\\bar\\pi L-\\rho$.\n\n(b) Số giống độc quyền $N_m$ thỏa $\\dot N_m=\\dot N-\\iota N_m$. Trên đường cân bằng $gN_m=gN-\\iota N_m$, nên $\\frac{N_m}N=\\frac g{g+\\iota}$.\n\n(c) Tăng $\\iota$ làm nhiều giống được bán đúng chi phí biên hơn, nên sản lượng ròng trên mỗi $N$ tăng từ phía $\\bar\\nu L$ về phía $\\bar\\pi^oL$: lợi tĩnh. Nó cũng hạ $g$: hại động. Tại ngưỡng, $g=0$ và xã hội mất toàn bộ tăng trưởng. Tại $\\iota=0$, lợi tĩnh của một chút $\\iota$ có bậc $\\frac\\iota g(\\bar\\pi^o-\\bar\\nu)L$. So sánh hai hiệu ứng tùy tham số; nghiệm góc $\\iota=0$ cũng có thể xảy ra. Đây là bài toán độ dài bằng sáng chế của Nordhaus, đặt trong cân bằng tổng thể.",
+    "en": "(a) $V=\\frac1\\eta$ gives $r=\\eta\\bar\\pi L-\\iota$ and $g(\\iota)=\\frac{\\eta\\bar\\pi L-\\iota-\\rho}\\sigma$. There is research when $\\iota<\\eta\\bar\\pi L-\\rho$.\n\n(b) The number $N_m$ of monopolized varieties satisfies $\\dot N_m=\\dot N-\\iota N_m$. On the balanced path $gN_m=gN-\\iota N_m$, so $\\frac{N_m}N=\\frac g{g+\\iota}$.\n\n(c) A higher $\\iota$ means that more varieties sell at marginal cost, so net output per unit of $N$ moves from $\\bar\\nu L$ towards $\\bar\\pi^oL$: a static gain. It also lowers $g$: a dynamic loss. At the threshold $g=0$ and society loses all growth. At $\\iota=0$ the static gain of a little $\\iota$ is of order $\\frac\\iota g(\\bar\\pi^o-\\bar\\nu)L$. Which effect wins depends on parameters; the corner $\\iota=0$ is also possible. This is Nordhaus's problem of the length of patents, in general equilibrium."
+   }
+  },
+  {
+   "level": 2,
+   "prompt": {
+    "vi": "**Mức và tốc độ (Jones).** $\\varphi=0{,}5$, $n=0{,}01$, $\\varepsilon=3$, $\\sigma=2$, $\\rho=0{,}02$. (a) Tính $g_N$, $s$, $s^o$ và trợ cấp nghiên cứu tối ưu. (b) Nếu tỷ lệ người làm nghiên cứu nhảy từ $s$ lên $s^o$ và ở đó mãi, tốc độ tăng của $N$ ngay sau đó là bao nhiêu? Trong dài hạn $N$ cao hơn bao nhiêu lần? (c) Với $\\varphi$ nào thì $s>s^o$?",
+    "en": "**Levels and rates (Jones).** $\\varphi=0.5$, $n=0.01$, $\\varepsilon=3$, $\\sigma=2$, $\\rho=0.02$. (a) Compute $g_N$, $s$, $s^o$ and the optimal research subsidy. (b) If the share of researchers jumps from $s$ to $s^o$ and stays there, how fast does $N$ grow right afterwards? By what factor is $N$ higher in the long run? (c) For which $\\varphi$ is $s>s^o$?"
+   },
+   "hints": [
+    {
+     "vi": "(c) So sánh $\\frac{1-s}s$ với $\\frac{1-s^o}{s^o}$ và dùng $n=(1-\\varphi)g_N$.",
+     "en": "(c) Compare $\\frac{1-s}s$ with $\\frac{1-s^o}{s^o}$ and use $n=(1-\\varphi)g_N$."
+    }
+   ],
+   "solution": {
+    "vi": "(a) $g_N=2\\%$. $s=\\frac{0{,}01333}{0{,}01333+0{,}01+0{,}04}=21{,}1\\%$, $s^o=\\frac{0{,}02}{0{,}06}=33{,}3\\%$, $z=\\frac{0{,}01}{0{,}05}=20\\%$ (cùng với trợ cấp máy $\\tfrac13$).\n\n(b) $\\gamma$ tỷ lệ với $s$ khi $N$ chưa đổi: $2\\%\\cdot\\frac{0{,}333}{0{,}2105}=3{,}17\\%$. Dài hạn: $\\big(\\frac{0{,}333}{0{,}2105}\\big)^2=2{,}51$ lần.\n\n(c) $\\frac{1-s}s=\\frac{r-n}{\\alpha g_N}$ và $\\frac{1-s^o}{s^o}=\\frac{r-g_N}{g_N}$ với $r=\\rho+\\sigma g_N$. $r-n=(r-g_N)+\\varphi g_N$. Vậy $s>s^o$ khi và chỉ khi $\\varphi g_N<-(1-\\alpha)(r-g_N)$: chỉ khi $\\varphi$ đủ âm. Với các số trên, thay $g_N=\\frac n{1-\\varphi}$, điều kiện là $\\varphi<-3$.",
+    "en": "(a) $g_N=2\\%$. $s=\\frac{0.01333}{0.01333+0.01+0.04}=21.1\\%$, $s^o=\\frac{0.02}{0.06}=33.3\\%$, $z=\\frac{0.01}{0.05}=20\\%$ (together with the machine subsidy $\\tfrac13$).\n\n(b) $\\gamma$ is proportional to $s$ while $N$ has not moved: $2\\%\\cdot\\frac{0.333}{0.2105}=3.17\\%$. In the long run the factor is $\\big(\\frac{0.333}{0.2105}\\big)^2=2.51$.\n\n(c) $\\frac{1-s}s=\\frac{r-n}{\\alpha g_N}$ and $\\frac{1-s^o}{s^o}=\\frac{r-g_N}{g_N}$ with $r=\\rho+\\sigma g_N$. $r-n=(r-g_N)+\\varphi g_N$. So $s>s^o$ if and only if $\\varphi g_N<-(1-\\alpha)(r-g_N)$: only when $\\varphi$ is negative enough. With the numbers above and $g_N=\\frac n{1-\\varphi}$, the condition is $\\varphi<-3$."
+   }
+  },
+  {
+   "level": 3,
+   "prompt": {
+    "vi": "**Hội nhập (Rivera-Batiz và Romer 1991).** Hai nước giống hệt nhau, $n=0$, mỗi nước có $L$ lao động, phát minh các giống khác nhau. So sánh tốc độ tăng trưởng khi (a) đóng cửa; (b) chỉ trao đổi máy; (c) trao đổi cả máy và ý tưởng, trong mô hình (b) và mô hình (c)(i) của thẻ. Trong mô hình (c)(i), khi ý tưởng không lưu thông thì $\\dot N_i=\\eta N_iL_{R,i}$; khi lưu thông thì $\\dot N_i=\\eta(N_1+N_2)L_{R,i}$.",
+    "en": "**Integration (Rivera-Batiz and Romer 1991).** Two identical countries, $n=0$, each with labor $L$, invent different varieties. Compare growth under (a) autarky; (b) trade in machines only; (c) flows of both machines and ideas, in model (b) and model (c)(i) of the card. In model (c)(i), without flows of ideas $\\dot N_i=\\eta N_iL_{R,i}$; with them $\\dot N_i=\\eta(N_1+N_2)L_{R,i}$."
+   },
+   "hints": [
+    {
+     "vi": "Khi trao đổi máy, mỗi giống bán ở hai nước, và lương ở mỗi nước tỷ lệ với $N_1+N_2$.",
+     "en": "With trade in machines each variety is sold in both countries, and the wage in each country is proportional to $N_1+N_2$."
+    }
+   ],
+   "solution": {
+    "vi": "*Mô hình (b).* Khi đóng cửa $r=\\eta\\bar\\pi L$. Khi trao đổi máy, lợi nhuận một giống là $2\\bar\\pi L$ còn chi phí vẫn là $\\frac1\\eta$, nên $r=2\\eta\\bar\\pi L$ và $g=\\frac{2\\eta\\bar\\pi L-\\rho}\\sigma$, bằng tốc độ của một nước có $2L$ lao động. Ý tưởng không có vai trò trong sản xuất ý tưởng, nên (c) giống (b).\n\n*Mô hình (c)(i).* Theo đối xứng $N_1=N_2=N$. Khi trao đổi máy, mỗi nước dùng $2N$ giống: lương thành $\\frac1\\varepsilon\\alpha^{2(\\varepsilon-1)}\\cdot2N$, lợi nhuận một giống thành $2\\bar\\pi L_E$. Cả lợi nhuận và chi phí $\\frac w{\\eta N}$ cùng gấp đôi, nên $r=\\alpha\\eta L_E$ như cũ, và $g=\\frac{\\alpha\\eta L-\\rho}{\\sigma+\\alpha}$ không đổi. Tiêu dùng nhảy lên gấp đôi một lần. Khi ý tưởng cũng lưu thông, chi phí thành $\\frac w{2\\eta N}$, nên $r=2\\alpha\\eta L_E$, và $\\frac{\\dot N}N=2\\eta L_R$. Thay $\\eta$ bằng $2\\eta$: $g=\\frac{2\\alpha\\eta L-\\rho}{\\sigma+\\alpha}$.\n\nVậy trao đổi hàng hóa chỉ có thể nâng tốc độ tăng trưởng nếu nó làm tăng lợi nhuận so với chi phí nghiên cứu. Khi nghiên cứu dùng lao động, lương tăng theo và triệt mất lợi thế đó.",
+    "en": "*Model (b).* In autarky $r=\\eta\\bar\\pi L$. With trade in machines, profit per variety is $2\\bar\\pi L$ while the cost remains $\\frac1\\eta$, so $r=2\\eta\\bar\\pi L$ and $g=\\frac{2\\eta\\bar\\pi L-\\rho}\\sigma$, the rate of a country with labor $2L$. Ideas play no role in producing ideas, so (c) is the same as (b).\n\n*Model (c)(i).* By symmetry $N_1=N_2=N$. With trade in machines each country uses $2N$ varieties: the wage becomes $\\frac1\\varepsilon\\alpha^{2(\\varepsilon-1)}\\cdot2N$ and profit per variety $2\\bar\\pi L_E$. Profit and the cost $\\frac w{\\eta N}$ both double, so $r=\\alpha\\eta L_E$ as before and $g=\\frac{\\alpha\\eta L-\\rho}{\\sigma+\\alpha}$ is unchanged. Consumption doubles once. When ideas flow too, the cost becomes $\\frac w{2\\eta N}$, so $r=2\\alpha\\eta L_E$ and $\\frac{\\dot N}N=2\\eta L_R$. Replace $\\eta$ by $2\\eta$: $g=\\frac{2\\alpha\\eta L-\\rho}{\\sigma+\\alpha}$.\n\nSo trade in goods can raise growth only if it raises profits relative to the cost of research. When research uses labor, wages rise too and cancel that advantage."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "acemoglu-growth-l89",
+   "ch": "",
+   "section": "slides 21, 31, 46",
+   "result": "Lab equipment model: equilibrium and planner; growth without scale effects",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "romer-1990",
+   "ch": "",
+   "section": "V, VI",
+   "result": "Research technology, balanced growth, social optimum",
+   "pdf_page": null,
+   "printed_page": 92,
+   "status": "verified"
+  },
+  {
+   "source_id": "jones-1995-jpe",
+   "ch": "",
+   "section": "",
+   "result": "Abstract",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "verified"
+  },
+  {
+   "source_id": "rivera-batiz-romer-1991",
+   "ch": "",
+   "section": "IV",
+   "result": "Trade in goods and flows of ideas in the two models",
+   "pdf_page": null,
+   "printed_page": 18,
+   "status": "verified"
+  },
+  {
+   "source_id": "bloom-et-al-2020",
+   "ch": "",
+   "section": "",
+   "result": "Abstract; aggregate research productivity",
+   "pdf_page": null,
+   "printed_page": 1,
+   "status": "verified"
+  },
+  {
+   "source_id": "nordhaus-1969",
+   "ch": "",
+   "section": "",
+   "result": "Optimal life of a patent",
+   "pdf_page": null,
+   "printed_page": null,
+   "status": "to_check"
+  }
+ ],
+ "cased": [],
+ "notation": [
+  {
+   "symbol": "$\\varphi$",
+   "meaning": {
+    "vi": "số mũ của $N$ trong hàm sản xuất ý tưởng (ở thẻ AK, $\\varphi$ là tỷ lệ tiêu dùng trên vốn)",
+    "en": "exponent of $N$ in the production of ideas (in the AK card $\\varphi$ is the ratio of consumption to capital)"
+   }
+  },
+  {
+   "symbol": "$\\bar\\pi,\\ \\bar\\pi^o,\\ \\bar\\nu$",
+   "meaning": {
+    "vi": "trên mỗi đơn vị $NL_E$: lợi nhuận độc quyền; sản lượng ròng tối ưu; sản lượng ròng khi có độc quyền",
+    "en": "per unit of $NL_E$: monopoly profit; optimal net output; net output under monopoly"
+   }
+  },
+  {
+   "symbol": "$\\alpha$",
+   "meaning": {
+    "vi": "bằng $1-\\frac1\\varepsilon$; phần chi cho máy trong $Y$. Acemoglu viết $1-\\beta$ cho $\\alpha$",
+    "en": "equals $1-\\frac1\\varepsilon$; the share of machines in $Y$. Acemoglu writes $1-\\beta$ for $\\alpha$"
+   }
+  }
+ ],
+ "viz": "romer-varieties"
+}
